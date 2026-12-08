@@ -196,6 +196,35 @@ fa-Latn/transcription's `spell` (profiles/fa-Latn.transcription.yaml; every line
   lexeme reads as its word of the phrase (نوش of نوش جان: nuš). The numbers drill is generated and writes no lexemes:
   its words have no transcription.
 
+## Irregulars to a minimum (2026-12-08)
+
+327 listed tokens to 131 (each orthography counted; 23 listed forms to 13). Every listed form was a present stem, and
+Yousef's list of every simple verb (2018, section 11.13, pp. 199 ff.) shows which infinitive endings give theirs
+regularly. Tallied over his list:
+
+| ending | the present stem | his list | the course |
+|---|---|---|---|
+| -estan | less -est | 5 of 5: dānestan dān, tavānestan tavān, shāyestan shā, mānestan, yārestan | danestan, tavanestan |
+| -ostan | -u | 2 of 2: jostan ju, rostan ru | jostan, shostan |
+| -āshtan | -ār | 8 of 9: dāshtan dār, kāshtan kār, negāshtan negār …; afrāshtan afrāz | dashtan, gozashtan (gozar) |
+| -eshtan | -is | neveshtan nevis, reshtan ris; heshtan hel, sereshtan serish | neveshtan |
+| -āstan | -āh | khāstan khāh, kāstan kāh; ārāstan ārā, pirāstan pirā | khastan |
+| -rdan | less -dan | khordan khor (p. 159: regular), āvardan, afsordan …; kardan kon, bordan bar, mordan mir | khordan |
+| -ādan | less -ādan | istādan ist, oftādan oft, ferestādan ferest; dādan deh, zādan zā | istadan |
+
+- **No exception, no class**: `rule:fa-present-estan` and `rule:fa-present-ostan` read the infinitive's ending
+  (`endsIn`), as -idan and -āndan do (Yousef p. 159).
+- **Exceptions, a class**: `asht`, `is`, `ah`, `dan`, `adan` (language.yaml `classes`), each a branch of
+  `rule:fa-present-class`, before an ending (its vowel moved onto the stem's last letter, as for -idan) and at the
+  word's end (the imperative). gozashtan is cited by its past (گذشت): `asht` has a branch for that too. A pattern names
+  the letter before a vowel sign, and `∅` takes the kasra or damma off it (نِوِشتَن, نِویس).
+- Every rule and class is REVIEW. conformance/realise-fa.json: 13 new vectors (`realise/fa/present/estan|ostan|class/*`),
+  5 re-pinned (the same forms, given where they were listed).
+
+The floor (131 tokens) is the verbs whose present no rule gives: kardan kon, raftan rav, āmadan ā, goftan gu, dādan
+deh, gereftan gir, didan bin, shodan shav, zadan zan, pokhtan paz (the -khtan verbs take -z, but pokht → paz changes
+its vowel too: sukht → suz, dukht → duz keep theirs), and budan's نیست and هست.
+
 ## For the owner
 
 1. Verb tokens choosing Tense (Pres or Past), and the gap-fill pools that split by it.
@@ -213,5 +242,5 @@ fa-Latn/transcription's `spell` (profiles/fa-Latn.transcription.yaml; every line
    o- (biyoft); -gān after a silent -e; -i after -i (bini-i); the copula's enclitic persons after a predicate
    (khāne-am, I'm home); the ezafe after -ow; the perfect (the course writes none); the hamza spelling of the glide
    (mi-ā'i, with ئ) and the ezafe as ZWNJ + ی after a silent -e (Yousef: both common) as free spellings.
-8. khordan's present stem is listed: Yousef calls the verb regular (p. 159) but states no rule that gives khor and
-   not kardan's kon.
+8. khordan's present stem is given by class `dan` (2026-12-08): Yousef calls the verb regular (p. 159) but states
+   no rule that gives khor and not kardan's kon, so the verb opts in by its class.

@@ -1,2760 +1,3366 @@
 {
-  "$comment": "Realisation in fa (docs/rules/fa.md; docs/rules-design.md, sections 2 and 4): fa's own rules and lexicon (lexicons/fa/language.yaml, lexemes.yaml), with `spellings: false`, as the compiler's check of the tokens runs them. One vector or more per branch of every rule and per allomorph of every affix, from the course's own tokens where it writes them (the note says where) and else from its lexemes in a cell the course does not write. A form keeps its boundaries (+, and = where a clitic joins: the ezafe, the indefinite -i and the possessives, lexemes marked `clitic`, each kept apart from its host); U+0652 is the sign of no vowel a join writes, U+06DF a letter written and not said; a realisation is spelled in spell-fa.json. Since fa merges lexemes (ADR 0158, 2026-11-28), a token's tense, the copula's negative and its independent version are the lexemes that bring them (the zeros pres, past, long; neg, which the listed نیست covers), with the zeros of the cells no ending writes (3sg.zero, 2sg.imp, inf); every expected form is unchanged. Since 2026-11-29 a clitic's join is = (the fa-Latn transcription hyphenates it and stresses the word before it): the forms of the ezafe, the indefinite and the possessives changed, their spellings did not. With ADR 0166 (2026-12-01, realise/fa/clitic/*): the possessives bring Person[psor] and Number[psor], the ezafe Ezafe, the object clitics Person[obj] and Number[obj]; one of each a word, the ezafe and a possessive never together nor beside the indefinite, the plural inside them, the object after the person ending (گفتمش), and a stem rule at the host's end where a clitic joins (گفتش, بخرش).",
-  "vectors": [
-    {
-      "id": "realise/fa/past/stem/vowel-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:raftan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "رَفتَ+م",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-past",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-past",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-past|stem and |an before an ending in a vowel (-am): u10-past s.past.4 رفتم."
-    },
-    {
-      "id": "realise/fa/past/stem/other-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:khordan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:1pl"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "خُوردْ+یم",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-past",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-past",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Plur",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-past|an before an ending in i (-im): u10-past خوردیم."
-    },
-    {
-      "id": "realise/fa/past/stem/alone",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:amadan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:3sg.zero"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "آمَدْ",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-past",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-past",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "3"
-          }
-        }
-      },
-      "note": "rule:fa-past|an at a word's end: the 3sg past, no ending (u10-past آمد)."
-    },
-    {
-      "id": "realise/fa/past/stem/negative",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:kardan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نَ+کَردَ+م",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-past",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-past",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "Polarity": "Neg",
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "na- before the past stem (u10-past نکردم)."
-    },
-    {
-      "id": "realise/fa/past/stem/copula",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:budan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بودَ+م",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-past",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-past",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "budan's past stem by the same rule (Yousef p. 186; u10-past s.past.1 بودم)."
-    },
-    {
-      "id": "realise/fa/past/citation",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:gozashtan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:3sg.zero"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "گُذَشت",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "3"
-          }
-        }
-      },
-      "note": "gozashtan cites its 3sg past: no rule runs (u10-past خوش گذشت)."
-    },
-    {
-      "id": "realise/fa/present/idan/vowel-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:kharidan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+خَرَ+م",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-present-idan",
-              "branch": "stem"
-            }
-          ],
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-present-idan before -am (u09-shopping می\u200cخرم)."
-    },
-    {
-      "id": "realise/fa/present/idan/other-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:subj"
-          },
-          {
-            "lexeme": "lexeme:pichidan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:2pl"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بِ+پیچْ+ید",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-present-idan",
-              "branch": "stem"
-            }
-          ],
-          "feats": {
-            "Mood": "Sub",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Plur",
-            "Person": "2"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-present-idan before -id (u08-city بپیچید)."
-    },
-    {
-      "id": "realise/fa/present/idan/alone",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:subj"
-          },
-          {
-            "lexeme": "lexeme:kharidan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:2sg.imp"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بِ+خَر",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-present-idan",
-              "branch": "stem"
-            }
-          ],
-          "feats": {
-            "Mood": "Sub",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "2"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-present-idan at a word's end: the singular imperative (Yousef p. 245); the course writes none."
-    },
-    {
-      "id": "realise/fa/present/idan/two-letters",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:khabidan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+خو\u06dfابَ+م",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-present-idan",
-              "branch": "stem"
-            }
-          ],
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "khābidan: the silent و of خوا kept, -idan gone (u06-day می\u200cخوابم)."
-    },
-    {
-      "id": "realise/fa/present/andan/vowel-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:khandan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+خو\u06dfانَ+م",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-present-andan",
-              "branch": "stem"
-            }
-          ],
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-present-andan (u06-day می\u200cخوانم)."
-    },
-    {
-      "id": "realise/fa/present/andan/alone",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:subj"
-          },
-          {
-            "lexeme": "lexeme:khandan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:2sg.imp"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بِ+خو\u06dfان",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-present-andan",
-              "branch": "stem"
-            }
-          ],
-          "feats": {
-            "Mood": "Sub",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "2"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-present-andan at a word's end; the course writes none."
-    },
-    {
-      "id": "realise/fa/present/listed/kardan",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:kardan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+کُنَ+م",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:kardan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "a listed present stem (kon: Yousef p. 217): lexeme:kardan|form:Tense=Pres (u06-day می\u200cکنم)."
-    },
-    {
-      "id": "realise/fa/present/listed/dashtan",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:dashtan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:3pl"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "دارَ+ند",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:dashtan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Plur",
-            "Person": "3"
-          },
-          "inflected": true
-        }
-      },
-      "note": "dāshtan: its listed stem, no mi- (Yousef p. 188; u02-family دارند)."
-    },
-    {
-      "id": "realise/fa/present/listed/didan",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:subj"
-          },
-          {
-            "lexeme": "lexeme:didan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بِ+بینَ+م",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:didan|form:Tense=Pres",
-          "feats": {
-            "Mood": "Sub",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "didan: an -idan verb whose rule would leave one letter lists its stem (Yousef p. 159; u09-shopping ببینم)."
-    },
-    {
-      "id": "realise/fa/present/listed/raftan",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:raftan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+رَوَ+م",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:raftan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rav: its و after a vowel takes no glide (u06-day می\u200cروم)."
-    },
-    {
-      "id": "realise/fa/present/glide/vowel-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:amadan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+آْیَ+م",
-          "status": "listed",
-          "steps": [
-            {
-              "rule": "rule:fa-glide",
-              "branch": "y"
-            }
-          ],
-          "listed": "lexeme:amadan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-glide|y after ā before -am (Yousef p. 225; u06-day می\u200cآیم)."
-    },
-    {
-      "id": "realise/fa/present/glide/i-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:amadan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:2sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+آْیْ+ی",
-          "status": "listed",
-          "steps": [
-            {
-              "rule": "rule:fa-glide",
-              "branch": "y"
-            }
-          ],
-          "listed": "lexeme:amadan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "2"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-glide|y before -i, written ی (u06-day می\u200cآیی)."
-    },
-    {
-      "id": "realise/fa/present/prefix-y/be",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:subj"
-          },
-          {
-            "lexeme": "lexeme:amadan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:2sg.imp"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بی+ا",
-          "status": "listed",
-          "steps": [
-            {
-              "rule": "rule:fa-prefix-y",
-              "branch": "be"
-            }
-          ],
-          "listed": "lexeme:amadan|form:Tense=Pres",
-          "feats": {
-            "Mood": "Sub",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "2"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-prefix-y|be: biyā (Yousef p. 245); the course writes none."
-    },
-    {
-      "id": "realise/fa/present/prefix-y/be-glide",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:subj"
-          },
-          {
-            "lexeme": "lexeme:amadan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بی+ایَ+م",
-          "status": "listed",
-          "steps": [
-            {
-              "rule": "rule:fa-glide",
-              "branch": "y"
-            },
-            {
-              "rule": "rule:fa-prefix-y",
-              "branch": "be"
-            }
-          ],
-          "listed": "lexeme:amadan|form:Tense=Pres",
-          "feats": {
-            "Mood": "Sub",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-glide then rule:fa-prefix-y|be: biyāyam; the course writes none."
-    },
-    {
-      "id": "realise/fa/past/prefix-y/na",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:amadan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:3sg.zero"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نَی+امَدْ",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-past",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-past",
-              "branch": "an"
-            },
-            {
-              "rule": "rule:fa-prefix-y",
-              "branch": "na"
-            }
-          ],
-          "feats": {
-            "Polarity": "Neg",
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "3"
-          },
-          "inflected": true
-        }
-      },
-      "note": "rule:fa-prefix-y|na: nayāmad (Yousef p. 174); the course writes none."
-    },
-    {
-      "id": "realise/fa/present/mi",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:khordan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+خُورَ+م",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:khordan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "mi- written apart with its ZWNJ (u04-food می\u200cخورم)."
-    },
-    {
-      "id": "realise/fa/present/neg/before-mi",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:kardan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نِ+می\u200c+کُنَ+م",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:kardan|form:Tense=Pres",
-          "feats": {
-            "Polarity": "Neg",
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "na- said ne- before mi- (Yousef p. 225; u06-day نمی\u200cکنم)."
-    },
-    {
-      "id": "realise/fa/present/neg/elsewhere",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:dashtan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نَ+دارَ+م",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:dashtan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Polarity": "Neg",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "na- (u04-food ندارم)."
-    },
-    {
-      "id": "realise/fa/present/ending/3sg",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:kardan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:3sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+کُنَ+د",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:kardan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "3"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-ad (u06-day می\u200cکند)."
-    },
-    {
-      "id": "realise/fa/present/ending/2pl",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:mi"
-          },
-          {
-            "lexeme": "lexeme:khastan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:2pl"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "می\u200c+خو\u06dfاهْ+ید",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:khastan|form:Tense=Pres",
-          "feats": {
-            "Aspect": "Imp",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Plur",
-            "Person": "2"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-id after khāh, its و silent (u09-shopping می\u200cخواهید)."
-    },
-    {
-      "id": "realise/fa/infinitive",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:kardan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:inf"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "کَردَن",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "VerbForm": "Inf"
-          }
-        }
-      },
-      "note": "the infinitive: no value chosen, the lemma (u06-day زندگی کردن)."
-    },
-    {
-      "id": "realise/fa/copula/short",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:budan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:3sg.zero"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "اَست",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "3"
-          }
-        }
-      },
-      "note": "the copula's 3sg present, apart: ast (Yousef p. 183-184; intro است)."
-    },
-    {
-      "id": "realise/fa/copula/stem-before-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:budan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "هَستَ+م",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "the independent version before an ending: hast + -am (Yousef p. 183; intro هستم)."
-    },
-    {
-      "id": "realise/fa/copula/st/a",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:inja",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:budan"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "اینجاْ+ست",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "PronType": "Dem"
-          }
-        }
-      },
-      "note": "-st joined after ā (Yousef p. 184; u05-home اینجاست)."
-    },
-    {
-      "id": "realise/fa/copula/st/u",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:u",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:budan"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "اوْ+ست",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "PronType": "Prs"
-          }
-        }
-      },
-      "note": "-st after u (Yousef p. 184: u-st); the course writes none."
-    },
-    {
-      "id": "realise/fa/copula/st/i",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:irani",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:budan"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "ایرانیْ+ست",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "-st after i (Yousef p. 184: āli-st); the course writes none."
-    },
-    {
-      "id": "realise/fa/copula/listed/long",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:budan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:long"
-          },
-          {
-            "lexeme": "lexeme:3sg.zero"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "هَست",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:budan|form:Variant=Long",
-          "feats": {
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Variant": "Long",
-            "Number": "Sing",
-            "Person": "3"
-          }
-        }
-      },
-      "note": "the independent version's 3sg present, listed (u05-home در خانه نان هست)."
-    },
-    {
-      "id": "realise/fa/copula/listed/negative",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:budan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:3sg.zero"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نیست",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:budan|form:Polarity=Neg;Tense=Pres",
-          "feats": {
-            "Polarity": "Neg",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "3"
-          },
-          "inflected": true
-        }
-      },
-      "note": "the negative, listed (Yousef p. 183; u02-family نیست)."
-    },
-    {
-      "id": "realise/fa/copula/listed/negative-ending",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:budan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نیستَ+م",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:budan|form:Polarity=Neg;Tense=Pres",
-          "feats": {
-            "Polarity": "Neg",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "nist + -am (Yousef p. 183); the course writes none."
-    },
-    {
-      "id": "realise/fa/ezafe/consonant",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:ketab",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "کِتاب=\u0640ِ",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "the ezafe's kasra on a consonant (u02-family کتابِ)."
-    },
-    {
-      "id": "realise/fa/ezafe/silent-e",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:khane",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "خانِه\u06df=\u0640ٔ",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "a hamza on a silent -e's ه (Yousef p. 20, 50; u05-home خانهٔ)."
-    },
-    {
-      "id": "realise/fa/ezafe/a",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:ghaza",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "غَذا=ی",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "ی after ā (Yousef p. 50; u04-food غذای)."
-    },
-    {
-      "id": "realise/fa/ezafe/plural",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:ketab",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pl"
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "کِتابْ+\u200cها=ی",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Number": "Plur"
-          },
-          "inflected": true
-        }
-      },
-      "note": "ی after -hā (u02-family کتاب\u200cهای)."
-    },
-    {
-      "id": "realise/fa/ezafe/u",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:daneshju",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "دانِشجو=ی",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "ی after u (Yousef p. 50); the course writes none."
-    },
-    {
-      "id": "realise/fa/plural/ha",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:bachche",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pl"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بَچِّه\u06df+\u200cها",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Number": "Plur"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-hā apart, after a silent -e as everywhere (Yousef p. 26-27; u02-family بچه\u200cها)."
-    },
-    {
-      "id": "realise/fa/plural/an",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:doost",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pl-an"
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "دوستْ+ان=\u0640ِ",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Number": "Plur"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-ān joined, then the ezafe (Yousef p. 27; u02-family دوستانِ)."
-    },
-    {
-      "id": "realise/fa/plural/an/a",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:agha",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pl-an"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "آقاْ+یان",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Number": "Plur"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-yān after ā (Yousef p. 27: āghāyān); the course writes none."
-    },
-    {
-      "id": "realise/fa/indefinite/consonant",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:rang",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:indef"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "رَنگ=ی",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Definite": "Ind"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-i joined (u09-shopping رنگی)."
-    },
-    {
-      "id": "realise/fa/indefinite/silent-e",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:khane",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:indef"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "خانِه\u06df=\u200cای",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Definite": "Ind"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-i after a silent -e, apart with an alef (Yousef p. 37); the course writes none."
-    },
-    {
-      "id": "realise/fa/indefinite/a",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:ghaza",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:indef"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "غَذا=یی",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Definite": "Ind"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-i after ā: yi (Yousef p. 37); the course writes none."
-    },
-    {
-      "id": "realise/fa/comparative",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:geran",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:comp"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "گِرانْ+\u200cتَر",
-          "status": "given",
-          "steps": [],
-          "feats": {
-            "Degree": "Cmp"
-          },
-          "inflected": true
-        }
-      },
-      "note": "-tar apart (u09-shopping گران\u200cتر)."
-    },
-    {
-      "id": "realise/fa/possessive/1sg",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "پِدَر=\u0640َم",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "-am (u02-family پدرم)."
-    },
-    {
-      "id": "realise/fa/possessive/1sg/silent-e",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:khane",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "خانِه\u06df=\u200cاَم",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "-am after a silent -e, apart with an alef (Yousef p. 185); the course writes none."
-    },
-    {
-      "id": "realise/fa/possessive/1sg/a",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:agha",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "آقا=یَم",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "-yam after ā; the course writes none."
-    },
-    {
-      "id": "realise/fa/possessive/2sg",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:otagh",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-2sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "اُتاق=\u0640َت",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "-at (u05-home اتاقت)."
-    },
-    {
-      "id": "realise/fa/possessive/2sg/silent-e",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:khane",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-2sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "خانِه\u06df=\u200cاَت",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "-at after a silent -e; the course writes none."
-    },
-    {
-      "id": "realise/fa/possessive/2sg/a",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:agha",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-2sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "آقا=یَت",
-          "status": "given",
-          "steps": [],
-          "feats": {}
-        }
-      },
-      "note": "-yat after ā; the course writes none."
-    },
-    {
-      "id": "realise/fa/participle/stem",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neveshtan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ptcp"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نِوِشتِ+ه\u06df",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-participle",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-participle",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "VerbForm": "Part"
-          },
-          "inflected": true
-        }
-      },
-      "note": "the past participle: the past stem and -e (Yousef 2018 p. 198; cf11 نوشته)."
-    },
-    {
-      "id": "realise/fa/participle/perfect-1sg",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neveshtan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ptcp"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نِوِشتِ+ه\u06df+\u200cاَم",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-participle",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-participle",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "VerbForm": "Part",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "the present perfect: -am after the participle's silent -e, with a ZWNJ (Yousef p. 238; cf11 نوشته\u200cام)."
-    },
-    {
-      "id": "realise/fa/participle/negative",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:goftan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ptcp"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نَ+گُفتِ+ه\u06df+\u200cاَم",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-participle",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-participle",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "Polarity": "Neg",
-            "VerbForm": "Part",
-            "Number": "Sing",
-            "Person": "1"
-          },
-          "inflected": true
-        }
-      },
-      "note": "na- before the participle (cf11 نگفته\u200cام)."
-    },
-    {
-      "id": "realise/fa/participle/copula",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:budan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ptcp"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بودِ+ه\u06df",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-participle",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-participle",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "VerbForm": "Part"
-          },
-          "inflected": true
-        }
-      },
-      "note": "the copula's participle (بوده)."
-    },
-    {
-      "id": "realise/fa/short-infinitive",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neveshtan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:inf.short"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نِوِشتْ",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-short-infinitive",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-short-infinitive",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "VerbForm": "Inf",
-            "Variant": "Short"
-          }
-        }
-      },
-      "note": "the short infinitive: the past stem, after خواه- in the future (Yousef pp. 164, 229; cf11 خواهم نوشت)."
-    },
-    {
-      "id": "realise/fa/copula/negative-past",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:budan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:3sg.zero"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نَ+بودْ",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:fa-past",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-past",
-              "branch": "an"
-            }
-          ],
-          "feats": {
-            "Polarity": "Neg",
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "3"
-          },
-          "inflected": true
-        }
-      },
-      "note": "the copula's past negative is na- + bud- (نبود): its listed نیست is the present's."
-    },
-    {
-      "id": "realise/fa/imperative/negative",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:neg"
-          },
-          {
-            "lexeme": "lexeme:neveshtan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:2sg.imp"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "نَ+نِویس",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:neveshtan|form:Tense=Pres",
-          "feats": {
-            "Polarity": "Neg",
-            "Tense": "Pres",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "2"
-          },
-          "inflected": true
-        }
-      },
-      "note": "the negative imperative: na- in be-'s place (Yousef p. 245; cf07 ننویس)."
-    },
-    {
-      "id": "realise/fa/clitic/possessive",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "پِدَر=\u0640َم",
-          "feats": {
-            "Number[psor]": "Sing",
-            "Person[psor]": "1"
-          }
-        }
-      },
-      "note": "ADR 0166: a possessive brings its person under its role (Person[psor]); پدرم."
-    },
-    {
-      "id": "realise/fa/clitic/plural-inside",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pl"
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "پِدَرْ+\u200cها=یَم"
-        }
-      },
-      "note": "ADR 0166: the plural stands inside the possessive (پدرهایم)."
-    },
-    {
-      "id": "realise/fa/clitic/possessive-twice",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          },
-          {
-            "lexeme": "lexeme:poss-2sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": false,
-        "error": {
-          "kind": "twice",
-          "feature": "Number[psor]",
-          "lexemes": [
-            "lexeme:poss-1sg",
-            "lexeme:poss-2sg"
-          ]
-        }
-      },
-      "note": "ADR 0166: one possessive a word (never پدرمت): the second brings Person[psor] and Number[psor] again."
-    },
-    {
-      "id": "realise/fa/clitic/ezafe-after-possessive",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ]
-      },
-      "expected": {
-        "ok": false,
-        "error": {
-          "kind": "attach",
-          "lexeme": "lexeme:ezafe",
-          "lacks": [
-            "Person[psor]",
-            "Person[obj]",
-            "Definite"
-          ]
-        }
-      },
-      "note": "ADR 0166: the ezafe and a possessive never stand on one word (the owner, 2026-12-01)."
-    },
-    {
-      "id": "realise/fa/clitic/possessive-after-ezafe",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": false,
-        "error": {
-          "kind": "attach",
-          "lexeme": "lexeme:poss-1sg",
-          "lacks": [
-            "Ezafe",
-            "Definite"
-          ]
-        }
-      },
-      "note": "ADR 0166: nor in the other order."
-    },
-    {
-      "id": "realise/fa/clitic/ezafe-twice",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ]
-      },
-      "expected": {
-        "ok": false,
-        "error": {
-          "kind": "twice",
-          "feature": "Ezafe"
-        }
-      },
-      "note": "ADR 0166: one ezafe a word."
-    },
-    {
-      "id": "realise/fa/clitic/indefinite-and-possessive",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:indef"
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": false,
-        "error": {
-          "kind": "attach",
-          "lexeme": "lexeme:poss-1sg",
-          "lacks": [
-            "Ezafe",
-            "Definite"
-          ]
-        }
-      },
-      "note": "ADR 0166: the indefinite -i never stands with a possessive on one word (the owner, 2026-12-01)."
-    },
-    {
-      "id": "realise/fa/clitic/indefinite-after-ezafe",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          },
-          {
-            "lexeme": "lexeme:indef"
-          }
-        ]
-      },
-      "expected": {
-        "ok": false,
-        "error": {
-          "kind": "attach",
-          "lexeme": "lexeme:indef",
-          "lacks": [
-            "Ezafe",
-            "Person[psor]"
-          ]
-        }
-      },
-      "note": "ADR 0166: nor with the ezafe (the owner, 2026-12-01)."
-    },
-    {
-      "id": "realise/fa/clitic/plural-outside",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:pedar",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss-1sg"
-          },
-          {
-            "lexeme": "lexeme:pl"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "پِدَرْ+\u200cها=یَم"
-        }
-      },
-      "note": "ADR 0166: never a plural outside a possessive (پدرم\u200cها): written after it, the plural is written inside it all the same, since the possessive states it stands outside the plural (ADR 0158, amended 2026-12-01: merging is order-free)."
-    },
-    {
-      "id": "realise/fa/clitic/possessive-on-verb",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:goftan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          },
-          {
-            "lexeme": "lexeme:poss-3sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": false,
-        "error": {
-          "kind": "attach",
-          "lexeme": "lexeme:poss-3sg",
-          "pos": [
-            "NOUN",
-            "PROPN",
-            "ADJ",
-            "PRON"
-          ]
-        }
-      },
-      "note": "ADR 0166: a possessive is a noun's; on a verb the object clitic stands."
-    },
-    {
-      "id": "realise/fa/clitic/object",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:goftan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          },
-          {
-            "lexeme": "lexeme:obj-3sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "گُفتَ+م=\u0640َش",
-          "feats": {
-            "Tense": "Past",
-            "VerbForm": "Fin",
-            "Number": "Sing",
-            "Person": "1",
-            "Number[obj]": "Sing",
-            "Person[obj]": "3"
-          }
-        }
-      },
-      "note": "ADR 0166: گفتمش (Yousef 2018 p. 59): the verb's person (Person=1) and its object's (Person[obj]=3) never meet."
-    },
-    {
-      "id": "realise/fa/clitic/object-on-zero-person",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:goftan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:3sg.zero"
-          },
-          {
-            "lexeme": "lexeme:obj-3sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "گُفتْ=\u0640َش",
-          "steps": [
-            {
-              "rule": "rule:fa-past",
-              "branch": "stem"
-            },
-            {
-              "rule": "rule:fa-past",
-              "branch": "an"
-            }
-          ]
-        }
-      },
-      "note": "ADR 0166: گفتش: rule:fa-past|an at the host's end, where the clitic joins."
-    },
-    {
-      "id": "realise/fa/clitic/object-on-imperative",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:subj"
-          },
-          {
-            "lexeme": "lexeme:kharidan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:2sg.imp"
-          },
-          {
-            "lexeme": "lexeme:obj-3sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "بِ+خَر=\u0640َش",
-          "steps": [
-            {
-              "rule": "rule:fa-present-idan",
-              "branch": "stem"
-            }
-          ]
-        }
-      },
-      "note": "ADR 0166: بخرش: rule:fa-present-idan|stem at the host's end, where the clitic joins."
-    },
-    {
-      "id": "realise/fa/clitic/object-twice",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:goftan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:1sg"
-          },
-          {
-            "lexeme": "lexeme:obj-3sg"
-          },
-          {
-            "lexeme": "lexeme:obj-2sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": false,
-        "error": {
-          "kind": "twice",
-          "feature": "Number[obj]"
-        }
-      },
-      "note": "ADR 0166: one object clitic a verb (never گفتمشت)."
-    },
-    {
-      "id": "realise/fa/clitic/object-before-person",
-      "op": "realise-token",
-      "args": {
-        "lang": "fa",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:goftan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:obj-3sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "missing": [
-            "Person"
-          ]
-        }
-      },
-      "note": "ADR 0166: the object clitic follows the person ending (`on.complete`): before one is written, the word is incomplete and still needs its person (ADR 0158, amended 2026-12-01: what nothing brings yet is no `attach`)."
+ "$comment": "Realisation in fa (docs/rules/fa.md; docs/rules-design.md, sections 2 and 4): fa's own rules and lexicon (lexicons/fa/language.yaml, lexemes.yaml), with `spellings: false`, as the compiler's check of the tokens runs them. One vector or more per branch of every rule and per allomorph of every affix, from the course's own tokens where it writes them (the note says where) and else from its lexemes in a cell the course does not write. A form keeps its boundaries (+, and = where a clitic joins: the ezafe, the indefinite -i and the possessives, lexemes marked `clitic`, each kept apart from its host); U+0652 is the sign of no vowel a join writes, U+06DF a letter written and not said; a realisation is spelled in spell-fa.json. Since fa merges lexemes (ADR 0158, 2026-11-28), a token's tense, the copula's negative and its independent version are the lexemes that bring them (the zeros pres, past, long; neg, which the listed نیست covers), with the zeros of the cells no ending writes (3sg.zero, 2sg.imp, inf); every expected form is unchanged. Since 2026-11-29 a clitic's join is = (the fa-Latn transcription hyphenates it and stresses the word before it): the forms of the ezafe, the indefinite and the possessives changed, their spellings did not. With ADR 0166 (2026-12-01, realise/fa/clitic/*): the possessives bring Person[psor] and Number[psor], the ezafe Ezafe, the object clitics Person[obj] and Number[obj]; one of each a word, the ezafe and a possessive never together nor beside the indefinite, the plural inside them, the object after the person ending (گفتمش), and a stem rule at the host's end where a clitic joins (گفتش, بخرش).",
+ "vectors": [
+  {
+   "id": "realise/fa/past/stem/vowel-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:raftan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "رَفتَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-past",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-past",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
     }
-  ]
+   },
+   "note": "rule:fa-past|stem and |an before an ending in a vowel (-am): u10-past s.past.4 رفتم."
+  },
+  {
+   "id": "realise/fa/past/stem/other-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:khordan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "خُوردْ+یم",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-past",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-past",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-past|an before an ending in i (-im): u10-past خوردیم."
+  },
+  {
+   "id": "realise/fa/past/stem/alone",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:amadan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:3sg.zero"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "آمَدْ",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-past",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-past",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     }
+    }
+   },
+   "note": "rule:fa-past|an at a word's end: the 3sg past, no ending (u10-past آمد)."
+  },
+  {
+   "id": "realise/fa/past/stem/negative",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:kardan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نَ+کَردَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-past",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-past",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "na- before the past stem (u10-past نکردم)."
+  },
+  {
+   "id": "realise/fa/past/stem/copula",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:budan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بودَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-past",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-past",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "budan's past stem by the same rule (Yousef p. 186; u10-past s.past.1 بودم)."
+  },
+  {
+   "id": "realise/fa/past/citation",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gozashtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:3sg.zero"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "گُذَشت",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     }
+    }
+   },
+   "note": "gozashtan cites its 3sg past: no rule runs (u10-past خوش گذشت)."
+  },
+  {
+   "id": "realise/fa/present/idan/vowel-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:kharidan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+خَرَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-idan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-present-idan before -am (u09-shopping می‌خرم)."
+  },
+  {
+   "id": "realise/fa/present/idan/other-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:pichidan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+پیچْ+ید",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-idan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-present-idan before -id (u08-city بپیچید)."
+  },
+  {
+   "id": "realise/fa/present/idan/alone",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:kharidan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+خَر",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-idan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-present-idan at a word's end: the singular imperative (Yousef p. 245); the course writes none."
+  },
+  {
+   "id": "realise/fa/present/idan/two-letters",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:khabidan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+خو۟ابَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-idan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "khābidan: the silent و of خوا kept, -idan gone (u06-day می‌خوابم)."
+  },
+  {
+   "id": "realise/fa/present/andan/vowel-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:khandan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+خو۟انَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-andan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-present-andan (u06-day می‌خوانم)."
+  },
+  {
+   "id": "realise/fa/present/andan/alone",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:khandan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+خو۟ان",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-andan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-present-andan at a word's end; the course writes none."
+  },
+  {
+   "id": "realise/fa/present/listed/kardan",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:kardan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+کُنَ+م",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:kardan|form:Tense=Pres",
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a listed present stem (kon: Yousef p. 217): lexeme:kardan|form:Tense=Pres (u06-day می‌کنم)."
+  },
+  {
+   "id": "realise/fa/present/listed/dashtan",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dashtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "دارَ+ند",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "asht"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "dāshtan: dār by class asht (listed until 2026-12-08), no mi- (Yousef p. 188; u02-family دارند)."
+  },
+  {
+   "id": "realise/fa/present/listed/didan",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:didan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+بینَ+م",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:didan|form:Tense=Pres",
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "didan: an -idan verb whose rule would leave one letter lists its stem (Yousef p. 159; u09-shopping ببینم)."
+  },
+  {
+   "id": "realise/fa/present/listed/raftan",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:raftan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+رَوَ+م",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:raftan|form:Tense=Pres",
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rav: its و after a vowel takes no glide (u06-day می‌روم)."
+  },
+  {
+   "id": "realise/fa/present/glide/vowel-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:amadan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+آْیَ+م",
+     "status": "listed",
+     "steps": [
+      {
+       "rule": "rule:fa-glide",
+       "branch": "y"
+      }
+     ],
+     "listed": "lexeme:amadan|form:Tense=Pres",
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-glide|y after ā before -am (Yousef p. 225; u06-day می‌آیم)."
+  },
+  {
+   "id": "realise/fa/present/glide/i-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:amadan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+آْیْ+ی",
+     "status": "listed",
+     "steps": [
+      {
+       "rule": "rule:fa-glide",
+       "branch": "y"
+      }
+     ],
+     "listed": "lexeme:amadan|form:Tense=Pres",
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-glide|y before -i, written ی (u06-day می‌آیی)."
+  },
+  {
+   "id": "realise/fa/present/prefix-y/be",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:amadan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بی+ا",
+     "status": "listed",
+     "steps": [
+      {
+       "rule": "rule:fa-prefix-y",
+       "branch": "be"
+      }
+     ],
+     "listed": "lexeme:amadan|form:Tense=Pres",
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-prefix-y|be: biyā (Yousef p. 245); the course writes none."
+  },
+  {
+   "id": "realise/fa/present/prefix-y/be-glide",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:amadan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بی+ایَ+م",
+     "status": "listed",
+     "steps": [
+      {
+       "rule": "rule:fa-glide",
+       "branch": "y"
+      },
+      {
+       "rule": "rule:fa-prefix-y",
+       "branch": "be"
+      }
+     ],
+     "listed": "lexeme:amadan|form:Tense=Pres",
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-glide then rule:fa-prefix-y|be: biyāyam; the course writes none."
+  },
+  {
+   "id": "realise/fa/past/prefix-y/na",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:amadan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:3sg.zero"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نَی+امَدْ",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-past",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-past",
+       "branch": "an"
+      },
+      {
+       "rule": "rule:fa-prefix-y",
+       "branch": "na"
+      }
+     ],
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "rule:fa-prefix-y|na: nayāmad (Yousef p. 174); the course writes none."
+  },
+  {
+   "id": "realise/fa/present/mi",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:khordan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+خُورَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "dan"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "mi- written apart with its ZWNJ (u04-food می‌خورم)."
+  },
+  {
+   "id": "realise/fa/present/neg/before-mi",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:kardan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نِ+می‌+کُنَ+م",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:kardan|form:Tense=Pres",
+     "feats": {
+      "Polarity": "Neg",
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "na- said ne- before mi- (Yousef p. 225; u06-day نمی‌کنم)."
+  },
+  {
+   "id": "realise/fa/present/neg/elsewhere",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:dashtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نَ+دارَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "asht"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Polarity": "Neg",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "na- (u04-food ندارم)."
+  },
+  {
+   "id": "realise/fa/present/ending/3sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:kardan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+کُنَ+د",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:kardan|form:Tense=Pres",
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-ad (u06-day می‌کند)."
+  },
+  {
+   "id": "realise/fa/present/ending/2pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:khastan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+خو۟اهْ+ید",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "ah"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-id after khāh, its و silent (u09-shopping می‌خواهید)."
+  },
+  {
+   "id": "realise/fa/infinitive",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kardan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "کَردَن",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "VerbForm": "Inf"
+     }
+    }
+   },
+   "note": "the infinitive: no value chosen, the lemma (u06-day زندگی کردن)."
+  },
+  {
+   "id": "realise/fa/copula/short",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:budan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg.zero"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "اَست",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     }
+    }
+   },
+   "note": "the copula's 3sg present, apart: ast (Yousef p. 183-184; intro است)."
+  },
+  {
+   "id": "realise/fa/copula/stem-before-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:budan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "هَستَ+م",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the independent version before an ending: hast + -am (Yousef p. 183; intro هستم)."
+  },
+  {
+   "id": "realise/fa/copula/st/a",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:inja",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:budan"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "اینجاْ+ست",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "PronType": "Dem"
+     }
+    }
+   },
+   "note": "-st joined after ā (Yousef p. 184; u05-home اینجاست)."
+  },
+  {
+   "id": "realise/fa/copula/st/u",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:u",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:budan"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "اوْ+ست",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "PronType": "Prs"
+     }
+    }
+   },
+   "note": "-st after u (Yousef p. 184: u-st); the course writes none."
+  },
+  {
+   "id": "realise/fa/copula/st/i",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:irani",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:budan"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ایرانیْ+ست",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "-st after i (Yousef p. 184: āli-st); the course writes none."
+  },
+  {
+   "id": "realise/fa/copula/listed/long",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:budan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:long"
+     },
+     {
+      "lexeme": "lexeme:3sg.zero"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "هَست",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:budan|form:Variant=Long",
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Variant": "Long",
+      "Number": "Sing",
+      "Person": "3"
+     }
+    }
+   },
+   "note": "the independent version's 3sg present, listed (u05-home در خانه نان هست)."
+  },
+  {
+   "id": "realise/fa/copula/listed/negative",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:budan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg.zero"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نیست",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:budan|form:Polarity=Neg;Tense=Pres",
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the negative, listed (Yousef p. 183; u02-family نیست)."
+  },
+  {
+   "id": "realise/fa/copula/listed/negative-ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:budan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نیستَ+م",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:budan|form:Polarity=Neg;Tense=Pres",
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "nist + -am (Yousef p. 183); the course writes none."
+  },
+  {
+   "id": "realise/fa/ezafe/consonant",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ketab",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "کِتاب=ـِ",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "the ezafe's kasra on a consonant (u02-family کتابِ)."
+  },
+  {
+   "id": "realise/fa/ezafe/silent-e",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:khane",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "خانِه۟=ـٔ",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "a hamza on a silent -e's ه (Yousef p. 20, 50; u05-home خانهٔ)."
+  },
+  {
+   "id": "realise/fa/ezafe/a",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ghaza",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "غَذا=ی",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "ی after ā (Yousef p. 50; u04-food غذای)."
+  },
+  {
+   "id": "realise/fa/ezafe/plural",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ketab",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "کِتابْ+‌ها=ی",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ی after -hā (u02-family کتاب‌های)."
+  },
+  {
+   "id": "realise/fa/ezafe/u",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:daneshju",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "دانِشجو=ی",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "ی after u (Yousef p. 50); the course writes none."
+  },
+  {
+   "id": "realise/fa/plural/ha",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bachche",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بَچِّه۟+‌ها",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-hā apart, after a silent -e as everywhere (Yousef p. 26-27; u02-family بچه‌ها)."
+  },
+  {
+   "id": "realise/fa/plural/an",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:doost",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl-an"
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "دوستْ+ان=ـِ",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-ān joined, then the ezafe (Yousef p. 27; u02-family دوستانِ)."
+  },
+  {
+   "id": "realise/fa/plural/an/a",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:agha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl-an"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "آقاْ+یان",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-yān after ā (Yousef p. 27: āghāyān); the course writes none."
+  },
+  {
+   "id": "realise/fa/indefinite/consonant",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:rang",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:indef"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "رَنگ=ی",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Definite": "Ind"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-i joined (u09-shopping رنگی)."
+  },
+  {
+   "id": "realise/fa/indefinite/silent-e",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:khane",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:indef"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "خانِه۟=‌ای",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Definite": "Ind"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-i after a silent -e, apart with an alef (Yousef p. 37); the course writes none."
+  },
+  {
+   "id": "realise/fa/indefinite/a",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ghaza",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:indef"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "غَذا=یی",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Definite": "Ind"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-i after ā: yi (Yousef p. 37); the course writes none."
+  },
+  {
+   "id": "realise/fa/comparative",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:geran",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:comp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "گِرانْ+‌تَر",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Degree": "Cmp"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-tar apart (u09-shopping گران‌تر)."
+  },
+  {
+   "id": "realise/fa/possessive/1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "پِدَر=ـَم",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "-am (u02-family پدرم)."
+  },
+  {
+   "id": "realise/fa/possessive/1sg/silent-e",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:khane",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "خانِه۟=‌اَم",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "-am after a silent -e, apart with an alef (Yousef p. 185); the course writes none."
+  },
+  {
+   "id": "realise/fa/possessive/1sg/a",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:agha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "آقا=یَم",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "-yam after ā; the course writes none."
+  },
+  {
+   "id": "realise/fa/possessive/2sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:otagh",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "اُتاق=ـَت",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "-at (u05-home اتاقت)."
+  },
+  {
+   "id": "realise/fa/possessive/2sg/silent-e",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:khane",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "خانِه۟=‌اَت",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "-at after a silent -e; the course writes none."
+  },
+  {
+   "id": "realise/fa/possessive/2sg/a",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:agha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "آقا=یَت",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   },
+   "note": "-yat after ā; the course writes none."
+  },
+  {
+   "id": "realise/fa/participle/stem",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neveshtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نِوِشتِ+ه۟",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-participle",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-participle",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the past participle: the past stem and -e (Yousef 2018 p. 198; cf11 نوشته)."
+  },
+  {
+   "id": "realise/fa/participle/perfect-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neveshtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نِوِشتِ+ه۟+‌اَم",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-participle",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-participle",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the present perfect: -am after the participle's silent -e, with a ZWNJ (Yousef p. 238; cf11 نوشته‌ام)."
+  },
+  {
+   "id": "realise/fa/participle/negative",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:goftan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نَ+گُفتِ+ه۟+‌اَم",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-participle",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-participle",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "Polarity": "Neg",
+      "VerbForm": "Part",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "na- before the participle (cf11 نگفته‌ام)."
+  },
+  {
+   "id": "realise/fa/participle/copula",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:budan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بودِ+ه۟",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-participle",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-participle",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the copula's participle (بوده)."
+  },
+  {
+   "id": "realise/fa/short-infinitive",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neveshtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf.short"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نِوِشتْ",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-short-infinitive",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-short-infinitive",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Inf",
+      "Variant": "Short"
+     }
+    }
+   },
+   "note": "the short infinitive: the past stem, after خواه- in the future (Yousef pp. 164, 229; cf11 خواهم نوشت)."
+  },
+  {
+   "id": "realise/fa/copula/negative-past",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:budan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:3sg.zero"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نَ+بودْ",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-past",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-past",
+       "branch": "an"
+      }
+     ],
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the copula's past negative is na- + bud- (نبود): its listed نیست is the present's."
+  },
+  {
+   "id": "realise/fa/imperative/negative",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:neg"
+     },
+     {
+      "lexeme": "lexeme:neveshtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "نَ+نِویس",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "is"
+      }
+     ],
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the negative imperative: na- in be-'s place (Yousef p. 245; cf07 ننویس)."
+  },
+  {
+   "id": "realise/fa/clitic/possessive",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "پِدَر=ـَم",
+     "feats": {
+      "Number[psor]": "Sing",
+      "Person[psor]": "1"
+     }
+    }
+   },
+   "note": "ADR 0166: a possessive brings its person under its role (Person[psor]); پدرم."
+  },
+  {
+   "id": "realise/fa/clitic/plural-inside",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "پِدَرْ+‌ها=یَم"
+    }
+   },
+   "note": "ADR 0166: the plural stands inside the possessive (پدرهایم)."
+  },
+  {
+   "id": "realise/fa/clitic/possessive-twice",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     },
+     {
+      "lexeme": "lexeme:poss-2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "twice",
+     "feature": "Number[psor]",
+     "lexemes": [
+      "lexeme:poss-1sg",
+      "lexeme:poss-2sg"
+     ]
+    }
+   },
+   "note": "ADR 0166: one possessive a word (never پدرمت): the second brings Person[psor] and Number[psor] again."
+  },
+  {
+   "id": "realise/fa/clitic/ezafe-after-possessive",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "attach",
+     "lexeme": "lexeme:ezafe",
+     "lacks": [
+      "Person[psor]",
+      "Person[obj]",
+      "Definite"
+     ]
+    }
+   },
+   "note": "ADR 0166: the ezafe and a possessive never stand on one word (the owner, 2026-12-01)."
+  },
+  {
+   "id": "realise/fa/clitic/possessive-after-ezafe",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "attach",
+     "lexeme": "lexeme:poss-1sg",
+     "lacks": [
+      "Ezafe",
+      "Definite"
+     ]
+    }
+   },
+   "note": "ADR 0166: nor in the other order."
+  },
+  {
+   "id": "realise/fa/clitic/ezafe-twice",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "twice",
+     "feature": "Ezafe"
+    }
+   },
+   "note": "ADR 0166: one ezafe a word."
+  },
+  {
+   "id": "realise/fa/clitic/indefinite-and-possessive",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:indef"
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "attach",
+     "lexeme": "lexeme:poss-1sg",
+     "lacks": [
+      "Ezafe",
+      "Definite"
+     ]
+    }
+   },
+   "note": "ADR 0166: the indefinite -i never stands with a possessive on one word (the owner, 2026-12-01)."
+  },
+  {
+   "id": "realise/fa/clitic/indefinite-after-ezafe",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ezafe"
+     },
+     {
+      "lexeme": "lexeme:indef"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "attach",
+     "lexeme": "lexeme:indef",
+     "lacks": [
+      "Ezafe",
+      "Person[psor]"
+     ]
+    }
+   },
+   "note": "ADR 0166: nor with the ezafe (the owner, 2026-12-01)."
+  },
+  {
+   "id": "realise/fa/clitic/plural-outside",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pedar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "پِدَرْ+‌ها=یَم"
+    }
+   },
+   "note": "ADR 0166: never a plural outside a possessive (پدرم‌ها): written after it, the plural is written inside it all the same, since the possessive states it stands outside the plural (ADR 0158, amended 2026-12-01: merging is order-free)."
+  },
+  {
+   "id": "realise/fa/clitic/possessive-on-verb",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:goftan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     },
+     {
+      "lexeme": "lexeme:poss-3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "attach",
+     "lexeme": "lexeme:poss-3sg",
+     "pos": [
+      "NOUN",
+      "PROPN",
+      "ADJ",
+      "PRON"
+     ]
+    }
+   },
+   "note": "ADR 0166: a possessive is a noun's; on a verb the object clitic stands."
+  },
+  {
+   "id": "realise/fa/clitic/object",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:goftan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     },
+     {
+      "lexeme": "lexeme:obj-3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "گُفتَ+م=ـَش",
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1",
+      "Number[obj]": "Sing",
+      "Person[obj]": "3"
+     }
+    }
+   },
+   "note": "ADR 0166: گفتمش (Yousef 2018 p. 59): the verb's person (Person=1) and its object's (Person[obj]=3) never meet."
+  },
+  {
+   "id": "realise/fa/clitic/object-on-zero-person",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:goftan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:3sg.zero"
+     },
+     {
+      "lexeme": "lexeme:obj-3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "گُفتْ=ـَش",
+     "steps": [
+      {
+       "rule": "rule:fa-past",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-past",
+       "branch": "an"
+      }
+     ]
+    }
+   },
+   "note": "ADR 0166: گفتش: rule:fa-past|an at the host's end, where the clitic joins."
+  },
+  {
+   "id": "realise/fa/clitic/object-on-imperative",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:kharidan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     },
+     {
+      "lexeme": "lexeme:obj-3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+خَر=ـَش",
+     "steps": [
+      {
+       "rule": "rule:fa-present-idan",
+       "branch": "stem"
+      }
+     ]
+    }
+   },
+   "note": "ADR 0166: بخرش: rule:fa-present-idan|stem at the host's end, where the clitic joins."
+  },
+  {
+   "id": "realise/fa/clitic/object-twice",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:goftan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     },
+     {
+      "lexeme": "lexeme:obj-3sg"
+     },
+     {
+      "lexeme": "lexeme:obj-2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "twice",
+     "feature": "Number[obj]"
+    }
+   },
+   "note": "ADR 0166: one object clitic a verb (never گفتمشت)."
+  },
+  {
+   "id": "realise/fa/clitic/object-before-person",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:goftan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:obj-3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "missing": [
+      "Person"
+     ]
+    }
+   },
+   "note": "ADR 0166: the object clitic follows the person ending (`on.complete`): before one is written, the word is incomplete and still needs its person (ADR 0158, amended 2026-12-01: what nothing brings yet is no `attach`)."
+  },
+  {
+   "id": "realise/fa/present/estan/ending",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:danestan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+دانَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-estan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "می‌دانم (s.cf): -estan less -est (rule:fa-present-estan; Yousef 2018, section 11.13: dānestan dān, tavānestan tavān, shāyestan shā, all five of his -estan verbs). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/estan/alone",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:danestan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+دان",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-estan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "بدان: the imperative, the stem's last letter bare (rule:fa-present-estan, at the end). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/ostan/glide",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:shostan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+شوْیَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-ostan",
+       "branch": "stem"
+      },
+      {
+       "rule": "rule:fa-glide",
+       "branch": "y"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "می‌شویم: -ostan as -u, then the glide (rule:fa-present-ostan, rule:fa-glide; Yousef 2018, section 11.13: jostan ju, rostan ru). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/ostan/alone",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:jostan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+جو",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-ostan",
+       "branch": "stem"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "بجو: the imperative (rule:fa-present-ostan, at the end). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/asht",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dashtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "دارَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "asht"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "دارم (s.u01): class asht, -sht- as -r (Yousef 2018, section 11.13: 8 of 9 -āshtan verbs); no mi- (Aspect=Imp stored). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/asht-past-cited",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:gozashtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+گُذَر",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "asht"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "بگذر: gozashtan is cited by its past, گذشت: the class's branch without -an (Yousef 2018 p. 218: gozar). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/is",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:neveshtan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+نِویسَ+د",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "is"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "می‌نویسد: class is, -esht- as -is, the kasra off the letter before (Yousef 2018, section 11.13: neveshtan nevis, reshtan ris). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/ah",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:khastan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+خو۟اهَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "ah"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "می‌خواهم: class ah, -st- as -h (Yousef 2018, section 11.13: khāstan khāh, kāstan kāh). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/ah-alone",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:khastan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+خو۟اه",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "ah"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "بخواه: the imperative (class ah, at the end). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/dan",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:khordan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+خُورْ+یم",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "dan"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "می‌خوریم (s.u03): class dan, the infinitive less -dan (Yousef 2018 p. 159, Table 10.1: khor, regular). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/dan-alone",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:khordan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+خُور",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "dan"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "بخور: the imperative (class dan, at the end). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/adan",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi"
+     },
+     {
+      "lexeme": "lexeme:istadan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "می‌+ایستَ+م",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "adan"
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "می‌ایستم: class adan, the infinitive less -ādan (Yousef 2018, section 11.13: istādan ist, oftādan oft, ferestādan ferest). REVIEW."
+  },
+  {
+   "id": "realise/fa/present/class/adan-alone",
+   "op": "realise-token",
+   "args": {
+    "lang": "fa",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:subj"
+     },
+     {
+      "lexeme": "lexeme:istadan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg.imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+ایست",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:fa-present-class",
+       "branch": "adan"
+      }
+     ],
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "بایست: the imperative (class adan, at the end). REVIEW."
+  }
+ ]
 }

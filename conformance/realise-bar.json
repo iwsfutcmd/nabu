@@ -2666,17 +2666,21 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "gian",
-     "status": "listed",
-     "steps": [],
-     "listed": "lexeme:gian|form:VerbForm=Inf",
+     "form": "gia+n",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-ian",
+       "branch": "ea"
+      }
+     ],
      "feats": {
       "VerbForm": "Inf"
      },
      "inflected": true
     }
    },
-   "note": "the listed infinitive (Moser: gian)."
+   "note": "gian, the citation: gea- + -n by rule:bar-ian|ea (Moser: gian); listed until 2026-12-08."
   },
   {
    "id": "realise/bar/merge/hoasch",
@@ -2886,10 +2890,17 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "gip+'s",
-     "status": "listed",
-     "steps": [],
-     "listed": "lexeme:gebm|form:Mood=Ind;Number=Sing;Person=3;Tense=Pres;VerbForm=Fin",
+     "form": "gip++'s",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-e-i"
+      },
+      {
+       "rule": "rule:bar-third-fusion",
+       "branch": "b"
+      }
+     ],
      "feats": {
       "Mood": "Ind",
       "Tense": "Pres",
@@ -2900,7 +2911,7 @@
      "inflected": true
     }
    },
-   "note": "the course: Do gip's …; gip listed (Moser: gip [gebm])."
+   "note": "the course: Do gip's …; gib+t fused to gip by rule:bar-third-fusion|b (Moser: gip [gebm])."
   },
   {
    "id": "realise/bar/token/regnets",
@@ -2949,6 +2960,315 @@
     }
    },
    "note": "the course: regnet's."
+  },
+  {
+   "id": "realise/bar/ian/infinitive",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gian",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gia+n",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-ian",
+       "branch": "ea"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Inf"
+     },
+     "inflected": true
+    }
+   },
+   "note": "gian (s.u03): gea- + -n, ea before -n said ia (rule:bar-ian|ea; Moser: gian [gian¹]). REVIEW."
+  },
+  {
+   "id": "realise/bar/ian/plural",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tian",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tia+n",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-ian",
+       "branch": "ua"
+      }
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "tian: tua- + -n, ua before -n said ia (rule:bar-ian|ua; Moser: tian). REVIEW."
+  },
+  {
+   "id": "realise/bar/ian/third",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gian",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gea+t",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "geat: -t follows, ea stays (Moser: geat [gian¹]). REVIEW."
+  },
+  {
+   "id": "realise/bar/ablaut/u",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:trinkn",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "trunk+n",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-ablaut",
+       "branch": "u"
+      },
+      {
+       "rule": "rule:bar-ge",
+       "branch": "plosive"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "trunkn: i before a nasal is u in the participle, no g- before t (rule:bar-ablaut|u; the course). REVIEW."
+  },
+  {
+   "id": "realise/bar/ablaut/o",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:helfn",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "g+holf+n",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-ablaut",
+       "branch": "o"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "gholfn: e before l is o in the participle (rule:bar-ablaut|o; the course). REVIEW."
+  },
+  {
+   "id": "realise/bar/ablaut/present",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:helfn",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "hilf+t",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-e-i"
+      }
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "hilft: the present keeps e-i (rule:bar-e-i), never the participle's o. REVIEW."
+  },
+  {
+   "id": "realise/bar/third-fusion/m",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kemmen",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "kimp+",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-e-i"
+      },
+      {
+       "rule": "rule:bar-third-fusion",
+       "branch": "m"
+      }
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "kimp: kimm + -t (rule:bar-third-fusion|m; Moser: kimp). REVIEW."
+  },
+  {
+   "id": "realise/bar/plural/koane",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:koan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:nom"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "koan+e",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "PronType": "Neg",
+      "Number": "Plur",
+      "Case": "Nom"
+     },
+     "inflected": true
+    }
+   },
+   "note": "koane (Moser: koane Taschn [Pfoat]): -e after koan and the possessives in the plural. REVIEW."
   }
  ]
 }

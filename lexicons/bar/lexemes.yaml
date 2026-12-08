@@ -409,12 +409,10 @@ lexemes:
   form: fimf
 - id: lexeme:findn
   pos: VERB
-  classes: [strong]
+  classes: [strong, ablaut-iii]
   gloss: {en: to find}
   spelled: {bar-Latn/moser: [findn]}
   form: find
-  forms:
-  - {feats: {VerbForm: Part}, stem: fund, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Claude's: gfundn, as German gefunden
 - id: lexeme:fir
   pos: ADP
   gloss: {en: for}
@@ -504,8 +502,6 @@ lexemes:
   notes: {en: 'Do gip''s …: there is … (it gives). Gib mir …: give me …'}
   spelled: {bar-Latn/moser: [gebm]}
   form: geb
-  forms:
-  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: gip, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: gip (the notes, §1.3)
 - id: lexeme:geschter
   pos: ADV
   gloss: {en: yesterday}
@@ -520,14 +516,12 @@ lexemes:
   form: gfoll
 - id: lexeme:gian
   pos: VERB
-  classes: [strong]
+  classes: [strong, ian]
   gloss: {en: 'to go; (it) goes (how are you?)'}
   notes: {en: 'Wia geat''s? How''s it going? Gea! Go on! (also: come on, please). Moser''s spelling gian; others write gean.'}
   spelled: {bar-Latn/moser: [gian]}
   form: gea
   forms:
-  - {feats: {VerbForm: Inf}, form: gian, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: gian [gian¹]
-  - {feats: {Mood: Ind, Number: Plur, Person: '1,3', Tense: Pres, VerbForm: Fin}, form: gian, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: gian mer [gian¹]
   - {feats: {VerbForm: Part}, stem: gong, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # the course: gongen; Moser: gangen [gleim]
 - id: lexeme:giulia
   pos: PROPN
@@ -637,12 +631,10 @@ lexemes:
   form: heint
 - id: lexeme:helfn
   pos: VERB
-  classes: [strong, e-i]
+  classes: [strong, ablaut-iii, e-i]
   gloss: {en: to help}
   spelled: {bar-Latn/moser: [helfn]}
   form: helf
-  forms:
-  - {feats: {VerbForm: Part}, stem: holf, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # the course: gholfn
 - id: lexeme:her
   pos: ADV
   gloss: {en: 'from (in wo bisch her?, where are you from?)'}
@@ -838,8 +830,6 @@ lexemes:
   notes: {en: 'I kimm, du kimmsch, er kimp. The past: i bin kemmen.'}
   spelled: {bar-Latn/moser: [kemmen]}
   form: kemm
-  forms:
-  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: kimp, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: kimp (the notes, §1.3)
 - id: lexeme:keschtn
   pos: NOUN
   feats: {Gender: Fem}
@@ -891,7 +881,6 @@ lexemes:
   form: koan
   forms:
   - {feats: {Case: 'Acc,Nom', Gender: Fem, Number: Sing}, form: koane, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # the course; Moser: koa Folge [Folge]: for the owner
-  - {feats: {Number: Plur}, form: koane, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: koane Taschn [Pfoat]
 - id: lexeme:kolt
   pos: ADJ
   gloss: {en: cold}
@@ -1313,6 +1302,7 @@ lexemes:
   - {form: '', after: {class: pl-zero}}  # REVIEW: Hund, Berg, Knedl, Euro, Zimmer (the course); Moser: Feler, Fetzer
   - {form: '', after: {class: plural-only}}  # REVIEW: Leit (the course)
   - {form: '', after: {class: plural-det}}  # REVIEW: olle (the course)
+  - {form: e, after: {class: ein, feats: {PronType: 'Neg,Prs'}}}  # REVIEW: koane, meine (Moser: koane Taschn [Pfoat]); a has no plural
 - id: lexeme:plotz
   pos: NOUN
   feats: {Gender: Masc}
@@ -1534,12 +1524,10 @@ lexemes:
   form: siebm
 - id: lexeme:singen
   pos: VERB
-  classes: [strong]
+  classes: [strong, ablaut-iii]
   gloss: {en: to sing}
   spelled: {bar-Latn/moser: [singen]}
   form: sing
-  forms:
-  - {feats: {VerbForm: Part}, stem: sung, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Claude's: gsungen, as German gesungen
 - id: lexeme:sogn
   pos: VERB
   gloss: {en: to say}
@@ -1637,14 +1625,12 @@ lexemes:
   form: teier
 - id: lexeme:tian
   pos: VERB
-  classes: [subjunctive]
+  classes: [subjunctive, ian]
   gloss: {en: to do; would (tat)}
   notes: {en: 'Tian is tun. Its old past tat, with another verb, is the dialect''s würde: i tat gearn kemmen, I''d like to come.'}
   spelled: {bar-Latn/moser: [tian]}
   form: tua
   forms:
-  - {feats: {VerbForm: Inf}, form: tian, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: tian (its compounds; the notes, §1.3)
-  - {feats: {Mood: Ind, Number: Plur, Person: '1,3', Tense: Pres, VerbForm: Fin}, form: tian, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Claude's, as gian
   - {feats: {Mood: Sub}, stem: tat, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # the course; Moser: tetn, Deutschn. [Fetz]
   - {feats: {VerbForm: Part}, form: geton, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: geton (the notes, §1.3)
 - id: lexeme:tisch
@@ -1663,12 +1649,10 @@ lexemes:
   form: Tog
 - id: lexeme:trinkn
   pos: VERB
-  classes: [strong]
+  classes: [strong, ablaut-iii]
   gloss: {en: to drink}
   spelled: {bar-Latn/moser: [trinkn]}
   form: trink
-  forms:
-  - {feats: {VerbForm: Part}, stem: trunk, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # the course: trunkn
 - id: lexeme:törggelen
   pos: VERB
   gloss: {en: 'to go törggelen (for chestnuts and new wine, in the autumn)'}
