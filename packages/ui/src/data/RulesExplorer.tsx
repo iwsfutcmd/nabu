@@ -281,7 +281,7 @@ export const LexemePicker = ({
   );
 };
 
-const Problem = ({
+export const Problem = ({
   t,
   problem,
 }: {
@@ -314,7 +314,7 @@ const Problem = ({
 );
 
 /** What the rules give, or what went wrong. */
-const Result = ({
+export const Result = ({
   t,
   result,
 }: {
@@ -534,7 +534,7 @@ const Cell = ({
 );
 
 /** The lexemes written before or after the base, each movable and removable, each with the values the token gives it where its category has any. */
-const Around = ({
+export const Around = ({
   t,
   explorer,
   items,

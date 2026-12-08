@@ -10,7 +10,11 @@
  * paradigmTable) over the same files: several lexemes of one part of speech over every word the rules make of
  * them; a place opens in the explorer. The two pages link to each other.
  *
- * #/lexicon/<lang>/rules[/<request>] (and /paradigms) opens a lexicon no course uses (lexicons/arb, ADR 0158) the same
+ * #/<course>/<orthography>/phrases[/<request>] is the phrase explorer (@nabu/ui/data PhraseExplorer; @nabu/core/lesson
+ * explorePhrase): words joined by their relations, merged across words by language.yaml's `phrase`; a word opens in the
+ * explorer. The three pages link to each other.
+ *
+ * #/lexicon/<lang>/rules[/<request>] (and /paradigms, /phrases) opens a lexicon no course uses (lexicons/arb, ADR 0158) the same
  * way: lexicon-source/<lang>.json carries its files and profiles, and core `lexiconCourse` makes a
  * course view of them with no units, so nothing of a course loads.
  */
@@ -18,17 +22,20 @@ import numberingSystems from "@nabu/i18n/generated/numbering-systems.json" with 
 import {
   decodeExplore,
   decodeParadigms,
+  decodePhrase,
   encodeExplore,
   encodeParadigms,
+  encodePhrase,
   isLexiconSource,
   lexiconCourse,
   type CourseView,
   type ExploreRequest,
   type LexiconSource,
   type ParadigmRequest,
+  type PhraseRequest,
 } from "@nabu/core/lesson";
 import { CourseUiProvider, useTranslator } from "@nabu/ui";
-import { ParadigmTables, RulesExplorer } from "@nabu/ui/data";
+import { ParadigmTables, PhraseExplorer, RulesExplorer } from "@nabu/ui/data";
 import type { LoadedCourse } from "@nabu/ui/player";
 import { useCallback, useEffect, useMemo, useState, type JSX } from "react";
 import styles from "./App.module.css";
@@ -39,15 +46,21 @@ export interface RulesPageProps {
   /** A lexicon no course uses (arb): its files and profiles make the page's course view. */
   readonly lexicon?: string | undefined;
   readonly back: string;
-  /** The explorer, or the paradigm tables. */
-  readonly view: "rules" | "paradigms";
+  /** The explorer, the paradigm tables or the phrase explorer. */
+  readonly view: RulesView;
   /** The request the address names, encoded, if any (an explorer's or a table's, by `view`). */
   readonly encoded?: string | undefined;
   /** Where the app is served from: lexicon-source/ sits beside it. */
   readonly base: string;
   /** The address of a view with a request (none: the page with nothing picked). */
-  readonly at: (view: "rules" | "paradigms", encoded: string | undefined) => string;
+  readonly at: (view: RulesView, encoded: string | undefined) => string;
 }
+
+type RulesView = "rules" | "paradigms" | "phrases";
+
+const TITLES = { rules: "rules.title", paradigms: "rules.paradigms.title", phrases: "rules.phrase.title" } as const;
+const OPEN = { rules: "rules.open", paradigms: "rules.paradigms.open", phrases: "rules.phrase.open" } as const;
+const VIEWS: readonly RulesView[] = ["rules", "paradigms", "phrases"];
 
 /** The support orthography a lexicon's page glosses in. */
 const SUPPORT = "en-Latn/standard";
@@ -84,6 +97,7 @@ const RulesPage = ({
   const [tables, setTables] = useState<ParadigmRequest | undefined>(() =>
     encoded === undefined || view !== "paradigms" ? undefined : decodeParadigms(encoded),
   );
+  const [phrase, setPhrase] = useState<PhraseRequest>(() => decodePhrase(encoded === undefined || view !== "phrases" ? "" : encoded));
   const read = useCallback(async (): Promise<void> => {
     try {
       const response = await fetch(`${base}lexicon-source/${id}.json`, {
@@ -121,6 +135,14 @@ const RulesPage = ({
     },
     [at],
   );
+  const changePhrase = useCallback(
+    (next: PhraseRequest): void => {
+      setPhrase(next);
+      const encodedPhrase = encodePhrase(next);
+      history.replaceState(history.state, "", at("phrases", encodedPhrase === "" ? undefined : encodedPhrase));
+    },
+    [at],
+  );
   const reload = (): void => {
     setSource(undefined);
     void read();
@@ -134,22 +156,29 @@ const RulesPage = ({
           )}
         </a>
       </p>
-      <h1 className={styles.heading}>
-        {t.format(view === "rules" ? "rules.title" : "rules.paradigms.title")}
-      </h1>
-      <p>
-        <a
-          className={styles.link}
-          href={at(view === "rules" ? "paradigms" : "rules", undefined)}
-          data-rules-other={view === "rules" ? "paradigms" : "rules"}
-        >
-          {t.format(view === "rules" ? "rules.paradigms.open" : "rules.open")}
-        </a>
-      </p>
+      <h1 className={styles.heading}>{t.format(TITLES[view])}</h1>
+      {VIEWS.filter((v) => v !== view).map((v) => (
+        <p key={v}>
+          <a className={styles.link} href={at(v, undefined)} data-rules-other={v}>
+            {t.format(OPEN[v])}
+          </a>
+        </p>
+      ))}
       {course === undefined ? (
         <p role="status">{t.format("player.loading")}</p>
       ) : course === null ? (
         <p role="alert">{t.format("rules.lexicon.unavailable")}</p>
+      ) : view === "phrases" ? (
+        <PhraseExplorer
+          course={course}
+          source={source}
+          request={phrase}
+          onRequest={changePhrase}
+          onExplore={(r) => {
+            location.hash = at("rules", encodeExplore(r));
+          }}
+          onReload={reload}
+        />
       ) : view === "paradigms" ? (
         <ParadigmTables
           course={course}

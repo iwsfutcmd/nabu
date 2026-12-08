@@ -4489,6 +4489,138 @@
     "rules.paradigms.attested.differs": {
       "message": ".input {$items :number}\n.match $items\none {{the course writes it otherwise ({$items} place)}}\n* {{the course writes it otherwise ({$items} places)}}",
       "description": "Debug mode, the paradigm tables: a place the course's sentences write otherwise than the rules give it. Select plural forms as your language needs; drop the selection if it needs none."
+    },
+    "rules.phrase.title": {
+      "message": "Phrase explorer",
+      "description": "Debug mode: title of the page where words of the course's language are joined by their relations (a noun and its adjective, a construct and its owner) and put through the language's merging across words, and what it gives is shown as it changes."
+    },
+    "rules.phrase.open": {
+      "message": "Phrase explorer",
+      "description": "Debug mode: link on the rules explorer's and the paradigm tables' pages to the phrase explorer."
+    },
+    "rules.phrase.lexicon.open": {
+      "message": "Phrase explorer: {$lexicon}",
+      "description": "Debug mode, the home page: a link to the phrase explorer over one lexicon no course uses. $lexicon is the lexicon's language code (arb), a code shown as it is."
+    },
+    "rules.phrase.intro": {
+      "message": "Add words one after another, give each the lexemes you want it to have, and say which word each depends on and by which relation. Each word merges onto its head's phrase as a lexeme merges onto a word: see the phrase spelled whole and, for each word, the lexemes the merge added, what it shares with its head and what its phrase has from outside it. It reads the lexicon's own files: edit them, then read them again. Nothing here is recorded.",
+      "description": "Debug mode, the phrase explorer: what the page is, under its title."
+    },
+    "rules.phrase.none": {
+      "message": "This language does not say how its words merge across words (language.yaml has no phrase), so every word stands alone.",
+      "description": "Debug mode, the phrase explorer: note shown when the language states no merging across words."
+    },
+    "rules.phrase.result": {
+      "message": "The phrase",
+      "description": "Debug mode, the phrase explorer: heading of the live result: the phrase spelled whole and each of its words."
+    },
+    "rules.phrase.whole": {
+      "message": "The phrase spelled in each orthography",
+      "description": "Debug mode, the phrase explorer: accessible name of the list of the whole phrase's spellings."
+    },
+    "rules.phrase.word": {
+      "message": "Word {$n :number}",
+      "description": "Debug mode, the phrase explorer: names one word of the phrase by its place in it (counted from 1)."
+    },
+    "rules.phrase.words": {
+      "message": "Words",
+      "description": "Debug mode, the phrase explorer: heading of the list of the phrase's words, each to change."
+    },
+    "rules.phrase.empty": {
+      "message": "Add a word to start.",
+      "description": "Debug mode, the phrase explorer: shown in place of the list of words while there are none."
+    },
+    "rules.phrase.add": {
+      "message": "Add a word",
+      "description": "Debug mode, the phrase explorer: label of the search field that picks the base lexeme of a new word of the phrase."
+    },
+    "rules.phrase.give": {
+      "message": "Give it a lexeme",
+      "description": "Debug mode, the phrase explorer: label of the search field that picks a lexeme to write onto one word (an article, a number, a case)."
+    },
+    "rules.phrase.remove": {
+      "message": "Remove the word",
+      "description": "Debug mode, the phrase explorer: button that takes one word out of the phrase."
+    },
+    "rules.phrase.head": {
+      "message": "Depends on",
+      "description": "Debug mode, the phrase explorer: label of the choice of the word this word depends on (its head)."
+    },
+    "rules.phrase.head.none": {
+      "message": "Nothing: it heads the phrase",
+      "description": "Debug mode, the phrase explorer: the choice that this word depends on no other word."
+    },
+    "rules.phrase.rel": {
+      "message": "Relation",
+      "description": "Debug mode, the phrase explorer: label of the choice of how this word depends on its head (Universal Dependencies relations, shown as code)."
+    },
+    "rules.phrase.rel.none": {
+      "message": "Its part of speech merges onto no word.",
+      "description": "Debug mode, the phrase explorer: shown where a word depends on another but the language names no relation its part of speech merges by."
+    },
+    "rules.phrase.explore": {
+      "message": "Open in the rules explorer",
+      "description": "Debug mode, the phrase explorer: button that opens one word of the phrase alone in the rules explorer, with every lexeme it is written with."
+    },
+    "rules.phrase.host": {
+      "message": "Merged by",
+      "description": "Debug mode, the phrase explorer: before the host condition a word merged onto its head by, as code (on, or on.or[0])."
+    },
+    "rules.phrase.added": {
+      "message": "Lexemes the merge added",
+      "description": "Debug mode, the phrase explorer: before the lexemes (as code) the merge wrote onto the word, which it was not given."
+    },
+    "rules.phrase.added.none": {
+      "message": "none",
+      "description": "Debug mode, the phrase explorer: shown where the merge added no lexeme to the word."
+    },
+    "rules.phrase.agrees": {
+      "message": "From its head",
+      "description": "Debug mode, the phrase explorer: before the values (as code) a word has from the word it depends on."
+    },
+    "rules.phrase.phrase": {
+      "message": "Its phrase, from outside the word",
+      "description": "Debug mode, the phrase explorer: before the values (as code) of the phrase a word heads that its own word does not give: brought by a word that depends on it or by one of its lexemes, or given by its part of speech."
+    },
+    "rules.phrase.by.agrees": {
+      "message": "shared",
+      "description": "Debug mode, the phrase explorer: a value the word shares with its head's phrase (agreement)."
+    },
+    "rules.phrase.by.as": {
+      "message": "given",
+      "description": "Debug mode, the phrase explorer: a value the word has because of the word it depends on (government: an owner is genitive)."
+    },
+    "rules.phrase.by.brings": {
+      "message": "brought",
+      "description": "Debug mode, the phrase explorer: a value of the phrase brought onto it by a word that depends on its head, or by a lexeme of the head."
+    },
+    "rules.phrase.by.realises": {
+      "message": "by its part of speech",
+      "description": "Debug mode, the phrase explorer: a value of the phrase its head's part of speech gives it (a name is definite)."
+    },
+    "rules.phrase.from": {
+      "message": "from word {$n :number}",
+      "description": "Debug mode, the phrase explorer: after a value: the word it was read from, by its place in the phrase."
+    },
+    "rules.phrase.error.at": {
+      "message": "In word {$n :number}:",
+      "description": "Debug mode, the phrase explorer: before what went wrong: the word it is about, by its place in the phrase."
+    },
+    "rules.phrase.error.head": {
+      "message": "It depends on a word that is not in the phrase.",
+      "description": "Debug mode, the phrase explorer: a word's head is no word of the phrase."
+    },
+    "rules.phrase.error.cycle": {
+      "message": "The words depend on each other in a circle.",
+      "description": "Debug mode, the phrase explorer: the words' dependencies form a loop."
+    },
+    "rules.phrase.error.incomplete": {
+      "message": "Not complete yet: the word, or the phrase it merges onto, still lacks a value.",
+      "description": "Debug mode, the phrase explorer: a word or its host's phrase still needs a value some lexeme must bring (its missing features follow, as code)."
+    },
+    "rules.phrase.error.no-merge": {
+      "message": "No set of lexemes brings the values this word must have.",
+      "description": "Debug mode, the phrase explorer: the merge found no lexemes that give the word the values its head gives it."
     }
   }
 }

@@ -1021,6 +1021,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and spelled only when shown (`realiseRow`), marked where the course writes the word (`waysOf`: agreeing or not).
   Rows narrow by cell values (`rowFacets`, `rowFilter`); a place opens in the explorer; the request is in the address
   (`encodeParadigms`). Laid out in core, never in UI code; nothing is recorded.
+- Its phrase explorer (`#/<course>/<orth>/phrases[/<request>]`, `#/lexicon/arb/phrases`; @nabu/ui/data `PhraseExplorer`)
+  joins words by their relations and runs the one merge across words (core `explorePhrase` over `realisePhrase`): the
+  phrase spelled whole, each word's added lexemes, host, values from its head and its phrase's from outside it, and its
+  realisation as the explorer shows one (a word opens there). The address is arb-phrases.ts's shorthand (`encodePhrase`).
 
 ## Lexical model notes (see docs/migration-design.md, ADRs 0145–0151)
 - There are no KCs. The units are the lexeme (`lexeme:tener`: a stem, a clitic and an affix alike), the feature value

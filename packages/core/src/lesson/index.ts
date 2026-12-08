@@ -34,6 +34,20 @@ export {
   type RulesExplorer,
 } from "./rules-explorer.ts";
 export {
+  decodePhrase,
+  encodePhrase,
+  explorePhrase,
+  PHRASE_DEFAULTS,
+  phraseDeclared,
+  phraseRelations,
+  type ExploredPhrase,
+  type ExploredPhraseError,
+  type ExploredPhraseValue,
+  type ExploredPhraseWord,
+  type PhraseRequest,
+  type PhraseRequestWord,
+} from "./phrase-explorer.ts";
+export {
   decodeParadigms,
   defaultColumns,
   encodeParadigms,

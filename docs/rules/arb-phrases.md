@@ -9,6 +9,10 @@ others (`as`: an owner is genitive), and the lexemes that bring them are found a
 word or pronoun suffix, `brings` onto its construct's phrase (its definiteness), and what a name `realises` onto the phrase
 it heads (definite), stand outside the head word's own values. Vocalized. Every form is REVIEW.
 
+To try a phrase, open the phrase explorer (debug mode: Home lists it under the lexicons no course uses), or write the
+phrase in this page's shorthand into its address: `#/lexicon/arb/phrases/w=al,*kitab,sing,nom jadid>1:amod` (words apart
+by spaces, each its lexemes apart by commas, the base marked * where there are several, then `>head:rel`).
+
 The last column names the adjective's lexemes in the nominative, its base in bold, and the values its host gave it where it gave
 any (`as Gender=Fem Number=Sing`: the adjective's first host, a plural that names no person, deflected agreement). Whether a
 noun names a person is its entry's `Animacy: Hum`; every other noun is `Nhum` by language.yaml's default.

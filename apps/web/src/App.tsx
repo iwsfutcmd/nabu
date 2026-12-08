@@ -5,8 +5,8 @@
  *   #/ · #/<course>/<orthography> · #/<course>/<orthography>/<node | review | mistakes | placement>
  *   · #/<course>/<orthography>/story/<node> · #/<course>/<orthography>/roleplay/<scenario>
  *   · #/<course>/<orthography>/<words | sentences | reports | offline> (the course page's links)
- *   · #/<course>/<orthography>/<cards | audio | data | rules> (debug mode: the card gallery, the audio check, the course's
- *     data, the rules explorer)
+ *   · #/<course>/<orthography>/<cards | audio | data | rules | paradigms | phrases> (debug mode: the card gallery, the audio
+ *     check, the course's data, the rules explorer, its paradigm tables and phrase explorer)
  *
  * Local-first (§14.2): every learner event goes to the on-device log, and the
  * path, XP and the next session are projections of it, computed by @nabu/core.
@@ -137,7 +137,7 @@ export type Route =
   | { readonly tag: "review-course"; readonly course: string; readonly orthography: string };
 
 /** The rules explorer, or the paradigm tables beside it (debug mode). */
-type RulesView = "rules" | "paradigms";
+type RulesView = "rules" | "paradigms" | "phrases";
 
 /** Orthography ids carry a "/" (fa-Arab/standard): "." in the URL. */
 const slug = (orthography: string): string => orthography.replace("/", ".");
@@ -154,8 +154,8 @@ const parse = (hash: string): Route => {
   if (course === "review") return orthography === undefined || session === undefined ? { tag: "review" } : { tag: "review-course", course: orthography, orthography: unslug(session) };
   if (course === undefined || orthography === undefined) return { tag: "home" };
   // The rules explorer over a lexicon no course uses (debug mode, ADR 0158): #/lexicon/arb/rules[/<request>].
-  // The paradigm tables likewise: #/lexicon/arb/paradigms[/<request>].
-  if (course === "lexicon" && (session === "rules" || session === "paradigms")) return { tag: "lexicon-rules", lexicon: orthography, view: session, request: node };
+  // The paradigm tables and the phrase explorer likewise: #/lexicon/arb/paradigms[/<request>], #/lexicon/arb/phrases[/<request>].
+  if (course === "lexicon" && (session === "rules" || session === "paradigms" || session === "phrases")) return { tag: "lexicon-rules", lexicon: orthography, view: session, request: node };
   if (session === undefined) return { tag: "course", course, orthography: unslug(orthography) };
   if (session === "sentences") return { tag: "sentences", course, orthography: unslug(orthography) };
   if (session === "cards") return { tag: "cards", course, orthography: unslug(orthography) };
@@ -165,8 +165,8 @@ const parse = (hash: string): Route => {
   // The Data page's view and the lexeme open in it (#/es/es-Latn.standard/data/lexicon/lexeme%3Acasa).
   if (session === "data") return { tag: "data", course, orthography: unslug(orthography), view: node, entry };
   // The rules explorer and what it explores (#/apc/apc-Arab.standard/rules/b%3Dlexeme%253Ashereb…).
-  // The paradigm tables beside it (#/chg/chg-Arab.standard/paradigms/c%3DVERB…).
-  if (session === "rules" || session === "paradigms") return { tag: "rules", course, orthography: unslug(orthography), view: session, request: node };
+  // The paradigm tables beside it (#/chg/chg-Arab.standard/paradigms/c%3DVERB…), and the phrase explorer (…/phrases/w%3D…).
+  if (session === "rules" || session === "paradigms" || session === "phrases") return { tag: "rules", course, orthography: unslug(orthography), view: session, request: node };
   if (session === "words") return { tag: "words", course, orthography: unslug(orthography) };
   if (session === "grammar") return { tag: "grammar", course, orthography: unslug(orthography) };
   if (session === "reports") return { tag: "reports", course, orthography: unslug(orthography) };
@@ -461,6 +461,13 @@ const StandaloneLexicons = (): JSX.Element | null => {
           <li key={`${l}-paradigms`}>
             <a className={styles.link} href={href({ tag: "lexicon-rules", lexicon: l, view: "paradigms" })} data-lexicon-paradigms-link={l}>
               {t.format("rules.paradigms.lexicon.open", { lexicon: l })}
+            </a>
+          </li>
+        ))}
+        {lexicons.map((l) => (
+          <li key={`${l}-phrases`}>
+            <a className={styles.link} href={href({ tag: "lexicon-rules", lexicon: l, view: "phrases" })} data-lexicon-phrases-link={l}>
+              {t.format("rules.phrase.lexicon.open", { lexicon: l })}
             </a>
           </li>
         ))}
