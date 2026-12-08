@@ -15,6 +15,7 @@ nodes:
   - lexeme:sima
   - lexeme:mi
   - lexeme:as
+  - lexeme:dir
 - id: mr.u01.who
   kind: lesson
   introduces:
@@ -37,6 +38,7 @@ nodes:
   - lexeme:kay
   - lexeme:tumca
   - lexeme:ca
+  - lexeme:obl
 - id: mr.u01.student
   kind: lesson
   introduces:
@@ -103,7 +105,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी राहुल आहे.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
       reverse: मी राहुल आहे.
   translations:
@@ -114,7 +116,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी सीमा आहे.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
       reverse: मी सीमा आहे.
   translations:
@@ -127,7 +129,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू कोण आहेस?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}}, {surface: आहेस,
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: कोण, lexemes: [{lexeme: kon, base: true}, {lexeme: dir}], readings: {marathi-transcription: koṇ}}, {surface: आहेस,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}]
       reverse: |-
         तू कोण आहेस?
@@ -140,7 +142,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो कोण आहे?
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}},
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: कोण, lexemes: [{lexeme: kon, base: true}, {lexeme: dir}], readings: {marathi-transcription: koṇ}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: तो कोण आहे?
   translations:
@@ -151,7 +153,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती कोण आहे?
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}},
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: कोण, lexemes: [{lexeme: kon, base: true}, {lexeme: dir}], readings: {marathi-transcription: koṇ}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: ती कोण आहे?
   translations:
@@ -162,7 +164,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो अमित आहे.
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: अमित, lexemes: [{lexeme: amit, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: अमित, lexemes: [{lexeme: amit, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: amit}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: तो अमित आहे.
   translations:
@@ -173,7 +175,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती प्रिया आहे.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: प्रिया, lexemes: [{lexeme: priya, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: प्रिया, lexemes: [{lexeme: priya, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: priyā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: ती प्रिया आहे.
   translations:
@@ -186,7 +188,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुम्ही कोण आहात?
-      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}}, {
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: कोण, lexemes: [{lexeme: kon, base: true}, {lexeme: dir}], readings: {marathi-transcription: koṇ}}, {
           surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}]
       reverse: |-
         तुम्ही कोण आहात?
@@ -226,7 +228,7 @@ sentences:
     mr-Deva/standard:
       text: तुझे नाव काय आहे?
       tokens: [{surface: तुझे, lexemes: [{lexeme: tuza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tujhe}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: nāv}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
+          readings: {marathi-transcription: nāv}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
             {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: तुझे नाव काय आहे?
   translations:
@@ -240,7 +242,7 @@ sentences:
     mr-Deva/standard:
       text: तुमचे नाव काय आहे?
       tokens: [{surface: तुमचे, lexemes: [{lexeme: tumca, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tumce}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: nāv}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
+          readings: {marathi-transcription: nāv}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
             {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: तुमचे नाव काय आहे?
   translations:
@@ -251,9 +253,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याचे नाव काय आहे?
-      tokens: [{surface: त्याचे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ca, surface: चे, feats: {Case: Nom, Gender: Neut, Number: Sing}}],
-          readings: {marathi-transcription: tyāce}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nāv}}, {surface: काय, lexeme: kay, feats: {
-            Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: त्याचे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: चे, feats: {Case: Nom, Gender: Neut, Number: Sing}}], readings: {marathi-transcription: tyāce}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nāv}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: त्याचे नाव काय आहे?
   translations:
     en: (What is|What's) his name?
@@ -263,8 +263,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिचे नाव सीमा आहे.
-      tokens: [{surface: तिचे, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ca, surface: चे, feats: {Case: Nom, Gender: Neut, Number: Sing}}],
-          readings: {marathi-transcription: tice}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nāv}}, {surface: सीमा, lexemes: [{lexeme: sima,
+      tokens: [{surface: तिचे, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: चे, feats: {Case: Nom, Gender: Neut, Number: Sing}}], readings: {marathi-transcription: tice}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nāv}}, {surface: सीमा, lexemes: [{lexeme: sima,
               base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: तिचे नाव सीमा आहे.
   translations:
@@ -277,7 +276,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी विद्यार्थी आहे.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthī}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthī}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
       reverse: मी विद्यार्थी आहे.
   translations:
@@ -290,7 +289,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी विद्यार्थिनी आहे.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthinī}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthinī}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
       reverse: मी विद्यार्थिनी आहे.
   translations:
@@ -301,7 +300,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो शिक्षक आहे.
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: śikṣak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: तो शिक्षक आहे.
   translations:
@@ -312,7 +311,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती शिक्षिका आहे.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: शिक्षिका, lexemes: [{lexeme: shikshika, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: शिक्षिका, lexemes: [{lexeme: shikshika, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: śikṣikā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: ती शिक्षिका आहे.
   translations:
@@ -325,7 +324,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू विद्यार्थी आहेस का?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthī}},
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthī}},
         {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: |-
         तू विद्यार्थी आहेस का?
@@ -340,7 +339,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू विद्यार्थिनी आहेस का?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthinī}},
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthinī}},
         {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: |-
         तू विद्यार्थिनी आहेस का?
@@ -355,7 +354,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: हो, मी विद्यार्थिनी आहे.
-      tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: विद्यार्थिनी, lexemes: [
+      tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: विद्यार्थिनी, lexemes: [
             {lexeme: vidyarthini, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthinī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {
             marathi-transcription: āhe}}]
       reverse: हो, मी विद्यार्थिनी आहे.
@@ -369,7 +368,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: नाही, मी शिक्षक आहे.
-      tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शिक्षक, lexemes: [
+      tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: शिक्षक, lexemes: [
             {lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
       reverse: नाही, मी शिक्षक आहे.
   translations:
@@ -382,7 +381,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी शिक्षक नाही.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}},
         {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: nāhī}}]
       reverse: मी शिक्षक नाही.
   translations:
@@ -393,7 +392,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती विद्यार्थिनी नाही.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: vidyārthinī}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
       reverse: ती विद्यार्थिनी नाही.
   translations:
@@ -406,7 +405,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुम्ही शिक्षक आहात का?
-      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.pl}], readings: {
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.pl}], readings: {
             marathi-transcription: śikṣak}}, {surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}, {surface: का, lexeme: ka.q, readings: {
             marathi-transcription: kā}}]
       reverse: |-
@@ -420,7 +419,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: हो, आम्ही शिक्षक आहोत.
-      tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शिक्षक, lexemes: [
+      tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: शिक्षक, lexemes: [
             {lexeme: shikshak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: śikṣak}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {
             marathi-transcription: āhot}}]
       reverse: |-
@@ -434,7 +433,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: हा राहुल आहे.
-      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: rāhul}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हा राहुल आहे.
   translations:
@@ -445,7 +444,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ही सीमा आहे.
-      tokens: [{surface: ही, lexeme: ha, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: hī}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {
+      tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: sīmā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: ही सीमा आहे.
   translations:
@@ -456,7 +455,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: हा माझा मित्र आहे.
-      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हा माझा मित्र आहे.
@@ -468,7 +467,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ही माझी मैत्रीण आहे.
-      tokens: [{surface: ही, lexeme: ha, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
+      tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: ही माझी मैत्रीण आहे.
@@ -480,7 +479,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती माझी मैत्रीण नाही.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: नाही, lexemes: [
             {lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
       reverse: ती माझी मैत्रीण नाही.
@@ -492,7 +491,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: हा आमचा शिक्षक आहे.
-      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: आमचा, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: dir.sg}],
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: आमचा, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: āmcā}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}}, {surface: आहे, lexemes: [{
               lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: |-
@@ -523,7 +522,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: नमस्कार. मी राहुल आहे.
-          tokens: [{surface: नमस्कार, lexeme: namaskar, readings: {marathi-transcription: namaskār}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: राहुल,
+          tokens: [{surface: नमस्कार, lexeme: namaskar, readings: {marathi-transcription: namaskār}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: राहुल,
               lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {
                 marathi-transcription: āhe}}]
       translations:
@@ -544,7 +543,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: तू विद्यार्थिनी आहेस का?
-          tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}], readings: {
+          tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: विद्यार्थिनी, lexemes: [{lexeme: vidyarthini, base: true}, {lexeme: dir.sg}], readings: {
                 marathi-transcription: vidyārthinī}}, {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}, {surface: का, lexeme: ka.q,
               readings: {marathi-transcription: kā}}]
       translations:
@@ -554,7 +553,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: हो. तू?
-          tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}]
+          tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}]
       translations:
         en: Yes. And you?
   - line:
@@ -562,7 +561,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: हो, मी विद्यार्थी आहे.
-          tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: विद्यार्थी, lexemes: [
+          tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: विद्यार्थी, lexemes: [
                 {lexeme: vidyarthi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {
                 marathi-transcription: āhe}}]
       translations:
@@ -572,7 +571,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: हा कोण आहे?
-          tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}},
+          tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: कोण, lexemes: [{lexeme: kon, base: true}, {lexeme: dir}], readings: {marathi-transcription: koṇ}},
             {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       translations:
         en: Who is this?
@@ -581,7 +580,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: हा माझा मित्र अमित आहे.
-          tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {
+          tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {
                   lexeme: dir.sg}], readings: {marathi-transcription: mājhā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: अमित,
               lexemes: [{lexeme: amit, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: amit}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
                 marathi-transcription: āhe}}]
@@ -600,7 +599,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: तू शिक्षक आहेस का?
-          tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}},
+          tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}},
             {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       translations:
         en: Are you a teacher?
@@ -609,9 +608,9 @@ stories:
       forms:
         mr-Deva/standard:
           text: नाही, मी शिक्षक नाही. मी विद्यार्थी आहे.
-          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शिक्षक, lexemes: [
+          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: शिक्षक, lexemes: [
                 {lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {
-                marathi-transcription: nāhī}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}],
+                marathi-transcription: nāhī}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}],
               readings: {marathi-transcription: vidyārthī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
       translations:
         en: No, I'm not a teacher. I'm a student.

@@ -3043,6 +3043,91 @@
     }
    },
    "note": "कशी: s is ś before the feminine's -ई (Dhongade & Wali 2009, p. 22)."
+  },
+  {
+   "id": "realise/mr/pronoun/mi-obl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ma",
+     "status": "listed",
+     "listed": "lexeme:mi|form:Case=Obl",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:mi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Number": "Sing",
+      "Person": "1",
+      "PronType": "Prs",
+      "Case": "Obl"
+     }
+    }
+   },
+   "note": "म- (ma, मला): मी's oblique, its case merged alone (the owner, 2026-12-08; Dhongade & Wali 2009). REVIEW."
+  },
+  {
+   "id": "realise/mr/pronoun/mi-dir",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dir"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mī",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:mi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:dir",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Number": "Sing",
+      "Person": "1",
+      "PronType": "Prs",
+      "Case": "Nom"
+     }
+    }
+   },
+   "note": "मी: the direct case (Dhongade & Wali 2009). REVIEW."
   }
  ]
 }

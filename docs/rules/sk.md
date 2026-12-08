@@ -209,8 +209,8 @@ Every line is REVIEW (the owner was asleep; these are the session's choices).
 
 - **What a word requires** (language.yaml `requires`): a noun, a name, an adjective or a determiner a case and a
   number; a verb or an auxiliary a form (VerbForm); a tense then a person (`pres`, `fut`); an agreeing word's
-  masculine an animacy. A pronoun and a numeral require nothing (the pronouns still choose; most numerals never
-  change); `by` requires its mood; jej (her), Veľká noc and Štedrý večer require nothing (the course writes them as they
+  masculine an animacy. A pronoun and a numeral require nothing (a pronoun merges its case alone, `nom` … `ins`, its
+  number its own, stored or chosen: on, ona, ono; the owner, 2026-12-08; most numerals never change); `by` requires its mood; jej (her), Veľká noc and Štedrý večer require nothing (the course writes them as they
   are).
 - **A case and a number are one ending** (fusional: Mistrík's tables), twelve lexemes `nom.sg` … `ins.pl`, each with its
   allomorphs by declension: a passive participle's and an adjective's by gender and animacy (hard, soft, short, the

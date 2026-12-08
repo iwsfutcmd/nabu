@@ -41,6 +41,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:bez
+  - lexeme:gen
   - lexeme:vedľa
   - lexeme:okolo
   - lexeme:cez
@@ -354,6 +355,24 @@ sentences:
     en: |-
       I am going without my brother.
       I'm going without the brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.21b
+  node: sk.cf06.without
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Idem bez teba.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bez, lexeme: bez}, {surface: teba, lexemes: [{lexeme: ty, base: true}, {lexeme: gen}]}]
+      reverse: Idem bez teba
+  translations:
+    en: |-
+      I am going without you.
+      I'm going without you.
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft

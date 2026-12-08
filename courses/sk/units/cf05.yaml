@@ -74,7 +74,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona chce písať.
-      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: písať, lexemes: [
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: písať, lexemes: [
             {lexeme: písať, base: true}, {lexeme: inf}]}]
       reverse: Ona chce písať
   translations:
@@ -105,7 +105,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo chcete robiť?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: chcete, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: robiť, lexemes: [{lexeme: robiť, base: true},
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: chcete, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: robiť, lexemes: [{lexeme: robiť, base: true},
             {lexeme: inf}]}]
       reverse: Čo chcete robiť
   translations:
@@ -176,7 +176,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On môže hovoriť.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: môže, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hovoriť,
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: môže, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hovoriť,
           lexemes: [{lexeme: hovoriť, base: true}, {lexeme: inf}]}]
       reverse: On môže hovoriť
   translations:
@@ -223,7 +223,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Oni musia písať.
-      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: musia, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: písať,
+      tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: musia, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: písať,
           lexemes: [{lexeme: písať, base: true}, {lexeme: inf}]}]
       reverse: Oni musia písať
   translations:
@@ -330,7 +330,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Neviem, kto je to.
-      tokens: [{surface: Neviem, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť,
+      tokens: [{surface: Neviem, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Neviem kto je to
   translations:

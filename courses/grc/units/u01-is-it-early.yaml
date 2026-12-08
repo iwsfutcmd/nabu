@@ -8,7 +8,7 @@ title:
 cefr: A1
 nodes:
 - {id: grc.u01.hello, kind: lesson, introduces: ['lexeme:chairo', 'lexeme:imp.2pl', 'lexeme:imp.2sg', 'lexeme:nom.sg', 'lexeme:voc.sg', 'lexeme:o', 'lexeme:sokrates', 'lexeme:kriton', 'lexeme:xanthippe', 'lexeme:kai']}
-- {id: grc.u01.who-are-you, kind: lesson, introduces: ['lexeme:eimi', 'lexeme:1sg', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:masc', 'lexeme:pres', 'lexeme:tis', 'lexeme:sy', 'lexeme:ego']}
+- {id: grc.u01.who-are-you, kind: lesson, introduces: ['lexeme:eimi', 'lexeme:1sg', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:masc', 'lexeme:pres', 'lexeme:tis', 'lexeme:sy', 'lexeme:ego', 'lexeme:nom']}
 - {id: grc.u01.night-and-day, kind: lesson, introduces: ['lexeme:nai', 'lexeme:ou', 'lexeme:nyx', 'lexeme:hemera', 'lexeme:nyn', 'lexeme:ede', 'lexeme:eti']}
 - {id: grc.u01.what-time, kind: lesson, introduces: ['lexeme:proi', 'lexeme:pany', 'lexeme:e', 'lexeme:penika', 'lexeme:malista', 'lexeme:orthros', 'lexeme:bathys']}
 - {id: grc.u01.why-so-early, kind: lesson, introduces: ['lexeme:ti', 'lexeme:aphikneomai', 'lexeme:perf', 'lexeme:tenikade', 'lexeme:men', 'lexeme:oun']}
@@ -196,7 +196,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς εἶ σύ;
-      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: σύ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ́}}]
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: σύ, lexemes: [{lexeme: sy, base: true, feats: {Number: Sing}}, {lexeme: nom}], readings: {attic: σῠ́}}]
       reverse: |-
         τίς εἶ σύ
         τίς εἶ
@@ -211,7 +211,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σὺ Κρίτων εἶ.
-      tokens: [{surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: σὺ, lexemes: [{lexeme: sy, base: true, feats: {Number: Sing}}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         σὺ Κρίτων εἶ
         Κρίτων εἶ
@@ -228,7 +228,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σὺ Σωκράτης εἶ;
-      tokens: [{surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      tokens: [{surface: σὺ, lexemes: [{lexeme: sy, base: true, feats: {Number: Sing}}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         σὺ Σωκράτης εἶ
         Σωκράτης εἶ
@@ -278,7 +278,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ Σωκράτης εἰμί.
-      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true, feats: {Number: Sing}}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         ἐγὼ Σωκράτης εἰμί
         Σωκράτης εἰμί
@@ -296,7 +296,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: καὶ σύ.
-      tokens: [{surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: σύ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ́}}]
+      tokens: [{surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: σύ, lexemes: [{lexeme: sy, base: true, feats: {Number: Sing}}, {lexeme: nom}], readings: {attic: σῠ́}}]
       reverse: καὶ σύ
   translations:
     en: (You too|And you|Same to you|And to you).

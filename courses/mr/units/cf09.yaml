@@ -34,7 +34,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी आंबा खाल्ला.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}},
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}},
         {surface: खाल्ला, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāllā}}]
       reverse: मी आंबा खाल्ला.
   translations:
@@ -45,7 +45,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याने पुस्तक वाचले.
-      tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
         {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचले, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n},
             {lexeme: 3sg}], readings: {marathi-transcription: vācle}}]
       reverse: त्याने पुस्तक वाचले.
@@ -57,8 +57,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिने काय केले?
-      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: काय,
-          lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
       reverse: तिने काय केले?
   translations:
     en: What did she do?
@@ -68,8 +67,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: राहुलने काय खाल्ले?
-      tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: rāhulne}}, {surface: काय, lexeme: kay,
-          feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: खाल्ले, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: khālle}}]
+      tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: rāhulne}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: खाल्ले, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: khālle}}]
       reverse: राहुलने काय खाल्ले?
   translations:
     en: What did Rahul eat?
@@ -79,7 +77,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्यांनी पुस्तके वाचली.
-      tokens: [{surface: त्यांनी, lexemes: [{lexeme: to, surface: त्यां, base: true, feats: {Case: Obl, Number: Plur}}, {lexeme: ne, surface: नी}], readings: {marathi-transcription: tyāṁnī}}, {surface: पुस्तके,
+      tokens: [{surface: त्यांनी, lexemes: [{lexeme: to, surface: त्यां, base: true, feats: {Number: Plur}}, {lexeme: obl}, {lexeme: ne, surface: नी}], readings: {marathi-transcription: tyāṁnī}}, {surface: पुस्तके,
           lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: वाचली, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3pl}],
           readings: {marathi-transcription: vāclī}}]
       reverse: त्यांनी पुस्तके वाचली.
@@ -91,7 +89,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी काही खाल्ले नाही.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: काही, lexeme: kahi, feats: {Case: Nom}, readings: {marathi-transcription: kāhī}}, {surface: खाल्ले,
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: काही, lexemes: [{lexeme: kahi, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāhī}}, {surface: खाल्ले,
           lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: khālle}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs},
             {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
       reverse: मी काही खाल्ले नाही.
@@ -103,8 +101,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे काही पुस्तके आहेत.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
-          surface: काही, lexeme: kahi, feats: {Case: Nom}, readings: {marathi-transcription: kāhī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}},
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {surface: काही, lexemes: [{lexeme: kahi, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāhī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}},
         {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: माझ्याकडे काही पुस्तके आहेत.
   translations:
@@ -115,8 +112,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याने काही केले का?
-      tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
-        {surface: काही, lexeme: kahi, feats: {Case: Nom}, readings: {marathi-transcription: kāhī}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
+        {surface: काही, lexemes: [{lexeme: kahi, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāhī}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
             marathi-transcription: kele}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: त्याने काही केले का?
   translations:
@@ -129,7 +126,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू कसा आहेस?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कसा, lexemes: [{lexeme: kasa, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: kasā}},
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: कसा, lexemes: [{lexeme: kasa, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: kasā}},
         {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}]
       reverse: |-
         तू कसा आहेस?
@@ -144,7 +141,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू कशी आहेस?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कशी, lexemes: [{lexeme: kasa, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: kaśī}},
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: कशी, lexemes: [{lexeme: kasa, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: kaśī}},
         {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}]
       reverse: |-
         तू कशी आहेस?
@@ -159,7 +156,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुम्ही कसे आहात?
-      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: कसे, lexemes: [{lexeme: kasa, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: कसे, lexemes: [{lexeme: kasa, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {
             marathi-transcription: kase}}, {surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}]
       reverse: |-
         तुम्ही कसे आहात?
@@ -172,7 +169,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: हे पुस्तक कसे आहे?
-      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: pustak}}, {surface: कसे, lexemes: [{lexeme: kasa, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: kase}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हे पुस्तक कसे आहे?
@@ -186,7 +183,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी असे बोलतो.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: असे, lexeme: ase, readings: {marathi-transcription: ase}}, {surface: बोलतो, lexemes: [{lexeme: bol,
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: असे, lexeme: ase, readings: {marathi-transcription: ase}}, {surface: बोलतो, lexemes: [{lexeme: bol,
               base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: bolto}}]
       reverse: मी असे बोलतो.
   translations:
@@ -199,7 +196,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू का आलास?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: का, lexeme: ka.why, readings: {marathi-transcription: kā}}, {surface: आलास, lexemes: [{lexeme: ye,
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: का, lexeme: ka.why, readings: {marathi-transcription: kā}}, {surface: आलास, lexemes: [{lexeme: ye,
               base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: ālās}}]
       reverse: |-
         तू का आलास?
@@ -212,7 +209,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो इथे का आहे?
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {
           surface: का, lexeme: ka.why, readings: {marathi-transcription: kā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: तो इथे का आहे?
   translations:
@@ -223,7 +220,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिने असे केले.
-      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: असे,
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: असे,
           lexeme: ase, readings: {marathi-transcription: ase}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
       reverse: तिने असे केले.
   translations:

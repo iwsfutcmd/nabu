@@ -171,7 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rak a kačica idú s ním.
-      tokens: [{surface: Rak, lexemes: [{lexeme: rak, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: s, lexeme: s}, {surface: ním, lexeme: ono, feats: {Case: Ins, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Rak, lexemes: [{lexeme: rak, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: s, lexeme: s}, {surface: ním, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: ins}]}]
       reverse: Rak a kačica idú s ním
   translations:
     en: The crayfish and the duck go with it.
@@ -207,7 +207,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ani ja nechcem ísť.
-      tokens: [{surface: Ani, lexeme: ani}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Ani, lexeme: ani}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
       reverse: (Ani ja nechcem ísť|Ja tiež nechcem ísť)
   translations:
     en: |-
@@ -227,7 +227,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pôjdem i ja.
-      tokens: [{surface: Pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}]
       reverse: Pôjdem (i|aj) ja
   translations:
     en: (I'll|I will) (go|come) too.
@@ -287,7 +287,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: A ty že kam?
-      tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: že, lexeme: že.part}, {surface: kam, lexeme: kam}]
+      tokens: [{surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: že, lexeme: že.part}, {surface: kam, lexeme: kam}]
       reverse: A ty že kam
   translations:
     en: And where are you (going|off to)?
@@ -308,28 +308,28 @@ stories:
       forms:
         sk-Latn/standard:
           text: „Kde ty ideš?“ rečie mu ono.
-          tokens: [{surface: Kde, lexeme: kde}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mu, lexeme: 'on', feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Sing}}, {surface: ono, lexeme: ono, feats: {Case: Nom, Gender: Neut, Number: Sing}}]
+          tokens: [{surface: Kde, lexeme: kde}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: dat}]}, {surface: ono, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: nom}]}]
       translations:
         en: '"Where are you going?" it says to him.'
   - line:
       forms:
         sk-Latn/standard:
           text: „A ty že kde?“ rečie mu on.
-          tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mu, lexeme: ono, feats: {Case: Dat, Gender: Neut, Number: Sing}}, {surface: 'on', lexeme: 'on', feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}]
+          tokens: [{surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mu, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: dat}]}, {surface: 'on', lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: nom}]}]
       translations:
         en: '"And where are you going?" he says to it.'
   - line:
       forms:
         sk-Latn/standard:
           text: „Ja idem na vandrovku!“
-          tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: '"I''m going off wandering!"'
   - line:
       forms:
         sk-Latn/standard:
           text: „A veď ani ja nechcem byť horší od teba; pôjdem i ja!“
-          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: od, lexeme: od}, {surface: teba, lexeme: ty, feats: {Case: Gen, Number: Sing}}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: od, lexeme: od}, {surface: teba, lexemes: [{lexeme: ty, base: true}, {lexeme: gen}]}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}]
       translations:
         en: '"Well, I don''t want to be worse than you either; I''ll come too!"'
   - choose:
@@ -344,7 +344,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Už teda boli dvaja a bolo im hneď smelšie.
-          tokens: [{surface: Už, lexeme: už}, {surface: teda, lexeme: teda}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: dvaja, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: im, lexeme: 'on', feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Plur}}, {surface: hneď, lexeme: hneď}, {surface: smelšie, lexemes: [{lexeme: smelo, base: true}, {lexeme: cmp}]}]
+          tokens: [{surface: Už, lexeme: už}, {surface: teda, lexeme: teda}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: dvaja, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: im, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Plur}}, {lexeme: dat}]}, {surface: hneď, lexeme: hneď}, {surface: smelšie, lexemes: [{lexeme: smelo, base: true}, {lexeme: cmp}]}]
       translations:
         en: So now there were two of them, and at once they felt braver.
   - line:
@@ -363,21 +363,21 @@ stories:
       forms:
         sk-Latn/standard:
           text: „Kde ty ideš?“ opytuje sa vajce.
-          tokens: [{surface: Kde, lexeme: kde}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: opytuje, lexemes: [{lexeme: opytovať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: vajce, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Kde, lexeme: kde}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: opytuje, lexemes: [{lexeme: opytovať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: vajce, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: '"Where are you going?" asks the egg.'
   - line:
       forms:
         sk-Latn/standard:
           text: „A vy že kde?“ rečie táto.
-          tokens: [{surface: A, lexeme: a}, {surface: vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: '"And where are you going?" says she.'
   - line:
       forms:
         sk-Latn/standard:
           text: „My ideme na vandrovku; poď, budeme traja.“
-          tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: poď, lexemes: [{lexeme: poď, base: true}, {lexeme: imp.2sg}]}, {surface: budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}]
+          tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: poď, lexemes: [{lexeme: poď, base: true}, {lexeme: imp.2sg}]}, {surface: budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}]
       translations:
         en: '"We''re going off wandering; come, there''ll be three of us."'
   - line:

@@ -84,7 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo si robil?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
       reverse: Čo (si robil|ste robili)
   translations:
     en: |-
@@ -166,7 +166,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nič som nerobil.
-      tokens: [{surface: Nič, lexeme: nič, feats: {Case: Acc}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nerobil, lexemes: [{lexeme: neg}, {lexeme: robiť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nerobil, lexemes: [{lexeme: neg}, {lexeme: robiť, base: true}, {lexeme: pst.m}]}]
       reverse: (Nič som nerobil|Nerobil som nič|Ja som nič nerobil)
   translations:
     en: |-
@@ -303,7 +303,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo povedal?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: povedal, lexemes: [{lexeme: povedať, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: povedal, lexemes: [{lexeme: povedať, base: true}, {lexeme: pst.m}]}]
       reverse: Čo povedal
   translations:
     en: What did he say?
@@ -354,7 +354,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A čo ste robili?
-          tokens: [{surface: A, lexeme: a}, {surface: čo, lexeme: čo, feats: {Case: Acc}}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: robili, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.pl}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: robili, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.pl}]}]
       translations:
         en: And what did you do?
   - line:
@@ -378,7 +378,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A ty? Čo si robil?
-          tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
       translations:
         en: And you? What did you do?
   - line:

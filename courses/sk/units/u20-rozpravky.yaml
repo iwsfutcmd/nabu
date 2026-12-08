@@ -26,7 +26,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ľudia mu rozprávali rozprávky.
-      tokens: [{surface: Ľudia, lexemes: [{lexeme: človek, base: true}, {lexeme: nom.pl}]}, {surface: mu, lexeme: 'on', feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Sing}}, {surface: rozprávali, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.pl}]}, {surface: rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Ľudia, lexemes: [{lexeme: človek, base: true}, {lexeme: nom.pl}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: dat}]}, {surface: rozprávali, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.pl}]}, {surface: rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: acc.pl}]}]
       reverse: Ľudia mu rozprávali rozprávky
   translations:
     en: People told him (fairy tales|tales|stories).
@@ -35,7 +35,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Babka mi rozprávala rozprávky.
-      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: rozprávala, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.f}]}, {surface: rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: rozprávala, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.f}]}, {surface: rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: acc.pl}]}]
       reverse: Babka mi rozprávala rozprávky
   translations:
     en: |-
@@ -94,7 +94,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dobšinský ich zapísal.
-      tokens: [{surface: Dobšinský, lexemes: [{lexeme: dobšinský, base: true}, {lexeme: nom.sg}]}, {surface: ich, lexeme: ona, feats: {Case: Acc, Gender: Fem, Number: Plur}}, {surface: zapísal, lexemes: [{lexeme: zapísať, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Dobšinský, lexemes: [{lexeme: dobšinský, base: true}, {lexeme: nom.sg}]}, {surface: ich, lexemes: [{lexeme: ona, base: true, feats: {Number: Plur}}, {lexeme: acc}]}, {surface: zapísal, lexemes: [{lexeme: zapísať, base: true}, {lexeme: pst.m}]}]
       reverse: Dobšinský ich zapísal
   translations:
     en: |-
@@ -152,7 +152,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nikto nevie, kto ju napísal.
-      tokens: [{surface: Nikto, lexeme: nikto, feats: {Case: Nom}}, {surface: nevie, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kto, lexeme: kto, feats: {Case: Nom}}, {surface: ju, lexeme: ona, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: nevie, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
       reverse: Nikto nevie kto ju napísal
   translations:
     en: (Nobody|No one) knows who wrote it.
@@ -161,7 +161,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nikto neprišiel.
-      tokens: [{surface: Nikto, lexeme: nikto, feats: {Case: Nom}}, {surface: neprišiel, lexemes: [{lexeme: neg}, {lexeme: prísť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: neprišiel, lexemes: [{lexeme: neg}, {lexeme: prísť, base: true}, {lexeme: pst.m}]}]
       reverse: Nikto neprišiel
   translations:
     en: (Nobody|No one) came.
@@ -170,7 +170,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vieš, kto to napísal?
-      tokens: [{surface: Vieš, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: kto, lexeme: kto, feats: {Case: Nom}}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Vieš, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
       reverse: (Vieš|Viete) kto to napísal
   translations:
     en: Do you know who wrote (it|that|this)?
@@ -179,7 +179,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nikoho nepoznám.
-      tokens: [{surface: Nikoho, lexeme: nikto, feats: {Case: Acc}}, {surface: nepoznám, lexemes: [{lexeme: neg}, {lexeme: poznať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Nikoho, lexemes: [{lexeme: nikto, base: true}, {lexeme: acc}]}, {surface: nepoznám, lexemes: [{lexeme: neg}, {lexeme: poznať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Nikoho nepoznám|Ja nikoho nepoznám|Nepoznám nikoho)
   translations:
     en: |-
@@ -213,7 +213,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Najkrajšia? O vajci, čo išlo na vandrovku.
-          tokens: [{surface: Najkrajšia, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: O, lexeme: o}, {surface: vajci, lexemes: [{lexeme: vajce, base: true}, {lexeme: loc.sg}]}, {surface: čo, lexeme: čo, feats: {Case: Nom}}, {surface: išlo, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.n}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Najkrajšia, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: O, lexeme: o}, {surface: vajci, lexemes: [{lexeme: vajce, base: true}, {lexeme: loc.sg}]}, {surface: čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: išlo, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.n}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: The most beautiful? The one about the egg that went off wandering.
   - line:
@@ -221,7 +221,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Kto ju napísal?
-          tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: ju, lexeme: ona, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
+          tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
       translations:
         en: Who wrote it?
   - line:
@@ -229,7 +229,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nikto. Ľudia ju rozprávali a Dobšinský ju zapísal.
-          tokens: [{surface: Nikto, lexeme: nikto, feats: {Case: Nom}}, {surface: Ľudia, lexemes: [{lexeme: človek, base: true}, {lexeme: nom.pl}]}, {surface: ju, lexeme: ona, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: rozprávali, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.pl}]}, {surface: a, lexeme: a}, {surface: Dobšinský, lexemes: [{lexeme: dobšinský, base: true}, {lexeme: nom.sg}]}, {surface: ju, lexeme: ona, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: zapísal, lexemes: [{lexeme: zapísať, base: true}, {lexeme: pst.m}]}]
+          tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: Ľudia, lexemes: [{lexeme: človek, base: true}, {lexeme: nom.pl}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}, {surface: rozprávali, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.pl}]}, {surface: a, lexeme: a}, {surface: Dobšinský, lexemes: [{lexeme: dobšinský, base: true}, {lexeme: nom.sg}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}, {surface: zapísal, lexemes: [{lexeme: zapísať, base: true}, {lexeme: pst.m}]}]
       translations:
         en: Nobody. People told it, and Dobšinský wrote it down.
   - choose:
@@ -266,7 +266,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Babka, prečítaš mi ju?
-          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: prečítaš, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: ju, lexeme: ona, feats: {Case: Acc, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: prečítaš, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}]
       translations:
         en: Grandma, will you read it to me?
   - line:

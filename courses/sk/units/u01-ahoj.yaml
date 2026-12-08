@@ -8,7 +8,7 @@ cefr: A1
 nodes:
 - {id: sk.u01.ahoj, kind: lesson, introduces: ['lexeme:ahoj', 'lexeme:dobrý-deň', 'lexeme:dobré-ráno', 'lexeme:dobrý-večer', 'lexeme:dovidenia', 'lexeme:lucka', 'lexeme:nom.sg']}
 - {id: sk.u01.dakujem, kind: lesson, introduces: ['lexeme:ďakovať', 'lexeme:prosiť', 'lexeme:áno', 'lexeme:nie', 'lexeme:1sg', 'lexeme:pres']}
-- {id: sk.u01.volam-sa, kind: lesson, introduces: ['lexeme:volať-sa', 'lexeme:sa', 'lexeme:ako', 'lexeme:ja', 'lexeme:ty', 'lexeme:dominik', 'lexeme:a', 'lexeme:2sg']}
+- {id: sk.u01.volam-sa, kind: lesson, introduces: ['lexeme:volať-sa', 'lexeme:sa', 'lexeme:ako', 'lexeme:ja', 'lexeme:ty', 'lexeme:dominik', 'lexeme:a', 'lexeme:2sg', 'lexeme:nom']}
 - {id: sk.u01.ako-sa-mas, kind: lesson, introduces: ['lexeme:mať-sa', 'lexeme:dobre', 'lexeme:veľmi', 'lexeme:aj']}
 - {id: sk.u01.som, kind: lesson, introduces: ['lexeme:byť', 'lexeme:kto', 'lexeme:ten', 'lexeme:tereza', 'lexeme:on', 'lexeme:ona', 'lexeme:3sg']}
 - {id: sk.u01.vy, kind: lesson, introduces: ['lexeme:vy', 'lexeme:pani', 'lexeme:tóthová', 'lexeme:pán', 'lexeme:baláž', 'lexeme:simona', 'lexeme:rudo']}
@@ -171,7 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja sa volám Dominik.
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: sa, lexeme: sa}, {surface: volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         (Ja sa volám|Volám sa) Dominik
         Dominik sa volám
@@ -185,7 +185,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: A ty?
-      tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}]
       reverse: A (ty|vy)
   translations:
     en: |-
@@ -197,7 +197,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ty sa voláš Lucka?
-      tokens: [{surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: voláš, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: sa, lexeme: sa}, {surface: voláš, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       reverse: (Ty sa voláš|Voláš sa|Vy sa voláte|Voláte sa) Lucka
   translations:
     en: |-
@@ -254,7 +254,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aj ja.
-      tokens: [{surface: Aj, lexeme: aj}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Aj, lexeme: aj}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}]
       reverse: Aj ja
   translations:
     en: |-
@@ -266,7 +266,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ďakujem, mám sa dobre. A ty?
-      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mám, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: dobre, lexeme: dobre}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mám, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: dobre, lexeme: dobre}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}]
       reverse: (Ďakujem|Vďaka) (mám sa|ja sa mám) dobre a (ty|vy)
   translations:
     en: (Thank you|Thanks), (I'm|I am) (fine|good|well). And you?
@@ -275,7 +275,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja som Lucka.
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       reverse: (Ja som|Som) Lucka
   translations:
     en: (I'm|I am) Lucka.
@@ -302,7 +302,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kto si?
-      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Kto (si|ste|si ty|ste vy)
   translations:
     en: Who are you?
@@ -311,7 +311,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kto je to?
-      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Kto (je to|to je)
   translations:
     en: |-
@@ -334,7 +334,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona je Tereza.
-      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}]
       reverse: Ona je Tereza
   translations:
     en: (She's|She is) Tereza.
@@ -343,7 +343,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On je Dominik.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
       reverse: On je Dominik
   translations:
     en: (He's|He is) Dominik.
@@ -376,7 +376,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ďakujem, dobre. A vy?
-      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dobre, lexeme: dobre}, {surface: A, lexeme: a}, {surface: vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}]
+      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dobre, lexeme: dobre}, {surface: A, lexeme: a}, {surface: vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}]
       reverse: (Ďakujem|Vďaka) dobre a (vy|ty)
   translations:
     en: |-
@@ -402,7 +402,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vy ste pán Baláž?
-      tokens: [{surface: Vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: pán, lexemes: [{lexeme: pán, base: true}, {lexeme: nom.sg}]}, {surface: Baláž, lexemes: [{lexeme: baláž, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: pán, lexemes: [{lexeme: pán, base: true}, {lexeme: nom.sg}]}, {surface: Baláž, lexemes: [{lexeme: baláž, base: true}, {lexeme: nom.sg}]}]
       reverse: (Vy ste|Ste) pán Baláž
   translations:
     en: Are you Mr Baláž?
@@ -451,7 +451,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý deň. Ja som Lucka. A vy?
-          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}]
       translations:
         en: Hello. I'm Lucka. And you?
   - line:
@@ -459,7 +459,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja som Simona. A to je Rudo.
-          tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: I'm Simona. And this is Rudo.
   - line:
@@ -500,7 +500,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý večer! Kto ste vy?
-          tokens: [{surface: Dobrý, lexeme: dobrý-večer}, {surface: večer, lexeme: dobrý-večer}, {surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-večer}, {surface: večer, lexeme: dobrý-večer}, {surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}]
       translations:
         en: Good evening! Who are you?
   - line:
@@ -513,7 +513,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý večer, pani Tóthová. Ja som Lucka.
-          tokens: [{surface: Dobrý, lexeme: dobrý-večer}, {surface: večer, lexeme: dobrý-večer}, {surface: pani, lexemes: [{lexeme: pani, base: true}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-večer}, {surface: večer, lexeme: dobrý-večer}, {surface: pani, lexemes: [{lexeme: pani, base: true}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}, {surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Good evening, Mrs Tóthová. I'm Lucka.
   - line:
@@ -529,7 +529,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Veľmi dobre, ďakujem. A vy?
-          tokens: [{surface: Veľmi, lexeme: veľmi}, {surface: dobre, lexeme: dobre}, {surface: ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: A, lexeme: a}, {surface: vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}]
+          tokens: [{surface: Veľmi, lexeme: veľmi}, {surface: dobre, lexeme: dobre}, {surface: ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: A, lexeme: a}, {surface: vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}]
       translations:
         en: Very well, thank you. And you?
   - line:

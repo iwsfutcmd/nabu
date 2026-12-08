@@ -523,11 +523,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي بتشربي قهوة؟
-      tokens: [{surface: إنتي, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: بتشربي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: fs.verb}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: بتشربي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: fs.verb}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
       reverse: '[(إنتي|إنتِ)] بتشربي قهوة'
     apc-Latn/arabizi:
       text: enti btishrabi ahwe?
-      tokens: [{surface: enti, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: btishrabi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: fs.verb}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: enti, lexeme: enti}, {surface: btishrabi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: fs.verb}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
       reverse: '[(enti|inti|ente)] (btishrabi|bteshrabi|btshrabi) (ahwe|2ahwe)'
   translations:
     en: |-
@@ -666,11 +666,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتو بتشربوا قهوة؟
-      tokens: [{surface: إنتو, lexeme: ento, feats: {Number: Plur}}, {surface: بتشربوا, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: pl.verb}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: بتشربوا, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: pl.verb}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
       reverse: '[إنتو] (بتشربوا|بتشربو) قهوة'
     apc-Latn/arabizi:
       text: ento btishrabo ahwe?
-      tokens: [{surface: ento, lexeme: ento, feats: {Number: Plur}}, {surface: btishrabo, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: pl.verb}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: ento, lexeme: ento}, {surface: btishrabo, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: pl.verb}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
       reverse: '[(ento|into|entu|intu)] (btishrabo|bteshrabo|btshrabo|btishrabu) (ahwe|2ahwe)'
   translations:
     en: |-
@@ -720,14 +720,14 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتو مأخّرين!
-      tokens: [{surface: إنتو, lexeme: ento, feats: {Number: Plur}}, {surface: مأخّرين, lexemes: [{lexeme: m2akhkhar, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: مأخّرين, lexemes: [{lexeme: m2akhkhar, base: true}, {lexeme: pl}]}]
       reverse: |-
         [إنتو] (مأخّرين|متأخّرين)
         تأخّرتوا
         إنتو تأخّرتوا
     apc-Latn/arabizi:
       text: ento m2akhkhrin!
-      tokens: [{surface: ento, lexeme: ento, feats: {Number: Plur}}, {surface: m2akhkhrin, lexemes: [{lexeme: m2akhkhar, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: ento, lexeme: ento}, {surface: m2akhkhrin, lexemes: [{lexeme: m2akhkhar, base: true}, {lexeme: pl}]}]
       reverse: |-
         [(ento|into|entu)] (m2akhkhrin|m2akhrin|m2a5rin|met2akhkhrin)
         t2akhkharto

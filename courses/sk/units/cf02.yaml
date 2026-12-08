@@ -118,7 +118,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kto je to?
-      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
             {lexeme: nom.sg}]}]
       reverse: Kto je to
   translations:
@@ -134,7 +134,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo je to?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
             {lexeme: nom.sg}]}]
       reverse: Čo je to
   translations:
@@ -166,7 +166,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kto je tam?
-      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
       reverse: Kto je tam
   translations:
     en: |-
@@ -180,7 +180,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo je tu?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Čo je tu
   translations:
     en: |-
@@ -357,8 +357,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On je tu, ale ona nie.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu,
-          lexeme: tu}, {surface: ale, lexeme: ale}, {surface: ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: nie, lexeme: nie}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu,
+          lexeme: tu}, {surface: ale, lexeme: ale}, {surface: ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: nie, lexeme: nie}]
       reverse: On je tu ale ona nie
   translations:
     en: |-
@@ -372,7 +372,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kto je tu, brat alebo sestra?
-      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: brat, lexemes: [
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: brat, lexemes: [
             {lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: alebo, lexeme: alebo}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
       reverse: Kto je tu brat alebo sestra
   translations:
@@ -400,7 +400,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo je toto?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toto, lexemes: [{lexeme: tento, base: true}, {
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toto, lexemes: [{lexeme: tento, base: true}, {
               lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Čo je toto
   translations:

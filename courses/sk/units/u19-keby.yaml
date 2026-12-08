@@ -38,7 +38,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mohli by ste mi pomôcť?
-      tokens: [{surface: Mohli, lexemes: [{lexeme: môcť, base: true}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: pomôcť, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Mohli, lexemes: [{lexeme: môcť, base: true}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: pomôcť, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: inf}]}]
       reverse: (Mohli by ste mi pomôcť|Mohol by si mi pomôcť|Mohla by si mi pomôcť)
   translations:
     en: |-
@@ -84,7 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo by si robil?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
       reverse: Čo by si robil
   translations:
     en: What would you do?
@@ -95,7 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo by si robila?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robila, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robila, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.f}]}]
       reverse: Čo by si robila
   translations:
     en: What would you do?
@@ -212,7 +212,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prišiel som, aby som ti pomohol.
-      tokens: [{surface: Prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: pomohol, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: pomohol, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.m}]}]
       reverse: Prišiel som aby som ti pomohol
   translations:
     en: |-
@@ -225,7 +225,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prišla som, aby som ti pomohla.
-      tokens: [{surface: Prišla, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: pomohla, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Prišla, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: pomohla, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.f}]}]
       reverse: Prišla som aby som ti pomohla
   translations:
     en: |-
@@ -251,7 +251,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Tereza, čo by si robila, keby si vyhrala v lotérii?
-          tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robila, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.f}]}, {surface: keby, lexeme: keby}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: vyhrala, lexemes: [{lexeme: vyhrať, base: true}, {lexeme: pst.f}]}, {surface: v, lexeme: v}, {surface: lotérii, lexemes: [{lexeme: lotéria, base: true}, {lexeme: loc.sg}]}]
+          tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robila, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.f}]}, {surface: keby, lexeme: keby}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: vyhrala, lexemes: [{lexeme: vyhrať, base: true}, {lexeme: pst.f}]}, {surface: v, lexeme: v}, {surface: lotérii, lexemes: [{lexeme: lotéria, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: Tereza, what would you do if you won the lottery?
   - line:
@@ -313,7 +313,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Keby som mala čas, išla by som s tebou.
-          tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mala, lexemes: [{lexeme: mať, base: true}, {lexeme: pst.f}]}, {surface: čas, lexemes: [{lexeme: čas, base: true}, {lexeme: acc.sg}]}, {surface: išla, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tebou, lexeme: ty, feats: {Case: Ins, Number: Sing}}]
+          tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mala, lexemes: [{lexeme: mať, base: true}, {lexeme: pst.f}]}, {surface: čas, lexemes: [{lexeme: čas, base: true}, {lexeme: acc.sg}]}, {surface: išla, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true}, {lexeme: ins}]}]
       translations:
         en: If I had time, I'd go with you.
   - line:

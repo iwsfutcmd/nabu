@@ -132,7 +132,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo chce?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Čo chce
   translations:
     en: |-
@@ -160,7 +160,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpime mu knihu.
-      tokens: [{surface: Kúpime, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mu, lexeme: 'on', feats: {Case: Dat, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: knihu,
+      tokens: [{surface: Kúpime, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: dat}]}, {surface: knihu,
           lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Kúpime mu knihu
   translations:
@@ -180,7 +180,7 @@ sentences:
     sk-Latn/standard:
       text: To je darček pre teba.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: darček,
-          lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+          lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: teba, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}]
       reverse: To je darček pre teba
   translations:
     en: |-
@@ -296,7 +296,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Máš pre mňa darček?
-          tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}, {surface: darček,
+          tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexemes: [{lexeme: ja, base: true}, {lexeme: acc}]}, {surface: darček,
               lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Do you have a present for me?

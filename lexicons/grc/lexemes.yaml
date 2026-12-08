@@ -165,6 +165,13 @@ lexemes:
   - {form: εται, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}, base: {ends: ομαι}}  # REVIEW: rule:grc-present-middle|3sg (CGCG 12.4)
   - {form: εται, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres, Voice: Mid}}}  # REVIEW: rule:grc-present-mp|3sg (CGCG 12.4)
   - {form: ει, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|3sg (CGCG 12.3, 12.7)
+- id: lexeme:acc
+  realises: {Case: Acc}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'the object (accusative): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:acc.pl
   realises: {Case: Acc, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
@@ -464,6 +471,13 @@ lexemes:
   gloss: {en: 'Darius (Darius II, king of Persia, 424–404 BCE)'}
   form: Δᾱρεῖος
   spelled: {grc-Grek/polytonic: [Δαρεῖος]}
+- id: lexeme:dat
+  realises: {Case: Dat}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'to, for (dative): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:dat.pl
   realises: {Case: Dat, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
@@ -765,6 +779,13 @@ lexemes:
   spelled: {grc-Grek/polytonic: [γε]}
   allomorphs:
   - {spelled: {grc-Grek/polytonic: [γ’]}}
+- id: lexeme:gen
+  realises: {Case: Gen}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'of (genitive): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:gen.pl
   realises: {Case: Gen, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
@@ -1199,6 +1220,13 @@ lexemes:
   gloss: {en: 'neuter: no ending of its own (σοφὸν τέκνον, τό)'}
   allomorphs:
   - {form: ''}  # REVIEW: a zero; the ending after it reads it
+- id: lexeme:nom
+  realises: {Case: Nom}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'the subject (nominative): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:nom.pl
   realises: {Case: 'Nom,Voc', Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
@@ -1787,6 +1815,13 @@ lexemes:
   gloss: {en: third}
   form: τρῐ́τος
   spelled: {grc-Grek/polytonic: [τρίτος]}
+- id: lexeme:voc
+  realises: {Case: Voc}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'calling someone (vocative): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:voc.sg
   realises: {Case: Voc, Number: Sing}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}

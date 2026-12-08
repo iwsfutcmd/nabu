@@ -534,13 +534,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي فاضية بكرا؟
-      tokens: [{surface: إنتي, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: بكرا, lexeme: bukra}]
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: بكرا, lexeme: bukra}]
       reverse: |-
         [إنتي] فاضية (بكرا|بكرة)
         بكرا فاضية
     apc-Latn/arabizi:
       text: enti fadye bukra?
-      tokens: [{surface: enti, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: fadye, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: bukra, lexeme: bukra}]
+      tokens: [{surface: enti, lexeme: enti}, {surface: fadye, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: bukra, lexeme: bukra}]
       reverse: |-
         [(enti|inti)] (fadye|fadie|fadyi|fadya) (bukra|bokra|bukrah)
         bukra fadye
@@ -553,11 +553,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتو فاضيين بكرا؟
-      tokens: [{surface: إنتو, lexeme: ento, feats: {Number: Plur}}, {surface: فاضيين, lexemes: [{lexeme: fadi, base: true}, {lexeme: pl}]}, {surface: بكرا, lexeme: bukra}]
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: فاضيين, lexemes: [{lexeme: fadi, base: true}, {lexeme: pl}]}, {surface: بكرا, lexeme: bukra}]
       reverse: '[إنتو] فاضيين (بكرا|بكرة)'
     apc-Latn/arabizi:
       text: ento fadyin bukra?
-      tokens: [{surface: ento, lexeme: ento, feats: {Number: Plur}}, {surface: fadyin, lexemes: [{lexeme: fadi, base: true}, {lexeme: pl}]}, {surface: bukra, lexeme: bukra}]
+      tokens: [{surface: ento, lexeme: ento}, {surface: fadyin, lexemes: [{lexeme: fadi, base: true}, {lexeme: pl}]}, {surface: bukra, lexeme: bukra}]
       reverse: '[(ento|into|entu)] (fadyin|fadyeen|fadiyin|fadiyeen) (bukra|bokra|bukrah)'
   translations:
     en: |-
@@ -666,10 +666,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: مايا، إِنْتي فاضْيِة نْهار السَّبِت؟
-          tokens: [{surface: مايا, lexeme: maya}, {surface: إِنْتي, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: فاضْيِة, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: نْهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: السَّبِت, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: sabt, surface: سَّبِت, base: true, n: 6}, {lexeme: sg}]}]
+          tokens: [{surface: مايا, lexeme: maya}, {surface: إِنْتي, lexeme: enti}, {surface: فاضْيِة, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: نْهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: السَّبِت, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: sabt, surface: سَّبِت, base: true, n: 6}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: Maya, enti fadye nhar el sabt?
-          tokens: [{surface: Maya, lexeme: maya}, {surface: enti, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: fadye, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: nhar, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: sabt, lexemes: [{lexeme: sabt, base: true, n: 6}, {lexeme: sg}]}]
+          tokens: [{surface: Maya, lexeme: maya}, {surface: enti, lexeme: enti}, {surface: fadye, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: nhar, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: sabt, lexemes: [{lexeme: sabt, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: Maya, are you free on Saturday?
   - line:

@@ -264,11 +264,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نحنا منحبّ البحر.
-      tokens: [{surface: نحنا, lexeme: nehna, feats: {Number: Plur}}, {surface: منحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: 7abb, base: true}]}, {surface: البحر, lexemes: [{lexeme: el, surface: ال, n: 3, head: 4, rel: det}, {lexeme: ba7r, surface: بحر, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: نحنا, lexeme: nehna}, {surface: منحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: 7abb, base: true}]}, {surface: البحر, lexemes: [{lexeme: el, surface: ال, n: 3, head: 4, rel: det}, {lexeme: ba7r, surface: بحر, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[(نحنا|نحن)] منحبّ البحر'
     apc-Latn/arabizi:
       text: ne7na mn7ebb el ba7r.
-      tokens: [{surface: ne7na, lexeme: nehna, feats: {Number: Plur}}, {surface: mn7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: 7abb, base: true}]}, {surface: el, lexeme: el, n: 3, head: 4, rel: det}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: ne7na, lexeme: nehna}, {surface: mn7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: 7abb, base: true}]}, {surface: el, lexeme: el, n: 3, head: 4, rel: det}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[(ne7na|na7na|nehna)] (mn7ebb|mn7eb) (el|l|il) (ba7r|ba7er|bahr)'
   translations:
     en: We (love|like) the (sea|beach).
@@ -601,11 +601,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتو رايحين عالسهرة؟
-      tokens: [{surface: إنتو, lexeme: ento, feats: {Number: Plur}}, {surface: رايحين, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: عالسهرة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sahra, surface: سهرة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: رايحين, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: عالسهرة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sahra, surface: سهرة, base: true, n: 5}, {lexeme: sg}]}]
       reverse: '[إنتو] رايحين (عالسهرة|ع السهرة|على السهرة)'
     apc-Latn/arabizi:
       text: ento ray7in 3al sahra?
-      tokens: [{surface: ento, lexeme: ento, feats: {Number: Plur}}, {surface: ray7in, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true, n: 3, head: 5, rel: case}, {lexeme: el, surface: l, n: 4, head: 5, rel: det}]}, {surface: sahra, lexemes: [{lexeme: sahra, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: ento, lexeme: ento}, {surface: ray7in, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true, n: 3, head: 5, rel: case}, {lexeme: el, surface: l, n: 4, head: 5, rel: det}]}, {surface: sahra, lexemes: [{lexeme: sahra, base: true, n: 5}, {lexeme: sg}]}]
       reverse: '[(ento|into|entu)] (ray7in|rayhin|raye7in) (3al|3a l|3a el) (sahra|sahre|sahrah)'
   translations:
     en: Are you going to the (party|get-together)?
@@ -616,11 +616,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي رايحة عالسهرة؟
-      tokens: [{surface: إنتي, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: رايحة, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: عالسهرة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sahra, surface: سهرة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: رايحة, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: عالسهرة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sahra, surface: سهرة, base: true, n: 5}, {lexeme: sg}]}]
       reverse: '[إنتي] رايحة (عالسهرة|ع السهرة|على السهرة)'
     apc-Latn/arabizi:
       text: enti ray7a 3al sahra?
-      tokens: [{surface: enti, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: ray7a, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true, n: 3, head: 5, rel: case}, {lexeme: el, surface: l, n: 4, head: 5, rel: det}]}, {surface: sahra, lexemes: [{lexeme: sahra, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: enti, lexeme: enti}, {surface: ray7a, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true, n: 3, head: 5, rel: case}, {lexeme: el, surface: l, n: 4, head: 5, rel: det}]}, {surface: sahra, lexemes: [{lexeme: sahra, base: true, n: 5}, {lexeme: sg}]}]
       reverse: '[(enti|inti)] (ray7a|rayha|raye7a) (3al|3a l|3a el) (sahra|sahre|sahrah)'
   translations:
     en: Are you going to the (party|get-together)?

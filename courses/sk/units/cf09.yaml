@@ -89,7 +89,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On bude písať.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: písať,
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: písať,
           lexemes: [{lexeme: písať, base: true}, {lexeme: inf}]}]
       reverse: On bude písať
   translations:
@@ -270,7 +270,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On by chcel ísť.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: chcel, lexemes: [
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: chcel, lexemes: [
             {lexeme: chcieť, base: true}, {lexeme: pst.m}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
       reverse: On by chcel ísť
   translations:
@@ -339,7 +339,7 @@ sentences:
     sk-Latn/standard:
       text: Ak môžeš, choď so mnou.
       tokens: [{surface: Ak, lexeme: ak}, {surface: môžeš, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: choď, lexemes: [{lexeme: ísť, base: true}, {lexeme: imp.2sg}]},
-        {surface: so, lexeme: s}, {surface: mnou, lexeme: ja, feats: {Case: Ins, Number: Sing}}]
+        {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true}, {lexeme: ins}]}]
       reverse: Ak môžeš choď so mnou
   translations:
     en: |-

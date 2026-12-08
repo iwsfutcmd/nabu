@@ -42,7 +42,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मला एक भाऊ आहे.
-      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: एक, lexeme: ek, readings: {
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: एक, lexeme: ek, readings: {
             marathi-transcription: ek}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true},
             {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: मला एक भाऊ आहे.
@@ -54,7 +54,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मला दोन बहिणी आहेत.
-      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: दोन, lexeme: don, readings: {
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: दोन, lexeme: don, readings: {
             marathi-transcription: don}}, {surface: बहिणी, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: bahiṇī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true},
             {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: मला दोन बहिणी आहेत.
@@ -66,7 +66,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याला तीन मित्र आहेत.
-      tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
+      tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
         {surface: तीन, lexeme: tin, readings: {marathi-transcription: tīn}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mitra}}, {surface: आहेत,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: त्याला तीन मित्र आहेत.
@@ -117,7 +117,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिला सात मैत्रिणी आहेत.
-      tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: सात,
+      tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: सात,
           lexeme: sat, readings: {marathi-transcription: sāt}}, {surface: मैत्रिणी, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: maitriṇī}}, {surface: आहेत,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: तिला सात मैत्रिणी आहेत.
@@ -189,7 +189,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुला किती भाऊ आहेत?
-      tokens: [{surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tulā}}, {surface: किती, lexeme: kiti, readings: {
+      tokens: [{surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tulā}}, {surface: किती, lexeme: kiti, readings: {
             marathi-transcription: kitī}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: bhāū}}, {surface: आहेत, lexemes: [{lexeme: as, base: true},
             {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: तुला किती भाऊ आहेत?
@@ -264,7 +264,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: हा दुसरा मित्र आहे.
-      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: दुसरा, lexemes: [{lexeme: dusra, base: true}, {lexeme: m}, {lexeme: dir.sg}],
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: दुसरा, lexemes: [{lexeme: dusra, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: dusrā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हा दुसरा मित्र आहे.

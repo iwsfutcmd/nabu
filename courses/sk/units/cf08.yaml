@@ -115,7 +115,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On tu bol.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: tu, lexeme: tu}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: tu, lexeme: tu}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}]
       reverse: On tu bol
   translations:
     en: He was here.
@@ -127,7 +127,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona tam bola.
-      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: tam, lexeme: tam}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: tam, lexeme: tam}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}]
       reverse: Ona tam bola
   translations:
     en: She was there.
@@ -154,7 +154,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Oni boli v škole.
-      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: v, lexeme: v},
+      tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: v, lexeme: v},
         {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
       reverse: Oni boli v škole
   translations:
@@ -221,7 +221,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo si robil včera?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true},
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true},
             {lexeme: pst.m}]}, {surface: včera, lexeme: včera}]
       reverse: Čo si robil včera
   translations:
@@ -253,7 +253,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On hovoril o bratovi.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: hovoril, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pst.m}]}, {surface: o, lexeme: o},
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: hovoril, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pst.m}]}, {surface: o, lexeme: o},
         {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: loc.sg}]}]
       reverse: On hovoril o bratovi
   translations:
@@ -304,7 +304,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona nečítala tú knihu.
-      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: nečítala, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: tú, lexemes: [
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: nečítala, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: tú, lexemes: [
             {lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Ona nečítala tú knihu
   translations:
