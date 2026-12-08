@@ -706,6 +706,12 @@ def _unknown_feature(c: Course) -> None:
     uz_form(c, 2)["tokens"][1]["feats"] = {"Number": "Plur"}
 
 
+def _redundant(c: Course) -> None:
+    """talaba cites itself in the cell every noun of the language is cited in."""
+    c["own"]["language"].update(features={"Number": ["Sing"]}, citation={"NOUN": {"Number": "Sing"}})
+    entry(c, "lexeme:talaba")["citation"] = {"Number": "Sing"}
+
+
 def _no_kind(c: Course) -> None:
     """An entry with neither a part of speech, a value it realises nor a head."""
     del entry(c, "lexeme:men")["pos"]
@@ -1395,6 +1401,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "lexicon.part": (
         "A lexeme made of a base the lexicon does not have.",
         m(lambda c: entry(c, "lexeme:talaba").update(base="lexeme:nothing")),
+    ),
+    "lexicon.redundant": (
+        "An entry whose citation is its category's.",
+        m(_redundant),
     ),
     "lexicon.order": (
         "A lexicon whose entries are not sorted by id.",

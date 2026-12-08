@@ -177,6 +177,48 @@ class Language:
                 out[feature] = str(d.gives[feature])
         return dict(sorted(out.items()))
 
+    def redundant(self, entry: Lexeme) -> list[tuple[tuple[str | int, ...], str]]:
+        """What an entry stores that the language already gives (the owner, 2026-12-08: store as
+        little as we can, derive as much as we can), each with where it stands in the entry: a
+        lexical feature a default gives it, a value stored on a feature it also `chooses`, a
+        `citation` that is its category's, and a form in its citation cell spelled as its lemma."""
+        out: list[tuple[tuple[str | int, ...], str]] = []
+        pos = None if entry.pos is None else str(entry.pos)
+        stored = {str(k): str(v) for k, v in (entry.feats or {}).items()}
+        for feature in self.own_features(entry):
+            if feature not in stored:
+                continue
+            d = default_for(self.declared.defaults or [], pos, self.shown(entry), feature)
+            if d is not None and str(d.gives[feature]) == stored[feature]:
+                out.append((("feats",), f"{feature}={stored[feature]}, which default {d.id} gives"))
+        for feature in entry.chooses or []:
+            if str(feature) in stored:
+                out.append((("feats",), f"{feature}, which its tokens choose"))
+        categories = {
+            str(k): {str(a): str(b) for a, b in v.items()}
+            for k, v in (self.declared.citation or {}).items()
+        }
+        own = (
+            None if entry.citation is None else {str(k): str(v) for k, v in entry.citation.items()}
+        )
+        if own is not None and pos is not None and own == categories.get(pos):
+            out.append((("citation",), f"a citation, {pos}'s own"))
+        cell = own if own is not None else categories.get(pos or "")
+        lemma = {str(o): [str(x) for x in v][:1] for o, v in (entry.spelled or {}).items()}
+        for i, form in enumerate(entry.forms or []):
+            feats = {str(k): str(v) for k, v in (form.feats or {}).items()}
+            spelled = {str(o): [str(x) for x in v][:1] for o, v in (form.spelled or {}).items()}
+            if (
+                cell is not None
+                and feats == cell
+                and form.form is None
+                and form.stem is None
+                and spelled
+                and all(lemma.get(o) == x for o, x in spelled.items())
+            ):
+                out.append((("forms", i), "a form in its citation cell spelled as its lemma"))
+        return out
+
     def parts(self, entry: Lexeme) -> list[str]:
         """An entry's parts beyond itself (ADR 0146: every part no rule gives): a lexical feature
         of its category that it stores, since no default gives it."""
