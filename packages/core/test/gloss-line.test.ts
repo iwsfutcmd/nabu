@@ -122,6 +122,23 @@ describe("segmentSpelling (ADR 0164)", () => {
     expect(segmentSpelling(speller("apc", "apc-Latn.arabizi"), "اِسْمِ+ي", "esmi")).toBeUndefined();
   });
 
+  it("takes a run's last letter in the shape the word writes it in, where the orthography shapes letters by position", () => {
+    // מִמֶּ spelled alone ends in ם; inside מִמֶּנּוּ the same letter is מ (hbo-Hebr's final-letter `map`).
+    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "מִמֶּ\u05AB+נּוּ", "מִמֶּנּוּ")).toEqual(["מִמֶּ", "נּוּ"]);
+    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "הִנֵּ\u05AB+נִי", "הִנֵּנִי")).toEqual(["הִנֵּ", "נִי"]);
+  });
+
+  it("reads a run in any of its free spellings (a long vowel's letter left out)", () => {
+    // The lexical אֲדוֹן writes ô's vav; the Codex's אֲדֹנִי leaves it out (hbo-Hebr's `defective` alternative).
+    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "אֲדוֹןִ֫+י", "אֲדֹנִי")).toEqual(["אֲדֹנִ", "י"]);
+  });
+
+  it("gives a piece that a free spelling writes as a mark alone no letters", () => {
+    // The plural's -û written defectively, the qibbuts on the stem's last letter: the piece writes nothing here.
+    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "תְ+מִית+וּ֫+הוּ", "תְּמִיתֻהוּ")).toEqual(["תְּ", "מִיתֻ", "", "הוּ"]);
+    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "יְ+נַחֲמ+וּ֫+נִי", "יְנַחֲמֻנִי")).toEqual(["יְ", "נַחֲמֻ", "", "נִי"]);
+  });
+
   it("gives a word of one piece whole", () => {
     expect(segmentSpelling(speller("es", "es-Latn.standard"), "casa", "casa")).toEqual(["casa"]);
   });

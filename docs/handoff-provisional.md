@@ -41,7 +41,7 @@ republish it. The generator script was session scratch and is gone.
 | es | 0 | Done 2026-12-05: *tener que* and *palma real* are listed items whose form is their parts' (ADR 0145) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
 | grc | 0 | Done 2026-12-05: the aorist is Aspect=Perf + Tense=Past (UD PROIEL), `aor.stem` for its imperative and infinitive, participles decline (docs/rules/grc.md, "Provisional at zero") | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
 | apc | 0 | Done 2026-12-04: colours, 7abibi, the phrases, broken plurals as classes; 0 pinned in the lexicon (2026-12-05: nise by rule) | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
-| hbo | 0, from 1,066 (2026-12-05); 0 pinned in the lexicon | Every noun and verb given or listed (docs/rules/hbo.md, "The last nouns", "The last verbs", "The free variants"); next: irregulars to a minimum | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
+| hbo | 0, from 1,066 (2026-12-05); 0 pinned in the lexicon | Every noun and verb given or listed (docs/rules/hbo.md, "The last nouns", "The last verbs", "The free variants"); irregulars to a minimum done 2026-12-07: 269 to 57 listed ("Irregulars to a minimum") | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
 
 All other course languages have none.
 
@@ -85,13 +85,15 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
   (2026-12-06, the owner's A, B, C and bi). A: the case words merge onto a pronoun, one form each (si, i, ce, suwe end in
   an unstable n, class `unstable-n`; n as m before b; bi's and be's stems min-, men- listed); B: the -su commands are class `imp-su`; C: a noun's final n drops before the plural (a
   rewrite); bi (there is) a lexeme of its own, `bi.ex` (docs/rules/mnc.md). Left: the pronoun stems min-, men- (126),
-  jimbi, jembi, gajimbi, bahambi, bimbi's bisi-. The generator's specs in the library (nabu/notes/mnc/generator)
-  are stale for these tokens.
+  jimbi, jembi, gajimbi, bahambi, bimbi's bisi- (the floor: suppletive stems). The generator in the library
+  (nabu/notes/mnc/generator) writes all of it again (2026-12-08); cf06 gained bihe (bimbi taught in the closed phase).
 - **hbo** (explainer https://claude.ai/artifact/a68cbab0-da36-45d7-b170-a62e6d9d9249): 269 to 177 listed tokens
   (2026-12-06): הָלַךְ states `i-yod`; the owner's A to D: the article listed in its tokens, אָב/אָח class `construct-i`,
   מָה chosen by the next word (`nextText`), לָ before a stressed syllable a rule; free variants 101 to 3
   (docs/rules/hbo.md, "Irregulars to a minimum").
-  E (2026-12-07): הִנְנִי, in pause הִנֵּנִי, an allomorph by context; 166 listed. Next: F to I (the round-two page,
+  E (2026-12-07): הִנְנִי, in pause הִנֵּנִי, an allomorph by context; 166 listed. F: הָלַךְ's imperative, the
+  lengthened imperative a lexeme (`impv.long`); 144 listed. G (2026-12-07): every regular one left: 63 listed. H: the energic nun a
+  lexeme (`energic`), s.07.12 the Codex's הִנֶּנִּי בְנִי: 58 listed. The gentilic's plural -îm (-iyyîm free): 57, the rest real irregulars (docs/rules/hbo.md). Was: G to I (the round-two page,
   https://claude.ai/artifact/MZqw4Gv2AbWQQULbT3ooQC).
 
 ## The owner's answers (2026-12-04)
@@ -103,28 +105,21 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
 - grc: give the aorist the Aspect value UD's Ancient Greek treebanks use, and split `aor` from mood.
 - apc: broken plurals as radicals + pattern classes (Kline); 7abibi as 7abib + poss-1sg (done).
 
-## Open questions for the owner (unanswered as of this handoff)
+## Open questions for the owner
 
-- **hbo:**
-  - Is it fine for plurals like bāttîm, bānîm and ʾănāšîm to stay irregular?
-  - Should hbo go first, or the small languages?
-- **apc:**
-  - Broken plurals as pattern classes, or left irregular?
-  - 7abibi as 7abib + poss-1sg?
-- **grc:** an aspect value for the aorist (after checking UD AG)?
-- **es:**
-  - *tener que* as words + a rule, or a phrase?
-  - es pronouns: one lexeme per form (now) or per person like sk (mine offered, not answered).
-- **bar:** the two spellings.
+Updated 2026-12-07. Answered since 2026-12-04 and done: hbo's irregular plurals stay listed (bāttîm, bānîm,
+ʾănāšîm: suppletive), the small languages went first, apc's broken plurals are pattern classes and 7abibi is 7abib +
+poss-1sg, grc's aorist is Aspect=Perf + Tense=Past, es *tener que* is a listed item whose form is its parts, bar's two
+spellings by Moser.
+
+- **es:** pronouns as one lexeme per form (now) or per person, as sk's are (offered, not answered).
 
 ## Tasks
 
-- Provisional → 0, small items: uz is done, apc's colours and 7abibi are done; bar waits on an answer; grc is answered.
-- Phrases: es tener-que done; palma-real left; apc's 3a-albak, shu-bak, 3mol-ma3rouf and salemtak done (2026-12-04);
-  allah-ybarek a fixed lexeme (its feminine listed), kell-sene its words + rule:kell-sene (the owner, 2026-12-04).
-- apc broken plurals (done 2026-12-04).
-- hbo.
-- Then irregular → minimum, per language.
+- Provisional → 0: done in every language (the table above).
+- Irregular → minimum (above, "Irregulars (listed)"): mnc done (144 listed: the pronoun stems min-, men-,
+  and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). Next, the others by size:
+  sk 1,185, mr 1,064, es 877, grc 435, bar 400, fa 327, apc 38, chg 13, uz 2 (listed tokens on 2026-12-06).
 
 ## Done earlier in this chat (on main)
 

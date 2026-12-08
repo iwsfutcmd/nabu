@@ -99,9 +99,11 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     expect([...echale.matchAll(/formsOf/gu)]).toHaveLength(2);
   });
 
-  it("runs a form's several spellings in their own direction, so the rule between them falls between them (hbo לֶךְ, לְכָה)", () => {
+  it("runs a form's several spellings in their own direction, so the rule between them falls between them (hbo יַאֲרִיכוּ, יַאֲרִכוּן)", () => {
     const hbo = loadCourse("hbo");
-    const html = render(<Content course={hbo} tap={tapOf(hbo, "lexeme:halakh")} />);
+    // הֶאֱרִיךְ's imperfect plural, with the paragogic nun and without (JM § 44e); הָלַךְ's imperative was the example
+    // until its free forms went (2026-12-07).
+    const html = render(<Content course={hbo} tap={tapOf(hbo, "lexeme:heerikh")} />);
     const ways = [...html.matchAll(/<span[^>]*data-form-ways="(\d+)"[^>]*>/gu)];
     const several = ways.filter((m) => Number(m[1]) > 1);
     expect(several.length).toBeGreaterThan(0);

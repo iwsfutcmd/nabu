@@ -8399,6 +8399,9 @@
             "lexeme": "lexeme:ms.verb"
           },
           {
+            "lexeme": "lexeme:energic"
+          },
+          {
             "lexeme": "lexeme:sfx-2ms"
           }
         ]
@@ -8406,21 +8409,25 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וִ+יחֻנֶּ֫+ךָּ",
-          "status": "listed",
-          "listed": "lexeme:hanan|form:Aspect=Imp;Gender=Masc;Mood=Jus;Number=Sing;Person=3;VerbForm=Fin",
+          "form": "וִ+י+חֻנֶּ֫++ךָּ",
+          "status": "given",
           "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "kaf"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "prefix"
+            },
             {
               "rule": "rule:hbo-conjunction",
               "branch": "yod"
-            },
-            {
-              "rule": "rule:hbo-energic"
             }
           ]
         }
       },
-      "note": "s.20.28: וִיחֻנֶּךָּ, the jussive's energic stem listed (JM § 61f), the conjunction's yod by rule."
+      "note": "s.20.28: וִיחֻנֶּךָּ, the geminate's jussive stem before a suffix (JM § 82) with the energic nun (JM § 61f); the conjunction's yod after the prefix's reduction."
     },
     {
       "id": "realise/hbo/conjunction/he/s.06.31",
@@ -8748,6 +8755,9 @@
             "lexeme": "lexeme:yiqtol"
           },
           {
+            "lexeme": "lexeme:energic"
+          },
+          {
             "lexeme": "lexeme:sfx-2ms"
           }
         ]
@@ -8755,16 +8765,17 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אַרְאֶ֫+ךָּ",
-          "status": "listed",
+          "form": "אַ+רְאֶ֫++ךָּ",
+          "status": "given",
           "steps": [
             {
-              "rule": "rule:hbo-energic"
+              "rule": "rule:hbo-energic",
+              "branch": "kaf"
             }
           ]
         }
       },
-      "note": "s.06.19: אַרְאֶךָּ, its energic stem listed (JM § 61f)."
+      "note": "s.06.19: אַרְאֶךָּ, the energic nun gone into the suffix's ך (JM § 61f)."
     },
     {
       "id": "realise/hbo/assimilation/s.04.24",
@@ -9793,7 +9804,7 @@
         "ok": true,
         "value": {
           "form": "אֹתִ֫+י",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -9801,7 +9812,7 @@
           ]
         }
       },
-      "note": "אֹתִי (JM § 103; the et stems listed, REVIEW)."
+      "note": "אֹתִי (JM § 103; אֵת's stems are its allomorphs, REVIEW)."
     },
     {
       "id": "realise/hbo/light-prep/et+sfx-2ms",
@@ -9823,7 +9834,7 @@
         "ok": true,
         "value": {
           "form": "אֹתְ+ךָ֫",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -9831,7 +9842,7 @@
           ]
         }
       },
-      "note": "אֹתְךָ (JM § 103; the et stems listed, REVIEW)."
+      "note": "אֹתְךָ (JM § 103; אֵת's stems are its allomorphs, REVIEW)."
     },
     {
       "id": "realise/hbo/light-prep/et+sfx-3fs",
@@ -9853,7 +9864,7 @@
         "ok": true,
         "value": {
           "form": "אֹתָ֫+הּ",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -9861,7 +9872,7 @@
           ]
         }
       },
-      "note": "אֹתָהּ (JM § 103; the et stems listed, REVIEW)."
+      "note": "אֹתָהּ (JM § 103; אֵת's stems are its allomorphs, REVIEW)."
     },
     {
       "id": "realise/hbo/light-prep/et+sfx-2mp",
@@ -9883,7 +9894,7 @@
         "ok": true,
         "value": {
           "form": "אֶתְ+כֶ֫ם",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -9891,7 +9902,7 @@
           ]
         }
       },
-      "note": "אֶתְכֶם (JM § 103; the et stems listed, REVIEW)."
+      "note": "אֶתְכֶם (JM § 103; אֵת's stems are its allomorphs, REVIEW)."
     },
     {
       "id": "realise/hbo/light-prep/et+sfx-3mp",
@@ -9913,7 +9924,7 @@
         "ok": true,
         "value": {
           "form": "אֹתָ֫+ם",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -9921,7 +9932,7 @@
           ]
         }
       },
-      "note": "אֹתָם (JM § 103; the et stems listed, REVIEW)."
+      "note": "אֹתָם (JM § 103; אֵת's stems are its allomorphs, REVIEW)."
     },
     {
       "id": "realise/hbo/light-prep/le+sfx-3ms",
@@ -10538,11 +10549,11 @@
         "ok": true,
         "value": {
           "form": "עָלָ֫+יו",
-          "status": "listed",
+          "status": "given",
           "steps": []
         }
       },
-      "note": "עָלָיו ʿālāw: עַל's stem before a suffix, listed (its pretonic qamets: JM § 103m; REVIEW)."
+      "note": "עָלָיו ʿālāw: עַל's stem before a suffix, an allomorph (its pretonic qamets: JM § 103m; REVIEW)."
     },
     {
       "id": "realise/hbo/prep/plural-series-pause",
@@ -10567,7 +10578,10 @@
         "ok": true,
         "value": {
           "form": "אַחֲרָ֫+יִך",
-          "status": "listed",
+          "status": "given",
+          "free": [
+            "אַחֲרֵי"
+          ],
           "steps": [
             {
               "rule": "rule:hbo-pause",
@@ -10958,7 +10972,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "דְבָרֶ֫+יךָ",
+          "form": "דְבָרֶ֫+י+ךָ",
           "status": "given",
           "steps": [
             {
@@ -10999,7 +11013,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֱלֹהֵ֫+ינוּ",
+          "form": "אֱלֹהֵ֫י+נוּ",
           "status": "given",
           "steps": [
             {
@@ -11036,7 +11050,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "בָנֶ֫+יךָ",
+          "form": "בָנֶ֫י+ךָ",
           "status": "listed",
           "steps": [
             {
@@ -11074,7 +11088,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "רַגְלֶ֫+יךָ",
+          "form": "רַגְלֶ֫+י+ךָ",
           "status": "given",
           "steps": [
             {
@@ -11118,7 +11132,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֱלֹהָ֫+י",
+          "form": "אֱלֹהָ֫י+",
           "status": "given",
           "steps": [
             {
@@ -11315,7 +11329,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "נְעָלֶ֫+יךָ",
+          "form": "נְעָלֶ֫+י+ךָ",
           "status": "given",
           "steps": [
             {
@@ -11463,7 +11477,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "עֵיןָ֫+יו",
+          "form": "עֵיןָ֫+י+ו",
           "status": "given",
           "steps": [
             {
@@ -12575,39 +12589,6 @@
       "note": "וַיִּקַּח wayyiqqaḥ: the I-nun imperfect (JM § 72j). REVIEW."
     },
     {
-      "id": "realise/hbo/stated-class/halakh/impv",
-      "op": "realise-token",
-      "args": {
-        "lang": "hbo",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:halakh",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:impv"
-          },
-          {
-            "lexeme": "lexeme:ms.verb"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "לֶך",
-          "status": "listed",
-          "free": [
-            "לֵך",
-            "לְכָה"
-          ],
-          "steps": []
-        }
-      },
-      "note": "לֵךְ lēḵ, the I-yod imperative, beside לֶךְ and לְכָה: three free forms, the cell's own (JM § 75g, 48d). REVIEW."
-    },
-    {
       "id": "realise/hbo/stated-class/halakh/yiqtol",
       "op": "realise-token",
       "args": {
@@ -12773,8 +12754,7 @@
         "ok": true,
         "value": {
           "form": "וַ+יַּ֫+רְא",
-          "status": "listed",
-          "listed": "lexeme:raah|stem:ـַרְא",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
@@ -12786,7 +12766,7 @@
           ]
         }
       },
-      "note": "וַיַּרְא wayyar (Gn 1:4): רָאָה's apocopated stem, listed (JM § 79i, p. 191); the vav and its doubling by rule."
+      "note": "וַיַּרְא wayyar (Gn 1:4): a III-he verb whose second radical is alef, quiescent: the prefix's a (a stem template by root class; JM § 79i, p. 191). REVIEW."
     },
     {
       "id": "realise/hbo/wayyiqtol/listed-stem-hayah",
@@ -12814,8 +12794,7 @@
         "ok": true,
         "value": {
           "form": "וַ+יְ+הִ֫י",
-          "status": "listed",
-          "listed": "lexeme:hayah|stem:ـְהִי",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -12823,7 +12802,7 @@
           ]
         }
       },
-      "note": "וַיְהִי wayhî (Gn 1:3): הָיָה's apocopated stem, listed (JM § 79i, p. 191)."
+      "note": "וַיְהִי wayhî (Gn 1:3): a III-he verb whose second radical is yod: not segholised, the yod a vowel (a stem template by root class; JM § 79i, p. 191). REVIEW."
     },
     {
       "id": "realise/hbo/pause/alef-verb",
@@ -13456,7 +13435,7 @@
           ]
         }
       },
-      "note": "יַאֲרִיכוּ: a guttural first radical takes hataf patah in the hiphil imperfect (JM § 68); the paragogic -ûn (יַאֲרִכוּן, Ex 20:12) is a free allomorph of -û (JM § 44e). REVIEW."
+      "note": "יַאֲרִיכוּ: a guttural first radical takes hataf patah in the hiphil imperfect (JM § 68); the paragogic -ûn (יַאֲרִכוּן, Ex 20:12) is lexeme:par (JM § 44e). REVIEW."
     },
     {
       "id": "realise/hbo/impv/pause-mp",
@@ -13564,7 +13543,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "בַ+גָּ֫ן",
+          "form": "בַ++גָּ֫ן",
           "status": "given",
           "steps": [
             {
@@ -13799,9 +13778,6 @@
         "value": {
           "form": "הִנֵּ֫+נִי",
           "status": "given",
-          "free": [
-            "הִנֶּ֫נִּ"
-          ],
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -13832,9 +13808,6 @@
         "value": {
           "form": "הִנְ+נִ֫י",
           "status": "given",
-          "free": [
-            "הִנֶּ֫נִּ"
-          ],
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -13843,6 +13816,987 @@
         }
       },
       "note": "הִנְנִי hinənî (1 Sm 3:5): out of pause the short stem הִנְ- (JM § 102k; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/impv/halakh",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לֵ֫כ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "לֵךְ lēḵ (1 Sm 20:42): הָלַךְ's imperative is its class I-yod's (JM § 75g), no longer a listed form (the owner, 2026-12-07). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv/halakh-bound",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "bound"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לֶ֫כ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-maqaf",
+              "branch": "tsere"
+            }
+          ]
+        }
+      },
+      "note": "לֶךְ־ leḵ- (Gn 12:1): before a maqaf its tsere is segol (rule:hbo-maqaf, branch tsere). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv-long/halakh",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:impv.long"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לְכָ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "לְכָה ləḵâ (Gn 37:13): the lengthened imperative's -â (lexeme impv.long, Variant=Long; JM § 48d), the stem before a vowel as before -û (לְכוּ). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv-long/hiphil",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:nagad",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:impv.long"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הַגִּידָ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הַגִּידָה haggîḏâ (Gn 32:30; Jon 1:8): the hiphil imperative with -â keeps its long î (JM § 48d, § 54c). REVIEW."
+    },
+    {
+      "id": "realise/hbo/short/hayah-jus",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hayah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:jus"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יְ+הִ֫י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יְהִי yəhî (Gn 1:3): the jussive likewise (JM § 79i). REVIEW."
+    },
+    {
+      "id": "realise/hbo/short/bakhah-wayy",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:bakhah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יֵּ֫+בְכּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיֵּבְךְּ wayyēḇk (Gn 27:38): class apocope-ee, not segholised, ē in the prefix (JM § 79i). REVIEW."
+    },
+    {
+      "id": "realise/hbo/numeral/shnayim-sfx",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shnayim",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁנֵ֫+יהֶם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "dual"
+            }
+          ]
+        }
+      },
+      "note": "שְׁנֵיהֶם šənêhem (Gn 22:6): the numeral two, dual of itself, takes the plural series (rule:hbo-plural-suffix|dual; JM § 100c). REVIEW."
+    },
+    {
+      "id": "realise/hbo/adjective/aher-fs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:aher",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אַחֶ֫רֶ+ת",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "feminine"
+            }
+          ]
+        }
+      },
+      "note": "אַחֶרֶת ʾaḥereṯ (1 Kgs 3:22): class fem-et, the feminine -eṯ making a segolate (rule:hbo-segolate|feminine). REVIEW."
+    },
+    {
+      "id": "realise/hbo/adjective/aher-mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:aher",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֲחֵרִ֫+ים",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "אֲחֵרִים ʾăḥērîm (Ex 20:3): class virtual-doubling, its patah reduced two syllables before the stress. REVIEW."
+    },
+    {
+      "id": "realise/hbo/gentilic/ivri-fs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ivri",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עִבְרִיָּ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "עִבְרִיָּה ʿiḇriyyâ (Ex 2:7): a gentilic's -î with -â (class gentilic). REVIEW."
+    },
+    {
+      "id": "realise/hbo/particle/et-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:et",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֹת+וֹ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "אֹתוֹ ʾōṯô: אֵת's stem אֹת- before a suffix (an allomorph; JM § 103k). REVIEW."
+    },
+    {
+      "id": "realise/hbo/particle/min-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:min",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:energic"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִמֶּ֫++נּוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "he"
+            }
+          ]
+        }
+      },
+      "note": "מִמֶּנּוּ: מִן's doubled stem, the energic nun, the he of -hû gone into it (JM § 103d)."
+    },
+    {
+      "id": "realise/hbo/particle/eyn-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:eyn",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:energic"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֵינֶ֫++נּוּ",
+          "status": "given",
+          "free": [
+            "אֵין"
+          ],
+          "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "he"
+            }
+          ]
+        }
+      },
+      "note": "אֵינֶנּוּ: אֵין with the energic nun, the he of -hû gone into it (JM § 102k)."
+    },
+    {
+      "id": "realise/hbo/particle/ay-2ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ay",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אַיֶּ֫+כָּה",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "אַיֶּכָּה ʾayyekkâ (Gn 3:9): אֵי's stem אַיֶּ- (an allomorph; JM § 102j). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/after-u-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:hemit",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תְ+מִית+וּ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "prefix"
+            }
+          ]
+        }
+      },
+      "note": "תְּמִיתוּהוּ təmîṯûhû (1 Kgs 3:26, written defectively there): -hû after the ending -û, and the hollow hiphil's prefix reduced (rule:hbo-reduction|prefix; JM § 61, 80g). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/after-u-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:nicham",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יְ+נַחֲמ+וּ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יְנַחֲמוּנִי yənaḥămûnî (Ps 23:4, written defectively there): -nî after the ending -û (JM § 61). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/ekha-verb",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:jus"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יִ+שְׁמְרֶ֫+ךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "ekha-verb"
+            }
+          ]
+        }
+      },
+      "note": "יִשְׁמְרֶךָ yišməréḵā (Nu 6:24, in pause): -éḵā begins with a vowel, so the imperfect's o reduces (rule:hbo-pause|ekha-verb; JM § 61-62). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/ekha-minor",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:bayit",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause-minor"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בֵיתֶ֫+ךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "ekha"
+            },
+            {
+              "rule": "rule:hbo-diphthong"
+            }
+          ]
+        }
+      },
+      "note": "בֵּיתֶךָ bêṯéḵā (Dt 6:7, at a lesser disjunctive): -éḵā at pause-minor (JM § 32). REVIEW."
+    },
+    {
+      "id": "realise/hbo/energic/hinneh-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hinneh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:energic"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הִנֶּ֫++נִּי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "nun"
+            }
+          ]
+        }
+      },
+      "note": "הִנֶּנִּי: the energic nun before -nî (Gn 22:7; JM § 102k)."
+    },
+    {
+      "id": "realise/hbo/energic/min-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:min",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:energic"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִמֶּ֫++נִּי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "nun"
+            }
+          ]
+        }
+      },
+      "note": "מִמֶּנִּי (JM § 103d)."
+    },
+    {
+      "id": "realise/hbo/energic/verb-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:energic"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יִ+שְׁמְרֶ֫++נּוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "he"
+            }
+          ]
+        }
+      },
+      "note": "יִשְׁמְרֶנּוּ: a verb's -ennû, from -en-hû (JM § 61f); no token writes one yet."
+    },
+    {
+      "id": "realise/hbo/paragogic/hiphil",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:heerikh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:par"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יַ+אֲרִיכ+וּ֫+ן",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יַאֲרִכוּן yaʾăriḵûn (Ex 20:12): the paragogic nun after -û, which takes the stress (JM § 44e); the Codex writes the hiphil's î defectively. REVIEW."
+    },
+    {
+      "id": "realise/hbo/paragogic/qal",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shama",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:par"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יִ+שְׁמְע+וּ֫+ן",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יִשְׁמְעוּן yišməʿûn: the paragogic nun takes the stress, the stem's vowel reduced before it (JM § 44e). REVIEW."
+    },
+    {
+      "id": "realise/hbo/paragogic/fs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:hemit",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:fs.verb"
+          },
+          {
+            "lexeme": "lexeme:par"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תְ+מִיתִ֫+י+ן",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "prefix"
+            }
+          ]
+        }
+      },
+      "note": "-în: the paragogic nun after the 2fs's -î (JM § 44e). REVIEW."
+    },
+    {
+      "id": "realise/hbo/geminate/impf",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hanan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יָ+חֹ֫נ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יָחֹן: the geminate qal imperfect, its like radicals one (JM § 82). REVIEW"
+    },
+    {
+      "id": "realise/hbo/gentilic/pelishti-pl",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:pelishti",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הַ+פְּלִשְׁתִּ֫י+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הַפְּלִשְׁתִּים: a gentilic's -î and -îm contracted (JM § 88Mg); -iyyîm free beside it."
+    },
+    {
+      "id": "realise/hbo/gentilic/ivri-pl",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:ivri",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הָ+עִבְרִ֫י+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הָעִבְרִים (17 of 18 in the Codex); הָעִבְרִיִּים (Ex 3:18) free."
     }
   ]
 }

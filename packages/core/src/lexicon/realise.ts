@@ -1905,7 +1905,16 @@ const morphsOf = (written: readonly WrittenLexeme[], pieces: readonly (readonly 
   const joins = Array.from(form.matchAll(/[+=]/gu), (m) => m[0]);
   const parts = form.split(/[+=]/u);
   const writes = out.filter((m) => m.written).length;
-  if (parts.filter((p) => p !== "").length !== writes) return undefined;
+  if (parts.filter((p) => p !== "").length !== writes) {
+    // A piece the rewrites emptied (hbo's energic nun gone into the suffix's first letter) writes nothing: where the
+    // form's parts, empty ones too, stand one to a piece written before the rewrites, those whose part is empty are not.
+    if (parts.length !== writes) return undefined;
+    let k = 0;
+    for (let i = 0; i < out.length; i++) {
+      const m = out[i] as Morph;
+      if (m.written && parts[k++] === "") out[i] = { ...m, written: false };
+    }
+  }
   // Each written piece takes the join before it; an empty part (a base that writes nothing here: es ir in ido) passes its join on.
   let piece = 0;
   let join: string | undefined;

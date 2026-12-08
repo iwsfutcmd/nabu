@@ -405,6 +405,11 @@ way, whether the plural ending is written or stored (`rule:hbo-plural-suffix`: �
 pausal -āya of פָּנָיַ (Ex 20:3) is a free allomorph of the series. אִמֶּךָ (Ex 20:12, atnah) and אֱלֹהָי (Ru 1:16,
 silluq) are labelled pause from the Codex.
 
+The series' yod is the plural's own piece (the owner, 2026-12-08: it is the plural marker): the rule leaves it between
+two boundaries, its vowel on the noun (גְּמַלָּ+י+ו camel-PL-3MS on the gloss line; the 1cs's -ay is its yod alone,
+גְּמַלַּ+י+, PL.1SG). A noun whose stored form is plural keeps the yod in its stem (אֱלֹהֵי+נוּ: God, singular). Likewise
+`rule:hbo-preposition|article` keeps the article's place, empty (בַ++גָּן): the gloss line reads בַּ in.DEF.
+
 Left pinned for the next pieces: the segolates (עֶבֶד, נַעַל, רֶגֶל, נֶפֶשׁ, אֶרֶץ, the -eṯ nouns, and עַיִן's dual), the
 irregular plurals (אֲנָשִׁים, נָשִׁים, יָמִים, בָּנִים, אַחִים, אֲחֵרִים, פְּלִשְׁתִּים), נְאוֹת, and the singular suffixes
 of אָב, אָח, בֵּן, בַּת, שֵׁם, לֵבָב. Tokens by a pinned or listed form: 642 before (543 pinned, 99 listed), 507 after
@@ -549,8 +554,8 @@ those by a free variant). What took the last 32:
   (נָתַן); שִׁנַּנְתָּם keeps its nun. JM § 72. REVIEW.
 - **Minor pause:** a token context `pause-minor`. The hithpael's tsere is patah there (וַיִּתְיַצַּב) and qamets in
   major pause (JM § 53c, p. 146). The three tokens of u14 are labelled.
-- **The hiphil imperfect of a I-guttural verb** takes hataf patah (יַאֲרִיךְ, JM § 68); the paragogic nun is a free
-  allomorph of mp.verb after an imperfect (יַאֲרִכוּן, JM § 44e). REVIEW.
+- **The hiphil imperfect of a I-guttural verb** takes hataf patah (יַאֲרִיךְ, JM § 68); the paragogic nun is a lexeme
+  of its own (`lexeme:par`, PAR: ן after the imperfect's -û or -î; the owner, 2026-12-08), יַאֲרִכוּן, JM § 44e. REVIEW.
 - **Listed, with their pages:** הֲשִׁבֵנִי (a defective imperative stem before a suffix), יְהוֹשִׁיעַ (the hiphil's he
   kept, JM § 54b), אֻכָּל (the qal passive participle, JM § 56c, 58b), הַגִּידָה (the lengthened imperative, free
   beside הַגֵּד, JM § 48d), תְבַקְשִׁי (the dagesh forte left out before a shewa, free, JM § 18m).
@@ -611,5 +616,48 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   shape follows the stem's, so a text condition would go round). Every הִנֵּנִי in the course is labelled pause, every
   הִנְנִי not, but s.07.12 (הִנֵּנִי בְּנִי, drafted), whose pause label stands mid-verse (REVIEW: the Codex has
   הִנֶּנִּי בְנִי, Gn 22:7). The energic הִנֶּנִּי stays listed. Listed tokens 177 to 166.
-- Left listed (166 after E; 177 before it): the jussive and cohortative cells, הָלַךְ's few, the free forms above, the suffixed prepositions'
-  stems and the nouns' irregular plurals and constructs (`nabu forms ../courses/hbo` lists each).
+- **F, הָלַךְ's imperative (the owner, 2026-12-07):** its three free forms are gone. לֵךְ is class I-yod's, לֶךְ־ before a
+  maqaf `rule:hbo-maqaf|tsere`, and the lengthened imperative's -â (JM § 48d) is a lexeme of its own, `impv.long`
+  (`Variant=Long`, as fa's long forms; it selects `impv-v`, the stem before a vowel): לְכָה, הַגִּידָה (whose listed
+  form is gone too). The seven drafted closed-first tokens that wrote לֶךְ with no maqaf are לֵךְ now, as the Codex
+  writes it alone (1 Sm 20:42); their clips were made again and aligned. `impv.long` is introduced at
+  hbo.u09.what-are-you-seeking and is `closed.except` until a closed-first sentence writes one. Listed 166 to 144.
+- **G, the rest that rules can give (2026-12-07; "take care of all of them you can"):** listed 144 to 63, every
+  change REVIEW, vectors `realise/hbo/short/*`, `numeral/*`, `adjective/*`, `gentilic/*`, `particle/*`, `suffix/*`,
+  `pause/ekha-*`.
+  - The III-he short forms (JM § 79i): stem templates where the second radical is yod (וַיְהִי, יְהִי) or alef
+    (וַיַּרְא; its jussive יֵרֶא is not written), and the stated class `apocope-ee` (בָּכָה: וַיֵּבְךְּ; the second
+    radical cannot say which, וַיִּרֶב). 34 tokens.
+  - שְׁנֵיהֶם: the numeral two takes the dual's suffixes as a noun does (`rule:hbo-plural-suffix|dual` onto NUM, its
+    stressed patah the set `PATS`; class plural-only).
+  - אַחֵר: classes `fem-et` (fs is -eṯ, `rule:hbo-segolate|feminine` makes the segolate: הָאַחֶ֫רֶת) and
+    `virtual-doubling` (its patah reduces as a qamets two syllables before the stress: אֲחֵרִים). עִבְרִי: class
+    `gentilic`, fs -iyyâ (עִבְרִיָּה); a gentilic's plural (-îm or -iyyîm) is not stated.
+  - The particles' stems before a suffix are allomorphs, as מִן's מֵ- and מִ- were: אֹת- per suffix and אֶתְ- before
+    -ḵem (JM § 103k), עָל-, אַחֲר-, כָמוֹ-, קְרָאתָ-, אַיֶּ- (before -ḵâ), מִמֶּ- and מִמֶּנִּ- (before -nû, -nî; JM §
+    103d), אֵינֶ- (before -nû). Those whose suffix shape follows the stem are chosen by the suffix lexeme (`with`), which
+    means every lexeme listed, so one line a suffix.
+  - After a verb's ending -û the suffixes are -hû and -nî (JM § 61: תְּמִיתוּהוּ, יְנַחֲמוּנִי; the Codex writes the û
+    defectively, a free spelling); and a prefix with qamets (י, ת, נ) reduces two syllables before the stress,
+    `rule:hbo-reduction|prefix` (JM § 80g). הֲשִׁבֵנִי was the defective î, already free.
+  - -éḵā: in pause a verb's stem is the one before a vowel (`rule:hbo-pause|ekha-verb`: וְיִשְׁמְרֶ֫ךָ, Nu 6:24); and
+    the pausal -éḵā holds at `pause-minor` too, the two tokens that write it labelled so (בְּבֵיתֶ֫ךָ, Dt 6:7;
+    וּמִשְׁעַנְתֶּ֫ךָ, Ps 23:4, revia mugrash).
+- **H, the energic nun (2026-12-07; "Why don't you just write the energic rules?"):** a lexeme of its own,
+  `energic` (PART, label ENRG; `gloss.abbr.enrg`), merged between a word and its pronoun suffix: -én- stressed, after
+  the stem before a vowel (`selects`), its nun going into the suffix's first letter (`rule:hbo-energic`: `kaf` -ekkā,
+  `nun` -ennî, `he` -ennû from -en-hû; JM § 61f, 102k, 103d). The suffixes take their shape after it by `with`. Its
+  tokens list it: אַרְאֶךָּ, וִיחֻנֶּךָּ, הִנֶּנִּי, and אֵינֶנּוּ and מִמֶּנּוּ, whose stems before the suffix were
+  allomorphs holding the energic (אֵינ-, מִמּ- now). Introduced at hbo.u04.the-tree (מִמֶּנּוּ), `closed.except` until a
+  closed-first sentence writes one. The geminate qal imperfect is stated (JM § 82: יָחֹן; before a suffix יְחֻנּ-, the
+  prefix reduced), and the conjunction's yod branch runs again after the prefix's reduction (וִיחֻנֶּךָּ). s.07.12 is the
+  Codex's הִנֶּנִּי בְנִי (Gn 22:7), its pause label gone. All REVIEW; vectors `realise/hbo/energic/*`,
+  `geminate/impf`. Listed 63 to 58.
+- **The gentilic's plural (2026-12-07, the owner):** -îm, the -î contracted with it (עִבְרִים, פְּלִשְׁתִּים), and
+  -iyyîm a free allomorph beside it (הָעִבְרִיִּים, Ex 3:18). The Codex: עִבְרִים 17 times to עִבְרִיִּים once,
+  פְּלִשְׁתִּים about 250 to פְּלִשְׁתִּיִּים twice (JM § 88Mg). פְּלִשְׁתִּי is class `gentilic`. REVIEW; vectors
+  `realise/hbo/gentilic/*-pl`. Listed 58 to 57.
+- Left listed (57): the nouns' irregular plurals and stems (אַחִים, בָּנִים, אֲנָשִׁים, נָשִׁים, אִשְׁתּוֹ, יָמִים, בִּתִּי,
+  רֵעֵהוּ, מְלַאכְתְּךָ, הַבַּיְתָה, הַחֲצִי); אַחַת and שְׁתַּיִם (אֶחָד and שְׁנַיִם choose their gender: אַחַת
+  needs the old doubled ח and d's assimilation to -t for one word); וַתֵּלַכְנָה; בְּלֶכְתְּךָ (Dt 6:7 has בְּשִׁבְתְּךָ beside
+  it: lexical); יְהוֹשִׁיעַ and אֻכָּל (old forms); the free forms (אֵין, אַחֲרֵי, הֵמָּה, הִוא, יְהֹוָה, …).

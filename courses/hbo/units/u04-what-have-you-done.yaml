@@ -9,7 +9,7 @@ title:
 cefr: A1
 nodes:
 - {id: hbo.u04.who-are-you, kind: lesson, introduces: ['lexeme:mi', 'lexeme:atta', 'lexeme:at', 'lexeme:nagad', 'lexeme:hu', 'lexeme:hi']}
-- {id: hbo.u04.the-tree, kind: lesson, introduces: ['lexeme:asher', 'lexeme:ha.q', 'lexeme:akhal', 'lexeme:inf', 'lexeme:perf-2ms', 'lexeme:tsivvah', 'lexeme:bilti']}
+- {id: hbo.u04.the-tree, kind: lesson, introduces: ['lexeme:asher', 'lexeme:ha.q', 'lexeme:akhal', 'lexeme:inf', 'lexeme:perf-2ms', 'lexeme:tsivvah', 'lexeme:bilti', 'lexeme:energic']}
 - {id: hbo.u04.she-gave, kind: lesson, introduces: ['lexeme:natan', 'lexeme:immad', 'lexeme:sfx-1cs']}
 - {id: hbo.u04.what-have-you-done, kind: lesson, introduces: ['lexeme:mah', 'lexeme:zot', 'lexeme:asah', 'lexeme:impf-3fs', 'lexeme:perf-2fs']}
 - {id: hbo.u04.the-serpent, kind: lesson, introduces: ['lexeme:nahash', 'lexeme:nasha']}
@@ -259,7 +259,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לְבִלְתִּי אֲכָל־מִמֶּנּוּ
-      tokens: [{surface: לְבִלְתִּי, lexemes: [{lexeme: le, surface: לְ}, {lexeme: bilti, surface: בִלְתִּי, base: true}], readings: {tiberian: ləḇiltî}}, {surface: אֲכָל, lexemes: [{lexeme: akhal, base: true}, {lexeme: inf}], readings: {tiberian: ʾăḵol-}}, {surface: מִמֶּנּוּ, lexemes: [{lexeme: min, surface: מִמֶּ, base: true, n: 4, head: 5, rel: case}, {lexeme: sfx-3ms, surface: נּוּ, n: 5}], readings: {tiberian: mimménnû}}]
+      tokens: [{surface: לְבִלְתִּי, lexemes: [{lexeme: le, surface: לְ}, {lexeme: bilti, surface: בִלְתִּי, base: true}], readings: {tiberian: ləḇiltî}}, {surface: אֲכָל, lexemes: [{lexeme: akhal, base: true}, {lexeme: inf}], readings: {tiberian: ʾăḵol-}}, {surface: מִמֶּנּוּ, lexemes: [{lexeme: min, surface: מִמֶּ, base: true, n: 4, head: 5, rel: case}, {lexeme: energic}, {lexeme: sfx-3ms, surface: נּוּ, n: 5}], readings: {tiberian: mimménnû}}]
       reverse: לבלתי אכל ממנו
   translations:
     en: not to eat (from|of|any of) it
@@ -494,7 +494,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: הֲמִן־הָעֵץ אֲשֶׁר צִוִּיתִיךָ לְבִלְתִּי אֲכָל־מִמֶּנּוּ אָכָלְתָּ׃
-          tokens: [{surface: הֲמִן, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: min, surface: מִן, base: true}], readings: {tiberian: hămin-}}, {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ, n: 3, head: 4, rel: det}, {lexeme: ets, surface: עֵץ, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: צִוִּיתִיךָ, lexemes: [{lexeme: tsivvah, surface: צִוִּיתִי, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ṣiwwîṯî́ḵā}}, {surface: לְבִלְתִּי, lexemes: [{lexeme: le, surface: לְ}, {lexeme: bilti, surface: בִלְתִּי, base: true}], readings: {tiberian: ləḇiltî}}, {surface: אֲכָל, lexemes: [{lexeme: akhal, base: true}, {lexeme: inf}], readings: {tiberian: ʾăḵol-}}, {surface: מִמֶּנּוּ, lexemes: [{lexeme: min, surface: מִמֶּ, base: true, n: 11, head: 12, rel: case}, {lexeme: sfx-3ms, surface: נּוּ, n: 12}], readings: {tiberian: mimménnû}}, {surface: אָכָלְתָּ, lexemes: [{lexeme: akhal, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: ʾāḵā́ltā}, context: pause}]
+          tokens: [{surface: הֲמִן, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: min, surface: מִן, base: true}], readings: {tiberian: hămin-}}, {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ, n: 3, head: 4, rel: det}, {lexeme: ets, surface: עֵץ, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: צִוִּיתִיךָ, lexemes: [{lexeme: tsivvah, surface: צִוִּיתִי, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ṣiwwîṯî́ḵā}}, {surface: לְבִלְתִּי, lexemes: [{lexeme: le, surface: לְ}, {lexeme: bilti, surface: בִלְתִּי, base: true}], readings: {tiberian: ləḇiltî}}, {surface: אֲכָל, lexemes: [{lexeme: akhal, base: true}, {lexeme: inf}], readings: {tiberian: ʾăḵol-}}, {surface: מִמֶּנּוּ, lexemes: [{lexeme: min, surface: מִמֶּ, base: true, n: 11, head: 12, rel: case}, {lexeme: energic}, {lexeme: sfx-3ms, surface: נּוּ, n: 12}], readings: {tiberian: mimménnû}}, {surface: אָכָלְתָּ, lexemes: [{lexeme: akhal, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: ʾāḵā́ltā}, context: pause}]
       translations:
         en: Have you eaten from the tree that I commanded you not to eat from?”
   - line:
