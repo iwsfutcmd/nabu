@@ -543,6 +543,34 @@ def heads_command(
         typer.echo(line)
 
 
+@app.command("compose")
+def compose_command(
+    course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
+) -> None:
+    """Sentences composed from the course's own (recombination, step 2): each sentence whose
+    subject the merge finds (`nabu heads`) with every lexeme that may stand in its place, its head
+    made again by the merge across words and each changed word spelled by core. Each is listed with
+    the lexemes it needs that the course has not taught at the sentence's place. In the course's
+    first orthography; story lines are left as they are. Nothing is written."""
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.compose import compose, format_report
+    from nabu.corecli import CoreCli
+
+    profiles = load_profiles()
+    with CoreCli() as cli:
+        diags, compiled = compile_course(course, cli, profiles, analyzers_by_tool(), audio=False)
+        if compiled is None or compiled.tokens is None:
+            for d in diags.sorted():
+                typer.echo(d.format(), err=True)
+            typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
+            raise typer.Exit(code=1)
+        orth = compiled.orthographies[0]
+        made = compose(compiled.tokens, compiled.units, compiled.lexicon, orth, profiles, cli)
+    for line in format_report(made):
+        typer.echo(line)
+
+
 @app.command("calibration")
 def calibration_command(
     events: Annotated[

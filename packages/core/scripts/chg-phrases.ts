@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, findHeads, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/chg/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -171,13 +171,39 @@ for (const [id, spec, why] of FOUND) {
   out += `| ${id}: ${why} | ${text} | ${found || "none"} | ${unsettled} |\n`;
 }
 
+out += `
+## A subject swapped
+
+A composed sentence (recombination, docs/rules/chg.md) puts in a subject's place each lexeme that differs from it only in
+what a head marks for it (core \`swapsAt\`; chg's personal pronouns, never kim or öz), and the one merge makes the head
+again. A phrase with a reflexive (UD Reflex=Yes: öz) is not swapped: the reflexive agrees with its antecedent, which the
+merge does not join yet. Each row is a course sentence, its subject found by the merge.
+
+| sentence | the swaps |
+|---|---|
+`;
+const SWAPS = [
+  ["s.cf07.1", "*man,nom>2:nsubj *kat,past,pp1s", "a verb's ending"],
+  ["s.cf05.1", "*man,nom>3:nsubj *pichaq,acc *ach,pres,p1s", "the Present-Future, an object between"],
+  ["s.cf01.2", "*man,nom>2:nsubj *ini,nom,cop.1s", "a predicate's copula"],
+  ["s.09.9", "*ul,nom>4:nsubj *oz,nom *kitab,poss3,acc *oqu,past,p3", "a reflexive: no swap"],
+] as const;
+for (const [id, spec, why] of SWAPS) {
+  const words = parsePhrase(spec);
+  const r = swapsAt(lang.value, words, 1, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-swaps/chg/${id}`, op: "phrase-swaps", args: { lang: "chg", words, n: 1, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${id}: ${why}.` });
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
+  out += `| ${id}: ${why} | ${text} |\n`;
+}
+
 writeFileSync(`${ROOT}/docs/rules/chg-phrases.md`, out);
 writeFileSync(
   `${ROOT}/conformance/realise-chg-phrases.json`,
   `${JSON.stringify(
     {
       $comment:
-        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), and subjects found by the merge in course sentences (`find-heads`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
+        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`) and swapped (`phrase-swaps`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

@@ -42,6 +42,8 @@ class FormHeads:
     found: list[Relation] = field(default_factory=lambda: [])
     unsettled: list[tuple[int, list[Relation]]] = field(default_factory=lambda: [])
     error: str | None = None
+    #: Its tokens, word by word (word n is `sites[n - 1]`).
+    sites: list[Site] = field(default_factory=lambda: [], compare=False, repr=False)
 
 
 def _forms(sites: Iterable[Site], orth: str) -> list[list[Site]]:
@@ -57,7 +59,7 @@ def _forms(sites: Iterable[Site], orth: str) -> list[list[Site]]:
     return out
 
 
-def _word(n: int, site: Site) -> dict[str, Any]:
+def word_of(n: int, site: Site) -> dict[str, Any]:
     """A site as core-cli's phrase word: its lexemes as the realiser takes them."""
     lexemes = [
         {
@@ -81,7 +83,7 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
         {
             "op": "find-heads",
             **source,
-            "words": [_word(n, s) for n, s in enumerate(sites, 1)],
+            "words": [word_of(n, s) for n, s in enumerate(sites, 1)],
             "spellings": False,
         }
         for sites in forms
@@ -92,7 +94,7 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
         where = (first.item, first.orth, first.file, first.line, [s.surface for s in sites])
         if not result["ok"]:
             error = result["error"]
-            out.append(FormHeads(*where, error=str(error.get("kind", error))))
+            out.append(FormHeads(*where, error=str(error.get("kind", error)), sites=sites))
             continue
         heads = result["value"]
         found = [Relation(int(f["n"]), int(f["head"]), str(f["rel"])) for f in heads["found"]]
@@ -103,7 +105,7 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
             )
             for u in heads["unsettled"]
         ]
-        out.append(FormHeads(*where, found=found, unsettled=unsettled))
+        out.append(FormHeads(*where, found=found, unsettled=unsettled, sites=sites))
     return out
 
 
