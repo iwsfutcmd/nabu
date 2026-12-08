@@ -115,7 +115,7 @@ from 69.6 to 53.2 KB.
 
 ## Vectors
 
-conformance/realise-bar.json (79): a vector per branch of every rule and rewrite, the listed and pinned forms, and the
+conformance/realise-bar.json (87): a vector per branch of every rule and rewrite, the listed and pinned forms, and the
 two-lexeme tokens, each from a form the course writes (the note names it), else Moser's or Claude's, said so.
 conformance/spell-bar.json (8): the identity, case and punctuation as the profile keys a word, å read as o, no
 alternatives. Both harnesses pass over every file of conformance/ (1,344 TS tests, 1,345 Python).
@@ -208,6 +208,26 @@ choices).
    the alternative is a portmanteau per case (an article's an is ms + acc there).
 6. olle's class `plural-det`, and its regularised masculine singular.
 7. The clitic 's and the article's n in fused tokens still choose their values.
+
+## Irregulars to a minimum (2026-12-08)
+
+400 listed tokens to 377 (each orthography counted; 47 listed forms to 37). Four patterns became rules, every one
+REVIEW:
+
+- **Class `ablaut-iii`** (trinkn, findn, singen, helfn): the participle's stem vowel is u where the stem has i before a
+  nasal, o where it has e before l (`rule:bar-ablaut|u`, `|o`), as German's third ablaut series. The course has trunkn
+  and gholfn; gfundn and gsungen are Claude's.
+- **Class `ian`** (gian, tian): ea and ua are said ia before the -n of the infinitive and the plural's we and they
+  (`rule:bar-ian|ea`, `|ua`; Moser: gian [gian¹], gian mer; tian), but i gea, er geat, er tuat.
+- **The third person's fusion** in class `e-i` (`rule:bar-third-fusion|b`, `|m`): gib+t is gip, kimm+t is kimp
+  (Moser: gip, kimp). The 2pl keeps its b (gebts).
+- **`pl` after class `ein`** takes -e where the determiner is a negative or a possessive (koane, meine; Moser: koane
+  Taschn [Pfoat]); *a* has no plural.
+
+The floor (377 tokens) is suppletive: sein (bin, bisch, isch, seids, wor, gwesn), the definite article (di, der, 's,
+in), hobm (hon, ho-, hatt), the pronouns' cases (mi, mir, di, dir, ins, Eana, sie), the modals' singular (konn, mog,
+muaß, will), gian's and versteahn's participles (gongen, verstondn), bringen's brocht, tian's tat and geton, sechn's
+siach, Bua's Buabm, a's ar, koan's feminine koane (Moser: koa Folge: for the owner) and törggelen's infinitive.
 
 ## Sources
 
