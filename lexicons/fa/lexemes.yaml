@@ -673,14 +673,6 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - دانستن
-  forms:
-  - feats:
-      Tense: Pres
-    form: دان
-    status: listed
-    statement:
-      author: llm:claude@fa-closed-first-v1
-      status: draft
   allomorphs:
   - spelled:
       fa-Arab/standard:
@@ -728,6 +720,7 @@ lexemes:
   spelled: {fa-Arab/standard: [دریا]}
 - id: lexeme:dashtan
   pos: VERB
+  classes: [asht]
   # REVIEW: no mi- in its present or progressive tenses (Yousef 2018 p. 210, 224; p. 232: its past serves for the past
   # progressive): its forms are imperfective of themselves, so mi- and be- (which lack Aspect) never merge onto it.
   feats: {Aspect: Imp}
@@ -735,9 +728,6 @@ lexemes:
   notes: {en: "No می\u200c in the present: دارم, داری, دارد, داریم, دارید, دارند. Age also uses داشتن: بیست سال دارم, I am twenty (literally 'I have twenty years')."}
   form: داشتَن
   spelled: {fa-Arab/standard: [داشتن]}
-  forms:
-  # REVIEW: Yousef 2018 p. 210: dār (and no mi- in the present, p. 188).
-  - {feats: {Tense: Pres}, form: دار, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
   allomorphs:
   - {spelled: {fa-Arab/standard: [دار]}}
 - id: lexeme:dast
@@ -1055,14 +1045,12 @@ lexemes:
       - گفت
 - id: lexeme:gozashtan
   pos: VERB
+  classes: [asht]
   citation: {Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}  # its lemma is its 3sg past (گذشت), as the course teaches it: خوش گذشت
   gloss: {en: to pass (of time) (past stem گذشت-)}
   notes: {en: 'به شما خوش گذشت؟ Did you have a good time? Literally ''did it pass pleasantly for you?'''}
   form: گُذَشت
   spelled: {fa-Arab/standard: [گذشت]}
-  forms:
-  # REVIEW: Yousef 2018 p. 218: gozar; the course writes no present of it.
-  - {feats: {Tense: Pres}, form: گُذَر, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
 - id: lexeme:gozashte
   pos: ADJ
   gloss: {en: 'last; past (هفتهٔ گذشته: last week)'}
@@ -1317,12 +1305,11 @@ lexemes:
     - ایشان
 - id: lexeme:istadan
   pos: VERB
+  classes: [adan]
   gloss: {en: to stand; to stop (present stem ایست-)}
   form: ایستادَن
   spelled: {fa-Arab/standard: [ایستادن]}
   readings: {persian-transcription: istādan}
-  forms:
-  - {feats: {Tense: Pres}, form: ایست, status: listed, statement: {author: 'llm:claude@word-formation', status: draft}}
 - id: lexeme:istgah
   pos: NOUN
   gloss: {en: station; stop}
@@ -1364,8 +1351,6 @@ lexemes:
   form: جُستَن
   spelled: {fa-Arab/standard: [جستن]}
   readings: {persian-transcription: jostan}
-  forms:
-  - {feats: {Tense: Pres}, form: جو, status: listed, statement: {author: 'llm:claude@word-formation', status: draft}}
 - id: lexeme:joz
   pos: ADP
   gloss:
@@ -1516,13 +1501,11 @@ lexemes:
   - {spelled: {fa-Arab/standard: [خرید]}}
 - id: lexeme:khastan
   pos: VERB
+  classes: [ah]
   gloss: {en: to want (present stem خواه-)}
   notes: {en: "The و is silent: mikhāham. Spoken Tehrani: می\u200cخوام (mikhām)."}
   form: "خو\u06dfاستَن"
   spelled: {fa-Arab/standard: [خواستن]}
-  forms:
-  # REVIEW: Yousef 2018 p. 210: khāh.
-  - {feats: {Tense: Pres}, form: "خو\u06dfاه", status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
   allomorphs:
   - {spelled: {fa-Arab/standard: [خواه]}}
 - id: lexeme:khaste
@@ -1568,13 +1551,11 @@ lexemes:
   spelled: {fa-Arab/standard: [خودکار]}
 - id: lexeme:khordan
   pos: VERB
+  classes: [dan]
   gloss: {en: to eat; to drink (present stem خور-)}
   notes: {en: "Everyday Persian 'eats' tea and water too: چای می\u200cخورم. نوشیدن (to drink) is more formal."}
   form: خُوردَن
   spelled: {fa-Arab/standard: [خوردن]}
-  forms:
-  # REVIEW: Yousef 2018 p. 210: khor (p. 159 calls it regular; no rule he states gives it: kardan kon).
-  - {feats: {Tense: Pres}, form: خُور, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
   allomorphs:
   - {spelled: {fa-Arab/standard: [خور]}}
   - {spelled: {fa-Arab/standard: [خورد]}}
@@ -1886,6 +1867,7 @@ lexemes:
   - {form: نَ, spelled: {fa-Arab/standard: [ن]}}
 - id: lexeme:neveshtan
   pos: VERB
+  classes: [is]
   gloss:
     en: to write (present stem نویس-)
   notes:
@@ -1894,14 +1876,6 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - نوشتن
-  forms:
-  - feats:
-      Tense: Pres
-    form: نِویس
-    status: listed
-    statement:
-      author: llm:claude@fa-closed-first-v1
-      status: draft
   allomorphs:
   - spelled:
       fa-Arab/standard:
@@ -2713,8 +2687,6 @@ lexemes:
   form: شُستَن
   spelled: {fa-Arab/standard: [شستن]}
   readings: {persian-transcription: šostan}
-  forms:
-  - {feats: {Tense: Pres}, form: شو, status: listed, statement: {author: 'llm:claude@word-formation', status: draft}}
 - id: lexeme:si
   pos: NUM
   feats: {NumType: Card}
@@ -2848,9 +2820,6 @@ lexemes:
   notes: {en: "Followed by the subjunctive: می\u200cتوانم ببینم؟ Can I see?"}
   form: تَوانِستَن
   spelled: {fa-Arab/standard: [توانستن]}
-  forms:
-  # REVIEW: Yousef 2018 p. 207: tavān.
-  - {feats: {Tense: Pres}, form: تَوان, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
   allomorphs:
   - {spelled: {fa-Arab/standard: [توان]}}
 - id: lexeme:tehran

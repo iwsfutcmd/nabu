@@ -127,8 +127,8 @@ spellings by Moser.
 
 - Provisional → 0: done in every language (the table above).
 - Irregular → minimum (above, "Irregulars (listed)"): mnc done (144 listed: the pronoun stems min-, men-,
-  and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). es done (702 listed, docs/rules/es.md). sk done (1,023 listed, docs/rules/sk.md). mr done (1,013 listed, docs/rules/mr.md). grc done (374 listed, docs/rules/grc.md). Next, the others by size:
-  bar 400, fa 327, apc 38, chg 13, uz 2 (listed tokens on 2026-12-06).
+  and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). es done (702 listed, docs/rules/es.md). sk done (1,023 listed, docs/rules/sk.md). mr done (1,013 listed, docs/rules/mr.md). grc done (374 listed, docs/rules/grc.md). bar done (377 listed, docs/rules/bar.md). fa done (131 listed, docs/rules/fa.md). Next, the others by size:
+  apc 38, chg 13, uz 2 (listed tokens on 2026-12-06).
 
 ## Done earlier in this chat (on main)
 

@@ -134,6 +134,15 @@ labels:
 # sukun) stands only where an affix joins a bare letter (the engine's join) and in rules; both spellings drop it.
 # Sets: L a letter; DT the last letter of every infinitive (all end in -dan or -tan: Yousef p. 158); NV what a
 # joined ending leaves on the letter before it (its fatha, or no vowel); AA a long a, the letter of a final -ā (Yousef p. 225).
+# Present-stem classes (Yousef 2018 p. 158: the present stem "should usually be learned separately"; his list of every
+# simple verb, section 11.13, pp. 199 ff., shows the groups below). A verb whose ending has exceptions takes its class;
+# -estan and -ostan, which have none in his list, need no class (rule:fa-present-estan, -ostan). Every class REVIEW.
+classes:
+- {id: asht, pos: VERB, gloss: {en: 'present stem in -ār: dāshtan, dār'}, notes: {en: 'REVIEW: -sht- becomes -r: dāshtan dār, kāshtan kār, negāshtan negār, anbāshtan anbār, gozashtan gozar (Yousef, section 11.13: 8 of the 9 verbs in -āshtan; afrāshtan afrāz is the exception).'}}
+- {id: is, pos: VERB, gloss: {en: 'present stem in -is: neveshtan, nevis'}, notes: {en: 'REVIEW: -esht- becomes -is: neveshtan nevis, reshtan ris (Yousef, section 11.13; heshtan hel and sereshtan serish are not of it).'}}
+- {id: ah, pos: VERB, gloss: {en: 'present stem in -āh: khāstan, khāh'}, notes: {en: 'REVIEW: -st- becomes -h: khāstan khāh, kāstan kāh (Yousef, section 11.13; ārāstan ārā, pirāstan pirā are not of it).'}}
+- {id: dan, pos: VERB, gloss: {en: 'present stem without -d: khordan, khor'}, notes: {en: 'REVIEW: the infinitive less -dan, as -āndan verbs: khordan khor (Yousef p. 159, Table 10.1: regular), āvardan āvar, afsordan afsor (section 11.13); not kardan kon, bordan bar, mordan mir.'}}
+- {id: adan, pos: VERB, gloss: {en: 'present stem without -ād: istādan, ist'}, notes: {en: 'REVIEW: the infinitive less -ādan: istādan ist, oftādan oft, ferestādan ferest (Yousef, section 11.13); not dādan deh, zādan zā.'}}
 notation:
   vowels: {a: "\u064e", e: "\u0650", o: "\u064f"}
   none: "\u0652"
@@ -181,6 +190,24 @@ phonology:
 - {id: 'rule:fa-present-idan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: ".*.*یدَن"}, find: "{L}یدَن", at: end, to: "{L}"}  # bekhar
 - {id: 'rule:fa-present-andan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: "اندَن"}, find: "اندَن{NV}", before: "+", to: "ان{NV}"}  # khāndan: mi-khānam
 - {id: 'rule:fa-present-andan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: "اندَن"}, find: "اندَن", at: end, to: "ان"}
+# Present stems by ending and class (Yousef 2018, section 11.13; the classes above). An ending's vowel (NV) moves onto
+# the stem's last letter, as for -idan. -estan and -ostan have no exception in his list: no class.
+- {id: 'rule:fa-present-estan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: "{L}ِستَن"}, find: "{L}ِستَن{NV}", before: "+", to: "{L}{NV}"}  # REVIEW: dānestan: mi-dānam (Yousef, section 11.13: 5 of 5)
+- {id: 'rule:fa-present-estan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: "{L}ِستَن"}, find: "{L}ِستَن", at: end, to: "{L}∅"}  # bedān
+- {id: 'rule:fa-present-ostan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: "{L}ُستَن"}, find: "{L}ُستَن{NV}", before: "+", to: "{L}∅و{NV}"}  # REVIEW: jostan ju, rostan ru, shostan shu (Yousef, section 11.13)
+- {id: 'rule:fa-present-ostan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: "{L}ُستَن"}, find: "{L}ُستَن", at: end, to: "{L}∅و"}
+- {id: 'rule:fa-present-class', branch: asht, when: {class: asht, feats: {Tense: Pres}}, find: "شتَن{NV}", before: "+", to: "ر{NV}"}  # REVIEW: dāshtan: dāram
+- {id: 'rule:fa-present-class', branch: asht, when: {class: asht, feats: {Tense: Pres}}, find: "شتَن", at: end, to: "ر"}
+- {id: 'rule:fa-present-class', branch: asht, when: {class: asht, feats: {Tense: Pres}}, find: "شت{NV}", before: "+", to: "ر{NV}"}  # gozashtan, cited by its past: gozaram
+- {id: 'rule:fa-present-class', branch: asht, when: {class: asht, feats: {Tense: Pres}}, find: "شت", at: end, to: "ر"}
+- {id: 'rule:fa-present-class', branch: is, when: {class: is, feats: {Tense: Pres}}, find: "{L}ِشتَن{NV}", before: "+", to: "{L}∅یس{NV}"}  # REVIEW: neveshtan: minevisam
+- {id: 'rule:fa-present-class', branch: is, when: {class: is, feats: {Tense: Pres}}, find: "{L}ِشتَن", at: end, to: "{L}∅یس"}
+- {id: 'rule:fa-present-class', branch: ah, when: {class: ah, feats: {Tense: Pres}}, find: "ستَن{NV}", before: "+", to: "ه{NV}"}  # REVIEW: khāstan: mikhāham
+- {id: 'rule:fa-present-class', branch: ah, when: {class: ah, feats: {Tense: Pres}}, find: "ستَن", at: end, to: "ه"}
+- {id: 'rule:fa-present-class', branch: dan, when: {class: dan, feats: {Tense: Pres}}, find: "{L}دَن{NV}", before: "+", to: "{L}{NV}"}  # REVIEW: khordan: mikhoram
+- {id: 'rule:fa-present-class', branch: dan, when: {class: dan, feats: {Tense: Pres}}, find: "دَن", at: end, to: ""}
+- {id: 'rule:fa-present-class', branch: adan, when: {class: adan, feats: {Tense: Pres}}, find: "{L}ادَن{NV}", before: "+", to: "{L}{NV}"}  # REVIEW: istādan: mistam
+- {id: 'rule:fa-present-class', branch: adan, when: {class: adan, feats: {Tense: Pres}}, find: "ادَن", at: end, to: ""}
 # A present stem in -ā or -u takes the glide y before an ending (Yousef p. 225: mi-ā-yam). The course writes it ی
 # before -i too (mi-āyi); Yousef gives the hamza as common as well: not stated.
 - {id: 'rule:fa-glide', branch: y, when: {pos: VERB, feats: {Tense: Pres}}, find: "{AA}{NV}+", to: "{AA}ْی{NV}+"}  # mi-ā-yam
