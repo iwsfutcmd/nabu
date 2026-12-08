@@ -9043,6 +9043,207 @@
         }
       },
       "note": "él keeps its form after a preposition (para él): prep merges only onto a pronoun that stores such a form (on.stored)."
+    },
+    {
+      "id": "realise/es/clitic/command-me",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:llamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:imp"
+          },
+          {
+            "lexeme": "lexeme:3pl"
+          },
+          {
+            "lexeme": "lexeme:me"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "llám+en+me",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem"
+            },
+            {
+              "rule": "rule:es-accent",
+              "branch": "enclitic"
+            }
+          ],
+          "feats": {
+            "Mood": "Imp",
+            "VerbForm": "Fin",
+            "Number": "Plur",
+            "Person": "3",
+            "Number[obj]": "Sing",
+            "Person[obj]": "1"
+          },
+          "inflected": true
+        }
+      },
+      "note": "llámenme: me joined after a command brings Person[obj]=1, Number[obj]=Sing onto the verb (ADR 0166 slot); the command's stressed vowel takes its accent (rule:es-accent|enclitic)."
+    },
+    {
+      "id": "realise/es/clitic/finite-refused",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:llamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pres"
+          },
+          {
+            "lexeme": "lexeme:3pl"
+          },
+          {
+            "lexeme": "lexeme:me"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "attach",
+          "lexeme": "lexeme:me",
+          "has": {
+            "VerbForm": "Inf"
+          }
+        }
+      },
+      "note": "me joins only an infinitive, a gerund or a command: llaman+me is refused (attach); before a finite verb it is a word of its own (me llaman)."
+    },
+    {
+      "id": "realise/es/clitic/infinitive-los",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:buscar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:inf"
+          },
+          {
+            "lexeme": "lexeme:lo",
+            "feats": {
+              "Number": "Plur"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "buscar+lo+s",
+          "status": "given",
+          "steps": [],
+          "feats": {
+            "VerbForm": "Inf",
+            "Person[obj]": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "buscarlos: lo in the plural, realised as a word of its own and joined; it brings Person[obj]=3 onto the verb."
+    },
+    {
+      "id": "realise/es/clitic/infinitive-les",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:agradecer",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:inf"
+          },
+          {
+            "lexeme": "lexeme:le",
+            "feats": {
+              "Number": "Plur"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "agradecer+le+s",
+          "status": "given",
+          "steps": [],
+          "feats": {
+            "VerbForm": "Inf",
+            "Person[dat]": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "agradecerles: le brings Person[dat]=3 (UD's dative layer), not [obj]."
+    },
+    {
+      "id": "realise/es/clitic/alone-la",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:lo",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fem"
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "l+a",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-final-vowel"
+            }
+          ],
+          "feats": {
+            "PronType": "Prs",
+            "Gender": "Fem",
+            "Number": "Sing"
+          },
+          "inflected": true
+        }
+      },
+      "note": "la standing alone: lo with its gender and number lexemes, a word of its own; its slot is read only where it joins a verb."
     }
   ]
 }
