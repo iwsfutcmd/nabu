@@ -23,8 +23,9 @@ item's REVIEW marks in the files named; a no is a change, done and noted here. N
    pronoun that stores such a form (`on.stored`): yo and tú alone. Check: are these the values you want, rather
    than a case of your own (say `Case=Obl`)? Is a lexeme with no form of its own (`prep`, `com`) the right carrier?
 2. **The gloss labels PREP and COM** (lexicons/gloss-labels.yaml, `from: ud`). Leipzig has COM (comitative) but no
-   label for UD's prepositional case, so PrepCase=Pre is glossed PREP, after UD. The Leipzig line under mí glosses it
-   I.PREP (a piece that says two lexemes, rule 4). Check: PREP, or another abbreviation (OBL, DISJ)?
+   label for UD's prepositional case, so PrepCase=Pre is glossed PREP, after UD. `prep` brings both values, so its label is ACC.PREP
+   and the Leipzig line under mí reads I.ACC.PREP (one piece, rule 4). Check: PREP, or another abbreviation (OBL,
+   DISJ)? And should ACC show at all, or PREP alone?
 3. **es: the clitic slots** (docs/rules/es.md, "Clitic slots"; ADR 0166). me, te, nos, se and lo bring
    `Person[obj]` (me, te and nos `Number[obj]` too), le brings `Person[dat]`, onto an infinitive, gerund or command
    they are joined to; before a finite verb they stay words apart. Check: every joined me, te, nos and se is now
