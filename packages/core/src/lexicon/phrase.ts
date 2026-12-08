@@ -431,7 +431,7 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
     const on = pos === undefined ? undefined : roles[pos]?.on;
     if (on === undefined) continue;
     const { or, ...first } = on;
-    const conditions: readonly MergeOn[] = [first as MergeOn, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)];
+    const conditions: readonly MergeOn[] = [first, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)];
     for (const [j, h] of words.entries()) {
       if (h === w) continue;
       const side = i < j ? "before" : "after";
