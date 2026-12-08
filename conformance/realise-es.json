@@ -8924,6 +8924,125 @@
         }
       },
       "note": "habrá: haber's e drops (class fut-syncope)."
+    },
+    {
+      "id": "realise/es/pronoun/yo-prep",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:yo",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:prep"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "mí",
+          "status": "listed",
+          "steps": [],
+          "listed": "lexeme:yo|form:Case=Acc;PrepCase=Pre",
+          "feats": {
+            "PronType": "Prs",
+            "Case": "Acc",
+            "PrepCase": "Pre"
+          }
+        }
+      },
+      "note": "mí: yo after a preposition, its listed form (UD Case=Acc, PrepCase=Pre)."
+    },
+    {
+      "id": "realise/es/pronoun/tu-com",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:tú",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:com"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "contigo",
+          "status": "listed",
+          "steps": [],
+          "listed": "lexeme:tú|form:Case=Com",
+          "feats": {
+            "PronType": "Prs",
+            "Case": "Com"
+          }
+        }
+      },
+      "note": "contigo: tú with con, its listed form (UD Case=Com)."
+    },
+    {
+      "id": "realise/es/pronoun/yo-alone",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:yo",
+            "base": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "yo",
+          "status": "given",
+          "steps": [],
+          "feats": {
+            "PronType": "Prs"
+          }
+        }
+      },
+      "note": "yo alone stands in its citation cell, the nominative."
+    },
+    {
+      "id": "realise/es/pronoun/el-prep-refused",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:él",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:prep"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "attach",
+          "lexeme": "lexeme:prep",
+          "stored": true
+        }
+      },
+      "note": "él keeps its form after a preposition (para él): prep merges only onto a pronoun that stores such a form (on.stored)."
     }
   ]
 }

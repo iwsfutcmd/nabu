@@ -11,7 +11,7 @@ dimensions:
   NOUN: [Number]
   ADJ: [Gender, Number]
   DET: [Gender, Number]
-  PRON: [Gender, Number]
+  PRON: [Gender, Number, Case, PrepCase]
   NUM: [Gender, Number]
 lexical:
   NOUN: [Gender]
@@ -56,6 +56,7 @@ requires:
 # singular): taught, where the compiler lists a paradigm's cells (docs/rules/es.md, stage 4).
 unmarked: {Mood: [Ind], VerbForm: [Fin], Number: [Sing]}
 features:
+  Case: [Acc, Com, Nom]
   Gender: [Fem, Masc, Neut]
   Mood: [Cnd, Imp, Ind, Sub]
   NumType: [Card, Ord]
@@ -63,6 +64,7 @@ features:
   Person: ['1', '2', '3']
   Polarity: [Neg]
   Poss: ['Yes']
+  PrepCase: [Pre]
   PronType: [Dem, Ind, Int, Neg, Prs, Rel, Tot]
   Reflex: ['Yes']
   Tense: [Fut, Imp, Past, Pres]
@@ -108,6 +110,8 @@ labels:
 - {feats: {Gender: Fem, Number: Plur, Tense: Past, VerbForm: Part}, gloss: {en: 'past participle (hablado, comido, hecho; he hablado)'}, notes: {en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto, escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'}, was: 'form:part'}
 - {feats: {Gender: Masc, Number: Plur, Tense: Past, VerbForm: Part}, gloss: {en: 'past participle (hablado, comido, hecho; he hablado)'}, notes: {en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto, escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'}, was: 'form:part'}
 - {feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}, gloss: {en: 'past participle (hablado, comido, hecho; he hablado)'}, notes: {en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto, escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'}, was: 'form:part'}
+- {feats: {Case: Acc, PrepCase: Pre}, pos: PRON, gloss: {en: 'after a preposition: mí, ti'}, notes: {en: 'Yo and tú after a preposition: para mí, a ti, sin mí. Mí has its accent (mi is my); ti never has one. The other pronouns stay as they are: para él, para usted.'}}
+- {feats: {Case: Com}, pos: PRON, gloss: {en: 'with: conmigo, contigo'}, notes: {en: 'Con with mí or ti is one word: conmigo, contigo. Never con mí, con ti.'}}
 # Classes: lexical features the allomorphs and rewrites read and no form gives (ADR 0145). Every one is REVIEW. Spanish's verbs
 # are -ar, -er or -ir by their infinitive's ending, which the rules read off the form: that is no class.
 classes:

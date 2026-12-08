@@ -20437,6 +20437,255 @@
         }
       },
       "note": "mnou: ja + the instrumental (Mistrík pp. 55-57). REVIEW."
+    },
+    {
+      "id": "realise/sk/pronominal/kto-gen",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kto",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:gen"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "k+oho",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:sk-pronominal",
+              "branch": "kto"
+            }
+          ],
+          "feats": {
+            "PronType": "Int",
+            "Case": "Gen"
+          },
+          "inflected": true
+        }
+      },
+      "note": "koho: kto's -to gives way to the ending (class kto, rule:sk-pronominal|kto; Mistrík p. 60)."
+    },
+    {
+      "id": "realise/sk/pronominal/kto-acc",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kto",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:acc"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "k+oho",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:sk-pronominal",
+              "branch": "kto"
+            }
+          ],
+          "feats": {
+            "PronType": "Int",
+            "Case": "Acc"
+          },
+          "inflected": true
+        }
+      },
+      "note": "koho: kto's accusative is its genitive (Mistrík p. 60)."
+    },
+    {
+      "id": "realise/sk/pronominal/nikto-ins",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:nikto",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ins"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "nik+ým",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:sk-pronominal",
+              "branch": "kto"
+            }
+          ],
+          "feats": {
+            "PronType": "Neg",
+            "Case": "Ins"
+          },
+          "inflected": true
+        }
+      },
+      "note": "nikým: nikto declines as kto (Mistrík p. 60-61)."
+    },
+    {
+      "id": "realise/sk/pronominal/co-loc",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:čo",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:loc"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "č+om",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:sk-pronominal",
+              "branch": "co"
+            }
+          ],
+          "feats": {
+            "PronType": "Int",
+            "Case": "Loc"
+          },
+          "inflected": true
+        }
+      },
+      "note": "čom: čo's -o gives way to the ending (class co, rule:sk-pronominal|co; Mistrík p. 60)."
+    },
+    {
+      "id": "realise/sk/pronominal/co-acc",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:čo",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:acc"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "čo",
+          "status": "given",
+          "steps": [],
+          "feats": {
+            "PronType": "Int",
+            "Case": "Acc"
+          },
+          "inflected": true
+        }
+      },
+      "note": "čo: čo's accusative is itself (Mistrík p. 60)."
+    },
+    {
+      "id": "realise/sk/pronominal/nic-ins",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:nič",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ins"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "nič+ím",
+          "status": "given",
+          "steps": [],
+          "feats": {
+            "PronType": "Neg",
+            "Case": "Ins"
+          },
+          "inflected": true
+        }
+      },
+      "note": "ničím: nič has no -o to lose (Mistrík p. 60-61)."
+    },
+    {
+      "id": "realise/sk/pronominal/nieco-gen",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:niečo",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:gen"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "nieč+oho",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:sk-pronominal",
+              "branch": "co"
+            }
+          ],
+          "feats": {
+            "PronType": "Ind",
+            "Case": "Gen"
+          },
+          "inflected": true
+        }
+      },
+      "note": "niečoho: niečo declines as čo (Mistrík p. 60-61)."
     }
   ]
 }

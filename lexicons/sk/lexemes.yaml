@@ -135,6 +135,7 @@ lexemes:
   gloss: {en: 'the object (accusative): a pronoun''s case'}
   notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
   allomorphs:
+  - {form: oho, after: {class: kto}}  # REVIEW: the kto declension (Mistrík p. 60)
   - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:acc.pl
   realises: {Case: Acc, Number: Plur}
@@ -512,6 +513,8 @@ lexemes:
   gloss: {en: 'to, for (dative): a pronoun''s case'}
   notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
   allomorphs:
+  - {form: omu, after: {class: kto}}  # REVIEW: the kto declension (Mistrík p. 60)
+  - {form: omu, after: {class: co}}  # REVIEW: the čo declension (Mistrík p. 60)
   - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:dat.pl
   realises: {Case: Dat, Number: Plur}
@@ -854,6 +857,8 @@ lexemes:
   gloss: {en: 'of (genitive): a pronoun''s case'}
   notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
   allomorphs:
+  - {form: oho, after: {class: kto}}  # REVIEW: the kto declension (Mistrík p. 60)
+  - {form: oho, after: {class: co}}  # REVIEW: the čo declension (Mistrík p. 60)
   - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:gen.pl
   realises: {Case: Gen, Number: Plur}
@@ -1096,6 +1101,8 @@ lexemes:
   gloss: {en: 'with, by (instrumental): a pronoun''s case'}
   notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
   allomorphs:
+  - {form: ým, after: {class: kto}}  # REVIEW: the kto declension (Mistrík p. 60)
+  - {form: ím, after: {class: co}}  # REVIEW: the čo declension (Mistrík p. 60)
   - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:ins.pl
   realises: {Case: Ins, Number: Plur}
@@ -1434,15 +1441,11 @@ lexemes:
 - id: lexeme:kto
   pos: PRON
   feats: {PronType: Int}
+  classes: [kto]
   gloss: {en: who}
   form: kto
   citation: {Case: Nom}
   spelled: {sk-Latn/standard: [kto]}
-  forms:
-  - {feats: {Case: 'Acc,Gen'}, form: koho, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Case: Dat}, form: komu, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Case: Loc}, form: kom, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Case: Ins}, form: kým, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:ktorý
   pos: DET
   feats: {PronType: Int}
@@ -1549,6 +1552,8 @@ lexemes:
   gloss: {en: 'about, in, on (locative): a pronoun''s case'}
   notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
   allomorphs:
+  - {form: om, after: {class: kto}}  # REVIEW: the kto declension (Mistrík p. 60)
+  - {form: om, after: {class: co}}  # REVIEW: the čo declension (Mistrík p. 60)
   - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:loc.pl
   realises: {Case: Loc, Number: Plur}
@@ -1914,6 +1919,7 @@ lexemes:
 - id: lexeme:niečo
   pos: PRON
   feats: {PronType: Ind}
+  classes: [co]
   gloss: {en: 'something, anything'}
   form: niečo
   citation: {Case: Nom}
@@ -1935,16 +1941,16 @@ lexemes:
 - id: lexeme:nikto
   pos: PRON
   feats: {PronType: Neg}
+  classes: [kto]
   gloss: {en: 'nobody, no one'}
   notes: {en: 'The verb is negative too: nikto neprišiel, nobody came.'}
   form: nikto
   citation: {Case: Nom}
   spelled: {sk-Latn/standard: [nikto]}
-  forms:
-  - {feats: {Case: 'Gen,Acc'}, form: nikoho, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:nič
   pos: PRON
   feats: {PronType: Neg}
+  classes: [co]
   gloss: {en: 'nothing, not anything'}
   notes: {en: 'With a negated verb: nič nerobím, I''m not doing anything (two negatives, one meaning).'}
   form: nič
@@ -3793,15 +3799,11 @@ lexemes:
 - id: lexeme:čo
   pos: PRON
   feats: {PronType: Int}
+  classes: [co]
   gloss: {en: what}
   form: čo
   citation: {Case: Nom}
   spelled: {sk-Latn/standard: [čo]}
-  forms:
-  - {feats: {Case: Gen}, form: čoho, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Case: Dat}, form: čomu, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Case: Loc}, form: čom, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Case: Ins}, form: čím, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:čí
   pos: DET
   feats: {PronType: Int}

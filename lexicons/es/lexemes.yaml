@@ -1128,6 +1128,13 @@ lexemes:
   notes: {en: '¡No cuelgues!: don''t hang up! The o becomes ue when stressed (cuelgo, cuelga), and the g takes a u before e: cuelgue, cuelgues.'}
   form: colgar
   spelled: {es-Latn/standard: [colgar]}
+- id: lexeme:com
+  realises: {Case: Com}
+  'on': {at: after, pos: [PRON], stored: true}
+  gloss: {en: 'with (con): conmigo, contigo'}
+  notes: {en: 'Con and mí or ti make one word: conmigo, contigo (UD Spanish''s Case=Com). Only yo and tú have it; with any other it is con: con él, con usted. REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case
 - id: lexeme:comer
   pos: VERB
   gloss: {en: to eat}
@@ -1191,13 +1198,6 @@ lexemes:
   notes: {en: 'Rice cooked in one pot with beans. Strictly, congrí is made with red beans, as in eastern Cuba, and moros y cristianos with black beans, but many families call both congrí. Write the accent: con-GRÍ.'}
   form: congrí
   spelled: {es-Latn/standard: [congrí]}
-- id: lexeme:conmigo
-  pos: PRON
-  feats: {PronType: Prs}
-  gloss: {en: with me}
-  notes: {en: 'Never con mí: ¿Vienes conmigo? Contigo is with you.'}
-  form: conmigo
-  spelled: {es-Latn/standard: [conmigo]}
 - id: lexeme:conocer
   pos: VERB
   classes: [zco]
@@ -1243,13 +1243,6 @@ lexemes:
   notes: {en: 'Contestar el teléfono, contestar un mensaje. Responder is more formal.'}
   form: contestar
   spelled: {es-Latn/standard: [contestar]}
-- id: lexeme:contigo
-  pos: PRON
-  feats: {PronType: Prs}
-  gloss: {en: with you (tú)}
-  notes: {en: 'Never con ti: voy contigo. With usted it is con usted.'}
-  form: contigo
-  spelled: {es-Latn/standard: [contigo]}
 - id: lexeme:copa
   pos: NOUN
   gloss: {en: glass (with a stem); cup (a trophy)}
@@ -3181,13 +3174,6 @@ lexemes:
   notes: {en: 'With an accent on the é: medico without it is I medicate. Ir al médico: to go to the doctor''s. A woman is la médica (or la doctora). In Cuba every neighbourhood has its médico de la familia.'}
   form: médico
   spelled: {es-Latn/standard: [médico]}
-- id: lexeme:mí
-  pos: PRON
-  feats: {PronType: Prs}
-  gloss: {en: 'me (after a preposition: para mí, a mí)'}
-  notes: {en: 'With an accent: para mí, a mí me gusta. Without one, mi is my: para mí, mi abuela… With con it becomes conmigo.'}
-  form: mí
-  spelled: {es-Latn/standard: [mí]}
 - id: lexeme:música
   pos: NOUN
   gloss: {en: music}
@@ -3875,6 +3861,13 @@ lexemes:
   notes: {en: 'Like gustar: me preocupa que no tengan corriente. With se, preocuparse por: to worry about; ¡no te preocupes!: don''t worry! After que it takes the subjunctive.'}
   form: preocupar
   spelled: {es-Latn/standard: [preocupar]}
+- id: lexeme:prep
+  realises: {Case: Acc, PrepCase: Pre}
+  'on': {at: after, pos: [PRON], stored: true}
+  gloss: {en: 'after a preposition: mí, ti (para mí, a ti)'}
+  notes: {en: 'The form yo and tú take after a preposition (UD Spanish''s Case=Acc with PrepCase=Pre). The other pronouns keep their own form there: para él, para usted, para nosotros. REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case
 - id: lexeme:preparar
   pos: VERB
   gloss: {en: to prepare; to make (food)}
@@ -4677,13 +4670,6 @@ lexemes:
   notes: {en: 'Terminar la universidad, or terminar la carrera: to finish college. Terminar con alguien: to break up with someone.'}
   form: terminar
   spelled: {es-Latn/standard: [terminar]}
-- id: lexeme:ti
-  pos: PRON
-  feats: {PronType: Prs}
-  gloss: {en: 'you (after a preposition: para ti, a ti)'}
-  notes: {en: 'Never with an accent, though many write tí: ti has no twin to be told apart from, unlike mí (me) and mi (my). With con it becomes contigo.'}
-  form: ti
-  spelled: {es-Latn/standard: [ti]}
 - id: lexeme:tiempo
   pos: NOUN
   gloss: {en: weather; time}
@@ -4857,9 +4843,13 @@ lexemes:
   pos: PRON
   feats: {PronType: Prs}
   gloss: {en: you (familiar)}
-  notes: {en: 'Cubans say tú to friends, family and most people their age, and keep it before the verb in questions: ¿Cómo tú estás? Tu without the accent means your.'}
+  notes: {en: 'Cubans say tú to friends, family and most people their age, and keep it before the verb in questions: ¿Cómo tú estás? Tu without the accent means your. After a preposition it is ti, never with an accent, though many write tí (para ti, a ti), and with con it is contigo, never con ti.'}
   form: tú
+  citation: {Case: Nom}
   spelled: {es-Latn/standard: [tú]}
+  forms:
+  - {feats: {Case: Acc, PrepCase: Pre}, form: ti, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
+  - {feats: {Case: Com}, form: contigo, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
 - id: lexeme:un
   pos: DET
   classes: [short-masculine, article]
@@ -5151,10 +5141,14 @@ lexemes:
 - id: lexeme:yo
   pos: PRON
   feats: {PronType: Prs}
-  gloss: {en: I}
-  notes: {en: Spanish often leaves it out (soy Daniel); Cubans say it more than most.}
+  gloss: {en: I; me}
+  notes: {en: 'Spanish often leaves it out (soy Daniel); Cubans say it more than most. After a preposition it is mí, with its accent (para mí, a mí me gusta: mi without one is my), and with con it is conmigo, never con mí.'}
   form: yo
+  citation: {Case: Nom}
   spelled: {es-Latn/standard: [yo]}
+  forms:
+  - {feats: {Case: Acc, PrepCase: Pre}, form: mí, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
+  - {feats: {Case: Com}, form: conmigo, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
 - id: lexeme:yuca
   pos: NOUN
   gloss: {en: cassava; yuca}

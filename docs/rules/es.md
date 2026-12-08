@@ -262,6 +262,15 @@ run over the merged word, as before. Every line is REVIEW.
   the gender and number lexemes standing alone (la: lo + fem + sg; les: le + pl); beside a verb in one token
   (buscarlos, cómelos, agradecerles) they still choose their values, which the engine realises through the lexemes that
   bring them, as a word of its own: a lexeme merges onto the token's base only. The other pronouns still choose values (92 tokens in all, most their own).
+- **Personal pronouns merge their case** (the owner, 2026-12-08: strong pronouns per person, clitics apart; UD
+  Spanish's values): mí, ti, conmigo and contigo were lexemes of their own; they are yo's and tú's forms now, listed
+  (`{Case: Acc, PrepCase: Pre}` mí, ti; `{Case: Com}` conmigo, contigo), brought by two case lexemes with no form of
+  their own, `prep` and `com`, which merge only onto a pronoun that stores such a form (`on.stored: true`): yo and tú.
+  yo and tú are cited in the nominative (`citation: {Case: Nom}`) and stand alone there; the other pronouns keep one
+  form after a preposition (para él, con usted) and take no case lexeme. me, te and nos stay lexemes of their own:
+  clitics, which will bring `Person[obj]` onto their verb (ADR 0166) when es's clitic slots are written. The
+  closed-first track introduces `prep` at cf03 and `com` at cf06; the main track `prep` at u11. u11's story asks
+  ¿Para mí? with ti as its one distractor (él has no form after a preposition of its own to show). REVIEW.
 - **The tokens**: a converter listed the lexemes that bring each value set on 6,369 tokens (NOUN 2,249, VERB 1,687,
   DET 1,583, AUX 513, ADJ 308, PRON 22, NUM 7); every one checks as before: **11,152 tokens, 9,863 given exactly,
   1,289 by a pinned or listed form, 0 unaccounted**. Seventeen differ in the report only: the tener que and palma

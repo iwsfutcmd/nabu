@@ -130,7 +130,7 @@ spellings by Moser.
   and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). es done (702 listed, docs/rules/es.md). sk done (1,023 listed, docs/rules/sk.md). mr done (1,013 listed, docs/rules/mr.md). grc done (374 listed, docs/rules/grc.md). bar done (377 listed, docs/rules/bar.md). fa done (131 listed, docs/rules/fa.md). Next, the others by size:
   apc 38, chg 13, uz 2 (listed tokens on 2026-12-06). Done 2026-12-08: chg 13 to 0 (män and sän's oblique stems as
   allomorphs), uz 2 and apc 38 left as they are (singil's singli-; stanna, 3mol, b3at, allah ybarek fiki: each one
-  word's); after the pronoun case merge sk 969 and bar 376. Every figure and REVIEW item of these days:
+  word's); after the pronoun case merge sk 969 (966 with kto and čo by class) and bar 376; es's yo and tú merge their case (mí, ti, conmigo, contigo: 728). Every figure and REVIEW item of these days:
   docs/review-2026-12-08-irregulars.md. mr's generator is up to date again (the library's README).
 
 ## Done earlier in this chat (on main)
