@@ -203,6 +203,7 @@ lexemes:
   allomorphs:
   - {form: οντᾰ, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
   - {form: ουσᾰν, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ν, after: {class: delta-stem}, base: {ends: ῐς}}  # REVIEW: a barytone -ις takes -ιν (CGCG 4.43)
   - {form: ᾰ, after: {class: third}}  # REVIEW: rule:grc-third|acc-sg (CGCG 4.31-4.35)
   - {form: '', after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|sg (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
   - {form: ον, after: {class: comparable, feats: {Degree: Cmp, Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-comparative|acc-sg-m,sg-n (CGCG 5.36, 5.38)
@@ -251,14 +252,11 @@ lexemes:
 - id: lexeme:alektryon
   pos: NOUN
   feats: {Gender: Masc}
-  classes: [third]
+  classes: [long-nominative, third]
   gloss: {en: 'rooster, cock'}
   image: {file: ../../courses/images/bird.svg, license: CC0-1.0, provenance: {author: 'llm:claude@grc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
   form: ᾰ̓λεκτρῠών
   spelled: {grc-Grek/polytonic: [ἀλεκτρυών]}
-  forms:
-  - {feats: {Case: 'Acc,Dat,Gen', Number: Sing}, stem: ᾰ̓λεκτρῠόν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: ᾰ̓λεκτρῠόν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:alla
   pos: CCONJ
   gloss: {en: 'but; (opening a reply or a command) well, then'}
@@ -280,14 +278,10 @@ lexemes:
   spelled: {grc-Grek/polytonic: [ἀμελέω]}
 - id: lexeme:andronitis
   pos: NOUN
-  classes: [third]
+  classes: [delta-stem, third]
   gloss: {en: the men's rooms of a house}
   form: ᾰ̓νδρωνῖτῐς
   spelled: {grc-Grek/polytonic: [ἀνδρωνῖτις]}
-  forms:
-  - {feats: {Case: 'Dat,Gen,Voc', Number: Sing}, stem: ᾰ̓νδρωνῖτῐδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: ᾰ̓νδρωνῖτῐδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Number: Sing}, form: ᾰ̓νδρωνῖτῐν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:aner
   pos: NOUN
   feats: {Gender: Masc}
@@ -380,9 +374,6 @@ lexemes:
   gloss: {en: Ariston (the father of Plato and Glaucon)}
   form: Ᾰ̓ρῐ́στων
   spelled: {grc-Grek/polytonic: [Ἀρίστων]}
-  forms:
-  - {feats: {Case: 'Acc,Dat,Gen,Voc', Number: Sing}, stem: Ᾰ̓ρῐ́στων, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: Ᾰ̓ρῐ́στων, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:artaxerxes
   pos: PROPN
   gloss: {en: 'Artaxerxes (the elder son, king after Darius)'}
@@ -425,8 +416,6 @@ lexemes:
   gloss: {en: 'to walk, go'}
   form: -βᾰδῐ́ζω
   spelled: {grc-Grek/polytonic: [βαδίζω]}
-  forms:
-  - {feats: {Tense: Fut}, stem: -βᾰδῐε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:barbaros
   pos: ADJ
   classes: [comparable, two-ending]
@@ -765,8 +754,8 @@ lexemes:
   gloss: {en: 'the future: will do: -σ- (παιδεύσω); no σ in a contracted future (μενῶ, ἐρῶ)'}
   notes: {en: 'An active verb whose future is middle (ἀκούω, ἀκούσομαι) is stated so by its class (CGCG 15.2-15.40).'}
   allomorphs:
-  - {form: '', after: {class: attic-future-middle}}  # REVIEW: rule:grc-attic-future-middle (CGCG 15.32-15.36)
-  - {form: '', after: {class: attic-future}}  # REVIEW: rule:grc-attic-future (CGCG 15.32-15.36)
+  - {form: ε, after: {class: attic-future-middle}}  # REVIEW: the Attic future's ε, contracted (CGCG 15.32-15.33)
+  - {form: ε, after: {class: attic-future}}  # REVIEW: the Attic future's ε, contracted (CGCG 15.32-15.33)
   - {form: σ, after: {pos: VERB}}  # REVIEW: rule:grc-future|s (CGCG 15.2)
 - id: lexeme:ge
   pos: ADV
@@ -839,9 +828,6 @@ lexemes:
   gloss: {en: Glaucon (Plato's elder brother)}
   form: Γλαύκων
   spelled: {grc-Grek/polytonic: [Γλαύκων]}
-  forms:
-  - {feats: {Case: 'Acc,Dat,Gen,Voc', Number: Sing}, stem: Γλαύκων, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: Γλαύκων, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:glotta
   pos: NOUN
   gloss: {en: tongue; language}
@@ -854,14 +840,10 @@ lexemes:
   spelled: {grc-Grek/polytonic: [γράφω]}
 - id: lexeme:gynaikonitis
   pos: NOUN
-  classes: [third]
+  classes: [delta-stem, third]
   gloss: {en: the women's rooms of a house}
   form: γῠναικωνῖτῐς
   spelled: {grc-Grek/polytonic: [γυναικωνῖτις]}
-  forms:
-  - {feats: {Case: 'Dat,Gen,Voc', Number: Sing}, stem: γῠναικωνῖτῐδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: γῠναικωνῖτῐδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Number: Sing}, form: γῠναικωνῖτῐν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:gyne
   pos: NOUN
   classes: [mobile, third]
@@ -888,17 +870,12 @@ lexemes:
   notes: {en: 'Of the Greeks: τῶν Ἑλλήνων. A Greek woman is an Ἑλληνίς.'}
   form: Ἕλλην
   spelled: {grc-Grek/polytonic: [Ἕλλην]}
-  forms:
-  - {feats: {Case: 'Acc,Dat,Gen,Voc', Number: Sing}, stem: Ἕλλην, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: Ἕλλην, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:hellenizo
   pos: VERB
   classes: [attic-future, contract]
   gloss: {en: to speak Greek}
   form: -ἑλληνῐ́ζω
   spelled: {grc-Grek/polytonic: [ἑλληνίζω]}
-  forms:
-  - {feats: {Tense: Fut}, stem: -ἑλληνῐε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:hemeis
   pos: PRON
   feats: {Number: Plur, PronType: Prs}
@@ -1104,14 +1081,10 @@ lexemes:
   spelled: {grc-Grek/polytonic: [Κέφαλος]}
 - id: lexeme:kometis
   pos: NOUN
-  classes: [third]
+  classes: [delta-stem, third]
   gloss: {en: a woman of the same village or quarter; neighbour}
   form: κωμῆτῐς
   spelled: {grc-Grek/polytonic: [κωμῆτις]}
-  forms:
-  - {feats: {Case: 'Dat,Gen,Voc', Number: Sing}, stem: κωμῆτῐδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: κωμῆτῐδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Number: Sing}, form: κωμῆτῐν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:kriton
   pos: PROPN
   feats: {Gender: Masc}
@@ -1119,9 +1092,6 @@ lexemes:
   gloss: {en: 'Crito (Socrates'' friend, of his age)'}
   form: Κρῐ́των
   spelled: {grc-Grek/polytonic: [Κρίτων]}
-  forms:
-  - {feats: {Case: 'Acc,Dat,Gen,Voc', Number: Sing}, stem: Κρῐ́των, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: Κρῐ́των, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:kyros
   pos: PROPN
   gloss: {en: Cyrus (the younger son of Darius II)}
@@ -1135,7 +1105,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [λέγω]}
   forms:
   - {feats: {Aspect: Perf, Tense: Past}, stem: εἰπ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Tense: Fut}, stem: -ἐρε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -ἐρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:lysias
   pos: PROPN
   feats: {Gender: Masc}
@@ -1189,9 +1159,6 @@ lexemes:
   gloss: {en: Meno (a young nobleman from Thessaly)}
   form: Μένων
   spelled: {grc-Grek/polytonic: [Μένων]}
-  forms:
-  - {feats: {Case: 'Acc,Dat,Gen,Voc', Number: Sing}, stem: Μένων, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: Μένων, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:meta
   pos: ADP
   gloss: {en: '(with the genitive) with, together with'}
@@ -1205,9 +1172,6 @@ lexemes:
   form: μήτηρ
   spelled: {grc-Grek/polytonic: [μήτηρ]}
   forms:
-  - {feats: {Case: 'Dat,Gen', Number: Sing}, stem: μητρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Number: Sing}, stem: μητέρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: μητέρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Dat, Number: Plur}, form: μητρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Voc, Number: Sing}, form: μῆτερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:mid
@@ -1381,9 +1345,6 @@ lexemes:
   spelled: {grc-Grek/polytonic: [ὄνομα]}
   allomorphs:
   - {spelled: {grc-Grek/polytonic: [ὄνομά]}}
-  forms:
-  - {feats: {Case: 'Dat,Gen', Number: Sing}, stem: ὄνομᾰτ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: ὄνομᾰτ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:opheilo
   pos: VERB
   gloss: {en: to owe}
@@ -1400,14 +1361,11 @@ lexemes:
 - id: lexeme:opisthophylax
   pos: NOUN
   feats: {Gender: Masc}
-  classes: [third]
+  classes: [kappa-stem, third]
   gloss: {en: a man of the rearguard; (plural) the rearguard}
   form: ὀπῐσθοφῠ́λᾰξ
   spelled: {grc-Grek/polytonic: [ὀπισθοφύλαξ]}
   readings: {attic: ὀπῐσθοφῠ́λᾰξ}
-  forms:
-  - {feats: {Case: 'Acc,Dat,Gen', Number: Sing}, stem: ὀπῐσθοφῠ́λᾰκ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: ὀπῐσθοφῠ́λᾰκ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:oros
   pos: NOUN
   feats: {Gender: Neut}
@@ -1417,9 +1375,6 @@ lexemes:
   image: {file: ../../courses/images/mountain.svg, license: CC0-1.0, provenance: {author: 'llm:claude@grc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
   form: ὄρος
   spelled: {grc-Grek/polytonic: [ὄρος]}
-  forms:
-  - {feats: {Case: 'Dat,Gen', Number: Sing}, stem: ὄρε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: ὄρε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:orthros
   pos: NOUN
   gloss: {en: 'dawn, the hour before daybreak'}
@@ -1462,15 +1417,13 @@ lexemes:
   spelled: {grc-Grek/polytonic: [παιδίον]}
 - id: lexeme:pais
   pos: NOUN
-  classes: [mobile, third]
+  classes: [delta-stem, mobile, third]
   chooses: [Gender]
   gloss: {en: 'child; boy, girl; son, daughter'}
   notes: {en: 'ὁ παῖς is a boy or a son, ἡ παῖς a girl or a daughter. It is also what a master calls a young slave.'}
   form: παῖς
   spelled: {grc-Grek/polytonic: [παῖς]}
   forms:
-  - {feats: {Case: 'Acc,Dat,Gen,Voc', Number: Sing}, stem: παῖδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: παῖδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Gen, Number: Plur}, form: παίδων, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:pany
   pos: ADV
@@ -1494,14 +1447,10 @@ lexemes:
   - {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: πᾰ́ρεισῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:parysatis
   pos: PROPN
-  classes: [third]
+  classes: [delta-stem, third]
   gloss: {en: 'Parysatis (Darius'' queen, mother of Cyrus)'}
   form: Πᾰρῠ́σᾰτῐς
   spelled: {grc-Grek/polytonic: [Παρύσατις]}
-  forms:
-  - {feats: {Case: 'Dat,Gen,Voc', Number: Sing}, stem: Πᾰρῠ́σᾰτῐδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: Πᾰρῠ́σᾰτῐδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Number: Sing}, form: Πᾰρῠ́σᾰτῐν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   allomorphs:
   - {spelled: {grc-Grek/polytonic: [Παρύσατίς]}}
 - id: lexeme:pas
@@ -1520,9 +1469,6 @@ lexemes:
   form: πᾰτήρ
   spelled: {grc-Grek/polytonic: [πατήρ]}
   forms:
-  - {feats: {Case: 'Dat,Gen', Number: Sing}, stem: πᾰτρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Number: Sing}, stem: πᾰτέρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: πᾰτέρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Dat, Number: Plur}, form: πᾰτρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Voc, Number: Sing}, form: πᾰ́τερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:peiraieus
@@ -1569,9 +1515,6 @@ lexemes:
   gloss: {en: to wait (for)}
   form: περῐ-μένω
   spelled: {grc-Grek/polytonic: [περιμένω]}
-  forms:
-  - {feats: {Aspect: Perf, Tense: Past}, stem: περῐ-μειν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Tense: Fut}, stem: περῐ-μενε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:peripatos
   pos: NOUN
   gloss: {en: a walk; a stroll}
@@ -1749,9 +1692,6 @@ lexemes:
   notes: {en: 'A neuter noun of the third declension: τὸ τεῖχος, of the wall τοῦ τείχους.'}
   form: τεῖχος
   spelled: {grc-Grek/polytonic: [τεῖχος]}
-  forms:
-  - {feats: {Case: 'Dat,Gen', Number: Sing}, stem: τεῖχε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: τεῖχε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:teknon
   pos: NOUN
   gloss: {en: child}
@@ -1811,9 +1751,6 @@ lexemes:
   form: θῠγᾰ́τηρ
   spelled: {grc-Grek/polytonic: [θυγάτηρ]}
   forms:
-  - {feats: {Case: 'Dat,Gen', Number: Sing}, stem: θῠγᾰτρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Number: Sing}, stem: θῠγᾰτέρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Number: Plur}, stem: θῠγᾰτέρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Dat, Number: Plur}, form: θῠγᾰτρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Voc, Number: Sing}, form: θῠ́γᾰτερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:ti
