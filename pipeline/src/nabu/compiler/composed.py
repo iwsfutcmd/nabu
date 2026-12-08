@@ -160,7 +160,13 @@ def compose_into(
     authored = {orth: _authored_tokens(ctx, units, orth) for orth in orthographies}
     # Compiled as an authored form is, on a copy of what it records: its diagnostics say only
     # whether the composed form compiles, and nothing it observes reaches the course's.
-    scratch = dataclasses.replace(ctx, diags=Diagnostics(), observed=copy.deepcopy(ctx.observed))
+    # Folded tokens are known by id() (`Ctx.merged`): the scratch keeps its own record, and every
+    # token built here stays alive (`built_tokens`) until composing ends, so no id is reused for
+    # another token while the record names it, and nothing of it reaches the course's.
+    scratch = dataclasses.replace(
+        ctx, diags=Diagnostics(), observed=copy.deepcopy(ctx.observed), merged=dict(ctx.merged)
+    )
+    built_tokens: list[SourceToken] = []
     texts: set[tuple[str, ...]] = set()
     out: dict[int, list[dict[str, Any]]] = {}
     pending: list[tuple[int, dict[str, Any]]] = []
@@ -197,7 +203,9 @@ def compose_into(
                     continue
                 new = changed[n]
                 same = authored[orth].get(lexeme_key(new.lexemes), {}).get(new.surface)
-                tokens.append(same if same is not None else _new_token(ctx, orth, new))
+                made = same if same is not None else _new_token(scratch, orth, new)
+                built_tokens.append(made)
+                tokens.append(made)
             if not ok:
                 break
             form = SentenceForm.model_construct(text=c.text, tokens=tokens, reverse=None)
