@@ -900,7 +900,8 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
   // lexemes that bring it (`mergeFor`). Where none do, a paradigm lists nothing there; a caller asking otherwise has
   // the values chosen on the base, as a token not yet converted chooses them.
   const base = lang.declared.requires === undefined ? undefined : lang.lexemes.get(lexemeId(lexeme));
-  if (base !== undefined && base.on === undefined) {
+  // A word of its own that also merges (ADR 0166: a clitic with a part of speech, es lo) is a base here too.
+  if (base !== undefined && (base.on === undefined || base.pos !== undefined)) {
     const found = mergeFor(lang, lexeme, cell, options);
     if (found === undefined && options.strict === true && Object.keys(cell).length > 0) return err({ kind: "no-rule", cell });
     const written: readonly WrittenLexeme[] =

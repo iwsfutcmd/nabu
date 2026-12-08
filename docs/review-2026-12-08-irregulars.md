@@ -19,19 +19,22 @@ What to check first:
 | apc | 12,125 | 38 | 38 (no change) |
 | bar | 2,071 | 376 | 400 |
 | chg | 3,979 | 0 | 13 |
-| es | 13,051 | 702 | 877 |
+| es | 13,051 | 728 | 877 |
 | fa | 3,709 | 131 | 327 |
 | grc | 1,282 | 374 | 435 |
 | hbo | 3,594 | 57 | 269 |
 | mnc | 5,248 | 312 | 344 (144 before bi and be) |
 | mr | 4,092 | 1,013 | 1,064 |
-| sk | 4,333 | 969 | 1,185 |
+| sk | 4,333 | 966 | 1,185 |
 | uz | 4,834 | 2 | 2 (no change) |
 
 Notes on the counts:
 - sk went from 1,023 to 1,025 with "Idem bez teba." (below), then down to 969: once the pronouns merged their case,
   listed forms that only repeated the lemma could go (on, ona, ono nominative; čo, niečo, nič accusative). bar's sie
   accusative likewise (377 to 376).
+- es rose from 702 to 728 when mí, ti, conmigo and contigo became yo's and tú's forms (the owner's choice: strong
+  pronouns per person, clitics apart): 26 tokens, each once its own lexeme's citation, are written by a listed form
+  now. Each is REVIEW (UD Spanish's Case=Acc with PrepCase=Pre, and Case=Com).
 - mnc's count **rose** with bi and be, 144 to 312: their case forms (mini, minde …) are now the rules', but the one
   form left listed, the nominative bi, be, is far commoner than all of them. Fewer listed forms, more tokens written
   by one: the count follows which form is irregular, not how many.
@@ -123,8 +126,9 @@ Classes, each REVIEW against the NGLE's paradigms:
 What is left is the floor: ser, ir, haber's present, the strong pasts, four participles, sé, veo, hay's tenses, and
 haré and diré.
 
-### sk (1,185 → 969)
+### sk (1,185 → 966)
 The declensions are by class (Mistrík pp. 58-63):
+- kto, nikto and čo, niečo, nič (p. 60-61), after the case merge (969 → 966);
 - ten (p. 59);
 - the soft pronominal declension, môj, tvoj, náš, váš (p. 58), with naším kept long (p. 60);
 - the hard pronominal declension, jeden, všetok, sám (p. 62);

@@ -10,7 +10,7 @@ cefr: A2
 nodes:
 - {id: es.u11.el-mensaje, kind: lesson, introduces: ['lexeme:teléfono', 'lexeme:nuevo', 'lexeme:whatsapp', 'lexeme:mensaje', 'lexeme:le', 'lexeme:escribir', 'lexeme:llamar', 'lexeme:o']}
 - {id: es.u11.si-tu-quieres, kind: lesson, introduces: ['lexeme:si', 'lexeme:mandar', 'lexeme:foto', 'lexeme:audio', 'lexeme:más']}
-- {id: es.u11.para-mi, kind: lesson, introduces: ['lexeme:mí', 'lexeme:ti', 'lexeme:té', 'lexeme:sin', 'lexeme:saber']}
+- {id: es.u11.para-mi, kind: lesson, introduces: ['lexeme:prep', 'lexeme:té', 'lexeme:sin', 'lexeme:saber']}
 - {id: es.u11.por-que, kind: lesson, introduces: ['lexeme:cuál', 'lexeme:porque']}
 - {id: es.u11.cuando-llego, kind: lesson, introduces: ['lexeme:como.like', 'lexeme:cuando', 'lexeme:llegar', 'lexeme:donde']}
 - {id: es.u11.hablo-hablo, kind: lesson, introduces: ['lexeme:español', 'lexeme:tilde']}
@@ -188,7 +188,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para mí, el café de mi abuela es el más rico.
-      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexemes: [{lexeme: yo, base: true, n: 2}, {lexeme: prep}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Para mí el café de mi abuela es el (más rico|mejor)
         El café de mi abuela es el más rico para mí.
@@ -201,7 +201,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Este mensaje no es para ti, es para mí.
-      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true, n: 2}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: ti, lexeme: ti, n: 6}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 8, head: 9, rel: case}, {surface: mí, lexeme: mí, n: 9}]
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true, n: 2}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: ti, lexemes: [{lexeme: tú, base: true, n: 6}, {lexeme: prep}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 8, head: 9, rel: case}, {surface: mí, lexemes: [{lexeme: yo, base: true, n: 9}, {lexeme: prep}]}]
       reverse: Este mensaje no es para ti es para mí
   translations:
     en: This (message|text) (isn't|is not) for you, (it's|it is) for me.
@@ -212,7 +212,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿A ti te gusta el té o el café?
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: ti, lexeme: ti, n: 2}, {surface: te, lexeme: te}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: té, lexemes: [{lexeme: té, base: true, n: 6}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: ti, lexemes: [{lexeme: tú, base: true, n: 2}, {lexeme: prep}]}, {surface: te, lexeme: te}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: té, lexemes: [{lexeme: té, base: true, n: 6}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 9}, {lexeme: sg}]}]
       reverse: '[A ti] te gusta el té o el café'
   translations:
     en: |-
@@ -223,7 +223,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A mí no me gusta el té, me gusta el café.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: té, lexemes: [{lexeme: té, base: true, n: 7}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: mí, lexemes: [{lexeme: yo, base: true, n: 2}, {lexeme: prep}]}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: té, lexemes: [{lexeme: té, base: true, n: 7}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 11}, {lexeme: sg}]}]
       reverse: '[A mí] no me gusta el té [a mí] me gusta el café'
   translations:
     en: I (don't|do not) like tea, I like coffee.
@@ -561,14 +561,13 @@ stories:
   - line:
       speaker: marisol
       ask: complete
-      gap: lexeme:mí
+      gap: lexeme:yo
       distractors:
-      - lexeme:ti
-      - lexeme:él
+      - lexeme:tú
       forms:
         es-Latn/standard:
           text: ¿Para mí? ¡Gracias, mi vida!
-          tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: Gracias, lexeme: gracias}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}]
+          tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexemes: [{lexeme: yo, base: true, n: 2}, {lexeme: prep}]}, {surface: Gracias, lexeme: gracias}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: For me? Thank you, darling!
   - line:
@@ -576,7 +575,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y para mí qué hay, primo?
-          tokens: [{surface: Y, lexeme: y}, {surface: para, lexeme: para, n: 2, head: 3, rel: case}, {surface: mí, lexeme: mí, n: 3}, {surface: qué, lexeme: qué}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: para, lexeme: para, n: 2, head: 3, rel: case}, {surface: mí, lexemes: [{lexeme: yo, base: true, n: 3}, {lexeme: prep}]}, {surface: qué, lexeme: qué}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: And what is there for me, cousin?
   - line:
@@ -589,7 +588,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Para ti hay un teléfono nuevo.
-          tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: ti, lexeme: ti, n: 2}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: nuevo, lexemes: [{lexeme: nuevo, base: true, n: 6, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: ti, lexemes: [{lexeme: tú, base: true, n: 2}, {lexeme: prep}]}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: nuevo, lexemes: [{lexeme: nuevo, base: true, n: 6, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: For you, there's a new phone.
   - choose:

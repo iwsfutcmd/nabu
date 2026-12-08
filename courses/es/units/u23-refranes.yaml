@@ -80,7 +80,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Gracias por el cafecito, abuela. Este regalo es para ti.
-      tokens: [{surface: Gracias, lexeme: gracias}, {surface: por, lexeme: por, n: 2, head: 4, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 4}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Este, lexemes: [{lexeme: este, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true, n: 7}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 9, head: 10, rel: case}, {surface: ti, lexeme: ti, n: 10}]
+      tokens: [{surface: Gracias, lexeme: gracias}, {surface: por, lexeme: por, n: 2, head: 4, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 4}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Este, lexemes: [{lexeme: este, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true, n: 7}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 9, head: 10, rel: case}, {surface: ti, lexemes: [{lexeme: tú, base: true, n: 10}, {lexeme: prep}]}]
       reverse: '[Muchas] gracias por el (cafecito|café) (abuela|abuelita) este regalo es para ti'
   translations:
     en: (Thanks|Thank you) for the (coffee|Cuban coffee|cafecito), (Grandma|Grandmother|Abuela). This (present|gift) is for you.
@@ -138,7 +138,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para mí, el café de abuela es el mejor de Miami.
-      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 6}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 10, head: 11, rel: case}, {surface: Miami, lexeme: miami, n: 11}]
+      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexemes: [{lexeme: yo, base: true, n: 2}, {lexeme: prep}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 6}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 10, head: 11, rel: case}, {surface: Miami, lexeme: miami, n: 11}]
       reverse: |-
         Para mí el café de (abuela|la abuela|mi abuela) es el mejor de Miami
         El café de (abuela|la abuela|mi abuela) es el mejor de Miami para mí
@@ -153,7 +153,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lo hago por ti, no por mí.
-      tokens: [{surface: Lo, lexeme: lo}, {surface: hago, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por, n: 3, head: 4, rel: case}, {surface: ti, lexeme: ti, n: 4}, {surface: 'no', lexeme: 'no'}, {surface: por, lexeme: por, n: 6, head: 7, rel: case}, {surface: mí, lexeme: mí, n: 7}]
+      tokens: [{surface: Lo, lexeme: lo}, {surface: hago, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por, n: 3, head: 4, rel: case}, {surface: ti, lexemes: [{lexeme: tú, base: true, n: 4}, {lexeme: prep}]}, {surface: 'no', lexeme: 'no'}, {surface: por, lexeme: por, n: 6, head: 7, rel: case}, {surface: mí, lexemes: [{lexeme: yo, base: true, n: 7}, {lexeme: prep}]}]
       reverse: '[Yo] lo hago por ti no por mí'
   translations:
     en: |-
@@ -551,7 +551,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Aquí está tu cafecito, mi'jo. Lo hice para ti.
-          tokens: [{surface: Aquí, lexeme: aquí}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 4}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Lo, lexeme: lo}, {surface: hice, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: para, lexeme: para, n: 8, head: 9, rel: case}, {surface: ti, lexeme: ti, n: 9}]
+          tokens: [{surface: Aquí, lexeme: aquí}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 4}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Lo, lexeme: lo}, {surface: hice, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: para, lexeme: para, n: 8, head: 9, rel: case}, {surface: ti, lexemes: [{lexeme: tú, base: true, n: 9}, {lexeme: prep}]}]
       translations:
         en: Here's your coffee, sweetheart. I made it for you.
   - line:
