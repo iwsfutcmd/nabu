@@ -2405,6 +2405,12 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
             )
         feats_ok(entry.feats, ident, loc)
         feats_ok(entry.realises, ident, loc)
+        for path, what in lang.redundant(entry):
+            diags.report(
+                "lexicon.redundant",
+                f"{ident} stores {what}: store nothing the rules give",
+                lang.loc(ident, *path),
+            )
         for name in entry.classes or []:
             if str(name) not in classes:
                 diags.report(
