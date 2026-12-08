@@ -405,6 +405,11 @@ way, whether the plural ending is written or stored (`rule:hbo-plural-suffix`: �
 pausal -āya of פָּנָיַ (Ex 20:3) is a free allomorph of the series. אִמֶּךָ (Ex 20:12, atnah) and אֱלֹהָי (Ru 1:16,
 silluq) are labelled pause from the Codex.
 
+The series' yod is the plural's own piece (the owner, 2026-12-08: it is the plural marker): the rule leaves it between
+two boundaries, its vowel on the noun (גְּמַלָּ+י+ו camel-PL-3MS on the gloss line; the 1cs's -ay is its yod alone,
+גְּמַלַּ+י+, PL.1SG). A noun whose stored form is plural keeps the yod in its stem (אֱלֹהֵי+נוּ: God, singular). Likewise
+`rule:hbo-preposition|article` keeps the article's place, empty (בַ++גָּן): the gloss line reads בַּ in.DEF.
+
 Left pinned for the next pieces: the segolates (עֶבֶד, נַעַל, רֶגֶל, נֶפֶשׁ, אֶרֶץ, the -eṯ nouns, and עַיִן's dual), the
 irregular plurals (אֲנָשִׁים, נָשִׁים, יָמִים, בָּנִים, אַחִים, אֲחֵרִים, פְּלִשְׁתִּים), נְאוֹת, and the singular suffixes
 of אָב, אָח, בֵּן, בַּת, שֵׁם, לֵבָב. Tokens by a pinned or listed form: 642 before (543 pinned, 99 listed), 507 after

@@ -186,6 +186,8 @@ notation:
     PAT: "[{\u05B7} {\u05B7\u05BC} {\u05B7\u05C1} {\u05B7\u05C2} {\u05B7\u05BC\u05C1} {\u05B7\u05BC\u05C2}]"
     # The prefix conjugation's prefixes but the first person's (rule:hbo-reduction|prefix).
     PFX: "[יתנ]"
+    # The vowel on the yod of the plural noun's suffix series, where it has one (-ayiḵ; the pause's -āya).
+    YV: "[{\u05B4} {\u05B7}]"
     # A patah carrying the stress mark (שְׁנַ֫יִם).
     PATS: "[{\u05B7\u05AB} {\u05B7\u05BC\u05AB}]"
     # A segol or patah (a segolate's vowels).
@@ -532,8 +534,9 @@ phonology:
 - {id: 'rule:hbo-directional', when: {with: ['lexeme:dir']}, find: "{CLOSE}\u05B0+ה", at: end, to: "{CLOSE}\u05B8\u05A4+ה"}
 - {id: 'rule:hbo-directional', when: {with: ['lexeme:dir']}, find: "ש\u05C1+ה", at: end, to: "ש\u05B8\u05C1\u05A4+ה"}
 - {id: 'rule:hbo-directional', when: {with: ['lexeme:dir']}, find: "ש\u05C2+ה", at: end, to: "ש\u05B8\u05C2\u05A4+ה"}
-# בְּ כְּ לְ before the article: the article's ה goes and they take its vowel (JM § 35e)
-- {id: 'rule:hbo-preposition', branch: article, find: "{BKL}\u05B0+ה{ANYV}+", to: "{BKL}{ANYV}+"}
+# בְּ כְּ לְ before the article: the article's ה goes and they take its vowel (JM § 35e); its place stays, empty
+# (++), so the gloss line reads בַּ in.DEF over the preposition that took its vowel.
+- {id: 'rule:hbo-preposition', branch: article, find: "{BKL}\u05B0+ה{ANYV}+", to: "{BKL}{ANYV}++"}
 # The quiescent alef of אֱלֹהִים and אֱמֹר after a prefix (JM § 24, 73f): לֵאלֹהִים, וֵאלֹהֵי, לֵאמֹר
 - {id: 'rule:hbo-quiescent-alef', branch: prefix, when: {class: alef-quiescent}, find: "{L}\u05B0+א\u05B1", to: "{L}\u05B5+א"}
 - {id: 'rule:hbo-quiescent-alef', branch: prefix, when: {class: alef-quiescent-verb}, find: "{L}\u05B0+א\u05B1", to: "{L}\u05B5+א"}
@@ -619,11 +622,18 @@ phonology:
 - {id: 'rule:hbo-construct', branch: diphthong, when: {pos: NOUN, feats: {Definite: Cons}, class: diphthong}, find: "{L}\u05B7\u05BCי\u05B0", to: "{L}\u05B5י"}
 - {id: 'rule:hbo-construct', branch: diphthong, when: {pos: NOUN, feats: {Definite: Cons}, class: diphthong}, find: "{L}\u05B8\u05BCו\u05B6", to: "{L}∅ו\u05B9\u05AB"}  # מִתּוֹךְ
 # Before the plural noun's suffix series, a plural's -îm and a dual's -áyim, written in its stored form, give way to
-# it (בָּנִים, בָּנֶיךָ; אֱלֹהִים, אֱלֹהֵינוּ; רַגְלַיִם, רַגְלֶיךָ: JM § 94). REVIEW.
-- {id: 'rule:hbo-plural-suffix', branch: plural, when: {pos: NOUN}, find: "{L}{HIR}+ים{ANYV}+", to: "{L}{ANYV}+"}
-- {id: 'rule:hbo-plural-suffix', branch: plural, when: {pos: NOUN}, find: "{L}{HIR}ים{ANYV}+", to: "{L}{ANYV}+"}
-- {id: 'rule:hbo-plural-suffix', branch: dual, when: {pos: NOUN}, find: "{L}{PAT}+י{HIR}ם{ANYV}+", to: "{L}{ANYV}+"}
-- {id: 'rule:hbo-plural-suffix', branch: dual, when: {pos: NOUN}, find: "{L}{PAT}י{HIR}ם{ANYV}+", to: "{L}{ANYV}+"}
+# it (בָּנִים, בָּנֶיךָ; אֱלֹהִים, אֱלֹהֵינוּ; רַגְלַיִם, רַגְלֶיךָ: JM § 94). The series' yod is the plural's own piece
+# (the owner, 2026-12-08: it is the plural marker), its vowel on the noun: גְּמַלָּ+י+ו camel-PL-3MS, the 1cs's -ay
+# its yod alone (גְּמַלַּ+י+: PL.1SG). A noun whose stored form is plural (אֱלֹהִים, God, singular) keeps the yod in its
+# stem: אֱלֹהֵי+נוּ. REVIEW.
+- {id: 'rule:hbo-plural-suffix', branch: plural, when: {pos: NOUN}, find: "{L}{HIR}+ים{ANYV}+י", to: "{L}{ANYV}+י+"}
+- {id: 'rule:hbo-plural-suffix', branch: plural, when: {pos: NOUN}, find: "{L}{HIR}+ים{ANYV}+י{YV}", to: "{L}{ANYV}+י{YV}+"}
+- {id: 'rule:hbo-plural-suffix', branch: plural, when: {pos: NOUN}, find: "{L}{HIR}ים{ANYV}+י", to: "{L}{ANYV}י+"}
+- {id: 'rule:hbo-plural-suffix', branch: plural, when: {pos: NOUN}, find: "{L}{HIR}ים{ANYV}+י{YV}", to: "{L}{ANYV}י{YV}+"}
+- {id: 'rule:hbo-plural-suffix', branch: dual, when: {pos: NOUN}, find: "{L}{PAT}+י{HIR}ם{ANYV}+י", to: "{L}{ANYV}+י+"}
+- {id: 'rule:hbo-plural-suffix', branch: dual, when: {pos: NOUN}, find: "{L}{PAT}+י{HIR}ם{ANYV}+י{YV}", to: "{L}{ANYV}+י{YV}+"}
+- {id: 'rule:hbo-plural-suffix', branch: dual, when: {pos: NOUN}, find: "{L}{PAT}י{HIR}ם{ANYV}+י", to: "{L}{ANYV}י+"}
+- {id: 'rule:hbo-plural-suffix', branch: dual, when: {pos: NOUN}, find: "{L}{PAT}י{HIR}ם{ANYV}+י{YV}", to: "{L}{ANYV}י{YV}+"}
 # The numeral two, dual of itself, as a noun (שְׁנֵיהֶם: JM § 100c), its stress mark on the patah. REVIEW
 - {id: 'rule:hbo-plural-suffix', branch: dual, when: {pos: NUM}, find: "{L}{PATS}י{HIR}ם{ANYV}+", to: "{L}{ANYV}+"}
 # An adjective whose feminine is -eṯ (class fem-et: הָאַחֶ֫רֶת, 1 Kgs 3:22) makes a segolate of its last syllable, its tsere
