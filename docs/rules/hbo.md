@@ -554,8 +554,8 @@ those by a free variant). What took the last 32:
   (נָתַן); שִׁנַּנְתָּם keeps its nun. JM § 72. REVIEW.
 - **Minor pause:** a token context `pause-minor`. The hithpael's tsere is patah there (וַיִּתְיַצַּב) and qamets in
   major pause (JM § 53c, p. 146). The three tokens of u14 are labelled.
-- **The hiphil imperfect of a I-guttural verb** takes hataf patah (יַאֲרִיךְ, JM § 68); the paragogic nun is a free
-  allomorph of mp.verb after an imperfect (יַאֲרִכוּן, JM § 44e). REVIEW.
+- **The hiphil imperfect of a I-guttural verb** takes hataf patah (יַאֲרִיךְ, JM § 68); the paragogic nun is a lexeme
+  of its own (`lexeme:par`, PAR: ן after the imperfect's -û or -î; the owner, 2026-12-08), יַאֲרִכוּן, JM § 44e. REVIEW.
 - **Listed, with their pages:** הֲשִׁבֵנִי (a defective imperative stem before a suffix), יְהוֹשִׁיעַ (the hiphil's he
   kept, JM § 54b), אֻכָּל (the qal passive participle, JM § 56c, 58b), הַגִּידָה (the lengthened imperative, free
   beside הַגֵּד, JM § 48d), תְבַקְשִׁי (the dagesh forte left out before a shewa, free, JM § 18m).

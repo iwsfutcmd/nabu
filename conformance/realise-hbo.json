@@ -13435,7 +13435,7 @@
           ]
         }
       },
-      "note": "יַאֲרִיכוּ: a guttural first radical takes hataf patah in the hiphil imperfect (JM § 68); the paragogic -ûn (יַאֲרִכוּן, Ex 20:12) is a free allomorph of -û (JM § 44e). REVIEW."
+      "note": "יַאֲרִיכוּ: a guttural first radical takes hataf patah in the hiphil imperfect (JM § 68); the paragogic -ûn (יַאֲרִכוּן, Ex 20:12) is lexeme:par (JM § 44e). REVIEW."
     },
     {
       "id": "realise/hbo/impv/pause-mp",
@@ -14566,6 +14566,127 @@
         }
       },
       "note": "יִשְׁמְרֶנּוּ: a verb's -ennû, from -en-hû (JM § 61f); no token writes one yet."
+    },
+    {
+      "id": "realise/hbo/paragogic/hiphil",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:heerikh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:par"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יַ+אֲרִיכ+וּ֫+ן",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יַאֲרִכוּן yaʾăriḵûn (Ex 20:12): the paragogic nun after -û, which takes the stress (JM § 44e); the Codex writes the hiphil's î defectively. REVIEW."
+    },
+    {
+      "id": "realise/hbo/paragogic/qal",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shama",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:par"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יִ+שְׁמְע+וּ֫+ן",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יִשְׁמְעוּן yišməʿûn: the paragogic nun takes the stress, the stem's vowel reduced before it (JM § 44e). REVIEW."
+    },
+    {
+      "id": "realise/hbo/paragogic/fs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:hemit",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:fs.verb"
+          },
+          {
+            "lexeme": "lexeme:par"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תְ+מִיתִ֫+י+ן",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "prefix"
+            }
+          ]
+        }
+      },
+      "note": "-în: the paragogic nun after the 2fs's -î (JM § 44e). REVIEW."
     },
     {
       "id": "realise/hbo/geminate/impf",

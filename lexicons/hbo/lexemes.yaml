@@ -665,6 +665,7 @@ lexemes:
   selects: [impv-v, impv, impf-v, impf]
   gloss: {en: '-î: you, a woman (the imperfect, the imperative)'}
   allomorphs:
+  - {form: "ـ\u05B4י", before: {with: ['lexeme:par']}}  # stressed before the paragogic nun: -în (JM § 44e). REVIEW
   - {form: "ـ\u05B4\u05A4י", after: {endsIn: "ו\u05BC."}}  # unstressed after a long vowel the stem keeps: תָּמוּתִי, הַגִּידִי (JM § 80, 54; REVIEW)
   - {form: "ـ\u05B4\u05A4י", after: {endsIn: "ו\u05B9."}}
   - {form: "ـ\u05B4\u05A4י", after: {endsIn: ".{HIR}י."}}
@@ -1437,11 +1438,11 @@ lexemes:
   selects: [impv-v, impv, impf-v, impf]
   gloss: {en: '-û: you, they, several (the imperfect, the imperative)'}
   allomorphs:
+  - {form: "ـו\u05BC", before: {with: ['lexeme:par']}}  # stressed before the paragogic nun: יַאֲרִכוּן (JM § 44e). REVIEW
   - {form: "ـו\u05BC\u05A4", after: {endsIn: "ו\u05BC."}}  # unstressed after a long vowel the stem keeps: קוּמוּ, וַיָּבִיאוּ (JM § 80, 54; REVIEW)
   - {form: "ـו\u05BC\u05A4", after: {endsIn: "ו\u05B9."}}
   - {form: "ـו\u05BC\u05A4", after: {endsIn: ".{HIR}י."}}
   - {form: "ـו\u05BC"}
-  - {form: "ـו\u05BCן", free: true, after: {feats: {Aspect: Imp}}}  # the paragogic nun, -ûn beside -û (JM § 44e). REVIEW
 - id: lexeme:ms
   realises: {Gender: Masc, Number: Sing}
   'on': {at: after, pos: [ADJ, NOUN], or: [{pos: [VERB], has: {VerbForm: Part}}]}  # a verb only as its participle
@@ -1628,6 +1629,15 @@ lexemes:
   notes: {en: 'Always plural in form. Before another noun it is פְּנֵי pənê, ''the face of'': עַל־פְּנֵי הַמָּיִם.'}
   form: פָנִים
   spelled: {hbo-Hebr/tiberian: [פָּנִים]}
+- id: lexeme:par
+  pos: PART
+  label: PAR
+  'on': {at: after, pos: [VERB], has: {Aspect: Imp}, outside: ['lexeme:mp.verb', 'lexeme:fs.verb']}
+  gloss: {en: 'the paragogic nun: -n after the imperfect''s -û or -î (יַאֲרִכוּן ''may (your days) be long'')'}
+  notes: {en: 'JM § 44e-f: the imperfect''s -û and -î may take a nun (-ûn, -în), the old indicative ending; no difference in meaning is clear. A lexeme of its own (the owner, 2026-12-08). REVIEW.'}
+  allomorphs:
+  - {form: ן, after: {with: ['lexeme:mp.verb']}}
+  - {form: ן, after: {with: ['lexeme:fs.verb']}}
 - id: lexeme:parats
   pos: VERB
   gloss: {en: 'to break down, break through'}
