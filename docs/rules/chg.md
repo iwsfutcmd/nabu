@@ -215,8 +215,8 @@ person, which its part of speech gives (so a bare object is no subject, and a no
 or valency would be needed). Two verbs that each mark a third person (ul bazārǧa barur erdi) leave the subject
 unsettled. Of 1,237 forms (sentences and story lines), 250 have a subject found (254 relations) and 8 words are
 unsettled. ul as "that" before a noun is a determiner of its own, `lexeme:ul.that` (S 4.3), never the pronoun ul with
-a nominative: the pro-drop accept sets had dropped it as though it were a subject (باغ چونک‌دور for "That garden is
-big"); they keep it again.
+a nominative: the pro-drop accept sets had dropped it as though it were a subject (s.02.25, "That garden is big", had
+lost its ul); they keep it again.
 
 ## Counts
 
