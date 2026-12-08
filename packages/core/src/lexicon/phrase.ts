@@ -436,7 +436,7 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
       if (h === w) continue;
       const side = i < j ? "before" : "after";
       const hostPos = posOf(h);
-      const rels = [...new Set(conditions.filter((c) => c.rel !== undefined && (c.at === undefined || c.at === side) && (c.pos === undefined || (hostPos !== undefined && c.pos.includes(hostPos)))).map((c) => c.rel as string))];
+      const rels = [...new Set(conditions.filter((c) => c.rel !== undefined && (c.at === undefined || c.at === side) && (c.pos === undefined || (hostPos !== undefined && c.pos.some((p) => p === hostPos)))).map((c) => c.rel as string))];
       for (const rel of rels) {
         const dependent: PhraseWord = { n: w.n, lexemes: w.lexemes, head: h.n, rel };
         const host: PhraseWord = { n: h.n, lexemes: h.lexemes };
