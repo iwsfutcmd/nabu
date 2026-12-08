@@ -112,6 +112,14 @@ is the word merged with its lexemes (ADR 0158), vocalized, then as written. Ever
 |---|---|---|---|---|
 |  name | indefinite | فَاطِمَةُ فاطمة | فَاطِمَةَ فاطمة | فَاطِمَةَ فاطمة |
 
+## iman (NOUN): faith
+
+| | | nominative | accusative | genitive |
+|---|---|---|---|---|
+|  one | indefinite | إِيمَانٌ إيمان | إِيمَانًا إيمانا | إِيمَانٍ إيمان |
+|  one | definite | اَلْإِيمَانُ الإيمان | اَلْإِيمَانَ الإيمان | اَلْإِيمَانِ الإيمان |
+|  one | construct | إِيمَانُ إيمان | إِيمَانَ إيمان | إِيمَانِ إيمان |
+
 ## imraa (NOUN): woman
 
 | | | nominative | accusative | genitive |

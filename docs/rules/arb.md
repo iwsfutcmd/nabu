@@ -98,7 +98,8 @@ only onto one that stores none (`on.stored`). REVIEW.
 ## The spelling (profiles/arb-Arab.standard.yaml)
 
 The standard spelling (no marks) and a vocalized layer, both from the lexical form: hamza on its seat (at the start
-أ or إ; at the end the seat of the vowel before, none after a sukun or a long vowel; inside, the stronger of its own
+أ or إ, and so at a stem's start after the article or a one-letter proclitic: الإيمان, للإيمان, لأنّ, the profile
+keeping the boundaries for those rules alone; at the end the seat of the vowel before, none after a sukun or a long vowel; inside, the stronger of its own
 vowel and the one before, i over u over a; after a long a with its own a on the line: tasāʾala), ءَا as a madda where
 the hamza would sit on an alif, the plural's unsaid alif, and a diphthong's sukun. A final hamza after a long vowel or
 a sukun is on the line whatever its case vowel (ḥamrāʾu, samāʾi); the tanwīn signs are kept in the vocalized layer.

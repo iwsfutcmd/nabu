@@ -3469,6 +3469,130 @@
    "note": "istafada, ind 3ms."
   },
   {
+   "id": "realise/arb/mata/perf-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mata",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-3ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مَاتَ"
+    }
+   },
+   "note": "mata, perf 3ms."
+  },
+  {
+   "id": "realise/arb/mata/perf-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mata",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مُتُّ"
+    }
+   },
+   "note": "mata, perf 1sg."
+  },
+  {
+   "id": "realise/arb/mata/perf-1pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mata",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مُتْ+نَا"
+    }
+   },
+   "note": "mata, perf 1pl."
+  },
+  {
+   "id": "realise/arb/mata/ind-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:impf-3"
+     },
+     {
+      "lexeme": "lexeme:mata",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:ind"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "يَ+مُوتُ"
+    }
+   },
+   "note": "mata, ind 3ms."
+  },
+  {
+   "id": "realise/arb/mata/imp-2ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mata",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مُتْ"
+    }
+   },
+   "note": "mata, imp 2ms."
+  },
+  {
    "id": "realise/arb/nominal/kitab-indef-nom",
    "op": "realise-token",
    "args": {
@@ -4476,6 +4600,69 @@
    "note": "sayyara 3ms."
   },
   {
+   "id": "realise/arb/nominal/ala",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ala",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "عَلَى"
+    }
+   },
+   "note": "ala."
+  },
+  {
+   "id": "realise/arb/nominal/ila",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ila",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ءِلَى"
+    }
+   },
+   "note": "ila."
+  },
+  {
+   "id": "realise/arb/nominal/ila-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ila",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-3ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ءِلَي+هِ"
+    }
+   },
+   "note": "ila 3ms."
+  },
+  {
    "id": "realise/arb/nominal/fi-1sg",
    "op": "realise-token",
    "args": {
@@ -4724,6 +4911,38 @@
    "note": "rama obj 3ms."
   },
   {
+   "id": "realise/arb/nominal/daa-obj-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:impf-3"
+     },
+     {
+      "lexeme": "lexeme:daa",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:ind"
+     },
+     {
+      "lexeme": "lexeme:obj-3ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "يَ+دْعُو+هُ"
+    }
+   },
+   "note": "daa obj 3ms."
+  },
+  {
    "id": "realise/arb/nominal/wa-al-kitab",
    "op": "realise-token",
    "args": {
@@ -4754,6 +4973,87 @@
     }
    },
    "note": "wa al kitab."
+  },
+  {
+   "id": "realise/arb/nominal/iman-nom",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:iman",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:nom"
+     },
+     {
+      "lexeme": "lexeme:indef"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ءِيمَانٌ"
+    }
+   },
+   "note": "iman nom."
+  },
+  {
+   "id": "realise/arb/nominal/iman-def-gen",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:al"
+     },
+     {
+      "lexeme": "lexeme:iman",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:gen"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "اَلْ+ءِيمَانِ"
+    }
+   },
+   "note": "iman def gen."
+  },
+  {
+   "id": "realise/arb/nominal/li-al-iman",
+   "op": "realise-token",
+   "args": {
+    "lang": "arb",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:li"
+     },
+     {
+      "lexeme": "lexeme:al"
+     },
+     {
+      "lexeme": "lexeme:iman",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:gen"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "لِ+لْ+ءِيمَانِ"
+    }
+   },
+   "note": "li al iman."
   },
   {
    "id": "realise/arb/nominal/bi-al-bayt",

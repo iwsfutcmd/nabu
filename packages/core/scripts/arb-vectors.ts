@@ -174,6 +174,7 @@ const PICK: Record<string, readonly string[]> = {
   istabara: ["perf-3ms"],
   istaqbala: ["perf-3ms", "ind-3ms", "ptcp-pass"],
   istafada: ["perf-1sg", "ind-3ms"],
+  mata: ["perf-3ms", "perf-1sg", "perf-1pl", "ind-3ms", "imp-2ms"],
 };
 const realise: object[] = [];
 const spelled: object[] = [];
@@ -255,14 +256,11 @@ const NOMINAL: Record<string, readonly string[]> = {
   "kitab-gen-3ms": ["*kitab", "sing", "gen", "poss-3ms"],
   "kitab-1sg": ["*kitab", "sing", "nom", "poss-1sg"],
   "kitab-dual-1sg": ["*kitab", "dual", "gen", "poss-1sg"],
-  "muallim-mpl-1sg": [
-    "*muallim",
-    "masc",
-    "mpl-sound",
-    "nom",
-    "poss-1sg",
-  ],
+  "muallim-mpl-1sg": ["*muallim", "masc", "mpl-sound", "nom", "poss-1sg"],
   "sayyara-3ms": ["*sayyara", "sing", "nom", "poss-3ms"],
+  ala: ["*ala"],
+  ila: ["*ila"],
+  "ila-3ms": ["*ila", "poss-3ms"],
   "fi-1sg": ["*fi", "poss-1sg"],
   "fi-3ms": ["*fi", "poss-3ms"],
   "ala-3mpl": ["*ala", "poss-3mpl"],
@@ -273,21 +271,18 @@ const NOMINAL: Record<string, readonly string[]> = {
   "kataba-3mpl-obj-3ms": ["*kataba", "perf-3mpl", "obj-3ms"],
   "kataba-2mpl-obj-3ms": ["*kataba", "perf-2mpl", "obj-3ms"],
   "rama-obj-3ms": ["impf-3", "*rama", "ms", "ind", "obj-3ms"],
+  "daa-obj-3ms": ["impf-3", "*daa", "ms", "ind", "obj-3ms"],
   "wa-al-kitab": ["wa", "al", "*kitab", "sing", "nom"],
+  "iman-nom": ["*iman", "nom", "indef"],
+  "iman-def-gen": ["al", "*iman", "gen"],
+  "li-al-iman": ["li", "al", "*iman", "gen"],
   "bi-al-bayt": ["bi", "al", "*bayt", "sing", "gen"],
   "li-al-bayt": ["li", "al", "*bayt", "sing", "gen"],
   "li-al-lugha": ["li", "al", "*lugha", "sing", "gen"],
   "sa-yaktubu": ["sa", "impf-3", "*kataba", "ms", "ind"],
   "ptcp-pass-fem": ["*kataba", "ptcp.pass", "fem", "sing", "nom", "indef"],
   "ptcp-defective": ["*rama", "ptcp", "masc", "sing", "nom", "indef"],
-  "ptcp-musamma-acc": [
-    "*samma",
-    "ptcp.pass",
-    "masc",
-    "sing",
-    "acc",
-    "indef",
-  ],
+  "ptcp-musamma-acc": ["*samma", "ptcp.pass", "masc", "sing", "acc", "indef"],
 };
 for (const [name, ids] of Object.entries(NOMINAL)) {
   const lexemes = ids.map((id) =>

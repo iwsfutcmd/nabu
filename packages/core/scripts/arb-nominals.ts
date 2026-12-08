@@ -91,18 +91,21 @@ for (const e of entries) {
     const numbers: readonly (readonly [string, string])[] =
       e.pos === "PROPN"
         ? [["", "name"]]
-        : [
-            ["sing", "one"],
-            ["dual", "two"],
-            [
-              listed(gender)
-                ? "pl"
-                : gender === "fem"
-                  ? "fpl-sound"
-                  : "mpl-sound",
-              "several",
-            ],
-          ];
+        : e.feats?.["Number"] !== undefined
+          ? // A mass noun stores its number: no lexeme brings one.
+            [["", "one"]]
+          : [
+              ["sing", "one"],
+              ["dual", "two"],
+              [
+                listed(gender)
+                  ? "pl"
+                  : gender === "fem"
+                    ? "fpl-sound"
+                    : "mpl-sound",
+                "several",
+              ],
+            ];
     for (const [number, label] of numbers) {
       // A name takes neither the article nor the construct state.
       for (const [state, stateLabel] of e.pos === "PROPN"

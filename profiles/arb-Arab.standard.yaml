@@ -18,7 +18,14 @@ match:
 # The standard spelling: the hamza on its seat, no vowel marks, no shadda.
 spell:
   from: lexical
+  boundaries: true
   rules:
+    # A stem after the article or a proclitic begins as a word does (al-ʾīmān الإيمان, li-ʾanna لأنّ, li-ʾāl لآل, li-l-ʾīmān للإيمان);
+    # the boundaries then go, and the seats below read the word whole.
+    - {find: "\u0621\u064E\u0627", after: "(\u0627\u064E\u0644\u0652|\u0644\u0652|[\u0628\u0644\u0641\u0648\u0633\u0643][\u064E\u0650])\\+", to: "\u0622"}
+    - {find: "\u0621", after: "(\u0627\u064E\u0644\u0652|\u0644\u0652|[\u0628\u0644\u0641\u0648\u0633\u0643][\u064E\u0650])\\+", before: "[\u064E\u064F]", to: "\u0623"}
+    - {find: "\u0621", after: "(\u0627\u064E\u0644\u0652|\u0644\u0652|[\u0628\u0644\u0641\u0648\u0633\u0643][\u064E\u0650])\\+", before: "\u0650", to: "\u0625"}
+    - {find: "[+=]", to: ""}
     # Hamza (REVIEW: Ryding 2005, ch. 3; the seat rules, one at a time). ءَا is a madda where the hamza would sit on
     # an alif (at the start, after a, after a sukun); after i or u it keeps its seat (quriʾā قرئا, suʾāl سؤال).
     - {find: "\u0621\u064E\u0627", after: "(^|[\u064E\u0652])", to: "\u0622"}
@@ -47,7 +54,14 @@ annotations:
     default: "on"
     spell:
       from: lexical
+      boundaries: true
       rules:
+        # A stem after the article or a proclitic begins as a word does (al-ʾīmān الإيمان, li-ʾanna لأنّ, li-ʾāl لآل, li-l-ʾīmān للإيمان);
+        # the boundaries then go, and the seats below read the word whole.
+        - {find: "\u0621\u064E\u0627", after: "(\u0627\u064E\u0644\u0652|\u0644\u0652|[\u0628\u0644\u0641\u0648\u0633\u0643][\u064E\u0650])\\+", to: "\u0622"}
+        - {find: "\u0621", after: "(\u0627\u064E\u0644\u0652|\u0644\u0652|[\u0628\u0644\u0641\u0648\u0633\u0643][\u064E\u0650])\\+", before: "[\u064E\u064F]", to: "\u0623"}
+        - {find: "\u0621", after: "(\u0627\u064E\u0644\u0652|\u0644\u0652|[\u0628\u0644\u0641\u0648\u0633\u0643][\u064E\u0650])\\+", before: "\u0650", to: "\u0625"}
+        - {find: "[+=]", to: ""}
         # Hamza (REVIEW: Ryding 2005, ch. 3; the seat rules, one at a time). ءَا is a madda where the hamza would sit on
     # an alif (at the start, after a, after a sukun); after i or u it keeps its seat (quriʾā قرئا, suʾāl سؤال).
         - {find: "\u0621\u064E\u0627", after: "(^|[\u064E\u0652])", to: "\u0622"}
