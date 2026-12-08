@@ -17,7 +17,7 @@ What to check first:
 | course | tokens (each orthography) | by a listed or pinned form | before this work |
 | --- | ---: | ---: | ---: |
 | apc | 12,125 | 38 | 38 (no change) |
-| bar | 2,071 | 377 | 400 |
+| bar | 2,071 | 376 | 400 |
 | chg | 3,979 | 0 | 13 |
 | es | 13,051 | 702 | 877 |
 | fa | 3,709 | 131 | 327 |
@@ -25,11 +25,13 @@ What to check first:
 | hbo | 3,594 | 57 | 269 |
 | mnc | 5,248 | 312 | 344 |
 | mr | 4,092 | 1,013 | 1,064 |
-| sk | 4,333 | 1,025 | 1,185 |
+| sk | 4,333 | 969 | 1,185 |
 | uz | 4,834 | 2 | 2 (no change) |
 
 Notes on the counts:
-- sk's 1,025 is two more than its last count of 1,023. The two are "Idem bez teba." (below).
+- sk went from 1,023 to 1,025 with "Idem bez teba." (below), then down to 969: once the pronouns merged their case,
+  listed forms that only repeated the lemma could go (on, ona, ono nominative; čo, niečo, nič accusative). bar's sie
+  accusative likewise (377 to 376).
 - mnc's count changed with bi and be: their case forms are now the rules', and their listed form is the nominative
   alone.
 
@@ -120,7 +122,7 @@ Classes, each REVIEW against the NGLE's paradigms:
 What is left is the floor: ser, ir, haber's present, the strong pasts, four participles, sé, veo, hay's tenses, and
 haré and diré.
 
-### sk (1,185 → 1,025)
+### sk (1,185 → 969)
 The declensions are by class (Mistrík pp. 58-63):
 - ten (p. 59);
 - the soft pronominal declension, môj, tvoj, náš, váš (p. 58), with naším kept long (p. 60);
@@ -139,7 +141,7 @@ kappa-stem, neuters in -μα and -ος, and the three grades of the -τηρ noun
 - u becomes v before ā (pp. 27-28), and s becomes ś before -ई (p. 22).
 - *Check:* that words from English keep their u (गाऊन).
 
-### bar (400 → 377)
+### bar (400 → 376)
 All from Moser (2015):
 - ablaut-iii: trunkn, gfundn, gsungen, gholfn.
 - ian: gian, tian before -n.
