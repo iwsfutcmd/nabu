@@ -56,6 +56,27 @@ status draft) until the owner signs it off.
 - A reflexive verb's form is `levantar+se`: spelled `levantarse` (its lemma); the rules read `levantar` (engine
   change 1) and `rule:es-reflexive` drops `+se` before an ending or a joined pronoun (me levanto; mudarme).
 
+## Irregulars to a minimum (2026-12-08)
+
+Listed tokens (each orthography counted) 877 to **702**, none unaccounted; four classes, each REVIEW:
+
+- **fut-dr** (tener, venir, poner, salir, valer): the infinitive's e or i is d before the future's and the
+  conditional's endings (`rule:es-future-stem|dr`: tendré, vendría, saldrán); **fut-syncope** (poder, querer,
+  saber, haber): its e drops (`|syncope`: podré, querría, sabrá, habrá). These are the NGLE's two kinds of short
+  future; hacer and decir (haré, diré) stay listed: no rule gives them. Their listed stems (18 lines) are gone.
+- **oy** (estar): the present's -o for I is -oy (`rule:es-oy`: estoy). doy, voy, soy are still listed: their stems
+  are not their infinitives'.
+- **end-stress** (estar): the present, the subjunctive and the commands stress the ending, so an ending of one vowel,
+  alone or before s or n, is written with its accent (`rule:es-end-stress|a`, `|e`: estás, está, están, esté, estés,
+  estén; estamos and estemos as any -ar verb). estar's twelve listed forms are gone; its listed tú negative (estés)
+  with them, so its command cells follow the rule.
+
+What stays listed is the floor (702 tokens): ser (378: soy, eres, es, somos, son, era, fue, sea: suppletive), ir and
+irse (121: voy, va, iba, fue, vaya), haber's present (51: he, has, ha, hemos, han), don's doña (24), the strong pasts
+and their subjunctives (hice, vino, dijo, supe, pudo, tuvo, quise, puso, dio: the stems are the words' own), hacer's
+and decir's futures (5), the participles hecho, dicho, visto, vuelto (13), saber's sé (11), ver's veo, veíamos (9),
+hay's había and habrá (14). A class for one verb would only list it under another name.
+
 ## The rules (stages 2 and 3)
 
 Realisation rules, in order (the first whose `when` holds):
@@ -107,9 +128,9 @@ Rewrites, in order, each once over the whole form (`phonology`):
 - `rule:es-accent`: `|hiatus` (leímos, oído, freímos; fríe), `|monosyllable` (vi, vio, frio: the Ortografía
   2010), `|enclitic` (a command's stressed vowel where a pronoun is joined: échale, díganme).
 
-Listed (the language has no rule): ser, ir and irse (the same forms: irse is its own lexeme), estar's present and
-subjunctive (the accents), haber's present, dar (doy, its past, dé, des), saber's sé, hay's había and habrá, the
-strong stems and short futures (tendr-, podr-, har-, dir-, sabr-, querr-, saldr-, vendr-, pondr-, habr-, valdr-), the
+Listed (the language has no rule): ser, ir and irse (the same forms: irse is its own lexeme), haber's present,
+dar (doy, its past, dé, des), saber's sé, hay's había and habrá, the strong stems and hacer's and decir's futures
+(har-, dir-; the other short futures are two classes since 2026-12-08, below), the
 irregular participles (abiert-, dich-, escrit-, hech-, muert-, puest-, rot-, vist-, vuelt-, devuelt-, revuelt-),
 decir's di, poder's pudiendo, ir's yendo, don's doña. Where a listed tú command (di, ve, sé,
 está) or a listed usted negative (dé, esté: `{Mood: Imp, Number: Sing, Polarity: Neg}`) would also block the tú

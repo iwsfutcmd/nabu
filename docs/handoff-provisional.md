@@ -87,6 +87,10 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
   rewrite); bi (there is) a lexeme of its own, `bi.ex` (docs/rules/mnc.md). Left: the pronoun stems min-, men- (126),
   jimbi, jembi, gajimbi, bahambi, bimbi's bisi- (the floor: suppletive stems). The generator in the library
   (nabu/notes/mnc/generator) writes all of it again (2026-12-08); cf06 gained bihe (bimbi taught in the closed phase).
+- **es** (2026-12-08): 877 to 702 listed tokens: the short futures are two classes (fut-dr: tendr-, vendr-, pondr-,
+  saldr-, valdr-; fut-syncope: podr-, querr-, sabr-, habr-), estar's present and subjunctive two (oy, end-stress).
+  Left, the floor: ser, ir, haber's present, doña, the strong pasts, haré and diré, four participles, sé, veo, hay's
+  tenses (docs/rules/es.md, "Irregulars to a minimum").
 - **hbo** (explainer https://claude.ai/artifact/a68cbab0-da36-45d7-b170-a62e6d9d9249): 269 to 177 listed tokens
   (2026-12-06): הָלַךְ states `i-yod`; the owner's A to D: the article listed in its tokens, אָב/אָח class `construct-i`,
   מָה chosen by the next word (`nextText`), לָ before a stressed syllable a rule; free variants 101 to 3
@@ -118,8 +122,8 @@ spellings by Moser.
 
 - Provisional → 0: done in every language (the table above).
 - Irregular → minimum (above, "Irregulars (listed)"): mnc done (144 listed: the pronoun stems min-, men-,
-  and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). Next, the others by size:
-  sk 1,185, mr 1,064, es 877, grc 435, bar 400, fa 327, apc 38, chg 13, uz 2 (listed tokens on 2026-12-06).
+  and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). es done (702 listed, docs/rules/es.md). Next, the others by size:
+  sk 1,185, mr 1,064, grc 435, bar 400, fa 327, apc 38, chg 13, uz 2 (listed tokens on 2026-12-06).
 
 ## Done earlier in this chat (on main)
 

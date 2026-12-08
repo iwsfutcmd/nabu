@@ -1917,24 +1917,12 @@ lexemes:
   spelled: {es-Latn/standard: [estadio]}
 - id: lexeme:estar
   pos: AUX
-  classes: [strong]
+  classes: [strong, oy, end-stress]
   gloss: {en: 'to be (how or where): estoy bien'}
   notes: {en: Estar says how or where something is; ser says who or what it is.}
   form: estar
   spelled: {es-Latn/standard: [estar]}
   forms:
-  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres}, form: estoy, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres}, form: estás, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres}, form: está, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres}, form: están, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Sub, Number: Sing, Tense: Pres}, form: esté, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres}, form: estés, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Sub, Number: Plur, Person: '3', Tense: Pres}, form: estén, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Imp, Number: Sing, Person: '2'}, form: está, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg}, form: estés, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Imp, Number: Sing, Person: '3'}, form: esté, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Imp, Number: Plur, Person: '3'}, form: estén, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Imp, Number: Sing, Polarity: Neg}, form: esté, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Ind, Tense: Past}, stem: estuv, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Sub, Tense: Imp}, stem: estuv, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:este
@@ -2218,7 +2206,7 @@ lexemes:
   spelled: {es-Latn/standard: [Habana]}
 - id: lexeme:haber
   pos: AUX
-  classes: [strong]
+  classes: [strong, fut-syncope]
   gloss: {en: 'to have (helper verb: he comido); there to be (va a haber)'}
   notes: {en: 'Hay (there is) is a form of haber. Va a haber fiesta: there''s going to be a party. Haber sounds just like a ver (let''s see), which is two words: A ver, ¿qué hay?'}
   form: haber
@@ -2232,8 +2220,6 @@ lexemes:
   - {feats: {Mood: Sub, Tense: Pres}, stem: hay, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Ind, Tense: Past}, stem: hub, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Sub, Tense: Imp}, stem: hub, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Tense: Fut}, stem: habr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: habr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:hablar
   pos: VERB
   gloss: {en: to speak; to talk}
@@ -3783,7 +3769,7 @@ lexemes:
   spelled: {es-Latn/standard: [poco]}
 - id: lexeme:poder
   pos: VERB
-  classes: [o-ue, strong]
+  classes: [o-ue, strong, fut-syncope]
   gloss: {en: can; to be able to}
   notes: {en: 'Puedo, puedes, puede, pueden: the o becomes ue, but not in podemos. With an infinitive: no puedo ir, I can''t go.'}
   form: poder
@@ -3792,8 +3778,6 @@ lexemes:
   - {feats: {VerbForm: Ger}, form: pudiendo, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Ind, Tense: Past}, stem: pud, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Sub, Tense: Imp}, stem: pud, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Tense: Fut}, stem: podr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: podr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:poema
   pos: NOUN
   feats: {Gender: Masc}
@@ -3828,7 +3812,7 @@ lexemes:
   spelled: {es-Latn/standard: [ponchar]}
 - id: lexeme:poner
   pos: VERB
-  classes: [go, strong, short-imperative]
+  classes: [go, strong, short-imperative, fut-dr]
   gloss: {en: to put; to place}
   notes: {en: 'Pon (tú), ponga (usted), no pongas. Pongo: I put; puse, puso: I put, he put. Poner la mesa: to set the table.'}
   form: poner
@@ -3836,8 +3820,6 @@ lexemes:
   forms:
   - {feats: {Mood: Ind, Tense: Past}, stem: pus, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Sub, Tense: Imp}, stem: pus, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Tense: Fut}, stem: pondr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: pondr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Tense: Past, VerbForm: Part}, stem: puest, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:por
   pos: ADP
@@ -4006,7 +3988,7 @@ lexemes:
   spelled: {es-Latn/standard: [quedarse]}
 - id: lexeme:querer
   pos: VERB
-  classes: [e-ie, strong]
+  classes: [e-ie, strong, fut-syncope]
   gloss: {en: to want; to love}
   notes: {en: 'Quiero, quieres, quiere, quieren: e becomes ie, except in queremos. Te quiero: I love you (family, friends, a partner).'}
   form: querer
@@ -4014,8 +3996,6 @@ lexemes:
   forms:
   - {feats: {Mood: Ind, Tense: Past}, stem: quis, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Sub, Tense: Imp}, stem: quis, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Tense: Fut}, stem: querr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: querr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:querido
   pos: ADJ
   gloss: {en: dear; beloved}
@@ -4217,7 +4197,7 @@ lexemes:
   spelled: {es-Latn/standard: [río]}
 - id: lexeme:saber
   pos: VERB
-  classes: [strong]
+  classes: [strong, fut-syncope]
   gloss: {en: to know (a fact); to know how to}
   notes: {en: 'Sé (I know) has an accent, to tell it from se (himself, herself: se llama). Sabes, sabe, sabemos, saben. Knowing a person or a place is conocer.'}
   form: saber
@@ -4229,8 +4209,6 @@ lexemes:
   - {feats: {Mood: Imp, Polarity: Neg}, stem: sep, status: listed, free: true, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Ind, Tense: Past}, stem: sup, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Sub, Tense: Imp}, stem: sup, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Tense: Fut}, stem: sabr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: sabr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:sacar
   pos: VERB
   gloss: {en: 'to take out; sacar a bailar: to ask to dance'}
@@ -4258,14 +4236,11 @@ lexemes:
   spelled: {es-Latn/standard: [sala]}
 - id: lexeme:salir
   pos: VERB
-  classes: [go, short-imperative]
+  classes: [go, short-imperative, fut-dr]
   gloss: {en: 'to go out; to leave; to come out; salir bien: to turn out well'}
   notes: {en: 'Salir de Cuba: to leave Cuba. Yo salgo, with a g. Todo va a salir bien: everything will turn out fine. Leaving something behind is dejar: dejé las llaves en la casa, I left my keys at home.'}
   form: salir
   spelled: {es-Latn/standard: [salir]}
-  forms:
-  - {feats: {Mood: Ind, Tense: Fut}, stem: saldr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: saldr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:salsa
   pos: NOUN
   gloss: {en: salsa (music and dance); sauce}
@@ -4682,7 +4657,7 @@ lexemes:
   spelled: {es-Latn/standard: [tender]}
 - id: lexeme:tener
   pos: VERB
-  classes: [e-ie, go, strong, short-imperative]
+  classes: [e-ie, go, strong, short-imperative, fut-dr]
   gloss: {en: 'to have; tener … años: to be … years old'}
   notes: {en: 'Irregular: tengo, tienes, tiene, tenemos, tienen. Tener also says how you feel: tengo calor, I''m hot.'}
   form: tener
@@ -4690,8 +4665,6 @@ lexemes:
   forms:
   - {feats: {Mood: Ind, Tense: Past}, stem: tuv, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Sub, Tense: Imp}, stem: tuv, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Tense: Fut}, stem: tendr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: tendr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:tener-que
   pos: VERB
   gloss: {en: to have to (tener que + infinitive)}
@@ -4941,14 +4914,11 @@ lexemes:
   spelled: {es-Latn/standard: [vacunar]}
 - id: lexeme:valer
   pos: VERB
-  classes: [go]
+  classes: [go, fut-dr]
   gloss: {en: 'to be worth; to cost; más vale: it''s better'}
   notes: {en: '¿Cuánto vale?: how much is it? (cuesta says the same). Más vale tarde que nunca: better late than never. ¡Vale! for OK is from Spain; Cubans and Miami say ¡dale! or ¡está bien!'}
   form: valer
   spelled: {es-Latn/standard: [valer]}
-  forms:
-  - {feats: {Mood: Ind, Tense: Fut}, stem: valdr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: valdr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:valle
   pos: NOUN
   feats: {Gender: Masc}
@@ -5005,7 +4975,7 @@ lexemes:
   spelled: {es-Latn/standard: [vender]}
 - id: lexeme:venir
   pos: VERB
-  classes: [e-ie, go, strong, short-imperative]
+  classes: [e-ie, go, strong, short-imperative, fut-dr]
   gloss: {en: to come}
   notes: {en: 'Vengo, vienes, viene. Que viene means next: la semana que viene, next week.'}
   form: venir
@@ -5013,8 +4983,6 @@ lexemes:
   forms:
   - {feats: {Mood: Ind, Tense: Past}, stem: vin, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Sub, Tense: Imp}, stem: vin, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Tense: Fut}, stem: vendr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Cnd}, stem: vendr, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:ventanita
   pos: NOUN
   gloss: {en: walk-up coffee window (Miami)}
