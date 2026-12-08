@@ -23,7 +23,7 @@ What to check first:
 | fa | 3,709 | 131 | 327 |
 | grc | 1,282 | 374 | 435 |
 | hbo | 3,594 | 57 | 269 |
-| mnc | 5,248 | 312 | 344 |
+| mnc | 5,248 | 312 | 344 (144 before bi and be) |
 | mr | 4,092 | 1,013 | 1,064 |
 | sk | 4,333 | 969 | 1,185 |
 | uz | 4,834 | 2 | 2 (no change) |
@@ -32,8 +32,9 @@ Notes on the counts:
 - sk went from 1,023 to 1,025 with "Idem bez teba." (below), then down to 969: once the pronouns merged their case,
   listed forms that only repeated the lemma could go (on, ona, ono nominative; čo, niečo, nič accusative). bar's sie
   accusative likewise (377 to 376).
-- mnc's count changed with bi and be: their case forms are now the rules', and their listed form is the nominative
-  alone.
+- mnc's count **rose** with bi and be, 144 to 312: their case forms (mini, minde …) are now the rules', but the one
+  form left listed, the nominative bi, be, is far commoner than all of them. Fewer listed forms, more tokens written
+  by one: the count follows which form is irregular, not how many.
 
 ## Engine (core)
 
@@ -105,7 +106,7 @@ All REVIEW, from JM unless stated:
 - The gentilic plural -îm, with -iyyîm free (§ 88Mg).
 - The paragogic nun is a lexeme, PAR (§ 44e-f).
 
-### mnc (344 → 312)
+### mnc (344 → 144 → 312)
 - The command's -su is -so after a stem in o (oso).
 - bi and be are as above.
 - Of the 312 left, 294 are the nominatives bi and be (the one place they are irregular). The other 18 are the
