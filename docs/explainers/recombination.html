@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<!-- Recombination: a design exploration for a proposed ADR, 2026-12-07, on main 00c1ba5c. Self-contained; the numbers
+<!-- Recombination: a design exploration for a proposed ADR, 2026-12-07, on main 00c1ba5c; updated 2026-12-08 (4ec2e54e). Self-contained; the numbers
      come from docs/explainers/tools/recombination_baseline.ts and recombination_frames.py (see the last section). -->
 <head>
 <meta charset="utf-8">
@@ -118,7 +118,7 @@ summary{cursor:pointer;font-weight:500}
 <h1>Teach the parts, then ask for sentences nobody drilled</h1>
 <p class="lede">Nabu records what a learner knows per lexeme, but nearly all its evidence comes from a few hundred authored sentences, each shown again and again. A learner can pass by remembering <i>sherbo ahwe</i> as one string. <b>Typing almost never asks for a sentence the learner has not just seen.</b> This page sets out an architecture in which the course still drills its sentences, while production and comprehension move onto sentences the learner has never met, built from parts they have.</p>
 <p class="ask"><b>For the ADR to decide:</b> where new sentences come from (authored variation, compiled frames, rule transformations), what writes their English side, and how a right answer on a familiar sentence is weighed against one on a new sentence.</p>
-<p class="asof">A design exploration, not an accepted ADR. Repository state on main, 2026-12-07 (<code>00c1ba5c</code>); figures from 30 simulated learners, 3 per course in 10 courses, 30 days each.</p>
+<p class="asof">A design exploration, not an accepted ADR. Figures from main, 2026-12-07 (<code>00c1ba5c</code>): 30 simulated learners, 3 per course in 10 courses, 30 days each. Updated 2026-12-08 (<code>4ec2e54e</code>) with the owner's answers so far and with merging across words, which is now built as a test run in arb.</p>
 </div>
 <div class="figs">
 <div class="fig-n red"><b>84%</b><span>of typed en → target cards are on a sentence the learner was already shown (78% grc to 94% es)</span></div>
@@ -138,7 +138,7 @@ summary{cursor:pointer;font-weight:500}
 <div class="sub">
   <div>
     <div class="table" id="ftable" aria-label="Substitution table, read right to left"></div>
-    <div class="legend"><span style="--c:var(--teal)">attested in the course</span><span style="--c:var(--hot)">new, every part taught</span><span style="--c:var(--warn)">new, but the meanings clash</span></div>
+    <div class="legend"><span style="--c:var(--teal)">attested in the course</span><span style="--c:var(--hot)">new, every part taught</span><span style="--c:var(--warn)">new and absurd: welcome, marked as such</span></div>
     <div class="tally" id="tally" aria-hidden="true"></div>
   </div>
   <div class="out" aria-live="polite">
@@ -156,8 +156,22 @@ summary{cursor:pointer;font-weight:500}
 </section>
 
 <nav class="scroll band" style="padding-block:12px" aria-label="Sections">
-<a href="#problem">The problem, measured</a><a href="#goal">What we want</a><a href="#arch">The architecture</a><a href="#evidence">Evidence</a><a href="#planner">Planner</a><a href="#content">Content</a><a href="#transform">Transformations</a><a href="#support">Support language</a><a href="#grading">Grading and review</a><a href="#risks">Risks</a><a href="#decide">Decisions</a>
+<a href="#answers">The owner's answers</a><a href="#problem">The problem, measured</a><a href="#goal">What we want</a><a href="#arch">The architecture</a><a href="#evidence">Evidence</a><a href="#planner">Planner</a><a href="#content">Content</a><a href="#transform">Transformations</a><a href="#phrase">One merge across words</a><a href="#support">Support language</a><a href="#grading">Grading and review</a><a href="#risks">Risks</a><a href="#decide">Decisions</a>
 </nav>
+
+<section class="band surface" id="answers">
+<div class="wrap">
+<h2>The owner's answers so far</h2>
+<p class="small mute">Given on 2026-12-07 and 2026-12-08. The rest of this page has been read against them.</p>
+<ul class="ladder">
+<li><b class="n">1</b><span><b>Glosses can stand in for composed English.</b> A composed sentence's support side may be built from its lexemes' glosses for now.<em>Option C, an English grammar module, stays in the works as the long road.</em></span></li>
+<li><b class="n">2</b><span><b>Absurd but grammatical sentences are welcome.</b> They are marked as absurd, so the learner sees that the course knows they are silly and means it.<em>Low priority, not a blocker. No semantic module is needed yet.</em></span></li>
+<li><b class="n">3</b><span><b>Audio is never a blocker.</b> A composed sentence without a clip is still a card. On-device speech can come later.</span></li>
+<li><b class="n">4</b><span><b>Both kinds of prompt are wanted:</b> transformations (say it about someone else) and gloss prompts (compose from the parts' meanings).</span></li>
+<li><b class="n">5</b><span><b>One merge.</b> Agreement and government across words use the same mechanism as merging lexemes into a word, never a phrase rule beside it.<em>Built as a test run in arb on 2026-12-08; see <a href="#phrase">One merge across words</a>.</em></span></li>
+</ul>
+</div>
+</section>
 
 <section class="band" id="problem">
 <div class="wrap">
@@ -343,7 +357,7 @@ summary{cursor:pointer;font-weight:500}
 <section class="band" id="transform">
 <div class="wrap">
 <h2>Transformations: swap one merged lexeme, let the rules write the word</h2>
-<p>The merge model already names competitors: lexemes merging onto the same word and bringing the same features (ADR 0159; <code>lexemeSwaps</code>, a gap-fill's <code>place</code>). A transformation card shows an authored sentence and a change, and asks for the result. The answer is a cell of the paradigm the bundle already ships; agreement around it needs the token's <code>head</code>.</p>
+<p>The merge model already names competitors: lexemes merging onto the same word and bringing the same features (ADR 0159; <code>lexemeSwaps</code>, a gap-fill's <code>place</code>). A transformation card shows an authored sentence and a change, and asks for the result. The answer is a cell of the paradigm the bundle already ships. Agreement around it comes from the same merge, carried across words (<a href="#phrase">below</a>).</p>
 <div class="sub" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
 <div>
 <p class="small mute">es, from <i>Soy de Miami.</i> (s.u01.23). Forms are <code>lexeme:ser</code>'s shipped paradigm.</p>
@@ -369,7 +383,40 @@ summary{cursor:pointer;font-weight:500}
 </div>
 </section>
 
-<section class="band surface" id="support">
+<section class="band surface" id="phrase">
+<div class="wrap">
+<h2>One merge across words: agreement and government</h2>
+<p>A composed sentence has to agree: swap the noun and its adjective changes. That is no new mechanism. <b>A word merges onto its head's phrase as a lexeme merges onto its word</b>: by its part of speech's <code>on</code> in <code>language.yaml</code> (the lexicon's own conditions, plus <code>rel</code>), read off the head's phrase by the word merge's own check. Where it merges, it shares what the head's rule says it <code>agrees</code> in, and takes what it is governed <code>as</code>. What a word <code>brings</code> to its phrase (an owner's definiteness) and what a head's category <code>realises</code> (a name is definite) stand outside the head word's own values. Its errors are the word merge's: <code>attach</code>, <code>twice</code>. Core <code>realisePhrase</code> does it; nothing in Python.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Phrase (arb, fully vocalized)</th><th>What the merge did</th></tr></thead>
+<tbody>
+<tr><td><bdi lang="ar" dir="rtl" class="fa">كِتَابٌ جَدِيدٌ</bdi><br><bdi lang="ar" dir="rtl" class="fa">اَلْكِتَابُ اَلْجَدِيدُ</bdi></td><td>The adjective takes its noun's gender, number, case and definiteness: one lexeme each, merged as onto a word.</td></tr>
+<tr><td><span lang="ar" dir="rtl" class="fa">كُتُبٌ جَدِيدَةٌ</span></td><td>A plural thing: its adjective is merged <code>as</code> Gender=Fem Number=Sing (deflected agreement), the rule's government, not a special case.</td></tr>
+<tr><td><span lang="ar" dir="rtl" class="fa">رِجَالٌ كِبَارٌ</span></td><td>A plural person: plain agreement, the same rule's other branch.</td></tr>
+<tr><td><span lang="ar" dir="rtl" class="fa">كِتَابُ بِنْتِ اَلْمُعَلِّمِ اَلْجَدِيدُ</span></td><td>A chain, the teacher's daughter's new book: the owner's definiteness is <code>brought</code> up two owners; the adjective agrees with <i>kitāb</i>. Only its relation tells it from the daughter's adjective.</td></tr>
+<tr><td class="n">✗ twice Definite (al, kitab)</td><td>An adjective given the article after an indefinite noun: its host already gives it a definiteness.</td></tr>
+<tr><td class="n">✗ attach jadid (has …)</td><td>A construct with no owner: nothing gives it the definiteness the adjective needs.</td></tr>
+<tr><td class="n">✗ attach pl (stored)</td><td>A woman student takes the sound plural <i>-āt</i>: blocking at the merge (<code>on.stored</code>), since her lexeme stores no broken plural.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="two" style="margin-block-start:16px">
+<div>
+<h3>Try it: the phrase explorer</h3>
+<p>Debug mode has a phrase explorer beside the rules explorer and the paradigm tables: add words, say which word each depends on and by what relation, and see the phrase spelled whole, each word's added lexemes, its host and what it agrees in. A word opens in the rules explorer.</p>
+<p><a href="https://iwsfutcmd.github.io/nabu/demo/?debug=1#/lexicon/arb/phrases">Open the arb phrase explorer</a> (after the next Pages build). The request is in the address: the chain above is <code>*kitab,sing,nom,cons *bint,sing,cons&gt;1:nmod:poss al,*muallim,masc,sing&gt;2:nmod:poss jadid&gt;1:amod</code> (a word's lexemes by commas, its base starred, then <code>&gt;head:rel</code>).</p>
+</div>
+<div>
+<h3>What it is, what is open</h3>
+<p><b>Built:</b> arb noun phrases (adjectives, the construct, possessive suffixes, names), as a test run with no course. <code>docs/rules/arb-phrases.md</code> lists every phrase it makes and refuses.</p>
+<p><b>Open:</b> verbs agreeing with their subjects; the other languages' <code>phrase</code> rules; composed sentences in bundles calling it at compile time. Each is the same <code>on</code>, never a second mechanism.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="support">
 <div class="wrap two">
 <div>
 <h2>Support language: the hard part is the English, not the target</h2>
@@ -378,6 +425,7 @@ summary{cursor:pointer;font-weight:500}
 <p><b>B. Frames with both sides.</b> A frame is written in both languages with aligned slots; each slot's support side comes from the lexeme's gloss plus a little support-language grammar (number, articles, the copula). Enough for most A1–A2 frames.</p>
 <p><b>C. Support languages as lexicons.</b> English gets <code>lexicons/en</code> in the same merge model, and a composed sentence is a graph of lexemes realised into both. It is the general answer, and it is i18n's too: every support language would come from data, not authored translations per locale. It is also a large project.</p>
 <p>An LLM draft (<code>llm:</code> provenance) can stand in for B or C on a frame, never on each composed sentence.</p>
+<p class="q" style="border:0;padding:0"><b>Ruled (2026-12-07):</b>glosses can stand in for the composed English for now (A and a light B). C, an English grammar module, stays in the works.</p>
 </div>
 <figure>
 <svg viewBox="0 0 460 330" role="img" aria-label="Option C: one lexeme graph realised by the Persian rules and by English rules into two aligned sentences">
@@ -405,7 +453,7 @@ summary{cursor:pointer;font-weight:500}
 </div>
 </section>
 
-<section class="band" id="grading">
+<section class="band surface" id="grading">
 <div class="wrap two">
 <div>
 <h2>Grading and review keep their rules</h2>
@@ -415,41 +463,41 @@ summary{cursor:pointer;font-weight:500}
 </div>
 <div>
 <h2>Audio and scripts</h2>
-<p>Composed sentences need clips like any other; the batch runs where it does now (Kaggle, Modal). A frame's instances multiply clips: cap them per frame, or let composed comprehension cards be text-only where the course's voice is iffy or bad anyway.</p>
+<p><b>Ruled: audio is never a blocker.</b> A composed sentence without a clip is still a card; clips come in the batch where they do now (Kaggle, Modal), capped per frame, and on-device speech may come later.</p>
 <p>Readings (Jyutping, Tiberian, Schluessel, transcriptions) are pinned per token by the existing commands; composition reuses each lexeme's pinned reading in its cell, and <code>consistentReadings</code> catches a clash.</p>
 <p>Scripts and directions are unaffected: a composed sentence is TaggedText like any other, rendered by <code>&lt;T&gt;</code>, its direction from its script subtag (fa, apc, hbo RTL; mnc vertical).</p>
 </div>
 </div>
 </section>
 
-<section class="band surface" id="risks">
+<section class="band" id="risks">
 <div class="wrap two">
 <div>
 <h2>Risks</h2>
-<p><b>Nonsense that is grammatical.</b> "This man is expensive." Selection needs semantic classes on lexemes (human, artifact, food, place), which nothing stores yet. A useful twist: some grammatical but unexpected sentences are good tests, because world knowledge cannot guess them (<i>the child feeds the grandfather</i>). Plausibility would become a choice per card kind, not an accident.</p>
+<p><b>Nonsense that is grammatical: welcome, and marked.</b> "This man is expensive." The owner wants such sentences, marked as absurd so the learner sees the silliness is meant (2026-12-08; low priority). They are good tests, because world knowledge cannot guess them (<i>the child feeds the grandfather</i>). Marking one needs only a light flag on what clashes, not a semantic module.</p>
 <p><b>Unnatural Spanish, idiomatic gaps.</b> Collocations and fixed expressions break under substitution. Frames are authored by people who know which slots are open; formulas are marked and never slotted.</p>
 <p><b>Review load moves</b> from sentences to frames and rules. A wrong rule now writes many wrong sentences: the token check and the conformance vectors become more important, not less.</p>
 </div>
 <div>
 <h2>What it costs</h2>
-<p>A bundle format rise; frames in schemas/ (both TS and Pydantic regenerated); a compose step in the pipeline calling core-cli; agreement links on tokens (<code>head</code>, <code>rel</code>) where frames need them; semantic classes on lexemes; a chunk memory in the fold and the simulator; the planner's pool and rungs; a provenance kind and a release policy.</p>
+<p>A bundle format rise; frames in schemas/ (both TS and Pydantic regenerated); a compose step in the pipeline calling core-cli; agreement links on tokens (<code>head</code>, <code>rel</code>) where frames need them, read by the one merge across words (built for arb, a test run); a light mark for absurd sentences (no semantic module); a chunk memory in the fold and the simulator; the planner's pool and rungs; a provenance kind and a release policy.</p>
 <p>And the measurement first: the companion page's numbers as a CI-reported metric, so the change can be shown to move them.</p>
 </div>
 </div>
 </section>
 
-<section class="band" id="decide">
+<section class="band surface" id="decide">
 <div class="wrap">
 <h2>Decisions the ADR has to make</h2>
 <div class="two">
 <div>
 <div class="q"><b>1. Is a machine-composed sentence teachable before a person reads it?</b>Every part reviewed, the combination not. Today release builds keep only reviewed sentences.</div>
 <div class="q"><b>2. Are formulas a kind of content?</b>Marked, scheduled whole, never slotted, never used as evidence for their parts.</div>
-<div class="q"><b>3. Which support-language option?</b>A now, B for frames, C as the long road (an English lexicon in the merge model)?</div>
+<div class="q"><b>3. Which support-language option? <span class="badge b-att">answered</span></b>Glosses stand in for the composed English now; C, an English grammar module in the merge model, stays in the works.</div>
 </div>
 <div>
 <div class="q"><b>4. Does credit depend on familiarity?</b>A sentence memory beside the part memories, and "known" needing two contexts. This changes the fold: a replay of every log.</div>
-<div class="q"><b>5. Semantic classes on lexemes?</b>Needed for frames that make sense. Which inventory (a small fixed set, or WordNet-style supersenses)?</div>
+<div class="q"><b>5. Semantic classes on lexemes? <span class="badge b-att">answered</span></b>Not now. Absurd but grammatical sentences are welcome, marked as absurd; low priority, no semantic module yet.</div>
 <div class="q"><b>6. Which comes first?</b>The measurement as a metric; then evidence weighting and transformations, which need no new content.</div>
 </div>
 </div>
@@ -481,20 +529,20 @@ const renderF=()=>{
   document.getElementById("fsent").textContent=`${d.fa} ${n.fa} ${a.fa} اَست.`;
   const b=document.getElementById("fbadge");
   b.className="badge "+({att:"b-att",new:"b-new",odd:"b-odd"})[st];
-  b.textContent=st==="att"?`attested: ${ATT[key][0]} (${ATT[key][1]})`:st==="new"?"new: every part taught, never written":"new, but a noun of this kind is not "+a.en;
+  b.textContent=st==="att"?`attested: ${ATT[key][0]} (${ATT[key][1]})`:st==="new"?"new: every part taught, never written":"new and absurd: grammatical, marked as silly on purpose";
   document.getElementById("flex").innerHTML=[d.id,n.id,a.id,"budan + pres + 3sg.zero"].map(x=>`<code>${esc(x)}</code>`).join(" ");
   const naive=`${cap(d.en)} ${n.en} is ${a.en}.`;
   const good=n.plt?`${cap(d.pl)} ${alt(n)} are ${alt(a)}.`:`${cap(d.en)} ${alt(n)} is ${alt(a)}.`;
   const nv=document.getElementById("fnaive");nv.textContent=naive;nv.className=n.plt?"bad":"";
   document.getElementById("feng").textContent=good;
-  document.getElementById("fnote").textContent=n.plt?"English agreement the Persian does not show: trousers is plural only, so this → these, is → are. Only English data can say so.":st==="odd"?`Grammatical, but ${n.en} (${n.cls}) does not take "${a.en}" (said of a ${a.of}): selection needs semantic classes no lexeme stores yet.`:(n.alt||a.alt)?"The gloss's alternatives become the accept set, as ADR 0085 asks.":"Composed from glosses alone, this one is right.";
+  document.getElementById("fnote").textContent=n.plt?"English agreement the Persian does not show: trousers is plural only, so this → these, is → are. Only English data can say so.":st==="odd"?`Grammatical, but ${n.en} (${n.cls}) is not usually "${a.en}" (said of a ${a.of}). Welcome all the same (the owner, 2026-12-08): the card marks it as absurd, so the learner knows it is meant.`:(n.alt||a.alt)?"The gloss's alternatives become the accept set, as ADR 0085 asks.":"Composed from glosses alone, this one is right.";
 };
 table.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel[b.dataset.k]=Number(b.dataset.i);renderF();});
 const tally=document.getElementById("tally");
 const cells=[];for(let d=0;d<DEM.length;d++)for(let n=0;n<N.length;n++)for(let a=0;a<A.length;a++)cells.push(statusOf(d,n,a));
 tally.innerHTML=cells.sort((x,y)=>["att","new","odd"].indexOf(x)-["att","new","odd"].indexOf(y)).map(s=>`<i class="${s}"></i>`).join("");
 const cnt=s=>cells.filter(x=>x===s).length;
-tally.insertAdjacentHTML("afterend",`<p class="small mute" style="margin-block-start:6px">${cells.length} combinations: ${cnt("att")} attested, ${cnt("new")} new and sensible, ${cnt("odd")} grammatical but clashing.</p>`);
+tally.insertAdjacentHTML("afterend",`<p class="small mute" style="margin-block-start:6px">${cells.length} combinations: ${cnt("att")} attested, ${cnt("new")} new and sensible, ${cnt("odd")} grammatical and absurd.</p>`);
 renderF();
 
 /* Spanish transformation: SUBJ ser.pres.<agr> de PLACE; forms from lexeme:ser's paradigm */
