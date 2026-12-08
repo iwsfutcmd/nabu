@@ -49,7 +49,7 @@ import { prepareMeanings, storyAt, storyScript } from "@nabu/core/story";
 import { courseBlurb, courseName, directionOf, orthographyHint, orthographyName, trackBlurb, trackName, type Named } from "@nabu/i18n";
 import type { AnswerSubmitted, BundleNode, BundleUnit, LearnerEvent, SentenceReported, TaggedText } from "@nabu/schema";
 import { CorrectIcon, CourseUiProvider, ExpandIcon, LockIcon, T, useTranslator } from "@nabu/ui";
-import { fetchCourse, fetchCourseIndex, GlossLabel, LessonPlayer, type CourseIndexEntry, type LoadedCourse, type NextStep } from "@nabu/ui/player";
+import { fetchCourse, fetchCourseIndex, GlossLabel, newerFormatNeeded, LessonPlayer, type CourseIndexEntry, type LoadedCourse, type NextStep } from "@nabu/ui/player";
 import { StoryReader } from "@nabu/ui/story";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type JSX, type MouseEvent } from "react";
 import { AnswerHelp, MissedHelp, RoleplayPage, ScenarioEntries, useAccount, useAiStatus, useSessionHelp, type AiStatus } from "./ai.tsx";
@@ -81,6 +81,7 @@ import { lastPractised, orderCourses, resumeOf } from "./left-off.ts";
 import { knownWords, storedDisplay, storeDisplay } from "./display.ts";
 import { PreferencesPage, storedSound, storeSound, type PreferencesBack, type TextSample } from "./Preferences.tsx";
 import { offlineSupported, registerWorker, useOnline, useStored } from "./offline.ts";
+import { updateFor } from "./update.ts";
 import { UI_CATALOGS } from "./caches.ts";
 import { startNative } from "./native.ts";
 import { cameFrom, holdRoute, leave, openAddress, routeVisit, watchRoute } from "./navigation.ts";
@@ -1196,7 +1197,7 @@ interface SessionProps extends GameProps {
 }
 
 /** A course or the course list could not be loaded: what happened, Try again, and (in a course) a way home. */
-const LoadFailed = ({ message, home, onRetry }: { message: "app.error.index" | "app.error.load" | "app.offline.unavailable"; home: boolean; onRetry: () => void }): JSX.Element => {
+const LoadFailed = ({ message, home, onRetry }: { message: "app.error.index" | "app.error.load" | "app.error.outdated" | "app.offline.unavailable"; home: boolean; onRetry: () => void }): JSX.Element => {
   const t = useTranslator();
   return (
     <main className={styles.page}>
@@ -1697,7 +1698,7 @@ export const App = (): JSX.Element => {
   const version = `${played}:${pulled}:${revised}:${href(route)}`;
   const game = useGame(store, gameConfig, version);
   // A failed load remembers the retry it was, so it is tried again only on the next one (never in a loop).
-  const [loaded, setLoaded] = useState<{ key: string; value: LoadedCourse } | { key: string; error: string; attempt: number } | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; value: LoadedCourse } | { key: string; error: string; attempt: number; outdated?: true } | null>(null);
   // The route's course, if it has one (home and preferences have none).
   const inCourse = route.tag === "home" || route.tag === "preferences" || route.tag === "review" || route.tag === "lexicon-rules" ? null : route;
   const courseId = inCourse === null ? null : inCourse.course;
@@ -1767,7 +1768,13 @@ export const App = (): JSX.Element => {
     const attempt = retry;
     fetchCourse(BUNDLES, held.course, held.orthography).then(
       (value) => setLoaded({ key: courseKey, value }),
-      (e: unknown) => setLoaded({ key: courseKey, error: String(e), attempt }),
+      (e: unknown) => {
+        // A course newer than this build (a deploy while it was open, or a cached shell): update and reload, once;
+        // until then the page waits as for any course loading.
+        const needed = newerFormatNeeded(e);
+        if (needed === undefined) setLoaded({ key: courseKey, error: String(e), attempt });
+        else void updateFor(needed).then((reloading) => (reloading ? undefined : setLoaded({ key: courseKey, error: String(e), attempt, outdated: true })));
+      },
     );
   }, [held, courseKey, loaded, retry]);
   useEffect(() => {
@@ -1899,7 +1906,12 @@ export const App = (): JSX.Element => {
       </Suspense>
     );
   }
-  if (loaded?.key === courseKey && "error" in loaded) return <LoadFailed message={online ? "app.error.load" : "app.offline.unavailable"} home onRetry={() => setRetry((n) => n + 1)} />;
+  if (loaded?.key === courseKey && "error" in loaded)
+    return loaded.outdated === true ? (
+      <LoadFailed message="app.error.outdated" home onRetry={() => window.location.reload()} />
+    ) : (
+      <LoadFailed message={online ? "app.error.load" : "app.offline.unavailable"} home onRetry={() => setRetry((n) => n + 1)} />
+    );
   if (loaded === null || loaded.key !== courseKey || "error" in loaded || store === null || log === null || log.course !== route.course) {
     return <Loading />;
   }

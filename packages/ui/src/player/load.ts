@@ -3,7 +3,7 @@
  * manifest, then every unit, profile, table and keyboard it lists, and hands
  * them to core's pure assembleCourse(). Images stay URLs.
  */
-import { assembleCourse, coreFiles, type CourseView } from "@nabu/core/lesson";
+import { assembleCourse, BUNDLE_FORMAT, coreFiles, type CourseView } from "@nabu/core/lesson";
 import numberingSystems from "@nabu/i18n/generated/numbering-systems.json" with { type: "json" };
 import type { BundleManifest, CourseNames } from "@nabu/schema";
 
@@ -39,6 +39,15 @@ export const fetchCourse = async (base: string, id: string, orthography?: string
   const manifest = await json<BundleManifest>(`${root}manifest.json`);
   const files = new Map(await Promise.all(coreFiles(manifest).map(async (f) => [f.path, await json<unknown>(`${root}${f.path}`)] as const)));
   const course = assembleCourse({ manifest, files, numberingSystems }, orthography);
-  if (!course.ok) throw new Error(`${id}: ${JSON.stringify(course.error)}`);
+  if (!course.ok) throw new Error(`${id}: ${JSON.stringify(course.error)}`, { cause: course.error });
   return { course: course.value, manifest, imageUrl: (path) => `${root}${path}` };
+};
+
+/**
+ * The bundle format a course needs where it is newer than this build reads (the app is out of date: a
+ * deploy changed the format while an older build was open or cached); undefined for any other failure.
+ */
+export const newerFormatNeeded = (e: unknown): number | undefined => {
+  const cause = e instanceof Error ? (e.cause as { readonly code?: unknown; readonly version?: unknown } | undefined) : undefined;
+  return cause?.code === "format" && typeof cause.version === "number" && cause.version > BUNDLE_FORMAT ? cause.version : undefined;
 };

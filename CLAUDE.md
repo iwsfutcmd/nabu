@@ -397,6 +397,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Files under `assets/` come from the HTTP cache (hashed names); the worker precaches only the UI catalogs listed under
   `ui-catalogs` (ADR 0119). Han font faces live only in `@nabu/ui/fonts-han.css`, loaded with the text that needs them.
 - Course files are cached by URL in "nabu-bundles"; downloads check sha256 and store the manifest last.
+- A course of a newer bundle format than the running build (a deploy raised `BUNDLE_FORMAT` while an older build was
+  open, or cached) updates the app: `newerFormatNeeded` (@nabu/ui player/load.ts) names it, apps/web/src/update.ts asks
+  the worker to update, fetches the page past the HTTP cache and reloads, once per format (sessionStorage); a second
+  failure says so (`app.error.outdated`). The worker fetches pages `no-cache`: never a page kept past a deploy.
 - The database (ADR 0165): only a page creates or upgrades it (`openDb`); workers use `openExisting(ms)` (as it is,
   never created, given up on in time). Every connection closes on `versionchange`; a blocked open waits, never memory.
   Startup's status (`startUp`, startup.ts: blocked, slow, replaced, failed) is shown in place of every route.
