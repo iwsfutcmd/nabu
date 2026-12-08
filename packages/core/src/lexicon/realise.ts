@@ -690,7 +690,16 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
   // the whole cell: a form stored for the merged word (a broken plural) stands for the lexemes it covers.
   const strictMerge = lang.declared.requires !== undefined;
   const chosenCell = merged === undefined ? cell : Object.fromEntries(Object.entries(cell).filter(([k]) => merged.brought[k] === undefined));
-  const blockCell = strictMerge ? cell : chosenCell;
+  // A word standing in its citation cell has the citation's values for a feature it does not require and no lexeme
+  // of its token brings (mnc bi alone is the nominative: no lexeme brings the nominative, and the pronoun requires no
+  // case; its listed form is the nominative's). Only blocking reads them.
+  // It stands there where every value it has is its own or the citation's (an apc imperative, Mood=Imp, does not).
+  const citedCell = strictMerge && merged !== undefined ? (lexeme.citation ?? (lexeme.pos === undefined ? undefined : lang.declared.citation?.[lexeme.pos])) : undefined;
+  const ownOf = lang.own.get(lexeme.id) ?? lexeme.feats ?? {};
+  const cited = citedCell !== undefined && Object.entries(cell).every(([k, v]) => ownOf[k] === v || citedCell[k] === v) ? citedCell : undefined;
+  const blockCell = strictMerge
+    ? { ...Object.fromEntries(Object.entries(cited ?? {}).filter(([k]) => cell[k] === undefined && merged?.brought[k] === undefined && merged?.required?.has(k) !== true)), ...cell }
+    : chosenCell;
 
   // 1. Blocking: the most specific form of the lexeme whose values the cell has.
   const lexical = (f: LexemeForm): boolean => options.spellings !== false || f.form !== undefined || f.stem !== undefined;

@@ -71,9 +71,10 @@ scheme's `latin` orthography states `spell`; only Schluessel's does). All 2,690 
   next syllable (`rule:chg-fleeting-vowel`: oǧlum, köŋli, but oǧullar); a fleeting n (ṉ: aṉ-, muṉ-, the pronouns'
   stems) is not said before n, is ŋ with the dative's Ğ and n elsewhere (`rule:chg-fleeting-n`: ani, aŋa, anda,
   anča; muni, muŋa, munda; S 10.13's "epenthetic n"); a fleeting y (ẏ: suẏ) is said only before a vowel
-  (`rule:chg-fleeting-y`: su, suǧa, suyi, suyum; S 3.3.5, p. 16). män and sän list their oblique stems (`forms`,
-  listed): meṉ- (written م, the e unwritten) in the accusative and genitive, maṉ- in the dative: meni, meniŋ,
-  maŋa, and seni, seniŋ, saŋa (S 10.13, p. 85-86); mändä, mändin are the lemma's. The dative's ŋA after m or s and
+  (`rule:chg-fleeting-y`: su, suǧa, suyi, suyum; S 3.3.5, p. 16). män and sän take their oblique stems as allomorphs by
+  what follows, as ul takes aṉ- (2026-12-08; listed before): meṉ- (written م, the e unwritten) before the accusative's
+  and genitive's n, maṉ- before the dative's Ğ: meni, meniŋ, maŋa, and seni, seniŋ, saŋa (S 10.13, p. 85-86); mändä,
+  mändin are the lemma's. No chg token is now written by a listed form. The dative's ŋA after m or s and
   the genitive's iŋ after their n are gone (they misfired: suŋa).
 - **Free allomorphs** (`free: true`, new): a writer's other form where its conditions hold; never the one chosen.
   A token's realisation gives each combination as an alternative, the token's other allomorphs chosen again around

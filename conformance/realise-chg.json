@@ -2769,6 +2769,38 @@
       "note": "lexeme:biz's allomorph 1 ('biz', free: an alternative), in بیز biz (s.cf01.13)."
     },
     {
+      "id": "realise/chg/bizlar/0",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:bizlar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:nom"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "bi̩zlä̩r",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "bizlä̩r",
+              "steps": []
+            }
+          ]
+        }
+      },
+      "note": "lexeme:bizlar's allomorph 0 ('bizlä̩r', free: an alternative), in بیزلار bizlär (s.cf01.28)."
+    },
+    {
       "id": "realise/chg/bol/0",
       "op": "realise-token",
       "args": {
@@ -5450,7 +5482,7 @@
         "ok": true,
         "value": {
           "form": "me̦+niŋ",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:chg-fleeting-n",
@@ -5459,13 +5491,8 @@
           ],
           "alternatives": [
             {
-              "form": "me̦n+·niŋ",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-n",
-                  "branch": "n"
-                }
-              ]
+              "form": "män+·niŋ",
+              "steps": []
             },
             {
               "form": "me̩+niŋ",
@@ -5510,7 +5537,7 @@
         "ok": true,
         "value": {
           "form": "me̦+niŋ",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:chg-fleeting-n",
@@ -5519,13 +5546,8 @@
           ],
           "alternatives": [
             {
-              "form": "me̦n+·niŋ",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-n",
-                  "branch": "n"
-                }
-              ]
+              "form": "män+·niŋ",
+              "steps": []
             },
             {
               "form": "me̩+niŋ",
@@ -7343,6 +7365,173 @@
             "base": true
           },
           {
+            "lexeme": "lexeme:gen"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "me̦+niŋ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-n",
+              "branch": "drop"
+            }
+          ],
+          "alternatives": [
+            {
+              "form": "män+·niŋ",
+              "steps": []
+            },
+            {
+              "form": "me̩+niŋ",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "drop"
+                }
+              ]
+            },
+            {
+              "form": "me̩n+·niŋ",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "lexeme:man's allomorph 0 ('me̦ṉ'; before startsIn n), in منینک meniŋ (s.cf03.21)."
+    },
+    {
+      "id": "realise/chg/man/1",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:man",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dat"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "ma̦+ŋA̩",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-n",
+              "branch": "ng"
+            }
+          ],
+          "alternatives": [
+            {
+              "form": "ma̦n+ĞA̩",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "män+gA",
+              "steps": []
+            },
+            {
+              "form": "män+·ĞA",
+              "steps": []
+            },
+            {
+              "form": "män+·ĞA̩",
+              "steps": []
+            },
+            {
+              "form": "män+·gA",
+              "steps": []
+            },
+            {
+              "form": "me̩+ŋA̩",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "ng"
+                }
+              ]
+            },
+            {
+              "form": "me̩n+ĞA̩",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "me̩n+gA",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "me̩n+·ĞA",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "me̩n+·ĞA̩",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "me̩n+·gA",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "lexeme:man's allomorph 1 ('ma̦ṉ'; before startsIn Ğ), in منکا maŋa (s.cf05.10)."
+    },
+    {
+      "id": "realise/chg/man/2",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:man",
+            "base": true
+          },
+          {
             "lexeme": "lexeme:nom"
           }
         ],
@@ -7367,7 +7556,7 @@
           ]
         }
       },
-      "note": "lexeme:man's allomorph 0 ('me̩ṉ', free: an alternative), in من män (s.cf01.2)."
+      "note": "lexeme:man's allomorph 2 ('me̩ṉ', free: an alternative), in من män (s.cf01.2)."
     },
     {
       "id": "realise/chg/ming/0",
@@ -14397,6 +14586,173 @@
             "base": true
           },
           {
+            "lexeme": "lexeme:gen"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "se̦+niŋ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-n",
+              "branch": "drop"
+            }
+          ],
+          "alternatives": [
+            {
+              "form": "sän+·niŋ",
+              "steps": []
+            },
+            {
+              "form": "se̩+niŋ",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "drop"
+                }
+              ]
+            },
+            {
+              "form": "se̩n+·niŋ",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "lexeme:san's allomorph 0 ('se̦ṉ'; before startsIn n), in سنینک seniŋ (s.cf03.22)."
+    },
+    {
+      "id": "realise/chg/san/1",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:san",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dat"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "sa̦+ŋA̩",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-n",
+              "branch": "ng"
+            }
+          ],
+          "alternatives": [
+            {
+              "form": "sa̦n+ĞA̩",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "sän+gA",
+              "steps": []
+            },
+            {
+              "form": "sän+·ĞA",
+              "steps": []
+            },
+            {
+              "form": "sän+·ĞA̩",
+              "steps": []
+            },
+            {
+              "form": "sän+·gA",
+              "steps": []
+            },
+            {
+              "form": "se̩+ŋA̩",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "ng"
+                }
+              ]
+            },
+            {
+              "form": "se̩n+ĞA̩",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "se̩n+gA",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "se̩n+·ĞA",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "se̩n+·ĞA̩",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            },
+            {
+              "form": "se̩n+·gA",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-n",
+                  "branch": "n"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "lexeme:san's allomorph 1 ('sa̦ṉ'; before startsIn Ğ), in سنکا saŋa (s.cf05.11)."
+    },
+    {
+      "id": "realise/chg/san/2",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:san",
+            "base": true
+          },
+          {
             "lexeme": "lexeme:nom"
           }
         ],
@@ -14421,7 +14777,7 @@
           ]
         }
       },
-      "note": "lexeme:san's allomorph 0 ('se̩ṉ', free: an alternative), in سن sän (s.cf01.4)."
+      "note": "lexeme:san's allomorph 2 ('se̩ṉ', free: an alternative), in سن sän (s.cf01.4)."
     },
     {
       "id": "realise/chg/saqla/0",
@@ -16211,7 +16567,7 @@
         "ok": true,
         "value": {
           "form": "me̦+niŋ",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:chg-fleeting-n",
@@ -16220,13 +16576,8 @@
           ],
           "alternatives": [
             {
-              "form": "me̦n+·niŋ",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-n",
-                  "branch": "n"
-                }
-              ]
+              "form": "män+·niŋ",
+              "steps": []
             },
             {
               "form": "me̩+niŋ",
@@ -16301,7 +16652,7 @@
         "ok": true,
         "value": {
           "form": "ma̦+ŋA̩",
-          "status": "listed",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:chg-fleeting-n",
@@ -16319,40 +16670,20 @@
               ]
             },
             {
-              "form": "ma̦n+gA",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-n",
-                  "branch": "n"
-                }
-              ]
+              "form": "män+gA",
+              "steps": []
             },
             {
-              "form": "ma̦n+·ĞA",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-n",
-                  "branch": "n"
-                }
-              ]
+              "form": "män+·ĞA",
+              "steps": []
             },
             {
-              "form": "ma̦n+·ĞA̩",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-n",
-                  "branch": "n"
-                }
-              ]
+              "form": "män+·ĞA̩",
+              "steps": []
             },
             {
-              "form": "ma̦n+·gA",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-n",
-                  "branch": "n"
-                }
-              ]
+              "form": "män+·gA",
+              "steps": []
             },
             {
               "form": "me̩+ŋA̩",
