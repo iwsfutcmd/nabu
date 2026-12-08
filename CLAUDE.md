@@ -232,7 +232,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   or asked about (`emphasis`). A reading card (char-read, reading-feature, transcribe) keeps its sentence's readings and
   shows them by the learner's choice; until answered, core `answerReadingHidden` leaves off the asked word's and those
   over the same bases.
-  Pass `readingsShown` wherever `known` goes. A gloss always shows a reading, readings off or not (`glossRuby`); a word
+  Pass `readingsShown` wherever `known` goes. A gloss always shows a reading, readings off or not (`glossRuby`), and every vowel mark,
+  whatever the learner chose (the owner, 2026-12-08: hiding is for cards; the gloss is as full as it can be): each piece
+  of the word with its own (core `pieceOf`: a morph's `readings`, which the compiler parts from a reading spelled from
+  the form, else the word's ruby over exactly that piece), and each paradigm form (the compiler lists the paradigm in
+  that scheme's `latin` orthography too: chg-Latn/schluessel; bundle format 13); a word
   glossed by its parts heads its panel with its own reading. The feedback's right answer is tappable too (a right sentence
   typed whole comes again to tap), and so are an answered word bank's tiles.
 - Writing side (ADR 0142, 0148): a typed word that says what the expected one says by a fixed correspondence of its

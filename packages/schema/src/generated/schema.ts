@@ -1312,6 +1312,10 @@ export interface Token {
      * It joins the word as a clitic (=).
      */
     readonly clitic?: true;
+    /**
+     * The token's pinned reading in a scheme spelled from the lexical form (the scheme's `latin` orthography states `spell`: chg's Schluessel, fa's and mr's transcriptions), parted as its letters are: this piece's. Absent for a zero, and where the reading's pieces do not part it. A tapped word's gloss shows each piece with its reading.
+     */
+    readonly readings?: Readonly<Record<SchemeId, string>>;
   }[];
   readonly quote?: Quote;
 }
@@ -1847,9 +1851,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 13: 12 with each piece of a word and each paradigm form shown with its reading in a tapped word's gloss: a token's `morphs` carry their `readings` in a scheme spelled from the form, and a lexeme's `paradigm` is also given in that scheme's Latin orthography (chg's Schluessel). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 12;
+  readonly formatVersion: 13;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2163,7 +2167,7 @@ export interface BundleLexeme {
    */
   readonly image?: string;
   /**
-   * Its forms in each course orthography, one for each of its category's `cells` in the lexicon's order (docs/rules-design.md, stage 4): what the rules give, or the lexeme's own pinned or listed form where it has one for the cell. The grader knows a typed word among them as this lexeme's form in that cell. Absent: its category has no cells.
+   * Its forms in each course orthography, and in the Latin orthography of each reading scheme a course orthography shows that is spelled from the form (chg-Latn/schluessel: the forms' readings), one for each of its category's `cells` in the lexicon's order (docs/rules-design.md, stage 4): what the rules give, or the lexeme's own pinned or listed form where it has one for the cell. The grader knows a typed word among them as this lexeme's form in that cell. Absent: its category has no cells.
    */
   readonly paradigm?: {
     /**

@@ -90,7 +90,9 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 12, format 11 with the gloss line (ADR
+ * The bundle format this build reads (the manifest's `formatVersion`): 13, format 12 with readings for what a
+ * tapped word's gloss shows (a token's `morphs` with their `readings`, a lexeme's `paradigm` in the Latin
+ * orthography of a reading scheme spelled from the form). 12 was format 11 with the gloss line (ADR
  * 0164: a bound lexeme's `label`, a token's `morphs`). 11 was format 10 with what a lexeme is
  * made of (`madeOf`, ADR 0163: the glossary lists it). 10 was format 9 with each closed-class lexeme marked
  * (`closed`, ADR 0162 amendment: the grammar words page). 8 was format 7 with the course's
@@ -106,7 +108,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 12;
+export const BUNDLE_FORMAT = 13;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }

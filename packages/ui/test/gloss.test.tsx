@@ -23,7 +23,7 @@ const tapOf = (course: CourseView, lexeme: string): { readonly text: TaggedText;
 };
 
 const Content = ({ course, tap }: { readonly course: CourseView; readonly tap: { readonly text: TaggedText; readonly token: number } }): JSX.Element => (
-  <GlossContent course={course} tap={tap} glosses={useGlosses(course, tap)} ruby={false} marks="show" onClose={() => undefined} />
+  <GlossContent course={course} tap={tap} glosses={useGlosses(course, tap)} ruby={false} onClose={() => undefined} />
 );
 
 describe("a tapped word's dialog (ADR 0157)", () => {

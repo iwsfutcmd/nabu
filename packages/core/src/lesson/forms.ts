@@ -16,7 +16,7 @@
  */
 import type { BundleLexeme, LexemeId, SchemeId, TaggedText, Token, UdFeatures, WrittenLexeme } from "@nabu/schema";
 import { lexiconKey } from "../match/grade.ts";
-import { readingProjection } from "../profile/schemes.ts";
+import { readingProjection, readingScheme } from "../profile/schemes.ts";
 import { compareByReading } from "../project/by-reading.ts";
 import type { CompiledProfile } from "../profile/index.ts";
 import { surfaceOf } from "../text/tagged-text.ts";
@@ -296,6 +296,20 @@ export const formCellAt = (course: CourseView, text: TaggedText, token: number, 
 };
 
 /**
+ * The readings of a lexeme's paradigm in each reading layer of `orthography` whose scheme names a Latin orthography the
+ * compiler lists the paradigm in (a scheme spelled from the form: chg's Schluessel, fa's and mr's transcriptions), by
+ * cell; `word` where the scheme's ruby stands over the whole word (the only ruby a reading of a whole form can give).
+ */
+const readingParadigms = (course: CourseView, entry: BundleLexeme, orthography: string): readonly { readonly scheme: SchemeId; readonly word: boolean; readonly forms: ReadonlyMap<string, string> }[] =>
+  (course.profiles.get(orthography)?.source.annotations ?? []).flatMap((layer) => {
+    if (layer.kind !== "reading" || layer.scheme === undefined) return [];
+    const scheme = readingScheme(layer.scheme);
+    if (scheme?.latin === undefined || scheme.latin === orthography) return [];
+    const forms = new Map(formsOfLexeme(course.lexicon, entry, scheme.latin).map((f) => [f.cell, f.spelling.normalize("NFC")]));
+    return forms.size === 0 ? [] : [{ scheme: layer.scheme, word: scheme.ruby === "word", forms }];
+  });
+
+/**
  * A lexeme's forms in an orthography: its paradigm's cells where the compiler lists one (in the
  * lexicon's order of cells), then the forms the course writes outside them (all of them where there is
  * no paradigm), in the order the language's labels name them (a form it names none for first), then as
@@ -324,11 +338,21 @@ export const lexemeForms = (course: CourseView, lexeme: LexemeId, orthography: s
   const like = entry.forms?.[orthography]?.[0];
   if (paradigm.length > 0 && like !== undefined) {
     const listed = new Set(paradigm.map((f) => f.cell));
+    // Each form's reading where its layer's scheme is spelled from the form (chg's Schluessel): the paradigm the compiler
+    // lists in the scheme's Latin orthography, cell by cell. A word the course writes keeps its own pinned reading.
+    const readingsOf = readingParadigms(course, entry, orthography);
     const rows = paradigm.map((f): LexemeFormRow => {
+      const surface = (f.marked ?? f.spelling).normalize("NFC");
+      const read = readingsOf.flatMap(({ scheme, word, forms }) => {
+        const reading = forms.get(f.cell);
+        return reading === undefined ? [] : [{ scheme, word, reading }];
+      });
+      const readings = read.length === 0 ? undefined : (Object.fromEntries(read.map((r) => [r.scheme, r.reading])) as Token["readings"]);
+      const ruby = read.some((r) => r.word) ? (Object.fromEntries(read.filter((r) => r.word).map((r) => [r.scheme, [{ base: surface, text: r.reading }]])) as Token["ruby"]) : undefined;
       const text: TaggedText = {
         lang: like.lang,
         orthography: like.orthography,
-        tokens: [{ kind: "lexical", surface: (f.marked ?? f.spelling).normalize("NFC"), tileGroup: 0, lexemes: [{ lexeme, feats: f.feats }] }],
+        tokens: [{ kind: "lexical", surface, tileGroup: 0, lexemes: [{ lexeme, feats: f.feats }], ...(readings !== undefined && { readings }), ...(ruby !== undefined && { ruby }) }],
       };
       return { cell: f.cell, feats: f.feats, label: labelled(f.feats).label, texts: besideParadigm(text, written.get(f.cell), same), attested: written.has(f.cell) };
     });

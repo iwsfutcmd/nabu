@@ -291,7 +291,7 @@ const ReaderView = (props: StoryReaderProps & { readonly profile: OrthographyPro
   const glossPanel = (
     <>
       <GlossHint />
-      <GlossDialog course={course} tap={tapped} glosses={glosses} ruby={toggles.glossRuby} marks={marks} also={also} onClose={() => setSelected(undefined)} />
+      <GlossDialog course={course} tap={tapped} glosses={glosses} ruby={toggles.glossRuby} also={also} onClose={() => setSelected(undefined)} />
     </>
   );
 

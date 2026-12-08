@@ -231,7 +231,6 @@ export interface GlossContentProps {
   readonly glosses: readonly Gloss[];
   /** The reading layer the word and the entries' forms show. */
   readonly ruby: SchemeId | false;
-  readonly marks: Marks;
   /** The other readings of the tapped word's spelling (ADR 0140, `useOtherReadings`), each with what it means. */
   readonly also?: readonly OtherReading[] | undefined;
   /** Closing it (its button, Escape, a press outside): the word is no longer tapped. */
@@ -240,13 +239,16 @@ export interface GlossContentProps {
 
 /**
  * What the dialog says of a tapped word, in the chrome's lang and dir (the dialog is portalled out
- * of the app's root); each text in it takes its own from its tag (<T>). Its title is the word as
- * tapped, with its reading even where readings fade (ADR 0131: this is where a word is looked up);
+ * of the app's root); each text in it takes its own from its tag (<T>). Everything in it is shown with its reading and
+ * every vowel mark, whatever the learner chose for cards (readings off or faded, marks hidden or on new words only):
+ * this is where a word is looked up, so it says all it can. Its title is the word as tapped;
  * then each entry, the lexemes the word is made of by merging (ADR 0159), what the entries are made of (ADR 0163), the
  * entries' forms, and the spelling's other readings.
  */
-export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onClose }: GlossContentProps): JSX.Element => {
+export const GlossContent = ({ course, tap, glosses, ruby, also = [], onClose }: GlossContentProps): JSX.Element => {
   const t = useTranslator();
+  // Every vowel mark, whatever the learner chose for cards: this is where a word is looked up.
+  const marks: Marks = "show";
   const chrome = useChrome();
   const word = wordOf(tap);
   const forms = useEntryForms(course, tap, glosses);

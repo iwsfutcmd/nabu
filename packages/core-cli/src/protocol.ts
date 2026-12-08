@@ -166,15 +166,27 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
    * A token of several lexemes as the pieces its lexemes write in `surface` (ADR 0164: the gloss line): realised as
    * `realise-token` realises it, its form parted as the orthography (`profile`, `notation`, `layer`) spells it
    * (core `segmentSpelling`). Each lexeme left to right with its letters, "" for one that writes none; null where
-   * the pieces do not part what is written.
+   * the pieces do not part what is written. A pinned reading in a scheme spelled from the form (`readings`: each
+   * `{scheme, profile, text}`, the profile the scheme's `latin`) is parted the same way, each piece's in its
+   * `readings`; a reading whose pieces do not part it gives none.
    */
   "token-morphs": (a) => {
     const realised = (REALISE_OPS["realise-token"] as (args: Args) => unknown)(a) as Result<Realisation, RealiseError>;
     if (!realised.ok || realised.value.morphs === undefined) return null;
-    const texts = segmentSpelling(spellerFor(a).speller, realised.value.form, text(a, "surface"));
+    const { form, morphs } = realised.value;
+    const texts = segmentSpelling(spellerFor(a).speller, form, text(a, "surface"));
     if (texts === undefined) return null;
+    const asked = Array.isArray(a["readings"]) ? (a["readings"] as readonly { readonly scheme: string; readonly profile: string; readonly text: string }[]) : [];
+    const read = asked.flatMap((r) => {
+      const parts = segmentSpelling(spellerFor({ profile: r.profile, notation: a["notation"] }).speller, form, r.text);
+      return parts === undefined || parts.length !== texts.length ? [] : [{ scheme: r.scheme, parts }];
+    });
     let at = 0;
-    return realised.value.morphs.map((m) => ({ lexeme: m.lexeme, text: m.written ? (texts[at++] as string) : "", ...(m.clitic === true && { clitic: true }) }));
+    return morphs.map((m) => {
+      const k = m.written ? at++ : -1;
+      const piece = { lexeme: m.lexeme, text: k < 0 ? "" : (texts[k] as string), ...(m.clitic === true && { clitic: true }) };
+      return k < 0 || read.length === 0 ? piece : { ...piece, readings: Object.fromEntries(read.map((r) => [r.scheme, r.parts[k] as string])) };
+    });
   },
   graphemes: (a) => graphemes(text(a), typeof a["locale"] === "string" ? a["locale"] : undefined),
   normalize: (a) => profile(a).normalize(text(a)),

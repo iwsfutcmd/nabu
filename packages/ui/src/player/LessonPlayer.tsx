@@ -441,7 +441,7 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
       />
 
       {/* What a tapped word means and its forms (P1, ADR 0157): a dialog while a word is tapped. */}
-      <GlossDialog course={course} tap={tapped} glosses={glosses} ruby={toggles.glossRuby} marks={marks} also={also} onClose={() => setTap(undefined)} />
+      <GlossDialog course={course} tap={tapped} glosses={glosses} ruby={toggles.glossRuby} also={also} onClose={() => setTap(undefined)} />
 
       <div className={styles.feedbackSlot} role="status" aria-live="polite" data-live-region="">
         {/* The solution shows its marks unless the learner hid them (a vocalize card's always: they are its answer). */}

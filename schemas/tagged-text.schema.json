@@ -85,7 +85,14 @@
             "properties": {
               "lexeme": { "$ref": "common.schema.json#/$defs/LexemeId" },
               "text": { "type": "string" },
-              "clitic": { "description": "It joins the word as a clitic (=).", "const": true }
+              "clitic": { "description": "It joins the word as a clitic (=).", "const": true },
+              "readings": {
+                "description": "The token's pinned reading in a scheme spelled from the lexical form (the scheme's `latin` orthography states `spell`: chg's Schluessel, fa's and mr's transcriptions), parted as its letters are: this piece's. Absent for a zero, and where the reading's pieces do not part it. A tapped word's gloss shows each piece with its reading.",
+                "type": "object",
+                "propertyNames": { "$ref": "common.schema.json#/$defs/SchemeId" },
+                "additionalProperties": { "type": "string" },
+                "tsType": "Readonly<Record<SchemeId, string>>"
+              }
             }
           }
         },

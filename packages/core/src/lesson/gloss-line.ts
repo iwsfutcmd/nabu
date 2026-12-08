@@ -5,13 +5,75 @@
  * orthography spells the word; where it could not (a defective spelling, an ezafe written only as a mark), the word
  * stands whole over its glosses joined by "." (a portmanteau, Leipzig's rule 4), its base's first.
  */
-import type { LexemeId, TaggedText, Token } from "@nabu/schema";
-import { asciiLowercase } from "../text/index.ts";
+import type { LexemeId, RubySegment, TaggedText, Token } from "@nabu/schema";
+import { asciiLowercase, graphemes } from "../text/index.ts";
 import { textOfSurface } from "../text/tagged-text.ts";
 import { lexemesById, type CourseView } from "./course.ts";
 import { lexemesOfToken } from "./paradigms.ts";
 import { baseIdOf, lexemesOf } from "./lexemes.ts";
 import { cardGloss } from "./templates.ts";
+
+/**
+ * A piece of the word at token `at` of `text` (`surface`, written by `lexeme`; the token's `morph`th piece where it is
+ * one) as a text of its own, with the readings its word gives it: the piece's own (a morph's `readings`, a reading
+ * spelled from the form and parted with it: chg's Schluessel), else the run of its word's ruby whose bases are exactly
+ * the piece (a character's Jyutping). A tapped word's gloss shows its pieces so (an entry's form, the Leipzig line):
+ * readings are never hidden there. A piece no reading reaches is shown bare.
+ */
+export const pieceOf = (text: TaggedText, at: number, surface: string, lexeme?: LexemeId, morph?: number): TaggedText => {
+  const piece = textOfSurface(text, surface);
+  const token = text.tokens[at];
+  const [shown] = piece.tokens;
+  if (token === undefined || shown === undefined) return piece;
+  const nfc = surface.normalize("NFC");
+  const same = (t: string | undefined): boolean => t?.normalize("NFC") === nfc;
+  const length = (t: string): number => graphemes(t.normalize("NFC")).length;
+  // Where the piece starts in its word, in graphemes: after the pieces written before it.
+  const after = (texts: readonly string[], k: number): number => texts.slice(0, k).reduce((n, t) => n + length(t), 0);
+  const readings: Record<string, string> = {};
+  const ruby: Record<string, readonly RubySegment[]> = {};
+  let from: number | undefined;
+  const morphs = token.morphs ?? [];
+  const m = morph !== undefined && same(morphs[morph]?.text) ? morph : morphs.findIndex((p) => (lexeme === undefined || p.lexeme === lexeme) && same(p.text));
+  const written = lexemesOf(token).flatMap((l) => (l.surface === undefined || l.surface === "" ? [] : [{ lexeme: l.lexeme, surface: l.surface }]));
+  const w = written.findIndex((l) => (lexeme === undefined || l.lexeme === lexeme) && same(l.surface));
+  if (m >= 0) {
+    from = after(
+      morphs.map((p) => p.text),
+      m,
+    );
+    for (const [scheme, reading] of Object.entries(morphs[m]?.readings ?? {})) {
+      if (reading === "") continue;
+      readings[scheme] = reading;
+      ruby[scheme] = [{ base: surface, text: reading }];
+    }
+  } else if (w >= 0 && written.map((l) => l.surface).join("").normalize("NFC") === token.surface.normalize("NFC")) {
+    from = after(
+      written.map((l) => l.surface),
+      w,
+    );
+  } else if (same(token.surface)) from = 0;
+  if (from !== undefined) {
+    const end = from + length(surface);
+    for (const [scheme, segments] of Object.entries(token.ruby ?? {})) {
+      if (scheme in ruby) continue;
+      let k = 0;
+      const run: RubySegment[] = [];
+      for (const segment of segments) {
+        const n = length(segment.base);
+        if (k >= from && k + n <= end) run.push(segment);
+        k += n;
+      }
+      if (run.length === 0 || !same(run.map((r) => r.base).join(""))) continue;
+      const texts = run.map((r) => r.text).filter((t) => t !== "");
+      if (texts.length === 0) continue;
+      ruby[scheme] = run;
+      readings[scheme] = texts.join(" ");
+    }
+  }
+  if (Object.keys(readings).length === 0) return piece;
+  return { ...piece, tokens: [{ ...shown, readings: readings as Token["readings"] & object, ruby: ruby as Token["ruby"] & object }] };
+};
 
 /** A lexeme's gloss in the line: its label, or what it means. */
 export type LeipzigPiece = { readonly label: string } | { readonly meaning: TaggedText };
@@ -48,7 +110,6 @@ export const leipzigLine = (course: CourseView, text: TaggedText, at: number): L
     const gloss = entry.gloss?.[course.supportKey];
     return gloss === undefined ? undefined : { meaning: cardGloss(gloss) };
   };
-  const tag = { lang: text.lang, orthography: text.orthography };
   if (token.morphs !== undefined) {
     // A lexeme that writes nothing here is glossed with a piece that is written (Leipzig's rule 4), never as a ∅ of
     // its own. One the lexicon gives a form elsewhere is written by the piece before it, a stored form or a stem
@@ -58,7 +119,7 @@ export const leipzigLine = (course: CourseView, text: TaggedText, at: number): L
     const base = baseIdOf(token);
     const cells: { lexemes: LexemeId[]; text?: TaggedText; clitic?: true; gloss: LeipzigPiece[] }[] = [];
     const pending: { lexemes: LexemeId[]; gloss: LeipzigPiece[] } = { lexemes: [], gloss: [] };
-    for (const m of token.morphs) {
+    for (const [k, m] of token.morphs.entries()) {
       const gloss = piece(m.lexeme);
       if (gloss === undefined) return undefined;
       if (m.text === "") {
@@ -75,7 +136,7 @@ export const leipzigLine = (course: CourseView, text: TaggedText, at: number): L
       }
       cells.push({
         lexemes: [...pending.lexemes.splice(0), m.lexeme],
-        text: textOfSurface(tag, m.text),
+        text: pieceOf(text, at, m.text, m.lexeme, k),
         ...(m.clitic === true && { clitic: true as const }),
         gloss: [...pending.gloss.splice(0), gloss],
       });
@@ -97,7 +158,7 @@ export const leipzigLine = (course: CourseView, text: TaggedText, at: number): L
     if (p === undefined) return undefined;
     gloss.push(p);
   }
-  return { cells: [{ lexemes: ordered, text: textOfSurface(tag, token.surface), gloss }], whole: true };
+  return { cells: [{ lexemes: ordered, text: pieceOf(text, at, token.surface), gloss }], whole: true };
 };
 
 /** A label's abbreviations and the signs between them (3SG.F.POSS: 3, SG, ., F, ., POSS), each with its name's message key. */

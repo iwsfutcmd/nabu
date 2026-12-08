@@ -1,6 +1,7 @@
 """The bundle's paradigms (docs/rules-design.md, stage 4; the owner's answer 3: the compiler lists
 forms, the device looks them up): for a language with realisation rules, the lexicon's `cells` per
-category, each lexeme's `paradigm` (per course orthography, each cell's spelling as its profile's
+category, each lexeme's `paradigm` (per course orthography, and per Latin orthography of a reading
+scheme spelled from the form, chg's Schluessel: each cell's spelling as its profile's
 `spell` writes the realisation, with the marked text where the orthography has a layer that spells),
 and `regularised` where realising with blocking off gives another form.
 
@@ -37,6 +38,8 @@ from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, cast
+
+import regex
 
 from nabu.corecli import CoreCli
 from nabu.forms import Site, language_args
@@ -440,6 +443,10 @@ def _merged(result: Any) -> list[str] | None:
     return [str(x) for x in [*_items(merged.get("before")), *_items(merged.get("after"))]]
 
 
+#: A character that joins its neighbours (the tatweel, Mongolian's nirugu).
+_JOINS = regex.compile(r"\p{Joining_Type=Join_Causing}")
+
+
 def in_script(
     entry: str | list[str] | None,
     orth: str,
@@ -456,8 +463,12 @@ def in_script(
     texts = [entry] if isinstance(entry, str) else entry
     # A modifier letter that joins (the tatweel) is a carrier of the lexical notation, never a
     # word's first character: a spelling that begins with one is a realisation that went wrong,
-    # though it is in the script.
-    leading = {t[0] for t in texts if t and unicodedata.category(t[0]) == "Lm"}
+    # though it is in the script. One that does not join (Schluessel's ʿ) is a letter like any.
+    leading = {
+        t[0]
+        for t in texts
+        if t and unicodedata.category(t[0]) == "Lm" and _JOINS.match(t[0]) is not None
+    }
     bad = sorted({c for i, t in enumerate(texts) for c in outside(orth, t, i > 0)} | leading)
     if bad and refused is not None:
         refused.append(Refused(lexeme, cell, orth, where, texts[0], bad))

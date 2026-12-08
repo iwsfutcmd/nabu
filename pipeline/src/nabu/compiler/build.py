@@ -1000,15 +1000,28 @@ def compile_course(
     # ---- stage 4 of rules in a lexicon: each lexeme's forms, as the rules give them
     if sites is not None:
         unshipped: list[Refused] = []
+        # The readings' too, where a scheme is spelled from the form (chg's Schluessel): a form the
+        # course does not write is shown with its reading in a tapped word's gloss.
+        latins = [
+            latin
+            for orth in course.orthographies
+            if (p := ctx.profiles.get(orth)) is not None
+            for scheme in _ruby_schemes(p)
+            if (latin := _spelled_latin(ctx, scheme)) is not None
+        ]
         compiled.lexicon = paradigms(
             compiled.lexicon,
             ctx.lang,
             sites,
             compiled.units,
-            course.orthographies,
+            list(dict.fromkeys([*course.orthographies, *latins])),
             ctx.profiles,
             ctx.cli,
-            lambda orth, text, marked: _outside_script(ctx, orth, text, marked),
+            # A reading's form (a Latin orthography shown only as ruby) is not audited, as a pinned
+            # reading is not: Schluessel's ʿ is no Latin letter.
+            lambda orth, text, marked: (
+                _outside_script(ctx, orth, text, marked) if orth in course.orthographies else []
+            ),
             unshipped,
         )
         for r in unshipped:
@@ -1156,9 +1169,11 @@ def _fold_merged(ctx: Ctx, units: list[Unit]) -> None:
 def _morphs(ctx: Ctx, orth: str, tokens: list[SourceToken], toks: list[dict[str, Any]]) -> None:
     """Each token of several lexemes as the pieces its lexemes write (ADR 0164: the gloss line's
     object line): realised and parted as its orthography spells it, by @nabu/core (core-cli
-    `token-morphs`), into its bundle token's `morphs`. A token whose pieces do not part what the
-    course writes (a defective spelling, a piece written only as a mark: the ezafe), a phrase
-    lexeme's word, or a token of a language with no notation, gets none: it is shown whole."""
+    `token-morphs`), into its bundle token's `morphs`; its pinned reading in a scheme spelled from
+    the form parted alike, each piece's in its `readings` (a tapped word's gloss shows them). A
+    token whose pieces do not part what the course writes (a defective spelling, a piece written
+    only as a mark: the ezafe), a phrase lexeme's word, or a token of a language with no notation,
+    gets none: it is shown whole."""
     notation = ctx.lang.declared.notation
     profile = ctx.profiles.get(orth)
     if notation is None or profile is None or profile.spell is None:
@@ -1189,6 +1204,15 @@ def _morphs(ctx: Ctx, orth: str, tokens: list[SourceToken], toks: list[dict[str,
         }
         if t.context:
             ask["context"] = [t.context]
+        # Its readings in schemes spelled from the form, parted with it: each piece with its own.
+        pinned = cast(dict[str, str], d.get("readings") or {})
+        readings = [
+            {"scheme": scheme, "profile": latin, "text": pinned[scheme]}
+            for scheme in _ruby_schemes(profile)
+            if scheme in pinned and (latin := _spelled_latin(ctx, scheme)) is not None
+        ]
+        if readings:
+            ask["readings"] = readings
         asks.append((d, ask))
     for (d, _), morphs in zip(asks, ctx.cli.batch([a for _, a in asks]), strict=True):
         if morphs:

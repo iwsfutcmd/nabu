@@ -3,7 +3,7 @@
  * words whose reading the learner has yet to show on a reading card, and leaves the others bare, in
  * a lesson or story that shows readings so. Cantonese and Chaghatay start that way.
  */
-import { allSentences, type Exercise, type Outcome, type Response } from "@nabu/core/lesson";
+import { allSentences, onTrack, type Exercise, type Outcome, type Response } from "@nabu/core/lesson";
 import type { OrthographyProfile, SchemeId, TaggedText } from "@nabu/schema";
 import { readFileSync } from "node:fs";
 import type { JSX } from "react";
@@ -190,7 +190,7 @@ describe("a tapped word's gloss always shows its reading (ADR 0131 amendment)", 
   const tap = { text: sentence, token: sentence.tokens.findIndex((k) => k.surface === "اشلیغی") };
   const Panel = ({ ruby }: { readonly ruby: SchemeId | false }): JSX.Element => {
     const glosses = useGlosses(chgCourse, tap);
-    return <GlossContent course={chgCourse} tap={tap} glosses={glosses} ruby={ruby} marks="show" onClose={() => undefined} />;
+    return <GlossContent course={chgCourse} tap={tap} glosses={glosses} ruby={ruby} onClose={() => undefined} />;
   };
   const panel = (ruby: SchemeId | false): string =>
     render(
@@ -204,10 +204,10 @@ describe("a tapped word's gloss always shows its reading (ADR 0131 amendment)", 
   it("heads a word glossed by its parts with the word and its reading, then each part with its own", () => {
     const html = panel(SCHLUESSEL);
     expect(html).toContain("data-gloss-word");
-    // ašliǧi over the word, ašliǧ over its stem (spelled as its dictionary form); the suffix has none. Then the word's
+    // ašliǧi over the word, ašliǧ over its stem (spelled as its dictionary form), i over the suffix (its piece of the word's reading). Then the word's
     // parts (ADR 0159: the stem as the course writes it, readings and all, and what is merged with it).
     expect(html.indexOf("data-gloss-parts")).toBeGreaterThan(html.indexOf("data-gloss-id"));
-    expect(rts(html.slice(0, html.indexOf("data-gloss-parts")))).toEqual(["ašliǧi", "ašliǧ"]);
+    expect(rts(html.slice(0, html.indexOf("data-gloss-parts")))).toEqual(["ašliǧi", "ašliǧ", "i"]);
     expect(html.indexOf("data-gloss-word")).toBeLessThan(html.indexOf("data-gloss-id"));
     // Then the stem's forms, each written as the course writes it, readings and all (ADR 0157).
     const forms = html.slice(html.indexOf("data-gloss-forms"));
@@ -217,13 +217,34 @@ describe("a tapped word's gloss always shows its reading (ADR 0131 amendment)", 
 
   it("heads a word an entry glosses whole with the word too (the dialog's title, ADR 0157), and the entry has the reading", () => {
     const whole = { text: sentence, token: sentence.tokens.findIndex((k) => k.kind === "lexical" && (k.lexemes?.length ?? 0) === 1) };
-    const Whole = (): JSX.Element => <GlossContent course={chgCourse} tap={whole} glosses={useGlosses(chgCourse, whole)} ruby={SCHLUESSEL} marks="show" onClose={() => undefined} />;
+    const Whole = (): JSX.Element => <GlossContent course={chgCourse} tap={whole} glosses={useGlosses(chgCourse, whole)} ruby={SCHLUESSEL} onClose={() => undefined} />;
     const html = render(<Whole />);
     expect(html).toContain("data-gloss-word");
     const reading = sentence.tokens[whole.token]?.readings?.[SCHLUESSEL];
     expect(reading).toBeDefined();
     expect(rts(html)[0]).toBe(reading);
     expect(rts(html).length).toBeGreaterThan(1);
+  });
+
+  it("shows every piece and every form with its reading, the forms the course does not write too", () => {
+    // فرغانه‌نینک Farǧāna·niŋ: its pieces read Farǧāna and ·niŋ (the ZWNJ's sign with the ending); its dative, which no sentence writes, Farǧāna·ǧa.
+    const closed = onTrack(chgCourse, "closed-first");
+    const line = allSentences(closed)
+      .map((s) => s.forms["chg-Arab/standard"]?.text)
+      .find((t) => t?.tokens.some((k) => k.readings?.[SCHLUESSEL] === "Farǧāna·niŋ"));
+    if (line === undefined) throw new Error("no Farǧāna·niŋ sentence");
+    const at = { text: line, token: line.tokens.findIndex((k) => k.readings?.[SCHLUESSEL] === "Farǧāna·niŋ") };
+    const Fargana = (): JSX.Element => <GlossContent course={closed} tap={at} glosses={useGlosses(closed, at)} ruby={SCHLUESSEL} onClose={() => undefined} />;
+    const html = render(<Fargana />);
+    const entries = html.slice(0, html.indexOf("data-gloss-parts"));
+    expect(rts(entries.slice(entries.indexOf('data-gloss-id="lexeme:farghana"'), entries.indexOf('data-gloss-id="lexeme:gen"')))[0]).toBe("Farǧāna");
+    expect(rts(entries.slice(entries.indexOf('data-gloss-id="lexeme:gen"')))[0]).toBe("·niŋ");
+    expect(rts(html.slice(html.indexOf("data-gloss-parts"), html.indexOf("data-gloss-forms")))).toEqual(["Farǧāna", "·niŋ"]);
+    const forms = html.slice(html.indexOf("data-gloss-forms"));
+    const rows = forms.split("<tr").slice(1);
+    expect(rows.length).toBeGreaterThan(2);
+    for (const row of rows) expect(rts(row)).toHaveLength(1);
+    expect(rts(rows.find((r) => r.includes('data-form-cell="Case=Dat"')) ?? "")[0]).toMatch(/^Farǧāna/u);
   });
 
   it("shows the only layer, or the first of several, with readings off", () => {

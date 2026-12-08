@@ -28,7 +28,7 @@ const withHomograph = (course: CourseView, scheme: SchemeId): { readonly text: T
 
 const Panel = ({ course, text, at }: { readonly course: CourseView; readonly text: TaggedText; readonly at: number }): JSX.Element => {
   const also = useOtherReadings(course, { text, token: at }, SCHLUESSEL);
-  return <GlossContent course={course} tap={{ text, token: at }} glosses={[]} ruby={SCHLUESSEL} marks="show" also={also} onClose={() => undefined} />;
+  return <GlossContent course={course} tap={{ text, token: at }} glosses={[]} ruby={SCHLUESSEL} also={also} onClose={() => undefined} />;
 };
 
 describe("homograph marks (ADR 0140)", () => {

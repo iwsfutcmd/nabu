@@ -9,13 +9,14 @@
 import type { BundleStory, BundleStoryLine, PartId, TaggedText, Token } from "@nabu/schema";
 import type { CourseView } from "../lesson/course.ts";
 import { allLexemes, lexemesById, profileOf } from "../lesson/course.ts";
+import { pieceOf } from "../lesson/gloss-line.ts";
 import { baseIdOf, lexemeIdsOf, lexemesOf } from "../lesson/lexemes.ts";
 import { principalParts } from "../lesson/paradigms.ts";
 import type { Exercise, StoryArrange, StoryChoose, StoryComplete } from "../lesson/exercise.ts";
 import type { Rng } from "../lesson/rng.ts";
 import { compileGlossary, glossesAt, glossTokens, type CompiledGlossary, type TokenGloss } from "../match/glossary.ts";
 import { lexiconKey } from "../match/grade.ts";
-import { surfaceOf, textOfSurface } from "../text/tagged-text.ts";
+import { surfaceOf } from "../text/tagged-text.ts";
 import { tilesOf } from "../lesson/tiles.ts";
 
 export interface StoryLine {
@@ -248,7 +249,7 @@ const glossesAt_ = (course: CourseView, glossary: StoryGlossary, glosses: readon
         if (l.surface === "") return { id, form: { ...text, tokens: [own as Token] }, meaning: meaning(id), span: "part", unwritten: true };
         const surface = l.surface ?? (own as Token).surface;
         const lemma = lexemes.get(id)?.forms?.[text.orthography]?.[0];
-        const gloss: Gloss = { id, form: textOfSurface(text, surface), meaning: meaning(id), span: "part" };
+        const gloss: Gloss = { id, form: pieceOf(text, token, surface, id), meaning: meaning(id), span: "part" };
         if (lemma === undefined) return gloss;
         // A lexeme spelled as its dictionary form is that form, with the readings its entry pins (اشلیغ ašliǧ in اشلیغی).
         // Where the word writes another lexeme only as a mark on a letter it shares (ADR 0136: the ezafe's kasra on
