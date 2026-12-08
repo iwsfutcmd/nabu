@@ -17,7 +17,7 @@ from nabu import yamlio
 from nabu.cli import app
 from nabu.compiler.release import release
 from nabu.corecli import CoreCli
-from nabu.schema.models import BundleScenario, BundleUnit, Provenance
+from nabu.schema.models import BundleComposed, BundleScenario, BundleUnit, Provenance
 
 from .conftest import FIXTURES, compiled_course
 from .test_courses import build
@@ -204,6 +204,29 @@ def test_a_scenario_stays_while_the_node_it_follows_does(core_cli: CoreCli) -> N
     assert report.dropped["scenarios"] >= 2
     # What it was given is left as it was.
     assert len(units[1].scenarios or []) == 4
+
+
+def test_a_composed_sentence_goes_with_its_sentence_unread(core_cli: CoreCli) -> None:
+    """ADR 0171 (the owner, 2026-12-08): a release teaches the composed sentences of the
+    sentences it keeps, though no person has read them."""
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None
+    first, *rest = compiled.units
+    reviewed = Provenance(author="human:ben", status="reviewed")
+    draft = Provenance(author="generated:compose@1", status="draft")
+    kept, dropped = first.sentences[0], first.sentences[1]
+    signed = kept.model_copy(update={"provenance": reviewed})
+    composed = [
+        BundleComposed.model_construct(id=f"{s.id}.c1-x", from_=s.id, provenance=draft)
+        for s in (kept, dropped)
+    ]
+    unit = first.model_copy(
+        update={"sentences": [signed, *first.sentences[1:]], "composed": composed}
+    )
+    out, report = release(replace(compiled, units=[unit, *rest]))
+    assert [c.id for u in out.units for c in u.composed or []] == [f"{kept.id}.c1-x"]
+    assert report.kept["composed"] == 1
+    assert report.dropped["composed"] == 1
 
 
 def _review_every_third(course: Path) -> None:

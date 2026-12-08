@@ -31,8 +31,8 @@ again. `nabu compose` (nabu/compose.py, core `swapsAt` and `phraseVariants`) has
   `generated:compose@1`, draft) only where every orthography composes it, no authored sentence has its text, no
   lexeme it needs is untaught at its source's place, and its own accept set takes its text. Its accept set is
   `phraseVariants`' (pro-drop, an unmarked plural), so it takes what the course's own sentences take.
-- Release builds drop every composed sentence until a reviewer signs one off: whether a sentence no person has
-  read may be taught is the owner's to decide.
+- Release builds keep a composed sentence wherever they keep the sentence it was made from, though no person has
+  read it (the owner, 2026-12-08: "it's ok to teach composed sentences at this point. we're still very alpha").
 
 **2. Two cards, each a sentence template made from the source sentence.**
 
@@ -49,9 +49,14 @@ again. `nabu compose` (nabu/compose.py, core `swapsAt` and `phraseVariants`) has
   `courseExclusions` rules both out where the course has not switched composition on (`composedExclusions`).
 - Card ids name the composed sentence (`transform:<composed id>`); events carry it as `exercise.composed`.
 
-**3. The order of -mu among the copula's persons is rule data.** chg's question -mu stands after the first
-person's copula and before the second's (siz-mu, -mu-siz, REVIEW); this is the lexemes' `on.outside`, which the
-composer needs where it makes a word the course does not write.
+**3. Where -mu stands is rule data, checked against Schluessel (the owner asked, 2026-12-08).** On a predicate
+chg's question -mu stands after the copula's first person and before its second (-män-mu, -miz-mu; -mu-sän, -mu-siz,
+-mu-sizlär: S 4.3.4, p. 21), and takes the place of -dur (u mullāmu, never mullā·durmu: S 4.2); on a verb it comes
+last, after the person and -lar (köräsizmu, yediŋlarmu: S 5.2.3, 6.3.3, 15.3). This is the lexemes' `on.outside` and
+`dur`'s `on.lacks`, which may now name a lexeme as `outside` does (conformance/realise-merge.json
+`realise/merge/lacks-lexeme`); the composer needs them where it makes a word the course does not write. The check
+corrected three authored sentences: kätämusän and külämusiz (cf04) are kätäsänmu and küläsizmu, and siz kimmusiz
+(cf02) is siz kimsiz, since a question with a question word has no -mu (S 5.7).
 
 ## Consequences
 

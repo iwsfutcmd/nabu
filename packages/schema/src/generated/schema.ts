@@ -2671,7 +2671,7 @@ export interface MergeOn {
    */
   readonly needs?: readonly string[];
   /**
-   * Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past).
+   * Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).
    *
    * @minItems 1
    */

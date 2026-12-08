@@ -83,7 +83,7 @@ const subsetsOf = <T>(items: readonly T[]): readonly (readonly T[])[] => {
 const baseOf = (word: PhraseWord): WrittenLexeme | undefined => (word.lexemes.length === 1 ? word.lexemes[0] : word.lexemes.find((w) => w.base === true));
 
 /** The features a host's conditions read off its phrase. */
-const mentioned = (c: MergeConditions): readonly string[] => [...new Set([...Object.keys(c.has ?? {}), ...(c.needs ?? []), ...(c.lacks ?? [])])];
+const mentioned = (c: MergeConditions): readonly string[] => [...new Set([...Object.keys(c.has ?? {}), ...(c.needs ?? []), ...(c.lacks ?? []).filter((f) => !f.startsWith("lexeme:"))])];
 
 /** A host and its place among its part of speech's (0 its `on`). */
 interface Host {
