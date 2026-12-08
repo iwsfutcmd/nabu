@@ -64,8 +64,10 @@ allomorph of the one lexeme merged onto it.
   form wherever it stands (i, de, be, ci: Gorelova pp. 214-219, tables 7 and 8): erei, esede, webe, aibici. si, i, ce
   and suwe end in an unstable n (the owner, 2026-12-06): their forms are sin, in, cen, suwen (class `unstable-n`),
   whose n is not written at the end of the word (`rule:mnc-unstable-n`: si) and stays before a case word (sin-i,
-  sin-de, sin-ci); n is written m before b (`rule:mnc-mb`: sim-be, suwem-be). bi and be take min-, men- before their
-  case (one listed stem each, for every case but the nominative: min-i, mim-be). ere's ereni (gen.) and ede (dat.),
+  sin-de, sin-ci); n is written m before b (`rule:mnc-mb`: sim-be, suwem-be). bi and be are min, men, unstable-n
+  pronouns as si is (min-i, min-de, mim-be: the rules'); their nominative bi, be is listed, the one place they are
+  irregular (the owner, 2026-12-08: a word standing in its citation cell has the citation's values where nothing in
+  its token brings one, so bi alone is the nominative, `feats: {Case: Nom}`). ere's ereni (gen.) and ede (dat.),
   tere's tede, are free forms beside the rules'. Their citation is the nominative, the pronoun alone.
 - **The -su commands** (Gorelova p. 298): class `imp-su` takes -su as its command (gai-su, bai-su, bi-su,
   taka-su), -so after a stem in o by vowel harmony (o-so, be!, as -ro, -ho after o); others take the bare

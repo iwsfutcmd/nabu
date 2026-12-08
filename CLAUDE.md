@@ -926,7 +926,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   page images); manc.hu (the owner's account) only after its terms and each text's rights are read.
 - Merges from the start: a verb is its stem and one lexeme bringing its form (-mbi, -ha, -ra, -rakū, -hakū, -me, -fi,
   -ci, -ki, -kini, the bare stem), its allomorph by the verb's class (`e`, `o` for harmony; `ka`, `ke`, `ko`); the case
-  words are words of their own; a pronoun's forms are listed. A new verb needs its classes.
+  words are words of their own; bi and be are min-, men- (unstable n, as si), their nominative listed. A new verb needs its classes.
 - English "we" takes be and muse alike unless the English says which ("let's", "you and I": muse); si and suwe are
   tagged `addressee: sg|pl`.
 - Every unit, the lexicon and conformance/realise-mnc.json, spell-mnc.json are the generator's (library:
@@ -1180,7 +1180,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   belong to the word in some completion, whatever was added first (`addable`). A language that states `requires` per category
   merges: a token is incomplete while a requirement is unmet, or a value it `has` or `needs` is brought by nothing
   (`Realisation.missing`), a lexeme whose `on` refuses it is `attach`, a feature brought twice `twice`; a form stored
-  for the merged word covers the lexemes whose values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
+  for the merged word covers the lexemes whose values it has (a broken plural); a word standing in its citation cell
+  has the citation's values, for blocking, where nothing in its token brings one and it requires none (mnc bi alone:
+  its listed nominative beside min-, 2026-12-08). Feature values are abstract: learners learn lexemes. The citation form is a
   mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc, es, yue, lzh and tok are converted (below), and mnc and mr were written in it: every course language.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);

@@ -1303,9 +1303,8 @@
     "ok": true,
     "value": {
      "form": "min+i",
-     "status": "listed",
+     "status": "given",
      "steps": [],
-     "listed": "lexeme:bi|stem:min",
      "morphs": [
       {
        "lexeme": "lexeme:bi",
@@ -1323,7 +1322,7 @@
      "inflected": true
     }
    },
-   "note": "bi takes the stem min- before its case (listed, Gorelova p. 216), the genitive's i after it: mini."
+   "note": "bi takes the stem min- before its case (listed, Gorelova p. 216), the genitive's i after it: mini. Since 2026-12-08 bi's form is min (class unstable-n): the case forms are the rules'."
   },
   {
    "id": "realise/mnc/pron/acc",
@@ -1345,13 +1344,12 @@
     "ok": true,
     "value": {
      "form": "mim+be",
-     "status": "listed",
+     "status": "given",
      "steps": [
       {
        "rule": "rule:mnc-mb"
       }
      ],
-     "listed": "lexeme:bi|stem:min",
      "morphs": [
       {
        "lexeme": "lexeme:bi",
@@ -1369,7 +1367,7 @@
      "inflected": true
     }
    },
-   "note": "min- + be, n written m before b (rule:mnc-mb): mimbe."
+   "note": "min- + be, n written m before b (rule:mnc-mb): mimbe. Since 2026-12-08 bi's form is min (class unstable-n): the case forms are the rules'."
   },
   {
    "id": "realise/mnc/pron/unstable-n/dat",
@@ -1683,6 +1681,58 @@
     }
    },
    "note": "An unstable n is not written at the end of the word (rule:mnc-unstable-n): sin, si."
+  },
+  {
+   "id": "realise/mnc/pron/bi-nominative",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bi",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "bi",
+     "status": "listed",
+     "steps": [],
+     "feats": {
+      "PronType": "Prs"
+     }
+    }
+   },
+   "note": "bi alone stands in its citation cell, the nominative (no lexeme brings it, and a pronoun requires no case): its listed form, beside min-, the stem every case word takes (Gorelova p. 216; the owner, 2026-12-08). REVIEW."
+  },
+  {
+   "id": "realise/mnc/pron/be-nominative",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:be",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "be",
+     "status": "listed",
+     "steps": [],
+     "feats": {
+      "PronType": "Prs"
+     }
+    }
+   },
+   "note": "be alone stands in its citation cell, the nominative (no lexeme brings it, and a pronoun requires no case): its listed form, beside men-, the stem every case word takes (Gorelova p. 216; the owner, 2026-12-08). REVIEW."
   }
  ]
 }
