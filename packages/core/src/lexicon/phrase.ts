@@ -114,7 +114,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     const on = base.pos === undefined ? undefined : roles[base.pos]?.on;
     if (on === undefined) return [];
     const { or, ...first } = on;
-    return [first as MergeOn, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)].map((conditions, index) => ({ conditions, index })).filter((h) => h.conditions.rel === word.rel);
+    return [first, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)].map((conditions, index) => ({ conditions, index })).filter((h) => h.conditions.rel === word.rel);
   };
 
   // A feature's value for the phrase `n` heads, but for what `exclude` brings: what a word or a lexeme brings onto it,
@@ -431,12 +431,12 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
     const on = pos === undefined ? undefined : roles[pos]?.on;
     if (on === undefined) continue;
     const { or, ...first } = on;
-    const conditions: readonly MergeOn[] = [first as MergeOn, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)];
+    const conditions: readonly MergeOn[] = [first, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)];
     for (const [j, h] of words.entries()) {
       if (h === w) continue;
       const side = i < j ? "before" : "after";
       const hostPos = posOf(h);
-      const rels = [...new Set(conditions.filter((c) => c.rel !== undefined && (c.at === undefined || c.at === side) && (c.pos === undefined || (hostPos !== undefined && c.pos.includes(hostPos)))).map((c) => c.rel as string))];
+      const rels = [...new Set(conditions.filter((c) => c.rel !== undefined && (c.at === undefined || c.at === side) && (c.pos === undefined || (hostPos !== undefined && (c.pos as readonly string[]).includes(hostPos)))).map((c) => c.rel as string))];
       for (const rel of rels) {
         const dependent: PhraseWord = { n: w.n, lexemes: w.lexemes, head: h.n, rel };
         const host: PhraseWord = { n: h.n, lexemes: h.lexemes };
@@ -476,4 +476,55 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
   if (!checked.ok) return checked;
   const byN = (a: { readonly n: number }, b: { readonly n: number }): number => a.n - b.n;
   return ok({ found: found.sort(byN), unsettled: unsettled.sort(byN) });
+};
+
+/** A phrase with one word's base put in place of another's: the base put in, and the phrase as the merge then makes it. */
+export interface PhraseSwap {
+  readonly lexeme: string;
+  readonly words: readonly PhraseRealisedWord[];
+}
+
+/**
+ * The phrases made by putting in word `n`'s place each lexeme that differs from its base only in what a head marks
+ * for it (chg: man for ular as a subject, both PronType=Prs; never kim, an interrogative): the word keeps its other
+ * lexemes, and the one merge across words makes the head mark the new values (kättim for män, kättilär for ular).
+ * Only a word that depends on a head marking something for it, in a phrase with no reflexive (UD Reflex=Yes, whose
+ * antecedent the merge does not join yet); a lexeme the merge refuses there is left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
+ */
+export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
+  const made = realisePhrase(lang, words, options);
+  if (!made.ok) return made;
+  const word = words.find((w) => w.n === n);
+  const mine = made.value.find((r) => r.n === n);
+  const base = word === undefined ? undefined : baseOf(word);
+  const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
+  const on = entry?.pos === undefined ? undefined : lang.declared.phrase?.[entry.pos]?.on;
+  if (word === undefined || base === undefined || entry === undefined || on === undefined || mine?.host === undefined) return ok([]);
+  // A reflexive (UD Reflex=Yes: chg öz) agrees with its antecedent, which the merge does not join yet: ul öz kitābini
+  // oqudi would become biz öz kitābini oquduq. Such a phrase is not swapped.
+  const reflexive = words.some((w) => w.lexemes.some((l) => lang.lexemes.get(lexemeId(l.lexeme))?.feats?.["Reflex"] === "Yes"));
+  if (reflexive) return ok([]);
+  const { or, ...first } = on;
+  const conditions: readonly MergeOn[] = [first, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)];
+  if (Object.keys(conditions[mine.host]?.marks ?? {}).length === 0) return ok([]);
+  // What a head of any of its hosts marks for it (chg siz's Polite is marked on a verb, not on a predicate): a lexeme
+  // differing from the base only there may stand in its place.
+  const marked = new Set(conditions.flatMap((c) => Object.keys(c.marks ?? {})));
+  const own = (feats: Readonly<Record<string, string>> | undefined, keep: boolean): string =>
+    Object.entries(feats ?? {})
+      .filter(([f]) => marked.has(f) === keep)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+      .map(([f, v]) => `${f}=${v}`)
+      .join("|");
+  const rest = own(entry.feats, false);
+  const values = own(entry.feats, true);
+  const out: PhraseSwap[] = [];
+  for (const [id, other] of [...lang.lexemes].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    if (id === lexemeId(base.lexeme) || other.pos !== entry.pos || own(other.feats, false) !== rest || own(other.feats, true) === values) continue;
+    const put = { ...base, lexeme: id };
+    const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
+    const r = realisePhrase(lang, swapped, options);
+    if (r.ok) out.push({ lexeme: id, words: r.value });
+  }
+  return ok(out);
 };

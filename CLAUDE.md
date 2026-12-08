@@ -1300,7 +1300,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   A token that states no head has one found by the same merge (core `findHeads`, core-cli `find-heads`; `nabu heads
   <course>` lists them): it attaches where the two words, merged, are what the form writes and the head marks a value
   the word decides (never one its part of speech gives of itself: a noun's third person); two heads, or two rivals for
-  one, leave it unsettled. Never guess a head in Python.
+  one, leave it unsettled. Never guess a head in Python. A composed sentence swaps one: core `swapsAt` (core-cli
+  `phrase-swaps`) puts in each lexeme differing from the word's base only in what a head marks for it, the merge makes
+  the head again; a phrase with a reflexive (Reflex=Yes) is not swapped. `nabu compose <course>` (nabu/compose.py)
+  spells the changed words through core, writes a word as the course writes the same lexemes where it does, and lists
+  what each needs untaught at its sentence's place (chg, docs/rules/chg.md "Composed sentences"; not in bundles yet).
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings, never a key of its own: a second of one role is
   `twice`, what it excludes `on.lacks`, what it stands outside `on.outside` (fa's clitics outside the plural and the
   degree; never a `lacks` on what stands inside, since merging is order-free), a whole word `on.complete`. A pronoun clitic brings its person under its role, UD's layered features (`Person[psor]`,

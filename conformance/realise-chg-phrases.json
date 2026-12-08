@@ -1,5 +1,5 @@
 {
- "$comment": "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), and subjects found by the merge in course sentences (`find-heads`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
+ "$comment": "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`) and swapped (`phrase-swaps`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
  "vectors": [
   {
    "id": "realise/chg/phrase/past/man",
@@ -2638,6 +2638,815 @@
     }
    },
    "note": "s.13.20: two verbs that each mark a third person: unsettled."
+  },
+  {
+   "id": "phrase-swaps/chg/s.cf07.1",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:biz",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "bi̩z"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:pp1p"
+        ],
+        "removed": [
+         "lexeme:pp1s"
+        ],
+        "realisation": {
+         "form": "kät+Du+K"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:bizlar",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "bi̩zlä̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:pp1p"
+        ],
+        "removed": [
+         "lexeme:pp1s"
+        ],
+        "realisation": {
+         "form": "kät+Du+K"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:san",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "sän"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:pp2s"
+        ],
+        "removed": [
+         "lexeme:pp1s"
+        ],
+        "realisation": {
+         "form": "kät+Di+ŋ"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:siz",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "si̩z"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:pp2"
+        ],
+        "removed": [
+         "lexeme:pp1s"
+        ],
+        "realisation": {
+         "form": "kät+Di+ŋiz"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:sizlar",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "si̩zlä̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:pp2s",
+         "lexeme:p3pl"
+        ],
+        "removed": [
+         "lexeme:pp1s"
+        ],
+        "realisation": {
+         "form": "kät+Di+ŋ+lar"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ul",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ul"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:p3"
+        ],
+        "removed": [
+         "lexeme:pp1s"
+        ],
+        "realisation": {
+         "form": "kät+Di"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ular",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ula̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:p3",
+         "lexeme:p3pl"
+        ],
+        "removed": [
+         "lexeme:pp1s"
+        ],
+        "realisation": {
+         "form": "kät+Di+lAr"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "s.cf07.1: a verb's ending."
+  },
+  {
+   "id": "phrase-swaps/chg/s.cf05.1",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pichaq",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ach",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:biz",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "bi̩z"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "piča̩q+ni"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:p1p"
+        ],
+        "removed": [
+         "lexeme:p1s"
+        ],
+        "realisation": {
+         "form": "ač+A̩+miz"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:bizlar",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "bi̩zlä̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "piča̩q+ni"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:p1p"
+        ],
+        "removed": [
+         "lexeme:p1s"
+        ],
+        "realisation": {
+         "form": "ač+A̩+miz"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:san",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "sän"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "piča̩q+ni"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:p2s"
+        ],
+        "removed": [
+         "lexeme:p1s"
+        ],
+        "realisation": {
+         "form": "ač+A̩+sä̦n"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:siz",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "si̩z"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "piča̩q+ni"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:p2"
+        ],
+        "removed": [
+         "lexeme:p1s"
+        ],
+        "realisation": {
+         "form": "ač+A̩+siz"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:sizlar",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "si̩zlä̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "piča̩q+ni"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:p2",
+         "lexeme:p3pl"
+        ],
+        "removed": [
+         "lexeme:p1s"
+        ],
+        "realisation": {
+         "form": "ač+A̩+siz+lär"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ul",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ul"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "piča̩q+ni"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:p3.dur"
+        ],
+        "removed": [
+         "lexeme:p1s"
+        ],
+        "realisation": {
+         "form": "ač+A̩+dur"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ular",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ula̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "piča̩q+ni"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:p3.dur",
+         "lexeme:p3pl"
+        ],
+        "removed": [
+         "lexeme:p1s"
+        ],
+        "realisation": {
+         "form": "ač+A̩+dur+lAr"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "s.cf05.1: the Present-Future, an object between."
+  },
+  {
+   "id": "phrase-swaps/chg/s.cf01.2",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:biz",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "bi̩z"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:cop.1p"
+        ],
+        "removed": [
+         "lexeme:cop.1s"
+        ],
+        "realisation": {
+         "form": "ini+miz"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:bizlar",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "bi̩zlä̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:cop.1p"
+        ],
+        "removed": [
+         "lexeme:cop.1s"
+        ],
+        "realisation": {
+         "form": "ini+miz"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:san",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "sän"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:cop.2s"
+        ],
+        "removed": [
+         "lexeme:cop.1s"
+        ],
+        "realisation": {
+         "form": "ini+sä̦n"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:siz",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "si̩z"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:cop.2"
+        ],
+        "removed": [
+         "lexeme:cop.1s"
+        ],
+        "realisation": {
+         "form": "ini+siz"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:sizlar",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "si̩zlä̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:cop.2",
+         "lexeme:cop.pl"
+        ],
+        "removed": [
+         "lexeme:cop.1s"
+        ],
+        "realisation": {
+         "form": "ini+siz+lär"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ul",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ul"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:dur"
+        ],
+        "removed": [
+         "lexeme:cop.1s"
+        ],
+        "realisation": {
+         "form": "ini+·dur"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ular",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ula̩r"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:dur",
+         "lexeme:cop.pl"
+        ],
+        "removed": [
+         "lexeme:cop.1s"
+        ],
+        "realisation": {
+         "form": "ini+·dur+lAr"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "s.cf01.2: a predicate's copula."
+  },
+  {
+   "id": "phrase-swaps/chg/s.09.9",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 4,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:poss3"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oqu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:p3"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "s.09.9: a reflexive: no swap."
   }
  ]
 }

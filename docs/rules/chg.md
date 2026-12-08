@@ -218,6 +218,22 @@ unsettled. ul as "that" before a noun is a determiner of its own, `lexeme:ul.tha
 a nominative: the pro-drop accept sets had dropped it as though it were a subject (s.02.25, "That garden is big", had
 lost its ul); they keep it again.
 
+## Composed sentences (2026-12-08)
+
+Step 2 of recombination (the owner's rulings of 2026-12-07 and 2026-12-08: chg first; glosses stand in for an English
+translation; absurd but grammatical sentences are welcome). A composed sentence is a course sentence with its subject
+swapped: core `swapsAt` puts in the subject's place each lexeme that differs from it only in what a head marks for it
+(the personal pronouns: man, san, siz, biz, bizlär, sizlär, ul, ular), and the one merge makes the verb or the predicate
+again (män kättim: ular kättilär, sän kättiŋ; män inimän: ul ini·dur). A phrase with a reflexive (öz) is not swapped.
+Each changed word is spelled by core in the Arabic and in Schluessel's reading, or written as the course writes the same
+lexemes where it does (a ZWNJ before -lAr, -mu before the person: the course's choice). `nabu compose ../courses/chg`
+lists them, each with the lexemes the sentence's place has not taught yet and the course's own sentence where the swap
+makes one. Nothing is written into the course or the bundle yet.
+
+On 2026-12-08: 1,682 sentences composed from 242; 1,595 are not the course's own, and 1,405 of them need nothing untaught
+at their place (1,280 distinct texts). Seven are written as the course writes a word that core spells otherwise
+(kördi·lär, čiqti, kätämusän): the review list.
+
 ## Counts
 
 Since the forms became the reading (2026-11-28; the counts of 2026-11-25 are in the file's history):

@@ -92,3 +92,17 @@ bring what a head marks (a predicate with its copula) heads its clause. Each row
 | s.02.24: ul as a determiner (ul.that) is no subject; yoq marks no person | <bdi lang="chg" dir="rtl">اول شهرده آط یوق</bdi> ul šahardä aṭ yoq | none |  |
 | s.cf01.19: emas marks no person: nothing proves the relation | <bdi lang="chg" dir="rtl">اول المه ایماس</bdi> ul alma emäs | none |  |
 | s.13.20: two verbs that each mark a third person: unsettled | <bdi lang="chg" dir="rtl">اول بزارغه بارور ایردی</bdi> ul bazārǧa barur erdi | none | 1: 3 nsubj or 4 nsubj |
+
+## A subject swapped
+
+A composed sentence (recombination, docs/rules/chg.md) puts in a subject's place each lexeme that differs from it only in
+what a head marks for it (core `swapsAt`; chg's personal pronouns, never kim or öz), and the one merge makes the head
+again. A phrase with a reflexive (UD Reflex=Yes: öz) is not swapped: the reflexive agrees with its antecedent, which the
+merge does not join yet. Each row is a course sentence, its subject found by the merge.
+
+| sentence | the swaps |
+|---|---|
+| s.cf07.1: a verb's ending | <bdi lang="chg" dir="rtl">بیز کتتوق</bdi> biz kättuq<br><bdi lang="chg" dir="rtl">بیزلار کتتوق</bdi> bizlär kättuq<br><bdi lang="chg" dir="rtl">سن کتتینک</bdi> sän kättiŋ<br><bdi lang="chg" dir="rtl">سیز کتتینکیز</bdi> siz kättiŋiz<br><bdi lang="chg" dir="rtl">سیزلار کتتینکلار</bdi> sizlär kättiŋlar<br><bdi lang="chg" dir="rtl">اول کتتی</bdi> ul kätti<br><bdi lang="chg" dir="rtl">اولار کتتیلار</bdi> ular kättilär |
+| s.cf05.1: the Present-Future, an object between | <bdi lang="chg" dir="rtl">بیز پچاقنی اچامیز</bdi> biz pičaqni ačamiz<br><bdi lang="chg" dir="rtl">بیزلار پچاقنی اچامیز</bdi> bizlär pičaqni ačamiz<br><bdi lang="chg" dir="rtl">سن پچاقنی اچاسن</bdi> sän pičaqni ačasän<br><bdi lang="chg" dir="rtl">سیز پچاقنی اچاسیز</bdi> siz pičaqni ačasiz<br><bdi lang="chg" dir="rtl">سیزلار پچاقنی اچاسیزلار</bdi> sizlär pičaqni ačasizlär<br><bdi lang="chg" dir="rtl">اول پچاقنی اچادور</bdi> ul pičaqni ačadur<br><bdi lang="chg" dir="rtl">اولار پچاقنی اچادورلار</bdi> ular pičaqni ačadurlar |
+| s.cf01.2: a predicate's copula | <bdi lang="chg" dir="rtl">بیز اینیمیز</bdi> biz inimiz<br><bdi lang="chg" dir="rtl">بیزلار اینیمیز</bdi> bizlär inimiz<br><bdi lang="chg" dir="rtl">سن اینیسن</bdi> sän inisän<br><bdi lang="chg" dir="rtl">سیز اینیسیز</bdi> siz inisiz<br><bdi lang="chg" dir="rtl">سیزلار اینیسیزلار</bdi> sizlär inisizlär<br><bdi lang="chg" dir="rtl">اول اینی‌دور</bdi> ul ini·dur<br><bdi lang="chg" dir="rtl">اولار اینی‌دورلار</bdi> ular ini·durlar |
+| s.09.9: a reflexive: no swap | none |
