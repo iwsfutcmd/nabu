@@ -95,7 +95,7 @@ count short, CGCG 24.7-24.10), then `realisation` and `phonology`.
   other nominal), contraction (40: CGCG 1.58-1.63, 12.15-12.17, the accent as 24.12 places it; εε and εει in every
   verb, the rest in class `contract`; a contracted 3sg takes no movable ν), and a final stop dropped in a vocative
   (παῖ: 1.73, 4.44).
-- **Classes (18):** third, third-neuter, mobile, syncopated (πατήρ, μήτηρ, θυγάτηρ: πατρός, 4.62-4.63), contract,
+- **Classes (21):** third, third-neuter, long-nominative, delta-stem, kappa-stem, mobile, syncopated (πατήρ, μήτηρ, θυγάτηρ: πατρός, 4.62-4.63), contract,
   second-aorist, second-aorist-middle, root-aorist, liquid-aorist, future-middle, attic-future, attic-future-middle,
   pronominal, two-ending, sigma-stem, sigma-name, contracted, comparable.
 - **Listed (162):** third-declension stems (Ἕλληνος, νυκτός, ἀνδρός, γυναικός, πατρός and πατέρα: CGCG 4.33, the
@@ -326,3 +326,25 @@ stems above are gone); 847 tokens given, 435 listed. Every change REVIEW.
   Only the present active is written; other participles are listed until the course writes one.
 - **Gloss label:** a language's `glossLabels` may label several values together (`Tense=Past+Aspect=Perf: AOR`, new
   `gloss.abbr.aor`), so the aorist is glossed AOR and the perfect PRF.
+
+## Irregulars to a minimum (2026-12-08)
+
+Listed forms went from 167 to 120, tokens written by a listed form from 435 to 374 (of 1,282), none unaccounted.
+Every change is REVIEW; CGCG's sections are in language.yaml beside each rule.
+
+- **A third-declension stem from its nominative** (`rule:grc-third-stem`; CGCG 4.33 says the genitive is needed, so
+  a class says what the nominative hides): a stem in ν keeps the lemma (Κρίτων, Κρίτωνος; Ἕλλην, Ἕλλησι: no class,
+  4.50-4.51); class `long-nominative` shortens its vowel before an ending (ἀλεκτρυών, ἀλεκτρυόνος: 4.51); class
+  `delta-stem` reads the nominative's ς as δ (Παρύσατις, Παρυσάτιδος; παῖς, παῖδες: 4.41-4.42), takes -ιν in the
+  accusative where the lemma is barytone (γυναικωνῖτιν: 4.43) and loses the δ in the vocative (παῖ, Παρύσατι:
+  4.44); class `kappa-stem` reads ξ as κ and σ (ὀπισθοφύλαξ, ὀπισθοφύλακες: 4.37); a neuter in -μα has a stem in -ματ
+  (ὀνόματος: 4.41-4.42) and one in -ος a stem in -εσ (τείχους, ὄρει: 4.66-4.67); the -τηρ nouns (class `syncopated`)
+  take their three grades (πατήρ, πατέρα, πατρός: 4.63), the e-grade accented on its ε.
+- **The Attic future** (`fut`'s ε, contracted: CGCG 15.32-15.33): περιμενοῦμεν, ἑλληνιῶ, βαδιοῦμαι (a stem in -ιδ-
+  loses its ζ before the ε); λέγω's future stem ἐρ- (15.34) stays listed.
+- **The liquid aorist** lengthens its stem's ε to ει (CGCG 13.24: περιέμεινα, περιμεῖναι).
+- **What stays listed**: suppletion and closed words. The article's τ- stem and its four nominatives; εἰμί, πάρειμι,
+  οἶδα, φημί's ἔφη, ἠμί's ἦ; the second and root aorists' and other irregular principal parts (κατέβην, ἐγενόμην,
+  ἐλθ-, ἀφικ-, εἰπ-, ἀποδίδωμι's imperatives); γυνή (4.38), ἀνήρ (4.64), Πειραιεύς, ἄστυ; the -τηρ nouns' vocative
+  and dative plural; παίδων (24.23 n.1); the pronouns, which choose their case (ἐγώ, σύ, ἡμεῖς, ὑμεῖς, οὗτος, ὅδε,
+  πᾶς, οὐδείς, τις).

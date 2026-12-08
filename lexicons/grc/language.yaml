@@ -141,6 +141,9 @@ rules:
 classes:
 - {id: third, pos: NOUN, gloss: {en: 'third declension: the stem shows in the genitive (νύξ, νυκτός)'}, notes: {en: 'REVIEW: CGCG 4.31-4.91. Masculine and feminine nouns and names; the stem is listed on each (its genitive''s), and the nominative is the lemma.'}}
 - {id: third-neuter, pos: NOUN, gloss: {en: 'third declension, neuter: one form as subject, object and when called (ὄνομα, ὀνόματος)'}, notes: {en: 'REVIEW: CGCG 4.40-4.41 (stems in ματ), 4.65 (stems in σ).'}}
+- {id: long-nominative, pos: NOUN, gloss: {en: 'a stem in ν whose vowel is long only in the nominative (ἀλεκτρυών, ἀλεκτρυόνος; δαίμων, δαίμονος)'}, notes: {en: 'REVIEW: CGCG 4.50-4.51 (1.54). A stem in ν without it keeps the nominative''s vowel (Κρίτων, Κρίτωνος; Ἕλλην, Ἕλληνος).'}}
+- {id: delta-stem, pos: NOUN, gloss: {en: 'a stem in δ: the nominative''s ς stands for it (ἐλπίς, ἐλπίδος; παῖς, παιδός)'}, notes: {en: 'REVIEW: CGCG 4.41-4.44; a barytone in -ις takes -ιν in the accusative (4.43), and the vocative loses the δ (4.44).'}}
+- {id: kappa-stem, pos: NOUN, gloss: {en: 'a stem in κ: the nominative''s ξ is κ and σ (φύλαξ, φύλακος)'}, notes: {en: 'REVIEW: CGCG 4.35-4.37.'}}
 - {id: mobile, pos: NOUN, gloss: {en: 'a one-syllable stem: the genitive and dative take the accent on the ending (νυκτός, παισί)'}, notes: {en: 'REVIEW: CGCG 24.23-24.24. παῖς''s genitive plural παίδων is listed (24.23 n.1).'}}
 - {id: syncopated, pos: NOUN, gloss: {en: 'πατήρ, μήτηρ, θυγάτηρ: no ε in the genitive and dative singular, which take the accent on the ending (πατρός, μητρί)'}, notes: {en: 'REVIEW: CGCG 4.62-4.63. The stems are listed on each noun.'}}
 - {id: contract, pos: VERB, gloss: {en: 'a contract stem: its last vowel merges with an ending''s (ὁράω, ὁρῶ; ἀμελέω, ἀμελῶ)'}, notes: {en: 'REVIEW: CGCG 12.15-12.17, 1.58-1.63. Also the third-declension stems in σ, which lose it before a vowel (τείχε-ος, τείχους: 4.65), and a verb whose future stem contracts (μενῶ, ἐρῶ, ἑλληνιῶ: 15.32).'}}
@@ -268,6 +271,26 @@ phonology:  # in order, each once over the whole form
 # A preverb's last vowel goes before the augment (κατ-έ-βην, ἀπ-έ-δωκα), but περι's and προ's (CGCG 11.51).
 - {id: 'rule:grc-augment', branch: elision, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: 'ᾰ+ε-', to: '+ε-'}
 - {id: 'rule:grc-augment', branch: elision, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: 'ο+ε-', to: '+ε-'}
+# A third-declension stem from its nominative, before an ending (CGCG 4.33-4.67), where the class or the lemma says it:
+# a stem in δ or κ (4.37, 4.42), the nominative's ς or ξ standing for it and σ; a long nominative's vowel short
+# (4.51); a neuter in -μα a stem in -ματ (4.41-4.42); a neuter in -ος one in -εσ, its σ lost between vowels (4.66-4.67).
+- {id: 'rule:grc-third-stem', branch: delta, when: {class: delta-stem}, find: 'ς+', before: '[ᾰοῐεωσ]', to: 'δ+'}
+- {id: 'rule:grc-third-stem', branch: delta, when: {class: delta-stem, feats: {Case: Voc}}, find: 'ς', at: end, to: 'δ'}
+- {id: 'rule:grc-third-stem', branch: delta-nu, when: {class: delta-stem}, find: 'ς+ν', to: '+ν'}
+- {id: 'rule:grc-third-stem', branch: kappa, when: {class: kappa-stem}, find: 'ξ+', before: '[ᾰοῐεωσ]', to: 'κ+'}
+- {id: 'rule:grc-third-stem', branch: short, when: {class: long-nominative}, find: '[ωώηή]', before: ['ν+[ᾰοῐεω]', 'ν+σ'], map: {ω: ο, ώ: ό, η: ε, ή: έ}}
+# The -τηρ nouns' three grades (CGCG 4.63): the lemma's long η in the nominative, ε before an ending, nothing in the
+# genitive and dative singular (πατήρ, πατέρα, πατρός). The dative plural and the vocative are listed.
+- {id: 'rule:grc-third-stem', branch: zero-grade, when: {class: syncopated, feats: {Case: 'Dat,Gen', Number: Sing}}, find: '[ηή]', before: 'ρ+', to: ''}
+- {id: 'rule:grc-third-stem', branch: e-grade, when: {class: syncopated}, find: 'ή', before: 'ρ+[ᾰοῐεω]', to: 'έ'}
+- {id: 'rule:grc-third-stem', branch: e-grade, when: {class: syncopated}, find: 'η', before: 'ρ+[ᾰοῐεω]', to: 'ε'}
+- {id: 'rule:grc-third-stem', branch: mat, when: {class: third-neuter}, find: 'μᾰ+', before: '[ᾰοῐεω]', to: 'μᾰτ+'}
+- {id: 'rule:grc-third-stem', branch: es, when: {class: third-neuter}, find: 'ος+', before: '[ᾰοῐεωσ]', to: 'ε+'}
+# The Attic future (CGCG 15.32-15.33): a stem in -ιδ- (-ίζω) loses its ζ before the future's ε (βαδιοῦμαι).
+- {id: 'rule:grc-attic-future', branch: iz, when: {feats: {Tense: Fut}}, find: 'ζ+ε', to: '+ε'}
+# A liquid aorist lengthens its stem's ε to ει (CGCG 13.24: μένω, ἔμεινα).
+- {id: 'rule:grc-liquid-aorist', branch: lengthening, when: {class: liquid-aorist, feats: {Aspect: Perf, Tense: Past}}, find: 'έ', before: '{C}+', to: 'εί'}
+- {id: 'rule:grc-liquid-aorist', branch: lengthening, when: {class: liquid-aorist, feats: {Aspect: Perf, Tense: Past}}, find: 'ε', before: '{C}+', to: 'ει'}
 # A stop before σ (CGCG 1.91, 4.37, 4.42): a dental (and ζ) goes; a labial and σ are ψ, a velar and σ ξ. ν goes before
 # the dative plural's σ (4.51).
 - {id: 'rule:grc-sigma', branch: dental, find: '{DEN}+σ', to: '+σ'}
@@ -299,6 +322,8 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:grc-accent', branch: comparative, accent: recessive, when: {feats: {Degree: Cmp}}}
 - {id: 'rule:grc-accent', branch: vocative, accent: recessive, when: {class: sigma-name, feats: {Case: Voc}}}
 - {id: 'rule:grc-accent', branch: mobile, accent: ultima, when: {class: mobile, feats: {Case: 'Dat,Gen'}}}
+- {id: 'rule:grc-accent', branch: e-grade, accent: penult, when: {class: syncopated, feats: {Case: Acc, Number: Sing}}}
+- {id: 'rule:grc-accent', branch: e-grade, accent: penult, when: {class: syncopated, feats: {Case: 'Acc,Gen,Nom,Voc', Number: Plur}}}
 - {id: 'rule:grc-accent', branch: syncopated, accent: ultima, when: {class: syncopated, feats: {Case: 'Dat,Gen', Number: Sing}}}
 - {id: 'rule:grc-accent', branch: genitive-dative, accent: ultima, when: {ends: ός, feats: {Case: 'Dat,Gen'}}}
 - {id: 'rule:grc-accent', branch: genitive-dative, accent: ultima, when: {ends: όν, feats: {Case: 'Dat,Gen'}}}
