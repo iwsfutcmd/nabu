@@ -9,6 +9,16 @@ noun, adjective and name, with the pronoun suffixes and the proclitics (generate
 harnesses (`node scripts/arb-vectors.ts`, after a reviewer has checked a change). The files were first written by a one-off generator; lexicons/arb and
 profiles/arb-Arab.standard.yaml are the sources now.
 
+[arb-phrases.md](arb-phrases.md) is a test run of merging across words (generated: `node scripts/arb-phrases.ts`, which
+also writes conformance/realise-arb-phrases.json): a noun and its adjective, a construct, its owner and an adjective. One
+merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
+`phrase` (the same conditions, read by the word merge's own host check, plus `rel`): an adjective shares its noun's gender,
+number, case and definiteness (`agrees`), and onto a plural that names no person (`Animacy: Nhum` by default) is feminine
+singular (`as`, its first host); an owner is genitive (`as`) and `brings` its definiteness onto its construct, as a pronoun
+suffix does (its own `Definite: Def`); a name `realises` definiteness onto the phrase it heads. Its lexemes are found by core
+`mergeFor` (`realisePhrase`). A broken plural's zero `pl` merges only onto a word that stores its plural, the sound plurals
+only onto one that stores none (`on.stored`). REVIEW.
+
 ## The model
 
 - **A verb is its root, its Form and, in Form I, its vowels** (`{radicals, form, vowels: {past, present}}`): كتب I

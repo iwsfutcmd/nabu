@@ -123,6 +123,9 @@ export type RealiseError =
       readonly has?: UdFeatures;
       readonly at?: "before" | "after";
       readonly lacks?: readonly string[];
+      readonly stored?: boolean;
+      /** In a phrase: the relation no host of its part of speech merges by. */
+      readonly rel?: string;
     }
   /** Two lexemes of a token bring the same feature (ADR 0158: no value is brought twice). */
   | { readonly kind: "twice"; readonly feature: string; readonly lexemes: readonly string[] };
@@ -889,7 +892,7 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
   // the values chosen on the base, as a token not yet converted chooses them.
   const base = lang.declared.requires === undefined ? undefined : lang.lexemes.get(lexemeId(lexeme));
   if (base !== undefined && base.on === undefined) {
-    const found = mergeFor(lang, lexeme, cell);
+    const found = mergeFor(lang, lexeme, cell, options);
     if (found === undefined && options.strict === true && Object.keys(cell).length > 0) return err({ kind: "no-rule", cell });
     const written: readonly WrittenLexeme[] =
       found === undefined
@@ -1134,13 +1137,31 @@ const equals = (lang: CompiledLanguage, written: readonly WrittenLexeme[], optio
 const writesSomewhere = (l: Lexeme): boolean => (l.allomorphs ?? []).some((a) => a.form !== undefined && a.form !== "");
 
 /** The conditions of one host a lexeme merges onto (its `on`, or one of `on.or`). */
-interface MergeConditions {
+export interface MergeConditions {
   readonly pos?: readonly string[] | undefined;
   readonly has?: UdFeatures | undefined;
   readonly needs?: readonly string[] | undefined;
   readonly lacks?: readonly string[] | undefined;
   readonly complete?: true | undefined;
+  readonly stored?: boolean | undefined;
 }
+
+/**
+ * Whether a base stores a form for a word that covers what a lexeme brings (ADR 0145's blocking, read by a merge's
+ * `on.stored`): a listed or pinned form or stem of it, for no particular next letters (`before`), whose values the word
+ * has and which names every feature the lexeme brings (kitāb's plural kutub for every plural cell; never akbar's
+ * feminine kubrā for its plural, kubrayāt). A listed one counts only with blocking on.
+ */
+const storesFor = (base: Lexeme, lexeme: Lexeme, word: UdFeatures, blocking: boolean): boolean =>
+  (base.forms ?? []).some(
+    (f) =>
+      (f.form !== undefined || f.stem !== undefined) &&
+      f.before === undefined &&
+      f.feats !== undefined &&
+      Object.keys(lexeme.realises ?? {}).every((k) => f.feats?.[k] !== undefined) &&
+      (blocking || f.status === "pinned") &&
+      hasValues(word, f.feats),
+  );
 
 /**
  * What a word on this base requires before any lexeme is merged with it (ADR 0158): its category's
@@ -1165,16 +1186,17 @@ const requiredOf = (lang: CompiledLanguage, base: Lexeme, lexemes: readonly (Lex
  * for yet (`has`, `needs`, and `complete` while a requirement is unmet, counting what it brings itself), which are the
  * word's still to be met, never an error. Of several hosts (`or`), the first that takes it, else the first that waits.
  */
-type Verdict =
+export type Verdict =
   | { readonly kind: "takes" }
   | { readonly kind: "refuses"; readonly error: RealiseError }
   | { readonly kind: "waits"; readonly features: readonly string[] };
 
 const TAKES: Verdict = { kind: "takes" };
 
-/** What one host's conditions say of the finished word (`verdictOf`). */
-const hostVerdict = (base: Lexeme, lexeme: Lexeme, c: MergeConditions, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>): Verdict => {
+/** What one host's conditions say of the finished word (`verdictOf`); a phrase's word reads its host's phrase so (core `realisePhrase`). */
+export const hostVerdict = (base: Lexeme, lexeme: Lexeme, c: MergeConditions, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>, blocking: boolean): Verdict => {
   if (c.pos !== undefined && (base.pos === undefined || !c.pos.includes(base.pos))) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, pos: c.pos } };
+  if (c.stored !== undefined && storesFor(base, lexeme, word, blocking) !== c.stored) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, stored: c.stored } };
   if (c.lacks !== undefined && c.lacks.some((f) => others[f] !== undefined)) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, lacks: c.lacks } };
   const waits: string[] = [];
   for (const [f, v] of Object.entries(c.has ?? {})) {
@@ -1188,15 +1210,15 @@ const hostVerdict = (base: Lexeme, lexeme: Lexeme, c: MergeConditions, others: U
 };
 
 /** The host a lexeme merges by in a word: the first of its `on` and `or` that takes it, else the first that waits, else its `on`. */
-const hostOf = (base: Lexeme, lexeme: Lexeme, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>): { readonly host: MergeConditions; readonly verdict: Verdict } | undefined => {
+const hostOf = (base: Lexeme, lexeme: Lexeme, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>, blocking = true): { readonly host: MergeConditions; readonly verdict: Verdict } | undefined => {
   const on = lexeme.on;
   if (on === undefined) return undefined;
-  const all = [on, ...(on.or ?? [])].map((host) => ({ host, verdict: hostVerdict(base, lexeme, host, others, word, required) }));
+  const all = [on, ...(on.or ?? [])].map((host) => ({ host, verdict: hostVerdict(base, lexeme, host, others, word, required, blocking) }));
   return all.find((h) => h.verdict.kind === "takes") ?? all.find((h) => h.verdict.kind === "waits") ?? all[0];
 };
 
-const verdictOf = (base: Lexeme, lexeme: Lexeme, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>): Verdict =>
-  hostOf(base, lexeme, others, word, required)?.verdict ?? TAKES;
+const verdictOf = (base: Lexeme, lexeme: Lexeme, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>, blocking: boolean): Verdict =>
+  hostOf(base, lexeme, others, word, required, blocking)?.verdict ?? TAKES;
 
 /** The values of a word but those one of its lexemes brings: what that lexeme's `on` is read against. */
 const othersOf = (cell: UdFeatures, by: Readonly<Record<string, string>>, lexeme: Lexeme): UdFeatures =>
@@ -1255,7 +1277,7 @@ interface Assessed {
  * word's lexemes but its base, as written (what they bring is read in that order); `checked`: the order their `on`s are
  * read in, so that of two that exclude each other the error names the one written outside.
  */
-const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexemes: readonly Lexeme[], checked: readonly Lexeme[] = lexemes): Result<Assessed, RealiseError> => {
+const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexemes: readonly Lexeme[], checked: readonly Lexeme[] = lexemes, blocking = true): Result<Assessed, RealiseError> => {
   const brought: Record<string, string> = {};
   const by: Record<string, string> = {};
   for (const lexeme of lexemes) {
@@ -1274,7 +1296,7 @@ const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexeme
   const missing = [...required].filter((f) => cell[f] === undefined);
   let waiting = false;
   for (const lexeme of checked) {
-    const verdict = verdictOf(base, lexeme, othersOf(cell, by, lexeme), cell, required);
+    const verdict = verdictOf(base, lexeme, othersOf(cell, by, lexeme), cell, required, blocking);
     if (verdict.kind === "refuses") return err(verdict.error);
     const inner = Object.keys(own).filter((f) => writtenOutside(lang, base, lexeme, f));
     if (inner.length > 0) return err({ kind: "attach", lexeme: lexeme.id, lacks: inner });
@@ -1442,6 +1464,7 @@ export const mergeFor = (
   lang: CompiledLanguage,
   base: string,
   cell: UdFeatures,
+  options: Pick<RealiseOptions, "blocking"> = {},
 ): { readonly before: readonly string[]; readonly after: readonly string[] } | undefined => {
   const baseLexeme = lang.lexemes.get(lexemeId(base));
   if (baseLexeme === undefined) return undefined;
@@ -1454,7 +1477,7 @@ export const mergeFor = (
   const search = (left: readonly string[], chosen: readonly Lexeme[]): readonly Lexeme[] | undefined => {
     const feature = left[0];
     if (feature === undefined) {
-      const word = assess(lang, baseLexeme, {}, chosen);
+      const word = assess(lang, baseLexeme, {}, chosen, chosen, options.blocking !== false);
       return word.ok && !word.value.waiting ? chosen : undefined;
     }
     for (const affix of affixes) {
@@ -1559,6 +1582,7 @@ const mergeOf = (
   lang: CompiledLanguage,
   written: readonly WrittenLexeme[],
   baseAt: number,
+  blocking = true,
 ): Result<{ readonly cell: UdFeatures; readonly merged?: Merged; readonly missing?: readonly string[] }, RealiseError> => {
   const base = written[baseAt] as WrittenLexeme;
   const baseLexeme = lang.lexemes.get(lexemeId(base.lexeme));
@@ -1589,7 +1613,7 @@ const mergeOf = (
     const lexeme = lang.lexemes.get(lexemeId(w.lexeme));
     return lexeme === undefined ? [] : [lexeme];
   });
-  const word = assess(lang, baseLexeme, base.feats ?? {}, others, outermost);
+  const word = assess(lang, baseLexeme, base.feats ?? {}, others, outermost, blocking);
   if (!word.ok) return word;
   const { cell, brought, required, missing } = word.value;
   return ok({ cell, merged: { brought, required, ...(selects !== undefined && { selects }) }, ...(missing.length > 0 && { missing }) });
@@ -1649,7 +1673,7 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
       return units;
     };
   }
-  const merging = mergeOf(lang, written, baseAt);
+  const merging = mergeOf(lang, written, baseAt, options.blocking !== false);
   if (!merging.ok) return merging;
   const built = build(lang, base.lexeme, merging.value.cell, options, following, undefined, merging.value.merged);
   if (!built.ok) return built;

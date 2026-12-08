@@ -1,5 +1,6 @@
 /** Rules in a lexicon (docs/rules-design.md): how an orthography spells a lexical form (stage 1) and realisation (stage 2). */
 export { compileSpeller, spell, spelledAs, spellingKey, type Spelled, type SpelledAlternative, type Speller } from "./spell.ts";
 export { compileLanguage, mergeable, mergeFor, mergeOrder, paradigm, paradigmMerges, type ParadigmMerge, realise, realiseToken, type CompiledLanguage, type Realisation, type RealiseError, type RealiseOptions, type Realised, type Step, type WrittenLexeme, type Morph } from "./realise.ts";
+export { realisePhrase, type Derived, type PhraseError, type PhraseRealisedWord, type PhraseWord } from "./phrase.ts";
 export { glossLabel, type Labelled, type UnlabelledValue } from "./gloss-label.ts";
 export { segmentSpelling } from "./segment.ts";

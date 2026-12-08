@@ -1,6 +1,6 @@
 /**
  * core-cli's realisation ops (docs/rules-design.md, section 4): `realise`, `realise-token` and
- * `paradigm`. The language is `lang` (lexicons/<lang>/language.yaml and lexemes.yaml, or under the
+ * `paradigm`, and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (lexicons/<lang>/language.yaml and lexemes.yaml, or under the
  * folder `lexicons` names: a course's own, as the compiler passes it) or, as a
  * projection vector passes a `statement`, a `language` and a `lexicon` given whole, so a vector can
  * test blocking and each rewrite on a fixture; or `lang` with a `lexicon` given whole, so a vector runs
@@ -11,7 +11,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { compileLanguage, paradigm, realise, realiseToken, type CompiledLanguage, type WrittenLexeme } from "@nabu/core/lexicon";
+import { compileLanguage, paradigm, realise, realisePhrase, realiseToken, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
@@ -130,6 +130,24 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       return { lexeme: o["lexeme"], ...(o["feats"] !== undefined && { feats: feats(o["feats"], "feats") }), ...(o["base"] === true && { base: true }) };
     });
     return realiseToken(languageOf(a), list, options(a));
+  },
+  /** A phrase (`words`: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]): each word merged onto its head's phrase by its part of speech's `on` (the language's `phrase`), then its lexemes (`mergeFor`) and form (`blocking: false`: regularised). */
+  "realise-phrase": (a) => {
+    const given = a["words"];
+    if (!Array.isArray(given)) throw new Error('"words" must be an array of { n, lexemes, head?, rel? }');
+    const words: PhraseWord[] = given.map((w: unknown) => {
+      const o = (typeof w === "object" && w !== null ? w : {}) as Record<string, unknown>;
+      if (typeof o["n"] !== "number" || !Array.isArray(o["lexemes"])) throw new Error("each word has its n and its lexemes");
+      const lexemes: WrittenLexeme[] = (o["lexemes"] as unknown[]).map((x) => {
+        const l = (typeof x === "object" && x !== null ? x : {}) as Record<string, unknown>;
+        if (typeof l["lexeme"] !== "string") throw new Error("each written lexeme names its lexeme");
+        return { lexeme: l["lexeme"], ...(l["feats"] !== undefined && { feats: feats(l["feats"], "feats") }), ...(l["base"] === true && { base: true }) };
+      });
+      if (o["head"] !== undefined && typeof o["head"] !== "number") throw new Error('"head" must be a word\'s n');
+      if (o["rel"] !== undefined && typeof o["rel"] !== "string") throw new Error('"rel" must be a relation');
+      return { n: o["n"], lexemes, ...(typeof o["head"] === "number" && { head: o["head"] }), ...(typeof o["rel"] === "string" && { rel: o["rel"] }) };
+    });
+    return realisePhrase(languageOf(a), words, a["blocking"] === false ? { blocking: false } : {});
   },
   /** A lexeme in each of `cells` (`strict: true`: as the bundle's paradigms list them, a cell no exponent names is no-rule). */
   paradigm: (a) => {

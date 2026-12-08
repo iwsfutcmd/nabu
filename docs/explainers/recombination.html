@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- Recombination: a design exploration for a proposed ADR, 2026-12-07, on main 00c1ba5c. Self-contained; the numbers
+     come from docs/explainers/tools/recombination_baseline.ts and recombination_frames.py (see the last section). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recombination architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Vazirmatn:wght@400;600&display=swap">
+<style>
+/* VOICE  work: a design exploration for the owner, ahead of an ADR; every figure measured, every example the course's own
+   IDEA   the substitution table of old language textbooks: one word from each column makes a sentence nobody printed
+   PICTURE a live substitution table built from seven real Persian sentences scattered over five lessons
+   COLOUR Nabu's own tokens (packages/ui/src/tokens.css), as the other explainers: paper, ink, scribe green band, red for faults; green for what the course attests, ochre for what nobody wrote yet
+   TYPE   Noto Sans 800 + Noto Sans; Vazirmatn for Persian (fa's profile font)
+   LAYOUT green band with the finding and key figures; the table full width beneath; one section per layer, text beside its drawing; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161614);--surface:light-dark(#fff,#211f1c);--ink:light-dark(#1d1d1b,#edebe5);--mute:light-dark(#55534e,#bab6ac);--rule:light-dark(#d8d5cc,#3d3a34);--panel:light-dark(#efede6,#2a2824);--teal:light-dark(#1f6b4f,#74cfa3);--tealbg:light-dark(#e3f1ea,#173427);--hot:light-dark(#b4531b,#f4a76f);--hotbg:light-dark(#f9e7da,#3b2617);--warn:light-dark(#7a5a00,#f2cf6b);--warnbg:light-dark(#fbe3a3,#463b12);--red:light-dark(#a3241a,#f19a90);--band:light-dark(#1f6b4f,#10291f);--band-ink:#fff;--band-muted:light-dark(#cfe6da,#a9cdb9)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:"Noto Sans",system-ui,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);margin-block-end:14px}
+h3{font-size:19px;font-weight:600;margin-block:22px 8px}
+p{margin-block:0 12px;max-width:68ch}
+.lede{font-size:18px;max-width:64ch;margin-block-start:16px}
+.ask{border-inline-start:3px solid var(--teal);padding-inline-start:14px;margin-block-start:14px;max-width:70ch}
+.mute{color:var(--mute)}
+small,.small{font-size:13.5px}
+a{color:var(--teal)}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px;border-radius:4px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14.5px;padding-block:12px;border-block-end:1px solid var(--rule)}
+nav.scroll a{text-decoration:none;color:var(--ink)}
+nav.scroll a:hover{color:var(--teal)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+.fa{font-family:Vazirmatn,Tahoma,sans-serif;font-size:1.18em}
+.sub{margin-block-start:26px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.sub{grid-template-columns:minmax(0,1fr)}}
+.table{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;direction:rtl}
+.col h4{margin:0 0 6px;font:600 13.5px/1.3 'Noto Sans',sans-serif;color:var(--mute);direction:ltr;text-align:start}
+.col button{display:block;inline-size:100%;min-height:44px;margin-block-end:6px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:center}
+.col button .fa{display:block;font-size:20px;line-height:1.3}
+.col button .en{display:block;font-size:12.5px;color:var(--mute)}
+.col button[aria-pressed=true]{border-color:var(--teal);background:var(--tealbg);box-shadow:inset 0 0 0 1px var(--teal)}
+.col button:focus-visible,.chip:focus-visible,select:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.fixed{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px dashed var(--rule);border-radius:8px;color:var(--mute)}
+.out{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.out .sent{font-size:clamp(26px,3.4vw,34px);line-height:1.5;display:block}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13.5px;font-weight:600;margin-block:8px}
+.b-att{background:var(--tealbg);color:var(--teal)}
+.b-new{background:var(--hotbg);color:var(--hot)}
+.b-odd{background:var(--warnbg);color:var(--warn)}
+dl.lines{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:15px}
+dl.lines dt{color:var(--mute)}
+dl.lines dd{margin:0}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+.tally{display:flex;flex-wrap:wrap;gap:4px;margin-block-start:14px}
+.tally i{inline-size:14px;block-size:14px;border-radius:3px;background:var(--rule)}
+.tally i.att{background:var(--teal)}
+.tally i.new{background:var(--hot)}
+.tally i.odd{background:var(--warnbg);outline:1px solid var(--warn);outline-offset:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin-block-start:8px}
+.legend span::before{content:"";display:inline-block;inline-size:11px;block-size:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figure svg{display:block;inline-size:100%;block-size:auto;color:var(--ink)}
+figcaption{font-size:13.5px;color:var(--mute);margin-block-start:8px;max-width:68ch}
+.hero{background:var(--band);color:var(--band-ink);padding-block:clamp(28px,4vw,48px) clamp(20px,3vw,36px)}
+.hero h1{color:var(--band-ink);margin-block-end:14px}
+.hero .lede{color:var(--band-ink);margin:0}
+.hero .ask{border-color:var(--band-muted);color:var(--band-ink)}
+.hero .asof{color:var(--band-muted);font-size:14px;margin-block:14px 0}
+.hero code{background:transparent;color:inherit}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+@media(max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.fig-n{background:color-mix(in srgb,var(--band-ink) 10%,transparent);border-radius:10px;padding:10px 12px}
+.fig-n b{display:block;font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;white-space:nowrap}
+.fig-n span{font-size:13.5px;color:var(--band-muted);line-height:1.35;display:block;margin-block-start:4px}
+.fig-n.red{background:light-dark(#8c2f24,#6e241c)}
+.fig-n.red span{color:#f6d9d4}
+.surface{background:var(--surface);border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;inline-size:100%;font-size:15px}
+th,td{text-align:start;vertical-align:top;padding:9px 10px;border-block-end:1px solid var(--rule)}
+th{font-weight:600;font-size:14px}
+td.y{color:var(--teal);font-weight:500}
+td.n{color:var(--hot);font-weight:500}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ladder li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--rule)}
+.ladder li b.n{font:800 22px/1 "Noto Sans",sans-serif;color:var(--teal)}
+.ladder li.now{outline:1px dashed var(--mute)}
+.ladder li em{font-style:normal;color:var(--mute);font-size:14px;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}
+.chip{min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font:15px 'Noto Sans',sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:600}
+select{min-height:44px;font:16px 'Noto Sans',sans-serif;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.q{border-block-start:1px solid var(--rule);padding-block:14px}
+.q b{display:block;font-size:17px;margin-block-end:4px}
+details{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin-block-start:14px}
+summary{cursor:pointer;font-weight:500}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.table{grid-template-columns:repeat(2,minmax(0,1fr))}.col.is{display:none}}
+@media(prefers-reduced-motion:no-preference){.out .sent{transition:color .2s}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+<div class="wrap hero-grid">
+<div>
+<h1>Teach the parts, then ask for sentences nobody drilled</h1>
+<p class="lede">Nabu records what a learner knows per lexeme, but nearly all its evidence comes from a few hundred authored sentences, each shown again and again. A learner can pass by remembering <i>sherbo ahwe</i> as one string. <b>Typing almost never asks for a sentence the learner has not just seen.</b> This page sets out an architecture in which the course still drills its sentences, while production and comprehension move onto sentences the learner has never met, built from parts they have.</p>
+<p class="ask"><b>For the ADR to decide:</b> where new sentences come from (authored variation, compiled frames, rule transformations), what writes their English side, and how a right answer on a familiar sentence is weighed against one on a new sentence.</p>
+<p class="asof">A design exploration, not an accepted ADR. Repository state on main, 2026-12-07 (<code>00c1ba5c</code>); figures from 30 simulated learners, 3 per course in 10 courses, 30 days each.</p>
+</div>
+<div class="figs">
+<div class="fig-n red"><b>84%</b><span>of typed en → target cards are on a sentence the learner was already shown (78% grc to 94% es)</span></div>
+<div class="fig-n red"><b>12%</b><span>of typed cards ask a new sentence made of parts already met</span></div>
+<div class="fig-n"><b>63%</b><span>of all production cards (word bank, typing, speaking) on a seen sentence</span></div>
+<div class="fig-n"><b>2.4</b><span>cards per distinct sentence over 30 days; up to 10 on one</span></div>
+<div class="fig-n red"><b>32%</b><span>of lexemes produced were produced in one sentence only</span></div>
+<div class="fig-n"><b>6.3</b><span>sentences in an es lesson's pool (fa 5.5, hbo 7.7)</span></div>
+</div>
+</div>
+</header>
+
+<section class="band surface" aria-labelledby="sub-h">
+<div class="wrap">
+<h2 id="sub-h" style="font-size:20px;margin-block-end:4px">Seven Persian sentences the course already has, from five different lessons, form one frame</h2>
+<p class="small mute">Pick one word from each column. The course attests 7 of these combinations; the frame makes 56. Real spellings, glosses and sentence ids from <code>courses/fa</code>.</p>
+<div class="sub">
+  <div>
+    <div class="table" id="ftable" aria-label="Substitution table, read right to left"></div>
+    <div class="legend"><span style="--c:var(--teal)">attested in the course</span><span style="--c:var(--hot)">new, every part taught</span><span style="--c:var(--warn)">new, but the meanings clash</span></div>
+    <div class="tally" id="tally" aria-hidden="true"></div>
+  </div>
+  <div class="out" aria-live="polite">
+    <span class="sent fa" dir="rtl" lang="fa" id="fsent"></span>
+    <span class="badge" id="fbadge"></span>
+    <dl class="lines">
+      <dt>Lexemes</dt><dd id="flex"></dd>
+      <dt>Naive gloss</dt><dd id="fnaive"></dd>
+      <dt>English</dt><dd id="feng"></dd>
+      <dt>Note</dt><dd id="fnote"></dd>
+    </dl>
+  </div>
+</div>
+</div>
+</section>
+
+<nav class="scroll band" style="padding-block:12px" aria-label="Sections">
+<a href="#problem">The problem, measured</a><a href="#goal">What we want</a><a href="#arch">The architecture</a><a href="#evidence">Evidence</a><a href="#planner">Planner</a><a href="#content">Content</a><a href="#transform">Transformations</a><a href="#support">Support language</a><a href="#grading">Grading and review</a><a href="#risks">Risks</a><a href="#decide">Decisions</a>
+</nav>
+
+<section class="band" id="problem">
+<div class="wrap">
+<h2>Production almost always reproduces a sentence the learner has just seen</h2>
+<p>The figures above come from three simulated learners per course (abilities 1.0, 1.3, 1.6) following Continue for 30 days in es, apc, fa, sk, hbo, uz, mr, yue, grc and bar; the companion page, <i>Recombination baseline</i>, has them per course and per learner. The simulated learner learns parts, never chunks, so this measures <b>what learners are shown</b>, not what they learn. A "new sentence made of parts already met" is a card on a sentence never shown before whose every lexeme was in an earlier card: met, not necessarily known.</p>
+<div class="two">
+<div>
+<h3>Why: the pool is the node's own six sentences</h3>
+<p>A lesson draws its candidates from its node's sentences (6.3 a node in es, 6.4 in apc, 5.5 in fa) and a quarter of review. Each sentence fans out into several templates. The hard constraint "a new part is recognized before it is produced" is met by <i>the same sentence</i>: choose-translation shows it, the word bank rebuilds it, typing reproduces it.</p>
+<p>So typing tests recall of a string seen minutes earlier. The credit lands on its lexemes all the same.</p>
+<p>The course already holds latent frames (the table above): in yue 61% of sentences differ from another in one word, in hbo and uz 49%, in es 10%. The planner never sets two of them side by side, and nothing makes a third.</p>
+</div>
+<figure>
+<svg viewBox="0 0 540 300" role="img" aria-label="One node's sentence fans out into four cards; the typed card reproduces the sentence the first card showed">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="10" y="30" width="150" height="240" rx="10" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+<text x="22" y="22" font-size="13" fill="currentColor">node es.u01.soy</text>
+<g font-size="13" fill="currentColor">
+<rect x="24" y="46" width="122" height="30" rx="6" fill="var(--tealbg)" stroke="var(--teal)"/><text x="34" y="66">Soy de Miami.</text>
+<rect x="24" y="84" width="122" height="30" rx="6" fill="none" stroke="currentColor" stroke-opacity=".3"/><text x="34" y="104">¿Tú eres de Cuba?</text>
+<rect x="24" y="122" width="122" height="30" rx="6" fill="none" stroke="currentColor" stroke-opacity=".3"/><text x="34" y="142">Daniel es de…</text>
+<rect x="24" y="160" width="122" height="30" rx="6" fill="none" stroke="currentColor" stroke-opacity=".3"/><text x="34" y="180">Soy Daniel.</text>
+<rect x="24" y="198" width="122" height="30" rx="6" fill="none" stroke="currentColor" stroke-opacity=".3"/><text x="34" y="218">…two more</text>
+</g>
+<g font-size="13" fill="currentColor" stroke="currentColor">
+<line x1="146" y1="61" x2="292" y2="50" marker-end="url(#ar)" stroke-opacity=".7"/>
+<line x1="146" y1="61" x2="292" y2="112" marker-end="url(#ar)" stroke-opacity=".7"/>
+<line x1="146" y1="61" x2="292" y2="174" marker-end="url(#ar)" stroke-opacity=".7"/>
+<line x1="146" y1="61" x2="292" y2="236" marker-end="url(#ar)" stroke="var(--hot)" stroke-width="2"/>
+</g>
+<g font-size="13" fill="currentColor">
+<rect x="296" y="32" width="236" height="38" rx="6" fill="var(--panel)"/><text x="306" y="50">1 choose-translation</text><text x="306" y="64" fill="var(--mute)" font-size="12">shows it</text>
+<rect x="296" y="94" width="236" height="38" rx="6" fill="var(--panel)"/><text x="306" y="112">2 word bank, es → en</text><text x="306" y="126" fill="var(--mute)" font-size="12">shows it again</text>
+<rect x="296" y="156" width="236" height="38" rx="6" fill="var(--panel)"/><text x="306" y="174">3 word bank, en → es</text><text x="306" y="188" fill="var(--mute)" font-size="12">rebuilds it from its own tiles</text>
+<rect x="296" y="218" width="236" height="38" rx="6" fill="var(--hotbg)" stroke="var(--hot)"/><text x="306" y="236" fill="var(--hot)">4 typed, en → es</text><text x="306" y="250" fill="var(--hot)" font-size="12">reproduces it, credited as production</text>
+</g>
+</svg>
+<figcaption>The same sentence carries a lesson from presentation to "production". Novel recombination would need a fifth card: a sentence from the frame the node never wrote.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band surface" id="goal">
+<div class="wrap two">
+<div>
+<h2>What we want: each part climbs from drilled to free</h2>
+<p>Two kinds of knowing are being counted as one. <b>Item knowledge</b> is a sentence remembered whole. <b>Productive knowledge</b> is a part usable in a combination never met. Usage-based accounts tie productivity to <i>type</i> frequency: the same pattern with many different fillers. Repeating the same tokens builds chunks.</p>
+<p>Chunks are not the enemy. Formulas (<i>kifak</i>, <i>tfaddal</i>, ¿Cómo estás?) should be learned whole and marked as formulas. The fault is treating every sentence as one.</p>
+<p>The proposal is a ladder each lexeme (and each merged lexeme: <code>pret</code>, <code>1sg</code>) climbs. The planner asks for the next rung; the fold credits each rung for what it proves.</p>
+</div>
+<ol class="ladder">
+<li class="now"><b class="n">1</b><div>Presented in an authored sentence<em>Today's lessons: choose-translation, word bank. Most cards live here.</em></div></li>
+<li class="now"><b class="n">2</b><div>Recognized in a new sentence<em>Today: only by accident (a review sentence never shown). Proposed: comprehension cards on sentences from frames.</em></div></li>
+<li><b class="n">3</b><div>Produced by a transformation<em>"Soy de Miami. Now about Daniel." One merged lexeme swapped for a competitor; the rules make the answer.</em></div></li>
+<li><b class="n">4</b><div>Produced in a new sentence<em>Typed L1 → L2 of a sentence never shown, every part known.</em></div></li>
+<li><b class="n">5</b><div>Used freely<em>Roleplay or a prompt with a constraint, judged by the AI gateway. Later.</em></div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="arch">
+<div class="wrap">
+<h2>The architecture: one new stage at compile time, two changes at run time</h2>
+<p>Every layer the change touches already exists. Lessons still never realise on the device: novel sentences are made by the compiler, through core's own <code>realise</code> and <code>spell</code> (as core-cli already does for the token check and paradigms), and ship in the bundle like any sentence, marked as composed.</p>
+<figure>
+<svg viewBox="0 0 1000 330" role="img" aria-label="Pipeline from course sources to the learner's fold, with a new compose stage and two run-time changes highlighted">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="13" fill="currentColor">
+<text x="10" y="20" fill="var(--mute)">compile time (pipeline + core-cli)</text>
+<text x="640" y="20" fill="var(--mute)">run time (device, core)</text>
+<line x1="620" y1="8" x2="620" y2="320" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 4"/>
+<rect x="10" y="40" width="160" height="62" rx="8" fill="var(--panel)"/><text x="22" y="64">course sources</text><text x="22" y="82" fill="var(--mute)" font-size="12">units, sentences</text>
+<rect x="10" y="130" width="160" height="62" rx="8" fill="var(--tealbg)" stroke="var(--teal)"/><text x="22" y="154" fill="var(--teal)">frames (new)</text><text x="22" y="172" fill="var(--mute)" font-size="12">slots, both languages</text>
+<rect x="10" y="220" width="160" height="62" rx="8" fill="var(--panel)"/><text x="22" y="244">lexicon + rules</text><text x="22" y="262" fill="var(--mute)" font-size="12">merges, paradigms</text>
+<rect x="220" y="130" width="170" height="62" rx="8" fill="var(--tealbg)" stroke="var(--teal)"/><text x="232" y="154" fill="var(--teal)">compose (new)</text><text x="232" y="172" fill="var(--mute)" font-size="12">enumerate, realise, spell</text>
+<rect x="430" y="40" width="170" height="62" rx="8" fill="var(--panel)"/><text x="442" y="64">compile</text><text x="442" y="82" fill="var(--mute)" font-size="12">readings, accept sets, lints</text>
+<rect x="430" y="220" width="170" height="62" rx="8" fill="var(--panel)"/><text x="442" y="244">audio batch</text><text x="442" y="262" fill="var(--mute)" font-size="12">Kaggle / Modal, align</text>
+<rect x="640" y="130" width="140" height="62" rx="8" fill="var(--panel)"/><text x="652" y="154">bundle</text><text x="652" y="172" fill="var(--mute)" font-size="12">+ composed: true</text>
+<rect x="820" y="40" width="170" height="62" rx="8" fill="var(--hotbg)" stroke="var(--hot)"/><text x="832" y="64" fill="var(--hot)">planner (changed)</text><text x="832" y="82" fill="var(--mute)" font-size="12">novelty, rung, wider pool</text>
+<rect x="820" y="220" width="170" height="62" rx="8" fill="var(--hotbg)" stroke="var(--hot)"/><text x="832" y="244" fill="var(--hot)">fold (changed)</text><text x="832" y="262" fill="var(--mute)" font-size="12">credit by familiarity</text>
+</g>
+<g stroke="currentColor" stroke-opacity=".7" fill="none">
+<path d="M170 161H216" marker-end="url(#ar2)"/>
+<path d="M170 251C200 251 200 175 216 175" marker-end="url(#ar2)"/>
+<path d="M170 71H426" marker-end="url(#ar2)"/>
+<path d="M390 150C410 150 410 90 426 90" marker-end="url(#ar2)" stroke="var(--teal)" stroke-width="2"/>
+<path d="M515 102V216" marker-end="url(#ar2)"/>
+<path d="M600 71C625 71 620 150 636 150" marker-end="url(#ar2)"/>
+<path d="M600 251C625 251 620 176 636 176" marker-end="url(#ar2)"/>
+<path d="M780 150C800 150 800 71 816 71" marker-end="url(#ar2)"/>
+<path d="M905 102V216" marker-end="url(#ar2)"/>
+<path d="M820 262C700 300 700 300 905 300V286" stroke-opacity="0"/>
+</g>
+<g font-size="12" fill="var(--mute)">
+<text x="300" y="214">composed sentences</text>
+<text x="915" y="165">answers</text>
+</g>
+</svg>
+<figcaption>Green: the new compile-time stage. Ochre: the run-time changes. The bundle format rises (a sentence says it was composed, from which frame); nothing realises on the device.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band surface" id="evidence">
+<div class="wrap two">
+<div>
+<h2>Evidence: a right answer on a familiar sentence proves less</h2>
+<p>This is the cheapest change and needs no new content. The fold already logs what each card displayed (<code>exercise_presented.displayed</code>, ADR 0146) and keeps <code>seen</code>. It can count, per learner, how often each sentence's target text has been shown.</p>
+<p>Two memories instead of one:</p>
+<p><b>The sentence's own memory</b> (<code>sentence:s.u01.23|produce</code>), credited fully by a right answer on a sentence already shown. It schedules the sentence like a formula.</p>
+<p><b>Its parts' memories</b>, credited by a weight that falls with familiarity. A first sight counts in full; a sentence shown in the same session counts little; one shown many times, less.</p>
+<p>Then "known" (ADR 0100) asks for production in at least two distinct sentences, one of them new when produced. The planner's expected gain then favours novelty without a rule saying so.</p>
+</div>
+<div>
+<h3>A sketch of the weight</h3>
+<p><code>w = novelty(shown) × spread(contexts)</code></p>
+<table>
+<thead><tr><th>The card's sentence</th><th>Parts credited</th><th>Sentence credited</th></tr></thead>
+<tbody>
+<tr><td>never shown</td><td class="y">full</td><td>presented</td></tr>
+<tr><td>shown in an earlier session</td><td>half</td><td class="y">full</td></tr>
+<tr><td>shown this session</td><td class="n">little</td><td class="y">full</td></tr>
+<tr><td>a formula (marked)</td><td>none apart</td><td class="y">full</td></tr>
+</tbody>
+</table>
+<p class="small mute">The numbers are placeholders, to be tuned like <code>PACE_*</code> on real logs, never on the simulator. The simulator's learner would need a chunk memory of its own before it could test this: today its truth is part-based, so it would reward the change by construction.</p>
+<p class="small">A wrong answer is the other side. Wrong on a drilled sentence is strong evidence (the chunk failed too). Wrong on a new one blames only what differs from what the learner has produced before: the alignment's labels already say which word.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="planner">
+<div class="wrap two">
+<div>
+<h2>Planner: aim each card at the next rung</h2>
+<p>Three changes inside the same greedy selection (planner.ts, steps 2 to 4):</p>
+<p><b>A wider pool.</b> Candidates come from the node's sentences, from earlier ones carrying its parts (<code>sentencesCarrying</code>, which due.ts already has), and from composed sentences whose parts are all met. The i+1 rule holds as it does.</p>
+<p><b>Novelty as a soft goal with a floor.</b> A session's production slots prefer sentences the learner has not seen. Once a part has been presented, at least one card in the session asks it in a sentence other than the one that presented it.</p>
+<p><b>A rung per part.</b> A part's next rung follows the fold: presented, recognized new, transformed, produced new. The expected gain of a card is the gain for the rung it reaches. "Recognized before produced" is then about the part, not the sentence.</p>
+<p>The lesson stays the unit the learner chooses, its new parts still presented in it (ADR 0050), its length unchanged; the simulation tests (85% ± 5pp) and goldens move once, deliberately.</p>
+</div>
+<div>
+<h3>What a lesson looks like then</h3>
+<table>
+<thead><tr><th>#</th><th>Card</th><th>Sentence</th></tr></thead>
+<tbody>
+<tr><td>1–3</td><td>present new words</td><td>authored, node's</td></tr>
+<tr><td>4–6</td><td>recognize, build</td><td>authored, node's</td></tr>
+<tr><td>7</td><td>comprehension, minimal pair</td><td class="n">composed</td></tr>
+<tr><td>8</td><td>transformation</td><td class="n">derived by rule</td></tr>
+<tr><td>9–10</td><td>review, by need</td><td>authored, earlier</td></tr>
+<tr><td>11</td><td>typed production</td><td class="n">composed or earlier</td></tr>
+<tr><td>12</td><td>likely success</td><td>authored</td></tr>
+</tbody>
+</table>
+<p class="small mute">Illustrative, not a plan the planner makes today.</p>
+</div>
+</div>
+</section>
+
+<section class="band surface" id="content">
+<div class="wrap">
+<h2>Content: three sources of new sentences, from most reviewed to most made</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>Authored variation sets</th><th>Compiled frames</th><th>Rule transformations</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>Generators (as for the closed-first tracks) write many fillers per construction; people review them.</td><td>A frame names a construction with typed slots; the compiler enumerates fillers the learner has met by then.</td><td>An authored sentence with one merged lexeme swapped for a competitor; the rules give the new word and its agreement.</td></tr>
+<tr><td>Novelty</td><td>Moderate: still a fixed list</td><td class="y">High: grows with the lexicon</td><td>Targeted: one place changes</td></tr>
+<tr><td>Review</td><td class="y">Every sentence</td><td>The frame and a sample; each filler is reviewed</td><td>The rules are; the result is checked by the token check</td></tr>
+<tr><td>Support language</td><td class="y">Authored</td><td class="n">Needs composing (below)</td><td class="y">Often none: the prompt names the change</td></tr>
+<tr><td>Meaning</td><td class="y">Sensible by construction</td><td>Needs selection: <i>this man is expensive</i></td><td class="y">The source's, with one change</td></tr>
+<tr><td>Audio</td><td>Batch, as now</td><td>Batch; clips multiply</td><td>Batch; few per sentence</td></tr>
+<tr><td>Fits today's rules</td><td class="y">Wholly</td><td>Needs a provenance kind (<code>composed:</code>)</td><td>Needs agreement (<code>head</code>, <code>rel</code>) in tokens</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-block-start:14px">They are not exclusive. A sensible order: transformations first (they need no new authoring and little English), frames next for comprehension, then frames for production once the support side exists. Variation authoring improves every course meanwhile.</p>
+</div>
+</section>
+
+<section class="band" id="transform">
+<div class="wrap">
+<h2>Transformations: swap one merged lexeme, let the rules write the word</h2>
+<p>The merge model already names competitors: lexemes merging onto the same word and bringing the same features (ADR 0159; <code>lexemeSwaps</code>, a gap-fill's <code>place</code>). A transformation card shows an authored sentence and a change, and asks for the result. The answer is a cell of the paradigm the bundle already ships; agreement around it needs the token's <code>head</code>.</p>
+<div class="sub" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div>
+<p class="small mute">es, from <i>Soy de Miami.</i> (s.u01.23). Forms are <code>lexeme:ser</code>'s shipped paradigm.</p>
+<p style="margin:0 0 4px;font-weight:500">Say it about…</p>
+<div class="ctl" id="tsubj" role="group" aria-label="Subject"></div>
+<label for="tplace" style="font-weight:500">from</label>
+<select id="tplace"></select>
+</div>
+<div class="out" aria-live="polite">
+<span class="small mute">Prompt</span>
+<div id="tprompt" style="font-size:17px;margin-block-end:8px"></div>
+<span class="sent" lang="es" id="tsent"></span>
+<span class="badge" id="tbadge"></span>
+<dl class="lines">
+<dt>Swapped</dt><dd id="tswap"></dd>
+<dt>Accepts</dt><dd id="tacc"></dd>
+<dt>English</dt><dd id="teng"></dd>
+<dt>Tags</dt><dd id="ttag"></dd>
+</dl>
+</div>
+</div>
+<p class="small" style="margin-block-start:14px">Two things this shows. <i>usted</i> takes the third person's form for a second-person meaning, so the swap is driven by the subject's agreement, not by a "person" knob. And the accept set follows ADR 0085 by rule: with and without the pronoun where nothing in the prompt decides it.</p>
+</div>
+</section>
+
+<section class="band surface" id="support">
+<div class="wrap two">
+<div>
+<h2>Support language: the hard part is the English, not the target</h2>
+<p>The target side of a composed sentence is solved: the rules realise and spell it, and the token check proves it. The table at the top shows what goes wrong on the other side. <i>shalvar</i> glosses as "trousers", and a naive composition says <span class="bad">This trousers is expensive</span>; the course's own sentence says <i>These trousers are expensive</i>.</p>
+<p><b>A. Ask nothing in English.</b> Transformations, pictures, <code>persons</code> situations, L2 → L2 comprehension (which of these means the same?). Cheap, limited.</p>
+<p><b>B. Frames with both sides.</b> A frame is written in both languages with aligned slots; each slot's support side comes from the lexeme's gloss plus a little support-language grammar (number, articles, the copula). Enough for most A1–A2 frames.</p>
+<p><b>C. Support languages as lexicons.</b> English gets <code>lexicons/en</code> in the same merge model, and a composed sentence is a graph of lexemes realised into both. It is the general answer, and it is i18n's too: every support language would come from data, not authored translations per locale. It is also a large project.</p>
+<p>An LLM draft (<code>llm:</code> provenance) can stand in for B or C on a frame, never on each composed sentence.</p>
+</div>
+<figure>
+<svg viewBox="0 0 460 330" role="img" aria-label="Option C: one lexeme graph realised by the Persian rules and by English rules into two aligned sentences">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="13" fill="currentColor">
+<text x="150" y="20" fill="var(--mute)">one composed sentence</text>
+<rect x="120" y="32" width="220" height="104" rx="10" fill="var(--bg)" stroke="currentColor" stroke-opacity=".35"/>
+<circle cx="230" cy="62" r="20" fill="var(--tealbg)" stroke="var(--teal)"/><text x="230" y="66" text-anchor="middle" font-size="12">budan</text>
+<circle cx="160" cy="110" r="18" fill="var(--panel)" stroke="currentColor" stroke-opacity=".4"/><text x="160" y="114" text-anchor="middle" font-size="12">in</text>
+<circle cx="230" cy="114" r="20" fill="var(--panel)" stroke="currentColor" stroke-opacity=".4"/><text x="230" y="118" text-anchor="middle" font-size="11">shalvar</text>
+<circle cx="300" cy="110" r="18" fill="var(--panel)" stroke="currentColor" stroke-opacity=".4"/><text x="300" y="114" text-anchor="middle" font-size="11">geran</text>
+<line x1="216" y1="76" x2="172" y2="96" stroke="currentColor" stroke-opacity=".4"/><line x1="230" y1="82" x2="230" y2="94" stroke="currentColor" stroke-opacity=".4"/><line x1="244" y1="76" x2="288" y2="96" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M190 136L110 196" stroke="currentColor" fill="none" marker-end="url(#ar3)"/><path d="M270 136L350 196" stroke="currentColor" fill="none" marker-end="url(#ar3)"/>
+<text x="60" y="176" fill="var(--mute)">fa rules</text><text x="352" y="176" fill="var(--mute)">en rules</text>
+<rect x="10" y="200" width="200" height="60" rx="8" fill="var(--bg)" stroke="currentColor" stroke-opacity=".25"/>
+<text x="200" y="236" text-anchor="end" dir="rtl" font-family="Vazirmatn,Tahoma,sans-serif" font-size="17">این شَلوار گِران اَست.</text>
+<rect x="250" y="200" width="200" height="60" rx="8" fill="var(--bg)" stroke="currentColor" stroke-opacity=".25"/>
+<text x="262" y="228">These trousers are</text><text x="262" y="248">expensive.</text>
+<text x="10" y="290" fill="var(--mute)" font-size="12">trousers: plural only (en lexicon), so</text>
+<text x="10" y="306" fill="var(--mute)" font-size="12">this → these, is → are: English agreement, from English data</text>
+</g>
+</svg>
+<figcaption>Option C. The same lexemes, two languages' rules. The plural is English's own fact, stored on English's lexeme, never on the Persian sentence.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="grading">
+<div class="wrap two">
+<div>
+<h2>Grading and review keep their rules</h2>
+<p><b>The grader stays literal.</b> A composed sentence's accept sets are computed at compile time and listed, both directions, by the same ADR 0085 rules the authored ones follow (optional pronouns, free word order where the prompt does not decide it). The lints run on them as on any sentence.</p>
+<p><b>Provenance is new.</b> A composed sentence names its frame or source sentence, the rule branches taken and every lexeme's provenance: <code>composed:frame:fa.dem-n-adj@1</code>. Its license is the frame's.</p>
+<p><b>Release builds</b> (ADR 0073) keep only reviewed sentences. A reviewed frame could stand for its instances, with a sample of them reviewed. That is a policy change only the owner can make.</p>
+</div>
+<div>
+<h2>Audio and scripts</h2>
+<p>Composed sentences need clips like any other; the batch runs where it does now (Kaggle, Modal). A frame's instances multiply clips: cap them per frame, or let composed comprehension cards be text-only where the course's voice is iffy or bad anyway.</p>
+<p>Readings (Jyutping, Tiberian, Schluessel, transcriptions) are pinned per token by the existing commands; composition reuses each lexeme's pinned reading in its cell, and <code>consistentReadings</code> catches a clash.</p>
+<p>Scripts and directions are unaffected: a composed sentence is TaggedText like any other, rendered by <code>&lt;T&gt;</code>, its direction from its script subtag (fa, apc, hbo RTL; mnc vertical).</p>
+</div>
+</div>
+</section>
+
+<section class="band surface" id="risks">
+<div class="wrap two">
+<div>
+<h2>Risks</h2>
+<p><b>Nonsense that is grammatical.</b> "This man is expensive." Selection needs semantic classes on lexemes (human, artifact, food, place), which nothing stores yet. A useful twist: some grammatical but unexpected sentences are good tests, because world knowledge cannot guess them (<i>the child feeds the grandfather</i>). Plausibility would become a choice per card kind, not an accident.</p>
+<p><b>Unnatural Spanish, idiomatic gaps.</b> Collocations and fixed expressions break under substitution. Frames are authored by people who know which slots are open; formulas are marked and never slotted.</p>
+<p><b>Review load moves</b> from sentences to frames and rules. A wrong rule now writes many wrong sentences: the token check and the conformance vectors become more important, not less.</p>
+</div>
+<div>
+<h2>What it costs</h2>
+<p>A bundle format rise; frames in schemas/ (both TS and Pydantic regenerated); a compose step in the pipeline calling core-cli; agreement links on tokens (<code>head</code>, <code>rel</code>) where frames need them; semantic classes on lexemes; a chunk memory in the fold and the simulator; the planner's pool and rungs; a provenance kind and a release policy.</p>
+<p>And the measurement first: the companion page's numbers as a CI-reported metric, so the change can be shown to move them.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="decide">
+<div class="wrap">
+<h2>Decisions the ADR has to make</h2>
+<div class="two">
+<div>
+<div class="q"><b>1. Is a machine-composed sentence teachable before a person reads it?</b>Every part reviewed, the combination not. Today release builds keep only reviewed sentences.</div>
+<div class="q"><b>2. Are formulas a kind of content?</b>Marked, scheduled whole, never slotted, never used as evidence for their parts.</div>
+<div class="q"><b>3. Which support-language option?</b>A now, B for frames, C as the long road (an English lexicon in the merge model)?</div>
+</div>
+<div>
+<div class="q"><b>4. Does credit depend on familiarity?</b>A sentence memory beside the part memories, and "known" needing two contexts. This changes the fold: a replay of every log.</div>
+<div class="q"><b>5. Semantic classes on lexemes?</b>Needed for frames that make sense. Which inventory (a small fixed set, or WordNet-style supersenses)?</div>
+<div class="q"><b>6. Which comes first?</b>The measurement as a metric; then evidence weighting and transformations, which need no new content.</div>
+</div>
+</div>
+<details>
+<summary>How the numbers on this page were made</summary>
+<p class="small">Sentence repetition: <code>packages/core/test/simulator.ts</code>, three learners per course (abilities 1.0, 1.3, 1.6), 30 days, following Continue, every card's first presentation logged; a card is "on a seen sentence" when an earlier card was built from it. Latent frames: sentences of the committed bundles (every track) grouped by their lexical tokens with one token replaced by a slot (its merged lexemes kept); a frame has two or more attested fillers. Lesson pools: sentences per lesson node on the main track. The Persian and Spanish examples are the committed bundles' sentences, glosses and paradigms. The scripts are <code>docs/explainers/tools/recombination_baseline.ts</code> (run from packages/core: <code>node ../../docs/explainers/tools/recombination_baseline.ts 30 out.json</code>) and <code>recombination_frames.py</code> (from the repository root).</p>
+</details>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+/* Persian frame: DEM N ADJ budan.pres.3sg — every spelling and gloss from courses/fa */
+const DEM=[{id:"in",fa:"این",en:"this",pl:"these"},{id:"an",fa:"آن",en:"that",pl:"those"}];
+const N=[{id:"mard",fa:"مَرد",en:"man",cls:"human"},{id:"zan",fa:"زَن",en:"woman",cls:"human"},{id:"khane",fa:"خانِه",en:"house",alt:"home",cls:"artifact"},{id:"takht",fa:"تَخت",en:"bed",cls:"artifact"},{id:"aparteman",fa:"آپارتِمان",en:"apartment",alt:"flat",cls:"artifact"},{id:"daftar",fa:"دَفتَر",en:"notebook",cls:"artifact"},{id:"shalvar",fa:"شَلوار",en:"trousers",alt:"pants",cls:"artifact",plt:true}];
+const A=[{id:"khaste",fa:"خَستِه",en:"tired",of:"human"},{id:"jadid",fa:"جَدید",en:"new",of:"artifact"},{id:"geran",fa:"گِران",en:"expensive",of:"artifact"},{id:"arzan",fa:"اَرزان",en:"cheap",alt:"inexpensive",of:"artifact"}];
+const ATT={"in mard khaste":["s.cf01.6","fa.cf01.i-you"],"an zan khaste":["s.cf01.9","fa.cf01.i-you"],"in aparteman jadid":["s.cv03.5","fa.cv03.house"],"in shalvar geran":["s.cv07.7","fa.cv07.clothes"],"in khane jadid":["s.home.6","fa.home.house"],"in takht jadid":["s.home.24","fa.home.furniture"],"an daftar arzan":["s.numbers.33","fa.numbers.prices"]};
+const sel={d:0,n:6,a:2};
+const statusOf=(d,n,a)=>ATT[`${DEM[d].id} ${N[n].id} ${A[a].id}`]?"att":N[n].cls===A[a].of?"new":"odd";
+const col=(title,arr,key,fixed)=>`<div class="col"><h4>${title}</h4>${arr.map((x,i)=>`<button type="button" data-k="${key}" data-i="${i}" aria-pressed="${sel[key]===i}"><span class="fa" lang="fa">${esc(x.fa)}</span><span class="en">${esc(x.en)}</span></button>`).join("")}</div>`;
+const table=document.getElementById("ftable");
+table.innerHTML=col("this, that",DEM,"d")+col("noun",N,"n")+col("adjective",A,"a")+`<div class="col is"><h4>is</h4><div class="fixed"><span class="fa" lang="fa">اَست</span></div></div>`;
+const alt=(x)=>x.alt?`(${x.en}|${x.alt})`:x.en;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const renderF=()=>{
+  for(const b of table.querySelectorAll("button"))b.setAttribute("aria-pressed",String(sel[b.dataset.k]===Number(b.dataset.i)));
+  const d=DEM[sel.d],n=N[sel.n],a=A[sel.a],st=statusOf(sel.d,sel.n,sel.a),key=`${d.id} ${n.id} ${a.id}`;
+  document.getElementById("fsent").textContent=`${d.fa} ${n.fa} ${a.fa} اَست.`;
+  const b=document.getElementById("fbadge");
+  b.className="badge "+({att:"b-att",new:"b-new",odd:"b-odd"})[st];
+  b.textContent=st==="att"?`attested: ${ATT[key][0]} (${ATT[key][1]})`:st==="new"?"new: every part taught, never written":"new, but a noun of this kind is not "+a.en;
+  document.getElementById("flex").innerHTML=[d.id,n.id,a.id,"budan + pres + 3sg.zero"].map(x=>`<code>${esc(x)}</code>`).join(" ");
+  const naive=`${cap(d.en)} ${n.en} is ${a.en}.`;
+  const good=n.plt?`${cap(d.pl)} ${alt(n)} are ${alt(a)}.`:`${cap(d.en)} ${alt(n)} is ${alt(a)}.`;
+  const nv=document.getElementById("fnaive");nv.textContent=naive;nv.className=n.plt?"bad":"";
+  document.getElementById("feng").textContent=good;
+  document.getElementById("fnote").textContent=n.plt?"English agreement the Persian does not show: trousers is plural only, so this → these, is → are. Only English data can say so.":st==="odd"?`Grammatical, but ${n.en} (${n.cls}) does not take "${a.en}" (said of a ${a.of}): selection needs semantic classes no lexeme stores yet.`:(n.alt||a.alt)?"The gloss's alternatives become the accept set, as ADR 0085 asks.":"Composed from glosses alone, this one is right.";
+};
+table.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel[b.dataset.k]=Number(b.dataset.i);renderF();});
+const tally=document.getElementById("tally");
+const cells=[];for(let d=0;d<DEM.length;d++)for(let n=0;n<N.length;n++)for(let a=0;a<A.length;a++)cells.push(statusOf(d,n,a));
+tally.innerHTML=cells.sort((x,y)=>["att","new","odd"].indexOf(x)-["att","new","odd"].indexOf(y)).map(s=>`<i class="${s}"></i>`).join("");
+const cnt=s=>cells.filter(x=>x===s).length;
+tally.insertAdjacentHTML("afterend",`<p class="small mute" style="margin-block-start:6px">${cells.length} combinations: ${cnt("att")} attested, ${cnt("new")} new and sensible, ${cnt("odd")} grammatical but clashing.</p>`);
+renderF();
+
+/* Spanish transformation: SUBJ ser.pres.<agr> de PLACE; forms from lexeme:ser's paradigm */
+const SER={"1sg":"soy","2sg":"eres","3sg":"es","1pl":"somos","3pl":"son"};
+const SUBJ=[{id:"yo",es:"yo",agr:"1sg",en:"I'm",drop:true},{id:"tú",es:"tú",agr:"2sg",en:"You're",drop:true,tag:"addressee: sg, address: familiar"},{id:"usted",es:"usted",agr:"3sg",en:"You're",tag:"addressee: sg, address: polite",keep:true},{id:"él",es:"él",agr:"3sg",en:"He's",drop:true,enAlt:"(He's|She's)",note:true},{id:"ella",es:"ella",agr:"3sg",en:"She's",drop:true},{id:"daniel",es:"Daniel",agr:"3sg",en:"Daniel's"},{id:"nosotros",es:"nosotros",agr:"1pl",en:"We're",drop:true},{id:"ustedes",es:"ustedes",agr:"3pl",en:"You're",tag:"addressee: pl",keep:true},{id:"abuelos",es:"mis abuelos",agr:"3pl",en:"My grandparents are",full:true}];
+const PLACES=["Miami","Cuba","Cienfuegos","Holguín"];
+const TATT={"yo|Miami":"s.u01.23","yo|Cuba":"s.cf06.7","tú|Cuba":"s.u01.24","daniel|Miami":"s.u01.26","él|Cuba":"s.u01.33","él|Holguín":"s.cv01.21","ustedes|Miami":"s.u02.30","abuelos|Cuba":"s.u02.28"};
+const ts={s:5,p:1};
+const subjBox=document.getElementById("tsubj"),placeSel=document.getElementById("tplace");
+subjBox.innerHTML=SUBJ.map((x,i)=>`<button type="button" class="chip" data-i="${i}" lang="es">${esc(x.es)}</button>`).join("");
+placeSel.innerHTML=PLACES.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join("");
+const renderT=()=>{
+  for(const b of subjBox.querySelectorAll("button"))b.setAttribute("aria-pressed",String(Number(b.dataset.i)===ts.s));
+  placeSel.value=String(ts.p);
+  const x=SUBJ[ts.s],p=PLACES[ts.p],v=SER[x.agr];
+  const full=`${cap(x.es)} ${v} de ${p}.`;
+  document.getElementById("tprompt").innerHTML=`<i lang="es">Soy de Miami.</i> Now say it about <b>${esc(x.id==="yo"?"yourself":x.id==="tú"?"the person you're talking to (tú)":x.id==="usted"?"the person you're talking to (usted)":x.id==="ustedes"?"the people you're talking to":x.es)}</b>${p==="Miami"?"":` and <b>${esc(p)}</b>`}.`;
+  document.getElementById("tsent").textContent=x.drop?`${cap(v)} de ${p}.`:full;
+  const k=TATT[`${x.id}|${p}`],b=document.getElementById("tbadge");
+  b.className="badge "+(k?"b-att":"b-new");b.textContent=k?`attested: ${k}`:"new: made by the rules, never written";
+  document.getElementById("tswap").innerHTML=`<code>1sg</code> → <code>${esc(x.agr)}</code> on <code>ser</code> + <code>pres</code>: soy → <b lang="es">${esc(v)}</b>`+(p==="Miami"?"":`; <code>miami</code> → <code>${esc(p.toLowerCase())}</code>`);
+  const acc=x.drop?[`${cap(v)} de ${p}.`,full]:[full];
+  document.getElementById("tacc").innerHTML=acc.map(a=>`<span lang="es">${esc(a)}</span>`).join(" · ");
+  document.getElementById("teng").textContent=x.full?`${x.en} from ${p}.`:`${x.enAlt??x.en} from ${p}.`;
+  document.getElementById("ttag").textContent=x.tag?`persons: {${x.tag}}`:x.note?"none: dropped él reads as he, she or you (usted); the English shows he":"none";
+};
+subjBox.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ts.s=Number(b.dataset.i);renderT();});
+placeSel.addEventListener("change",()=>{ts.p=Number(placeSel.value);renderT();});
+renderT();
+
+}
+</script>
+</body>
+</html>

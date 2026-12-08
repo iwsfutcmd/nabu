@@ -1,0 +1,9653 @@
+{
+ "$comment": "Modern Standard Arabic's noun phrases (a test run of merging across words; docs/rules/arb-phrases.md, written with these by packages/core/scripts/arb-phrases.ts): each dependent's values from its head by lexicons/arb's agreement and phrase rules, its lexemes found by mergeFor. Every form is REVIEW.",
+ "vectors": [
+  {
+   "id": "realise/arb/phrase/kitab-jadid/one/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابٌ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدٌ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابٌ جَدِيدٌ (*kitab,sing,nom,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/one/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابً+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدً+ا"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابًا جَدِيدًا (*kitab,sing,acc,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/one/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدٍ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابٍ جَدِيدٍ (*kitab,sing,gen,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/one/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدُ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكِتَابُ اَلْجَدِيدُ (al,*kitab,sing,nom jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/one/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كِتَابَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكِتَابَ اَلْجَدِيدَ (al,*kitab,sing,acc jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/one/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كِتَابِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكِتَابِ اَلْجَدِيدِ (al,*kitab,sing,gen jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/two/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+انِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَانِ جَدِيدَانِ (*kitab,dual,nom,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/two/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْنِ جَدِيدَيْنِ (*kitab,dual,acc,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/two/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْنِ جَدِيدَيْنِ (*kitab,dual,gen,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/two/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كِتَابَ+انِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكِتَابَانِ اَلْجَدِيدَانِ (al,*kitab,dual,nom jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/two/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كِتَابَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكِتَابَيْنِ اَلْجَدِيدَيْنِ (al,*kitab,dual,acc jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/two/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كِتَابَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكِتَابَيْنِ اَلْجَدِيدَيْنِ (al,*kitab,dual,gen jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/several/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبٌ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+ةٌ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبٌ جَدِيدَةٌ (*kitab,pl,nom,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/several/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبً+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+ةً"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبًا جَدِيدَةً (*kitab,pl,acc,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/several/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+ةٍ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبٍ جَدِيدَةٍ (*kitab,pl,gen,indef jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/several/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كُتُبُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةُ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكُتُبُ اَلْجَدِيدَةُ (al,*kitab,pl,nom jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/several/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كُتُبَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةَ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكُتُبَ اَلْجَدِيدَةَ (al,*kitab,pl,acc jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/kitab-jadid/several/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+كُتُبِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْكُتُبِ اَلْجَدِيدَةِ (al,*kitab,pl,gen jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/one/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَةٌ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاءُ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَةٌ حَمْرَاءُ (*sayyara,sing,nom,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/one/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَةً"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاءَ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَةً حَمْرَاءَ (*sayyara,sing,acc,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/one/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَةٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاءَ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَةٍ حَمْرَاءَ (*sayyara,sing,gen,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/one/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَةُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاءُ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَةُ اَلْحَمْرَاءُ (al,*sayyara,sing,nom ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/one/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَةَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاءَ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَةَ اَلْحَمْرَاءَ (al,*sayyara,sing,acc ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/one/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَةِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاءِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَةِ اَلْحَمْرَاءِ (al,*sayyara,sing,gen ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/two/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَتَ+انِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاوَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَتَانِ حَمْرَاوَانِ (*sayyara,dual,nom,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/two/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاوَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَتَيْنِ حَمْرَاوَيْنِ (*sayyara,dual,acc,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/two/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاوَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَتَيْنِ حَمْرَاوَيْنِ (*sayyara,dual,gen,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/two/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَتَ+انِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاوَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَتَانِ اَلْحَمْرَاوَانِ (al,*sayyara,dual,nom ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/two/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاوَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَتَيْنِ اَلْحَمْرَاوَيْنِ (al,*sayyara,dual,acc ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/two/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاوَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَتَيْنِ اَلْحَمْرَاوَيْنِ (al,*sayyara,dual,gen ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/several/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fpl-sound"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَ+اتٌ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاءُ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَاتٌ حَمْرَاءُ (*sayyara,fpl-sound,nom,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/several/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fpl-sound"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَ+اتٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاءَ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَاتٍ حَمْرَاءَ (*sayyara,fpl-sound,acc,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/several/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fpl-sound"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَ+اتٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاءَ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَاتٍ حَمْرَاءَ (*sayyara,fpl-sound,gen,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/several/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fpl-sound"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَ+اتُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاءُ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَاتُ اَلْحَمْرَاءُ (al,*sayyara,fpl-sound,nom ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/several/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fpl-sound"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَ+اتِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاءَ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَاتِ اَلْحَمْرَاءَ (al,*sayyara,fpl-sound,acc ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/sayyara-ahmar/several/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fpl-sound"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+سَّيَّارَ+اتِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+حَمْرَاءِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلسَّيَّارَاتِ اَلْحَمْرَاءِ (al,*sayyara,fpl-sound,gen ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/one/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رَجُلٌ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كَبِيرٌ"
+      }
+     }
+    ]
+   },
+   "note": "رَجُلٌ كَبِيرٌ (*rajul,sing,nom,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/one/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رَجُلً+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كَبِيرً+ا"
+      }
+     }
+    ]
+   },
+   "note": "رَجُلًا كَبِيرًا (*rajul,sing,acc,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/one/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رَجُلٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كَبِيرٍ"
+      }
+     }
+    ]
+   },
+   "note": "رَجُلٍ كَبِيرٍ (*rajul,sing,gen,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/one/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رَّجُلُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+كَبِيرُ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرَّجُلُ اَلْكَبِيرُ (al,*rajul,sing,nom kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/one/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رَّجُلَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+كَبِيرَ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرَّجُلَ اَلْكَبِيرَ (al,*rajul,sing,acc kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/one/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رَّجُلِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+كَبِيرِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرَّجُلِ اَلْكَبِيرِ (al,*rajul,sing,gen kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/two/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رَجُلَ+انِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كَبِيرَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "رَجُلَانِ كَبِيرَانِ (*rajul,dual,nom,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/two/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رَجُلَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كَبِيرَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "رَجُلَيْنِ كَبِيرَيْنِ (*rajul,dual,acc,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/two/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رَجُلَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كَبِيرَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "رَجُلَيْنِ كَبِيرَيْنِ (*rajul,dual,gen,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/two/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رَّجُلَ+انِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+كَبِيرَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرَّجُلَانِ اَلْكَبِيرَانِ (al,*rajul,dual,nom kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/two/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رَّجُلَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+كَبِيرَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرَّجُلَيْنِ اَلْكَبِيرَيْنِ (al,*rajul,dual,acc kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/two/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رَّجُلَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+كَبِيرَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرَّجُلَيْنِ اَلْكَبِيرَيْنِ (al,*rajul,dual,gen kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/several/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رِجَالٌ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:pl",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كِبَارٌ"
+      }
+     }
+    ]
+   },
+   "note": "رِجَالٌ كِبَارٌ (*rajul,pl,nom,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/several/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رِجَالً+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:pl",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كِبَارً+ا"
+      }
+     }
+    ]
+   },
+   "note": "رِجَالًا كِبَارًا (*rajul,pl,acc,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/several/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "رِجَالٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:pl",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "كِبَارٍ"
+      }
+     }
+    ]
+   },
+   "note": "رِجَالٍ كِبَارٍ (*rajul,pl,gen,indef kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/several/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رِّجَالُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:pl",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+كِبَارُ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرِّجَالُ اَلْكِبَارُ (al,*rajul,pl,nom kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/several/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رِّجَالَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:pl",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+كِبَارَ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرِّجَالَ اَلْكِبَارَ (al,*rajul,pl,acc kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/rajul-kabir/several/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رِّجَالِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:pl",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+كِبَارِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرِّجَالِ اَلْكِبَارِ (al,*rajul,pl,gen kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/one/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بِنْتٌ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ+ةٌ"
+      }
+     }
+    ]
+   },
+   "note": "بِنْتٌ جَمِيلَةٌ (*bint,sing,nom,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/one/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بِنْتً+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ+ةً"
+      }
+     }
+    ]
+   },
+   "note": "بِنْتًا جَمِيلَةً (*bint,sing,acc,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/one/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بِنْتٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ+ةٍ"
+      }
+     }
+    ]
+   },
+   "note": "بِنْتٍ جَمِيلَةٍ (*bint,sing,gen,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/one/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بِنْتُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ+ةُ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبِنْتُ اَلْجَمِيلَةُ (al,*bint,sing,nom jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/one/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بِنْتَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ+ةَ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبِنْتَ اَلْجَمِيلَةَ (al,*bint,sing,acc jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/one/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بِنْتِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبِنْتِ اَلْجَمِيلَةِ (al,*bint,sing,gen jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/two/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بِنْتَ+انِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ+تَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "بِنْتَانِ جَمِيلَتَانِ (*bint,dual,nom,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/two/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بِنْتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ+تَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "بِنْتَيْنِ جَمِيلَتَيْنِ (*bint,dual,acc,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/two/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بِنْتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ+تَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "بِنْتَيْنِ جَمِيلَتَيْنِ (*bint,dual,gen,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/two/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بِنْتَ+انِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ+تَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبِنْتَانِ اَلْجَمِيلَتَانِ (al,*bint,dual,nom jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/two/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بِنْتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ+تَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبِنْتَيْنِ اَلْجَمِيلَتَيْنِ (al,*bint,dual,acc jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/two/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بِنْتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ+تَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبِنْتَيْنِ اَلْجَمِيلَتَيْنِ (al,*bint,dual,gen jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/several/indefinite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بَنَاتٌ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:fpl-sound",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ++اتٌ"
+      }
+     }
+    ]
+   },
+   "note": "بَنَاتٌ جَمِيلَاتٌ (*bint,pl,nom,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/several/indefinite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بَنَاتٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:fpl-sound",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ++اتٍ"
+      }
+     }
+    ]
+   },
+   "note": "بَنَاتٍ جَمِيلَاتٍ (*bint,pl,acc,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/several/indefinite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "بَنَاتٍ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:fpl-sound",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَمِيلَ++اتٍ"
+      }
+     }
+    ]
+   },
+   "note": "بَنَاتٍ جَمِيلَاتٍ (*bint,pl,gen,indef jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/several/definite/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بَنَاتُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:fpl-sound",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ++اتُ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبَنَاتُ اَلْجَمِيلَاتُ (al,*bint,pl,nom jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/several/definite/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بَنَاتِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:fpl-sound",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ++اتِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبَنَاتِ اَلْجَمِيلَاتِ (al,*bint,pl,acc jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/bint-jamil/several/definite/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَلْ+بَنَاتِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:fpl-sound",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ++اتِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلْبَنَاتِ اَلْجَمِيلَاتِ (al,*bint,pl,gen jamil>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/the-boy/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدُ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُ اَلْوَلَدِ اَلْجَدِيدُ (*kitab,sing,nom,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/the-boy/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَ اَلْوَلَدِ اَلْجَدِيدَ (*kitab,sing,acc,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/the-boy/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابِ اَلْوَلَدِ اَلْجَدِيدِ (*kitab,sing,gen,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/a-boy/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدٌ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُ وَلَدٍ جَدِيدٌ (*kitab,sing,nom,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/a-boy/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدً+ا"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَ وَلَدٍ جَدِيدًا (*kitab,sing,acc,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/a-boy/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدٍ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابِ وَلَدٍ جَدِيدٍ (*kitab,sing,gen,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/the-boys/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدُ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُ اَلْأَوْلَادِ اَلْجَدِيدُ (*kitab,sing,nom,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/the-boys/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَ اَلْأَوْلَادِ اَلْجَدِيدَ (*kitab,sing,acc,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/the-boys/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابِ اَلْأَوْلَادِ اَلْجَدِيدِ (*kitab,sing,gen,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/muhammad/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدُ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُ مُحَمَّدٍ اَلْجَدِيدُ (*kitab,sing,nom,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/muhammad/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَ مُحَمَّدٍ اَلْجَدِيدَ (*kitab,sing,acc,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/muhammad/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابِ مُحَمَّدٍ اَلْجَدِيدِ (*kitab,sing,gen,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/fatima/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدُ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُ فَاطِمَةَ اَلْجَدِيدُ (*kitab,sing,nom,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/fatima/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَ فَاطِمَةَ اَلْجَدِيدَ (*kitab,sing,acc,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/fatima/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابِ فَاطِمَةَ اَلْجَدِيدِ (*kitab,sing,gen,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/his/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ+هُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدُ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُهُ اَلْجَدِيدُ (*kitab,sing,nom,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/his/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+هُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَهُ اَلْجَدِيدَ (*kitab,sing,acc,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/one/his/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابِ+هِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابِهِ اَلْجَدِيدِ (*kitab,sing,gen,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/the-boy/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَا اَلْوَلَدِ اَلْجَدِيدَانِ (*kitab,dual,nom,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/the-boy/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ اَلْوَلَدِ اَلْجَدِيدَيْنِ (*kitab,dual,acc,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/the-boy/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ اَلْوَلَدِ اَلْجَدِيدَيْنِ (*kitab,dual,gen,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/a-boy/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَا وَلَدٍ جَدِيدَانِ (*kitab,dual,nom,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/a-boy/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ وَلَدٍ جَدِيدَيْنِ (*kitab,dual,acc,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/a-boy/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ وَلَدٍ جَدِيدَيْنِ (*kitab,dual,gen,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/the-boys/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَا اَلْأَوْلَادِ اَلْجَدِيدَانِ (*kitab,dual,nom,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/the-boys/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ اَلْأَوْلَادِ اَلْجَدِيدَيْنِ (*kitab,dual,acc,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/the-boys/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ اَلْأَوْلَادِ اَلْجَدِيدَيْنِ (*kitab,dual,gen,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/muhammad/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَا مُحَمَّدٍ اَلْجَدِيدَانِ (*kitab,dual,nom,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/muhammad/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ مُحَمَّدٍ اَلْجَدِيدَيْنِ (*kitab,dual,acc,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/muhammad/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ مُحَمَّدٍ اَلْجَدِيدَيْنِ (*kitab,dual,gen,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/fatima/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+ا"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَا فَاطِمَةَ اَلْجَدِيدَانِ (*kitab,dual,nom,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/fatima/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ فَاطِمَةَ اَلْجَدِيدَيْنِ (*kitab,dual,acc,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/fatima/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْ فَاطِمَةَ اَلْجَدِيدَيْنِ (*kitab,dual,gen,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/his/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+ا+هُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+انِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَاهُ اَلْجَدِيدَانِ (*kitab,dual,nom,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/his/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ+هِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْهِ اَلْجَدِيدَيْنِ (*kitab,dual,acc,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/two/his/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ+يْ+هِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَيْهِ اَلْجَدِيدَيْنِ (*kitab,dual,gen,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/the-boy/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةُ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبُ اَلْوَلَدِ اَلْجَدِيدَةُ (*kitab,pl,nom,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/the-boy/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةَ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبَ اَلْوَلَدِ اَلْجَدِيدَةَ (*kitab,pl,acc,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/the-boy/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبِ اَلْوَلَدِ اَلْجَدِيدَةِ (*kitab,pl,gen,cons al,*walad,sing>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/a-boy/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+ةٌ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبُ وَلَدٍ جَدِيدَةٌ (*kitab,pl,nom,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/a-boy/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+ةً"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبَ وَلَدٍ جَدِيدَةً (*kitab,pl,acc,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/a-boy/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "وَلَدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "جَدِيدَ+ةٍ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبِ وَلَدٍ جَدِيدَةٍ (*kitab,pl,gen,cons *walad,sing,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/the-boys/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةُ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبُ اَلْأَوْلَادِ اَلْجَدِيدَةُ (*kitab,pl,nom,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/the-boys/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةَ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبَ اَلْأَوْلَادِ اَلْجَدِيدَةَ (*kitab,pl,acc,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/the-boys/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+ءَوْلَادِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبِ اَلْأَوْلَادِ اَلْجَدِيدَةِ (*kitab,pl,gen,cons al,*walad,pl>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/muhammad/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةُ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبُ مُحَمَّدٍ اَلْجَدِيدَةُ (*kitab,pl,nom,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/muhammad/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةَ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبَ مُحَمَّدٍ اَلْجَدِيدَةَ (*kitab,pl,acc,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/muhammad/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:muhammad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "مُحَمَّدٍ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبِ مُحَمَّدٍ اَلْجَدِيدَةِ (*kitab,pl,gen,cons *muhammad,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/fatima/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةُ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبُ فَاطِمَةَ اَلْجَدِيدَةُ (*kitab,pl,nom,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/fatima/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةَ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبَ فَاطِمَةَ اَلْجَدِيدَةَ (*kitab,pl,acc,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/fatima/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:fatima",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "فَاطِمَةَ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبِ فَاطِمَةَ اَلْجَدِيدَةِ (*kitab,pl,gen,cons *fatima,indef>1:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/his/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبُ+هُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةُ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبُهُ اَلْجَدِيدَةُ (*kitab,pl,nom,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/his/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبَ+هُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةَ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبَهُ اَلْجَدِيدَةَ (*kitab,pl,acc,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/construct/kitab-jadid/several/his/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       },
+       {
+        "lexeme": "lexeme:poss-3ms"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كُتُبِ+هِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "كُتُبِهِ اَلْجَدِيدَةِ (*kitab,pl,gen,poss-3ms jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/chain",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:muallim",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 2,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "بِنْتِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+مُعَلِّمِ"
+      }
+     },
+     {
+      "n": 4,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:nom"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدُ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُ بِنْتِ اَلْمُعَلِّمِ اَلْجَدِيدُ (*kitab,sing,nom,cons *bint,sing,cons>1:nmod:poss al,*muallim,masc,sing>2:nmod:poss jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/chain-middle",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bint",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:muallim",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 2,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jamil"
+       }
+      ],
+      "head": 2,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "بِنْتِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+مُعَلِّمِ"
+      }
+     },
+     {
+      "n": 4,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَمِيلَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُ بِنْتِ اَلْمُعَلِّمِ اَلْجَمِيلَةِ (*kitab,sing,nom,cons *bint,sing,cons>1:nmod:poss al,*muallim,masc,sing>2:nmod:poss jamil>2:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/owner-adjective",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:walad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:saghir"
+       }
+      ],
+      "head": 2,
+      "rel": "amod"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابَ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+وَلَدِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَل+صَّغِيرِ"
+      }
+     },
+     {
+      "n": 4,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:sing",
+       "lexeme:acc"
+      ],
+      "realisation": {
+       "form": "اَلْ+جَدِيدَ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابَ اَلْوَلَدِ اَلصَّغِيرِ اَلْجَدِيدَ (*kitab,sing,acc,cons al,*walad,sing>1:nmod:poss saghir>2:amod jadid>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/owner-plural-thing",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:bayt",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 2,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "كِتَابُ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+بُيُوتِ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:al",
+       "lexeme:fem",
+       "lexeme:sing",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+كَبِيرَ+ةِ"
+      }
+     }
+    ]
+   },
+   "note": "كِتَابُ اَلْبُيُوتِ اَلْكَبِيرَةِ (*kitab,sing,nom,cons al,*bayt,pl>1:nmod:poss kabir>2:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/human-dual",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:rajul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:gen"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kabir"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "اَل+رَّجُلَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:al",
+       "lexeme:masc",
+       "lexeme:dual",
+       "lexeme:gen"
+      ],
+      "realisation": {
+       "form": "اَلْ+كَبِيرَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "اَلرَّجُلَيْنِ اَلْكَبِيرَيْنِ (al,*rajul,dual,gen kabir>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/thing-dual",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sayyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dual"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ahmar"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "realisation": {
+       "form": "سَيَّارَتَ+يْنِ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dual",
+       "lexeme:acc",
+       "lexeme:indef"
+      ],
+      "realisation": {
+       "form": "حَمْرَاوَ+يْنِ"
+      }
+     }
+    ]
+   },
+   "note": "سَيَّارَتَيْنِ حَمْرَاوَيْنِ (*sayyara,dual,acc,indef ahmar>1:amod)."
+  },
+  {
+   "id": "realise/arb/phrase/disagrees",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:al"
+       },
+       {
+        "lexeme": "lexeme:jadid",
+        "base": true
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "twice",
+      "feature": "Definite",
+      "lexemes": [
+       "lexeme:al",
+       "lexeme:kitab"
+      ]
+     }
+    }
+   },
+   "note": "*kitab,sing,nom,indef al,*jadid>1:amod: word."
+  },
+  {
+   "id": "realise/arb/phrase/no-owner",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sing"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "attach",
+      "lexeme": "lexeme:jadid",
+      "has": {
+       "Number": "Plur",
+       "Animacy": "Nhum",
+       "Definite": "Def,Ind"
+      }
+     }
+    }
+   },
+   "note": "*kitab,sing,nom,cons jadid>1:amod: word."
+  },
+  {
+   "id": "realise/arb/phrase/stored-plural",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "arb",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:talib",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:indef"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:jadid"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "attach",
+      "lexeme": "lexeme:pl",
+      "stored": true
+     }
+    }
+   },
+   "note": "*talib,fem,pl,nom,indef jadid>1:amod: word."
+  }
+ ]
+}

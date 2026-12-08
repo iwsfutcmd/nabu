@@ -1021,6 +1021,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and spelled only when shown (`realiseRow`), marked where the course writes the word (`waysOf`: agreeing or not).
   Rows narrow by cell values (`rowFacets`, `rowFilter`); a place opens in the explorer; the request is in the address
   (`encodeParadigms`). Laid out in core, never in UI code; nothing is recorded.
+- Its phrase explorer (`#/<course>/<orth>/phrases[/<request>]`, `#/lexicon/arb/phrases`; @nabu/ui/data `PhraseExplorer`)
+  joins words by their relations and runs the one merge across words (core `explorePhrase` over `realisePhrase`): the
+  phrase spelled whole, each word's added lexemes, host, values from its head and its phrase's from outside it, and its
+  realisation as the explorer shows one (a word opens there). The address is arb-phrases.ts's shorthand (`encodePhrase`).
 
 ## Lexical model notes (see docs/migration-design.md, ADRs 0145–0151)
 - There are no KCs. The units are the lexeme (`lexeme:tener`: a stem, a clitic and an affix alike), the feature value
@@ -1278,6 +1282,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   has checked a change). A stem template may name the word's values (`feats`: the passive's stems); a condition may name
   lexemes the token writes (`with`: the case vowel after the dual). In a merging language a word's own values join its
   cell and no lexeme brings one again.
+- Merging across words (a test run, arb only, docs/rules/arb-phrases.md): one merge (the owner, 2026-12-08). A word merges
+  onto its head's phrase as a lexeme onto its word: by its part of speech's `on` (language.yaml `phrase`; `MergeOn`, the
+  lexicon's own conditions, plus `rel`), read by the word merge's `hostVerdict` off the head's phrase, the first host that
+  takes it. There it shares `agrees` (agreement) and has `as` (government: arb's genitive owner, its deflected plural); what a
+  word or a lexeme `brings` (an owner's definiteness) and what a head's category `realises` (a name is definite) stand outside
+  the head word's values. Core `realisePhrase` (core-cli `realise-phrase`) finds a word's lexemes with `mergeFor`; its errors
+  are the word merge's (`attach`, `twice`). Never a phrase rule beside `on`. A lexeme's `on.stored` merges it only
+  onto a base that stores (true) or does not store (false) a form naming what it brings: blocking at the merge.
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings, never a key of its own: a second of one role is
   `twice`, what it excludes `on.lacks`, what it stands outside `on.outside` (fa's clitics outside the plural and the
   degree; never a `lacks` on what stands inside, since merging is order-free), a whole word `on.complete`. A pronoun clitic brings its person under its role, UD's layered features (`Person[psor]`,

@@ -172,6 +172,12 @@
       "description": "Its ordered rewrite rules over the whole lexical form, boundaries kept (docs/rules-design.md, section 2): each applied once, in order, at every place it matches.",
       "type": "array",
       "items": { "$ref": "#/$defs/Rewrite" }
+    },
+    "phrase": {
+      "description": "What a word of each part of speech does in a phrase (ADR 0158 carried to phrases: one merge): `on`, the hosts it merges onto, with the relation (`rel`), what it shares with its host's phrase (`agrees`), has there (`as`) and brings onto it (`brings`); and `realises`, what it brings onto the phrase it heads (arb: a name is definite, though it takes tanwīn). Read by core `realisePhrase`, never in Python.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/PartOfSpeech" },
+      "additionalProperties": { "$ref": "#/$defs/PhraseRole" }
     }
   },
   "$defs": {
@@ -535,6 +541,18 @@
           "description": "The KC whose gloss and notes these were (docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch.",
           "$ref": "common.schema.json#/$defs/KcId"
         }
+      }
+    },
+    "PhraseRole": {
+      "title": "PhraseRole",
+      "description": "A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), and what it brings onto the phrase it heads (`realises`, standing outside its own word's values).",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "on": { "$ref": "common.schema.json#/$defs/MergeOn" },
+        "realises": { "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "notes": { "description": "What a reviewer should know, by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
       }
     },
     "LexicalClass": {

@@ -278,7 +278,8 @@ export const rulesExplorer = (course: CourseView, source: LexiconSource): RulesE
   return explorer;
 };
 
-const detailsOf = (error: RealiseError): ExploredError["details"] => {
+/** A realisation's error as code: its kind's details (the rules explorer's, the phrase explorer's). */
+export const detailsOf = (error: RealiseError): ExploredError["details"] => {
   switch (error.kind) {
     case "unknown-lexeme":
     case "form":
@@ -303,6 +304,8 @@ const detailsOf = (error: RealiseError): ExploredError["details"] => {
         ...(error.has === undefined ? [] : [{ key: "has", value: cellKey(error.has) }]),
         ...(error.at === undefined ? [] : [{ key: "at", value: error.at }]),
         ...(error.lacks === undefined ? [] : [{ key: "lacks", value: error.lacks.join(" | ") }]),
+        ...(error.stored === undefined ? [] : [{ key: "stored", value: String(error.stored) }]),
+        ...(error.rel === undefined ? [] : [{ key: "rel", value: error.rel }]),
       ];
     case "twice":
       return [

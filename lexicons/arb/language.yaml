@@ -32,6 +32,7 @@ dimensions:
 lexical:
   NOUN:
   - Gender
+  - Animacy
 requires:
   VERB:
   - VerbForm
@@ -48,6 +49,9 @@ requires:
   - Case
   - Definite
 features:
+  Animacy:
+  - Hum
+  - Nhum
   Aspect:
   - Perf
   - Imp
@@ -80,6 +84,78 @@ features:
   - Part
   Voice:
   - Pass
+defaults:
+- id: not-human
+  when:
+    pos: NOUN
+  gives:
+    Animacy: Nhum
+  notes:
+    en: 'A noun names no person unless its entry says Animacy: Hum (rajul, imraʾa, ṭālib): what agreement with a plural reads.'
+phrase:
+  ADJ:
+    'on':
+      rel: amod
+      at: after
+      pos:
+      - NOUN
+      - PROPN
+      has:
+        Number: Plur
+        Animacy: Nhum
+        Definite: Def,Ind
+      agrees:
+      - Case
+      - Definite
+      as:
+        Gender: Fem
+        Number: Sing
+      or:
+      - rel: amod
+        pos:
+        - NOUN
+        - PROPN
+        has:
+          Definite: Def,Ind
+        agrees:
+        - Gender
+        - Number
+        - Case
+        - Definite
+    notes:
+      en: 'An adjective merges onto its noun''s phrase after it, sharing its gender, number, case and definiteness; onto a plural that names no person it is feminine singular (deflected agreement: kutubun jadīdatun), the dual agreeing as it is. A phrase whose definiteness is still Cons (a construct with no owner) takes none.'
+  NOUN:
+    'on':
+      rel: nmod:poss
+      at: after
+      pos:
+      - NOUN
+      - ADJ
+      has:
+        Definite: Cons
+      as:
+        Case: Gen
+      brings:
+      - Definite
+    notes:
+      en: 'An owner merges onto a construct after it, in the genitive, and brings its definiteness onto the construct''s phrase: kitābu l-waladi l-jadīdu, kitābu waladin jadīdun.'
+  PROPN:
+    'on':
+      rel: nmod:poss
+      at: after
+      pos:
+      - NOUN
+      - ADJ
+      has:
+        Definite: Cons
+      as:
+        Case: Gen
+      brings:
+      - Definite
+    realises:
+      Definite: Def
+    notes:
+      en: 'A name owns as a noun does, and the phrase it heads is definite, whether or not it takes tanwīn (muḥammadun, fāṭimatu): kitābu muḥammadin l-jadīdu.'
 notation:
   vowels:
     a: َ
@@ -96,7 +172,7 @@ notation:
   none: ْ
   order: "[ّ ً ٌ ٍ َ ِ ُ ْ ٰ \u06df]"
   sets:
-    C: '[ءبت-غف-نهوي]'
+    C: '[ءبةت-غف-نهوي]'
     SUN: '[تثدذرزسشصضطظلن]'
     TAN: '[ً ٌ ٍ]'
     UNIN: '[ٌ ٍ]'
