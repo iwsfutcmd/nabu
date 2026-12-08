@@ -9,8 +9,8 @@ the commits that changed them.
 What to check first:
 1. **The engine rule for a word in its citation cell** (§ Engine). It is the one change outside the data.
 2. **The new sentence in sk**, "Idem bez teba." No one has heard its clip.
-3. **mr's generator is stale.** mr's YAML was edited directly, so the next generator run would undo the pronoun
-   merge unless the specs are brought up to date first.
+3. ~~mr's generator is stale.~~ Fixed the same day: a run of the generator gives the committed course back (the
+   library's README says what differs, layout only).
 
 ## Tokens a listed form still writes
 
@@ -58,7 +58,7 @@ Notes on the counts:
   - αὐτός keeps the nouns' case and number in one ending.
 - **mr**
   - `dir` and `obl` merge onto PRON; 846 tokens list them.
-  - **The generator in the library is stale.** A STALE note is in nabu/notes/mr/generator/README.md.
+  - The generator in the library writes them too (brought up to date the same day).
 - **apc, hbo**
   - Neither has case on its pronouns, so nothing merges.
   - The personal pronouns' gender and number are now stored in the lexicon (apc enti, ento; hbo הִיא, אַתְּ, הֵם).
