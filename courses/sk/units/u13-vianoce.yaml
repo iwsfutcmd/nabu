@@ -305,7 +305,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, u nás áno.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: u, lexeme: u}, {surface: nás, lexeme: my, feats: {Case: Gen, Number: Plur}}, {surface: áno, lexeme: áno}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: u, lexeme: u}, {surface: nás, lexemes: [{lexeme: my, base: true}, {lexeme: gen}]}, {surface: áno, lexeme: áno}]
       translations:
         en: Yes, at our house we do.
   - line:

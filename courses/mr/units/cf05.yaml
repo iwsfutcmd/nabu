@@ -37,7 +37,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी इथे आहे.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आहे, lexemes: [{lexeme: as,
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
       reverse: मी इथे आहे.
   translations:
@@ -107,7 +107,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही घरात आहोत.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta,
               surface: त}], readings: {marathi-transcription: gharāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
       reverse: |-
         आम्ही घरात आहोत.
@@ -121,7 +121,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती मुंबईत आहे.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: मुंबईत, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मुंबईत, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
             {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: muṁbaīt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: ती मुंबईत आहे.
   translations:
@@ -132,7 +132,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही पुण्यात आहोत.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: पुण्यात, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: पुण्यात, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {
               lexeme: ta, surface: त}], readings: {marathi-transcription: puṇyāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
       reverse: |-
         आम्ही पुण्यात आहोत.
@@ -215,7 +215,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती माझ्याजवळ आहे.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: माझ्याजवळ, lexemes: [{lexeme: maza, surface: माझ्या, base: true},
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: माझ्याजवळ, lexemes: [{lexeme: maza, surface: माझ्या, base: true},
             {lexeme: m}, {lexeme: obl.sg}, {lexeme: javal, surface: जवळ}], readings: {marathi-transcription: mājhyājavaḷ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
           readings: {marathi-transcription: āhe}}]
       reverse: ती माझ्याजवळ आहे.
@@ -249,7 +249,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो आमच्यामागे आहे.
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आमच्यामागे, lexemes: [{lexeme: amca, surface: आमच्या, base: true},
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: आमच्यामागे, lexemes: [{lexeme: amca, surface: आमच्या, base: true},
             {lexeme: m}, {lexeme: obl.sg}, {lexeme: mage, surface: मागे}], readings: {marathi-transcription: āmcyāmāge}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
           readings: {marathi-transcription: āhe}}]
       reverse: |-

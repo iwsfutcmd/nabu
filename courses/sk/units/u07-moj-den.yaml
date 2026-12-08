@@ -351,7 +351,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, ponáhľam sa! A ty ideš do školy?
-          tokens: [{surface: Áno, lexeme: áno}, {surface: ponáhľam, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: ponáhľam, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: Yes, I'm in a hurry! And you're going to school?
   - line:
@@ -372,7 +372,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Večer som doma. A ty?
-          tokens: [{surface: Večer, lexeme: večer}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Večer, lexeme: večer}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}]
       translations:
         en: In the evening I'm at home. And you?
   - line:
@@ -380,7 +380,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja tiež. Ahoj!
-          tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: tiež, lexeme: tiež}, {surface: Ahoj, lexeme: ahoj}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: tiež, lexeme: tiež}, {surface: Ahoj, lexeme: ahoj}]
       translations:
         en: Me too. Bye!
   - choose:

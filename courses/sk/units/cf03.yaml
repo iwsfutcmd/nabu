@@ -207,7 +207,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja mám knihu.
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha,
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha,
               base: true}, {lexeme: acc.sg}]}]
       reverse: '[Ja] mám knihu'
   translations:
@@ -240,7 +240,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona má dom.
-      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dom, lexemes: [{
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dom, lexemes: [{
               lexeme: dom, base: true}, {lexeme: acc.sg}]}]
       reverse: Ona má dom
   translations:
@@ -255,7 +255,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: My máme auto.
-      tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: máme, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: auto, lexemes: [{lexeme: auto,
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: máme, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: auto, lexemes: [{lexeme: auto,
               base: true}, {lexeme: acc.sg}]}]
       reverse: '[My] máme auto'
   translations:
@@ -303,7 +303,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On nemá knihu.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: On nemá knihu
   translations:

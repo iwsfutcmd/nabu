@@ -144,7 +144,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kto je najlepší?
-      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najlepší, lexemes: [{lexeme: dobrý, base: true},
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najlepší, lexemes: [{lexeme: dobrý, base: true},
             {lexeme: sup}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
       reverse: Kto je najlepší
   translations:
@@ -322,7 +322,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aj ja!
-      tokens: [{surface: Aj, lexeme: aj}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Aj, lexeme: aj}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}]
       reverse: Aj ja
   translations:
     en: |-

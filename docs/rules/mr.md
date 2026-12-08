@@ -92,14 +92,14 @@ order the rules read them, each with its condition.
   द्या, प्या, जात). Every rule is REVIEW.
 - **नाही** has a present only (class `present-only`: the past and future lexemes are `none` after it; its past and
   future are other words, नव्हता, नसेल, which the course does not teach yet).
-- **Pronouns and demonstratives** choose their case on their tokens and list their forms (मी, मला, माझ्या-; तो, त्या-,
-  ती, तिला; हा, ह्या-), as the other converted courses' pronouns do. मी and आम्ही take no -ने (मी खाल्ले).
+- **Pronouns and demonstratives** merge their case (`dir`, `obl`, case alone: the owner, 2026-12-08) and list their forms (मी, मला, माझ्या-; तो, त्या-,
+  ती, तिला; हा, ह्या-), their number their own. मी and आम्ही take no -ने (मी खाल्ले).
 
 ## Irregulars to a minimum (2026-12-08)
 
 Listed forms went from 93 to 71, tokens written by a listed form from 1,064 to 1,013 (of 4,092). What is left is
 suppletion or a closed word: असणे's present आहे- with its own endings (502 tokens) and its past हो-; नाही (27); the
-pronouns and demonstratives, which choose their case (मी, तू, आम्ही, तुम्ही, कोण; तो, हा); the irregular pasts of
+pronouns' and demonstratives' suppletive forms (मी, तू, आम्ही, तुम्ही, कोण; तो, हा); the irregular pasts of
 D&W p. 81 (जा, हो, खा, कर, दे, ये, म्हण, पी); मुलगा's oblique मुला-, मुलगी's plural मुली; -चा's agreement.
 
 ## What waits for a reviewer

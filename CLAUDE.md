@@ -572,7 +572,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   brought on its tokens by `masc` or `fem` where its entry says `chooses: [Gender]` (tío, tía). A noun's token lists its
   number's lexeme (casa + `sg`); every agreeing adjective, determiner and numeral lists a gender and a number by its
   agreement in the line (mi casa: mi + `fem` + `sg`), never by its ending alone; a new sentence's tokens need them.
-  Pronouns choose theirs (ella's gender and number and ustedes', nos', ellos' number are their own); lo and le standing
+  Pronouns store theirs (ella's gender and number and ustedes', nos', ellos' number are their own); lo and le standing
   alone list theirs (la: lo + `fem` + `sg`; les: le + `pl`), beside a verb they choose them (buscarlos).
 - es-Latn/standard: a missing accent is CORRECT_MARKS; one that spells another word of the course is WRONG_WORD
   (`marks.distinguishes`, the grader's lexicon). ñ is a letter, not a mark.
@@ -927,7 +927,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   page images); manc.hu (the owner's account) only after its terms and each text's rights are read.
 - Merges from the start: a verb is its stem and one lexeme bringing its form (-mbi, -ha, -ra, -rakū, -hakū, -me, -fi,
   -ci, -ki, -kini, the bare stem), its allomorph by the verb's class (`e`, `o` for harmony; `ka`, `ke`, `ko`); the case
-  words are words of their own; pronouns choose their case, every form listed. A new verb needs its classes.
+  words are words of their own; a pronoun's forms are listed. A new verb needs its classes.
 - English "we" takes be and muse alike unless the English says which ("let's", "you and I": muse); si and suwe are
   tagged `addressee: sg|pl`.
 - Every unit, the lexicon and conformance/realise-mnc.json, spell-mnc.json are the generator's (library:
@@ -949,7 +949,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   gender zero first (`m`, `f`, `n`), a verb its form (`prs`, `pst`, `fut`, `inf`, `ipfv`, `cvb`, `sup`, `imp.sg`,
   `imp.pl`) and, if finite, its person (`1sg` … `3pl`); a postposition (-ला, -त, -ने, -चा …) is a clitic word on the
   oblique (ADR 0166), listed with its own surface and its base with the letters before it (घरात: घरा + त), so it
-  stays a lexeme of the token. Pronouns choose their case. Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
+  stays a lexeme of the token. A pronoun merges its case (`dir`, `obl`; the owner, 2026-12-08). Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
 - The verb says a speaker's and a listener's gender (मी जातो, जाते): such sentences are tagged and drafted for both,
   तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
   take no -ने.
@@ -1191,10 +1191,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   lexemes that bring it (core `mergeFor`, `realise` by cell); a cell none inflects (`Realisation.inflected`: writes a
   letter, chooses the stem, or is a zero beside forms it writes elsewhere) is no-rule when strict, unless the
   citation. `on.or` names further hosts (apc -e: an adjective or a noun, a verb only as its participle); a base's
-  `requires: []` is a word that never inflects. Pronouns, demonstratives, phrase interjections and the dual's base
-  still choose values (REVIEW). A new apc sentence's tokens list lexemes, never `feats` on a verb, adjective or noun.
+  `requires: []` is a word that never inflects. Demonstratives, phrase interjections and the dual's base still choose
+  values; a pronoun's gender and number are its own, stored (enti, ento; REVIEW). A new apc sentence's tokens list lexemes, never `feats` on a verb, adjective or noun.
   The compiler's `token.chosen-value` (error) catches a base that chooses a value some bound lexeme brings onto its part
-  of speech, in every merging language; pronouns, demonstratives (`PronType=Dem`) and phrase lexemes are let through.
+  of speech, in every merging language; demonstratives (`PronType=Dem`) and phrase lexemes are let through, and a pronoun
+  merges its case like any word (the owner, 2026-12-08: its own values stored or in `chooses`).
 - uz merges (2026-11-28, docs/rules/uz.md): as chg, its suffixes say what they merge onto (stem + plural + possessive +
   case; a verb's negative, one tense or mood, then its person), a noun, name or pronoun requires a case, a verb a form,
   a finite tense a person; the zeros are `nom`, `p3` (keldi) and `imp.sg` (ich!), the infinitive -moq is `inf`. Its
@@ -1214,8 +1215,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   shape is named apart from the wayyiqtol's: its endings and dagesh lene onto Aspect=Perf with no tense or Tense=Fut
   (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`; the prefixes likewise onto the
   yiqtol or the wayyiqtol only (`has: {Aspect: Imp, Mood: Ind}`, no tense, or Tense=Past), whose vav states `outside:
-  [Person]`. `jus`, `coh` stand for whole stored forms (no person named); pronouns and demonstratives still choose
-  values (REVIEW).
+  [Person]`. `jus`, `coh` stand for whole stored forms (no person named); a pronoun's gender and number are its
+  own (stored); demonstratives still choose values (REVIEW).
 - bar merges (2026-11-29, docs/rules/bar.md): its realisation rules are affixes' allomorphs now. A verb's tense or mood
   is a zero (`pres`; `past` and `sub` only after their classes' verbs) and the person an ending (`1sg` … `3pl`; 3sg ∅
   after a past and in the modals); the command is `imp.sg`/`imp.pl`; `ptcp` is a circumfix (g- … -t, an allomorph's
@@ -1229,8 +1230,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   animacy (`anim`, `inan`), zeros before it; `cmp` -š-, `sup` naj- … -š- (a circumfix). A verb takes `pres` or `fut`
   (byť, ísť) and a person ending by paradigm, or `imp.2sg`/`imp.2pl`/`imp.1pl`, `pst.m`/`f`/`n`/`pl`, `pass`, `inf`;
   `neg` ne- before it (no rewrite); by `cnd`. A defective class is `none` (plural-only, no-degree, no-imperative; poď
-  is `imperative-only`). The pronouns still choose their values (ja's number is its own; kto has no number). A new sk
-  token lists its lexemes, never `feats` on its base (but a pronoun's).
+  is `imperative-only`). A pronoun merges its case (`nom` … `ins`, case alone: its number is its own, stored or
+  in `chooses`: on, ona, ono; the owner, 2026-12-08). A new sk token lists its lexemes, never `feats` on its base.
 - grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
   the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
   token's base lexeme's own form, the lemma (`ends`, `endsIn`), with blocking off too (it is no class): the middle
@@ -1239,16 +1240,16 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `mid` for Voice=Mid. A nominal takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`), an
   agreeing word (and παῖς) a gender zero first (`masc`, `fem`, `neut`), a comparable adjective `cmp`; the second
   declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
-  pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς still choose their case, their number their own (REVIEW). A new grc token lists its
-  lexemes, never `feats` on its base (but a personal pronoun's).
+  pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς merge their case (`nom`, `dat`, `acc`: case alone), their number their own (the owner,
+  2026-12-08; REVIEW). A new grc token lists its lexemes, never `feats` on its base.
 - es merges (2026-12-01, docs/rules/es.md): its twelve realisation rules are affixes' allomorphs, written from them in
   the rules' order. A verb takes a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`,
   `imp`; `neg` after `imp`: no hables), then its person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves
   the person out: era, sería), by a strong past's class, then the lemma's -ar, -er or -ir (allomorph `base`), then hay's
   nothing; or `inf`, `ger`, `part` (-o; where it agrees, its gender writes the vowel). An adjective, a determiner, a
   numeral, a noun that chooses its gender and lo and le take `masc`, `fem` or `neut` (`none` but after este, ese), then
-  `sg` or `pl`; a noun `sg` or `pl`. The pronouns but lo and le still choose (most their own values). A new es token
-  lists its lexemes, never `feats` on its base (but a pronoun's).
+  `sg` or `pl`; a noun `sg` or `pl`. The pronouns but lo and le choose only values of their own (stored or in `chooses`).
+  A new es token lists its lexemes, never `feats` on its base (but a pronoun's own values).
 - yue, lzh and tok merge (2026-12-01, docs/rules/yue.md, lzh.md, tok.md): none inflects, so each states `requires: {}`
   (the schema allows it for this; a category it names still requires something) and every token stands in its
   citation cell as before. yue's 哋 (`pl`) says it merges onto a pronoun (`on: {at: after, pos: [PRON]}`) and is

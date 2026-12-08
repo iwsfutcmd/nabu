@@ -377,13 +377,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي معلّمة؟
-      tokens: [{surface: إنتي, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: معلّمة, lexemes: [{lexeme: m3allem, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: معلّمة, lexemes: [{lexeme: m3allem, base: true}, {lexeme: fs}]}]
       reverse: |-
         [(إنتي|إنتِ)] معلّمة
         إنتي أستاذة
     apc-Latn/arabizi:
       text: enti m3allme?
-      tokens: [{surface: enti, lexeme: enti, feats: {Gender: Fem, Number: Sing}}, {surface: m3allme, lexemes: [{lexeme: m3allem, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: enti, lexeme: enti}, {surface: m3allme, lexemes: [{lexeme: m3allem, base: true}, {lexeme: fs}]}]
       reverse: |-
         [(enti|inti)] (m3allme|m3alme|mo3allme|m3allmi)
         enti esteze
@@ -434,13 +434,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هي بعدها مريضة.
-      tokens: [{surface: هي, lexeme: hiyye, feats: {Gender: Fem, Number: Sing}}, {surface: بعدها, lexemes: [{lexeme: ba3d.still, surface: بعد, base: true}, {lexeme: poss-3fs, surface: ها}]}, {surface: مريضة, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: بعدها, lexemes: [{lexeme: ba3d.still, surface: بعد, base: true}, {lexeme: poss-3fs, surface: ها}]}, {surface: مريضة, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
       reverse: |-
         هي (بعدها|بعدا) مريضة
         بعدها مريضة
     apc-Latn/arabizi:
       text: hiyye ba3da mrida.
-      tokens: [{surface: hiyye, lexeme: hiyye, feats: {Gender: Fem, Number: Sing}}, {surface: ba3da, lexemes: [{lexeme: ba3d.still, surface: ba3d, base: true}, {lexeme: poss-3fs, surface: a}]}, {surface: mrida, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: ba3da, lexemes: [{lexeme: ba3d.still, surface: ba3d, base: true}, {lexeme: poss-3fs, surface: a}]}, {surface: mrida, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
       reverse: |-
         (hiyye|hiye|hiya|heyye) (ba3da|ba3eda|ba3dha) (mrida|mreeda|marida|mride)
         ba3da mrida

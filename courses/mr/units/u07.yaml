@@ -46,7 +46,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी काल पुण्याला गेलो.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: पुण्याला, lexemes: [{
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: पुण्याला, lexemes: [{
               lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: गेलो, lexemes: [{lexeme: ja, base: true}, {
               lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: gelo}}]
       reverse: |-
@@ -60,7 +60,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती काल मुंबईला गेली.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: मुंबईला,
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: मुंबईला,
           lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: गेली, lexemes: [{lexeme: ja, base: true},
             {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: gelī}}]
       reverse: |-
@@ -74,7 +74,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही बाजारात गेलो.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: बाजारात, lexemes: [{lexeme: bajar, surface: बाजारा, base: true}, {lexeme: obl.sg}, {
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: बाजारात, lexemes: [{lexeme: bajar, surface: बाजारा, base: true}, {lexeme: obl.sg}, {
               lexeme: ta, surface: त}], readings: {marathi-transcription: bājārāt}}, {surface: गेलो, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: gelo}}]
       reverse: |-
         आम्ही बाजारात गेलो.
@@ -89,7 +89,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू कुठे गेलीस?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: गेलीस, lexemes: [
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: गेलीस, lexemes: [
             {lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 2sg}], readings: {marathi-transcription: gelīs}}]
       reverse: |-
         तू कुठे गेलीस?
@@ -102,7 +102,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो शाळेत गेला.
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {
               lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: गेला, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {
             marathi-transcription: gelā}}]
       reverse: तो शाळेत गेला.
@@ -114,7 +114,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्या मंदिरात गेल्या.
-      tokens: [{surface: त्या, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Plur}, readings: {marathi-transcription: tyā}}, {surface: मंदिरात, lexemes: [{lexeme: mandir, surface: मंदिरा, base: true},
+      tokens: [{surface: त्या, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: tyā}}, {surface: मंदिरात, lexemes: [{lexeme: mandir, surface: मंदिरा, base: true},
             {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: maṁdirāt}}, {surface: गेल्या, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3pl}], readings: {
             marathi-transcription: gelyā}}]
       reverse: |-
@@ -142,7 +142,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू कधी आलास?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: आलास, lexemes: [{
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: आलास, lexemes: [{
               lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: ālās}}]
       reverse: |-
         तू कधी आलास?
@@ -157,7 +157,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी सकाळी आले.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: आले, lexemes: [
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: आले, lexemes: [
             {lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: āle}}]
       reverse: |-
         मी सकाळी आले.
@@ -170,7 +170,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ते काल आले.
-      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: आले,
+      tokens: [{surface: ते, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: te}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: आले,
           lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: āle}}]
       reverse: |-
         ते काल आले.
@@ -199,7 +199,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुम्ही काल आलात का?
-      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: आलात, lexemes: [
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: आलात, lexemes: [
             {lexeme: ye, base: true}, {lexeme: pst}, {lexeme: 2pl}], readings: {marathi-transcription: ālāt}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: |-
         तुम्ही काल आलात का?
@@ -215,7 +215,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: काल मी घरी होते.
-      tokens: [{surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: घरी, lexeme: ghari, readings: {
+      tokens: [{surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: घरी, lexeme: ghari, readings: {
             marathi-transcription: gharī}}, {surface: होते, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: hote}}]
       reverse: |-
         काल मी घरी होते.
@@ -228,7 +228,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती आजारी होती.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}},
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}},
         {surface: होती, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: hotī}}]
       reverse: ती आजारी होती.
   translations:
@@ -239,7 +239,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही तिथे होतो.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: होतो, lexemes: [
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: होतो, lexemes: [
             {lexeme: as, base: true}, {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: hoto}}]
       reverse: |-
         आम्ही तिथे होतो.
@@ -254,7 +254,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू काल कुठे होतास?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: कुठे, lexeme: kuthe, readings: {
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: कुठे, lexeme: kuthe, readings: {
             marathi-transcription: kuṭhe}}, {surface: होतास, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: hotās}}]
       reverse: |-
         तू काल कुठे होतास?
@@ -268,7 +268,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो काल शाळेत होता.
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: शाळेत,
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: शाळेत,
           lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: होता, lexemes: [{lexeme: as, base: true},
             {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: hotā}}]
       reverse: |-
@@ -296,7 +296,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी सकाळी लवकर उठले.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: लवकर, lexeme: lavkar,
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: लवकर, lexeme: lavkar,
           readings: {marathi-transcription: lavkar}}, {surface: उठले, lexemes: [{lexeme: uth, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: uṭhle}}]
       reverse: |-
         मी सकाळी लवकर उठले.
@@ -309,7 +309,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ते खुर्च्यांवर बसले.
-      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: खुर्च्यांवर, lexemes: [{lexeme: khurci, surface: खुर्च्यां, base: true},
+      tokens: [{surface: ते, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: te}}, {surface: खुर्च्यांवर, lexemes: [{lexeme: khurci, surface: खुर्च्यां, base: true},
             {lexeme: obl.pl}, {lexeme: var, surface: वर}], readings: {marathi-transcription: khurcyāṁvar}}, {surface: बसले, lexemes: [{lexeme: bas, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}],
           readings: {marathi-transcription: basle}}]
       reverse: |-
@@ -337,7 +337,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती टेबलाजवळ बसली.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: टेबलाजवळ, lexemes: [{lexeme: tebal, surface: टेबला, base: true},
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: टेबलाजवळ, lexemes: [{lexeme: tebal, surface: टेबला, base: true},
             {lexeme: obl.sg}, {lexeme: javal, surface: जवळ}], readings: {marathi-transcription: ṭebalājavaḷ}}, {surface: बसली, lexemes: [{lexeme: bas, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}],
           readings: {marathi-transcription: baslī}}]
       reverse: ती टेबलाजवळ बसली.
@@ -349,7 +349,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही काल उशिरा झोपलो.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: उशिरा, lexeme: ushira,
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: उशिरा, lexeme: ushira,
           readings: {marathi-transcription: uśirā}}, {surface: झोपलो, lexemes: [{lexeme: jhop, base: true}, {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: jhoplo}}]
       reverse: |-
         आम्ही काल उशिरा झोपलो.
@@ -365,7 +365,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तू कधी उठलीस?
-      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: उठलीस, lexemes: [
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: उठलीस, lexemes: [
             {lexeme: uth, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 2sg}], readings: {marathi-transcription: uṭhlīs}}]
       reverse: |-
         तू कधी उठलीस?
@@ -402,7 +402,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही समुद्राजवळ गेलो.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: समुद्राजवळ, lexemes: [{lexeme: samudra, surface: समुद्रा, base: true}, {lexeme: obl.sg},
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: समुद्राजवळ, lexemes: [{lexeme: samudra, surface: समुद्रा, base: true}, {lexeme: obl.sg},
             {lexeme: javal, surface: जवळ}], readings: {marathi-transcription: samudrājavaḷ}}, {surface: गेलो, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: gelo}}]
       reverse: |-
         आम्ही समुद्राजवळ गेलो.
@@ -415,8 +415,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: पावसात आम्ही घरी थांबलो.
-      tokens: [{surface: पावसात, lexemes: [{lexeme: paus, surface: पावसा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: pāvsāt}}, {surface: आम्ही, lexeme: amhi,
-          feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: थांबलो, lexemes: [{lexeme: thamb, base: true},
+      tokens: [{surface: पावसात, lexemes: [{lexeme: paus, surface: पावसा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: pāvsāt}}, {surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: थांबलो, lexemes: [{lexeme: thamb, base: true},
             {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: thāṁblo}}]
       reverse: |-
         पावसात आम्ही घरी थांबलो.
@@ -451,7 +450,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: काय झाले?
-      tokens: [{surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: झाले, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
+      tokens: [{surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: झाले, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
             marathi-transcription: jhāle}}]
       reverse: काय झाले?
   translations:
@@ -462,8 +461,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याला काय झाले?
-      tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
-        {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: झाले, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
+      tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
+        {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: झाले, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
             marathi-transcription: jhāle}}]
       reverse: त्याला काय झाले?
   translations:
@@ -476,7 +475,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी उशिरा आलो.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {marathi-transcription: uśirā}}, {surface: आलो, lexemes: [
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {marathi-transcription: uśirā}}, {surface: आलो, lexemes: [
             {lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: ālo}}]
       reverse: मी उशिरा आलो.
   translations:
@@ -487,7 +486,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती आजारी झाली.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}},
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}},
         {surface: झाली, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: jhālī}}]
       reverse: ती आजारी झाली.
   translations:
@@ -537,10 +536,10 @@ stories:
       forms:
         mr-Deva/standard:
           text: नेहा, तू काल शाळेत आली नाहीस. काय झाले?
-          tokens: [{surface: नेहा, lexemes: [{lexeme: neha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nehā}}, {surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}},
+          tokens: [{surface: नेहा, lexemes: [{lexeme: neha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nehā}}, {surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}},
             {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {
                 marathi-transcription: śāḷet}}, {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}}, {surface: नाहीस, lexemes: [
-                {lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: nāhīs}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}},
+                {lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: nāhīs}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}},
             {surface: झाले, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: jhāle}}]
       translations:
         en: Neha, you didn't come to school yesterday. What happened?
@@ -549,8 +548,8 @@ stories:
       forms:
         mr-Deva/standard:
           text: मी आजारी होते. मी घरी होते.
-          tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: होते, lexemes: [
-                {lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: hote}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}},
+          tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: होते, lexemes: [
+                {lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: hote}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}},
             {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: होते, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: hote}}]
       translations:
         en: I was ill. I was at home.
@@ -559,7 +558,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: आता तू आजारी आहेस का?
-          tokens: [{surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: आजारी, lexeme: ajari,
+          tokens: [{surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: आजारी, lexeme: ajari,
               readings: {marathi-transcription: ājārī}}, {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}, {surface: का, lexeme: ka.q,
               readings: {marathi-transcription: kā}}]
       translations:
@@ -569,8 +568,7 @@ stories:
       forms:
         mr-Deva/standard:
           text: नाही, आता मी आजारी नाही. काल खूप पाऊस पडला.
-          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: मी, lexeme: mi, feats: {Case: Nom},
-              readings: {marathi-transcription: mī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 1sg}],
+          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 1sg}],
               readings: {marathi-transcription: nāhī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: पाऊस,
               lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला, lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}],
               readings: {marathi-transcription: paḍlā}}]
@@ -583,7 +581,7 @@ stories:
           text: हो. बस उशिरा आली आणि मी उशिरा शाळेत आलो.
           tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: बस, lexemes: [{lexeme: bas.bus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bas}},
             {surface: उशिरा, lexeme: ushira, readings: {marathi-transcription: uśirā}}, {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}},
-            {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {
+            {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {
                 marathi-transcription: uśirā}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}},
             {surface: आलो, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: ālo}}]
       translations:

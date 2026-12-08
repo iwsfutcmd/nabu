@@ -257,7 +257,8 @@ unaccounted).
 
 ### Still choosing values (REVIEW)
 
-- The pronouns and demonstratives (אַתְּ, הֵם, זֹאת, אֵלֶּה: 33 tokens) choose their gender and number, as apc's do.
+- The demonstratives (זֹאת, אֵלֶּה) choose their gender and number; a personal pronoun's are its own, stored (אַתְּ,
+  הִיא, הֵם, אַתֶּם, אֲנַחְנוּ; the owner, 2026-12-08).
 - The jussive's and cohortative's tokens name no person (above): `jus` and `coh` stand for their whole stored forms;
   naming the person would let the prefixes merge with them.
 - לִשְׂחוֹק (u20) names nothing, so its verb has no form (incomplete): an infinitive, `inf`, if the owner agrees.

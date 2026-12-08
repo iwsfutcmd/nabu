@@ -24,6 +24,9 @@ dimensions:
 lexical:
   NOUN: [Animacy, Gender]
   PROPN: [Animacy, Gender]
+  # A pronoun's gender, number and animacy are its own (ja, my; on, ona, ono), stored or chosen on its tokens; its
+  # case is a lexeme merged with it (the owner, 2026-12-08). REVIEW.
+  PRON: [Animacy, Gender, Number]
   VERB: [Aspect]
 citation:
   NOUN: {Case: Nom, Number: Sing}

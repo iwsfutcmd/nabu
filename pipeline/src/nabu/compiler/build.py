@@ -1456,8 +1456,9 @@ def _chosen_values(ctx: Ctx, sites: list[lexical_forms.Site]) -> None:
     lexeme of the language brings onto that part of speech is a value no lexeme of the token
     brings (`token.chosen-value`): left over from before the language merged (apc's خريف with
     Number=Sing where its Arabizi merges sg). Values the base's entry `chooses`, has of itself, or
-    another lexeme of the token brings (the dual's base) are not asked about, nor a pronoun's, a
-    demonstrative's or a phrase lexeme's."""
+    another lexeme of the token brings (the dual's base) are not asked about, nor a demonstrative's
+    or a phrase lexeme's. A pronoun is asked like any word: its case is merged (the owner,
+    2026-12-08)."""
     if ctx.lang.declared.requires is None:
         return
     bringers: dict[str, set[tuple[str, str]]] = {}
@@ -1479,11 +1480,12 @@ def _chosen_values(ctx: Ctx, sites: list[lexical_forms.Site]) -> None:
         if entry is None or entry.pos is None:
             continue
         pos = _plain(entry.pos)
-        # Pronouns and demonstratives still choose their values (es nosotros, apc hayde, hbo הִיא and
-        # זֹאת, a DET: REVIEW), and a phrase lexeme's tokens hold the phrase's (apc kell sene, es
-        # tener que).
+        # Demonstratives still choose their values (apc hayde, hbo זֹאת, a DET: REVIEW), and a phrase
+        # lexeme's tokens hold the phrase's (apc kell sene, es tener que). A pronoun merges its case
+        # like any word (the owner, 2026-12-08); a value it has of its own but its tokens set (es
+        # nosotros, sk on's gender) is in its entry's `chooses`.
         demonstrative = _plain(dict(entry.feats or {}).get("PronType", "")) == "Dem"
-        if pos == "PRON" or demonstrative or _is_phrase(ctx, str(base["lexeme"])):
+        if demonstrative or _is_phrase(ctx, str(base["lexeme"])):
             continue
         own = {str(f) for f in dict(entry.feats or {})}
         chooses = {str(f) for f in (entry.chooses or [])}

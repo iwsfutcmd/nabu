@@ -129,6 +129,13 @@ lexemes:
   notes: {en: 'Chcem, aby si prišiel: I want you to come.'}
   form: aby
   spelled: {sk-Latn/standard: [aby]}
+- id: lexeme:acc
+  realises: {Case: Acc}
+  'on': {at: after, pos: [PRON]}
+  gloss: {en: 'the object (accusative): a pronoun''s case'}
+  notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:acc.pl
   realises: {Case: Acc, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
@@ -499,6 +506,13 @@ lexemes:
   gloss: {en: 'present, gift'}
   form: darček
   spelled: {sk-Latn/standard: [darček]}
+- id: lexeme:dat
+  realises: {Case: Dat}
+  'on': {at: after, pos: [PRON]}
+  gloss: {en: 'to, for (dative): a pronoun''s case'}
+  notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:dat.pl
   realises: {Case: Dat, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
@@ -834,6 +848,13 @@ lexemes:
   gloss: {en: 'sofa, couch'}
   form: gauč
   spelled: {sk-Latn/standard: [gauč]}
+- id: lexeme:gen
+  realises: {Case: Gen}
+  'on': {at: after, pos: [PRON]}
+  gloss: {en: 'of (genitive): a pronoun''s case'}
+  notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:gen.pl
   realises: {Case: Gen, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
@@ -1069,6 +1090,13 @@ lexemes:
   gloss: {en: 'the infinitive: to … (robiť), as the verb is cited'}
   allomorphs:
   - {form: ''}  # REVIEW: the lexical form is the infinitive, its theme and -ť (Mistrík p. 77-78)
+- id: lexeme:ins
+  realises: {Case: Ins}
+  'on': {at: after, pos: [PRON]}
+  gloss: {en: 'with, by (instrumental): a pronoun''s case'}
+  notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:ins.pl
   realises: {Case: Ins, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
@@ -1147,7 +1175,7 @@ lexemes:
   spelled: {sk-Latn/standard: [izba]}
 - id: lexeme:ja
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, PronType: Prs}
   gloss: {en: I; me}
   notes: {en: 'Usually left out: the verb says who (som, I am). Said for emphasis or contrast.'}
   form: ja
@@ -1515,6 +1543,13 @@ lexemes:
   gloss: {en: letter; leaf}
   form: list
   spelled: {sk-Latn/standard: [list]}
+- id: lexeme:loc
+  realises: {Case: Loc}
+  'on': {at: after, pos: [PRON]}
+  gloss: {en: 'about, in, on (locative): a pronoun''s case'}
+  notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:loc.pl
   realises: {Case: Loc, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
@@ -1751,7 +1786,7 @@ lexemes:
   spelled: {sk-Latn/standard: [musieť]}
 - id: lexeme:my
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Plur, PronType: Prs}
   gloss: {en: we; us}
   form: my
   citation: {Case: Nom, Number: Plur}
@@ -1919,6 +1954,13 @@ lexemes:
   spelled: {sk-Latn/standard: [nič]}
   forms:
   - {feats: {Case: Acc}, form: nič, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+- id: lexeme:nom
+  realises: {Case: Nom}
+  'on': {at: after, pos: [PRON]}
+  gloss: {en: 'the subject (nominative): a pronoun''s case'}
+  notes: {en: 'A pronoun''s number is its own (ja, my), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: mne, ma, mnou (Mistrík pp. 55-57). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:nom.pl
   realises: {Case: Nom, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
@@ -2102,7 +2144,8 @@ lexemes:
   spelled: {sk-Latn/standard: [okolo]}
 - id: lexeme:on
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Gender: Masc, PronType: Prs}
+  chooses: [Animacy, Number]
   gloss: {en: he; it (masculine)}
   form: 'on'
   spelled: {sk-Latn/standard: ['on']}
@@ -2131,7 +2174,8 @@ lexemes:
   - {feats: {Case: Ins, Gender: Masc, Number: Plur}, form: nimi, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:ona
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Gender: Fem, PronType: Prs}
+  chooses: [Number]
   gloss: {en: she; it (feminine)}
   form: ona
   spelled: {sk-Latn/standard: [ona]}
@@ -2156,7 +2200,8 @@ lexemes:
   - {feats: {Case: Ins, Gender: Fem, Number: Plur}, form: nimi, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:ono
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Gender: Neut, PronType: Prs}
+  chooses: [Number]
   gloss: {en: it (neuter)}
   form: ono
   spelled: {sk-Latn/standard: [ono]}
@@ -3147,7 +3192,7 @@ lexemes:
   spelled: {sk-Latn/standard: [tvoj]}
 - id: lexeme:ty
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, PronType: Prs}
   gloss: {en: you (one person you know well)}
   notes: {en: 'To family, friends, children and young people of your age. To anyone else, vy.'}
   form: ty
@@ -3445,7 +3490,7 @@ lexemes:
   spelled: {sk-Latn/standard: [vstávať]}
 - id: lexeme:vy
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Plur, PronType: Prs}
   gloss: {en: 'you (several people, or one person politely)'}
   notes: {en: 'To several people, and to one person you do not know well, or older than you: Ako sa máte?'}
   form: vy

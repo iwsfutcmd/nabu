@@ -12,7 +12,7 @@ nodes:
   introduces: []
 - id: sk.cf07.to-me
   kind: lesson
-  introduces: []
+  introduces: ['lexeme:dat']
 - id: sk.cf07.long
   kind: lesson
   introduces: []
@@ -22,6 +22,7 @@ nodes:
   - lexeme:s
   - lexeme:ins.sg
   - lexeme:pod
+  - lexeme:ins
 - id: sk.cf07.before-behind
   kind: lesson
   introduces:
@@ -31,6 +32,7 @@ nodes:
   - lexeme:nad
   - lexeme:medzi
   - lexeme:park
+  - lexeme:loc
 sentences:
 - id: s.cf07.1
   node: sk.cf07.me-you
@@ -41,7 +43,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím ťa.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}]
       reverse: Vidím ťa
   translations:
     en: |-
@@ -59,7 +61,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš ma?
-      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ma, lexeme: ja, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ma, lexemes: [{lexeme: ja, base: true}, {lexeme: acc}]}]
       reverse: Vidíš ma
   translations:
     en: |-
@@ -73,7 +75,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím ho.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ho, lexeme: 'on', feats: {Case: Acc, Number: Sing, Gender: Masc, Animacy: Anim}}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: acc}]}]
       reverse: Vidím ho
   translations:
     en: |-
@@ -87,7 +89,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím ju.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ju, lexeme: ona, feats: {Case: Acc, Number: Sing, Gender: Fem}}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}]
       reverse: Vidím ju
   translations:
     en: |-
@@ -101,7 +103,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidia nás.
-      tokens: [{surface: Vidia, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nás, lexeme: my, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Vidia, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nás, lexemes: [{lexeme: my, base: true}, {lexeme: acc}]}]
       reverse: Vidia nás
   translations:
     en: |-
@@ -119,7 +121,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Píšem ti.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}]
       reverse: Píšem ti
   translations:
     en: |-
@@ -134,7 +136,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Píše mi.
-      tokens: [{surface: Píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}]
       reverse: Píše mi
   translations:
     en: |-
@@ -149,7 +151,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovorím mu.
-      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexeme: 'on', feats: {Case: Dat, Number: Sing, Gender: Masc, Animacy: Anim}}]
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: dat}]}]
       reverse: Hovorím mu
   translations:
     en: |-
@@ -163,7 +165,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Píšeme jej.
-      tokens: [{surface: Píšeme, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: jej, lexeme: ona, feats: {Case: Dat, Number: Sing, Gender: Fem}}]
+      tokens: [{surface: Píšeme, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: jej, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: dat}]}]
       reverse: Píšeme jej
   translations:
     en: |-
@@ -177,7 +179,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čítam im.
-      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: im, lexeme: 'on', feats: {Case: Dat, Number: Plur, Gender: Masc, Animacy: Anim}}]
+      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: im, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: dat}]}]
       reverse: Čítam im
   translations:
     en: |-
@@ -191,7 +193,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mne?
-      tokens: [{surface: Mne, lexeme: ja, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Mne, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}]
       reverse: Mne
   translations:
     en: |-
@@ -223,8 +225,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Teba vidím, nie jeho.
-      tokens: [{surface: Teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}, {surface: vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nie, lexeme: nie}, {surface: jeho,
-          lexeme: 'on', feats: {Case: Acc, Number: Sing, Gender: Masc, Animacy: Anim}}]
+      tokens: [{surface: Teba, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}, {surface: vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nie, lexeme: nie}, {surface: jeho, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: acc}]}]
       reverse: Teba vidím nie jeho
   translations:
     en: |-
@@ -242,7 +243,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pre teba
-      tokens: [{surface: Pre, lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Pre, lexeme: pre}, {surface: teba, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}]
       reverse: Pre teba
   translations:
     en: For you
@@ -255,7 +256,7 @@ sentences:
     sk-Latn/standard:
       text: Kniha je pre mňa.
       tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre},
-        {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}]
+        {surface: mňa, lexemes: [{lexeme: ja, base: true}, {lexeme: acc}]}]
       reverse: Kniha je pre mňa
   translations:
     en: The book is for me.
@@ -271,7 +272,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem s tebou.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tebou, lexeme: ty, feats: {Case: Ins, Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true}, {lexeme: ins}]}]
       reverse: Idem s tebou
   translations:
     en: |-
@@ -289,7 +290,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideš so mnou?
-      tokens: [{surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: so, lexeme: s}, {surface: mnou, lexeme: ja, feats: {Case: Ins, Number: Sing}}]
+      tokens: [{surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true}, {lexeme: ins}]}]
       reverse: Ideš so mnou
   translations:
     en: |-
@@ -400,8 +401,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideme s nimi.
-      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: s, lexeme: s}, {surface: nimi, lexeme: 'on', feats: {Case: Ins, Number: Plur, Gender: Masc,
-            Animacy: Anim}}]
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: s, lexeme: s}, {surface: nimi, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: ins}]}]
       reverse: Ideme s nimi
   translations:
     en: |-
@@ -419,7 +419,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koho vidíš?
-      tokens: [{surface: Koho, lexeme: kto, feats: {Case: Acc}}, {surface: vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Koho, lexemes: [{lexeme: kto, base: true}, {lexeme: acc}]}, {surface: vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Koho vidíš
   translations:
     en: |-
@@ -453,8 +453,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On ide ku mi.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ku,
-          lexeme: k}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ku,
+          lexeme: k}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}]
       reverse: On ide ku mi
   translations:
     en: |-
@@ -475,7 +475,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: O čom hovoríte?
-      tokens: [{surface: O, lexeme: o}, {surface: čom, lexeme: čo, feats: {Case: Loc}}, {surface: hovoríte, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      tokens: [{surface: O, lexeme: o}, {surface: čom, lexemes: [{lexeme: čo, base: true}, {lexeme: loc}]}, {surface: hovoríte, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
       reverse: O čom hovoríte
   translations:
     en: |-

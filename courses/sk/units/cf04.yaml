@@ -15,6 +15,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:písať
+  - lexeme:acc
 - id: sk.cf04.do
   kind: lesson
   introduces:
@@ -39,7 +40,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja čítam.
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Ja] čítam'
   translations:
     en: |-
@@ -87,7 +88,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On číta.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: číta, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: číta, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: On číta
   translations:
     en: |-
@@ -102,7 +103,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: My čítame.
-      tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: čítame, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: čítame, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       reverse: '[My] čítame'
   translations:
     en: |-
@@ -150,7 +151,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona píše.
-      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Ona píše
   translations:
     en: |-
@@ -165,7 +166,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Oni píšu.
-      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: píšu, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: píšu, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       reverse: Oni píšu
   translations:
     en: |-
@@ -184,7 +185,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo píšeš?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: píšeš, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: píšeš, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Čo píšeš
   translations:
     en: |-
@@ -202,7 +203,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo robíš?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: robíš, lexemes: [{lexeme: robiť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: robíš, lexemes: [{lexeme: robiť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Čo robíš
   translations:
     en: |-
@@ -216,7 +217,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo robí brat?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: robí, lexemes: [{lexeme: robiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: robí, lexemes: [{lexeme: robiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
             {lexeme: nom.sg}]}]
       reverse: Čo robí brat
   translations:
@@ -323,7 +324,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On tiež nerobí.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: tiež, lexeme: tiež}, {surface: nerobí, lexemes: [{lexeme: neg}, {lexeme: robiť, base: true},
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: tiež, lexeme: tiež}, {surface: nerobí, lexemes: [{lexeme: neg}, {lexeme: robiť, base: true},
             {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: On tiež nerobí
   translations:
@@ -397,7 +398,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Oni idú tam.
-      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tam,
+      tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tam,
           lexeme: tam}]
       reverse: Oni idú tam
   translations:

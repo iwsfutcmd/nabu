@@ -9,7 +9,7 @@ title:
 cefr: A1
 nodes:
 - {id: grc.u05.yesterday, kind: lesson, introduces: ['lexeme:chthes', 'lexeme:katabaino', 'lexeme:aor', 'lexeme:peiraieus', 'lexeme:meta', 'lexeme:glaukon', 'lexeme:ariston']}
-- {id: grc.u05.he-said, kind: lesson, introduces: ['lexeme:phemi', 'lexeme:impf', 'lexeme:inf', 'lexeme:polemarchos', 'lexeme:perimeno', 'lexeme:keleuo']}
+- {id: grc.u05.he-said, kind: lesson, introduces: ['lexeme:phemi', 'lexeme:impf', 'lexeme:inf', 'lexeme:polemarchos', 'lexeme:perimeno', 'lexeme:keleuo', 'lexeme:acc']}
 - {id: grc.u05.wait, kind: lesson, introduces: ['lexeme:alla']}
 - {id: grc.u05.here-he-is, kind: lesson, introduces: ['lexeme:houtos', 'lexeme:opisthen']}
 - {id: grc.u05.we-will-wait, kind: lesson, introduces: ['lexeme:fut', 'lexeme:emi', 'lexeme:hos']}
@@ -181,7 +181,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Πολέμαρχος κελεύει ὑμᾶς περιμεῖναι.
-      tokens: [{surface: Πολέμαρχος, lexemes: [{lexeme: polemarchos, base: true}, {lexeme: nom.sg}], readings: {attic: Πολέμᾰρχος}}, {surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ὑμᾶς, lexeme: hymeis, feats: {Case: Acc, Number: Plur}, readings: {attic: ῡ̔μᾶς}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
+      tokens: [{surface: Πολέμαρχος, lexemes: [{lexeme: polemarchos, base: true}, {lexeme: nom.sg}], readings: {attic: Πολέμᾰρχος}}, {surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ὑμᾶς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: acc}], readings: {attic: ῡ̔μᾶς}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
       reverse: |-
         Πολέμαρχος κελεύει ὑμᾶς περιμεῖναι
         κελεύει ὑμᾶς [ὁ] Πολέμαρχος περιμεῖναι
@@ -199,7 +199,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: κελεύει σε περιμεῖναι.
-      tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: σε, lexeme: sy, feats: {Case: Acc, Number: Sing}, readings: {attic: σε}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
+      tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: σε, lexemes: [{lexeme: sy, base: true}, {lexeme: acc}], readings: {attic: σε}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
       reverse: |-
         κελεύει σε περιμεῖναι
         σε κελεύει περιμεῖναι
@@ -212,7 +212,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: κελεύω σε περιμεῖναι.
-      tokens: [{surface: κελεύω, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: κελεύω}}, {surface: σε, lexeme: sy, feats: {Case: Acc, Number: Sing}, readings: {attic: σε}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
+      tokens: [{surface: κελεύω, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: κελεύω}}, {surface: σε, lexemes: [{lexeme: sy, base: true}, {lexeme: acc}], readings: {attic: σε}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
       reverse: |-
         κελεύω σε περιμεῖναι
         σε κελεύω περιμεῖναι
@@ -259,7 +259,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: περιμένετε ἡμᾶς.
-      tokens: [{surface: περιμένετε, lexemes: [{lexeme: perimeno, base: true}, {lexeme: imp.2pl}], readings: {attic: περῐμένετε}}, {surface: ἡμᾶς, lexeme: hemeis, feats: {Case: Acc, Number: Plur}, readings: {attic: ἡμᾶς}}]
+      tokens: [{surface: περιμένετε, lexemes: [{lexeme: perimeno, base: true}, {lexeme: imp.2pl}], readings: {attic: περῐμένετε}}, {surface: ἡμᾶς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: acc}], readings: {attic: ἡμᾶς}}]
       reverse: |-
         περιμένετε ἡμᾶς
         ἡμᾶς περιμένετε
@@ -272,7 +272,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: περίμενέ με.
-      tokens: [{surface: περίμενέ, lexemes: [{lexeme: perimeno, base: true}, {lexeme: imp.2sg}], readings: {attic: περῐ́μενέ}}, {surface: με, lexeme: ego, feats: {Case: Acc, Number: Sing}, readings: {attic: με}}]
+      tokens: [{surface: περίμενέ, lexemes: [{lexeme: perimeno, base: true}, {lexeme: imp.2sg}], readings: {attic: περῐ́μενέ}}, {surface: με, lexemes: [{lexeme: ego, base: true}, {lexeme: acc}], readings: {attic: με}}]
       reverse: |-
         περίμενέ με
         ἐμὲ περίμενε
@@ -451,7 +451,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: κελεύει ὑμᾶς, ἔφη, Πολέμαρχος περιμεῖναι.
-          tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ὑμᾶς, lexeme: hymeis, feats: {Case: Acc, Number: Plur}, readings: {attic: ῡ̔μᾶς}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: Πολέμαρχος, lexemes: [{lexeme: polemarchos, base: true}, {lexeme: nom.sg}], readings: {attic: Πολέμᾰρχος}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
+          tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ὑμᾶς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: acc}], readings: {attic: ῡ̔μᾶς}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: Πολέμαρχος, lexemes: [{lexeme: polemarchos, base: true}, {lexeme: nom.sg}], readings: {attic: Πολέμᾰρχος}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
       translations:
         en: “Polemarchus tells you to wait,” he said.
   - line:

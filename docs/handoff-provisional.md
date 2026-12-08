@@ -94,7 +94,7 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
 - **sk** (2026-12-08, the session alone: the owner left it to Claude): 1,185 to 1,023 listed tokens: the pronominal
   declensions are classes (ten; pronominal-soft: môj, tvoj, náš, váš; pronominal-hard: jeden, všetok) and so are the
   numerals 2 to 4 (dva; tri: tri, štyri), from Mistrík p. 58-63. Left, the floor: byť, ísť and its compounds, the
-  personal pronouns (they still choose their case), kto and čo, tento, the verbs' present stems, the suppletive
+  personal pronouns (their case merged since 2026-12-08), kto and čo, tento, the verbs' present stems, the suppletive
   comparatives, človek, dieťa (docs/rules/sk.md, "Irregulars to a minimum").
 - **hbo** (explainer https://claude.ai/artifact/a68cbab0-da36-45d7-b170-a62e6d9d9249): 269 to 177 listed tokens
   (2026-12-06): הָלַךְ states `i-yod`; the owner's A to D: the article listed in its tokens, אָב/אָח class `construct-i`,

@@ -173,7 +173,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ešte niečo?
-      tokens: [{surface: Ešte, lexeme: ešte}, {surface: niečo, lexeme: niečo, feats: {Case: Acc}}]
+      tokens: [{surface: Ešte, lexeme: ešte}, {surface: niečo, lexemes: [{lexeme: niečo, base: true}, {lexeme: acc}]}]
       reverse: Ešte niečo
   translations:
     en: |-
@@ -206,7 +206,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem niečo sladké.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: niečo, lexeme: niečo, feats: {Case: Acc}}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: niečo, lexemes: [{lexeme: niečo, base: true}, {lexeme: acc}]}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}]
       reverse: (Chcem|Ja chcem) niečo sladké
   translations:
     en: I want something sweet.
@@ -234,7 +234,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý deň! Čo si prosíte?
-          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexeme: si.refl}, {surface: prosíte, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexeme: si.refl}, {surface: prosíte, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
       translations:
         en: Hello! What would you like?
   - line:
@@ -282,7 +282,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ešte niečo?
-          tokens: [{surface: Ešte, lexeme: ešte}, {surface: niečo, lexeme: niečo, feats: {Case: Acc}}]
+          tokens: [{surface: Ešte, lexeme: ešte}, {surface: niečo, lexemes: [{lexeme: niečo, base: true}, {lexeme: acc}]}]
       translations:
         en: Anything else?
   - line:

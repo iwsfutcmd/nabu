@@ -21,6 +21,7 @@ nodes:
   - lexeme:sestra
   - lexeme:áno
   - lexeme:nie
+  - lexeme:nom
 - id: sk.cf01.he-she
   kind: lesson
   introduces:
@@ -48,7 +49,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}]
       reverse: Ja
   translations:
     en: |-
@@ -62,7 +63,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja som.
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Ja som
   translations:
     en: |-
@@ -77,7 +78,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja som brat.
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brat, lexemes: [{lexeme: brat,
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brat, lexemes: [{lexeme: brat,
               base: true}, {lexeme: nom.sg}]}]
       reverse: '[Ja] som brat'
   translations:
@@ -96,7 +97,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ty si brat?
-      tokens: [{surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
+      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
             {lexeme: nom.sg}]}]
       reverse: '[Ty] si brat'
   translations:
@@ -109,7 +110,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja som sestra.
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra, lexemes: [{lexeme: sestra,
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra, lexemes: [{lexeme: sestra,
               base: true}, {lexeme: nom.sg}]}]
       reverse: '[Ja] som sestra'
   translations:
@@ -136,7 +137,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nie, ja som sestra.
-      tokens: [{surface: Nie, lexeme: nie}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra,
+      tokens: [{surface: Nie, lexeme: nie}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra,
           lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
       reverse: Nie ja som sestra
   translations:
@@ -151,7 +152,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On je brat.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
           lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}]
       reverse: On je brat
   translations:
@@ -166,7 +167,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona je sestra.
-      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sestra, lexemes: [
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sestra, lexemes: [
             {lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
       reverse: Ona je sestra
   translations:
@@ -181,7 +182,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ono je tu.
-      tokens: [{surface: Ono, lexeme: ono, feats: {Case: Nom, Number: Sing, Gender: Neut}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: Ono je tu
   translations:
     en: |-
@@ -224,7 +225,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: My sme tu.
-      tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: tu, lexeme: tu}]
       reverse: '[My] sme tu'
   translations:
     en: |-
@@ -241,7 +242,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vy ste tam.
-      tokens: [{surface: Vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: tam, lexeme: tam}]
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy, base: true}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: tam, lexeme: tam}]
       reverse: '[Vy] ste tam'
   translations:
     en: |-
@@ -255,7 +256,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Oni sú tu.
-      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu,
+      tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu,
           lexeme: tu}]
       reverse: Oni sú tu
   translations:
@@ -270,7 +271,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ony sú tam.
-      tokens: [{surface: Ony, lexeme: ona, feats: {Case: Nom, Number: Plur, Gender: Fem}}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tam, lexeme: tam}]
+      tokens: [{surface: Ony, lexemes: [{lexeme: ona, base: true, feats: {Number: Plur}}, {lexeme: nom}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tam, lexeme: tam}]
       reverse: Ony sú tam
   translations:
     en: |-
@@ -299,7 +300,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja nie som brat.
-      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brat,
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nie, lexeme: nie}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brat,
           lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}]
       reverse: '[Ja] nie som brat'
   translations:
@@ -314,7 +315,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On tu nie je.
-      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: tu, lexeme: tu}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť,
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: tu, lexeme: tu}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: |-
         On tu nie je
@@ -331,7 +332,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: My tam nie sme.
-      tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: tam, lexeme: tam}, {surface: nie, lexeme: nie}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: tam, lexeme: tam}, {surface: nie, lexeme: nie}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
             {lexeme: 1pl}]}]
       reverse: |-
         [My] tam nie sme
@@ -352,7 +353,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ty tu nie si?
-      tokens: [{surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: tu, lexeme: tu}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: tu, lexeme: tu}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: '[Ty] tu nie si'
   translations:
     en: |-

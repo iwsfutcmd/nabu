@@ -20318,6 +20318,90 @@
     }
    },
    "note": "μητέρα: their e-grade, accented on it (CGCG 4.63)."
+  },
+  {
+   "id": "realise/grc/pronoun/ego-acc",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ego",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:acc"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "με",
+     "status": "listed",
+     "listed": "lexeme:ego|form:Case=Acc;Number=Sing",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ego",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:acc",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Number": "Sing",
+      "PronType": "Prs",
+      "Case": "Acc"
+     }
+    }
+   },
+   "note": "με: ἐγώ + the accusative (the enclitic form the course writes), case alone (its number its own; the owner, 2026-12-08; CGCG 7.1). REVIEW."
+  },
+  {
+   "id": "realise/grc/pronoun/sy-dat",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:sy",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dat"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "σοι",
+     "status": "listed",
+     "listed": "lexeme:sy|form:Case=Dat;Number=Sing",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:sy",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:dat",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Number": "Sing",
+      "PronType": "Prs",
+      "Case": "Dat"
+     }
+    }
+   },
+   "note": "σοι: σύ + the dative (enclitic) (CGCG 7.1). REVIEW."
   }
  ]
 }

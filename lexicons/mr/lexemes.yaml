@@ -443,6 +443,13 @@ lexemes:
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: dhan_yavād
   spelled: {mr-Deva/standard: [धन्यवाद]}
+- id: lexeme:dir
+  realises: {Case: Nom}
+  'on': {at: after, pos: [PRON]}
+  gloss: {en: 'the direct case: the subject (a pronoun''s case)'}
+  notes: {en: 'A pronoun''s number is its own (मी, आम्ही), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: मी, तू, आम्ही (Deshpande & Salpekar 1991; Dhongade & Wali 2009). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:dir.pl
   realises: {Case: Nom, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}
@@ -1359,6 +1366,13 @@ lexemes:
   notes: {en: 'निघाला: set out. Deshpande & Salpekar (1991). REVIEW.'}
   form: nigh
   spelled: {mr-Deva/standard: [निघणे]}
+- id: lexeme:obl
+  realises: {Case: Obl}
+  'on': {at: after, pos: [PRON]}
+  gloss: {en: 'the oblique: the form before a postposition (a pronoun''s case)'}
+  notes: {en: 'A pronoun''s number is its own (मी, आम्ही), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: मला, तुला, आम्हाला: म-, तु-, आम्हा- (Deshpande & Salpekar 1991; Dhongade & Wali 2009). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:obl.pl
   realises: {Case: Obl, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}

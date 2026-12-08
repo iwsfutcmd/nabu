@@ -20338,6 +20338,105 @@
         }
       },
       "note": "štyroch (p. 63)."
+    },
+    {
+      "id": "realise/sk/pronoun/ja-dat",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ja",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dat"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "mne",
+          "status": "listed",
+          "listed": "lexeme:ja|form:Case=Dat;Number=Sing",
+          "steps": [],
+          "feats": {
+            "Number": "Sing",
+            "PronType": "Prs",
+            "Case": "Dat"
+          }
+        }
+      },
+      "note": "mne: ja + the dative, a case merged alone (its number its own; the owner, 2026-12-08; Mistrík pp. 55-57). REVIEW."
+    },
+    {
+      "id": "realise/sk/pronoun/ty-acc",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ty",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:acc"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "teba",
+          "status": "listed",
+          "listed": "lexeme:ty|form:Case=Acc;Number=Sing",
+          "steps": [],
+          "feats": {
+            "Number": "Sing",
+            "PronType": "Prs",
+            "Case": "Acc"
+          }
+        }
+      },
+      "note": "teba: ty + the accusative (Mistrík pp. 55-57). REVIEW."
+    },
+    {
+      "id": "realise/sk/pronoun/ja-ins",
+      "op": "realise-token",
+      "args": {
+        "op": "realise-token",
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ja",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ins"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "mnou",
+          "status": "listed",
+          "listed": "lexeme:ja|form:Case=Ins;Number=Sing",
+          "steps": [],
+          "feats": {
+            "Number": "Sing",
+            "PronType": "Prs",
+            "Case": "Ins"
+          }
+        }
+      },
+      "note": "mnou: ja + the instrumental (Mistrík pp. 55-57). REVIEW."
     }
   ]
 }

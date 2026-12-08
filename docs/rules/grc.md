@@ -346,5 +346,8 @@ Every change is REVIEW; CGCG's sections are in language.yaml beside each rule.
 - **What stays listed**: suppletion and closed words. The article's τ- stem and its four nominatives; εἰμί, πάρειμι,
   οἶδα, φημί's ἔφη, ἠμί's ἦ; the second and root aorists' and other irregular principal parts (κατέβην, ἐγενόμην,
   ἐλθ-, ἀφικ-, εἰπ-, ἀποδίδωμι's imperatives); γυνή (4.38), ἀνήρ (4.64), Πειραιεύς, ἄστυ; the -τηρ nouns' vocative
-  and dative plural; παίδων (24.23 n.1); the pronouns, which choose their case (ἐγώ, σύ, ἡμεῖς, ὑμεῖς, οὗτος, ὅδε,
+  and dative plural; παίδων (24.23 n.1); the pronouns' suppletive forms (ἐγώ, σύ, ἡμεῖς, ὑμεῖς, οὗτος, ὅδε,
   πᾶς, οὐδείς, τις).
+- The personal pronouns merge their case (the owner, 2026-12-08): `nom`, `gen`, `dat`, `acc`, `voc` bring the case
+  alone onto a pronoun with no gender (`on.lacks: [Gender]`), since its number is its own (ἐγώ με: ego + `acc`; CGCG
+  7.1; REVIEW). The others take a gender zero and a case and number, as nouns do.

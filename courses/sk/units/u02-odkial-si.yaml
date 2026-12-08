@@ -11,7 +11,7 @@ nodes:
 - {id: sk.u02.narodnost, kind: lesson, introduces: ['lexeme:slovenka', 'lexeme:slovák', 'lexeme:poľka', 'lexeme:gábor', 'lexeme:maďar', 'lexeme:liam', 'lexeme:ír', 'lexeme:tiež']}
 - {id: sk.u02.jazyky, kind: lesson, introduces: ['lexeme:hovoriť', 'lexeme:po-slovensky', 'lexeme:po-anglicky', 'lexeme:trochu', 'lexeme:rozumieť', 'lexeme:po-poľsky', 'lexeme:po-maďarsky']}
 - {id: sk.u02.negacia, kind: lesson, introduces: ['lexeme:neg', 'lexeme:angličan', 'lexeme:po-nemecky', 'lexeme:len']}
-- {id: sk.u02.studovat, kind: lesson, introduces: ['lexeme:študovať', 'lexeme:v', 'lexeme:bratislava', 'lexeme:učiť-sa', 'lexeme:čo']}
+- {id: sk.u02.studovat, kind: lesson, introduces: ['lexeme:študovať', 'lexeme:v', 'lexeme:bratislava', 'lexeme:učiť-sa', 'lexeme:čo', 'lexeme:acc']}
 - {id: sk.u02.cisla, kind: lesson, introduces: ['lexeme:jeden', 'lexeme:dva', 'lexeme:tri', 'lexeme:štyri', 'lexeme:päť', 'lexeme:šesť', 'lexeme:sedem', 'lexeme:osem', 'lexeme:deväť', 'lexeme:desať', 'lexeme:koľko', 'lexeme:inan', 'lexeme:masc']}
 - {id: sk.u02.story, kind: story}
 sentences:
@@ -241,7 +241,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ty nie si Slovák?
-      tokens: [{surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Slovák, lexemes: [{lexeme: slovák, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Slovák, lexemes: [{lexeme: slovák, base: true}, {lexeme: nom.sg}]}]
       reverse: (Ty nie si|Nie si|Vy nie ste|Nie ste) Slovák
   translations:
     en: |-
@@ -312,7 +312,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo študuješ?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: študuješ, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: študuješ, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Čo (študuješ|študujete)
   translations:
     en: |-
@@ -414,7 +414,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj! Ja som Marta. A ty?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}]
       translations:
         en: Hi! I'm Marta. And you?
   - line:
@@ -430,7 +430,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Som z Poľska. A ty si zo Slovenska?
-          tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: Poľska, lexemes: [{lexeme: poľsko, base: true}, {lexeme: gen.sg}]}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: zo, lexeme: z}, {surface: Slovenska, lexemes: [{lexeme: slovensko, base: true}, {lexeme: gen.sg}]}]
+          tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: Poľska, lexemes: [{lexeme: poľsko, base: true}, {lexeme: gen.sg}]}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: zo, lexeme: z}, {surface: Slovenska, lexemes: [{lexeme: slovensko, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: I'm from Poland. And you're from Slovakia?
   - line:
@@ -454,7 +454,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj! Ja som Liam. Hovoríte po anglicky?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: Hovoríte, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: po, lexeme: po-anglicky}, {surface: anglicky, lexeme: po-anglicky}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: Hovoríte, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: po, lexeme: po-anglicky}, {surface: anglicky, lexeme: po-anglicky}]
       translations:
         en: Hi! I'm Liam. Do you speak English?
   - line:
@@ -462,7 +462,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, trochu. Ty nie si Angličan?
-          tokens: [{surface: Áno, lexeme: áno}, {surface: trochu, lexeme: trochu}, {surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Angličan, lexemes: [{lexeme: angličan, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: trochu, lexeme: trochu}, {surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Angličan, lexemes: [{lexeme: angličan, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Yes, a little. Aren't you English?
   - line:
@@ -508,7 +508,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Rozumiem. Ja nehovorím po poľsky.
-          tokens: [{surface: Rozumiem, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nehovorím, lexemes: [{lexeme: neg}, {lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-poľsky}, {surface: poľsky, lexeme: po-poľsky}]
+          tokens: [{surface: Rozumiem, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nehovorím, lexemes: [{lexeme: neg}, {lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-poľsky}, {surface: poľsky, lexeme: po-poľsky}]
       translations:
         en: I see. I don't speak Polish.
   - line:
@@ -521,7 +521,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja sa učím po slovensky.
-          tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: sa, lexeme: sa}, {surface: učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       translations:
         en: I'm learning Slovak.
   - choose:

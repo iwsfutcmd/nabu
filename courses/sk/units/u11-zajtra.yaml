@@ -9,7 +9,7 @@ nodes:
 - {id: sk.u11.zajtra, kind: lesson, introduces: ['lexeme:zajtra', 'lexeme:fut']}
 - {id: sk.u11.vid, kind: lesson, introduces: ['lexeme:urobiť', 'lexeme:obed', 'lexeme:písať', 'lexeme:list', 'lexeme:napísať', 'lexeme:celý', 'lexeme:prečítať']}
 - {id: sk.u11.kupit, kind: lesson, introduces: ['lexeme:kupovať', 'lexeme:uvariť', 'lexeme:večera']}
-- {id: sk.u11.volat, kind: lesson, introduces: ['lexeme:zavolať', 'lexeme:volať', 'lexeme:mobil', 'lexeme:budúci', 'lexeme:niekedy', 'lexeme:vždy', 'lexeme:výborne']}
+- {id: sk.u11.volat, kind: lesson, introduces: ['lexeme:zavolať', 'lexeme:volať', 'lexeme:mobil', 'lexeme:budúci', 'lexeme:niekedy', 'lexeme:vždy', 'lexeme:výborne', 'lexeme:dat']}
 - {id: sk.u11.story, kind: story}
 sentences:
 - id: s.u11.1
@@ -28,7 +28,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo budeš robiť zajtra?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: budeš, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 2sg}]}, {surface: robiť, lexemes: [{lexeme: robiť, base: true}, {lexeme: inf}]}, {surface: zajtra, lexeme: zajtra}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: budeš, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 2sg}]}, {surface: robiť, lexemes: [{lexeme: robiť, base: true}, {lexeme: inf}]}, {surface: zajtra, lexeme: zajtra}]
       reverse: |-
         Čo (budeš|budete) (robiť zajtra|zajtra robiť)
         Čo zajtra (budeš|budete) robiť
@@ -196,7 +196,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Zavolám ti zajtra.
-      tokens: [{surface: Zavolám, lexemes: [{lexeme: zavolať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: zajtra, lexeme: zajtra}]
+      tokens: [{surface: Zavolám, lexemes: [{lexeme: zavolať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: zajtra, lexeme: zajtra}]
       reverse: (Zavolám ti zajtra|Zajtra ti zavolám|Zavolám vám zajtra|Zajtra vám zavolám)
   translations:
     en: (I'll|I will) call you tomorrow.
@@ -280,7 +280,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Lucka! Čo budeš robiť zajtra?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: budeš, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 2sg}]}, {surface: robiť, lexemes: [{lexeme: robiť, base: true}, {lexeme: inf}]}, {surface: zajtra, lexeme: zajtra}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: budeš, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 2sg}]}, {surface: robiť, lexemes: [{lexeme: robiť, base: true}, {lexeme: inf}]}, {surface: zajtra, lexeme: zajtra}]
       translations:
         en: Hi, Lucka! What will you do tomorrow?
   - line:
@@ -325,7 +325,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nie, pozvem ťa na večeru!
-          tokens: [{surface: Nie, lexeme: nie}, {surface: pozvem, lexemes: [{lexeme: pozvať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexeme: ty, feats: {Case: Acc, Number: Sing}}, {surface: na, lexeme: na}, {surface: večeru, lexemes: [{lexeme: večera, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Nie, lexeme: nie}, {surface: pozvem, lexemes: [{lexeme: pozvať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}, {surface: na, lexeme: na}, {surface: večeru, lexemes: [{lexeme: večera, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: No, I'll take you out to dinner!
   - line:
@@ -342,7 +342,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: V kolibe. Zavolám ti zajtra.
-          tokens: [{surface: V, lexeme: v}, {surface: kolibe, lexemes: [{lexeme: koliba, base: true}, {lexeme: loc.sg}]}, {surface: Zavolám, lexemes: [{lexeme: zavolať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: zajtra, lexeme: zajtra}]
+          tokens: [{surface: V, lexeme: v}, {surface: kolibe, lexemes: [{lexeme: koliba, base: true}, {lexeme: loc.sg}]}, {surface: Zavolám, lexemes: [{lexeme: zavolať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: zajtra, lexeme: zajtra}]
       translations:
         en: At the koliba. I'll call you tomorrow.
   - choose:
