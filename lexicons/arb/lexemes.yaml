@@ -80,19 +80,11 @@ lexemes:
     status: listed
     statement: *id001
 - id: lexeme:akala
-  pos: VERB
   gloss:
     en: eat
-  form:
-    radicals:
-    - ء
-    - ك
-    - ل
-    form: I
-    vowels:
-      past: a
-      present: u
-    source: ryding 2005
+  base: lexeme:root-2kl
+  pattern: lexeme:form-i
+  vowels: {past: a, present: u}
   forms:
   - feats:
       Mood: Imp
@@ -138,16 +130,10 @@ lexemes:
     en: who, which (masculine)
   form: اَلَّذِي
 - id: lexeme:allama
-  pos: VERB
   gloss:
     en: teach
-  form:
-    radicals:
-    - ع
-    - ل
-    - م
-    form: II
-    source: ryding 2005
+  base: lexeme:root-3lm
+  pattern: lexeme:form-ii
 - id: lexeme:allati
   pos: PRON
   gloss:
@@ -189,57 +175,31 @@ lexemes:
     en: you (women)
   form: ءَنْتُنَّ
 - id: lexeme:aqama
-  pos: VERB
   gloss:
     en: reside; hold (an event)
-  form:
-    radicals:
-    - ق
-    - و
-    - م
-    form: IV
-    source: ryding 2005
+  base: lexeme:root-qwm
+  pattern: lexeme:form-iv
 - id: lexeme:arabi
   pos: ADJ
   gloss:
     en: Arab, Arabic
   form: عَرَبِيّ
 - id: lexeme:arsala
-  pos: VERB
   gloss:
     en: send
-  form:
-    radicals:
-    - ر
-    - س
-    - ل
-    form: IV
-    source: ryding 2005
+  base: lexeme:root-rsl
+  pattern: lexeme:form-iv
 - id: lexeme:ata
-  pos: VERB
   gloss:
     en: give
-  form:
-    radicals:
-    - ع
-    - ط
-    - و
-    form: IV
-    source: ryding 2005
+  base: lexeme:root-3Tw
+  pattern: lexeme:form-iv
 - id: lexeme:baa
-  pos: VERB
   gloss:
     en: sell
-  form:
-    radicals:
-    - ب
-    - ي
-    - ع
-    form: I
-    vowels:
-      past: a
-      present: i
-    source: ryding 2005
+  base: lexeme:root-by3
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
 - id: lexeme:bayt
   pos: NOUN
   feats:
@@ -297,30 +257,16 @@ lexemes:
   allomorphs:
   - form: ''
 - id: lexeme:daa
-  pos: VERB
   gloss:
     en: call
-  form:
-    radicals:
-    - د
-    - ع
-    - و
-    form: I
-    vowels:
-      past: a
-      present: u
-    source: ryding 2005
+  base: lexeme:root-d3w
+  pattern: lexeme:form-i
+  vowels: {past: a, present: u}
 - id: lexeme:darrasa
-  pos: VERB
   gloss:
     en: teach (a subject)
-  form:
-    radicals:
-    - د
-    - ر
-    - س
-    form: II
-    source: ryding 2005
+  base: lexeme:root-drs
+  pattern: lexeme:form-ii
 - id: lexeme:dhalika
   pos: PRON
   gloss:
@@ -377,33 +323,17 @@ lexemes:
     en: 'fa-: so, and then'
   form: فَ
 - id: lexeme:farra
-  pos: VERB
   gloss:
     en: flee
-  form:
-    radicals:
-    - ف
-    - ر
-    - ر
-    form: I
-    vowels:
-      past: a
-      present: i
-    source: ryding 2005
+  base: lexeme:root-frr
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
 - id: lexeme:fataha
-  pos: VERB
   gloss:
     en: open
-  form:
-    radicals:
-    - ف
-    - ت
-    - ح
-    form: I
-    vowels:
-      past: a
-      present: a
-    source: ryding 2005
+  base: lexeme:root-ft7
+  pattern: lexeme:form-i
+  vowels: {past: a, present: a}
 - id: lexeme:fatima
   pos: PROPN
   feats:
@@ -434,6 +364,33 @@ lexemes:
   gloss:
     en: in
   form: فِي
+- id: lexeme:form-i
+  head: {makes: VERB, stems: I, takes: [root]}
+  gloss: {en: 'Form I: the basic stem'}
+- id: lexeme:form-ii
+  head: {makes: VERB, stems: II, takes: [root]}
+  gloss: {en: 'Form II: causative or intensive of Form I'}
+- id: lexeme:form-iii
+  head: {makes: VERB, stems: III, takes: [root]}
+  gloss: {en: 'Form III: doing to or with someone'}
+- id: lexeme:form-iv
+  head: {makes: VERB, stems: IV, takes: [root]}
+  gloss: {en: 'Form IV: causative of Form I'}
+- id: lexeme:form-v
+  head: {makes: VERB, stems: V, takes: [root]}
+  gloss: {en: 'Form V: reflexive of Form II'}
+- id: lexeme:form-vi
+  head: {makes: VERB, stems: VI, takes: [root]}
+  gloss: {en: 'Form VI: reciprocal of Form III'}
+- id: lexeme:form-vii
+  head: {makes: VERB, stems: VII, takes: [root]}
+  gloss: {en: 'Form VII: passive or middle of Form I'}
+- id: lexeme:form-viii
+  head: {makes: VERB, stems: VIII, takes: [root]}
+  gloss: {en: 'Form VIII: reflexive, middle or reciprocal of Form I'}
+- id: lexeme:form-x
+  head: {makes: VERB, stems: X, takes: [root]}
+  gloss: {en: 'Form X: asking for, or deeming, what Form I says'}
 - id: lexeme:fpl
   realises:
     Gender: Fem
@@ -555,27 +512,15 @@ lexemes:
     en: he
   form: هُوَ
 - id: lexeme:ijtamaa
-  pos: VERB
   gloss:
     en: meet, gather
-  form:
-    radicals:
-    - ج
-    - م
-    - ع
-    form: VIII
-    source: ryding 2005
+  base: lexeme:root-jm3
+  pattern: lexeme:form-viii
 - id: lexeme:ikhtara
-  pos: VERB
   gloss:
     en: choose
-  form:
-    radicals:
-    - خ
-    - ي
-    - ر
-    form: VIII
-    source: ryding 2005
+  base: lexeme:root-khyr
+  pattern: lexeme:form-viii
 - id: lexeme:ila
   pos: ADP
   gloss:
@@ -806,82 +751,40 @@ lexemes:
         Case: Nom
   - form: ـٍ
 - id: lexeme:inkasara
-  pos: VERB
   gloss:
     en: break (intransitive)
-  form:
-    radicals:
-    - ك
-    - س
-    - ر
-    form: VII
-    source: ryding 2005
+  base: lexeme:root-ksr
+  pattern: lexeme:form-vii
 - id: lexeme:ishtara
-  pos: VERB
   gloss:
     en: buy
-  form:
-    radicals:
-    - ش
-    - ر
-    - ي
-    form: VIII
-    source: ryding 2005
+  base: lexeme:root-shry
+  pattern: lexeme:form-viii
 - id: lexeme:istabara
-  pos: VERB
   gloss:
     en: be patient
-  form:
-    radicals:
-    - ص
-    - ب
-    - ر
-    form: VIII
-    source: ryding 2005
+  base: lexeme:root-Sbr
+  pattern: lexeme:form-viii
 - id: lexeme:istafada
-  pos: VERB
   gloss:
     en: benefit
-  form:
-    radicals:
-    - ف
-    - ي
-    - د
-    form: X
-    source: ryding 2005
+  base: lexeme:root-fyd
+  pattern: lexeme:form-x
 - id: lexeme:istaqbala
-  pos: VERB
   gloss:
     en: receive
-  form:
-    radicals:
-    - ق
-    - ب
-    - ل
-    form: X
-    source: ryding 2005
+  base: lexeme:root-qbl
+  pattern: lexeme:form-x
 - id: lexeme:ittasala
-  pos: VERB
   gloss:
     en: get in touch
-  form:
-    radicals:
-    - و
-    - ص
-    - ل
-    form: VIII
-    source: ryding 2005
+  base: lexeme:root-wSl
+  pattern: lexeme:form-viii
 - id: lexeme:izdahara
-  pos: VERB
   gloss:
     en: flourish
-  form:
-    radicals:
-    - ز
-    - ه
-    - ر
-    form: VIII
-    source: ryding 2005
+  base: lexeme:root-zhr
+  pattern: lexeme:form-viii
 - id: lexeme:jadid
   pos: ADJ
   gloss:
@@ -895,19 +798,11 @@ lexemes:
     status: listed
     statement: *id001
 - id: lexeme:jalasa
-  pos: VERB
   gloss:
     en: sit
-  form:
-    radicals:
-    - ج
-    - ل
-    - س
-    form: I
-    vowels:
-      past: a
-      present: i
-    source: ryding 2005
+  base: lexeme:root-jls
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
 - id: lexeme:jamil
   pos: ADJ
   gloss:
@@ -968,58 +863,28 @@ lexemes:
     status: listed
     statement: *id001
 - id: lexeme:kabura
-  pos: VERB
   gloss:
     en: grow big
-  form:
-    radicals:
-    - ك
-    - ب
-    - ر
-    form: I
-    vowels:
-      past: u
-      present: u
-    source: ryding 2005
+  base: lexeme:root-kbr
+  pattern: lexeme:form-i
+  vowels: {past: u, present: u}
 - id: lexeme:kataba
-  pos: VERB
   gloss:
     en: write
-  form:
-    radicals:
-    - ك
-    - ت
-    - ب
-    form: I
-    vowels:
-      past: a
-      present: u
-    source: ryding 2005
+  base: lexeme:root-ktb
+  pattern: lexeme:form-i
+  vowels: {past: a, present: u}
 - id: lexeme:kataba-iii
-  pos: VERB
   gloss:
     en: correspond with
-  form:
-    radicals:
-    - ك
-    - ت
-    - ب
-    form: III
-    source: ryding 2005
+  base: lexeme:root-ktb
+  pattern: lexeme:form-iii
 - id: lexeme:khafa
-  pos: VERB
   gloss:
     en: fear
-  form:
-    radicals:
-    - خ
-    - و
-    - ف
-    form: I
-    vowels:
-      past: i
-      present: a
-    source: ryding 2005
+  base: lexeme:root-khwf
+  pattern: lexeme:form-i
+  vowels: {past: i, present: a}
 - id: lexeme:kitab
   pos: NOUN
   feats:
@@ -1049,19 +914,11 @@ lexemes:
     en: will not (with the subjunctive)
   form: لَنْ
 - id: lexeme:laqiya
-  pos: VERB
   gloss:
     en: meet
-  form:
-    radicals:
-    - ل
-    - ق
-    - ي
-    form: I
-    vowels:
-      past: i
-      present: a
-    source: ryding 2005
+  base: lexeme:root-lqy
+  pattern: lexeme:form-i
+  vowels: {past: i, present: a}
 - id: lexeme:li
   pos: ADP
   'on':
@@ -1085,19 +942,11 @@ lexemes:
     en: with
   form: مَعَ
 - id: lexeme:madda
-  pos: VERB
   gloss:
     en: extend
-  form:
-    radicals:
-    - م
-    - د
-    - د
-    form: I
-    vowels:
-      past: a
-      present: u
-    source: ryding 2005
+  base: lexeme:root-mdd
+  pattern: lexeme:form-i
+  vowels: {past: a, present: u}
 - id: lexeme:madrasa
   pos: NOUN
   feats:
@@ -1134,19 +983,11 @@ lexemes:
   allomorphs:
   - form: ''
 - id: lexeme:masha
-  pos: VERB
   gloss:
     en: walk
-  form:
-    radicals:
-    - م
-    - ش
-    - ي
-    form: I
-    vowels:
-      past: a
-      present: i
-    source: ryding 2005
+  base: lexeme:root-mshy
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
 - id: lexeme:mashghul
   pos: ADJ
   gloss:
@@ -1249,33 +1090,17 @@ lexemes:
     en: we
   form: نَحْنُ
 - id: lexeme:nama
-  pos: VERB
   gloss:
     en: sleep
-  form:
-    radicals:
-    - ن
-    - و
-    - م
-    form: I
-    vowels:
-      past: i
-      present: a
-    source: ryding 2005
+  base: lexeme:root-nwm
+  pattern: lexeme:form-i
+  vowels: {past: i, present: a}
 - id: lexeme:nasiya
-  pos: VERB
   gloss:
     en: forget
-  form:
-    radicals:
-    - ن
-    - س
-    - ي
-    form: I
-    vowels:
-      past: i
-      present: a
-    source: ryding 2005
+  base: lexeme:root-nsy
+  pattern: lexeme:form-i
+  vowels: {past: i, present: a}
 - id: lexeme:nom
   realises:
     Case: Nom
@@ -2195,19 +2020,11 @@ lexemes:
     status: listed
     statement: *id001
 - id: lexeme:qala
-  pos: VERB
   gloss:
     en: say
-  form:
-    radicals:
-    - ق
-    - و
-    - ل
-    form: I
-    vowels:
-      past: a
-      present: u
-    source: ryding 2005
+  base: lexeme:root-qwl
+  pattern: lexeme:form-i
+  vowels: {past: a, present: u}
 - id: lexeme:qalb
   pos: NOUN
   feats:
@@ -2229,19 +2046,11 @@ lexemes:
     en: moon
   form: قَمَر
 - id: lexeme:qaraa
-  pos: VERB
   gloss:
     en: read
-  form:
-    radicals:
-    - ق
-    - ر
-    - ء
-    form: I
-    vowels:
-      past: a
-      present: a
-    source: ryding 2005
+  base: lexeme:root-qr2
+  pattern: lexeme:form-i
+  vowels: {past: a, present: a}
 - id: lexeme:rajul
   pos: NOUN
   feats:
@@ -2257,19 +2066,89 @@ lexemes:
     status: listed
     statement: *id001
 - id: lexeme:rama
-  pos: VERB
   gloss:
     en: throw
-  form:
-    radicals:
-    - ر
-    - م
-    - ي
-    form: I
-    vowels:
-      past: a
-      present: i
-    source: ryding 2005
+  base: lexeme:root-rmy
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
+- id: lexeme:root-2kl
+  form: {radicals: [ء, ك, ل], source: ryding 2005}
+- id: lexeme:root-3Tw
+  form: {radicals: [ع, ط, و], source: ryding 2005}
+- id: lexeme:root-3lm
+  form: {radicals: [ع, ل, م], source: ryding 2005}
+- id: lexeme:root-Sbr
+  form: {radicals: [ص, ب, ر], source: ryding 2005}
+- id: lexeme:root-Znn
+  form: {radicals: [ظ, ن, ن], source: ryding 2005}
+- id: lexeme:root-by3
+  form: {radicals: [ب, ي, ع], source: ryding 2005}
+- id: lexeme:root-d3w
+  form: {radicals: [د, ع, و], source: ryding 2005}
+- id: lexeme:root-drs
+  form: {radicals: [د, ر, س], source: ryding 2005}
+- id: lexeme:root-frr
+  form: {radicals: [ف, ر, ر], source: ryding 2005}
+- id: lexeme:root-ft7
+  form: {radicals: [ف, ت, ح], source: ryding 2005}
+- id: lexeme:root-fyd
+  form: {radicals: [ف, ي, د], source: ryding 2005}
+- id: lexeme:root-jls
+  form: {radicals: [ج, ل, س], source: ryding 2005}
+- id: lexeme:root-jm3
+  form: {radicals: [ج, م, ع], source: ryding 2005}
+- id: lexeme:root-kbr
+  form: {radicals: [ك, ب, ر], source: ryding 2005}
+- id: lexeme:root-khwf
+  form: {radicals: [خ, و, ف], source: ryding 2005}
+- id: lexeme:root-khyr
+  form: {radicals: [خ, ي, ر], source: ryding 2005}
+- id: lexeme:root-ksr
+  form: {radicals: [ك, س, ر], source: ryding 2005}
+- id: lexeme:root-ktb
+  form: {radicals: [ك, ت, ب], source: ryding 2005}
+- id: lexeme:root-lqy
+  form: {radicals: [ل, ق, ي], source: ryding 2005}
+- id: lexeme:root-mdd
+  form: {radicals: [م, د, د], source: ryding 2005}
+- id: lexeme:root-mshy
+  form: {radicals: [م, ش, ي], source: ryding 2005}
+- id: lexeme:root-nsy
+  form: {radicals: [ن, س, ي], source: ryding 2005}
+- id: lexeme:root-nwm
+  form: {radicals: [ن, و, م], source: ryding 2005}
+- id: lexeme:root-qbl
+  form: {radicals: [ق, ب, ل], source: ryding 2005}
+- id: lexeme:root-qr2
+  form: {radicals: [ق, ر, ء], source: ryding 2005}
+- id: lexeme:root-qwl
+  form: {radicals: [ق, و, ل], source: ryding 2005}
+- id: lexeme:root-qwm
+  form: {radicals: [ق, و, م], source: ryding 2005}
+- id: lexeme:root-rmy
+  form: {radicals: [ر, م, ي], source: ryding 2005}
+- id: lexeme:root-rsl
+  form: {radicals: [ر, س, ل], source: ryding 2005}
+- id: lexeme:root-s2l
+  form: {radicals: [س, ء, ل], source: ryding 2005}
+- id: lexeme:root-s3d
+  form: {radicals: [س, ع, د], source: ryding 2005}
+- id: lexeme:root-shrb
+  form: {radicals: [ش, ر, ب], source: ryding 2005}
+- id: lexeme:root-shry
+  form: {radicals: [ش, ر, ي], source: ryding 2005}
+- id: lexeme:root-smw
+  form: {radicals: [س, م, و], source: ryding 2005}
+- id: lexeme:root-syr
+  form: {radicals: [س, ي, ر], source: ryding 2005}
+- id: lexeme:root-wSl
+  form: {radicals: [و, ص, ل], source: ryding 2005}
+- id: lexeme:root-wjd
+  form: {radicals: [و, ج, د], source: ryding 2005}
+- id: lexeme:root-zhr
+  form: {radicals: [ز, ه, ر], source: ryding 2005}
+- id: lexeme:root-zwr
+  form: {radicals: [ز, و, ر], source: ryding 2005}
 - id: lexeme:sa
   label: FUT
   pos: PART
@@ -2283,30 +2162,16 @@ lexemes:
     en: 'sa-: will'
   form: سَ
 - id: lexeme:saada
-  pos: VERB
   gloss:
     en: help
-  form:
-    radicals:
-    - س
-    - ع
-    - د
-    form: III
-    source: ryding 2005
+  base: lexeme:root-s3d
+  pattern: lexeme:form-iii
 - id: lexeme:saala
-  pos: VERB
   gloss:
     en: ask
-  form:
-    radicals:
-    - س
-    - ء
-    - ل
-    form: I
-    vowels:
-      past: a
-      present: a
-    source: ryding 2005
+  base: lexeme:root-s2l
+  pattern: lexeme:form-i
+  vowels: {past: a, present: a}
 - id: lexeme:saghir
   pos: ADJ
   gloss:
@@ -2336,30 +2201,16 @@ lexemes:
     en: sky
   form: سَمَاء
 - id: lexeme:samma
-  pos: VERB
   gloss:
     en: name
-  form:
-    radicals:
-    - س
-    - م
-    - و
-    form: II
-    source: ryding 2005
+  base: lexeme:root-smw
+  pattern: lexeme:form-ii
 - id: lexeme:sara
-  pos: VERB
   gloss:
     en: walk, go
-  form:
-    radicals:
-    - س
-    - ي
-    - ر
-    form: I
-    vowels:
-      past: a
-      present: i
-    source: ryding 2005
+  base: lexeme:root-syr
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
 - id: lexeme:sayyara
   pos: NOUN
   feats:
@@ -2394,19 +2245,11 @@ lexemes:
     status: listed
     statement: *id001
 - id: lexeme:shariba
-  pos: VERB
   gloss:
     en: drink
-  form:
-    radicals:
-    - ش
-    - ر
-    - ب
-    form: I
-    vowels:
-      past: i
-      present: a
-    source: ryding 2005
+  base: lexeme:root-shrb
+  pattern: lexeme:form-i
+  vowels: {past: i, present: a}
 - id: lexeme:sing
   realises:
     Number: Sing
@@ -2455,27 +2298,15 @@ lexemes:
         Number: Plur
   - form: ـَ
 - id: lexeme:taallama
-  pos: VERB
   gloss:
     en: learn
-  form:
-    radicals:
-    - ع
-    - ل
-    - م
-    form: V
-    source: ryding 2005
+  base: lexeme:root-3lm
+  pattern: lexeme:form-v
 - id: lexeme:takataba
-  pos: VERB
   gloss:
     en: write to each other
-  form:
-    radicals:
-    - ك
-    - ت
-    - ب
-    form: VI
-    source: ryding 2005
+  base: lexeme:root-ktb
+  pattern: lexeme:form-vi
 - id: lexeme:talib
   pos: NOUN
   feats:
@@ -2506,19 +2337,11 @@ lexemes:
     en: 'wa-: and'
   form: وَ
 - id: lexeme:wajada
-  pos: VERB
   gloss:
     en: find
-  form:
-    radicals:
-    - و
-    - ج
-    - د
-    form: I
-    vowels:
-      past: a
-      present: i
-    source: ryding 2005
+  base: lexeme:root-wjd
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
 - id: lexeme:walad
   pos: NOUN
   feats:
@@ -2534,19 +2357,11 @@ lexemes:
     status: listed
     statement: *id001
 - id: lexeme:wasala
-  pos: VERB
   gloss:
     en: arrive
-  form:
-    radicals:
-    - و
-    - ص
-    - ل
-    form: I
-    vowels:
-      past: a
-      present: i
-    source: ryding 2005
+  base: lexeme:root-wSl
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
 - id: lexeme:yawm
   pos: NOUN
   feats:
@@ -2561,30 +2376,14 @@ lexemes:
     status: listed
     statement: *id001
 - id: lexeme:zanna
-  pos: VERB
   gloss:
     en: think, suppose
-  form:
-    radicals:
-    - ظ
-    - ن
-    - ن
-    form: I
-    vowels:
-      past: a
-      present: u
-    source: ryding 2005
+  base: lexeme:root-Znn
+  pattern: lexeme:form-i
+  vowels: {past: a, present: u}
 - id: lexeme:zara
-  pos: VERB
   gloss:
     en: visit
-  form:
-    radicals:
-    - ز
-    - و
-    - ر
-    form: I
-    vowels:
-      past: a
-      present: u
-    source: ryding 2005
+  base: lexeme:root-zwr
+  pattern: lexeme:form-i
+  vowels: {past: a, present: u}

@@ -1,6 +1,6 @@
 /**
- * core-cli's realisation ops (docs/rules-design.md, section 4): `realise`, `realise-token` and
- * `paradigm`, and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (lexicons/<lang>/language.yaml and lexemes.yaml, or under the
+ * core-cli's realisation ops (docs/rules-design.md, section 4): `realise`, `realise-token`,
+ * `paradigm` and `composites` (the lexicon with its composites derived, ADR 0170), and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (lexicons/<lang>/language.yaml and lexemes.yaml, or under the
  * folder `lexicons` names: a course's own, as the compiler passes it) or, as a
  * projection vector passes a `statement`, a `language` and a `lexicon` given whole, so a vector can
  * test blocking and each rewrite on a fixture; or `lang` with a `lexicon` given whole, so a vector runs
@@ -161,6 +161,11 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   },
   /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning), each as the merge makes it (`words` with their relations). */
   "phrase-variants": (a) => phraseVariants(languageOf(a), phraseWords(a), options(a)),
+  /** The lexicon as the language reads it (ADR 0170): every lexeme in its order, a composite's derived fields filled in where its entry stores none, and each composite with what its parts give and the checks' findings. */
+  composites: (a) => {
+    const lang = languageOf(a);
+    return { lexemes: [...lang.lexemes.values()], composites: [...lang.composites.values()] };
+  },
   /** A lexeme in each of `cells` (`strict: true`: as the bundle's paradigms list them, a cell no exponent names is no-rule). */
   paradigm: (a) => {
     const cells = a["cells"];

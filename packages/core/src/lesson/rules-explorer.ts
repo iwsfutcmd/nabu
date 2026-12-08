@@ -201,6 +201,16 @@ export const rulesExplorer = (course: CourseView, source: LexiconSource): RulesE
   const citations = isObject(declared.citation) ? (declared.citation as Readonly<Record<string, unknown>>) : {};
   const merging = isObject(declared.requires);
 
+  const problems: ExplorerProblem[] = [];
+  let compiled: CompiledLanguage | undefined;
+  const notation = declared.notation;
+  if (notation === undefined) problems.push({ kind: "no-notation" });
+  else {
+    const made = compileLanguage(declared, lexicon);
+    if (made.ok) compiled = made.value;
+    else problems.push({ kind: "language", errors: made.error });
+  }
+
   const rows = lexiconData(course, source).lexemes;
   // How often the course writes each lexeme before and after a token's base.
   const written = new Map<string, { before: number; after: number }>();
@@ -219,7 +229,8 @@ export const rulesExplorer = (course: CourseView, source: LexiconSource): RulesE
   }
   const lexemes = rows.map((row): ExplorerLexeme => {
     const entry = entries.get(row.id.id);
-    const pos = typeof entry?.["pos"] === "string" ? entry["pos"] : row.lexeme?.pos;
+    // A composite's part of speech is its head's where its entry stores none (ADR 0170): the language's reading.
+    const pos = typeof entry?.["pos"] === "string" ? entry["pos"] : (compiled?.lexemes.get(row.id.id)?.pos ?? row.lexeme?.pos);
     // A lexical feature (a noun's gender: قهوة's Fem) is the lexeme's own, stored or given by a default, never its
     // cell's: only one it `chooses` (tío, tía) is set there. Its own value is shown with the lexeme, never offered.
     const chooses = stringsOf(entry?.["chooses"]);
@@ -242,16 +253,6 @@ export const rulesExplorer = (course: CourseView, source: LexiconSource): RulesE
     const merge = merging && isObject(stated) ? (Object.fromEntries(Object.entries(stated).filter(([k, v]) => typeof v === "string" && !own.has(k))) as UdFeatures) : undefined;
     return { row, pos, features, citation, ...(at !== undefined && { at }), ...(merge !== undefined && Object.keys(merge).length > 0 && { citationCell: merge }) };
   });
-
-  const problems: ExplorerProblem[] = [];
-  let compiled: CompiledLanguage | undefined;
-  const notation = declared.notation;
-  if (notation === undefined) problems.push({ kind: "no-notation" });
-  else {
-    const made = compileLanguage(declared, lexicon);
-    if (made.ok) compiled = made.value;
-    else problems.push({ kind: "language", errors: made.error });
-  }
 
   // The course's orthographies (not the support language's), the one being learned first, each with its layers.
   const ids = [course.orthography, ...[...course.profiles.keys()].filter((o) => o !== course.orthography && o !== course.support)];

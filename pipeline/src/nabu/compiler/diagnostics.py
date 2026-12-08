@@ -101,6 +101,36 @@ _LINTS = [
         "free lexeme, not a head (ADR 0163: the glossary lists what a word is made of).",
     ),
     Lint(
+        "lexeme.derivable",
+        "warning",
+        1,
+        "A composite lexeme (ADR 0170: made of a base and a pattern) stores a field its parts give "
+        "(its form, its part of speech from its head's `makes`, a feature its head `sets`): store "
+        "as little as we can, derive as much as we can, so it comes out.",
+    ),
+    Lint(
+        "lexeme.override",
+        "info",
+        1,
+        "A composite lexeme stores a field that differs from what its parts give (ADR 0170): the "
+        "stored one stands, and a reviewer decides whether the word has drifted from its parts or "
+        "the parts are wrong.",
+    ),
+    Lint(
+        "lexeme.head-takes",
+        "error",
+        1,
+        "A composite's base is of a category (or a root) its pattern's head does not take "
+        "(ADR 0170: `head.takes`).",
+    ),
+    Lint(
+        "lexeme.underivable",
+        "error",
+        1,
+        "A composite stores no form or part of speech and its parts give none (ADR 0170): a "
+        "compound with no head, a Form over a word, a pattern that is no function head.",
+    ),
+    Lint(
         "lexicon.order",
         "error",
         1,

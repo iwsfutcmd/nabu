@@ -109,7 +109,8 @@ const show = (verb: string, [, before, after]: Cell): string => {
   return `${shown}${r.value.missing === undefined ? "" : ` (needs ${r.value.missing.join(", ")})`}`;
 };
 
-const verbs = lexicon.lexemes.filter((l) => l.pos === "VERB");
+// The lexicon as the language reads it: a composite verb (ADR 0170: a root and a Form) has its part of speech and form.
+const verbs = [...lang.value.lexemes.values()].filter((l) => l.pos === "VERB");
 const only = process.argv[3];
 let out =
   "# arb verbs: every cell (generated)\n\nWritten by packages/core/scripts/arb-verbs.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell is the verb merged\nwith its affix lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";

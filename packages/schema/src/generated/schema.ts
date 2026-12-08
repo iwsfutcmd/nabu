@@ -128,6 +128,27 @@ export type PartOfSpeech =
  */
 export type UdFeatures1 = Readonly<Record<string, string>>;
 /**
+ * A word's part of speech: a Universal Dependencies UPOS tag (ADR 0132). A word question offers only words of the answer's part of speech.
+ */
+export type PartOfSpeech1 =
+  | "ADJ"
+  | "ADP"
+  | "ADV"
+  | "AUX"
+  | "CCONJ"
+  | "DET"
+  | "INTJ"
+  | "NOUN"
+  | "NUM"
+  | "PART"
+  | "PRON"
+  | "PROPN"
+  | "PUNCT"
+  | "SCONJ"
+  | "SYM"
+  | "VERB"
+  | "X";
+/**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
 export type UdFeatures2 = Readonly<Record<string, string>>;
@@ -397,7 +418,7 @@ export type Spdx2 = string;
 /**
  * A word's part of speech: a Universal Dependencies UPOS tag (ADR 0132). A word question offers only words of the answer's part of speech.
  */
-export type PartOfSpeech1 =
+export type PartOfSpeech2 =
   | "ADJ"
   | "ADP"
   | "ADV"
@@ -2228,10 +2249,16 @@ export interface BundleLexeme {
  */
 export interface FunctionHead {
   /**
+   * The categories of base it takes: parts of speech, or `root`, a Semitic root lexeme (ADR 0170: a Form takes a root).
+   *
    * @minItems 1
    */
-  readonly takes: readonly PartOfSpeech[];
-  readonly makes: PartOfSpeech;
+  readonly takes: readonly (PartOfSpeech | "root")[];
+  readonly makes: PartOfSpeech1;
+  /**
+   * A Form's key in its language's `stems` (their `form`): the templates that make its composites' stems (ADR 0170: arb VIII, hbo nifal). A head with it takes a root and makes a radical form.
+   */
+  readonly stems?: string;
   readonly sets?: UdFeatures1;
   /**
    * Which side of its base it is written on: before for a prefix (ADR 0163: di- in دیروز); after when left out.
@@ -3510,7 +3537,7 @@ export interface Provenance3 {
  */
 export interface Lexeme {
   readonly id: LexemeId;
-  readonly pos?: PartOfSpeech1;
+  readonly pos?: PartOfSpeech2;
   readonly realises?: UdFeatures6;
   readonly head?: FunctionHead;
   readonly on?: MergeOn;
@@ -3578,6 +3605,24 @@ export interface Lexeme {
    */
   readonly pattern?: string;
   /**
+   * A composite's vowels its Form leaves open (ADR 0170: kataba a/u), by the slot its language names (arb, apc: past, present; hbo: perf, impf).
+   */
+  readonly vowels?: {
+    readonly [k: string]: string;
+  };
+  /**
+   * Where a composite's Form and vowels are from, for reviewers (ADR 0170; a root's radicals carry their own): a reference and page, course or deduced.
+   */
+  readonly source?: string;
+  /**
+   * What a composite's deduced Form or vowel was deduced from, for reviewers (never shown to a learner).
+   */
+  readonly basis?: string;
+  /**
+   * What else a reviewer should know of a composite's form (never shown to a learner).
+   */
+  readonly note?: string;
+  /**
    * Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown.
    */
   readonly spelled?: {
@@ -3610,7 +3655,7 @@ export interface ImageAsset1 {
   readonly source?: string;
 }
 /**
- * A Semitic base (ADR 0145): its radicals, stored (a hollow verb's middle one shows only in some forms); its Form or stem, as its language names them (apc I to X and Q; hbo qal, nifal); and the vowels its Form leaves open. The root class is never stored: it follows from the radicals.
+ * A Semitic base (ADR 0145): its radicals, stored (a hollow verb's middle one shows only in some forms); its Form or stem, as its language names them (apc I to X and Q; hbo qal, nifal); and the vowels its Form leaves open. The root class is never stored: it follows from the radicals. Without a Form, a root's (ADR 0170): a lexeme with no part of speech, the base of its Forms' verbs.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "RadicalForm".
@@ -3621,7 +3666,7 @@ export interface RadicalForm {
    * @maxItems 5
    */
   readonly radicals: readonly string[];
-  readonly form: string;
+  readonly form?: string;
   /**
    * By the slot its language names (apc: past, present).
    */

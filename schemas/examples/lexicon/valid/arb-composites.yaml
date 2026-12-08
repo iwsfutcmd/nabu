@@ -1,0 +1,24 @@
+# Lexemes made of lexemes (ADR 0170): a root (its radicals, no part of speech), a Form (a head that
+# takes a root and names its stems), and composites that store neither a form nor a part of speech.
+language: arb
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@adr-0170', status: draft}
+lexemes:
+  - id: lexeme:form-i
+    head: {takes: [root], makes: VERB, stems: I}
+    gloss: {en: 'Form I'}
+  - id: lexeme:form-viii
+    head: {takes: [root], makes: VERB, stems: VIII}
+    gloss: {en: 'Form VIII: reflexive, middle or reciprocal of Form I'}
+  - id: lexeme:ittasala
+    base: lexeme:root-wsl
+    pattern: lexeme:form-viii
+    gloss: {en: get in touch}
+  - id: lexeme:root-wsl
+    form: {radicals: [و, ص, ل], source: ryding 2005}
+  - id: lexeme:wasala
+    base: lexeme:root-wsl
+    pattern: lexeme:form-i
+    vowels: {past: a, present: i}
+    source: ryding 2005
+    gloss: {en: arrive}

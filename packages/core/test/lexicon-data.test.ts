@@ -174,9 +174,11 @@ describe.each(COURSES)("the lexicon of %s (%s)", (id, orthography) => {
       }
       expect(new Set(values.map((v) => v.value)).size).toBe(values.length);
     }
-    // Every entry has a gloss: no choice of it tells one lexeme from another.
+    // Every entry has a gloss but a Semitic root (ADR 0170: never a word): a choice of it tells the roots apart.
     const has = lexiconFacets(data.lexemes, data.lexemes, {}).find((f) => f.facet === "has");
-    expect(has?.values.map((v) => v.value)).not.toContain("gloss");
+    const glossed = shown({ has: ["gloss"] });
+    expect(data.lexemes.filter((r) => !glossed.includes(r)).every((r) => r.id.id.startsWith("lexeme:root-"))).toBe(true);
+    if (!data.lexemes.some((r) => r.id.id.startsWith("lexeme:root-"))) expect(has?.values.map((v) => v.value)).not.toContain("gloss");
     // Nothing chosen lets every lexeme through.
     expect(shown({})).toHaveLength(data.lexemes.length);
     expect(lexiconFacets(data.lexemes, data.lexemes, {}).map((f) => f.facet)).toEqual(LEXICON_FACETS);
@@ -263,18 +265,20 @@ describe("lexiconData", () => {
     expect(isLexiconSource("<!doctype html>")).toBe(false);
   });
 
-  it("shows apc's lexical forms as the language's own text, a verb's radicals beside the code of its Form and sources", () => {
+  it("shows apc's lexical forms as the language's own text, a root's radicals, and a verb's Form and vowels as code", () => {
     const course = loadCourse("apc", "apc-Arab/standard");
     const data = lexiconData(course, sourceOf("apc"));
     const formOf = (lexeme: string): DataNode | undefined => fieldOf(data.lexemes.find((r) => r.id.id === lexeme)?.source, "form");
     // A string in the notation (docs/lexical-forms/apc.md), tagged as the course's Arabic.
     const ahwe = formOf("lexeme:ahwe");
     expect(ahwe?.kind === "text" ? ahwe.text.orthography : undefined).toBe("apc-Arab/standard");
-    // A verb's radical form: its radicals are letters, its Form, vowels and source code, its basis a note in English.
-    const azam = formOf("lexeme:3azam");
+    // A root's radical form (ADR 0170): its radicals are letters, where they are from code.
     const kinds = (node: DataNode | undefined): readonly string[] =>
       node?.kind === "record" ? node.fields.map((f) => `${f.key}:${f.value.kind === "list" ? `list of ${f.value.items[0]?.kind ?? ""}` : f.value.kind === "record" ? `record of ${f.value.fields[0]?.value.kind ?? ""}` : f.value.kind}`) : [];
-    expect(kinds(azam)).toEqual(["radicals:list of text", "form:code", "vowels:record of code", "source:code", "basis:text"]);
+    expect(kinds(formOf("lexeme:root-3zm"))).toEqual(["radicals:list of text", "source:code"]);
+    // The verb made of it: its base and Form ids, the vowels its Form leaves open code, its basis a note in English.
+    const azam = data.lexemes.find((r) => r.id.id === "lexeme:3azam")?.source;
+    expect(kinds(azam).filter((k) => /^(base|pattern|vowels|basis):/u.test(k))).toEqual(["base:code", "pattern:code", "vowels:record of code", "basis:text"]);
     const basis = fieldOf(azam, "basis");
     expect(basis?.kind === "text" ? basis.text.lang : undefined).toMatch(/^en/u);
     // The notation in the Language view: its signs are text, its order and sets code.

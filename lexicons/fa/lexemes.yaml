@@ -65,7 +65,6 @@ lexemes:
   form: آب
   spelled: {fa-Arab/standard: [آب]}
 - id: lexeme:abi
-  pos: ADJ
   gloss: {en: blue}
   base: lexeme:ab  # REVIEW: word formation drafted
   pattern: lexeme:i.adj
@@ -79,7 +78,6 @@ lexemes:
   spelled: {fa-Arab/standard: [ابر]}
   readings: {persian-transcription: abr}
 - id: lexeme:abri
-  pos: ADJ
   gloss: {en: cloudy}
   base: lexeme:abr  # REVIEW: word formation drafted
   pattern: lexeme:i.adj
@@ -93,7 +91,6 @@ lexemes:
   spelled: {fa-Arab/standard: [آفتاب]}
   readings: {persian-transcription: āftāb}
 - id: lexeme:aftabi
-  pos: ADJ
   gloss: {en: sunny}
   base: lexeme:aftab  # REVIEW: word formation drafted
   pattern: lexeme:i.adj
@@ -128,7 +125,6 @@ lexemes:
   form: آخَر
   spelled: {fa-Arab/standard: [آخر]}
 - id: lexeme:akharin
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -247,7 +243,6 @@ lexemes:
     fa-Arab/standard:
     - اول
 - id: lexeme:avvalin
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -459,7 +454,6 @@ lexemes:
     fa-Arab/standard:
     - چهارده
 - id: lexeme:chaharom
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -501,7 +495,6 @@ lexemes:
   form: چَند
   spelled: {fa-Arab/standard: [چند]}
 - id: lexeme:chandom
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -627,7 +620,6 @@ lexemes:
   form: دَه
   spelled: {fa-Arab/standard: [ده]}
 - id: lexeme:dahom
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -641,7 +633,6 @@ lexemes:
     fa-Arab/standard:
     - دهم
 - id: lexeme:danesh
-  pos: NOUN
   gloss: {en: knowledge}
   base: lexeme:danestan  # REVIEW: word formation drafted
   pattern: lexeme:esh
@@ -649,7 +640,6 @@ lexemes:
   spelled: {fa-Arab/standard: [دانش]}
   readings: {persian-transcription: dāneš}
 - id: lexeme:daneshgah
-  pos: NOUN
   gloss: {en: university}
   base: lexeme:danesh  # REVIEW: word formation drafted
   pattern: lexeme:gah
@@ -737,7 +727,6 @@ lexemes:
   spelled: {fa-Arab/standard: [دست]}
   readings: {persian-transcription: dast}
 - id: lexeme:dastshui
-  pos: NOUN
   gloss: {en: toilet; restroom}
   base: [lexeme:dast, lexeme:shostan]  # REVIEW: word formation drafted
   pattern: lexeme:i.noun
@@ -791,14 +780,12 @@ lexemes:
   form: دیر
   spelled: {fa-Arab/standard: [دیر]}
 - id: lexeme:dirooz
-  pos: ADV
   gloss: {en: yesterday}
   base: lexeme:ruz  # REVIEW: word formation drafted
   pattern: lexeme:di
   form: دیروز
   spelled: {fa-Arab/standard: [دیروز]}
 - id: lexeme:dishab
-  pos: ADV
   gloss: {en: last night}
   base: lexeme:shab  # REVIEW: word formation drafted
   pattern: lexeme:di
@@ -832,7 +819,6 @@ lexemes:
   form: "دُوشَنبِه\u06df"
   spelled: {fa-Arab/standard: [دوشنبه]}
 - id: lexeme:dovvom
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -846,7 +832,6 @@ lexemes:
     fa-Arab/standard:
     - دوم
 - id: lexeme:dovvomin
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -869,7 +854,6 @@ lexemes:
   gloss: {en: 'em-: this (امروز, today)'}
   form: اِم
 - id: lexeme:emruz
-  pos: ADV
   gloss: {en: today}
   base: lexeme:ruz  # REVIEW: word formation drafted
   pattern: lexeme:em
@@ -978,7 +962,6 @@ lexemes:
   spelled: {fa-Arab/standard: [قدیم]}
   readings: {persian-transcription: qadim}
 - id: lexeme:ghadimi
-  pos: ADJ
   gloss: {en: old (of things)}
   base: lexeme:ghadim  # REVIEW: word formation drafted
   pattern: lexeme:i.adj
@@ -1238,7 +1221,7 @@ lexemes:
   form: این
   spelled: {fa-Arab/standard: [این]}
 - id: lexeme:in.ord
-  head: {takes: [ADJ], makes: ADJ}
+  head: {takes: [ADJ, NOUN], makes: ADJ}
   gloss: {en: '-in: the ordinal that stands before its noun (اولین نامه, the first letter)'}
   form: ین
 - id: lexeme:indef
@@ -1285,7 +1268,6 @@ lexemes:
   spelled: {fa-Arab/standard: [ایران]}
   readings: {persian-transcription: irān}
 - id: lexeme:irani
-  pos: ADJ
   gloss: {en: Iranian}
   base: lexeme:iran  # REVIEW: word formation drafted
   pattern: lexeme:i.adj
@@ -1311,7 +1293,6 @@ lexemes:
   spelled: {fa-Arab/standard: [ایستادن]}
   readings: {persian-transcription: istādan}
 - id: lexeme:istgah
-  pos: NOUN
   gloss: {en: station; stop}
   base: lexeme:istadan  # REVIEW: word formation drafted
   pattern: lexeme:gah
@@ -2075,7 +2056,6 @@ lexemes:
   form: "پَنجَرِه\u06df"
   spelled: {fa-Arab/standard: [پنجره]}
 - id: lexeme:panjom
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -2534,7 +2514,6 @@ lexemes:
   form: "سِه\u06df\u200cشَنبِه\u06df"
   spelled: {fa-Arab/standard: ["سه\u200cشنبه"]}
 - id: lexeme:sevvom
-  pos: ADJ
   feats:
     NumType: Ord
   gloss:
@@ -2731,7 +2710,6 @@ lexemes:
   form: صُبح
   spelled: {fa-Arab/standard: [صبح]}
 - id: lexeme:sobhane
-  pos: NOUN
   gloss: {en: breakfast}
   base: lexeme:sobh  # REVIEW: word formation drafted
   pattern: lexeme:ane
@@ -2978,7 +2956,6 @@ lexemes:
   spelled: {fa-Arab/standard: [زنده]}
   readings: {persian-transcription: zende}
 - id: lexeme:zendegi
-  pos: NOUN
   gloss: {en: 'life (زندگی کردن: to live)'}
   base: lexeme:zende  # REVIEW: word formation drafted
   pattern: lexeme:i.noun

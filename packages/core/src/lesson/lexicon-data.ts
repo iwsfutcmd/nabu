@@ -222,7 +222,7 @@ type Mode =
   | "condition"
   /** A language's `notation`: its signs are lexical forms, its `order` and `sets` UnicodeSets (code), its notes support text. */
   | "notation"
-  /** A note for reviewers, in English, never shown to a learner (a radical form's `basis` and `note`). */
+  /** A note for reviewers, in English, never shown to a learner (a radical form's or a composite's `basis` and `note`). */
   | "reviewer";
 
 /** Keys whose whole value is code: ids, tags, feature values, statuses, provenance, paths. */
@@ -298,6 +298,9 @@ const childMode = (mode: Mode, key: string, value: unknown): Mode => {
       // An allomorph's `base` is a condition on its base's form (a derived word's `base` is a lexeme id: code).
       if (key === "base" && isObject(value)) return "condition";
       if (key === "notation") return "notation";
+      // A composite's (ADR 0170): the vowels its Form leaves open and where they are from; notes for reviewers.
+      if (key === "vowels" || key === "source") return "code";
+      if (key === "basis" || key === "note") return "reviewer";
       return CODE_KEYS.has(key) ? "code" : "auto";
   }
 };

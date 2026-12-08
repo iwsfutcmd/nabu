@@ -143,3 +143,26 @@ vowels, and many a Form VIII or X verb has no Form I in use: there the root is w
 3. **A root's gloss**: none (a root is no word), or an optional one for the glossary ("joining, reaching")?
 4. **Phrases**: `form: {parts, inflects, agrees}` is the same idea between words. Fold it into `base` (parts) and a
    join (word or phrase) now, or leave it until both have been used more?
+
+## Implementation (2026-12-08)
+
+Built as decided above, the open questions left at their proposed answers until the owner rules (each easy to change):
+Form I's vowels stay on the verb (1); ids are `lexeme:root-<radicals>` (ASCII: Arabic and Hebrew letters by a fixed
+table, emphatics in capitals, ʿ 3, ʾ 2, ḥ 7, שׂ ś) and `lexeme:form-<key>` (2); a root has no gloss (3); phrases are
+left as they are (4).
+
+- Schemas: a radical form without a Form is a root's; a head's `takes` may name `root` and its `stems` names the Form's
+  key in `stems`; a composite may store `vowels`, `source`, `basis` and `note`.
+- Core: `compileLanguage` derives every composite once (`CompiledLanguage.composites`; the lexemes it holds have them
+  filled in): a root and a Form give the radical form, a word of radicals and a stems head the same (apc's مفتح from
+  فتح), a pattern's templates its stem, a base and an affix head the two joined. core-cli `composites` answers the
+  resolved lexicon and the findings; conformance/compose.json pins them (both harnesses).
+- Pipeline: `load_language` (and a one-file course's own lexicon) takes the derived fields from core; the four lints
+  are registered with fixtures.
+- arb: 39 roots, 9 Forms, 43 composites; realise-arb.json, arb-verbs.md and arb-nominals.md unchanged.
+- chg and fa: 9 and 23 stored fields came out (kemachi's form, the rest parts of speech); bundles byte-identical but
+  for two `head-takes` fixes the lint found (chg -liq takes a PROPN: Bukharalik, Samarqandlik; fa -in takes a NOUN:
+  آخرین). Their other derivatives store forms that differ from base + affix (harmony resolved, no boundary, a verb's
+  stem): `lexeme.override`, the review list.
+- apc (72 roots, 8 Forms and noun patterns: fe3le, fa3lal, colour on their roots, mef3al on its verb) and hbo (100
+  roots, 6 binyanim): bundles byte-identical but for the roots and Forms added and each composite's `madeOf` (8).

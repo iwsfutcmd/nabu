@@ -1,0 +1,1213 @@
+{
+  "$comment": "Lexemes made of lexemes (ADR 0170) on zz, an invented fixture language given whole: a composite (a base, and a pattern where a head joins it) stores no field its parts give. Its form is what the rules make of its parts (a root and a Form: the radical form; a base's radicals and a pattern's templates: its stem; a base and an affix head: the two joined, the boundary kept), its part of speech its head's `makes`, its features what the head `sets`; a stored field equal to that is derivable, one that differs an override (and stands); a base the head does not take, and a field nothing gives, are findings. The op answers the lexicon as the language reads it (`lexemes`, composites filled in) and every composite (`composites`). Written by a script from core's answers, each checked by hand.",
+  "vectors": [
+    {
+      "id": "compose/root-and-form",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:form-i",
+              "head": {
+                "takes": [
+                  "root"
+                ],
+                "makes": "VERB",
+                "stems": "I"
+              },
+              "gloss": {
+                "en": "Form I"
+              }
+            },
+            {
+              "id": "lexeme:kataba",
+              "base": "lexeme:root-ktb",
+              "pattern": "lexeme:form-i",
+              "vowels": {
+                "past": "a",
+                "present": "u"
+              },
+              "gloss": {
+                "en": "write"
+              }
+            },
+            {
+              "id": "lexeme:root-ktb",
+              "form": {
+                "radicals": [
+                  "k",
+                  "t",
+                  "b"
+                ],
+                "source": "invented"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {
+            "id": "lexeme:kataba",
+            "base": "lexeme:root-ktb",
+            "pattern": "lexeme:form-i",
+            "vowels": {
+              "past": "a",
+              "present": "u"
+            },
+            "gloss": {
+              "en": "write"
+            },
+            "form": {
+              "radicals": [
+                "k",
+                "t",
+                "b"
+              ],
+              "form": "I",
+              "vowels": {
+                "past": "a",
+                "present": "u"
+              },
+              "source": "invented"
+            },
+            "pos": "VERB"
+          },
+          {}
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:kataba",
+            "form": {
+              "radicals": [
+                "k",
+                "t",
+                "b"
+              ],
+              "form": "I",
+              "vowels": {
+                "past": "a",
+                "present": "u"
+              },
+              "source": "invented"
+            },
+            "pos": "VERB",
+            "findings": []
+          }
+        ]
+      },
+      "note": "A root and a Form: the radical form the stems read, its vowels the composite's own; its part of speech the Form's `makes`. A root has no part of speech and needs none."
+    },
+    {
+      "id": "compose/pattern-over-a-composite",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:form-i",
+              "head": {
+                "takes": [
+                  "root"
+                ],
+                "makes": "VERB",
+                "stems": "I"
+              },
+              "gloss": {
+                "en": "Form I"
+              }
+            },
+            {
+              "id": "lexeme:kataba",
+              "base": "lexeme:root-ktb",
+              "pattern": "lexeme:form-i",
+              "vowels": {
+                "past": "a",
+                "present": "u"
+              },
+              "gloss": {
+                "en": "write"
+              }
+            },
+            {
+              "id": "lexeme:mafal",
+              "head": {
+                "takes": [
+                  "VERB"
+                ],
+                "makes": "NOUN"
+              },
+              "form": {
+                "templates": {
+                  "*": "ma12a3"
+                }
+              },
+              "gloss": {
+                "en": "place of"
+              }
+            },
+            {
+              "id": "lexeme:maktab",
+              "base": "lexeme:kataba",
+              "pattern": "lexeme:mafal",
+              "gloss": {
+                "en": "office"
+              }
+            },
+            {
+              "id": "lexeme:root-ktb",
+              "form": {
+                "radicals": [
+                  "k",
+                  "t",
+                  "b"
+                ],
+                "source": "invented"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {},
+          {},
+          {
+            "id": "lexeme:maktab",
+            "base": "lexeme:kataba",
+            "pattern": "lexeme:mafal",
+            "gloss": {
+              "en": "office"
+            },
+            "form": "maktab",
+            "pos": "NOUN"
+          },
+          {}
+        ],
+        "composites": [
+          {},
+          {
+            "lexeme": "lexeme:maktab",
+            "form": "maktab",
+            "pos": "NOUN",
+            "findings": []
+          }
+        ]
+      },
+      "note": "A pattern's templates over its base's radicals; the base a composite itself (maktab: kataba + mafal, kataba: its root + Form I)."
+    },
+    {
+      "id": "compose/affix",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:ci",
+              "head": {
+                "takes": [
+                  "NOUN"
+                ],
+                "makes": "NOUN"
+              },
+              "allomorphs": [
+                {
+                  "form": "či"
+                }
+              ],
+              "gloss": {
+                "en": "-či"
+              }
+            },
+            {
+              "id": "lexeme:qoy",
+              "pos": "NOUN",
+              "form": "qoy",
+              "gloss": {
+                "en": "sheep"
+              }
+            },
+            {
+              "id": "lexeme:qoychi",
+              "base": "lexeme:qoy",
+              "pattern": "lexeme:ci",
+              "gloss": {
+                "en": "shepherd"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {},
+          {
+            "id": "lexeme:qoychi",
+            "base": "lexeme:qoy",
+            "pattern": "lexeme:ci",
+            "gloss": {
+              "en": "shepherd"
+            },
+            "form": "qoy+či",
+            "pos": "NOUN"
+          }
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:qoychi",
+            "form": "qoy+či",
+            "pos": "NOUN",
+            "findings": []
+          }
+        ]
+      },
+      "note": "A base and an affix head: their forms joined, the boundary kept; the head makes a noun."
+    },
+    {
+      "id": "compose/prefix",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:di",
+              "head": {
+                "takes": [
+                  "NOUN"
+                ],
+                "makes": "ADV",
+                "at": "before"
+              },
+              "allomorphs": [
+                {
+                  "form": "di"
+                }
+              ],
+              "gloss": {
+                "en": "last"
+              }
+            },
+            {
+              "id": "lexeme:diruz",
+              "base": "lexeme:ruz",
+              "pattern": "lexeme:di",
+              "gloss": {
+                "en": "yesterday"
+              }
+            },
+            {
+              "id": "lexeme:ruz",
+              "pos": "NOUN",
+              "form": "ruz",
+              "gloss": {
+                "en": "day"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {
+            "id": "lexeme:diruz",
+            "base": "lexeme:ruz",
+            "pattern": "lexeme:di",
+            "gloss": {
+              "en": "yesterday"
+            },
+            "form": "di+ruz",
+            "pos": "ADV"
+          },
+          {}
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:diruz",
+            "form": "di+ruz",
+            "pos": "ADV",
+            "findings": []
+          }
+        ]
+      },
+      "note": "A head written before its base (`at: before`)."
+    },
+    {
+      "id": "compose/sets",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:bes",
+              "pos": "NUM",
+              "form": "bes",
+              "gloss": {
+                "en": "five"
+              }
+            },
+            {
+              "id": "lexeme:besinchi",
+              "base": "lexeme:bes",
+              "pattern": "lexeme:ord",
+              "gloss": {
+                "en": "fifth"
+              }
+            },
+            {
+              "id": "lexeme:ord",
+              "head": {
+                "takes": [
+                  "NUM"
+                ],
+                "makes": "ADJ",
+                "sets": {
+                  "NumType": "Ord"
+                }
+              },
+              "allomorphs": [
+                {
+                  "form": "inči"
+                }
+              ],
+              "gloss": {
+                "en": "-th"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {
+            "id": "lexeme:besinchi",
+            "base": "lexeme:bes",
+            "pattern": "lexeme:ord",
+            "gloss": {
+              "en": "fifth"
+            },
+            "form": "bes+inči",
+            "pos": "ADJ",
+            "feats": {
+              "NumType": "Ord"
+            }
+          },
+          {}
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:besinchi",
+            "form": "bes+inči",
+            "pos": "ADJ",
+            "feats": {
+              "NumType": "Ord"
+            },
+            "findings": []
+          }
+        ]
+      },
+      "note": "What the head sets are the composite's features."
+    },
+    {
+      "id": "compose/derivable",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:ci",
+              "head": {
+                "takes": [
+                  "NOUN"
+                ],
+                "makes": "NOUN"
+              },
+              "allomorphs": [
+                {
+                  "form": "či"
+                }
+              ],
+              "gloss": {
+                "en": "-či"
+              }
+            },
+            {
+              "id": "lexeme:qoy",
+              "pos": "NOUN",
+              "form": "qoy",
+              "gloss": {
+                "en": "sheep"
+              }
+            },
+            {
+              "id": "lexeme:qoychi",
+              "base": "lexeme:qoy",
+              "pattern": "lexeme:ci",
+              "gloss": {
+                "en": "shepherd"
+              },
+              "pos": "NOUN",
+              "form": "qoy+či"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {},
+          {
+            "id": "lexeme:qoychi",
+            "base": "lexeme:qoy",
+            "pattern": "lexeme:ci",
+            "gloss": {
+              "en": "shepherd"
+            },
+            "pos": "NOUN",
+            "form": "qoy+či"
+          }
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:qoychi",
+            "form": "qoy+či",
+            "pos": "NOUN",
+            "findings": [
+              {
+                "kind": "derivable",
+                "field": "form"
+              },
+              {
+                "kind": "derivable",
+                "field": "pos"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "A stored field equal to what the parts give is derivable: it comes out."
+    },
+    {
+      "id": "compose/override",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:ci",
+              "head": {
+                "takes": [
+                  "NOUN"
+                ],
+                "makes": "NOUN"
+              },
+              "allomorphs": [
+                {
+                  "form": "či"
+                }
+              ],
+              "gloss": {
+                "en": "-či"
+              }
+            },
+            {
+              "id": "lexeme:qoy",
+              "pos": "NOUN",
+              "form": "qoy",
+              "gloss": {
+                "en": "sheep"
+              }
+            },
+            {
+              "id": "lexeme:qoychi",
+              "base": "lexeme:qoy",
+              "pattern": "lexeme:ci",
+              "gloss": {
+                "en": "shepherd"
+              },
+              "pos": "ADJ",
+              "form": "qoyči"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {},
+          {
+            "id": "lexeme:qoychi",
+            "base": "lexeme:qoy",
+            "pattern": "lexeme:ci",
+            "gloss": {
+              "en": "shepherd"
+            },
+            "pos": "ADJ",
+            "form": "qoyči"
+          }
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:qoychi",
+            "form": "qoy+či",
+            "pos": "NOUN",
+            "findings": [
+              {
+                "kind": "override",
+                "field": "form",
+                "stored": "qoyči",
+                "derived": "qoy+či"
+              },
+              {
+                "kind": "override",
+                "field": "pos",
+                "stored": "ADJ",
+                "derived": "NOUN"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "A stored field that differs is an override, and the stored one stands."
+    },
+    {
+      "id": "compose/feats-override",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:bes",
+              "pos": "NUM",
+              "form": "bes",
+              "gloss": {
+                "en": "five"
+              }
+            },
+            {
+              "id": "lexeme:besinchi",
+              "base": "lexeme:bes",
+              "pattern": "lexeme:ord",
+              "gloss": {
+                "en": "fifth"
+              },
+              "feats": {
+                "NumType": "Card"
+              }
+            },
+            {
+              "id": "lexeme:ord",
+              "head": {
+                "takes": [
+                  "NUM"
+                ],
+                "makes": "ADJ",
+                "sets": {
+                  "NumType": "Ord"
+                }
+              },
+              "allomorphs": [
+                {
+                  "form": "inči"
+                }
+              ],
+              "gloss": {
+                "en": "-th"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {
+            "id": "lexeme:besinchi",
+            "base": "lexeme:bes",
+            "pattern": "lexeme:ord",
+            "gloss": {
+              "en": "fifth"
+            },
+            "feats": {
+              "NumType": "Card"
+            },
+            "form": "bes+inči",
+            "pos": "ADJ"
+          },
+          {}
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:besinchi",
+            "form": "bes+inči",
+            "pos": "ADJ",
+            "feats": {
+              "NumType": "Ord"
+            },
+            "findings": [
+              {
+                "kind": "override",
+                "field": "feats",
+                "feature": "NumType",
+                "stored": "Card",
+                "derived": "Ord"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "A stored feature differing from what the head sets is an override, and stands."
+    },
+    {
+      "id": "compose/head-takes",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:ord",
+              "head": {
+                "takes": [
+                  "NUM"
+                ],
+                "makes": "ADJ",
+                "sets": {
+                  "NumType": "Ord"
+                }
+              },
+              "allomorphs": [
+                {
+                  "form": "inči"
+                }
+              ],
+              "gloss": {
+                "en": "-th"
+              }
+            },
+            {
+              "id": "lexeme:ruz",
+              "pos": "NOUN",
+              "form": "ruz",
+              "gloss": {
+                "en": "day"
+              }
+            },
+            {
+              "id": "lexeme:ruzinchi",
+              "base": "lexeme:ruz",
+              "pattern": "lexeme:ord"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {},
+          {
+            "id": "lexeme:ruzinchi",
+            "base": "lexeme:ruz",
+            "pattern": "lexeme:ord",
+            "form": "ruz+inči",
+            "pos": "ADJ",
+            "feats": {
+              "NumType": "Ord"
+            }
+          }
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:ruzinchi",
+            "form": "ruz+inči",
+            "pos": "ADJ",
+            "feats": {
+              "NumType": "Ord"
+            },
+            "findings": [
+              {
+                "kind": "head-takes",
+                "base": "lexeme:ruz",
+                "pattern": "lexeme:ord",
+                "takes": [
+                  "NUM"
+                ],
+                "found": "NOUN"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "A base of a category its head does not take."
+    },
+    {
+      "id": "compose/form-takes-a-root",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:form-i",
+              "head": {
+                "takes": [
+                  "root"
+                ],
+                "makes": "VERB",
+                "stems": "I"
+              },
+              "gloss": {
+                "en": "Form I"
+              }
+            },
+            {
+              "id": "lexeme:qoy",
+              "pos": "NOUN",
+              "form": "qoy",
+              "gloss": {
+                "en": "sheep"
+              }
+            },
+            {
+              "id": "lexeme:qoyed",
+              "base": "lexeme:qoy",
+              "pattern": "lexeme:form-i"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {},
+          {
+            "id": "lexeme:qoyed",
+            "base": "lexeme:qoy",
+            "pattern": "lexeme:form-i",
+            "pos": "VERB"
+          }
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:qoyed",
+            "pos": "VERB",
+            "findings": [
+              {
+                "kind": "head-takes",
+                "base": "lexeme:qoy",
+                "pattern": "lexeme:form-i",
+                "takes": [
+                  "root"
+                ],
+                "found": "NOUN"
+              },
+              {
+                "kind": "underivable",
+                "field": "form",
+                "why": "a Form's base is one root, or a word of radicals"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "A Form over a word, not a root: no form, and the head takes no noun."
+    },
+    {
+      "id": "compose/compound",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:qoy",
+              "pos": "NOUN",
+              "form": "qoy",
+              "gloss": {
+                "en": "sheep"
+              }
+            },
+            {
+              "id": "lexeme:qoyruz",
+              "base": [
+                "lexeme:qoy",
+                "lexeme:ruz"
+              ]
+            },
+            {
+              "id": "lexeme:ruz",
+              "pos": "NOUN",
+              "form": "ruz",
+              "gloss": {
+                "en": "day"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {
+            "id": "lexeme:qoyruz",
+            "base": [
+              "lexeme:qoy",
+              "lexeme:ruz"
+            ]
+          },
+          {}
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:qoyruz",
+            "findings": [
+              {
+                "kind": "underivable",
+                "field": "form",
+                "why": "a compound with no head"
+              },
+              {
+                "kind": "underivable",
+                "field": "pos",
+                "why": "a compound with no head"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "A compound with no head derives nothing: its form and part of speech are underivable unless stored."
+    }
+  ]
+}
