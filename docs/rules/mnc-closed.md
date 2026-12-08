@@ -105,7 +105,7 @@ The genitive's i is written apart from its noun in the shape i has inside a word
 | DET | ememu | ᡝᠮᡝᠮᡠ ememu | some, a certain | cf10 | mnc.cf10.which |
 | DET | ya | ᠶᠠ ya | which? | cf10 | mnc.cf10.which |
 | ADP | de | ᡩᡝ de | to, at, in, on (the dative-locative); for; by | cf02 | mnc.cf02.there-is |
-| ADP | i.gen | ᡳ i | of, 's (the genitive); with, by (an instrument) | cf03 | mnc.cf03.of |
+| ADP | i.gen | ᡳ i | of, 's (the genitive); with, by (an instrument) | cf03 | mnc.cf03.my |
 | ADP | baru | ᠪᠠᡵᡠ baru | toward, to (a person) | cf04 | mnc.cf04.with |
 | ADP | ci | ᠴᡳ ci | from; than (the ablative) | cf04 | mnc.cf04.come-from |
 | ADP | deri | ᡩᡝᡵᡳ deri | from, through, by way of | cf04 | mnc.cf04.come-from |
@@ -144,7 +144,8 @@ The genitive's i is written apart from its noun in the shape i has inside a word
 | NUM | udu | ᡠᡩᡠ udu | how many? how much?; some | cf09 | mnc.cf09.one-five |
 | NUM | uyun | ᡠᠶᡠᠨ uyun | nine | cf09 | mnc.cf09.six-ten |
 | AUX | waka | ᠸᠠᡴᠠ waka | is not, not (a thing or a person) | cf01 | mnc.cf01.not |
-| VERB | bimbi | ᠪᡳ bi | to be, to exist; there is | cf02 | mnc.cf02.there-is |
+| VERB | bi.ex | ᠪᡳ bi | is, there is; is at (the present of bimbi) | cf02 | mnc.cf02.there-is |
+| VERB | bimbi | ᠪᡳᠮᠪᡳ bimbi | to be, to exist; there is | cf06 | mnc.cf06.still |
 | VERB | mutembi | ᠮᡠᡨᡝᠮᠪᡳ mutembi | to be able, can | cf07 | mnc.cf07.can |
 | VERB | ombi | ᠣᠮᠪᡳ ombi | to become, to be; to be possible, may | cf07 | mnc.cf07.may |
 | VERB | sembi | ᠰᡝᠮᠪᡳ sembi | to say; to call, to be called | cf08 | mnc.cf08.want |
@@ -173,8 +174,8 @@ The genitive's i is written apart from its noun in the shape i has inside a word
 | ADV | umesi | ᡠᠮᡝᠰᡳ umesi | very | cf11 | mnc.cf11.all |
 | ADV | yooni | ᠶᠣᠣᠨᡳ yooni | all, entirely | cf11 | mnc.cf11.all |
 | ADJ | akū | ᠠᡴᡡ akū | there is not, is not (there); no | cf02 | mnc.cf02.there-is |
-| bound | impf | -mbi | -mbi: does, will do (the present and the future) | cf02 | mnc.cf02.there-is |
-| bound | imp | ∅ | the command: the bare stem (gene! go!) | cf05 | mnc.cf05.command |
+| bound | impf | -mbi | -mbi: does, will do (the present and the future) | cf04 | mnc.cf04.go |
+| bound | imp | -so, -su | the command: the bare stem (gene! go!) | cf05 | mnc.cf05.command |
 | bound | neg.ipt | -rakū | -rakū: does not, will not | cf06 | mnc.cf06.not |
 | bound | neg.prf | -hekū, -hakū | -hakū, -hekū: did not, has not | cf06 | mnc.cf06.didnt |
 | bound | prf | -ka, -ke, -ko, -he, -ho, -ha | -ha, -he, -ho: did, has done; who did (the perfect participle) | cf06 | mnc.cf06.did |
@@ -187,4 +188,4 @@ The genitive's i is written apart from its noun in the shape i has inside a word
 | bound | opt | -ki | -ki: let me, let us; with sembi: want to | cf08 | mnc.cf08.want |
 | bound | pl | -se, -si, -ta, -te, -sa | -sa, -se, -si, -ta, -te: plural (of people) | cf11 | mnc.cf11.plural |
 
-102 closed lexemes.
+103 closed lexemes.

@@ -1,6 +1,6 @@
 # Closed-first track, unit 6 (mnc): the perfect participle as a sentence's verb, did, has done (-ha, -he, -ho:
 # Gorelova pp. 95-96, 255-256); -rakū, does not, and -hakū or -hekū, did not (p. 261), -n asking after them (p. 325);
-# sikse, jakan, teni, kemuni: yesterday, just now, only just, still; ainu, why.
+# sikse, jakan, teni, kemuni: yesterday, just now, only just, still; ainu, why; bihe, was (bimbi, Gorelova p. 255).
 # Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
 # sentence REVIEW.
 id: cf06
@@ -27,7 +27,8 @@ nodes:
   - lexeme:ainu
 - id: mnc.cf06.still
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:bimbi
 sentences:
 - id: s.cf06.1
   node: mnc.cf06.did
@@ -59,16 +60,16 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: aibide}},
-        {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true},
+            {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: aibide}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
       reverse: |-
         ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
         ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
         ᠰᡳᡴᠰᡝ ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
     mnc-Latn/mollendorff:
       text: si sikse aibide genehe?
-      tokens: [{surface: si, lexeme: si}, {surface: sikse, lexeme: sikse}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true},
-            {lexeme: prf, surface: he}]}]
+      tokens: [{surface: si, lexeme: si}, {surface: sikse, lexeme: sikse}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: genehe, lexemes: [
+            {lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
       reverse: |-
         si sikse aibide genehe
         sikse aibide genehe
@@ -317,4 +318,23 @@ sentences:
     en: |-
       Are you still reading(| the book)?
       Do you still read [books]?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.15
+  node: mnc.cf06.still
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠰᡳᡴᠰᡝ ᡴᡝᠮᡠᠨᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳᡥᡝ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᡴᡝᠮᡠᠨᡳ, lexeme: kemuni, readings: {mollendorff: kemuni}},
+        {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳᡥᡝ, lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: prf,
+              surface: ᡥᡝ}], readings: {mollendorff: bihe}}]
+      reverse: ᠠᠮᠠ ᠰᡳᡴᠰᡝ ᡴᡝᠮᡠᠨᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: ama sikse kemuni boo de bihe.
+      tokens: [{surface: ama, lexeme: ama}, {surface: sikse, lexeme: sikse}, {surface: kemuni, lexeme: kemuni}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bihe, lexemes: [{lexeme: bimbi,
+              surface: bi, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: ama sikse kemuni boo de bihe
+  translations:
+    en: |-
+      (Father|Dad|My father) was still (at home|home|in the house) yesterday.
+      Yesterday (Father|Dad|My father) was still (at home|home|in the house).
   provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}

@@ -85,8 +85,8 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
   (2026-12-06, the owner's A, B, C and bi). A: the case words merge onto a pronoun, one form each (si, i, ce, suwe end in
   an unstable n, class `unstable-n`; n as m before b; bi's and be's stems min-, men- listed); B: the -su commands are class `imp-su`; C: a noun's final n drops before the plural (a
   rewrite); bi (there is) a lexeme of its own, `bi.ex` (docs/rules/mnc.md). Left: the pronoun stems min-, men- (126),
-  jimbi, jembi, gajimbi, bahambi, bimbi's bisi-. The generator's specs in the library (nabu/notes/mnc/generator)
-  are stale for these tokens.
+  jimbi, jembi, gajimbi, bahambi, bimbi's bisi- (the floor: suppletive stems). The generator in the library
+  (nabu/notes/mnc/generator) writes all of it again (2026-12-08); cf06 gained bihe (bimbi taught in the closed phase).
 - **hbo** (explainer https://claude.ai/artifact/a68cbab0-da36-45d7-b170-a62e6d9d9249): 269 to 177 listed tokens
   (2026-12-06): הָלַךְ states `i-yod`; the owner's A to D: the article listed in its tokens, אָב/אָח class `construct-i`,
   מָה chosen by the next word (`nextText`), לָ before a stressed syllable a rule; free variants 101 to 3
@@ -117,7 +117,7 @@ spellings by Moser.
 ## Tasks
 
 - Provisional → 0: done in every language (the table above).
-- Irregular → minimum (above, "Irregulars (listed)"): mnc in progress (144 listed: the pronoun stems min-, men-,
+- Irregular → minimum (above, "Irregulars (listed)"): mnc done (144 listed: the pronoun stems min-, men-,
   and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). Next, the others by size:
   sk 1,185, mr 1,064, es 877, grc 435, bar 400, fa 327, apc 38, chg 13, uz 2 (listed tokens on 2026-12-06).
 

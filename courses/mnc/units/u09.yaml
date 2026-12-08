@@ -263,11 +263,13 @@ sentences:
     mnc-Mong/standard:
       text: ᠰᡳᡴᠰᡝ ᠵᡳᡥᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠮᡳᠨᡳ ᡤᡠᠴᡠ᠉
       tokens: [{surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}},
-        {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: mini}}, {surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}]
+        {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: mini}},
+        {surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}]
       reverse: ᠰᡳᡴᠰᡝ ᠵᡳᡥᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠮᡳᠨᡳ ᡤᡠᠴᡠ
     mnc-Latn/mollendorff:
       text: sikse jihe niyalma mini gucu.
-      tokens: [{surface: sikse, lexeme: sikse}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}, {surface: niyalma, lexeme: niyalma}, {surface: mini, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: i.gen, surface: i}]}, {surface: gucu, lexeme: gucu}]
+      tokens: [{surface: sikse, lexeme: sikse}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}, {surface: niyalma, lexeme: niyalma}, {surface: mini, lexemes: [
+            {lexeme: bi, surface: min, base: true}, {lexeme: i.gen, surface: i}]}, {surface: gucu, lexeme: gucu}]
       reverse: sikse jihe niyalma mini gucu
   translations:
     en: The (person|man) who came yesterday is my friend.
@@ -375,13 +377,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠮᡳᠨᡳ ᠠᡥᡡᡨᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: mini}}, {surface: ᠠᡥᡡᡨᠠ, lexemes: [{lexeme: ahūn, surface: ᠠᡥᡡ, base: true}, {lexeme: pl, surface: ᡨᠠ}], readings: {
-            mollendorff: ahūta}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
+      tokens: [{surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: mini}}, {surface: ᠠᡥᡡᡨᠠ, lexemes: [{lexeme: ahūn, surface: ᠠᡥᡡ, base: true},
+            {lexeme: pl, surface: ᡨᠠ}], readings: {mollendorff: ahūta}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
+          lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: ᠮᡳᠨᡳ ᠠᡥᡡᡨᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: mini ahūta hecen de bi.
-      tokens: [{surface: mini, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: i.gen, surface: i}]}, {surface: ahūta, lexemes: [{lexeme: ahūn, surface: ahū, base: true}, {lexeme: pl, surface: ta}]}, {surface: hecen, lexeme: hecen}, {surface: de,
-          lexeme: de}, {surface: bi, lexeme: bi.ex}]
+      tokens: [{surface: mini, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: i.gen, surface: i}]}, {surface: ahūta, lexemes: [{lexeme: ahūn, surface: ahū, base: true}, {lexeme: pl, surface: ta}]},
+        {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
       reverse: mini ahūta hecen de bi
   translations:
     en: My (elder|older|big) brothers are in (the|a) (city|town).
@@ -463,12 +466,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ᠉ ᡠᠮᡝ ᡤᡝᠯᡝᡵᡝ᠉
-          tokens: [{surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}, {surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᡤᡝᠯᡝᡵᡝ, lexemes: [
-                {lexeme: gelembi, surface: ᡤᡝᠯᡝ, base: true}, {lexeme: ipt, surface: ᡵᡝ}], readings: {mollendorff: gelere}}]
+          tokens: [{surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}, {surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᡤᡝᠯᡝᡵᡝ, lexemes: [{lexeme: gelembi, surface: ᡤᡝᠯᡝ, base: true},
+                {lexeme: ipt, surface: ᡵᡝ}], readings: {mollendorff: gelere}}]
         mnc-Latn/mollendorff:
           text: bi. ume gelere.
-          tokens: [{surface: bi, lexeme: bi.ex}, {surface: ume, lexeme: ume}, {surface: gelere, lexemes: [{lexeme: gelembi, surface: gele, base: true}, {lexeme: ipt,
-                  surface: re}]}]
+          tokens: [{surface: bi, lexeme: bi.ex}, {surface: ume, lexeme: ume}, {surface: gelere, lexemes: [{lexeme: gelembi, surface: gele, base: true}, {lexeme: ipt, surface: re}]}]
       translations:
         en: There are. Don't be afraid.
   - choose:
