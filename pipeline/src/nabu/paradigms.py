@@ -145,12 +145,14 @@ def _merging_affixes(lang: Language) -> dict[str, Feats]:
 
 
 def is_zero(entry: Lexeme) -> bool:
-    """Whether a merging lexeme writes nothing in any allomorph (hbo's qatal, a noun's singular):
-    a zero, heard only by contrast with what could stand in its place (ADR 0159). A word of its own
-    that merges (a part of speech and `on`: es me, apc b-, mr -t) writes its own form: never a zero."""
+    """Whether a merging lexeme writes nothing in any allomorph (hbo's qatal, a noun's
+    singular): a zero, heard only by contrast with what could stand in its place (ADR 0159).
+    A word of its own that merges (a part of speech and `on`: es me, apc b-, mr -t) writes
+    its own form: never a zero."""
     if entry.on is None or any(a.form or a.prefix for a in entry.allomorphs or []):
         return False
-    return entry.pos is None or not (entry.form or any(any(v) for v in (entry.spelled or {}).values()))
+    spelled = any(any(v) for v in (entry.spelled or {}).values())
+    return entry.pos is None or not (entry.form or spelled)
 
 
 def zero_cell(written: Sequence[Mapping[str, Any]]) -> Feats:
