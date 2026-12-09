@@ -7,6 +7,7 @@ A course points at its language's lexicon and its nodes at the entries; no entry
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -162,11 +163,12 @@ class Language:
         return dict(sorted(out.items()))
 
     def shown(self, entry: Lexeme) -> str:
-        """What a default looks at: the entry's lexical form where it is a string, else its first
+        """What a default looks at: the entry's lexical form where it is a string (boundaries taken out), else its first
         spelling, in the first orthography it is spelled in. Never a spelling the rules derive
         (core's `ownOf` reads the lexicon's files, where a derived spelling is not stored)."""
         if isinstance(entry.form, str):
-            return entry.form
+            # Its boundaries are no letters: tóv+a ends as tóva does.
+            return re.sub(r"[+=#]", "", entry.form)
         for spellings in (entry.spelled or {}).values():
             if spellings:
                 return str(spellings[0])
