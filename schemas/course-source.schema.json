@@ -51,6 +51,10 @@
       "description": "The course asks words by their parts (ADR 0152): a lesson may ask a word built from its parts (`parts-whole`: its own word and the form or morphs it carries, typed) and a word's parts picked out (`whole-parts`). Off unless set: a course switches it on once the parts its tokens carry (`form`, `morphs`) have been checked.",
       "type": "boolean"
     },
+    "composed": {
+      "description": "The course asks sentences composed by its rules (ADR 0171): the compiler swaps one word of a sentence for another its head merges with (a subject: man kättim → ular kättilär), has the merge make the head again, and ships each composed sentence every part of which the sentence's place has taught; a lesson may ask one by a transformation (`transform`: the sentence shown, the swap named, the new one typed) or by its words' glosses (`compose-gloss`). Off unless set: a course switches it on once its phrase rules (language.yaml `phrase`) have been checked.",
+      "type": "boolean"
+    },
     "iPlusOne": {
       "description": "Maximum new parts (lexemes, feature values, rules) per sentence (§7.5). Default 1.",
       "type": "integer",

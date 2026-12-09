@@ -384,6 +384,9 @@ type RegularisedAdditionalProperty = Annotated[
 ]
 
 
+type ChangedItem = Annotated[int, Field(ge=0)]
+
+
 type Letter = Annotated[str, Field(pattern="^grapheme:[^\\s|]+$")]
 
 
@@ -2110,6 +2113,8 @@ class ExerciseRef(BaseModel):
         "word-write",
         "parts-whole",
         "whole-parts",
+        "transform",
+        "compose-gloss",
     ]
     item: Annotated[
         str,
@@ -2118,6 +2123,13 @@ class ExerciseRef(BaseModel):
             min_length=1,
         ),
     ]
+    composed: Annotated[
+        str | None,
+        Field(
+            description="The sentence composed from `item` by the course's rules that the card asked (ADR 0171: its id in its unit's `composed`).",
+            min_length=1,
+        ),
+    ] = None
     asks: Question | None = None
     reading: Annotated[
         SchemeId | None,
@@ -4427,6 +4439,15 @@ class Leftovers(BaseModel):
     reading: Annotated[list[ReadingItem] | None, Field(min_length=1)] = None
 
 
+class Swap(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    replaced: Annotated[LexemeId, Field(description="The lexeme the sentence's word had.")]
+    lexeme: Annotated[LexemeId, Field(description="The lexeme put in its place.")]
+
+
 class BundleTag1(BaseModel):
     """
     One tag of a prompt (ADR 0147): what the answer must say and the prompt leaves open. A value from a closed set, rendered from the UI catalog (persons, register, variety), or an authored situation in each support language. Exactly one of the four. A variety is derived by the compiler from the course's and is never authored.
@@ -4590,7 +4611,7 @@ class MergeOn(BaseModel):
     lacks: Annotated[
         list[str] | None,
         Field(
-            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past).",
+            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).",
             min_length=1,
         ),
     ] = None
@@ -6811,9 +6832,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[12],
+        Literal[13],
         Field(
-            description="12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6869,6 +6890,12 @@ class BundleManifest(BaseModel):
         Literal[True] | None,
         Field(
             description="The course asks words by their parts (course source `wordParts`, ADR 0152): the templates `parts-whole` and `whole-parts` are planned. Absent: they are not."
+        ),
+    ] = None
+    composed: Annotated[
+        Literal[True] | None,
+        Field(
+            description="The course asks sentences composed by its rules (course source `composed`, ADR 0171): the templates `transform` and `compose-gloss` are planned over its units' `composed` sentences. Absent: they are not."
         ),
     ] = None
     versions: Annotated[
@@ -7560,6 +7587,46 @@ class BundleGrapheme(BaseModel):
     forms: dict[OrthographyId, FormsAdditionalProperty] | None = None
 
 
+class Forms1(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    text: TaggedText
+    reverse: Annotated[
+        str,
+        Field(
+            description="Its accept set: the text, and its variants by the phrase rules (language.yaml `drop`, `unmarked`)."
+        ),
+    ]
+    changed: Annotated[
+        list[ChangedItem],
+        Field(
+            description="The tokens that are not the sentence's (the word swapped, the head made again), by index in `text`.",
+            min_length=1,
+        ),
+    ]
+
+
+class BundleComposed(BaseModel):
+    """
+    A sentence composed by the course's rules (ADR 0171): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: str
+    from_: Annotated[str, Field(alias="from", description="The sentence it is composed from.")]
+    node: Annotated[str, Field(description="Its sentence's node: what it is taught by.")]
+    swap: Swap
+    forms: dict[str, Forms1]
+    parts: list[PartId]
+    provenance: Provenance
+    license: str
+
+
 class ScriptItem(BaseModel):
     """
     A letter or a lexeme of an alphabet node: what it is, how the orthography writes it, and its reading in Latin letters (ADR 0133): a lexeme's pinned reading in its track's scheme's `latin`, a letter as that scheme writes it.
@@ -7640,7 +7707,7 @@ type BundleTag = Annotated[
 ]
 
 
-class Forms1(BaseModel):
+class Forms2(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
@@ -7665,7 +7732,7 @@ class BundleSentence(BaseModel):
     )
     id: str
     node: str
-    forms: dict[str, Forms1]
+    forms: dict[str, Forms2]
     translations: dict[str, Translations]
     parts: Annotated[
         list[PartId],
@@ -8254,6 +8321,12 @@ class BundleUnit(BaseModel):
     sentences: list[BundleSentence]
     stories: list[BundleStory] | None = None
     scenarios: list[BundleScenario] | None = None
+    composed: Annotated[
+        list[BundleComposed] | None,
+        Field(
+            description="Sentences composed from the unit's own by the course's rules (ADR 0171), where the course composes."
+        ),
+    ] = None
 
 
 class TrackSource(BaseModel):
@@ -8328,6 +8401,12 @@ class CourseSource(BaseModel):
         bool | None,
         Field(
             description="The course asks words by their parts (ADR 0152): a lesson may ask a word built from its parts (`parts-whole`: its own word and the form or morphs it carries, typed) and a word's parts picked out (`whole-parts`). Off unless set: a course switches it on once the parts its tokens carry (`form`, `morphs`) have been checked."
+        ),
+    ] = None
+    composed: Annotated[
+        bool | None,
+        Field(
+            description="The course asks sentences composed by its rules (ADR 0171): the compiler swaps one word of a sentence for another its head merges with (a subject: man kättim → ular kättilär), has the merge make the head again, and ships each composed sentence every part of which the sentence's place has taught; a lesson may ask one by a transformation (`transform`: the sentence shown, the swap named, the new one typed) or by its words' glosses (`compose-gloss`). Off unless set: a course switches it on once its phrase rules (language.yaml `phrase`) have been checked."
         ),
     ] = None
     iPlusOne: Annotated[

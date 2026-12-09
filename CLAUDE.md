@@ -397,6 +397,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Files under `assets/` come from the HTTP cache (hashed names); the worker precaches only the UI catalogs listed under
   `ui-catalogs` (ADR 0119). Han font faces live only in `@nabu/ui/fonts-han.css`, loaded with the text that needs them.
 - Course files are cached by URL in "nabu-bundles"; downloads check sha256 and store the manifest last.
+- A course of a newer bundle format than the running build (a deploy raised `BUNDLE_FORMAT` while an older build was
+  open, or cached) updates the app: `newerFormatNeeded` (@nabu/ui player/load.ts) names it, apps/web/src/update.ts asks
+  the worker to update, fetches the page past the HTTP cache and reloads, once per format (sessionStorage); a second
+  failure says so (`app.error.outdated`). The worker fetches pages `no-cache`: never a page kept past a deploy.
 - The database (ADR 0165): only a page creates or upgrades it (`openDb`); workers use `openExisting(ms)` (as it is,
   never created, given up on in time). Every connection closes on `versionchange`; a blocked open waits, never memory.
   Startup's status (`startUp`, startup.ts: blocked, slow, replaced, failed) is shown in place of every route.
@@ -1176,7 +1180,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   other lexemes bring). Each side is written in a derived order (core `mergeOrder`; `realiseToken` takes a token's
   lexemes in any order): a lexeme stands outside those that bring a value its conditions mention (one onto the
   `complete` word: outside what the word requires), else where it states so (`on.outside`: `lexeme:` ids or features;
-  stated wins over derived), else as written. Never use `lacks` to order: only to exclude. A base's own values are
+  stated wins over derived), else as written. Never use `lacks` to order: only to exclude (a feature another lexeme
+  brings, or a lexeme the word has: `lexeme:q`, chg's -dur never with -mu). A base's own values are
   innermost (no gender onto es nos, whose number, written outside the gender, is its own). The explorer offers what can
   belong to the word in some completion, whatever was added first (`addable`). A language that states `requires` per category
   merges: a token is incomplete while a requirement is unmet, or a value it `has` or `needs` is brought by nothing
@@ -1250,7 +1255,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the person out: era, sería), by a strong past's class, then the lemma's -ar, -er or -ir (allomorph `base`), then hay's
   nothing; or `inf`, `ger`, `part` (-o; where it agrees, its gender writes the vowel). An adjective, a determiner, a
   numeral, a noun that chooses its gender and lo and le take `masc`, `fem` or `neut` (`none` but after este, ese), then
-  `sg` or `pl`; a noun `sg` or `pl`. The pronouns but lo and le choose only values of their own (stored or in `chooses`).
+  `sg` or `pl`; a noun `sg` or `pl`. The pronouns but lo and le choose only values of their own (stored or in `chooses`);
+  yo and tú merge their case (`prep`: mí, ti; `com`: conmigo, contigo; listed forms), the other pronouns none.
+  me, te, nos, se, lo and le are clitic slots (ADR 0166): joined to an infinitive, a gerund or a command they bring
+  `Person[obj]` (le `Person[dat]`) onto it, joined with `+` (the accent rule reads it); before a finite verb, words apart.
   A new es token lists its lexemes, never `feats` on its base (but a pronoun's own values).
 - yue, lzh and tok merge (2026-12-01, docs/rules/yue.md, lzh.md, tok.md): none inflects, so each states `requires: {}`
   (the schema allows it for this; a category it names still requires something) and every token stands in its
@@ -1308,7 +1316,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `phrase-swaps`) puts in each lexeme differing from the word's base only in what a head marks for it, the merge makes
   the head again; a phrase with a reflexive (Reflex=Yes) is not swapped. `nabu compose <course>` (nabu/compose.py)
   spells the changed words through core, writes a word as the course writes the same lexemes where it does, and lists
-  what each needs untaught at its sentence's place (chg, docs/rules/chg.md "Composed sentences"; not in bundles yet).
+  what each needs untaught at its sentence's place (chg, docs/rules/chg.md "Composed sentences"; bundles: below).
   What a phrase may leave out is data on its `on` (`drop`: the word left out where its host still marks one of its
   values; `unmarked`: values the host may leave unmarked, `beside` only while the word stands), read by core
   `phraseVariants` (core-cli `phrase-variants`; a lexeme of the same pos, values and glosses may stand in too). A
@@ -1322,7 +1330,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   heads only, and its values make no cell, paradigm or form of its host (paradigms.py `_merging_affixes`). A clitic's
   join (=) is a word edge for `#` and a rewrite's `at` (گفتش: fa-past|an before -aš). fa's possessives (`Person[psor]`),
   ezafe (`Ezafe=Yes`) and object clitics (`Person[obj]`, unused: `closed.except` until a sentence writes one) are so;
-  apc's and hbo's pronoun suffixes, chg's copula and arb's proclitics still merge bringing nothing (they stack in
+  es's me, te, nos, se, lo and le too; apc's and hbo's pronoun suffixes, chg's copula and arb's proclitics still
+  merge bringing nothing (they stack in
   the explorer).
 - Until a language converts, its tokens still choose values; realiseToken reads the base's own choice for blocking
   and the citation, and an exponent whose values the token's lexemes bring is theirs (uz's past), never the rule's.
@@ -1340,6 +1349,24 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   explorers read `lang.lexemes` (resolved), never the file's entries, for a part of speech or a form.
 - Lints: `lexeme.derivable` (a stored field equal to the derived one: take it out), `lexeme.override` (info, the review
   list), `lexeme.head-takes`, `lexeme.underivable`. Vectors: conformance/compose.json.
+
+## Composed sentences notes (see docs/adr/0171)
+- A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the
+  compiler (`nabu.compiler.composed.compose_into`) swaps each sentence's subject as `nabu compose` does and compiles
+  each through `compile_form` (unchanged words are the source's tokens; a changed one is the course's token for the
+  same lexemes and surface, else built from core's lexemes, parted by core `token-morphs` where it can). A unit's
+  `composed` (bundle format 13) keeps one only where every orthography makes it, no authored sentence has its text,
+  nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text. Its
+  provenance is `generated:compose@1`, draft: release builds keep it with its source sentence, unread (the owner, 2026-12-08).
+- Two sentence templates read them from the source sentence (core `composedFrom`): `transform` (the sentence, its
+  meaning and the word to change marked, what it is now about by `distinctGloss`; typed; asks only the changed
+  tokens' lexemes) and `compose-gloss` (the composed sentence's words by their Leipzig glosses, `sentenceGloss`,
+  standing in for English; typed, credited word by word). No clip on either. `composedExclusions` rules both out
+  where `composed` is off; card ids name the composed sentence, events carry `exercise.composed`. The planner
+  treats them as any sentence template (chg: some 34 of 1,739 cards on a walk of its path).
+- Where core cannot part a composed word, its lexemes fold into its base and its gloss stands whole. A word the
+  composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`: chg's -mu
+  among the copula's persons); never fix one in the composer.
 
 ## Losses and labels notes (see docs/adr/0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md,

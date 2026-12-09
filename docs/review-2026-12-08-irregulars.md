@@ -12,26 +12,71 @@ What to check first:
 3. ~~mr's generator is stale.~~ Fixed the same day: a run of the generator gives the committed course back (the
    library's README says what differs, layout only).
 
+## How to answer (prepared 2026-12-08)
+
+Answer in chat, an item a line: its number and **yes**, **no** (say what instead), or **later**. A yes clears that
+item's REVIEW marks in the files named; a no is a change, done and noted here. Nothing needs the app but item 6.
+
+1. **es: the case of mí, ti, conmigo, contigo** (lexicons/es/lexemes.yaml, yo and tú; docs/rules/es.md, "Personal
+   pronouns merge their case"). UD Spanish's values: mí and ti are `Case=Acc` with `PrepCase=Pre` (the form after a
+   preposition), conmigo and contigo `Case=Com`. Two case lexemes bring them, `prep` and `com`, merging only onto a
+   pronoun that stores such a form (`on.stored`): yo and tú alone. Check: are these the values you want, rather
+   than a case of your own (say `Case=Obl`)? Is a lexeme with no form of its own (`prep`, `com`) the right carrier?
+2. **The gloss labels PREP and COM** (lexicons/gloss-labels.yaml, `from: ud`). Leipzig has COM (comitative) but no
+   label for UD's prepositional case, so PrepCase=Pre is glossed PREP, after UD. `prep` brings both values, so its label is ACC.PREP
+   and the Leipzig line under mí reads I.ACC.PREP (one piece, rule 4). Check: PREP, or another abbreviation (OBL,
+   DISJ)? And should ACC show at all, or PREP alone?
+3. **es: the clitic slots** (docs/rules/es.md, "Clitic slots"; ADR 0166). me, te, nos, se and lo bring
+   `Person[obj]` (me, te and nos `Number[obj]` too), le brings `Person[dat]`, onto an infinitive, gerund or command
+   they are joined to; before a finite verb they stay words apart. Check: every joined me, te, nos and se is now
+   the object, but the course writes datives (Dime, Díganme, Pásame, tírame, serte) and reflexives (Cuídate,
+   pórtate, Espérate, darse, mudarme, morirme). Should the role be the token's choice (`Person[dat]`,
+   `Reflex=Yes` chosen where the verb gives it), or leave it until a card asks it?
+4. **The engine rule for a word in its citation cell** (§ Engine below). Check: a word whose token brings nothing
+   for a value it does not require takes its citation's value for blocking (mnc bi alone is nominative). Yes or no.
+5. **The rules and classes by course** (§ By course). Each course's new classes and allomorphs, with the pages they
+   cite. A yes per course is enough; name any form you doubt.
+6. **sk "Idem bez teba."** (s.cf06.21b, the closed-first track's genitive). Its clip was made with `--no-check`;
+   nobody has heard it, and the round-trip check holds back an sk clip until a listener passes it.
+   - Open the audio check: [iwsfutcmd.github.io/nabu](https://iwsfutcmd.github.io/nabu/) (or `pnpm dev`), turn on
+     debug mode (`?debug=1`, or Preferences), then go to `#/sk/sk-Latn.standard/audio`.
+   - Find the line by its text (the search box), play it, and mark it right or wrong. Listen for *bez teba* said as
+     two words, stress on *bez* and *te-*, nothing swallowed. Mark any others you hear while you are there.
+   - Download the verdicts (the page's button: `nabu-audio-verdicts-sk.json`), then either send me the file or run
+     `cd pipeline && uv run nabu audio verdicts ../courses/sk <file> --reviewer human:<id>` and `pnpm bundles`.
+     A wrong one is rejected; the next `nabu audio generate ../courses/sk` makes it again with another take.
+7. **lexicon.redundant** (new, a warning): the compiler now flags what an entry stores that the language already
+   gives (a default's value, a value its tokens choose, its category's citation, a form spelled as its lemma). mnc's
+   16 pronouns stored PRON's citation and no longer do; no other course had any. Check: should it be an error, and
+   should it also flag a `spelled` that `spell` gives from the form (every converted language stores both; it would
+   flag most entries)?
+
 ## Tokens a listed form still writes
 
 | course | tokens (each orthography) | by a listed or pinned form | before this work |
 | --- | ---: | ---: | ---: |
 | apc | 12,125 | 38 | 38 (no change) |
-| bar | 2,071 | 377 | 400 |
+| bar | 2,071 | 376 | 400 |
 | chg | 3,979 | 0 | 13 |
-| es | 13,051 | 702 | 877 |
+| es | 13,051 | 728 | 877 |
 | fa | 3,709 | 131 | 327 |
 | grc | 1,282 | 374 | 435 |
 | hbo | 3,594 | 57 | 269 |
-| mnc | 5,248 | 312 | 344 |
+| mnc | 5,248 | 312 | 344 (144 before bi and be) |
 | mr | 4,092 | 1,013 | 1,064 |
-| sk | 4,333 | 1,025 | 1,185 |
+| sk | 4,333 | 966 | 1,185 |
 | uz | 4,834 | 2 | 2 (no change) |
 
 Notes on the counts:
-- sk's 1,025 is two more than its last count of 1,023. The two are "Idem bez teba." (below).
-- mnc's count changed with bi and be: their case forms are now the rules', and their listed form is the nominative
-  alone.
+- sk went from 1,023 to 1,025 with "Idem bez teba." (below), then down to 969: once the pronouns merged their case,
+  listed forms that only repeated the lemma could go (on, ona, ono nominative; čo, niečo, nič accusative). bar's sie
+  accusative likewise (377 to 376).
+- es rose from 702 to 728 when mí, ti, conmigo and contigo became yo's and tú's forms (the owner's choice: strong
+  pronouns per person, clitics apart): 26 tokens, each once its own lexeme's citation, are written by a listed form
+  now. Each is REVIEW (UD Spanish's Case=Acc with PrepCase=Pre, and Case=Com).
+- mnc's count **rose** with bi and be, 144 to 312: their case forms (mini, minde …) are now the rules', but the one
+  form left listed, the nominative bi, be, is far commoner than all of them. Fewer listed forms, more tokens written
+  by one: the count follows which form is irregular, not how many.
 
 ## Engine (core)
 
@@ -103,7 +148,7 @@ All REVIEW, from JM unless stated:
 - The gentilic plural -îm, with -iyyîm free (§ 88Mg).
 - The paragogic nun is a lexeme, PAR (§ 44e-f).
 
-### mnc (344 → 312)
+### mnc (344 → 144 → 312)
 - The command's -su is -so after a stem in o (oso).
 - bi and be are as above.
 - Of the 312 left, 294 are the nominatives bi and be (the one place they are irregular). The other 18 are the
@@ -120,8 +165,9 @@ Classes, each REVIEW against the NGLE's paradigms:
 What is left is the floor: ser, ir, haber's present, the strong pasts, four participles, sé, veo, hay's tenses, and
 haré and diré.
 
-### sk (1,185 → 1,025)
+### sk (1,185 → 966)
 The declensions are by class (Mistrík pp. 58-63):
+- kto, nikto and čo, niečo, nič (p. 60-61), after the case merge (969 → 966);
 - ten (p. 59);
 - the soft pronominal declension, môj, tvoj, náš, váš (p. 58), with naším kept long (p. 60);
 - the hard pronominal declension, jeden, všetok, sám (p. 62);
@@ -139,7 +185,7 @@ kappa-stem, neuters in -μα and -ος, and the three grades of the -τηρ noun
 - u becomes v before ā (pp. 27-28), and s becomes ś before -ई (p. 22).
 - *Check:* that words from English keep their u (गाऊन).
 
-### bar (400 → 377)
+### bar (400 → 376)
 All from Moser (2015):
 - ablaut-iii: trunkn, gfundn, gsungen, gholfn.
 - ian: gian, tian before -n.

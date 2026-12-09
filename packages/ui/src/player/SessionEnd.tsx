@@ -209,7 +209,7 @@ const MissedCard = ({ course, grader, missed, ruby, marks, extra }: MissedCardPr
   return (
     <li className={styles.missedCard} data-missed={ex.id} data-verdict={missed.verdict} data-ink-container={`missed:${ex.id}`}>
       {/* A word taken apart (ADR 0152): the word marked in its sentence, as its card marked it. */}
-      {prompt !== undefined && <T as="p" text={prompt} ruby={ruby} marks={marks} className={styles.missedPrompt} {...(ex.template === "whole-parts" ? { emphasis: [ex.word] } : {})} />}
+      {prompt !== undefined && <T as="p" text={prompt} ruby={ruby} marks={marks} className={styles.missedPrompt} {...(ex.template === "whole-parts" || ex.template === "transform" ? { emphasis: [ex.word] } : {})} />}
       {/* Its right answer is the word's parts, in the word's order: there is no text to show. */}
       {ex.template === "whole-parts" && (
         <div className={styles.solution} data-solution="">

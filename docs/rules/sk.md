@@ -189,10 +189,17 @@ sk to the session ("you have to go solo"): each choice below is the session's, f
 - **Listed tokens:** 1,185 to 1,023 (4,330 tokens, both checks 0 unaccounted); listed forms 252 to 193.
 - **What stays listed, and why** (the floor): byť (604 tokens: som, je, sú, bol-, bud-), ísť and its compounds (idem,
   pôjdem, choď, išiel; prísť, odísť, prejsť: prídem, prejdem), the personal pronouns (ja, ty, on, ona, ono, my, vy:
-  mňa/ma, jemu/mu …, which still choose their case), kto, čo, nikto, niečo, nič, tento (tohto: ten's ending inside),
+  mňa/ma, jemu/mu …: their case is merged, its forms listed), tento (tohto: ten's ending inside),
   chcieť, môcť, pomôcť, jesť, vedieť, stáť, riecť, pozvať (a present stem each), poď, the suppletive comparatives
   (lepší, horší, väčší, menší, krajší; vyšší, whose -sok- goes and s is š, a stem; lepšie, viac, menej), človek
   (ľudia), dieťa (deti), deň (dní), peniaze (peňazí), and štyria and štyrmi.
+- **After the pronouns merged their case** (2026-12-08): a listed form that only repeated the lemma is gone where the
+  case lexeme now gives it (on, ona, ono in the nominative singular; čo, niečo, nič in the accusative, which is their
+  nominative). tento keeps its two (no ending of its own covers them). Listed tokens 1,025 to 969.
+- **kto and čo decline by class** (2026-12-08; Mistrík p. 60-61): `kto` (kto, nikto) drops its -to before an
+  ending (k+oho, k+omu, k+om, k+ým; the accusative is the genitive), `co` (čo, niečo, nič) its -o (č+oho, č+omu, č+om,
+  č+ím; the accusative is čo); the endings are allomorphs of the pronoun case lexemes. Their listed forms are gone;
+  niečo's and nič's paradigms are right now too (niečoho, ničím). Listed tokens 969 to 966. REVIEW.
 - **Vectors:** 34 new in conformance/realise-sk.json (pronominal/*, numeral/*), naším, mojím and the singular's none
   among them; no old vector changed.
 
@@ -276,7 +283,7 @@ Every line is REVIEW (the owner was asleep; these are the session's choices).
    and ísť alone); the command and the -l form as endings of their own (`imp.2sg`, `pst.f` …).
 4. The superlative as one circumfix lexeme (naj- … -š-), beside `cmp` -š-.
 5. žena's and ulica's nominative -a, and with it haluška and korčuľa.
-6. The pronouns still choosing (above).
+6. The pronouns still choosing (above): since 2026-12-08 they merge their case (`nom` … `ins`), the owner's ruling.
 7. `poď`'s class `imperative-only`; `by`'s `requires: [Mood]` and the -l form's need for an aspect (by has none);
    Veľká noc, Štedrý večer and jej never inflecting (`requires: []`).
 8. The new regularised forms (Tatra, Vianoca, peniazy, poďol).

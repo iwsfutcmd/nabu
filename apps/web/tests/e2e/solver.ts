@@ -249,7 +249,9 @@ export const answer = async (page: Page, ex: Exercise, mode: Mode): Promise<void
     case "translate-type.l1-l2":
     case "complete-translation":
     case "listen-type":
-    case "parts-whole": {
+    case "parts-whole":
+    case "transform":
+    case "compose-gloss": {
       const text = surfaceOf(ex.template === "complete-translation" ? ex.blank : ex.template === "parts-whole" ? ex.whole : ex.canonical);
       if (mode === "keyboard") {
         await page.keyboard.type(text);

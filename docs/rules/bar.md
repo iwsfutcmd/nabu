@@ -228,6 +228,7 @@ The floor (377 tokens) is suppletive: sein (bin, bisch, isch, seids, wor, gwesn)
 in), hobm (hon, ho-, hatt), the pronouns' cases (mi, mir, di, dir, ins, Eana, sie), the modals' singular (konn, mog,
 muaß, will), gian's and versteahn's participles (gongen, verstondn), bringen's brocht, tian's tat and geton, sechn's
 siach, Bua's Buabm, a's ar, koan's feminine koane (Moser: koa Folge: for the owner) and törggelen's infinitive.
+Since the pronouns merged their case (2026-12-08), sie's accusative is the case lexeme's, not listed: 376 tokens.
 
 ## Sources
 

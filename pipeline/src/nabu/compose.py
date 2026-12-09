@@ -107,7 +107,7 @@ def _latin(
     return out
 
 
-def _key(lexemes: Iterable[Mapping[str, Any]]) -> tuple[str, ...]:
+def lexeme_key(lexemes: Iterable[Mapping[str, Any]]) -> tuple[str, ...]:
     """A word's lexemes, whatever their order, with the values each chooses."""
     out: list[str] = []
     for w in lexemes:
@@ -176,7 +176,7 @@ def course_writes(
     for check in report.checks:
         site = check.site
         if site.orth == orth and site.item in items:
-            counts.setdefault(_key(site.merged or site.written), Counter())[site.surface] += 1
+            counts.setdefault(lexeme_key(site.merged or site.written), Counter())[site.surface] += 1
     return {k: c.most_common(1)[0][0] for k, c in counts.items()}
 
 
@@ -208,14 +208,14 @@ def variants(
         result, whole = found[2 * k], found[2 * k + 1]
         plan: list[tuple[dict[int, str | None], list[tuple[int, str]]]] = []
         if result["ok"] and whole["ok"]:
-            given = {int(w["n"]): _key(w["lexemes"]) for w in words}
+            given = {int(w["n"]): lexeme_key(w["lexemes"]) for w in words}
             before = {int(w["n"]): str(w["realisation"]["form"]) for w in whole["value"]}
             for variant in result["value"]:
                 put: dict[int, str | None] = {int(d): None for d in variant["dropped"]}
                 pending: list[tuple[int, str]] = []
                 for w in variant["words"]:
                     n = int(w["n"])
-                    key = _key(w["lexemes"])
+                    key = lexeme_key(w["lexemes"])
                     if key == given.get(n):
                         continue
                     if key in known:
@@ -272,7 +272,7 @@ def compose(
         site = check.site
         if site.orth == orth and site.item in texts:
             readings = tuple(sorted((latin[x], r) for x, r in site.readings if x in latin))
-            course.setdefault(_key(site.merged or site.written), Counter())[
+            course.setdefault(lexeme_key(site.merged or site.written), Counter())[
                 (site.surface, readings)
             ] += 1
     asks: list[tuple[FormHeads, int, dict[str, Any]]] = []
@@ -318,7 +318,7 @@ def compose(
             ways = {str(got["spelling"]), *(str(x["spelling"]) for x in got["alternatives"])}
             surface = str(got["spelling"])
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
-            writes = course.get(_key(w["lexemes"]))
+            writes = course.get(lexeme_key(w["lexemes"]))
             if writes:
                 (surface, pinned), _ = writes.most_common(1)[0]
                 readings = {**readings, **dict(pinned)}

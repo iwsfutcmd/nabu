@@ -131,6 +131,15 @@ _LINTS = [
         "compound with no head, a Form over a word, a pattern that is no function head.",
     ),
     Lint(
+        "lexicon.redundant",
+        "warning",
+        1,
+        "A lexicon entry stores what the language already gives it: a lexical feature a default "
+        "gives, a value on a feature its tokens choose, a citation that is its category's, or a "
+        "form in its citation cell spelled as its lemma (store as little as we can, derive as "
+        "much as we can).",
+    ),
+    Lint(
         "lexicon.order",
         "error",
         1,

@@ -843,7 +843,7 @@ lexemes:
   pos: AUX
   feats: {Person: '2', Polite: Form}
   realises: {'Person[subj]': '2'}  # ADR 0166: the subject's person on the predicate (UD's [subj] layer: the predicate's own Number is its own); cop.pl reads it
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true, outside: ['lexeme:q']}  # REVIEW: -mu before -siz and -sän (q's note; S 4.3.4, p. 21)
   gloss: {en: '-siz: you are, politely, to one person or several (on the predicate)'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
   allomorphs:
@@ -853,7 +853,7 @@ lexemes:
   pos: AUX
   feats: {Number: Sing, Person: '2'}
   realises: {'Number[subj]': Sing, 'Person[subj]': '2'}  # ADR 0166: the subject's person on the predicate (UD's [subj] layer: the predicate's own Number is its own); cop.pl reads it
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true, outside: ['lexeme:q']}  # REVIEW: -mu before -siz and -sän (q's note; S 4.3.4, p. 21)
   gloss: {en: '-sän: you are, to a friend, a child, God (on the predicate)'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
   allomorphs:
@@ -981,7 +981,7 @@ lexemes:
   label: COP
   pos: AUX
   realises: {'Person[subj]': '3'}  # ADR 0166: the subject's person on the predicate; cop.pl reads it (-durlar)
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true, lacks: ['lexeme:q']}  # REVIEW: -mu takes its place in a question (S 4.2, p. 20: bu čay qaramu; 4.3.4: u mullāmu)
   gloss: {en: '-dur (-tur after a voiceless consonant): is, are, on the end of a sentence'}
   notes: {en: 'Chaghatay puts "is" at the end, as a suffix on the last word: čay issiqdur "the tea is hot". After p, t, s, š, č, k, q it is often -tur (wilāyattur). It may be left out: hawāsi ḫūb "its air is good". The Arabic script writes it after a half-space, sometimes joined: issiq·dur.'}
   allomorphs:
@@ -2506,9 +2506,9 @@ lexemes:
 - id: lexeme:q
   pos: PART
   feats: {PartType: Int}
-  'on': {at: after}
+  'on': {at: after, outside: ['lexeme:cop.1s', 'lexeme:cop.1p', Person, Number]}  # REVIEW: S 4.3.4 (p. 21): a predicate's -män and -miz before it, its -sän, -siz, -sizlär after it (theirs); S 5.2.3, 6.3.3, 15.3: always last on a verb, after its person and -lar (köräsizmu, yediŋlarmu)
   gloss: {en: '-mu: a yes-or-no question'}
-  notes: {en: '-mu turns a statement into a question: barmu? "is there?". It comes before -siz and -sän (mullāmusiz? "are you a mullah?"), after -män and -miz (Türkmänmu? "am I a Turk?").'}
+  notes: {en: '-mu turns a statement into a question: barmu? "is there?". On a predicate it comes before -siz and -sän (mullāmusiz? "are you a mullah?"), after -män and -miz (Türkmänmu? "am I a Turk?"), and takes the place of -dur (qaramu? "is it black?"). On a verb it comes last (köräsizmu? "do you see?"). A question with a question word (kim, nemä, qayda) has no -mu.'}
   allomorphs:
   - {form: "mu"}  # REVIEW: S 4.2, 5.2.3: -mu
 - id: lexeme:qach

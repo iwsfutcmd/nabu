@@ -9,5 +9,5 @@ export { defaultRuby, ReadingsControl, rubyLayersOf, schemeName, useReadings, ty
 export { SessionEnd, type Earned, type NextStep, type NextTo, type SessionEndProps, type SessionProgress } from "./SessionEnd.tsx";
 export { defaultMarks, effectiveWritingMode, hasMarksLayer, type ViewProps, type WritingMode } from "./shared.ts";
 export { usePlayer, type PlayerOptions } from "./usePlayer.ts";
-export { fetchCourse, fetchCourseIndex, type CourseIndexEntry, type LoadedCourse } from "./load.ts";
+export { fetchCourse, fetchCourseIndex, newerFormatNeeded, type CourseIndexEntry, type LoadedCourse } from "./load.ts";
 export { SpeechProvider, toPcm16k, useRecorder, useSpeech, type Decoded, type ServerHeard, type SpeechServices } from "./speech.tsx";

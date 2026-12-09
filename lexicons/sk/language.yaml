@@ -189,6 +189,8 @@ classes:
 - {id: ten, pos: DET, gloss: {en: 'ten, tá, to: the stem t- and the pronominal endings (toho, tomu, tým, tí)'}, notes: {en: 'REVIEW: Mistrík p. 59 (ten, tamten, henten; tento is ten with -to after the ending, tohto: listed).'}}
 - {id: pronominal-soft, pos: DET, gloss: {en: 'môj, tvoj, náš, váš: soft pronominal endings, the stem''s long vowel short before a vowel (môjho, mojom; nášho, našom)'}, notes: {en: 'REVIEW: Mistrík p. 58 (tvoj, svoj, náš, váš follow môj); the instrumental keeps naším long (p. 60: the rhythmic rule does not apply to it).'}}
 - {id: pronominal-hard, pos: DET, gloss: {en: 'jeden, všetok, sám: hard pronominal endings, short in the nominative and accusative (jedna, jedno, jednu; všetci)'}, notes: {en: 'REVIEW: Mistrík p. 62 (jeden; sám and všetok decline so); the e or o before the last consonant drops before an ending (jedného, všetka).'}}
+- {id: kto, pos: PRON, gloss: {en: 'kto, nikto: the stem k- and the pronominal endings (koho, komu, kom, kým)'}, notes: {en: 'REVIEW: Mistrík p. 60-61 (kto, nikto, niekto; the accusative is the genitive, as an animate''s).'}}
+- {id: co, pos: PRON, gloss: {en: 'čo, niečo, nič: the stem č- and the pronominal endings (čoho, čomu, čom, čím)'}, notes: {en: 'REVIEW: Mistrík p. 60-61 (the accusative is čo itself, as a thing''s).'}}
 - {id: dva, pos: NUM, gloss: {en: 'dva (and oba): dvaja, dve, dvoch, dvom, dvoma'}, notes: {en: 'REVIEW: Mistrík p. 63.'}}
 - {id: tri, pos: NUM, gloss: {en: 'tri, štyri: traja, troch, trom, troma'}, notes: {en: 'REVIEW: Mistrík p. 63 (troma or tromi: the first). štyri lists štyria and štyrmi, where it differs.'}}
 - {id: short, pos: ADJ, gloss: {en: 'an adjective with short forms only: rád, rada, rado, radi'}, notes: {en: 'REVIEW: rád is said only as a predicate, in the nominative; its long vowel shortens before an ending.'}}
@@ -312,6 +314,8 @@ phonology:
 # -ím (naším, p. 60; mojím, p. 58); jeden's and všetok's e or o drops before an ending, and všetok's k is c before the
 # men's -i (všetci, as chlap's žiaci).
 - {id: 'rule:sk-pronominal', branch: ten, when: {class: ten}, find: en+, before: '{V}', to: +}  # toho (p. 59)
+- {id: 'rule:sk-pronominal', branch: kto, when: {class: kto}, find: to+, before: '{V}', to: +}  # koho (p. 60)
+- {id: 'rule:sk-pronominal', branch: co, when: {class: co}, find: o+, before: '{V}', to: +}  # čoho, niečoho (p. 60-61)
 - {id: 'rule:sk-pronominal', branch: short, when: {class: pronominal-soft}, find: ô, before: '{C}+{V}', to: o}  # moja (p. 58)
 - {id: 'rule:sk-pronominal', branch: short, when: {class: pronominal-soft}, find: á, before: '{C}+{SV}', to: a}  # naša (p. 58)
 - {id: 'rule:sk-pronominal', branch: fleeting, when: {class: pronominal-hard}, find: '[eo]', after: '{C}', before: '{C}+{V}', to: ''}  # jedna, všetka (p. 62)

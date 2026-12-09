@@ -97,6 +97,12 @@ const moments = (ex: Exercise): { readonly before: readonly Shown[]; readonly af
       return { before: wordOptions(ex, ex.options), after: [] };
     case "story-choose":
       return { before: [], after: [] };
+    case "transform":
+      // The sentence as the course writes it; once answered, the sentence the rules made of it.
+      return { before: text(ex.prompt), after: text(ex.canonical) };
+    case "compose-gloss":
+      // Its words' glosses are the support language's.
+      return { before: [], after: text(ex.canonical) };
   }
 };
 

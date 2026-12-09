@@ -31,8 +31,7 @@ nodes:
   - lexeme:leche
   - lexeme:sin
   - lexeme:para
-  - lexeme:mí
-  - lexeme:ti
+  - lexeme:prep
 sentences:
 - id: s.cf03.1
   node: es.cf03.my-your
@@ -342,7 +341,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Es para mí?
-      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: mí, lexeme: mí}]
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: mí, lexemes: [{lexeme: yo, base: true}, {lexeme: prep}]}]
       reverse: Es para mí
   translations:
     en: |-
@@ -360,7 +359,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Es para ti.
-      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: ti, lexeme: ti}]
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: ti, lexemes: [{lexeme: tú, base: true}, {lexeme: prep}]}]
       reverse: Es para ti
   translations:
     en: |-

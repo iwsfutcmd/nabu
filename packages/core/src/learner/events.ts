@@ -82,6 +82,7 @@ export const exerciseRefOf = (ex: Exercise): ExerciseRef => {
     parts: [...ex.parts],
     ...((ex.template === "gap-fill" || ex.template === "story-complete") && ex.asks !== undefined ? { asks: ex.asks } : {}),
     ...(reading === undefined ? {} : { reading }),
+    ...(ex.template === "transform" || ex.template === "compose-gloss" ? { composed: ex.composed } : {}),
   };
 };
 

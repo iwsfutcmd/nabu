@@ -74,3 +74,35 @@ def test_a_variant_joins_its_reverse_set() -> None:
         "x": {"forms": {"o": {"text": "a b.", "reverse": "a b\nb\na c"}}, "next": 1}
     }
     assert add_to_reverse(unit, 5, ["b."]) == unit
+
+
+def test_composed_sentences_ship_in_their_units(core_cli: CoreCli) -> None:
+    # chg composes (course.yaml `composed`, ADR 0171): män kättim (s.cf07.1) with siz.
+    _diags, compiled = compiled_course(core_cli, "chg")
+    assert compiled is not None
+    composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
+    siz = composed["s.cf07.1.c1-siz"]
+    assert siz.from_ == "s.cf07.1" and siz.node == "chg.cf07.i-left"
+    assert (str(siz.swap.replaced), str(siz.swap.lexeme)) == ("lexeme:man", "lexeme:siz")
+    form = siz.forms["chg-Arab/standard"]
+    assert "".join(t.surface for t in form.text.tokens) == "سیز کتتینکیز."
+    # Its accept set: the text, and the subject left out.
+    assert form.reverse.split("\n") == ["سیز کتتینکیز", "کتتینکیز"]
+    # The pronoun and its verb are not the sentence's.
+    assert form.changed == [0, 2]
+    assert {"lexeme:siz", "lexeme:pp2"} <= {str(p) for p in siz.parts}
+    assert siz.provenance.author == "generated:compose@1"
+    # What the course writes itself is not composed again; one taught later is not shipped.
+    texts = {
+        "".join(t.surface for t in c.forms["chg-Arab/standard"].text.tokens)
+        for c in composed.values()
+    }
+    authored = {
+        "".join(t.surface for t in s.forms["chg-Arab/standard"].text.tokens)
+        for unit in compiled.units
+        for s in unit.sentences
+    }
+    assert not texts & authored
+    assert not any(
+        c.from_ == "s.04.1" and str(c.swap.lexeme) == "lexeme:bizlar" for c in composed.values()
+    )

@@ -7,10 +7,11 @@
  */
 import type { LexemeId, TaggedText, Token } from "@nabu/schema";
 import { asciiLowercase } from "../text/index.ts";
-import { textOfSurface } from "../text/tagged-text.ts";
+import { surfaceOf, textOfSurface } from "../text/tagged-text.ts";
 import { lexemesById, type CourseView } from "./course.ts";
 import { lexemesOfToken } from "./paradigms.ts";
 import { baseIdOf, lexemesOf } from "./lexemes.ts";
+import type { GlossedWord } from "./exercise.ts";
 import { cardGloss } from "./templates.ts";
 
 /** A lexeme's gloss in the line: its label, or what it means. */
@@ -106,3 +107,65 @@ export type LabelPart = { readonly abbr: string; readonly key: string } | { read
 /** A gloss label as its abbreviations (a person and number run together are two: 3SG), each named by `gloss.abbr.<it>`. */
 export const labelParts = (label: string): readonly LabelPart[] =>
   Array.from(label.matchAll(/[0-9]+(?=[A-Z])|[A-Z0-9]+|[./]/gu), (m): LabelPart => (m[0] === "." || m[0] === "/" ? { sign: m[0] } : { abbr: m[0], key: `gloss.abbr.${asciiLowercase(m[0])}` }));
+
+const cardGlossCounts = new WeakMap<CourseView, ReadonlyMap<string, number>>();
+
+/**
+ * What a lexeme means, short enough for a card (`cardGloss`), unless another lexeme of the course has the same card
+ * gloss: then its whole gloss, whose notes tell them apart (chg sän "you (to one person you know well)" beside siz
+ * "you (polite, to one person or several)"). A prompt made of glosses then says which to write.
+ */
+export const distinctGloss = (course: CourseView, id: LexemeId): TaggedText | undefined => {
+  const gloss = lexemesById(course).get(id)?.gloss?.[course.supportKey];
+  if (gloss === undefined) return undefined;
+  let counts = cardGlossCounts.get(course);
+  if (counts === undefined) {
+    const built = new Map<string, number>();
+    for (const entry of course.lexicon.lexemes) {
+      const g = entry.gloss?.[course.supportKey];
+      if (g === undefined || entry.label !== undefined) continue;
+      const key = surfaceOf(cardGloss(g));
+      built.set(key, (built.get(key) ?? 0) + 1);
+    }
+    counts = built;
+    cardGlossCounts.set(course, counts);
+  }
+  const short = cardGloss(gloss);
+  return (counts.get(surfaceOf(short)) ?? 0) > 1 ? gloss : short;
+};
+
+/**
+ * A sentence's words by their glosses (ADR 0171: glosses stand in for a translation), in its order: each word as
+ * its Leipzig line glosses it (`leipzigLine`), a word of one lexeme by what it means, each meaning told apart from
+ * another lexeme's (`distinctGloss`). Undefined where a word has no gloss in the course's support language.
+ */
+export const sentenceGloss = (course: CourseView, text: TaggedText): readonly GlossedWord[] | undefined => {
+  const byId = lexemesById(course);
+  const meaning = (id: LexemeId): LeipzigPiece | undefined => {
+    const entry = byId.get(id);
+    if (entry?.label !== undefined) return { label: entry.label };
+    const gloss = distinctGloss(course, id);
+    return gloss === undefined ? undefined : { meaning: gloss };
+  };
+  const out: GlossedWord[] = [];
+  for (const [at, token] of text.tokens.entries()) {
+    if (token.kind !== "lexical" && token.kind !== "number") continue;
+    const line = leipzigLine(course, text, at);
+    if (line !== undefined) {
+      const pieces: { gloss: LeipzigPiece[]; clitic?: true }[] = [];
+      for (const cell of line.cells) {
+        const gloss = cell.lexemes.map(meaning);
+        if (gloss.some((g) => g === undefined)) return undefined;
+        pieces.push({ gloss: gloss as LeipzigPiece[], ...(cell.clitic === true && { clitic: true as const }) });
+      }
+      out.push({ pieces });
+      continue;
+    }
+    const ids = lexemesOfToken(token, (id) => byId.get(id)?.at === "before");
+    if (ids.length === 0) return undefined;
+    const gloss = ids.map(meaning);
+    if (gloss.some((g) => g === undefined)) return undefined;
+    out.push({ pieces: [{ gloss: gloss as LeipzigPiece[] }] });
+  }
+  return out;
+};

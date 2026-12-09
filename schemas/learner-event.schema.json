@@ -60,11 +60,18 @@
             "word-read",
             "word-write",
             "parts-whole",
-            "whole-parts"
+            "whole-parts",
+            "transform",
+            "compose-gloss"
           ]
         },
         "item": {
           "description": "What the exercise was built from: a sentence id, a lexeme id or a grapheme id.",
+          "type": "string",
+          "minLength": 1
+        },
+        "composed": {
+          "description": "The sentence composed from `item` by the course's rules that the card asked (ADR 0171: its id in its unit's `composed`).",
           "type": "string",
           "minLength": 1
         },

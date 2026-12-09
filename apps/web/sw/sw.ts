@@ -160,9 +160,13 @@ const networkFirst = async (request: Request, cacheName: string): Promise<Respon
   }
 };
 
+/**
+ * A page: always asked of the server (revalidated, never taken from the HTTP cache as it stands: GitHub Pages lets a
+ * browser keep a page ten minutes, and a page kept past a deploy runs the old build); the shell with no network.
+ */
 const navigate = async (request: Request): Promise<Response> => {
   try {
-    return await fetch(request);
+    return await fetch(new Request(request, { cache: "no-cache" }));
   } catch (e) {
     const shell = await caches.match(at("index.html"), { cacheName: SHELL });
     if (shell !== undefined) return shell;

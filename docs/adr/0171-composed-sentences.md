@@ -1,0 +1,68 @@
+# 0171. Sentences composed by the rules, and two cards that ask them
+
+- Status: Proposed
+- Date: 2026-12-08
+- The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
+  (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
+  is welcome, marked (later); audio is never a blocker; both card kinds are wanted; one merge across words; chg is
+  pro-drop.
+- Built 2026-12-08 for chg alone (`composed: true`); every composed sentence is a draft no person has read.
+
+## Context
+
+A course teaches lexemes and the rules that merge them (ADR 0158, 0159), but every sentence a learner meets was
+written by hand. A learner who knows bar- "go", the past and every person ending has met only the persons the
+authored sentences happen to use. The phrase merge (docs/rules/chg-phrases.md: a subject merges onto its verb or
+predicate, the head marking its person) can make the others: swap the subject, and core makes the verb or the copula
+again. `nabu compose` (nabu/compose.py, core `swapsAt` and `phraseVariants`) has listed those sentences since
+2026-12-07, with what each needs untaught at its sentence's place.
+
+## Decision (proposed)
+
+**1. The compiler composes sentences and ships them in the bundle (format 13).**
+
+- A course switches it on with `composed: true` (course.yaml; the manifest's `composed`). The compiler composes
+  every sentence of every unit (`nabu.compiler.composed.compose_into`), each swap core proposes, and compiles each
+  one through the same `compile_form` as an authored sentence: its unchanged words are the source's own tokens, a
+  changed word the course already writes is that token, any other a token built from the lexemes core put in,
+  its pieces parted by core `token-morphs` where core can part them.
+- A composed sentence ships (a unit's `composed`: id `<source>.c<n>-<lexeme>`, `from`, `node`, `swap`, per
+  orthography `text`, `reverse` and the indexes of the `changed` tokens, `parts`, provenance
+  `generated:compose@1`, draft) only where every orthography composes it, no authored sentence has its text, no
+  lexeme it needs is untaught at its source's place, and its own accept set takes its text. Its accept set is
+  `phraseVariants`' (pro-drop, an unmarked plural), so it takes what the course's own sentences take.
+- Release builds keep a composed sentence wherever they keep the sentence it was made from, though no person has
+  read it (the owner, 2026-12-08: "it's ok to teach composed sentences at this point. we're still very alpha").
+
+**2. Two cards, each a sentence template made from the source sentence.**
+
+- `transform` shows the source sentence, what it means and the word to change marked, then what it is now about
+  (the lexeme put in, by its gloss: `distinctGloss` gives the full gloss where two lexemes share a card gloss,
+  sän and siz). The learner types the composed sentence. It asks only what the change makes: the lexemes of the
+  changed tokens (those merged into a base too, ADR 0159), of what the sentence teaches; the rest is given.
+- `compose-gloss` shows the composed sentence's words by their glosses in its order and direction (the Leipzig
+  line's pieces: a meaning, a bound lexeme's label, joined by - or = for a clitic, ADR 0164), standing in for a
+  translation the course cannot write. The learner types the sentence; it is credited word by word as a typed
+  translation is.
+- Both are production (`facet: produce`), typed, graded by the composed sentence's accept set. Neither has a clip
+  (a composed sentence has none; the source's would give nothing away but would say another sentence).
+  `courseExclusions` rules both out where the course has not switched composition on (`composedExclusions`).
+- Card ids name the composed sentence (`transform:<composed id>`); events carry it as `exercise.composed`.
+
+**3. Where -mu stands is rule data, checked against Schluessel (the owner asked, 2026-12-08).** On a predicate
+chg's question -mu stands after the copula's first person and before its second (-män-mu, -miz-mu; -mu-sän, -mu-siz,
+-mu-sizlär: S 4.3.4, p. 21), and takes the place of -dur (u mullāmu, never mullā·durmu: S 4.2); on a verb it comes
+last, after the person and -lar (köräsizmu, yediŋlarmu: S 5.2.3, 6.3.3, 15.3). This is the lexemes' `on.outside` and
+`dur`'s `on.lacks`, which may now name a lexeme as `outside` does (conformance/realise-merge.json
+`realise/merge/lacks-lexeme`); the composer needs them where it makes a word the course does not write. The check
+corrected three authored sentences: kätämusän and külämusiz (cf04) are kätäsänmu and küläsizmu, and siz kimmusiz
+(cf02) is siz kimsiz, since a question with a question word has no -mu (S 5.7).
+
+## Consequences
+
+- chg ships some 1,270 composed sentences from about 900 authored ones. Composing a token core cannot part leaves it
+  whole (its lexemes folded into its base, as apc's are), so its Leipzig line stands whole.
+- The planner chooses the cards as it chooses any sentence template (prior and novelty); nothing in the planner
+  knows they are composed. A course that switches composition on changes its lessons and its golden files.
+- Not built: composed English (glosses stand in), marking absurd sentences, swaps other than a subject's, a card that
+  asks a word breaking an `on` condition, review of composed sentences in the review workspace.

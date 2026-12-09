@@ -4,10 +4,10 @@
 # draft's questions on 2026-12-01 (docs/rules/gloss-labels.md); every row is REVIEW.
 license: CC-BY-SA-4.0
 provenance: {author: 'llm:claude@adr0164', status: draft}
-order: [Polarity, Voice, Tense, Aspect, Mood, Evident, VerbForm, Case, Person, Number, Gender, Animacy, Definite, Degree, NumType, Variant, Polite, Poss, PartType]
+order: [Polarity, Voice, Tense, Aspect, Mood, Evident, VerbForm, Case, PrepCase, Person, Number, Gender, Animacy, Definite, Degree, NumType, Variant, Polite, Poss, PartType]
 unmarked: [VerbForm=Fin, Mood=Ind]
 own: [Case, Person, Number, Gender, Poss, PartType]
-layers: {psor: POSS, obj: OBJ, subj: SBJ}
+layers: {psor: POSS, obj: OBJ, subj: SBJ, dat: DAT}
 labels:
   - {value: Person=1, label: "1", from: leipzig}
   - {value: Person=2, label: "2", from: leipzig}
@@ -28,6 +28,8 @@ labels:
   - {value: Case=Ins, label: "INS", from: leipzig}
   - {value: Case=Abl, label: "ABL", from: leipzig}
   - {value: Case=Voc, label: "VOC", from: leipzig}
+  - {value: Case=Com, label: "COM", from: leipzig, note: "es conmigo, contigo (UD Spanish)"}
+  - {value: PrepCase=Pre, label: "PREP", from: ud, note: "es mí, ti: the form after a preposition (UD PrepCase=Pre); Leipzig and UniMorph have none"}
   - {value: Case=Obl, label: "OBL", from: leipzig, note: "mr's oblique, the stem a postposition takes (मुलाला: मुला- + ला)"}
   - {value: Case=Equ, label: "EQTV", from: unimorph}
   - {value: Case=Ter, label: "TERM", from: unimorph}

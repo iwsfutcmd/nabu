@@ -362,6 +362,10 @@
       "message": "This course could not be loaded.",
       "description": "Shown when a course bundle fails to load."
     },
+    "app.error.outdated": {
+      "message": "This course needs a newer version of Nabu. Try again to reload the page; if this stays, close every tab with Nabu open and open it again.",
+      "description": "Shown in place of a course when the course was made for a newer version of the app than the one running (the site was updated while the app was open, or the browser kept the old version) and reloading once did not bring the new version. Followed by a Try again button (app.error.retry) that reloads the page."
+    },
     "app.error.page": {
       "message": "Something went wrong on this page.",
       "description": "Shown instead of a page that failed to render; a link to the course list follows."
@@ -3658,6 +3662,10 @@
       "message": "conditional",
       "description": "The full name of the gloss abbreviation COND, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
     },
+    "gloss.abbr.com": {
+      "message": "comitative",
+      "description": "The full name of the gloss abbreviation COM, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
     "gloss.abbr.cons": {
       "message": "construct state",
       "description": "The full name of the gloss abbreviation CONS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
@@ -3837,6 +3845,10 @@
     "gloss.abbr.poss": {
       "message": "possessive",
       "description": "The full name of the gloss abbreviation POSS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.prep": {
+      "message": "prepositional",
+      "description": "The full name of the gloss abbreviation PREP, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
     },
     "gloss.abbr.prf": {
       "message": "perfect",
@@ -4629,6 +4641,26 @@
     "rules.phrase.error.no-merge": {
       "message": "No set of lexemes brings the values this word must have.",
       "description": "Debug mode, the phrase explorer: the merge found no lexemes that give the word the values its head gives it."
+    },
+    "player.instruction.transform": {
+      "message": "Write the sentence again about the new word",
+      "description": "Instruction above a card that shows a sentence, what it means, one word marked, and a new word (a different person, such as 'you (to several people)' in place of 'I'): the learner types the whole sentence again with the new word in place of the marked one, changing whatever else must agree with it (ADR 0171)."
+    },
+    "player.transform.about.label": {
+      "message": "Now about",
+      "description": "Accessible name and visible heading of the new word on a card that asks the learner to write a sentence again about it (ADR 0171). Followed by that word's meaning, such as 'you (to several people)'."
+    },
+    "player.transform.sentence.label": {
+      "message": "Sentence, with the word to change marked",
+      "description": "Accessible name of the sentence on a card that asks the learner to write it again about a new word (ADR 0171); the word to change is marked in it."
+    },
+    "player.instruction.compose-gloss": {
+      "message": "Write the sentence these glosses spell out in {$language}",
+      "description": "Instruction above a card that shows a sentence word by word as glosses (each word's meaning and its endings' grammatical labels, such as 'go-PST-1SG'), not as a translation: the learner types the sentence they describe in the language being learned (ADR 0171). $language is a course name (course.name.*)."
+    },
+    "player.compose-gloss.label": {
+      "message": "The sentence, word by word",
+      "description": "Accessible name of the list of glosses on a card that asks the learner to write a sentence from them (ADR 0171): one item a word, each its meaning and its endings' grammatical labels joined by hyphens."
     }
   }
 }

@@ -227,7 +227,7 @@ swapped: core `swapsAt` puts in the subject's place each lexeme that differs fro
 (the personal pronouns: man, san, siz, biz, bizlär, sizlär, ul, ular), and the one merge makes the verb or the predicate
 again (män kättim: ular kättilär, sän kättiŋ; män inimän: ul ini·dur). A phrase with a reflexive (öz) is not swapped.
 Each changed word is spelled by core in the Arabic and in Schluessel's reading, or written as the course writes the same
-lexemes where it does (a ZWNJ before -lAr, -mu before the person: the course's choice). `nabu compose ../courses/chg`
+lexemes where it does (a ZWNJ before -lAr: the course's choice). `nabu compose ../courses/chg`
 lists them, each with the lexemes the sentence's place has not taught yet and the course's own sentence where the swap
 makes one. Nothing is written into the course or the bundle yet.
 
@@ -235,6 +235,18 @@ On 2026-12-08: 1,682 sentences composed from 242; 1,590 are not the course's own
 at their place (1,270 distinct texts). Seven are written as the course writes a word that core spells otherwise
 (kördi·lär, čiqti, kätämusän): the review list. A sentence's spellings are counted from sentences only: story lines keep
 their manuscripts' (جقتی beside the sentences' چیقتی).
+
+Since 2026-12-08 they ship (ADR 0171; course.yaml `composed: true`): the compiler composes them at build time, keeps
+those every orthography makes, that need nothing untaught and whose accept set takes them, and writes them into their
+units' `composed` (some 1,270). Two cards ask them, a transformation (the sentence again about another person) and a
+gloss card (its words by their glosses). Where a word puts -mu (`q`) beside a person ending, its order is the lexemes'
+`on.outside` (REVIEW), as Schluessel gives it: on a predicate after the copula's first person (-män-mu, -miz-mu)
+and before its second (-mu-sän, -mu-siz, -mu-sizlär; S 4.3.4, p. 21); on a verb always last, after its person and
+-lar (köräsizmu, yediŋlarmu; S 5.2.3, 6.3.3, 15.3). Two sentences of cf04 put it before a verb's person (kätämusän,
+külämusiz) until 2026-12-08, and one of cf02 put it after a question word (kimmusiz; S 5.7: a question with a
+question word has no -mu). -mu takes the place of a predicate's -dur (S 4.2, p. 20: bu čay qaramu; 4.3.4: u mullāmu): `dur`'s `on.lacks`
+names `lexeme:q`, so a composed sentence about a third person writes mullāmu, never mullā·durmu. A verb's -dur
+(`p3.dur`) keeps it (ḫwāhlaydurmu, S 5.2.3).
 
 ## Accept sets by rule (2026-12-08)
 

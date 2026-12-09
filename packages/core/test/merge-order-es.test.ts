@@ -61,7 +61,9 @@ it("puts every es token's lexemes, picked in any order, back as the token writes
     const outsideAfter = written.slice(at + 1).filter((l) => !merges(l));
     for (const picked of ordersOf(written.filter((l) => l.base !== true && merges(l)).map((l) => l.lexeme))) {
       const order = mergeOrder(es.value, base.lexeme, picked);
-      const r = realiseToken(es.value, [...outsideBefore, ...order.before.map((lexeme) => ({ lexeme })), base, ...order.after.map((lexeme) => ({ lexeme })), ...outsideAfter], options);
+      // A lexeme keeps the values its token chooses on it (lo's number: a clitic, ADR 0166).
+      const as_ = (lexeme: string): WrittenLexeme => written.find((l) => l.lexeme === lexeme && l.base !== true) ?? { lexeme };
+      const r = realiseToken(es.value, [...outsideBefore, ...order.before.map(as_), base, ...order.after.map(as_), ...outsideAfter], options);
       const form = r.ok ? r.value.form : `✗ ${r.error.kind}`;
       if (form !== as.value.form) wrong.push(`${key} picked ${picked.join(" ")}: ${form}`);
     }
