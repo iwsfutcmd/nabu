@@ -43,14 +43,18 @@ named:
 | Morphotactics | a lexeme's `on`, `outside`, `requires` | no | uz stem + plural + possessive + case; chg -mu after the copula's 1st person, before its 2nd |
 | Phrase rules | language.yaml `phrase` (`agrees`, `as`, `marks`, `drop`) | no | chg's verb marks its subject's person; arb's construct |
 | Constructions | language.yaml `rules`, a sentence's `uses` | `rule:` id | apc `rule:used-to` |
-| Orthography | a profile's `spell` rules; its sound statement's `correspondences` | no (spell); correspondence ids | chg's archiphonemes spelled by harmony; es c → qu (*busqué*) |
+| Orthography | a profile's `spell` rules; its sound statement's `correspondences` | no (spell); correspondence ids | chg's archiphonemes spelled by harmony; uz-Cyrl э for e at a word's start or after a vowel, else е |
 | Patterns | composite lexemes' heads (ADR 0170) | lexeme id | arb Form VIII on a new root |
 
-**A rule's data is not always stated once.** uz writes its buffer vowel ("-(i)m my", -m after a vowel) as its own
-allomorph pair on eleven lexemes (poss-1sg, poss-1pl, poss-2sg, poss-2, poss-3, imp, vn, cvb-b, cvb-a, pres,
-opt-1pl). A learner learns that once. A memory per allomorph would make them prove it eleven times, and would give
-no credit on the twelfth suffix for knowing it on the first eleven. chg states its harmony once, as archiphonemes
-its `spell` resolves; uz does not.
+**A rule's data is not always stated once.** uz states four alternations after a vowel as allomorph pairs on
+eleven lexemes: i dropped on seven ("-(i)m my": poss-1sg, poss-1pl, poss-2sg, poss-2, imp, vn, cvb-b), a as y on two
+(pres, cvb-a), a dropped on one (opt-1pl), s added on one (poss-3). A learner learns the i-drop once. A memory per
+allomorph would make them prove it seven times, and would give no credit on an eighth suffix for knowing it on the
+first seven. chg states its harmony once, as archiphonemes its `spell` resolves; uz does not.
+
+**Some atoms have little or no supply.** uz's dative is written -ga on 20 words, -ka on 2, -qa on none, and the
+lexicon has 4 nouns ending in k and none in q: -qa can be neither taught nor tested in this course. es has more
+room: 85 -ar verbs are inflected somewhere; the present 1sg is written on 32, the imperfect 2sg on 3.
 
 **Knowing a lexeme and knowing a rule meet.** ADR 0146 already splits "every form of *tener*" into the parts no rule
 gives (itself, its e→ie class, the -go class, the short future, *tuv-*) and the rules that make the rest. The
@@ -72,8 +76,8 @@ owner's two halves are that split: a lexeme's own parts are memorized; its regul
   by rewrite id (uz vowel drop), by bound lexeme (the dative's three shapes), by class across lexemes (sk's
   `pronominal-hard` declension: every case lexeme's allomorph for that class, as a textbook's table shows it). The
   groupings are derived from the data, never listed.
-- **One generalization, one statement.** Where the same alternation is stated on several lexemes (uz's buffer
-  vowel on eleven), it is restated once, as phonology (ADR 0167's first move), so its atoms are one rule's. A lint
+- **One generalization, one statement.** Where the same alternation is stated on several lexemes (uz's i-drop
+  on seven), it is restated once, as phonology (ADR 0167's first move), so its atoms are one rule's. A lint
   (`rule.repeated-alternation`, info) lists allomorph pairs that differ alike across three or more bound lexemes.
   Until a statement is merged, each lexeme's atoms stand apart, and a learner proves them apart: the data's honesty
   is the learner's cost, which keeps the pressure where it belongs.
@@ -140,8 +144,8 @@ speaking, or not at all.
 
 ### 5. Orthography rules are rules of the same kind
 
-A `spell` rule and a fixed correspondence are rules over a lexical form, with atoms and competitors (es c and qu
-before e; chg's harmony spelled; a conjunct in Devanagari). Shown the same way: a word never written by the learner
+A `spell` rule and a fixed correspondence are rules over a lexical form, with atoms and competitors (uz-Cyrl э
+against е; chg's harmony spelled; a conjunct in Devanagari). Shown the same way: a word never written by the learner
 whose spelling the atom decides, written right. ADR 0149's exception stands until script tracks grow: a letter's
 correspondence is taught and tested by its track and counted, not scheduled, after the gate. A script course that
 goes beyond letters (spelling rules, joining, conjuncts) schedules its spell atoms by this ADR. (REVIEW: whether
@@ -173,8 +177,8 @@ that waits for the script courses, question 6.)
 ### 8. Order of work
 
 1. **Measure, report only:** the atoms of every course, their hosts written and askable, and the repeated
-   alternations (uz's eleven). The owner reads it before anything else is built.
-2. **Restate repeated alternations once** where the report finds them (uz's buffer vowel first), each course's
+   alternations (uz's four on eleven lexemes). The owner reads it before anything else is built.
+2. **Restate repeated alternations once** where the report finds them (uz's i-drop and a→y first), each course's
    bundle byte-identical or its changes read.
 3. **Atoms traced** in core and shipped in the bundle.
 4. **The fold:** memory per atom; established, known; seen pairs keyed by atom.
@@ -196,14 +200,14 @@ A pilot course for steps 3 to 6: uz or chg (suffixes by sound, few classes, harm
    after the inflectional ones.
 6. **Orthography rules:** in this ADR's first build, or with the script courses.
 7. **The pilot course:** uz, chg, or another.
-8. **Restating uz's buffer vowel as phonology** (and whatever else the report finds) before any memory is kept.
+8. **Restating uz's i-drop and a→y as phonology** (and whatever else the report finds) before any memory is kept.
 
 ## Consequences
 
 - What a learner is told they know changes: a regular form typed from memory credits its lexemes; the rule waits
   for a form the learner made on a host they had not seen it on. Progress shows lexemes and rules apart, and a
   lexeme's full knowledge as the two together.
-- Rules become as exact as their statements. A generalization stated eleven times is eleven things to learn until
+- Rules become as exact as their statements. A generalization stated seven times is seven things to learn until
   the data says it once, so the lexicons' shape becomes a learner-facing cost, and the report says where.
 - Logs from before seen-logging (2026-11-22) count no pair as new; a rule's evidence starts after it.
 - The bundle grows by each cell's atoms; preparation time is measured (test:perf) before format 14 lands.

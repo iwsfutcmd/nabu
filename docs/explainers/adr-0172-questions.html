@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- ADR 0172's eight questions, for the owner, 2026-12-09. Self-contained. Counts from courses/{uz,es}/units and
+     lexicons/{uz,chg,es,sk} on main bf90728b (merged into ccr-759ad4b5-bmep9o); a host is a base lexeme a token writes
+     the allomorph on, every track counted, uz-Latn/standard only. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 0172: eight questions</title>
+<meta name="claude:search" content="Nabu ADR 0172 knowing a rule: eight open questions on how a language-learning app tracks whether a learner has generalized a grammatical or spelling rule rather than memorized word forms. Each question has the options side by side, real counts from the Uzbek and Spanish courses, and a leaning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<style>
+/* VOICE  work: eight rulings asked of the owner, each with what it decides, the options and what they cost
+   IDEA   a learner's card for one ending: every word it has been written on, and every word it could be asked on
+   PICTURE the uz dative -ga, -ka, -qa: hosts the course writes as filled dots, hosts a card could still ask as open dots
+   COLOUR Nabu's explainer tokens: paper, ink, green band; green for what the course writes, ochre for what only a card can ask, red for nothing
+   TYPE   Noto Sans 800 + Noto Sans (Latin and Cyrillic examples only)
+   LAYOUT green band with the ask and the picture; one section per question: the question, the data, the options side by side, a leaning */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161614);--surface:light-dark(#fff,#211f1c);--ink:light-dark(#1d1d1b,#edebe5);--mute:light-dark(#55534e,#bab6ac);--rule:light-dark(#d8d5cc,#3d3a34);--panel:light-dark(#efede6,#2a2824);--teal:light-dark(#1f6b4f,#74cfa3);--tealbg:light-dark(#e3f1ea,#173427);--hot:light-dark(#b4531b,#f4a76f);--hotbg:light-dark(#f9e7da,#3b2617);--warn:light-dark(#7a5a00,#f2cf6b);--warnbg:light-dark(#fbe3a3,#463b12);--red:light-dark(#a3241a,#f19a90);--redbg:light-dark(#f8e1de,#3d1d19);--band:light-dark(#1f6b4f,#10291f);--band-ink:#fff;--band-muted:light-dark(#cfe6da,#a9cdb9)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);margin-block-end:12px}
+h3{font-size:17px;font-weight:600;margin-block:0 8px;letter-spacing:0}
+p{margin-block:0 12px;max-width:70ch}
+.mute{color:var(--mute)}
+small,.small{font-size:13.5px}
+a{color:var(--teal)}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px;border-radius:4px}
+.hero{background:var(--band);color:var(--band-ink)}
+.hero .lede{font-size:18px;max-width:60ch;margin-block:16px 0}
+.hero .asof{color:var(--band-muted);font-size:14px;margin-block:14px 0}
+.hero ol{margin:18px 0 0;padding-inline-start:22px;max-width:70ch}
+.hero li{margin-block-end:4px}
+.hero li a{color:var(--band-ink)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:start}
+@media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);color:var(--ink);border-radius:14px;padding:18px}
+.card h3{margin-block-end:2px}
+.atom{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 12px;align-items:start;padding-block:12px;border-block-start:1px solid var(--rule)}
+.atom .end{font-size:24px;font-weight:800;line-height:1.1}
+.atom .cond{display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;padding-block-start:4px}
+.d{inline-size:13px;block-size:13px;border-radius:50%;background:var(--teal)}
+.d.o{background:transparent;border:2px solid var(--warn)}
+.atom p{font-size:14px;margin:6px 0 0;grid-column:2}
+.none{color:var(--red);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-block-start:10px}
+.key span::before{content:"";display:inline-block;inline-size:12px;block-size:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.key .w::before{background:var(--teal)}
+.key .a::before{border:2px solid var(--warn)}
+section{border-block-end:1px solid var(--rule)}
+.qnum{display:inline-block;font-weight:800;color:var(--teal);font-size:14px;margin-block-end:6px}
+.question{font-size:18px;max-width:70ch;border-inline-start:3px solid var(--teal);padding-inline-start:14px;margin-block:10px 20px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-block:18px}
+@media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.opt.lean-to{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;margin-block-end:8px;background:var(--hotbg);color:var(--hot)}
+.lean-to .tag{background:var(--tealbg);color:var(--teal)}
+.opt ul{margin:10px 0 0;padding-inline-start:20px;font-size:15px}
+.opt li{margin-block-end:4px}
+.lean{background:var(--tealbg);border-radius:10px;padding:12px 16px;max-width:76ch;margin-block-start:8px}
+.lean strong{color:var(--teal)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tw{overflow-x:auto;margin-block:8px 14px}
+table{border-collapse:collapse;font-size:14.5px;inline-size:100%}
+th,td{padding:7px 10px;border-block-end:1px solid var(--rule);text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.zero td{color:var(--red)}
+.grid3{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));border:1px solid var(--rule);border-radius:10px;overflow:hidden;font-size:15px;background:var(--surface)}
+.grid3>div{padding:8px 12px;border-block-end:1px solid var(--rule)}
+.grid3 .h{font-weight:600;color:var(--mute);font-size:13.5px;background:var(--panel)}
+.grid3 .col{background:var(--warnbg)}
+.grid3 .row{background:var(--tealbg)}
+.tl{display:grid;gap:6px;margin-block:10px}
+.ev{display:grid;grid-template-columns:5.5em minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:14.5px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 10px}
+.ev .day{color:var(--mute);font-size:13px}
+.ev .v{font-size:13px;font-weight:600;text-align:end}
+.v.y{color:var(--teal)}.v.m{color:var(--warn)}.v.x{color:var(--mute)}
+@media(max-width:560px){.ev{grid-template-columns:minmax(0,1fr)}.ev .v{text-align:start}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap heroGrid">
+  <div>
+   <h1>Knowing a rule: eight questions</h1>
+   <p class="lede">ADR 0172 says a learner knows a rule when they can apply it to a word they have never seen it on, in every circumstance where it applies. A word form typed from memory counts for the word, not the rule. Each question below changes what gets built. Each comes with real counts, both options and the answer I lean towards.</p>
+   <p class="asof">As of 2026-12-09, main bf90728b. The draft: docs/adr/0172-knowing-a-rule.md (Proposed); this page: docs/explainers/adr-0172-questions.html (artifact 3853ba9f-bab9-4297-b798-f34372880bd4).</p>
+   <ol>
+    <li><a href="#q1">The unit a learner remembers</a></li>
+    <li><a href="#q2">What it is called</a></li>
+    <li><a href="#q3">How many new words prove it</a></li>
+    <li><a href="#q4">Whether a form already seen counts</a></li>
+    <li><a href="#q5">Word order and agreement</a></li>
+    <li><a href="#q6">Spelling rules</a></li>
+    <li><a href="#q7">Which course goes first</a></li>
+    <li><a href="#q8">uz's four alternations stated eleven times</a></li>
+   </ol>
+  </div>
+  <div class="card" aria-label="The Uzbek dative's three shapes and the words each is written on">
+   <h3>One ending, three shapes: the uz dative</h3>
+   <p class="small mute" style="margin:0">Each dot is a different word. A rule is proven only on a word the learner has not seen with that shape.</p>
+   <div class="atom"><div class="end">-ga<span class="cond">elsewhere</span></div>
+    <div><div class="dots" id="dga"></div><p>Written on 20 words in 76 tokens. Some 80 more nouns could be asked on a build card.</p></div></div>
+   <div class="atom"><div class="end">-ka<span class="cond">after k</span></div>
+    <div><div class="dots"><i class="d"></i><i class="d"></i><i class="d o"></i><i class="d o"></i></div><p>Written on 2 words (3 tokens). The lexicon has 4 nouns ending in k, so 2 are left for a card.</p></div></div>
+   <div class="atom"><div class="end">-qa<span class="cond">after q</span></div>
+    <div><p class="none" style="margin-top:0">Written on no word. No noun in the lexicon ends in q.</p><p>This course cannot teach or test it.</p></div></div>
+   <div class="key"><span class="w">the course writes it</span><span class="a">a card could ask it</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="q1">
+ <div class="wrap">
+  <span class="qnum">Question 1</span>
+  <h2>The unit a learner remembers</h2>
+  <p class="question">Is memory kept per <strong>atom</strong> (one allomorph or one rewrite branch: <code>dat|after k</code>), with "rules" being groupings of atoms for display? Or per <strong>rule</strong> (the dative's set of shapes, or a rewrite, or a declension), with atoms only counted for coverage?</p>
+  <div class="two">
+   <div>
+    <p>The same atoms can be grouped two ways. Here are uz's possessives, as the lexicon stores them:</p>
+    <div class="grid3" role="table">
+     <div class="h">lexeme</div><div class="h">after a consonant</div><div class="h col">after a vowel</div>
+     <div class="row">poss-1sg "my"</div><div>-im (13 words)</div><div class="col">-m (10)</div>
+     <div class="row">poss-1pl "our"</div><div>-imiz (5)</div><div class="col">-miz (2)</div>
+     <div class="row">poss-2sg "your"</div><div>-ing (1)</div><div class="col">-ng (5)</div>
+     <div class="row">poss-2 "your (polite)"</div><div>-ingiz (7)</div><div class="col">-ngiz (7)</div>
+    </div>
+    <p class="small mute" style="margin-top:8px">A row is one lexeme's shapes: what the lexicon groups today. A column is one rule, dropping i after a vowel: what a grammar teaches. Each cell is one atom.</p>
+   </div>
+   <div>
+    <p>With memory per atom, both groupings are views over the same cells. "My" can be 1 of 2 and the i-drop 3 of 4, with nothing stored twice.</p>
+    <p>With memory per rule, one grouping has to be chosen and stored. A row-rule credits nothing across lexemes. A column-rule needs the data to say the four cells are one rule, which it does not do yet (question 8).</p>
+    <p>es is the hard case: <code>1sg</code> has 17 allomorphs (-o, -aba, -é, -í, -ía …), one for each tense and conjugation. If ADR 0167 is built for es, these become combos (<code>pret.1sg</code>), and the atoms move with them.</p>
+   </div>
+  </div>
+  <div class="opts">
+   <div class="opt lean-to"><span class="tag">Atom, grouped by view</span>
+    <ul><li>Shows both "my: 1 of 2" and "i-drop: 3 of 4".</li><li>Memory is as fine as the data's statement. Where the data repeats a rule, the learner pays for it again (question 8).</li><li>More things to schedule: uz has 34 atoms on 16 lexemes; sk 527 on 32.</li></ul></div>
+   <div class="opt"><span class="tag">Rule as the unit</span>
+    <ul><li>Fewer memories, closer to how a textbook names a rule.</li><li>One grouping has to be chosen and stored (row, column or class): a second account to keep in step with the lexicon.</li><li>A learner who knows -ka and not -qa shows as half a rule, with no record of which half.</li></ul></div>
+  </div>
+  <p class="lean"><strong>I lean towards the atom.</strong> It is the only unit that is derived and never stored. It also keeps "which half" visible, which a review needs.</p>
+ </div>
+</section>
+
+<section class="band" id="q2">
+ <div class="wrap">
+  <span class="qnum">Question 2</span>
+  <h2>What it is called</h2>
+  <p class="question">Is an atom's id derived from its allomorph's condition, with a stored <code>branch</code> only as an override? Or does every allomorph of a lexeme with more than one carry a stored <code>branch</code> name?</p>
+  <p>Rewrites already have names (<code>rule:uz-voicing|k</code>). Allomorphs have none, and neither do the profiles' <code>spell</code> rules. Today's ids go into card keys and the learner's log, so a rename needs an alias.</p>
+  <div class="tw"><table>
+   <thead><tr><th>es <code>1sg</code> allomorph</th><th>condition</th><th>derived id</th><th>a stored name</th></tr></thead>
+   <tbody>
+    <tr><td>-é (habl<b>é</b>)</td><td>Tense=Past, the base ends in -ar</td><td><code>1sg|Mood=Ind;Tense=Past;base.ends=ar</code></td><td><code>1sg|pret-ar</code></td></tr>
+    <tr><td>-é (hablar<b>é</b>)</td><td>Tense=Fut, the base ends in -ar, -er, -ir</td><td><code>1sg|Mood=Ind;Tense=Fut;base.endsIn=[aeií]r</code></td><td><code>1sg|fut</code></td></tr>
+    <tr><td>-aba (habl<b>aba</b>)</td><td>Tense=Imp, the base ends in -ar</td><td><code>1sg|Mood=Ind;Tense=Imp;base.ends=ar</code></td><td><code>1sg|impf-ar</code></td></tr>
+   </tbody></table></div>
+  <div class="opts">
+   <div class="opt lean-to"><span class="tag">Derived, override allowed</span>
+    <ul><li>Nothing to write by hand; every allomorph has an id the day it is added.</li><li>Ids are long and change whenever a condition is edited. ADR 0167's es rework would rename every es atom, and aliases.yaml would carry the change.</li><li>The id says what the atom is.</li></ul></div>
+   <div class="opt"><span class="tag">A stored name on each</span>
+    <ul><li>Short, readable, stable through an edit.</li><li>1,887 names to write across the lexicons (every allomorph of a lexeme that has several: sk 527, grc 412, chg 215).</li><li>A name can go stale: an edit that changes what an allomorph does may keep its name, and the learner's memory, wrongly.</li></ul></div>
+  </div>
+  <p class="lean"><strong>I lean towards derived ids.</strong> When the condition changes, so does the thing learned, and an alias is a deliberate choice to say it didn't. A label for display can still come from the gloss.</p>
+ </div>
+</section>
+
+<section class="band" id="q3">
+ <div class="wrap">
+  <span class="qnum">Question 3</span>
+  <h2>How many new words prove it</h2>
+  <p class="question">Is an atom established after being produced right on <strong>two</strong> words the learner had never seen it on (ADR 0146's number), or <strong>three</strong>?</p>
+  <div class="two">
+   <div>
+    <p>The course writes some atoms on very few words:</p>
+    <div class="tw"><table>
+     <thead><tr><th>uz atom</th><th class="n">words written</th><th class="n">tokens</th></tr></thead>
+     <tbody>
+      <tr><td>pres -a / -y</td><td class="n">16 / 12</td><td class="n">132 / 43</td></tr>
+      <tr><td>poss-3 -i / -si</td><td class="n">13 / 8</td><td class="n">46 / 11</td></tr>
+      <tr><td>gen -ning / -ing</td><td class="n">11 / 2</td><td class="n">20 / 19</td></tr>
+      <tr><td>dat -ga / -ka</td><td class="n">20 / 2</td><td class="n">76 / 3</td></tr>
+      <tr><td>vn -ish / -sh</td><td class="n">4 / 1</td><td class="n">4 / 1</td></tr>
+      <tr><td>opt-1pl -aylik / -ylik</td><td class="n">4 / 1</td><td class="n">6 / 1</td></tr>
+      <tr class="zero"><td>dat -qa</td><td class="n">0</td><td class="n">0</td></tr>
+     </tbody></table></div>
+   </div>
+   <div>
+    <p>For each atom, every word it is written on gets used up as a "new" word once the learner reads it in a lesson. After that, only a build card can supply a new word: a word the learner recognizes, in a form no sentence writes. That card's supply is the lexicon, not the sentences.</p>
+    <p>es has more room. 85 -ar verbs are inflected somewhere in the course. The present 1sg is written on 32 of them, and the imperfect 2sg on 3. A build card could ask -abas on any of the other 82 the learner knows.</p>
+    <p>The number therefore mostly decides how many build cards a learner sees per atom, not whether the atom can be proven at all. Where the lexicon has too few hosts (uz -ka: 4 nouns), three may be out of reach.</p>
+   </div>
+  </div>
+  <div class="opts">
+   <div class="opt lean-to"><span class="tag">Two</span>
+    <ul><li>ADR 0146 as written. Reachable for -ka (4 hosts) even if the learner has read both written ones.</li><li>Two right answers can still be luck plus analogy from one word, but a typed answer with no options makes that unlikely.</li></ul></div>
+   <div class="opt"><span class="tag">Three</span>
+    <ul><li>Stronger evidence; one coincidence is not enough.</li><li>Unreachable for -ka in uz once both written words are read. Such an atom would never be "known", even by a learner who knows it.</li></ul></div>
+  </div>
+  <p class="lean"><strong>I lean towards two</strong>, counting only typed or built answers. A choice card would need more, or should count only towards maintenance.</p>
+ </div>
+</section>
+
+<section class="band" id="q4">
+ <div class="wrap">
+  <span class="qnum">Question 4</span>
+  <h2>Whether a form already seen counts</h2>
+  <p class="question">Once an atom is established, does a right answer on a form the learner has already seen count as a review of the atom? Or does only a new form ever count?</p>
+  <p>One learner and es -aba, the imperfect 1sg of an -ar verb:</p>
+  <div class="tl">
+   <div class="ev"><span class="day">day 1</span><span>reads <i>hablaba</i> in a story</span><span class="v x">seen, no credit</span></div>
+   <div class="ev"><span class="day">day 2</span><span>types <i>hablaba</i> on a sentence card</span><span class="v x">credits hablar, -aba not proven</span></div>
+   <div class="ev"><span class="day">day 4</span><span>builds <i>cantaba</i>, never seen</span><span class="v y">-aba shown, 1 word</span></div>
+   <div class="ev"><span class="day">day 7</span><span>builds <i>trabajaba</i>, never seen</span><span class="v y">-aba established</span></div>
+   <div class="ev"><span class="day">day 30</span><span>types <i>hablaba</i> again</span><span class="v m">a review of -aba?</span></div>
+  </div>
+  <div class="opts">
+   <div class="opt lean-to"><span class="tag">Maintains, never establishes</span>
+    <ul><li>Day 30 refreshes -aba's memory, since either the rule or the remembered word made it.</li><li>Ordinary sentence cards keep rules fresh, so fewer build cards are needed later.</li><li>An atom with few hosts (uz -ka) stays reviewable after its hosts run out.</li></ul></div>
+   <div class="opt"><span class="tag">Never counts</span>
+    <ul><li>Cleaner evidence: every review is a generalization.</li><li>Reviews depend on the build card's supply. uz -ka runs dry after 4 nouns, and then can never be reviewed.</li><li>A learner fluent in common forms could see rules marked as fading.</li></ul></div>
+  </div>
+  <p class="lean"><strong>I lean towards maintains.</strong> The line between rule and rote matters most when a rule is first learned, which is where establishing needs new words.</p>
+ </div>
+</section>
+
+<section class="band" id="q5">
+ <div class="wrap">
+  <span class="qnum">Question 5</span>
+  <h2>Word order and agreement</h2>
+  <p class="question">Are the rules between lexemes and between words atoms from the first build, or after the endings? These are what merges onto what, in what order (<code>on</code>, <code>outside</code>), and agreement, government and head-marking (<code>phrase</code>).</p>
+  <div class="two">
+   <div>
+    <h3>Inside a word: order</h3>
+    <p>uz stacks stem + plural + possessive + case: <i>kitob-lar-im-ga</i> "to my books". chg's -mu comes after the copula's first person but before its second: <i>-män-mu</i> but <i>-mu-sän</i>. When these were checked against Schluessel, three authored sentences turned out wrong (ADR 0171). Order is learnable and can be got wrong. An atom would be one stated <code>outside</code>, proven on a new word that needs it.</p>
+   </div>
+   <div>
+    <h3>Between words: agreement</h3>
+    <p>es <i>mi casa</i> / <i>mis casas</i>; chg's verb marking its subject's person. Here the "new word" is a new pair of head and dependent. Composed sentences (ADR 0171, chg) already make these pairs, so this kind of atom has its card already.</p>
+   </div>
+  </div>
+  <div class="opts">
+   <div class="opt"><span class="tag">From the start</span>
+    <ul><li>Everything in one design. chg's composed cards would gain memory at once.</li><li>Two new kinds of atom with no ids yet (<code>outside</code> pairs, phrase relations), and a harder "new pair" test.</li></ul></div>
+   <div class="opt lean-to"><span class="tag">After the endings</span>
+    <ul><li>Build what has data and ids first: allomorphs and rewrites.</li><li>Order and agreement stay practised (composed sentences, typed sentences) with no memory of their own until then.</li></ul></div>
+  </div>
+  <p class="lean"><strong>I lean towards after the endings</strong>, with the ADR saying how they fit so that the ids leave room for them.</p>
+ </div>
+</section>
+
+<section class="band" id="q6">
+ <div class="wrap">
+  <span class="qnum">Question 6</span>
+  <h2>Spelling rules</h2>
+  <p class="question">Do the profiles' <code>spell</code> rules become atoms in this ADR's first build, or later with the script courses? ADR 0149's exception for letters stands either way: a letter's correspondence is taught by its script track and counted, not scheduled.</p>
+  <div class="two">
+   <div>
+    <p>A spell rule is a rule like any other: a lexical form goes in, a spelling comes out, and some rules branch. uz-Cyrl writes Latin e as э at a word's start or after a vowel (<i>ertaga</i> эртага), else е. A learner writing Cyrillic has to know which. None of these rules has an id today.</p>
+   </div>
+   <div class="tw"><table>
+    <thead><tr><th>profile</th><th class="n">spell rules</th></tr></thead>
+    <tbody>
+     <tr><td>chg-Arab (harmony, joins, ZWNJ)</td><td class="n">76</td></tr>
+     <tr><td>apc-Latn (Arabizi)</td><td class="n">48</td></tr>
+     <tr><td>fa-Latn (transcription)</td><td class="n">40</td></tr>
+     <tr><td>chg-Latn (Schluessel)</td><td class="n">21</td></tr>
+     <tr><td>arb-Arab, grc-Grek, hbo-Hebr</td><td class="n">13, 12, 11</td></tr>
+     <tr><td>uz-Cyrl, mr-Deva</td><td class="n">9, 9</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="opts">
+   <div class="opt"><span class="tag">Now</span>
+    <ul><li>chg's harmony lives in its <code>spell</code> (archiphonemes), so piloting on chg forces this now (question 7).</li><li>Some rules only rewrite a ruby or transcription that is never typed (fa-Latn): those would be read, never asked.</li></ul></div>
+   <div class="opt lean-to"><span class="tag">Later, ids now</span>
+    <ul><li>Give spell rules ids now (derived, as in question 2), so a log can name them.</li><li>Schedule them when a script course goes past letters to spelling rules, joins and conjuncts.</li></ul></div>
+  </div>
+  <p class="lean"><strong>I lean towards later, with ids now</strong>, unless chg is the pilot.</p>
+ </div>
+</section>
+
+<section class="band" id="q7">
+ <div class="wrap">
+  <span class="qnum">Question 7</span>
+  <h2>Which course goes first</h2>
+  <p class="question">Which course gets the atoms traced, the fold's memory and the build card first?</p>
+  <div class="tw"><table>
+   <thead><tr><th>course</th><th class="n">lexemes with several allomorphs</th><th class="n">their allomorphs</th><th class="n">rewrites (ids)</th><th>allomorphs chosen by</th><th>other</th></tr></thead>
+   <tbody>
+    <tr><td>uz</td><td class="n">16</td><td class="n">34</td><td class="n">3 (2)</td><td>sound</td><td>two scripts; the smallest; question 8 first</td></tr>
+    <tr><td>chg</td><td class="n">63</td><td class="n">215</td><td class="n">12 (4)</td><td>sound, harmony in <code>spell</code></td><td>composed sentences already; forces question 6</td></tr>
+    <tr><td>es</td><td class="n">12</td><td class="n">140</td><td class="n">56 (17)</td><td>class and tense</td><td>ADR 0167's rework pending; 85 -ar verbs</td></tr>
+    <tr><td>sk</td><td class="n">32</td><td class="n">527</td><td class="n">77 (17)</td><td>declension class</td><td>the biggest; classes as textbook tables</td></tr>
+   </tbody></table></div>
+  <div class="opts">
+   <div class="opt lean-to"><span class="tag">uz</span>
+    <ul><li>Few atoms, all chosen by sound: the "new word" test is plainest there.</li><li>Shows the supply problem (-ka, -qa) early, while it is cheap to design for.</li></ul></div>
+   <div class="opt"><span class="tag">chg</span>
+    <ul><li>Composed sentences give the "use in a sentence" card from day one.</li><li>Its harmony is a spell rule, so question 6 comes in too, and the first build is larger.</li></ul></div>
+  </div>
+  <p class="lean"><strong>I lean towards uz, then chg.</strong> es waits for ADR 0167, since its atoms would change under it.</p>
+ </div>
+</section>
+
+<section class="band" id="q8" style="border:0">
+ <div class="wrap">
+  <span class="qnum">Question 8</span>
+  <h2>uz's four alternations, stated eleven times</h2>
+  <p class="question">Before any memory is kept, do the alternations uz states on each suffix get restated once each as phonology (ADR 0167's first move)?</p>
+  <p>The ADR's draft calls this "one buffer vowel on eleven suffixes". The data shows four alternations:</p>
+  <div class="tw"><table>
+   <thead><tr><th>alternation</th><th>lexemes stating it</th><th class="n">lexemes</th></tr></thead>
+   <tbody>
+    <tr><td>i dropped after a vowel (-im / -m)</td><td>poss-1sg, poss-1pl, poss-2sg, poss-2, imp, vn, cvb-b</td><td class="n">7</td></tr>
+    <tr><td>a becomes y after a vowel (-a / -y)</td><td>pres, cvb-a</td><td class="n">2</td></tr>
+    <tr><td>a dropped after a vowel (-aylik / -ylik)</td><td>opt-1pl</td><td class="n">1</td></tr>
+    <tr><td>s added after a vowel (-i / -si)</td><td>poss-3</td><td class="n">1</td></tr>
+   </tbody></table></div>
+  <div class="opts">
+   <div class="opt lean-to"><span class="tag">Restate first</span>
+    <ul><li>The i-drop becomes one rewrite with one id: a learner who knows it on "my" gets credit on "your" and on -sh.</li><li>Bundles should stay the same. Every token is rechecked by the rules, as each conversion was.</li><li>A lint, <code>rule.repeated-alternation</code>, finds the same pattern in other lexicons.</li></ul></div>
+   <div class="opt"><span class="tag">Leave as is</span>
+    <ul><li>No data work first.</li><li>A learner proves the i-drop seven times, once per suffix, and gets nothing across them.</li></ul></div>
+  </div>
+  <p class="lean"><strong>I lean towards restating first</strong>: the i-drop and a→y. The other two stay allomorphs until a second lexeme shows each.</p>
+  <p class="small mute">How these counts were made: a "word" is a token's base lexeme, counted once per atom across every track of the course, uz-Latn/standard only. "Could ask" counts the lexicon's nouns by their last letter. es counts -ar verbs by the tense and person lexemes their tokens list.</p>
+ </div>
+</section>
+
+<script>
+{
+ const g=document.getElementById('dga');
+ g.innerHTML=Array.from({length:20},()=>'<i class="d"></i>').join('')+Array.from({length:12},()=>'<i class="d o"></i>').join('');
+}
+</script>
+</body>
+</html>
