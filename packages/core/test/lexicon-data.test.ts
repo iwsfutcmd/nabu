@@ -174,11 +174,10 @@ describe.each(COURSES)("the lexicon of %s (%s)", (id, orthography) => {
       }
       expect(new Set(values.map((v) => v.value)).size).toBe(values.length);
     }
-    // Every entry has a gloss but a Semitic root (ADR 0170: never a word): a choice of it tells the roots apart.
+    // Every entry has a gloss, a Semitic root's too (ADR 0170, the owner, 2026-12-09): a value every lexeme has is not offered.
     const has = lexiconFacets(data.lexemes, data.lexemes, {}).find((f) => f.facet === "has");
-    const glossed = shown({ has: ["gloss"] });
-    expect(data.lexemes.filter((r) => !glossed.includes(r)).every((r) => r.id.id.startsWith("lexeme:root-"))).toBe(true);
-    if (!data.lexemes.some((r) => r.id.id.startsWith("lexeme:root-"))) expect(has?.values.map((v) => v.value)).not.toContain("gloss");
+    expect(shown({ has: ["gloss"] }).length === data.lexemes.length || has?.values.some((v) => v.value === "gloss")).toBe(true);
+    expect(has?.values.map((v) => v.value)).not.toContain("gloss");
     // Nothing chosen lets every lexeme through.
     expect(shown({})).toHaveLength(data.lexemes.length);
     expect(lexiconFacets(data.lexemes, data.lexemes, {}).map((f) => f.facet)).toEqual(LEXICON_FACETS);
@@ -275,10 +274,10 @@ describe("lexiconData", () => {
     // A root's radical form (ADR 0170): its radicals are letters, where they are from code.
     const kinds = (node: DataNode | undefined): readonly string[] =>
       node?.kind === "record" ? node.fields.map((f) => `${f.key}:${f.value.kind === "list" ? `list of ${f.value.items[0]?.kind ?? ""}` : f.value.kind === "record" ? `record of ${f.value.fields[0]?.value.kind ?? ""}` : f.value.kind}`) : [];
-    expect(kinds(formOf("lexeme:root-3zm"))).toEqual(["radicals:list of text", "source:code"]);
-    // The verb made of it: its base and Form ids, the vowels its Form leaves open code, its basis a note in English.
+    expect(kinds(formOf("lexeme:√عزم"))).toEqual(["radicals:list of text", "source:code"]);
+    // The verb made of it: the lexemes it merges (its root, Form and the Form's vowels: ids, code), its basis a note in English.
     const azam = data.lexemes.find((r) => r.id.id === "lexeme:3azam")?.source;
-    expect(kinds(azam).filter((k) => /^(base|pattern|vowels|basis):/u.test(k))).toEqual(["base:code", "pattern:code", "vowels:record of code", "basis:text"]);
+    expect(kinds(azam).filter((k) => /^(lexemes|basis):/u.test(k))).toEqual(["lexemes:list of code", "basis:text"]);
     const basis = fieldOf(azam, "basis");
     expect(basis?.kind === "text" ? basis.text.lang : undefined).toMatch(/^en/u);
     // The notation in the Language view: its signs are text, its order and sets code.

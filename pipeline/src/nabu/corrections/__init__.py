@@ -396,9 +396,21 @@ def _apply_word(row: SentenceCorrection, entry: Entry, text: str) -> tuple[list[
         first = listed[0] if listed else None
         current = _scalar(first)
         before = (shown.forms or {}).get(orth)
-        if first is None or current is None or before is None or before.text is None:
-            raise Conflict(f"no {orth} spelling in the lexicon")
         unmark = unmarker(str(orth))
+        if first is None or current is None or before is None or before.text is None:
+            if before is not None and before.text is not None and current is None:
+                # A spelling its form gives (stored nowhere): marks alone are still the
+                # vocalization's; anything else is a change to the form.
+                if unmark(_nfc(change.text)) == unmark(_nfc(before.text)):
+                    raise Conflict(
+                        f"{orth}: only vowel marks changed: correct them in the course's "
+                        "vocalization"
+                    )
+                raise Conflict(
+                    f"{orth}: the spelling {before.text!r} comes from the lexeme's form: "
+                    "correct the form (lexemes.yaml) so the rules give the new one"
+                )
+            raise Conflict(f"no {orth} spelling in the lexicon")
         if unmark(_nfc(current)) != unmark(_nfc(before.text)):
             raise Conflict(f"the source changed since: {orth} now reads {current!r}")
         new = change.text

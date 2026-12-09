@@ -106,33 +106,22 @@
         },
         "scope": { "$ref": "#/$defs/Scope" },
         "concept": { "$ref": "common.schema.json#/$defs/ConceptId" },
-        "base": {
-          "description": "A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam); a compound's bases, in the order the word writes them (ADR 0163: دانشجو, دانش + جستن). The glossary shows them (the bundle's `madeOf`).",
-          "oneOf": [
-            { "$ref": "common.schema.json#/$defs/LexemeId" },
-            { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/LexemeId" } }
-          ]
-        },
-        "pattern": {
-          "description": "A derivative's function head (the agentive pattern), written after its base unless its `head` says `at: before` (ADR 0163); a Semitic verb's Form, its base a root (ADR 0170). An entry with a base and a pattern is a composite (ADR 0170): it stores no field its parts give, its form what the rules make of them, its part of speech its pattern's `head.makes`, its features what the head `sets`; a field stored beside them is an override.",
-          "$ref": "common.schema.json#/$defs/LexemeId"
-        },
-        "vowels": {
-          "description": "A composite's vowels its Form leaves open (ADR 0170: kataba a/u), by the slot its language names (arb, apc: past, present; hbo: perf, impf).",
-          "type": "object",
-          "minProperties": 1,
-          "additionalProperties": { "type": "string", "minLength": 1 }
+        "lexemes": {
+          "description": "The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
         },
         "source": { "description": "Where a composite's Form and vowels are from, for reviewers (ADR 0170; a root's radicals carry their own): a reference and page, course or deduced.", "type": "string", "minLength": 1 },
         "basis": { "description": "What a composite's deduced Form or vowel was deduced from, for reviewers (never shown to a learner).", "type": "string", "minLength": 1 },
         "note": { "description": "What else a reviewer should know of a composite's form (never shown to a learner).", "type": "string", "minLength": 1 },
         "spelled": {
-          "description": "Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown.",
+          "description": "Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown. Where its form spells it, the compiler derives it: never store that one (the owner, 2026-12-09). An empty list: the orthography never writes it alone (apc's proclitics in Arabic script), so none is derived.",
           "type": "object",
           "propertyNames": { "$ref": "common.schema.json#/$defs/OrthographyId" },
           "additionalProperties": {
             "type": "array",
-            "minItems": 1,
             "items": { "type": "string", "minLength": 1 }
           }
         },
@@ -171,6 +160,7 @@
       "oneOf": [
         { "type": "string", "minLength": 1 },
         { "$ref": "#/$defs/RadicalForm" },
+        { "$ref": "#/$defs/VowelForm" },
         { "$ref": "#/$defs/PatternForm" },
         { "$ref": "#/$defs/ListedParts" },
         { "$ref": "#/$defs/Logograph" }
@@ -199,6 +189,17 @@
         "source": { "description": "Where its radicals, Form and vowels are from, for reviewers: a reference and page (kline 75), course (the course writes the form) or deduced.", "type": "string", "minLength": 1 },
         "basis": { "description": "What a deduced radical or vowel was deduced from, for reviewers (never shown to a learner): every entry with one is on the review list.", "type": "string", "minLength": 1 },
         "note": { "description": "What else a reviewer should know of it (never shown to a learner).", "type": "string", "minLength": 1 }
+      }
+    },
+    "VowelForm": {
+      "title": "VowelForm",
+      "description": "A Form's vowels (ADR 0170, the owner, 2026-12-09): a lexeme of their own that a verb merges with its root and its Form, one per Form and combination of vowels, a class of one member where no other verb shares it (arb form-i.past-a.present-u, bāb naṣara; hbo form-qal.perf-a.impf-o). `form` names the Form whose stems they fill (its head's `stems`); `vowels` by the slot its language names (arb, apc: past, present; hbo: perf, impf, inf, pfx).",
+      "type": "object",
+      "required": ["form", "vowels"],
+      "additionalProperties": false,
+      "properties": {
+        "form": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9-]*$" },
+        "vowels": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
       }
     },
     "PatternForm": {

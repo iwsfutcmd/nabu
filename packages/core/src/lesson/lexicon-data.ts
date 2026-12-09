@@ -237,6 +237,7 @@ const CODE_KEYS: ReadonlySet<string> = new Set([
   "concept",
   "base",
   "pattern",
+  "lexemes",
   "status",
   "statement",
   "scope",
@@ -278,7 +279,7 @@ const childMode = (mode: Mode, key: string, value: unknown): Mode => {
     case "lexical":
       // A form's object (radicals and Form, a pattern's templates, a listed item's parts, a logograph).
       if (key === "reading" || key === "readings") return "readings";
-      // A radical form's Form, the vowels it leaves open (by name: a, i, u) and where they are from.
+      // A radical form's Form, the vowels it leaves open (by name: a, i, u; a Form's vowels' own) and where they are from.
       if (key === "form" || key === "parts" || key === "inflects" || key === "vowels" || key === "source") return "code";
       if (key === "basis" || key === "note") return "reviewer";
       return "lexical";
@@ -298,7 +299,7 @@ const childMode = (mode: Mode, key: string, value: unknown): Mode => {
       // An allomorph's `base` is a condition on its base's form (a derived word's `base` is a lexeme id: code).
       if (key === "base" && isObject(value)) return "condition";
       if (key === "notation") return "notation";
-      // A composite's (ADR 0170): the vowels its Form leaves open and where they are from; notes for reviewers.
+      // A composite's (ADR 0170): where its Form and vowels are from; notes for reviewers.
       if (key === "vowels" || key === "source") return "code";
       if (key === "basis" || key === "note") return "reviewer";
       return CODE_KEYS.has(key) ? "code" : "auto";

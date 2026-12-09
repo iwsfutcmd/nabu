@@ -97,14 +97,14 @@ _LINTS = [
         "lexicon.part",
         "error",
         1,
-        "A lexeme is made of a base or a pattern that is not in the lexicon, or its pattern is a "
-        "free lexeme, not a head (ADR 0163: the glossary lists what a word is made of).",
+        "A lexeme is made of a lexeme that is not in the lexicon (ADR 0163, 0170: the glossary "
+        "lists what a word is made of).",
     ),
     Lint(
         "lexeme.derivable",
         "warning",
         1,
-        "A composite lexeme (ADR 0170: made of a base and a pattern) stores a field its parts give "
+        "A composite lexeme (ADR 0170: a tuple of lexemes merged) stores a field its parts give "
         "(its form, its part of speech from its head's `makes`, a feature its head `sets`): store "
         "as little as we can, derive as much as we can, so it comes out.",
     ),
@@ -120,24 +120,24 @@ _LINTS = [
         "lexeme.head-takes",
         "error",
         1,
-        "A composite's base is of a category (or a root) its pattern's head does not take "
-        "(ADR 0170: `head.takes`).",
+        "A composite's base is of a category (or a root) its head does not take, or its vowels "
+        "are another Form's (ADR 0170: `head.takes`, a Form's vowels' `form`).",
     ),
     Lint(
         "lexeme.underivable",
         "error",
         1,
         "A composite stores no form or part of speech and its parts give none (ADR 0170): a "
-        "compound with no head, a Form over a word, a pattern that is no function head.",
+        "compound with no head, two heads or two sets of vowels, a Form over a word.",
     ),
     Lint(
         "lexicon.redundant",
         "error",
         1,
         "A lexicon entry stores what the language already gives it: a lexical feature a default "
-        "gives, a value on a feature its tokens choose, a citation that is its category's, or a "
-        "form in its citation cell spelled as its lemma (store as little as we can, derive as "
-        "much as we can).",
+        "gives, a value on a feature its tokens choose, a citation that is its category's, a "
+        "form in its citation cell spelled as its lemma, or a spelling its form gives (store as "
+        "little as we can, derive as much as we can; `nabu forms prune` removes the spellings).",
     ),
     Lint(
         "lexicon.order",

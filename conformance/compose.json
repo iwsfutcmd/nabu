@@ -1,5 +1,5 @@
 {
-  "$comment": "Lexemes made of lexemes (ADR 0170) on zz, an invented fixture language given whole: a composite (a base, and a pattern where a head joins it) stores no field its parts give. Its form is what the rules make of its parts (a root and a Form: the radical form; a base's radicals and a pattern's templates: its stem; a base and an affix head: the two joined, the boundary kept), its part of speech its head's `makes`, its features what the head `sets`; a stored field equal to that is derivable, one that differs an override (and stands); a base the head does not take, and a field nothing gives, are findings. The op answers the lexicon as the language reads it (`lexemes`, composites filled in) and every composite (`composites`). Written by a script from core's answers, each checked by hand.",
+  "$comment": "Lexemes made of lexemes (ADR 0170) on zz, an invented fixture language given whole: a composite (a tuple of lexemes merged: its bases, a head where one joins them, a Form's vowels, each read off the lexeme; the owner, 2026-12-09) stores no field its parts give. Its form is what the rules make of its parts (a root and a Form: the radical form; a base's radicals and a pattern's templates: its stem; a base and an affix head: the two joined, the boundary kept), its part of speech its head's `makes`, its features what the head `sets`; a stored field equal to that is derivable, one that differs an override (and stands); a base the head does not take, and a field nothing gives, are findings. The op answers the lexicon as the language reads it (`lexemes`, composites filled in) and every composite (`composites`). Written by a script from core's answers, each checked by hand.",
   "vectors": [
     {
       "id": "compose/root-and-form",
@@ -51,13 +51,22 @@
               }
             },
             {
+              "id": "lexeme:form-i.past-a.present-u",
+              "form": {
+                "form": "I",
+                "vowels": {
+                  "past": "a",
+                  "present": "u"
+                }
+              }
+            },
+            {
               "id": "lexeme:kataba",
-              "base": "lexeme:root-ktb",
-              "pattern": "lexeme:form-i",
-              "vowels": {
-                "past": "a",
-                "present": "u"
-              },
+              "lexemes": [
+                "lexeme:root-ktb",
+                "lexeme:form-i",
+                "lexeme:form-i.past-a.present-u"
+              ],
               "gloss": {
                 "en": "write"
               }
@@ -79,14 +88,14 @@
       "expected": {
         "lexemes": [
           {},
+          {},
           {
             "id": "lexeme:kataba",
-            "base": "lexeme:root-ktb",
-            "pattern": "lexeme:form-i",
-            "vowels": {
-              "past": "a",
-              "present": "u"
-            },
+            "lexemes": [
+              "lexeme:root-ktb",
+              "lexeme:form-i",
+              "lexeme:form-i.past-a.present-u"
+            ],
             "gloss": {
               "en": "write"
             },
@@ -180,13 +189,22 @@
               }
             },
             {
+              "id": "lexeme:form-i.past-a.present-u",
+              "form": {
+                "form": "I",
+                "vowels": {
+                  "past": "a",
+                  "present": "u"
+                }
+              }
+            },
+            {
               "id": "lexeme:kataba",
-              "base": "lexeme:root-ktb",
-              "pattern": "lexeme:form-i",
-              "vowels": {
-                "past": "a",
-                "present": "u"
-              },
+              "lexemes": [
+                "lexeme:root-ktb",
+                "lexeme:form-i",
+                "lexeme:form-i.past-a.present-u"
+              ],
               "gloss": {
                 "en": "write"
               }
@@ -210,8 +228,10 @@
             },
             {
               "id": "lexeme:maktab",
-              "base": "lexeme:kataba",
-              "pattern": "lexeme:mafal",
+              "lexemes": [
+                "lexeme:kataba",
+                "lexeme:mafal"
+              ],
               "gloss": {
                 "en": "office"
               }
@@ -235,10 +255,13 @@
           {},
           {},
           {},
+          {},
           {
             "id": "lexeme:maktab",
-            "base": "lexeme:kataba",
-            "pattern": "lexeme:mafal",
+            "lexemes": [
+              "lexeme:kataba",
+              "lexeme:mafal"
+            ],
             "gloss": {
               "en": "office"
             },
@@ -322,8 +345,10 @@
             },
             {
               "id": "lexeme:qoychi",
-              "base": "lexeme:qoy",
-              "pattern": "lexeme:ci",
+              "lexemes": [
+                "lexeme:qoy",
+                "lexeme:ci"
+              ],
               "gloss": {
                 "en": "shepherd"
               }
@@ -337,8 +362,10 @@
           {},
           {
             "id": "lexeme:qoychi",
-            "base": "lexeme:qoy",
-            "pattern": "lexeme:ci",
+            "lexemes": [
+              "lexeme:qoy",
+              "lexeme:ci"
+            ],
             "gloss": {
               "en": "shepherd"
             },
@@ -413,8 +440,10 @@
             },
             {
               "id": "lexeme:diruz",
-              "base": "lexeme:ruz",
-              "pattern": "lexeme:di",
+              "lexemes": [
+                "lexeme:ruz",
+                "lexeme:di"
+              ],
               "gloss": {
                 "en": "yesterday"
               }
@@ -435,8 +464,10 @@
           {},
           {
             "id": "lexeme:diruz",
-            "base": "lexeme:ruz",
-            "pattern": "lexeme:di",
+            "lexemes": [
+              "lexeme:ruz",
+              "lexeme:di"
+            ],
             "gloss": {
               "en": "yesterday"
             },
@@ -502,8 +533,10 @@
             },
             {
               "id": "lexeme:besinchi",
-              "base": "lexeme:bes",
-              "pattern": "lexeme:ord",
+              "lexemes": [
+                "lexeme:bes",
+                "lexeme:ord"
+              ],
               "gloss": {
                 "en": "fifth"
               }
@@ -536,8 +569,10 @@
           {},
           {
             "id": "lexeme:besinchi",
-            "base": "lexeme:bes",
-            "pattern": "lexeme:ord",
+            "lexemes": [
+              "lexeme:bes",
+              "lexeme:ord"
+            ],
             "gloss": {
               "en": "fifth"
             },
@@ -626,8 +661,10 @@
             },
             {
               "id": "lexeme:qoychi",
-              "base": "lexeme:qoy",
-              "pattern": "lexeme:ci",
+              "lexemes": [
+                "lexeme:qoy",
+                "lexeme:ci"
+              ],
               "gloss": {
                 "en": "shepherd"
               },
@@ -643,8 +680,10 @@
           {},
           {
             "id": "lexeme:qoychi",
-            "base": "lexeme:qoy",
-            "pattern": "lexeme:ci",
+            "lexemes": [
+              "lexeme:qoy",
+              "lexeme:ci"
+            ],
             "gloss": {
               "en": "shepherd"
             },
@@ -735,8 +774,10 @@
             },
             {
               "id": "lexeme:qoychi",
-              "base": "lexeme:qoy",
-              "pattern": "lexeme:ci",
+              "lexemes": [
+                "lexeme:qoy",
+                "lexeme:ci"
+              ],
               "gloss": {
                 "en": "shepherd"
               },
@@ -752,8 +793,10 @@
           {},
           {
             "id": "lexeme:qoychi",
-            "base": "lexeme:qoy",
-            "pattern": "lexeme:ci",
+            "lexemes": [
+              "lexeme:qoy",
+              "lexeme:ci"
+            ],
             "gloss": {
               "en": "shepherd"
             },
@@ -831,8 +874,10 @@
             },
             {
               "id": "lexeme:besinchi",
-              "base": "lexeme:bes",
-              "pattern": "lexeme:ord",
+              "lexemes": [
+                "lexeme:bes",
+                "lexeme:ord"
+              ],
               "gloss": {
                 "en": "fifth"
               },
@@ -868,8 +913,10 @@
           {},
           {
             "id": "lexeme:besinchi",
-            "base": "lexeme:bes",
-            "pattern": "lexeme:ord",
+            "lexemes": [
+              "lexeme:bes",
+              "lexeme:ord"
+            ],
             "gloss": {
               "en": "fifth"
             },
@@ -969,8 +1016,10 @@
             },
             {
               "id": "lexeme:ruzinchi",
-              "base": "lexeme:ruz",
-              "pattern": "lexeme:ord"
+              "lexemes": [
+                "lexeme:ruz",
+                "lexeme:ord"
+              ]
             }
           ]
         }
@@ -981,8 +1030,10 @@
           {},
           {
             "id": "lexeme:ruzinchi",
-            "base": "lexeme:ruz",
-            "pattern": "lexeme:ord",
+            "lexemes": [
+              "lexeme:ruz",
+              "lexeme:ord"
+            ],
             "form": "ruz+inči",
             "pos": "ADJ",
             "feats": {
@@ -1073,8 +1124,10 @@
             },
             {
               "id": "lexeme:qoyed",
-              "base": "lexeme:qoy",
-              "pattern": "lexeme:form-i"
+              "lexemes": [
+                "lexeme:qoy",
+                "lexeme:form-i"
+              ]
             }
           ]
         }
@@ -1085,8 +1138,10 @@
           {},
           {
             "id": "lexeme:qoyed",
-            "base": "lexeme:qoy",
-            "pattern": "lexeme:form-i",
+            "lexemes": [
+              "lexeme:qoy",
+              "lexeme:form-i"
+            ],
             "pos": "VERB"
           }
         ],
@@ -1161,7 +1216,7 @@
             },
             {
               "id": "lexeme:qoyruz",
-              "base": [
+              "lexemes": [
                 "lexeme:qoy",
                 "lexeme:ruz"
               ]
@@ -1182,7 +1237,7 @@
           {},
           {
             "id": "lexeme:qoyruz",
-            "base": [
+            "lexemes": [
               "lexeme:qoy",
               "lexeme:ruz"
             ]
@@ -1208,6 +1263,299 @@
         ]
       },
       "note": "A compound with no head derives nothing: its form and part of speech are underivable unless stored."
+    },
+    {
+      "id": "compose/vowels-of-another-form",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:form-i",
+              "head": {
+                "takes": [
+                  "root"
+                ],
+                "makes": "VERB",
+                "stems": "I"
+              },
+              "gloss": {
+                "en": "Form I"
+              }
+            },
+            {
+              "id": "lexeme:form-i.past-a.present-u",
+              "form": {
+                "form": "II",
+                "vowels": {
+                  "past": "a",
+                  "present": "u"
+                }
+              }
+            },
+            {
+              "id": "lexeme:form-ii",
+              "head": {
+                "takes": [
+                  "root"
+                ],
+                "makes": "VERB",
+                "stems": "II"
+              },
+              "gloss": {
+                "en": "Form II"
+              }
+            },
+            {
+              "id": "lexeme:kataba",
+              "lexemes": [
+                "lexeme:root-ktb",
+                "lexeme:form-i",
+                "lexeme:form-i.past-a.present-u"
+              ],
+              "gloss": {
+                "en": "write"
+              }
+            },
+            {
+              "id": "lexeme:root-ktb",
+              "form": {
+                "radicals": [
+                  "k",
+                  "t",
+                  "b"
+                ],
+                "source": "invented"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {},
+          {},
+          {
+            "id": "lexeme:kataba",
+            "lexemes": [
+              "lexeme:root-ktb",
+              "lexeme:form-i",
+              "lexeme:form-i.past-a.present-u"
+            ],
+            "gloss": {
+              "en": "write"
+            },
+            "form": {
+              "radicals": [
+                "k",
+                "t",
+                "b"
+              ],
+              "form": "I",
+              "vowels": {
+                "past": "a",
+                "present": "u"
+              },
+              "source": "invented"
+            },
+            "pos": "VERB"
+          },
+          {}
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:kataba",
+            "form": {
+              "radicals": [
+                "k",
+                "t",
+                "b"
+              ],
+              "form": "I",
+              "vowels": {
+                "past": "a",
+                "present": "u"
+              },
+              "source": "invented"
+            },
+            "pos": "VERB",
+            "findings": [
+              {
+                "kind": "head-takes",
+                "base": "lexeme:form-i.past-a.present-u",
+                "pattern": "lexeme:form-i",
+                "takes": [
+                  "root"
+                ],
+                "found": "the vowels of II"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "A Form's vowels are a lexeme of their own (the owner, 2026-12-09), merged with a root and a Form: vowels that fill another Form's stems are a part its head does not take. The form is still derived, with them."
+    },
+    {
+      "id": "compose/two-sets-of-vowels",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "dimensions": {
+            "ADJ": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@adr-0170",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:form-i",
+              "head": {
+                "takes": [
+                  "root"
+                ],
+                "makes": "VERB",
+                "stems": "I"
+              },
+              "gloss": {
+                "en": "Form I"
+              }
+            },
+            {
+              "id": "lexeme:form-i.past-a.present-u",
+              "form": {
+                "form": "I",
+                "vowels": {
+                  "past": "a",
+                  "present": "u"
+                }
+              }
+            },
+            {
+              "id": "lexeme:form-i.past-i.present-a",
+              "form": {
+                "form": "I",
+                "vowels": {
+                  "past": "i",
+                  "present": "a"
+                }
+              }
+            },
+            {
+              "id": "lexeme:kataba",
+              "lexemes": [
+                "lexeme:root-ktb",
+                "lexeme:form-i",
+                "lexeme:form-i.past-a.present-u",
+                "lexeme:form-i.past-i.present-a"
+              ],
+              "gloss": {
+                "en": "write"
+              }
+            },
+            {
+              "id": "lexeme:root-ktb",
+              "form": {
+                "radicals": [
+                  "k",
+                  "t",
+                  "b"
+                ],
+                "source": "invented"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {},
+          {},
+          {
+            "id": "lexeme:kataba",
+            "lexemes": [
+              "lexeme:root-ktb",
+              "lexeme:form-i",
+              "lexeme:form-i.past-a.present-u",
+              "lexeme:form-i.past-i.present-a"
+            ],
+            "gloss": {
+              "en": "write"
+            },
+            "pos": "VERB"
+          },
+          {}
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:kataba",
+            "pos": "VERB",
+            "findings": [
+              {
+                "kind": "underivable",
+                "field": "form",
+                "why": "two sets of vowels: lexeme:form-i.past-a.present-u, lexeme:form-i.past-i.present-a"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "A verb merges one Form's vowels: two sets give no form (a field nothing gives)."
     }
   ]
 }

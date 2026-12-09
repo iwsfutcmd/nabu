@@ -6,7 +6,7 @@ its verbs are stems."""
 from __future__ import annotations
 
 from nabu.compiler import load_profiles
-from nabu.forms import check
+from nabu.forms import check, derive_spellings
 from nabu.lexicon import load_language
 
 from .conftest import ROOT, CoreCli
@@ -17,6 +17,8 @@ ORTH = "bar-Latn/moser"
 def test_a_stem_is_checked_through_its_citation_cell(core_cli: CoreCli) -> None:
     lang, errors = load_language(ROOT / "lexicons", "bar")
     assert lang is not None, errors
+    # The lexicon stores no spelling its forms give: derived first, as the compiler does.
+    derive_spellings(lang, [ORTH], load_profiles(), core_cli)
     report = check(lang, [ORTH], load_profiles(), {}, core_cli)
     entries = {e.lexeme: e for e in report.entries}
     assert report.problems == []

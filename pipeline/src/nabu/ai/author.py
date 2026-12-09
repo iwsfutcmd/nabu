@@ -117,15 +117,42 @@ def load_course(course_dir: Path) -> Course:
             aliases,
         )
     folder = lexicons_dir(course_dir / "course.yaml") / str(source.get("lexicon"))
+    lexicon = _read(folder / "lexemes.yaml")
+    orthographies = cast(list[Any], source.get("orthographies") or [])
+    _derived_spellings(folder, lexicon, [str(o) for o in orthographies])
     return Course(
         course_dir,
         source,
         units,
-        _read(folder / "lexemes.yaml"),
+        lexicon,
         _read(folder / "language.yaml"),
         folder,
         aliases,
     )
+
+
+def _derived_spellings(folder: Path, lexicon: dict[str, Any], orthographies: list[str]) -> None:
+    """Writes into the lexicon as read each lemma spelling its form gives and its entry does not
+    store (`nabu.forms.derive_spellings`), so the prompt names every word as the course writes
+    it."""
+    if not orthographies or not (folder / "language.yaml").is_file():
+        return
+    from nabu.compiler.build import load_profiles
+    from nabu.corecli import CoreCli
+    from nabu.forms import derive_spellings
+    from nabu.lexicon import load_language
+
+    lang, _ = load_language(folder.parent, folder.name)
+    if lang is None:
+        return
+    with CoreCli() as cli:
+        derive_spellings(lang, orthographies, load_profiles(), cli)
+    by_id = {str(e["id"]): e for e in cast(list[dict[str, Any]], lexicon.get("lexemes") or [])}
+    for ident, orth in sorted(lang.filled):
+        entry = by_id.get(ident)
+        if entry is not None:
+            spelled = cast(dict[str, Any], entry.setdefault("spelled", {}))
+            spelled[orth] = [lang.derived[ident][orth]]
 
 
 def _spellings(entry: dict[str, Any], orth: str) -> list[str]:

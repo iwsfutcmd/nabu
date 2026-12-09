@@ -7,6 +7,7 @@ A course points at its language's lexicon and its nodes at the entries; no entry
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -115,6 +116,12 @@ class Language:
     compose_error: str | None = None
     """Why core could not derive the composites, where it could not (the language does not
     compile)."""
+    derived: dict[str, dict[str, str]] = field(default_factory=lambda: {})
+    """Each lexeme's lemma as its form spells it, per orthography (`nabu.forms.derive_spellings`):
+    what an entry need not store."""
+    filled: set[tuple[str, str]] = field(default_factory=lambda: set())
+    """The (lexeme, orthography) spellings the lexicon holds because they were derived, not
+    stored."""
 
     def __post_init__(self) -> None:
         self.index = {str(entry.id): i for i, entry in enumerate(self.lexicon.lexemes)}
@@ -156,8 +163,13 @@ class Language:
         return dict(sorted(out.items()))
 
     def shown(self, entry: Lexeme) -> str:
-        """The spelling a default looks at: the entry's first, in the first orthography it is
-        spelled in (its lexical form, once the language has a notation for one)."""
+        """What a default looks at: the entry's lexical form where it is a string (boundaries
+        taken out), else its first spelling, in the first orthography it is spelled in. Never a
+        spelling the rules derive (core's `ownOf` reads the lexicon's files, where a derived
+        spelling is not stored)."""
+        if isinstance(entry.form, str):
+            # Its boundaries are no letters: tóv+a ends as tóva does.
+            return re.sub(r"[+=#]", "", entry.form)
         for spellings in (entry.spelled or {}).values():
             if spellings:
                 return str(spellings[0])
@@ -189,7 +201,8 @@ class Language:
         """What an entry stores that the language already gives (the owner, 2026-12-08: store as
         little as we can, derive as much as we can), each with where it stands in the entry: a
         lexical feature a default gives it, a value stored on a feature it also `chooses`, a
-        `citation` that is its category's, and a form in its citation cell spelled as its lemma."""
+        `citation` that is its category's, a form in its citation cell spelled as its lemma, and a
+        spelling, its only one in an orthography, that its form gives (`derived`)."""
         out: list[tuple[tuple[str | int, ...], str]] = []
         pos = None if entry.pos is None else str(entry.pos)
         stored = {str(k): str(v) for k, v in (entry.feats or {}).items()}
@@ -202,6 +215,16 @@ class Language:
         for feature in entry.chooses or []:
             if str(feature) in stored:
                 out.append((("feats",), f"{feature}, which its tokens choose"))
+        ident = str(entry.id)
+        for orth, spellings in (entry.spelled or {}).items():
+            o = str(orth)
+            given = self.derived.get(ident, {}).get(o)
+            if (
+                (ident, o) not in self.filled
+                and given is not None
+                and [str(x) for x in spellings] == [given]
+            ):
+                out.append((("spelled", o), f"its spelling in {o}, {given}, which its form gives"))
         categories = {
             str(k): {str(a): str(b) for a, b in v.items()}
             for k, v in (self.declared.citation or {}).items()
@@ -309,7 +332,7 @@ def compose(target: Language, cli: CoreCli | None = None, /, **where: Any) -> No
     them (core-cli `composites`, the one place a composite's form is made: `where` names the
     language as its realisation ops take it); only the fields it derives are taken, onto the
     entries as Python read them."""
-    if not any(entry.base is not None for entry in target.lexicon.lexemes):
+    if not any(entry.lexemes is not None for entry in target.lexicon.lexemes):
         return
     from nabu.corecli import CoreCli, CoreCliError
 

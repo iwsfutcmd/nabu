@@ -223,7 +223,7 @@ def check_own(diags: Diagnostics, lang: Language, orthographies: Sequence[str]) 
             if p is None or p.spelling is None:
                 continue
             spelled = p.spelling(reading)
-            firsts = [(entry.spelled or {}).get(o, [None])[0] for o in orthographies]
+            firsts = [((entry.spelled or {}).get(o) or [None])[0] for o in orthographies]
             written = [f for f in firsts if f is not None]
             cite: Callable[[str], str] = p.cite or (lambda w: w)
             if written and not any(spelled in (w, cite(w)) for w in written):

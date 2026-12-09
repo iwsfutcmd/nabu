@@ -103,6 +103,25 @@ def first_word(text: str, orth: str) -> dict[str, Any]:
     )
 
 
+def shown_word(course: str, orth: str) -> tuple[str, str]:
+    """A lexeme whose spelling its form gives (the lexicon stores none), with the spelling the
+    committed bundle shows: (its id, that spelling)."""
+    [path] = (Path(__file__).parents[2] / "apps/web/public/bundles" / course).glob("lexicon.*.json")
+    stored = {k["id"] for k in entries(lexicon_file(course)) if k.get("spelled")}
+    for entry in json.loads(path.read_text(encoding="utf-8"))["lexemes"]:
+        ident = str(entry["id"])
+        tokens = [t for f in entry.get("forms", {}).get(orth, []) for t in f["tokens"]]
+        if entry.get("pos") and "gloss" in entry and ident not in stored and len(tokens) == 1:
+            return ident, str(tokens[0]["surface"])
+    raise AssertionError(f"no derived spelling in {course}")
+
+
+def lexicon_file(language: str) -> str:
+    return (Path(__file__).parents[2] / "lexicons" / language / "lexemes.yaml").read_text(
+        encoding="utf-8"
+    )
+
+
 def changed_lines(before: str, after: str) -> list[tuple[str, str]]:
     return [(a, b) for a, b in zip(before.splitlines(), after.splitlines(), strict=True) if a != b]
 
@@ -425,24 +444,28 @@ def test_a_one_file_course_s_word_is_its_own_lexicon_s(tmp_path: Path, core_cli:
 def test_a_word_s_reading_or_marks_alone_are_left_for_a_person(
     courses: Path, core_cli: CoreCli
 ) -> None:
-    word = first_word(lexicon(courses, "yue"), YUE)
-    form = word["spelled"][YUE][0]
+    yue_id, form = shown_word("yue", YUE)
     reading = {"token": 0, "surface": form, "scheme": "jyutping", "reading": "x1"}
-    fa_word = first_word(lexicon(courses, "fa"), FA)
-    fa_form = fa_word["spelled"][FA][0]
+    fa_id, fa_form = shown_word("fa", FA)
     outcome = apply(
         [
             row(
                 "yue",
-                word["id"],
+                yue_id,
                 {"forms": {YUE: {"text": form, "readings": [{**reading, "reading": "y2"}]}}},
                 {"forms": {YUE: {"readings": [reading]}}},
             ),
             row(
                 "fa",
-                fa_word["id"],
+                fa_id,
                 {"forms": {FA: {"text": fa_form}}},
                 {"forms": {FA: {"text": fa_form[0] + "\u064e" + fa_form[1:]}}},
+            ),
+            row(
+                "fa",
+                fa_id,
+                {"forms": {FA: {"text": fa_form}}},
+                {"forms": {FA: {"text": fa_form + "ها"}}},
             ),
         ],
         courses,
@@ -452,6 +475,8 @@ def test_a_word_s_reading_or_marks_alone_are_left_for_a_person(
     reasons = [s.reason for s in outcome.skipped]
     assert "comes from the sentences that pin it" in reasons[0]
     assert "only vowel marks changed" in reasons[1]
+    # A spelling its form gives changes with the form, never stored beside it.
+    assert "comes from the lexeme's form" in reasons[2]
 
 
 def test_what_cannot_be_applied_is_listed_with_why_and_where(

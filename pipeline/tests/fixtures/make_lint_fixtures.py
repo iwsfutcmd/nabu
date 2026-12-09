@@ -317,7 +317,6 @@ APC: dict[str, Any] = {
                 "pos": "NOUN",
                 "gloss": {"en": "house"},
                 "form": BET,
-                "spelled": {APC_ORTH: ["bet"]},
             }
         ],
         # The notation apc's profiles spell from (lexicons/apc/language.yaml).
@@ -728,15 +727,14 @@ CHI: dict[str, Any] = {
 
 
 def _composite(**fields: Any) -> Callable[[Course], None]:
-    """A composite (ADR 0170: talaba + -chi) with `fields` beside its base and pattern (None: left
-    out)."""
+    """A composite (ADR 0170: talaba + -chi, a tuple of lexemes merged) with `fields` beside its
+    lexemes (None: left out)."""
 
     def mutate(c: Course) -> None:
         add_lexeme(c, CHI)
         made: dict[str, Any] = {
             "id": "lexeme:talabachi",
-            "base": "lexeme:talaba",
-            "pattern": "lexeme:chi",
+            "lexemes": ["lexeme:talaba", "lexeme:chi"],
             "gloss": {"en": "tutor"},
             **fields,
         }
@@ -866,7 +864,10 @@ def _chg_variant_missing(c: Course) -> None:
 def _apc_form_otherwise(c: Course) -> None:
     """bet's form written with a diphthong (\u0628\u064e\u064a\u0652\u062a), which Arabizi's
     statement spells bayt, not the lexicon's bet."""
-    c["own"]["lexicon"]["lexemes"][0]["form"] = "\u0628\u064e\u064a\u0652\u062a"
+    entry = c["own"]["lexicon"]["lexemes"][0]
+    entry["form"] = "\u0628\u064e\u064a\u0652\u062a"
+    # A spelling stored where the form gives another: the lexicon's, against its form's.
+    entry["spelled"] = {APC_ORTH: ["bet"]}
 
 
 APC_LANGUAGE: dict[str, Any] = yaml.safe_load(
@@ -902,7 +903,6 @@ def _apc_shereb(c: Course, writes: str, form: dict[str, Any] | None = None) -> N
             "form": "I",
             "vowels": {"past": "i", "present": "a"},
         },
-        "spelled": {APC_ORTH: ["shereb"]},
     }
     if form is not None:
         cell = {"Aspect": "Perf", "Number": "Sing", "Person": "1"}
@@ -984,7 +984,6 @@ def _apc_spelling_script(c: Course) -> None:
                 "form": "I",
                 "vowels": {"past": "i", "present": "a"},
             },
-            "spelled": {APC_ORTH: ["shereq"]},
         }
     )
     unit(c)["nodes"][0]["introduces"].append("lexeme:shreq")
@@ -1428,7 +1427,7 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     ),
     "lexicon.part": (
         "A lexeme made of a base the lexicon does not have.",
-        m(lambda c: entry(c, "lexeme:talaba").update(base="lexeme:nothing")),
+        m(lambda c: entry(c, "lexeme:talaba").update(lexemes=["lexeme:nothing"])),
     ),
     "lexeme.derivable": (
         "A composite stores the part of speech its head makes.",
@@ -1440,11 +1439,11 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     ),
     "lexeme.head-takes": (
         "A composite of a pronoun, which its head does not take.",
-        m(_composite(base="lexeme:men")),
+        m(_composite(lexemes=["lexeme:men", "lexeme:chi"])),
     ),
     "lexeme.underivable": (
         "A compound with no head and no part of speech.",
-        m(_composite(base=["lexeme:men", "lexeme:talaba"], pattern=None)),
+        m(_composite(lexemes=["lexeme:men", "lexeme:talaba"])),
     ),
     "lexicon.redundant": (
         "An entry whose citation is its category's.",

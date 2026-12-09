@@ -462,7 +462,7 @@ export type UdFeatures7 = Readonly<Record<string, string>>;
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "LexicalForm".
  */
-export type LexicalForm = string | RadicalForm | PatternForm | ListedParts | Logograph;
+export type LexicalForm = string | RadicalForm | VowelForm | PatternForm | ListedParts | Logograph;
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
@@ -1140,6 +1140,7 @@ export interface NabuSchemaIndex {
   readonly FunctionHead: FunctionHead;
   readonly LexicalForm: LexicalForm;
   readonly RadicalForm: RadicalForm;
+  readonly VowelForm: VowelForm;
   readonly PatternForm: PatternForm;
   readonly ListedParts: ListedParts;
   readonly Logograph: Logograph;
@@ -3655,19 +3656,11 @@ export interface Lexeme {
   readonly scope?: Scope;
   readonly concept?: ConceptId;
   /**
-   * A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam); a compound's bases, in the order the word writes them (ADR 0163: دانشجو, دانش + جستن). The glossary shows them (the bundle's `madeOf`).
+   * The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam).
+   *
+   * @minItems 1
    */
-  readonly base?: LexemeId | readonly LexemeId[];
-  /**
-   * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
-   */
-  readonly pattern?: string;
-  /**
-   * A composite's vowels its Form leaves open (ADR 0170: kataba a/u), by the slot its language names (arb, apc: past, present; hbo: perf, impf).
-   */
-  readonly vowels?: {
-    readonly [k: string]: string;
-  };
+  readonly lexemes?: readonly LexemeId[];
   /**
    * Where a composite's Form and vowels are from, for reviewers (ADR 0170; a root's radicals carry their own): a reference and page, course or deduced.
    */
@@ -3681,12 +3674,9 @@ export interface Lexeme {
    */
   readonly note?: string;
   /**
-   * Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown.
+   * Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown. Where its form spells it, the compiler derives it: never store that one (the owner, 2026-12-09). An empty list: the orthography never writes it alone (apc's proclitics in Arabic script), so none is derived.
    */
   readonly spelled?: {
-    /**
-     * @minItems 1
-     */
     readonly [k: string]: readonly string[];
   };
   /**
@@ -3743,6 +3733,18 @@ export interface RadicalForm {
    * What else a reviewer should know of it (never shown to a learner).
    */
   readonly note?: string;
+}
+/**
+ * A Form's vowels (ADR 0170, the owner, 2026-12-09): a lexeme of their own that a verb merges with its root and its Form, one per Form and combination of vowels, a class of one member where no other verb shares it (arb form-i.past-a.present-u, bāb naṣara; hbo form-qal.perf-a.impf-o). `form` names the Form whose stems they fill (its head's `stems`); `vowels` by the slot its language names (arb, apc: past, present; hbo: perf, impf, inf, pfx).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "VowelForm".
+ */
+export interface VowelForm {
+  readonly form: string;
+  readonly vowels: {
+    readonly [k: string]: string;
+  };
 }
 /**
  * A pattern (ADR 0145, 0150): its own letters and vowels around numbered slots for a base's radicals, one template per root class.

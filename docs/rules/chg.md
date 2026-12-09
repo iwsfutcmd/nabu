@@ -119,8 +119,8 @@ inflections (قویچینینک: qoychi + gen). The lexemes, with their sentence
 - -ī (`nisba`): shahari "city person", bazari "market person" (NOUN: bāzārīsida takes a possessive and a case),
   janubi "southern" (ADJ); -daki (`daki`): jangaldaqi "in the wilderness"; -la (`la`): awla- "to hunt".
 
-Each records what it is made of (`base`, `pattern`: the suffix's lexeme, which stays in the lexicon as a pattern no
-token writes). Its form is what the rules realise for the old base and suffix, the boundary kept (ke̩mä+či spells
+Each records what it is made of (`lexemes`, ADR 0170's tuple: its base and the suffix's lexeme, which stays in the
+lexicon as a head no token writes). Its form is what the rules realise for the old base and suffix, the boundary kept (ke̩mä+či spells
 the half-space after its he); any other form the course writes is a free allomorph (yaǧa̩čči, the double written
 once). The generator realised every one of the 55 occurrences and found the surface among its
 spellings; the token check gives all 2,689 tokens as before. The borderline choices: the ordinals, -daki and the
