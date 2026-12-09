@@ -1,0 +1,7 @@
+# A head takes parts of speech or `root` (ADR 0170), never another word.
+language: arb
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@adr-0170', status: draft}
+lexemes:
+  - id: lexeme:form-viii
+    head: {takes: [lexeme:root-wsl], makes: VERB, stems: VIII}

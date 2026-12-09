@@ -186,7 +186,8 @@ describe("merging lexemes (ADR 0158): a stem chosen by the lexeme that joins", (
 
   it("gives the lexical form the cell's rules gave, for every verb of the course", () => {
     if (!rules.ok || !merging.ok) throw new Error(JSON.stringify([rules, merging].flatMap((r) => (r.ok ? [] : r.error))));
-    const verbs = lexicon.lexemes.filter((l) => l.pos === "VERB" && typeof l.form === "object" && l.form !== null && "radicals" in l.form);
+    // The lexicon as the language reads it: a verb made of its root and Form (ADR 0170) has its radicals there.
+    const verbs = [...rules.value.lexemes.values()].filter((l) => l.pos === "VERB" && typeof l.form === "object" && l.form !== null && "radicals" in l.form);
     expect(verbs.length).toBeGreaterThan(20);
     for (const verb of verbs) {
       for (const [ending, cell] of [

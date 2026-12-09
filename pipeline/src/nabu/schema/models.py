@@ -2755,8 +2755,26 @@ class FunctionHead(BaseModel):
         extra="forbid",
         frozen=True,
     )
-    takes: Annotated[list[PartOfSpeech], Field(min_length=1)]
-    makes: PartOfSpeech
+    takes: Annotated[
+        list[PartOfSpeech | Literal["root"]],
+        Field(
+            description="The categories of base it takes: parts of speech, or `root`, a Semitic root lexeme (ADR 0170: a Form takes a root).",
+            min_length=1,
+        ),
+    ]
+    makes: Annotated[
+        PartOfSpeech,
+        Field(
+            description="The part of speech of what it makes: a composite's own unless the composite stores another (ADR 0170)."
+        ),
+    ]
+    stems: Annotated[
+        str | None,
+        Field(
+            description="A Form's key in its language's `stems` (their `form`): the templates that make its composites' stems (ADR 0170: arb VIII, hbo nifal). A head with it takes a root and makes a radical form.",
+            pattern="^[A-Za-z][A-Za-z0-9-]*$",
+        ),
+    ] = None
     sets: UdFeatures | None = None
     at: Annotated[
         Literal["before", "after"] | None,
@@ -2781,7 +2799,7 @@ type Radical = Annotated[str, Field(min_length=1)]
 
 class RadicalForm(BaseModel):
     """
-    A Semitic base (ADR 0145): its radicals, stored (a hollow verb's middle one shows only in some forms); its Form or stem, as its language names them (apc I to X and Q; hbo qal, nifal); and the vowels its Form leaves open. The root class is never stored: it follows from the radicals.
+    A Semitic base (ADR 0145): its radicals, stored (a hollow verb's middle one shows only in some forms); its Form or stem, as its language names them (apc I to X and Q; hbo qal, nifal); and the vowels its Form leaves open. The root class is never stored: it follows from the radicals. Without a Form, a root's (ADR 0170): a lexeme with no part of speech, the base of its Forms' verbs.
     """
 
     model_config = ConfigDict(
@@ -2789,7 +2807,7 @@ class RadicalForm(BaseModel):
         frozen=True,
     )
     radicals: Annotated[list[Radical], Field(max_length=5, min_length=2)]
-    form: Annotated[str, Field(pattern="^[A-Za-z][A-Za-z0-9-]*$")]
+    form: Annotated[str | None, Field(pattern="^[A-Za-z][A-Za-z0-9-]*$")] = None
     vowels: Annotated[
         dict[str, VowelsAdditionalProperty] | None,
         Field(description="By the slot its language names (apc: past, present).", min_length=1),
@@ -7182,7 +7200,35 @@ class Lexeme(BaseModel):
     pattern: Annotated[
         LexemeId | None,
         Field(
-            description="A derivative's function head (the agentive pattern), written after its base unless its `head` says `at: before` (ADR 0163)."
+            description="A derivative's function head (the agentive pattern), written after its base unless its `head` says `at: before` (ADR 0163); a Semitic verb's Form, its base a root (ADR 0170). An entry with a base and a pattern is a composite (ADR 0170): it stores no field its parts give, its form what the rules make of them, its part of speech its pattern's `head.makes`, its features what the head `sets`; a field stored beside them is an override."
+        ),
+    ] = None
+    vowels: Annotated[
+        dict[str, VowelsAdditionalProperty] | None,
+        Field(
+            description="A composite's vowels its Form leaves open (ADR 0170: kataba a/u), by the slot its language names (arb, apc: past, present; hbo: perf, impf).",
+            min_length=1,
+        ),
+    ] = None
+    source: Annotated[
+        str | None,
+        Field(
+            description="Where a composite's Form and vowels are from, for reviewers (ADR 0170; a root's radicals carry their own): a reference and page, course or deduced.",
+            min_length=1,
+        ),
+    ] = None
+    basis: Annotated[
+        str | None,
+        Field(
+            description="What a composite's deduced Form or vowel was deduced from, for reviewers (never shown to a learner).",
+            min_length=1,
+        ),
+    ] = None
+    note: Annotated[
+        str | None,
+        Field(
+            description="What else a reviewer should know of a composite's form (never shown to a learner).",
+            min_length=1,
         ),
     ] = None
     spelled: Annotated[

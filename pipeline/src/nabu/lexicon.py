@@ -11,7 +11,7 @@ import unicodedata
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from pydantic import ValidationError
 
@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     # that this one can be imported first.
     from nabu.compiler.diagnostics import Loc
     from nabu.compiler.source import Doc
+    from nabu.corecli import CoreCli
 
 LEXEME = "lexeme:"
 RULE = "rule:"
@@ -107,6 +108,13 @@ class Language:
     doc: Doc
     declared_doc: Doc
     index: dict[str, int] = field(default_factory=lambda: {})
+    composites: dict[str, dict[str, Any]] = field(default_factory=lambda: {})
+    """Each composite lexeme (ADR 0170: a base, and a pattern where a head joins it), as core
+    derives it (core-cli `composites`): what its parts give (`form`, `pos`, `feats`) and the
+    checks' `findings`. The lexicon holds the entries with what their parts give filled in."""
+    compose_error: str | None = None
+    """Why core could not derive the composites, where it could not (the language does not
+    compile)."""
 
     def __post_init__(self) -> None:
         self.index = {str(entry.id): i for i, entry in enumerate(self.lexicon.lexemes)}
@@ -291,7 +299,49 @@ def load_language(
         declared = LanguageDeclaration.model_validate(language_doc.data)
     except ValidationError as error:
         return None, _errors(language_doc, error)
-    return Language(code, folder, lexicon, declared, lexemes_doc, language_doc), []
+    lang = Language(code, folder, lexicon, declared, lexemes_doc, language_doc)
+    compose(lang, lang=code, lexicons=str(root))
+    return lang, []
+
+
+def compose(target: Language, cli: CoreCli | None = None, /, **where: Any) -> None:
+    """Fills in each composite's derived fields (ADR 0170) where its entry stores none. Core derives
+    them (core-cli `composites`, the one place a composite's form is made: `where` names the
+    language as its realisation ops take it); only the fields it derives are taken, onto the
+    entries as Python read them."""
+    if not any(entry.base is not None for entry in target.lexicon.lexemes):
+        return
+    from nabu.corecli import CoreCli, CoreCliError
+
+    try:
+        if cli is not None:
+            answer = cli.result("composites", **where)
+        else:
+            with CoreCli() as own:
+                answer = own.result("composites", **where)
+    except CoreCliError as error:
+        target.compose_error = str(error)
+        return
+    target.composites = {str(c["lexeme"]): c for c in answer["composites"]}
+    lexemes = list(target.lexicon.lexemes)
+    for i, entry in enumerate(lexemes):
+        made = target.composites.get(str(entry.id))
+        if made is None:
+            continue
+        update: dict[str, Any] = {}
+        if entry.form is None and "form" in made:
+            update["form"] = made["form"]
+        if entry.pos is None and "pos" in made:
+            update["pos"] = made["pos"]
+        feats = {str(k): str(v) for k, v in (entry.feats or {}).items()}
+        given: dict[str, Any] = made.get("feats") or {}
+        added = {str(k): str(v) for k, v in given.items() if k not in feats}
+        if added:
+            update["feats"] = {**feats, **added}
+        if update:
+            data = entry.model_dump(mode="json", by_alias=True, exclude_none=True)
+            lexemes[i] = Lexeme.model_validate({**data, **update})
+    target.lexicon = target.lexicon.model_copy(update={"lexemes": lexemes})
 
 
 def sorted_feats(feats: Mapping[str, str] | None) -> dict[str, str]:

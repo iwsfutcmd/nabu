@@ -51,9 +51,11 @@ lexemes:
   - {form: אַחֲר, before: {startsIn: ".*"}}  # its stem before the suffixes, as אַחֲרֵי (JM § 103n)
   - {spelled: {hbo-Hebr/tiberian: [אַחֲרָיִ, אַחֲרֵי]}}
 - id: lexeme:ahav
-  pos: VERB
   gloss: {en: to love}
-  form: {radicals: [א, ה, ב], form: qal, vowels: {perf: a, impf: a}, source: deduced, basis: 'the imperfect יֶאֱהַב (JM § 44c, 68)'}
+  base: lexeme:root-2hb
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
+  basis: the imperfect יֶאֱהַב (JM § 44c, 68)
   spelled: {hbo-Hebr/tiberian: [אָהַב]}
 - id: lexeme:aher
   pos: ADJ
@@ -75,10 +77,11 @@ lexemes:
   form: אַך
   spelled: {hbo-Hebr/tiberian: [אַךְ]}
 - id: lexeme:akhal
-  pos: VERB
   gloss: {en: to eat}
   image: {file: ../../courses/images/bread.svg, license: CC0-1.0, provenance: {author: 'llm:claude@5e86bf893364', status: draft}, source: Drawn for Nabu (courses/images)}
-  form: {radicals: [א, כ, ל], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-2kl
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [אָכַל]}
   forms:
   - {feats: {Gender: Masc, Number: Sing, VerbForm: Part, Voice: Pass}, form: אֻכָּל, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the qal passive participle, no mem (Ex 3:2; JM § 56c, p. 153; § 58b)
@@ -98,9 +101,9 @@ lexemes:
   form: אַל
   spelled: {hbo-Hebr/tiberian: [אַל]}
 - id: lexeme:alah
-  pos: VERB
   gloss: {en: 'to go up, come up'}
-  form: {radicals: [ע, ל, ה], form: qal, source: course}
+  base: lexeme:root-3lh
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [עָלָה]}
 - id: lexeme:am
   pos: NOUN
@@ -112,14 +115,17 @@ lexemes:
   - {spelled: {hbo-Hebr/tiberian: [עַמֵּ, עַמָּ, עַמְּ, עַמִּ]}}
   - {spelled: {hbo-Hebr/tiberian: [עַמִּי]}}
 - id: lexeme:amad
-  pos: VERB
   gloss: {en: to stand}
-  form: {radicals: [ע, מ, ד], form: qal, vowels: {perf: a, impf: o}, source: deduced, basis: 'the imperfect יַעֲמֹד (JM § 44c)'}
+  base: lexeme:root-3md
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
+  basis: the imperfect יַעֲמֹד (JM § 44c)
   spelled: {hbo-Hebr/tiberian: [עָמַד]}
 - id: lexeme:amar
-  pos: VERB
   gloss: {en: to say}
-  form: {radicals: [א, מ, ר], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-2mr
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   classes: [alef-quiescent-verb, pause-a]
   spelled: {hbo-Hebr/tiberian: [אָמַר]}
 - id: lexeme:amittai
@@ -136,9 +142,9 @@ lexemes:
   citation: {Number: Plur}
   spelled: {hbo-Hebr/tiberian: [אֲנַחְנוּ]}
 - id: lexeme:anah
-  pos: VERB
   gloss: {en: to answer; to testify}
-  form: {radicals: [ע, נ, ה], form: qal, source: course}
+  base: lexeme:root-3nh
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [עָנָה]}
 - id: lexeme:ani
   pos: PRON
@@ -155,14 +161,15 @@ lexemes:
   form: אָנֹכִי
   spelled: {hbo-Hebr/tiberian: [אָנֹכִי]}
 - id: lexeme:aqar
-  pos: VERB
   gloss: {en: 'to uproot, pluck up'}
-  form: {radicals: [ע, ק, ר], form: qal, vowels: {perf: a, impf: o}, source: course}
+  base: lexeme:root-3qr
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
   spelled: {hbo-Hebr/tiberian: [עָקַר]}
 - id: lexeme:arah
-  pos: VERB
   gloss: {en: 'to empty, pour out (piel)'}
-  form: {radicals: [ע, ר, ה], form: piel, source: course}
+  base: lexeme:root-3rh
+  pattern: lexeme:form-piel
   spelled: {hbo-Hebr/tiberian: [עֵרָה]}
 - id: lexeme:arbaah
   pos: NUM
@@ -172,9 +179,9 @@ lexemes:
   form: אַרְבָּעָה
   spelled: {hbo-Hebr/tiberian: [אַרְבָּעָה]}
 - id: lexeme:asah
-  pos: VERB
   gloss: {en: to do; to make}
-  form: {radicals: [ע, שׂ, ה], form: qal, source: course}
+  base: lexeme:root-3śh
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [עָשָׂה]}
 - id: lexeme:asarah
   pos: NUM
@@ -264,50 +271,56 @@ lexemes:
   form: אַיֵּה
   spelled: {hbo-Hebr/tiberian: [אַיֵּה]}
 - id: lexeme:azav
-  pos: VERB
   gloss: {en: 'to leave, abandon, forsake'}
-  form: {radicals: [ע, ז, ב], form: qal, vowels: {perf: a, impf: o}, source: course}
+  base: lexeme:root-3zb
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
   spelled: {hbo-Hebr/tiberian: [עָזַב]}
 - id: lexeme:baar
-  pos: VERB
   gloss: {en: to burn}
-  form: {radicals: [ב, ע, ר], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-b3r
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [בָּעַר]}
 - id: lexeme:badal
-  pos: VERB
   gloss: {en: 'to separate, divide (hiphil)'}
-  form: {radicals: [ב, ד, ל], form: hiphil, source: course}
+  base: lexeme:root-bdl
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִבְדִּיל]}
 - id: lexeme:bakhah
-  pos: VERB
   gloss: {en: 'to weep, cry'}
-  form: {radicals: [ב, כ, ה], form: qal, source: course}
+  base: lexeme:root-bkh
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [בָּכָה]}
   classes: [apocope-ee]
 - id: lexeme:banah
-  pos: VERB
   gloss: {en: to build}
-  form: {radicals: [ב, נ, ה], form: qal, source: course}
+  base: lexeme:root-bnh
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [בָּנָה]}
 - id: lexeme:bara
-  pos: VERB
   gloss: {en: to create (only God creates)}
-  form: {radicals: [ב, ר, א], form: qal, vowels: {perf: aa, impf: a}, source: deduced, basis: 'the imperfect יִבְרָא (JM § 78)'}
+  base: lexeme:root-br2
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: aa}
+  basis: the imperfect יִבְרָא (JM § 78)
   spelled: {hbo-Hebr/tiberian: [בָּרָא]}
 - id: lexeme:barach
-  pos: VERB
   gloss: {en: 'to flee, run away'}
-  form: {radicals: [ב, ר, ח], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-br7
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [בָּרַח]}
 - id: lexeme:barakh
-  pos: VERB
   gloss: {en: to bless (piel)}
-  form: {radicals: [ב, ר, כ], form: piel, vowels: {perf: a}, source: course}
+  base: lexeme:root-brk
+  pattern: lexeme:form-piel
+  vowels: {perf: a}
   spelled: {hbo-Hebr/tiberian: [בֵּרַךְ]}
 - id: lexeme:barukh
-  pos: VERB
   gloss: {en: blessed (a qal passive participle; the verb is piel בֵּרַךְ)}
-  form: {radicals: [ב, ר, כ], form: qal, source: course}
+  base: lexeme:root-brk
+  pattern: lexeme:form-qal
   citation: {Gender: Masc, Number: Sing, VerbForm: Part, Voice: Pass}
   spelled: {hbo-Hebr/tiberian: [בָּרוּךְ]}
 - id: lexeme:bat
@@ -381,16 +394,18 @@ lexemes:
   form: בִלְתִּי
   spelled: {hbo-Hebr/tiberian: [בִּלְתִּי]}
 - id: lexeme:biqqesh
-  pos: VERB
   gloss: {en: 'to seek, look for (piel)'}
-  form: {radicals: [ב, ק, שׁ], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-bqsh
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [בִּקֵּשׁ]}
   forms:
   - {feats: {Aspect: Imp, Gender: Fem, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: תְבַקְשִׁי, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # the dagesh forte left out of ק before its shewa (JM § 18m); the rules' תְבַקְּשִׁי beside it
 - id: lexeme:bo
-  pos: VERB
   gloss: {en: 'to come; to go in, enter'}
-  form: {radicals: [ב, ו, א], form: qal, vowels: {perf: aa, impf: o, inf: o}, source: course}
+  base: lexeme:root-bw2
+  pattern: lexeme:form-qal
+  vowels: {impf: o, inf: o, perf: aa}
   citation: {VerbForm: Inf}
   spelled: {hbo-Hebr/tiberian: [בּוֹא]}
   allomorphs:
@@ -458,9 +473,10 @@ lexemes:
   form: "דֶ\u05ABשֶׁא"
   spelled: {hbo-Hebr/tiberian: [דֶּשֶׁא]}
 - id: lexeme:dibber
-  pos: VERB
   gloss: {en: to speak (piel)}
-  form: {radicals: [ד, ב, ר], form: piel, vowels: {perf: e}, source: course}
+  base: lexeme:root-dbr
+  pattern: lexeme:form-piel
+  vowels: {perf: e}
   spelled: {hbo-Hebr/tiberian: [דִּבֶּר]}
 - id: lexeme:dir
   realises: {Case: Lat}
@@ -634,6 +650,24 @@ lexemes:
   allomorphs:
   - {form: אֵינ, before: {with: ['lexeme:energic']}}  # with suffixes, the energic nun: אֵינֶנּוּ (JM § 102k)
   - {spelled: {hbo-Hebr/tiberian: [אֵינֶ]}}
+- id: lexeme:form-hiphil
+  head: {makes: VERB, stems: hiphil, takes: [root]}
+  gloss: {en: 'hiphil: the causative stem'}
+- id: lexeme:form-hithpael
+  head: {makes: VERB, stems: hithpael, takes: [root]}
+  gloss: {en: 'hithpael: reflexive of the piel'}
+- id: lexeme:form-niphal
+  head: {makes: VERB, stems: niphal, takes: [root]}
+  gloss: {en: 'niphal: passive, middle or reflexive of the qal'}
+- id: lexeme:form-piel
+  head: {makes: VERB, stems: piel, takes: [root]}
+  gloss: {en: 'piel: the D stem, factitive or intensive'}
+- id: lexeme:form-polel
+  head: {makes: VERB, stems: polel, takes: [root]}
+  gloss: {en: 'polel: the D stem of a hollow root'}
+- id: lexeme:form-qal
+  head: {makes: VERB, stems: qal, takes: [root]}
+  gloss: {en: 'qal: the simple stem'}
 - id: lexeme:fp
   realises: {Gender: Fem, Number: Plur}
   'on': {at: after, pos: [ADJ, NOUN], or: [{pos: [VERB], has: {VerbForm: Part}}]}  # a verb only as its participle
@@ -671,9 +705,10 @@ lexemes:
   - {form: "ـ\u05B4\u05A4י", after: {endsIn: ".{HIR}י."}}
   - {form: "ـ\u05B4י"}
 - id: lexeme:gadal
-  pos: VERB
   gloss: {en: 'to make great, magnify; to bring up (a child) (piel)'}
-  form: {radicals: [ג, ד, ל], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-gdl
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [גִּדֵּל]}
 - id: lexeme:gadol
   pos: ADJ
@@ -688,9 +723,9 @@ lexemes:
   form: גַם
   spelled: {hbo-Hebr/tiberian: [גַּם]}
 - id: lexeme:gama
-  pos: VERB
   gloss: {en: 'to let drink, give a sip (hiphil)'}
-  form: {radicals: [ג, מ, א], form: hiphil, source: course}
+  base: lexeme:root-gm2
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִגְמִיא]}
 - id: lexeme:gamal
   pos: NOUN
@@ -706,9 +741,10 @@ lexemes:
   classes: [qamets-after-article]
   spelled: {hbo-Hebr/tiberian: [גַּן]}
 - id: lexeme:ganav
-  pos: VERB
   gloss: {en: to steal}
-  form: {radicals: [ג, נ, ב], form: qal, vowels: {perf: a, impf: o}, source: course}
+  base: lexeme:root-gnb
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
   spelled: {hbo-Hebr/tiberian: [גָּנַב]}
 - id: lexeme:gay
   pos: NOUN
@@ -717,9 +753,10 @@ lexemes:
   classes: [diphthong]
   spelled: {hbo-Hebr/tiberian: [גַּיְא]}
 - id: lexeme:gazar
-  pos: VERB
   gloss: {en: 'to cut, divide'}
-  form: {radicals: [ג, ז, ר], form: qal, vowels: {perf: a, impf: o}, source: course}
+  base: lexeme:root-gzr
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
   spelled: {hbo-Hebr/tiberian: [גָּזַר]}
 - id: lexeme:goral
   pos: NOUN
@@ -748,10 +785,11 @@ lexemes:
   form: הֲ
   spelled: {hbo-Hebr/tiberian: [הֲ]}
 - id: lexeme:halakh
-  pos: VERB
   gloss: {en: 'to go, walk'}
   classes: [i-yod]  # inflected as a I-waw verb outside the perfect (JM § 75g).
-  form: {radicals: [ה, ל, כ], form: qal, vowels: {perf: a, impf: ee}, source: course}
+  base: lexeme:root-hlk
+  pattern: lexeme:form-qal
+  vowels: {impf: ee, perf: a}
   spelled: {hbo-Hebr/tiberian: [הָלַךְ]}
   forms:
   - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: "וַתֵּלַ\u05ABכְנָה", status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
@@ -770,9 +808,10 @@ lexemes:
   form: חֲמִשָּׁה
   spelled: {hbo-Hebr/tiberian: [חֲמִשָּׁה]}
 - id: lexeme:hanan
-  pos: VERB
   gloss: {en: 'to be gracious, show favour'}
-  form: {radicals: [ח, נ, נ], form: qal, vowels: {perf: a, impf: o}, source: course}
+  base: lexeme:root-7nn
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
   spelled: {hbo-Hebr/tiberian: [חָנַן]}
 - id: lexeme:hanit
   pos: NOUN
@@ -787,14 +826,16 @@ lexemes:
   classes: [qamets-after-article, doubling, plural-im]
   spelled: {hbo-Hebr/tiberian: [הַר]}
 - id: lexeme:harag
-  pos: VERB
   gloss: {en: to kill}
-  form: {radicals: [ה, ר, ג], form: qal, vowels: {perf: a, impf: o}, source: course}
+  base: lexeme:root-hrg
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
   spelled: {hbo-Hebr/tiberian: [הָרַג]}
 - id: lexeme:hasar
-  pos: VERB
   gloss: {en: 'to lack, be in want'}
-  form: {radicals: [ח, ס, ר], form: qal, vowels: {perf: ee, impf: a}, source: course}
+  base: lexeme:root-7sr
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: ee}
   spelled: {hbo-Hebr/tiberian: [חָסֵר]}
 - id: lexeme:hatsi
   pos: NOUN
@@ -804,24 +845,24 @@ lexemes:
   forms:
   - {feats: {Number: Sing}, form: חֲצִי, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # הַחֲצִי (1 Kgs 3:25): the reduced form beside חֵ֫צִי (REVIEW)
 - id: lexeme:hava
-  pos: VERB
   gloss: {en: to hide (oneself) (niphal)}
-  form: {radicals: [ח, ב, א], form: niphal, source: course}
+  base: lexeme:root-7b2
+  pattern: lexeme:form-niphal
   spelled: {hbo-Hebr/tiberian: [נֶחְבָּא]}
 - id: lexeme:hayah
-  pos: VERB
   gloss: {en: 'to be; to become, happen'}
-  form: {radicals: [ה, י, ה], form: qal, source: course}
+  base: lexeme:root-hyh
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [הָיָה]}
 - id: lexeme:heelah
-  pos: VERB
   gloss: {en: to offer up; to bring up (hiphil of עָלָה)}
-  form: {radicals: [ע, ל, ה], form: hiphil, source: course}
+  base: lexeme:root-3lh
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הֶעֱלָה]}
 - id: lexeme:heerikh
-  pos: VERB
   gloss: {en: 'to make long, prolong (hiphil)'}
-  form: {radicals: [א, ר, כ], form: hiphil, source: course}
+  base: lexeme:root-2rk
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הֶאֱרִיךְ]}
 - id: lexeme:hefets
   pos: NOUN
@@ -829,9 +870,9 @@ lexemes:
   form: "חֵ\u05ABפֶץ"
   spelled: {hbo-Hebr/tiberian: [חֵפֶץ]}
 - id: lexeme:heir
-  pos: VERB
   gloss: {en: 'to make shine, give light (hiphil of אוֹר)'}
-  form: {radicals: [א, ו, ר], form: hiphil, source: course}
+  base: lexeme:root-2wr
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הֵאִיר]}
 - id: lexeme:hem
   pos: PRON
@@ -843,14 +884,15 @@ lexemes:
   forms:
   - {feats: {Gender: Masc, Number: Plur}, form: הֵמָּה, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the long form of הֵם, as free (Ps 23:4; JM § 39a). REVIEW
 - id: lexeme:hemit
-  pos: VERB
   gloss: {en: 'to kill, put to death (hiphil of מוּת)'}
-  form: {radicals: [מ, ו, ת], form: hiphil, source: course}
+  base: lexeme:root-mwt
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הֵמִית]}
 - id: lexeme:heref
-  pos: VERB
   gloss: {en: 'to taunt, defy (piel)'}
-  form: {radicals: [ח, ר, פ], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-7rp
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [חֵרֵף]}
 - id: lexeme:herev
   pos: NOUN
@@ -861,14 +903,14 @@ lexemes:
   classes: [construct-same]
   spelled: {hbo-Hebr/tiberian: [חֶרֶב]}
 - id: lexeme:heshiv
-  pos: VERB
   gloss: {en: 'to bring back, return (hiphil of שׁוּב)'}
-  form: {radicals: [שׁ, ו, ב], form: hiphil, source: course}
+  base: lexeme:root-shwb
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הֵשִׁיב]}
 - id: lexeme:hetil
-  pos: VERB
   gloss: {en: 'to hurl, throw (hiphil)'}
-  form: {radicals: [ט, ו, ל], form: hiphil, source: course}
+  base: lexeme:root-Twl
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הֵטִיל]}
 - id: lexeme:hevel
   pos: PROPN
@@ -876,9 +918,9 @@ lexemes:
   form: "הֶ\u05ABבֶל"
   spelled: {hbo-Hebr/tiberian: [הֶבֶל]}
 - id: lexeme:hevi
-  pos: VERB
   gloss: {en: to bring (hiphil of בּוֹא)}
-  form: {radicals: [ב, ו, א], form: hiphil, source: course}
+  base: lexeme:root-bw2
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הֵבִיא]}
 - id: lexeme:hevron
   pos: PROPN
@@ -897,19 +939,19 @@ lexemes:
   forms:
   - {feats: {Gender: Fem, Number: Sing}, form: הִוא, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the Pentateuch's ketiv for הִיא, read hîʾ (qere perpetuum; JM § 16f, 39c). REVIEW
 - id: lexeme:hibbit
-  pos: VERB
   gloss: {en: to look (hiphil)}
-  form: {radicals: [נ, ב, ט], form: hiphil, source: course}
+  base: lexeme:root-nbT
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִבִּיט]}
 - id: lexeme:hifrid
-  pos: VERB
   gloss: {en: 'to separate, part (hiphil)'}
-  form: {radicals: [פ, ר, ד], form: hiphil, source: course}
+  base: lexeme:root-prd
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִפְרִיד]}
 - id: lexeme:hinchah
-  pos: VERB
   gloss: {en: 'to lead, guide (hiphil of נָחָה)'}
-  form: {radicals: [נ, ח, ה], form: hiphil, source: course}
+  base: lexeme:root-n7h
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִנְחָה]}
 - id: lexeme:hinneh
   pos: INTJ
@@ -923,54 +965,55 @@ lexemes:
   - {form: הִנְ, before: {with: ['lexeme:sfx-1cs']}}
   - {spelled: {hbo-Hebr/tiberian: [הִנֶּנִּ]}}
 - id: lexeme:hippil
-  pos: VERB
   gloss: {en: 'to cast, make fall (hiphil of נָפַל)'}
-  form: {radicals: [נ, פ, ל], form: hiphil, source: course}
+  base: lexeme:root-npl
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִפִּיל]}
 - id: lexeme:hirah
-  pos: VERB
   gloss: {en: to show (hiphil of רָאָה)}
-  form: {radicals: [ר, א, ה], form: hiphil, source: course}
+  base: lexeme:root-r2h
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הֶרְאָה]}
 - id: lexeme:hirbits
-  pos: VERB
   gloss: {en: to make lie down (hiphil of רָבַץ)}
-  form: {radicals: [ר, ב, צ], form: hiphil, source: course}
+  base: lexeme:root-rbS
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִרְבִּיץ]}
 - id: lexeme:hishev
-  pos: VERB
   gloss: {en: 'to think, intend; be about to (piel)'}
-  form: {radicals: [ח, שׁ, ב], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-7shb
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [חִשֵּׁב]}
 - id: lexeme:hishqah
-  pos: VERB
   gloss: {en: 'to give to drink, water (hiphil)'}
-  form: {radicals: [שׁ, ק, ה], form: hiphil, source: course}
+  base: lexeme:root-shqh
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִשְׁקָה]}
 - id: lexeme:histir
-  pos: VERB
   gloss: {en: to hide (hiphil)}
-  form: {radicals: [ס, ת, ר], form: hiphil, source: course}
+  base: lexeme:root-str
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִסְתִּיר]}
 - id: lexeme:hitchabbe
-  pos: VERB
   gloss: {en: to hide oneself (hithpael)}
-  form: {radicals: [ח, ב, א], form: hithpael, source: course}
+  base: lexeme:root-7b2
+  pattern: lexeme:form-hithpael
   spelled: {hbo-Hebr/tiberian: [הִתְחַבֵּא]}
 - id: lexeme:hithallekh
-  pos: VERB
   gloss: {en: 'to walk about, go to and fro (hithpael of הָלַךְ)'}
-  form: {radicals: [ה, ל, כ], form: hithpael, source: course}
+  base: lexeme:root-hlk
+  pattern: lexeme:form-hithpael
   spelled: {hbo-Hebr/tiberian: [הִתְהַלֵּךְ]}
 - id: lexeme:hityatsev
-  pos: VERB
   gloss: {en: 'to take one''s stand, stand firm (hithpael)'}
-  form: {radicals: [י, צ, ב], form: hithpael, source: course}
+  base: lexeme:root-ySb
+  pattern: lexeme:form-hithpael
   spelled: {hbo-Hebr/tiberian: [הִתְיַצֵּב]}
 - id: lexeme:horid
-  pos: VERB
   gloss: {en: 'to lower, bring down (hiphil of יָרַד)'}
-  form: {radicals: [י, ר, ד], form: hiphil, source: course}
+  base: lexeme:root-yrd
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הוֹרִיד]}
 - id: lexeme:hoshekh
   pos: NOUN
@@ -978,21 +1021,21 @@ lexemes:
   form: "חֹ\u05ABשֶׁך"
   spelled: {hbo-Hebr/tiberian: [חֹשֶׁךְ]}
 - id: lexeme:hoshia
-  pos: VERB
   gloss: {en: 'to save, deliver (hiphil)'}
-  form: {radicals: [י, שׁ, ע], form: hiphil, source: course}
+  base: lexeme:root-ysh3
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הוֹשִׁיעַ]}
   forms:
   - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, form: יְהוֹשִׁיעַ, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the hiphil's he kept after the prefix (1 Sm 17:47; JM § 54b, p. 149)
 - id: lexeme:hosif
-  pos: VERB
   gloss: {en: 'to add; to do again, do more (hiphil of יָסַף)'}
-  form: {radicals: [י, ס, פ], form: hiphil, source: course}
+  base: lexeme:root-ysp
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הוֹסִיף]}
 - id: lexeme:hotsi
-  pos: VERB
   gloss: {en: 'to bring out, lead out (hiphil of יָצָא)'}
-  form: {radicals: [י, צ, א], form: hiphil, source: course}
+  base: lexeme:root-yS2
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הוֹצִיא]}
 - id: lexeme:hu
   pos: PRON
@@ -1159,9 +1202,10 @@ lexemes:
   readings: {tiberian: kî-}  # its word card's, the main track's most common (the closed-first track's כִּי would change it, and its clip)
   spelled: {hbo-Hebr/tiberian: [כִּי]}
 - id: lexeme:kibbed
-  pos: VERB
   gloss: {en: to honour (piel of כָּבֵד)}
-  form: {radicals: [כ, ב, ד], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-kbd
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [כִּבֵּד]}
 - id: lexeme:kidon
   pos: NOUN
@@ -1169,9 +1213,9 @@ lexemes:
   form: כִידוֹן
   spelled: {hbo-Hebr/tiberian: [כִּידוֹן]}
 - id: lexeme:killah
-  pos: VERB
   gloss: {en: 'to finish, complete (piel)'}
-  form: {radicals: [כ, ל, ה], form: piel, source: course}
+  base: lexeme:root-klh
+  pattern: lexeme:form-piel
   spelled: {hbo-Hebr/tiberian: [כִּלָּה]}
 - id: lexeme:koh
   pos: ADV
@@ -1198,9 +1242,10 @@ lexemes:
   form: "לָ\u05ABמָּה"
   spelled: {hbo-Hebr/tiberian: [לָמָּה]}
 - id: lexeme:laqach
-  pos: VERB
   gloss: {en: to take}
-  form: {radicals: [ל, ק, ח], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-lq7
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   classes: [i-nun]  # its lamed assimilated as a I-nun verb's nun (JM § 72j)
   spelled: {hbo-Hebr/tiberian: [לָקַח]}
 - id: lexeme:layla
@@ -1251,9 +1296,10 @@ lexemes:
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [לוֹא]}}
 - id: lexeme:lun
-  pos: VERB
   gloss: {en: 'to lodge, spend the night'}
-  form: {radicals: [ל, ו, נ], form: qal, vowels: {perf: aa, impf: i, inf: u}, source: course}
+  base: lexeme:root-lwn
+  pattern: lexeme:form-qal
+  vowels: {impf: i, inf: u, perf: aa}
   citation: {VerbForm: Inf}
   spelled: {hbo-Hebr/tiberian: [לוּן]}
 - id: lexeme:maarakhah
@@ -1286,9 +1332,10 @@ lexemes:
   - {form: מָה, before: {nextWord: true, startsIn: "[אר]*"}}  # מָה אַרְצֶךָ
   - {form: מַה}  # מַה־זֹּאת, מַה תְּבַקֵּשׁ
 - id: lexeme:mahar
-  pos: VERB
   gloss: {en: 'to hurry, do quickly (piel)'}
-  form: {radicals: [מ, ה, ר], form: piel, vowels: {perf: a}, source: course}
+  base: lexeme:root-mhr
+  pattern: lexeme:form-piel
+  vowels: {perf: a}
   spelled: {hbo-Hebr/tiberian: [מִהַר]}
 - id: lexeme:malakh
   pos: NOUN
@@ -1315,9 +1362,10 @@ lexemes:
   form: מָתַי
   spelled: {hbo-Hebr/tiberian: [מָתַי]}
 - id: lexeme:matsa
-  pos: VERB
   gloss: {en: to find}
-  form: {radicals: [מ, צ, א], form: qal, vowels: {perf: aa, impf: a}, source: course}
+  base: lexeme:root-mS2
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: aa}
   spelled: {hbo-Hebr/tiberian: [מָצָא]}
 - id: lexeme:mawet
   pos: NOUN
@@ -1456,9 +1504,10 @@ lexemes:
   allomorphs:
   - {form: ''}
 - id: lexeme:mut
-  pos: VERB
   gloss: {en: to die}
-  form: {radicals: [מ, ו, ת], form: qal, vowels: {perf: ee, impf: u, inf: u}, source: course}
+  base: lexeme:root-mwt
+  pattern: lexeme:form-qal
+  vowels: {impf: u, inf: u, perf: ee}
   citation: {VerbForm: Inf}
   spelled: {hbo-Hebr/tiberian: [מוּת]}
 - id: lexeme:na
@@ -1468,9 +1517,10 @@ lexemes:
   form: נָא
   spelled: {hbo-Hebr/tiberian: [נָא]}
 - id: lexeme:naaf
-  pos: VERB
   gloss: {en: to commit adultery}
-  form: {radicals: [נ, א, פ], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-n2p
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [נָאַף]}
 - id: lexeme:naah
   pos: NOUN
@@ -1491,14 +1541,15 @@ lexemes:
   form: "נַ\u05ABעַר"
   spelled: {hbo-Hebr/tiberian: [נַעַר]}
 - id: lexeme:nafal
-  pos: VERB
   gloss: {en: to fall}
-  form: {radicals: [נ, פ, ל], form: qal, vowels: {perf: a, impf: o}, source: course}
+  base: lexeme:root-npl
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
   spelled: {hbo-Hebr/tiberian: [נָפַל]}
 - id: lexeme:nagad
-  pos: VERB
   gloss: {en: 'to tell, declare (hiphil)'}
-  form: {radicals: [נ, ג, ד], form: hiphil, source: course}
+  base: lexeme:root-ngd
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִגִּיד]}
 - id: lexeme:nahash
   pos: NOUN
@@ -1514,29 +1565,34 @@ lexemes:
   forms:
   - {form: נָעֳמִי, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the Codex writes the qamets hatuf of Noʿomi as qamets (Ru 1). REVIEW
 - id: lexeme:nasa
-  pos: VERB
   gloss: {en: 'to lift, raise; to carry'}
-  form: {radicals: [נ, שׂ, א], form: qal, vowels: {perf: aa, impf: aa}, source: deduced, basis: 'the imperfect יִשָּׂא (JM § 72, 78)'}
+  base: lexeme:root-nś2
+  pattern: lexeme:form-qal
+  vowels: {impf: aa, perf: aa}
+  basis: the imperfect יִשָּׂא (JM § 72, 78)
   spelled: {hbo-Hebr/tiberian: [נָשָׂא]}
 - id: lexeme:nasha
-  pos: VERB
   gloss: {en: to deceive (hiphil הִשִּׁיא)}
-  form: {radicals: [נ, שׁ, א], form: hiphil, source: course}
+  base: lexeme:root-nsh2
+  pattern: lexeme:form-hiphil
   spelled: {hbo-Hebr/tiberian: [הִשִּׁיא]}
 - id: lexeme:nashal
-  pos: VERB
   gloss: {en: 'to take off, slip off (sandals)'}
-  form: {radicals: [נ, שׁ, ל], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-nshl
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [נָשַׁל]}
 - id: lexeme:nata
-  pos: VERB
   gloss: {en: to plant}
-  form: {radicals: [נ, ט, ע], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-nT3
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [נָטַע]}
 - id: lexeme:natan
-  pos: VERB
   gloss: {en: to give; to put}
-  form: {radicals: [נ, ת, נ], form: qal, vowels: {perf: a, impf: ee}, source: course}
+  base: lexeme:root-ntn
+  pattern: lexeme:form-qal
+  vowels: {impf: ee, perf: a}
   classes: [nun-assimilating]
   spelled: {hbo-Hebr/tiberian: [נָתַן]}
 - id: lexeme:nefesh
@@ -1547,24 +1603,26 @@ lexemes:
   classes: [segolate]
   spelled: {hbo-Hebr/tiberian: [נֶפֶשׁ]}
 - id: lexeme:nicham
-  pos: VERB
   gloss: {en: to comfort (piel)}
-  form: {radicals: [נ, ח, מ], form: piel, vowels: {perf: a}, source: course}
+  base: lexeme:root-n7m
+  pattern: lexeme:form-piel
+  vowels: {perf: a}
   spelled: {hbo-Hebr/tiberian: [נִחַם]}
 - id: lexeme:nihel
-  pos: VERB
   gloss: {en: 'to lead, guide (to water) (piel)'}
-  form: {radicals: [נ, ה, ל], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-nhl
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [נִהֵל]}
 - id: lexeme:nikbar
-  pos: VERB
   gloss: {en: to be buried (niphal of קָבַר)}
-  form: {radicals: [ק, ב, ר], form: niphal, source: course}
+  base: lexeme:root-qbr
+  pattern: lexeme:form-niphal
   spelled: {hbo-Hebr/tiberian: [נִקְבַּר]}
 - id: lexeme:nikhmar
-  pos: VERB
   gloss: {en: 'to grow warm, be stirred (niphal)'}
-  form: {radicals: [כ, מ, ר], form: niphal, source: course}
+  base: lexeme:root-kmr
+  pattern: lexeme:form-niphal
   spelled: {hbo-Hebr/tiberian: [נִכְמַר]}
 - id: lexeme:ninveh
   pos: PROPN
@@ -1573,19 +1631,19 @@ lexemes:
   form: נִינְוֵה
   spelled: {hbo-Hebr/tiberian: [נִינְוֵה]}
 - id: lexeme:nirah
-  pos: VERB
   gloss: {en: 'to appear, be seen (niphal of רָאָה)'}
-  form: {radicals: [ר, א, ה], form: niphal, source: course}
+  base: lexeme:root-r2h
+  pattern: lexeme:form-niphal
   spelled: {hbo-Hebr/tiberian: [נִרְאָה]}
 - id: lexeme:nishbar
-  pos: VERB
   gloss: {en: 'to be broken, break up (niphal of שָׁבַר)'}
-  form: {radicals: [שׁ, ב, ר], form: niphal, source: course}
+  base: lexeme:root-shbr
+  pattern: lexeme:form-niphal
   spelled: {hbo-Hebr/tiberian: [נִשְׁבַּר]}
 - id: lexeme:nissah
-  pos: VERB
   gloss: {en: 'to test, try (piel)'}
-  form: {radicals: [נ, ס, ה], form: piel, source: course}
+  base: lexeme:root-nsh
+  pattern: lexeme:form-piel
   spelled: {hbo-Hebr/tiberian: [נִסָּה]}
 - id: lexeme:od
   pos: ADV
@@ -1618,9 +1676,10 @@ lexemes:
   form: "פַ\u05ABעַם"
   spelled: {hbo-Hebr/tiberian: [פַּעַם]}
 - id: lexeme:paga
-  pos: VERB
   gloss: {en: 'to meet; to press, urge (בְּ: someone)'}
-  form: {radicals: [פ, ג, ע], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-pg3
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [פָּגַע]}
 - id: lexeme:panim
   pos: NOUN
@@ -1639,9 +1698,10 @@ lexemes:
   - {form: ן, after: {with: ['lexeme:mp.verb']}}
   - {form: ן, after: {with: ['lexeme:fs.verb']}}
 - id: lexeme:parats
-  pos: VERB
   gloss: {en: 'to break down, break through'}
-  form: {radicals: [פ, ר, צ], form: qal, vowels: {perf: a, impf: o}, source: course}
+  base: lexeme:root-prS
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
   spelled: {hbo-Hebr/tiberian: [פָּרַץ]}
 - id: lexeme:pass
   realises: {Voice: Pass}
@@ -1759,14 +1819,16 @@ lexemes:
   form: קָהָל
   spelled: {hbo-Hebr/tiberian: [קָהָל]}
 - id: lexeme:qara
-  pos: VERB
   gloss: {en: 'to call; to name (call X Y: קָרָא לְX Y)'}
-  form: {radicals: [ק, ר, א], form: qal, vowels: {perf: aa, impf: a}, source: course}
+  base: lexeme:root-qr2
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: aa}
   spelled: {hbo-Hebr/tiberian: [קָרָא]}
 - id: lexeme:qarav
-  pos: VERB
   gloss: {en: 'to come near, approach'}
-  form: {radicals: [ק, ר, ב], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-qrb
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [קָרַב]}
 - id: lexeme:qatal
   realises: {Aspect: Perf, Mood: Ind, VerbForm: Fin}
@@ -1794,15 +1856,16 @@ lexemes:
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [קֹלְ]}}
 - id: lexeme:qum
-  pos: VERB
   gloss: {en: 'to rise, get up; to stand'}
-  form: {radicals: [ק, ו, מ], form: qal, vowels: {perf: aa, impf: u, inf: u}, source: course}
+  base: lexeme:root-qwm
+  pattern: lexeme:form-qal
+  vowels: {impf: u, inf: u, perf: aa}
   citation: {VerbForm: Inf}
   spelled: {hbo-Hebr/tiberian: [קוּם]}
 - id: lexeme:raah
-  pos: VERB
   gloss: {en: to see}
-  form: {radicals: [ר, א, ה], form: qal, source: course}
+  base: lexeme:root-r2h
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [רָאָה]}
 - id: lexeme:raah.evil
   pos: NOUN
@@ -1815,21 +1878,23 @@ lexemes:
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [רָע]}}
 - id: lexeme:raah.graze
-  pos: VERB
   gloss: {en: 'to pasture, tend (a flock); (participle) shepherd'}
-  form: {radicals: [ר, ע, ה], form: qal, source: course}
+  base: lexeme:root-r3h
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [רָעָה]}
   forms:
   - {feats: {Gender: Masc, Number: Sing, VerbForm: Part}, form: רֹעֵה, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the participle in construct (רֹעֵה צֹאן, Gn 4:2), its -ēh not the rules' -eh: the course does not name the construct on a participle. REVIEW
 - id: lexeme:rachaf
-  pos: VERB
   gloss: {en: 'to hover, flutter (piel)'}
-  form: {radicals: [ר, ח, פ], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-r7p
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [רִחֵף]}
 - id: lexeme:rafa
-  pos: VERB
   gloss: {en: to heal}
-  form: {radicals: [ר, פ, א], form: qal, vowels: {perf: aa, impf: a}, source: course}
+  base: lexeme:root-rp2
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: aa}
   spelled: {hbo-Hebr/tiberian: [רָפָא]}
 - id: lexeme:rahamim
   pos: NOUN
@@ -1844,14 +1909,17 @@ lexemes:
   form: רַק
   spelled: {hbo-Hebr/tiberian: [רַק]}
 - id: lexeme:raqad
-  pos: VERB
   gloss: {en: 'to dance, skip'}
-  form: {radicals: [ר, ק, ד], form: qal, vowels: {perf: a, impf: o}, source: deduced, basis: 'the imperfect יִרְקֹד (JM § 44c)'}
+  base: lexeme:root-rqd
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
+  basis: the imperfect יִרְקֹד (JM § 44c)
   spelled: {hbo-Hebr/tiberian: [רָקַד]}
 - id: lexeme:ratsach
-  pos: VERB
   gloss: {en: 'to kill, murder'}
-  form: {radicals: [ר, צ, ח], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-rS7
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [רָצַח]}
 - id: lexeme:rea
   pos: NOUN
@@ -1877,6 +1945,206 @@ lexemes:
   gloss: {en: Rebekah}
   form: רִבְקָה
   spelled: {hbo-Hebr/tiberian: [רִבְקָה]}
+- id: lexeme:root-2hb
+  form: {radicals: [א, ה, ב], source: deduced}
+- id: lexeme:root-2kl
+  form: {radicals: [א, כ, ל], source: course}
+- id: lexeme:root-2mr
+  form: {radicals: [א, מ, ר], source: course}
+- id: lexeme:root-2rk
+  form: {radicals: [א, ר, כ], source: course}
+- id: lexeme:root-2wr
+  form: {radicals: [א, ו, ר], source: course}
+- id: lexeme:root-3lh
+  form: {radicals: [ע, ל, ה], source: course}
+- id: lexeme:root-3md
+  form: {radicals: [ע, מ, ד], source: deduced}
+- id: lexeme:root-3nh
+  form: {radicals: [ע, נ, ה], source: course}
+- id: lexeme:root-3qr
+  form: {radicals: [ע, ק, ר], source: course}
+- id: lexeme:root-3rh
+  form: {radicals: [ע, ר, ה], source: course}
+- id: lexeme:root-3zb
+  form: {radicals: [ע, ז, ב], source: course}
+- id: lexeme:root-3śh
+  form: {radicals: [ע, שׂ, ה], source: course}
+- id: lexeme:root-7b2
+  form: {radicals: [ח, ב, א], source: course}
+- id: lexeme:root-7nn
+  form: {radicals: [ח, נ, נ], source: course}
+- id: lexeme:root-7rp
+  form: {radicals: [ח, ר, פ], source: course}
+- id: lexeme:root-7shb
+  form: {radicals: [ח, שׁ, ב], source: course}
+- id: lexeme:root-7sr
+  form: {radicals: [ח, ס, ר], source: course}
+- id: lexeme:root-S3q
+  form: {radicals: [צ, ע, ק], source: deduced}
+- id: lexeme:root-Swh
+  form: {radicals: [צ, ו, ה], source: course}
+- id: lexeme:root-Twl
+  form: {radicals: [ט, ו, ל], source: course}
+- id: lexeme:root-b3r
+  form: {radicals: [ב, ע, ר], source: course}
+- id: lexeme:root-bdl
+  form: {radicals: [ב, ד, ל], source: course}
+- id: lexeme:root-bkh
+  form: {radicals: [ב, כ, ה], source: course}
+- id: lexeme:root-bnh
+  form: {radicals: [ב, נ, ה], source: course}
+- id: lexeme:root-bqsh
+  form: {radicals: [ב, ק, שׁ], source: course}
+- id: lexeme:root-br2
+  form: {radicals: [ב, ר, א], source: deduced}
+- id: lexeme:root-br7
+  form: {radicals: [ב, ר, ח], source: course}
+- id: lexeme:root-brk
+  form: {radicals: [ב, ר, כ], source: course}
+- id: lexeme:root-bw2
+  form: {radicals: [ב, ו, א], source: course}
+- id: lexeme:root-dbr
+  form: {radicals: [ד, ב, ר], source: course}
+- id: lexeme:root-gdl
+  form: {radicals: [ג, ד, ל], source: course}
+- id: lexeme:root-gm2
+  form: {radicals: [ג, מ, א], source: course}
+- id: lexeme:root-gnb
+  form: {radicals: [ג, נ, ב], source: course}
+- id: lexeme:root-gzr
+  form: {radicals: [ג, ז, ר], source: course}
+- id: lexeme:root-hlk
+  form: {radicals: [ה, ל, כ], source: course}
+- id: lexeme:root-hrg
+  form: {radicals: [ה, ר, ג], source: course}
+- id: lexeme:root-hyh
+  form: {radicals: [ה, י, ה], source: course}
+- id: lexeme:root-kbd
+  form: {radicals: [כ, ב, ד], source: course}
+- id: lexeme:root-klh
+  form: {radicals: [כ, ל, ה], source: course}
+- id: lexeme:root-kmr
+  form: {radicals: [כ, מ, ר], source: course}
+- id: lexeme:root-lq7
+  form: {radicals: [ל, ק, ח], source: course}
+- id: lexeme:root-lwn
+  form: {radicals: [ל, ו, נ], source: course}
+- id: lexeme:root-mS2
+  form: {radicals: [מ, צ, א], source: course}
+- id: lexeme:root-mhr
+  form: {radicals: [מ, ה, ר], source: course}
+- id: lexeme:root-mwt
+  form: {radicals: [מ, ו, ת], source: course}
+- id: lexeme:root-n2p
+  form: {radicals: [נ, א, פ], source: course}
+- id: lexeme:root-n7h
+  form: {radicals: [נ, ח, ה], source: course}
+- id: lexeme:root-n7m
+  form: {radicals: [נ, ח, מ], source: course}
+- id: lexeme:root-nT3
+  form: {radicals: [נ, ט, ע], source: course}
+- id: lexeme:root-nbT
+  form: {radicals: [נ, ב, ט], source: course}
+- id: lexeme:root-ngd
+  form: {radicals: [נ, ג, ד], source: course}
+- id: lexeme:root-nhl
+  form: {radicals: [נ, ה, ל], source: course}
+- id: lexeme:root-npl
+  form: {radicals: [נ, פ, ל], source: course}
+- id: lexeme:root-nsh
+  form: {radicals: [נ, ס, ה], source: course}
+- id: lexeme:root-nsh2
+  form: {radicals: [נ, שׁ, א], source: course}
+- id: lexeme:root-nshl
+  form: {radicals: [נ, שׁ, ל], source: course}
+- id: lexeme:root-ntn
+  form: {radicals: [נ, ת, נ], source: course}
+- id: lexeme:root-nś2
+  form: {radicals: [נ, שׂ, א], source: deduced}
+- id: lexeme:root-pg3
+  form: {radicals: [פ, ג, ע], source: course}
+- id: lexeme:root-prS
+  form: {radicals: [פ, ר, צ], source: course}
+- id: lexeme:root-prd
+  form: {radicals: [פ, ר, ד], source: course}
+- id: lexeme:root-qbr
+  form: {radicals: [ק, ב, ר], source: course}
+- id: lexeme:root-qr2
+  form: {radicals: [ק, ר, א], source: course}
+- id: lexeme:root-qrb
+  form: {radicals: [ק, ר, ב], source: course}
+- id: lexeme:root-qwm
+  form: {radicals: [ק, ו, מ], source: course}
+- id: lexeme:root-r2h
+  form: {radicals: [ר, א, ה], source: course}
+- id: lexeme:root-r3h
+  form: {radicals: [ר, ע, ה], source: course}
+- id: lexeme:root-r7p
+  form: {radicals: [ר, ח, פ], source: course}
+- id: lexeme:root-rS7
+  form: {radicals: [ר, צ, ח], source: course}
+- id: lexeme:root-rbS
+  form: {radicals: [ר, ב, צ], source: course}
+- id: lexeme:root-rp2
+  form: {radicals: [ר, פ, א], source: course}
+- id: lexeme:root-rqd
+  form: {radicals: [ר, ק, ד], source: deduced}
+- id: lexeme:root-rwS
+  form: {radicals: [ר, ו, צ], source: course}
+- id: lexeme:root-sgr
+  form: {radicals: [ס, ג, ר], source: course}
+- id: lexeme:root-sh2b
+  form: {radicals: [שׁ, א, ב], source: course}
+- id: lexeme:root-sh2l
+  form: {radicals: [שׁ, א, ל], source: course}
+- id: lexeme:root-shbr
+  form: {radicals: [שׁ, ב, ר], source: course}
+- id: lexeme:root-shkb
+  form: {radicals: [שׁ, כ, ב], source: course}
+- id: lexeme:root-shl7
+  form: {radicals: [שׁ, ל, ח], source: course}
+- id: lexeme:root-shm3
+  form: {radicals: [שׁ, מ, ע], source: course}
+- id: lexeme:root-shmr
+  form: {radicals: [שׁ, מ, ר], source: deduced}
+- id: lexeme:root-shnn
+  form: {radicals: [שׁ, נ, נ], source: course}
+- id: lexeme:root-shqh
+  form: {radicals: [שׁ, ק, ה], source: course}
+- id: lexeme:root-shth
+  form: {radicals: [שׁ, ת, ה], source: course}
+- id: lexeme:root-shwb
+  form: {radicals: [שׁ, ו, ב], source: course}
+- id: lexeme:root-spd
+  form: {radicals: [ס, פ, ד], source: deduced}
+- id: lexeme:root-str
+  form: {radicals: [ס, ת, ר], source: course}
+- id: lexeme:root-swr
+  form: {radicals: [ס, ו, ר], source: course}
+- id: lexeme:root-t3h
+  form: {radicals: [ת, ע, ה], source: course}
+- id: lexeme:root-yS2
+  form: {radicals: [י, צ, א], source: course}
+- id: lexeme:root-ySb
+  form: {radicals: [י, צ, ב], source: course}
+- id: lexeme:root-yd3
+  form: {radicals: [י, ד, ע], source: course}
+- id: lexeme:root-yld
+  form: {radicals: [י, ל, ד], source: course}
+- id: lexeme:root-yr2
+  form: {radicals: [י, ר, א], source: course}
+- id: lexeme:root-yrd
+  form: {radicals: [י, ר, ד], source: course}
+- id: lexeme:root-ysh3
+  form: {radicals: [י, שׁ, ע], source: course}
+- id: lexeme:root-yshb
+  form: {radicals: [י, שׁ, ב], source: course}
+- id: lexeme:root-ysp
+  form: {radicals: [י, ס, פ], source: course}
+- id: lexeme:root-ś7q
+  form: {radicals: [שׂ, ח, ק], source: deduced}
+- id: lexeme:root-śym
+  form: {radicals: [שׂ, י, מ], source: deduced}
 - id: lexeme:ruach
   pos: NOUN
   feats: {Gender: Fem}
@@ -1890,9 +2158,10 @@ lexemes:
   form: רוּת
   spelled: {hbo-Hebr/tiberian: [רוּת]}
 - id: lexeme:ruts
-  pos: VERB
   gloss: {en: to run}
-  form: {radicals: [ר, ו, צ], form: qal, vowels: {perf: aa, impf: u, inf: u}, source: course}
+  base: lexeme:root-rwS
+  pattern: lexeme:form-qal
+  vowels: {impf: u, inf: u, perf: aa}
   citation: {VerbForm: Inf}
   spelled: {hbo-Hebr/tiberian: [רוּץ]}
 - id: lexeme:saar
@@ -1901,9 +2170,11 @@ lexemes:
   form: "סַ\u05ABעַר"
   spelled: {hbo-Hebr/tiberian: [סַעַר]}
 - id: lexeme:sachaq
-  pos: VERB
   gloss: {en: to laugh; to play}
-  form: {radicals: [שׂ, ח, ק], form: qal, vowels: {perf: a, impf: a}, source: deduced, basis: 'the imperfect יִשְׂחַק (JM § 44c)'}
+  base: lexeme:root-ś7q
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
+  basis: the imperfect יִשְׂחַק (JM § 44c)
   spelled: {hbo-Hebr/tiberian: [שָׂחַק]}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [שְׂחוֹק]}}
@@ -1913,9 +2184,11 @@ lexemes:
   form: שָׂדֶה
   spelled: {hbo-Hebr/tiberian: [שָׂדֶה]}
 - id: lexeme:safad
-  pos: VERB
   gloss: {en: 'to mourn, lament'}
-  form: {radicals: [ס, פ, ד], form: qal, vowels: {perf: a, impf: o}, source: deduced, basis: 'the imperfect יִסְפֹּד (JM § 44c)'}
+  base: lexeme:root-spd
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
+  basis: the imperfect יִסְפֹּד (JM § 44c)
   spelled: {hbo-Hebr/tiberian: [סָפַד]}
 - id: lexeme:sakhar
   pos: NOUN
@@ -2092,24 +2365,28 @@ lexemes:
   allomorphs:
   - {form: ''}
 - id: lexeme:shaal
-  pos: VERB
   gloss: {en: to ask}
-  form: {radicals: [שׁ, א, ל], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-sh2l
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [שָׁאַל]}
 - id: lexeme:shaav
-  pos: VERB
   gloss: {en: to draw (water)}
-  form: {radicals: [שׁ, א, ב], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-sh2b
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [שָׁאַב]}
 - id: lexeme:shakhav
-  pos: VERB
   gloss: {en: to lie down}
-  form: {radicals: [שׁ, כ, ב], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-shkb
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [שָׁכַב]}
 - id: lexeme:shalach
-  pos: VERB
   gloss: {en: to send}
-  form: {radicals: [שׁ, ל, ח], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-shl7
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [שָׁלַח]}
 - id: lexeme:shalom
   pos: NOUN
@@ -2124,14 +2401,17 @@ lexemes:
   form: שָׁם
   spelled: {hbo-Hebr/tiberian: [שָׁם]}
 - id: lexeme:shama
-  pos: VERB
   gloss: {en: 'to hear; to listen, obey'}
-  form: {radicals: [שׁ, מ, ע], form: qal, vowels: {perf: a, impf: a}, source: course}
+  base: lexeme:root-shm3
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
   spelled: {hbo-Hebr/tiberian: [שָׁמַע]}
 - id: lexeme:shamar
-  pos: VERB
   gloss: {en: 'to keep, guard, watch'}
-  form: {radicals: [שׁ, מ, ר], form: qal, vowels: {perf: a, impf: o}, source: deduced, basis: 'the imperfect יִשְׁמֹר (JM § 44c, P2 p. 620)'}
+  base: lexeme:root-shmr
+  pattern: lexeme:form-qal
+  vowels: {impf: o, perf: a}
+  basis: the imperfect יִשְׁמֹר (JM § 44c, P2 p. 620)
   spelled: {hbo-Hebr/tiberian: [שָׁמַר]}
 - id: lexeme:shamayim
   pos: NOUN
@@ -2142,10 +2422,10 @@ lexemes:
   form: "שָׁמַ\u05ABיִם"
   spelled: {hbo-Hebr/tiberian: [שָׁמַיִם]}
 - id: lexeme:shatah
-  pos: VERB
   gloss: {en: to drink}
   image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@e7d707f749db', status: draft}, source: Drawn for Nabu (courses/images)}
-  form: {radicals: [שׁ, ת, ה], form: qal, source: course}
+  base: lexeme:root-shth
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [שָׁתָה]}
 - id: lexeme:she
   pos: SCONJ
@@ -2183,9 +2463,10 @@ lexemes:
   classes: [segolate-i]
   spelled: {hbo-Hebr/tiberian: [שֵׁבֶט]}
 - id: lexeme:shinnen
-  pos: VERB
   gloss: {en: 'to repeat, say again and again (piel)'}
-  form: {radicals: [שׁ, נ, נ], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-shnn
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [שִׁנֵּן]}
 - id: lexeme:shloshah
   pos: NUM
@@ -2218,39 +2499,44 @@ lexemes:
   form: "שֹׁ\u05ABקֶת"
   spelled: {hbo-Hebr/tiberian: [שֹׁקֶת]}
 - id: lexeme:shovev
-  pos: VERB
   gloss: {en: 'to restore, bring back (polel of שׁוּב)'}
-  form: {radicals: [שׁ, ו, ב], form: polel, source: course}
+  base: lexeme:root-shwb
+  pattern: lexeme:form-polel
   spelled: {hbo-Hebr/tiberian: [שׁוֹבֵב]}
 - id: lexeme:shuv
-  pos: VERB
   gloss: {en: 'to return, go back, turn back'}
-  form: {radicals: [שׁ, ו, ב], form: qal, vowels: {perf: aa, impf: u, inf: u}, source: course}
+  base: lexeme:root-shwb
+  pattern: lexeme:form-qal
+  vowels: {impf: u, inf: u, perf: aa}
   citation: {VerbForm: Inf}
   spelled: {hbo-Hebr/tiberian: [שׁוּב]}
 - id: lexeme:siggar
-  pos: VERB
   gloss: {en: 'to deliver up, hand over (piel)'}
-  form: {radicals: [ס, ג, ר], form: piel, vowels: {perf: ee}, source: course}
+  base: lexeme:root-sgr
+  pattern: lexeme:form-piel
+  vowels: {perf: ee}
   spelled: {hbo-Hebr/tiberian: [סִגֵּר]}
 - id: lexeme:sim
-  pos: VERB
   gloss: {en: 'to put, set, place'}
-  form: {radicals: [שׂ, י, מ], form: qal, vowels: {perf: aa, impf: i, inf: u}, source: deduced, basis: 'the infinitive שׂוּם beside the imperfect יָשִׂים (JM § 80)'}
+  base: lexeme:root-śym
+  pattern: lexeme:form-qal
+  vowels: {impf: i, inf: u, perf: aa}
+  basis: the infinitive שׂוּם beside the imperfect יָשִׂים (JM § 80)
   citation: {VerbForm: Inf}
   spelled: {hbo-Hebr/tiberian: [שׂוּם]}
 - id: lexeme:sur
-  pos: VERB
   gloss: {en: to turn aside}
-  form: {radicals: [ס, ו, ר], form: qal, vowels: {perf: aa, impf: u, inf: u}, source: course}
+  base: lexeme:root-swr
+  pattern: lexeme:form-qal
+  vowels: {impf: u, inf: u, perf: aa}
   citation: {VerbForm: Inf}
   spelled: {hbo-Hebr/tiberian: [סוּר]}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [סָר]}}
 - id: lexeme:taah
-  pos: VERB
   gloss: {en: 'to wander, go astray'}
-  form: {radicals: [ת, ע, ה], form: qal, source: course}
+  base: lexeme:root-t3h
+  pattern: lexeme:form-qal
   spelled: {hbo-Hebr/tiberian: [תָּעָה]}
 - id: lexeme:tahat
   pos: ADP
@@ -2287,9 +2573,11 @@ lexemes:
   form: טוֹב
   spelled: {hbo-Hebr/tiberian: [טוֹב]}
 - id: lexeme:tsaaq
-  pos: VERB
   gloss: {en: to cry out}
-  form: {radicals: [צ, ע, ק], form: qal, vowels: {perf: a, impf: a}, source: deduced, basis: 'the imperfect יִצְעַק (JM § 44c)'}
+  base: lexeme:root-S3q
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a}
+  basis: the imperfect יִצְעַק (JM § 44c)
   spelled: {hbo-Hebr/tiberian: [צָעַק]}
 - id: lexeme:tsalmawet
   pos: NOUN
@@ -2309,9 +2597,9 @@ lexemes:
   form: "צֶ\u05ABדֶק"
   spelled: {hbo-Hebr/tiberian: [צֶדֶק]}
 - id: lexeme:tsivvah
-  pos: VERB
   gloss: {en: to command (piel)}
-  form: {radicals: [צ, ו, ה], form: piel, source: course}
+  base: lexeme:root-Swh
+  pattern: lexeme:form-piel
   spelled: {hbo-Hebr/tiberian: [צִוָּה]}
 - id: lexeme:tson
   pos: NOUN
@@ -2360,9 +2648,10 @@ lexemes:
   form: יָד
   spelled: {hbo-Hebr/tiberian: [יָד]}
 - id: lexeme:yada
-  pos: VERB
   gloss: {en: to know}
-  form: {radicals: [י, ד, ע], form: qal, vowels: {perf: a, impf: a, pfx: ee}, source: course}
+  base: lexeme:root-yd3
+  pattern: lexeme:form-qal
+  vowels: {impf: a, perf: a, pfx: ee}
   spelled: {hbo-Hebr/tiberian: [יָדַע]}
 - id: lexeme:yafo
   pos: PROPN
@@ -2385,9 +2674,10 @@ lexemes:
   form: יָחִיד
   spelled: {hbo-Hebr/tiberian: [יָחִיד]}
 - id: lexeme:yalad
-  pos: VERB
   gloss: {en: 'to bear, give birth; (passive participle) born, a child'}
-  form: {radicals: [י, ל, ד], form: qal, vowels: {perf: a, impf: ee, pfx: ee}, source: course}
+  base: lexeme:root-yld
+  pattern: lexeme:form-qal
+  vowels: {impf: ee, perf: a, pfx: ee}
   spelled: {hbo-Hebr/tiberian: [יָלַד]}
 - id: lexeme:yam
   pos: NOUN
@@ -2396,24 +2686,28 @@ lexemes:
   form: יָם
   spelled: {hbo-Hebr/tiberian: [יָם]}
 - id: lexeme:yarad
-  pos: VERB
   gloss: {en: 'to go down, come down'}
-  form: {radicals: [י, ר, ד], form: qal, vowels: {perf: a, impf: ee, pfx: ee}, source: course}
+  base: lexeme:root-yrd
+  pattern: lexeme:form-qal
+  vowels: {impf: ee, perf: a, pfx: ee}
   spelled: {hbo-Hebr/tiberian: [יָרַד]}
 - id: lexeme:yare
-  pos: VERB
   gloss: {en: 'to fear, be afraid; (adjective) fearing'}
-  form: {radicals: [י, ר, א], form: qal, vowels: {perf: ee, impf: aa, pfx: i}, source: course}
+  base: lexeme:root-yr2
+  pattern: lexeme:form-qal
+  vowels: {impf: aa, perf: ee, pfx: i}
   spelled: {hbo-Hebr/tiberian: [יָרֵא]}
 - id: lexeme:yashav
-  pos: VERB
   gloss: {en: 'to sit; to dwell, live'}
-  form: {radicals: [י, שׁ, ב], form: qal, vowels: {perf: a, impf: ee, pfx: ee}, source: course}
+  base: lexeme:root-yshb
+  pattern: lexeme:form-qal
+  vowels: {impf: ee, perf: a, pfx: ee}
   spelled: {hbo-Hebr/tiberian: [יָשַׁב]}
 - id: lexeme:yatsa
-  pos: VERB
   gloss: {en: 'to go out, come out'}
-  form: {radicals: [י, צ, א], form: qal, vowels: {perf: aa, impf: ee, pfx: ee}, source: course}
+  base: lexeme:root-yS2
+  pattern: lexeme:form-qal
+  vowels: {impf: ee, perf: aa, pfx: ee}
   spelled: {hbo-Hebr/tiberian: [יָצָא]}
 - id: lexeme:yeled
   pos: NOUN

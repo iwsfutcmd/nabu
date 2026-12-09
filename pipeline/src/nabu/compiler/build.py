@@ -846,6 +846,12 @@ def compile_course(
             doc.sub("own", "lexicon"),
             doc.sub("own", "language"),
         )
+        lx.compose(
+            language,
+            cli,
+            language=course.own.language.model_dump(mode="json", by_alias=True, exclude_none=True),
+            lexicon=course.own.lexicon.model_dump(mode="json", by_alias=True, exclude_none=True),
+        )
     else:
         found, problems = lx.load_language(lexicons or lexicons_dir(course_file), course.lexicon)
         for problem in problems:
@@ -2306,6 +2312,50 @@ def _merging_lexemes(ctx: Ctx) -> set[str]:
     return {str(e.id) for e in ctx.lang.lexicon.lexemes if e.on is not None}
 
 
+def _composites(ctx: Ctx) -> None:
+    """What core found of the lexicon's composites (ADR 0170: a lexeme made of lexemes stores no
+    field its parts give): a stored field equal to what they give (`lexeme.derivable`), one that
+    differs (`lexeme.override`, the review list), a base its head does not take
+    (`lexeme.head-takes`) and a field nothing gives (`lexeme.underivable`)."""
+    lang = ctx.lang
+    if lang.compose_error is not None:
+        ctx.diags.report(
+            "lexeme.underivable",
+            f"the composites of {lang.code} cannot be derived: {lang.compose_error}",
+            lang.doc.loc(),
+        )
+    for ident, made in lang.composites.items():
+        for f in made["findings"]:
+            kind = str(f["kind"])
+            field = str(f.get("field", ""))
+            named = field if "feature" not in f else f"{field} {f['feature']}"
+            if kind == "derivable":
+                ctx.diags.report(
+                    "lexeme.derivable",
+                    f"{ident} stores its {named}, which its parts give: take it out",
+                    lang.loc(ident, field),
+                )
+            elif kind == "override":
+                ctx.diags.report(
+                    "lexeme.override",
+                    f"{ident} stores its {named} {f['stored']} where its parts give {f['derived']}",
+                    lang.loc(ident, field),
+                )
+            elif kind == "head-takes":
+                ctx.diags.report(
+                    "lexeme.head-takes",
+                    f"{ident}'s base {f['base']} is {f['found'] or 'of no category'}, which its "
+                    f"pattern {f['pattern']} does not take ({', '.join(f['takes'])})",
+                    lang.loc(ident, "base"),
+                )
+            else:
+                ctx.diags.report(
+                    "lexeme.underivable",
+                    f"{ident} stores no {field} and its parts give none ({f['why']})",
+                    lang.loc(ident),
+                )
+
+
 def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
     """What a schema cannot say of a lexicon and its language (docs/migration-design.md, "Left
     to lints"): an entry is one kind of lexeme, a form says how it is written, a listed form
@@ -2376,6 +2426,7 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                     + ("not in the lexicon" if head is None else "a free lexeme, not a head"),
                     lang.loc(ident, "pattern"),
                 )
+    _composites(ctx)
     ids = [str(entry.id) for entry in lang.lexicon.lexemes]
     if ids != sorted(ids):
         first = next(i for i, (a, b) in enumerate(zip(ids, sorted(ids), strict=True)) if a != b)
@@ -2396,6 +2447,9 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
         # and says what it brings to the word it is written onto: fa's possessives.
         if kinds == ["pos", "realises"] and entry.on is not None:
             kinds = ["pos"]
+        # A composite whose parts give it no part of speech is `lexeme.underivable` (ADR 0170).
+        if not kinds and ident in lang.composites:
+            continue
         if len(kinds) != 1 and not (not kinds and entry.form is not None):
             diags.report(
                 "lexicon.kind",

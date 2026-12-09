@@ -708,13 +708,41 @@ def _unknown_feature(c: Course) -> None:
 
 def _redundant(c: Course) -> None:
     """talaba cites itself in the cell every noun of the language is cited in."""
-    c["own"]["language"].update(features={"Number": ["Sing"]}, citation={"NOUN": {"Number": "Sing"}})
+    c["own"]["language"].update(
+        features={"Number": ["Sing"]}, citation={"NOUN": {"Number": "Sing"}}
+    )
     entry(c, "lexeme:talaba")["citation"] = {"Number": "Sing"}
 
 
 def _no_kind(c: Course) -> None:
     """An entry with neither a part of speech, a value it realises nor a head."""
     del entry(c, "lexeme:men")["pos"]
+
+
+CHI: dict[str, Any] = {
+    "id": "lexeme:chi",
+    "head": {"takes": ["NOUN"], "makes": "NOUN"},
+    "gloss": {"en": "-chi: one who works with"},
+    "allomorphs": [{"form": "chi"}],
+}
+
+
+def _composite(**fields: Any) -> Callable[[Course], None]:
+    """A composite (ADR 0170: talaba + -chi) with `fields` beside its base and pattern (None: left
+    out)."""
+
+    def mutate(c: Course) -> None:
+        add_lexeme(c, CHI)
+        made: dict[str, Any] = {
+            "id": "lexeme:talabachi",
+            "base": "lexeme:talaba",
+            "pattern": "lexeme:chi",
+            "gloss": {"en": "tutor"},
+            **fields,
+        }
+        add_lexeme(c, {k: v for k, v in made.items() if v is not None})
+
+    return mutate
 
 
 def _form_unwritten(c: Course) -> None:
@@ -1401,6 +1429,22 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "lexicon.part": (
         "A lexeme made of a base the lexicon does not have.",
         m(lambda c: entry(c, "lexeme:talaba").update(base="lexeme:nothing")),
+    ),
+    "lexeme.derivable": (
+        "A composite stores the part of speech its head makes.",
+        m(_composite(pos="NOUN")),
+    ),
+    "lexeme.override": (
+        "A composite stores a part of speech other than its head makes.",
+        m(_composite(pos="ADJ")),
+    ),
+    "lexeme.head-takes": (
+        "A composite of a pronoun, which its head does not take.",
+        m(_composite(base="lexeme:men")),
+    ),
+    "lexeme.underivable": (
+        "A compound with no head and no part of speech.",
+        m(_composite(base=["lexeme:men", "lexeme:talaba"], pattern=None)),
     ),
     "lexicon.redundant": (
         "An entry whose citation is its category's.",
