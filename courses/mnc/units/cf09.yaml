@@ -335,14 +335,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠣᡵᡳᠨ, lexeme: orin, readings: {mollendorff: orin}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠣᡵᡳᠨ, lexeme: orin, readings: {mollendorff: orin}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
           lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
       reverse: |-
         ᠪᡳ ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ
         ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ
     mnc-Latn/mollendorff:
       text: bi orin se oho.
-      tokens: [{surface: bi, lexeme: bi}, {surface: orin, lexeme: orin}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: orin, lexeme: orin}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
       reverse: |-
         bi orin se oho
         orin se oho

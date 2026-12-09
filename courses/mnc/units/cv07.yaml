@@ -125,7 +125,7 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡝ ᠪᡠᠵᠠᠨ ᡩᡝ ᠠᠪᠠᠯᠠᠮᠪᡳ᠉
-      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠪᡠᠵᠠᠨ, lexeme: bujan, readings: {mollendorff: bujan}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᠪᠠᠯᠠᠮᠪᡳ,
+      tokens: [{surface: ᠪᡝ, lexemes: [{lexeme: be, base: true}, {lexeme: nom}], readings: {mollendorff: be}}, {surface: ᠪᡠᠵᠠᠨ, lexeme: bujan, readings: {mollendorff: bujan}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᠪᠠᠯᠠᠮᠪᡳ,
           lexemes: [{lexeme: abalambi, surface: ᠠᠪᠠᠯᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: abalambi}}]
       reverse: |-
         ᠪᡝ ᠪᡠᠵᠠᠨ ᡩᡝ ᠠᠪᠠᠯᠠᠮᠪᡳ
@@ -133,7 +133,7 @@ sentences:
         ᠪᡠᠵᠠᠨ ᡩᡝ ᠠᠪᠠᠯᠠᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: be bujan de abalambi.
-      tokens: [{surface: be, lexeme: be}, {surface: bujan, lexeme: bujan}, {surface: de, lexeme: de}, {surface: abalambi, lexemes: [{lexeme: abalambi, surface: abala, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: be, lexemes: [{lexeme: be, base: true}, {lexeme: nom}]}, {surface: bujan, lexeme: bujan}, {surface: de, lexeme: de}, {surface: abalambi, lexemes: [{lexeme: abalambi, surface: abala, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         be bujan de abalambi
         muse bujan de abalambi
@@ -292,12 +292,12 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠰᠠᡳᠨ᠉ ᠪᡳ ᠪᡝᡵᡳ ᠨᡳᡵᡠ ᠪᡝ ᡤᠠᡳᠮᠪᡳ᠉
-          tokens: [{surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᡝᡵᡳ, lexeme: beri, readings: {mollendorff: beri}}, {surface: ᠨᡳᡵᡠ,
+          tokens: [{surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}, {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠪᡝᡵᡳ, lexeme: beri, readings: {mollendorff: beri}}, {surface: ᠨᡳᡵᡠ,
               lexeme: niru, readings: {mollendorff: niru}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡤᠠᡳᠮᠪᡳ, lexemes: [{lexeme: gaimbi, surface: ᡤᠠᡳ, base: true}, {lexeme: impf,
                   surface: ᠮᠪᡳ}], readings: {mollendorff: gaimbi}}]
         mnc-Latn/mollendorff:
           text: sain. bi beri niru be gaimbi.
-          tokens: [{surface: sain, lexeme: sain}, {surface: bi, lexeme: bi}, {surface: beri, lexeme: beri}, {surface: niru, lexeme: niru}, {surface: be, lexeme: be.acc}, {surface: gaimbi, lexemes: [{lexeme: gaimbi,
+          tokens: [{surface: sain, lexeme: sain}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: beri, lexeme: beri}, {surface: niru, lexeme: niru}, {surface: be, lexeme: be.acc}, {surface: gaimbi, lexemes: [{lexeme: gaimbi,
                   surface: gai, base: true}, {lexeme: impf, surface: mbi}]}]
       translations:
         en: Good. I'll take my bow and arrows.
@@ -338,11 +338,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ ᡤᡝᠯᡝᡵᠠᡴᡡ᠉ ᠪᡳ ᠮᡝᡵᡤᡝᠨ ᠨᡳᠶᠠᠯᠮᠠ᠉
-          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠯᡝᡵᠠᡴᡡ, lexemes: [{lexeme: gelembi, surface: ᡤᡝᠯᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: gelerakū}},
-            {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᡝᡵᡤᡝᠨ, lexeme: mergen, readings: {mollendorff: mergen}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡤᡝᠯᡝᡵᠠᡴᡡ, lexemes: [{lexeme: gelembi, surface: ᡤᡝᠯᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: gelerakū}},
+            {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠮᡝᡵᡤᡝᠨ, lexeme: mergen, readings: {mollendorff: mergen}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
         mnc-Latn/mollendorff:
           text: bi gelerakū. bi mergen niyalma!
-          tokens: [{surface: bi, lexeme: bi}, {surface: gelerakū, lexemes: [{lexeme: gelembi, surface: gele, base: true}, {lexeme: neg.ipt, surface: rakū}]}, {surface: bi, lexeme: bi}, {surface: mergen,
+          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: gelerakū, lexemes: [{lexeme: gelembi, surface: gele, base: true}, {lexeme: neg.ipt, surface: rakū}]}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: mergen,
               lexeme: mergen}, {surface: niyalma, lexeme: niyalma}]
       translations:
         en: I'm not afraid. I'm a skilled hunter!

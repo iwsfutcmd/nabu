@@ -38,14 +38,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᡤᡝᠨᡝᡴᡳ ᠰᡝᠮᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡴᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: geneki}},
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡴᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: geneki}},
         {surface: ᠰᡝᠮᠪᡳ, lexemes: [{lexeme: sembi, surface: ᠰᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: sembi}}]
       reverse: |-
         ᠪᡳ ᡤᡝᠨᡝᡴᡳ ᠰᡝᠮᠪᡳ
         ᡤᡝᠨᡝᡴᡳ ᠰᡝᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: bi geneki sembi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: geneki, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: opt, surface: ki}]}, {surface: sembi, lexemes: [{lexeme: sembi, surface: se,
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: geneki, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: opt, surface: ki}]}, {surface: sembi, lexemes: [{lexeme: sembi, surface: se,
               base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         bi geneki sembi
@@ -102,7 +102,7 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡝ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡴᡳ᠉
-      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡴᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
+      tokens: [{surface: ᠪᡝ, lexemes: [{lexeme: be, base: true}, {lexeme: nom}], readings: {mollendorff: be}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡴᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
             {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: hūlaki}}]
       reverse: |-
         ᠪᡝ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡴᡳ
@@ -110,7 +110,7 @@ sentences:
         ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡴᡳ
     mnc-Latn/mollendorff:
       text: be bithe hūlaki.
-      tokens: [{surface: be, lexeme: be}, {surface: bithe, lexeme: bithe}, {surface: hūlaki, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: opt, surface: ki}]}]
+      tokens: [{surface: be, lexemes: [{lexeme: be, base: true}, {lexeme: nom}]}, {surface: bithe, lexeme: bithe}, {surface: hūlaki, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: opt, surface: ki}]}]
       reverse: |-
         be bithe hūlaki
         muse bithe hūlaki
@@ -222,14 +222,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᠮᠪᡳᡥᡝ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡨᡝᠮᠪᡳᡥᡝ,
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡨᡝᠮᠪᡳᡥᡝ,
           lexemes: [{lexeme: tembi, surface: ᡨᡝ, base: true}, {lexeme: impf.pst, surface: ᠮᠪᡳᡥᡝ}], readings: {mollendorff: tembihe}}]
       reverse: |-
         ᠪᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᠮᠪᡳᡥᡝ
         ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᠮᠪᡳᡥᡝ
     mnc-Latn/mollendorff:
       text: bi hecen de tembihe.
-      tokens: [{surface: bi, lexeme: bi}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: tembihe, lexemes: [{lexeme: tembi, surface: te, base: true}, {lexeme: impf.pst, surface: mbihe}]}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: tembihe, lexemes: [{lexeme: tembi, surface: te, base: true}, {lexeme: impf.pst, surface: mbihe}]}]
       reverse: |-
         bi hecen de tembihe
         hecen de tembihe

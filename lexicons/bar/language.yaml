@@ -105,8 +105,8 @@ rules:
 classes:
 - {id: strong, pos: VERB, gloss: {en: 'participle in -n: gessn, gfohrn, kemmen'}, notes: {en: 'REVIEW: the strong verbs (and sein, an AUX): their participle ends in -n where the others end in -t (gmocht, gredt). Moser: the participles gebm, kemmen, gangen (the notes, §1.3).'}}
 - {id: e-i, pos: VERB, gloss: {en: 'e becomes i in the singular: i kimm, i iss, gib!'}, notes: {en: 'REVIEW: the stem''s e is i in the present singular and the command (Moser: kimm, gib, nimm; the notes, §1.3); Claude''s for essn and helfn, as German has it.'}}
-- {id: ablaut-iii, pos: VERB, gloss: {en: 'participle with u or o: trunkn, gfundn, gsungen, gholfn'}, notes: {en: 'REVIEW: the strong verbs whose stem vowel is i before a nasal (trinkn, findn, singen) take u in the participle, and e before l (helfn) takes o, as in German (the third ablaut series; Moser: trunkn [the course], gholfn). Claude''s for findn and singen.'}}
-- {id: ian, pos: VERB, gloss: {en: 'ea and ua become ia before -n: gian, tian'}, notes: {en: 'REVIEW: gea- (go) and tua- (do) say ia where -n follows: the infinitive and the plural''s we and they (Moser: gian [gian¹], gian mer; tian, its compounds), but i gea, er geat, tua!, er tuat.'}}
+- {id: ablaut-iii, pos: VERB, gloss: {en: 'participle with u or o: trunkn, gfundn, gsungen, gholfn'}, notes: {en: 'The strong verbs whose stem vowel is i before a nasal (trinkn, findn, singen) take u in the participle, and e before l (helfn) takes o, as in German (the third ablaut series; Moser: trunkn [the course], gholfn). Claude''s for findn and singen.'}}
+- {id: ian, pos: VERB, gloss: {en: 'ea and ua become ia before -n: gian, tian'}, notes: {en: 'Gea- (go) and tua- (do) say ia where -n follows: the infinitive and the plural''s we and they (Moser: gian [gian¹], gian mer; tian, its compounds), but i gea, er geat, tua!, er tuat.'}}
 - {id: modal, pos: VERB, gloss: {en: 'the modals: er konn, er muaß, er will (no -t)'}, notes: {en: 'REVIEW: kinnen, miassn, derfn (AUX), welln, megn: no -t for he and she (Moser: muaß [akrat], will [ochn, joa²]); the participle is the infinitive (Weiß 50–54: the substitute infinitive; Moser: hat megn).'}}
 - {id: past, pos: VERB, gloss: {en: 'a past of its own: wor (sein)'}, notes: {en: 'REVIEW: sein (an AUX) alone keeps a simple past (Moser: war [Tschach, zivil], which the course writes wor).'}}
 - {id: subjunctive, pos: VERB, gloss: {en: 'a subjunctive of its own: hatt, tat'}, notes: {en: 'REVIEW: hobm (an AUX) and tian keep a subjunctive of their own (Moser: hatt [hobm, guatnkei]; tetn, Deutschn. [Fetz]); every other verb says it with tat (rule:tian-would).'}}
@@ -136,12 +136,12 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:bar-umlaut', branch: au, when: {class: umlaut, feats: {Number: Plur}}, find: au, to: ei}  # REVIEW: Haus, Heiser (the course's notes)
 - {id: 'rule:bar-umlaut', branch: ua, when: {class: umlaut, feats: {Number: Plur}}, find: ua, to: ia}  # REVIEW: Bruader, Briader (the course's notes)
 - {id: 'rule:bar-umlaut', branch: vowel, when: {class: umlaut, feats: {Number: Plur}}, find: '{UML}', after: ['#', '{C}'], before: '{C}', map: {a: e, A: E, o: e, O: E, u: i, U: I}}  # REVIEW: Apfl, Epfl; Tog, Teg (the course): a vowel alone, not in a diphthong
-- {id: 'rule:bar-ian', branch: ea, when: {class: ian, feats: {VerbForm: 'Fin,Inf'}}, find: ea+n, at: end, to: ia+n}  # REVIEW: gea+n, gian (Moser: gian [gian¹]; gian mer)
-- {id: 'rule:bar-ian', branch: ua, when: {class: ian, feats: {VerbForm: 'Fin,Inf'}}, find: ua+n, at: end, to: ia+n}  # REVIEW: tua+n, tian (Moser: tian)
-- {id: 'rule:bar-ablaut', branch: u, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: i, before: '{N}', to: u}  # REVIEW: trink, trunk; find, fund; sing, sung (the course: trunkn)
-- {id: 'rule:bar-ablaut', branch: o, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: e, before: l, to: o}  # REVIEW: helf, holf (the course: gholfn)
-- {id: 'rule:bar-third-fusion', branch: b, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: b+t, to: p+}  # REVIEW: gib+t, gip (Moser: gip)
-- {id: 'rule:bar-third-fusion', branch: m, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: mm+t, to: mp+}  # REVIEW: kimm+t, kimp (Moser: kimp)
+- {id: 'rule:bar-ian', branch: ea, when: {class: ian, feats: {VerbForm: 'Fin,Inf'}}, find: ea+n, at: end, to: ia+n}  # gea+n, gian (Moser: gian [gian¹]; gian mer)
+- {id: 'rule:bar-ian', branch: ua, when: {class: ian, feats: {VerbForm: 'Fin,Inf'}}, find: ua+n, at: end, to: ia+n}  # tua+n, tian (Moser: tian)
+- {id: 'rule:bar-ablaut', branch: u, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: i, before: '{N}', to: u}  # trink, trunk; find, fund; sing, sung (the course: trunkn)
+- {id: 'rule:bar-ablaut', branch: o, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: e, before: l, to: o}  # helf, holf (the course: gholfn)
+- {id: 'rule:bar-third-fusion', branch: b, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: b+t, to: p+}  # gib+t, gip (Moser: gip)
+- {id: 'rule:bar-third-fusion', branch: m, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: mm+t, to: mp+}  # kimm+t, kimp (Moser: kimp)
 - {id: 'rule:bar-ge', branch: plosive, find: g+, at: start, before: '{GE}', to: ''}  # REVIEW: no g- before b, d, g, k, p, t, z (Moser: ge-: buntn, pfiffn; the course: kemmen, trunkn, kaft, brocht, gongen)
 - {id: 'rule:bar-ge', branch: ver, find: g+, at: start, before: ver, to: ''}  # REVIEW: none before the unstressed ver- (Claude's, as in German)
 - {id: 'rule:bar-nasal', when: {feats: {VerbForm: 'Fin,Inf,Part'}}, find: +n, after: ['{N}', ng], to: +en}  # REVIEW: -en after a nasal (Moser: kemmen; the course: lernen, wohnen, singen, kinnen)

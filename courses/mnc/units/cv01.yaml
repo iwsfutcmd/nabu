@@ -61,11 +61,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠰᠠᡳᠨ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
       reverse: ᠪᡳ ᠰᠠᡳᠨ
     mnc-Latn/mollendorff:
       text: bi sain.
-      tokens: [{surface: bi, lexeme: bi}, {surface: sain, lexeme: sain}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: sain, lexeme: sain}]
       reverse: bi sain
   translations:
     en: (I am|I'm) (well|good|fine).
@@ -328,10 +328,10 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ ᠰᠠᡳᠨ᠉
-          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
         mnc-Latn/mollendorff:
           text: bi sain.
-          tokens: [{surface: bi, lexeme: bi}, {surface: sain, lexeme: sain}]
+          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: sain, lexeme: sain}]
       translations:
         en: I'm well.
   - line:
@@ -351,11 +351,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ ᠨᡳᡴᠠᠨ ᠸᠠᡴᠠ᠉ ᠪᡳ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ᠉
-          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᠸᠠᡴᠠ, lexeme: waka, readings: {mollendorff: waka}},
-            {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᠸᠠᡴᠠ, lexeme: waka, readings: {mollendorff: waka}},
+            {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
         mnc-Latn/mollendorff:
           text: bi Nikan waka. bi Manju niyalma.
-          tokens: [{surface: bi, lexeme: bi}, {surface: Nikan, lexeme: nikan}, {surface: waka, lexeme: waka}, {surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
+          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: Nikan, lexeme: nikan}, {surface: waka, lexeme: waka}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
       translations:
         en: I'm not Chinese. I'm a Manchu.
   - choose:
@@ -371,11 +371,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ ᡳᠨᡠ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ᠉
-          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ,
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ,
               lexeme: niyalma, readings: {mollendorff: niyalma}}]
         mnc-Latn/mollendorff:
           text: bi inu Manju niyalma.
-          tokens: [{surface: bi, lexeme: bi}, {surface: inu, lexeme: inu}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
+          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: inu, lexeme: inu}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
       translations:
         en: I'm a Manchu too.
   - line:

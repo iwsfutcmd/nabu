@@ -66,8 +66,11 @@ allomorph of the one lexeme merged onto it.
   whose n is not written at the end of the word (`rule:mnc-unstable-n`: si) and stays before a case word (sin-i,
   sin-de, sin-ci); n is written m before b (`rule:mnc-mb`: sim-be, suwem-be). bi and be are min, men, unstable-n
   pronouns as si is (min-i, min-de, mim-be: the rules'); their nominative bi, be is listed, the one place they are
-  irregular (the owner, 2026-12-08: a word standing in its citation cell has the citation's values where nothing in
-  its token brings one, so bi alone is the nominative, `feats: {Case: Nom}`). ere's ereni (gen.) and ede (dat.),
+  irregular. Their stems never stand alone (`requires: [Case]` on the lexeme), so a token writing bi lists a zero
+  nominative, `nom` (`realises: {Case: Nom}`), which merges only onto a pronoun storing a nominative of its own
+  (`on.stored: true`, as es's `prep`); the listed form stands for bi + nom (the owner, 2026-12-09: a citation form has
+  no bearing on grammar, so bi alone is never read as its citation). PRON is `stemmed`: a pronoun's lemma is its
+  citation cell, the nominative, as the merge makes it (bi + nom, si alone). ere's ereni (gen.) and ede (dat.),
   tere's tede, are free forms beside the rules'. Their citation is the nominative, the pronoun alone.
 - **The -su commands** (Gorelova p. 298): class `imp-su` takes -su as its command (gai-su, bai-su, bi-su,
   taka-su), -so after a stem in o by vowel harmony (o-so, be!, as -ro, -ho after o); others take the bare

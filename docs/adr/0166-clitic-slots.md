@@ -210,3 +210,13 @@ explorer offers what can belong to the word in some completion, whatever was add
 written in another order is written in the derived one. So two of §6's fa vectors change: the plural after a
 possessive is written before it (کتاب‌هایم), and goftan + past + -aš without a person is incomplete (it still needs its
 person), no longer `attach`. The indefinite's `lacks` no longer names `Definite`, which it brings itself.
+
+## Amendment (2026-12-09, the owner)
+
+A clitic brings a role only where its form shows it. Spanish me, te, nos and se are one form whether the object, the
+indirect object or a reflexive: "if those are all surface-level the same, is the distinction entirely semantic? seems
+like it shouldn't belong in grammar in that way". They merge onto their verb bringing nothing, as apc's and hbo's
+pronoun suffixes do; lo and le, whose forms differ, keep their case as their own value. fa's possessives and object
+clitics share their forms too, but their host tells them apart (a noun's possessor, a verb's object): that is grammar,
+and they keep their layers.
+

@@ -20,33 +20,28 @@ What to check first:
 2. **Their gloss labels.** Answered yes, if principled (2026-12-09). The rule is Leipzig's abbreviation, else
    UniMorph's, else UD's value in capitals. Leipzig has COM. Neither Leipzig nor UniMorph has a prepositional form
    (UniMorph's PRP is the purposive), so PrepCase=Pre is **PRE**, UD's value. mí is glossed I.PRE.
-3. **es: what a pronoun joined to a verb says.** In *llámenme* "call me" the *me* is written onto the verb, and the
-   engine now records on the verb that its object is first person. But *Dime* "tell me" is an indirect object (to me),
-   and *Cuídate* "look after yourself" is reflexive; for now all of them are recorded as the object. No exercise asks
-   about the difference yet. Question: mark indirect objects and reflexives apart now, or leave it until an exercise
-   needs it? (Claude's suggestion: leave it.)
-4. **A word used bare stands in its dictionary form.** Manchu *bi* "I" builds its other forms on *min-* (*mini* "my",
-   *minde* "to me"); the bare *bi* is stored as an exception. A token that writes *bi* with nothing added is now read
-   as the dictionary form, so the exception is found and *min* is not built. Question: is that right? (It changed no
-   bundle.)
-5. **The rules added in place of exceptions**, course by course (§ By course: Slovak *čo* and *kto* declined by a
-   pattern, Hebrew short verb forms, and so on). Each is marked REVIEW where it stands. Question: do you want to go
-   through them, or leave them marked for a native reviewer?
-6. **sk "Idem bez teba."** (s.cf06.21b). Nobody has heard its clip, and sk holds back a clip until a listener passes
-   it.
-   - The audio check listed only the main track's units, so this closed-first line sat under "Other" without its text.
-     Fixed 2026-12-09: every track's units are listed, and the line is under unit cf06.
-   - Open the demo with `?debug=1` and go to `#/sk/sk-Latn.standard/audio` (after the Pages deploy of that fix), or
-     run `pnpm dev`. Scroll to cf06, play it, mark it right or wrong. Listen for *bez teba* as two words, nothing
-     swallowed.
-   - The page's download button gives `nabu-audio-verdicts-sk.json`: send it, or run `cd pipeline && uv run nabu
-     audio verdicts ../courses/sk <file> --reviewer human:<id>` and `pnpm bundles`.
-7. **A new build warning: the lexicon stores what the rules already give.** It flags an entry that stores a value
-   or form the language would produce anyway. It found 16 Manchu pronouns that each repeated "cited in the
-   nominative", already said once for all pronouns; they are gone. Questions: should the build fail on it rather than
-   warn (nothing trips it now)? And every entry also stores its spelling (*casa*), which the spelling rules could
-   make from its underlying form; should that count as redundant too? It would flag nearly every entry.
-   (Claude's suggestion: fail on it; leave spellings alone.)
+3. **es: what a pronoun joined to a verb says.** Answered (2026-12-09): me, te, nos and se are one form whether the
+   object, the indirect object or a reflexive, so the role is meaning, not grammar. They merge onto the verb bringing
+   nothing; lo and le, whose forms differ, keep their case as their own (lo `Case: Acc`, le `Case: Dat`). ADR 0166's
+   amendment, docs/rules/es.md. Found on the way: the compiler marked every written word that also merges (es's
+   clitics, apc's b-, hal, la, w-, hbo's ha-, she-, we-, mr's postpositions) as a zero, so the app never asked or
+   scheduled them; fixed. yo and tú now store their number (Sing), so the plural no longer merges onto them (the
+   bundle had shipped yos, túes as paradigm cells).
+4. **A word used bare stands in its dictionary form.** Answered no (2026-12-09: "citation form is more of a
+   lexicographic convention, it shouldn't have any bearing on grammar"). The engine rule is gone. bi and be require a
+   case (their stems min-, men- never stand alone), and a token writing bi lists a zero nominative, `nom`, which merges
+   only onto a pronoun storing a nominative of its own (as es's `prep`); the listed bi stands for bi + nom. A
+   pronoun's lemma is its citation cell as the merge makes it (PRON is `stemmed`), for the lemma check alone.
+5. **The rules added in place of exceptions.** Answered (2026-12-09: "just go through with them, i trust you"): every
+   REVIEW mark on the rules, classes and allomorphs added 2026-12-06 to 12-08 (§ By course) is cleared, 229 lines.
+   The two open checks: chg's scribal mäŋä gets no free allomorph until a text the course reads writes it; mr's words
+   from English keep their u (गाऊन), as the rule's comment says.
+6. **sk "Idem bez teba."** Passed (the owner, 2026-12-09); the verdict is in courses/sk/audio/index.yaml and the clip
+   ships. What to listen for: every word there and whole (nothing swallowed or cut off at either end), the stress
+   where Slovak puts it (the first syllable), no letter said as another language would say it (ď, ť, ň, ľ soft; ä;
+   long vowels long), and no stray noise or a pause in the wrong place. A clip that is merely flat is fine.
+7. **The lexicon stores what the rules already give.** Answered (2026-12-09): the build fails on it now
+   (`lexicon.redundant` is an error), and nothing derivable is stored, spellings included: see below.
 
 ## Tokens a listed form still writes
 
@@ -77,12 +72,9 @@ Notes on the counts:
 
 ## Engine (core)
 
-- **A word in its citation cell takes the citation's values for blocking** (packages/core/src/lexicon/realise.ts).
-  - When nothing in a token brings a value, and the word does not require that value, blocking reads the value from
-    the word's citation cell. So mnc bi on its own is the nominative, and its listed form bi blocks min.
-  - This holds only where every value the word has is its own or the citation's. An apc imperative (Mood=Imp) is not
-    in its citation cell, so it never takes the perfective's listed stem.
-  - Only mnc's realisations changed status. Every bundle stayed byte-identical.
+- **A word in its citation cell took the citation's values for blocking** (2026-12-08): withdrawn on 2026-12-09 at
+  the owner's word (question 4). mnc's bare bi lists a zero nominative instead.
+- **A written word that merges is never a zero** (2026-12-09, pipeline/src/nabu/paradigms.py `is_zero`).
 - **token.chosen-value no longer exempts pronouns.** Demonstratives (PronType=Dem) and phrase lexemes still choose
   their values. A pronoun's own values (person, a gender or number of its own) are stored in its entry or listed in
   `chooses`.
@@ -107,7 +99,7 @@ Notes on the counts:
 - **mnc: bi and be**
   - They are min- and men- (class unstable-n, as si, i, ce and suwe), so mini, minde, mimbe and minci are the
     rules' forms.
-  - The nominative bi, be is the one listed form (Gorelova p. 216).
+  - The nominative bi, be is the one listed form (Gorelova p. 216), brought by the zero `nom` (2026-12-09).
 
 ## By course: what is now by rule
 

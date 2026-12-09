@@ -247,6 +247,7 @@ lexemes:
 - id: lexeme:be
   pos: PRON
   classes: [unstable-n]
+  requires: [Case]
   feats: {PronType: Prs}
   gloss: {en: we (not you)}
   notes: {en: be leaves out the one spoken to; muse takes them in. Gorelova (2002) p. 216. REVIEW.}
@@ -257,7 +258,7 @@ lexemes:
 - id: lexeme:be.acc
   pos: ADP
   realises: {Case: Acc}
-  'on': {at: after, pos: [PRON]}  # REVIEW: a pronoun writes its case as one word with it (Gorelova pp. 216-219)
+  'on': {at: after, pos: [PRON]}  # a pronoun writes its case as one word with it (Gorelova pp. 216-219)
   gloss: {en: the object marker (what is acted on)}
   notes: {en: 'Written apart from its noun: bithe be hūlambi, he reads the book. A thing meant in general takes none: bithe hūlambi, he reads books. Gorelova (2002) pp. 166-175. REVIEW.'}
   form: be
@@ -294,6 +295,7 @@ lexemes:
 - id: lexeme:bi
   pos: PRON
   classes: [unstable-n]
+  requires: [Case]
   feats: {PronType: Prs}
   gloss: {en: I}
   notes: {en: 'mini: my, mine; minde: to me; mimbe: me (the object); minci: from me, than me. Gorelova (2002) p. 216. REVIEW.'}
@@ -313,7 +315,7 @@ lexemes:
   pos: VERB
   classes: [e, imp-su]
   gloss: {en: 'to be, to exist; there is'}
-  notes: {en: 'Its present is a word of its own, bi (lexeme bi.ex): boo de bi, he is at home. Its other forms are its own: bihe, he was; bisire, being; bisu, stay! Gorelova (2002) pp. 232, 255, 298. REVIEW.'}
+  notes: {en: 'Its present is a word of its own, bi (lexeme bi.ex): boo de bi, he is at home. Its other forms are its own: bihe, he was; bisire, being; bisu, stay! Gorelova (2002) pp. 232, 255, 298.'}
   form: bi
   spelled: {mnc-Mong/standard: [ᠪᡳᠮᠪᡳ], mnc-Latn/mollendorff: [bimbi]}
   forms:
@@ -418,7 +420,7 @@ lexemes:
 - id: lexeme:ci
   pos: ADP
   realises: {Case: Abl}
-  'on': {at: after, pos: [PRON]}  # REVIEW: a pronoun writes its case as one word with it (Gorelova pp. 216-219)
+  'on': {at: after, pos: [PRON]}  # a pronoun writes its case as one word with it (Gorelova pp. 216-219)
   gloss: {en: from; than (the ablative)}
   notes: {en: 'tokso ci jimbi: he comes from the village; ereci amba: bigger than this. Gorelova (2002) pp. 190-193. REVIEW.'}
   form: ci
@@ -483,7 +485,7 @@ lexemes:
 - id: lexeme:de
   pos: ADP
   realises: {Case: Dat}
-  'on': {at: after, pos: [PRON]}  # REVIEW: a pronoun writes its case as one word with it (Gorelova pp. 216-219)
+  'on': {at: after, pos: [PRON]}  # a pronoun writes its case as one word with it (Gorelova pp. 216-219)
   gloss: {en: 'to, at, in, on (the dative-locative); for; by'}
   notes: {en: 'hecen de genembi: he goes to the city; boo de bi: he is at home. Gorelova (2002) pp. 182-189. REVIEW.'}
   form: de
@@ -1038,7 +1040,7 @@ lexemes:
 - id: lexeme:i.gen
   pos: ADP
   realises: {Case: Gen}
-  'on': {at: after, pos: [PRON]}  # REVIEW: a pronoun writes its case as one word with it (Gorelova pp. 216-219)
+  'on': {at: after, pos: [PRON]}  # a pronoun writes its case as one word with it (Gorelova pp. 216-219)
   gloss: {en: 'of, ''s (the genitive); with, by (an instrument)'}
   notes: {en: 'Written apart from its noun: boo i uce, the door of the house. After a consonant but n it is ni. The instrument: fi i arambi, he writes with a brush. Gorelova (2002) pp. 175-176. REVIEW.'}
   form: i̱
@@ -1498,6 +1500,13 @@ lexemes:
   gloss: {en: to shoot from horseback}
   form: niyamniya
   spelled: {mnc-Mong/standard: [ᠨᡳᠶᠠᠮᠨᡳᠶᠠᠮᠪᡳ], mnc-Latn/mollendorff: [niyamniyambi]}
+- id: lexeme:nom
+  realises: {Case: Nom}
+  'on': {at: after, pos: [PRON], stored: true}
+  gloss: {en: the subject's form (nominative)}
+  notes: {en: 'Bi, be: I, we, beside min-, men-, the stem their case words take (mini, minde). Only a pronoun that stores a nominative of its own takes it; the others stand as they are. Gorelova (2002) p. 216.'}
+  allomorphs:
+  - {form: ''}  # the pronoun's listed nominative holds the case
 - id: lexeme:non
   pos: NOUN
   gloss: {en: younger sister}

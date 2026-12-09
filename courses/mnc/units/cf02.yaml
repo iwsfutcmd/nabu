@@ -69,14 +69,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexeme: bi.ex,
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexeme: bi.ex,
           readings: {mollendorff: bi}}]
       reverse: |-
         ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ
         ᠪᠣᠣ ᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: bi boo de bi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
       reverse: |-
         bi boo de bi
         boo de bi
@@ -132,14 +132,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᡠᠪᠠᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡠᠪᠠᡩᡝ, lexemes: [{lexeme: uba, surface: ᡠᠪᠠ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: ubade}}, {
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡠᠪᠠᡩᡝ, lexemes: [{lexeme: uba, surface: ᡠᠪᠠ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: ubade}}, {
           surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: |-
         ᠪᡳ ᡠᠪᠠᡩᡝ ᠪᡳ
         ᡠᠪᠠᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: bi ubade bi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: ubade, lexemes: [{lexeme: uba, surface: uba, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexeme: bi.ex}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: ubade, lexemes: [{lexeme: uba, surface: uba, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexeme: bi.ex}]
       reverse: |-
         bi ubade bi
         ubade bi

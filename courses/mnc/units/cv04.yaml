@@ -34,14 +34,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}}, {
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}}, {
           surface: ᡨᠠᠴᡳᠮᠪᡳ, lexemes: [{lexeme: tacimbi, surface: ᡨᠠᠴᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tacimbi}}]
       reverse: |-
         ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ
         ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: bi Manju gisun tacimbi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: gisun, lexeme: gisun}, {surface: tacimbi, lexemes: [{lexeme: tacimbi, surface: taci, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: Manju, lexeme: manju}, {surface: gisun, lexeme: gisun}, {surface: tacimbi, lexemes: [{lexeme: tacimbi, surface: taci, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         bi Manju gisun tacimbi
         Manju gisun tacimbi
@@ -88,14 +88,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: "ᠪᡳ ᡶᡳ ᡳ\u180b ᠠᡵᠠᠮᠪᡳ᠉"
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡶᡳ, lexeme: fi, readings: {mollendorff: fi}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠠᡵᠠᠮᠪᡳ,
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡶᡳ, lexeme: fi, readings: {mollendorff: fi}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠠᡵᠠᠮᠪᡳ,
           lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: arambi}}]
       reverse: |-
         ᠪᡳ ᡶᡳ ᡳ ᠠᡵᠠᠮᠪᡳ
         ᡶᡳ ᡳ ᠠᡵᠠᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: bi fi i arambi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: fi, lexeme: fi}, {surface: i, lexeme: i.gen}, {surface: arambi, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: fi, lexeme: fi}, {surface: i, lexeme: i.gen}, {surface: arambi, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         bi fi i arambi
         fi i arambi
@@ -126,7 +126,7 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠰᡳᠨᡳ ᡤᡳᠰᡠᠨ ᠪᡝ ᡠᠯᡥᡳᠮᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᠨᡳ, lexemes: [{lexeme: si, surface: ᠰᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: sini}}, {surface: ᡤᡳᠰᡠᠨ,
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᡳᠨᡳ, lexemes: [{lexeme: si, surface: ᠰᡳᠨ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: sini}}, {surface: ᡤᡳᠰᡠᠨ,
           lexeme: gisun, readings: {mollendorff: gisun}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡠᠯᡥᡳᠮᠪᡳ, lexemes: [{lexeme: ulhimbi, surface: ᡠᠯᡥᡳ, base: true}, {lexeme: impf,
               surface: ᠮᠪᡳ}], readings: {mollendorff: ulhimbi}}]
       reverse: |-
@@ -134,7 +134,7 @@ sentences:
         ᠰᡳᠨᡳ ᡤᡳᠰᡠᠨ ᠪᡝ ᡠᠯᡥᡳᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: bi sini gisun be ulhimbi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: sini, lexemes: [{lexeme: si, surface: sin, base: true}, {lexeme: i.gen, surface: i}]}, {surface: gisun, lexeme: gisun}, {surface: be, lexeme: be.acc},
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: sini, lexemes: [{lexeme: si, surface: sin, base: true}, {lexeme: i.gen, surface: i}]}, {surface: gisun, lexeme: gisun}, {surface: be, lexeme: be.acc},
         {surface: ulhimbi, lexemes: [{lexeme: ulhimbi, surface: ulhi, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         bi sini gisun be ulhimbi
@@ -147,13 +147,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᡠᠯᡥᡳᡵᠠᡴᡡ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡠᠯᡥᡳᡵᠠᡴᡡ, lexemes: [{lexeme: ulhimbi, surface: ᡠᠯᡥᡳ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: ulhirakū}}]
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡠᠯᡥᡳᡵᠠᡴᡡ, lexemes: [{lexeme: ulhimbi, surface: ᡠᠯᡥᡳ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: ulhirakū}}]
       reverse: |-
         ᠪᡳ ᡠᠯᡥᡳᡵᠠᡴᡡ
         ᡠᠯᡥᡳᡵᠠᡴᡡ
     mnc-Latn/mollendorff:
       text: bi ulhirakū.
-      tokens: [{surface: bi, lexeme: bi}, {surface: ulhirakū, lexemes: [{lexeme: ulhimbi, surface: ulhi, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: ulhirakū, lexemes: [{lexeme: ulhimbi, surface: ulhi, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
       reverse: |-
         bi ulhirakū
         ulhirakū
@@ -181,13 +181,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠰᠠᠮᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᠮᠪᡳ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: sambi}}]
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᠠᠮᠪᡳ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: sambi}}]
       reverse: |-
         ᠪᡳ ᠰᠠᠮᠪᡳ
         ᠰᠠᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: bi sambi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: sambi, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: sambi, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         bi sambi
         sambi
@@ -199,13 +199,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠰᠠᡵᠠᡴᡡ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᡵᠠᡴᡡ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: sarakū}}]
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᠠᡵᠠᡴᡡ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: sarakū}}]
       reverse: |-
         ᠪᡳ ᠰᠠᡵᠠᡴᡡ
         ᠰᠠᡵᠠᡴᡡ
     mnc-Latn/mollendorff:
       text: bi sarakū.
-      tokens: [{surface: bi, lexeme: bi}, {surface: sarakū, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: sarakū, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
       reverse: |-
         bi sarakū
         sarakū
@@ -312,11 +312,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᡳᠨᡠ᠈ ᠪᡳ ᠠᡵᠠᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ᠉
-          tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠠᡵᠠᠮᡝ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true},
+          tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠠᡵᠠᠮᡝ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true},
                 {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: arame}}, {surface: ᠮᡠᡨᡝᠮᠪᡳ, lexemes: [{lexeme: mutembi, surface: ᠮᡠᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: mutembi}}]
         mnc-Latn/mollendorff:
           text: inu, bi arame mutembi.
-          tokens: [{surface: inu, lexeme: inu}, {surface: bi, lexeme: bi}, {surface: arame, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: cvb.impf, surface: me}]}, {surface: mutembi, lexemes: [
+          tokens: [{surface: inu, lexeme: inu}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: arame, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: cvb.impf, surface: me}]}, {surface: mutembi, lexemes: [
                 {lexeme: mutembi, surface: mute, base: true}, {lexeme: impf, surface: mbi}]}]
       translations:
         en: Yes, I can write them.
@@ -371,10 +371,10 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ ᠠᡵᠠᡥᠠ᠉
-          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠠᡵᠠᡥᠠ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: araha}}]
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠠᡵᠠᡥᠠ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: araha}}]
         mnc-Latn/mollendorff:
           text: bi araha.
-          tokens: [{surface: bi, lexeme: bi}, {surface: araha, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: prf, surface: ha}]}]
+          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: araha, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: prf, surface: ha}]}]
       translations:
         en: I've written it.
   - line:

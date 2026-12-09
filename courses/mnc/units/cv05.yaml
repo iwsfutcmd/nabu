@@ -74,7 +74,7 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡝ ᡩᠣᠪᠣᡵᡳ ᠠᠮᡤᠠᠮᠪᡳ᠉
-      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᡩᠣᠪᠣᡵᡳ, lexeme: dobori, readings: {mollendorff: dobori}}, {surface: ᠠᠮᡤᠠᠮᠪᡳ, lexemes: [{lexeme: amgambi, surface: ᠠᠮᡤᠠ, base: true},
+      tokens: [{surface: ᠪᡝ, lexemes: [{lexeme: be, base: true}, {lexeme: nom}], readings: {mollendorff: be}}, {surface: ᡩᠣᠪᠣᡵᡳ, lexeme: dobori, readings: {mollendorff: dobori}}, {surface: ᠠᠮᡤᠠᠮᠪᡳ, lexemes: [{lexeme: amgambi, surface: ᠠᠮᡤᠠ, base: true},
             {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: amgambi}}]
       reverse: |-
         ᠪᡝ ᡩᠣᠪᠣᡵᡳ ᠠᠮᡤᠠᠮᠪᡳ
@@ -82,7 +82,7 @@ sentences:
         ᡩᠣᠪᠣᡵᡳ ᠠᠮᡤᠠᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: be dobori amgambi.
-      tokens: [{surface: be, lexeme: be}, {surface: dobori, lexeme: dobori}, {surface: amgambi, lexemes: [{lexeme: amgambi, surface: amga, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: be, lexemes: [{lexeme: be, base: true}, {lexeme: nom}]}, {surface: dobori, lexeme: dobori}, {surface: amgambi, lexemes: [{lexeme: amgambi, surface: amga, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         be dobori amgambi
         muse dobori amgambi
@@ -244,7 +244,7 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡝ ᠴᠠᡳ ᠣᠮᡳᡶᡳ᠈ ᡤᡳᠰᡠᡵᡝᡥᡝ᠉
-      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠴᠠᡳ, lexeme: cai, readings: {mollendorff: cai}}, {surface: ᠣᠮᡳᡶᡳ, lexemes: [{lexeme: omimbi, surface: ᠣᠮᡳ, base: true}, {
+      tokens: [{surface: ᠪᡝ, lexemes: [{lexeme: be, base: true}, {lexeme: nom}], readings: {mollendorff: be}}, {surface: ᠴᠠᡳ, lexeme: cai, readings: {mollendorff: cai}}, {surface: ᠣᠮᡳᡶᡳ, lexemes: [{lexeme: omimbi, surface: ᠣᠮᡳ, base: true}, {
               lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: omifi}}, {surface: ᡤᡳᠰᡠᡵᡝᡥᡝ, lexemes: [{lexeme: gisurembi, surface: ᡤᡳᠰᡠᡵᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: gisurehe}}]
       reverse: |-
         ᠪᡝ ᠴᠠᡳ ᠣᠮᡳᡶᡳ ᡤᡳᠰᡠᡵᡝᡥᡝ
@@ -252,7 +252,7 @@ sentences:
         ᠴᠠᡳ ᠣᠮᡳᡶᡳ ᡤᡳᠰᡠᡵᡝᡥᡝ
     mnc-Latn/mollendorff:
       text: be cai omifi, gisurehe.
-      tokens: [{surface: be, lexeme: be}, {surface: cai, lexeme: cai}, {surface: omifi, lexemes: [{lexeme: omimbi, surface: omi, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: gisurehe, lexemes: [
+      tokens: [{surface: be, lexemes: [{lexeme: be, base: true}, {lexeme: nom}]}, {surface: cai, lexeme: cai}, {surface: omifi, lexemes: [{lexeme: omimbi, surface: omi, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: gisurehe, lexemes: [
             {lexeme: gisurembi, surface: gisure, base: true}, {lexeme: prf, surface: he}]}]
       reverse: |-
         be cai omifi gisurehe
@@ -295,11 +295,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ᠉
-          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
               lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
         mnc-Latn/mollendorff:
           text: bi susai se oho.
-          tokens: [{surface: bi, lexeme: bi}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
       translations:
         en: I'm fifty.
   - line:
@@ -321,12 +321,12 @@ stories:
           text: ᠮᡳᠨᡩᡝ ᠨᠠᡩᠠᠨ ᡥᠣᠨᡳᠨ ᠪᡳ᠉ ᠰᡳᡴᠰᡝ ᠪᡳ ᠵᡠᠸᡝ ᡥᠣᠨᡳᠨ ᡠᡩᠠᡥᠠ᠉
           tokens: [{surface: ᠮᡳᠨᡩᡝ, lexemes: [{lexeme: bi, surface: ᠮᡳᠨ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: minde}}, {surface: ᠨᠠᡩᠠᠨ, lexeme: nadan, readings: {mollendorff: nadan}},
             {surface: ᡥᠣᠨᡳᠨ, lexeme: honin, readings: {mollendorff: honin}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {
-              surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠵᡠᠸᡝ, lexeme: juwe, readings: {mollendorff: juwe}}, {surface: ᡥᠣᠨᡳᠨ, lexeme: honin, readings: {mollendorff: honin}}, {surface: ᡠᡩᠠᡥᠠ,
+              surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠵᡠᠸᡝ, lexeme: juwe, readings: {mollendorff: juwe}}, {surface: ᡥᠣᠨᡳᠨ, lexeme: honin, readings: {mollendorff: honin}}, {surface: ᡠᡩᠠᡥᠠ,
               lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: udaha}}]
         mnc-Latn/mollendorff:
           text: minde nadan honin bi. sikse bi juwe honin udaha.
           tokens: [{surface: minde, lexemes: [{lexeme: bi, surface: min, base: true}, {lexeme: de, surface: de}]}, {surface: nadan, lexeme: nadan}, {surface: honin, lexeme: honin}, {surface: bi, lexeme: bi.ex},
-            {surface: sikse, lexeme: sikse}, {surface: bi, lexeme: bi}, {surface: juwe, lexeme: juwe}, {surface: honin, lexeme: honin}, {surface: udaha, lexemes: [{lexeme: udambi, surface: uda, base: true},
+            {surface: sikse, lexeme: sikse}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: juwe, lexeme: juwe}, {surface: honin, lexeme: honin}, {surface: udaha, lexemes: [{lexeme: udambi, surface: uda, base: true},
                 {lexeme: prf, surface: ha}]}]
       translations:
         en: I have seven sheep. Yesterday I bought two sheep.
@@ -357,11 +357,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠠᡴᡡ᠉ ᠪᡳ ᠴᡳᠮᠠᡵᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
-          tokens: [{surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}},
+          tokens: [{surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}, {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}},
             {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
         mnc-Latn/mollendorff:
           text: akū. bi cimari boo de bi.
-          tokens: [{surface: akū, lexeme: akū}, {surface: bi, lexeme: bi}, {surface: cimari, lexeme: cimari}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
+          tokens: [{surface: akū, lexeme: akū}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: cimari, lexeme: cimari}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
       translations:
         en: No. Tomorrow I'll be at home.
   - choose:

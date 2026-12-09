@@ -14,6 +14,7 @@ nodes:
   - lexeme:manju
   - lexeme:niyalma
   - lexeme:bi
+  - lexeme:nom
   - lexeme:si
   - lexeme:i
 - id: mnc.cf01.we-they
@@ -65,11 +66,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
       reverse: ᠪᡳ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ
     mnc-Latn/mollendorff:
       text: bi Manju niyalma.
-      tokens: [{surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
       reverse: bi Manju niyalma
   translations:
     en: (I am|I'm) [a] Manchu(| person).
@@ -113,13 +114,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡝ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ᠉
-      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
+      tokens: [{surface: ᠪᡝ, lexemes: [{lexeme: be, base: true}, {lexeme: nom}], readings: {mollendorff: be}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
       reverse: |-
         ᠪᡝ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ
         ᠮᡠᠰᡝ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ
     mnc-Latn/mollendorff:
       text: be Manju niyalma.
-      tokens: [{surface: be, lexeme: be}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
+      tokens: [{surface: be, lexemes: [{lexeme: be, base: true}, {lexeme: nom}]}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
       reverse: |-
         be Manju niyalma
         muse Manju niyalma
@@ -188,12 +189,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠨᡳᡴᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠸᠠᡴᠠ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}},
+      tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}},
         {surface: ᠸᠠᡴᠠ, lexeme: waka, readings: {mollendorff: waka}}]
       reverse: ᠪᡳ ᠨᡳᡴᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠸᠠᡴᠠ
     mnc-Latn/mollendorff:
       text: bi Nikan niyalma waka.
-      tokens: [{surface: bi, lexeme: bi}, {surface: Nikan, lexeme: nikan}, {surface: niyalma, lexeme: niyalma}, {surface: waka, lexeme: waka}]
+      tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: Nikan, lexeme: nikan}, {surface: niyalma, lexeme: niyalma}, {surface: waka, lexeme: waka}]
       reverse: bi Nikan niyalma waka
   translations:
     en: (I am not|I'm not) (|a )(Chinese|Han Chinese)(| person).
@@ -271,12 +272,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡳᠨᡠ᠈ ᠪᡳ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ᠉
-      tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ,
+      tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ,
           lexeme: niyalma, readings: {mollendorff: niyalma}}]
       reverse: ᡳᠨᡠ ᠪᡳ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ
     mnc-Latn/mollendorff:
       text: inu, bi Manju niyalma.
-      tokens: [{surface: inu, lexeme: inu}, {surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
+      tokens: [{surface: inu, lexeme: inu}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
       reverse: inu bi Manju niyalma
   translations:
     en: Yes, (I am|I'm) [a] Manchu(| person).
@@ -303,14 +304,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡳᠨᡠ᠈ ᠪᡝ ᠨᡳᡴᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ᠉
-      tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ,
+      tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡝ, lexemes: [{lexeme: be, base: true}, {lexeme: nom}], readings: {mollendorff: be}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ,
           lexeme: niyalma, readings: {mollendorff: niyalma}}]
       reverse: |-
         ᡳᠨᡠ ᠪᡝ ᠨᡳᡴᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ
         ᡳᠨᡠ ᠮᡠᠰᡝ ᠨᡳᡴᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ
     mnc-Latn/mollendorff:
       text: inu, be Nikan niyalma.
-      tokens: [{surface: inu, lexeme: inu}, {surface: be, lexeme: be}, {surface: Nikan, lexeme: nikan}, {surface: niyalma, lexeme: niyalma}]
+      tokens: [{surface: inu, lexeme: inu}, {surface: be, lexemes: [{lexeme: be, base: true}, {lexeme: nom}]}, {surface: Nikan, lexeme: nikan}, {surface: niyalma, lexeme: niyalma}]
       reverse: |-
         inu be Nikan niyalma
         inu muse Nikan niyalma

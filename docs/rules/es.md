@@ -271,18 +271,18 @@ run over the merged word, as before. Every line is REVIEW.
   clitics (below). The
   closed-first track introduces `prep` at cf03 and `com` at cf06; the main track `prep` at u11. u11's story asks
   ¿Para mí? with ti as its one distractor (él has no form after a preposition of its own to show). REVIEW.
-- **Clitic slots** (ADR 0166, 2026-12-08): me, te, nos, se, lo and le are words of their own that also merge (`pos:
-  PRON` and `realises`, as fa's clitics): each brings its person, and me, te and nos their number, under UD's object
-  layer (`Person[obj]`, `Number[obj]`), le under the dative's (`Person[dat]`), onto the verb it is joined to: an
-  infinitive, a gerund or a command, the verb complete (`on: {complete: true, has: {VerbForm: Inf}, or: […Ger, Mood:
-  Imp]}`; the RAE's *Ortografía*, 2010). Before a finite verb each stays a word apart (me llaman; llaman+me is refused,
-  `attach`). They join with `+`, never `clitic: true`: `rule:es-accent|enclitic` reads the boundary (llámenme, cómelos).
-  lo and le keep the number their token chooses (buscarlos), realised as a word of their own and joined; core's
-  `realise` takes a lexeme with both `pos` and `on` as a base where it stands first. A second clitic of one role would
-  be `twice` (no token has two). REVIEW: every joined me, te, nos and se is taken as the object, but the course writes
-  datives (Dime, Díganme, Pásame, tírame, serte) and reflexives (Cuídate, pórtate, Espérate, darse, mudarme,
-  morirme): the role is the verb's, not the clitic's, so a token would choose it (`Person[dat]`, `Reflex=Yes`); not yet. Gloss
-  labels: OBJ and DAT layers (lexicons/gloss-labels.yaml). conformance/realise-es.json `realise/es/clitic/*`.
+- **Clitics** (ADR 0166, 2026-12-08; amended 2026-12-09): me, te, nos, se, lo and le are words of their own that merge
+  onto the verb they are joined to (`pos: PRON` and `on`, as apc's pronoun suffixes): an infinitive, a gerund or a
+  command, the verb complete (`on: {complete: true, has: {VerbForm: Inf}, or: […Ger, Mood: Imp]}`; the RAE's
+  *Ortografía*, 2010). Before a finite verb each stays a word apart (me llaman; llaman+me is refused, `attach`). They
+  join with `+`, never `clitic: true`: `rule:es-accent|enclitic` reads the boundary (llámenme, cómelos). lo and le keep
+  the number their token chooses (buscarlos), realised as a word of their own and joined; core's `realise` takes a
+  lexeme with both `pos` and `on` as a base where it stands first.
+  They bring no value onto the verb (the owner, 2026-12-09): me, te, nos and se are one form whether the object (Llámame),
+  the indirect object (Dime) or a reflexive (Cuídate), so the role is meaning, not grammar, and nothing records it. lo
+  and le differ in their form, so their case is their own (lo `Case: Acc`, le `Case: Dat`, stored; UD Spanish's). With
+  nothing brought, a second clitic of one role is not `twice`: no token has two. conformance/realise-es.json
+  `realise/es/clitic/*`.
 - **The tokens**: a converter listed the lexemes that bring each value set on 6,369 tokens (NOUN 2,249, VERB 1,687,
   DET 1,583, AUX 513, ADJ 308, PRON 22, NUM 7); every one checks as before: **11,152 tokens, 9,863 given exactly,
   1,289 by a pinned or listed form, 0 unaccounted**. Seventeen differ in the report only: the tener que and palma

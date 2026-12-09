@@ -34,6 +34,7 @@ const cardsOf = (id: string, orthography?: string): { readonly course: CourseVie
 };
 
 const ESTAR_2S = "lexeme:estar|form:Mood=Ind;Number=Sing;Person=2;Tense=Pres;VerbForm=Fin";
+const SER_2S = "lexeme:ser|form:Mood=Ind;Number=Sing;Person=2;Tense=Pres;VerbForm=Fin";
 const SER_1S = "lexeme:ser|form:Mood=Ind;Number=Sing;Person=1;Tense=Pres;VerbForm=Fin";
 
 /** Named cards, one per family, each with what it displays before its answer and what the answer adds. */
@@ -41,12 +42,12 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   // Word cards: the words as the lexicon spells them, the wrong ones too; the glosses are English.
   ["es", undefined, "match-pairs:lexeme:buenas-tardes+lexeme:gracias+lexeme:sí+lexeme:no+lexeme:buenos-días", ["lexeme:buenas-tardes", "lexeme:gracias", "lexeme:sí", "lexeme:no", "lexeme:buenos-días"], []],
   ["es", undefined, "select-image:lexeme:hola", ["lexeme:buenos-días", "lexeme:hola", "lexeme:bien"], []],
-  // ¿Tú estás bien? with its gap, and the options (yo, tú, me).
-  ["es", undefined, "gap-fill:s.u01.20", [ESTAR_2S, "lexeme:bien", "lexeme:yo", "lexeme:tú", "lexeme:me"], []],
+  // Yo soy Daniel. with its gap, and the options (sí, hola, adiós).
+  ["es", undefined, "gap-fill:s.u01.22", ["lexeme:yo", SER_1S, "lexeme:daniel", "lexeme:sí", "lexeme:hola", "lexeme:adiós"], []],
   // A spelling card: only the right spelling is a form of the word (No, gracias).
   ["es", undefined, "spelling-choice:s.u01.6:gracias", ["lexeme:no", "lexeme:gracias"], []],
-  // Soy de Miami., and the parts offered as the lexicon spells them.
-  ["es", undefined, "whole-parts:s.u01.23", [SER_1S, "lexeme:de", "lexeme:miami", "lexeme:ser", "lexeme:estar"], []],
+  // ¿Tú eres de Cuba?, and the parts offered as the lexicon spells them.
+  ["es", undefined, "whole-parts:s.u01.24", ["lexeme:tú", SER_2S, "lexeme:de", "lexeme:cuba", "lexeme:ser", "lexeme:estar"], []],
   // No, gracias. with "no" left out: the word comes with the answer.
   ["es", undefined, "complete-translation:s.u01.6", ["lexeme:gracias"], ["lexeme:no"]],
   // Dictation: nothing before the answer, the sentence with it (No, gracias.).

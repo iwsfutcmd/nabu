@@ -931,7 +931,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   page images); manc.hu (the owner's account) only after its terms and each text's rights are read.
 - Merges from the start: a verb is its stem and one lexeme bringing its form (-mbi, -ha, -ra, -rakū, -hakū, -me, -fi,
   -ci, -ki, -kini, the bare stem), its allomorph by the verb's class (`e`, `o` for harmony; `ka`, `ke`, `ko`); the case
-  words are words of their own; bi and be are min-, men- (unstable n, as si), their nominative listed. A new verb needs its classes.
+  words are words of their own; bi and be are min-, men- (unstable n, as si; `requires: [Case]`), their nominative listed and brought by a zero `nom` that merges only onto a pronoun storing one (`on.stored`, as es `prep`). A new verb needs its classes.
 - English "we" takes be and muse alike unless the English says which ("let's", "you and I": muse); si and suwe are
   tagged `addressee: sg|pl`.
 - Every unit, the lexicon and conformance/realise-mnc.json, spell-mnc.json are the generator's (library:
@@ -1186,9 +1186,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   belong to the word in some completion, whatever was added first (`addable`). A language that states `requires` per category
   merges: a token is incomplete while a requirement is unmet, or a value it `has` or `needs` is brought by nothing
   (`Realisation.missing`), a lexeme whose `on` refuses it is `attach`, a feature brought twice `twice`; a form stored
-  for the merged word covers the lexemes whose values it has (a broken plural); a word standing in its citation cell
-  has the citation's values, for blocking, where nothing in its token brings one and it requires none (mnc bi alone:
-  its listed nominative beside min-, 2026-12-08). Feature values are abstract: learners learn lexemes. The citation form is a
+  for the merged word covers the lexemes whose values it has (a broken plural). A citation form has no bearing on
+  grammar (the owner, 2026-12-09): a word has only the values its own lexemes bring (mnc bi is bi + a zero `nom`,
+  never bi alone read as its citation); a category whose lemma the rules make is `stemmed`, its citation cell
+  realised by merging for the lemma check alone. Feature values are abstract: learners learn lexemes. The citation form is a
   mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc, es, yue, lzh and tok are converted (below), and mnc and mr were written in it: every course language.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
@@ -1257,8 +1258,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   numeral, a noun that chooses its gender and lo and le take `masc`, `fem` or `neut` (`none` but after este, ese), then
   `sg` or `pl`; a noun `sg` or `pl`. The pronouns but lo and le choose only values of their own (stored or in `chooses`);
   yo and tú merge their case (`prep`: mí, ti; `com`: conmigo, contigo; listed forms), the other pronouns none.
-  me, te, nos, se, lo and le are clitic slots (ADR 0166): joined to an infinitive, a gerund or a command they bring
-  `Person[obj]` (le `Person[dat]`) onto it, joined with `+` (the accent rule reads it); before a finite verb, words apart.
+  me, te, nos, se, lo and le merge onto an infinitive, a gerund or a command (ADR 0166), joined with `+` (the accent
+  rule reads it), bringing nothing: a role their form does not show is meaning, not grammar (the owner, 2026-12-09);
+  lo `Case: Acc` and le `Case: Dat` are their own. Before a finite verb, words apart.
   A new es token lists its lexemes, never `feats` on its base (but a pronoun's own values).
 - yue, lzh and tok merge (2026-12-01, docs/rules/yue.md, lzh.md, tok.md): none inflects, so each states `requires: {}`
   (the schema allows it for this; a category it names still requires something) and every token stands in its
@@ -1284,7 +1286,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   on a noun). A merged lexeme is a part from the node that introduces it (before, it is how the word is written: sk's
   genitive met in unit 2, taught in unit 10); one a sentence uses that no node introduces is never-introduced. i+1
   counts no zero (it comes in beside what writes in its place), nor does the planner's (a zero counts as met). A zero is
-  marked in the bundle (`zero`): credited where a card shows it, never asked or due on its own (`skillsAsked`,
+  marked in the bundle (`zero`; paradigms.py `is_zero`: a lexeme with `on` that writes nothing; a word of its own that
+  merges, es me, apc b-, mr -त, writes its form and is never one, 2026-12-09): credited where a card shows it, never asked or due on its own (`skillsAsked`,
   `askable`), no word-parts tile. Credit reads a token's heard merged lexemes (core `partIdsOf`, a blank's
   `wordLexemesOf`); a card about a word's letters credits the lexemes it writes; the word list lists affixes met among
   its rules and forms (`ruleEntries`, kind `lexeme`).
@@ -1330,7 +1333,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   heads only, and its values make no cell, paradigm or form of its host (paradigms.py `_merging_affixes`). A clitic's
   join (=) is a word edge for `#` and a rewrite's `at` (گفتش: fa-past|an before -aš). fa's possessives (`Person[psor]`),
   ezafe (`Ezafe=Yes`) and object clitics (`Person[obj]`, unused: `closed.except` until a sentence writes one) are so;
-  es's me, te, nos, se, lo and le too; apc's and hbo's pronoun suffixes, chg's copula and arb's proclitics still
+  apc's and hbo's pronoun suffixes, es's me, te, nos, se, lo and le (a role the form does not show is never brought:
+  the owner, 2026-12-09), chg's copula and arb's proclitics still
   merge bringing nothing (they stack in
   the explorer).
 - Until a language converts, its tokens still choose values; realiseToken reads the base's own choice for blocking

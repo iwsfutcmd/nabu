@@ -102,7 +102,7 @@ _LINTS = [
     ),
     Lint(
         "lexicon.redundant",
-        "warning",
+        "error",
         1,
         "A lexicon entry stores what the language already gives it: a lexical feature a default "
         "gives, a value on a feature its tokens choose, a citation that is its category's, or a "

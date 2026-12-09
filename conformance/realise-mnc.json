@@ -1692,6 +1692,9 @@
      {
       "lexeme": "lexeme:bi",
       "base": true
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -1701,12 +1704,24 @@
      "form": "bi",
      "status": "listed",
      "steps": [],
+     "listed": "lexeme:bi|form:Case=Nom",
+     "morphs": [
+      {
+       "lexeme": "lexeme:bi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:nom",
+       "written": false
+      }
+     ],
      "feats": {
-      "PronType": "Prs"
+      "PronType": "Prs",
+      "Case": "Nom"
      }
     }
    },
-   "note": "bi alone stands in its citation cell, the nominative (no lexeme brings it, and a pronoun requires no case): its listed form, beside min-, the stem every case word takes (Gorelova p. 216; the owner, 2026-12-08). REVIEW."
+   "note": "bi + nom: the zero nominative merges onto a pronoun that stores a nominative of its own (`on.stored`), and that listed form, bi, stands for it beside min-, the stem every case word takes (Gorelova p. 216; the owner, 2026-12-09: a citation form has no bearing on grammar). REVIEW."
   },
   {
    "id": "realise/mnc/pron/be-nominative",
@@ -1718,6 +1733,9 @@
      {
       "lexeme": "lexeme:be",
       "base": true
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -1727,12 +1745,83 @@
      "form": "be",
      "status": "listed",
      "steps": [],
+     "listed": "lexeme:be|form:Case=Nom",
+     "morphs": [
+      {
+       "lexeme": "lexeme:be",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:nom",
+       "written": false
+      }
+     ],
+     "feats": {
+      "PronType": "Prs",
+      "Case": "Nom"
+     }
+    }
+   },
+   "note": "be + nom: the zero nominative merges onto a pronoun that stores a nominative of its own (`on.stored`), and that listed form, be, stands for it beside men-, the stem every case word takes (Gorelova p. 216; the owner, 2026-12-09: a citation form has no bearing on grammar). REVIEW."
+  },
+  {
+   "id": "realise/mnc/pron/bi-bare",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bi",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mi",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mnc-unstable-n"
+      }
+     ],
+     "missing": [
+      "Case"
+     ],
      "feats": {
       "PronType": "Prs"
      }
     }
    },
-   "note": "be alone stands in its citation cell, the nominative (no lexeme brings it, and a pronoun requires no case): its listed form, beside men-, the stem every case word takes (Gorelova p. 216; the owner, 2026-12-08). REVIEW."
+   "note": "bi alone is incomplete: its stem min- requires a case (`requires: [Case]` on the lexeme), so a token writing bi lists the nominative's zero."
+  },
+  {
+   "id": "realise/mnc/pron/si-nom-refused",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:si",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:nom"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "attach",
+     "lexeme": "lexeme:nom",
+     "stored": true
+    }
+   },
+   "note": "si stores no nominative: nom does not merge onto it (`on.stored: true`); si alone is si."
   }
  ]
 }

@@ -27,7 +27,7 @@ citation:
   PRON: {Case: Nom}
 requires:
   VERB: [VerbForm]
-stemmed: [VERB]
+stemmed: [VERB, PRON]
 # A verb is cited by its -mbi form, its perfect and imperfect participles beside it, as Norman's lexicon gives
 # them where they are not regular (genembi, genehe, genere).
 principalParts:
@@ -52,8 +52,8 @@ classes:
 - {id: ka, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ka (dosika)'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
 - {id: ke, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ke (jeke, duleke, tucike)'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
 - {id: ko, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ko'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
-- {id: imp-su, pos: VERB, gloss: {en: 'a verb whose command is -su (gaisu, baisu, bisu, takasu)'}, notes: {en: 'REVIEW: Gorelova p. 298.'}}
-- {id: unstable-n, pos: PRON, gloss: {en: 'a pronoun whose stem ends in an n not written at the end of the word (si, sin-de)'}, notes: {en: 'REVIEW: Gorelova p. 216: si, i, ce, suwe (sini, sinde, simbe, sinci); the unstable n of Manchu and Mongolic.'}}
+- {id: imp-su, pos: VERB, gloss: {en: 'a verb whose command is -su (gaisu, baisu, bisu, takasu)'}, notes: {en: 'Gorelova p. 298.'}}
+- {id: unstable-n, pos: PRON, gloss: {en: 'a pronoun whose stem ends in an n not written at the end of the word (si, sin-de)'}, notes: {en: 'Gorelova p. 216: si, i, ce, suwe (sini, sinde, simbe, sinci); the unstable n of Manchu and Mongolic.'}}
 - {id: pl-sa, pos: NOUN, gloss: {en: 'a noun whose plural is -sa (niyalmasa, ambasa)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
 - {id: pl-se, pos: NOUN, gloss: {en: 'a noun whose plural is -se'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
 - {id: pl-si, pos: NOUN, gloss: {en: 'a noun whose plural is -si (hahasi, hehesi)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
@@ -79,13 +79,13 @@ labels:
 - {feats: {Case: Acc}, gloss: {en: 'accusative: the object (mimbe)'}}
 - {feats: {Case: Abl}, gloss: {en: 'ablative: from, than (minci)'}}
 # A noun's final n is not written before the plural (Gorelova pp. 134-136: amban, ambasa; bayan, bayasa; eigen,
-# eigete; ejen, ejete; eyun, eyute). She says "in some words": every noun in -n she gives drops it. REVIEW.
+# eigete; ejen, ejete; eyun, eyute). She says "in some words": every noun in -n she gives drops it.
 phonology:
 - {id: 'rule:mnc-n-drop', when: {feats: {Number: Plur}}, find: "n+", to: "+"}
-# An unstable n is not written at the end of the word: sin, si; sin + de, sinde (Gorelova p. 216). REVIEW.
+# An unstable n is not written at the end of the word: sin, si; sin + de, sinde (Gorelova p. 216).
 - {id: 'rule:mnc-unstable-n', when: {class: unstable-n}, find: "n", at: end, to: ""}
 # n is written m before b, wherever two pieces of a word meet so: sin + be, simbe; min + be, mimbe (Gorelova
-# p. 216; the script writes no nb inside a word). REVIEW.
+# p. 216; the script writes no nb inside a word).
 - {id: 'rule:mnc-mb', find: "n+b", to: "m+b"}
 # Möllendorff's letters as Norman writes them: ū is the back u, š sh, ž zh; ng one letter. A loan letter is marked
 # with an apostrophe (k' g' h' ts' c'y). i̱ (i with a macron below) is the genitive's i, which the script writes

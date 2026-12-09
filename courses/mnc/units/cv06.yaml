@@ -225,11 +225,11 @@ sentences:
     mnc-Mong/standard:
       text: ᠠᡤᠠ ᠠᡤᠠᠴᡳ᠈ ᠪᡳ ᡤᡝᠨᡝᡵᠠᡴᡡ᠉
       tokens: [{surface: ᠠᡤᠠ, lexeme: aga, readings: {mollendorff: aga}}, {surface: ᠠᡤᠠᠴᡳ, lexemes: [{lexeme: agambi, surface: ᠠᡤᠠ, base: true}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: agaci}},
-        {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡵᠠᡴᡡ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: generakū}}]
+        {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡵᠠᡴᡡ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: generakū}}]
       reverse: ᠠᡤᠠ ᠠᡤᠠᠴᡳ ᠪᡳ ᡤᡝᠨᡝᡵᠠᡴᡡ
     mnc-Latn/mollendorff:
       text: aga agaci, bi generakū.
-      tokens: [{surface: aga, lexeme: aga}, {surface: agaci, lexemes: [{lexeme: agambi, surface: aga, base: true}, {lexeme: cond, surface: ci}]}, {surface: bi, lexeme: bi}, {surface: generakū, lexemes: [
+      tokens: [{surface: aga, lexeme: aga}, {surface: agaci, lexemes: [{lexeme: agambi, surface: aga, base: true}, {lexeme: cond, surface: ci}]}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: generakū, lexemes: [
             {lexeme: genembi, surface: gene, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
       reverse: aga agaci bi generakū
   translations:
@@ -361,14 +361,14 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠪᡳ ᠰᠠᡵᠠᡴᡡ᠉ ᠠᡤᠠ ᠠᡤᠠᠴᡳ᠈ ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
-          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᡵᠠᡴᡡ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: sarakū}},
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠰᠠᡵᠠᡴᡡ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: sarakū}},
             {surface: ᠠᡤᠠ, lexeme: aga, readings: {mollendorff: aga}}, {surface: ᠠᡤᠠᠴᡳ, lexemes: [{lexeme: agambi, surface: ᠠᡤᠠ, base: true}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: agaci}},
-            {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexeme: bi.ex,
+            {surface: ᠪᡳ, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}], readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexeme: bi.ex,
               readings: {mollendorff: bi}}]
         mnc-Latn/mollendorff:
           text: bi sarakū. aga agaci, bi boo de bi.
-          tokens: [{surface: bi, lexeme: bi}, {surface: sarakū, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: neg.ipt, surface: rakū}]}, {surface: aga, lexeme: aga}, {surface: agaci, lexemes: [
-                {lexeme: agambi, surface: aga, base: true}, {lexeme: cond, surface: ci}]}, {surface: bi, lexeme: bi}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
+          tokens: [{surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: sarakū, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: neg.ipt, surface: rakū}]}, {surface: aga, lexeme: aga}, {surface: agaci, lexemes: [
+                {lexeme: agambi, surface: aga, base: true}, {lexeme: cond, surface: ci}]}, {surface: bi, lexemes: [{lexeme: bi, base: true}, {lexeme: nom}]}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
       translations:
         en: I don't know. If it rains, I'll stay at home.
   - choose:

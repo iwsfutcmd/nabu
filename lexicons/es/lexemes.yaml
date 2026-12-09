@@ -1132,9 +1132,9 @@ lexemes:
   realises: {Case: Com}
   'on': {at: after, pos: [PRON], stored: true}
   gloss: {en: 'with (con): conmigo, contigo'}
-  notes: {en: 'Con and mí or ti make one word: conmigo, contigo (UD Spanish''s Case=Com). Only yo and tú have it; with any other it is con: con él, con usted. REVIEW.'}
+  notes: {en: 'Con and mí or ti make one word: conmigo, contigo (UD Spanish''s Case=Com). Only yo and tú have it; with any other it is con: con él, con usted.'}
   allomorphs:
-  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case
+  - {form: ''}  # the pronoun's listed forms hold the case
 - id: lexeme:comer
   pos: VERB
   gloss: {en: to eat}
@@ -2573,9 +2573,8 @@ lexemes:
   spelled: {es-Latn/standard: [lancha]}
 - id: lexeme:le
   pos: PRON
-  realises: {'Person[dat]': '3'}
   'on': {at: after, pos: [VERB, AUX], complete: true, has: {VerbForm: Inf}, or: [{pos: [VERB, AUX], complete: true, has: {VerbForm: Ger}}, {pos: [VERB, AUX], complete: true, has: {Mood: Imp}}]}  # REVIEW: ADR 0166; joined after an infinitive, a gerund or a command (RAE, Ortografía 2010)
-  feats: {PronType: Prs}
+  feats: {Case: Dat, PronType: Prs}
   gloss: {en: '(to) him; (to) her; (to) you (usted); les: (to) them, (to) you all'}
   notes: {en: 'Le escribo a mi tía: Spanish keeps le even when a mi tía follows. Les for more than one person, though in speech many Cubans say le for both.'}
   form: le
@@ -2704,9 +2703,8 @@ lexemes:
   spelled: {es-Latn/standard: [llover]}
 - id: lexeme:lo
   pos: PRON
-  realises: {'Person[obj]': '3'}
   'on': {at: after, pos: [VERB, AUX], complete: true, has: {VerbForm: Inf}, or: [{pos: [VERB, AUX], complete: true, has: {VerbForm: Ger}}, {pos: [VERB, AUX], complete: true, has: {Mood: Imp}}]}  # REVIEW: ADR 0166; joined after an infinitive, a gerund or a command (RAE, Ortografía 2010)
-  feats: {PronType: Prs}
+  feats: {Case: Acc, PronType: Prs}
   gloss: {en: 'him; it (la: her, it; los, las: them)'}
   notes: {en: 'Lo for a man or a masculine word, la for a woman or a feminine one: la arregló (the máquina). It goes before the verb: todos lo miraron, everyone looked at him.'}
   form: lo
@@ -2931,7 +2929,6 @@ lexemes:
   spelled: {es-Latn/standard: [mañana]}
 - id: lexeme:me
   pos: PRON
-  realises: {'Number[obj]': Sing, 'Person[obj]': '1'}
   'on': {at: after, pos: [VERB, AUX], complete: true, has: {VerbForm: Inf}, or: [{pos: [VERB, AUX], complete: true, has: {VerbForm: Ger}}, {pos: [VERB, AUX], complete: true, has: {Mood: Imp}}]}  # REVIEW: ADR 0166; joined after an infinitive, a gerund or a command (RAE, Ortografía 2010)
   feats: {PronType: Prs}
   gloss: {en: me; myself}
@@ -3310,7 +3307,6 @@ lexemes:
   spelled: {es-Latn/standard: [Nochebuena]}
 - id: lexeme:nos
   pos: PRON
-  realises: {'Number[obj]': Plur, 'Person[obj]': '1'}
   'on': {at: after, pos: [VERB, AUX], complete: true, has: {VerbForm: Inf}, or: [{pos: [VERB, AUX], complete: true, has: {VerbForm: Ger}}, {pos: [VERB, AUX], complete: true, has: {Mood: Imp}}]}  # REVIEW: ADR 0166; joined after an infinitive, a gerund or a command (RAE, Ortografía 2010)
   feats: {Number: Plur, PronType: Prs}
   gloss: {en: us; ourselves; each other}
@@ -3875,7 +3871,7 @@ lexemes:
   gloss: {en: 'after a preposition: mí, ti (para mí, a ti)'}
   notes: {en: 'The form yo and tú take after a preposition (UD Spanish''s PrepCase=Pre, which only mí, ti and sí carry). The other pronouns keep their own form there: para él, para usted, para nosotros. REVIEW.'}
   allomorphs:
-  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case
+  - {form: ''}  # the pronoun's listed forms hold the case
 - id: lexeme:preparar
   pos: VERB
   gloss: {en: to prepare; to make (food)}
@@ -4256,7 +4252,6 @@ lexemes:
   spelled: {es-Latn/standard: [salud]}
 - id: lexeme:se
   pos: PRON
-  realises: {'Person[obj]': '3'}
   'on': {at: after, pos: [VERB, AUX], complete: true, has: {VerbForm: Inf}, or: [{pos: [VERB, AUX], complete: true, has: {VerbForm: Ger}}, {pos: [VERB, AUX], complete: true, has: {Mood: Imp}}]}  # REVIEW: ADR 0166; joined after an infinitive, a gerund or a command (RAE, Ortografía 2010)
   feats: {PronType: Prs, Reflex: 'Yes'}
   gloss: {en: 'himself, herself, yourself (usted), themselves'}
@@ -4622,7 +4617,6 @@ lexemes:
   spelled: {es-Latn/standard: [tarde]}
 - id: lexeme:te
   pos: PRON
-  realises: {'Number[obj]': Sing, 'Person[obj]': '2'}
   'on': {at: after, pos: [VERB, AUX], complete: true, has: {VerbForm: Inf}, or: [{pos: [VERB, AUX], complete: true, has: {VerbForm: Ger}}, {pos: [VERB, AUX], complete: true, has: {Mood: Imp}}]}  # REVIEW: ADR 0166; joined after an infinitive, a gerund or a command (RAE, Ortografía 2010)
   feats: {PronType: Prs}
   gloss: {en: you; yourself (tú)}
@@ -4853,7 +4847,7 @@ lexemes:
   spelled: {es-Latn/standard: [tío]}
 - id: lexeme:tú
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, PronType: Prs}
   gloss: {en: you (familiar)}
   notes: {en: 'Cubans say tú to friends, family and most people their age, and keep it before the verb in questions: ¿Cómo tú estás? Tu without the accent means your. After a preposition it is ti, never with an accent, though many write tí (para ti, a ti), and with con it is contigo, never con ti.'}
   form: tú
@@ -5152,7 +5146,7 @@ lexemes:
   spelled: {es-Latn/standard: [Yasiel]}
 - id: lexeme:yo
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, PronType: Prs}
   gloss: {en: I; me}
   notes: {en: 'Spanish often leaves it out (soy Daniel); Cubans say it more than most. After a preposition it is mí, with its accent (para mí, a mí me gusta: mi without one is my), and with con it is conmigo, never con mí.'}
   form: yo

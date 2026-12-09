@@ -56,15 +56,12 @@ requires:
 # singular): taught, where the compiler lists a paradigm's cells (docs/rules/es.md, stage 4).
 unmarked: {Mood: [Ind], VerbForm: [Fin], Number: [Sing]}
 features:
-  Case: [Acc, Com, Nom]
+  Case: [Acc, Com, Dat, Nom]
   Gender: [Fem, Masc, Neut]
   Mood: [Cnd, Imp, Ind, Sub]
   NumType: [Card, Ord]
   Number: [Plur, Sing]
-  Number[obj]: [Plur, Sing]
   Person: ['1', '2', '3']
-  Person[dat]: ['3']
-  Person[obj]: ['1', '2', '3']
   Polarity: [Neg]
   Poss: ['Yes']
   PrepCase: [Pre]
@@ -126,10 +123,10 @@ classes:
 - {id: go, pos: VERB, gloss: {en: '-go: tengo, salgo, hago, digo, traigo (and tenga, salga)'}, notes: {en: 'REVIEW: a g before an ending that begins with a or o: after l or n (tengo, salgo), in place of c (hago, digo), ig after a vowel (traigo, caigo, oigo).'}}
 - {id: zco, pos: VERB, gloss: {en: '-zco: conozco, agradezco (and conozca)'}, notes: {en: 'REVIEW: -cer and -cir verbs with a vowel before the c: zc before an ending that begins with a or o.'}}
 - {id: strong, pos: VERB, gloss: {en: 'a strong past: tuve, tuvo; dije, dijo (no accent on I and he/she)'}, notes: {en: 'REVIEW: the past on a stem of its own (a listed stem, lexeme:tener|stem:tuv), with -e, -iste, -o, -imos, -isteis, -ieron; its imperfect subjunctive on the same stem (tuviera). After j the i of -ieron and -iera goes (dijeron, trajera).'}}
-- {id: fut-dr, pos: VERB, gloss: {en: 'a future with d: tendré, vendré, pondré, saldré, valdré (and tendría)'}, notes: {en: 'REVIEW: the infinitive''s e or i gives way to d before the future''s and the conditional''s endings (tener, tendré; salir, saldré): the NGLE''s futures with an epenthetic d.'}}
-- {id: fut-syncope, pos: VERB, gloss: {en: 'a future that drops its e: podré, querré, sabré, habré (and podría)'}, notes: {en: 'REVIEW: the infinitive''s e is not said before the future''s and the conditional''s endings (poder, podré; saber, sabré): the NGLE''s futures that lose the theme vowel. hacer and decir (haré, diré) are listed.'}}
-- {id: oy, pos: VERB, gloss: {en: '-oy for I in the present: estoy (doy, voy, soy are listed)'}, notes: {en: 'REVIEW: the present''s -o for I is -oy (estar, estoy).'}}
-- {id: end-stress, pos: VERB, gloss: {en: 'the present stressed on its ending: estás, está, están, esté (estar)'}, notes: {en: 'REVIEW: estar''s present, subjunctive and commands stress the ending, not the stem, so an ending of one vowel, alone or before s or n, is written with its accent (estás, está, están; esté, estés, estén); estamos, estáis, estemos as any -ar verb.'}}
+- {id: fut-dr, pos: VERB, gloss: {en: 'a future with d: tendré, vendré, pondré, saldré, valdré (and tendría)'}, notes: {en: 'The infinitive''s e or i gives way to d before the future''s and the conditional''s endings (tener, tendré; salir, saldré): the NGLE''s futures with an epenthetic d.'}}
+- {id: fut-syncope, pos: VERB, gloss: {en: 'a future that drops its e: podré, querré, sabré, habré (and podría)'}, notes: {en: 'The infinitive''s e is not said before the future''s and the conditional''s endings (poder, podré; saber, sabré): the NGLE''s futures that lose the theme vowel. hacer and decir (haré, diré) are listed.'}}
+- {id: oy, pos: VERB, gloss: {en: '-oy for I in the present: estoy (doy, voy, soy are listed)'}, notes: {en: 'The present''s -o for I is -oy (estar, estoy).'}}
+- {id: end-stress, pos: VERB, gloss: {en: 'the present stressed on its ending: estás, está, están, esté (estar)'}, notes: {en: 'Estar''s present, subjunctive and commands stress the ending, not the stem, so an ending of one vowel, alone or before s or n, is written with its accent (estás, está, están; esté, estés, estén); estamos, estáis, estemos as any -ar verb.'}}
 - {id: short-imperative, pos: VERB, gloss: {en: 'a short command for tú: ten, pon, ven, sal, haz'}, notes: {en: 'REVIEW: the command for tú without its -e (decir''s di is listed: no rule gives it).'}}
 - {id: short-masculine, pos: DET, gloss: {en: 'a masculine singular that is not the -o form: este, ese, un (estos, esto, unos)'}, notes: {en: 'REVIEW: its other forms are those of a word in -o: esta, estos, estas, esto; una, unos, unas.'}}
 - {id: article, pos: DET, gloss: {en: 'el and un: the masculine form before a feminine noun that begins with a stressed a (el agua, un alma)'}, notes: {en: 'REVIEW: the Ortografía and the NGLE (el alma, un ave; but la a, la árabe, and esta agua, mucha hambre). Only right before the noun, and only in the singular: las almas, la misma alma.'}}
@@ -171,12 +168,12 @@ phonology:
 - {id: 'rule:es-stem', branch: future, when: {feats: {Tense: Fut}}, find: "ír+", to: "ir+"}  # oír, oiré: the infinitive's accent goes
 - {id: 'rule:es-stem', branch: future, when: {feats: {Mood: Cnd}}, find: "ír+", to: "ir+"}  # oiría
 # The future's and the conditional's stems of two classes (the NGLE): the infinitive's e or i is d (tener+é,
-# tendr+é), or its e drops (poder+é, podr+é). REVIEW.
+# tendr+é), or its e drops (poder+é, podr+é).
 - {id: 'rule:es-future-stem', branch: dr, when: {class: fut-dr, feats: {Tense: Fut}}, find: "[ei]r+", to: "dr+"}  # tendré, saldré
 - {id: 'rule:es-future-stem', branch: dr, when: {class: fut-dr, feats: {Mood: Cnd}}, find: "[ei]r+", to: "dr+"}  # tendría
 - {id: 'rule:es-future-stem', branch: syncope, when: {class: fut-syncope, feats: {Tense: Fut}}, find: "er+", to: "r+"}  # podré, querré
 - {id: 'rule:es-future-stem', branch: syncope, when: {class: fut-syncope, feats: {Mood: Cnd}}, find: "er+", to: "r+"}  # podría
-# estar: -oy for I, and the ending stressed (an ending of one vowel, alone or before s or n, takes its accent). REVIEW.
+# estar: -oy for I, and the ending stressed (an ending of one vowel, alone or before s or n, takes its accent).
 - {id: 'rule:es-oy', when: {class: oy, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing}}, find: "+o", at: end, to: "+oy"}  # estoy
 - {id: 'rule:es-end-stress', branch: a, when: {class: end-stress, feats: {Tense: Pres}}, find: "+a", before: ["#", "s#", "n#"], to: "+á"}  # estás, está, están
 - {id: 'rule:es-end-stress', branch: e, when: {class: end-stress, feats: {Tense: Pres}}, find: "+e", before: ["#", "s#", "n#"], to: "+é"}  # esté, estés, estén
