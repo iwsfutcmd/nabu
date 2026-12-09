@@ -3681,12 +3681,9 @@ export interface Lexeme {
    */
   readonly note?: string;
   /**
-   * Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown.
+   * Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown. Where its form spells it, the compiler derives it: never store that one (the owner, 2026-12-09). An empty list: the orthography never writes it alone (apc's proclitics in Arabic script), so none is derived.
    */
   readonly spelled?: {
-    /**
-     * @minItems 1
-     */
     readonly [k: string]: readonly string[];
   };
   /**

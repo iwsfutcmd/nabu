@@ -903,6 +903,9 @@ def compile_course(
         return diags, None
 
     _load_vocalization(ctx, course, course_file, display, doc)
+    # The lemma each lexeme's form spells, where its entry stores none (the owner, 2026-12-09).
+    pointed = [o for o in course.orthographies if _pointed(ctx, o)]
+    lexical_forms.derive_spellings(ctx.lang, course.orthographies, ctx.profiles, cli, pointed)
     _names(ctx, course, doc)
     _drills(ctx, course, doc, units)
     units += track_units
@@ -2808,7 +2811,7 @@ def _glossary(
             ident for _name, tokens, _loc in texts for t in tokens for ident in tk.ids_of(t)
         }
         lemmas = {
-            (str(entry.id), (entry.spelled or {}).get(orth, [""])[0])
+            (str(entry.id), ((entry.spelled or {}).get(orth) or [""])[0])
             for entry in lang.lexicon.lexemes
         }
         # A word's parts (ADR 0163) are reached through the word's entry, which lists them.
@@ -3066,7 +3069,8 @@ def _bundle_lexicon(
             k["madeOf"] = made
         if entry.gloss:
             k["gloss"] = gloss_of(entry.gloss)
-        orths = list(entry.spelled or {})
+        # An orthography that never writes it alone (an empty list) has no form of it.
+        orths = [o for o, spellings in (entry.spelled or {}).items() if spellings]
         forms = {
             str(orth): [
                 marked(

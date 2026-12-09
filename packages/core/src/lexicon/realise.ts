@@ -326,13 +326,14 @@ const bare = (text: string, locale: string): string =>
  * A lexeme's own values (`Condition.own`; ADR 0148: a default is a rule), as the pipeline reads
  * them (nabu.lexicon `lexical`): what its entry stores, and for each feature its category has of
  * itself (`lexical`) that it neither stores nor chooses, what the most specific default gives (the
- * one whose `ends` is longest, the first on a tie), read off its first spelling.
+ * one whose `ends` is longest, the first on a tie), read off its lexical form where it is a string, else its first
+ * spelling (a spelling the rules give is not stored).
  */
 const ownOf = (declared: LanguageDeclaration, lexeme: Lexeme): UdFeatures => {
   const out: Record<string, string> = { ...(lexeme.feats ?? {}) };
   const pos = lexeme.pos;
   if (pos === undefined) return out;
-  const shown = Object.values(lexeme.spelled ?? {}).find((s) => s.length > 0)?.[0] ?? "";
+  const shown = typeof lexeme.form === "string" ? lexeme.form : (Object.values(lexeme.spelled ?? {}).find((s) => s.length > 0)?.[0] ?? "");
   const locale = declared.id;
   for (const feature of declared.lexical?.[pos] ?? []) {
     if (out[feature] !== undefined || (lexeme.chooses ?? []).includes(feature)) continue;

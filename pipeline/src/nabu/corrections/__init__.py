@@ -397,7 +397,9 @@ def _apply_word(row: SentenceCorrection, entry: Entry, text: str) -> tuple[list[
         current = _scalar(first)
         before = (shown.forms or {}).get(orth)
         if first is None or current is None or before is None or before.text is None:
-            raise Conflict(f"no {orth} spelling in the lexicon")
+            raise Conflict(
+                f"no {orth} spelling in the lexicon: where its form gives it, correct the form"
+            )
         unmark = unmarker(str(orth))
         if unmark(_nfc(current)) != unmark(_nfc(before.text)):
             raise Conflict(f"the source changed since: {orth} now reads {current!r}")

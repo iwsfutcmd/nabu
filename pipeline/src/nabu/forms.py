@@ -30,7 +30,7 @@ from nabu.corecli import CoreCli
 from nabu.formkey import form_key
 from nabu.lexicon import Language
 from nabu.schema import OrthographyProfile
-from nabu.schema.models import LexemeForm, RadicalForm
+from nabu.schema.models import Lexeme, LexemeForm, RadicalForm
 
 #: The suffix naming a vocalization layer's spelling: `apc-Arab/standard#vocalized`.
 LAYER = "#"
@@ -92,6 +92,66 @@ class Report:
         }
 
 
+def derive_spellings(
+    lang: Language,
+    orthographies: Iterable[str],
+    profiles: Mapping[str, OrthographyProfile],
+    cli: CoreCli,
+    pointed: Iterable[str] = (),
+) -> None:
+    """Each lexeme's lemma as its form spells it in each orthography whose profile states `spell`
+    (in one in `pointed`, which writes its marks in its own text, as its vocalization layer spells
+    it: hbo's points)
+    (the owner, 2026-12-09: an entry stores nothing the rules derive): kept in `lang.derived`, and
+    written into the entries, as `compose` writes a composite's fields, where an entry stores no
+    spelling in that orthography (an empty list is stored: it is never written alone there). A stored spelling stands: one equal to the derived one is
+    `lexicon.redundant`, one that differs `form.projection`. Its allomorphs keep their own."""
+    marked = set(pointed)
+    report = check(lang, orthographies, profiles, {}, cli, list(marked), layers=bool(marked))
+    derived: dict[str, dict[str, str]] = {}
+    for entry in report.entries:
+        for c in entry.checks:
+            orth, _, layer = c.where.partition(LAYER)
+            if c.allomorph is None and c.spelling and bool(layer) == (orth in marked):
+                derived.setdefault(entry.lexeme, {})[orth] = c.spelling
+    lang.derived = derived
+    lexemes = list(lang.lexicon.lexemes)
+    changed = False
+    for i, entry in enumerate(lexemes):
+        own = derived.get(str(entry.id))
+        if not own:
+            continue
+        data = entry.model_dump(mode="json", by_alias=True, exclude_none=True)
+        stored: dict[str, list[str]] = data.get("spelled") or {}
+        # An orthography it stores nothing in, not one it never writes it alone in (`[]`).
+        added = {o: [x] for o, x in own.items() if o not in stored}
+        if added:
+            lang.filled.update((str(entry.id), o) for o in added)
+            lexemes[i] = Lexeme.model_validate({**data, "spelled": {**stored, **added}})
+            changed = True
+    if changed:
+        lang.lexicon = lang.lexicon.model_copy(update={"lexemes": lexemes})
+
+
+def pointed_in(folder: Path, profiles: Mapping[str, OrthographyProfile]) -> list[str]:
+    """The orthographies a lexicon's courses write with their marks in their own text (the
+    compiler's `_pointed`: a vocalization layer that states `spell`, and no course of the lexicon
+    keeps a vocalization file)."""
+    courses = folder.parent.parent / "courses"
+    vocalized = False
+    for course in courses.glob("*/course.yaml"):
+        source = cast(dict[str, Any], yaml.safe_load(course.read_text(encoding="utf-8")) or {})
+        if source.get("lexicon") == folder.name and (course.parent / "vocalization.yaml").is_file():
+            vocalized = True
+    if vocalized:
+        return []
+    return sorted(
+        o
+        for o, p in profiles.items()
+        if any(a.kind == "vocalization" and a.spell is not None for a in p.annotations or [])
+    )
+
+
 def _vocalized(words: Mapping[str, str], marks: Any, spelling: str) -> str | None:
     """The course's marked text for a spelling: its own entry, else the entry of the same letters
     (a spelling written with a shadda, an entry without)."""
@@ -112,12 +172,14 @@ def check(
     | Mapping[str, tuple[Mapping[str, str], Any, Mapping[str, str]]],
     cli: CoreCli,
     pointed: Iterable[str] = (),
+    layers: bool = True,
 ) -> Report:
     """Every lexeme of the lexicon with its form spelled in each of the course's orthographies whose
     profile states `spell` (and in each layer that states one, against `vocalization`: per
     orthography its words, the marks pattern they are compared without and, optionally, its
     entries by lexeme for a first spelling). An orthography in `pointed` writes its marks in its
-    own text (hbo's points): a layer's spelling of a lemma is checked against its first spelling."""
+    own text (hbo's points): a layer's spelling of a lemma is checked against its first spelling.
+    Without `layers`, only the orthographies' own spellings."""
     marked_in_text = set(pointed)
     notation = lang.declared.notation
     spelling: list[tuple[str, str | None]] = []  # (orthography, layer)
@@ -127,7 +189,7 @@ def check(
             continue
         if profile.spell is not None:
             spelling.append((orth, None))
-        for layer in profile.annotations or []:
+        for layer in profile.annotations or [] if layers else []:
             if layer.spell is not None:
                 spelling.append((orth, layer.id))
     entries: list[Entry] = []
@@ -1119,6 +1181,97 @@ def prune(
     if after["lexemes"] != expected or rest != {k: v for k, v in before.items() if k != "lexemes"}:
         raise ValueError("the edit would change more than the pruned forms: nothing written")
     path.write_text(result, encoding="utf-8")
+    return removed, kept
+
+
+def prune_spellings(
+    folder: Path, profiles: Mapping[str, OrthographyProfile], cli: CoreCli
+) -> tuple[list[str], list[str]]:
+    """`nabu forms prune` too removes each spelling an entry stores that its form gives
+    (`derive_spellings`: its only spelling in an orthography, equal to the derived one; the owner,
+    2026-12-09: an entry stores nothing the rules derive). Each is one pair of the entry's
+    one-line `spelled` mapping; an emptied `spelled` goes too. Proved by parsing the file before
+    and after. Returns (what it removed, what it could not edit), each as `lexeme orthography`.
+    ValueError where the lexicon does not load or the edit would change anything else."""
+    import re
+
+    from nabu.lexicon import load_language
+
+    lang, errors = load_language(folder.parent, folder.name)
+    if lang is None:
+        raise ValueError("; ".join(e.message for e in errors))
+    orthographies = sorted(
+        {str(o) for e in lang.lexicon.lexemes for o in (e.spelled or {})}
+        | {str(o) for e in lang.lexicon.lexemes for f in e.forms or [] for o in f.spelled or {}}
+    )
+    derive_spellings(lang, orthographies, profiles, cli, pointed_in(folder, profiles))
+    drop: dict[str, set[str]] = {}
+    for entry in lang.lexicon.lexemes:
+        for path, _ in lang.redundant(entry):
+            if path[0] == "spelled":
+                drop.setdefault(str(entry.id), set()).add(str(path[1]))
+    path = folder / "lexemes.yaml"
+    text = path.read_text(encoding="utf-8")
+    before = cast(dict[str, Any], yaml.safe_load(text))
+    lines = text.split("\n")
+    out: list[str] = []
+    removed: list[str] = []
+    entry_id: str | None = None
+    # A block `spelled:` (an orthography a line, its spellings below it or in […]): where in it.
+    block: int | None = None  # the index in `out` of its `  spelled:` line
+    skipping = False
+    for line in lines:
+        if line.startswith("- id: "):
+            entry_id = line[len("- id: ") :].strip()
+        orths = drop.get(entry_id or "", set())
+        if block is not None:
+            if line.startswith("    ") and not line.startswith("    - ") and ":" in line:
+                orth = line.strip().split(":", 1)[0].strip("'\"")
+                skipping = orth in orths
+                if skipping:
+                    removed.append(f"{entry_id} {orth}")
+                    continue
+            elif line.startswith("    - ") or line.startswith("      "):
+                if skipping:
+                    continue
+            else:
+                if len(out) == block + 1:
+                    out.pop()  # an emptied `spelled:` goes too
+                block, skipping = None, False
+        if orths and line == "  spelled:":
+            block, skipping = len(out), False
+            out.append(line)
+            continue
+        if orths and line.startswith("  spelled: {") and line.endswith("}"):
+            inner = line[len("  spelled: {") : -1]
+            for orth in sorted(orths):
+                pair = re.escape(orth) + r": \[[^\[\]]*\]"
+                inner, n = re.subn(r"(^|, )" + pair + r"(?=, |$)", "", inner, count=1)
+                if n:
+                    removed.append(f"{entry_id} {orth}")
+            inner = inner.removeprefix(", ")
+            if not inner:
+                continue
+            line = "  spelled: {" + inner + "}"
+        out.append(line)
+    result = "\n".join(out)
+    gone = {tuple(r.split(" ", 1)) for r in removed}
+    after = cast(dict[str, Any], yaml.safe_load(result))
+    expected: list[dict[str, Any]] = []
+    for e in cast(list[dict[str, Any]], before["lexemes"]):
+        spelled = {
+            o: v
+            for o, v in cast(dict[str, Any], e.get("spelled") or {}).items()
+            if (e["id"], o) not in gone
+        }
+        rest = {k: v for k, v in e.items() if k != "spelled"}
+        expected.append(rest | ({"spelled": spelled} if spelled else {}) if "spelled" in e else e)
+    if after["lexemes"] != expected or {k: v for k, v in after.items() if k != "lexemes"} != {
+        k: v for k, v in before.items() if k != "lexemes"
+    }:
+        raise ValueError("the edit would change more than the pruned spellings: nothing written")
+    path.write_text(result, encoding="utf-8")
+    kept = sorted(f"{i} {o}" for i, os in drop.items() for o in os if (i, o) not in gone)
     return removed, kept
 
 

@@ -1044,7 +1044,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   given), the label (what a form is called: `labelOf`, the most specific whose values the form has) and the form key
   (`lexeme:ra7|form:Aspect=Part;Gender=Masc;Number=Sing`, several lexemes joined by `+`: a form's clip).
 - Lexemes are in lexicons/<lang>/lexemes.yaml (schemas/lexicon.schema.json: `pos` or `realises`; `feats` only where no
-  default gives them; `chooses`; `spelled` per orthography, the first shown; `forms` no rule gives yet, `listed` with its
+  default gives them; `chooses`; `spelled` per orthography, the first shown, only where the form's spelling is not it
+  (below); `forms` no rule gives yet, `listed` with its
   `statement` or `pinned`, never a learner's part; `allomorphs`; `readings`). A language's dimensions, lexical features,
   `citation` and `bare` cells, features, `defaults`, `labels` and `rules` are in lexicons/<lang>/language.yaml
   (schemas/language.schema.json; a category is a UD tag). Letters are a unit's `graphemes`; a sentence names the rules
@@ -1168,6 +1169,15 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   A lemma whose letters the sentences write as another word takes its marks from vocalization.yaml's `lexemes`.
   apc's clips carry word timings (`nabu audio align`).
 - docs/lexical-forms/apc.yaml and apc-review.md are a frozen record.
+
+- An entry stores no spelling its form gives (the owner, 2026-12-09: "entries shouldn't double-store stuff like that, if
+  they're derivable"). The compiler spells each lemma from its form as `nabu forms` checks it (`nabu.forms.
+  derive_spellings`: a string form spelled, a stem or radicals realised in the citation cell first; core spells) and
+  writes it into each entry that stores none in that orthography (`Language.derived`, `filled`); a stored spelling equal
+  to it, its only one there, is `lexicon.redundant` (an error), and `nabu forms prune ../lexicons/<lang>` takes it out.
+  Store a spelling only where it differs (a free variant the course writes first, a scribe's) or beside variants. A
+  default reads the lexical form (`Language.shown`, core `ownOf`), never a spelling. Generators still write spellings:
+  prune after running one. Allomorphs and pinned forms keep theirs.
 
 ## Merging lexemes notes (see docs/adr/0158)
 - Morphology is merging lexemes (the owner, 2026-11-26): a lexeme has its category and its form, never a switch for

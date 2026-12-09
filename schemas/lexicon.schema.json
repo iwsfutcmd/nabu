@@ -127,12 +127,11 @@
         "basis": { "description": "What a composite's deduced Form or vowel was deduced from, for reviewers (never shown to a learner).", "type": "string", "minLength": 1 },
         "note": { "description": "What else a reviewer should know of a composite's form (never shown to a learner).", "type": "string", "minLength": 1 },
         "spelled": {
-          "description": "Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown.",
+          "description": "Its spelling in an orthography, pinned where that orthography's projection is not written yet or does not give it (ADR 0148: a pinned spelling a projection cannot account for is a finding). The first is the one shown. Where its form spells it, the compiler derives it: never store that one (the owner, 2026-12-09). An empty list: the orthography never writes it alone (apc's proclitics in Arabic script), so none is derived.",
           "type": "object",
           "propertyNames": { "$ref": "common.schema.json#/$defs/OrthographyId" },
           "additionalProperties": {
             "type": "array",
-            "minItems": 1,
             "items": { "type": "string", "minLength": 1 }
           }
         },

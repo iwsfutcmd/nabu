@@ -461,7 +461,8 @@ def forms_command(
 
     `nabu forms prune ../lexicons/<lang>` removes each pinned form that pins spellings only and
     whose cell the rules give in every spelling it pins (stage 3), with targeted edits, and lists
-    what it removed and the pinned forms it kept (rule debt).
+    what it removed and the pinned forms it kept (rule debt); then each spelling an entry stores
+    that its form gives.
     """
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
@@ -487,6 +488,17 @@ def forms_command(
         for k in kept:
             typer.echo(f"kept {k}")
         typer.echo(f"✓ {lexicon}: {len(removed)} pinned forms removed, {len(kept)} kept")
+        from nabu.forms import prune_spellings
+
+        with CoreCli() as cli:
+            try:
+                gone, left = prune_spellings(lexicon, profiles, cli)
+            except ValueError as e:
+                typer.echo(f"✗ {e}", err=True)
+                raise typer.Exit(code=1) from e
+        for k in left:
+            typer.echo(f"kept {k}: its spelling is not on one line of `spelled`; edit it by hand")
+        typer.echo(f"✓ {lexicon}: {len(gone)} spellings its forms give removed")
         return
     path = Path(course)
     if not path.is_dir():

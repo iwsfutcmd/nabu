@@ -135,9 +135,9 @@ _LINTS = [
         "error",
         1,
         "A lexicon entry stores what the language already gives it: a lexical feature a default "
-        "gives, a value on a feature its tokens choose, a citation that is its category's, or a "
-        "form in its citation cell spelled as its lemma (store as little as we can, derive as "
-        "much as we can).",
+        "gives, a value on a feature its tokens choose, a citation that is its category's, a "
+        "form in its citation cell spelled as its lemma, or a spelling its form gives (store as "
+        "little as we can, derive as much as we can; `nabu forms prune` removes the spellings).",
     ),
     Lint(
         "lexicon.order",
