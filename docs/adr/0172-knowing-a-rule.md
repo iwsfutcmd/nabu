@@ -14,6 +14,9 @@
   by themselves in all the circumstances where the rule can be manifested, usually in multiple instances of how it
   can be manifested, because if they just learn how to do it for one word, then it's more of a memorization of that
   specific word form." The same may apply to orthography rules once the script courses are fleshed out.
+- The owner's rulings on the explainer's questions (docs/explainers/adr-0172-questions.html), 2026-12-09: first,
+  "if a rule isn't exercised by a lesson already, we should just adjust the course to make sure it does" (§1, the
+  course covers its rules).
 
 ## Context
 
@@ -85,6 +88,19 @@ owner's two halves are that split: a lexeme's own parts are memorized; its regul
   allomorph's key is its lexeme and a canonical string of its condition (`lexeme:dat|endsIn=k`); a rewrite's is
   `rule:<id>|<branch>`, as now. A `branch` stored on an allomorph overrides the derived key where it is unreadable
   or must outlive an edit; a rename is an alias (aliases.yaml), as a lexeme's is.
+
+### 1a. The course covers its rules (ruled, 2026-12-09)
+
+- **Every atom of a lexeme the course teaches is exercised by its lessons.** Where none is, the course is adjusted
+  (a sentence, a word, a unit) until one is: never the rule bent to match the course, and never an atom left
+  untaught for a card to supply. A rule a course cannot show is not taught by it.
+- **The compiler says where:** `rule.unexercised` lists every atom of a taught bound lexeme or rewrite that no
+  lesson's sentence writes, with the lexeme and the condition it needs (a host ending in q). It starts as a warning,
+  so the courses can be brought up to it, and becomes an error once they are.
+- **uz first** (main bf90728b): no lesson writes dat -qa, term -qacha or acc -i, and the lexicon has no noun ending in
+  q; six more atoms are written on one word only (cvb-a -y, cvb-b -b, opt-1pl -ylik, poss-2sg -ing, term -kacha, vn
+  -sh). Fixing them means new words and sentences in both scripts, and new clips.
+- Still open: how many words a lesson must write an atom on (one, or the two or three the meet card aligns).
 
 ### 2. Knowing a rule is producing it on a host one has never seen it on
 
@@ -172,7 +188,7 @@ that waits for the script courses, question 6.)
   competitors, groups and gloss (course data, through @nabu/i18n, never a string built in code).
 - **The compiler reports each course's supply:** every atom with the hosts its content writes it on and the hosts
   a build card could ask it on. An atom written on one host only can be memorized, never generalized
-  (`rule.single-host`, warning); an atom no content shows is ADR 0146's report.
+  (`rule.single-host`, warning); an atom no lesson writes is `rule.unexercised` (§1a).
 
 ### 8. Order of work
 
@@ -194,7 +210,8 @@ A pilot course for steps 3 to 6: uz or chg (suffixes by sound, few classes, harm
    (a rewrite id, a bound lexeme's allomorph set, a class) as the unit, atoms only as coverage.
 2. **Names.** Derived from an allomorph's condition, a stored `branch` only as an override (proposed); or a
    `branch` stored on every allomorph of a lexeme that has more than one.
-3. **How many new hosts establish an atom:** two (ADR 0146), or three.
+3. **How many new hosts establish an atom:** two (ADR 0146), or three. And, after §1a, how many words a lesson
+   must write each atom on: one, or the two or three the meet card aligns.
 4. **Seen pairs.** Maintain an established atom, never establish one (proposed); or never count.
 5. **Morphotactics and phrase rules** (what merges onto what, in what order; agreement): atoms from the start, or
    after the inflectional ones.

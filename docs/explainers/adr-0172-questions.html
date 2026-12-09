@@ -40,6 +40,8 @@ code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;backgroun
 .hero ol{margin:18px 0 0;padding-inline-start:22px;max-width:70ch}
 .hero li{margin-block-end:4px}
 .hero li a{color:var(--band-ink)}
+.ruled{background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;margin-block-start:16px;max-width:62ch;font-size:15px}
+.ruled strong{color:var(--teal)}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:start}
 @media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--surface);color:var(--ink);border-radius:14px;padding:18px}
@@ -99,6 +101,7 @@ tr.zero td{color:var(--red)}
    <h1>Knowing a rule: eight questions</h1>
    <p class="lede">ADR 0172 says a learner knows a rule when they can apply it to a word they have never seen it on, in every circumstance where it applies. A word form typed from memory counts for the word, not the rule. Each question below changes what gets built. Each comes with real counts, both options and the answer I lean towards.</p>
    <p class="asof">As of 2026-12-09, main bf90728b. The draft: docs/adr/0172-knowing-a-rule.md (Proposed); this page: docs/explainers/adr-0172-questions.html (artifact 3853ba9f-bab9-4297-b798-f34372880bd4).</p>
+   <p class="ruled"><strong>Ruled, 2026-12-09:</strong> "if a rule isn't exercised by a lesson already, we should just adjust the course to make sure it does." The compiler will list each such atom (<code>rule.unexercised</code>). uz's first fixes: -qa, -qacha and acc -i, which no lesson writes.</p>
    <ol>
     <li><a href="#q1">The unit a learner remembers</a></li>
     <li><a href="#q2">What it is called</a></li>
@@ -118,7 +121,7 @@ tr.zero td{color:var(--red)}
    <div class="atom"><div class="end">-ka<span class="cond">after k</span></div>
     <div><div class="dots"><i class="d"></i><i class="d"></i><i class="d o"></i><i class="d o"></i></div><p>Written on 2 words (3 tokens). The lexicon has 4 nouns ending in k, so 2 are left for a card.</p></div></div>
    <div class="atom"><div class="end">-qa<span class="cond">after q</span></div>
-    <div><p class="none" style="margin-top:0">Written on no word. No noun in the lexicon ends in q.</p><p>This course cannot teach or test it.</p></div></div>
+    <div><p class="none" style="margin-top:0">Written on no word. No noun in the lexicon ends in q.</p><p>Ruled: the course gains words and sentences that write it.</p></div></div>
    <div class="key"><span class="w">the course writes it</span><span class="a">a card could ask it</span></div>
   </div>
  </div>
@@ -213,6 +216,7 @@ tr.zero td{color:var(--red)}
     <ul><li>Stronger evidence; one coincidence is not enough.</li><li>Unreachable for -ka in uz once both written words are read. Such an atom would never be "known", even by a learner who knows it.</li></ul></div>
   </div>
   <p class="lean"><strong>I lean towards two</strong>, counting only typed or built answers. A choice card would need more, or should count only towards maintenance.</p>
+  <p class="lean"><strong>After the ruling, a second number:</strong> how many words a lesson must write each atom on. One meets the ruling. Two or three let the meet card align words the learner knows (<i>parkka</i>, <i>qishloqqa</i> beside <i>kitobga</i>). I lean towards two. In uz six atoms are on one word today (cvb-a -y, cvb-b -b, opt-1pl -ylik, poss-2sg -ing, term -kacha, vn -sh), and three on none.</p>
  </div>
 </section>
 
