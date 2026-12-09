@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- ADR 0172, step 1: every course's atoms and their hosts, for the owner, 2026-12-09. The data (atoms.json) is
+     docs/review-2026-12-09-atoms.md's, from `nabu atoms <course> --json` on branch ccr-759ad4b5-bmep9o (b4ca712d5).
+     Published as artifact 5c6c2020-baf0-4662-af92-c2408e0f235f. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 0172: the atoms counted</title>
+<meta name="claude:search" content="A report on how many grammatical and spelling rule pieces (atoms: endings, sound changes, spellings) each of fourteen language courses writes on at least two words per learning track. A bar per course shows how many atoms are covered, short of sentences, short of words or never possible; below, findings, two open questions and a searchable table of every atom that falls short. A measurement report, like a coverage report for course content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Naskh+Arabic&family=Noto+Sans+Hebrew&family=Noto+Sans+Devanagari&display=swap">
+<style>
+/* VOICE  work: a measurement the owner reads before anything is built; the finding first, then the questions, then every row
+   IDEA   a course's coverage sheet: for each atom, the words a lesson writes it on, the words a card could still ask it on
+   PICTURE one bar per course, each atom on each track a slot: covered, short of sentences, short of a word, no word at all
+   COLOUR Nabu's explainer tokens (the eight-questions page): green covered, ochre sentences, rust one word, red no word
+   TYPE   Noto Sans 800 + Noto Sans; Naskh, Hebrew and Devanagari faces for hosts in their scripts
+   LAYOUT green band with the finding and the bars; findings; two questions side by side; the explorer, a course at a time */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161614);--surface:light-dark(#fff,#211f1c);--ink:light-dark(#1d1d1b,#edebe5);--mute:light-dark(#55534e,#bab6ac);--rule:light-dark(#d8d5cc,#3d3a34);--panel:light-dark(#efede6,#2a2824);--teal:light-dark(#1f6b4f,#74cfa3);--tealbg:light-dark(#e3f1ea,#173427);--hot:light-dark(#b4531b,#f4a76f);--hotbg:light-dark(#f9e7da,#3b2617);--warn:light-dark(#b88a00,#f2cf6b);--warnbg:light-dark(#fbe3a3,#463b12);--red:light-dark(#a3241a,#f19a90);--redbg:light-dark(#f8e1de,#3d1d19);--band:light-dark(#1f6b4f,#10291f);--band-ink:#fff;--band-muted:light-dark(#cfe6da,#a9cdb9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans","Noto Naskh Arabic","Noto Sans Hebrew","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2,h3{font-weight:800;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px);margin-block-end:14px}
+h3{font-size:17px;font-weight:600;margin-block:0 6px}
+p{margin-block:0 12px;max-width:70ch}
+.mute{color:var(--mute)}
+code{font:13.5px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px;border-radius:4px;unicode-bidi:isolate}
+.hero{background:var(--band);color:var(--band-ink)}
+.hero .lede{font-size:18px;max-width:58ch;margin-block:16px 0}
+.hero .asof{color:var(--band-muted);font-size:14px;margin-block:14px 0}
+.hero code{background:rgb(255 255 255/.14);color:var(--band-ink)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
+@media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);color:var(--ink);border-radius:14px;padding:16px 18px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;color:inherit;text-decoration:none;border-radius:6px}
+.bar:hover .track,.bar:focus-visible .track{outline:2px solid var(--teal);outline-offset:2px}
+.bar b{font-weight:600}
+.track{display:flex;block-size:18px;border-radius:4px;overflow:hidden;background:var(--panel)}
+.track i{display:block;block-size:100%}
+.s-ok{background:var(--teal)}.s-sentences{background:var(--warn)}.s-one-word{background:var(--hot)}.s-no-word{background:var(--red)}.s-story-only{background:var(--mute)}
+.bar .n{text-align:end;font-variant-numeric:tabular-nums;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-block-start:12px}
+.key span::before{content:"";display:inline-block;inline-size:12px;block-size:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+section{border-block-end:1px solid var(--rule)}
+ol.find{padding-inline-start:22px;max-width:78ch;margin:0}
+ol.find li{margin-block-end:10px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;margin-block-end:8px;background:var(--tealbg);color:var(--teal)}
+.opt ul{margin:8px 0 0;padding-inline-start:20px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-block:4px 14px}
+.tabs button,.chk{font:inherit;font-size:14px;min-block-size:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.tabs button[aria-pressed=true] .mute{color:inherit;opacity:.8}
+.tabs button:focus-visible,.chk:focus-within,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-block-end:12px}
+.chk{display:inline-flex;align-items:center;gap:6px}
+input[type=search]{font:inherit;font-size:16px;min-block-size:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);inline-size:min(100%,22em)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px 24px;font-size:14.5px;margin-block-end:16px}
+.facts div{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.facts b{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.sum{font-size:14px;margin-block-end:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;inline-size:100%}
+th,td{padding:7px 10px;border-block-end:1px solid var(--rule);text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+.st{display:inline-block;padding:0 7px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.st.ok{background:var(--tealbg);color:var(--teal)}.st.sentences{background:var(--warnbg);color:light-dark(#6b5000,var(--warn))}.st.one-word{background:var(--hotbg);color:var(--hot)}.st.no-word{background:var(--redbg);color:var(--red)}.st.story-only,.st.x{background:var(--panel);color:var(--mute)}
+.cnt{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;color:var(--mute)}
+.hosts{font-size:13px}
+.more{margin-block-start:10px}
+.more button{font:inherit;font-size:14px;min-block-size:44px;padding:6px 14px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;inline-size:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:inline-size .4s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap heroGrid">
+  <div>
+   <h1>The atoms counted: only uz is covered, and the class tables hold nine tenths of what is missing</h1>
+   <p class="lede">Step 1 of ADR 0172: every course's allomorphs, rewrites, spellings and readings, with the lesson words each track writes them on and the words a card could still ask them on. Ruled: two words a track. uz alone has every allomorph there. chg's shortfall is mostly sentences over words it already has; the other courses lack words about as often as sentences; and sk, grc, hbo, es and mr, whose endings are chosen by inflection class, hold 1,947 of the 2,214 short slots, many in classes with no member taught.</p>
+   <p class="asof">2026-12-09. Report only: no course, bundle or learner state changed. Command: <code>nabu atoms &lt;course&gt;</code>. Full tables: docs/review-2026-12-09-atoms.md.</p>
+  </div>
+  <div class="card" aria-labelledby="pic-h">
+   <h3 id="pic-h">Each atom on each track, by what it lacks</h3>
+   <p class="mute" style="font-size:13.5px;margin:0 0 10px">Allomorphs, rewrites and spellings, each atom once per track it belongs to; the number is those on two words, of all. Select a course to open it below.</p>
+   <div class="bars" id="bars"><p class="mute">Loading the counts…</p></div>
+   <div class="key">
+    <span style="--c:var(--teal)">two words or more</span>
+    <span style="--c:var(--warn)">sentences missing</span>
+    <span style="--c:var(--hot)">one possible word</span>
+    <span style="--c:var(--red)">no word</span>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band"><div class="wrap">
+ <h2>What it found</h2>
+ <ol class="find">
+  <li><b>uz has every allomorph on two words of each track</b> (today's edits), but not its rewrites: voicing (yurak → yuragi; q → gʻ) is on no main-track lesson word, and vowel drop on no closed-first one. Two or three words of each track could take them: four sentences on the main track, five on the other.</li>
+  <li><b>chg, the pilot: 33 allomorph and rewrite atoms short on some track, nearly all for want of sentences.</b> The aorist participle's three allomorphs are written on one word between them, though 10 to 23 words could take each. A few need words: man and san's own forms, the copula's -lAr after the second person, the fleeting y of su. Its 45 spelling atoms are mostly covered.</li>
+  <li><b>The class tables dwarf everything else.</b> sk has 527 allomorph atoms, grc 412, hbo 150, es 140, mr 99: an ending per class (or per lemma ending: es -ar/-er/-ir, grc -ος/-ομαι) per cell. Most of their "no word" atoms are a class no word on the track belongs to. sk's sound-conditioned endings mostly read the stem's shape with its gender, a class in effect.</li>
+  <li><b>A base's own allomorph has one possible host: itself.</b> apc's nine teens (khamsta3sh before a noun, khamsta3shar before a numeral), chg's man and san, four in hbo, one in fa. No course can write one on two words.</li>
+  <li><b>Repeated alternations, step 2's work:</b> uz one on eleven lexemes (a suffix's vowel dropped after a vowel), chg the same on six, fa two (the clitics after a vowel or silent h, fourteen; the person endings, five), apc the teens; sk five and grc three, each a class table stated ending by ending.</li>
+  <li><b>Spelling atoms exist only where a script writes one sound several ways by context:</b> uz-Cyrl (е, э), chg, apc, fa, hbo, mr, grc. The rest state one rule per text: the alphabet's (ADR 0149).</li>
+  <li><b>The reading side is mostly lexical.</b> Only schluessel and tiberian state their relation to a script. chg's 71 reading atoms are 59 free relations, mostly scribes' twin letters, which are the lexeme's (§5); of the fixed ones only ل read d (ad-din) and غ read q fall short. hbo's relation passes over the points, so its 79 are read off the consonants alone and say nothing yet. yue reads 14 characters two ways and lzh about ten: each the lexeme's own.</li>
+ </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Two questions before the courses are written up</h2>
+ <div class="opts">
+  <div class="opt"><span class="tag">Class-conditioned endings</span>
+   <h3>Is the atom the ending in a class, or the class?</h3>
+   <p>The ruling makes each ending in each class an atom with two hosts a track: some 500 in sk alone, many in classes with no member taught. Treating the class as the pattern learners extend to a new member makes it the unit with two hosts (sk: two dozen named classes, plus the patterns shape and gender pick).</p>
+   <ul><li>Per ending: the most words and sentences, every cell asked.</li><li>Per class: two members of each class a track, the cells shared.</li></ul>
+  </div>
+  <div class="opt"><span class="tag">A base's own forms</span>
+   <h3>What becomes of apc's teens, chg's man and san?</h3>
+   <p>An allomorph a base chooses for itself is written on one word by nature. Restated in step 2 as one alternation (a teen before a noun), the nine teens become nine hosts of one atom; left as they are, they are the lexeme's to learn, not a rule's.</p>
+   <ul><li>Restate where several bases share the choice (the teens).</li><li>Leave a lone base's choice (man, san) to the lexeme.</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="explore"><div class="wrap">
+ <h2>Every atom short of two words</h2>
+ <div class="tabs" id="courses" role="group" aria-label="Course"></div>
+ <div id="facts" class="facts"></div>
+ <div class="tabs" id="kinds" role="group" aria-label="Kind of atom"></div>
+ <div class="filters">
+  <input type="search" id="q" placeholder="Search atoms or hosts" aria-label="Search atoms or hosts" autocomplete="off">
+  <label class="chk"><input type="checkbox" value="sentences" checked> sentences missing</label>
+  <label class="chk"><input type="checkbox" value="one-word" checked> one possible word</label>
+  <label class="chk"><input type="checkbox" value="no-word" checked> no word</label>
+  <label class="chk"><input type="checkbox" value="story-only" checked> stories only</label>
+ </div>
+ <p class="sum" id="sum"></p>
+ <div class="scroll"><table class="stack" id="tbl"><thead></thead><tbody></tbody></table></div>
+ <div class="more" id="more"></div>
+ <p class="mute" style="font-size:13.5px;margin-block-start:14px">A cell reads: what the track lacks; lesson words written · story words · words a card could ask (askable is not counted for readings, pinned per word); up to three hosts. An atom whose lexeme a track does not introduce shows –.</p>
+</div></section>
+
+<script>
+{
+const NAMES={allomorph:"Allomorphs",rule:"Rewrites",spell:"Spellings",reading:"Readings"};
+const ST={ok:"two words","sentences":"sentences","one-word":"one word","no-word":"no word","story-only":"stories only","-":"–"};
+const PAGE=200;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D=null,course=null,kind=null,shown=PAGE;
+const $=id=>document.getElementById(id);
+function slots(c){const t={ok:0,sentences:0,"one-word":0,"no-word":0,"story-only":0};for(const k of c.kinds){if(k.kind==="reading")continue;for(const p of Object.values(k.tracks))for(const s in t)t[s]+=p[s]||0}return t}
+function drawBars(){
+ const rows=D.courses.map(c=>[c,slots(c)]);
+ $("bars").innerHTML=rows.map(([c,t])=>{const n=Object.values(t).reduce((a,b)=>a+b,0);
+  const seg=["ok","sentences","one-word","no-word","story-only"].map(s=>t[s]?`<i class="s-${s}" style="inline-size:${(t[s]/n*100).toFixed(2)}%" title="${ST[s]}: ${t[s]}"></i>`:"").join("");
+  return `<a class="bar" href="#${esc(c.id)}" aria-label="${esc(c.id)}: ${t.ok} of ${n} covered"><b>${esc(c.id)}</b><span class="track">${seg}</span><span class="n">${n?t.ok+"/"+n:"none"}</span></a>`}).join("");
+}
+function facts(c){
+ const f=[];
+ if(c.conditioned&&Object.keys(c.conditioned).length)f.push(["Allomorphs chosen by",Object.entries(c.conditioned).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(k)} ${v}`).join(", ")]);
+ for(const a of c.alternations)f.push([`Repeated on ${a.n} lexemes`,`<code dir="ltr">${a.conditions.map(esc).join(" · ")}${a.more?" … +"+a.more:""}</code><br>${a.lexemes.map(esc).join(", ")}`]);
+ if(c.own.length)f.push(["A base's own allomorphs",c.own.map(esc).join(", ")]);
+ const poly=Object.entries(c.polyphones||{}).filter(([,n])=>n);
+ if(poly.length)f.push(["Read more than one way (lexical)",poly.map(([s,n])=>`${esc(s)}: ${n}`).join(", ")]);
+ if(c.plainSpell.length)f.push(["One rule per text",c.plainSpell.map(esc).join(", ")]);
+ if(!c.kinds.length)f.push(["Atoms","none: nothing inflects, and its scripts state one rule per text"]);
+ $("facts").innerHTML=f.map(([h,b])=>`<div><b>${h}</b>${b}</div>`).join("");
+}
+function tabs(){
+ $("courses").innerHTML=D.courses.map(c=>`<button type="button" data-c="${esc(c.id)}" aria-pressed="${c.id===course.id}">${esc(c.id)}</button>`).join("");
+ $("kinds").innerHTML=course.kinds.map(k=>`<button type="button" data-k="${esc(k.kind)}" aria-pressed="${k.kind===kind}">${NAMES[k.kind]||esc(k.kind)} <span class="mute">${k.gaps.length}/${k.atoms}</span></button>`).join("");
+}
+function table(){
+ const k=course.kinds.find(x=>x.kind===kind);const thead=$("tbl").tHead,tbody=$("tbl").tBodies[0];
+ if(!k){thead.innerHTML="";tbody.innerHTML="";$("sum").textContent="No atoms: nothing in this course inflects, and its scripts state one rule per text.";$("more").innerHTML="";return}
+ const want=new Set([...document.querySelectorAll(".filters input[type=checkbox]:checked")].map(i=>i.value));
+ const q=$("q").value.trim().toLowerCase();
+ const rows=k.gaps.filter(r=>r.slice(1).some(t=>want.has(t[0]))&&(!q||r[0].toLowerCase().includes(q)||r.slice(1).some(t=>t[4].some(h=>h.toLowerCase().includes(q)))));
+ if(!k.gaps.length){thead.innerHTML="";tbody.innerHTML="";$("sum").textContent=`Every one of the ${k.atoms} is on two lesson words of each track it belongs to.`;$("more").innerHTML="";return}
+ thead.innerHTML=`<tr><th>Atom</th>${course.tracks.map(t=>`<th>${esc(t)}</th>`).join("")}</tr>`;
+ tbody.innerHTML=rows.slice(0,shown).map(r=>`<tr><td><code dir="ltr">${esc(r[0])}</code></td>${r.slice(1).map(t=>t[0]==="-"?`<td><span class="st x">–</span></td>`:`<td><span class="st ${esc(t[0])}">${ST[t[0]]||esc(t[0])}</span> <span class="cnt">${t[1]} · ${t[2]} · ${kind==="reading"?"–":t[3]}</span>${t[4].length?`<div class="hosts">${t[4].map(h=>`<code dir="ltr">${esc(h)}</code>`).join(" ")}</div>`:""}</td>`).join("")}</tr>`).join("");
+ const per=course.tracks.map((t,i)=>{const p=k.tracks[t];return `${esc(t)}: ${p.ok} of ${k.atoms-p["-"]} on two words`}).join("; ");
+ $("sum").innerHTML=`${k.atoms} ${NAMES[kind].toLowerCase()} in ${esc(course.id)}; ${per}. Showing ${Math.min(rows.length,shown)} of ${rows.length} short on some track.`;
+ $("more").innerHTML=rows.length>shown?`<button type="button" id="moreBtn">Show ${Math.min(PAGE,rows.length-shown)} more</button>`:"";
+}
+function open(id,scroll){
+ const c=D.courses.find(x=>x.id===id)||D.courses[0];course=c;kind=(c.kinds[0]||{}).kind||null;shown=PAGE;
+ tabs();facts(c);table();if(scroll)$("explore").scrollIntoView({block:"start"});
+}
+function route(scroll){const h=decodeURIComponent(location.hash.slice(1));open(D.courses.some(c=>c.id===h)?h:"chg",scroll&&!!h)}
+$("courses").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(b){history.replaceState(null,"","#"+b.dataset.c);open(b.dataset.c,false)}});
+$("kinds").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){kind=b.dataset.k;shown=PAGE;tabs();table()}});
+document.querySelector(".filters").addEventListener("input",()=>{shown=PAGE;table()});
+$("more").addEventListener("click",e=>{if(e.target.id==="moreBtn"){shown+=PAGE;table()}});
+window.addEventListener("hashchange",()=>{if(D)route(true)});
+fetch("atoms.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;drawBars();route(false)}).catch(()=>{$("bars").innerHTML='<p class="mute">The counts could not be loaded.</p>'});
+}
+</script>
+</body>
+</html>
