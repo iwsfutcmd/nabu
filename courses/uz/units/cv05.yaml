@@ -331,6 +331,80 @@ sentences:
   provenance:
     author: llm:claude@uz-closed-first-v1
     status: draft
+- id: s.cv05.16
+  node: uz.cv05.morning
+  forms:
+    uz-Latn/standard:
+      text: Men ishlay olaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ishlay, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: cvb-a, surface: y}]}, {surface: olaman, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: '[Men] ishlay olaman'
+    uz-Cyrl/standard:
+      text: Мен ишлай оламан.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ишлай, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: cvb-a, surface: й}]}, {surface: оламан, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: '[Мен] ишлай оламан'
+  translations:
+    en: |-
+      I can work.
+      I('m| am) able to work.
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
+- id: s.cv05.17
+  node: uz.cv05.morning
+  forms:
+    uz-Latn/standard:
+      text: Men tushlikkacha ishlayman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: tushlikkacha, lexemes: [{lexeme: tushlik, surface: tushlik, base: true}, {lexeme: term, surface: kacha}]}, {surface: ishlayman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: '[Men] tushlikkacha ishlayman'
+    uz-Cyrl/standard:
+      text: Мен тушликкача ишлайман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: тушликкача, lexemes: [{lexeme: tushlik, surface: тушлик, base: true}, {lexeme: term, surface: кача}]}, {surface: ишлайман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: '[Мен] тушликкача ишлайман'
+  translations:
+    en: |-
+      I work (until|till|up to) lunch.
+      I('ll| will) work (until|till|up to) lunch.
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
+- id: s.cv05.18
+  node: uz.cv05.evening
+  forms:
+    uz-Latn/standard:
+      text: Bugun ishlaylik.
+      tokens: [{surface: Bugun, lexeme: bugun}, {surface: ishlaylik, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: opt-1pl, surface: ylik}]}]
+      reverse: Bugun ishlaylik
+    uz-Cyrl/standard:
+      text: Бугун ишлайлик.
+      tokens: [{surface: Бугун, lexeme: bugun}, {surface: ишлайлик, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: opt-1pl, surface: йлик}]}]
+      reverse: Бугун ишлайлик
+  translations:
+    en: |-
+      Let's work today.
+      Today let's work.
+      Let us work today.
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
+- id: s.cv05.19
+  node: uz.cv05.evening
+  forms:
+    uz-Latn/standard:
+      text: Ishlash kerak.
+      tokens: [{surface: Ishlash, lexemes: [{lexeme: ishlamoq, surface: Ishla, base: true}, {lexeme: vn, surface: sh}]}, {surface: kerak, lexeme: kerak}]
+      reverse: Ishlash kerak
+    uz-Cyrl/standard:
+      text: Ишлаш керак.
+      tokens: [{surface: Ишлаш, lexemes: [{lexeme: ishlamoq, surface: Ишла, base: true}, {lexeme: vn, surface: ш}]}, {surface: керак, lexeme: kerak}]
+      reverse: Ишлаш керак
+  translations:
+    en: |-
+      One (has to|must) work.
+      It is necessary to work.
+      Work is necessary.
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
 stories:
 - id: uz.story.cv05
   node: uz.cv05.story

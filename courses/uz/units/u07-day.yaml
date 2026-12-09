@@ -640,6 +640,49 @@ sentences:
       The bus goes (as far as|up to) the village.
       The bus runs (as far as|up to) the village.
       The bus will go (as far as|up to) the village.
+- id: s.day.37
+  node: uz.day.work
+  forms:
+    uz-Latn/standard:
+      text: Tushlikka osh yeyman.
+      tokens: [{surface: Tushlikka, lexemes: [{lexeme: tushlik, surface: Tushlik, base: true}, {lexeme: dat, surface: ka}]}, {surface: osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: yeyman, lexemes: [{lexeme: yemoq, surface: ye, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: '[Men] tushlikka osh yeyman'
+    uz-Cyrl/standard:
+      text: Тушликка ош ейман.
+      tokens: [{surface: Тушликка, lexemes: [{lexeme: tushlik, surface: Тушлик, base: true}, {lexeme: dat, surface: ка}]}, {surface: ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: ейман, lexemes: [{lexeme: yemoq, surface: е, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: '[Мен] тушликка ош ейман'
+  translations:
+    en: I(| will|'ll) (eat|have) (plov|pilaf|palov) for lunch.
+- id: s.day.38
+  node: uz.day.evening
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    uz-Latn/standard:
+      text: Kitob oʻqing.
+      tokens: [{surface: Kitob, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: oʻqing, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: imp, surface: ng}]}]
+      reverse: Kitob oʻqing
+    uz-Cyrl/standard:
+      text: Китоб ўқинг.
+      tokens: [{surface: Китоб, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: ўқинг, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: imp, surface: нг}]}]
+      reverse: Китоб ўқинг
+  translations:
+    en: |-
+      Read a book.
+      Please read a book.
+- id: s.day.39
+  node: uz.day.week
+  forms:
+    uz-Latn/standard:
+      text: Dushanbadan jumagacha ishlayman.
+      tokens: [{surface: Dushanbadan, lexemes: [{lexeme: dushanba, surface: Dushanba, base: true}, {lexeme: abl, surface: dan}]}, {surface: jumagacha, lexemes: [{lexeme: juma, surface: juma, base: true}, {lexeme: term, surface: gacha}]}, {surface: ishlayman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: '[Men] dushanbadan jumagacha ishlayman'
+    uz-Cyrl/standard:
+      text: Душанбадан жумагача ишлайман.
+      tokens: [{surface: Душанбадан, lexemes: [{lexeme: dushanba, surface: Душанба, base: true}, {lexeme: abl, surface: дан}]}, {surface: жумагача, lexemes: [{lexeme: juma, surface: жума, base: true}, {lexeme: term, surface: гача}]}, {surface: ишлайман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: '[Мен] душанбадан жумагача ишлайман'
+  translations:
+    en: I work from Monday (to|till|until|through) Friday.
 stories:
 - id: uz.story.day
   node: uz.day.story

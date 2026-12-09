@@ -25,6 +25,7 @@ nodes:
   - lexeme:arzon
   - lexeme:sotuvchi
   - lexeme:sotmoq
+  - lexeme:qoshiq
   - lexeme:boshqa
 - id: uz.cv06.vegetables
   kind: lesson
@@ -340,6 +341,24 @@ sentences:
       Onions are cheaper.
   provenance:
     author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.17
+  node: uz.cv06.buy
+  forms:
+    uz-Latn/standard:
+      text: Qoshiqqa qancha soʻm beraman?
+      tokens: [{surface: Qoshiqqa, lexemes: [{lexeme: qoshiq, surface: Qoshiq, base: true}, {lexeme: dat, surface: qa}]}, {surface: qancha, lexeme: qancha}, {surface: soʻm, lexemes: [{lexeme: som, base: true}, {lexeme: nom}]}, {surface: beraman, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: 'Qoshiqqa qancha [soʻm] beraman'
+    uz-Cyrl/standard:
+      text: Қошиққа қанча сўм бераман?
+      tokens: [{surface: Қошиққа, lexemes: [{lexeme: qoshiq, surface: Қошиқ, base: true}, {lexeme: dat, surface: қа}]}, {surface: қанча, lexeme: qancha}, {surface: сўм, lexemes: [{lexeme: som, base: true}, {lexeme: nom}]}, {surface: бераман, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: 'Қошиққа қанча [сўм] бераман'
+  translations:
+    en: |-
+      How much do I pay for the spoon?
+      How many (som|soums) do I pay for the spoon?
+  provenance:
+    author: llm:claude@adr-0172
     status: draft
 stories:
 - id: uz.story.cv06

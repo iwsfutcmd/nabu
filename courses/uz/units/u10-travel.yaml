@@ -11,7 +11,7 @@ nodes:
 - {id: uz.travel.plans, kind: lesson, introduces: ['lexeme:sayohat', 'lexeme:buxoro', 'lexeme:kelasi', 'lexeme:xiva']}
 - {id: uz.travel.tickets, kind: lesson, introduces: ['lexeme:poyezd', 'lexeme:bilet', 'lexeme:samolyot']}
 - {id: uz.travel.hotel, kind: lesson, introduces: ['lexeme:mehmonxona']}
-- {id: uz.travel.back, kind: lesson, introduces: ['lexeme:otmoq', 'lexeme:rasm', 'lexeme:yol', 'lexeme:oq']}
+- {id: uz.travel.back, kind: lesson, introduces: ['lexeme:otmoq', 'lexeme:rasm', 'lexeme:yol', 'lexeme:oq', 'lexeme:qirgoq']}
 - {id: uz.travel.story, kind: story}
 sentences:
 - id: s.travel.1
@@ -618,6 +618,19 @@ sentences:
         Йўлингиз оқ бўлсин
   translations:
     en: (Have a good trip|Have a nice trip|Bon voyage|Safe travels|Have a safe trip)!
+- id: s.travel.35
+  node: uz.travel.back
+  forms:
+    uz-Latn/standard:
+      text: Qirgʻoqqacha piyoda boramiz.
+      tokens: [{surface: Qirgʻoqqacha, lexemes: [{lexeme: qirgoq, surface: Qirgʻoq, base: true}, {lexeme: term, surface: qacha}]}, {surface: piyoda, lexeme: piyoda}, {surface: boramiz, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: '[Biz] qirgʻoqqacha piyoda boramiz'
+    uz-Cyrl/standard:
+      text: Қирғоққача пиёда борамиз.
+      tokens: [{surface: Қирғоққача, lexemes: [{lexeme: qirgoq, surface: Қирғоқ, base: true}, {lexeme: term, surface: қача}]}, {surface: пиёда, lexeme: piyoda}, {surface: борамиз, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: '[Биз] қирғоққача пиёда борамиз'
+  translations:
+    en: We(| will|'ll) walk (as far as|up to|to) the shore.
 stories:
 - id: uz.story.travel
   node: uz.travel.story

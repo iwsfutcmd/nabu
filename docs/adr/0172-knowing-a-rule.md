@@ -106,16 +106,21 @@ Ruled (questions 1 and 2): the atom is the unit of memory, and its name is deriv
   -kacha; the closed-first track none of the three. Fixed on 2026-12-09: *qishloq* "village" (u06's town lesson,
   cv04's), *Men qishloqqa boraman*, *Avtobus qishloqqacha boradi*, *Men tushlikkacha ishlayman* (main), *U meni
   koʻrdi* (both tracks), *Siz meni tushundingizmi?* (main), *Men seni tushundim* (closed-first), in both scripts.
-  Every atom of a lexeme either track teaches is now written on at least one word. On one word only, still:
-  main acc -i, dat -ka and -qa, gen -ing, imp -ng, poss-1pl -imiz and -miz, term's three; closed-first dat -qa, term's
-  three, cvb-a -y, cvb-b -b, opt-1pl -ylik, poss-1pl -miz, poss-2sg -ing, vn -sh. The new sentences have no clips
+  Then, under the two-word ruling (below), the one-word atoms got a second word each: *qoshiq* "spoon" for -qa
+  (*Qoshiqqa qancha pul beraman?*), *qirgʻoq* "shore" for -qacha (a spoon has no "as far as"); on the main track
+  *sen* (*seni*, *sening*: acc -i and gen -ing come only after men and sen) and with it the 2sg possessive, written
+  on two words a shape (*isming*, *doʻsting*; *opang*, *xonang*); every other atom a word the track had taught
+  (*tushlikka*, *oʻqing*, *maktabimiz*, *oshxonamiz*, *jumagacha*, *parkkacha*; *ishlay*, *ishlab*, *ishlaylik*,
+  *ishlash*, *uying*, *bekatgacha*, *tushlikkacha*). 23 sentences in both scripts; every allomorph of a lexeme
+  either track teaches is now written on two words or more of that track's lessons. Rewrite branches (uz's
+  voicing, vowel drop) are not counted yet: that waits for step 1's report. None of the new sentences has a clip
   yet (Navoiy; their listening cards wait for them).
 - **Two words a lesson, at least** (ruled, question 3): every atom is written on two hosts by the lessons of each
   track that teaches it, so the meet card can align two words the learner knows against a competitor, and
   memorizing one form is never mistaken for the rule. Where the course has too few candidates (uz had one noun
   ending in k for -kacha, none in q), words and sentences are added; never the threshold lowered for a course.
-  `rule.single-host` is a warning now and an error with `rule.unexercised`. uz's one-word atoms (above) are the
-  first list.
+  `rule.single-host` is a warning now and an error with `rule.unexercised`. uz's one-word atoms (above) were the
+  first list, fixed the same day.
 
 ### 2. Knowing a rule is producing it on a host one has never seen it on
 

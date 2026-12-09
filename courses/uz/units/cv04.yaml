@@ -386,6 +386,22 @@ sentences:
   provenance:
     author: llm:claude@adr-0172
     status: draft
+- id: s.cv04.18
+  node: uz.cv04.way
+  forms:
+    uz-Latn/standard:
+      text: Bekatgacha piyoda boraman.
+      tokens: [{surface: Bekatgacha, lexemes: [{lexeme: bekat, surface: Bekat, base: true}, {lexeme: term, surface: gacha}]}, {surface: piyoda, lexeme: piyoda}, {surface: boraman, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: '[Men] bekatgacha piyoda boraman'
+    uz-Cyrl/standard:
+      text: Бекатгача пиёда бораман.
+      tokens: [{surface: Бекатгача, lexemes: [{lexeme: bekat, surface: Бекат, base: true}, {lexeme: term, surface: гача}]}, {surface: пиёда, lexeme: piyoda}, {surface: бораман, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: '[Мен] бекатгача пиёда бораман'
+  translations:
+    en: I(| will|'ll) walk (as far as|up to|to) the (stop|station).
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
 stories:
 - id: uz.story.cv04
   node: uz.cv04.story

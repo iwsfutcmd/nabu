@@ -377,6 +377,25 @@ sentences:
   provenance:
     author: llm:claude@adr-0172
     status: draft
+- id: s.cv07.18
+  node: uz.cv07.friends
+  forms:
+    uz-Latn/standard:
+      text: Ishlab charchadim.
+      tokens: [{surface: Ishlab, lexemes: [{lexeme: ishlamoq, surface: Ishla, base: true}, {lexeme: cvb-b, surface: b}]}, {surface: charchadim, lexemes: [{lexeme: charchamoq, surface: charcha, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: '[Men] ishlab charchadim'
+    uz-Cyrl/standard:
+      text: Ишлаб чарчадим.
+      tokens: [{surface: Ишлаб, lexemes: [{lexeme: ishlamoq, surface: Ишла, base: true}, {lexeme: cvb-b, surface: б}]}, {surface: чарчадим, lexemes: [{lexeme: charchamoq, surface: чарча, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: '[Мен] ишлаб чарчадим'
+  translations:
+    en: |-
+      I('m| am) tired from working.
+      I worked and got tired.
+      I got tired from work.
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
 stories:
 - id: uz.story.cv07
   node: uz.cv07.story

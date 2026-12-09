@@ -531,6 +531,19 @@ sentences:
       I('m| am) going to the village.
       I('ll| will) go to the village.
       I go to the village.
+- id: s.city.34
+  node: uz.city.go
+  forms:
+    uz-Latn/standard:
+      text: Maktabimiz katta.
+      tokens: [{surface: Maktabimiz, lexemes: [{lexeme: maktab, surface: Maktab, base: true}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: '[Bizning] maktabimiz katta'
+    uz-Cyrl/standard:
+      text: Мактабимиз катта.
+      tokens: [{surface: Мактабимиз, lexemes: [{lexeme: maktab, surface: Мактаб, base: true}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: '[Бизнинг] мактабимиз катта'
+  translations:
+    en: Our school is (big|large).
 stories:
 - id: uz.story.city
   node: uz.city.story

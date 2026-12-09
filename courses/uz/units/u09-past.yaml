@@ -8,7 +8,7 @@ cefr: A2
 nodes:
 - {id: uz.past.went, kind: lesson, introduces: ['lexeme:past', 'lexeme:past-1sg', 'lexeme:kecha', 'lexeme:past-2', 'lexeme:past-1pl', 'lexeme:kino', 'lexeme:p3']}
 - {id: uz.past.did, kind: lesson, introduces: ['lexeme:dost', 'lexeme:kormoq', 'lexeme:uchrashmoq']}
-- {id: uz.past.understand, kind: lesson, introduces: ['lexeme:tushunmoq', 'lexeme:bilmoq']}
+- {id: uz.past.understand, kind: lesson, introduces: ['lexeme:tushunmoq', 'lexeme:bilmoq', 'lexeme:sen', 'lexeme:poss-2sg']}
 - {id: uz.past.feel, kind: lesson, introduces: ['lexeme:charchamoq', 'lexeme:toymoq', 'lexeme:erta', 'lexeme:kech', 'lexeme:ketmoq']}
 - {id: uz.past.when, kind: lesson, introduces: ['lexeme:qachon', 'lexeme:otgan', 'lexeme:yil', 'lexeme:qaytmoq', 'lexeme:park']}
 - {id: uz.past.was, kind: lesson, introduces: ['lexeme:edi']}
@@ -619,6 +619,98 @@ sentences:
       reverse: '[Сиз] мени тушундингизми'
   translations:
     en: Did you understand me?
+- id: s.past.36
+  node: uz.past.understand
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    uz-Latn/standard:
+      text: Men seni tushundim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: seni, lexemes: [{lexeme: sen, surface: sen, base: true}, {lexeme: acc, surface: i}]}, {surface: tushundim, lexemes: [{lexeme: tushunmoq, surface: tushun, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: '[Men] seni tushundim'
+    uz-Cyrl/standard:
+      text: Мен сени тушундим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: сени, lexemes: [{lexeme: sen, surface: сен, base: true}, {lexeme: acc, surface: и}]}, {surface: тушундим, lexemes: [{lexeme: tushunmoq, surface: тушун, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: '[Мен] сени тушундим'
+  translations:
+    en: |-
+      I understood you.
+      I understand you.
+- id: s.past.37
+  node: uz.past.understand
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    uz-Latn/standard:
+      text: Sening isming nima?
+      tokens: [{surface: Sening, lexemes: [{lexeme: sen, surface: Sen, base: true}, {lexeme: gen, surface: ing}]}, {surface: isming, lexemes: [{lexeme: ism, surface: ism, base: true}, {lexeme: poss-2sg, surface: ing}, {lexeme: nom}]}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
+      reverse: '[Sening] isming nima'
+    uz-Cyrl/standard:
+      text: Сенинг исминг нима?
+      tokens: [{surface: Сенинг, lexemes: [{lexeme: sen, surface: Сен, base: true}, {lexeme: gen, surface: инг}]}, {surface: исминг, lexemes: [{lexeme: ism, surface: исм, base: true}, {lexeme: poss-2sg, surface: инг}, {lexeme: nom}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
+      reverse: '[Сенинг] исминг нима'
+  translations:
+    en: What('s| is) your name?
+- id: s.past.38
+  node: uz.past.understand
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    uz-Latn/standard:
+      text: Doʻsting kim?
+      tokens: [{surface: Doʻsting, lexemes: [{lexeme: dost, surface: Doʻst, base: true}, {lexeme: poss-2sg, surface: ing}, {lexeme: nom}]}, {surface: kim, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}]
+      reverse: '[Sening] doʻsting kim'
+    uz-Cyrl/standard:
+      text: Дўстинг ким?
+      tokens: [{surface: Дўстинг, lexemes: [{lexeme: dost, surface: Дўст, base: true}, {lexeme: poss-2sg, surface: инг}, {lexeme: nom}]}, {surface: ким, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}]
+      reverse: '[Сенинг] дўстинг ким'
+  translations:
+    en: Who('s| is) your friend?
+- id: s.past.39
+  node: uz.past.understand
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    uz-Latn/standard:
+      text: Opang bormi?
+      tokens: [{surface: Opang, lexemes: [{lexeme: opa, surface: Opa, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: bormi, lexemes: [{lexeme: bor, surface: bor, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: '[Sening] opang bormi'
+    uz-Cyrl/standard:
+      text: Опанг борми?
+      tokens: [{surface: Опанг, lexemes: [{lexeme: opa, surface: Опа, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: борми, lexemes: [{lexeme: bor, surface: бор, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: '[Сенинг] опанг борми'
+  translations:
+    en: |-
+      Do you have an (older|elder|big) sister?
+      Have you got an (older|elder|big) sister?
+- id: s.past.40
+  node: uz.past.understand
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    uz-Latn/standard:
+      text: Xonang katta.
+      tokens: [{surface: Xonang, lexemes: [{lexeme: xona, surface: Xona, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: '[Sening] xonang katta'
+    uz-Cyrl/standard:
+      text: Хонанг катта.
+      tokens: [{surface: Хонанг, lexemes: [{lexeme: xona, surface: Хона, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: '[Сенинг] хонанг катта'
+  translations:
+    en: Your room is (big|large).
+- id: s.past.41
+  node: uz.past.when
+  forms:
+    uz-Latn/standard:
+      text: Parkkacha piyoda bordik.
+      tokens: [{surface: Parkkacha, lexemes: [{lexeme: park, surface: Park, base: true}, {lexeme: term, surface: kacha}]}, {surface: piyoda, lexeme: piyoda}, {surface: bordik, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: past, surface: di}, {lexeme: past-1pl, surface: k}]}]
+      reverse: '[Biz] parkkacha piyoda bordik'
+    uz-Cyrl/standard:
+      text: Парккача пиёда бордик.
+      tokens: [{surface: Парккача, lexemes: [{lexeme: park, surface: Парк, base: true}, {lexeme: term, surface: кача}]}, {surface: пиёда, lexeme: piyoda}, {surface: бордик, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1pl, surface: к}]}]
+      reverse: '[Биз] парккача пиёда бордик'
+  translations:
+    en: We walked (as far as|up to|to) the park.
 stories:
 - id: uz.story.past
   node: uz.past.story

@@ -33,6 +33,7 @@ nodes:
   - lexeme:samolyot
   - lexeme:mehmonxona
   - lexeme:yol
+  - lexeme:qirgoq
 - id: uz.cv08.story
   kind: story
 sentences:
@@ -324,6 +325,22 @@ sentences:
       We have a long way to go.
   provenance:
     author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.16
+  node: uz.cv08.trip
+  forms:
+    uz-Latn/standard:
+      text: Qirgʻoqqacha piyoda boramiz.
+      tokens: [{surface: Qirgʻoqqacha, lexemes: [{lexeme: qirgoq, surface: Qirgʻoq, base: true}, {lexeme: term, surface: qacha}]}, {surface: piyoda, lexeme: piyoda}, {surface: boramiz, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: '[Biz] qirgʻoqqacha piyoda boramiz'
+    uz-Cyrl/standard:
+      text: Қирғоққача пиёда борамиз.
+      tokens: [{surface: Қирғоққача, lexemes: [{lexeme: qirgoq, surface: Қирғоқ, base: true}, {lexeme: term, surface: қача}]}, {surface: пиёда, lexeme: piyoda}, {surface: борамиз, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: '[Биз] қирғоққача пиёда борамиз'
+  translations:
+    en: We(| will|'ll) walk (as far as|up to|to) the shore.
+  provenance:
+    author: llm:claude@adr-0172
     status: draft
 stories:
 - id: uz.story.cv08

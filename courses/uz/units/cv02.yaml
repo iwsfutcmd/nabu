@@ -336,6 +336,40 @@ sentences:
   provenance:
     author: llm:claude@uz-closed-first-v1
     status: draft
+- id: s.cv02.17
+  node: uz.cv02.house
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    uz-Latn/standard:
+      text: Uying katta.
+      tokens: [{surface: Uying, lexemes: [{lexeme: uy, surface: Uy, base: true}, {lexeme: poss-2sg, surface: ing}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: '[Sening] uying katta'
+    uz-Cyrl/standard:
+      text: Уйинг катта.
+      tokens: [{surface: Уйинг, lexemes: [{lexeme: uy, surface: Уй, base: true}, {lexeme: poss-2sg, surface: инг}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: '[Сенинг] уйинг катта'
+  translations:
+    en: Your (house|home) is (big|large).
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
+- id: s.cv02.18
+  node: uz.cv02.rooms
+  forms:
+    uz-Latn/standard:
+      text: Oshxonamiz kichik.
+      tokens: [{surface: Oshxonamiz, lexemes: [{lexeme: oshxona, surface: Oshxona, base: true}, {lexeme: poss-1pl, surface: miz}, {lexeme: nom}]}, {surface: kichik, lexeme: kichik}]
+      reverse: '[Bizning] oshxonamiz kichik'
+    uz-Cyrl/standard:
+      text: Ошхонамиз кичик.
+      tokens: [{surface: Ошхонамиз, lexemes: [{lexeme: oshxona, surface: Ошхона, base: true}, {lexeme: poss-1pl, surface: миз}, {lexeme: nom}]}, {surface: кичик, lexeme: kichik}]
+      reverse: '[Бизнинг] ошхонамиз кичик'
+  translations:
+    en: Our kitchen is (small|little).
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
 stories:
 - id: uz.story.cv02
   node: uz.cv02.story

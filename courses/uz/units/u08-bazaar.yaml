@@ -11,7 +11,7 @@ nodes:
 - {id: uz.bazaar.need, kind: lesson, introduces: ['lexeme:kerak', 'lexeme:sabzi', 'lexeme:piyoz', 'lexeme:uchun']}
 - {id: uz.bazaar.like, kind: lesson, introduces: ['lexeme:yoqmoq', 'lexeme:xohlamoq']}
 - {id: uz.bazaar.want, kind: lesson, introduces: ['lexeme:want', 'lexeme:sotmoq', 'lexeme:sotuvchi']}
-- {id: uz.bazaar.pay, kind: lesson, introduces: ['lexeme:boshqa', 'lexeme:hamma', 'lexeme:qancha', 'lexeme:pomidor']}
+- {id: uz.bazaar.pay, kind: lesson, introduces: ['lexeme:boshqa', 'lexeme:hamma', 'lexeme:qancha', 'lexeme:pomidor', 'lexeme:qoshiq']}
 - {id: uz.bazaar.story, kind: story}
 sentences:
 - id: s.bazaar.1
@@ -600,6 +600,21 @@ sentences:
       What would you like?
       What do you want?
       What would you all like?
+- id: s.bazaar.34
+  node: uz.bazaar.pay
+  forms:
+    uz-Latn/standard:
+      text: Qoshiqqa qancha pul beraman?
+      tokens: [{surface: Qoshiqqa, lexemes: [{lexeme: qoshiq, surface: Qoshiq, base: true}, {lexeme: dat, surface: qa}]}, {surface: qancha, lexeme: qancha}, {surface: pul, lexemes: [{lexeme: pul, base: true}, {lexeme: nom}]}, {surface: beraman, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: 'Qoshiqqa qancha [pul] beraman'
+    uz-Cyrl/standard:
+      text: Қошиққа қанча пул бераман?
+      tokens: [{surface: Қошиққа, lexemes: [{lexeme: qoshiq, surface: Қошиқ, base: true}, {lexeme: dat, surface: қа}]}, {surface: қанча, lexeme: qancha}, {surface: пул, lexemes: [{lexeme: pul, base: true}, {lexeme: nom}]}, {surface: бераман, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: 'Қошиққа қанча [пул] бераман'
+  translations:
+    en: |-
+      How much do I pay for the spoon?
+      How much (will|shall) I pay for the spoon?
 stories:
 - id: uz.story.bazaar
   node: uz.bazaar.story
