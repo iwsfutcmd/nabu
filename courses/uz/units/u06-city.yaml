@@ -11,7 +11,7 @@ nodes:
 - {id: uz.city.transport, kind: lesson, introduces: ['lexeme:avtobus', 'lexeme:metro', 'lexeme:piyoda', 'lexeme:mashina', 'lexeme:bilan']}
 - {id: uz.city.asking, kind: lesson, introduces: ['lexeme:kechirmoq', 'lexeme:uzoq', 'lexeme:yaqin']}
 - {id: uz.city.directions, kind: lesson, introduces: ['lexeme:togri', 'lexeme:chap', 'lexeme:burilmoq', 'lexeme:ong', 'lexeme:keyin']}
-- {id: uz.city.town, kind: lesson, introduces: ['lexeme:shahar', 'lexeme:markaz', 'lexeme:bekat']}
+- {id: uz.city.town, kind: lesson, introduces: ['lexeme:shahar', 'lexeme:markaz', 'lexeme:bekat', 'lexeme:qishloq']}
 - {id: uz.city.story, kind: story}
 sentences:
 - id: s.city.1
@@ -515,6 +515,22 @@ sentences:
       Where will you go?
       Where do you go?
       Where are you all going?
+- id: s.city.33
+  node: uz.city.town
+  forms:
+    uz-Latn/standard:
+      text: Men qishloqqa boraman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: qishloqqa, lexemes: [{lexeme: qishloq, surface: qishloq, base: true}, {lexeme: dat, surface: qa}]}, {surface: boraman, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: '[Men] qishloqqa (boraman|boryapman|ketaman|ketyapman)'
+    uz-Cyrl/standard:
+      text: Мен қишлоққа бораман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: қишлоққа, lexemes: [{lexeme: qishloq, surface: қишлоқ, base: true}, {lexeme: dat, surface: қа}]}, {surface: бораман, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: '[Мен] қишлоққа (бораман|боряпман|кетаман|кетяпман)'
+  translations:
+    en: |-
+      I('m| am) going to the village.
+      I('ll| will) go to the village.
+      I go to the village.
 stories:
 - id: uz.story.city
   node: uz.city.story

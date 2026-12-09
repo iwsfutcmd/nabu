@@ -55,8 +55,9 @@ eleven lexemes: i dropped on seven ("-(i)m my": poss-1sg, poss-1pl, poss-2sg, po
 allomorph would make them prove it seven times, and would give no credit on an eighth suffix for knowing it on the
 first seven. chg states its harmony once, as archiphonemes its `spell` resolves; uz does not.
 
-**Some atoms have little or no supply.** uz's dative is written -ga on 20 words, -ka on 2, -qa on none, and the
-lexicon has 4 nouns ending in k and none in q: -qa can be neither taught nor tested in this course. es has more
+**Some atoms have little or no supply.** uz's dative was written -ga on 20 words, -ka on 2, -qa on none, and the
+lexicon had 4 nouns ending in k and none in q: -qa could be neither taught nor tested in this course (§1a fixed it
+with one word, *qishloq*). es has more
 room: 85 -ar verbs are inflected somewhere; the present 1sg is written on 32, the imperfect 2sg on 3.
 
 **Knowing a lexeme and knowing a rule meet.** ADR 0146 already splits "every form of *tener*" into the parts no rule
@@ -97,9 +98,15 @@ owner's two halves are that split: a lexeme's own parts are memorized; its regul
 - **The compiler says where:** `rule.unexercised` lists every atom of a taught bound lexeme or rewrite that no
   lesson's sentence writes, with the lexeme and the condition it needs (a host ending in q). It starts as a warning,
   so the courses can be brought up to it, and becomes an error once they are.
-- **uz first** (main bf90728b): no lesson writes dat -qa, term -qacha or acc -i, and the lexicon has no noun ending in
-  q; six more atoms are written on one word only (cvb-a -y, cvb-b -b, opt-1pl -ylik, poss-2sg -ing, term -kacha, vn
-  -sh). Fixing them means new words and sentences in both scripts, and new clips.
+- **uz first** (main bf90728b): no lesson wrote dat -qa, term -qacha or acc -i, and the lexicon had no noun ending
+  in q. Counted per track, since each is a learner's whole path: the main track wrote none of the three, nor term
+  -kacha; the closed-first track none of the three. Fixed on 2026-12-09: *qishloq* "village" (u06's town lesson,
+  cv04's), *Men qishloqqa boraman*, *Avtobus qishloqqacha boradi*, *Men tushlikkacha ishlayman* (main), *U meni
+  koʻrdi* (both tracks), *Siz meni tushundingizmi?* (main), *Men seni tushundim* (closed-first), in both scripts.
+  Every atom of a lexeme either track teaches is now written on at least one word. On one word only, still:
+  main acc -i, dat -ka and -qa, gen -ing, imp -ng, poss-1pl -imiz and -miz, term's three; closed-first dat -qa, term's
+  three, cvb-a -y, cvb-b -b, opt-1pl -ylik, poss-1pl -miz, poss-2sg -ing, vn -sh. The new sentences have no clips
+  yet (Navoiy; their listening cards wait for them).
 - Still open: how many words a lesson must write an atom on (one, or the two or three the meet card aligns).
 
 ### 2. Knowing a rule is producing it on a host one has never seen it on

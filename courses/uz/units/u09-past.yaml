@@ -591,6 +591,34 @@ sentences:
       Did you understand?
       Do you understand?
       Did you all understand?
+- id: s.past.34
+  node: uz.past.did
+  forms:
+    uz-Latn/standard:
+      text: U meni koʻrdi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: meni, lexemes: [{lexeme: men, surface: men, base: true}, {lexeme: acc, surface: i}]}, {surface: koʻrdi, lexemes: [{lexeme: kormoq, surface: koʻr, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: '[U] meni koʻrdi'
+    uz-Cyrl/standard:
+      text: У мени кўрди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: мени, lexemes: [{lexeme: men, surface: мен, base: true}, {lexeme: acc, surface: и}]}, {surface: кўрди, lexemes: [{lexeme: kormoq, surface: кўр, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: '[У] мени кўрди'
+  translations:
+    en: (He|She) saw me.
+- id: s.past.35
+  node: uz.past.understand
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    uz-Latn/standard:
+      text: Siz meni tushundingizmi?
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: meni, lexemes: [{lexeme: men, surface: men, base: true}, {lexeme: acc, surface: i}]}, {surface: tushundingizmi, lexemes: [{lexeme: tushunmoq, surface: tushun, base: true}, {lexeme: past, surface: di}, {lexeme: past-2, surface: ngiz}, {lexeme: q, surface: mi}]}]
+      reverse: '[Siz] meni tushundingizmi'
+    uz-Cyrl/standard:
+      text: Сиз мени тушундингизми?
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: мени, lexemes: [{lexeme: men, surface: мен, base: true}, {lexeme: acc, surface: и}]}, {surface: тушундингизми, lexemes: [{lexeme: tushunmoq, surface: тушун, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}, {lexeme: q, surface: ми}]}]
+      reverse: '[Сиз] мени тушундингизми'
+  translations:
+    en: Did you understand me?
 stories:
 - id: uz.story.past
   node: uz.past.story

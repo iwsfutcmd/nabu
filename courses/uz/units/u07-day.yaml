@@ -609,6 +609,37 @@ sentences:
     en: |-
       What are you doing?
       What are you all doing?
+- id: s.day.35
+  node: uz.day.work
+  forms:
+    uz-Latn/standard:
+      text: Men tushlikkacha ishlayman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: tushlikkacha, lexemes: [{lexeme: tushlik, surface: tushlik, base: true}, {lexeme: term, surface: kacha}]}, {surface: ishlayman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: '[Men] tushlikkacha ishlayman'
+    uz-Cyrl/standard:
+      text: Мен тушликкача ишлайман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: тушликкача, lexemes: [{lexeme: tushlik, surface: тушлик, base: true}, {lexeme: term, surface: кача}]}, {surface: ишлайман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: '[Мен] тушликкача ишлайман'
+  translations:
+    en: |-
+      I work (until|till|up to) lunch.
+      I('ll| will) work (until|till|up to) lunch.
+- id: s.day.36
+  node: uz.day.work
+  forms:
+    uz-Latn/standard:
+      text: Avtobus qishloqqacha boradi.
+      tokens: [{surface: Avtobus, lexemes: [{lexeme: avtobus, base: true}, {lexeme: nom}]}, {surface: qishloqqacha, lexemes: [{lexeme: qishloq, surface: qishloq, base: true}, {lexeme: term, surface: qacha}]}, {surface: boradi, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Avtobus qishloqqacha boradi
+    uz-Cyrl/standard:
+      text: Автобус қишлоққача боради.
+      tokens: [{surface: Автобус, lexemes: [{lexeme: avtobus, base: true}, {lexeme: nom}]}, {surface: қишлоққача, lexemes: [{lexeme: qishloq, surface: қишлоқ, base: true}, {lexeme: term, surface: қача}]}, {surface: боради, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Автобус қишлоққача боради
+  translations:
+    en: |-
+      The bus goes (as far as|up to) the village.
+      The bus runs (as far as|up to) the village.
+      The bus will go (as far as|up to) the village.
 stories:
 - id: uz.story.day
   node: uz.day.story

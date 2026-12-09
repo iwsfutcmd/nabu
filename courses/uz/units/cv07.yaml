@@ -339,6 +339,44 @@ sentences:
   provenance:
     author: llm:claude@uz-closed-first-v1
     status: draft
+- id: s.cv07.16
+  node: uz.cv07.cinema
+  forms:
+    uz-Latn/standard:
+      text: U meni koʻrdi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: meni, lexemes: [{lexeme: men, surface: men, base: true}, {lexeme: acc, surface: i}]}, {surface: koʻrdi, lexemes: [{lexeme: kormoq, surface: koʻr, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: '[U] meni koʻrdi'
+    uz-Cyrl/standard:
+      text: У мени кўрди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: мени, lexemes: [{lexeme: men, surface: мен, base: true}, {lexeme: acc, surface: и}]}, {surface: кўрди, lexemes: [{lexeme: kormoq, surface: кўр, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: '[У] мени кўрди'
+  translations:
+    en: (He|She) saw me.
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
+- id: s.cv07.17
+  node: uz.cv07.cinema
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Men seni tushundim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: seni, lexemes: [{lexeme: sen, surface: sen, base: true}, {lexeme: acc, surface: i}]}, {surface: tushundim, lexemes: [{lexeme: tushunmoq, surface: tushun, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: '[Men] seni tushundim'
+    uz-Cyrl/standard:
+      text: Мен сени тушундим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: сени, lexemes: [{lexeme: sen, surface: сен, base: true}, {lexeme: acc, surface: и}]}, {surface: тушундим, lexemes: [{lexeme: tushunmoq, surface: тушун, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: '[Мен] сени тушундим'
+  translations:
+    en: |-
+      I understood you.
+      I understand you.
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
 stories:
 - id: uz.story.cv07
   node: uz.cv07.story

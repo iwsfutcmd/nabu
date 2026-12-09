@@ -15,6 +15,7 @@ nodes:
   - lexeme:ish
   - lexeme:shahar
   - lexeme:markaz
+  - lexeme:qishloq
 - id: uz.cv04.how
   kind: lesson
   introduces:
@@ -346,6 +347,44 @@ sentences:
       The station is by the school.
   provenance:
     author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.16
+  node: uz.cv04.go
+  forms:
+    uz-Latn/standard:
+      text: Men qishloqqa boraman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: qishloqqa, lexemes: [{lexeme: qishloq, surface: qishloq, base: true}, {lexeme: dat, surface: qa}]}, {surface: boraman, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: '[Men] qishloqqa (boraman|boryapman|ketaman|ketyapman)'
+    uz-Cyrl/standard:
+      text: Мен қишлоққа бораман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: қишлоққа, lexemes: [{lexeme: qishloq, surface: қишлоқ, base: true}, {lexeme: dat, surface: қа}]}, {surface: бораман, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: '[Мен] қишлоққа (бораман|боряпман|кетаман|кетяпман)'
+  translations:
+    en: |-
+      I('m| am) going to the village.
+      I('ll| will) go to the village.
+      I go to the village.
+  provenance:
+    author: llm:claude@adr-0172
+    status: draft
+- id: s.cv04.17
+  node: uz.cv04.how
+  forms:
+    uz-Latn/standard:
+      text: Avtobus qishloqqacha boradi.
+      tokens: [{surface: Avtobus, lexemes: [{lexeme: avtobus, base: true}, {lexeme: nom}]}, {surface: qishloqqacha, lexemes: [{lexeme: qishloq, surface: qishloq, base: true}, {lexeme: term, surface: qacha}]}, {surface: boradi, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Avtobus qishloqqacha boradi
+    uz-Cyrl/standard:
+      text: Автобус қишлоққача боради.
+      tokens: [{surface: Автобус, lexemes: [{lexeme: avtobus, base: true}, {lexeme: nom}]}, {surface: қишлоққача, lexemes: [{lexeme: qishloq, surface: қишлоқ, base: true}, {lexeme: term, surface: қача}]}, {surface: боради, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Автобус қишлоққача боради
+  translations:
+    en: |-
+      The bus goes (as far as|up to) the village.
+      The bus runs (as far as|up to) the village.
+      The bus will go (as far as|up to) the village.
+  provenance:
+    author: llm:claude@adr-0172
     status: draft
 stories:
 - id: uz.story.cv04
