@@ -13,11 +13,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
 from nabu import yamlio
 from nabu.compiler import compile_course
+from nabu.compiler.build import load_profiles
+from nabu.forms import derive_spellings
 from nabu.items import unit_json
+from nabu.lexicon import load_language
 
 from .conftest import ROOT, CoreCli, compiled_course
 from .fixtures.make_lint_fixtures import (
@@ -378,12 +380,14 @@ def test_the_vocalized_apc_story_glosses_against_unvocalized_keys(
 ) -> None:
     compiled = courses["apc"]
     orth = "apc-Arab/standard"
-    lexicon = yaml.safe_load((ROOT / "lexicons" / "apc" / "lexemes.yaml").read_text("utf-8"))
-    # The language's whole glossary, as its lexicon spells it.
+    lang, _ = load_language(ROOT / "lexicons", "apc")
+    assert lang is not None
+    # The language's whole glossary, as its lexicon spells it (spellings its forms give too).
+    derive_spellings(lang, [orth], load_profiles(), core_cli)
     entries = [
-        {"id": lexeme["id"], "text": spelling}
-        for lexeme in lexicon["lexemes"]
-        for spelling in lexeme.get("spelled", {}).get(orth, [])
+        {"id": lexeme.id, "text": spelling}
+        for lexeme in lang.lexicon.lexemes
+        for spelling in (lexeme.spelled or {}).get(orth, [])
     ]
     # The glossary keys carry no vowel marks (a shadda at most, as in بدّي).
     assert entries and all(not (set(e["text"]) & (HARAKAT - {chr(0x0651)})) for e in entries)
