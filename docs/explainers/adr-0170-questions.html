@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- ADR 0170's four open questions, for the owner, 2026-12-09, on main 2949e65a. Self-contained; the counts come from
+     lexicons/{arb,apc,hbo}/lexemes.yaml as they stand on that commit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 0170: four open questions</title>
+<meta name="claude:search" content="Nabu ADR 0170 composite lexemes open questions: Form I vowel classes, root ids, root glosses, phrases as composites">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Vazirmatn:wght@400;600&display=swap">
+<style>
+/* VOICE  work: four rulings asked of the owner, each with what was built meanwhile and what the other answer would change
+   IDEA   a dictionary's root entry: what the lexicon stores, and what core makes of it
+   PICTURE ك ت ب + Form I + a/u = كَتَبَ يَكْتُبُ, stored parts solid, derived parts dashed
+   COLOUR Nabu's tokens as the other explainers: paper, ink, green band; green for stored, ochre for derived, red for what goes missing
+   TYPE   Noto Sans 800 + Noto Sans; Noto Naskh Arabic, Noto Serif Hebrew, Vazirmatn for the languages' own text
+   LAYOUT green band with the ask and the picture; one section per question: the options side by side, a drawing, a leaning */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161614);--surface:light-dark(#fff,#211f1c);--ink:light-dark(#1d1d1b,#edebe5);--mute:light-dark(#55534e,#bab6ac);--rule:light-dark(#d8d5cc,#3d3a34);--panel:light-dark(#efede6,#2a2824);--teal:light-dark(#1f6b4f,#74cfa3);--tealbg:light-dark(#e3f1ea,#173427);--hot:light-dark(#b4531b,#f4a76f);--hotbg:light-dark(#f9e7da,#3b2617);--warn:light-dark(#7a5a00,#f2cf6b);--warnbg:light-dark(#fbe3a3,#463b12);--red:light-dark(#a3241a,#f19a90);--band:light-dark(#1f6b4f,#10291f);--band-ink:#fff;--band-muted:light-dark(#cfe6da,#a9cdb9)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);margin-block-end:12px}
+h3{font-size:17px;font-weight:600;margin-block:0 8px;letter-spacing:0}
+p{margin-block:0 12px;max-width:70ch}
+.mute{color:var(--mute)}
+small,.small{font-size:13.5px}
+a{color:var(--teal)}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px;border-radius:4px}
+pre{font:13.5px/1.5 ui-monospace,Menlo,monospace;background:var(--panel);border-radius:8px;padding:12px 14px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ar{font-family:"Noto Naskh Arabic",serif;font-size:1.2em}
+.he{font-family:"Noto Serif Hebrew",serif;font-size:1.15em}
+.fa{font-family:Vazirmatn,sans-serif;font-size:1.12em}
+.hero{background:var(--band);color:var(--band-ink)}
+.hero .lede{font-size:18px;max-width:62ch;margin-block:16px 0}
+.hero .asof{color:var(--band-muted);font-size:14px;margin-block:14px 0}
+.hero ol{margin:18px 0 0;padding-inline-start:22px;max-width:70ch}
+.hero li{margin-block-end:6px}
+.hero li a{color:var(--band-ink)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+.entry{background:var(--surface);color:var(--ink);border-radius:14px;padding:18px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:rtl}
+.box{border-radius:10px;padding:10px 8px;text-align:center;border:2px solid var(--teal);background:var(--tealbg)}
+.box.derived{border:2px dashed var(--warn);background:var(--warnbg)}
+.box b{display:block;font-size:12.5px;font-weight:600;color:var(--mute);direction:ltr}
+.box .ar{display:block;font-size:26px;line-height:1.5}
+.box .lat{display:block;font-size:13px;color:var(--mute);direction:ltr}
+.result{margin-block-start:10px;text-align:center;border:2px dashed var(--warn);background:var(--warnbg);border-radius:10px;padding:10px}
+.result .ar{font-size:32px;display:block;line-height:1.5}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-block-start:10px}
+.key span::before{content:"";display:inline-block;inline-size:12px;block-size:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.key .s::before{border:2px solid var(--teal);background:var(--tealbg)}
+.key .d::before{border:2px dashed var(--warn);background:var(--warnbg)}
+section{border-block-end:1px solid var(--rule)}
+.qnum{display:inline-block;font-weight:800;color:var(--teal);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-block-end:6px}
+.question{font-size:18px;max-width:70ch;border-inline-start:3px solid var(--teal);padding-inline-start:14px;margin-block:10px 20px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-block:18px}
+@media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.opt.built{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;margin-block-end:8px}
+.t-built{background:var(--tealbg);color:var(--teal)}
+.t-alt{background:var(--hotbg);color:var(--hot)}
+.opt ul{margin:10px 0 0;padding-inline-start:20px;font-size:15px}
+.lean{background:var(--tealbg);border-radius:10px;padding:12px 16px;max-width:76ch;margin-block-start:8px}
+.lean strong{color:var(--teal)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:8px;margin-block-start:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.bar .track{block-size:20px;background:var(--panel);border-radius:4px;overflow:hidden}
+.bar .fill{block-size:100%;background:var(--teal);border-radius:4px}
+.bar .n{font-weight:600;text-align:end}
+.bar.zero .n{color:var(--red)}
+table{border-collapse:collapse;inline-size:100%;font-size:14.5px}
+th,td{text-align:start;padding:7px 8px;border-block-end:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+.dialog{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgb(0 0 0 / .08)}
+.dialog .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dialog .head .ar{font-size:30px}
+.dialog .head .gl{color:var(--mute)}
+.dialog h4{margin:14px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.sum{border:1px solid var(--rule);border-radius:8px;padding:6px 12px}
+.sum div{display:flex;gap:10px;align-items:baseline;padding-block:3px}
+.sum div+div::before{content:"+";color:var(--mute);inline-size:1em}
+.sum div:first-child::before{content:"";inline-size:1em}
+.missing{border:2px dashed var(--red);border-radius:8px;padding:8px 12px;color:var(--red);font-size:14px}
+.foot{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap heroGrid">
+  <div>
+   <h1>Four questions ADR 0170 leaves open</h1>
+   <p class="lede">ADR 0170 lets a lexeme be made of lexemes: a Semitic verb is a root and a Form, and stores only what its Form leaves open. It is built, and arb, apc and hbo are converted. Four choices in it were made provisionally, each with the answer the ADR proposed. Each needs your ruling before the ADR is accepted.</p>
+   <ol>
+    <li><a href="#q1">Form I's vowels: on the verb, or six class lexemes?</a></li>
+    <li><a href="#q2">Ids: <code>root-wSl</code> and <code>form-viii</code>, or something else?</a></li>
+    <li><a href="#q3">Should a root have a gloss?</a></li>
+    <li><a href="#q4">Should phrases fold into <code>base</code> now, or later?</a></li>
+   </ol>
+   <p class="asof">On main at 2949e65a, 9 December 2026. Counts are from lexicons/arb, apc and hbo.</p>
+  </div>
+  <figure class="entry" aria-label="How kataba is made: the root k-t-b and Form I are stored, the vowels a/u are stored on the verb, the word is derived">
+   <div class="flow" lang="ar" dir="rtl">
+    <div class="box"><b>root</b><span class="ar">ك ت ب</span><span class="lat">root-ktb</span></div>
+    <div class="box"><b>pattern</b><span class="ar">فَعَلَ</span><span class="lat">form-i</span></div>
+    <div class="box"><b>on the verb</b><span class="ar">ـَ / ـُ</span><span class="lat">vowels a / u</span></div>
+   </div>
+   <div class="result" lang="ar" dir="rtl"><span class="ar">كَتَبَ ، يَكْتُبُ</span><span class="lat small" dir="ltr" lang="en">kataba, yaktubu "write": its form, part of speech and stems come from the parts</span></div>
+   <div class="key"><span class="s">stored</span><span class="d">derived by core (<code>compileLanguage</code>)</span></div>
+  </figure>
+ </div>
+</header>
+
+<section class="band" id="q1">
+ <div class="wrap">
+  <span class="qnum">Question 1</span>
+  <h2>Form I's vowels</h2>
+  <p class="question">Should Form I's vowels be stored on each verb? Or should there be six Form I pattern lexemes, the grammarians' classes (bāb naṣara a/u, ḍaraba a/i, fataḥa a/a, ʿalima i/a, karuma u/u, ḥasiba i/i), so that a Form I verb stores only its root, its class and its meaning?</p>
+  <div class="opts">
+   <div class="opt built">
+    <span class="tag t-built">built now</span>
+    <h3>The vowels on the verb</h3>
+<pre>- id: lexeme:kataba
+  base: lexeme:root-ktb
+  pattern: lexeme:form-i
+  vowels: {past: a, present: u}</pre>
+    <ul>
+     <li>One mechanism for every language: what a Form leaves open is a field of the verb.</li>
+     <li>apc stores only the vowels it needs: 35 of its 52 Form I verbs store the present alone, and 3 store none.</li>
+     <li>The class is implicit: nothing can be asked or labelled "bāb naṣara".</li>
+    </ul>
+   </div>
+   <div class="opt">
+    <span class="tag t-alt">the alternative</span>
+    <h3>Six class lexemes</h3>
+<pre>- id: lexeme:form-i-nasara
+  head: {makes: VERB, stems: I, takes: [root]}
+  vowels: {past: a, present: u}
+- id: lexeme:kataba
+  base: lexeme:root-ktb
+  pattern: lexeme:form-i-nasara</pre>
+    <ul>
+     <li>An arb Form I verb stores nothing but its root, class and meaning.</li>
+     <li>The class becomes a lexeme: it can have a label and a gloss, and one day a card.</li>
+     <li>It needs a head that carries vowels (a new key), and an inventory per language.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="two">
+   <figure>
+    <h3>arb's 24 Form I verbs by class</h3>
+    <div class="bars" role="list">
+     <div class="bar" role="listitem"><span>ḍaraba a/i</span><span class="track"><span class="fill" style="inline-size:100%;display:block"></span></span><span class="n">8</span></div>
+     <div class="bar" role="listitem"><span>naṣara a/u</span><span class="track"><span class="fill" style="inline-size:87.5%;display:block"></span></span><span class="n">7</span></div>
+     <div class="bar" role="listitem"><span>ʿalima i/a</span><span class="track"><span class="fill" style="inline-size:62.5%;display:block"></span></span><span class="n">5</span></div>
+     <div class="bar" role="listitem"><span>fataḥa a/a</span><span class="track"><span class="fill" style="inline-size:37.5%;display:block"></span></span><span class="n">3</span></div>
+     <div class="bar" role="listitem"><span>karuma u/u</span><span class="track"><span class="fill" style="inline-size:12.5%;display:block"></span></span><span class="n">1</span></div>
+     <div class="bar zero" role="listitem"><span>ḥasiba i/i</span><span class="track"></span><span class="n">0</span></div>
+    </div>
+    <figcaption class="small mute">Every arb Form I verb falls into one of the six classes, so classes would fit arb exactly.</figcaption>
+   </figure>
+   <div>
+    <h3>The other languages do not fit the six</h3>
+    <table>
+     <thead><tr><th>Lexicon</th><th>Verbs on the basic stem</th><th>Vowel combinations stored</th></tr></thead>
+     <tbody>
+      <tr><td>arb</td><td>24 Form I</td><td>5 (the classes)</td></tr>
+      <tr><td>apc</td><td>52 Form I</td><td>10, plus 3 verbs with none: the past vowel is derived from the present (ADR 0167)</td></tr>
+      <tr><td>hbo</td><td>64 qal</td><td>14, over perfect, imperfect, infinitive and prefix vowels, plus 3 in the piel</td></tr>
+     </tbody>
+    </table>
+    <p class="small mute">apc and hbo would each need their own class inventory. Some of hbo's "classes" would have one member.</p>
+   </div>
+  </div>
+  <p class="lean"><strong>Leaning: keep the vowels on the verb for now.</strong> Classes are right for arb, but they are a second way to say the same thing. If you want them, they could be added later as heads that carry vowels, defined per language, without changing any verb that stays outside them.</p>
+ </div>
+</section>
+
+<section class="band" id="q2">
+ <div class="wrap">
+  <span class="qnum">Question 2</span>
+  <h2>Ids</h2>
+  <p class="question">Should the ids be <code>lexeme:root-wsl</code> and <code>lexeme:form-viii</code>, or follow another convention?</p>
+  <div class="two">
+   <div>
+    <h3>What was built</h3>
+    <p>A root is <code>root-</code> plus its radicals in ASCII; a pattern is <code>form-</code> plus its key in language.yaml's <code>stems</code>.</p>
+    <table>
+     <thead><tr><th>Radicals</th><th>Id</th><th>Rule</th></tr></thead>
+     <tbody>
+      <tr><td class="ar" lang="ar" dir="rtl">و ص ل</td><td><code>root-wSl</code></td><td>emphatics in capitals</td></tr>
+      <tr><td class="ar" lang="apc" dir="rtl">ع ز م</td><td><code>root-3zm</code></td><td>ʿ is 3</td></tr>
+      <tr><td class="ar" lang="ar" dir="rtl">ء ك ل</td><td><code>root-2kl</code></td><td>ʾ is 2</td></tr>
+      <tr><td class="ar" lang="ar" dir="rtl">ف ت ح</td><td><code>root-ft7</code></td><td>ḥ is 7</td></tr>
+      <tr><td class="he" lang="hbo" dir="rtl">שׁ ו ב</td><td><code>root-shwb</code></td><td>שׂ is ś</td></tr>
+     </tbody>
+    </table>
+    <p class="small mute">These are 39 arb roots, 72 apc roots and 100 hbo roots.</p>
+   </div>
+   <div>
+    <h3>Other options</h3>
+    <ul>
+     <li><strong>Script ids</strong> (<code>lexeme:root-كتب</code>). lzh already uses Han ids (<code>知.zhi</code>), so this has a precedent. They are harder to type and grep, and to keep NFC-safe in file names.</li>
+     <li><strong>Pattern names</strong> (<code>form-faʿala</code>, <code>binyan-qal</code>). These follow tradition, but would need an ASCII scheme as well.</li>
+    </ul>
+    <h3>One thing to fix either way</h3>
+    <p>apc's nominal patterns are also named <code>form-</code> (<code>form-mef3al</code>, <code>form-fe3le</code>, <code>form-fa3lal</code>, <code>form-colour</code>), but they take a verb or a root and make a noun or adjective. "Form" means a verbal Form in Arabic grammar. A prefix such as <code>pattern-mef3al</code> would avoid that confusion.</p>
+   </div>
+  </div>
+  <p class="lean"><strong>Leaning: keep the ASCII ids, and rename apc's nominal patterns to <code>pattern-</code>.</strong> The ASCII spelling follows Arabizi, so apc's roots read like its words. A rename only touches the four patterns, the eight words built on them, and aliases.yaml.</p>
+ </div>
+</section>
+
+<section class="band" id="q3">
+ <div class="wrap">
+  <span class="qnum">Question 3</span>
+  <h2>A root's gloss</h2>
+  <p class="question">Should a root have no gloss, since a root is not a word? Or an optional one for the glossary ("joining, reaching")?</p>
+  <p>Roots have no gloss now. This has a consequence you may not want. The gloss dialog lists what a word is made of (ADR 0163, core <code>madeOf</code>) only if <em>every</em> part has a gloss. The bundle already ships <code>madeOf: [root-3zm, form-i]</code> for 75 apc words, but with no gloss on the root, the section is never shown.</p>
+  <div class="opts">
+   <div class="opt built">
+    <span class="tag t-built">built now: no gloss</span>
+    <div class="dialog" aria-label="The gloss dialog for apc 3azam with no made-of section">
+     <div class="head"><span class="ar" lang="apc" dir="rtl">عَزَم</span><span>3azam</span><span class="gl">invite</span></div>
+     <h4>Made of</h4>
+     <div class="missing">Not shown: <code>root-3zm</code> has no gloss, so <code>madeOf</code> returns nothing.</div>
+    </div>
+   </div>
+   <div class="opt">
+    <span class="tag t-alt">an optional gloss</span>
+    <div class="dialog" aria-label="The gloss dialog for apc 3azam listing its root and its Form">
+     <div class="head"><span class="ar" lang="apc" dir="rtl">عَزَم</span><span>3azam</span><span class="gl">invite</span></div>
+     <h4>Made of</h4>
+     <div class="sum">
+      <div><span class="ar" lang="apc" dir="rtl">ع ز م</span><span class="mute">resolve, inviting <small>(a gloss you would write)</small></span></div>
+      <div><span>Form I</span><span class="mute">the basic stem</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <p>A third option is to keep roots unglossed and have <code>madeOf</code> show an unglossed root by its radicals alone. That shows the family without claiming that a root means anything. It is a small change in core (templates.ts <code>madeOf</code>).</p>
+  <p class="lean"><strong>Leaning: an optional gloss, and a root without one still shown by its radicals.</strong> A root with no meaning to give (a homonymous root) stays bare. The dialog then works for all 75 apc words, 43 arb words and 113 hbo words. Without either change, ADR 0170 cannot show a learner what it modelled.</p>
+ </div>
+</section>
+
+<section class="band" id="q4">
+ <div class="wrap">
+  <span class="qnum">Question 4</span>
+  <h2>Phrases</h2>
+  <p class="question"><code>form: {parts, inflects, agrees}</code> is the same idea between words. Should it fold into <code>base</code> (for the parts) plus a join (word or phrase) now, or wait until both have been used more?</p>
+  <div class="opts">
+   <div class="opt built">
+    <span class="tag t-built">built now: two shapes</span>
+<pre># a phrase (ADR 0145)
+- id: lexeme:doost-dashtan     # <span class="fa" lang="fa" dir="rtl">دوست داشتن</span> "like"
+  pos: VERB
+  form: {parts: [lexeme:doost, lexeme:dashtan],
+         inflects: lexeme:dashtan}
+
+# a composite (ADR 0170)
+- id: lexeme:daneshju          # <span class="fa" lang="fa" dir="rtl">دانشجو</span> "student"
+  base: [lexeme:danesh, lexeme:jostan]
+  pattern: …</pre>
+   </div>
+   <div class="opt">
+    <span class="tag t-alt">folded</span>
+<pre>- id: lexeme:doost-dashtan
+  base: [lexeme:doost, lexeme:dashtan]
+  join: phrase                 # words apart
+  inflects: lexeme:dashtan
+
+- id: lexeme:daneshju
+  base: [lexeme:danesh, lexeme:jostan]
+  join: word                   # one word</pre>
+   </div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>What uses each</h3>
+    <table>
+     <thead><tr><th>Shape</th><th>Entries</th></tr></thead>
+     <tbody>
+      <tr><td>Phrase <code>form: {parts}</code></td><td>6: apc 3a-2alb, 3emel-ma3rouf, shu-bak; es palma-real, tener-que; fa doost-dashtan</td></tr>
+      <tr><td>Composite <code>base</code> + <code>pattern</code></td><td>arb 43, apc 75, hbo 113, fa 31, chg 20</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div>
+    <h3>What the fold would cost</h3>
+    <ul>
+     <li>A phrase's head is chosen by <code>inflects</code>, not by a pattern, so a join would need a headless case. That is also what fa's compounds are (<span class="fa" lang="fa" dir="rtl">دانشجو</span>: two bases).</li>
+     <li><code>agrees</code> (es palmas reales) is phrase merging (ADR 0158's <code>phrase</code> / <code>on</code>), which is still a trial in arb and chg.</li>
+     <li>It would touch six entries, the compiler's phrase reading, and the lints.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="lean"><strong>Leaning: wait.</strong> Six phrases is too few to design a join for, and phrase merging is still a trial. Once a phrase lexeme needs something only a composite has (a <code>madeOf</code> in the gloss dialog, a derived part of speech), fold them. The ADR can name that as the trigger.</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap foot">
+  <p>Source: docs/adr/0170-lexemes-made-of-lexemes.md. Each "built now" option is what main does today. If you rule the other way, it is a follow-up change, and nothing is lost in the meantime. To reply, a line per question is enough, e.g. "1 keep, 2 keep + rename, 3 optional gloss, 4 wait".</p>
+ </div>
+</footer>
+</body>
+</html>
