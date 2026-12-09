@@ -101,7 +101,8 @@ tr.zero td{color:var(--red)}
    <h1>Knowing a rule: eight questions</h1>
    <p class="lede">ADR 0172 says a learner knows a rule when they can apply it to a word they have never seen it on, in every circumstance where it applies. A word form typed from memory counts for the word, not the rule. Each question below changes what gets built. Each comes with real counts, both options and the answer I lean towards.</p>
    <p class="asof">As of 2026-12-09, main bf90728b. The draft: docs/adr/0172-knowing-a-rule.md (Proposed); this page: docs/explainers/adr-0172-questions.html (artifact 3853ba9f-bab9-4297-b798-f34372880bd4).</p>
-   <p class="ruled"><strong>Ruled, 2026-12-09:</strong> "if a rule isn't exercised by a lesson already, we should just adjust the course to make sure it does." The compiler will list each such atom (<code>rule.unexercised</code>). uz is fixed (same day): a new word, <i>qishloq</i> "village", and seven sentences across both tracks now write -qa, -kacha, -qacha and acc -i (<i>meni</i>, <i>seni</i>), each of which no lesson wrote before.</p>
+   <p class="ruled"><strong>Ruled, 2026-12-09, before the questions:</strong> "if a rule isn't exercised by a lesson already, we should just adjust the course to make sure it does." The compiler will list each such atom (<code>rule.unexercised</code>). uz is fixed (same day): a new word, <i>qishloq</i> "village", and seven sentences across both tracks now write -qa, -kacha, -qacha and acc -i (<i>meni</i>, <i>seni</i>), each of which no lesson wrote before.</p>
+   <p class="ruled"><strong>All eight answered the same day.</strong> Each section below shows its ruling under its question. The ADR records them under Rulings.</p>
    <ol>
     <li><a href="#q1">The unit a learner remembers</a></li>
     <li><a href="#q2">What it is called</a></li>
@@ -132,6 +133,7 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 1</span>
   <h2>The unit a learner remembers</h2>
   <p class="question">Is memory kept per <strong>atom</strong> (one allomorph or one rewrite branch: <code>dat|after k</code>), with "rules" being groupings of atoms for display? Or per <strong>rule</strong> (the dative's set of shapes, or a rewrite, or a declension), with atoms only counted for coverage?</p>
+  <p class="ruled"><strong>Ruled:</strong> Yes: the atom (one allomorph or one rewrite branch), grouped into rules for display.</p>
   <div class="two">
    <div>
     <p>The same atoms can be grouped two ways. Here are uz's possessives, as the lexicon stores them:</p>
@@ -165,6 +167,7 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 2</span>
   <h2>What it is called</h2>
   <p class="question">Is an atom's id derived from its allomorph's condition, with a stored <code>branch</code> only as an override? Or does every allomorph of a lexeme with more than one carry a stored <code>branch</code> name?</p>
+  <p class="ruled"><strong>Ruled:</strong> Yes: names are derived from the condition. A stored <code>branch</code> is only an override.</p>
   <p>Rewrites already have names (<code>rule:uz-voicing|k</code>). Allomorphs have none, and neither do the profiles' <code>spell</code> rules. Today's ids go into card keys and the learner's log, so a rename needs an alias.</p>
   <div class="tw"><table>
    <thead><tr><th>es <code>1sg</code> allomorph</th><th>condition</th><th>derived id</th><th>a stored name</th></tr></thead>
@@ -188,6 +191,7 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 3</span>
   <h2>How many new words prove it</h2>
   <p class="question">Is an atom established after being produced right on <strong>two</strong> words the learner had never seen it on (ADR 0146's number), or <strong>three</strong>?</p>
+  <p class="ruled"><strong>Ruled:</strong> Two. Lessons write every atom on two words on each track. Where the course has too few candidates, words and sentences are added. The threshold is never lowered for a course.</p>
   <div class="two">
    <div>
     <p>The course writes some atoms on very few words:</p>
@@ -225,6 +229,7 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 4</span>
   <h2>Whether a form already seen counts</h2>
   <p class="question">Once an atom is established, does a right answer on a form the learner has already seen count as a review of the atom? Or does only a new form ever count?</p>
+  <p class="ruled"><strong>Ruled:</strong> Yes: a seen pair maintains an established atom and never establishes one.</p>
   <p>One learner and es -aba, the imperfect 1sg of an -ar verb:</p>
   <div class="tl">
    <div class="ev"><span class="day">day 1</span><span>reads <i>hablaba</i> in a story</span><span class="v x">seen, no credit</span></div>
@@ -248,6 +253,7 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 5</span>
   <h2>Word order and agreement</h2>
   <p class="question">Are the rules between lexemes and between words atoms from the first build, or after the endings? These are what merges onto what, in what order (<code>on</code>, <code>outside</code>), and agreement, government and head-marking (<code>phrase</code>).</p>
+  <p class="ruled"><strong>Ruled:</strong> After the endings. The owner adds: “the goal is for <em>all</em> of the course logic to work within the lexicon/merge framework, and thus [word] order, agreement, and morphology should (eventually) be under the same mechanisms.”</p>
   <div class="two">
    <div>
     <h3>Inside a word: order</h3>
@@ -273,6 +279,7 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 6</span>
   <h2>Spelling rules</h2>
   <p class="question">Do the profiles' <code>spell</code> rules become atoms in this ADR's first build, or later with the script courses? ADR 0149's exception for letters stands either way: a letter's correspondence is taught by its script track and counted, not scheduled.</p>
+  <p class="ruled"><strong>Ruled:</strong> Now, in the first build: “in addition to chg, we have lzh and yue, where similarly script questions end up being an integral part of the course due to underspecification of the script vis a vis phonology.”</p>
   <div class="two">
    <div>
     <p>A spell rule is a rule like any other: a lexical form goes in, a spelling comes out, and some rules branch. uz-Cyrl writes Latin e as э at a word's start or after a vowel (<i>ertaga</i> эртага), else е. A learner writing Cyrillic has to know which. None of these rules has an id today.</p>
@@ -303,6 +310,7 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 7</span>
   <h2>Which course goes first</h2>
   <p class="question">Which course gets the atoms traced, the fold's memory and the build card first?</p>
+  <p class="ruled"><strong>Ruled:</strong> chg, the owner's current focus. uz follows.</p>
   <div class="tw"><table>
    <thead><tr><th>course</th><th class="n">lexemes with several allomorphs</th><th class="n">their allomorphs</th><th class="n">rewrites (ids)</th><th>allomorphs chosen by</th><th>other</th></tr></thead>
    <tbody>
@@ -326,6 +334,7 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 8</span>
   <h2>uz's four alternations, stated eleven times</h2>
   <p class="question">Before any memory is kept, do the alternations uz states on each suffix get restated once each as phonology (ADR 0167's first move)?</p>
+  <p class="ruled"><strong>Ruled:</strong> Restate first.</p>
   <p>The ADR's draft calls this "one buffer vowel on eleven suffixes". The data shows four alternations:</p>
   <div class="tw"><table>
    <thead><tr><th>alternation</th><th>lexemes stating it</th><th class="n">lexemes</th></tr></thead>

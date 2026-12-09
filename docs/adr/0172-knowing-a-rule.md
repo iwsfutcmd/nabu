@@ -15,8 +15,9 @@
   can be manifested, because if they just learn how to do it for one word, then it's more of a memorization of that
   specific word form." The same may apply to orthography rules once the script courses are fleshed out.
 - The owner's rulings on the explainer's questions (docs/explainers/adr-0172-questions.html), 2026-12-09: first,
-  "if a rule isn't exercised by a lesson already, we should just adjust the course to make sure it does" (§1, the
-  course covers its rules).
+  "if a rule isn't exercised by a lesson already, we should just adjust the course to make sure it does" (§1a, the
+  course covers its rules); then the eight questions, answered the same day (Rulings, below; each section says what
+  it changed).
 
 ## Context
 
@@ -65,9 +66,11 @@ gives (itself, its e→ie class, the -go class, the short future, *tuv-*) and th
 owner's two halves are that split: a lexeme's own parts are memorized; its regular forms are the rules'. Neither is
 "known" alone.
 
-## Decision (proposed)
+## Decision (proposed; its questions answered, 2026-12-09)
 
 ### 1. A rule is whatever the data derives; a lexeme is whatever it lists
+
+Ruled (questions 1 and 2): the atom is the unit of memory, and its name is derived, a stored one only an override.
 
 - **The line is ADR 0146's.** What a language's data derives (an allomorph chosen by class or sound, a rewrite, a
   default, an order, an agreement, a construction, a spelling) is a rule's. What it lists (a stem, a listed form, a
@@ -107,7 +110,12 @@ owner's two halves are that split: a lexeme's own parts are memorized; its regul
   main acc -i, dat -ka and -qa, gen -ing, imp -ng, poss-1pl -imiz and -miz, term's three; closed-first dat -qa, term's
   three, cvb-a -y, cvb-b -b, opt-1pl -ylik, poss-1pl -miz, poss-2sg -ing, vn -sh. The new sentences have no clips
   yet (Navoiy; their listening cards wait for them).
-- Still open: how many words a lesson must write an atom on (one, or the two or three the meet card aligns).
+- **Two words a lesson, at least** (ruled, question 3): every atom is written on two hosts by the lessons of each
+  track that teaches it, so the meet card can align two words the learner knows against a competitor, and
+  memorizing one form is never mistaken for the rule. Where the course has too few candidates (uz had one noun
+  ending in k for -kacha, none in q), words and sentences are added; never the threshold lowered for a course.
+  `rule.single-host` is a warning now and an error with `rule.unexercised`. uz's one-word atoms (above) are the
+  first list.
 
 ### 2. Knowing a rule is producing it on a host one has never seen it on
 
@@ -120,15 +128,15 @@ An atom is **shown** (ADR 0100's sense) by an answer in which:
 3. **the pair is new:** the learner had never seen that host with that atom (the fold's `seen`, and any sentence
    they have met that writes it, so an old log never makes a pair look new). This is the line between rule and rote.
 
-An atom is **established** when shown on two distinct hosts (ADR 0146's number; REVIEW), each on a later local date
-than the last (ADR 0100's rule), and **known** while its recall stays above the target.
+An atom is **established** when shown on two distinct hosts (ADR 0146's number; ruled, question 3), each on a later
+local date than the last (ADR 0100's rule), and **known** while its recall stays above the target. A build card's
+supply of new hosts is the lexicon; where a course's lexicon has too few for an atom, the course gains words (§1a).
 
 - **A rule is known when every atom the course teaches is** ("all the circumstances where the rule can be
   manifested"): progress reads "uz dative: 2 of 3" (-ga, -ka; -qa not yet), "-ar present: 4 of 6".
-- **A seen pair maintains, never establishes.** Once an atom is established, a right answer on a seen pair counts as
-  a review of it (the rule still made the form, or the memory of the word did: either keeps it in use); before
-  that, it counts for the lexemes alone. (REVIEW: the alternative, that a seen pair never counts, starves rules
-  whose supply of new hosts is small.)
+- **A seen pair maintains, never establishes** (ruled, question 4). Once an atom is established, a right answer on a
+  seen pair counts as a review of it (the rule still made the form, or the memory of the word did: either keeps it
+  in use); before that, it counts for the lexemes alone.
 - **A miss counts against the atom put in its competitor's place** (*parkga* for *parkka*: dat|endsIn=k missed),
   and against nothing else (ADR 0159).
 - **Over-applying a rule is evidence for it** (ADR 0148's `regularised`): *tenió* for *tuvo* shows the -er
@@ -157,6 +165,14 @@ steps, made from the atoms' data, never from a list in code:
    a swap that puts a due atom on a new host (a subject that changes the verb's person ending; a noun ending in k
    before the dative). Phrase rules (agreement, government, head-marking) are asked only here.
 
+**Morphotactics and phrase rules come after the endings** (ruled, question 5): the first build's atoms are
+allomorphs and rewrites. The owner, 2026-12-09: "the goal is for *all* of the course logic to work within the
+lexicon/merge framework, and thus [word] order, agreement, and morphology should (eventually) be under the same
+mechanisms." So their atoms, when they come, are the merge's own: an `on.outside` a word needs (order inside a
+word), a phrase `on` with its `agrees`, `as` and `marks` (ADR 0158's merge across words; agreement, government,
+head-marking), and word order once the merge states it. Never a second mechanism for them here: what the merge does
+not state yet, this ADR does not teach yet.
+
 Wug cards stay last and light (ADR 0146).
 
 **A rule is asked only where an orthography or the sound shows it.** An atom is askable in an orthography only if
@@ -169,10 +185,18 @@ speaking, or not at all.
 
 A `spell` rule and a fixed correspondence are rules over a lexical form, with atoms and competitors (uz-Cyrl э
 against е; chg's harmony spelled; a conjunct in Devanagari). Shown the same way: a word never written by the learner
-whose spelling the atom decides, written right. ADR 0149's exception stands until script tracks grow: a letter's
-correspondence is taught and tested by its track and counted, not scheduled, after the gate. A script course that
-goes beyond letters (spelling rules, joining, conjuncts) schedules its spell atoms by this ADR. (REVIEW: whether
-that waits for the script courses, question 6.)
+whose spelling the atom decides, written right.
+
+**In the first build** (ruled, question 6), not with the script courses. The owner, 2026-12-09: "in addition to chg,
+we have lzh and yue, where similarly script questions end up being an integral part of the course due to
+underspecification of the script vis a vis phonology." Where a script leaves the sound open, reading it is a
+skill the course asks throughout (ADRs 0131, 0138-0141: char-read, transcribe, reading-feature): chg's vowels the
+Arabic leaves unwritten, lzh's three traditions over one character, yue's Jyutping and homophone characters. The
+reading side's relations (a scheme's statement: what a letter or a character may say there) and the writing side's
+(a `spell` rule, a fixed correspondence) are taken apart by §1's line: what a statement derives is a rule's atom,
+what is pinned for one word (a character's own reading, a scribe's spelling) is the lexeme's. ADR 0149's exception
+stands for an alphabet track's letters (counted, not scheduled, after the gate); everything past letters is
+scheduled by this ADR.
 
 ### 6. Scheduling
 
@@ -199,32 +223,34 @@ that waits for the script courses, question 6.)
 
 ### 8. Order of work
 
-1. **Measure, report only:** the atoms of every course, their hosts written and askable, and the repeated
-   alternations (uz's four on eleven lexemes). The owner reads it before anything else is built.
-2. **Restate repeated alternations once** where the report finds them (uz's i-drop and a→y first), each course's
-   bundle byte-identical or its changes read.
-3. **Atoms traced** in core and shipped in the bundle.
-4. **The fold:** memory per atom; established, known; seen pairs keyed by atom.
-5. **Cards:** build on a new host first (stage 5, never built), then meet and tell apart, then the composer's goal.
-6. **The simulation and the planner**, tuned only against it.
-7. **Orthography rules**, with the script courses.
+The pilot is chg (ruled, question 7: the owner's current focus), then uz, before es and sk (classes). Restating
+comes first (question 8).
 
-A pilot course for steps 3 to 6: uz or chg (suffixes by sound, few classes, harmony) before es and sk (classes).
+1. **Measure, report only:** the atoms of every course (allomorphs, rewrites, spell rules, the reading schemes'
+   statements), their hosts written per track and askable, and the repeated alternations (uz's four on eleven
+   lexemes). The owner reads it before anything else is built.
+2. **Restate repeated alternations once** where the report finds them (uz's i-drop and a→y first; chg's, if any),
+   each course's bundle byte-identical or its changes read.
+3. **The courses written up to §1a:** every atom on two words of each track's lessons, chg first.
+4. **Atoms traced** in core and shipped in the bundle, orthography's and reading's with them.
+5. **The fold:** memory per atom; established, known; seen pairs keyed by atom.
+6. **Cards:** build on a new host first (stage 5, never built), then meet and tell apart, then the composer's goal.
+7. **The simulation and the planner**, tuned only against it.
+8. **Morphotactics and phrase rules**, as the merge states them (§4).
 
-## Questions for the owner
+## Rulings (the owner, 2026-12-09)
 
-1. **The atom.** One allomorph or one rewrite branch, grouped into rules for display (proposed); or the rule
-   (a rewrite id, a bound lexeme's allomorph set, a class) as the unit, atoms only as coverage.
-2. **Names.** Derived from an allomorph's condition, a stored `branch` only as an override (proposed); or a
-   `branch` stored on every allomorph of a lexeme that has more than one.
-3. **How many new hosts establish an atom:** two (ADR 0146), or three. And, after §1a, how many words a lesson
-   must write each atom on: one, or the two or three the meet card aligns.
-4. **Seen pairs.** Maintain an established atom, never establish one (proposed); or never count.
-5. **Morphotactics and phrase rules** (what merges onto what, in what order; agreement): atoms from the start, or
-   after the inflectional ones.
-6. **Orthography rules:** in this ADR's first build, or with the script courses.
-7. **The pilot course:** uz, chg, or another.
-8. **Restating uz's i-drop and a→y as phonology** (and whatever else the report finds) before any memory is kept.
+1. **The atom:** yes, one allomorph or one rewrite branch, grouped into rules for display (§1).
+2. **Names:** derived from the condition; a stored `branch` only as an override (§1).
+3. **Two** new hosts establish an atom; lessons write each atom on two words, and where the course has too few
+   candidates, more are added (§1a, §2).
+4. **Seen pairs** maintain an established atom, never establish one (§2).
+5. **Morphotactics and phrase rules** after the endings; and all of the course's logic (word order, agreement,
+   morphology) is eventually to work under the lexicon and merge framework's own mechanisms (§4).
+6. **Orthography rules now**, in the first build: chg, lzh and yue already turn on reading a script that leaves the
+   sound open (§5).
+7. **The pilot is chg** (§8).
+8. **Restate first** (§8, step 2).
 
 ## Consequences
 
