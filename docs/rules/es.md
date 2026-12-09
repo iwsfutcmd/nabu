@@ -264,7 +264,7 @@ run over the merged word, as before. Every line is REVIEW.
   bring them, as a word of its own: a lexeme merges onto the token's base only. The other pronouns still choose values (92 tokens in all, most their own).
 - **Personal pronouns merge their case** (the owner, 2026-12-08: strong pronouns per person, clitics apart; UD
   Spanish's values): mí, ti, conmigo and contigo were lexemes of their own; they are yo's and tú's forms now, listed
-  (`{Case: Acc, PrepCase: Pre}` mí, ti; `{Case: Com}` conmigo, contigo), brought by two case lexemes with no form of
+  (`{PrepCase: Pre}` mí, ti, UD Spanish's only value for them; `{Case: Com}` conmigo, contigo), brought by two case lexemes with no form of
   their own, `prep` and `com`, which merge only onto a pronoun that stores such a form (`on.stored: true`): yo and tú.
   yo and tú are cited in the nominative (`citation: {Case: Nom}`) and stand alone there; the other pronouns keep one
   form after a preposition (para él, con usted) and take no case lexeme. me, te and nos stay lexemes of their own:

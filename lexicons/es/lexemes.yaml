@@ -3870,10 +3870,10 @@ lexemes:
   form: preocupar
   spelled: {es-Latn/standard: [preocupar]}
 - id: lexeme:prep
-  realises: {Case: Acc, PrepCase: Pre}
+  realises: {PrepCase: Pre}
   'on': {at: after, pos: [PRON], stored: true}
   gloss: {en: 'after a preposition: mí, ti (para mí, a ti)'}
-  notes: {en: 'The form yo and tú take after a preposition (UD Spanish''s Case=Acc with PrepCase=Pre). The other pronouns keep their own form there: para él, para usted, para nosotros. REVIEW.'}
+  notes: {en: 'The form yo and tú take after a preposition (UD Spanish''s PrepCase=Pre, which only mí, ti and sí carry). The other pronouns keep their own form there: para él, para usted, para nosotros. REVIEW.'}
   allomorphs:
   - {form: ''}  # REVIEW: the pronoun's listed forms hold the case
 - id: lexeme:preparar
@@ -4860,7 +4860,7 @@ lexemes:
   citation: {Case: Nom}
   spelled: {es-Latn/standard: [tú]}
   forms:
-  - {feats: {Case: Acc, PrepCase: Pre}, form: ti, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
+  - {feats: {PrepCase: Pre}, form: ti, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
   - {feats: {Case: Com}, form: contigo, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
 - id: lexeme:un
   pos: DET
@@ -5159,7 +5159,7 @@ lexemes:
   citation: {Case: Nom}
   spelled: {es-Latn/standard: [yo]}
   forms:
-  - {feats: {Case: Acc, PrepCase: Pre}, form: mí, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
+  - {feats: {PrepCase: Pre}, form: mí, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
   - {feats: {Case: Com}, form: conmigo, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
 - id: lexeme:yuca
   pos: NOUN

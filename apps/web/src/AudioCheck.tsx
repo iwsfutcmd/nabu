@@ -252,7 +252,11 @@ type Filter = {
 /** Every clip of the course, to listen to and judge. */
 export const AudioCheckPage = ({ loaded, back, base }: PageProps): JSX.Element => {
   const t = useTranslator();
-  const { course } = loaded;
+  // Every track's units, main first: a closed-first track's sentences have clips too (ADR 0162).
+  const course = useMemo(
+    () => (loaded.course.allUnits === undefined ? loaded.course : { ...loaded.course, units: loaded.course.allUnits }),
+    [loaded.course],
+  );
   const [data, setData] = useState<AudioCheckData | null | undefined>(undefined);
   useEffect(() => {
     let live = true;
