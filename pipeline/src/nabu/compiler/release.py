@@ -11,6 +11,7 @@ reviewed or published (generated drills are reviewed by construction), and then:
   are the profile's. It keeps the lexemes its reviewed sentences or stories use; with none, it
   teaches its letters alone. Tracks go along with reviewed content: with nothing reviewed there
   is no release.
+- **Composed sentences** (ADR 0171): each goes with the sentence it was made from, unread.
 - **Units:** a unit with no node left goes.
 - **The lexicon:** the lexemes the kept units name (a node's, a token's, an alphabet's).
 - **Media:** only the clips of what is kept (sentences, story lines, kept lexemes), and the
@@ -123,10 +124,10 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
         if unit.stories is not None:
             update["stories"] = stories
         if unit.composed is not None:
-            # A composed sentence goes with its sentence, and only once a person has read it
-            # (ADR 0171: whether one may be taught unread is the owner's to decide).
+            # A composed sentence goes with the sentence it was made from, read by a person or not
+            # (ADR 0171: the owner, 2026-12-08, "we're still very alpha").
             ids = {s.id for s in kept}
-            composed = [c for c in unit.composed if c.from_ in ids and _reviewed(c.provenance)]
+            composed = [c for c in unit.composed if c.from_ in ids]
             _count(report.kept, "composed", len(composed))
             _count(report.dropped, "composed", len(unit.composed) - len(composed))
             update["composed"] = composed or None

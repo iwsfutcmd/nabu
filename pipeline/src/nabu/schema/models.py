@@ -4593,7 +4593,7 @@ class MergeOn(BaseModel):
     lacks: Annotated[
         list[str] | None,
         Field(
-            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past).",
+            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).",
             min_length=1,
         ),
     ] = None

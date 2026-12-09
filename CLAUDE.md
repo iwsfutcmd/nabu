@@ -1180,7 +1180,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   other lexemes bring). Each side is written in a derived order (core `mergeOrder`; `realiseToken` takes a token's
   lexemes in any order): a lexeme stands outside those that bring a value its conditions mention (one onto the
   `complete` word: outside what the word requires), else where it states so (`on.outside`: `lexeme:` ids or features;
-  stated wins over derived), else as written. Never use `lacks` to order: only to exclude. A base's own values are
+  stated wins over derived), else as written. Never use `lacks` to order: only to exclude (a feature another lexeme
+  brings, or a lexeme the word has: `lexeme:q`, chg's -dur never with -mu). A base's own values are
   innermost (no gender onto es nos, whose number, written outside the gender, is its own). The explorer offers what can
   belong to the word in some completion, whatever was added first (`addable`). A language that states `requires` per category
   merges: a token is incomplete while a requirement is unmet, or a value it `has` or `needs` is brought by nothing
@@ -1342,7 +1343,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   same lexemes and surface, else built from core's lexemes, parted by core `token-morphs` where it can). A unit's
   `composed` (bundle format 13) keeps one only where every orthography makes it, no authored sentence has its text,
   nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text. Its
-  provenance is `generated:compose@1`, draft: release builds drop it until a sign-off (the owner's call).
+  provenance is `generated:compose@1`, draft: release builds keep it with its source sentence, unread (the owner, 2026-12-08).
 - Two sentence templates read them from the source sentence (core `composedFrom`): `transform` (the sentence, its
   meaning and the word to change marked, what it is now about by `distinctGloss`; typed; asks only the changed
   tokens' lexemes) and `compose-gloss` (the composed sentence's words by their Leipzig glosses, `sentenceGloss`,
