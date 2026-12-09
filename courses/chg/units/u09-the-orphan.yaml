@@ -377,6 +377,34 @@ sentences:
       reverse: کتابنی شجرهٔ (تورک|ترک) تیب (آت|ات) (قویدوق|قویدوک)
   translations:
     en: (We named|We called) the book “(The Genealogy of the Turks|Shajara-i Turk)”.
+- id: s.09.39
+  node: chg.u09.found-no-one
+  forms:
+    chg-Arab/standard:
+      text: اول تاپقان کتابنی اوقودیم.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: تاپقان, lexemes: [{lexeme: tap, surface: تاپ, base: true}, {lexeme: pcp, surface: قان}],
+          readings: {schluessel: tapqan}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: اوقودیم, lexemes: [
+            {lexeme: oqu, surface: اوقو, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: oqudim}}]
+      reverse: اول تاپقان کتابنی اوقودیم
+  translations:
+    en: I read the book that (he|she) found.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.09.40
+  node: chg.u09.was
+  forms:
+    chg-Arab/standard:
+      text: من ایچکان سو ساوق ایردی.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: ایچکان, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: pcp, surface: کان}],
+          readings: {schluessel: ičkän}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: ساوق, lexeme: sawuq, readings: {schluessel: sawuq}}, {
+          surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: من ایچکان سو ساوق ایردی
+  translations:
+    en: The water I drank was cold.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
 stories:
 - id: chg.story.the-orphan
   node: chg.u09.story

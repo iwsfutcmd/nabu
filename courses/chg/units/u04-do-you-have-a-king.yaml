@@ -486,6 +486,48 @@ sentences:
         سلطان ابو قبیس (پادشاهیمیزدور|بادشاهیمیزدور|فادشاهیمیزدور)
   translations:
     en: Sultan Abu Qubays is our king.
+- id: s.04.45
+  node: chg.u04.my-name
+  forms:
+    chg-Arab/standard:
+      text: "انامیز اویده\u200cدور."
+      tokens: [{surface: انامیز, lexemes: [{lexeme: ana, surface: انا, base: true}, {lexeme: poss1p, surface: میز}, {lexeme: nom}], readings: {schluessel: anamiz}}, {surface: "اویده\u200cدور", lexemes: [{lexeme: oy,
+              surface: اوی, base: true}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: öydä·dur}}]
+      reverse: "انامیز اویده\u200cدور"
+  translations:
+    en: Our mother is (at home|in the house).
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.04.46
+  node: chg.u04.our-king
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    chg-Arab/standard:
+      text: سیز عالمسیزلار.
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: عالمسیزلار, lexemes: [{lexeme: alim, surface: عالم, base: true}, {lexeme: cop.2,
+              surface: سیز}, {lexeme: cop.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ʿālimsizlär}}]
+      reverse: سیز عالمسیزلار
+  translations:
+    en: You are scholars.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.04.47
+  node: chg.u04.our-king
+  forms:
+    chg-Arab/standard:
+      text: "اولار عالم\u200cدورلار."
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "عالم\u200cدورلار", lexemes: [{lexeme: alim, surface: "عالم\u200c", base: true}, {lexeme: nom},
+            {lexeme: dur, surface: دور}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: ʿālim·durlar}}]
+      reverse: "اولار عالم\u200cدورلار\nاولار عالم\u200cدور\nاولار عالم\nعالم\u200cدورلار\nعالم\u200cدور"
+  translations:
+    en: They are scholars.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
 stories:
 - id: chg.story.do-you-have-a-king
   node: chg.u04.story

@@ -252,6 +252,36 @@ sentences:
   provenance:
     author: llm:claude@chg-closed-first-v1
     status: draft
+- id: s.cv02.16
+  node: chg.cv02.water
+  forms:
+    chg-Arab/standard:
+      text: من سونی ایچارده کولدوم.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سونی, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: suni}}, {surface: ایچارده, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: aor.ptcp, surface: ار}, {lexeme: loc, surface: ده}], readings: {schluessel: ičärdä}},
+        {surface: کولدوم, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: küldüm}}]
+      reverse: |-
+        من سونی ایچارده کولدوم
+        سونی ایچارده کولدوم
+  translations:
+    en: I laughed while drinking the water.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv02.17
+  node: chg.cv02.water
+  forms:
+    chg-Arab/standard:
+      text: من ایچکان سو ساوق ایردی.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: ایچکان, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: pcp, surface: کان}],
+          readings: {schluessel: ičkän}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: ساوق, lexeme: sawuq, readings: {schluessel: sawuq}}, {
+          surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: من ایچکان سو ساوق ایردی
+  translations:
+    en: The water I drank was cold.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
 stories:
 - id: chg.story.cv02
   node: chg.cv02.story

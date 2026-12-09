@@ -340,6 +340,35 @@ sentences:
       reverse: "اول منادی\u200cکرنی (الیب|آلیب) (کلکیل|کیلکیل)"
   translations:
     en: Bring (that|the) (herald|crier)!
+- id: s.16.36
+  node: chg.u16.a-voice
+  forms:
+    chg-Arab/standard:
+      text: کونکول یومشادی.
+      tokens: [{surface: کونکول, lexemes: [{lexeme: kongul, base: true}, {lexeme: nom}], readings: {schluessel: köŋül}}, {surface: یومشادی, lexemes: [{lexeme: yumsha, surface: یومشا, base: true}, {lexeme: past,
+              surface: دی}, {lexeme: p3}], readings: {schluessel: yumšadi}}]
+      reverse: کونکول یومشادی
+  translations:
+    en: The heart softened.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.16.37
+  node: chg.u16.go-and-bring
+  forms:
+    chg-Arab/standard:
+      text: "من ایشیتکان سوز راست\u200cدور."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: ایشیتکان, lexemes: [{lexeme: ishit, surface: ایشیت, base: true}, {lexeme: pcp, surface: کان}],
+          readings: {schluessel: išitkän}}, {surface: سوز, lexemes: [{lexeme: soz, base: true}, {lexeme: nom}], readings: {schluessel: söz}}, {surface: "راست\u200cدور", lexemes: [{lexeme: rast, surface: "راست\u200c",
+              base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: rāst·dur}}]
+      reverse: "من ایشیتکان سوز راست\u200cدور"
+  translations:
+    en: |-
+      The word I heard is true.
+      What I heard is true.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
 stories:
 - id: chg.story.the-call-at-dawn
   node: chg.u16.story

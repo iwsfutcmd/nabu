@@ -307,6 +307,86 @@ sentences:
       reverse: اول (یر|یار) عظیم معبد بولدی
   translations:
     en: That place became a great (shrine|place of worship).
+- id: s.14.32
+  node: chg.u14.food-and-coins
+  forms:
+    chg-Arab/standard:
+      text: "بو اقار سو ساوق\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اقار, lexemes: [{lexeme: aq.flow, surface: اق, base: true}, {lexeme: aor.ptcp, surface: ار}], readings: {schluessel: aqar}},
+        {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: "ساوق\u200cدور", lexemes: [{lexeme: sawuq, surface: "ساوق\u200c", base: true}, {lexeme: dur, surface: دور}],
+          readings: {schluessel: sawuq·dur}}]
+      reverse: "بو اقار سو ساوق\u200cدور"
+  translations:
+    en: |-
+      This flowing water is cold.
+      This running water is cold.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.14.33
+  node: chg.u14.food-and-coins
+  forms:
+    chg-Arab/standard:
+      text: ایچار سو یوق.
+      tokens: [{surface: ایچار, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: aor.ptcp, surface: ار}], readings: {schluessel: ičär}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}],
+          readings: {schluessel: su}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: ایچار سو یوق
+  translations:
+    en: |-
+      There is no drinking water.
+      There is no water to drink.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.14.34
+  node: chg.u14.food-and-coins
+  forms:
+    chg-Arab/standard:
+      text: کتاب اوقورده اویودیم.
+      tokens: [{surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: اوقورده, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: aor.ptcp,
+              surface: ر}, {lexeme: loc, surface: ده}], readings: {schluessel: oqurda}}, {surface: اویودیم, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s,
+              surface: م}], readings: {schluessel: oyudim}}]
+      reverse: کتاب اوقورده اویودیم
+  translations:
+    en: |-
+      I fell asleep while reading a book.
+      While reading a book, I fell asleep.
+      I slept while reading a book.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.14.35
+  node: chg.u14.food-and-coins
+  forms:
+    chg-Arab/standard:
+      text: تانک یارورده قوپتوق.
+      tokens: [{surface: تانک, lexemes: [{lexeme: tang, base: true}, {lexeme: nom}], readings: {schluessel: taŋ}}, {surface: یارورده, lexemes: [{lexeme: yaru, surface: یارو, base: true}, {lexeme: aor.ptcp,
+              surface: ر}, {lexeme: loc, surface: ده}], readings: {schluessel: yarurda}}, {surface: قوپتوق, lexemes: [{lexeme: qop, surface: قوپ, base: true}, {lexeme: past, surface: تو}, {lexeme: pp1p,
+              surface: ق}], readings: {schluessel: qoptuq}}]
+      reverse: تانک یارورده قوپتوق
+  translations:
+    en: |-
+      When (dawn|the dawn) (broke|grew light), we got up.
+      We got up (at daybreak|when (dawn|the dawn) broke).
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.14.36
+  node: chg.u14.another-king
+  forms:
+    chg-Arab/standard:
+      text: اندین سونکره اول کلدی.
+      tokens: [{surface: اندین, lexemes: [{lexeme: ul, surface: ان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: andin}}, {surface: سونکره, lexeme: songra, readings: {schluessel: soŋra}},
+        {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}],
+          readings: {schluessel: käldi}}]
+      reverse: |-
+        اندین سونکره اول کلدی
+        اندین سونکره کلدی
+  translations:
+    en: After that (he|she) came.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
 stories:
 - id: chg.story.a-coin-of-decius
   node: chg.u14.story

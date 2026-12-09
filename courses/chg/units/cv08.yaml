@@ -23,6 +23,7 @@ nodes:
   - lexeme:kishi
   - lexeme:tugat
   - lexeme:riwayat
+  - lexeme:gosht
 - id: chg.cv08.speech
   kind: lesson
   introduces:
@@ -291,6 +292,33 @@ sentences:
       The people speak as they write.
   provenance:
     author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.18
+  node: chg.cv08.birds
+  forms:
+    chg-Arab/standard:
+      text: "بو قوش اول قوشدین سیمیزراک\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قوش, lexemes: [{lexeme: qush, base: true}, {lexeme: nom}], readings: {schluessel: quš}}, {surface: اول, lexeme: ul.that, readings: {
+            schluessel: ul}}, {surface: قوشدین, lexemes: [{lexeme: qush, surface: قوش, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: qušdin}}, {surface: "سیمیزراک\u200cدور", lexemes: [{lexeme: semiz,
+              surface: سیمیز, base: true}, {lexeme: cmp, surface: راک}, {lexeme: dur, surface: "\u200cدور"}], readings: {schluessel: semizräk·dur}}]
+      reverse: "بو قوش اول قوشدین سیمیزراک\u200cدور"
+  translations:
+    en: This bird is fatter than that bird.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv08.19
+  node: chg.cv08.stew
+  forms:
+    chg-Arab/standard:
+      text: کوشتوم قایده؟
+      tokens: [{surface: کوشتوم, lexemes: [{lexeme: gosht, surface: کوشت, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: göštüm}}, {surface: قایده, lexeme: qayda, readings: {
+            schluessel: qayda}}]
+      reverse: کوشتوم قایده
+  translations:
+    en: Where is my meat?
+  provenance:
+    author: llm:claude@chg-atoms-v1
     status: draft
 stories:
 - id: chg.story.cv08

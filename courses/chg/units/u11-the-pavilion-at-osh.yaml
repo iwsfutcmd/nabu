@@ -303,6 +303,21 @@ sentences:
       reverse: تمام شهر و محلات ایاق (آستیده|آستیدا)
   translations:
     en: The whole (city|town) and (its|the|) (quarters|suburbs) are at its feet.
+- id: s.11.32
+  node: chg.u11.it-lies
+  forms:
+    chg-Arab/standard:
+      text: اول کتابنی اوقوبتور.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: kitābni}}, {surface: اوقوبتور, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: narr, surface: بتور}, {lexeme: p3}], readings: {schluessel: oquptur}}]
+      reverse: |-
+        اول کتابنی اوقوبتور
+        کتابنی اوقوبتور
+  translations:
+    en: (He|She) (has read|read) the book, (it seems|they say).
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
 stories:
 - id: chg.story.the-pavilion-at-osh
   node: chg.u11.story

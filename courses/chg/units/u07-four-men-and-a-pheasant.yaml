@@ -375,6 +375,35 @@ sentences:
       reverse: "ایلینینک لفظی قلم (بیله|بیلان|بیرله) راست\u200cتور"
   translations:
     en: The people's speech (is the same as|agrees with) the (written word|pen).
+- id: s.07.37
+  node: chg.u07.can
+  forms:
+    chg-Arab/standard:
+      text: اول تورکچه سوزلای الادور.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: تورکچه, lexemes: [{lexeme: turk, surface: تورک, base: true}, {lexeme: ca, surface: چه}],
+          readings: {schluessel: Türkčä}}, {surface: سوزلای, lexemes: [{lexeme: sozla, surface: سوزلا, base: true}, {lexeme: cv-a, surface: ی}], readings: {schluessel: sözläy}}, {surface: الادور, lexemes: [
+            {lexeme: al, surface: ال, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: aladur}}]
+      reverse: |-
+        اول تورکچه سوزلای الادور
+        تورکچه سوزلای الادور
+  translations:
+    en: (He|She) can speak (Turki|Turkic).
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.07.38
+  node: chg.u07.birds
+  forms:
+    chg-Arab/standard:
+      text: بو قوش سیمیزدور.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قوش, lexemes: [{lexeme: qush, base: true}, {lexeme: nom}], readings: {schluessel: quš}}, {surface: سیمیزدور, lexemes: [{lexeme: semiz,
+              surface: سیمیز, base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: semizdur}}]
+      reverse: بو قوش سیمیزدور
+  translations:
+    en: This bird is fat.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
 stories:
 - id: chg.story.four-men-and-a-pheasant
   node: chg.u07.story

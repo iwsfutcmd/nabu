@@ -390,6 +390,20 @@ sentences:
       reverse: اندجاننینک (ناشپاتیسیدین|ناشپاتیسیدن) یخشیراق ناشپاتی یوق
   translations:
     en: There are no (pears better than|better pears than) the pears of Andijan.
+- id: s.03.41
+  node: chg.u03.better
+  forms:
+    chg-Arab/standard:
+      text: "بو شهر اول شهردین کچیکراک\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: اول, lexeme: ul.that,
+          readings: {schluessel: ul}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: šahardin}}, {surface: "کچیکراک\u200cدور", lexemes: [
+            {lexeme: kichik, surface: کچیک, base: true}, {lexeme: cmp, surface: راک}, {lexeme: dur, surface: "\u200cدور"}], readings: {schluessel: kičikräk·dur}}]
+      reverse: "بو شهر اول شهردین کچیکراک\u200cدور"
+  translations:
+    en: This (city|town) is smaller than that (city|town).
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
 stories:
 - id: chg.story.the-pears-of-andijan
   node: chg.u03.story

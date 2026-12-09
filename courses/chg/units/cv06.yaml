@@ -14,6 +14,7 @@ nodes:
   - lexeme:paytakht
   - lexeme:wafir
   - lexeme:el
+  - lexeme:mulk
 - id: chg.cv06.grapes-pears
   kind: lesson
   introduces:
@@ -257,6 +258,19 @@ sentences:
     en: Where are the people of the fortress?
   provenance:
     author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.17
+  node: chg.cv06.fortress
+  forms:
+    chg-Arab/standard:
+      text: "ملکوم اولوغ\u200cدور."
+      tokens: [{surface: ملکوم, lexemes: [{lexeme: mulk, surface: ملک, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: mulkum}}, {surface: "اولوغ\u200cدور", lexemes: [{lexeme: ulugh,
+              surface: "اولوغ\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: uluǧ·dur}}]
+      reverse: "ملکوم اولوغ\u200cدور"
+  translations:
+    en: My (kingdom|realm) is great.
+  provenance:
+    author: llm:claude@chg-atoms-v1
     status: draft
 stories:
 - id: chg.story.cv06
