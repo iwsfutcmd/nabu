@@ -101,7 +101,7 @@ tr.zero td{color:var(--red)}
    <h1>Knowing a rule: eight questions</h1>
    <p class="lede">ADR 0172 says a learner knows a rule when they can apply it to a word they have never seen it on, in every circumstance where it applies. A word form typed from memory counts for the word, not the rule. Each question below changes what gets built. Each comes with real counts, both options and the answer I lean towards.</p>
    <p class="asof">As of 2026-12-09, main bf90728b. The draft: docs/adr/0172-knowing-a-rule.md (Proposed); this page: docs/explainers/adr-0172-questions.html (artifact 3853ba9f-bab9-4297-b798-f34372880bd4).</p>
-   <p class="ruled"><strong>Ruled, 2026-12-09, before the questions:</strong> "if a rule isn't exercised by a lesson already, we should just adjust the course to make sure it does." The compiler will list each such atom (<code>rule.unexercised</code>). uz is fixed (same day): a new word, <i>qishloq</i> "village", and seven sentences across both tracks now write -qa, -kacha, -qacha and acc -i (<i>meni</i>, <i>seni</i>), each of which no lesson wrote before.</p>
+   <p class="ruled"><strong>Ruled, 2026-12-09, before the questions:</strong> "if a rule isn't exercised by a lesson already, we should just adjust the course to make sure it does." The compiler will list each such atom (<code>rule.unexercised</code>). uz is fixed (same day): a new word, <i>qishloq</i> "village", and seven sentences across both tracks now write -qa, -kacha, -qacha and acc -i (<i>meni</i>, <i>seni</i>), each of which no lesson wrote before. Then, after the ruling on question 3, every atom written on one word got a second: <i>qoshiq</i> "spoon" for -qa, <i>qirgʻoq</i> "shore" for -qacha, and on the main track <i>sen</i> for -i and -ing, which follow only <i>men</i> and <i>sen</i>. Every ending variant of uz is now written on two words or more on each track (23 more sentences). Rewrite branches are not counted yet.</p>
    <p class="ruled"><strong>All eight answered the same day.</strong> Each section below shows its ruling under its question. The ADR records them under Rulings.</p>
    <ol>
     <li><a href="#q1">The unit a learner remembers</a></li>
@@ -191,20 +191,20 @@ tr.zero td{color:var(--red)}
   <span class="qnum">Question 3</span>
   <h2>How many new words prove it</h2>
   <p class="question">Is an atom established after being produced right on <strong>two</strong> words the learner had never seen it on (ADR 0146's number), or <strong>three</strong>?</p>
-  <p class="ruled"><strong>Ruled:</strong> Two. Lessons write every atom on two words on each track. Where the course has too few candidates, words and sentences are added. The threshold is never lowered for a course.</p>
+  <p class="ruled"><strong>Ruled:</strong> Two. Lessons write every atom on two words on each track. Where the course has too few candidates, words and sentences are added. The threshold is never lowered for a course. Done for uz the same day: two new nouns, <i>sen</i> taught on the main track, and 23 sentences. No uz atom is left on fewer than two words on either track. chg is next, as the pilot.</p>
   <div class="two">
    <div>
-    <p>The course writes some atoms on very few words:</p>
+    <p>The course wrote some atoms on very few words (both tracks together; the uz fixes of the same day after the arrow):</p>
     <div class="tw"><table>
      <thead><tr><th>uz atom</th><th class="n">words written</th><th class="n">tokens</th></tr></thead>
      <tbody>
-      <tr><td>pres -a / -y</td><td class="n">16 / 12</td><td class="n">132 / 43</td></tr>
+      <tr><td>pres -a / -y</td><td class="n">16 / 12</td><td class="n">142 / 47</td></tr>
       <tr><td>poss-3 -i / -si</td><td class="n">13 / 8</td><td class="n">46 / 11</td></tr>
-      <tr><td>gen -ning / -ing</td><td class="n">11 / 2</td><td class="n">20 / 19</td></tr>
-      <tr><td>dat -ga / -ka</td><td class="n">20 / 2</td><td class="n">76 / 3</td></tr>
-      <tr><td>vn -ish / -sh</td><td class="n">4 / 1</td><td class="n">4 / 1</td></tr>
-      <tr><td>opt-1pl -aylik / -ylik</td><td class="n">4 / 1</td><td class="n">6 / 1</td></tr>
-      <tr class="zero"><td>dat -qa</td><td class="n">0 (now 1)</td><td class="n">0 (now 2)</td></tr>
+      <tr><td>gen -ning / -ing</td><td class="n">11 / 1 → 2</td><td class="n">20 / 20</td></tr>
+      <tr><td>dat -ga / -ka</td><td class="n">20 / 2 → 3</td><td class="n">76 / 4</td></tr>
+      <tr><td>vn -ish / -sh</td><td class="n">4 / 1 → 2</td><td class="n">4 / 2</td></tr>
+      <tr><td>opt-1pl -aylik / -ylik</td><td class="n">4 / 1 → 2</td><td class="n">6 / 2</td></tr>
+      <tr><td>dat -qa</td><td class="n">0 → 2</td><td class="n">0 → 4</td></tr>
      </tbody></table></div>
    </div>
    <div>
