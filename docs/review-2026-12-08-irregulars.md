@@ -12,44 +12,41 @@ What to check first:
 3. ~~mr's generator is stale.~~ Fixed the same day: a run of the generator gives the committed course back (the
    library's README says what differs, layout only).
 
-## How to answer (prepared 2026-12-08)
+## Questions for the owner (2026-12-08, reworded 2026-12-09)
 
-Answer in chat, an item a line: its number and **yes**, **no** (say what instead), or **later**. A yes clears that
-item's REVIEW marks in the files named; a no is a change, done and noted here. Nothing needs the app but item 6.
-
-1. **es: the case of mí, ti, conmigo, contigo** (lexicons/es/lexemes.yaml, yo and tú; docs/rules/es.md, "Personal
-   pronouns merge their case"). UD Spanish's values: mí and ti are `Case=Acc` with `PrepCase=Pre` (the form after a
-   preposition), conmigo and contigo `Case=Com`. Two case lexemes bring them, `prep` and `com`, merging only onto a
-   pronoun that stores such a form (`on.stored`): yo and tú alone. Check: are these the values you want, rather
-   than a case of your own (say `Case=Obl`)? Is a lexeme with no form of its own (`prep`, `com`) the right carrier?
-2. **The gloss labels PREP and COM** (lexicons/gloss-labels.yaml, `from: ud`). Leipzig has COM (comitative) but no
-   label for UD's prepositional case, so PrepCase=Pre is glossed PREP, after UD. `prep` brings both values, so its label is ACC.PREP
-   and the Leipzig line under mí reads I.ACC.PREP (one piece, rule 4). Check: PREP, or another abbreviation (OBL,
-   DISJ)? And should ACC show at all, or PREP alone?
-3. **es: the clitic slots** (docs/rules/es.md, "Clitic slots"; ADR 0166). me, te, nos, se and lo bring
-   `Person[obj]` (me, te and nos `Number[obj]` too), le brings `Person[dat]`, onto an infinitive, gerund or command
-   they are joined to; before a finite verb they stay words apart. Check: every joined me, te, nos and se is now
-   the object, but the course writes datives (Dime, Díganme, Pásame, tírame, serte) and reflexives (Cuídate,
-   pórtate, Espérate, darse, mudarme, morirme). Should the role be the token's choice (`Person[dat]`,
-   `Reflex=Yes` chosen where the verb gives it), or leave it until a card asks it?
-4. **The engine rule for a word in its citation cell** (§ Engine below). Check: a word whose token brings nothing
-   for a value it does not require takes its citation's value for blocking (mnc bi alone is nominative). Yes or no.
-5. **The rules and classes by course** (§ By course). Each course's new classes and allomorphs, with the pages they
-   cite. A yes per course is enough; name any form you doubt.
-6. **sk "Idem bez teba."** (s.cf06.21b, the closed-first track's genitive). Its clip was made with `--no-check`;
-   nobody has heard it, and the round-trip check holds back an sk clip until a listener passes it.
-   - Open the audio check: [iwsfutcmd.github.io/nabu](https://iwsfutcmd.github.io/nabu/) (or `pnpm dev`), turn on
-     debug mode (`?debug=1`, or Preferences), then go to `#/sk/sk-Latn.standard/audio`.
-   - Find the line by its text (the search box), play it, and mark it right or wrong. Listen for *bez teba* said as
-     two words, stress on *bez* and *te-*, nothing swallowed. Mark any others you hear while you are there.
-   - Download the verdicts (the page's button: `nabu-audio-verdicts-sk.json`), then either send me the file or run
-     `cd pipeline && uv run nabu audio verdicts ../courses/sk <file> --reviewer human:<id>` and `pnpm bundles`.
-     A wrong one is rejected; the next `nabu audio generate ../courses/sk` makes it again with another take.
-7. **lexicon.redundant** (new, a warning): the compiler now flags what an entry stores that the language already
-   gives (a default's value, a value its tokens choose, its category's citation, a form spelled as its lemma). mnc's
-   16 pronouns stored PRON's citation and no longer do; no other course had any. Check: should it be an error, and
-   should it also flag a `spelled` that `spell` gives from the form (every converted language stores both; it would
-   flag most entries)?
+1. **es: what mí, ti, conmigo, contigo are.** Answered yes (2026-12-09). They are yo's and tú's forms: mí and ti
+   `PrepCase=Pre`, which is all UD Spanish gives them (it gives no `Case`: *a mí me gusta* is a dative), conmigo
+   and contigo `Case=Com`, as UD Spanish describes them.
+2. **Their gloss labels.** Answered yes, if principled (2026-12-09). The rule is Leipzig's abbreviation, else
+   UniMorph's, else UD's value in capitals. Leipzig has COM. Neither Leipzig nor UniMorph has a prepositional form
+   (UniMorph's PRP is the purposive), so PrepCase=Pre is **PRE**, UD's value. mí is glossed I.PRE.
+3. **es: what a pronoun joined to a verb says.** In *llámenme* "call me" the *me* is written onto the verb, and the
+   engine now records on the verb that its object is first person. But *Dime* "tell me" is an indirect object (to me),
+   and *Cuídate* "look after yourself" is reflexive; for now all of them are recorded as the object. No exercise asks
+   about the difference yet. Question: mark indirect objects and reflexives apart now, or leave it until an exercise
+   needs it? (Claude's suggestion: leave it.)
+4. **A word used bare stands in its dictionary form.** Manchu *bi* "I" builds its other forms on *min-* (*mini* "my",
+   *minde* "to me"); the bare *bi* is stored as an exception. A token that writes *bi* with nothing added is now read
+   as the dictionary form, so the exception is found and *min* is not built. Question: is that right? (It changed no
+   bundle.)
+5. **The rules added in place of exceptions**, course by course (§ By course: Slovak *čo* and *kto* declined by a
+   pattern, Hebrew short verb forms, and so on). Each is marked REVIEW where it stands. Question: do you want to go
+   through them, or leave them marked for a native reviewer?
+6. **sk "Idem bez teba."** (s.cf06.21b). Nobody has heard its clip, and sk holds back a clip until a listener passes
+   it.
+   - The audio check listed only the main track's units, so this closed-first line sat under "Other" without its text.
+     Fixed 2026-12-09: every track's units are listed, and the line is under unit cf06.
+   - Open the demo with `?debug=1` and go to `#/sk/sk-Latn.standard/audio` (after the Pages deploy of that fix), or
+     run `pnpm dev`. Scroll to cf06, play it, mark it right or wrong. Listen for *bez teba* as two words, nothing
+     swallowed.
+   - The page's download button gives `nabu-audio-verdicts-sk.json`: send it, or run `cd pipeline && uv run nabu
+     audio verdicts ../courses/sk <file> --reviewer human:<id>` and `pnpm bundles`.
+7. **A new build warning: the lexicon stores what the rules already give.** It flags an entry that stores a value
+   or form the language would produce anyway. It found 16 Manchu pronouns that each repeated "cited in the
+   nominative", already said once for all pronouns; they are gone. Questions: should the build fail on it rather than
+   warn (nothing trips it now)? And every entry also stores its spelling (*casa*), which the spelling rules could
+   make from its underlying form; should that count as redundant too? It would flag nearly every entry.
+   (Claude's suggestion: fail on it; leave spellings alone.)
 
 ## Tokens a listed form still writes
 
@@ -73,7 +70,7 @@ Notes on the counts:
   accusative likewise (377 to 376).
 - es rose from 702 to 728 when mí, ti, conmigo and contigo became yo's and tú's forms (the owner's choice: strong
   pronouns per person, clitics apart): 26 tokens, each once its own lexeme's citation, are written by a listed form
-  now. Each is REVIEW (UD Spanish's Case=Acc with PrepCase=Pre, and Case=Com).
+  now (UD Spanish's PrepCase=Pre, and Case=Com; the owner, 2026-12-09).
 - mnc's count **rose** with bi and be, 144 to 312: their case forms (mini, minde …) are now the rules', but the one
   form left listed, the nominative bi, be, is far commoner than all of them. Fewer listed forms, more tokens written
   by one: the count follows which form is irregular, not how many.
