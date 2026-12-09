@@ -82,7 +82,7 @@ lexemes:
 - id: lexeme:akala
   gloss:
     en: eat
-  lexemes: [lexeme:root-2kl, lexeme:form-i, lexeme:form-i.past-a.present-u]
+  lexemes: [lexeme:√ءكل, lexeme:فعل, lexeme:فعل.past-a.present-u]
   forms:
   - feats:
       Mood: Imp
@@ -130,7 +130,7 @@ lexemes:
 - id: lexeme:allama
   gloss:
     en: teach
-  lexemes: [lexeme:root-3lm, lexeme:form-ii]
+  lexemes: [lexeme:√علم, lexeme:فعّل]
 - id: lexeme:allati
   pos: PRON
   gloss:
@@ -174,7 +174,7 @@ lexemes:
 - id: lexeme:aqama
   gloss:
     en: reside; hold (an event)
-  lexemes: [lexeme:root-qwm, lexeme:form-iv]
+  lexemes: [lexeme:√قوم, lexeme:أفعل]
 - id: lexeme:arabi
   pos: ADJ
   gloss:
@@ -183,15 +183,15 @@ lexemes:
 - id: lexeme:arsala
   gloss:
     en: send
-  lexemes: [lexeme:root-rsl, lexeme:form-iv]
+  lexemes: [lexeme:√رسل, lexeme:أفعل]
 - id: lexeme:ata
   gloss:
     en: give
-  lexemes: [lexeme:root-3Tw, lexeme:form-iv]
+  lexemes: [lexeme:√عطو, lexeme:أفعل]
 - id: lexeme:baa
   gloss:
     en: sell
-  lexemes: [lexeme:root-by3, lexeme:form-i, lexeme:form-i.past-a.present-i]
+  lexemes: [lexeme:√بيع, lexeme:فعل, lexeme:فعل.past-a.present-i]
 - id: lexeme:bayt
   pos: NOUN
   feats:
@@ -251,11 +251,11 @@ lexemes:
 - id: lexeme:daa
   gloss:
     en: call
-  lexemes: [lexeme:root-d3w, lexeme:form-i, lexeme:form-i.past-a.present-u]
+  lexemes: [lexeme:√دعو, lexeme:فعل, lexeme:فعل.past-a.present-u]
 - id: lexeme:darrasa
   gloss:
     en: teach (a subject)
-  lexemes: [lexeme:root-drs, lexeme:form-ii]
+  lexemes: [lexeme:√درس, lexeme:فعّل]
 - id: lexeme:dhalika
   pos: PRON
   gloss:
@@ -314,11 +314,11 @@ lexemes:
 - id: lexeme:farra
   gloss:
     en: flee
-  lexemes: [lexeme:root-frr, lexeme:form-i, lexeme:form-i.past-a.present-i]
+  lexemes: [lexeme:√فرر, lexeme:فعل, lexeme:فعل.past-a.present-i]
 - id: lexeme:fataha
   gloss:
     en: open
-  lexemes: [lexeme:root-ft7, lexeme:form-i, lexeme:form-i.past-a.present-a]
+  lexemes: [lexeme:√فتح, lexeme:فعل, lexeme:فعل.past-a.present-a]
 - id: lexeme:fatima
   pos: PROPN
   feats:
@@ -349,48 +349,6 @@ lexemes:
   gloss:
     en: in
   form: فِي
-- id: lexeme:form-i
-  head: {makes: VERB, stems: I, takes: [root]}
-  gloss: {en: 'Form I: the basic stem'}
-- id: lexeme:form-i.past-a.present-a
-  gloss: {en: 'Form I vowels: past a, present a'}
-  form: {form: I, vowels: {past: a, present: a}}
-- id: lexeme:form-i.past-a.present-i
-  gloss: {en: 'Form I vowels: past a, present i'}
-  form: {form: I, vowels: {past: a, present: i}}
-- id: lexeme:form-i.past-a.present-u
-  gloss: {en: 'Form I vowels: past a, present u'}
-  form: {form: I, vowels: {past: a, present: u}}
-- id: lexeme:form-i.past-i.present-a
-  gloss: {en: 'Form I vowels: past i, present a'}
-  form: {form: I, vowels: {past: i, present: a}}
-- id: lexeme:form-i.past-u.present-u
-  gloss: {en: 'Form I vowels: past u, present u'}
-  form: {form: I, vowels: {past: u, present: u}}
-- id: lexeme:form-ii
-  head: {makes: VERB, stems: II, takes: [root]}
-  gloss: {en: 'Form II: causative or intensive of Form I'}
-- id: lexeme:form-iii
-  head: {makes: VERB, stems: III, takes: [root]}
-  gloss: {en: 'Form III: doing to or with someone'}
-- id: lexeme:form-iv
-  head: {makes: VERB, stems: IV, takes: [root]}
-  gloss: {en: 'Form IV: causative of Form I'}
-- id: lexeme:form-v
-  head: {makes: VERB, stems: V, takes: [root]}
-  gloss: {en: 'Form V: reflexive of Form II'}
-- id: lexeme:form-vi
-  head: {makes: VERB, stems: VI, takes: [root]}
-  gloss: {en: 'Form VI: reciprocal of Form III'}
-- id: lexeme:form-vii
-  head: {makes: VERB, stems: VII, takes: [root]}
-  gloss: {en: 'Form VII: passive or middle of Form I'}
-- id: lexeme:form-viii
-  head: {makes: VERB, stems: VIII, takes: [root]}
-  gloss: {en: 'Form VIII: reflexive, middle or reciprocal of Form I'}
-- id: lexeme:form-x
-  head: {makes: VERB, stems: X, takes: [root]}
-  gloss: {en: 'Form X: asking for, or deeming, what Form I says'}
 - id: lexeme:fpl
   realises:
     Gender: Fem
@@ -514,11 +472,11 @@ lexemes:
 - id: lexeme:ijtamaa
   gloss:
     en: meet, gather
-  lexemes: [lexeme:root-jm3, lexeme:form-viii]
+  lexemes: [lexeme:√جمع, lexeme:افتعل]
 - id: lexeme:ikhtara
   gloss:
     en: choose
-  lexemes: [lexeme:root-khyr, lexeme:form-viii]
+  lexemes: [lexeme:√خير, lexeme:افتعل]
 - id: lexeme:ila
   pos: ADP
   gloss:
@@ -751,31 +709,31 @@ lexemes:
 - id: lexeme:inkasara
   gloss:
     en: break (intransitive)
-  lexemes: [lexeme:root-ksr, lexeme:form-vii]
+  lexemes: [lexeme:√كسر, lexeme:انفعل]
 - id: lexeme:ishtara
   gloss:
     en: buy
-  lexemes: [lexeme:root-shry, lexeme:form-viii]
+  lexemes: [lexeme:√شري, lexeme:افتعل]
 - id: lexeme:istabara
   gloss:
     en: be patient
-  lexemes: [lexeme:root-Sbr, lexeme:form-viii]
+  lexemes: [lexeme:√صبر, lexeme:افتعل]
 - id: lexeme:istafada
   gloss:
     en: benefit
-  lexemes: [lexeme:root-fyd, lexeme:form-x]
+  lexemes: [lexeme:√فيد, lexeme:استفعل]
 - id: lexeme:istaqbala
   gloss:
     en: receive
-  lexemes: [lexeme:root-qbl, lexeme:form-x]
+  lexemes: [lexeme:√قبل, lexeme:استفعل]
 - id: lexeme:ittasala
   gloss:
     en: get in touch
-  lexemes: [lexeme:root-wSl, lexeme:form-viii]
+  lexemes: [lexeme:√وصل, lexeme:افتعل]
 - id: lexeme:izdahara
   gloss:
     en: flourish
-  lexemes: [lexeme:root-zhr, lexeme:form-viii]
+  lexemes: [lexeme:√زهر, lexeme:افتعل]
 - id: lexeme:jadid
   pos: ADJ
   gloss:
@@ -791,7 +749,7 @@ lexemes:
 - id: lexeme:jalasa
   gloss:
     en: sit
-  lexemes: [lexeme:root-jls, lexeme:form-i, lexeme:form-i.past-a.present-i]
+  lexemes: [lexeme:√جلس, lexeme:فعل, lexeme:فعل.past-a.present-i]
 - id: lexeme:jamil
   pos: ADJ
   gloss:
@@ -854,19 +812,19 @@ lexemes:
 - id: lexeme:kabura
   gloss:
     en: grow big
-  lexemes: [lexeme:root-kbr, lexeme:form-i, lexeme:form-i.past-u.present-u]
+  lexemes: [lexeme:√كبر, lexeme:فعل, lexeme:فعل.past-u.present-u]
 - id: lexeme:kataba
   gloss:
     en: write
-  lexemes: [lexeme:root-ktb, lexeme:form-i, lexeme:form-i.past-a.present-u]
+  lexemes: [lexeme:√كتب, lexeme:فعل, lexeme:فعل.past-a.present-u]
 - id: lexeme:kataba-iii
   gloss:
     en: correspond with
-  lexemes: [lexeme:root-ktb, lexeme:form-iii]
+  lexemes: [lexeme:√كتب, lexeme:فاعل]
 - id: lexeme:khafa
   gloss:
     en: fear
-  lexemes: [lexeme:root-khwf, lexeme:form-i, lexeme:form-i.past-i.present-a]
+  lexemes: [lexeme:√خوف, lexeme:فعل, lexeme:فعل.past-i.present-a]
 - id: lexeme:kitab
   pos: NOUN
   feats:
@@ -898,7 +856,7 @@ lexemes:
 - id: lexeme:laqiya
   gloss:
     en: meet
-  lexemes: [lexeme:root-lqy, lexeme:form-i, lexeme:form-i.past-i.present-a]
+  lexemes: [lexeme:√لقي, lexeme:فعل, lexeme:فعل.past-i.present-a]
 - id: lexeme:li
   pos: ADP
   'on':
@@ -924,7 +882,7 @@ lexemes:
 - id: lexeme:madda
   gloss:
     en: extend
-  lexemes: [lexeme:root-mdd, lexeme:form-i, lexeme:form-i.past-a.present-u]
+  lexemes: [lexeme:√مدد, lexeme:فعل, lexeme:فعل.past-a.present-u]
 - id: lexeme:madrasa
   pos: NOUN
   feats:
@@ -963,7 +921,7 @@ lexemes:
 - id: lexeme:masha
   gloss:
     en: walk
-  lexemes: [lexeme:root-mshy, lexeme:form-i, lexeme:form-i.past-a.present-i]
+  lexemes: [lexeme:√مشي, lexeme:فعل, lexeme:فعل.past-a.present-i]
 - id: lexeme:mashghul
   pos: ADJ
   gloss:
@@ -1068,11 +1026,11 @@ lexemes:
 - id: lexeme:nama
   gloss:
     en: sleep
-  lexemes: [lexeme:root-nwm, lexeme:form-i, lexeme:form-i.past-i.present-a]
+  lexemes: [lexeme:√نوم, lexeme:فعل, lexeme:فعل.past-i.present-a]
 - id: lexeme:nasiya
   gloss:
     en: forget
-  lexemes: [lexeme:root-nsy, lexeme:form-i, lexeme:form-i.past-i.present-a]
+  lexemes: [lexeme:√نسي, lexeme:فعل, lexeme:فعل.past-i.present-a]
 - id: lexeme:nom
   realises:
     Case: Nom
@@ -1994,7 +1952,7 @@ lexemes:
 - id: lexeme:qala
   gloss:
     en: say
-  lexemes: [lexeme:root-qwl, lexeme:form-i, lexeme:form-i.past-a.present-u]
+  lexemes: [lexeme:√قول, lexeme:فعل, lexeme:فعل.past-a.present-u]
 - id: lexeme:qalb
   pos: NOUN
   feats:
@@ -2018,7 +1976,7 @@ lexemes:
 - id: lexeme:qaraa
   gloss:
     en: read
-  lexemes: [lexeme:root-qr2, lexeme:form-i, lexeme:form-i.past-a.present-a]
+  lexemes: [lexeme:√قرء, lexeme:فعل, lexeme:فعل.past-a.present-a]
 - id: lexeme:rajul
   pos: NOUN
   feats:
@@ -2036,85 +1994,7 @@ lexemes:
 - id: lexeme:rama
   gloss:
     en: throw
-  lexemes: [lexeme:root-rmy, lexeme:form-i, lexeme:form-i.past-a.present-i]
-- id: lexeme:root-2kl
-  form: {radicals: [ء, ك, ل], source: ryding 2005}
-- id: lexeme:root-3Tw
-  form: {radicals: [ع, ط, و], source: ryding 2005}
-- id: lexeme:root-3lm
-  form: {radicals: [ع, ل, م], source: ryding 2005}
-- id: lexeme:root-Sbr
-  form: {radicals: [ص, ب, ر], source: ryding 2005}
-- id: lexeme:root-Znn
-  form: {radicals: [ظ, ن, ن], source: ryding 2005}
-- id: lexeme:root-by3
-  form: {radicals: [ب, ي, ع], source: ryding 2005}
-- id: lexeme:root-d3w
-  form: {radicals: [د, ع, و], source: ryding 2005}
-- id: lexeme:root-drs
-  form: {radicals: [د, ر, س], source: ryding 2005}
-- id: lexeme:root-frr
-  form: {radicals: [ف, ر, ر], source: ryding 2005}
-- id: lexeme:root-ft7
-  form: {radicals: [ف, ت, ح], source: ryding 2005}
-- id: lexeme:root-fyd
-  form: {radicals: [ف, ي, د], source: ryding 2005}
-- id: lexeme:root-jls
-  form: {radicals: [ج, ل, س], source: ryding 2005}
-- id: lexeme:root-jm3
-  form: {radicals: [ج, م, ع], source: ryding 2005}
-- id: lexeme:root-kbr
-  form: {radicals: [ك, ب, ر], source: ryding 2005}
-- id: lexeme:root-khwf
-  form: {radicals: [خ, و, ف], source: ryding 2005}
-- id: lexeme:root-khyr
-  form: {radicals: [خ, ي, ر], source: ryding 2005}
-- id: lexeme:root-ksr
-  form: {radicals: [ك, س, ر], source: ryding 2005}
-- id: lexeme:root-ktb
-  form: {radicals: [ك, ت, ب], source: ryding 2005}
-- id: lexeme:root-lqy
-  form: {radicals: [ل, ق, ي], source: ryding 2005}
-- id: lexeme:root-mdd
-  form: {radicals: [م, د, د], source: ryding 2005}
-- id: lexeme:root-mshy
-  form: {radicals: [م, ش, ي], source: ryding 2005}
-- id: lexeme:root-nsy
-  form: {radicals: [ن, س, ي], source: ryding 2005}
-- id: lexeme:root-nwm
-  form: {radicals: [ن, و, م], source: ryding 2005}
-- id: lexeme:root-qbl
-  form: {radicals: [ق, ب, ل], source: ryding 2005}
-- id: lexeme:root-qr2
-  form: {radicals: [ق, ر, ء], source: ryding 2005}
-- id: lexeme:root-qwl
-  form: {radicals: [ق, و, ل], source: ryding 2005}
-- id: lexeme:root-qwm
-  form: {radicals: [ق, و, م], source: ryding 2005}
-- id: lexeme:root-rmy
-  form: {radicals: [ر, م, ي], source: ryding 2005}
-- id: lexeme:root-rsl
-  form: {radicals: [ر, س, ل], source: ryding 2005}
-- id: lexeme:root-s2l
-  form: {radicals: [س, ء, ل], source: ryding 2005}
-- id: lexeme:root-s3d
-  form: {radicals: [س, ع, د], source: ryding 2005}
-- id: lexeme:root-shrb
-  form: {radicals: [ش, ر, ب], source: ryding 2005}
-- id: lexeme:root-shry
-  form: {radicals: [ش, ر, ي], source: ryding 2005}
-- id: lexeme:root-smw
-  form: {radicals: [س, م, و], source: ryding 2005}
-- id: lexeme:root-syr
-  form: {radicals: [س, ي, ر], source: ryding 2005}
-- id: lexeme:root-wSl
-  form: {radicals: [و, ص, ل], source: ryding 2005}
-- id: lexeme:root-wjd
-  form: {radicals: [و, ج, د], source: ryding 2005}
-- id: lexeme:root-zhr
-  form: {radicals: [ز, ه, ر], source: ryding 2005}
-- id: lexeme:root-zwr
-  form: {radicals: [ز, و, ر], source: ryding 2005}
+  lexemes: [lexeme:√رمي, lexeme:فعل, lexeme:فعل.past-a.present-i]
 - id: lexeme:sa
   label: FUT
   pos: PART
@@ -2130,11 +2010,11 @@ lexemes:
 - id: lexeme:saada
   gloss:
     en: help
-  lexemes: [lexeme:root-s3d, lexeme:form-iii]
+  lexemes: [lexeme:√سعد, lexeme:فاعل]
 - id: lexeme:saala
   gloss:
     en: ask
-  lexemes: [lexeme:root-s2l, lexeme:form-i, lexeme:form-i.past-a.present-a]
+  lexemes: [lexeme:√سءل, lexeme:فعل, lexeme:فعل.past-a.present-a]
 - id: lexeme:saghir
   pos: ADJ
   gloss:
@@ -2166,11 +2046,11 @@ lexemes:
 - id: lexeme:samma
   gloss:
     en: name
-  lexemes: [lexeme:root-smw, lexeme:form-ii]
+  lexemes: [lexeme:√سمو, lexeme:فعّل]
 - id: lexeme:sara
   gloss:
     en: walk, go
-  lexemes: [lexeme:root-syr, lexeme:form-i, lexeme:form-i.past-a.present-i]
+  lexemes: [lexeme:√سير, lexeme:فعل, lexeme:فعل.past-a.present-i]
 - id: lexeme:sayyara
   pos: NOUN
   feats:
@@ -2207,7 +2087,7 @@ lexemes:
 - id: lexeme:shariba
   gloss:
     en: drink
-  lexemes: [lexeme:root-shrb, lexeme:form-i, lexeme:form-i.past-i.present-a]
+  lexemes: [lexeme:√شرب, lexeme:فعل, lexeme:فعل.past-i.present-a]
 - id: lexeme:sing
   realises:
     Number: Sing
@@ -2258,11 +2138,11 @@ lexemes:
 - id: lexeme:taallama
   gloss:
     en: learn
-  lexemes: [lexeme:root-3lm, lexeme:form-v]
+  lexemes: [lexeme:√علم, lexeme:تفعّل]
 - id: lexeme:takataba
   gloss:
     en: write to each other
-  lexemes: [lexeme:root-ktb, lexeme:form-vi]
+  lexemes: [lexeme:√كتب, lexeme:تفاعل]
 - id: lexeme:talib
   pos: NOUN
   feats:
@@ -2295,7 +2175,7 @@ lexemes:
 - id: lexeme:wajada
   gloss:
     en: find
-  lexemes: [lexeme:root-wjd, lexeme:form-i, lexeme:form-i.past-a.present-i]
+  lexemes: [lexeme:√وجد, lexeme:فعل, lexeme:فعل.past-a.present-i]
 - id: lexeme:walad
   pos: NOUN
   feats:
@@ -2313,7 +2193,7 @@ lexemes:
 - id: lexeme:wasala
   gloss:
     en: arrive
-  lexemes: [lexeme:root-wSl, lexeme:form-i, lexeme:form-i.past-a.present-i]
+  lexemes: [lexeme:√وصل, lexeme:فعل, lexeme:فعل.past-a.present-i]
 - id: lexeme:yawm
   pos: NOUN
   feats:
@@ -2330,8 +2210,167 @@ lexemes:
 - id: lexeme:zanna
   gloss:
     en: think, suppose
-  lexemes: [lexeme:root-Znn, lexeme:form-i, lexeme:form-i.past-a.present-u]
+  lexemes: [lexeme:√ظنن, lexeme:فعل, lexeme:فعل.past-a.present-u]
 - id: lexeme:zara
   gloss:
     en: visit
-  lexemes: [lexeme:root-zwr, lexeme:form-i, lexeme:form-i.past-a.present-u]
+  lexemes: [lexeme:√زور, lexeme:فعل, lexeme:فعل.past-a.present-u]
+- id: lexeme:أفعل
+  head: {makes: VERB, stems: IV, takes: [root]}
+  gloss: {en: 'Form IV: causative of Form I'}
+- id: lexeme:استفعل
+  head: {makes: VERB, stems: X, takes: [root]}
+  gloss: {en: 'Form X: asking for, or deeming, what Form I says'}
+- id: lexeme:افتعل
+  head: {makes: VERB, stems: VIII, takes: [root]}
+  gloss: {en: 'Form VIII: reflexive, middle or reciprocal of Form I'}
+- id: lexeme:انفعل
+  head: {makes: VERB, stems: VII, takes: [root]}
+  gloss: {en: 'Form VII: passive or middle of Form I'}
+- id: lexeme:تفاعل
+  head: {makes: VERB, stems: VI, takes: [root]}
+  gloss: {en: 'Form VI: reciprocal of Form III'}
+- id: lexeme:تفعّل
+  head: {makes: VERB, stems: V, takes: [root]}
+  gloss: {en: 'Form V: reflexive of Form II'}
+- id: lexeme:فاعل
+  head: {makes: VERB, stems: III, takes: [root]}
+  gloss: {en: 'Form III: doing to or with someone'}
+- id: lexeme:فعل
+  head: {makes: VERB, stems: I, takes: [root]}
+  gloss: {en: 'Form I: the basic stem'}
+- id: lexeme:فعل.past-a.present-a
+  gloss: {en: 'Form I vowels: past a, present a'}
+  form: {form: I, vowels: {past: a, present: a}}
+- id: lexeme:فعل.past-a.present-i
+  gloss: {en: 'Form I vowels: past a, present i'}
+  form: {form: I, vowels: {past: a, present: i}}
+- id: lexeme:فعل.past-a.present-u
+  gloss: {en: 'Form I vowels: past a, present u'}
+  form: {form: I, vowels: {past: a, present: u}}
+- id: lexeme:فعل.past-i.present-a
+  gloss: {en: 'Form I vowels: past i, present a'}
+  form: {form: I, vowels: {past: i, present: a}}
+- id: lexeme:فعل.past-u.present-u
+  gloss: {en: 'Form I vowels: past u, present u'}
+  form: {form: I, vowels: {past: u, present: u}}
+- id: lexeme:فعّل
+  head: {makes: VERB, stems: II, takes: [root]}
+  gloss: {en: 'Form II: causative or intensive of Form I'}
+- id: lexeme:√ءكل
+  gloss: {en: 'eating'}
+  form: {radicals: [ء, ك, ل], source: ryding 2005}
+- id: lexeme:√بيع
+  gloss: {en: 'selling'}
+  form: {radicals: [ب, ي, ع], source: ryding 2005}
+- id: lexeme:√جلس
+  gloss: {en: 'sitting'}
+  form: {radicals: [ج, ل, س], source: ryding 2005}
+- id: lexeme:√جمع
+  gloss: {en: 'gathering, bringing together'}
+  form: {radicals: [ج, م, ع], source: ryding 2005}
+- id: lexeme:√خوف
+  gloss: {en: 'fear'}
+  form: {radicals: [خ, و, ف], source: ryding 2005}
+- id: lexeme:√خير
+  gloss: {en: 'good, choice'}
+  form: {radicals: [خ, ي, ر], source: ryding 2005}
+- id: lexeme:√درس
+  gloss: {en: 'studying'}
+  form: {radicals: [د, ر, س], source: ryding 2005}
+- id: lexeme:√دعو
+  gloss: {en: 'calling'}
+  form: {radicals: [د, ع, و], source: ryding 2005}
+- id: lexeme:√رسل
+  gloss: {en: 'sending'}
+  form: {radicals: [ر, س, ل], source: ryding 2005}
+- id: lexeme:√رمي
+  gloss: {en: 'throwing'}
+  form: {radicals: [ر, م, ي], source: ryding 2005}
+- id: lexeme:√زهر
+  gloss: {en: 'flowers, flourishing'}
+  form: {radicals: [ز, ه, ر], source: ryding 2005}
+- id: lexeme:√زور
+  gloss: {en: 'visiting'}
+  form: {radicals: [ز, و, ر], source: ryding 2005}
+- id: lexeme:√سءل
+  gloss: {en: 'asking'}
+  form: {radicals: [س, ء, ل], source: ryding 2005}
+- id: lexeme:√سعد
+  gloss: {en: 'good fortune; helping'}
+  form: {radicals: [س, ع, د], source: ryding 2005}
+- id: lexeme:√سمو
+  gloss: {en: 'height; naming'}
+  form: {radicals: [س, م, و], source: ryding 2005}
+- id: lexeme:√سير
+  gloss: {en: 'going, travelling'}
+  form: {radicals: [س, ي, ر], source: ryding 2005}
+- id: lexeme:√شرب
+  gloss: {en: 'drinking'}
+  form: {radicals: [ش, ر, ب], source: ryding 2005}
+- id: lexeme:√شري
+  gloss: {en: 'buying'}
+  form: {radicals: [ش, ر, ي], source: ryding 2005}
+- id: lexeme:√صبر
+  gloss: {en: 'patience'}
+  form: {radicals: [ص, ب, ر], source: ryding 2005}
+- id: lexeme:√ظنن
+  gloss: {en: 'thinking, supposing'}
+  form: {radicals: [ظ, ن, ن], source: ryding 2005}
+- id: lexeme:√عطو
+  gloss: {en: 'giving'}
+  form: {radicals: [ع, ط, و], source: ryding 2005}
+- id: lexeme:√علم
+  gloss: {en: 'knowing, knowledge'}
+  form: {radicals: [ع, ل, م], source: ryding 2005}
+- id: lexeme:√فتح
+  gloss: {en: 'opening'}
+  form: {radicals: [ف, ت, ح], source: ryding 2005}
+- id: lexeme:√فرر
+  gloss: {en: 'fleeing'}
+  form: {radicals: [ف, ر, ر], source: ryding 2005}
+- id: lexeme:√فيد
+  gloss: {en: 'benefit, use'}
+  form: {radicals: [ف, ي, د], source: ryding 2005}
+- id: lexeme:√قبل
+  gloss: {en: 'facing, receiving'}
+  form: {radicals: [ق, ب, ل], source: ryding 2005}
+- id: lexeme:√قرء
+  gloss: {en: 'reading'}
+  form: {radicals: [ق, ر, ء], source: ryding 2005}
+- id: lexeme:√قول
+  gloss: {en: 'saying'}
+  form: {radicals: [ق, و, ل], source: ryding 2005}
+- id: lexeme:√قوم
+  gloss: {en: 'standing, rising'}
+  form: {radicals: [ق, و, م], source: ryding 2005}
+- id: lexeme:√كبر
+  gloss: {en: 'being big, greatness'}
+  form: {radicals: [ك, ب, ر], source: ryding 2005}
+- id: lexeme:√كتب
+  gloss: {en: 'writing'}
+  form: {radicals: [ك, ت, ب], source: ryding 2005}
+- id: lexeme:√كسر
+  gloss: {en: 'breaking'}
+  form: {radicals: [ك, س, ر], source: ryding 2005}
+- id: lexeme:√لقي
+  gloss: {en: 'meeting'}
+  form: {radicals: [ل, ق, ي], source: ryding 2005}
+- id: lexeme:√مدد
+  gloss: {en: 'stretching, extending'}
+  form: {radicals: [م, د, د], source: ryding 2005}
+- id: lexeme:√مشي
+  gloss: {en: 'walking'}
+  form: {radicals: [م, ش, ي], source: ryding 2005}
+- id: lexeme:√نسي
+  gloss: {en: 'forgetting'}
+  form: {radicals: [ن, س, ي], source: ryding 2005}
+- id: lexeme:√نوم
+  gloss: {en: 'sleep'}
+  form: {radicals: [ن, و, م], source: ryding 2005}
+- id: lexeme:√وجد
+  gloss: {en: 'finding'}
+  form: {radicals: [و, ج, د], source: ryding 2005}
+- id: lexeme:√وصل
+  gloss: {en: 'joining, reaching'}
+  form: {radicals: [و, ص, ل], source: ryding 2005}

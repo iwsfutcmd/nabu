@@ -1356,10 +1356,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the rest bases in the order the word writes them). A composite stores no field its parts give (store little, derive
   much): its form is what core makes of its parts, its part of speech its head's `makes`, its features what the head
   `sets`; a field stored beside them is an override.
-- A Semitic root is a lexeme (`lexeme:root-ktb`, `form: {radicals}`, no part of speech, no gloss); a Form or binyan is a
-  head (`lexeme:form-viii`: `takes: [root]`, `makes`, `stems`: its key in language.yaml's `stems`); the vowels a Form
-  leaves open are a lexeme per Form and combination (`lexeme:form-i.past-a.present-u`: `form: {form: I, vowels}`, a
-  class of one member where no other verb shares it; never `vowels` on a verb). A verb is `[root, Form, vowels]` with
+- A Semitic root is a lexeme (`lexeme:√كتب`: √ and its radicals in the script, `form: {radicals}`, no part of speech,
+  a gloss of the sense its words share, REVIEW); a Form, binyan or nominal pattern is a head named as its grammarians
+  name it, in the script (`lexeme:افتعل`, `lexeme:הפעיל`, `lexeme:مفعال`: `takes: [root]`, `makes`, `stems`: its key
+  in language.yaml's `stems`); the vowels a Form leaves open are a lexeme per Form and combination
+  (`lexeme:فعل.past-a.present-u`: `form: {form: I, vowels}`, a class of one member where no other verb shares it;
+  never `vowels` on a verb). A verb is `[root, Form, vowels]` with
   the `source`, `basis`, `note` that vouch for them. A nominal derivative's base is the verb where the lexicon has it
   (apc مفتح ← فتح). arb, apc and hbo are converted.
 - Core derives composites once, in `compileLanguage` (`CompiledLanguage.composites`); core-cli `composites` answers

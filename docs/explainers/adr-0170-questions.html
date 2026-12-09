@@ -104,17 +104,17 @@ th{font-weight:600;color:var(--mute);font-size:13px}
    <p class="lede">ADR 0170 lets a lexeme be made of lexemes: a Semitic verb is a root and a Form, and stores only what its Form leaves open. It is built, and arb, apc and hbo are converted. Four choices in it were made provisionally, each with the answer the ADR proposed. Each needs your ruling before the ADR is accepted. On 9 December you settled the first and changed the shape of a composite: it is now a plain list of the lexemes it merges.</p>
    <ol>
     <li><a href="#q1">Form I's vowels: on the verb, or six class lexemes?</a> <strong>Settled 9 December: lexemes.</strong></li>
-    <li><a href="#q2">Ids: <code>root-wSl</code> and <code>form-viii</code>, or something else?</a></li>
-    <li><a href="#q3">Should a root have a gloss?</a></li>
+    <li><a href="#q2">Ids: <code>root-wSl</code> and <code>form-viii</code>, or something else?</a> <strong>Settled: script ids.</strong></li>
+    <li><a href="#q3">Should a root have a gloss?</a> <strong>Settled: yes, every root.</strong></li>
     <li><a href="#q4">Should phrases fold into <code>base</code> now, or later?</a></li>
    </ol>
-   <p class="asof">Updated on 9 December 2026 after the ruling on question 1. Counts are from lexicons/arb, apc and hbo.</p>
+   <p class="asof">Updated on 9 December 2026 after your rulings on questions 1 to 3. Counts are from lexicons/arb, apc and hbo.</p>
   </div>
   <figure class="entry" aria-label="How kataba is made: the root k-t-b and Form I are stored, the vowels a/u are stored on the verb, the word is derived">
    <div class="flow" lang="ar" dir="rtl">
-    <div class="box"><b>root</b><span class="ar">ك ت ب</span><span class="lat">root-ktb</span></div>
-    <div class="box"><b>pattern</b><span class="ar">فَعَلَ</span><span class="lat">form-i</span></div>
-    <div class="box"><b>vowels</b><span class="ar">ـَ / ـُ</span><span class="lat">form-i.past-a.present-u</span></div>
+    <div class="box"><b>root</b><span class="ar">ك ت ب</span><span class="lat"><bdi lang="ar">√كتب</bdi> “writing”</span></div>
+    <div class="box"><b>pattern</b><span class="ar">فَعَلَ</span><span class="lat"><bdi lang="ar">فعل</bdi> (Form I)</span></div>
+    <div class="box"><b>vowels</b><span class="ar">ـَ / ـُ</span><span class="lat"><bdi lang="ar">فعل</bdi>.past-a.present-u</span></div>
    </div>
    <div class="result" lang="ar" dir="rtl"><span class="ar">كَتَبَ ، يَكْتُبُ</span><span class="lat small" dir="ltr" lang="en">kataba, yaktubu "write": its form, part of speech and stems come from the parts</span></div>
    <div class="key"><span class="s">stored</span><span class="d">derived by core (<code>compileLanguage</code>)</span></div>
@@ -126,7 +126,7 @@ th{font-weight:600;color:var(--mute);font-size:13px}
  <div class="wrap">
   <span class="qnum">Question 1</span>
   <h2>Form I's vowels</h2>
-  <p class="lean"><strong>Settled, 9 December: the vowels are lexemes.</strong> Your words: they "should actually be part of the lexemes that merge to create the final forms", one per Form and combination of vowels, "even if it might be the case that they might be 'classes with one member'". And a composite is no longer <code>base</code> + <code>pattern</code>, but "just a tuple of lexemes": <code>kataba: lexemes: [root-ktb, form-i, form-i.past-a.present-u]</code>. Built and on main: arb has 5 vowel lexemes, apc 10 and hbo 17. Every realised form is unchanged. The question as it stood:</p>
+  <p class="lean"><strong>Settled, 9 December: the vowels are lexemes.</strong> Your words: they "should actually be part of the lexemes that merge to create the final forms", one per Form and combination of vowels, "even if it might be the case that they might be 'classes with one member'". And a composite is no longer <code>base</code> + <code>pattern</code>, but "just a tuple of lexemes": <code>kataba: lexemes: [<span lang="ar" dir="rtl">√كتب</span>, <span lang="ar" dir="rtl">فعل</span>, <span lang="ar" dir="rtl">فعل</span>.past-a.present-u]</code>. Built and on main: arb has 5 vowel lexemes, apc 10 and hbo 17. Every realised form is unchanged. The question as it stood:</p>
   <p class="question">Should Form I's vowels be stored on each verb? Or should there be six Form I pattern lexemes, the grammarians' classes (bāb naṣara a/u, ḍaraba a/i, fataḥa a/a, ʿalima i/a, karuma u/u, ḥasiba i/i), so that a Form I verb stores only its root, its class and its meaning?</p>
   <div class="opts">
    <div class="opt built">
@@ -218,7 +218,8 @@ th{font-weight:600;color:var(--mute);font-size:13px}
     <p>apc's nominal patterns are also named <code>form-</code> (<code>form-mef3al</code>, <code>form-fe3le</code>, <code>form-fa3lal</code>, <code>form-colour</code>), but they take a verb or a root and make a noun or adjective. "Form" means a verbal Form in Arabic grammar. A prefix such as <code>pattern-mef3al</code> would avoid that confusion.</p>
    </div>
   </div>
-  <p class="lean"><strong>Leaning: keep the ASCII ids, and rename apc's nominal patterns to <code>pattern-</code>.</strong> The ASCII spelling follows Arabizi, so apc's roots read like its words. A rename only touches the four patterns, the eight words built on them, and aliases.yaml.</p>
+  <p class="lean"><strong>Settled, 9 December: script ids.</strong> A root is √ and its radicals: <bdi lang="ar">√كتب</bdi>, <bdi lang="he">√שׁוב</bdi> (the shin's dot is kept, since <bdi lang="he">√נשׁא</bdi> and <bdi lang="he">√נשׂא</bdi> are two roots). For pattern names you asked for whatever is principled, so each is named the way its grammarians name it, in the script. Arabic uses the model root ف ع ل, unvocalized but for the shadda that tells Forms apart: <bdi lang="ar">فعل، فعّل، فاعل، أفعل، تفعّل، تفاعل، انفعل، افتعل، استفعل</bdi>. apc's nominal patterns are named by their templates: <bdi lang="ar">أفعل، فعلل، فعلة، مفعال</bdi>, which also ends the old <code>form-mef3al</code> confusion. Hebrew uses the binyan names: <bdi lang="he">קל, נפעל, פיעל, הפעיל, התפעל, פולל</bdi>. Vowel lexemes keep their pattern's name: <bdi lang="ar">فعل</bdi>.past-a.present-u, <bdi lang="he">קל</bdi>.perf-a.impf-o. 266 ids were renamed across arb, apc and hbo.</p>
+  <p class="small mute">Before the ruling, my leaning was to keep the ASCII ids.</p>
  </div>
 </section>
 
@@ -230,7 +231,7 @@ th{font-weight:600;color:var(--mute);font-size:13px}
   <p>Roots have no gloss now. This has a consequence you may not want. The gloss dialog lists what a word is made of (ADR 0163, core <code>madeOf</code>) only if <em>every</em> part has a gloss. The bundle already ships <code>madeOf: [root-3zm, form-i]</code> for 75 apc words, but with no gloss on the root, the section is never shown.</p>
   <div class="opts">
    <div class="opt built">
-    <span class="tag t-built">built now: no gloss</span>
+    <span class="tag t-alt">before: no gloss</span>
     <div class="dialog" aria-label="The gloss dialog for apc 3azam with no made-of section">
      <div class="head"><span class="ar" lang="apc" dir="rtl">عَزَم</span><span>3azam</span><span class="gl">invite</span></div>
      <h4>Made of</h4>
@@ -238,19 +239,22 @@ th{font-weight:600;color:var(--mute);font-size:13px}
     </div>
    </div>
    <div class="opt">
-    <span class="tag t-alt">an optional gloss</span>
-    <div class="dialog" aria-label="The gloss dialog for apc 3azam listing its root and its Form">
+    <span class="tag t-built">built now: every root glossed</span>
+    <div class="dialog" aria-label="The gloss dialog for apc 3azam listing its root, its Form and the Form's vowels">
      <div class="head"><span class="ar" lang="apc" dir="rtl">عَزَم</span><span>3azam</span><span class="gl">invite</span></div>
      <h4>Made of</h4>
      <div class="sum">
-      <div><span class="ar" lang="apc" dir="rtl">ع ز م</span><span class="mute">resolve, inviting <small>(a gloss you would write)</small></span></div>
-      <div><span>Form I</span><span class="mute">the basic stem</span></div>
+      <div><span>resolve; inviting</span></div>
+      <div><span>Form I: the basic stem</span></div>
+      <div><span>Form I vowels: present i</span></div>
      </div>
+     <p class="small mute">The three glosses as the bundle now ships them. The root's radicals are not shown yet.</p>
     </div>
    </div>
   </div>
   <p>A third option is to keep roots unglossed and have <code>madeOf</code> show an unglossed root by its radicals alone. That shows the family without claiming that a root means anything. It is a small change in core (templates.ts <code>madeOf</code>).</p>
-  <p class="lean"><strong>Leaning: an optional gloss, and a root without one still shown by its radicals.</strong> A root with no meaning to give (a homonymous root) stays bare. The dialog then works for all 75 apc words, 43 arb words and 113 hbo words. Without either change, ADR 0170 cannot show a learner what it modelled.</p>
+  <p class="lean"><strong>Settled, 9 December: every root has a gloss "that makes sense".</strong> All 211 roots now have one: the sense their words share, as a dictionary of roots gives it (<bdi lang="ar">√كتب</bdi> "writing", <bdi lang="ar">√وصل</bdi> "joining, reaching", <bdi lang="he">√שׁוב</bdi> "returning"). I drafted them from the lexicon's words on each root, so they are marked for review. The dialog's "made of" list now appears for every verb on a root.</p>
+  <p class="small mute">Still to come: the dialog shows a root by its gloss alone, because the bundle carries no spelling for a root. Showing its radicals beside the gloss is a small follow-up.</p>
  </div>
 </section>
 

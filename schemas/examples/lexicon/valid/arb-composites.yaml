@@ -1,25 +1,27 @@
-# Lexemes made of lexemes (ADR 0170): a root (its radicals, no part of speech), a Form (a head that
+# Lexemes made of lexemes (ADR 0170; ids in the script, the owner, 2026-12-09): a root (√ and its
+# radicals, a gloss, no part of speech), a Form (named by its pattern, a head that
 # takes a root and names its stems), a Form's vowels (a lexeme of their own, 2026-12-09), and composites:
 # a tuple of lexemes merged, storing neither a form nor a part of speech.
 language: arb
 license: CC-BY-SA-4.0
 provenance: {author: 'llm:claude@adr-0170', status: draft}
 lexemes:
-  - id: lexeme:form-i
+  - id: lexeme:فعل
     head: {takes: [root], makes: VERB, stems: I}
     gloss: {en: 'Form I'}
-  - id: lexeme:form-i.past-a.present-i
+  - id: lexeme:فعل.past-a.present-i
     form: {form: I, vowels: {past: a, present: i}}
     gloss: {en: 'Form I vowels: past a, present i'}
-  - id: lexeme:form-viii
+  - id: lexeme:افتعل
     head: {takes: [root], makes: VERB, stems: VIII}
     gloss: {en: 'Form VIII: reflexive, middle or reciprocal of Form I'}
   - id: lexeme:ittasala
-    lexemes: [lexeme:root-wsl, lexeme:form-viii]
+    lexemes: [lexeme:√وصل, lexeme:افتعل]
     gloss: {en: get in touch}
-  - id: lexeme:root-wsl
+  - id: lexeme:√وصل
+    gloss: {en: 'joining, reaching'}
     form: {radicals: [و, ص, ل], source: ryding 2005}
   - id: lexeme:wasala
-    lexemes: [lexeme:root-wsl, lexeme:form-i, lexeme:form-i.past-a.present-i]
+    lexemes: [lexeme:√وصل, lexeme:فعل, lexeme:فعل.past-a.present-i]
     source: ryding 2005
     gloss: {en: arrive}

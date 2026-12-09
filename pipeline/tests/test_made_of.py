@@ -42,10 +42,13 @@ def test_a_verb_lists_its_root_form_and_vowels() -> None:
     arb, _ = load_language(ROOT / "lexicons", "arb")
     assert arb is not None
     assert made_of(arb, "lexeme:kataba") == [
-        "lexeme:root-ktb",
-        "lexeme:form-i",
-        "lexeme:form-i.past-a.present-u",
+        "lexeme:\u221a\u0643\u062a\u0628",  # √كتب
+        "lexeme:\u0641\u0639\u0644",  # فعل, Form I
+        "lexeme:\u0641\u0639\u0644.past-a.present-u",
     ]
-    assert made_of(arb, "lexeme:ittasala") == ["lexeme:root-wSl", "lexeme:form-viii"]
+    assert made_of(arb, "lexeme:ittasala") == [
+        "lexeme:\u221a\u0648\u0635\u0644",  # √وصل
+        "lexeme:\u0627\u0641\u062a\u0639\u0644",  # افتعل, Form VIII
+    ]
     kataba = arb.get("lexeme:kataba")
     assert kataba is not None and kataba.pos is not None and str(kataba.pos) == "VERB"

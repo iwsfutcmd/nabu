@@ -139,8 +139,8 @@ vowels, and many a Form VIII or X verb has no Form I in use: there the root is w
 1. **Form I's vowels** (settled 2026-12-09: lexemes of their own, below): stored on the verb (above), or six Form I pattern lexemes, the grammarians' classes (bāb
    naṣara a/u, ḍaraba a/i, fataḥa a/a, ʿalima i/a, karuma u/u, ḥasiba i/i), so a Form I verb stores nothing but its
    root, its class and its meaning?
-2. **Ids**: `lexeme:root-wsl` and `lexeme:form-viii`, or another convention?
-3. **A root's gloss**: none (a root is no word), or an optional one for the glossary ("joining, reaching")?
+2. **Ids** (settled 2026-12-09: in the script, below): `lexeme:root-wsl` and `lexeme:form-viii`, or another convention?
+3. **A root's gloss** (settled 2026-12-09: every root has one, below): none (a root is no word), or an optional one for the glossary ("joining, reaching")?
 4. **Phrases**: `form: {parts, inflects, agrees}` is the same idea between words. Fold it into `base` (parts) and a
    join (word or phrase) now, or leave it until both have been used more?
 
@@ -195,3 +195,27 @@ vowels, two sets of vowels). Vowel lexemes: arb 5 (the classes but ḥasiba), ap
 realise-arb.json, arb-verbs.md and arb-nominals.md are unchanged; the apc and hbo bundles change only by the vowel
 lexemes and the `madeOf` that now lists them (paradigms and tokens byte-identical); every other bundle is unchanged.
 Questions 2 to 4 (ids, a root's gloss, phrases) still wait.
+
+## Amendment (2026-12-09): ids in the script, and roots glossed
+
+The owner, the same day: "For IDs, I think we should just use script IDs. It's cleaner. For pattern names, just do
+whatever is principled. For roots, they should have a gloss, one that makes sense." This settles open questions 2
+and 3.
+
+- **A root's id is √ and its radicals as its form stores them**: `lexeme:√كتب`, `lexeme:√שׁוב` (the shin's dot kept:
+  √נשׁא and √נשׂא are two roots). √ is the linguists' sign for a root and is never in a word's id.
+- **A pattern is named as its language's grammarians name it, in the script.** Arabic names a pattern by the model
+  root ف ع ل, unvocalized but for the shadda that tells Forms apart: Form I فعل, II فعّل, III فاعل, IV أفعل, V تفعّل,
+  VI تفاعل, VII انفعل, VIII افتعل, X استفعل; apc's nominal patterns the same way, by the template their stems write:
+  أفعل (colours), فعلل (دفتر), فعلة (علبة), مفعال (مفتاح). This also removes the confusion of the old `form-mef3al`,
+  which was no Form. Hebrew names its binyanim by their own names: קל, נפעל, פיעל (plene, as Hebrew writes the name),
+  הפעיל, התפעל, פולל. A pattern a later lexicon names alike in one language (Form IV and the colour pattern, should
+  apc gain Form IV) takes a suffix, as homographs do.
+- **A Form's vowels keep their pattern's name** and name their vowels by slot, in the notation's own names:
+  `lexeme:فعل.past-a.present-u`, `lexeme:קל.perf-a.impf-o`.
+- **Every root has a gloss**: the sense its words share, as a dictionary of roots gives it ("writing", "joining,
+  reaching", "returning"), drafted from the lexicon's words on it (REVIEW). The gloss dialog's list of what a word is
+  made of (ADR 0163) needs every part glossed, so it now shows for every verb on a root (75 in apc, 113 in hbo).
+
+Built the same day: arb's 53, apc's 90 and hbo's 123 roots, patterns and vowel lexemes renamed, 211 roots glossed;
+the apc and hbo bundles change only in those ids, the roots' glosses and `madeOf`. Question 4 (phrases) still waits.
