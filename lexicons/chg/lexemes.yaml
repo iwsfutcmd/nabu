@@ -203,9 +203,8 @@ lexemes:
   gloss: {en: '-ur, -ar (-r after a vowel): does, will do; is, as a rule'}
   notes: {en: 'The aorist says what is so, or happens, as a rule or in general: üzümi yaḫši bolur "its grapes are (always) good". Babur describes his country in it.'}
   allomorphs:
-  - {form: "r", after: {endsIn: "{V}*"}}  # REVIEW: S 10.7 (p. 79): -r after a vowel
   - {form: "Ar", after: {endsIn: "{VL}*"}}  # REVIEW: -ar/-är after a voiceless consonant (the course's 11 of 11)
-  - {form: "Ur"}  # REVIEW: -ur/-ür: the course's elsewhere
+  - {form: "\u016Cr"}  # REVIEW: -ur/-ür: the course's elsewhere
   - {form: "Ar", free: true}  # REVIEW: -ar/-är beside -ur/-ür (yazar)
 - id: lexeme:aor-neg
   realises: {Aspect: Hab, Polarity: Neg, Tense: Pres, VerbForm: Fin}
@@ -221,9 +220,8 @@ lexemes:
   gloss: {en: '-ur, -ar (-r after a vowel): who does, which does; with -da: while doing'}
   notes: {en: 'The aorist as a participle, with a case after it: alurda "while taking".'}
   allomorphs:
-  - {form: "r", after: {endsIn: "{V}*"}}
   - {form: "Ar", after: {endsIn: "{VL}*"}}
-  - {form: "Ur"}
+  - {form: "\u016Cr"}
   - {form: "Ar", free: true}
 - id: lexeme:aq
   pos: ADJ
@@ -771,8 +769,7 @@ lexemes:
   gloss: {en: '-a, -ä (-y after a vowel): doing; with al-: can'}
   notes: {en: 'yazä alamän "I can write", tügätä almaydur "they cannot finish": the verb in -a, then al- "to take" in any tense.'}
   allomorphs:
-  - {form: "y", after: {endsIn: "{V}*"}}  # REVIEW: -y after a vowel
-  - {form: "A\u0329"}  # REVIEW: -a/-ä, ا
+  - {form: "\u0102\u0329"}  # REVIEW: -a/-ä, ا
 - id: lexeme:cv-may
   realises: {Polarity: Neg, VerbForm: Conv}
   'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
@@ -786,9 +783,8 @@ lexemes:
   gloss: {en: '-p, -ip, -up, -üp: and (then); having done'}
   notes: {en: 'Chaghatay joins sentences with -p, not wä: Bazārǧa barip, nan aldim "I went to the market and bought bread". The last verb carries the tense and the person.'}
   allomorphs:
-  - {form: "p\u0324", after: {endsIn: "{V}*"}}  # REVIEW: S 11.4: -p after a vowel, written ب
-  - {form: "Up\u0324", after: {endsIn: "{RV}*{C}*"}}  # REVIEW: -up/-üp after a rounded stem, وب
-  - {form: "ip\u0324"}  # REVIEW: -ip, یب
+  - {form: "\u016Cp\u0324", after: {endsIn: "{RV}*{C}*"}}  # REVIEW: -up/-üp after a rounded stem, وب
+  - {form: "\u012Dp\u0324"}  # REVIEW: -ip, یب
 - id: lexeme:daban
   pos: NOUN
   gloss: {en: mountain pass}
@@ -1575,10 +1571,10 @@ lexemes:
 - id: lexeme:let
   realises: {Mood: Opt, Number: Plur, Person: '1', VerbForm: Fin}
   'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
-  gloss: {en: '-ali, -äli (-li after a vowel): let us …!'}
+  gloss: {en: '-ali, -äli (-yli after a vowel): let us …!'}  # REVIEW: -yli as its example turmayli has it (the gloss said -li)
   notes: {en: 'kiräli "let us go in", barali "let us go", turmayli "let us not stay".'}
   allomorphs:
-  - {form: "Ali"}  # REVIEW: -ali/-äli
+  - {form: "\u0102li"}  # REVIEW: -ali/-äli
 - id: lexeme:liq
   head: {takes: [NOUN, PROPN, ADJ], makes: NOUN}
   gloss: {en: '-liq, -lik, -luq, -lük: with, having; of (a place); -ness'}
@@ -1800,22 +1796,21 @@ lexemes:
   gloss: {en: '-ptur (-iptur, -uptur, -üptur): did, it is told; is (found)'}
   notes: {en: 'The narrative past: the -p converb and -tur. Babur describes his country in it, what is so and what was done there: bir mawzūn taǧ tüšüptur "a well-shaped mountain lies there"; bir ḥujra saliptur "he built a pavilion".'}
   allomorphs:
-  - {form: "p\u0324+tur", after: {endsIn: "{V}*"}}
-  - {form: "Up\u0324+tur", after: {endsIn: "{RV}*{C}*"}}
-  - {form: "ip\u0324+tur"}  # REVIEW: S 11.5 (p. 93): -ip + -tur
-  - {form: "ip\u0324+dur", free: true}
-  - {form: "Up\u0324+dur", after: {endsIn: "{RV}*{C}*"}, free: true}
-  - {form: "ip\u0324", before: {startsIn: "{L}*"}, free: true}
+  - {form: "\u016Cp\u0324+tur", after: {endsIn: "{RV}*{C}*"}}
+  - {form: "\u012Dp\u0324+tur"}  # REVIEW: S 11.5 (p. 93): -ip + -tur
+  - {form: "\u012Dp\u0324+dur", free: true}
+  - {form: "\u016Cp\u0324+dur", after: {endsIn: "{RV}*{C}*"}, free: true}
+  - {form: "\u012Dp\u0324", before: {startsIn: "{L}*"}, free: true}
   - {form: "\u00B7p\u0324+tur", after: {endsIn: "{V}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7Up\u0324+tur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7ip\u0324+tur", free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7ip\u0324+dur", free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7Up\u0324+dur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7ip\u0324", before: {startsIn: "{L}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "ip\u0324+\u00B7dur", free: true}  # REVIEW: its -tur after a half-space
-  - {form: "ip\u0324+\u00B7tur", free: true}  # REVIEW: its -tur after a half-space
-  - {form: "Up\u0324+\u00B7dur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: its -tur after a half-space
-  - {form: "Up\u0324+\u00B7tur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: its -tur after a half-space
+  - {form: "\u00B7\u016Cp\u0324+tur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "\u00B7\u012Dp\u0324+tur", free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "\u00B7\u012Dp\u0324+dur", free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "\u00B7\u016Cp\u0324+dur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "\u00B7\u012Dp\u0324", before: {startsIn: "{L}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "\u012Dp\u0324+\u00B7dur", free: true}  # REVIEW: its -tur after a half-space
+  - {form: "\u012Dp\u0324+\u00B7tur", free: true}  # REVIEW: its -tur after a half-space
+  - {form: "\u016Cp\u0324+\u00B7dur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: its -tur after a half-space
+  - {form: "\u016Cp\u0324+\u00B7tur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: its -tur after a half-space
   - {spelled: {chg-Arab/standard: [تور]}}  # REVIEW: the course's segmentation of a token the rules write otherwise (docs/rules/chg.md)
 - id: lexeme:nashpati
   pos: NOUN
@@ -1907,9 +1902,8 @@ lexemes:
   gloss: {en: '-nči, -inči, -unči, -ünči: -th (ordinal numbers)'}
   notes: {en: 'bäšinči "fifth", ikkinči "second", toqquzunči "ninth".'}
   allomorphs:
-  - {form: "nči", after: {endsIn: "{V}*"}}
-  - {form: "Unči", after: {endsIn: "{RV}*{C}*{C}*"}}
-  - {form: "inči"}
+  - {form: "\u016Cnči", after: {endsIn: "{RV}*{C}*{C}*"}}
+  - {form: "\u012Dnči"}
   - {form: "Unč\u0324i", after: {endsIn: "{RV}*{C}*{C}*"}, free: true}
   - {form: "inč\u0324i", free: true}
 - id: lexeme:osh
@@ -2144,9 +2138,8 @@ lexemes:
   gloss: {en: '-miz (after a vowel), -imiz, -umiz, -ümiz: our'}
   notes: {en: pādišāhimiz "our king".}
   allomorphs:
-  - {form: "miz", after: {endsIn: "{V}*"}}
-  - {form: "imiz"}
-  - {form: "imi\u0326z", free: true}
+  - {form: "\u012Dmiz"}
+  - {form: "\u012Dmi\u0326z", free: true}
   - {form: "mi\u0326z", free: true}
   - {form: "Umiz", after: {endsIn: "{RV}*{C}*"}, free: true}
   - {form: "imiz", after: {endsIn: "{V}*"}, free: true}
@@ -2158,26 +2151,23 @@ lexemes:
   gloss: {en: '-m (after a vowel), -im, -um, -üm: my'}
   notes: {en: 'anam "my mother", atim "my name", öyüm "my house".'}
   allomorphs:
-  - {form: "m", after: {endsIn: "{V}*"}}  # REVIEW: S 6.1 (p. 34): -m after a vowel
-  - {form: "Um", after: {endsIn: "{RV}*{C}*"}}  # REVIEW: -um/-üm after a rounded stem
-  - {form: "Um", after: {endsIn: "{RV}*{C}*{C}*"}}
-  - {form: "im"}  # REVIEW: -im
+  - {form: "\u016Cm", after: {endsIn: "{RV}*{C}*"}}  # REVIEW: -um/-üm after a rounded stem
+  - {form: "\u016Cm", after: {endsIn: "{RV}*{C}*{C}*"}}
+  - {form: "\u012Dm"}  # REVIEW: -im
 - id: lexeme:poss2
   realises: {'Person[psor]': '2', Polite: Form}
   'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-ŋiz (after a vowel), -iŋiz, -uŋiz, -üŋiz: your, politely or to several'}
   notes: {en: 'atiŋiz "your name". With -lar after it (poss.pl), for several people or for respect: pādišāhiŋizlar "your king".'}
   allomorphs:
-  - {form: "ŋiz", after: {endsIn: "{V}*"}}
-  - {form: "iŋiz"}
-  - {form: "iŋi\u0326z", free: true}
+  - {form: "\u012Dŋiz"}
+  - {form: "\u012Dŋi\u0326z", free: true}
 - id: lexeme:poss2s
   realises: {'Number[psor]': Sing, 'Person[psor]': '2'}
   'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-ŋ (after a vowel), -iŋ, -uŋ, -üŋ: your, to a friend'}
   allomorphs:
-  - {form: "ŋ", after: {endsIn: "{V}*"}}
-  - {form: "iŋ"}
+  - {form: "\u012Dŋ"}
   - {form: "ŋ", free: true}
 - id: lexeme:poss3
   realises: {'Person[psor]': '3'}
@@ -2227,8 +2217,7 @@ lexemes:
   gloss: {en: '-a, -ä (-y after a vowel): the present-future: does, is doing, will do'}
   notes: {en: 'The stem takes -a or -ä, then a person ending: baradur "goes, is going, will go" (-dur for he, she, it). Unit 5 has the other persons. After a vowel it is -y, as after the negative -ma-: qilmaydur "he does not do".'}
   allomorphs:
-  - {form: "y", after: {endsIn: "{V}*"}}  # REVIEW: S 5.2.1 (p. 28): -y- after a vowel
-  - {form: "A\u0329"}  # REVIEW: -a-/-ä-, ا
+  - {form: "\u0102\u0329"}  # REVIEW: -a-/-ä-, ا
 - id: lexeme:q
   pos: PART
   feats: {PartType: Int}

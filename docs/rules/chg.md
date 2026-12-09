@@ -62,7 +62,7 @@ scheme's `latin` orthography states `spell`; only Schluessel's does). All 2,690 
   the token's `lexemes` (ADR 0128 amendment). `realisation` is absent. Since 2026-11-28 chg merges lexemes (below):
   a cell is realised through the lexemes that bring it, so there are cells and paradigms but still no pinned or
   listed forms.
-- **Allomorphs with conditions** (lexemes.yaml): 341, 178 of them free. Affixes: each in archiphonemes, with the
+- **Allomorphs with conditions** (lexemes.yaml): 330, 178 of them free. Affixes: each in archiphonemes, with the
   scribes' other spellings free (written in plain letters where the reading follows the letter, or with a leading ·
   where a half-space stands before it). Stems: each verb's stem before a suffix (its lemma without the hyphen);
   bu's muṉ- and ul's aṉ- before a case (S 10.13, p. 85); a lemma's other spellings, and Latin-only variants where the
@@ -71,7 +71,12 @@ scheme's `latin` orthography states `spell`; only Schluessel's does). All 2,690 
   next syllable (`rule:chg-fleeting-vowel`: oǧlum, köŋli, but oǧullar); a fleeting n (ṉ: aṉ-, muṉ-, the pronouns'
   stems) is not said before n, is ŋ with the dative's Ğ and n elsewhere (`rule:chg-fleeting-n`: ani, aŋa, anda,
   anča; muni, muŋa, munda; S 10.13's "epenthetic n"); a fleeting y (ẏ: suẏ) is said only before a vowel
-  (`rule:chg-fleeting-y`: su, suǧa, suyi, suyum; S 3.3.5, p. 16). män and sän take their oblique stems as allomorphs by
+  (`rule:chg-fleeting-y`: su, suǧa, suyi, suyum; S 3.3.5, p. 16). Since 2026-12-09 (ADR 0172, step 2) a suffix's linking
+  vowel is sound as well: ĭ and Ŭ in an affix's form (-ĭm, -Ŭm, -ĭmiz, -ĭŋiz, -ĭŋ, -ĭp̤, -Ŭr, -ĭnči) are not said after
+  a vowel, and Ă (the converb's and the present's -Ă̩, -Ăli) is y there (`rule:chg-linking-vowel`: kitābim but atam,
+  körüp but oqup, kälä but sözläy, turmayli); the eleven "after a vowel" allomorphs that said so are gone. poss3's
+  -si/-i adds a letter, not a vowel, and stays the affix's; so does the command's -iŋ, which the course writes after
+  a vowel too (یوینک, کتماینک). The gloss of -Ăli said -li after a vowel against its own example: -yli, REVIEW. män and sän take their oblique stems as allomorphs by
   what follows, as ul takes aṉ- (2026-12-08; listed before): meṉ- (written م, the e unwritten) before the accusative's
   and genitive's n, maṉ- before the dative's Ğ: meni, meniŋ, maŋa, and seni, seniŋ, saŋa (S 10.13, p. 85-86); mändä,
   mändin are the lemma's. No chg token is now written by a listed form. The dative's ŋA after m or s and
