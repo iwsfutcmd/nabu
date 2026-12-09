@@ -20,7 +20,7 @@ from __future__ import annotations
 import json
 import unicodedata
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, cast
 
@@ -422,6 +422,9 @@ class Spelling:
     #: A pinned reading's (`Site.readings`): it never decides the verdict, only which form is the
     #: token's where several spell as it is written, and `form.reading`.
     reading: bool = False
+    #: The statement's rules the spelling took where another rule would take the same text (core's
+    #: `Spelled.atoms`, ADR 0172 §5).
+    atoms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -440,6 +443,9 @@ class TokenCheck:
     steps: list[dict[str, str]] = field(default_factory=lambda: [])
     spellings: list[Spelling] = field(default_factory=lambda: [])
     variant: str | None = None
+    #: The allomorph each place of the token chose where its lexeme had several (core's
+    #: `Realisation.allomorphs`, ADR 0172's atoms beside the rewrites' `steps`).
+    allomorphs: tuple[str, ...] = ()
 
     @property
     def missed(self) -> list[Spelling]:
@@ -600,6 +606,7 @@ def check_tokens(
                 form,
                 status,
                 list(value["steps"]),
+                allomorphs=tuple(str(a) for a in cast(list[Any], value.get("allomorphs") or [])),
             )
             alternatives = cast(list[dict[str, Any]], value.get("alternatives") or [])
             variants[(n, j)] = [(str(a["form"]), list(a["steps"])) for a in alternatives]
@@ -659,6 +666,7 @@ def check_tokens(
             s.expected,
             result.get("expected"),
             reading=s.reading,
+            atoms=tuple(str(a) for a in cast(list[Any], result.get("atoms") or [])),
         )
         listed = found.setdefault((n, j, v), [])
         if s.free and listed and listed[-1].where == s.where:
@@ -694,16 +702,12 @@ def check_tokens(
                     ),
                 )
                 if matched is not None and matched[0] is None:
-                    c = TokenCheck(
-                        c.site, c.verdict, c.reason, c.form, c.status, c.steps, matched[2]
-                    )
+                    c = replace(c, spellings=matched[2])
                 elif matched is not None:
                     f, steps, theirs = matched
-                    c = TokenCheck(c.site, c.verdict, c.reason, c.form, c.status, steps, theirs, f)
+                    c = replace(c, steps=steps, spellings=theirs, variant=f)
                 else:
-                    c = TokenCheck(
-                        c.site, "unaccounted", c.reason, c.form, c.status, c.steps, spellings
-                    )
+                    c = replace(c, verdict="unaccounted", spellings=spellings)
             verdicts.append(c)
         # A phrase's token is the word that spells as it is written; else the first try.
         out.append(next((c for c in verdicts if c.verdict != "unaccounted"), verdicts[0]))

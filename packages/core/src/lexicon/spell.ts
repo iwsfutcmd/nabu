@@ -29,6 +29,13 @@ export interface SpelledAlternative {
 export interface Spelled {
   readonly spelling: string;
   readonly alternatives: readonly SpelledAlternative[];
+  /**
+   * The rules the spelling took where another rule of the statement would also take the same text (ADR 0172 §5: an
+   * orthography's atoms, uz-Cyrl's e at a word's start, after a vowel and elsewhere), in order, each named by
+   * `ruleName` and, for a rule with a `map`, the text it took (`spell:uz-Cyrl/standard|find=[eE];at=start:e`). A rule
+   * no other would take (a letter written one way everywhere) is the alphabet's (ADR 0149), not an atom.
+   */
+  readonly atoms?: readonly string[];
 }
 
 /** One piece of a replacement: text as itself, or what a {name} of the find matched. */
@@ -44,6 +51,10 @@ interface CompiledRule {
   readonly regex: RegExp;
   readonly choices: readonly Choice[];
   readonly map?: ReadonlyMap<string, string>;
+  /** Its find alone, whole: what text the rule would take, wherever it stood. */
+  readonly bare: RegExp;
+  /** Its name as an atom, from what it states (`find=G;after={VL}\\+`; `#n` after one stated alike). */
+  readonly name: string;
 }
 
 /** A statement compiled: its rules, and the notation's order of marks. */
@@ -240,8 +251,10 @@ const compileRule = (rule: SpellRule, index: number, sets: ReadonlyMap<string, r
     errors.push(`${where}: ${(e as Error).message}`);
     return undefined;
   }
+  const bare = new RegExp(`^(?:${find.value.source})$`, "u");
+  const name = [`find=${rule.find}`, ...(rule.after !== undefined ? [`after=${rule.after}`] : []), ...(rule.before !== undefined ? [`before=${rule.before}`] : []), ...(rule.at !== undefined ? [`at=${rule.at}`] : [])].join(";");
   if (rule.map !== undefined) {
-    return { regex, choices: [], map: new Map(Object.entries(rule.map).map(([k, v]) => [k.normalize("NFC"), v])) };
+    return { regex, choices: [], map: new Map(Object.entries(rule.map).map(([k, v]) => [k.normalize("NFC"), v])), bare, name };
   }
   const choices: Choice[] = [];
   const own = compileReplacement(rule.to as string, find.value.groups);
@@ -252,7 +265,7 @@ const compileRule = (rule: SpellRule, index: number, sets: ReadonlyMap<string, r
     if (!pieces.ok) errors.push(`${where}.alternatives[${k}]: ${pieces.error}`);
     else choices.push({ pieces: pieces.value, id: alt.id });
   }
-  return choices.length === 1 + (rule.alternatives?.length ?? 0) ? { regex, choices } : undefined;
+  return choices.length === 1 + (rule.alternatives?.length ?? 0) ? { regex, choices, bare, name } : undefined;
 };
 
 const setsOf = (named: Readonly<Record<string, string>> | undefined, into: Map<string, readonly string[]>, what: string, errors: string[]): void => {
@@ -294,9 +307,11 @@ export const compileSpeller = (profile: OrthographyProfile, notation: Notation, 
   for (const [what, signs] of [["vowels", notation.vowels ?? {}], ["long", notation.long ?? {}]] as const) {
     for (const [name, sign] of Object.entries(signs)) if (sign !== sign.normalize("NFC")) errors.push(`notation.${what}.${name} is not NFC`);
   }
-  const rules = statement.rules.map((r, i) => compileRule(r, i, sets, errors));
+  const compiled = statement.rules.map((r, i) => compileRule(r, i, sets, errors));
   if (errors.length > 0) return err(errors);
-  return ok({ id, rules: rules as CompiledRule[], order, ...(statement.boundaries === true && { boundaries: true }), ...(statement.decompose === true && { decompose: true }) });
+  // Two rules stated alike are told apart by their place.
+  const rules = (compiled as CompiledRule[]).map((r, i, all) => (all.some((o, j) => j !== i && o.name === r.name) ? { ...r, name: `${r.name}#${i}` } : r));
+  return ok({ id, rules, order, ...(statement.boundaries === true && { boundaries: true }), ...(statement.decompose === true && { decompose: true }) });
 };
 
 /** The form with each run of marks in the notation's order (NFC puts them by combining class). */
@@ -389,7 +404,38 @@ export const spell = (speller: Speller, form: string): Spelled => {
     const had = alternatives.get(text);
     if (had === undefined || plainer(b.by, had)) alternatives.set(text, b.by);
   }
-  return { spelling, alternatives: [...alternatives].map(([s, by]) => ({ spelling: s, by: [...by].sort() })) };
+  const atoms = atomsOf(speller, kept);
+  return { spelling, alternatives: [...alternatives].map(([s, by]) => ({ spelling: s, by: [...by].sort() })), ...(atoms.length > 0 && { atoms }) };
+};
+
+/** Whether a rule would take this text wherever it stood: its find matches it whole, and a map has it. */
+const wouldTake = (rule: CompiledRule, text: string): boolean => rule.bare.test(text) && (rule.map === undefined || rule.map.has(text));
+
+/**
+ * The atoms a spelling took (`Spelled.atoms`): the statement's rules over the form in order, each with its own `to`
+ * (the spelling's own path, as `spell`'s first branch), each place a rule takes named where another rule of the
+ * statement would take the same text.
+ */
+const atomsOf = (speller: Speller, kept: string): readonly string[] => {
+  let text = inOrder(kept.normalize(speller.decompose === true ? "NFD" : "NFC"), speller.order);
+  const atoms: string[] = [];
+  for (const rule of speller.rules) {
+    const sites = Array.from(text.matchAll(rule.regex));
+    if (sites.length === 0) continue;
+    let out = "";
+    let at = 0;
+    for (const m of sites) {
+      const took = m[0].normalize("NFC");
+      const mapped = rule.map?.get(took);
+      if (rule.map === undefined || mapped !== undefined) {
+        if (speller.rules.some((other) => other !== rule && wouldTake(other, took))) atoms.push(`spell:${speller.id}|${rule.name}${rule.map !== undefined ? `:${took}` : ""}`);
+      }
+      out += text.slice(at, m.index) + (rule.map !== undefined ? (mapped ?? m[0]) : written(rule.choices[0] as Choice, m));
+      at = m.index + m[0].length;
+    }
+    text = out + text.slice(at);
+  }
+  return atoms;
 };
 
 /**

@@ -4854,6 +4854,153 @@
         }
       },
       "note": "Hammasi, the lemma the course gives hamma: poss-3 -si after a vowel, onto a total pronoun (its `on.or`)."
+    },
+    {
+      "id": "realise/uz/atoms/dat-else",
+      "op": "realise-token",
+      "args": {
+        "lang": "uz",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:uy",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dat"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "uy+ga",
+          "steps": [],
+          "allomorphs": [
+            "lexeme:dat|else"
+          ]
+        }
+      },
+      "note": "ADR 0172's atoms: uyga, the dative's -ga, the allomorph used where no condition holds (`else`)."
+    },
+    {
+      "id": "realise/uz/atoms/dat-k",
+      "op": "realise-token",
+      "args": {
+        "lang": "uz",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:park",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dat"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "park+ka",
+          "steps": [],
+          "allomorphs": [
+            "lexeme:dat|after.endsIn=k"
+          ]
+        }
+      },
+      "note": "Parkka: -ka after k, named by its condition (`after.endsIn=k`)."
+    },
+    {
+      "id": "realise/uz/atoms/dat-q",
+      "op": "realise-token",
+      "args": {
+        "lang": "uz",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:qishloq",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dat"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "qishloq+qa",
+          "steps": [],
+          "allomorphs": [
+            "lexeme:dat|after.endsIn=q"
+          ]
+        }
+      },
+      "note": "Qishloqqa: -qa after q."
+    },
+    {
+      "id": "realise/uz/atoms/acc-men",
+      "op": "realise-token",
+      "args": {
+        "lang": "uz",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:men",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:acc"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "men+i",
+          "steps": [],
+          "allomorphs": [
+            "lexeme:acc|after.endsIn=#[ms]en"
+          ]
+        }
+      },
+      "note": "Meni: -i after men or sen, the pattern as stated."
+    },
+    {
+      "id": "realise/uz/atoms/vowel-drop",
+      "op": "realise-token",
+      "args": {
+        "lang": "uz",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:singil",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          },
+          {
+            "lexeme": "lexeme:nom"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "singl+im",
+          "steps": [
+            {
+              "rule": "rule:uz-vowel-drop"
+            }
+          ],
+          "allomorphs": [
+            "lexeme:poss-1sg|else"
+          ]
+        }
+      },
+      "note": "Singlim: an allomorph chosen (poss-1sg's -im, not -m after a vowel) and a rewrite taken (vowel drop); the zero nom, with one allomorph, chooses nothing."
     }
   ]
 }

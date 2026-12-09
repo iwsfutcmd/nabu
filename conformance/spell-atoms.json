@@ -1,0 +1,66 @@
+{
+  "$comment": "ADR 0172 §5: the atoms of an orthography's `spell` statement, as core's `spell` names them (`Spelled.atoms`): each place a rule takes where another rule of the statement would take the same text, named by what the rule states (its find, after, before, at) and, for a rule with a map, the text it took. A rule no other would take (a letter written one way everywhere) names nothing: it is the alphabet's (ADR 0149).",
+  "vectors": [
+    {
+      "id": "spell/atoms/uz-cyrl-e-start",
+      "op": "spell",
+      "args": {
+        "profile": "uz-Cyrl/standard",
+        "form": "erta+ga"
+      },
+      "expected": {
+        "spelling": "эртага",
+        "alternatives": [],
+        "atoms": [
+          "spell:uz-Cyrl/standard|find=[eE];at=start:e"
+        ]
+      },
+      "note": "Эртага: e at a word's start is э."
+    },
+    {
+      "id": "spell/atoms/uz-cyrl-e-else",
+      "op": "spell",
+      "args": {
+        "profile": "uz-Cyrl/standard",
+        "form": "yer"
+      },
+      "expected": {
+        "spelling": "ер",
+        "alternatives": [],
+        "atoms": [
+          "spell:uz-Cyrl/standard|find=[yY]e;at=start:ye"
+        ]
+      },
+      "note": "Ер: ye at a word's start is е, against e's э there."
+    },
+    {
+      "id": "spell/atoms/uz-cyrl-e-elsewhere",
+      "op": "spell",
+      "args": {
+        "profile": "uz-Cyrl/standard",
+        "form": "kel"
+      },
+      "expected": {
+        "spelling": "кел",
+        "alternatives": [],
+        "atoms": [
+          "spell:uz-Cyrl/standard|find=[a-zA-Z]:e"
+        ]
+      },
+      "note": "Кел: e elsewhere is е, by the letters' map, against the rules for e at a word's start or after a vowel."
+    },
+    {
+      "id": "spell/atoms/uz-cyrl-none",
+      "op": "spell",
+      "args": {
+        "profile": "uz-Cyrl/standard",
+        "form": "qishloq+qa"
+      },
+      "expected": {
+        "spelling": "қишлоққа",
+        "alternatives": []
+      },
+      "note": "Қишлоққа: every letter written one way everywhere, so no atom (the alphabet's)."
+    }
+  ]
+}

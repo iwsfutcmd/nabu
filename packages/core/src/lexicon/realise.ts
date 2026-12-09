@@ -51,6 +51,12 @@ export interface Realisation {
   /** ADR 0145's three statuses: given by the rules, or a pinned or listed form or stem of the lexeme. */
   readonly status: "given" | "pinned" | "listed";
   readonly steps: readonly Step[];
+  /**
+   * The allomorph chosen at each place of a token whose lexeme has more than one to choose among, each named by
+   * `allomorphAtom` (ADR 0172: a rule's atoms are its allomorphs and its rewrites' branches, `steps`), in the token's
+   * order. Absent where no place chose.
+   */
+  readonly allomorphs?: readonly string[];
   /** The listed part it used (lexeme:tener|stem:tuv), where blocking took a listed form or stem. */
   readonly listed?: PartId;
   /**
@@ -1177,6 +1183,51 @@ const allomorphOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly
   return found?.form ?? (typeof lexeme.form === "string" ? lexeme.form : undefined);
 };
 
+/** The allomorphs among which a lexeme's form is chosen: those with a form, or that are none, never a free one. */
+const choosable = (lexeme: Lexeme): readonly Allomorph[] => (lexeme.allomorphs ?? []).filter((a) => (a.form !== undefined || a.none === true) && a.free !== true);
+
+/** A condition's statement as text: each key, in order, with its value (a list joined by ",", values by "="). */
+const conditionText = (side: string, value: unknown): readonly string[] => {
+  if (value === undefined) return [];
+  if (value === true) return [side];
+  if (typeof value === "string" || typeof value === "number") return [`${side}=${String(value)}`];
+  if (Array.isArray(value)) return [`${side}=${value.map(String).join(",")}`];
+  const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return entries.flatMap(([k, v]) => conditionText(`${side}.${k}`, v));
+};
+
+/**
+ * An allomorph's name as an atom of a rule (ADR 0172 §1, ruled 2026-12-09: derived, never stored): its lexeme and its
+ * conditions as stated (`lexeme:dat|after.endsIn=k`), `else` for the one used where no condition holds. Two that state
+ * the same conditions (one never chosen) are told apart by their forms.
+ */
+export const allomorphAtom = (lexeme: Lexeme, a: Allomorph): string => {
+  const stated = [...conditionText("after", a.after), ...conditionText("before", a.before), ...conditionText("base", a.base), ...conditionText("context", a.context)];
+  const name = stated.length === 0 ? "else" : stated.join(";");
+  const same = choosable(lexeme).filter((b) => b !== a && [...conditionText("after", b.after), ...conditionText("before", b.before), ...conditionText("base", b.base), ...conditionText("context", b.context)].join(";") === stated.join(";"));
+  return `${lexeme.id}|${name}${same.length > 0 ? `#${a.none === true ? "none" : (a.form ?? "")}` : ""}`;
+};
+
+/**
+ * A language's atoms as its rules state them (ADR 0172 §1): each lexeme's allomorphs where it has more than one to
+ * choose among (`allomorphAtom`), each realisation exponent with a branch and each rewrite or accent (`rule|branch`,
+ * or the rule alone). A stem template's branch, chosen inside a rule, is named only where a realisation takes it.
+ */
+export const atomInventory = (lang: CompiledLanguage): { readonly allomorphs: readonly { readonly lexeme: string; readonly atoms: readonly string[] }[]; readonly rules: readonly string[] } => {
+  const allomorphs = [...lang.lexemes.values()].flatMap((l) => {
+    const all = choosable(l);
+    return all.length > 1 ? [{ lexeme: l.id, atoms: all.map((a) => allomorphAtom(l, a)) }] : [];
+  });
+  const named = (id: string, branch: string | undefined): string => (branch === undefined ? id : `${id}|${branch}`);
+  const rules = new Set<string>();
+  for (const r of lang.rules) for (const b of r.blocks) for (const e of b.exponents) rules.add(named(r.source.id, e.branch));
+  for (const p of lang.phonology) {
+    if (p.rewrite !== undefined) rules.add(named(p.rewrite.id, p.rewrite.branch));
+    if (p.accent !== undefined) rules.add(named(p.accent.id, p.accent.branch));
+  }
+  return { allomorphs, rules: [...rules] };
+};
+
 /** A circumfix's part before the base (`prefix`: bar's participle g-…-t), where its chosen allomorph has one. */
 const prefixOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: NextWord, base?: TokenBase): readonly Unit[] => {
   const found = chosenAllomorph(lang, lexeme, preceding, following, next, base);
@@ -1948,9 +1999,10 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   const choose = (
     start: readonly (readonly Unit[])[],
     fixed: ReadonlySet<number>,
-  ): Result<{ readonly pieces: readonly (readonly Unit[])[]; readonly around: readonly (readonly Unit[])[] }, RealiseError> => {
+  ): Result<{ readonly pieces: readonly (readonly Unit[])[]; readonly around: readonly (readonly Unit[])[]; readonly picked: readonly (Allomorph | undefined)[] }, RealiseError> => {
     const pieces = [...start];
     const around: (readonly Unit[])[] = start.map(() => []);
+    const picked: (Allomorph | undefined)[] = start.map(() => undefined);
     for (let pass = 0; pass < 2; pass++) {
       for (let k = baseAt + 1; k < written.length; k++) {
         if (fixed.has(k) || own[k] !== undefined || coveredAt(k)) continue;
@@ -1958,6 +2010,7 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
         const of: TokenBase = { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) };
         const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), a.units, a.next, of);
         if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
+        picked[k] = chosenAllomorph(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), a.units, a.next, of);
         pieces[k] = unitsOf(f);
         around[k] = prefixOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), a.units, a.next, of);
       }
@@ -1966,15 +2019,17 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
         const a = after(pieces, baseAt);
         const f = allomorphOf(lang, baseLexeme, [], a.units, a.next, { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) });
         if (f !== undefined) pieces[baseAt] = unitsOf(f);
+        if (f !== undefined) picked[baseAt] = chosenAllomorph(lang, baseLexeme, [], a.units, a.next, { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) });
       }
       for (let k = baseAt - 1; k >= 0; k--) {
         if (fixed.has(k) || own[k] !== undefined || coveredAt(k)) continue;
         const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) });
         if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
+        picked[k] = chosenAllomorph(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) });
         pieces[k] = unitsOf(f);
       }
     }
-    return ok({ pieces, around });
+    return ok({ pieces, around, picked });
   };
   const settled = choose(initial, new Set());
   if (!settled.ok) return settled;
@@ -2003,8 +2058,11 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   };
   const chosen = finish(forms, settled.value.around);
   const morphs = written.length > 1 ? morphsOf(written, forms, settled.value.around, baseAt, textOf(chosen.units)) : undefined;
+  // The allomorph each place chose, where its lexeme had more than one to choose among (ADR 0172's atoms).
+  const allomorphs = settled.value.picked.flatMap((a, k) => (a !== undefined && choosable(lexemes[k] as Lexeme).length > 1 ? [allomorphAtom(lexemes[k] as Lexeme, a)] : []));
   const made: Realisation = {
     ...realisation(built.value, chosen.units, chosen.steps),
+    ...(allomorphs.length > 0 && { allomorphs }),
     ...(morphs !== undefined && { morphs }),
     ...(merging.value.missing !== undefined && { missing: merging.value.missing }),
     ...(lang.declared.requires !== undefined && { feats: cell }),

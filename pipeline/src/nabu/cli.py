@@ -527,6 +527,56 @@ def forms_command(
             typer.echo(line)
 
 
+@app.command("atoms")
+def atoms_command(
+    course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
+    json_out: Annotated[
+        Path | None, typer.Option("--json", help="Also write the report as JSON here.")
+    ] = None,
+) -> None:
+    """What is taught (ADR 0172, step 1): the course's atoms and their hosts, per track.
+
+    An atom is an allomorph of a lexeme that has several to choose among, a branch of a
+    realisation or rewrite rule, or a `spell` rule where another rule would take the same text;
+    core names them and says which each token took. For each: the lesson words written taking it,
+    the story words, and the lexemes the track introduces whose paradigm takes it (askable), as
+    written/stories/askable per track, `!` where a track writes it on fewer than two words. Then
+    the alternations stated alike on three or more lexemes. Reports only: nothing is changed."""
+    import json
+
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.atoms import format_report, report, summary
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.corecli import CoreCli
+
+    profiles = load_profiles()
+    with CoreCli() as cli:
+        diags, compiled = compile_course(course, cli, profiles, analyzers_by_tool(), audio=False)
+        if compiled is None or compiled.tokens is None:
+            for d in diags.sorted():
+                typer.echo(d.format(), err=True)
+            typer.echo(f"✗ {course}: does not compile, or its language has no rules", err=True)
+            raise typer.Exit(code=1)
+        import yaml
+
+        from nabu.paths import REPO
+
+        schemes = {
+            str(d["id"]): str(d["of"])
+            for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml"))
+            if (d := yaml.safe_load(f.read_text(encoding="utf-8"))).get("of")
+        }
+        result = report(
+            course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes
+        )
+    for line in format_report(result):
+        typer.echo(line)
+    if json_out is not None:
+        json_out.write_text(
+            json.dumps(summary(result), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        )
+
+
 @app.command("heads")
 def heads_command(
     course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],

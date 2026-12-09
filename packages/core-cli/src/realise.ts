@@ -11,7 +11,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { compileLanguage, findHeads, paradigm, realise, phraseVariants, realisePhrase, realiseToken, swapsAt, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, findHeads, paradigm, realise, phraseVariants, realisePhrase, realiseToken, swapsAt, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
@@ -166,6 +166,8 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     const lang = languageOf(a);
     return { lexemes: [...lang.lexemes.values()], composites: [...lang.composites.values()] };
   },
+  /** The language's atoms as its rules state them (ADR 0172): allomorphs by lexeme, and realisation and rewrite branches. */
+  atoms: (a) => atomInventory(languageOf(a)),
   /** A lexeme in each of `cells` (`strict: true`: as the bundle's paradigms list them, a cell no exponent names is no-rule). */
   paradigm: (a) => {
     const cells = a["cells"];
