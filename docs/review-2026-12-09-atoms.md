@@ -151,7 +151,9 @@ words of each track: 62 sentences (25 main, 37 closed-first) (`llm:claude@chg-at
 and göšt and mulk introduced on the closed-first track (cv08, cv06: it had no noun ending in a rounded vowel and two
 consonants for -um). -ŋizlar (pp2 + -lar), which no word had, is written on both tracks; -ŋlar and -ŋizlar sentences
 with the same English accept each other. The sentences were made from lines of lexemes through core (realise-token,
-spell, token-morphs); the builder and its specs are in the reference library (`nabu/notes/chg/atoms`). What is left:
+spell, token-morphs); the builder and its specs are in the reference library (`nabu/notes/chg/atoms`). After step 2,
+7 more on the closed-first track (cv04, cv05), with köŋül and oǧul brought onto it: the fleeting vowel had no word
+there, which the first pass missed (its status was `-`, not one-word). What is left:
 
 - **man's and san's own forms** (meniŋ, maŋa; seniŋ, saŋa) and **su's fleeting y**: a base's own alternation, one
   host there can ever be. Question 2.
@@ -161,9 +163,10 @@ spell, token-morphs); the builder and its specs are in the reference library (`n
   (Jibrāʾīl); and the reading ل=d (ud-Dīn): a sun letter's assimilation, one word in the course. Lexical until the
   course has a second such word.
 - **Readings marked free** (the scribes' spellings Schluessel reads otherwise): lexical, as the report says.
-- **Step 2**: the six affixes whose allomorphs part "after a vowel | else" are three alternations (a high vowel lost:
-  -imiz/-miz, -iŋ/-ŋ, -iŋiz/-ŋiz; a→y: -a/-y in the converb and the present; s added: -i/-si). Restating them would
-  merge their atoms; the sentences cover each affix either way.
+- **Step 2** (done the same day): the "after a vowel | else" allomorphs of eleven affixes are one rule,
+  `rule:chg-linking-vowel` (a linking vowel ĭ, Ŭ dropped after a vowel, Ă as y there, said elsewhere). poss3's -i/-si
+  (a letter added) and the command's -iŋ (written after a vowel too) stay the affixes'. One bundle cell changed:
+  -Ăli after a vowel, now -yli (oquyli), as the entry's example turmayli; its gloss said -li (REVIEW).
 
 ## chg
 

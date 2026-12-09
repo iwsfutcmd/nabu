@@ -238,10 +238,15 @@ comes first (question 8).
    atom per class or the class is, and what becomes of a base's own allomorphs, apc's teens).
 2. **Restate repeated alternations once** where the report finds them (uz's i-drop and a→y first; chg's, if any),
    each course's bundle byte-identical or its changes read.
+   chg done 2026-12-09: `rule:chg-linking-vowel` (drop, y, stays) in place of eleven affixes' "after a vowel"
+   allomorphs; its allomorph atoms went from 50 to 34 a track, and its branches have 9, 10 and 44 hosts on the main
+   track, 6, 14 and 24 on the closed-first. The bundle changed in one cell, -Ăli after a vowel (oqu+ali, now
+   oquyli, as the entry's example turmayli has it).
 3. **The courses written up to §1a:** every atom on two words of each track's lessons, chg first.
    chg done 2026-12-09 (before its step 2): 62 sentences (25 on the main track, 37 on the closed-first) (`llm:claude@chg-atoms-v1`, draft) and two
    lexemes brought onto the closed-first track (göšt, mulk); every allomorph, rule and spell atom is on two lesson
-   words of each track but those that wait on the owner (the report's "chg after step 3").
+   words of each track but those that wait on the owner (the report's "chg after step 3"). Then 7 more on the
+   closed-first, with oǧul and köŋül brought onto it: the fleeting vowel had no word there.
 4. **Atoms traced** in core and shipped in the bundle, orthography's and reading's with them.
 5. **The fold:** memory per atom; established, known; seen pairs keyed by atom.
 6. **Cards:** build on a new host first (stage 5, never built), then meet and tell apart, then the composer's goal.

@@ -27,6 +27,7 @@ nodes:
   - lexeme:eyt
   - lexeme:musulman
   - lexeme:sozla
+  - lexeme:kongul
 - id: chg.cv04.story
   kind: story
 sentences:
@@ -300,6 +301,47 @@ sentences:
       reverse: اینی تورکچه سوزلای الادور
   translations:
     en: The younger brother can speak (Turki|Turkic).
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv04.18
+  node: chg.cv04.faith
+  forms:
+    chg-Arab/standard:
+      text: منینک کونکلوم شراب تیلایدور.
+      tokens: [{surface: منینک, lexemes: [{lexeme: man, surface: م, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: meniŋ}}, {surface: کونکلوم, lexemes: [{lexeme: kongul, surface: کونکل,
+              base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: köŋlüm}}, {surface: شراب, lexemes: [{lexeme: sharab, base: true}, {lexeme: nom}], readings: {schluessel: šarāb}},
+        {surface: تیلایدور, lexemes: [{lexeme: tila, surface: تیلا, base: true}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: tiläydur}}]
+      reverse: منینک کونکلوم شراب تیلایدور
+  translations:
+    en: My heart wants wine.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv04.19
+  node: chg.cv04.faith
+  forms:
+    chg-Arab/standard:
+      text: "انینک کونکلی قرا\u200cدور."
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: کونکلی, lexemes: [{lexeme: kongul, surface: کونکل,
+              base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: köŋli}}, {surface: "قرا\u200cدور", lexemes: [{lexeme: qara, surface: "قرا\u200c", base: true}, {lexeme: dur, surface: دور}],
+          readings: {schluessel: qara·dur}}]
+      reverse: "انینک کونکلی قرا\u200cدور"
+  translations:
+    en: (His|Her) heart is black.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv04.20
+  node: chg.cv04.faith
+  forms:
+    chg-Arab/standard:
+      text: کونکول بیلادور.
+      tokens: [{surface: کونکول, lexemes: [{lexeme: kongul, base: true}, {lexeme: nom}], readings: {schluessel: köŋül}}, {surface: بیلادور, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: pres,
+              surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: bilädur}}]
+      reverse: کونکول بیلادور
+  translations:
+    en: The heart knows.
   provenance:
     author: llm:claude@chg-atoms-v1
     status: draft

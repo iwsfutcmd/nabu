@@ -19,6 +19,7 @@ nodes:
   introduces:
   - lexeme:yash
   - lexeme:iqlim
+  - lexeme:oghul
 - id: chg.cv05.room
   kind: lesson
   introduces:
@@ -247,6 +248,60 @@ sentences:
       I have an apple in my room.
   provenance:
     author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv05.16
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: "بو اوغلوم\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "اوغلوم\u200cدور", lexemes: [{lexeme: oghul, surface: اوغل, base: true}, {lexeme: poss1s, surface: "وم\u200c"}, {lexeme: nom}, {lexeme: dur,
+              surface: دور}], readings: {schluessel: oǧlum·dur}}]
+      reverse: "بو اوغلوم\u200cدور"
+  translations:
+    en: This is my son.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv05.17
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: پادشاهنینک اوغلی کلدی.
+      tokens: [{surface: پادشاهنینک, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: pādišāhniŋ}}, {surface: اوغلی, lexemes: [{lexeme: oghul,
+              surface: اوغل, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: oǧli}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: پادشاهنینک اوغلی کلدی
+  translations:
+    en: The (king's son|son of the king) came.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv05.18
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: بیر اوغول کلدی.
+      tokens: [{surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: اوغول, lexemes: [{lexeme: oghul, base: true}, {lexeme: nom}], readings: {schluessel: oǧul}}, {surface: کلدی, lexemes: [
+            {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: بیر اوغول کلدی
+  translations:
+    en: A (boy|son) came.
+  provenance:
+    author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv05.19
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: اوغوللار سو ایچتیلار.
+      tokens: [{surface: اوغوللار, lexemes: [{lexeme: oghul, surface: اوغول, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: oǧullar}}, {surface: سو, lexemes: [{lexeme: su,
+              base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: ایچتیلار, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: past, surface: تی}, {lexeme: p3pl, surface: لار},
+            {lexeme: p3}], readings: {schluessel: ičtilär}}]
+      reverse: اوغوللار سو ایچتیلار
+  translations:
+    en: The (boys|sons) drank water.
+  provenance:
+    author: llm:claude@chg-atoms-v1
     status: draft
 stories:
 - id: chg.story.cv05
