@@ -233,7 +233,9 @@ comes first (question 8).
 
 1. **Measure, report only:** the atoms of every course (allomorphs, rewrites, spell rules, the reading schemes'
    statements), their hosts written per track and askable, and the repeated alternations (uz's four on eleven
-   lexemes). The owner reads it before anything else is built.
+   lexemes). The owner reads it before anything else is built. Done 2026-12-09: `nabu atoms <course>`, the report
+   docs/review-2026-12-09-atoms.md (it asks two questions before step 3: whether a class-conditioned ending is an
+   atom per class or the class is, and what becomes of a base's own allomorphs, apc's teens).
 2. **Restate repeated alternations once** where the report finds them (uz's i-drop and a→y first; chg's, if any),
    each course's bundle byte-identical or its changes read.
 3. **The courses written up to §1a:** every atom on two words of each track's lessons, chg first.

@@ -30,7 +30,7 @@ from nabu.schema.models import BundleLexicon, BundleUnit
 
 MAIN = "main"
 #: An atom's statuses on a track, the worst last (`Report.status`).
-STATUSES = ("ok", "sentences", "one-word", "no-word", "-")
+STATUSES = ("ok", "sentences", "one-word", "story-only", "no-word", "-")
 
 
 @dataclass
@@ -81,13 +81,14 @@ class Report:
     def status(self, kind: str, atom: str, track: str) -> str:
         """What the track lacks for the atom (ADR 0172 §1a: two words a track): `-` not the
         track's, `no-word` no word it introduces could host it, `one-word` one could,
-        `sentences` it has the words and writes fewer than two of them, `ok`."""
+        `sentences` it has the words and writes fewer than two of them, `ok`; `story-only` where
+        only a story writes it and no word could be asked it."""
         if not self.reachable(kind, atom, track):
             return "-"
         h = self.atoms[kind][atom].get(track) or Hosts()
         candidates = set(h.written) | h.askable
         if not candidates:
-            return "no-word"
+            return "story-only" if h.stories else "no-word"
         if len(candidates) == 1:
             return "one-word"
         return "sentences" if len(h.written) < 2 else "ok"
