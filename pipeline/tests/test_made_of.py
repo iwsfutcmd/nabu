@@ -1,5 +1,6 @@
-"""What a word is made of (ADR 0163): a derivative's base and pattern, a compound's bases, in the
-order the word writes them; a prefix pattern before its base. The bundle's `madeOf` and the
+"""What a word is made of (ADR 0163, 0170): the tuple of lexemes it merges (a derivative's base and
+affix, a compound's words, a verb's root, Form and the Form's vowels), in the order the word writes
+them; a prefix before its base. The bundle's `madeOf` and the
 glossary read it."""
 
 from __future__ import annotations
@@ -35,3 +36,16 @@ def test_every_part_is_a_lexeme_of_the_lexicon() -> None:
         for entry in lang.lexicon.lexemes:
             for part in made_of(lang, str(entry.id)):
                 assert lang.get(part) is not None, (code, entry.id, part)
+
+
+def test_a_verb_lists_its_root_form_and_vowels() -> None:
+    arb, _ = load_language(ROOT / "lexicons", "arb")
+    assert arb is not None
+    assert made_of(arb, "lexeme:kataba") == [
+        "lexeme:root-ktb",
+        "lexeme:form-i",
+        "lexeme:form-i.past-a.present-u",
+    ]
+    assert made_of(arb, "lexeme:ittasala") == ["lexeme:root-wSl", "lexeme:form-viii"]
+    kataba = arb.get("lexeme:kataba")
+    assert kataba is not None and kataba.pos is not None and str(kataba.pos) == "VERB"

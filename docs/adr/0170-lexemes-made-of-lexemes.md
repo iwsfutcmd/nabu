@@ -136,7 +136,7 @@ vowels, and many a Form VIII or X verb has no Form I in use: there the root is w
 
 ## Open questions for the owner
 
-1. **Form I's vowels**: stored on the verb (above), or six Form I pattern lexemes, the grammarians' classes (bāb
+1. **Form I's vowels** (settled 2026-12-09: lexemes of their own, below): stored on the verb (above), or six Form I pattern lexemes, the grammarians' classes (bāb
    naṣara a/u, ḍaraba a/i, fataḥa a/a, ʿalima i/a, karuma u/u, ḥasiba i/i), so a Form I verb stores nothing but its
    root, its class and its meaning?
 2. **Ids**: `lexeme:root-wsl` and `lexeme:form-viii`, or another convention?
@@ -166,3 +166,32 @@ left as they are (4).
   stem): `lexeme.override`, the review list.
 - apc (72 roots, 8 Forms and noun patterns: fe3le, fa3lal, colour on their roots, mef3al on its verb) and hbo (100
   roots, 6 binyanim): bundles byte-identical but for the roots and Forms added and each composite's `madeOf` (8).
+
+## Amendment (2026-12-09): a tuple of lexemes, and a Form's vowels are lexemes
+
+The owner, 2026-12-09: "the lexemes shouldn't be 'base' and 'pattern', they should just be formed with merge. so just
+a tuple of lexemes." And: "I don't actually like this concept of the lexeme having a property saying how its vowels
+should manifest. Those should actually be part of the lexemes that merge to create the final forms. This leads me
+towards having separate lexemes for the vowel realizations of each form, even if it might be the case that they might
+be 'classes with one member'."
+
+This settles open question 1 and replaces decisions 1 and 5:
+
+1. **A composite is a tuple of lexemes merged** (`lexemes: [...]`): no `base`, no `pattern`. What each part does is
+   read off the part, never off a field name or its place: a part with a `head` (or a pattern's templates, or a value
+   head) is the head; a part whose form is a Form's vowels is the vowels; the rest are bases, in the order the word
+   writes them (a head that says `at: before` stands first, as before). Two heads, or two sets of vowels, give no form
+   (`lexeme.underivable`).
+2. **A Form's vowels are a lexeme** (`form: {form: I, vowels: {past: a, present: u}}`, a `VowelForm`), one per Form and
+   combination of vowels, a class of one member where no other verb shares it. A verb stores no `vowels`: kataba is
+   `[root-ktb, form-i, form-i.past-a.present-u]`. Vowels that fill another Form's stems are `lexeme.head-takes`. Ids
+   name the Form and the vowels by slot, in the language's order (arb, apc: past, present; hbo: perf, impf, inf, pfx):
+   `form-qal.perf-a.impf-o`. Their gloss names them for the Data page ("Form I vowels: past a, present u").
+   A composite's `source`, `basis` and `note` stay with it (they vouch for its Form and vowels).
+
+Built the same day: the schema (`lexemes`, `VowelForm`; `base`, `pattern` and `vowels` gone from entries), core's
+composer, `made_of`, `lexicon.part`, the lint fixtures and conformance/compose.json (two new vectors: another Form's
+vowels, two sets of vowels). Vowel lexemes: arb 5 (the classes but ḥasiba), apc 10, hbo 17 (14 qal, 3 piel).
+realise-arb.json, arb-verbs.md and arb-nominals.md are unchanged; the apc and hbo bundles change only by the vowel
+lexemes and the `madeOf` that now lists them (paradigms and tokens byte-identical); every other bundle is unchanged.
+Questions 2 to 4 (ids, a root's gloss, phrases) still wait.

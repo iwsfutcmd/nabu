@@ -101,20 +101,20 @@ th{font-weight:600;color:var(--mute);font-size:13px}
  <div class="wrap heroGrid">
   <div>
    <h1>Four questions ADR 0170 leaves open</h1>
-   <p class="lede">ADR 0170 lets a lexeme be made of lexemes: a Semitic verb is a root and a Form, and stores only what its Form leaves open. It is built, and arb, apc and hbo are converted. Four choices in it were made provisionally, each with the answer the ADR proposed. Each needs your ruling before the ADR is accepted.</p>
+   <p class="lede">ADR 0170 lets a lexeme be made of lexemes: a Semitic verb is a root and a Form, and stores only what its Form leaves open. It is built, and arb, apc and hbo are converted. Four choices in it were made provisionally, each with the answer the ADR proposed. Each needs your ruling before the ADR is accepted. On 9 December you settled the first and changed the shape of a composite: it is now a plain list of the lexemes it merges.</p>
    <ol>
-    <li><a href="#q1">Form I's vowels: on the verb, or six class lexemes?</a></li>
+    <li><a href="#q1">Form I's vowels: on the verb, or six class lexemes?</a> <strong>Settled 9 December: lexemes.</strong></li>
     <li><a href="#q2">Ids: <code>root-wSl</code> and <code>form-viii</code>, or something else?</a></li>
     <li><a href="#q3">Should a root have a gloss?</a></li>
     <li><a href="#q4">Should phrases fold into <code>base</code> now, or later?</a></li>
    </ol>
-   <p class="asof">On main at 2949e65a, 9 December 2026. Counts are from lexicons/arb, apc and hbo.</p>
+   <p class="asof">Updated on 9 December 2026 after the ruling on question 1. Counts are from lexicons/arb, apc and hbo.</p>
   </div>
   <figure class="entry" aria-label="How kataba is made: the root k-t-b and Form I are stored, the vowels a/u are stored on the verb, the word is derived">
    <div class="flow" lang="ar" dir="rtl">
     <div class="box"><b>root</b><span class="ar">ك ت ب</span><span class="lat">root-ktb</span></div>
     <div class="box"><b>pattern</b><span class="ar">فَعَلَ</span><span class="lat">form-i</span></div>
-    <div class="box"><b>on the verb</b><span class="ar">ـَ / ـُ</span><span class="lat">vowels a / u</span></div>
+    <div class="box"><b>vowels</b><span class="ar">ـَ / ـُ</span><span class="lat">form-i.past-a.present-u</span></div>
    </div>
    <div class="result" lang="ar" dir="rtl"><span class="ar">كَتَبَ ، يَكْتُبُ</span><span class="lat small" dir="ltr" lang="en">kataba, yaktubu "write": its form, part of speech and stems come from the parts</span></div>
    <div class="key"><span class="s">stored</span><span class="d">derived by core (<code>compileLanguage</code>)</span></div>
@@ -126,10 +126,11 @@ th{font-weight:600;color:var(--mute);font-size:13px}
  <div class="wrap">
   <span class="qnum">Question 1</span>
   <h2>Form I's vowels</h2>
+  <p class="lean"><strong>Settled, 9 December: the vowels are lexemes.</strong> Your words: they "should actually be part of the lexemes that merge to create the final forms", one per Form and combination of vowels, "even if it might be the case that they might be 'classes with one member'". And a composite is no longer <code>base</code> + <code>pattern</code>, but "just a tuple of lexemes": <code>kataba: lexemes: [root-ktb, form-i, form-i.past-a.present-u]</code>. Built and on main: arb has 5 vowel lexemes, apc 10 and hbo 17. Every realised form is unchanged. The question as it stood:</p>
   <p class="question">Should Form I's vowels be stored on each verb? Or should there be six Form I pattern lexemes, the grammarians' classes (bāb naṣara a/u, ḍaraba a/i, fataḥa a/a, ʿalima i/a, karuma u/u, ḥasiba i/i), so that a Form I verb stores only its root, its class and its meaning?</p>
   <div class="opts">
    <div class="opt built">
-    <span class="tag t-built">built now</span>
+    <span class="tag t-alt">built on 8 December, replaced</span>
     <h3>The vowels on the verb</h3>
 <pre>- id: lexeme:kataba
   base: lexeme:root-ktb
@@ -142,18 +143,17 @@ th{font-weight:600;color:var(--mute);font-size:13px}
     </ul>
    </div>
    <div class="opt">
-    <span class="tag t-alt">the alternative</span>
-    <h3>Six class lexemes</h3>
-<pre>- id: lexeme:form-i-nasara
-  head: {makes: VERB, stems: I, takes: [root]}
-  vowels: {past: a, present: u}
+    <span class="tag t-built">built now (9 December)</span>
+    <h3>Vowel lexemes, merged</h3>
+<pre>- id: lexeme:form-i.past-a.present-u
+  form: {form: I, vowels: {past: a, present: u}}
 - id: lexeme:kataba
-  base: lexeme:root-ktb
-  pattern: lexeme:form-i-nasara</pre>
+  lexemes: [lexeme:root-ktb, lexeme:form-i,
+            lexeme:form-i.past-a.present-u]</pre>
     <ul>
-     <li>An arb Form I verb stores nothing but its root, class and meaning.</li>
-     <li>The class becomes a lexeme: it can have a label and a gloss, and one day a card.</li>
-     <li>It needs a head that carries vowels (a new key), and an inventory per language.</li>
+     <li>A verb stores nothing but the lexemes it merges and its meaning.</li>
+     <li>The class is a lexeme: it has a gloss, and could one day have a card.</li>
+     <li>Each language has its own inventory, read off its verbs: apc's present-only classes, hbo's perfect, imperfect and infinitive vowels.</li>
     </ul>
    </div>
   </div>
@@ -183,7 +183,7 @@ th{font-weight:600;color:var(--mute);font-size:13px}
     <p class="small mute">apc and hbo would each need their own class inventory. Some of hbo's "classes" would have one member.</p>
    </div>
   </div>
-  <p class="lean"><strong>Leaning: keep the vowels on the verb for now.</strong> Classes are right for arb, but they are a second way to say the same thing. If you want them, they could be added later as heads that carry vowels, defined per language, without changing any verb that stays outside them.</p>
+  <p class="small mute">Before the ruling, my leaning was to keep the vowels on the verb. The counts above now give each language's vowel lexemes: arb has one per class it uses, apc 10 and hbo 17, some of them classes of one member.</p>
  </div>
 </section>
 
@@ -258,30 +258,30 @@ th{font-weight:600;color:var(--mute);font-size:13px}
  <div class="wrap">
   <span class="qnum">Question 4</span>
   <h2>Phrases</h2>
-  <p class="question"><code>form: {parts, inflects, agrees}</code> is the same idea between words. Should it fold into <code>base</code> (for the parts) plus a join (word or phrase) now, or wait until both have been used more?</p>
+  <p class="question"><code>form: {parts, inflects, agrees}</code> is the same idea between words. Should it fold into <code>lexemes</code> (for the parts) plus a join (word or phrase) now, or wait until both have been used more?</p>
+  <p>Now that a composite is a plain list of lexemes, the two shapes differ only in the join and in <code>inflects</code>/<code>agrees</code>.</p>
   <div class="opts">
    <div class="opt built">
     <span class="tag t-built">built now: two shapes</span>
-<pre># a phrase (ADR 0145)
+<pre># a phrase (ADR 0145), unchanged
 - id: lexeme:doost-dashtan     # <span class="fa" lang="fa" dir="rtl">دوست داشتن</span> "like"
   pos: VERB
   form: {parts: [lexeme:doost, lexeme:dashtan],
          inflects: lexeme:dashtan}
 
-# a composite (ADR 0170)
+# a composite (ADR 0170, 9 December)
 - id: lexeme:daneshju          # <span class="fa" lang="fa" dir="rtl">دانشجو</span> "student"
-  base: [lexeme:danesh, lexeme:jostan]
-  pattern: …</pre>
+  lexemes: [lexeme:danesh, lexeme:jostan]</pre>
    </div>
    <div class="opt">
     <span class="tag t-alt">folded</span>
 <pre>- id: lexeme:doost-dashtan
-  base: [lexeme:doost, lexeme:dashtan]
+  lexemes: [lexeme:doost, lexeme:dashtan]
   join: phrase                 # words apart
   inflects: lexeme:dashtan
 
 - id: lexeme:daneshju
-  base: [lexeme:danesh, lexeme:jostan]
+  lexemes: [lexeme:danesh, lexeme:jostan]
   join: word                   # one word</pre>
    </div>
   </div>
@@ -292,7 +292,7 @@ th{font-weight:600;color:var(--mute);font-size:13px}
      <thead><tr><th>Shape</th><th>Entries</th></tr></thead>
      <tbody>
       <tr><td>Phrase <code>form: {parts}</code></td><td>6: apc 3a-2alb, 3emel-ma3rouf, shu-bak; es palma-real, tener-que; fa doost-dashtan</td></tr>
-      <tr><td>Composite <code>base</code> + <code>pattern</code></td><td>arb 43, apc 75, hbo 113, fa 31, chg 20</td></tr>
+      <tr><td>Composite <code>lexemes</code></td><td>arb 43, apc 75, hbo 113, fa 31, chg 20</td></tr>
      </tbody>
     </table>
    </div>

@@ -6,8 +6,7 @@ lexemes:
 - id: lexeme:2a3ed
   gloss: {en: sitting; staying (somewhere)}
   notes: {en: 'An active participle: 2a3de (a woman), 2a3din (several people). wen 2a3ed? Where are you (sitting)?'}
-  base: lexeme:root-q3d
-  pattern: lexeme:form-i
+  lexemes: [lexeme:root-q3d, lexeme:form-i]
   citation: {Aspect: Part, Gender: Masc, Number: Sing}
 - id: lexeme:2abel
   pos: ADP
@@ -27,9 +26,7 @@ lexemes:
 - id: lexeme:2al
   gloss: {en: say; tell}
   notes: {en: 'shu 2al? What did he say? 2elli!: tell me! (to a woman: 2ulili!).'}
-  base: lexeme:root-qwl
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-qwl, lexeme:form-i, lexeme:form-i.present-u]
 - id: lexeme:2alb
   pos: NOUN
   gloss: {en: heart}
@@ -41,9 +38,7 @@ lexemes:
   form: "قَمِيص"
 - id: lexeme:2ara
   gloss: {en: read}
-  base: lexeme:root-qry
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-qry, lexeme:form-i, lexeme:form-i.past-a.present-a]
   basis: 'The third radical is stored as ي, as the verb is conjugated: Kline classes it with the defective verbs, and where a defective verb''s last radical shows it is ي. Standard Arabic''s hamza shows in no form of the verb.'
   note: 'His ''irregular defective'': the last vowel stays a (p. 78).'
 - id: lexeme:2arib
@@ -52,9 +47,7 @@ lexemes:
   form: "قَرِيب"
 - id: lexeme:2ata3
   gloss: {en: cut; cross (the street)}
-  base: lexeme:root-qT3
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-qT3, lexeme:form-i, lexeme:form-i.past-a.present-a]
 - id: lexeme:2awi
   pos: ADJ
   gloss: {en: strong}
@@ -88,9 +81,7 @@ lexemes:
 - id: lexeme:3ajab
   gloss: {en: 'please (3ajabni: I liked it)'}
   notes: {en: 'The thing liked is the subject: 3ajabni el fostan, I liked the dress (the dress pleased me); 3ajbetni el 7afle, I liked the party.'}
-  base: lexeme:root-3jb
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-3jb, lexeme:form-i, lexeme:form-i.present-i]
   basis: 'Kline does not list it. The course writes the past (3ajabni, 3ajabetni) and no present: the present is cited as 3azam''s, the one other verb of its shape, and no form of the course depends on it.'
 - id: lexeme:3am
   pos: AUX
@@ -117,9 +108,7 @@ lexemes:
 - id: lexeme:3ash
   gloss: {en: live (one's life); live somewhere}
   notes: {en: 'kenna n3ish bel day3a: we used to live in the village. Where someone lives now: seken.'}
-  base: lexeme:root-3ysh
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-3ysh, lexeme:form-i, lexeme:form-i.present-i]
 - id: lexeme:3asha
   pos: NOUN
   feats: {Gender: Fem}
@@ -155,21 +144,16 @@ lexemes:
 - id: lexeme:3azam
   gloss: {en: invite}
   notes: {en: '3azamni: he invited me; 3azmetna: she invited us.'}
-  base: lexeme:root-3zm
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-3zm, lexeme:form-i, lexeme:form-i.present-i]
   basis: 'Kline does not list it. The course writes the past (3azamni) and e3zmak, where the present vowel has dropped: a vowel that drops there is i or u, never a (ta3mli, tedrso; yitla3o keeps its a), and it is cited i, as in 3emel and 3eref. Its prefix is a before ع, Kline''s (a3ref, p. 157; ba3mel, p. 75): the course wrote e3zmak until 2026-11-23, and accepts it.'
 - id: lexeme:3elbe
   gloss: {en: box; tin}
   notes: {en: 'Plural: علب, 3elab. REVIEW (closed-first host).'}
-  base: lexeme:root-3lb
-  pattern: lexeme:form-fe3le
+  lexemes: [lexeme:root-3lb, lexeme:form-fe3le]
   classes: [fe3le]
 - id: lexeme:3emel
   gloss: {en: do; make}
-  base: lexeme:root-3ml
-  pattern: lexeme:form-i
-  vowels: {past: i, present: i}
+  lexemes: [lexeme:root-3ml, lexeme:form-i, lexeme:form-i.past-i.present-i]
   note: The prefix is ya- before ع (Kline, p. 75).
   forms:
   - {feats: {Mood: Imp, Gender: Masc, Number: Sing}, stem: "عْم\u065dول", free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # REVIEW: Kline p. 9 (3mel/3mol, عمل/عمول), the command said with the o of Beirut
@@ -183,9 +167,7 @@ lexemes:
   - {form: "عِنْدْ\u06df", before: {startsIn: 'ن*'}}  # the d goes into the n of -na (Kline p. 115: 3enna)
 - id: lexeme:3eref
   gloss: {en: know}
-  base: lexeme:root-3rf
-  pattern: lexeme:form-i
-  vowels: {past: i, present: i}
+  lexemes: [lexeme:root-3rf, lexeme:form-i, lexeme:form-i.past-i.present-i]
 - id: lexeme:3eshrin
   pos: NUM
   feats: {NumType: Card}
@@ -224,9 +206,7 @@ lexemes:
   spelled: {apc-Arab/standard: [حقّ]}
 - id: lexeme:7abb
   gloss: {en: like; love}
-  base: lexeme:root-7bb
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-7bb, lexeme:form-i, lexeme:form-i.present-i]
   spelled: {apc-Arab/standard: [حبّ]}
 - id: lexeme:7abib
   pos: NOUN
@@ -251,9 +231,7 @@ lexemes:
   form: "حَفْل\u065cة"
 - id: lexeme:7aka
   gloss: {en: speak; talk}
-  base: lexeme:root-7ky
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-7ky, lexeme:form-i, lexeme:form-i.present-i]
   note: Kline writes the past 7eke on p. 78 and 7aka on p. 123.
 - id: lexeme:7akim
   pos: NOUN
@@ -267,14 +245,11 @@ lexemes:
   spelled: {apc-Arab/standard: [حمّام]}
 - id: lexeme:7arrak
   gloss: {en: stir; move}
-  base: lexeme:root-7rk
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-7rk, lexeme:form-ii]
   spelled: {apc-Arab/standard: [حرّك]}
 - id: lexeme:7att
   gloss: {en: put}
-  base: lexeme:root-7TT
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-7TT, lexeme:form-i, lexeme:form-i.present-u]
   spelled: {apc-Arab/standard: [حطّ]}
 - id: lexeme:7da3sh
   pos: NUM
@@ -316,8 +291,7 @@ lexemes:
 - id: lexeme:a7mar
   classes: [colour]
   gloss: {en: red}
-  base: lexeme:root-7mr
-  pattern: lexeme:form-colour
+  lexemes: [lexeme:root-7mr, lexeme:form-colour]
 - id: lexeme:a7san
   pos: ADJ
   gloss: {en: better; best}
@@ -334,8 +308,7 @@ lexemes:
   classes: [colour]
   gloss: {en: white}
   notes: {en: 'Colours have their own feminine: abyad becomes bayda (بيضا).'}
-  base: lexeme:root-byD
-  pattern: lexeme:form-colour
+  lexemes: [lexeme:root-byD, lexeme:form-colour]
 - id: lexeme:adar
   pos: PROPN
   gloss: {en: March}
@@ -367,9 +340,7 @@ lexemes:
 - id: lexeme:akal
   gloss: {en: eat}
   notes: {en: 'kol! eat! (to a man); kili! (to a woman); kilo! (to several people). I eat: bekol (unit 6).'}
-  base: lexeme:root-2kl
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-2kl, lexeme:form-i, lexeme:form-i.present-u]
 - id: lexeme:akbar
   pos: ADJ
   classes: [invariable]
@@ -379,14 +350,11 @@ lexemes:
 - id: lexeme:akhad
   gloss: {en: take}
   notes: {en: 'ekhod: (that) I take; khod!: take! (to a man), khedi! (to a woman). Also written 5od.'}
-  base: lexeme:root-2khd
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-2khd, lexeme:form-i, lexeme:form-i.present-u]
 - id: lexeme:akhdar
   classes: [colour]
   gloss: {en: green}
-  base: lexeme:root-khDr
-  pattern: lexeme:form-colour
+  lexemes: [lexeme:root-khDr, lexeme:form-colour]
 - id: lexeme:akid
   pos: INTJ
   gloss: {en: sure; of course}
@@ -456,8 +424,7 @@ lexemes:
 - id: lexeme:aswad
   classes: [colour]
   gloss: {en: black}
-  base: lexeme:root-swd
-  pattern: lexeme:form-colour
+  lexemes: [lexeme:root-swd, lexeme:form-colour]
 - id: lexeme:aw
   pos: CCONJ
   gloss: {en: or}
@@ -495,8 +462,7 @@ lexemes:
 - id: lexeme:azra2
   classes: [colour]
   gloss: {en: blue}
-  base: lexeme:root-zrq
-  pattern: lexeme:form-colour
+  lexemes: [lexeme:root-zrq, lexeme:form-colour]
 - id: lexeme:b
   pos: ADP
   'on': {at: before}
@@ -510,9 +476,7 @@ lexemes:
 - id: lexeme:b3at
   gloss: {en: send}
   notes: {en: 'b3atli!: send me! Sami b3atli: Sami sent me (the past is b3at too).'}
-  base: lexeme:root-b3t
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-b3t, lexeme:form-i, lexeme:form-i.past-a.present-a]
   note: 'Kline cites the past with a cluster, b3at (p. 75), where an a-verb has two vowels (daras): a listed stem. The course wrote ba3atli until 2026-11-23; it is accepted.'
   forms:
   # REVIEW: Kline p. 75 cites b3at, with no vowel after its first radical (the owner: follow Kline, 2026-11-23).
@@ -579,8 +543,7 @@ lexemes:
 - id: lexeme:ballash
   gloss: {en: start; begin}
   notes: {en: 'ballash el film: the film started; ballashna nedros: we started studying (the next verb without b-).'}
-  base: lexeme:root-blsh
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-blsh, lexeme:form-ii]
   spelled: {apc-Arab/standard: [بلّش]}
 - id: lexeme:bandoura
   pos: NOUN
@@ -686,8 +649,7 @@ lexemes:
 - id: lexeme:dafter
   gloss: {en: notebook; exercise book}
   notes: {en: 'Plural: دفاتر, dafeter. REVIEW (closed-first host).'}
-  base: lexeme:root-dftr
-  pattern: lexeme:form-fa3lal
+  lexemes: [lexeme:root-dftr, lexeme:form-fa3lal]
   classes: [fa3lal]
 - id: lexeme:dakhl
   pos: INTJ
@@ -697,16 +659,12 @@ lexemes:
 - id: lexeme:dall
   gloss: {en: stay; keep on (doing)}
   notes: {en: 'dall 3am yedros: he kept on studying; dall hon: stay here. Spelled ضلّ as it is said (Kline: Dall); Kline writes ظلّ.'}
-  base: lexeme:root-Dll
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-Dll, lexeme:form-i, lexeme:form-i.past-a.present-a]
   spelled: {apc-Arab/standard: [ضلّ]}
 - id: lexeme:daras
   gloss: {en: study}
   notes: {en: 'bedros: I study; btidros: you study; lezem edros: I have to study.'}
-  base: lexeme:root-drs
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-drs, lexeme:form-i, lexeme:form-i.present-u]
 - id: lexeme:dars
   pos: NOUN
   gloss: {en: lesson; class}
@@ -727,15 +685,11 @@ lexemes:
 - id: lexeme:de22
   gloss: {en: call (on the phone); ring; knock}
   notes: {en: 'de22elli: call me (to a man); de22ili (to a woman); de22uli (to several people).'}
-  base: lexeme:root-dqq
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-dqq, lexeme:form-i, lexeme:form-i.present-i]
   spelled: {apc-Arab/standard: [دقّ]}
 - id: lexeme:de7ek
   gloss: {en: laugh}
-  base: lexeme:root-D7k
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-D7k, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:dekkene
   pos: NOUN
   gloss: {en: corner shop; small grocery}
@@ -833,12 +787,10 @@ lexemes:
   citation: {Number: Plur}  # its tokens' values: a word of its own, cited there
 - id: lexeme:eshtara
   gloss: {en: buy}
-  base: lexeme:root-shry
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-shry, lexeme:form-viii]
 - id: lexeme:eshteghel
   gloss: {en: work}
-  base: lexeme:root-shghl
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-shghl, lexeme:form-viii]
 - id: lexeme:esm
   pos: NOUN
   gloss: {en: name}
@@ -852,15 +804,12 @@ lexemes:
 - id: lexeme:fakkar
   gloss: {en: think}
   notes: {en: 'bfakker enno…: I think that….'}
-  base: lexeme:root-fkr
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-fkr, lexeme:form-ii]
   basis: 'Kline does not list it. A form II verb''s citation forms follow from its radicals, as Kline cites them (p. 80: wa22af / ywa22ef), and the course''s bfakker and btfakkri agree.'
   spelled: {apc-Arab/standard: [فكّر]}
 - id: lexeme:fata7
   gloss: {en: open; turn on}
-  base: lexeme:root-ft7
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-ft7, lexeme:form-i, lexeme:form-i.past-a.present-a]
   source: deduced
 - id: lexeme:fatra
   pos: NOUN
@@ -870,9 +819,7 @@ lexemes:
 - id: lexeme:fehem
   gloss: {en: understand}
   notes: {en: 'fhemt: I understood; ma fhemt: I didn''t understand.'}
-  base: lexeme:root-fhm
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-fhm, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:fenjen
   pos: NOUN
   gloss: {en: cup (for coffee)}
@@ -899,9 +846,7 @@ lexemes:
   - {spelled: {apc-Arab/standard: [في], apc-Latn/arabizi: [f]}}  # the course's parts of fiki (f + iki); its form is fi + ki (lexeme:poss-2fs)
 - id: lexeme:fi2
   gloss: {en: wake up}
-  base: lexeme:root-fyq
-  pattern: lexeme:form-i
-  vowels: {past: e, present: i}
+  lexemes: [lexeme:root-fyq, lexeme:form-i, lexeme:form-i.past-e.present-i]
   basis: Kline does not list it. The course writes only bfi2, which gives the present. The past is a hollow verb's, and its long a is cited e, as in shef, ken and nem. Where the course's hollow verbs keep a, a back consonant stands before it (ra7, 2al, sar, 3ash) or ر after it (zar); whether ق after it does the same is for a speaker. The course never writes the form.
 - id: lexeme:film
   pos: NOUN
@@ -927,6 +872,36 @@ lexemes:
 - id: lexeme:form-i
   head: {makes: VERB, stems: I, takes: [root]}
   gloss: {en: 'Form I: the basic stem'}
+- id: lexeme:form-i.past-a.present-a
+  gloss: {en: 'Form I vowels: past a, present a'}
+  form: {form: I, vowels: {past: a, present: a}}
+- id: lexeme:form-i.past-e.present-a
+  gloss: {en: 'Form I vowels: past e, present a'}
+  form: {form: I, vowels: {past: e, present: a}}
+- id: lexeme:form-i.past-e.present-e
+  gloss: {en: 'Form I vowels: past e, present e'}
+  form: {form: I, vowels: {past: e, present: e}}
+- id: lexeme:form-i.past-e.present-i
+  gloss: {en: 'Form I vowels: past e, present i'}
+  form: {form: I, vowels: {past: e, present: i}}
+- id: lexeme:form-i.past-e.present-u
+  gloss: {en: 'Form I vowels: past e, present u'}
+  form: {form: I, vowels: {past: e, present: u}}
+- id: lexeme:form-i.past-i.present-i
+  gloss: {en: 'Form I vowels: past i, present i'}
+  form: {form: I, vowels: {past: i, present: i}}
+- id: lexeme:form-i.past-i.present-u
+  gloss: {en: 'Form I vowels: past i, present u'}
+  form: {form: I, vowels: {past: i, present: u}}
+- id: lexeme:form-i.present-a
+  gloss: {en: 'Form I vowels: present a'}
+  form: {form: I, vowels: {present: a}}
+- id: lexeme:form-i.present-i
+  gloss: {en: 'Form I vowels: present i'}
+  form: {form: I, vowels: {present: i}}
+- id: lexeme:form-i.present-u
+  gloss: {en: 'Form I vowels: present u'}
+  form: {form: I, vowels: {present: u}}
 - id: lexeme:form-ii
   head: {makes: VERB, stems: II, takes: [root]}
   gloss: {en: 'Form II: causative or intensive of Form I'}
@@ -973,13 +948,11 @@ lexemes:
   form: "غَالِي"
 - id: lexeme:ghanne
   gloss: {en: sing}
-  base: lexeme:root-ghny
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-ghny, lexeme:form-ii]
   spelled: {apc-Arab/standard: [غنّى]}
 - id: lexeme:ghassal
   gloss: {en: wash}
-  base: lexeme:root-ghsl
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-ghsl, lexeme:form-ii]
   spelled: {apc-Arab/standard: [غسّل]}
 - id: lexeme:ghaym
   pos: NOUN
@@ -1171,9 +1144,7 @@ lexemes:
 - id: lexeme:jab
   gloss: {en: bring; get}
   notes: {en: 'jibli: bring me (to a woman: jibili).'}
-  base: lexeme:root-jyb
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-jyb, lexeme:form-i, lexeme:form-i.present-i]
 - id: lexeme:jabal
   pos: NOUN
   gloss: {en: mountain; the mountains}
@@ -1192,8 +1163,7 @@ lexemes:
 - id: lexeme:jarrab
   gloss: {en: try; try on}
   notes: {en: 'fiyyi jarrbo? Can I try it on?'}
-  base: lexeme:root-jrb
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-jrb, lexeme:form-ii]
   basis: 'Kline gives its participle mjarreb (p. 125), not the verb. A form II verb''s citation forms follow from its radicals, as Kline cites them (p. 80: wa22af / ywa22ef), and the course''s jarrbi and jarrbo agree.'
   spelled: {apc-Arab/standard: [جرّب]}
 - id: lexeme:jdid
@@ -1261,9 +1231,7 @@ lexemes:
   pos: AUX
   gloss: {en: was; were (the verb 'be' in the past)}
   notes: {en: 'ken: he was; kenet: she was; kent: I was, you (a man) were. In Beirut the a of كان is said e, as in kenet: ken, also written kan.'}
-  base: lexeme:root-kwn
-  pattern: lexeme:form-i
-  vowels: {past: e, present: u}
+  lexemes: [lexeme:root-kwn, lexeme:form-i, lexeme:form-i.past-e.present-u]
 - id: lexeme:kanoun-awwal
   pos: PROPN
   gloss: {en: December}
@@ -1277,15 +1245,11 @@ lexemes:
 - id: lexeme:kasar
   gloss: {en: break}
   notes: {en: 'maksour: broken (maksoura, maksourin).'}
-  base: lexeme:root-ksr
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-ksr, lexeme:form-i, lexeme:form-i.present-i]
 - id: lexeme:katab
   gloss: {en: write}
   notes: {en: 'maktoub: written.'}
-  base: lexeme:root-ktb
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-ktb, lexeme:form-i, lexeme:form-i.present-u]
 - id: lexeme:kbir
   pos: ADJ
   gloss: {en: big; old (of people); older}
@@ -1308,8 +1272,7 @@ lexemes:
 - id: lexeme:khallas
   gloss: {en: finish; be done (with)}
   notes: {en: 'khallaset shoghli: I finished my work; khallast? are you done? (khelis, finish, is Form I: Kline p. 80).'}
-  base: lexeme:root-khlS
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-khlS, lexeme:form-ii]
   spelled: {apc-Arab/standard: [خلّص]}
 - id: lexeme:khames
   pos: ADJ
@@ -1350,9 +1313,7 @@ lexemes:
 - id: lexeme:khayef
   gloss: {en: afraid; scared; worried}
   notes: {en: 'A woman: خايفة, khayfe. ma tkhaf!: don''t be afraid (to a woman: ma tkhafi!).'}
-  base: lexeme:root-khwf
-  pattern: lexeme:form-i
-  vowels: {past: e, present: a}
+  lexemes: [lexeme:root-khwf, lexeme:form-i, lexeme:form-i.past-e.present-a]
   note: 'Kline cites the verb 5ef / y5af (p. 77). The course teaches its participle, khayef (afraid), and its present only in ma tkhafi: the entry is cited by the participle.'
   citation: {Aspect: Part, Gender: Masc, Number: Sing}
 - id: lexeme:khayy
@@ -1475,9 +1436,7 @@ lexemes:
 - id: lexeme:laff
   gloss: {en: turn}
   notes: {en: 'liff 3al yamin: turn right (to a man); liffi (to a woman); liffo (to several people).'}
-  base: lexeme:root-lff
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-lff, lexeme:form-i, lexeme:form-i.present-i]
   spelled: {apc-Arab/standard: [لفّ]}
 - id: lexeme:lamma
   pos: SCONJ
@@ -1501,15 +1460,11 @@ lexemes:
   form: لَيْمُون
 - id: lexeme:le3eb
   gloss: {en: play}
-  base: lexeme:root-l3b
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-l3b, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:lebes
   gloss: {en: wear; put on (clothes)}
   notes: {en: 'shu ra7 tilbos? What are you going to wear?'}
-  base: lexeme:root-lbs
-  pattern: lexeme:form-i
-  vowels: {past: i, present: u}
+  lexemes: [lexeme:root-lbs, lexeme:form-i, lexeme:form-i.past-i.present-u]
 - id: lexeme:lebnen
   pos: PROPN
   gloss: {en: Lebanon}
@@ -1635,9 +1590,7 @@ lexemes:
 - id: lexeme:mana3
   gloss: {en: forbid; not allow}
   notes: {en: 'mamnou3: forbidden, not allowed (on signs: mamnou3 el tadkhin, no smoking).'}
-  base: lexeme:root-mn3
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-mn3, lexeme:form-i, lexeme:form-i.past-a.present-a]
 - id: lexeme:mara
   pos: NOUN
   gloss: {en: woman; wife}
@@ -1710,8 +1663,7 @@ lexemes:
 - id: lexeme:mefte7
   gloss: {en: key}
   notes: {en: 'Plural: مفاتيح, mfeti7. REVIEW (closed-first host).'}
-  base: lexeme:fata7
-  pattern: lexeme:form-mef3al
+  lexemes: [lexeme:fata7, lexeme:form-mef3al]
   source: the course (REVIEW)
   classes: [mef3al]
 - id: lexeme:mele7
@@ -1739,9 +1691,7 @@ lexemes:
 - id: lexeme:mesha
   gloss: {en: walk}
   notes: {en: 'byemshi: he walks. REVIEW (closed-first host).'}
-  base: lexeme:root-mshy
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-mshy, lexeme:form-i, lexeme:form-i.present-i]
 - id: lexeme:metl
   pos: ADP
   gloss: {en: like}
@@ -1827,9 +1777,7 @@ lexemes:
   citation: {Number: Plur}  # its tokens' values: a word of its own, cited there
 - id: lexeme:nem
   gloss: {en: sleep; go to bed}
-  base: lexeme:root-nwm
-  pattern: lexeme:form-i
-  vowels: {past: e, present: e}
+  lexemes: [lexeme:root-nwm, lexeme:form-i, lexeme:form-i.past-e.present-e]
   basis: The middle radical shows in no form of the verb, and no form depends on which it is. It is stored as و, the letter Arabic dictionaries file the word under; the course has no other word of the root, and shared radicals link nothing (ADR 0145).
   note: 'One of the hollow verbs whose vowel does not change (Kline, p. 77): nem / ynem, its present e as its past (khaf / ykhaf changes it).'
 - id: lexeme:nes
@@ -1840,9 +1788,7 @@ lexemes:
 - id: lexeme:nezel
   gloss: {en: 'go down (to the city, the beach)'}
   notes: {en: 'Lebanese go down (nezel) to Beirut and the sea, and up (tele3) to the mountains and the village. nenzal: we go down.'}
-  base: lexeme:root-nzl
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-nzl, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:nhar
   pos: NOUN
   gloss: {en: day; daytime}
@@ -1855,9 +1801,7 @@ lexemes:
 - id: lexeme:nisi
   gloss: {en: forget}
   notes: {en: 'ma tensa!: don''t forget! (to a woman: ma tensi!).'}
-  base: lexeme:root-nsy
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-nsy, lexeme:form-i, lexeme:form-i.present-a]
   note: 'Kline gives nise / yensa (p. 163): its past in i is the default from the present''s a.'
   spelled: {apc-Latn/arabizi: [nise]}
 - id: lexeme:nos
@@ -2106,9 +2050,7 @@ lexemes:
   - {form: ''}
 - id: lexeme:ra2as
   gloss: {en: dance}
-  base: lexeme:root-rqS
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-rqS, lexeme:form-i, lexeme:form-i.present-u]
   basis: 'Kline does not list it. The course writes only or2os (I dance): the present vowel is o, and the past is the one the course names the verb by. The prefix is cited ye-, as the course writes its other verbs of this class (edros, elbos, ekol, ekhod). The course wrote or2os until 2026-11-23 (accepted); it writes er2os, Kline''s (pp. 157-159).'
 - id: lexeme:ra2m
   pos: NOUN
@@ -2116,9 +2058,7 @@ lexemes:
   form: "رَقْم"
 - id: lexeme:ra7
   gloss: {en: go}
-  base: lexeme:root-rw7
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-rw7, lexeme:form-i, lexeme:form-i.present-u]
   source: kline 77
 - id: lexeme:ra7.fut
   pos: AUX
@@ -2149,8 +2089,7 @@ lexemes:
 - id: lexeme:rattab
   gloss: {en: tidy; put in order}
   notes: {en: 'byrattib: he tidies. REVIEW (closed-first host).'}
-  base: lexeme:root-rtb
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-rtb, lexeme:form-ii]
   spelled: {apc-Arab/standard: [رتّب]}
 - id: lexeme:rebe3
   pos: NOUN
@@ -2159,9 +2098,7 @@ lexemes:
   form: "رِبِع"
 - id: lexeme:rebe7
   gloss: {en: win}
-  base: lexeme:root-rb7
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-rb7, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:resele
   pos: NOUN
   gloss: {en: message; letter}
@@ -2176,9 +2113,7 @@ lexemes:
 - id: lexeme:rje3
   gloss: {en: come back; go back}
   notes: {en: 'reje3: he came back; rje3t: I came back (the first vowel drops before an ending that starts with a consonant).'}
-  base: lexeme:root-rj3
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-rj3, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:rkhis
   pos: ADJ
   gloss: {en: cheap}
@@ -2330,8 +2265,7 @@ lexemes:
 - id: lexeme:rte7
   gloss: {en: rest}
   notes: {en: 'lezem tirte7: you should rest (to a woman: tirte7i).'}
-  base: lexeme:root-rw7
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-rw7, lexeme:form-viii]
   source: kline 91
   basis: 'The middle radical shows in no form of a hollow form VIII verb, and no form depends on which it is. It is stored as و, the letter Arabic dictionaries file the word under; that links it to nothing, ra7 (go) included (ADR 0145: shared radicals only sort together).'
 - id: lexeme:ruz
@@ -2393,8 +2327,7 @@ lexemes:
   form: "سَبْت"
 - id: lexeme:safar
   gloss: {en: travel; go away (on a trip)}
-  base: lexeme:root-sfr
-  pattern: lexeme:form-iii
+  lexemes: [lexeme:root-sfr, lexeme:form-iii]
   note: Kline cites sefar/ysefir (p. 83). The course wrote safart and safer until 2026-11-23 (accepted); it writes sefart, sefer.
 - id: lexeme:sahra
   pos: NOUN
@@ -2403,8 +2336,7 @@ lexemes:
 - id: lexeme:sakkar
   gloss: {en: close; shut}
   notes: {en: 'msakkar: closed, shut. The opposite of fata7 (open), maftou7.'}
-  base: lexeme:root-skr
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-skr, lexeme:form-ii]
   spelled: {apc-Arab/standard: [سكّر]}
 - id: lexeme:salame
   pos: NOUN
@@ -2422,9 +2354,7 @@ lexemes:
   form: "صَال\u065dون"
 - id: lexeme:sama3
   gloss: {en: listen; hear}
-  base: lexeme:root-sm3
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-sm3, lexeme:form-i, lexeme:form-i.present-a]
   note: The lexeme is named sama3; Kline cites seme3, and the course's sme3t agrees with him.
 - id: lexeme:sami
   pos: PROPN
@@ -2434,9 +2364,7 @@ lexemes:
 - id: lexeme:sar
   gloss: {en: become; (with -li) it's been}
   notes: {en: 'sar 3omri tleten: I''ve turned thirty. sarli sinten 3am eshteghel hon: I''ve been working here for two years (literally ''it has become two years for me'').'}
-  base: lexeme:root-Syr
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-Syr, lexeme:form-i, lexeme:form-i.present-i]
 - id: lexeme:sawa
   pos: ADV
   gloss: {en: together}
@@ -2470,8 +2398,7 @@ lexemes:
 - id: lexeme:seken
   gloss: {en: 'living (somewhere): I live, you live'}
   notes: {en: 'An active participle: it agrees like an adjective. seken (a man), sekne (a woman), seknin (several people). wen seken? Where do you live?'}
-  base: lexeme:root-skn
-  pattern: lexeme:form-i
+  lexemes: [lexeme:root-skn, lexeme:form-i]
   basis: 'The verb is cited sakan / yeskon: its radicals are the participle''s own, and its vowels are cited as those of 2a3ad / ye23od (Kline, p. 75), by analogy. No form of the course depends on them.'
   citation: {Aspect: Part, Gender: Masc, Number: Sing}
 - id: lexeme:sekkine
@@ -2522,9 +2449,7 @@ lexemes:
 - id: lexeme:shadd
   gloss: {en: pull; tighten}
   notes: {en: 'byshedd: he pulls. REVIEW (closed-first host).'}
-  base: lexeme:root-shdd
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-shdd, lexeme:form-i, lexeme:form-i.present-u]
   spelled: {apc-Arab/standard: [شدّ]}
 - id: lexeme:shahr
   pos: NOUN
@@ -2533,9 +2458,7 @@ lexemes:
 - id: lexeme:shal
   gloss: {en: take away; carry; lift}
   notes: {en: 'byshil: he takes away; shil! REVIEW (closed-first host).'}
-  base: lexeme:root-shyl
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-shyl, lexeme:form-i, lexeme:form-i.present-i]
 - id: lexeme:shams
   pos: NOUN
   feats: {Gender: Fem}
@@ -2552,8 +2475,7 @@ lexemes:
 - id: lexeme:shatta
   gloss: {en: rain}
   notes: {en: 'Said of the weather in the feminine: 3am tshatti (it''s raining), shattet (it rained).'}
-  base: lexeme:root-shty
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-shty, lexeme:form-ii]
   spelled: {apc-Arab/standard: [شتّى]}
 - id: lexeme:shay
   pos: NOUN
@@ -2570,9 +2492,7 @@ lexemes:
   form: "شِبّ\u065cاك"
 - id: lexeme:shef
   gloss: {en: see; watch}
-  base: lexeme:root-shwf
-  pattern: lexeme:form-i
-  vowels: {past: e, present: u}
+  lexemes: [lexeme:root-shwf, lexeme:form-i, lexeme:form-i.past-e.present-u]
 - id: lexeme:shere3
   pos: NOUN
   gloss: {en: street}
@@ -2580,9 +2500,7 @@ lexemes:
 - id: lexeme:shereb
   gloss: {en: drink}
   notes: {en: shrab! drink! (to a man); shrabi! (to a woman); shrabo! (to several people).}
-  base: lexeme:root-shrb
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-shrb, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:sherke
   pos: NOUN
   gloss: {en: company; firm}
@@ -2704,9 +2622,7 @@ lexemes:
   form: "تَحْت"
 - id: lexeme:tabakh
   gloss: {en: cook}
-  base: lexeme:root-Tbkh
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-Tbkh, lexeme:form-i, lexeme:form-i.present-u]
 - id: lexeme:tabbouleh
   pos: NOUN
   gloss: {en: tabbouleh (parsley salad)}
@@ -2750,9 +2666,7 @@ lexemes:
   form: طَيُّوب
 - id: lexeme:tele3
   gloss: {en: go out; go up}
-  base: lexeme:root-Tl3
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-Tl3, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:telefon
   pos: NOUN
   gloss: {en: phone; phone call}
@@ -2913,15 +2827,13 @@ lexemes:
 - id: lexeme:wa22ef
   gloss: {en: 'stop (a car, someone)'}
   notes: {en: 'wa22ef hon!: stop here! (to a driver). To a woman: wa22fi.'}
-  base: lexeme:root-wqf
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-wqf, lexeme:form-ii]
   source: kline 80
   spelled: {apc-Arab/standard: [وقّف]}
 - id: lexeme:wa2ef
   gloss: {en: standing; stopped; waiting}
   notes: {en: 'An active participle: wa2fe (a woman), wa2fin (several people).'}
-  base: lexeme:root-wqf
-  pattern: lexeme:form-i
+  lexemes: [lexeme:root-wqf, lexeme:form-i]
   source: kline 76
   citation: {Aspect: Part, Gender: Masc, Number: Sing}
 - id: lexeme:wa2t
@@ -2954,9 +2866,7 @@ lexemes:
   form: "و\u065cين"
 - id: lexeme:wesel
   gloss: {en: arrive}
-  base: lexeme:root-wSl
-  pattern: lexeme:form-i
-  vowels: {present: a}
+  lexemes: [lexeme:root-wSl, lexeme:form-i, lexeme:form-i.present-a]
 - id: lexeme:wja3
   pos: NOUN
   gloss: {en: pain; ache}
@@ -3020,9 +2930,7 @@ lexemes:
   form: "زَعْتَر"
 - id: lexeme:zad
   gloss: {en: add}
-  base: lexeme:root-zyd
-  pattern: lexeme:form-i
-  vowels: {present: i}
+  lexemes: [lexeme:root-zyd, lexeme:form-i, lexeme:form-i.present-i]
 - id: lexeme:zalame
   pos: NOUN
   feats: {Gender: Masc}
@@ -3035,9 +2943,7 @@ lexemes:
   form: "زَم\u065cان"
 - id: lexeme:zar
   gloss: {en: visit}
-  base: lexeme:root-zwr
-  pattern: lexeme:form-i
-  vowels: {present: u}
+  lexemes: [lexeme:root-zwr, lexeme:form-i, lexeme:form-i.present-u]
 - id: lexeme:zet
   pos: NOUN
   gloss: {en: oil; olive oil}

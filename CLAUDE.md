@@ -831,7 +831,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   token's `lexemes`, one per morpheme: bardim is bar- + past -di + pp1s -m (ADR 0128 amendment; the past and the
   conditional take the possessive-type person endings pp1s pp2s pp2 pp1p (-ŋlar: pp2s + p3pl), the present -män … p1s …; -lar is p3pl); verbs are cited as stems with a hyphen (bar-). Homographs take a suffix (bar.go, at.name,
   kim.that, yuz.face). A derived word is a lexeme of its own (the owner, 2026-11-28: its meaning is not wholly its
-  parts'): qoychi, never qoy + ci; its entry names its `base` and `pattern`, its form is the rules' for them
+  parts'): qoychi, never qoy + ci; its entry lists the lexemes it is made of (`lexemes`, ADR 0170), its form is the rules' for them
   (docs/rules/chg.md).
 - chg merges (2026-11-28, docs/rules/chg.md): its suffixes say what they merge onto (`on`, `outside` for the order: stem +
   plural + possessive + case, S 3.4), a noun, name or pronoun requires a case, a verb a form, a finite tense a person;
@@ -869,8 +869,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and keeps its form apart (no carrier merged into the host). The transcription hyphenates it and stresses the word
   before it. A word whose own stress is not final carries U+0301 on that vowel in its form (bále); a ی or و the
   transcription would misread has a sign of no vowel before it in the form (دَرْیا). All REVIEW.
-- What a word is made of (ADR 0163): a derivative's `base` and `pattern`, a compound's `base` list (دانشجو:
-  دانش + جستن), a prefix pattern's `head.at: before`; the bundle's `madeOf` (compiler `made_of`, one level), core
+- What a word is made of (ADR 0163, 0170): the lexemes it merges (`lexemes`: a derivative's base and affix, a
+  compound's words, دانشجو: دانش + جستن), a prefix's `head.at: before` putting it first; the bundle's `madeOf` (compiler `made_of`, one level), core
   `madeOf`, listed in the gloss dialog as a sum (`PartsList`). Synchronic formations only (never تابستان); all REVIEW.
 
 ## Slovak notes (see docs/adr/0155)
@@ -1351,13 +1351,17 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and the citation, and an exponent whose values the token's lexemes bring is theirs (uz's past), never the rule's.
 
 ## Composite lexemes notes (see docs/adr/0170)
-- A lexeme is terminal (its own form) or composite: a `base` (one or several) and a `pattern` where a head joins them.
-  A composite stores no field its parts give (store little, derive much): its form is what core makes of its parts,
-  its part of speech its head's `makes`, its features what the head `sets`; a field stored beside them is an override.
+- A lexeme is terminal (its own form) or composite: a tuple of lexemes merged (`lexemes: [...]`, the owner, 2026-12-09:
+  never `base` and `pattern`), each part's role read off the part (a `head` is the head, a `VowelForm` a Form's vowels,
+  the rest bases in the order the word writes them). A composite stores no field its parts give (store little, derive
+  much): its form is what core makes of its parts, its part of speech its head's `makes`, its features what the head
+  `sets`; a field stored beside them is an override.
 - A Semitic root is a lexeme (`lexeme:root-ktb`, `form: {radicals}`, no part of speech, no gloss); a Form or binyan is a
-  head (`lexeme:form-viii`: `takes: [root]`, `makes`, `stems`: its key in language.yaml's `stems`); a verb is the two
-  (`base`, `pattern`) with the `vowels`, `source`, `basis`, `note` its Form leaves open. A nominal derivative's base is
-  the verb where the lexicon has it (apc مفتح ← فتح). arb, apc and hbo are converted.
+  head (`lexeme:form-viii`: `takes: [root]`, `makes`, `stems`: its key in language.yaml's `stems`); the vowels a Form
+  leaves open are a lexeme per Form and combination (`lexeme:form-i.past-a.present-u`: `form: {form: I, vowels}`, a
+  class of one member where no other verb shares it; never `vowels` on a verb). A verb is `[root, Form, vowels]` with
+  the `source`, `basis`, `note` that vouch for them. A nominal derivative's base is the verb where the lexicon has it
+  (apc مفتح ← فتح). arb, apc and hbo are converted.
 - Core derives composites once, in `compileLanguage` (`CompiledLanguage.composites`); core-cli `composites` answers
   the lexicon so resolved, and `load_language` takes the derived fields from it: never derive in Python. Scripts and
   explorers read `lang.lexemes` (resolved), never the file's entries, for a part of speech or a form.

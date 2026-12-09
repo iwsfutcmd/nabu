@@ -21,8 +21,8 @@ only onto one that stores none (`on.stored`). REVIEW.
 
 ## The model
 
-- **A verb is its root, its Form and, in Form I, its vowels** (`{radicals, form, vowels: {past, present}}`): كتب I
-  a/u. It has no person, tense or voice, and alone it is no word: VERB requires `VerbForm`.
+- **A verb is its root, its Form and, in Form I, its vowels**, each a lexeme it merges (ADR 0170, 2026-12-09:
+  `lexemes: [root-ktb, form-i, form-i.past-a.present-u]`; core derives `{radicals, form, vowels}`): كتب I a/u. It has no person, tense or voice, and alone it is no word: VERB requires `VerbForm`.
 - **Everything else is a lexeme merged with it** (lexicons/arb/lexemes.yaml), each bringing its values (`realises`),
   saying what it merges onto and on which side (`on`, `at`: the person prefixes and the proclitics before, the rest
   after) and what the word then needs (`requires`); what each merges onto is read off the finished word, whatever

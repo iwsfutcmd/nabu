@@ -2291,19 +2291,19 @@ def _used(
 
 
 def made_of(lexicon: lx.Language, ident: str) -> list[str]:
-    """What a lexeme is made of, where the lexicon lists it (ADR 0163): its bases (a compound's, in
-    the order it writes them) and its pattern, which stands before them where its head says so.
-    Empty for a lexeme listing no base. One level: a part's own parts are not opened."""
+    """What a lexeme is made of, where the lexicon lists it (ADR 0163, 0170): the lexemes its tuple
+    merges, in the order the word writes them (a head that says `at: before` first). Empty for a
+    lexeme made of none. One level: a part's own parts are not opened."""
     entry = lexicon.get(ident)
-    if entry is None or entry.base is None:
+    if entry is None or entry.lexemes is None:
         return []
-    bases = [str(b) for b in entry.base] if isinstance(entry.base, list) else [str(entry.base)]
-    if entry.pattern is None:
-        return bases
-    pattern = str(entry.pattern)
-    head = lexicon.get(pattern)
-    before = head is not None and head.head is not None and str(head.head.at or "") == "before"
-    return [pattern, *bases] if before else [*bases, pattern]
+    parts = [str(p) for p in entry.lexemes]
+
+    def before(part: str) -> bool:
+        head = lexicon.get(part)
+        return head is not None and head.head is not None and str(head.head.at or "") == "before"
+
+    return [p for p in parts if before(p)] + [p for p in parts if not before(p)]
 
 
 def _merging_lexemes(ctx: Ctx) -> set[str]:
@@ -2402,32 +2402,15 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
             f"declaration of {declared.id}",
             lang.doc.loc("language"),
         )
-    # What a word is made of (ADR 0163): every base and pattern a lexeme of this lexicon, a pattern
-    # a head (a function head, or a value head: chg's ordinal -inči).
+    # What a word is made of (ADR 0163, 0170): every lexeme of its tuple a lexeme of this lexicon.
     for entry in lang.lexicon.lexemes:
         ident = str(entry.id)
-        bases = (
-            entry.base
-            if isinstance(entry.base, list)
-            else []
-            if entry.base is None
-            else [entry.base]
-        )
-        for part in [str(b) for b in bases]:
+        for part in [str(p) for p in entry.lexemes or []]:
             if lang.get(part) is None:
                 diags.report(
                     "lexicon.part",
                     f"{ident} is made of {part}, which is not in the lexicon",
-                    lang.loc(ident, "base"),
-                )
-        if entry.pattern is not None:
-            head = lang.get(str(entry.pattern))
-            if head is None or (head.head is None and head.realises is None):
-                diags.report(
-                    "lexicon.part",
-                    f"{ident}'s pattern {entry.pattern} is "
-                    + ("not in the lexicon" if head is None else "a free lexeme, not a head"),
-                    lang.loc(ident, "pattern"),
+                    lang.loc(ident, "lexemes"),
                 )
     _composites(ctx)
     ids = [str(entry.id) for entry in lang.lexicon.lexemes]

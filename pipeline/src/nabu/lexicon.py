@@ -163,9 +163,10 @@ class Language:
         return dict(sorted(out.items()))
 
     def shown(self, entry: Lexeme) -> str:
-        """What a default looks at: the entry's lexical form where it is a string (boundaries taken out), else its first
-        spelling, in the first orthography it is spelled in. Never a spelling the rules derive
-        (core's `ownOf` reads the lexicon's files, where a derived spelling is not stored)."""
+        """What a default looks at: the entry's lexical form where it is a string (boundaries
+        taken out), else its first spelling, in the first orthography it is spelled in. Never a
+        spelling the rules derive (core's `ownOf` reads the lexicon's files, where a derived
+        spelling is not stored)."""
         if isinstance(entry.form, str):
             # Its boundaries are no letters: tóv+a ends as tóva does.
             return re.sub(r"[+=#]", "", entry.form)
@@ -331,7 +332,7 @@ def compose(target: Language, cli: CoreCli | None = None, /, **where: Any) -> No
     them (core-cli `composites`, the one place a composite's form is made: `where` names the
     language as its realisation ops take it); only the fields it derives are taken, onto the
     entries as Python read them."""
-    if not any(entry.base is not None for entry in target.lexicon.lexemes):
+    if not any(entry.lexemes is not None for entry in target.lexicon.lexemes):
         return
     from nabu.corecli import CoreCli, CoreCliError
 

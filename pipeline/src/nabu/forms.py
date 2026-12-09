@@ -104,8 +104,9 @@ def derive_spellings(
     it: hbo's points)
     (the owner, 2026-12-09: an entry stores nothing the rules derive): kept in `lang.derived`, and
     written into the entries, as `compose` writes a composite's fields, where an entry stores no
-    spelling in that orthography (an empty list is stored: it is never written alone there). A stored spelling stands: one equal to the derived one is
-    `lexicon.redundant`, one that differs `form.projection`. Its allomorphs keep their own."""
+    spelling in that orthography (an empty list is stored: it is never written alone there). A
+    stored spelling stands: one equal to the derived one is `lexicon.redundant`, one that differs
+    `form.projection`. Its allomorphs keep their own."""
     marked = set(pointed)
     report = check(lang, orthographies, profiles, {}, cli, list(marked), layers=bool(marked))
     derived: dict[str, dict[str, str]] = {}

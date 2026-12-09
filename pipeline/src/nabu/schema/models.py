@@ -2728,15 +2728,6 @@ class GoalSetV1(BaseModel):
 type Require = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
-type Base = Annotated[
-    list[LexemeId],
-    Field(
-        description="A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam); a compound's bases, in the order the word writes them (ADR 0163: دانشجو, دانش + جستن). The glossary shows them (the bundle's `madeOf`).",
-        min_length=2,
-    ),
-]
-
-
 type SpelledItem = Annotated[str, Field(min_length=1)]
 
 
@@ -2830,6 +2821,19 @@ class RadicalForm(BaseModel):
             min_length=1,
         ),
     ] = None
+
+
+class VowelForm(BaseModel):
+    """
+    A Form's vowels (ADR 0170, the owner, 2026-12-09): a lexeme of their own that a verb merges with its root and its Form, one per Form and combination of vowels, a class of one member where no other verb shares it (arb form-i.past-a.present-u, bāb naṣara; hbo form-qal.perf-a.impf-o). `form` names the Form whose stems they fill (its head's `stems`); `vowels` by the slot its language names (arb, apc: past, present; hbo: perf, impf, inf, pfx).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    form: Annotated[str, Field(pattern="^[A-Za-z][A-Za-z0-9-]*$")]
+    vowels: Annotated[dict[str, VowelsAdditionalProperty], Field(min_length=1)]
 
 
 type TemplatesAdditionalProperty = Annotated[str, Field(min_length=1)]
@@ -6158,7 +6162,7 @@ class AnswerReportedV1(BaseModel):
 
 
 type LexicalForm = Annotated[
-    LexicalForm1 | RadicalForm | PatternForm | ListedParts | Logograph,
+    LexicalForm1 | RadicalForm | VowelForm | PatternForm | ListedParts | Logograph,
     Field(
         description="A lexeme's one lexical form (ADR 0145): in its own script, fully specified, every spelling and the phonemes projected from it. Its shape depends on the kind of lexeme: a string in the language's notation (docs/lexical-forms/<lang>.md); a base's radicals, Form and vowels; a pattern's templates; a listed item's parts; a logograph with what picks its reading.",
         title="LexicalForm",
@@ -7186,22 +7190,10 @@ class Lexeme(BaseModel):
     ] = None
     scope: Scope | None = None
     concept: ConceptId | None = None
-    base: Annotated[
-        LexemeId | Base | None,
+    lexemes: Annotated[
+        list[LexemeId] | None,
         Field(
-            description="A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam); a compound's bases, in the order the word writes them (ADR 0163: دانشجو, دانش + جستن). The glossary shows them (the bundle's `madeOf`)."
-        ),
-    ] = None
-    pattern: Annotated[
-        LexemeId | None,
-        Field(
-            description="A derivative's function head (the agentive pattern), written after its base unless its `head` says `at: before` (ADR 0163); a Semitic verb's Form, its base a root (ADR 0170). An entry with a base and a pattern is a composite (ADR 0170): it stores no field its parts give, its form what the rules make of them, its part of speech its pattern's `head.makes`, its features what the head `sets`; a field stored beside them is an override."
-        ),
-    ] = None
-    vowels: Annotated[
-        dict[str, VowelsAdditionalProperty] | None,
-        Field(
-            description="A composite's vowels its Form leaves open (ADR 0170: kataba a/u), by the slot its language names (arb, apc: past, present; hbo: perf, impf).",
+            description="The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam).",
             min_length=1,
         ),
     ] = None

@@ -65,8 +65,7 @@ lexemes:
   form: آب
 - id: lexeme:abi
   gloss: {en: blue}
-  base: lexeme:ab  # REVIEW: word formation drafted
-  pattern: lexeme:i.adj
+  lexemes: [lexeme:ab, lexeme:i.adj]  # REVIEW: word formation drafted
   notes: {en: 'From آب, water.'}
   form: آبی
 - id: lexeme:abr
@@ -76,8 +75,7 @@ lexemes:
   readings: {persian-transcription: abr}
 - id: lexeme:abri
   gloss: {en: cloudy}
-  base: lexeme:abr  # REVIEW: word formation drafted
-  pattern: lexeme:i.adj
+  lexemes: [lexeme:abr, lexeme:i.adj]  # REVIEW: word formation drafted
   notes: {en: 'From ابر, cloud.'}
   form: اَبری
 - id: lexeme:aftab
@@ -87,8 +85,7 @@ lexemes:
   readings: {persian-transcription: āftāb}
 - id: lexeme:aftabi
   gloss: {en: sunny}
-  base: lexeme:aftab  # REVIEW: word formation drafted
-  pattern: lexeme:i.adj
+  lexemes: [lexeme:aftab, lexeme:i.adj]  # REVIEW: word formation drafted
   notes: {en: 'From آفتاب, sunshine.'}
   form: آفتابی
 - id: lexeme:agar
@@ -117,8 +114,7 @@ lexemes:
     NumType: Ord
   gloss:
     en: 'last (before its noun: آخرین نامه)'
-  base: lexeme:akhar  # REVIEW: word formation drafted
-  pattern: lexeme:in.ord
+  lexemes: [lexeme:akhar, lexeme:in.ord]  # REVIEW: word formation drafted
   notes:
     en: Yousef 2018 section 8.1.2.1, p. 126.
   form: آخَرین
@@ -188,13 +184,13 @@ lexemes:
 - id: lexeme:ashpaz
   pos: NOUN
   gloss: {en: cook (a person)}
-  base: [lexeme:ash, lexeme:pokhtan]  # REVIEW: one who cooks soup
+  lexemes: [lexeme:ash, lexeme:pokhtan]  # REVIEW: one who cooks soup
   form: آشپَز
   readings: {persian-transcription: āšpaz}
 - id: lexeme:ashpazkhane
   pos: NOUN
   gloss: {en: kitchen}
-  base: [lexeme:ashpaz, lexeme:khane]  # REVIEW: word formation drafted
+  lexemes: [lexeme:ashpaz, lexeme:khane]  # REVIEW: word formation drafted
   notes: {en: Literally 'cook-house'.}
   form: "آشپَزخانِه\u06df"
 - id: lexeme:asr
@@ -215,8 +211,7 @@ lexemes:
     NumType: Ord
   gloss:
     en: 'first (before its noun: اولین نامه)'
-  base: lexeme:avval  # REVIEW: word formation drafted
-  pattern: lexeme:in.ord
+  lexemes: [lexeme:avval, lexeme:in.ord]  # REVIEW: word formation drafted
   notes:
     en: -in before the noun, with no ezafe (Yousef 2018 section 8.1.2, type A).
   form: اَوَّلین
@@ -381,8 +376,7 @@ lexemes:
     NumType: Ord
   gloss:
     en: fourth (after its noun)
-  base: lexeme:chahar  # REVIEW: word formation drafted
-  pattern: lexeme:om
+  lexemes: [lexeme:chahar, lexeme:om]  # REVIEW: word formation drafted
   notes:
     en: The number and -om (Yousef 2018 section 8.1.2, type B).
   form: چَهارُم
@@ -413,8 +407,7 @@ lexemes:
     NumType: Ord
   gloss:
     en: 'which (in order)? (after its noun: نامهٔ چندم؟)'
-  base: lexeme:chand  # REVIEW: word formation drafted
-  pattern: lexeme:om
+  lexemes: [lexeme:chand, lexeme:om]  # REVIEW: word formation drafted
   notes:
     en: The question word of the ordinals.
   form: چَندُم
@@ -515,26 +508,23 @@ lexemes:
     NumType: Ord
   gloss:
     en: tenth (after its noun)
-  base: lexeme:dah  # REVIEW: word formation drafted
-  pattern: lexeme:om
+  lexemes: [lexeme:dah, lexeme:om]  # REVIEW: word formation drafted
   notes:
     en: The number and -om (Yousef 2018 section 8.1.2, type B).
   form: دَهُم
 - id: lexeme:danesh
   gloss: {en: knowledge}
-  base: lexeme:danestan  # REVIEW: word formation drafted
-  pattern: lexeme:esh
+  lexemes: [lexeme:danestan, lexeme:esh]  # REVIEW: word formation drafted
   form: دانِش
   readings: {persian-transcription: dāneš}
 - id: lexeme:daneshgah
   gloss: {en: university}
-  base: lexeme:danesh  # REVIEW: word formation drafted
-  pattern: lexeme:gah
+  lexemes: [lexeme:danesh, lexeme:gah]  # REVIEW: word formation drafted
   form: دانِشگاه
 - id: lexeme:daneshju
   pos: NOUN
   gloss: {en: (university) student}
-  base: [lexeme:danesh, lexeme:jostan]  # REVIEW: word formation drafted
+  lexemes: [lexeme:danesh, lexeme:jostan]  # REVIEW: word formation drafted
   notes: {en: "A school pupil is دانش\u200cآموز."}
   image: {file: ../../courses/images/student.svg, license: CC0-1.0, provenance: {author: 'llm:claude@db6a47561192', status: draft}, source: Drawn for Nabu (courses/images)}
   form: دانِشجو
@@ -576,7 +566,7 @@ lexemes:
 - id: lexeme:darukhane
   pos: NOUN
   gloss: {en: pharmacy; chemist's}
-  base: [lexeme:daru, lexeme:khane]  # REVIEW: word formation drafted
+  lexemes: [lexeme:daru, lexeme:khane]  # REVIEW: word formation drafted
   form: "داروخانِه\u06df"
 - id: lexeme:darya
   pos: NOUN
@@ -600,8 +590,7 @@ lexemes:
   readings: {persian-transcription: dast}
 - id: lexeme:dastshui
   gloss: {en: toilet; restroom}
-  base: [lexeme:dast, lexeme:shostan]  # REVIEW: word formation drafted
-  pattern: lexeme:i.noun
+  lexemes: [lexeme:dast, lexeme:shostan, lexeme:i.noun]  # REVIEW: word formation drafted
   notes: {en: Literally 'hand-washing'. The bathroom with a shower is حمام (hammām).}
   form: دَستشویی
 - id: lexeme:davazdah
@@ -644,13 +633,11 @@ lexemes:
   form: دیر
 - id: lexeme:dirooz
   gloss: {en: yesterday}
-  base: lexeme:ruz  # REVIEW: word formation drafted
-  pattern: lexeme:di
+  lexemes: [lexeme:ruz, lexeme:di]  # REVIEW: word formation drafted
   form: دیروز
 - id: lexeme:dishab
   gloss: {en: last night}
-  base: lexeme:shab  # REVIEW: word formation drafted
-  pattern: lexeme:di
+  lexemes: [lexeme:shab, lexeme:di]  # REVIEW: word formation drafted
   form: دیشَب
 - id: lexeme:do
   pos: NUM
@@ -680,8 +667,7 @@ lexemes:
     NumType: Ord
   gloss:
     en: second (after its noun)
-  base: lexeme:do  # REVIEW: word formation drafted
-  pattern: lexeme:om
+  lexemes: [lexeme:do, lexeme:om]  # REVIEW: word formation drafted
   notes:
     en: 'Yousef 2018 table 8.2: dovvom.'
   form: دُوُّم
@@ -690,8 +676,7 @@ lexemes:
     NumType: Ord
   gloss:
     en: second (before its noun)
-  base: lexeme:dovvom  # REVIEW: word formation drafted
-  pattern: lexeme:in.ord
+  lexemes: [lexeme:dovvom, lexeme:in.ord]  # REVIEW: word formation drafted
   notes:
     en: Yousef 2018 section 8.1.2, type A.
   form: دُوُّمین
@@ -706,8 +691,7 @@ lexemes:
   spelled: {fa-Arab/standard: []}  # never written alone
 - id: lexeme:emruz
   gloss: {en: today}
-  base: lexeme:ruz  # REVIEW: word formation drafted
-  pattern: lexeme:em
+  lexemes: [lexeme:ruz, lexeme:em]  # REVIEW: word formation drafted
   form: اِمروز
 - id: lexeme:esfahan
   pos: PROPN
@@ -751,8 +735,7 @@ lexemes:
 - id: lexeme:farsi
   pos: NOUN
   gloss: {en: Persian (the language)}
-  base: lexeme:fars  # REVIEW: word formation drafted
-  pattern: lexeme:i.adj
+  lexemes: [lexeme:fars, lexeme:i.adj]  # REVIEW: word formation drafted
   form: فارسی
 - id: lexeme:fasl
   pos: NOUN
@@ -799,8 +782,7 @@ lexemes:
   readings: {persian-transcription: qadim}
 - id: lexeme:ghadimi
   gloss: {en: old (of things)}
-  base: lexeme:ghadim  # REVIEW: word formation drafted
-  pattern: lexeme:i.adj
+  lexemes: [lexeme:ghadim, lexeme:i.adj]  # REVIEW: word formation drafted
   notes: {en: 'For people, old is پیر (pir).'}
   form: قَدیمی
 - id: lexeme:ghahve
@@ -1052,8 +1034,7 @@ lexemes:
   readings: {persian-transcription: irān}
 - id: lexeme:irani
   gloss: {en: Iranian}
-  base: lexeme:iran  # REVIEW: word formation drafted
-  pattern: lexeme:i.adj
+  lexemes: [lexeme:iran, lexeme:i.adj]  # REVIEW: word formation drafted
   form: ایرانی
 - id: lexeme:ishan
   pos: PRON
@@ -1072,8 +1053,7 @@ lexemes:
   readings: {persian-transcription: istādan}
 - id: lexeme:istgah
   gloss: {en: station; stop}
-  base: lexeme:istadan  # REVIEW: word formation drafted
-  pattern: lexeme:gah
+  lexemes: [lexeme:istadan, lexeme:gah]  # REVIEW: word formation drafted
   form: ایستگاه
 - id: lexeme:jabe
   pos: NOUN
@@ -1257,7 +1237,7 @@ lexemes:
 - id: lexeme:khodkar
   pos: NOUN
   gloss: {en: (ballpoint) pen}
-  base: [lexeme:khod, lexeme:kar]  # REVIEW: word formation drafted
+  lexemes: [lexeme:khod, lexeme:kar]  # REVIEW: word formation drafted
   form: خُودکار
 - id: lexeme:khordan
   pos: VERB
@@ -1275,7 +1255,7 @@ lexemes:
 - id: lexeme:khoshmaze
   pos: ADJ
   gloss: {en: delicious; tasty}
-  base: [lexeme:khosh, lexeme:maze]  # REVIEW: word formation drafted
+  lexemes: [lexeme:khosh, lexeme:maze]  # REVIEW: word formation drafted
   form: "خُوشمَزِه\u06df"
 - id: lexeme:khub
   pos: ADJ
@@ -1704,8 +1684,7 @@ lexemes:
     NumType: Ord
   gloss:
     en: fifth (after its noun)
-  base: lexeme:panj  # REVIEW: word formation drafted
-  pattern: lexeme:om
+  lexemes: [lexeme:panj, lexeme:om]  # REVIEW: word formation drafted
   notes:
     en: The number and -om (Yousef 2018 section 8.1.2, type B).
   form: پَنجُم
@@ -2100,8 +2079,7 @@ lexemes:
     NumType: Ord
   gloss:
     en: third (after its noun)
-  base: lexeme:se  # REVIEW: word formation drafted
-  pattern: lexeme:om
+  lexemes: [lexeme:se, lexeme:om]  # REVIEW: word formation drafted
   notes:
     en: 'Yousef 2018 table 8.2: sevvom.'
   form: سِوُّم
@@ -2250,8 +2228,7 @@ lexemes:
   form: صُبح
 - id: lexeme:sobhane
   gloss: {en: breakfast}
-  base: lexeme:sobh  # REVIEW: word formation drafted
-  pattern: lexeme:ane
+  lexemes: [lexeme:sobh, lexeme:ane]  # REVIEW: word formation drafted
   notes: {en: 'A classic Iranian breakfast: bread, cheese and tea.'}
   form: "صُبحانِه\u06df"
   spelled: {fa-Arab/standard: [صبحانه, صبحانهٔ]}
@@ -2388,7 +2365,7 @@ lexemes:
 - id: lexeme:yakhchal
   pos: NOUN
   gloss: {en: fridge; refrigerator}
-  base: [lexeme:yakh, lexeme:chal]  # REVIEW: word formation drafted
+  lexemes: [lexeme:yakh, lexeme:chal]  # REVIEW: word formation drafted
   notes: {en: 'Literally ''ice pit'', the old desert ice-houses.'}
   form: یَخچال
 - id: lexeme:yazdah
@@ -2450,8 +2427,7 @@ lexemes:
   readings: {persian-transcription: zende}
 - id: lexeme:zendegi
   gloss: {en: 'life (زندگی کردن: to live)'}
-  base: lexeme:zende  # REVIEW: word formation drafted
-  pattern: lexeme:i.noun
+  lexemes: [lexeme:zende, lexeme:i.noun]  # REVIEW: word formation drafted
   form: زِندِگی
 - id: lexeme:zir
   pos: ADP

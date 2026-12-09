@@ -82,9 +82,7 @@ lexemes:
 - id: lexeme:akala
   gloss:
     en: eat
-  base: lexeme:root-2kl
-  pattern: lexeme:form-i
-  vowels: {past: a, present: u}
+  lexemes: [lexeme:root-2kl, lexeme:form-i, lexeme:form-i.past-a.present-u]
   forms:
   - feats:
       Mood: Imp
@@ -132,8 +130,7 @@ lexemes:
 - id: lexeme:allama
   gloss:
     en: teach
-  base: lexeme:root-3lm
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-3lm, lexeme:form-ii]
 - id: lexeme:allati
   pos: PRON
   gloss:
@@ -177,8 +174,7 @@ lexemes:
 - id: lexeme:aqama
   gloss:
     en: reside; hold (an event)
-  base: lexeme:root-qwm
-  pattern: lexeme:form-iv
+  lexemes: [lexeme:root-qwm, lexeme:form-iv]
 - id: lexeme:arabi
   pos: ADJ
   gloss:
@@ -187,19 +183,15 @@ lexemes:
 - id: lexeme:arsala
   gloss:
     en: send
-  base: lexeme:root-rsl
-  pattern: lexeme:form-iv
+  lexemes: [lexeme:root-rsl, lexeme:form-iv]
 - id: lexeme:ata
   gloss:
     en: give
-  base: lexeme:root-3Tw
-  pattern: lexeme:form-iv
+  lexemes: [lexeme:root-3Tw, lexeme:form-iv]
 - id: lexeme:baa
   gloss:
     en: sell
-  base: lexeme:root-by3
-  pattern: lexeme:form-i
-  vowels: {past: a, present: i}
+  lexemes: [lexeme:root-by3, lexeme:form-i, lexeme:form-i.past-a.present-i]
 - id: lexeme:bayt
   pos: NOUN
   feats:
@@ -259,14 +251,11 @@ lexemes:
 - id: lexeme:daa
   gloss:
     en: call
-  base: lexeme:root-d3w
-  pattern: lexeme:form-i
-  vowels: {past: a, present: u}
+  lexemes: [lexeme:root-d3w, lexeme:form-i, lexeme:form-i.past-a.present-u]
 - id: lexeme:darrasa
   gloss:
     en: teach (a subject)
-  base: lexeme:root-drs
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-drs, lexeme:form-ii]
 - id: lexeme:dhalika
   pos: PRON
   gloss:
@@ -325,15 +314,11 @@ lexemes:
 - id: lexeme:farra
   gloss:
     en: flee
-  base: lexeme:root-frr
-  pattern: lexeme:form-i
-  vowels: {past: a, present: i}
+  lexemes: [lexeme:root-frr, lexeme:form-i, lexeme:form-i.past-a.present-i]
 - id: lexeme:fataha
   gloss:
     en: open
-  base: lexeme:root-ft7
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-ft7, lexeme:form-i, lexeme:form-i.past-a.present-a]
 - id: lexeme:fatima
   pos: PROPN
   feats:
@@ -367,6 +352,21 @@ lexemes:
 - id: lexeme:form-i
   head: {makes: VERB, stems: I, takes: [root]}
   gloss: {en: 'Form I: the basic stem'}
+- id: lexeme:form-i.past-a.present-a
+  gloss: {en: 'Form I vowels: past a, present a'}
+  form: {form: I, vowels: {past: a, present: a}}
+- id: lexeme:form-i.past-a.present-i
+  gloss: {en: 'Form I vowels: past a, present i'}
+  form: {form: I, vowels: {past: a, present: i}}
+- id: lexeme:form-i.past-a.present-u
+  gloss: {en: 'Form I vowels: past a, present u'}
+  form: {form: I, vowels: {past: a, present: u}}
+- id: lexeme:form-i.past-i.present-a
+  gloss: {en: 'Form I vowels: past i, present a'}
+  form: {form: I, vowels: {past: i, present: a}}
+- id: lexeme:form-i.past-u.present-u
+  gloss: {en: 'Form I vowels: past u, present u'}
+  form: {form: I, vowels: {past: u, present: u}}
 - id: lexeme:form-ii
   head: {makes: VERB, stems: II, takes: [root]}
   gloss: {en: 'Form II: causative or intensive of Form I'}
@@ -514,13 +514,11 @@ lexemes:
 - id: lexeme:ijtamaa
   gloss:
     en: meet, gather
-  base: lexeme:root-jm3
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-jm3, lexeme:form-viii]
 - id: lexeme:ikhtara
   gloss:
     en: choose
-  base: lexeme:root-khyr
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-khyr, lexeme:form-viii]
 - id: lexeme:ila
   pos: ADP
   gloss:
@@ -753,38 +751,31 @@ lexemes:
 - id: lexeme:inkasara
   gloss:
     en: break (intransitive)
-  base: lexeme:root-ksr
-  pattern: lexeme:form-vii
+  lexemes: [lexeme:root-ksr, lexeme:form-vii]
 - id: lexeme:ishtara
   gloss:
     en: buy
-  base: lexeme:root-shry
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-shry, lexeme:form-viii]
 - id: lexeme:istabara
   gloss:
     en: be patient
-  base: lexeme:root-Sbr
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-Sbr, lexeme:form-viii]
 - id: lexeme:istafada
   gloss:
     en: benefit
-  base: lexeme:root-fyd
-  pattern: lexeme:form-x
+  lexemes: [lexeme:root-fyd, lexeme:form-x]
 - id: lexeme:istaqbala
   gloss:
     en: receive
-  base: lexeme:root-qbl
-  pattern: lexeme:form-x
+  lexemes: [lexeme:root-qbl, lexeme:form-x]
 - id: lexeme:ittasala
   gloss:
     en: get in touch
-  base: lexeme:root-wSl
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-wSl, lexeme:form-viii]
 - id: lexeme:izdahara
   gloss:
     en: flourish
-  base: lexeme:root-zhr
-  pattern: lexeme:form-viii
+  lexemes: [lexeme:root-zhr, lexeme:form-viii]
 - id: lexeme:jadid
   pos: ADJ
   gloss:
@@ -800,9 +791,7 @@ lexemes:
 - id: lexeme:jalasa
   gloss:
     en: sit
-  base: lexeme:root-jls
-  pattern: lexeme:form-i
-  vowels: {past: a, present: i}
+  lexemes: [lexeme:root-jls, lexeme:form-i, lexeme:form-i.past-a.present-i]
 - id: lexeme:jamil
   pos: ADJ
   gloss:
@@ -865,26 +854,19 @@ lexemes:
 - id: lexeme:kabura
   gloss:
     en: grow big
-  base: lexeme:root-kbr
-  pattern: lexeme:form-i
-  vowels: {past: u, present: u}
+  lexemes: [lexeme:root-kbr, lexeme:form-i, lexeme:form-i.past-u.present-u]
 - id: lexeme:kataba
   gloss:
     en: write
-  base: lexeme:root-ktb
-  pattern: lexeme:form-i
-  vowels: {past: a, present: u}
+  lexemes: [lexeme:root-ktb, lexeme:form-i, lexeme:form-i.past-a.present-u]
 - id: lexeme:kataba-iii
   gloss:
     en: correspond with
-  base: lexeme:root-ktb
-  pattern: lexeme:form-iii
+  lexemes: [lexeme:root-ktb, lexeme:form-iii]
 - id: lexeme:khafa
   gloss:
     en: fear
-  base: lexeme:root-khwf
-  pattern: lexeme:form-i
-  vowels: {past: i, present: a}
+  lexemes: [lexeme:root-khwf, lexeme:form-i, lexeme:form-i.past-i.present-a]
 - id: lexeme:kitab
   pos: NOUN
   feats:
@@ -916,9 +898,7 @@ lexemes:
 - id: lexeme:laqiya
   gloss:
     en: meet
-  base: lexeme:root-lqy
-  pattern: lexeme:form-i
-  vowels: {past: i, present: a}
+  lexemes: [lexeme:root-lqy, lexeme:form-i, lexeme:form-i.past-i.present-a]
 - id: lexeme:li
   pos: ADP
   'on':
@@ -944,9 +924,7 @@ lexemes:
 - id: lexeme:madda
   gloss:
     en: extend
-  base: lexeme:root-mdd
-  pattern: lexeme:form-i
-  vowels: {past: a, present: u}
+  lexemes: [lexeme:root-mdd, lexeme:form-i, lexeme:form-i.past-a.present-u]
 - id: lexeme:madrasa
   pos: NOUN
   feats:
@@ -985,9 +963,7 @@ lexemes:
 - id: lexeme:masha
   gloss:
     en: walk
-  base: lexeme:root-mshy
-  pattern: lexeme:form-i
-  vowels: {past: a, present: i}
+  lexemes: [lexeme:root-mshy, lexeme:form-i, lexeme:form-i.past-a.present-i]
 - id: lexeme:mashghul
   pos: ADJ
   gloss:
@@ -1092,15 +1068,11 @@ lexemes:
 - id: lexeme:nama
   gloss:
     en: sleep
-  base: lexeme:root-nwm
-  pattern: lexeme:form-i
-  vowels: {past: i, present: a}
+  lexemes: [lexeme:root-nwm, lexeme:form-i, lexeme:form-i.past-i.present-a]
 - id: lexeme:nasiya
   gloss:
     en: forget
-  base: lexeme:root-nsy
-  pattern: lexeme:form-i
-  vowels: {past: i, present: a}
+  lexemes: [lexeme:root-nsy, lexeme:form-i, lexeme:form-i.past-i.present-a]
 - id: lexeme:nom
   realises:
     Case: Nom
@@ -2022,9 +1994,7 @@ lexemes:
 - id: lexeme:qala
   gloss:
     en: say
-  base: lexeme:root-qwl
-  pattern: lexeme:form-i
-  vowels: {past: a, present: u}
+  lexemes: [lexeme:root-qwl, lexeme:form-i, lexeme:form-i.past-a.present-u]
 - id: lexeme:qalb
   pos: NOUN
   feats:
@@ -2048,9 +2018,7 @@ lexemes:
 - id: lexeme:qaraa
   gloss:
     en: read
-  base: lexeme:root-qr2
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-qr2, lexeme:form-i, lexeme:form-i.past-a.present-a]
 - id: lexeme:rajul
   pos: NOUN
   feats:
@@ -2068,9 +2036,7 @@ lexemes:
 - id: lexeme:rama
   gloss:
     en: throw
-  base: lexeme:root-rmy
-  pattern: lexeme:form-i
-  vowels: {past: a, present: i}
+  lexemes: [lexeme:root-rmy, lexeme:form-i, lexeme:form-i.past-a.present-i]
 - id: lexeme:root-2kl
   form: {radicals: [ء, ك, ل], source: ryding 2005}
 - id: lexeme:root-3Tw
@@ -2164,14 +2130,11 @@ lexemes:
 - id: lexeme:saada
   gloss:
     en: help
-  base: lexeme:root-s3d
-  pattern: lexeme:form-iii
+  lexemes: [lexeme:root-s3d, lexeme:form-iii]
 - id: lexeme:saala
   gloss:
     en: ask
-  base: lexeme:root-s2l
-  pattern: lexeme:form-i
-  vowels: {past: a, present: a}
+  lexemes: [lexeme:root-s2l, lexeme:form-i, lexeme:form-i.past-a.present-a]
 - id: lexeme:saghir
   pos: ADJ
   gloss:
@@ -2203,14 +2166,11 @@ lexemes:
 - id: lexeme:samma
   gloss:
     en: name
-  base: lexeme:root-smw
-  pattern: lexeme:form-ii
+  lexemes: [lexeme:root-smw, lexeme:form-ii]
 - id: lexeme:sara
   gloss:
     en: walk, go
-  base: lexeme:root-syr
-  pattern: lexeme:form-i
-  vowels: {past: a, present: i}
+  lexemes: [lexeme:root-syr, lexeme:form-i, lexeme:form-i.past-a.present-i]
 - id: lexeme:sayyara
   pos: NOUN
   feats:
@@ -2247,9 +2207,7 @@ lexemes:
 - id: lexeme:shariba
   gloss:
     en: drink
-  base: lexeme:root-shrb
-  pattern: lexeme:form-i
-  vowels: {past: i, present: a}
+  lexemes: [lexeme:root-shrb, lexeme:form-i, lexeme:form-i.past-i.present-a]
 - id: lexeme:sing
   realises:
     Number: Sing
@@ -2300,13 +2258,11 @@ lexemes:
 - id: lexeme:taallama
   gloss:
     en: learn
-  base: lexeme:root-3lm
-  pattern: lexeme:form-v
+  lexemes: [lexeme:root-3lm, lexeme:form-v]
 - id: lexeme:takataba
   gloss:
     en: write to each other
-  base: lexeme:root-ktb
-  pattern: lexeme:form-vi
+  lexemes: [lexeme:root-ktb, lexeme:form-vi]
 - id: lexeme:talib
   pos: NOUN
   feats:
@@ -2339,9 +2295,7 @@ lexemes:
 - id: lexeme:wajada
   gloss:
     en: find
-  base: lexeme:root-wjd
-  pattern: lexeme:form-i
-  vowels: {past: a, present: i}
+  lexemes: [lexeme:root-wjd, lexeme:form-i, lexeme:form-i.past-a.present-i]
 - id: lexeme:walad
   pos: NOUN
   feats:
@@ -2359,9 +2313,7 @@ lexemes:
 - id: lexeme:wasala
   gloss:
     en: arrive
-  base: lexeme:root-wSl
-  pattern: lexeme:form-i
-  vowels: {past: a, present: i}
+  lexemes: [lexeme:root-wSl, lexeme:form-i, lexeme:form-i.past-a.present-i]
 - id: lexeme:yawm
   pos: NOUN
   feats:
@@ -2378,12 +2330,8 @@ lexemes:
 - id: lexeme:zanna
   gloss:
     en: think, suppose
-  base: lexeme:root-Znn
-  pattern: lexeme:form-i
-  vowels: {past: a, present: u}
+  lexemes: [lexeme:root-Znn, lexeme:form-i, lexeme:form-i.past-a.present-u]
 - id: lexeme:zara
   gloss:
     en: visit
-  base: lexeme:root-zwr
-  pattern: lexeme:form-i
-  vowels: {past: a, present: u}
+  lexemes: [lexeme:root-zwr, lexeme:form-i, lexeme:form-i.past-a.present-u]

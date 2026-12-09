@@ -10,7 +10,7 @@
  * Pure: the declared language and its lexicon are passed in. No list of a language's letters,
  * endings or marks is here: sets, exponents and templates are data.
  */
-import type { Allomorph, Exponent, LanguageDeclaration, Lexeme, LexemeForm, LexicalForm, Lexicon, ListedParts, PartId, RadicalForm, RealisationRule, RuleId, Stem, StemChoice, UdFeatures } from "@nabu/schema";
+import type { Allomorph, Exponent, LanguageDeclaration, Lexeme, LexemeForm, LexicalForm, Lexicon, ListedParts, PartId, RadicalForm, RealisationRule, RuleId, Stem, StemChoice, UdFeatures, VowelForm } from "@nabu/schema";
 import { err, ok, type Result } from "../result.ts";
 import { caseFold } from "../text/case.ts";
 import { graphemes } from "../text/graphemes.ts";
@@ -227,7 +227,7 @@ export interface CompiledLanguage {
   readonly stress?: CompiledStress;
   /** Patterns of conditions (`endsIn`), compiled once. */
   readonly patterns: ReadonlyMap<string, Pattern>;
-  /** Each composite lexeme (ADR 0170: a base and a pattern), with what its parts give and what its entry stores beside them. */
+  /** Each composite lexeme (ADR 0170: a tuple of lexemes merged), with what its parts give and what its entry stores beside them. */
   readonly composites: ReadonlyMap<string, Composite>;
 }
 
@@ -246,7 +246,8 @@ export type CompositeFinding =
   | { readonly kind: "underivable"; readonly field: "form" | "pos"; readonly why: string };
 
 /**
- * A composite lexeme (ADR 0170): one made of other lexemes (`base`, and a `pattern` where a head joins them). Its
+ * A composite lexeme (ADR 0170): a tuple of lexemes merged (`lexemes`: its bases, a head where one joins them, a
+ * Form's vowels), each part's role read off the part. Its
  * form is what the rules make of its parts (a root and a Form's stems give a radical form; a base and an affix head
  * the two joined, the boundary kept; a base's radicals and a pattern's templates its stem), its part of speech its
  * head's `makes`, its features what the head `sets`: each where its entry stores none (a stored one is an override).
@@ -279,6 +280,8 @@ const hasValues = (cell: UdFeatures, feats: UdFeatures | undefined): boolean =>
 const sizeOf = (feats: UdFeatures | undefined): number => Object.keys(feats ?? {}).length;
 
 const isRadical = (form: Lexeme["form"]): form is RadicalForm => typeof form === "object" && "radicals" in form;
+/** A Form's vowels, a lexeme of their own (ADR 0170, 2026-12-09). */
+const isVowels = (form: Lexeme["form"]): form is VowelForm => typeof form === "object" && "vowels" in form && !("radicals" in form);
 /** A listed item whose form is its parts' (ADR 0145: darse cuenta, es tener que, fa doost-dashtan). */
 const isListedParts = (form: Lexeme["form"]): form is ListedParts => typeof form === "object" && "parts" in form;
 
@@ -549,8 +552,9 @@ const sameRadical = (a: RadicalForm, b: RadicalForm): boolean =>
 const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
   const out = new Map<string, Composite>();
   const resolving = new Set<string>();
-  // A composite has a base; a pattern joins it where a head does (a compound with none derives nothing).
-  const isComposite = (l: Lexeme): boolean => l.base !== undefined;
+  // A composite is a tuple of lexemes merged (ADR 0170, the owner, 2026-12-09); which is its head, which its
+  // Form's vowels and which its bases is read off the lexemes, never off their place.
+  const isComposite = (l: Lexeme): boolean => l.lexemes !== undefined;
   // A lexeme as the rest of the language sees it: a composite's derived fields filled in.
   const resolvedOf = (id: string): Lexeme | undefined => {
     const l = lang.lexemes.get(id);
@@ -563,10 +567,17 @@ const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
     if (resolving.has(l.id)) return undefined;
     resolving.add(l.id);
     const findings: CompositeFinding[] = [];
-    const bases = (typeof l.base === "string" ? [l.base] : (l.base ?? [])).map(lexemeId);
-    const patternId = l.pattern === undefined ? "" : lexemeId(l.pattern);
-    const pattern = l.pattern === undefined ? undefined : lang.lexemes.get(patternId);
+    const ids = (l.lexemes ?? []).map(lexemeId);
+    const entries = ids.map((id) => lang.lexemes.get(id));
+    // A head: a function head, a pattern's templates, or a value head (chg's ordinal -inči).
+    const isHead = (e: Lexeme | undefined): boolean => e !== undefined && (e.head !== undefined || e.realises !== undefined || (typeof e.form === "object" && "templates" in e.form));
+    const heads = ids.filter((_, k) => isHead(entries[k]));
+    const vowelIds = ids.filter((_, k) => isVowels(entries[k]?.form));
+    const bases = ids.filter((id) => !heads.includes(id) && !vowelIds.includes(id));
+    const patternId = heads[0] ?? "";
+    const pattern = heads.length === 0 ? undefined : lang.lexemes.get(patternId);
     const head = pattern?.head;
+    const vowelForm = vowelIds.length === 1 ? (lang.lexemes.get(vowelIds[0] ?? "")?.form as VowelForm | undefined) : undefined;
     const parts = bases.map((b) => resolvedOf(b));
     // What the head takes: a root is a radical form with no Form; anything else its part of speech.
     const categoryOf = (b: Lexeme | undefined): string => (b === undefined ? "" : isRadical(b.form) && b.form.form === undefined ? "root" : (b.pos ?? ""));
@@ -575,12 +586,16 @@ const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
         const found = categoryOf(b);
         if (!(head.takes as readonly string[]).includes(found)) findings.push({ kind: "head-takes", base: bases[k] ?? "", pattern: patternId, takes: head.takes, found });
       });
+      // A Form's vowels are its own (form-i.past-a.present-u fills Form I's stems), never another Form's.
+      if (vowelForm !== undefined && vowelForm.form !== head.stems) findings.push({ kind: "head-takes", base: vowelIds[0] ?? "", pattern: patternId, takes: head.takes, found: `the vowels of ${vowelForm.form}` });
     }
     let form: LexicalForm | undefined;
     let why = "";
     const [first] = parts;
-    if (l.pattern === undefined) why = "a compound with no head";
-    else if (pattern === undefined || parts.some((b) => b === undefined)) why = "a part is not in the lexicon";
+    if (ids.some((_, k) => entries[k] === undefined) || parts.some((b) => b === undefined)) why = "a part is not in the lexicon";
+    else if (heads.length > 1) why = `two heads: ${heads.join(", ")}`;
+    else if (vowelIds.length > 1) why = `two sets of vowels: ${vowelIds.join(", ")}`;
+    else if (pattern === undefined) why = "a compound with no head";
     else if (head?.stems !== undefined) {
       // A root and a Form: the radical form the stems read (ADR 0170, 4). A pattern the stems name may take a word
       // whose form is radical in place of its root (ADR 0170, 3: apc's مفتح from فتح): its radicals.
@@ -589,7 +604,7 @@ const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
         const source = l.source ?? r.source;
         const basis = l.basis ?? r.basis;
         const note = l.note ?? r.note;
-        form = { radicals: r.radicals, form: head.stems, ...(l.vowels !== undefined && { vowels: l.vowels }), ...(source !== undefined && { source }), ...(basis !== undefined && { basis }), ...(note !== undefined && { note }) };
+        form = { radicals: r.radicals, form: head.stems, ...(vowelForm !== undefined && { vowels: vowelForm.vowels }), ...(source !== undefined && { source }), ...(basis !== undefined && { basis }), ...(note !== undefined && { note }) };
       } else why = "a Form's base is one root, or a word of radicals";
     } else if (typeof pattern.form === "object" && "templates" in pattern.form) {
       // A pattern's templates over its base's radicals (ADR 0150: مَفْعَل over كَتَبَ).
@@ -624,7 +639,7 @@ const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
       findings.push(same ? { kind: "derivable", field: "form" } : { kind: "override", field: "form", stored: formText(l.form), derived: formText(form) });
     } else if (l.form === undefined && form === undefined) findings.push({ kind: "underivable", field: "form", why: why || "its parts give no form" });
     if (l.pos !== undefined && pos !== undefined) findings.push(l.pos === pos ? { kind: "derivable", field: "pos" } : { kind: "override", field: "pos", stored: l.pos, derived: pos });
-    else if (l.pos === undefined && pos === undefined && !(isRadical(form) && form.form === undefined)) findings.push({ kind: "underivable", field: "pos", why: l.pattern === undefined ? "a compound with no head" : `${patternId} is no function head` });
+    else if (l.pos === undefined && pos === undefined && !(isRadical(form) && form.form === undefined)) findings.push({ kind: "underivable", field: "pos", why: pattern === undefined ? "a compound with no head" : `${patternId} is no function head` });
     for (const [k, v] of Object.entries(sets ?? {})) {
       const stored = l.feats?.[k];
       if (stored !== undefined) findings.push(stored === v ? { kind: "derivable", field: "feats", feature: k } : { kind: "override", field: "feats", feature: k, stored, derived: v });
