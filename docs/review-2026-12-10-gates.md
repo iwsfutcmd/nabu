@@ -28,6 +28,15 @@ The pools are 1.6 to 1.8 times the lessons, and three quarters of the targets ar
 nouns, 60 adjectives, 59 verbs, 42 names, 35 single-form affixes; uz's main 88 nouns, 27 verbs, 24 adjectives, 16
 names.
 
+By kind (sentences, both directions):
+
+| course | track | morphology (allomorphs, rule branches) | spelling | readings | lexemes (and their own allomorphs) |
+|---|---|---:|---:|---:|---:|
+| chg | main | 74 (26 + 11 atoms) | 90 | 142 | 936 (462 + 6) |
+| chg | closed-first | 74 (26 + 11) | 84 | 106 | 500 (244 + 6) |
+| uz | main | 58 (26 + 3) | 8 | 0 | 468 (234) |
+| uz | closed-first | 74 (34 + 3) | 8 | 0 | 518 (259) |
+
 ## What it finds
 
 1. **Lexemes are the pool's bulk.** A sentence per lexeme and direction is 924 of chg's 1,242. Written by hand it is
@@ -47,7 +56,13 @@ names.
    genitive after men and sen (menni, mening: stated on the case affixes, on two hosts only, men and sen). Restated
    as the pronouns' own allomorphs, they are lexeme atoms and need no new host.
 
-## Questions for the owner
+## The owner's answers (2026-12-10)
+
+- Spelling and reading in the gate: not thought through yet. The first pools gate morphology and lexemes.
+- Lexemes not gated where a gate makes no sense, kept to a minimum.
+- Write the pools by hand first.
+
+## The questions as asked
 
 - **Spelling atoms in a stem** (finding 2): gate them only where the site is in an ending (a new form of a known word),
   and count a stem's spelling as its lexeme's (gated with the lexeme)? Or should a spelling gate use a word the learner

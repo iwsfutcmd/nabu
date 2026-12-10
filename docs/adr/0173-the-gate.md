@@ -157,6 +157,10 @@ as the reserve pool is big enough we should be OK."
   sentence in each direction its facets allow, whose other parts the track teaches by then; a second where it can,
   for retries (`gate.missing`, a warning, then an error once a course is converted). A pool sentence pins its tested
   atoms nowhere: the compiler finds every atom it can test from its tokens.
+- **Written by hand first** (the owner, 2026-12-10: "let's write by hand first"), the composer after.
+- **Not every lexeme need be gated** (the owner, 2026-12-10: "it's ok if certain lexemes aren't gated, if it doesn't
+  make any sense for it to be so. But it should be kept to a minimum."): a lexeme left out is listed, with why, where
+  the course says so, and the list is reviewed as the cycles are.
 - **The composer** (0171) adds sentences once a composed sentence carries its meaning in the support language; until
   then it serves no gate (its Leipzig glosses would give the answer away).
 - Release builds keep the pool as they keep lessons (reviewed only).
@@ -196,6 +200,10 @@ as the reserve pool is big enough we should be OK."
 - The gate's delay and the bump make missing a gate cheap and informative without ever handing over the answer.
 
 ## Open (REVIEW)
+
+- How spelling and reading rules are gated (the owner, 2026-12-10: "haven't really thought about how we're gonna deal
+  with spelling/reading in this world"). A spelling inside a known word's stem has no new host by construction
+  (docs/review-2026-12-10-gates.md, finding 2). Until it is decided, the first pools gate morphology and lexemes.
 
 - `GATE.passes` above 1, once the simulation and real logs say so.
 - `GATE.reconfirm` above 1, if one production card proves too little.
