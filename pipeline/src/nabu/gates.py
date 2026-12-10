@@ -31,10 +31,14 @@ Nothing here realises or spells: the atoms report asked core."""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass, field
+from typing import Any, cast
 
-from nabu.atoms import Hosts, Report
-from nabu.schema.models import BundleLexicon
+from nabu.atoms import MAIN, Hosts, Report, base_of, step_id, token_base
+from nabu.corecli import CoreCli
+from nabu.forms import TokenCheck, TokenReport
+from nabu.schema.models import BundleLexicon, BundleUnit
 
 #: ADR 0173 §1: passes to learn, a setting in core (`GATE.passes`); mirrored here for the count.
 PASSES = 1
@@ -177,3 +181,200 @@ def format_needs(n: Needs, verbose: bool = False) -> list[str]:
             for atom in t.own:
                 lines.append(f"  own {atom}")
     return lines
+
+
+# ---------------------------------------------------------------- the pool's analysis (§6, §7)
+
+
+@dataclass
+class Found:
+    """One thing a gate sentence tests (the bundle's `BundleGateTest`)."""
+
+    target: str
+    kind: str
+    host: str | None = None
+    ready: list[str] = field(default_factory=lambda: [])
+
+
+@dataclass
+class GateSentence:
+    id: str
+    track: str
+    production: bool
+    tests: list[Found]
+    #: Every gated target the sentence takes, tested or not: each must be learned (§6).
+    involved: set[str]
+
+
+@dataclass
+class Analysis:
+    gates: list[GateSentence]
+    #: (track, target, gate sentences that test it, how many it needs).
+    missing: list[tuple[str, str, int, int]]
+    #: (track, target): no gate of it can open while every other part must be learned.
+    circular: list[tuple[str, str]]
+
+
+def _targets(t: Track) -> dict[str, str]:
+    out = {x.atom: x.kind for x in t.rules}
+    out.update({lexeme: "closed" for lexeme in t.closed})
+    out.update({atom: "own" for atom in t.closed_own})
+    return out
+
+
+def _seen_on(h: Hosts | None, host: str) -> bool:
+    return h is not None and (host in h.written or host in h.stories)
+
+
+def analyse(
+    r: Report,
+    needs: Needs,
+    tokens: TokenReport,
+    units: list[BundleUnit],
+    cli: CoreCli,
+    schemes: Mapping[str, str],
+) -> Analysis:
+    """What each gate sentence tests, what may stand at ready, and what the pool lacks.
+
+    A sentence tests a target where its tokens take it as a gate must: a rule's atom or a bound
+    lexeme on a host the track's texts never write with it; a spelling's or reading's atom at
+    more places in its host's form than any written form of that host had it (a new site); a
+    closed-class lexeme or its own allomorph anywhere. Every other target the sentence takes must
+    be learned; the targets no gate can open while that holds (cycles) are found by a fixed
+    point over the pool, and each of their gates lets the other stuck targets stand at ready."""
+    targets = {t.track: _targets(t) for t in needs.tracks}
+    checks: dict[str, list[TokenCheck]] = defaultdict(list)
+    for c in tokens.checks:
+        checks[c.site.item.split("#", 1)[0]].append(c)
+    gates: list[GateSentence] = []
+    asks: list[tuple[int, str, dict[str, Any]]] = []
+    for u in units:
+        track = str(u.track) if u.track else MAIN
+        mine = targets.get(track, {})
+        for s in u.gates or []:
+            found: dict[str, Found] = {}
+            involved: set[str] = set()
+
+            def take(
+                target: str,
+                host: str | None,
+                new: bool,
+                mine: dict[str, str] = mine,
+                found: dict[str, Found] = found,
+                involved: set[str] = involved,
+            ) -> None:
+                kind = mine.get(target)
+                if kind is None:
+                    return
+                involved.add(target)
+                if new and target not in found:
+                    found[target] = Found(target, kind, host)
+
+            for c in checks.get(s.id, []):
+                base = base_of(c.site.written)
+                if base is None:
+                    continue
+                host = str(base["lexeme"])
+                for atom in c.allomorphs:
+                    own = atom.split("|", 1)[0] not in r.bound
+                    hosts = r.atoms.get("allomorph", {}).get(atom, {}).get(track)
+                    take(atom, None if own else host, own or not _seen_on(hosts, host))
+                for step in c.steps:
+                    atom = step_id(step)
+                    hosts = r.atoms.get("rule", {}).get(atom, {}).get(track)
+                    take(atom, host, not _seen_on(hosts, host))
+                for spelling in c.spellings:
+                    for atom, n in Counter(spelling.atoms).items():
+                        seen = r.seen_counts.get((track, host, atom), 0)
+                        take(atom, host, n > seen)
+                for w in c.site.merged or c.site.written:
+                    m = str(w["lexeme"])
+                    if m == host or m in r.bound:
+                        if m != host:
+                            take(m, host, not _seen_on(r.affixes.get(m, {}).get(track), host))
+                        continue
+                    take(m, None, True)
+                take(host, None, True)
+            n = len(gates)
+            gates.append(GateSentence(s.id, track, bool(s.production), [], involved))
+            gates[-1].tests = list(found.values())
+            # Readings at new sites: the sentence's pinned readings against their spellings.
+            for orth, form in s.forms.items():
+                for token in form.text.model_dump(mode="json", by_alias=True)["tokens"]:
+                    host_id = token_base(token)
+                    for scheme, reading in cast(
+                        dict[str, Any], token.get("readings") or {}
+                    ).items():
+                        if schemes.get(scheme) == orth and host_id is not None:
+                            asks.append(
+                                (
+                                    n,
+                                    host_id,
+                                    {
+                                        "op": "reading-spells",
+                                        "scheme": scheme,
+                                        "reading": str(reading),
+                                        "spelling": str(token["surface"]),
+                                    },
+                                )
+                            )
+    answers = cli.batch([a for *_, a in asks]) if asks else []
+    for (n, host, ask), sites in zip(asks, answers, strict=True):
+        g = gates[n]
+        mine = targets.get(g.track, {})
+        counts = Counter[str]()
+        for site in cast(list[dict[str, Any]], sites or []):
+            written = str(site["written"])
+            if len(r.open_says.get((str(ask["scheme"]), written), set())) < 2:
+                continue
+            free = "~free" if site.get("kind") == "free" else ""
+            counts[f"reading:{ask['scheme']}|{written}={site['says']}{free}"] += 1
+        for atom, k in counts.items():
+            if atom not in mine:
+                continue
+            g.involved.add(atom)
+            if k > r.seen_counts.get((g.track, host, atom), 0) and all(
+                f.target != atom for f in g.tests
+            ):
+                g.tests.append(Found(atom, mine[atom], host))
+    return _settle(gates, needs, targets)
+
+
+def _settle(
+    gates: list[GateSentence], needs: Needs, targets: Mapping[str, Mapping[str, str]]
+) -> Analysis:
+    """The cycles (§6), then what the pool lacks (§7)."""
+    circular: list[tuple[str, str]] = []
+    for track in targets:
+        mine = [g for g in gates if g.track == track]
+        testing: dict[str, list[GateSentence]] = defaultdict(list)
+        for g in mine:
+            for f in g.tests:
+                testing[f.target].append(g)
+        gated = set(testing)
+        learnable: set[str] = set()
+        changed = True
+        while changed:
+            changed = False
+            for target in sorted(gated - learnable):
+                if any((g.involved & gated) - {target} <= learnable for g in testing[target]):
+                    learnable.add(target)
+                    changed = True
+        stuck = gated - learnable
+        for target in sorted(stuck):
+            circular.append((track, target))
+            for g in testing[target]:
+                for f in g.tests:
+                    if f.target == target:
+                        f.ready = sorted((g.involved & stuck) - {target})
+    missing: list[tuple[str, str, int, int]] = []
+    if gates:
+        need = len(needs.directions) * PASSES
+        production = "production" in needs.directions
+        for track, mine in targets.items():
+            on = [g for g in gates if g.track == track]
+            for target in sorted(mine):
+                by = [g for g in on if any(f.target == target for f in g.tests)]
+                if len(by) < need or (production and not any(g.production for g in by)):
+                    missing.append((track, target, len(by), need))
+    return Analysis(gates, missing, circular)

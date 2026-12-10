@@ -81,6 +81,12 @@ class Report:
     closed: set[str] = field(default_factory=lambda: set())
     #: The lexicon's bound lexemes (those with `realises`).
     bound: set[str] = field(default_factory=lambda: set())
+    #: (track, host) → the forms its lessons and stories write of it; (track, host, atom) → the
+    #: most places one of them takes a spelling's or reading's atom (a new site is past it).
+    seen_forms: dict[tuple[str, str], set[str]] = field(default_factory=lambda: {})
+    seen_counts: dict[tuple[str, str, str], int] = field(default_factory=lambda: {})
+    #: (scheme, letter) → what the letter says across the course's texts (open where several).
+    open_says: dict[tuple[str, str], set[str]] = field(default_factory=lambda: {})
 
     def reachable(self, kind: str, atom: str, track: str) -> bool:
         """Whether the track can teach the atom at all: an allomorph's lexeme is one it
@@ -106,11 +112,11 @@ class Report:
         return "sentences" if len(h.written) < 2 else "ok"
 
 
-def _base(written: list[dict[str, Any]]) -> dict[str, Any] | None:
+def base_of(written: list[dict[str, Any]]) -> dict[str, Any] | None:
     return written[0] if len(written) == 1 else next((w for w in written if w.get("base")), None)
 
 
-def _step(step: Mapping[str, Any]) -> str:
+def step_id(step: Mapping[str, Any]) -> str:
     rule = str(step["rule"])
     return f"{rule}|{step['branch']}" if step.get("branch") else rule
 
@@ -162,9 +168,9 @@ def _texts(node: Any, kind: str | None = None) -> Iterable[tuple[str, dict[str, 
             yield from _texts(v, kind)
 
 
-def _token_base(token: Mapping[str, Any]) -> str | None:
+def token_base(token: Mapping[str, Any]) -> str | None:
     lexemes = cast(list[dict[str, Any]], token.get("lexemes") or [])
-    base = _base(lexemes)
+    base = base_of(lexemes)
     return None if base is None else str(base["lexeme"])
 
 
@@ -190,7 +196,7 @@ def readings(
         for kind, text in _texts(u.model_dump(mode="json", by_alias=True)):
             orth = str(text["orthography"])
             for token in cast(list[dict[str, Any]], text["tokens"]):
-                host = _token_base(token)
+                host = token_base(token)
                 pinned = cast(dict[str, Any], token.get("readings") or {})
                 for scheme, reading in pinned.items():
                     if schemes.get(scheme) == orth and host is not None:
@@ -290,12 +296,12 @@ def report(
         track, kind = where.get(item, (None, None))
         if track is None:
             continue
-        base = _base(site.written)
+        base = base_of(site.written)
         if base is None:
             continue
         host = str(base["lexeme"])
         taken: list[tuple[str, str]] = [("allomorph", a) for a in check.allomorphs]
-        taken += [("rule", _step(s)) for s in check.steps]
+        taken += [("rule", step_id(s)) for s in check.steps]
         taken += [("spell", a) for s in check.spellings for a in s.atoms]
         if check.form is not None:
             seen_forms[(track, host)].add(check.form)
@@ -357,7 +363,7 @@ def report(
             forms.setdefault(x, set()).add(str(value["form"]))
             form_needs[x].setdefault(str(value["form"]), needs)
             taken = [("allomorph", str(a)) for a in cast(list[Any], value.get("allomorphs") or [])]
-            taken += [("rule", _step(s)) for s in cast(list[Any], value.get("steps") or [])]
+            taken += [("rule", step_id(s)) for s in cast(list[Any], value.get("steps") or [])]
             for track in tracks:
                 have = introduced.get(track, set())
                 if x in have and all(m in have for m in needs):
@@ -428,7 +434,7 @@ def report(
             continue
         value = cast(dict[str, Any], result["value"])
         taken = [("allomorph", str(a)) for a in cast(list[Any], value.get("allomorphs") or [])]
-        taken += [("rule", _step(s)) for s in cast(list[Any], value.get("steps") or [])]
+        taken += [("rule", step_id(s)) for s in cast(list[Any], value.get("steps") or [])]
         for track in tracks:
             have = introduced.get(track, set())
             if x in have and w in have and all(m in have for m in needs):
@@ -570,7 +576,28 @@ def report(
         {m: dict(v) for m, v in affixes.items()},
         {str(e.id) for e in lang.lexicon.lexemes if lang.is_closed(e)},
         bound,
+        dict(seen_forms),
+        seen_counts,
+        dict(open_says),
     )
+
+
+def scheme_relations() -> tuple[dict[str, str], dict[str, str]]:
+    """Each reading scheme stating `of`: the orthography it reads, and the profile its answers
+    are graded by (`answer`)."""
+    import yaml
+
+    from nabu.paths import REPO
+
+    of: dict[str, str] = {}
+    answer: dict[str, str] = {}
+    for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml")):
+        d = yaml.safe_load(f.read_text(encoding="utf-8"))
+        if d.get("of"):
+            of[str(d["id"])] = str(d["of"])
+            if d.get("answer"):
+                answer[str(d["id"])] = str(d["answer"])
+    return of, answer
 
 
 def summary(r: Report) -> dict[str, Any]:

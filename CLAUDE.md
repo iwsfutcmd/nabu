@@ -1375,6 +1375,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   as any sentence but ships in its unit's `gates` (bundle format 14), never in `sentences` or a node's, and no story
   option comes from one. It teaches nothing (`gate.new-part`: every part a lesson of its track uses by its node) and
   is no lesson's use. Never show one outside a gate. Core reads none yet.
+- In a course with gate sentences the compiler analyses the pool (nabu.gates `analyse`, over the atoms report): each
+  ships its `tests` (target, kind, the new host, the parts that may stand at ready in a cycle); `gate.missing`
+  (warning) and `gate.circular` (info) say what the pool lacks. A part no gate tests stands at ready.
 - `cd pipeline && uv run nabu gates ../courses/<id>` measures what a track's pool must hold (rule atoms and bound
   lexemes on new hosts, closed-class lexemes; open-class ones wait for the composer). Report only.
 

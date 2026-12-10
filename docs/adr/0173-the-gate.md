@@ -206,7 +206,13 @@ as the reserve pool is big enough we should be OK."
    aside: first pools of 174 and 170 sentences for chg's tracks, 58 and 74 for uz's; then the closed class and bound
    lexemes in: 416 and 454 for chg, 202 and 294 for uz.
 2. chg's pool, drafted and compiled (its lints green); then the compiler's analysis. The pool's compilation is built
-   (§7); the analysis (what each gate sentence tests, `gate.ready`, `gate.missing`, `gate.circular`) is not.
+   (§7), and so is its analysis (2026-12-10, nabu.gates `analyse`, compiler/gates.py, for a course with gate
+   sentences): each gate sentence ships what it tests (`tests`: a rule's atom or a bound lexeme on a host its track's
+   texts never write with it, a spelling's or reading's atom at a new site, a closed-class lexeme or its own
+   allomorph), each test the parts that may stand at ready for it (a fixed point over the pool finds the targets no
+   gate can open while every other part must be learned; their gates let one another stand at ready, `gate.circular`,
+   info); `gate.missing` (a warning) names each first-pool target with fewer gate sentences than directions, or none
+   that asks production. A part no gate tests stands at ready by core's own reading of the pool.
 3. Core: standings, the gate template, the bump and the retry; the simulation.
 4. UI; then uz.
 

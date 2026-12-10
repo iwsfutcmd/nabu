@@ -946,6 +946,48 @@ def _apc_pinned_differs(c: Course) -> None:
     _apc_shereb(c, "shrebt", {"spelled": {APC_ORTH: ["shrobt"]}})
 
 
+DAR = "\u062f\u0627\u0631"  # dar, a house
+
+
+def _apc_gates(c: Course, words: list[str]) -> None:
+    """apc's nouns closed (a fixture's choice), dar taught beside bet, and a gate sentence
+    writing `words` (ADR 0173)."""
+    language(c)["closed"] = {"pos": ["NOUN"]}
+    add_lexeme(c, {"id": "lexeme:dar", "pos": "NOUN", "gloss": {"en": "home"}, "form": DAR})
+    unit(c)["nodes"][0]["introduces"].append("lexeme:dar")
+    sentences = unit(c)["sentences"]
+    sentences.append(
+        {
+            "id": "s.2",
+            "node": "basics.1",
+            "forms": {
+                APC_ORTH: {
+                    "text": "dar",
+                    "tokens": [{"surface": "dar", "lexeme": "dar"}],
+                    "reverse": "dar",
+                }
+            },
+            "translations": {"en": "a home"},
+        }
+    )
+    text = " ".join(words)
+    sentences.append(
+        {
+            "id": "s.gate",
+            "node": "basics.1",
+            "gate": True,
+            "forms": {
+                APC_ORTH: {
+                    "text": text,
+                    "tokens": [{"surface": w, "lexeme": w} for w in words],
+                    "reverse": text,
+                }
+            },
+            "translations": {"en": " and ".join(f"a {w}" for w in words)},
+        }
+    )
+
+
 def _apc_feature_value(c: Course) -> None:
     """A node of apc, which merges lexemes, introduces the past's feature value, where it should
     introduce perf-1sg, the lexeme that brings it (ADR 0159)."""
@@ -1599,6 +1641,14 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "form.pinned-differs": (
         "shereb's past 1sg pinned as shrobt, which no token writes.",
         m(_apc_pinned_differs, APC),
+    ),
+    "gate.missing": (
+        "bet, closed in this fixture, has one gate sentence where two directions are asked.",
+        m(lambda c: _apc_gates(c, ["bet"]), APC),
+    ),
+    "gate.circular": (
+        "bet and dar, both closed, have one gate sentence, which holds both.",
+        m(lambda c: _apc_gates(c, ["bet", "dar"]), APC),
     ),
     "form.redundant": (
         "shereb's past 1sg pinned as shrebt, which apc's rules give.",

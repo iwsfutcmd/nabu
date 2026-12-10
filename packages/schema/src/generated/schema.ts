@@ -1000,6 +1000,7 @@ export interface NabuSchemaIndex {
   readonly BundleNode: BundleNode;
   readonly BundleTag: BundleTag;
   readonly BundleSentence: BundleSentence;
+  readonly BundleGateTest: BundleGateTest;
   readonly BundleStory: BundleStory;
   readonly BundleStoryStep: BundleStoryStep;
   readonly BundleStoryLine: BundleStoryLine;
@@ -2422,6 +2423,12 @@ export interface BundleSentence {
   readonly tags?: readonly BundleTag[];
   readonly provenance: Provenance;
   readonly license: string;
+  /**
+   * A gate sentence's only (ADR 0173): what it can test, found by the compiler from its tokens against its track's lessons and stories. Absent on a gate sentence that tests nothing.
+   *
+   * @minItems 1
+   */
+  readonly tests?: readonly BundleGateTest[];
 }
 /**
  * Who says a sentence and who it is said to, where the target language marks it and the support language does not: a masculine or feminine you, a singular, dual or plural you, a speaker's gender on adjectives (Arabic jou3an / jou3ane). The prompt shows it when the learner writes the sentence in the target language, so the accept set holds only the forms that fit. A course should exercise every value its language marks, not one (ADR 0075).
@@ -2442,6 +2449,27 @@ export interface Persons {
    * How the addressee is spoken to, where the target language's "you" tells familiar from polite and the support language does not (ADR 0147 amendment of 2026-11-30): fa تو and شما, uz sen and siz, es tú and usted. Kept apart from a sentence's register (its style of speech): a polite "you" can be colloquial (شما خوبین؟). Plural address takes no value where the language has one plural for both (Latin American ustedes).
    */
   readonly address?: "familiar" | "polite";
+}
+/**
+ * One thing a gate sentence tests (ADR 0173): a rule's atom or a bound lexeme on a word the track's lessons and stories never write with it (`host`), a spelling's or reading's atom at a new site in its host's form, or a closed-class lexeme (or its own allomorph) in a sentence never seen. Every other gated part of the sentence must be learned, but those in `ready` (a cycle: each of their gates holds this target), which may stand at ready; a part no gate tests stands at ready as well.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BundleGateTest".
+ */
+export interface BundleGateTest {
+  /**
+   * The atom or lexeme tested: lexeme:dat|after.endsIn=k, rule:uz-vowel-drop, spell:<profile>|…, reading:<scheme>|…, lexeme:abl.
+   */
+  readonly target: string;
+  readonly kind: "allomorph" | "rule" | "spell" | "reading" | "affix" | "closed" | "own";
+  /**
+   * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+   */
+  readonly host?: string;
+  /**
+   * @minItems 1
+   */
+  readonly ready?: readonly string[];
 }
 /**
  * A compiled story (Phase 6): its lines in every orthography of the course, translations and questions in every support language.

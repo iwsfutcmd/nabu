@@ -376,6 +376,22 @@ _LINTS = [
         "node: a gate tests what was taught, and teaches nothing.",
     ),
     Lint(
+        "gate.missing",
+        "warning",
+        5,
+        "In a course with gate sentences (ADR 0173), a target of a track's first pool (a rule's "
+        "atom, a bound lexeme, a closed-class lexeme) has fewer gate sentences testing it than "
+        "the directions its facets ask, or none that asks production.",
+    ),
+    Lint(
+        "gate.circular",
+        "info",
+        5,
+        "A target none of whose gates can open while every other part must be learned (ADR 0173 "
+        "§6): each holds a part whose gates hold the target. Those parts may stand at ready; a "
+        "sentence that breaks the cycle is better.",
+    ),
+    Lint(
         "curriculum.unused",
         "warning",
         5,

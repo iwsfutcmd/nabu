@@ -4483,6 +4483,29 @@ class BundleTag3(BaseModel):
     variety: LangTag
 
 
+class BundleGateTest(BaseModel):
+    """
+    One thing a gate sentence tests (ADR 0173): a rule's atom or a bound lexeme on a word the track's lessons and stories never write with it (`host`), a spelling's or reading's atom at a new site in its host's form, or a closed-class lexeme (or its own allomorph) in a sentence never seen. Every other gated part of the sentence must be learned, but those in `ready` (a cycle: each of their gates holds this target), which may stand at ready; a part no gate tests stands at ready as well.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    target: Annotated[
+        str,
+        Field(
+            description="The atom or lexeme tested: lexeme:dat|after.endsIn=k, rule:uz-vowel-drop, spell:<profile>|…, reading:<scheme>|…, lexeme:abl."
+        ),
+    ]
+    kind: Literal["allomorph", "rule", "spell", "reading", "affix", "closed", "own"]
+    host: Annotated[
+        LexemeId | None,
+        Field(description="The word it is tested on, where its gate needs a new host."),
+    ] = None
+    ready: Annotated[list[str] | None, Field(min_length=1)] = None
+
+
 class BundleTrack(BaseModel):
     """
     A track (ADR 0162): its id, kind and names, and its units' ids in path order.
@@ -7737,6 +7760,13 @@ class BundleSentence(BaseModel):
     ] = None
     provenance: Provenance
     license: str
+    tests: Annotated[
+        list[BundleGateTest] | None,
+        Field(
+            description="A gate sentence's only (ADR 0173): what it can test, found by the compiler from its tokens against its track's lessons and stories. Absent on a gate sentence that tests nothing.",
+            min_length=1,
+        ),
+    ] = None
 
 
 class Character(BaseModel):

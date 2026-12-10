@@ -1044,6 +1044,10 @@ def compile_course(
                 f"{' '.join(r.outside)} outside its script: not shipped",
                 ctx.lang.loc(r.lexeme),
             )
+    # ---- the gate pool's analysis (ADR 0173), where the course has gate sentences
+    from nabu.compiler.gates import gate_units
+
+    gate_units(ctx, course, units, compiled)
     aliases = course_file.parent / "aliases.yaml"
     if aliases.is_file():
         compiled.aliases = yaml.safe_load(aliases.read_text(encoding="utf-8"))

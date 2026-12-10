@@ -545,7 +545,7 @@ def atoms_command(
     import json
 
     from nabu.analyzers import analyzers_by_tool
-    from nabu.atoms import format_report, report, summary
+    from nabu.atoms import format_report, report, scheme_relations, summary
     from nabu.compiler import compile_course, load_profiles
     from nabu.corecli import CoreCli
 
@@ -557,7 +557,7 @@ def atoms_command(
                 typer.echo(d.format(), err=True)
             typer.echo(f"✗ {course}: does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
-        schemes, answers = _scheme_relations()
+        schemes, answers = scheme_relations()
         result = report(
             course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes, answers
         )
@@ -567,24 +567,6 @@ def atoms_command(
         json_out.write_text(
             json.dumps(summary(result), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
-
-
-def _scheme_relations() -> tuple[dict[str, str], dict[str, str]]:
-    """Each reading scheme stating `of`: the orthography it reads, and the profile its answers
-    are graded by (`answer`), for the atoms report."""
-    import yaml
-
-    from nabu.paths import REPO
-
-    of: dict[str, str] = {}
-    answer: dict[str, str] = {}
-    for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml")):
-        d = yaml.safe_load(f.read_text(encoding="utf-8"))
-        if d.get("of"):
-            of[str(d["id"])] = str(d["of"])
-            if d.get("answer"):
-                answer[str(d["id"])] = str(d["answer"])
-    return of, answer
 
 
 @app.command("gates")
@@ -598,7 +580,7 @@ def gates_command(
     atoms; the pool holds at least a sentence per target, direction and pass. Atoms with no new
     host, or one, are listed: the course needs words for them. Reports only."""
     from nabu.analyzers import analyzers_by_tool
-    from nabu.atoms import report
+    from nabu.atoms import report, scheme_relations
     from nabu.compiler import compile_course, load_profiles
     from nabu.corecli import CoreCli
     from nabu.gates import format_needs, measure
@@ -611,7 +593,7 @@ def gates_command(
                 typer.echo(d.format(), err=True)
             typer.echo(f"✗ {course}: does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
-        schemes, answers = _scheme_relations()
+        schemes, answers = scheme_relations()
         result = report(
             course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes, answers
         )

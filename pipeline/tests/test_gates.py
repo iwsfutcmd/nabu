@@ -4,12 +4,14 @@ unit's `gates`: never among its sentences or its node's, never counted as a less
 from __future__ import annotations
 
 import copy
+import shutil
 from pathlib import Path
 from typing import Any
 
 import yaml
 
 from nabu import yamlio
+from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import compile_course, load_profiles
 from nabu.compiler.release import release
 
@@ -67,3 +69,97 @@ def test_a_gate_sentence_teaches_nothing(core_cli: CoreCli, tmp_path: Path) -> N
     assert "gate.new-part" in [d.lint for d in diags.items]
     assert "curriculum.unused" in [d.lint for d in diags.items]
     assert compiled is None
+
+
+# The dative's -ka on mushuk, which no lesson or story of the closed-first track writes: a gate
+# sentence after cv03 (mushuk in cv02; Menga suv bering in cv03).
+MUSHUK: dict[str, Any] = {
+    "id": "s.cv03.gate.1",
+    "node": "uz.cv03.bread",
+    "gate": True,
+    "tags": [{"persons": {"addressee": "sg", "address": "polite"}}],
+    "forms": {
+        "uz-Latn/standard": {
+            "text": "Mushukka suv bering.",
+            "tokens": [
+                {
+                    "surface": "Mushukka",
+                    "lexemes": [
+                        {"lexeme": "mushuk", "surface": "Mushuk", "base": True},
+                        {"lexeme": "dat", "surface": "ka"},
+                    ],
+                },
+                {"surface": "suv", "lexemes": [{"lexeme": "suv", "base": True}, {"lexeme": "nom"}]},
+                {
+                    "surface": "bering",
+                    "lexemes": [
+                        {"lexeme": "bermoq", "surface": "ber", "base": True},
+                        {"lexeme": "imp", "surface": "ing"},
+                    ],
+                },
+            ],
+            "reverse": "Mushukka suv bering",
+        },
+        "uz-Cyrl/standard": {
+            "text": "Мушукка сув беринг.",
+            "tokens": [
+                {
+                    "surface": "Мушукка",
+                    "lexemes": [
+                        {"lexeme": "mushuk", "surface": "Мушук", "base": True},
+                        {"lexeme": "dat", "surface": "ка"},
+                    ],
+                },
+                {"surface": "сув", "lexemes": [{"lexeme": "suv", "base": True}, {"lexeme": "nom"}]},
+                {
+                    "surface": "беринг",
+                    "lexemes": [
+                        {"lexeme": "bermoq", "surface": "бер", "base": True},
+                        {"lexeme": "imp", "surface": "инг"},
+                    ],
+                },
+            ],
+            "reverse": "Мушукка сув беринг",
+        },
+    },
+    "translations": {"en": "Give the cat water.\nGive water to the cat.\nGive the cat some water."},
+    "provenance": {"author": "llm:claude@gates-test", "status": "draft"},
+}
+
+
+def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Path) -> None:
+    """ADR 0173 §6-7 on uz: the gate tests -ka on a new host; the pool's other targets are
+    missing; the compiler ships what it tests."""
+    repo = Path(__file__).resolve().parents[2]
+    course = tmp_path / "courses" / "uz"
+    shutil.copytree(repo / "courses" / "uz", course, ignore=shutil.ignore_patterns("audio"))
+    (tmp_path / "lexicons").symlink_to(repo / "lexicons")
+    unit_file = course / "units" / "cv03.yaml"
+    unit = yaml.safe_load(unit_file.read_text(encoding="utf-8"))
+    unit["sentences"].append(MUSHUK)
+    unit_file.write_text(yamlio.dump(unit), encoding="utf-8")
+    diags, compiled = compile_course(
+        course, core_cli, load_profiles(), analyzers_by_tool(), audio=False
+    )
+    assert [d.format() for d in diags.items if d.severity == "error"] == []
+    assert compiled is not None
+    gate = next(s for u in compiled.units for s in u.gates or [])
+    tests = {t.target: t for t in gate.tests or []}
+    ka = tests["lexeme:dat|after.endsIn=k"]
+    assert ka.kind == "allomorph" and str(ka.host) == "lexeme:mushuk"
+    # suv and mushuk are open-class (no gate of theirs yet); bermoq is closed in uz (a light verb).
+    assert not {"lexeme:suv", "lexeme:mushuk"} & set(tests)
+    assert tests["lexeme:bermoq"].kind == "closed"
+    # The one sentence is each one's only gate: a cycle, each may stand at ready for the other.
+    assert tests["lexeme:bermoq"].ready == ["lexeme:dat|after.endsIn=k"]
+    assert ka.ready == ["lexeme:bermoq"]
+    assert {d.message.split(" ", 1)[0] for d in diags.items if d.lint == "gate.circular"} == {
+        "lexeme:bermoq",
+        "lexeme:dat|after.endsIn=k",
+    }
+    # One sentence is one direction of two: -ka on the closed-first track lacks its second.
+    assert any(
+        d.message.startswith("lexeme:dat|after.endsIn=k (closed-first): 1 gate sentence(s)")
+        for d in diags.items
+        if d.lint == "gate.missing"
+    )
