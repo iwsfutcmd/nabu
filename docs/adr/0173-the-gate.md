@@ -20,6 +20,9 @@
 
 ### 1. Three standings
 
+The gate is how one finishes learning an atom, a lexeme's or a rule's alike (the owner, 2026-12-10: "Each atom needs
+a gate, yes. The gate is now defined as how one finishes learning an atom, for lexemes or for rules.").
+
 Every atom (0172 §1: an allomorph, a rewrite branch, a spelling or reading rule's branch) and every lexeme atom (§5)
 stands in one of three, each a projection of the log, never stored:
 
@@ -52,9 +55,8 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
   than the card does; after "The dative was wrong" it says nothing new. The learner types the whole sentence; the
   grader is the ordinary one, literal against the accept set (ADR 0085's every order and variant).
 - **Understanding**: a separate gate card, another sentence never seen, shown in the target language, the learner
-  types its meaning, graded against its translations. A lexeme or atom is learned when both its gates are passed
-  (`GATE.passes` times each)
-  (REVIEW: whether understanding gates every atom, or only lexemes').
+  types its meaning, graded against its translations. Every atom, a lexeme's or a rule's, needs both: it is learned
+  when both its gates are passed (`GATE.passes` times each).
 - **It stands out** (the owner, 2026-12-10: "maybe a different color or something"): a gate card has its own
   colour (new tokens in both themes, their text pairings AA in tokens.test.ts; Themes notes) and, since colour
   alone tells no one who cannot see it, its own heading and an accessible name ("Test", a message in the catalogs).
@@ -87,8 +89,8 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
   - *both*: both of the above.
   - A miss the alignment cannot place (a sentence too far from any accepted answer to align) counts as the tested
     atom's (REVIEW).
-- Whether "something else" may name the part (a word, never its form) is open (REVIEW: the owner's answer named only
-  the two kinds).
+- "Something else" does not name the part (the owner, 2026-12-10: naming it "might be difficult from an
+  engineering perspective and may not give the learner much"). The bump practises it all the same.
 
 ### 3a. Names
 
@@ -187,8 +189,6 @@ as the reserve pool is big enough we should be OK."
 
 ## Open (REVIEW)
 
-- Whether understanding gates every atom, or only lexemes.
-- Whether "something else wrong" names the part.
 - `GATE.passes` above 1, once the simulation and real logs say so.
 - Whether re-confirmation needs a later local date.
 - `PACE.gateRetry`'s numbers.
