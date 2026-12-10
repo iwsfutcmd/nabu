@@ -14,6 +14,7 @@ from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import compile_course, load_profiles
 from nabu.compiler.release import release
+from nabu.gates import Found, GateSentence, _unmatched  # pyright: ignore[reportPrivateUsage]
 
 from .conftest import FIXTURES, CoreCli
 
@@ -157,9 +158,33 @@ def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Pa
         "lexeme:bermoq",
         "lexeme:dat|after.endsIn=k",
     }
-    # One sentence is one direction of two: -ka on the closed-first track lacks its second.
-    assert any(
-        d.message.startswith("lexeme:dat|after.endsIn=k (closed-first): 1 gate sentence(s)")
+    # One sentence serves one gate: of -ka's and bermoq's four, the matching fills one.
+    got = {
+        d.message.split(" ", 1)[0]: int(d.message.split(": ", 1)[1].split(" ", 1)[0])
         for d in diags.items
-        if d.lint == "gate.missing"
+        if d.lint == "gate.missing" and "(closed-first)" in d.message
+    }
+    assert got["lexeme:dat|after.endsIn=k"] + got["lexeme:bermoq"] == 1
+
+
+def test_a_sentence_serves_one_gate() -> None:
+    """A passed gate shows its sentence: the pool is matched, one sentence a slot. Three
+    sentences testing A and B fill three of their four slots; a fourth that tests A fills the
+    last, the augmenting path moving the first sentence over to B."""
+
+    def g(i: str, *targets: str, production: bool = True) -> GateSentence:
+        return GateSentence(
+            i, "main", production, [Found(t, "rule") for t in targets], set(targets)
+        )
+
+    both = ["production", "understanding"]
+    short = _unmatched([g("1", "A", "B"), g("2", "A"), g("3", "B")], ["A", "B"], both)
+    assert [(n, need) for _, n, need in short] == [(1, 2)]
+    assert (
+        _unmatched([g("1", "A", "B"), g("2", "A"), g("3", "B"), g("4", "A")], ["A", "B"], both)
+        == []
     )
+    # A production gate needs a sentence that asks production.
+    assert _unmatched(
+        [g("1", "A", production=False), g("2", "A", production=False)], ["A"], both
+    ) == [("A", 1, 2)]

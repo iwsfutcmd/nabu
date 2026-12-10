@@ -60,8 +60,8 @@ def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
     for track, target, have, need in found.missing:
         ctx.diags.report(
             "gate.missing",
-            f"{target} ({track}): {have} gate sentence(s) test it, {need} needed"
-            " (one a direction, one that asks production where it is asked)",
+            f"{target} ({track}): {have} gate sentence(s) of its own, {need} needed (one a"
+            " direction, one that asks production where it is asked; a sentence serves one gate)",
             first[track],
         )
     tests = {

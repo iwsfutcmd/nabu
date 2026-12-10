@@ -388,8 +388,9 @@ _LINTS = [
         "warning",
         5,
         "In a course with gate sentences (ADR 0173), a target of a track's first pool (a rule's "
-        "atom, a bound lexeme, a closed-class lexeme) has fewer gate sentences testing it than "
-        "the directions its facets ask, or none that asks production.",
+        "atom, a bound lexeme, a closed-class lexeme) cannot have a gate sentence of its own for "
+        "each direction its facets ask, one that asks production: a passed gate shows its "
+        "sentence, so a sentence serves one gate (a matching over the pool).",
     ),
     Lint(
         "gate.circular",

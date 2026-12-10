@@ -209,7 +209,7 @@ class GateSentence:
 @dataclass
 class Analysis:
     gates: list[GateSentence]
-    #: (track, target, gate sentences that test it, how many it needs).
+    #: (track, target, gate sentences matched to it, each serving one gate, how many it needs).
     missing: list[tuple[str, str, int, int]]
     #: (track, target): no gate of it can open while every other part must be learned.
     circular: list[tuple[str, str]]
@@ -340,6 +340,47 @@ def analyse(
     return _settle(gates, needs, targets)
 
 
+def _unmatched(
+    gates: list[GateSentence], targets: list[str], directions: list[str]
+) -> list[tuple[str, int, int]]:
+    """The targets whose gates cannot all be given sentences of their own (§7): a passed gate
+    shows its sentence, so a sentence serves one gate, one direction of one target, once. Each
+    target needs a sentence per direction and pass, a production gate one that asks production;
+    a maximum matching of those slots to the pool's sentences (augmenting paths) says which stay
+    empty. Each such target with the sentences it got and the number it needs."""
+    slots = [(t, d) for t in targets for d in directions for _ in range(PASSES)]
+    testing: dict[str, list[int]] = defaultdict(list)
+    for i, g in enumerate(gates):
+        for f in g.tests:
+            testing[f.target].append(i)
+    fits = [[i for i in testing[t] if d != "production" or gates[i].production] for t, d in slots]
+    held: dict[int, int] = {}  # sentence -> slot
+    for slot in range(len(slots)):
+        came: dict[int, int | None] = {}  # sentence reached -> the sentence before it on the path
+        frontier = [(i, None) for i in fits[slot]]
+        end: int | None = None
+        while frontier and end is None:
+            nxt: list[tuple[int, int | None]] = []
+            for i, before in frontier:
+                if i in came:
+                    continue
+                came[i] = before
+                if i not in held:
+                    end = i
+                    break
+                nxt += [(j, i) for j in fits[held[i]] if j not in came]
+            frontier = nxt
+        # The path back from the free sentence: each on it takes the slot the one before it held.
+        at = end
+        while at is not None:
+            before = came[at]
+            held[at] = slot if before is None else held[before]
+            at = before
+    got = Counter(slots[k][0] for k in held.values())
+    need = len(directions) * PASSES
+    return [(t, got[t], need) for t in targets if got[t] < need]
+
+
 def _settle(
     gates: list[GateSentence], needs: Needs, targets: Mapping[str, Mapping[str, str]]
 ) -> Analysis:
@@ -369,12 +410,7 @@ def _settle(
                         f.ready = sorted((g.involved & stuck) - {target})
     missing: list[tuple[str, str, int, int]] = []
     if gates:
-        need = len(needs.directions) * PASSES
-        production = "production" in needs.directions
         for track, mine in targets.items():
             on = [g for g in gates if g.track == track]
-            for target in sorted(mine):
-                by = [g for g in on if any(f.target == target for f in g.tests)]
-                if len(by) < need or (production and not any(g.production for g in by)):
-                    missing.append((track, target, len(by), need))
+            missing += [(track, *m) for m in _unmatched(on, sorted(mine), needs.directions)]
     return Analysis(gates, missing, circular)

@@ -213,8 +213,9 @@ as the reserve pool is big enough we should be OK."
    texts never write with it, a spelling's or reading's atom at a new site, a closed-class lexeme or its own
    allomorph), each test the parts that may stand at ready for it (a fixed point over the pool finds the targets no
    gate can open while every other part must be learned; their gates let one another stand at ready, `gate.circular`,
-   info); `gate.missing` (a warning) names each first-pool target with fewer gate sentences than directions, or none
-   that asks production. A part no gate tests stands at ready by core's own reading of the pool.
+   info); `gate.missing` (a warning) names each first-pool target that cannot have a gate sentence of its own per
+   direction, one that asks production: a passed gate shows its sentence, so a sentence serves one gate, and the
+   pool is matched to the slots (augmenting paths), never counted per target. A part no gate tests stands at ready by core's own reading of the pool.
 3. Core: standings, the gate template, the bump and the retry; the simulation.
 4. UI; then uz.
 
