@@ -1,0 +1,165 @@
+# 0173. The gate: learned only by producing a sentence never seen
+
+- Status: Proposed (nothing here is built)
+- Date: 2026-12-10
+- Builds on [0172](0172-knowing-a-rule.md) (atoms; shown on a new pair; established on two hosts; a lexeme's full
+  knowledge derived), [0100](0100-known-words.md) (known: a first try right on a later local date),
+  [0105](0105-learning-pace.md) (the pace bands), [0171](0171-composed-sentences.md) (composed sentences), 0085
+  (accept sets take every form whose translation would be the prompt). Amends 0172 §2-§4: what 0172 calls known
+  becomes "ready", and "learned" is only the gate's.
+- The owner, 2026-12-10: the standard cards stay as they are, presenting a lexeme or rule in various ways, "but the
+  lexeme itself or the rule itself is not fully learned until the user is given an entirely novel card or an
+  entirely novel scenario of it, and they have to produce it completely with no hints other than what the sentence
+  is supposed to mean", perhaps with a hint such as "kitab patterns with kalb for case". "If they get it wrong, it
+  doesn't actually show them the right answer. The idea is this is sort of a gateway test." "They should know all
+  of the parts, they should have seen all of the parts of it, and ideally have actually counted as knowing all of
+  the atoms in there with the exception of the one that's being tested for." Understanding is tested separately,
+  on another sentence never seen.
+
+## Decision (proposed; the owner's rulings of 2026-12-10 in it)
+
+### 1. Three standings
+
+Every atom (0172 §1: an allomorph, a rewrite branch, a spelling or reading rule's branch) and every lexeme atom (§5)
+stands in one of three, each a projection of the log, never stored:
+
+1. **Practising**: the ordinary cards (meet, tell apart, choose, build, type, listen, read), as now. They build
+   memory (FSRS) and never complete anything.
+2. **Ready**: 0172's "established" for a rule's atom (shown on two hosts, each on a later local date), 0100's
+   "known" for a lexeme atom. Only now may the gate be offered.
+3. **Learned**: the gate passed (§2). Nothing else gives it.
+
+A rule is learned when every atom of it the course teaches is; a lexeme when every one of its forms the course
+teaches is (§5). Memory and scheduling go on as before under all three: learned is a milestone, not the end of review.
+
+### 2. The gate card
+
+- **A sentence the learner has never seen** in the target language (the fold's `seen`, every sentence the log has
+  displayed). The tested atom stands on a host the learner has never seen it on (0172 §2's new pair), or, for a
+  lexeme atom, in a sentence never seen.
+- **It says what it tests.** "This tests: the dative after k (-qa)"; "This tests: the forms of män". Names are
+  derived (0172 ruling 2), worded in the support language through the catalogs; never the form itself.
+- **Production**: the meaning (the sentence's English, its first accept-set line) and the tested word's base, and at
+  most one hint: an analogy, a word the learner has learned that the atom treats alike ("qishloq goes like
+  park"; the owner's "kitab patterns with kalb"), named, never shown in the tested form. The learner types the whole
+  sentence; the grader is the ordinary one, literal against the accept set (ADR 0085's every order and variant).
+- **Understanding**: a separate gate card, another sentence never seen, shown in the target language, the learner
+  types its meaning, graded against its translations. A lexeme or atom is learned when both its gates are passed
+  (REVIEW: whether understanding gates every atom, or only lexemes').
+- **Nothing reveals the answer, under any circumstance** (the owner): no right answer in feedback, no clip once
+  answered (0064's `useSayWhenAnswered` is off), no tap-for-gloss, no word bank or options, no ruby on the tested
+  word, no correction form that shows the sentence, and the sentence never enters the mistakes to practise
+  (`practicableMistakes`) or the session-end summary. The card is not asked again in its session.
+- **A claim still works** ("My answer should be accepted", the judge where AI is on): a learner must never be held
+  back by a gap in an accept set. An accepted claim revises the outcome to passed (0113). `nabu reports promote`
+  adds it as for any sentence.
+
+### 3. After the answer
+
+- **Passed**: it says what was learned, by name ("You've learned the dative after k"; and where that completes one,
+  "You now know every form of qishloq", "You know the dative": the rule or lexeme it finishes). No sentence shown
+  beyond what the learner typed.
+- **Missed**: it says which of two things went wrong, never what is right (the owner: "you got the thing being
+  tested for wrong, and/or you got something else wrong"):
+  - *the tested atom*: the grade's alignment puts a competitor (or nothing) where the atom stands (0172 §2: the miss
+    counts against the atom put in its place). The atom returns to practising its memory as any miss does, and the
+    gate waits a delay set by the learner's pace band (§4).
+  - *something else*: any other part the alignment pins (a lexeme, another atom, a spelling, the order). Each such
+    part is bumped: its memory takes the miss, it is due at once, and the planner puts a card for it first in the
+    next session that can afford one. Its learned (or ready) standing is suspended until an ordinary card shows it
+    again (a first try right after the miss; REVIEW whether on a later local date, as 0100). The gate comes back
+    once every suspended part is re-confirmed.
+  - *both*: both of the above.
+  - A miss the alignment cannot place (a sentence too far from any accepted answer to align) counts as the tested
+    atom's (REVIEW).
+- Whether "something else" may name the part (a word, never its form) is open (REVIEW: the owner's answer named only
+  the two kinds).
+
+### 4. When a gate comes back
+
+- A missed sentence is not used up: the learner never saw its target text (the owner, 2026-12-10). It may come
+  again; another sentence is preferred where the pool has one, so a retry is not a guess against a remembered
+  wrong answer.
+- After a miss of the tested atom: a delay in local days from the pace band (`PACE.gateRetry`: consolidate 3, steady
+  2, accelerate 1; REVIEW, tuned only against the simulation, as `PACE` is), and the atom ready again (a miss in
+  practice in between keeps it waiting).
+- A sentence is used up for production once the learner has seen it in the target language: an understanding gate
+  shows it, and a passed production gate shows the learner's own text.
+
+### 5. A lexeme's atoms are taught as rules are
+
+The owner: "The atoms of a lexeme should be taught in the same way as rules. A lexeme is learned once all of its
+forms are learned." A lexeme's atoms are what it lists (0172 §1): its own form, a stored or pinned form, its own
+allomorphs (män's meṉ-, maṉ-; su's fleeting y; apc's teens). Each is practised, made ready and gated as a rule's
+atom is, but needs no second host: knowing it is memory of the lexeme, not generalization, so ready is 0100's known
+and the gate's novelty is the sentence. This answers 0172's open question (b): a base's own alternation is the
+lexeme's atom, gated with it.
+
+A form is learned when every atom that makes it is (the lexeme's own and the rules'); a lexeme when every form the
+course teaches is (0172 §3, its derivation unchanged).
+
+### 6. The other parts of a gate sentence
+
+The owner, 2026-12-10: ideally learned, optionally ready "if we've gone circular".
+
+- Every part of the sentence but the tested atom must be learned, and not suspended (§3).
+- **Circular** is when waiting can never meet that: each gate sentence for an atom contains a part whose every gate
+  sentence contains the atom (or a longer cycle). Whether a cycle exists depends on the course's gate sentences
+  alone, never on the learner, so the compiler works it out per course: each gate sentence ships with the parts
+  that may stand at ready (`gate.ready`), and every cycle is reported (`gate.circular`, info) so the course can add
+  a sentence that breaks it (0172's ruling: the course gains sentences, never the rule bends). At the start nothing
+  is learned: the first gates are those the analysis opens first.
+- **Not yet** (a part simply not learned yet) is waited for.
+
+### 7. Where gate sentences come from
+
+The owner: "Sentences can come from the reserve pool or the composer. The composer makes things easier, but as long
+as the reserve pool is big enough we should be OK."
+
+- **The reserve pool**: sentences a unit marks `gate: true`, compiled as any sentence (every orthography, accept
+  sets, provenance), never shown by a lesson, a story, review, a word bank, a distractor or the Data page's lessons
+  view: only by a gate. Big enough means each atom and lexeme atom the course teaches has, on each track, a gate
+  sentence in each direction its facets allow, whose other parts the track teaches by then; a second where it can,
+  for retries (`gate.missing`, a warning, then an error once a course is converted). A pool sentence pins its tested
+  atoms nowhere: the compiler finds every atom it can test from its tokens.
+- **The composer** (0171) adds sentences once a composed sentence carries its meaning in the support language; until
+  then it serves no gate (its Leipzig glosses would give the answer away).
+- Release builds keep the pool as they keep lessons (reviewed only).
+
+### 8. What it needs
+
+- **Compiler**: the pool; per gate sentence the atoms it can test, on which hosts, and its `gate.ready` parts;
+  `gate.missing`, `gate.circular`; the bundle carries them (a format raise).
+- **Core**: the fold's standings (practising, ready, learned, suspended; the gate's retry date), from events as they
+  are (a gate is a template; its outcome's parts and labels already say what was missed); the planner's gate slot
+  (a session offers a gate where one is open and it can afford one; never in placement); the bump of §3; the
+  analogy hint, chosen from the learner's learned hosts of the atom (0172 §4's meet data); a simulated learner that
+  generalizes (0172 §6).
+- **UI**: the gate card in both directions, its feedback without the answer, the learned message; MF2 messages for
+  each; nothing that renders the tested sentence after the answer.
+
+### 9. Order of work
+
+1. Measure: per course and track, the gate sentences the pool needs (atoms × directions, and the cycles), chg and
+   uz first.
+2. chg's pool, drafted and compiled (its lints green); then the compiler's analysis.
+3. Core: standings, the gate template, the bump and the retry; the simulation.
+4. UI; then uz.
+
+## Consequences
+
+- "Learned" means one thing everywhere: produced and understood, unaided, in a sentence never seen. The word list,
+  progress and the course page can count it.
+- Courses grow a reserve pool: a unit's worth of sentences per track at least, written so that every taught atom can
+  be tested.
+- A learner who never meets a gate's conditions never learns anything: the cycle analysis and the pool lint are what
+  keep that from happening, and the simulation must show every atom reaching learned on every course's path.
+- The gate's delay and the bump make missing a gate cheap and informative without ever handing over the answer.
+
+## Open (REVIEW)
+
+- Whether understanding gates every atom, or only lexemes.
+- Whether "something else wrong" names the part.
+- Whether re-confirmation needs a later local date.
+- `PACE.gateRetry`'s numbers.
+- A miss the alignment cannot place counted as the tested atom's.
