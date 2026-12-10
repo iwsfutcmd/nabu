@@ -949,6 +949,27 @@ def _apc_pinned_differs(c: Course) -> None:
 DAR = "\u062f\u0627\u0631"  # dar, a house
 
 
+def _seen_gate(c: Course) -> None:
+    unit(c)["sentences"].append(
+        {
+            "id": "s.gate.1",
+            "node": "basics.1",
+            "gate": True,
+            "forms": {
+                "uz-Latn/standard": {
+                    "text": "Salom, talaba.",
+                    "tokens": [
+                        {"surface": "Salom", "lexeme": "salom"},
+                        {"surface": "talaba", "lexeme": "talaba"},
+                    ],
+                    "reverse": "Salom, talaba",
+                }
+            },
+            "translations": {"en": "Hello, student."},
+        }
+    )
+
+
 def _apc_gates(c: Course, words: list[str]) -> None:
     """apc's nouns closed (a fixture's choice), dar taught beside bet, and a gate sentence
     writing `words` (ADR 0173)."""
@@ -1516,6 +1537,11 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "gate.new-part": (
         "Men talabaman, the only sentence with the copula's rule, is a gate sentence (ADR 0173).",
         m(set_(["units", 0, "sentences", 3, "gate"], True)),
+    ),
+    "gate.seen": (
+        "The gate sentence Salom, talaba. says what the lesson sentence Salom, talaba! says: the "
+        "same lexemes in the same order, its punctuation aside (ADR 0173).",
+        m(_seen_gate),
     ),
     "curriculum.one-gender": (
         "The only sentence that names its speaker has a man speaking (ADR 0075).",

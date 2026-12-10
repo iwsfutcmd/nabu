@@ -1,10 +1,14 @@
 """The gate pool's analysis (ADR 0173 §6, §7), for a course with gate sentences: what each tests
 (shipped as its `tests`), the cycles (`gate.circular`) and what the pool lacks (`gate.missing`).
-The analysis is nabu.gates'; this applies it to a compiled course."""
+The analysis is nabu.gates'; this applies it to a compiled course. And that no gate sentence is
+one the learner can have seen (`gate.seen`)."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any, cast
+
+from pydantic import BaseModel
 
 from nabu.atoms import report, scheme_relations
 from nabu.gates import analyse, measure
@@ -84,3 +88,82 @@ def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
         )
         for u in compiled.units
     ]
+
+
+def _said(tokens: list[dict[str, Any]]) -> tuple[object, ...]:
+    """What a text says, as the lexemes each word writes (with what is merged into each and the
+    values chosen there) and the numbers and symbols it writes: never its letters, case or
+    punctuation, so a gate cannot pass by a capital or a comma alone."""
+    words: list[object] = []
+    for t in tokens:
+        kind = t.get("kind")
+        if kind in ("punct", "space"):
+            continue
+        written: list[dict[str, Any]] = t.get("lexemes") or (
+            [{"lexeme": t["lexeme"], "feats": t.get("feats")}] if t.get("lexeme") else []
+        )
+        if kind != "lexical" or not written:
+            words.append(t.get("surface"))
+            continue
+        lexemes: list[object] = []
+        for w in written:
+            merged: list[str] = w.get("merged") or []
+            feats: dict[str, str] = w.get("feats") or {}
+            lexemes.append((w.get("lexeme"), tuple(sorted(merged)), tuple(sorted(feats.items()))))
+        words.append(tuple(lexemes))
+    return tuple(words)
+
+
+def _texts(node: object) -> list[tuple[str, tuple[object, ...]]]:
+    """Every text under a part of a unit, per orthography: (orthography, what it says)."""
+    out: list[tuple[str, tuple[object, ...]]] = []
+    if isinstance(node, dict):
+        d = cast("dict[str, Any]", node)
+        if isinstance(d.get("tokens"), list) and d.get("orthography"):
+            out.append((str(d["orthography"]), _said(d["tokens"])))
+        else:
+            for v in d.values():
+                out += _texts(v)
+    elif isinstance(node, list):
+        for v in cast("list[object]", node):
+            out += _texts(v)
+    return out
+
+
+def _dumped(x: Sequence[BaseModel] | None) -> list[dict[str, Any]]:
+    """A list of models as JSON, or none."""
+    return [m.model_dump(mode="json", by_alias=True, exclude_none=True) for m in x or []]
+
+
+def seen_gates(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
+    """`gate.seen`: a gate sentence that says, in some orthography, what a lesson sentence, a story
+    line (its options too), a composed sentence or an earlier gate says. Over the whole course,
+    every track: a learner may change tracks."""
+    if not any(u.gates for u in compiled.units):
+        return
+    shown: dict[tuple[str, tuple[object, ...]], str] = {}
+    for u in compiled.units:
+        for s in _dumped(u.sentences) + _dumped(u.composed):
+            for said in _texts(s["forms"]):
+                shown.setdefault(said, s["id"])
+        for story in _dumped(u.stories):
+            for said in _texts(story["steps"]):
+                shown.setdefault(said, story["id"])
+    where = {
+        s.id: unit.doc.loc("sentences", si)
+        for unit in units
+        for si, s in enumerate(unit.source.sentences)
+        if s.gate
+    }
+    for u in compiled.units:
+        for g in _dumped(u.gates):
+            said = _texts(g["forms"])
+            match = next((shown[x] for x in said if x in shown), None)
+            if match is not None:
+                ctx.diags.report(
+                    "gate.seen",
+                    f"{g['id']} says what {match} says: a gate is a sentence never seen",
+                    where[g["id"]],
+                )
+            for x in said:
+                shown.setdefault(x, g["id"])

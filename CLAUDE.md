@@ -1374,7 +1374,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - A gate sentence (`gate: true` on a unit's sentence) is the reserve pool a learner finishes learning by: it compiles
   as any sentence but ships in its unit's `gates` (bundle format 14), never in `sentences` or a node's, and no story
   option comes from one. It teaches nothing (`gate.new-part`: every part a lesson of its track uses by its node) and
-  is no lesson's use. Never show one outside a gate. Core reads none yet.
+  is no lesson's use, and says nothing a lesson, story line, composed sentence or earlier gate says (`gate.seen`: the
+  same lexemes in the same order, any track). Never show one outside a gate. Core reads none yet.
 - In a course with gate sentences the compiler analyses the pool (nabu.gates `analyse`, over the atoms report): each
   ships its `tests` (target, kind, the new host, the parts that may stand at ready in a cycle); `gate.missing`
   (warning) and `gate.circular` (info) say what the pool lacks. A part no gate tests stands at ready.

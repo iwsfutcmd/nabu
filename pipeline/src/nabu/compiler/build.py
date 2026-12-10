@@ -1045,8 +1045,9 @@ def compile_course(
                 ctx.lang.loc(r.lexeme),
             )
     # ---- the gate pool's analysis (ADR 0173), where the course has gate sentences
-    from nabu.compiler.gates import gate_units
+    from nabu.compiler.gates import gate_units, seen_gates
 
+    seen_gates(ctx, units, compiled)
     gate_units(ctx, course, units, compiled)
     aliases = course_file.parent / "aliases.yaml"
     if aliases.is_file():

@@ -167,7 +167,9 @@ as the reserve pool is big enough we should be OK."
   Built (2026-12-10, bundle format 14): a sentence marked `gate: true` compiles with its unit's sentences (every lint
   they pass) and ships in the unit's `gates`, never in its `sentences` or a node's, so no reader of lessons sees one;
   story options never come from one; it counts as no lesson's use of a part (`curriculum.unused`), and is held after
-  its node's lessons to what they have used (`gate.new-part`, an error: a gate teaches nothing); a release keeps a
+  its node's lessons to what they have used (`gate.new-part`, an error: a gate teaches nothing); none may say what a
+  lesson sentence, a story line, a composed sentence or an earlier gate says, the same lexemes in the same order in
+  some orthography, punctuation and capitals aside, across every track (`gate.seen`, an error); a release keeps a
   reviewed one on a node that ships.
 - **Written by hand first** (the owner, 2026-12-10: "let's write by hand first"), the composer after. The first
   pools gate rule atoms (morphology, spelling and reading), bound lexemes and the closed-class lexemes (language.yaml's

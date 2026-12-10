@@ -376,6 +376,14 @@ _LINTS = [
         "node: a gate tests what was taught, and teaches nothing.",
     ),
     Lint(
+        "gate.seen",
+        "error",
+        5,
+        "A gate sentence (ADR 0173) says what a lesson sentence, a story line, a composed "
+        "sentence or another gate says: the same lexemes in the same order in some orthography. "
+        "A gate is a sentence the learner has never seen.",
+    ),
+    Lint(
         "gate.missing",
         "warning",
         5,
