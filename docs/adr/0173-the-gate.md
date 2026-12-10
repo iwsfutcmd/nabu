@@ -84,9 +84,11 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
   - *something else*: any other part the alignment pins (a lexeme, another atom, a spelling, the order). Each such
     part is bumped: its memory takes the miss, it is due at once, and the planner puts a card for it first in the
     next session that can afford one. Its learned (or ready) standing is suspended until ordinary cards re-confirm
-    it: `GATE.reconfirm` first tries right on cards crediting it since the miss, on any day (the owner, 2026-12-10:
-    "Reconfirming doesn't need a later day, just some number of cards"); a miss on it in between starts the count
-    again. `GATE.reconfirm` is a setting beside `GATE.passes`, 2 to begin with (REVIEW). The gate comes back once
+    it: `GATE.reconfirm` first tries right since the miss, on any day (the owner, 2026-12-10: "Reconfirming doesn't
+    need a later day, just some number of cards"), on cards where the learner produces it (typed or built: 0172 §2's
+    "supplied"; a choice card practises it and counts for nothing here, since a guess passes one); a miss on it in
+    between starts the count again. `GATE.reconfirm` is a setting beside `GATE.passes`, 1 to begin with (the owner,
+    the same day). The gate comes back once
     every suspended part is re-confirmed.
   - *both*: both of the above.
   - A miss the alignment cannot place (a sentence too far from any accepted answer to align) counts as both (the
@@ -193,5 +195,5 @@ as the reserve pool is big enough we should be OK."
 ## Open (REVIEW)
 
 - `GATE.passes` above 1, once the simulation and real logs say so.
-- `GATE.reconfirm`'s number.
+- `GATE.reconfirm` above 1, if one production card proves too little.
 - `PACE.gateRetry`'s numbers.
