@@ -27,7 +27,11 @@ stands in one of three, each a projection of the log, never stored:
    memory (FSRS) and never complete anything.
 2. **Ready**: 0172's "established" for a rule's atom (shown on two hosts, each on a later local date), 0100's
    "known" for a lexeme atom. Only now may the gate be offered.
-3. **Learned**: the gate passed (§2). Nothing else gives it.
+3. **Learned**: the gate passed `GATE.passes` times (§2), each on a different sentence never seen, each on a later
+   local date than the last (0100's rule). Nothing else gives it. The owner, 2026-12-10: start with one ("I want to
+   start this with only one gate needed for learning"), but "we'll probably want that to be a higher number, so
+   let's make that variable". `GATE.passes` is one setting in core (beside `PACE`), 1 to begin with, raised only
+   against the simulation and real logs (REVIEW); every count of passes reads it, never a literal.
 
 A rule is learned when every atom of it the course teaches is; a lexeme when every one of its forms the course
 teaches is (§5). Memory and scheduling go on as before under all three: learned is a milestone, not the end of review.
@@ -43,12 +47,18 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
   analogy, a word the learner has learned that the atom treats alike, worded "*qishloq* works like *park*" (the
   owner, 2026-12-10; first "kitab patterns with kalb"), never shown in the tested form. Both words are quoted text
   of the course's orthography (ADR 0161: a token's `quote`, set apart in its face and direction), so a word spelled
-  like an English one (uz *park*) is never read as English. REVIEW: when it is shown. It names the tested word, so
-  before the first try it says more than the card does; after a miss of the tested rule ("The dative was wrong")
-  it says nothing new. The learner types the whole sentence; the grader is the ordinary one, literal against the accept set (ADR 0085's every order and variant).
+  like an English one (uz *park*) is never read as English. **Shown only on the retry after a miss of the tested
+  rule** (the owner, 2026-12-10: "retry only"): it names the tested word, so before the first try it would say more
+  than the card does; after "The dative was wrong" it says nothing new. The learner types the whole sentence; the
+  grader is the ordinary one, literal against the accept set (ADR 0085's every order and variant).
 - **Understanding**: a separate gate card, another sentence never seen, shown in the target language, the learner
   types its meaning, graded against its translations. A lexeme or atom is learned when both its gates are passed
+  (`GATE.passes` times each)
   (REVIEW: whether understanding gates every atom, or only lexemes').
+- **It stands out** (the owner, 2026-12-10: "maybe a different color or something"): a gate card has its own
+  colour (new tokens in both themes, their text pairings AA in tokens.test.ts; Themes notes) and, since colour
+  alone tells no one who cannot see it, its own heading and an accessible name ("Test", a message in the catalogs).
+  In the visual matrix (LTR, RTL, vertical) and the dark pass like every card.
 - **Nothing reveals the answer, under any circumstance** (the owner): no right answer in feedback, no clip once
   answered (0064's `useSayWhenAnswered` is off), no tap-for-gloss, no word bank or options, no ruby on the tested
   word, no correction form that shows the sentence, and the sentence never enters the mistakes to practise
@@ -153,7 +163,8 @@ as the reserve pool is big enough we should be OK."
   (a session offers a gate where one is open and it can afford one; never in placement); the bump of §3; the
   analogy hint, chosen from the learner's learned hosts of the atom (0172 §4's meet data); a simulated learner that
   generalizes (0172 §6).
-- **UI**: the gate card in both directions, its feedback without the answer, the learned message; MF2 messages for
+- **UI**: the gate card in both directions, its own colour tokens and heading, its feedback without the answer, the
+  hint on a retry, the learned message; MF2 messages for
   each; nothing that renders the tested sentence after the answer.
 
 ### 9. Order of work
@@ -178,7 +189,7 @@ as the reserve pool is big enough we should be OK."
 
 - Whether understanding gates every atom, or only lexemes.
 - Whether "something else wrong" names the part.
-- When the analogy hint is shown: before the first try, or only on the retry after a miss of the tested rule.
+- `GATE.passes` above 1, once the simulation and real logs say so.
 - Whether re-confirmation needs a later local date.
 - `PACE.gateRetry`'s numbers.
 - A miss the alignment cannot place counted as the tested atom's.
