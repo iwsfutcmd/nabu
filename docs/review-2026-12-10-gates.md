@@ -86,6 +86,28 @@ lexemes, set aside with them.
 - Morphology short of a new host is as in finding 3, with su's fleeting y (a lexeme's own, finding 4) and on the main
   track one new host each for the fleeting n's drop (san) and ng (ul) branches.
 
+## The closed class in, bound lexemes on new hosts (the owner, 2026-12-10)
+
+Asked "what about gating just the closed class lexemes?", the owner took three things: the closed-class lexemes
+(language.yaml's `closed`) join the first pool; a bound lexeme (an affix of one form, or a word of its own that merges:
+chg's copula and its -lar) is gated as an atom is, on a new host; and a part with no gate yet (an open-class lexeme)
+stands at ready until its gate exists ("yep, precisely").
+
+A word of its own that merges is in no paradigm of its host, so the measure realises it (core `realise-token`) on each
+host its `on` takes, in the host's plainest complete form, and with a lexeme that needs what it brings (chg's cop.pl
+needs the copula's person).
+
+| course | track | rule atoms (of them bound lexemes) | closed-class lexemes (+ own allomorphs) | first pool | open-class, set aside |
+|---|---|---:|---:|---:|---:|
+| chg | main | 128 (39) | 76 (+4) | 416 | 346 (692 sentences) |
+| chg | closed-first | 126 (39) | 97 (+4) | 454 | 107 (214) |
+| uz | main | 43 (14) | 58 | 202 | 162 (324) |
+| uz | closed-first | 58 (21) | 89 | 294 | 149 (298) |
+
+Still short of new hosts: chg's fleeting vowel (oǧul, köŋül), the fleeting n's branches on the closed-first track
+(män, sän, ul, bu), su's fleeting y, -um after two consonants on the closed-first track; uz's accusative and genitive
+after men and sen (the pronouns' own, finding 4), -ka and -qa and the vowel drop with one each.
+
 ## The owner's answers (2026-12-10)
 
 - Spelling and reading in the gate: not thought through yet. The first pools gate morphology and lexemes. Then, the

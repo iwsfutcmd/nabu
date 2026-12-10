@@ -130,6 +130,10 @@ atom is, but needs no second host: knowing it is memory of the lexeme, not gener
 and the gate's novelty is the sentence. This answers 0172's open question (b): a base's own alternation is the
 lexeme's atom, gated with it.
 
+A bound lexeme (an affix, or a word of its own that merges onto another: chg's copula) is used productively, so its
+gate is a rule's: on a **new host**, a word it merges onto that the learner has never seen with it (the owner,
+2026-12-10). A free lexeme's gate needs only a sentence never seen.
+
 A form is learned when every atom that makes it is (the lexeme's own and the rules'); a lexeme when every form the
 course teaches is (0172 §3, its derivation unchanged).
 
@@ -145,6 +149,9 @@ The owner, 2026-12-10: ideally learned, optionally ready "if we've gone circular
   a sentence that breaks it (0172's ruling: the course gains sentences, never the rule bends). At the start nothing
   is learned: the first gates are those the analysis opens first.
 - **Not yet** (a part simply not learned yet) is waited for.
+- **Not gated yet**: a part the course has no gate for yet (an open-class lexeme until the composer writes its gates,
+  §7) stands at ready; once its gate exists it is held to learned like every other part (the owner, 2026-12-10:
+  "yep, precisely").
 
 ### 7. Where gate sentences come from
 
@@ -158,8 +165,9 @@ as the reserve pool is big enough we should be OK."
   for retries (`gate.missing`, a warning, then an error once a course is converted). A pool sentence pins its tested
   atoms nowhere: the compiler finds every atom it can test from its tokens.
 - **Written by hand first** (the owner, 2026-12-10: "let's write by hand first"), the composer after. The first
-  pools gate rule atoms only, morphology, spelling and reading; lexeme atoms wait for the composer (the owner,
-  2026-12-10: "let's re-add spelling and reading, but we'll set lexemes aside until we get the composer").
+  pools gate rule atoms (morphology, spelling and reading), bound lexemes and the closed-class lexemes (language.yaml's
+  `closed`, ADR 0162); the open-class lexemes wait for the composer (the owner, 2026-12-10: "let's re-add spelling and
+  reading, but we'll set lexemes aside until we get the composer", then the closed class back in).
 - **A spelling or reading atom's new site** (REVIEW): a form of a word the track teaches that it never writes, in
   which the atom falls on more places than any written form of the word had it (a new ending). A stem's own letters
   are its lexeme's: an atom found only in stems is gated with the lexemes.
@@ -190,7 +198,8 @@ as the reserve pool is big enough we should be OK."
    Done 2026-12-10 for chg and uz: `nabu gates <course>`, docs/review-2026-12-10-gates.md (pools of 1.6 to 1.8 times
    the lessons, three quarters of them lexemes; spelling atoms inside a stem have no new host by construction; a few
    rule atoms need words). The cycles wait for a pool. Then spelling and reading measured at new sites, lexemes set
-   aside: first pools of 174 and 170 sentences for chg's tracks, 58 and 74 for uz's.
+   aside: first pools of 174 and 170 sentences for chg's tracks, 58 and 74 for uz's; then the closed class and bound
+   lexemes in: 416 and 454 for chg, 202 and 294 for uz.
 2. chg's pool, drafted and compiled (its lints green); then the compiler's analysis.
 3. Core: standings, the gate template, the bump and the retry; the simulation.
 4. UI; then uz.

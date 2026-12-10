@@ -74,6 +74,13 @@ class Report:
     notes: list[str] = field(default_factory=lambda: [])
     #: Per scheme with no statement of its relation: each ruby base read more than one way.
     polyphones: dict[str, dict[str, set[str]]] = field(default_factory=lambda: {})
+    #: Bound lexeme → track → the words it is merged onto (ADR 0173: a bound lexeme's gate needs
+    #: a word never seen with it, as an atom's does).
+    affixes: dict[str, dict[str, Hosts]] = field(default_factory=lambda: {})
+    #: The lexicon's closed-class lexemes (language.yaml's `closed`, heads and bound lexemes).
+    closed: set[str] = field(default_factory=lambda: set())
+    #: The lexicon's bound lexemes (those with `realises`).
+    bound: set[str] = field(default_factory=lambda: set())
 
     def reachable(self, kind: str, atom: str, track: str) -> bool:
         """Whether the track can teach the atom at all: an allomorph's lexeme is one it
@@ -271,6 +278,8 @@ def report(
         for k in ("allomorph", "rule", "spell", "reading")
     }
     notes: list[str] = []
+    bound = {str(e.id) for e in lang.lexicon.lexemes if e.realises is not None}
+    affixes: dict[str, dict[str, Hosts]] = defaultdict(lambda: defaultdict(Hosts))
     #: (track, host) → the forms the track's texts write of it; (track, host, atom) → the most
     #: places one of them takes the atom (spellings and readings: a new site is past it).
     seen_forms: dict[tuple[str, str], set[str]] = defaultdict(set)
@@ -297,6 +306,11 @@ def report(
         for k, atom in taken:
             hosts = atoms[k][atom][track]
             (hosts.written if kind == "lesson" else hosts.stories)[host].add(site.item)
+        for w in site.merged or site.written:
+            m = str(w["lexeme"])
+            if m != host and m in bound:
+                hosts = affixes[m][track]
+                (hosts.written if kind == "lesson" else hosts.stories)[host].add(site.item)
 
     polyphones, open_says = readings(units, schemes or {}, cli, atoms, seen_counts)
     inventory = cast(dict[str, Any], cli.result("atoms", **source))
@@ -312,7 +326,8 @@ def report(
     cells = cast(dict[str, Any], (lexicon.model_dump(mode="json").get("cells") or {}))
     introduced = _introduced(units)
     pos_of = {str(lx.id): str(lx.pos) for lx in lexicon.lexemes if lx.pos is not None}
-    asked = sorted({x for xs in introduced.values() for x in xs if cells.get(pos_of.get(x, ""))})
+    every_introduced = sorted({x for xs in introduced.values() for x in xs})
+    asked = [x for x in every_introduced if cells.get(pos_of.get(x, ""))]
     requests = [
         {
             "op": "paradigm",
@@ -348,8 +363,81 @@ def report(
                 if x in have and all(m in have for m in needs):
                     for k, atom in taken:
                         atoms[k][atom][track].askable.add(x)
+                    for m in needs:
+                        if m in bound:
+                            affixes[m][track].askable.add(x)
     if not cells:
         notes.append("no paradigm cells: askable allomorphs and rules are not counted")
+
+    # A word of its own that merges onto another (a part of speech and `realises`: chg's
+    # copula, fa's clitics) is in no paradigm of its host: each host its `on` takes, in the
+    # host's plainest complete form, is realised with it.
+    merging = [
+        e
+        for e in lang.lexicon.lexemes
+        if e.pos is not None and e.realises is not None and e.on is not None
+    ]
+    host_pos = {
+        str(e.id): {str(p) for on in (e.on, *(e.on.or_ or [])) for p in (on.pos or [])}
+        for e in merging
+        if e.on is not None
+    }
+    plain = {x: min(f.values(), key=len) for x, f in form_needs.items() if f}
+    # And a lexeme that needs what such a word brings (chg -lar after the copula's person).
+    stacked = {
+        str(e.id): [
+            str(b.id)
+            for b in lang.lexicon.lexemes
+            if b.realises is not None
+            and b.on is not None
+            and any(str(n) in e.realises for n in b.on.needs or [])
+        ]
+        for e in merging
+        if e.realises is not None
+    }
+    joins: list[tuple[str, str, list[str]]] = [
+        (str(e.id), x, [*plain.get(x, []), *more])
+        for e in merging
+        for x in every_introduced
+        if pos_of.get(x) in host_pos[str(e.id)] and x != str(e.id)
+        for more in ([], *([b] for b in stacked.get(str(e.id), [])))
+    ]
+    joined = (
+        cli.batch(
+            [
+                {
+                    "op": "realise-token",
+                    **source,
+                    "lexemes": [
+                        {"lexeme": x, "base": True},
+                        *({"lexeme": m} for m in needs if m not in stacked.get(w, [])),
+                        {"lexeme": w},
+                        *({"lexeme": m} for m in needs if m in stacked.get(w, [])),
+                    ],
+                    "spellings": False,
+                }
+                for w, x, needs in joins
+            ]
+        )
+        if joins
+        else []
+    )
+    for (w, x, needs), result in zip(joins, joined, strict=True):
+        result = cast(dict[str, Any], result or {})
+        if not result.get("ok"):
+            continue
+        value = cast(dict[str, Any], result["value"])
+        taken = [("allomorph", str(a)) for a in cast(list[Any], value.get("allomorphs") or [])]
+        taken += [("rule", _step(s)) for s in cast(list[Any], value.get("steps") or [])]
+        for track in tracks:
+            have = introduced.get(track, set())
+            if x in have and w in have and all(m in have for m in needs):
+                affixes[w][track].askable.add(x)
+                for m in needs:
+                    if m in stacked.get(w, []):
+                        affixes[m][track].askable.add(x)
+                for k, atom in taken:
+                    atoms[k][atom][track].askable.add(x)
 
     # Askable spellings: each introduced lexeme's forms (its paradigm's, else its own lexical
     # form), spelled by each statement the course's tokens are spelled by.
@@ -479,6 +567,9 @@ def report(
         dict(introduced),
         notes,
         polyphones,
+        {m: dict(v) for m, v in affixes.items()},
+        {str(e.id) for e in lang.lexicon.lexemes if lang.is_closed(e)},
+        bound,
     )
 
 

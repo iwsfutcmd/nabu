@@ -17,11 +17,14 @@ Targets, per track, from the atoms report (nabu.atoms):
   that no text of the track writes (a new ending), in which the atom falls on a place none of
   the word's written forms had it (REVIEW). A stem's own letters belong to its lexeme: an
   atom no unseen form gives a site waits with the lexemes.
+- **A bound lexeme of one form** (`affix`: chg's ablative, uz's -chi): used productively, so
+  gated as an atom is, on a new host (a word its paradigms merge it onto that no text of the
+  track writes with it).
 - **A lexeme's atoms** (ADR 0173 §5): each lexeme the track introduces, zeros left out (never
-  asked alone, ADR 0159) and bound lexemes whose allomorphs are rule atoms above; and a base's
-  own allomorphs (chg män's meṉ-). Its gate needs no new host, only a sentence never seen.
-  Set aside until the composer (the owner, 2026-12-10): counted, not in the first pool, which
-  is written by hand.
+  asked alone, ADR 0159) and bound lexemes (above); and a base's own allomorphs (chg män's
+  meṉ-). Its gate needs no new host, only a sentence never seen. The closed-class ones
+  (language.yaml's `closed`) are in the first pool; the open-class ones are set aside until the
+  composer (the owner, 2026-12-10), and until then a part with no gate stands at ready.
 
 Nothing here realises or spells: the atoms report asked core."""
 
@@ -50,16 +53,17 @@ class RuleTarget:
 @dataclass
 class Track:
     track: str
+    #: Rule atoms, and bound lexemes of one form (kind `affix`): each needs a new host.
     rules: list[RuleTarget] = field(default_factory=lambda: [])
+    #: Free closed-class lexemes, and their own allomorphs: each needs a sentence never seen.
+    closed: list[str] = field(default_factory=lambda: [])
+    closed_own: list[str] = field(default_factory=lambda: [])
+    #: Open-class lexemes and their own allomorphs: set aside until the composer.
     lexemes: list[str] = field(default_factory=lambda: [])
     own: list[str] = field(default_factory=lambda: [])
     #: Spelling and reading atoms no unseen form gives a new site: so far only in stems,
     #: which belong to their lexemes (set aside with them).
     in_stems: list[RuleTarget] = field(default_factory=lambda: [])
-
-    @property
-    def targets(self) -> int:
-        return len(self.rules) + len(self.lexemes) + len(self.own)
 
 
 @dataclass
@@ -69,15 +73,20 @@ class Needs:
     tracks: list[Track]
 
     def pool(self, t: Track) -> int:
-        """The first pool, written by hand: rule atoms only (lexemes wait for the composer)."""
-        return len(t.rules) * len(self.directions) * PASSES
+        """The first pool, written by hand: rule atoms, bound lexemes, closed-class lexemes."""
+        n = len(t.rules) + len(t.closed) + len(t.closed_own)
+        return n * len(self.directions) * PASSES
 
     def deferred(self, t: Track) -> int:
         return (len(t.lexemes) + len(t.own)) * len(self.directions) * PASSES
 
 
+def _new(h: Hosts) -> list[str]:
+    return sorted(h.askable - set(h.written) - set(h.stories))
+
+
 def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Needs:
-    bound = {str(lx.id) for lx in lexicon.lexemes if lx.realises is not None}
+    bound = r.bound or {str(lx.id) for lx in lexicon.lexemes if lx.realises is not None}
     zero = {str(lx.id) for lx in lexicon.lexemes if lx.zero}
     directions = [d for f, d in DIRECTIONS.items() if facets is None or f in facets]
     with_atoms: set[str] = set()
@@ -98,12 +107,9 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                 if not r.reachable(kind, atom, track):
                     continue
                 h = by_atom[atom].get(track) or Hosts()
-                if kind in ("spell", "reading"):
-                    # A spelling or reading atom's new site is a form of a known word the
-                    # track never writes, where the atom falls on a place no written form had.
-                    new = sorted(h.fresh)
-                else:
-                    new = sorted(h.askable - set(h.written) - set(h.stories))
+                # A spelling or reading atom's new site is a form of a known word the track
+                # never writes, where the atom falls on a place no written form had.
+                new = sorted(h.fresh) if kind in ("spell", "reading") else _new(h)
                 target = RuleTarget(kind, atom, new, len(h.written))
                 if kind in ("spell", "reading") and not new:
                     t.in_stems.append(target)
@@ -113,8 +119,17 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
         for lexeme in sorted(introduced):
             if lexeme in zero or lexeme in with_atoms:
                 continue
-            t.lexemes.append(lexeme)
-            t.own.extend(own_atoms.get(lexeme, []))
+            if lexeme in bound:
+                # A bound lexeme of one form is used productively: its gate, as an atom's,
+                # puts it on a word never seen with it.
+                h = r.affixes.get(lexeme, {}).get(track) or Hosts()
+                t.rules.append(RuleTarget("affix", lexeme, _new(h), len(h.written)))
+            elif lexeme in r.closed:
+                t.closed.append(lexeme)
+                t.closed_own.extend(own_atoms.get(lexeme, []))
+            else:
+                t.lexemes.append(lexeme)
+                t.own.extend(own_atoms.get(lexeme, []))
         out.append(t)
     return Needs(r.course, directions, out)
 
@@ -135,9 +150,12 @@ def format_needs(n: Needs, verbose: bool = False) -> list[str]:
             f"  rule atoms {len(t.rules)} ({by_kind};"
             f" {many} with 2+ new hosts, {len(one)} with 1, {len(none)} with none)"
         )
+        lines.append(
+            f"  closed-class lexemes {len(t.closed)}, their own allomorphs {len(t.closed_own)}"
+        )
         lines.append(f"  pool, at least: {n.pool(t)} sentences")
         lines.append(
-            f"  set aside until the composer: lexemes {len(t.lexemes)}, a lexeme's own"
+            f"  set aside until the composer: open-class lexemes {len(t.lexemes)}, a lexeme's own"
             f" allomorphs {len(t.own)} ({n.deferred(t)} sentences); spelling and reading atoms"
             f" only in stems so far, which go with their lexemes: {len(t.in_stems)}"
         )
@@ -150,6 +168,10 @@ def format_needs(n: Needs, verbose: bool = False) -> list[str]:
                 lines.append(f"  rule {x.atom}: new {len(x.new)} {', '.join(x.new[:5])}")
             for x in t.in_stems:
                 lines.append(f"  in stems {x.atom} (written on {x.written})")
+            for lexeme in t.closed:
+                lines.append(f"  closed {lexeme}")
+            for atom in t.closed_own:
+                lines.append(f"  closed own {atom}")
             for lexeme in t.lexemes:
                 lines.append(f"  lexeme {lexeme}")
             for atom in t.own:
