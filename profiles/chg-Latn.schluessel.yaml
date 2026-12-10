@@ -84,6 +84,7 @@ spell:
   rules:
   - {find: "\u016D", to: "u"}  # REVIEW (ADR 0167): a fleeting vowel the phonology kept (oǧŭl: oǧul) is written as any
   - {find: "\u0306", to: ""}  # (köŋü̆l: köŋül)
+  - {find: "i\u032E", to: "i"}  # (siŋi\u032El: siŋil; a breve below, since ĭ is the linking vowel)
   - {find: "\u1E8F", to: ""}  # REVIEW (ADR 0167): a fleeting y at the end of a lemma is not said (suẏ: su)
   - {find: "Ğ", to: "G"}  # the dative's G: said as any G (its Arabic is always غ)
   - {find: "K", after: "{BV}{NV}*\\+{NV}*", to: "q"}
