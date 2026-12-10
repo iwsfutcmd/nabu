@@ -240,20 +240,20 @@
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "ač+GAn",
-        "expected": "اچقان"
+        "form": "ač+GAli",
+        "expected": "اچقالی"
       },
       "expected": {
-        "spelling": "اچقان",
+        "spelling": "اچقالی",
         "alternatives": [
           {
-            "spelling": "اچکان",
+            "spelling": "اچکالی",
             "by": [
               "g-kaf"
             ]
           },
           {
-            "spelling": "اچغان",
+            "spelling": "اچغالی",
             "by": [
               "g-ghayn"
             ]
@@ -263,31 +263,32 @@
           "spell:chg-Arab/standard|find=G;after={BV}{NV}*{VL}\\+",
           "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
           "spell:chg-Arab/standard|find=[aä];at=start",
+          "spell:chg-Arab/standard|find={SV}{FS}?;at=end",
           "spell:chg-Arab/standard|find=[aä];after=\\+{NS}*"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 5 (a suffix's archiphonemes): ačqan اچقان (s.cf10.34)."
+      "note": "Rule 5 (a suffix's archiphonemes): ačqali اچقالی (s.cf09.33)."
     },
     {
       "id": "spell/chg/arab/rule-06",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "kät+GAn",
-        "expected": "کتکان"
+        "form": "e̦t+GAč̤",
+        "expected": "اتکاج"
       },
       "expected": {
-        "spelling": "کتکان",
+        "spelling": "اتکاج",
         "alternatives": [
           {
-            "spelling": "کتقان",
+            "spelling": "اتقاج",
             "by": [
               "g-qaf"
             ]
           },
           {
-            "spelling": "کتغان",
+            "spelling": "اتغاج",
             "by": [
               "g-ghayn"
             ]
@@ -296,32 +297,32 @@
         "atoms": [
           "spell:chg-Arab/standard|find=G;after={VL}\\+",
           "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
-          "spell:chg-Arab/standard|find=[aä];after=\\+{NS}*",
-          "spell:chg-Arab/standard|find=[aäeiï]"
+          "spell:chg-Arab/standard|find=[eiïīēouöüūō]̦;at=start",
+          "spell:chg-Arab/standard|find=[aä];after=\\+{NS}*"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 6 (a suffix's archiphonemes): kätkän کتکان (s.cf10.4)."
+      "note": "Rule 6 (a suffix's archiphonemes): etkäč اتکاج (s.cf09.45)."
     },
     {
       "id": "spell/chg/arab/rule-07",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "al+GAli",
-        "expected": "الغالی"
+        "form": "ba̩r+GAy",
+        "expected": "بارغای"
       },
       "expected": {
-        "spelling": "الغالی",
+        "spelling": "بارغای",
         "alternatives": [
           {
-            "spelling": "الکالی",
+            "spelling": "بارکای",
             "by": [
               "g-kaf"
             ]
           },
           {
-            "spelling": "القالی",
+            "spelling": "بارقای",
             "by": [
               "g-qaf"
             ]
@@ -330,13 +331,12 @@
         "atoms": [
           "spell:chg-Arab/standard|find=G;after={BV}{NV}*\\+{NV}*",
           "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
-          "spell:chg-Arab/standard|find=[aä];at=start",
-          "spell:chg-Arab/standard|find={SV}{FS}?;at=end",
-          "spell:chg-Arab/standard|find=[aä];after=\\+{NS}*"
+          "spell:chg-Arab/standard|find=[aä];after=\\+{NS}*",
+          "spell:chg-Arab/standard|find=[aä]̩"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 7 (a suffix's archiphonemes): alǧali الغالی (s.cf09.9)."
+      "note": "Rule 7 (a suffix's archiphonemes): barǧay بارغای (s.cf08.36)."
     },
     {
       "id": "spell/chg/arab/rule-08",
@@ -418,14 +418,14 @@
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "köp̤+rAK",
-        "expected": "کوبراک"
+        "form": "kör+sA̩+K",
+        "expected": "کورساک"
       },
       "expected": {
-        "spelling": "کوبراک",
+        "spelling": "کورساک",
         "alternatives": [
           {
-            "spelling": "کوبراق",
+            "spelling": "کورساق",
             "by": [
               "k-qaf"
             ]
@@ -434,32 +434,26 @@
         "atoms": [
           "spell:chg-Arab/standard|find=K;after=\\+{NS}*",
           "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
-          "spell:chg-Arab/standard|find=[ouöü]",
-          "spell:chg-Arab/standard|find=[aä];after=\\+{NS}*"
+          "spell:chg-Arab/standard|find={SV}{FS}?;before=[+·\\- ]",
+          "spell:chg-Arab/standard|find=[ouöü]"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 10 (a suffix's archiphonemes): köpräk کوبراک (s.cf11.40)."
+      "note": "Rule 10 (a suffix's archiphonemes): körsäk کورساک (s.cf09.43)."
     },
     {
       "id": "spell/chg/arab/rule-11",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "kät+Di+m",
-        "expected": "کتتیم"
+        "form": "piča̩q+DA",
+        "expected": "پچاقته"
       },
       "expected": {
-        "spelling": "کتتیم",
+        "spelling": "پچاقته",
         "alternatives": [
           {
-            "spelling": "کتیم",
-            "by": [
-              "double-once"
-            ]
-          },
-          {
-            "spelling": "کتدیم",
+            "spelling": "پچاقده",
             "by": [
               "d-dal"
             ]
@@ -467,12 +461,14 @@
         ],
         "atoms": [
           "spell:chg-Arab/standard|find=D;after={VL}\\+",
-          "spell:chg-Arab/standard|find={SV}{FS}?;before=[+·\\- ]",
+          "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
+          "spell:chg-Arab/standard|find={SV}{FS}?;at=end",
+          "spell:chg-Arab/standard|find=[aä]̩",
           "spell:chg-Arab/standard|find=[aäeiï]"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 11 (a suffix's archiphonemes): kättim کتتیم (s.cf07.1)."
+      "note": "Rule 11 (a suffix's archiphonemes): pičaqta پچاقته (s.cf02.32)."
     },
     {
       "id": "spell/chg/arab/rule-12",
@@ -603,20 +599,20 @@
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "kät+Di+ŋ",
-        "expected": "کتتینک"
+        "form": "kät+Di+m",
+        "expected": "کتتیم"
       },
       "expected": {
-        "spelling": "کتتینک",
+        "spelling": "کتتیم",
         "alternatives": [
           {
-            "spelling": "کتینک",
+            "spelling": "کتیم",
             "by": [
               "double-once"
             ]
           },
           {
-            "spelling": "کتدینک",
+            "spelling": "کتدیم",
             "by": [
               "d-dal"
             ]
@@ -629,49 +625,47 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 18 (a double across a boundary: written twice, once a free spelling): kättiŋ کتتینک (s.cf07.2)."
+      "note": "Rule 18 (a double across a boundary: written twice, once a free spelling): kättim کتتیم (s.cf07.1)."
     },
     {
       "id": "spell/chg/arab/rule-19",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "Samarqand+din",
-        "expected": "سمرقنددین"
+        "form": "qand+dur",
+        "expected": "قنددور"
       },
       "expected": {
-        "spelling": "سمرقنددین",
+        "spelling": "قنددور",
         "alternatives": [
           {
-            "spelling": "سمرقندین",
+            "spelling": "قندور",
             "by": [
               "double-once"
             ]
           }
         ],
         "atoms": [
-          "spell:chg-Arab/standard|find=[eiï];after=\\+{NS}*",
-          "spell:chg-Arab/standard|find=[aäeiï]",
-          "spell:chg-Arab/standard|find=[aäeiï]",
+          "spell:chg-Arab/standard|find=[ouöü]",
           "spell:chg-Arab/standard|find=[aäeiï]"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 19 (a double across a boundary: written twice, once a free spelling): Samarqanddin سمرقنددین (s.03.19)."
+      "note": "Rule 19 (a double across a boundary: written twice, once a free spelling): qanddur قنددور (s.02.46)."
     },
     {
       "id": "spell/chg/arab/rule-20",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "yol+lAr",
-        "expected": "یوللار"
+        "form": "köŋül+lAr",
+        "expected": "کونکوللار"
       },
       "expected": {
-        "spelling": "یوللار",
+        "spelling": "کونکوللار",
         "alternatives": [
           {
-            "spelling": "یولار",
+            "spelling": "کونکولار",
             "by": [
               "double-once"
             ]
@@ -680,11 +674,12 @@
         "atoms": [
           "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
           "spell:chg-Arab/standard|find=[ouöü]",
+          "spell:chg-Arab/standard|find=[ouöü]",
           "spell:chg-Arab/standard|find=[aä];after=\\+{NS}*"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 20 (a double across a boundary: written twice, once a free spelling): yollar, roads یوللار (constructed: no course word)."
+      "note": "Rule 20 (a double across a boundary: written twice, once a free spelling): köŋüllär کونکوللار (s.cv04.36)."
     },
     {
       "id": "spell/chg/arab/rule-21",
@@ -745,26 +740,26 @@
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "ḫalāyiq+ĞA̩",
-        "expected": "خلایقغا"
+        "form": "piča̩q+ĞA",
+        "expected": "پچاقغه"
       },
       "expected": {
-        "spelling": "خلایقغا",
+        "spelling": "پچاقغه",
         "alternatives": [
           {
-            "spelling": "خلایقکا",
+            "spelling": "پچاقکه",
             "by": [
               "g-kaf"
             ]
           },
           {
-            "spelling": "خلایققا",
+            "spelling": "پچاققه",
             "by": [
               "g-qaf"
             ]
           },
           {
-            "spelling": "خلایقا",
+            "spelling": "پچاقه",
             "by": [
               "double-once",
               "g-qaf"
@@ -773,81 +768,81 @@
         ],
         "atoms": [
           "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
-          "spell:chg-Arab/standard|find=ā",
           "spell:chg-Arab/standard|find={SV}{FS}?;at=end",
-          "spell:chg-Arab/standard|find=[aäeiï]",
+          "spell:chg-Arab/standard|find=[aä]̩",
           "spell:chg-Arab/standard|find=[aäeiï]"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 23 (a double across a boundary: written twice, once a free spelling): ḫalāyiqqa خلایقغا (u14-a-coin-of-decius.yaml)."
+      "note": "Rule 23 (a double across a boundary: written twice, once a free spelling): pičaqqa پچاقغه (s.cf07.61)."
     },
     {
       "id": "spell/chg/arab/rule-24",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "bäk+GA",
-        "expected": "بککه"
+        "form": "iši̩k+ĞA",
+        "expected": "ایشیکغه"
       },
       "expected": {
-        "spelling": "بککه",
+        "spelling": "ایشیکغه",
         "alternatives": [
           {
-            "spelling": "بکه",
+            "spelling": "ایشیککه",
             "by": [
-              "double-once"
+              "g-kaf"
             ]
           },
           {
-            "spelling": "بکقه",
+            "spelling": "ایشیکه",
+            "by": [
+              "double-once",
+              "g-kaf"
+            ]
+          },
+          {
+            "spelling": "ایشیکقه",
             "by": [
               "g-qaf"
-            ]
-          },
-          {
-            "spelling": "بکغه",
-            "by": [
-              "g-ghayn"
             ]
           }
         ],
         "atoms": [
-          "spell:chg-Arab/standard|find=G;after={VL}\\+",
           "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
+          "spell:chg-Arab/standard|find=[eiïīē];at=start",
           "spell:chg-Arab/standard|find={SV}{FS}?;at=end",
-          "spell:chg-Arab/standard|find=[aäeiï]"
+          "spell:chg-Arab/standard|find=[eiï]̩"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 24 (a double across a boundary: written twice, once a free spelling): bäkkä, to the bey بککه (constructed: no course word)."
+      "note": "Rule 24 (a double across a boundary: written twice, once a free spelling): išikkä ایشیکغه (s.14.50)."
     },
     {
       "id": "spell/chg/arab/rule-25",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "yum+mA",
-        "expected": "یوممه"
+        "form": "ʿālim+mä̦n",
+        "expected": "عالممن"
       },
       "expected": {
-        "spelling": "یوممه",
+        "spelling": "عالممن",
         "alternatives": [
           {
-            "spelling": "یومه",
+            "spelling": "عالمن",
             "by": [
               "double-once"
             ]
           }
         ],
         "atoms": [
-          "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
-          "spell:chg-Arab/standard|find={SV}{FS}?;at=end",
-          "spell:chg-Arab/standard|find=[ouöü]"
+          "spell:chg-Arab/standard|find=ā",
+          "spell:chg-Arab/standard|find={SV}̦",
+          "spell:chg-Arab/standard|find=[aäeiï]"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 25 (a double across a boundary: written twice, once a free spelling): yummä, not closing یوممه (constructed: no course word)."
+      "note": "Rule 25 (a double across a boundary: written twice, once a free spelling): ʿālimmän عالممن (s.cv03.18)."
     },
     {
       "id": "spell/chg/arab/rule-26",
@@ -882,26 +877,26 @@
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "suy+i",
-        "expected": "سویی"
+        "form": "öy+i",
+        "expected": "اویی"
       },
       "expected": {
-        "spelling": "سویی",
+        "spelling": "اویی",
         "alternatives": [
           {
-            "spelling": "سوی",
+            "spelling": "اوی",
             "by": [
               "double-once"
             ]
           }
         ],
         "atoms": [
-          "spell:chg-Arab/standard|find={SV}{FS}?;at=end",
-          "spell:chg-Arab/standard|find=[ouöü]"
+          "spell:chg-Arab/standard|find=[ouöüūō];at=start",
+          "spell:chg-Arab/standard|find={SV}{FS}?;at=end"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 27 (y and the -i after it, or one ye for both (سویی, سُوی süyi)): suyi سویی (s.cv02.9)."
+      "note": "Rule 27 (y and the -i after it, or one ye for both (سویی, سُوی süyi)): öyi اویی (s.cf05.27)."
     },
     {
       "id": "spell/chg/arab/rule-28",
@@ -1937,11 +1932,11 @@
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "köp̤+rAK",
-        "expected": "köpräk"
+        "form": "kör+sA̩+K",
+        "expected": "körsäk"
       },
       "expected": {
-        "spelling": "köpräk",
+        "spelling": "körsäk",
         "alternatives": [],
         "atoms": [
           "spell:chg-Latn/schluessel|find=K;after=\\+{NV}*",
@@ -1949,18 +1944,18 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 6: köpräk کوبراک (s.cf11.40)."
+      "note": "Rule 6: körsäk کورساک (s.cf09.43)."
     },
     {
       "id": "spell/chg/latn/rule-07",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "ač+GAn",
-        "expected": "ačqan"
+        "form": "piča̩q+ĞA",
+        "expected": "pičaqqa"
       },
       "expected": {
-        "spelling": "ačqan",
+        "spelling": "pičaqqa",
         "alternatives": [],
         "atoms": [
           "spell:chg-Latn/schluessel|find=G;after={BV}{NV}*{VL}\\+",
@@ -1968,18 +1963,18 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 7: ačqan اچقان (s.cf10.34)."
+      "note": "Rule 7: pičaqqa پچاقغه (s.cf07.61)."
     },
     {
       "id": "spell/chg/latn/rule-08",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "kät+GAn",
-        "expected": "kätkän"
+        "form": "e̦t+GAč̤",
+        "expected": "etkäč"
       },
       "expected": {
-        "spelling": "kätkän",
+        "spelling": "etkäč",
         "alternatives": [],
         "atoms": [
           "spell:chg-Latn/schluessel|find=G;after={VL}\\+",
@@ -1987,18 +1982,18 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 8: kätkän کتکان (s.cf10.4)."
+      "note": "Rule 8: etkäč اتکاج (s.cf09.45)."
     },
     {
       "id": "spell/chg/latn/rule-09",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "al+GAli",
-        "expected": "alǧali"
+        "form": "ula̩r+ĞA",
+        "expected": "ularǧa"
       },
       "expected": {
-        "spelling": "alǧali",
+        "spelling": "ularǧa",
         "alternatives": [],
         "atoms": [
           "spell:chg-Latn/schluessel|find=G;after={BV}{NV}*\\+{NV}*",
@@ -2006,7 +2001,7 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 9: alǧali الغالی (s.cf09.9)."
+      "note": "Rule 9: ularǧa اولارغه (s.cf07.52)."
     },
     {
       "id": "spell/chg/latn/rule-10",
@@ -2032,18 +2027,19 @@
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "kät+Di+m",
-        "expected": "kättim"
+        "form": "piča̩q+DA",
+        "expected": "pičaqta"
       },
       "expected": {
-        "spelling": "kättim",
+        "spelling": "pičaqta",
         "alternatives": [],
         "atoms": [
-          "spell:chg-Latn/schluessel|find=D;after={VL}\\+"
+          "spell:chg-Latn/schluessel|find=D;after={VL}\\+",
+          "spell:chg-Latn/schluessel|find=A;after={BV}{NV}*\\+{NV}*"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 11: kättim کتتیم (s.cf07.1)."
+      "note": "Rule 11: pičaqta پچاقته (s.cf02.32)."
     },
     {
       "id": "spell/chg/latn/rule-12",
@@ -2087,18 +2083,19 @@
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "köz+lAr",
-        "expected": "közlär"
+        "form": "män+DA",
+        "expected": "mändä"
       },
       "expected": {
-        "spelling": "közlär",
+        "spelling": "mändä",
         "alternatives": [],
         "atoms": [
+          "spell:chg-Latn/schluessel|find=D;after=\\+{NV}*",
           "spell:chg-Latn/schluessel|find=A;after=\\+{NV}*"
         ],
         "expected": "spelling"
       },
-      "note": "Rule 14: közlär کوزلار (s.cf03.4)."
+      "note": "Rule 14: mändä منده (s.cf02.28)."
     },
     {
       "id": "spell/chg/latn/rule-15",

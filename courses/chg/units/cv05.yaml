@@ -20,6 +20,10 @@ nodes:
   - lexeme:yash
   - lexeme:iqlim
   - lexeme:oghul
+  - lexeme:burun
+  - lexeme:boghuz
+  - lexeme:boyun
+  - lexeme:orun
 - id: chg.cv05.room
   kind: lesson
   introduces:
@@ -302,6 +306,261 @@ sentences:
     en: The (boys|sons) drank water.
   provenance:
     author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv05.20
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: بورون.
+      tokens: [{surface: بورون, lexemes: [{lexeme: burun, base: true}, {lexeme: nom}], readings: {schluessel: burun}}]
+      reverse: بورون
+  translations:
+    en: (A|The) nose.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.21
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: "بو بورون قسقه\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بورون, lexemes: [{lexeme: burun, base: true}, {lexeme: nom}], readings: {schluessel: burun}}, {surface: "قسقه\u200cدور", lexemes: [
+            {lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qisqa·dur}}]
+      reverse: "بو بورون قسقه\u200cدور"
+  translations:
+    en: This nose is short.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.22
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: بوغوز.
+      tokens: [{surface: بوغوز, lexemes: [{lexeme: boghuz, base: true}, {lexeme: nom}], readings: {schluessel: boǧuz}}]
+      reverse: بوغوز
+  translations:
+    en: (A|The) throat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.23
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: بوغوزده سو یوق.
+      tokens: [{surface: بوغوزده, lexemes: [{lexeme: boghuz, surface: بوغوز, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: boǧuzda}}, {surface: سو, lexemes: [{lexeme: su, base: true},
+            {lexeme: nom}], readings: {schluessel: su}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: بوغوزده سو یوق
+  translations:
+    en: There is no water in the throat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.24
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: بوینوم.
+      tokens: [{surface: بوینوم, lexemes: [{lexeme: boyun, surface: بوین, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: boynum}}]
+      reverse: بوینوم
+  translations:
+    en: My neck.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.25
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: "اینیمنینک بوینی قسقه\u200cدور."
+      tokens: [{surface: اینیمنینک, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss1s, surface: م}, {lexeme: gen, surface: نینک}], readings: {schluessel: inimniŋ}}, {surface: بوینی, lexemes: [
+            {lexeme: boyun, surface: بوین, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: boyni}}, {surface: "قسقه\u200cدور", lexemes: [{lexeme: qisqa, surface: "قسقه\u200c", base: true},
+            {lexeme: dur, surface: دور}], readings: {schluessel: qisqa·dur}}]
+      reverse: "اینیمنینک بوینی قسقه\u200cدور"
+  translations:
+    en: My younger brother's neck is short.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.26
+  node: chg.cv05.age
+  forms:
+    chg-Arab/standard:
+      text: اورنی.
+      tokens: [{surface: اورنی, lexemes: [{lexeme: orun, surface: اورن, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: orni}}]
+      reverse: اورنی
+  translations:
+    en: |-
+      (His|Her|Its) place.
+      (His|Her) seat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.27
+  node: chg.cv05.age
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: اورنینک قایده؟
+      tokens: [{surface: اورنینک, lexemes: [{lexeme: orun, surface: اورن, base: true}, {lexeme: poss2s, surface: ینک}, {lexeme: nom}], readings: {schluessel: orniŋ}}, {surface: قایده, lexeme: qayda, readings: {
+            schluessel: qayda}}]
+      reverse: اورنینک قایده
+  translations:
+    en: Where is your (place|seat)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.28
+  node: chg.cv05.month
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اولار رمضان آییده روزه توتارلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: رمضان, lexemes: [{lexeme: ramzan, base: true}, {lexeme: nom}], readings: {
+            schluessel: Ramżān}}, {surface: آییده, lexemes: [{lexeme: ay.month, surface: آی, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: ده}], readings: {schluessel: ayida}}, {surface: روزه,
+          lexemes: [{lexeme: roza, base: true}, {lexeme: nom}], readings: {schluessel: roza}}, {surface: توتارلار, lexemes: [{lexeme: tut, surface: توت, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3pl,
+              surface: لار}, {lexeme: p3}], readings: {schluessel: tutarlar}}]
+      reverse: |-
+        اولار رمضان آییده روزه توتارلار
+        اولار رمضان آییده روزه توتار
+        رمضان آییده روزه توتارلار
+        رمضان آییده روزه توتار
+  translations:
+    en: They fast in the month of Ramadan.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.29
+  node: chg.cv05.room
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "حجره\u200cسی قسقه\u200cدور."
+      tokens: [{surface: "حجره\u200cسی", lexemes: [{lexeme: hujra, surface: "حجره\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: ḥujra·si}}, {surface: "قسقه\u200cدور", lexemes: [
+            {lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qisqa·dur}}]
+      reverse: "حجره\u200cسی قسقه\u200cدور"
+  translations:
+    en: (His|Her) room is small.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.30
+  node: chg.cv05.age
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بورنوم قسقه\u200cدور."
+      tokens: [{surface: بورنوم, lexemes: [{lexeme: burun, surface: بورن, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: burnum}}, {surface: "قسقه\u200cدور", lexemes: [{lexeme: qisqa,
+              surface: "قسقه\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qisqa·dur}}]
+      reverse: "بورنوم قسقه\u200cدور"
+  translations:
+    en: My nose is short.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.31
+  node: chg.cv05.age
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بوغزیده سو یوق.
+      tokens: [{surface: بوغزیده, lexemes: [{lexeme: boghuz, surface: بوغز, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: ده}], readings: {schluessel: boǧzida}}, {surface: سو, lexemes: [
+            {lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: بوغزیده سو یوق
+  translations:
+    en: There is no water in (his|her) throat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.32
+  node: chg.cv05.age
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من اورونغه کلدیم.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اورونغه, lexemes: [{lexeme: orun, surface: اورون, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: orunǧa}}, {surface: کلدیم, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: käldim}}]
+      reverse: |-
+        من اورونغه کلدیم
+        اورونغه کلدیم
+  translations:
+    en: I came to the (place|seat).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.33
+  node: chg.cv05.age
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو بویون قسقه ایماس.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بویون, lexemes: [{lexeme: boyun, base: true}, {lexeme: nom}], readings: {schluessel: boyun}}, {surface: قسقه, lexeme: qisqa,
+          readings: {schluessel: qisqa}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
+      reverse: بو بویون قسقه ایماس
+  translations:
+    en: This neck is not short.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.34
+  node: chg.cv05.age
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بورنینکیز قسقه\u200cدور."
+      tokens: [{surface: بورنینکیز, lexemes: [{lexeme: burun, surface: بورن, base: true}, {lexeme: poss2, surface: ینکیز}, {lexeme: nom}], readings: {schluessel: burniŋiz}}, {surface: "قسقه\u200cدور", lexemes: [
+            {lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qisqa·dur}}]
+      reverse: "بورنینکیز قسقه\u200cدور"
+  translations:
+    en: Your nose is short.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.35
+  node: chg.cv05.room
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "حجره\u200cداقی پچاق قسقه\u200cدور."
+      tokens: [{surface: "حجره\u200cداقی", lexemes: [{lexeme: hujra, surface: "حجره\u200c", base: true}, {lexeme: daki, surface: داقی}, {lexeme: nom}], readings: {schluessel: ḥujra·daqi}}, {surface: پچاق, lexemes: [
+            {lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: "قسقه\u200cدور", lexemes: [{lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {
+            schluessel: qisqa·dur}}]
+      reverse: "حجره\u200cداقی پچاق قسقه\u200cدور"
+  translations:
+    en: The knife in the room is short.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.36
+  node: chg.cv05.room
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیر حجره سالاین.
+      tokens: [{surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: حجره, lexemes: [{lexeme: hujra, base: true}, {lexeme: nom}], readings: {schluessel: ḥujra}}, {surface: سالاین, lexemes: [
+            {lexeme: sal, surface: سال, base: true}, {lexeme: vol-1s, surface: این}], readings: {schluessel: salayin}}]
+      reverse: بیر حجره سالاین
+  translations:
+    en: (Let me|I shall|I will|I want to) build a room.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv05.37
+  node: chg.cv05.age
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بوغزوم قسقه ایماس.
+      tokens: [{surface: بوغزوم, lexemes: [{lexeme: boghuz, surface: بوغز, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: boǧzum}}, {surface: قسقه, lexeme: qisqa, readings: {
+            schluessel: qisqa}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
+      reverse: بوغزوم قسقه ایماس
+  translations:
+    en: My throat is not short.
+  provenance:
+    author: llm:claude@chg-gates-v1
     status: draft
 stories:
 - id: chg.story.cv05

@@ -250,6 +250,47 @@ sentences:
       reverse: (ایکینچی|اکینچی) مراتبه (کلمادی|کیلمادی)
   translations:
     en: (They|He|She) (did not|didn't) come a second time.
+- id: s.12.26
+  node: chg.u12.the-battle
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تورتونچی کون.
+      tokens: [{surface: تورتونچی, lexeme: tortunchi, readings: {schluessel: törtünči}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}]
+      reverse: تورتونچی کون
+  translations:
+    en: The fourth day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.12.27
+  node: chg.u12.the-battle
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تورتونچی کونده کلدوق.
+      tokens: [{surface: تورتونچی, lexeme: tortunchi, readings: {schluessel: törtünči}}, {surface: کونده, lexemes: [{lexeme: kun, surface: کون, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: kündä}},
+        {surface: کلدوق, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: kälduq}}]
+      reverse: تورتونچی کونده کلدوق
+  translations:
+    en: We came on the fourth day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.12.28
+  node: chg.u12.a-place-called
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ایاقته بیر تاش بار.
+      tokens: [{surface: ایاقته, lexemes: [{lexeme: ayaq, surface: ایاق, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: ayaqta}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}},
+        {surface: تاش, lexemes: [{lexeme: tash, base: true}, {lexeme: nom}], readings: {schluessel: taš}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: ایاقته بیر تاش بار
+  translations:
+    en: There is a stone at the (foot|bottom).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
 stories:
 - id: chg.story.the-kalmyks-came
   node: chg.u12.story

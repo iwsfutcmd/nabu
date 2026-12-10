@@ -465,6 +465,61 @@ sentences:
       reverse: "بنفشه\u200cسی بسیار لطیف\nبنفشه\u200cسی تولا (لطیف\u200cدور|لطیف)\nبنفشه\u200cسی بسیار لطیف\u200cدور"
   translations:
     en: (Its|The) violets are (very lovely|very beautiful|very fine|lovely|beautiful).
+- id: s.01.50
+  node: chg.u01.its-air
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "چایی ایسیق\u200cدور."
+      tokens: [{surface: چایی, lexemes: [{lexeme: chay, surface: چای, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: čayi}}, {surface: "ایسیق\u200cدور", lexemes: [{lexeme: issiq,
+              surface: "ایسیق\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: issiq·dur}}]
+      reverse: "چایی ایسیق\u200cدور"
+  translations:
+    en: (His|Her) tea is hot.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.01.51
+  node: chg.u01.colors
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بو اش\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "اش\u200cدور", lexemes: [{lexeme: ash, surface: "اش\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: aš·dur}}]
+      reverse: "بو اش\u200cدور"
+  translations:
+    en: This is (food|pilaf|rice).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.01.52
+  node: chg.u01.colors
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بو میوه\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "میوه\u200cدور", lexemes: [{lexeme: mewa, surface: "میوه\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {
+            schluessel: mewä·dur}}]
+      reverse: "بو میوه\u200cدور"
+  translations:
+    en: This is fruit.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.01.53
+  node: chg.u01.the-country
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو نان بسیار شیرین.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: نان, lexemes: [{lexeme: nan, base: true}, {lexeme: nom}], readings: {schluessel: nan}}, {surface: بسیار, lexeme: besyar, readings: {
+            schluessel: besyār}}, {surface: شیرین, lexeme: shirin, readings: {schluessel: širin}}]
+      reverse: بو نان بسیار شیرین
+  translations:
+    en: This bread is very sweet.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
 stories:
 - id: chg.story.a-small-country
   node: chg.u01.story

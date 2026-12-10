@@ -15,6 +15,8 @@ nodes:
   - lexeme:wafir
   - lexeme:el
   - lexeme:mulk
+  - lexeme:shukr
+  - lexeme:umr
 - id: chg.cv06.grapes-pears
   kind: lesson
   introduces:
@@ -271,6 +273,248 @@ sentences:
     en: My (kingdom|realm) is great.
   provenance:
     author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cv06.18
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: شکر.
+      tokens: [{surface: شکر, lexemes: [{lexeme: shukr, base: true}, {lexeme: nom}], readings: {schluessel: šukr}}]
+      reverse: شکر
+  translations:
+    en: (Thanks|Gratitude).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.19
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: شکر قیلدیم.
+      tokens: [{surface: شکر, lexemes: [{lexeme: shukr, base: true}, {lexeme: nom}], readings: {schluessel: šukr}}, {surface: قیلدیم, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی},
+            {lexeme: pp1s, surface: م}], readings: {schluessel: qildim}}]
+      reverse: شکر قیلدیم
+  translations:
+    en: I gave thanks.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.20
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: عمر.
+      tokens: [{surface: عمر, lexemes: [{lexeme: umr, base: true}, {lexeme: nom}], readings: {schluessel: ʿumr}}]
+      reverse: عمر
+  translations:
+    en: (Life|A life).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.21
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: انینک عمری یخشی ایردی.
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: عمری, lexemes: [{lexeme: umr, surface: عمر, base: true},
+            {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: ʿumri}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر,
+              base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: انینک عمری یخشی ایردی
+  translations:
+    en: (His|Her) life was good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.22
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: عمروم یخشی ایردی.
+      tokens: [{surface: عمروم, lexemes: [{lexeme: umr, surface: عمر, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: ʿumrum}}, {surface: یخشی, lexeme: yakhshi, readings: {
+            schluessel: yaḫši}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: عمروم یخشی ایردی
+  translations:
+    en: My life was good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.23
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من عمرومده بیر پادشاه کوردوم.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: عمرومده, lexemes: [{lexeme: umr, surface: عمر, base: true}, {lexeme: poss1s, surface: وم},
+            {lexeme: loc, surface: ده}], readings: {schluessel: ʿumrumda}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}],
+          readings: {schluessel: pādišāh}}, {surface: کوردوم, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: kördüm}}]
+      reverse: |-
+        من عمرومده بیر پادشاه کوردوم
+        عمرومده بیر پادشاه کوردوم
+  translations:
+    en: I have seen a king (once|) in my life.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.24
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "پادشاهنینک حجره\u200cسی اولوغ\u200cدور."
+      tokens: [{surface: پادشاهنینک, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: pādišāhniŋ}}, {surface: "حجره\u200cسی", lexemes: [{lexeme: hujra,
+              surface: "حجره\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: ḥujra·si}}, {surface: "اولوغ\u200cدور", lexemes: [{lexeme: ulugh, surface: "اولوغ\u200c", base: true},
+            {lexeme: dur, surface: دور}], readings: {schluessel: uluǧ·dur}}]
+      reverse: "پادشاهنینک حجره\u200cسی اولوغ\u200cدور"
+  translations:
+    en: The king's room is (big|large).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.25
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "ولایتیم اولوغ\u200cدور."
+      tokens: [{surface: ولایتیم, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: poss1s, surface: یم}, {lexeme: nom}], readings: {schluessel: wilāyatim}}, {surface: "اولوغ\u200cدور", lexemes: [
+            {lexeme: ulugh, surface: "اولوغ\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: uluǧ·dur}}]
+      reverse: "ولایتیم اولوغ\u200cدور"
+  translations:
+    en: My (country|land) is (big|large).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.26
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بیزنینک اویومیز اولوغ\u200cدور."
+      tokens: [{surface: بیزنینک, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: bizniŋ}}, {surface: اویومیز, lexemes: [{lexeme: oy, surface: اوی,
+              base: true}, {lexeme: poss1p, surface: ومیز}, {lexeme: nom}], readings: {schluessel: öyümiz}}, {surface: "اولوغ\u200cدور", lexemes: [{lexeme: ulugh, surface: "اولوغ\u200c", base: true}, {lexeme: dur,
+              surface: دور}], readings: {schluessel: uluǧ·dur}}]
+      reverse: "بیزنینک اویومیز اولوغ\u200cدور"
+  translations:
+    en: Our house is (big|large).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.27
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو اوی اولوغ ایماس.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}, {surface: اولوغ, lexeme: ulugh, readings: {
+            schluessel: uluǧ}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
+      reverse: بو اوی اولوغ ایماس
+  translations:
+    en: This house is not (big|large).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.28
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "انینک اویی اولوغ\u200cدور."
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: اویی, lexemes: [{lexeme: oy, surface: اوی, base: true},
+            {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: öyi}}, {surface: "اولوغ\u200cدور", lexemes: [{lexeme: ulugh, surface: "اولوغ\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {
+            schluessel: uluǧ·dur}}]
+      reverse: "انینک اویی اولوغ\u200cدور"
+  translations:
+    en: (His|Her) house is (big|large).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.29
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اوشبو دروازه اولوغ\u200cدور."
+      tokens: [{surface: اوشبو, lexeme: ushbu, readings: {schluessel: ušbu}}, {surface: دروازه, lexemes: [{lexeme: darwaza, base: true}, {lexeme: nom}], readings: {schluessel: darwāza}}, {surface: "اولوغ\u200cدور",
+          lexemes: [{lexeme: ulugh, surface: "اولوغ\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: uluǧ·dur}}]
+      reverse: "اوشبو دروازه اولوغ\u200cدور"
+  translations:
+    en: This gate is (big|large).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.30
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ملکته اشلیغ فراوان.
+      tokens: [{surface: ملکته, lexemes: [{lexeme: mulk, surface: ملک, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: mulkta}}, {surface: اشلیغ, lexemes: [{lexeme: ashligh, base: true},
+            {lexeme: nom}], readings: {schluessel: ašliǧ}}, {surface: فراوان, lexeme: farawan, readings: {schluessel: farāwān}}]
+      reverse: ملکته اشلیغ فراوان
+  translations:
+    en: In the (realm|kingdom) the grain is plentiful.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.31
+  node: chg.cv06.capital
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ایلغه پادشاه لازم.
+      tokens: [{surface: ایلغه, lexemes: [{lexeme: el, surface: ایل, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: elgä}}, {surface: پادشاه, lexemes: [{lexeme: padishah, base: true},
+            {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: لازم, lexeme: lazim, readings: {schluessel: lāzim}}]
+      reverse: ایلغه پادشاه لازم
+  translations:
+    en: The people need a king.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.32
+  node: chg.cv06.capital
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ایللار پادشاهغه کلدیلار.
+      tokens: [{surface: ایللار, lexemes: [{lexeme: el, surface: ایل, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ellär}}, {surface: پادشاهغه, lexemes: [{lexeme: padishah,
+              surface: پادشاه, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: pādišāhqa}}, {surface: کلدیلار, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: käldilär}}]
+      reverse: ایللار پادشاهغه کلدیلار
+  translations:
+    en: The peoples came to the king.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.33
+  node: chg.cv06.capital
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ایللارده پادشاه یوق.
+      tokens: [{surface: ایللارده, lexemes: [{lexeme: el, surface: ایل, base: true}, {lexeme: pl, surface: لار}, {lexeme: loc, surface: ده}], readings: {schluessel: ellärdä}}, {surface: پادشاه, lexemes: [
+            {lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: ایللارده پادشاه یوق
+  translations:
+    en: Among the peoples there is no king.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv06.34
+  node: chg.cv06.fortress
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول اولوغغه باردی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اولوغغه, lexemes: [{lexeme: ulugh, surface: اولوغ, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: uluǧǧa}}, {surface: باردی, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: bardi}}]
+      reverse: |-
+        اول اولوغغه باردی
+        اولوغغه باردی
+  translations:
+    en: (He|She) went to the (great one|elder).
+  provenance:
+    author: llm:claude@chg-gates-v1
     status: draft
 stories:
 - id: chg.story.cv06

@@ -1382,6 +1382,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   pool lacks. A part no gate tests stands at ready.
 - `cd pipeline && uv run nabu gates ../courses/<id>` measures what a track's pool must hold (rule atoms and bound
   lexemes on new hosts, closed-class lexemes; open-class ones wait for the composer). Report only.
+  A rule whose every host is one lexeme or closed-class lexemes (chg's fleeting n) is those lexemes' own, gated anywhere.
+- chg's pool (gate: true in every unit; `llm:` drafts, REVIEW) is written by its builder in the reference library
+  (`nabu/notes/chg/gates`: `build.py` over one spec line a sentence, each word through core's realiser and speller,
+  placed where its lexemes and atoms are taught; `unwrite.py` takes them out to write them again), then
+  `nabu variants ../courses/chg --write`. Edit the specs and rerun, or edit the YAML (then say so in the library).
 
 ## Composed sentences notes (see docs/adr/0171)
 - A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the

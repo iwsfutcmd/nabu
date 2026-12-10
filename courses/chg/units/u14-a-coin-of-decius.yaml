@@ -12,7 +12,7 @@ nodes:
 - {id: chg.u14.food-and-coins, kind: lesson, introduces: ['lexeme:taam', 'lexeme:diram', 'lexeme:chiqar', 'lexeme:biz-zarura', 'lexeme:kanj', 'lexeme:aor.ptcp']}
 - {id: chg.u14.as-soon-as, kind: lesson, introduces: ['lexeme:gac']}
 - {id: chg.u14.another-king, kind: lesson, introduces: ['lexeme:ozga', 'lexeme:khalq', 'lexeme:hayran', 'lexeme:faqir', 'lexeme:mutahayyir', 'lexeme:qash.presence', 'lexeme:elt', 'lexeme:majara', 'lexeme:songra']}
-- {id: chg.u14.back-to-sleep, kind: lesson, introduces: ['lexeme:oyqu', 'lexeme:shukr', 'lexeme:sajdat']}
+- {id: chg.u14.back-to-sleep, kind: lesson, introduces: ['lexeme:oyqu', 'lexeme:shukr', 'lexeme:sajdat', 'lexeme:umr']}
 - {id: chg.u14.the-shrine, kind: lesson, introduces: ['lexeme:ishik', 'lexeme:gunbad', 'lexeme:yasa', 'lexeme:madfun', 'lexeme:khalayiq', 'lexeme:azim', 'lexeme:mabad']}
 - {id: chg.u14.story, kind: story}
 sentences:
@@ -386,6 +386,294 @@ sentences:
     en: After that (he|she) came.
   provenance:
     author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.14.37
+  node: chg.u14.back-to-sleep
+  forms:
+    chg-Arab/standard:
+      text: عمر.
+      tokens: [{surface: عمر, lexemes: [{lexeme: umr, base: true}, {lexeme: nom}], readings: {schluessel: ʿumr}}]
+      reverse: عمر
+  translations:
+    en: (Life|A life).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.38
+  node: chg.u14.back-to-sleep
+  forms:
+    chg-Arab/standard:
+      text: انینک عمری اوزون ایردی.
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: عمری, lexemes: [{lexeme: umr, surface: عمر, base: true},
+            {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: ʿumri}}, {surface: اوزون, lexeme: uzun, readings: {schluessel: uzun}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر,
+              base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: انینک عمری اوزون ایردی
+  translations:
+    en: (His|Her) life was long.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.39
+  node: chg.u14.as-soon-as
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اویغه بارغاج اویودیم.
+      tokens: [{surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: öygä}}, {surface: بارغاج, lexemes: [{lexeme: bar.go, surface: بار, base: true},
+            {lexeme: gac, surface: غاج}], readings: {schluessel: barǧač}}, {surface: اویودیم, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}],
+          readings: {schluessel: oyudim}}]
+      reverse: اویغه بارغاج اویودیم
+  translations:
+    en: As soon as I went (home|to the house), I (fell asleep|slept).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.40
+  node: chg.u14.as-soon-as
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: پادشاهنی کورکاج قوپتی.
+      tokens: [{surface: پادشاهنی, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: pādišāhni}}, {surface: کورکاج, lexemes: [{lexeme: kor, surface: کور,
+              base: true}, {lexeme: gac, surface: کاج}], readings: {schluessel: körgäč}}, {surface: قوپتی, lexemes: [{lexeme: qop, surface: قوپ, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}],
+          readings: {schluessel: qopti}}]
+      reverse: پادشاهنی کورکاج قوپتی
+  translations:
+    en: As soon as (he|she) saw the king, (he|she) (got up|rose|stood up).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.41
+  node: chg.u14.as-soon-as
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: چای ایچکاج چیقتوق.
+      tokens: [{surface: چای, lexemes: [{lexeme: chay, base: true}, {lexeme: nom}], readings: {schluessel: čay}}, {surface: ایچکاج, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: gac, surface: کاج}],
+          readings: {schluessel: ičkäč}}, {surface: چیقتوق, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: past, surface: تو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: čiqtuq}}]
+      reverse: چای ایچکاج چیقتوق
+  translations:
+    en: As soon as we drank (the|) tea, we went out.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.42
+  node: chg.u14.food-and-coins
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیلور کشی یوق.
+      tokens: [{surface: بیلور, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: aor.ptcp, surface: ور}], readings: {schluessel: bilür}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true},
+            {lexeme: nom}], readings: {schluessel: kiši}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: بیلور کشی یوق
+  translations:
+    en: There is no one who knows.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.43
+  node: chg.u14.food-and-coins
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو یرده بیر سوزلار قوش بار.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: بیر,
+          lexeme: bir, readings: {schluessel: bir}}, {surface: سوزلار, lexemes: [{lexeme: sozla, surface: سوزلا, base: true}, {lexeme: aor.ptcp, surface: ر}], readings: {schluessel: sözlär}}, {surface: قوش,
+          lexemes: [{lexeme: qush, base: true}, {lexeme: nom}], readings: {schluessel: quš}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: بو یرده بیر سوزلار قوش بار
+  translations:
+    en: There is a talking bird (here|in this place).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.44
+  node: chg.u14.food-and-coins
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: قاچار کشینی توتتوق.
+      tokens: [{surface: قاچار, lexemes: [{lexeme: qach, surface: قاچ, base: true}, {lexeme: aor.ptcp, surface: ار}], readings: {schluessel: qačar}}, {surface: کشینی, lexemes: [{lexeme: kishi, surface: کشی,
+              base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kišini}}, {surface: توتتوق, lexemes: [{lexeme: tut, surface: توت, base: true}, {lexeme: past, surface: تو}, {lexeme: pp1p,
+              surface: ق}], readings: {schluessel: tuttuq}}]
+      reverse: قاچار کشینی توتتوق
+  translations:
+    en: We caught the (person|man) who was (fleeing|running away).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.45
+  node: chg.u14.food-and-coins
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "چیقار کون ایسیق\u200cدور."
+      tokens: [{surface: چیقار, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: aor.ptcp, surface: ار}], readings: {schluessel: čiqar}}, {surface: کون, lexemes: [{lexeme: kun, base: true},
+            {lexeme: nom}], readings: {schluessel: kün}}, {surface: "ایسیق\u200cدور", lexemes: [{lexeme: issiq, surface: "ایسیق\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: issiq·dur}}]
+      reverse: "چیقار کون ایسیق\u200cدور"
+  translations:
+    en: The rising sun is hot.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.46
+  node: chg.u14.back-to-sleep
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: عمروم اوزون ایردی.
+      tokens: [{surface: عمروم, lexemes: [{lexeme: umr, surface: عمر, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: ʿumrum}}, {surface: اوزون, lexeme: uzun, readings: {
+            schluessel: uzun}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: عمروم اوزون ایردی
+  translations:
+    en: My life (was|has been) long.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.47
+  node: chg.u14.back-to-sleep
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: عمرومده بیر پادشاهنی کوردوم.
+      tokens: [{surface: عمرومده, lexemes: [{lexeme: umr, surface: عمر, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: loc, surface: ده}], readings: {schluessel: ʿumrumda}}, {surface: بیر, lexeme: bir,
+          readings: {schluessel: bir}}, {surface: پادشاهنی, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: pādišāhni}}, {surface: کوردوم,
+          lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: kördüm}}]
+      reverse: عمرومده بیر پادشاهنی کوردوم
+  translations:
+    en: In my (life|lifetime) I saw a king.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.48
+  node: chg.u14.another-king
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: نمازدین سونکره چای ایچتوق.
+      tokens: [{surface: نمازدین, lexemes: [{lexeme: namaz, surface: نماز, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: namāzdin}}, {surface: سونکره, lexeme: songra, readings: {schluessel: soŋra}},
+        {surface: چای, lexemes: [{lexeme: chay, base: true}, {lexeme: nom}], readings: {schluessel: čay}}, {surface: ایچتوق, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: past, surface: تو},
+            {lexeme: pp1p, surface: ق}], readings: {schluessel: ičtuq}}]
+      reverse: نمازدین سونکره چای ایچتوق
+  translations:
+    en: After the prayer we drank tea.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.49
+  node: chg.u14.another-king
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ایکی ییلدین سونکره کلدی.
+      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: ییلدین, lexemes: [{lexeme: yil, surface: ییل, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: yildin}},
+        {surface: سونکره, lexeme: songra, readings: {schluessel: soŋra}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: ایکی ییلدین سونکره کلدی
+  translations:
+    en: (He|She) came two years later.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.50
+  node: chg.u14.the-shrine
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ایشیکغه کلدی.
+      tokens: [{surface: ایشیکغه, lexemes: [{lexeme: ishik, surface: ایشیک, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: išikkä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل,
+              base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: ایشیکغه کلدی
+  translations:
+    en: (He|She) came to the door.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.51
+  node: chg.u14.food-and-coins
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اول بیر قوشنی توتار کشی\u200cدور."
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قوشنی, lexemes: [{lexeme: qush,
+              surface: قوش, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: qušni}}, {surface: توتار, lexemes: [{lexeme: tut, surface: توت, base: true}, {lexeme: aor.ptcp, surface: ار}],
+          readings: {schluessel: tutar}}, {surface: "کشی\u200cدور", lexemes: [{lexeme: kishi, surface: "کشی\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: kiši·dur}}]
+      reverse: "اول بیر قوشنی توتار کشی\u200cدور\nبیر قوشنی توتار کشی\u200cدور"
+  translations:
+    en: (He|She) is a (person|man) who catches birds.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.52
+  node: chg.u14.food-and-coins
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "یازور قلم یخشی\u200cدور."
+      tokens: [{surface: یازور, lexemes: [{lexeme: yaz, surface: یاز, base: true}, {lexeme: aor.ptcp, surface: ور}], readings: {schluessel: yazur}}, {surface: قلم, lexemes: [{lexeme: qalam, base: true},
+            {lexeme: nom}], readings: {schluessel: qalam}}, {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "یازور قلم یخشی\u200cدور"
+  translations:
+    en: A pen that writes is good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.53
+  node: chg.u14.food-and-coins
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: توشار سو.
+      tokens: [{surface: توشار, lexemes: [{lexeme: tush, surface: توش, base: true}, {lexeme: aor.ptcp, surface: ار}], readings: {schluessel: tüšär}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {
+              lexeme: nom}], readings: {schluessel: su}}]
+      reverse: توشار سو
+  translations:
+    en: Falling water.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.54
+  node: chg.u14.food-and-coins
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اولار ترکیچه سوزلار کشی\u200cدورلار."
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: ترکیچه, lexemes: [{lexeme: turki, surface: ترکی, base: true}, {lexeme: ca,
+              surface: چه}], readings: {schluessel: Turkīča}}, {surface: سوزلار, lexemes: [{lexeme: sozla, surface: سوزلا, base: true}, {lexeme: aor.ptcp, surface: ر}], readings: {schluessel: sözlär}},
+        {surface: "کشی\u200cدورلار", lexemes: [{lexeme: kishi, surface: "کشی\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: kiši·durlar}}]
+      reverse: "اولار ترکیچه سوزلار کشی\u200cدورلار\nاولار ترکیچه سوزلار کشی\u200cدور\nاولار ترکیچه سوزلار کشی\nترکیچه سوزلار کشی\u200cدورلار\nترکیچه سوزلار کشی\u200cدور"
+  translations:
+    en: They are people who speak in Turki.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.55
+  node: chg.u14.as-soon-as
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: کتابنی الغاج اویغه کلدیم.
+      tokens: [{surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: الغاج, lexemes: [{lexeme: al, surface: ال,
+              base: true}, {lexeme: gac, surface: غاج}], readings: {schluessel: alǧač}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: öygä}},
+        {surface: کلدیم, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: käldim}}]
+      reverse: کتابنی الغاج اویغه کلدیم
+  translations:
+    en: As soon as I bought the book, I came (home|to the house).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.14.56
+  node: chg.u14.as-soon-as
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: شهرغه کیرکاج بزارغه باردی.
+      tokens: [{surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کیرکاج, lexemes: [{lexeme: kir, surface: کیر,
+              base: true}, {lexeme: gac, surface: کاج}], readings: {schluessel: kirgäč}}, {surface: بزارغه, lexemes: [{lexeme: bazar, surface: بزار, base: true}, {lexeme: dat, surface: غه}], readings: {
+            schluessel: bazārǧa}}, {surface: باردی, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: bardi}}]
+      reverse: شهرغه کیرکاج بزارغه باردی
+  translations:
+    en: As soon as (he|she) entered the (city|town), (he|she) went to the (market|bazaar).
+  provenance:
+    author: llm:claude@chg-gates-v1
     status: draft
 stories:
 - id: chg.story.a-coin-of-decius

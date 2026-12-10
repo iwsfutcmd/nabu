@@ -2120,6 +2120,35 @@
       "note": "lexeme:at.name's allomorph 0 ('at', free: an alternative), in آتی ati (s.cv03.11)."
     },
     {
+      "id": "realise/chg/at.shoot/0",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:at.shoot",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:aor"
+          },
+          {
+            "lexeme": "lexeme:p3"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "at+Ar",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "lexeme:at.shoot's allomorph 0 ('at'; before startsIn {L}*), in اتار atar (s.09.53)."
+    },
+    {
       "id": "realise/chg/atligh/0",
       "op": "realise-token",
       "args": {
@@ -3138,6 +3167,97 @@
       "note": "lexeme:chapan's allomorph 0 ('Ča̩ṗa̩n', free: an alternative), in چاپان Čapan (s.12.19)."
     },
     {
+      "id": "realise/chg/chiq/0",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:chiq",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:aor.ptcp"
+          },
+          {
+            "lexeme": "lexeme:loc"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "čï̩q+Ar+DA",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "čï̩q+Ar+DA̩",
+              "steps": []
+            },
+            {
+              "form": "čï̩q+Ar+dA",
+              "steps": []
+            },
+            {
+              "form": "čï̩q+Ar+dA̩",
+              "steps": []
+            },
+            {
+              "form": "čï̩q+Ar+·DA",
+              "steps": []
+            },
+            {
+              "form": "čï̩q+Ar+·DA̩",
+              "steps": []
+            },
+            {
+              "form": "čï̩q+Ar+·dA",
+              "steps": []
+            },
+            {
+              "form": "čï̩q+Ar+·dA̩",
+              "steps": []
+            },
+            {
+              "form": "č̤ïq+Ar+DA",
+              "steps": []
+            },
+            {
+              "form": "č̤ïq+Ar+DA̩",
+              "steps": []
+            },
+            {
+              "form": "č̤ïq+Ar+dA",
+              "steps": []
+            },
+            {
+              "form": "č̤ïq+Ar+dA̩",
+              "steps": []
+            },
+            {
+              "form": "č̤ïq+Ar+·DA",
+              "steps": []
+            },
+            {
+              "form": "č̤ïq+Ar+·DA̩",
+              "steps": []
+            },
+            {
+              "form": "č̤ïq+Ar+·dA",
+              "steps": []
+            },
+            {
+              "form": "č̤ïq+Ar+·dA̩",
+              "steps": []
+            }
+          ]
+        }
+      },
+      "note": "lexeme:chiq's allomorph 0 ('čï̩q'; before startsIn {L}*), in چیقارده čiqarda (s.cv07.17)."
+    },
+    {
       "id": "realise/chg/chiq/1",
       "op": "realise-token",
       "args": {
@@ -3784,11 +3904,21 @@
         "value": {
           "form": "siŋil+sä̦n",
           "status": "given",
-          "steps": [],
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-vowel",
+              "branch": "stays"
+            }
+          ],
           "alternatives": [
             {
               "form": "siŋil+sen",
-              "steps": []
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-vowel",
+                  "branch": "stays"
+                }
+              ]
             }
           ]
         }
@@ -3819,11 +3949,21 @@
         "value": {
           "form": "siŋil+sä̦n",
           "status": "given",
-          "steps": [],
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-vowel",
+              "branch": "stays"
+            }
+          ],
           "alternatives": [
             {
               "form": "siŋil+sen",
-              "steps": []
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-vowel",
+                  "branch": "stays"
+                }
+              ]
             }
           ]
         }
@@ -3857,7 +3997,12 @@
         "value": {
           "form": "siŋil+siz+lär",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-vowel",
+              "branch": "stays"
+            }
+          ]
         }
       },
       "note": "lexeme:cop.pl's allomorph 0 ('lär'; after with [\"lexeme:cop.2\"]), in سنکلسیزلار siŋilsizlär (s.cf01.14)."
@@ -4344,10 +4489,10 @@
             "base": true
           },
           {
-            "lexeme": "lexeme:aor"
+            "lexeme": "lexeme:pres"
           },
           {
-            "lexeme": "lexeme:p3"
+            "lexeme": "lexeme:p2"
           }
         ],
         "spellings": false
@@ -4355,36 +4500,28 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "de̩+r",
+          "form": "de̩+y+siz",
           "status": "given",
           "steps": [
             {
               "rule": "rule:chg-linking-vowel",
-              "branch": "drop"
+              "branch": "y"
             }
           ],
           "alternatives": [
             {
-              "form": "de̩+Ar",
-              "steps": []
-            },
-            {
-              "form": "te̩+r",
+              "form": "te̩+y+siz",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
-                  "branch": "drop"
+                  "branch": "y"
                 }
               ]
-            },
-            {
-              "form": "te̩+Ar",
-              "steps": []
             }
           ]
         }
       },
-      "note": "lexeme:de's allomorph 0 ('de̩'; before startsIn {L}*), in دیر der (s.cf10.28)."
+      "note": "lexeme:de's allomorph 0 ('de̩'; before startsIn {L}*), in دییسیز deysiz (s.cf07.34)."
     },
     {
       "id": "realise/chg/de/1",
@@ -6963,7 +7100,10 @@
             "base": true
           },
           {
-            "lexeme": "lexeme:imp"
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:pp1s"
           }
         ],
         "spellings": false
@@ -6971,22 +7111,58 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "kül+Uŋ",
+          "form": "kül+DU+m",
           "status": "given",
           "steps": [],
           "alternatives": [
             {
-              "form": "kül+Gil",
+              "form": "kül+Di+m",
               "steps": []
             },
             {
-              "form": "kül+Gi̦l",
+              "form": "kül+di+m",
               "steps": []
+            },
+            {
+              "form": "kül+du+m",
+              "steps": []
+            },
+            {
+              "form": "kül+·DU+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·Di+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·di+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·du+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
             }
           ]
         }
       },
-      "note": "lexeme:kul's allomorph 0 ('kül'; before startsIn {L}*), in کولونک külüŋ (s.cf08.30)."
+      "note": "lexeme:kul's allomorph 0 ('kül'; before startsIn {L}*), in کولدوم küldüm (s.cf07.62)."
     },
     {
       "id": "realise/chg/let/0",
@@ -8676,7 +8852,7 @@
         "lang": "chg",
         "lexemes": [
           {
-            "lexeme": "lexeme:tap",
+            "lexeme": "lexeme:bol",
             "base": true
           },
           {
@@ -8691,7 +8867,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "ta̩p+ip̤+tur+sä̦n",
+          "form": "bol+Up̤+tur+sä̦n",
           "status": "given",
           "steps": [
             {
@@ -8701,7 +8877,7 @@
           ],
           "alternatives": [
             {
-              "form": "ta̩p+ip̤+tur+sen",
+              "form": "bol+Up̤+tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8710,7 +8886,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+tur+·sä̦n",
+              "form": "bol+Up̤+tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8719,7 +8895,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+tur+·sen",
+              "form": "bol+Up̤+tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8728,7 +8904,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+dur+sä̦n",
+              "form": "bol+ip̤+dur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8737,7 +8913,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+dur+sen",
+              "form": "bol+ip̤+dur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8746,7 +8922,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+dur+·sä̦n",
+              "form": "bol+ip̤+dur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8755,7 +8931,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+dur+·sen",
+              "form": "bol+ip̤+dur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8764,7 +8940,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+sä̦n",
+              "form": "bol+Up̤+dur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8773,7 +8949,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+sen",
+              "form": "bol+Up̤+dur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8782,7 +8958,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·sä̦n",
+              "form": "bol+Up̤+dur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8791,7 +8967,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·sen",
+              "form": "bol+Up̤+dur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8800,55 +8976,43 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+tur+sä̦n",
+              "form": "bol+ip̤+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
                   "branch": "stays"
-                },
-                {
-                  "rule": "rule:chg-stem"
                 }
               ]
             },
             {
-              "form": "ta̩p+·ip̤+tur+sen",
+              "form": "bol+ip̤+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
                   "branch": "stays"
-                },
-                {
-                  "rule": "rule:chg-stem"
                 }
               ]
             },
             {
-              "form": "ta̩p+·ip̤+tur+·sä̦n",
+              "form": "bol+ip̤+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
                   "branch": "stays"
-                },
-                {
-                  "rule": "rule:chg-stem"
                 }
               ]
             },
             {
-              "form": "ta̩p+·ip̤+tur+·sen",
+              "form": "bol+ip̤+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
                   "branch": "stays"
-                },
-                {
-                  "rule": "rule:chg-stem"
                 }
               ]
             },
             {
-              "form": "ta̩p+·ip̤+dur+sä̦n",
+              "form": "bol+·Up̤+tur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8860,7 +9024,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+dur+sen",
+              "form": "bol+·Up̤+tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8872,7 +9036,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+dur+·sä̦n",
+              "form": "bol+·Up̤+tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8884,7 +9048,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+dur+·sen",
+              "form": "bol+·Up̤+tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8896,7 +9060,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+sä̦n",
+              "form": "bol+·ip̤+tur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8908,7 +9072,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+sen",
+              "form": "bol+·ip̤+tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8920,7 +9084,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+·sä̦n",
+              "form": "bol+·ip̤+tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8932,7 +9096,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+·sen",
+              "form": "bol+·ip̤+tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8944,7 +9108,151 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·dur+sä̦n",
+              "form": "bol+·ip̤+dur+sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+dur+sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+dur+·sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+dur+·sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·Up̤+dur+sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·Up̤+dur+sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·Up̤+dur+·sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·Up̤+dur+·sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+·sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+·sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+ip̤+·dur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8953,7 +9261,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·dur+sen",
+              "form": "bol+ip̤+·dur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8962,7 +9270,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·dur+·sä̦n",
+              "form": "bol+ip̤+·dur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8971,7 +9279,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·dur+·sen",
+              "form": "bol+ip̤+·dur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8980,7 +9288,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·tur+sä̦n",
+              "form": "bol+ip̤+·tur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8989,7 +9297,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·tur+sen",
+              "form": "bol+ip̤+·tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -8998,7 +9306,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·tur+·sä̦n",
+              "form": "bol+ip̤+·tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9007,7 +9315,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·tur+·sen",
+              "form": "bol+ip̤+·tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9016,7 +9324,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+tur+sä̦n",
+              "form": "bol+Up̤+·dur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9025,7 +9333,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+tur+sen",
+              "form": "bol+Up̤+·dur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9034,7 +9342,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+tur+·sä̦n",
+              "form": "bol+Up̤+·dur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9043,7 +9351,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+tur+·sen",
+              "form": "bol+Up̤+·dur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9052,7 +9360,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+dur+sä̦n",
+              "form": "bol+Up̤+·tur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9061,7 +9369,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+dur+sen",
+              "form": "bol+Up̤+·tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9070,7 +9378,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+dur+·sä̦n",
+              "form": "bol+Up̤+·tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9079,223 +9387,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+dur+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+tur+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+tur+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+tur+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+tur+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+dur+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+dur+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+dur+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+dur+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·dur+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·dur+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·dur+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·dur+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·tur+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·tur+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·tur+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·tur+·sen",
+              "form": "bol+Up̤+·tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -9306,7 +9398,7 @@
           ]
         }
       },
-      "note": "lexeme:narr's allomorph 4 ('ĭp̤', free: an alternative; before startsIn {L}*), in تاپیبسین tapipsen (s.14.11). S 11.5 (p. 93): -p + -tur after a vowel; S 11.5 (p. 93): -up-, after a stem whose last vowel is written و; S 11.5 (p. 93): -ipdur"
+      "note": "lexeme:narr's allomorph 4 ('ĭp̤', free: an alternative; before startsIn {L}*), in بولوبتورسن boluptursän (s.cf10.51). S 11.5 (p. 93): -p + -tur after a vowel; S 11.5 (p. 93): -up-, after a stem whose last vowel is written و; S 11.5 (p. 93): -ipdur"
     },
     {
       "id": "realise/chg/narr/5",
@@ -10026,7 +10118,7 @@
         "lang": "chg",
         "lexemes": [
           {
-            "lexeme": "lexeme:tap",
+            "lexeme": "lexeme:bol",
             "base": true
           },
           {
@@ -10041,7 +10133,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "ta̩p+ip̤+tur+sä̦n",
+          "form": "bol+Up̤+tur+sä̦n",
           "status": "given",
           "steps": [
             {
@@ -10051,7 +10143,7 @@
           ],
           "alternatives": [
             {
-              "form": "ta̩p+ip̤+tur+sen",
+              "form": "bol+Up̤+tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10060,7 +10152,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+tur+·sä̦n",
+              "form": "bol+Up̤+tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10069,7 +10161,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+tur+·sen",
+              "form": "bol+Up̤+tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10078,7 +10170,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+dur+sä̦n",
+              "form": "bol+ip̤+dur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10087,7 +10179,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+dur+sen",
+              "form": "bol+ip̤+dur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10096,7 +10188,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+dur+·sä̦n",
+              "form": "bol+ip̤+dur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10105,7 +10197,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+dur+·sen",
+              "form": "bol+ip̤+dur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10114,7 +10206,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+sä̦n",
+              "form": "bol+Up̤+dur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10123,7 +10215,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+sen",
+              "form": "bol+Up̤+dur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10132,7 +10224,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·sä̦n",
+              "form": "bol+Up̤+dur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10141,7 +10233,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·sen",
+              "form": "bol+Up̤+dur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10150,55 +10242,43 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+tur+sä̦n",
+              "form": "bol+ip̤+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
                   "branch": "stays"
-                },
-                {
-                  "rule": "rule:chg-stem"
                 }
               ]
             },
             {
-              "form": "ta̩p+·ip̤+tur+sen",
+              "form": "bol+ip̤+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
                   "branch": "stays"
-                },
-                {
-                  "rule": "rule:chg-stem"
                 }
               ]
             },
             {
-              "form": "ta̩p+·ip̤+tur+·sä̦n",
+              "form": "bol+ip̤+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
                   "branch": "stays"
-                },
-                {
-                  "rule": "rule:chg-stem"
                 }
               ]
             },
             {
-              "form": "ta̩p+·ip̤+tur+·sen",
+              "form": "bol+ip̤+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
                   "branch": "stays"
-                },
-                {
-                  "rule": "rule:chg-stem"
                 }
               ]
             },
             {
-              "form": "ta̩p+·ip̤+dur+sä̦n",
+              "form": "bol+·Up̤+tur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10210,7 +10290,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+dur+sen",
+              "form": "bol+·Up̤+tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10222,7 +10302,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+dur+·sä̦n",
+              "form": "bol+·Up̤+tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10234,7 +10314,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+dur+·sen",
+              "form": "bol+·Up̤+tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10246,7 +10326,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+sä̦n",
+              "form": "bol+·ip̤+tur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10258,7 +10338,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+sen",
+              "form": "bol+·ip̤+tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10270,7 +10350,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+·sä̦n",
+              "form": "bol+·ip̤+tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10282,7 +10362,7 @@
               ]
             },
             {
-              "form": "ta̩p+·ip̤+·sen",
+              "form": "bol+·ip̤+tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10294,7 +10374,151 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·dur+sä̦n",
+              "form": "bol+·ip̤+dur+sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+dur+sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+dur+·sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+dur+·sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·Up̤+dur+sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·Up̤+dur+sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·Up̤+dur+·sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·Up̤+dur+·sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+·sä̦n",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+·ip̤+·sen",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "bol+ip̤+·dur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10303,7 +10527,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·dur+sen",
+              "form": "bol+ip̤+·dur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10312,7 +10536,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·dur+·sä̦n",
+              "form": "bol+ip̤+·dur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10321,7 +10545,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·dur+·sen",
+              "form": "bol+ip̤+·dur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10330,7 +10554,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·tur+sä̦n",
+              "form": "bol+ip̤+·tur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10339,7 +10563,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·tur+sen",
+              "form": "bol+ip̤+·tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10348,7 +10572,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·tur+·sä̦n",
+              "form": "bol+ip̤+·tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10357,7 +10581,7 @@
               ]
             },
             {
-              "form": "ta̩p+ip̤+·tur+·sen",
+              "form": "bol+ip̤+·tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10366,7 +10590,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+tur+sä̦n",
+              "form": "bol+Up̤+·dur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10375,7 +10599,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+tur+sen",
+              "form": "bol+Up̤+·dur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10384,7 +10608,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+tur+·sä̦n",
+              "form": "bol+Up̤+·dur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10393,7 +10617,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+tur+·sen",
+              "form": "bol+Up̤+·dur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10402,7 +10626,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+dur+sä̦n",
+              "form": "bol+Up̤+·tur+sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10411,7 +10635,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+dur+sen",
+              "form": "bol+Up̤+·tur+sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10420,7 +10644,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+dur+·sä̦n",
+              "form": "bol+Up̤+·tur+·sä̦n",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10429,223 +10653,7 @@
               ]
             },
             {
-              "form": "ta̩p̤+ip̤+dur+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+tur+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+tur+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+tur+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+tur+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+dur+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+dur+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+dur+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+dur+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+·ip̤+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·dur+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·dur+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·dur+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·dur+·sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·tur+sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·tur+sen",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·tur+·sä̦n",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "ta̩p̤+ip̤+·tur+·sen",
+              "form": "bol+Up̤+·tur+·sen",
               "steps": [
                 {
                   "rule": "rule:chg-linking-vowel",
@@ -10656,7 +10664,7 @@
           ]
         }
       },
-      "note": "lexeme:narr's allomorph 10 ('·ĭp̤', free: an alternative; before startsIn {L}*), in تاپیبسین tapipsen (s.14.11). S 11.5 (p. 93): -p + -tur after a vowel; S 11.5 (p. 93): -up-, after a stem whose last vowel is written و; S 11.5 (p. 93): -ipdur"
+      "note": "lexeme:narr's allomorph 10 ('·ĭp̤', free: an alternative; before startsIn {L}*), in بولوبتورسن boluptursän (s.cf10.51). S 11.5 (p. 93): -p + -tur after a vowel; S 11.5 (p. 93): -up-, after a stem whose last vowel is written و; S 11.5 (p. 93): -ipdur"
     },
     {
       "id": "realise/chg/narr/11",
@@ -11301,7 +11309,10 @@
             "base": true
           },
           {
-            "lexeme": "lexeme:imp"
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:pp1s"
           }
         ],
         "spellings": false
@@ -11309,22 +11320,58 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "oltur+Uŋ",
+          "form": "oltur+DU+m",
           "status": "given",
           "steps": [],
           "alternatives": [
             {
-              "form": "oltur+Gil",
+              "form": "oltur+Di+m",
               "steps": []
             },
             {
-              "form": "oltur+Gi̦l",
+              "form": "oltur+di+m",
               "steps": []
+            },
+            {
+              "form": "oltur+du+m",
+              "steps": []
+            },
+            {
+              "form": "oltur+·DU+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "oltur+·Di+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "oltur+·di+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "oltur+·du+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
             }
           ]
         }
       },
-      "note": "lexeme:oltur's allomorph 0 ('oltur'; before startsIn {L}*), in اولتورونک olturuŋ (s.15.19)."
+      "note": "lexeme:oltur's allomorph 0 ('oltur'; before startsIn {L}*), in اولتوردوم olturdum (s.07.45)."
     },
     {
       "id": "realise/chg/oqu/0",
@@ -14869,7 +14916,7 @@
           ]
         }
       },
-      "note": "lexeme:poss1p's allomorph 3 ('Umiz', free: an alternative; after endsIn {RV}*{C}*), in اویومیز öyümiz (s.04.32). S 6.1 (p. 34): -miz after a vowel; S 6.1 (p. 34): -imiz after a consonant; S 6.1, p. 34, has -imiz)"
+      "note": "lexeme:poss1p's allomorph 3 ('Umiz', free: an alternative; after endsIn {RV}*{C}*), in اویومیز öyümiz (s.cv06.26). S 6.1 (p. 34): -miz after a vowel; S 6.1 (p. 34): -imiz after a consonant; S 6.1, p. 34, has -imiz)"
     },
     {
       "id": "realise/chg/poss1p/4",
@@ -15256,9 +15303,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "siŋil+iŋ",
+          "form": "siŋl+iŋ",
           "status": "given",
           "steps": [
+            {
+              "rule": "rule:chg-fleeting-vowel",
+              "branch": "drop"
+            },
             {
               "rule": "rule:chg-linking-vowel",
               "branch": "stays"
@@ -15267,12 +15318,17 @@
           "alternatives": [
             {
               "form": "siŋil+ŋ",
-              "steps": []
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-vowel",
+                  "branch": "stays"
+                }
+              ]
             }
           ]
         }
       },
-      "note": "lexeme:poss2s's allomorph 0 ('ĭŋ'), in سنکلینک siŋiliŋ (s.cf03.13). S 6.1 (p. 34): -ŋ after a vowel; S 6.1 (p. 34): -iŋ"
+      "note": "lexeme:poss2s's allomorph 0 ('ĭŋ'), in سنکلینک siŋliŋ (s.cf03.13). S 6.1 (p. 34): -ŋ after a vowel; S 6.1 (p. 34): -iŋ"
     },
     {
       "id": "realise/chg/poss2s/1",
@@ -15296,9 +15352,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "siŋil+iŋ",
+          "form": "siŋl+iŋ",
           "status": "given",
           "steps": [
+            {
+              "rule": "rule:chg-fleeting-vowel",
+              "branch": "drop"
+            },
             {
               "rule": "rule:chg-linking-vowel",
               "branch": "stays"
@@ -15307,12 +15367,17 @@
           "alternatives": [
             {
               "form": "siŋil+ŋ",
-              "steps": []
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-vowel",
+                  "branch": "stays"
+                }
+              ]
             }
           ]
         }
       },
-      "note": "lexeme:poss2s's allomorph 1 ('ŋ', free: an alternative), in سنکلینک siŋiliŋ (s.cf03.13). S 6.1 (p. 34): -ŋ after a vowel; S 6.1 (p. 34): -iŋ"
+      "note": "lexeme:poss2s's allomorph 1 ('ŋ', free: an alternative), in سنکلینک siŋliŋ (s.cf03.13). S 6.1 (p. 34): -ŋ after a vowel; S 6.1 (p. 34): -iŋ"
     },
     {
       "id": "realise/chg/poss3/0",
@@ -15987,6 +16052,32 @@
       "note": "lexeme:q's allomorph 0 ('mu'), in المه\u200cمو alma·mu (s.cf01.24). S 4.2 (p. 20), 5.2.3 (p. 29): -mu"
     },
     {
+      "id": "realise/chg/qach/0",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:qach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:aor.ptcp"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "qa̩č+Ar",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "lexeme:qach's allomorph 0 ('qa̩č'; before startsIn {L}*), in قاچار qačar (s.14.44)."
+    },
+    {
       "id": "realise/chg/qattiq/0",
       "op": "realise-token",
       "args": {
@@ -16106,6 +16197,300 @@
         }
       },
       "note": "lexeme:qizil's allomorph 0 ('qizi̩l', free: an alternative), in قزل qizil (s.01.27)."
+    },
+    {
+      "id": "realise/chg/qon/0",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:qon",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:narr"
+          },
+          {
+            "lexeme": "lexeme:p3"
+          },
+          {
+            "lexeme": "lexeme:p3pl"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "qon+Up̤+tur+lAr",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:chg-linking-vowel",
+              "branch": "stays"
+            }
+          ],
+          "alternatives": [
+            {
+              "form": "qon+Up̤+tur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+ip̤+dur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+ip̤+dur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+Up̤+dur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+Up̤+dur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+ip̤+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+ip̤+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+·Up̤+tur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·Up̤+tur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·ip̤+tur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·ip̤+tur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·ip̤+dur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·ip̤+dur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·Up̤+dur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·Up̤+dur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·ip̤+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+·ip̤+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                },
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qon+ip̤+·dur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+ip̤+·dur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+ip̤+·tur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+ip̤+·tur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+Up̤+·dur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+Up̤+·dur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+Up̤+·tur+lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "qon+Up̤+·tur+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "lexeme:qon's allomorph 0 ('qon'; before startsIn {L}*), in قونوبتورلار qonupturlar (s.cv07.18)."
     },
     {
       "id": "realise/chg/qop/0",
@@ -16351,6 +16736,81 @@
         }
       },
       "note": "lexeme:qoshul's allomorph 0 ('qošul'; before startsIn {L}*), in قوشولوب qošulup (u10-the-seven-sleepers.yaml)."
+    },
+    {
+      "id": "realise/chg/qoy.put/0",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:qoy.put",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:pp1s"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "qoy+DU+m",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "qoy+Di+m",
+              "steps": []
+            },
+            {
+              "form": "qoy+di+m",
+              "steps": []
+            },
+            {
+              "form": "qoy+du+m",
+              "steps": []
+            },
+            {
+              "form": "qoy+·DU+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qoy+·Di+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qoy+·di+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "qoy+·du+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "lexeme:qoy.put's allomorph 0 ('qoy'; before startsIn {L}*), in قویدوم qoydum (s.15.55)."
     },
     {
       "id": "realise/chg/sakkiz/0",
@@ -16884,6 +17344,81 @@
         }
       },
       "note": "lexeme:songra's allomorph 0 ('soŋra̩', free: an alternative), in سونکره soŋra (s.cf06.13)."
+    },
+    {
+      "id": "realise/chg/sor/0",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sor",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:pp1s"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "sor+DU+m",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "sor+Di+m",
+              "steps": []
+            },
+            {
+              "form": "sor+di+m",
+              "steps": []
+            },
+            {
+              "form": "sor+du+m",
+              "steps": []
+            },
+            {
+              "form": "sor+·DU+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "sor+·Di+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "sor+·di+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "sor+·du+m",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "lexeme:sor's allomorph 0 ('sor'; before startsIn {L}*), in سوردوم sordum (s.16.49)."
     },
     {
       "id": "realise/chg/sozla/0",
@@ -17523,7 +18058,7 @@
           ]
         }
       },
-      "note": "lexeme:tut's allomorph 0 ('tut'; before startsIn {L}*), in توتوب tutup (u13-the-giant.yaml)."
+      "note": "lexeme:tut's allomorph 0 ('tut'; before startsIn {L}*), in توتوب tutup (s.cv04.22)."
     },
     {
       "id": "realise/chg/uchra/0",
@@ -18672,6 +19207,37 @@
       "note": "lexeme:yur's allomorph 0 ('yür'; before startsIn {L}*), in یوردیم yürdim (s.13.15)."
     },
     {
+      "id": "realise/chg/rule-chg-fleeting-vowel/stays",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:singil",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:nom"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "siŋil",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-vowel",
+              "branch": "stays"
+            }
+          ]
+        }
+      },
+      "note": "rule:chg-fleeting-vowel (stays), in سنکل siŋil (s.cf01.3)."
+    },
+    {
       "id": "realise/chg/rule-chg-fleeting-n/n",
       "op": "realise-token",
       "args": {
@@ -18782,6 +19348,55 @@
       "note": "rule:chg-linking-vowel (drop), in اینیم inim (s.cf03.11)."
     },
     {
+      "id": "realise/chg/rule-chg-fleeting-vowel/drop",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:singil",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:poss2s"
+          },
+          {
+            "lexeme": "lexeme:nom"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "siŋl+iŋ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:chg-fleeting-vowel",
+              "branch": "drop"
+            },
+            {
+              "rule": "rule:chg-linking-vowel",
+              "branch": "stays"
+            }
+          ],
+          "alternatives": [
+            {
+              "form": "siŋil+ŋ",
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-vowel",
+                  "branch": "stays"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "rule:chg-fleeting-vowel (drop), in سنکلینک siŋliŋ (s.cf03.13)."
+    },
+    {
       "id": "realise/chg/rule-chg-linking-vowel/stays",
       "op": "realise-token",
       "args": {
@@ -18803,9 +19418,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "siŋil+iŋ",
+          "form": "siŋl+iŋ",
           "status": "given",
           "steps": [
+            {
+              "rule": "rule:chg-fleeting-vowel",
+              "branch": "drop"
+            },
             {
               "rule": "rule:chg-linking-vowel",
               "branch": "stays"
@@ -18814,12 +19433,17 @@
           "alternatives": [
             {
               "form": "siŋil+ŋ",
-              "steps": []
+              "steps": [
+                {
+                  "rule": "rule:chg-fleeting-vowel",
+                  "branch": "stays"
+                }
+              ]
             }
           ]
         }
       },
-      "note": "rule:chg-linking-vowel (stays), in سنکلینک siŋiliŋ (s.cf03.13)."
+      "note": "rule:chg-linking-vowel (stays), in سنکلینک siŋliŋ (s.cf03.13)."
     },
     {
       "id": "realise/chg/rule-chg-fleeting-n/drop",
@@ -19212,100 +19836,6 @@
         }
       },
       "note": "rule:chg-fleeting-y (y), in سودور sudur (s.cv02.8)."
-    },
-    {
-      "id": "realise/chg/rule-chg-fleeting-vowel/stays",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:oghul",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:nom"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "oǧul",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:chg-fleeting-vowel",
-              "branch": "stays"
-            }
-          ]
-        }
-      },
-      "note": "rule:chg-fleeting-vowel (stays), in اوغول oǧul (s.13.1)."
-    },
-    {
-      "id": "realise/chg/rule-chg-fleeting-vowel/drop",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:oghul",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss3"
-          },
-          {
-            "lexeme": "lexeme:nom"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "oǧl+i",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:chg-fleeting-vowel",
-              "branch": "drop"
-            }
-          ],
-          "alternatives": [
-            {
-              "form": "oǧl+i̦",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-vowel",
-                  "branch": "drop"
-                }
-              ]
-            },
-            {
-              "form": "oǧul+·i",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "oǧul+·i̦",
-              "steps": [
-                {
-                  "rule": "rule:chg-fleeting-vowel",
-                  "branch": "stays"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "note": "rule:chg-fleeting-vowel (drop), in اوغلی oǧli (s.13.2)."
     }
   ]
 }

@@ -369,6 +369,279 @@ sentences:
   provenance:
     author: llm:claude@chg-atoms-v1
     status: draft
+- id: s.16.38
+  node: chg.u16.go-and-bring
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: چای ایچاین.
+      tokens: [{surface: چای, lexemes: [{lexeme: chay, base: true}, {lexeme: nom}], readings: {schluessel: čay}}, {surface: ایچاین, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: vol-1s, surface: این}],
+          readings: {schluessel: ičäyin}}]
+      reverse: چای ایچاین
+  translations:
+    en: (Let me|I shall|I will|I want to) drink (some|) tea.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.39
+  node: chg.u16.go-and-bring
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو کتابنی اوقواین.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}},
+        {surface: اوقواین, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: vol-1s, surface: این}], readings: {schluessel: oquayin}}]
+      reverse: بو کتابنی اوقواین
+  translations:
+    en: (Let me|I shall|I will|I want to) read this book.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.40
+  node: chg.u16.a-voice
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو کتاب یازیلدی.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: یازیلدی, lexemes: [
+            {lexeme: yaz, surface: یاز, base: true}, {lexeme: pass, surface: یل}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yazildi}}]
+      reverse: بو کتاب یازیلدی
+  translations:
+    en: This book was written.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.41
+  node: chg.u16.a-voice
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: نان یییلدی.
+      tokens: [{surface: نان, lexemes: [{lexeme: nan, base: true}, {lexeme: nom}], readings: {schluessel: nan}}, {surface: یییلدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: pass, surface: یل},
+            {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yeildi}}]
+      reverse: نان یییلدی
+  translations:
+    en: The bread was eaten.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.42
+  node: chg.u16.a-voice
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تاغ کوریلدی.
+      tokens: [{surface: تاغ, lexemes: [{lexeme: tagh, base: true}, {lexeme: nom}], readings: {schluessel: taǧ}}, {surface: کوریلدی, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: pass, surface: یل},
+            {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: körildi}}]
+      reverse: تاغ کوریلدی
+  translations:
+    en: The mountain (came into view|was seen|appeared).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.43
+  node: chg.u16.a-voice
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من بسیار خوشمن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: بسیار, lexeme: besyar, readings: {schluessel: besyār}}, {surface: خوشمن, lexemes: [
+            {lexeme: khosh, surface: خوش, base: true}, {lexeme: cop.1s, surface: من}], readings: {schluessel: ḫošmän}}]
+      reverse: |-
+        من بسیار خوشمن
+        من بسیار خوش
+        بسیار خوشمن
+  translations:
+    en: I am very (well|happy).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.44
+  node: chg.u16.a-voice
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سیز خوشموسیز؟
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: خوشموسیز, lexemes: [{lexeme: khosh, surface: خوش, base: true}, {lexeme: q, surface: مو},
+            {lexeme: cop.2, surface: سیز}], readings: {schluessel: ḫošmusiz}}]
+      reverse: |-
+        سیز خوشموسیز
+        سیز خوشمو
+        خوشموسیز
+  translations:
+    en: Are you (well|happy)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.45
+  node: chg.u16.a-voice
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن خوشموسن؟
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: خوشموسن, lexemes: [{lexeme: khosh, surface: خوش, base: true}, {lexeme: q, surface: مو},
+            {lexeme: cop.2s, surface: سن}], readings: {schluessel: ḫošmusän}}]
+      reverse: |-
+        سن خوشموسن
+        سن خوشمو
+        خوشموسن
+  translations:
+    en: Are you (well|happy)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.46
+  node: chg.u16.a-voice
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    chg-Arab/standard:
+      text: سیزلار خوشموسیزلار؟
+      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: خوشموسیزلار, lexemes: [{lexeme: khosh, surface: خوش, base: true}, {lexeme: q,
+              surface: مو}, {lexeme: cop.2, surface: سیز}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: ḫošmusizlär}}]
+      reverse: |-
+        سیزلار خوشموسیزلار
+        سیزلار خوشمو
+        خوشموسیزلار
+  translations:
+    en: Are you (well|happy)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.47
+  node: chg.u16.a-voice
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: قولاقغه بیر آواز کیردی.
+      tokens: [{surface: قولاقغه, lexemes: [{lexeme: qulaq, surface: قولاق, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: qulaqqa}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}},
+        {surface: آواز, lexemes: [{lexeme: awaz, base: true}, {lexeme: nom}], readings: {schluessel: āwāz}}, {surface: کیردی, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}], readings: {schluessel: kirdi}}]
+      reverse: قولاقغه بیر آواز کیردی
+  translations:
+    en: A (sound|voice) (came into|entered) the ear.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.48
+  node: chg.u16.a-voice
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "کونکلوم خوش\u200cدور."
+      tokens: [{surface: کونکلوم, lexemes: [{lexeme: kongul, surface: کونکل, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: köŋlüm}}, {surface: "خوش\u200cدور", lexemes: [
+            {lexeme: khosh, surface: "خوش\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: ḫoš·dur}}]
+      reverse: "کونکلوم خوش\u200cدور"
+  translations:
+    en: My heart is (glad|happy|content).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.49
+  node: chg.u16.go-and-bring
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: انینک حاللارینی سوردوم.
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: حاللارینی, lexemes: [{lexeme: hal, surface: حال, base: true},
+            {lexeme: pl, surface: لار}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: ḥāllarini}}, {surface: سوردوم, lexemes: [{lexeme: sor, surface: سور, base: true},
+            {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: sordum}}]
+      reverse: انینک حاللارینی سوردوم
+  translations:
+    en: I asked about (his|her) (circumstances|affairs|condition).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.50
+  node: chg.u16.go-and-bring
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اول ایتقان سوز راست\u200cدور."
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: ایتقان, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: pcp, surface: قان}],
+          readings: {schluessel: eytqan}}, {surface: سوز, lexemes: [{lexeme: soz, base: true}, {lexeme: nom}], readings: {schluessel: söz}}, {surface: "راست\u200cدور", lexemes: [{lexeme: rast, surface: "راست\u200c",
+              base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: rāst·dur}}]
+      reverse: "اول ایتقان سوز راست\u200cدور\nایتقان سوز راست\u200cدور"
+  translations:
+    en: The word (he|she) said is true.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.51
+  node: chg.u16.go-and-bring
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سوروب بیلدیم.
+      tokens: [{surface: سوروب, lexemes: [{lexeme: sor, surface: سور, base: true}, {lexeme: cv-p, surface: وب}], readings: {schluessel: sorup}}, {surface: بیلدیم, lexemes: [{lexeme: bil, surface: بیل, base: true},
+            {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: bildim}}]
+      reverse: سوروب بیلدیم
+  translations:
+    en: I asked and (learned|found out).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.52
+  node: chg.u16.go-and-bring
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سورونک.
+      tokens: [{surface: سورونک, lexemes: [{lexeme: sor, surface: سور, base: true}, {lexeme: imp, surface: ونک}], readings: {schluessel: soruŋ}}]
+      reverse: سورونک
+  translations:
+    en: (Ask|Please ask)!
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.53
+  node: chg.u16.go-and-bring
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: خطنی یازاین.
+      tokens: [{surface: خطنی, lexemes: [{lexeme: khat, surface: خط, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: ḫaṭni}}, {surface: یازاین, lexemes: [{lexeme: yaz, surface: یاز, base: true},
+            {lexeme: vol-1s, surface: این}], readings: {schluessel: yazayin}}]
+      reverse: خطنی یازاین
+  translations:
+    en: (Let me|I shall|I will|I want to) write the letter.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.54
+  node: chg.u16.go-and-bring
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بزاردین نان الاین.
+      tokens: [{surface: بزاردین, lexemes: [{lexeme: bazar, surface: بزار, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: bazārdin}}, {surface: نان, lexemes: [{lexeme: nan, base: true},
+            {lexeme: nom}], readings: {schluessel: nan}}, {surface: الاین, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: vol-1s, surface: این}], readings: {schluessel: alayin}}]
+      reverse: بزاردین نان الاین
+  translations:
+    en: (Let me|I shall|I will|I want to) buy bread (from|at) the (market|bazaar).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.16.55
+  node: chg.u16.the-hunt
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: آولاغان کشیلار کلدیلار.
+      tokens: [{surface: آولاغان, lexemes: [{lexeme: awla, surface: آولا, base: true}, {lexeme: pcp, surface: غان}], readings: {schluessel: awlaǧan}}, {surface: کشیلار, lexemes: [{lexeme: kishi, surface: کشی,
+              base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: kišilär}}, {surface: کلدیلار, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: käldilär}}]
+      reverse: آولاغان کشیلار کلدیلار
+  translations:
+    en: The (people|men) who (hunted|were hunting) came.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
 stories:
 - id: chg.story.the-call-at-dawn
   node: chg.u16.story

@@ -262,7 +262,7 @@ labels:
 # end, غ or ک by harmony); Ğ is the dative's G, غ whatever the harmony (S 3.3.3). NJ: the letters whose Arabic joins
 # nothing after it (the copula's half-space). Read by @nabu/core; never shipped. REVIEW, all of it.
 notation:
-  order: "[\u0334\u0338\u0335\u0331\u0329\u0326\u0324\u032F\u0359\u0364\u0363\u035B\u0306]"
+  order: "[\u0334\u0338\u0335\u0331\u0329\u0326\u0324\u032F\u032E\u0359\u0364\u0363\u035B\u0306]"
   sets:
     V: "[aäeiïoöuü\u016DāīūēōàAU\u012D\u016C\u0102]"
     BV: "[aouāōūàïĀŪOŌ\u016D{e\u0363}{e\u0329\u0363}{e\u0326\u0363}{e\u032F\u0363}{ä\u0363}{ä\u0329\u0363}{ä\u0326\u0363}{ä\u032F\u0363}{i\u0363}{i\u0329\u0363}{i\u0326\u0363}{i\u032F\u0363}{ö\u0363}{ö\u0329\u0363}{ö\u0326\u0363}{ö\u032F\u0363}{ü\u0363}{ü\u0329\u0363}{ü\u0326\u0363}{ü\u032F\u0363}{ē\u0363}{ē\u0329\u0363}{ē\u0326\u0363}{ē\u032F\u0363}]"
@@ -283,8 +283,10 @@ phonology:
 - {id: 'rule:chg-fleeting-y', branch: y, find: "\u1E8F", to: "y"}
 - {id: 'rule:chg-fleeting-vowel', branch: drop, find: "\u016D", before: "{C}*+{V}*", to: ""}  # REVIEW (ADR 0167): a fleeting vowel (a breve in the form: oǧŭl, köŋü̆l; ŭ is precomposed) is not said where the consonant after it begins the next syllable: oǧlum, köŋli
 - {id: 'rule:chg-fleeting-vowel', branch: drop, find: "ü\u0306", before: "{C}*+{V}*", to: ""}
+- {id: 'rule:chg-fleeting-vowel', branch: drop, find: "i\u032E", before: "{C}*+{V}*", to: ""}  # a fleeting i (i with a breve below: siŋi\u032El; ĭ is the linking vowel): siŋli (Eckmann 1966, § 11, p. 40)
 - {id: 'rule:chg-fleeting-vowel', branch: stays, find: "\u016D", to: "u"}  # elsewhere it is said: oǧul, oǧullar
 - {id: 'rule:chg-fleeting-vowel', branch: stays, find: "ü\u0306", to: "ü"}
+- {id: 'rule:chg-fleeting-vowel', branch: stays, find: "i\u032E", to: "i"}
 - {id: 'rule:chg-linking-vowel', branch: drop, find: "[\u012D\u016C]", after: "{V}*+", to: ""}  # REVIEW (ADR 0172): a suffix's linking vowel (a breve in the form: \u012D, \u016C) is not said after a vowel: oqu+m, kör+üm (S 6.1, 11.4, 12.4)
 - {id: 'rule:chg-linking-vowel', branch: y, find: "\u0102*", after: "{V}*+", to: "y"}  # an \u0102 is y after a vowel: söz+lä+y, tur+ma+yli (S 5.2.1)
 - {id: 'rule:chg-linking-vowel', branch: stays, find: "\u012D", to: "i"}  # elsewhere it is said: kitab+im, kel+ip

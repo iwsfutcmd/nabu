@@ -10,7 +10,7 @@ title:
 cefr: A2
 nodes:
 - {id: chg.u13.sons-and-daughters, kind: lesson, introduces: ['lexeme:oghul', 'lexeme:adam', 'lexeme:hazrat', 'lexeme:aj', 'lexeme:ibn', 'lexeme:anuq']}
-- {id: chg.u13.the-giant, kind: lesson, introduces: ['lexeme:adi', 'lexeme:kimarsa']}
+- {id: chg.u13.the-giant, kind: lesson, introduces: ['lexeme:adi', 'lexeme:kimarsa', 'lexeme:burun', 'lexeme:boghuz', 'lexeme:boyun', 'lexeme:orun']}
 - {id: chg.u13.a-days-walk, kind: lesson, introduces: ['lexeme:yur', 'lexeme:kunchuluk', 'lexeme:ara']}
 - {id: chg.u13.used-to, kind: lesson, introduces: ['lexeme:jangal', 'lexeme:jangaldaqi', 'lexeme:alqat', 'lexeme:khorak']}
 - {id: chg.u13.fish, kind: lesson, introduces: ['lexeme:baliq', 'lexeme:aftab', 'lexeme:pishur', 'lexeme:yot', 'lexeme:ustikhwan', 'lexeme:balke']}
@@ -345,6 +345,308 @@ sentences:
         بلکه (کلمادی|کیلمادی)
   translations:
     en: (Indeed|Perhaps) (he|she) (did not|didn't) come.
+- id: s.13.36
+  node: chg.u13.the-giant
+  forms:
+    chg-Arab/standard:
+      text: بورون.
+      tokens: [{surface: بورون, lexemes: [{lexeme: burun, base: true}, {lexeme: nom}], readings: {schluessel: burun}}]
+      reverse: بورون
+  translations:
+    en: (A|The) nose.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.37
+  node: chg.u13.the-giant
+  forms:
+    chg-Arab/standard:
+      text: "بو بورون چونک\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بورون, lexemes: [{lexeme: burun, base: true}, {lexeme: nom}], readings: {schluessel: burun}}, {surface: "چونک\u200cدور", lexemes: [
+            {lexeme: chong, surface: "چونک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: čoŋ·dur}}]
+      reverse: "بو بورون چونک\u200cدور"
+  translations:
+    en: This nose is (big|large).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.38
+  node: chg.u13.the-giant
+  forms:
+    chg-Arab/standard:
+      text: بوغوز.
+      tokens: [{surface: بوغوز, lexemes: [{lexeme: boghuz, base: true}, {lexeme: nom}], readings: {schluessel: boǧuz}}]
+      reverse: بوغوز
+  translations:
+    en: (A|The) throat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.39
+  node: chg.u13.the-giant
+  forms:
+    chg-Arab/standard:
+      text: بوغوزده سو یوق.
+      tokens: [{surface: بوغوزده, lexemes: [{lexeme: boghuz, surface: بوغوز, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: boǧuzda}}, {surface: سو, lexemes: [{lexeme: su, base: true},
+            {lexeme: nom}], readings: {schluessel: su}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: بوغوزده سو یوق
+  translations:
+    en: There is no water in the throat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.40
+  node: chg.u13.the-giant
+  forms:
+    chg-Arab/standard:
+      text: بوینوم.
+      tokens: [{surface: بوینوم, lexemes: [{lexeme: boyun, surface: بوین, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: boynum}}]
+      reverse: بوینوم
+  translations:
+    en: My neck.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.41
+  node: chg.u13.the-giant
+  forms:
+    chg-Arab/standard:
+      text: "انینک بوینی اوزون\u200cدور."
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: بوینی, lexemes: [{lexeme: boyun, surface: بوین, base: true},
+            {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: boyni}}, {surface: "اوزون\u200cدور", lexemes: [{lexeme: uzun, surface: "اوزون\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {
+            schluessel: uzun·dur}}]
+      reverse: "انینک بوینی اوزون\u200cدور"
+  translations:
+    en: (His|Her) neck is long.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.42
+  node: chg.u13.the-giant
+  forms:
+    chg-Arab/standard:
+      text: اورنی.
+      tokens: [{surface: اورنی, lexemes: [{lexeme: orun, surface: اورن, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: orni}}]
+      reverse: اورنی
+  translations:
+    en: |-
+      (His|Her|Its) place.
+      (His|Her) seat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.43
+  node: chg.u13.the-giant
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: اورنینک قایده؟
+      tokens: [{surface: اورنینک, lexemes: [{lexeme: orun, surface: اورن, base: true}, {lexeme: poss2s, surface: ینک}, {lexeme: nom}], readings: {schluessel: orniŋ}}, {surface: قایده, lexeme: qayda, readings: {
+            schluessel: qayda}}]
+      reverse: اورنینک قایده
+  translations:
+    en: Where is your (place|seat)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.44
+  node: chg.u13.the-giant
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بورنوم قزل\u200cدور."
+      tokens: [{surface: بورنوم, lexemes: [{lexeme: burun, surface: بورن, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: burnum}}, {surface: "قزل\u200cدور", lexemes: [{lexeme: qizil,
+              surface: "قزل\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qizil·dur}}]
+      reverse: "بورنوم قزل\u200cدور"
+  translations:
+    en: My nose is red.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.45
+  node: chg.u13.the-giant
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "انینک بورنی اوزون\u200cدور."
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: بورنی, lexemes: [{lexeme: burun, surface: بورن, base: true},
+            {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: burni}}, {surface: "اوزون\u200cدور", lexemes: [{lexeme: uzun, surface: "اوزون\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {
+            schluessel: uzun·dur}}]
+      reverse: "انینک بورنی اوزون\u200cدور"
+  translations:
+    en: (His|Her) nose is long.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.46
+  node: chg.u13.the-giant
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بوغزیغه سو کیردی.
+      tokens: [{surface: بوغزیغه, lexemes: [{lexeme: boghuz, surface: بوغز, base: true}, {lexeme: poss3, surface: ی}, {lexeme: dat, surface: غه}], readings: {schluessel: boǧziǧa}}, {surface: سو, lexemes: [
+            {lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: کیردی, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+            schluessel: kirdi}}]
+      reverse: بوغزیغه سو کیردی
+  translations:
+    en: Water went into (his|her) throat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.47
+  node: chg.u13.the-giant
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بو کشینینک بوغزی کینک\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کشینینک, lexemes: [{lexeme: kishi, surface: کشی, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: kišiniŋ}},
+        {surface: بوغزی, lexemes: [{lexeme: boghuz, surface: بوغز, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: boǧzi}}, {surface: "کینک\u200cدور", lexemes: [{lexeme: keng,
+              surface: "کینک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: keŋ·dur}}]
+      reverse: "بو کشینینک بوغزی کینک\u200cدور"
+  translations:
+    en: This (person's|man's) throat is wide.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.48
+  node: chg.u13.the-giant
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اولارنینک بویونلاری اوزون\u200cدور."
+      tokens: [{surface: اولارنینک, lexemes: [{lexeme: ular, surface: اولار, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: ularniŋ}}, {surface: بویونلاری, lexemes: [{lexeme: boyun,
+              surface: بویون, base: true}, {lexeme: pl, surface: لار}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: boyunlari}}, {surface: "اوزون\u200cدور", lexemes: [{lexeme: uzun, surface: "اوزون\u200c",
+              base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: uzun·dur}}]
+      reverse: "اولارنینک بویونلاری اوزون\u200cدور"
+  translations:
+    en: Their necks are long.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.49
+  node: chg.u13.the-giant
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اورون یوق.
+      tokens: [{surface: اورون, lexemes: [{lexeme: orun, base: true}, {lexeme: nom}], readings: {schluessel: orun}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: اورون یوق
+  translations:
+    en: There is no (place|seat|room).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.50
+  node: chg.u13.the-giant
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو یرده اورون بارمو؟
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: اورون,
+          lexemes: [{lexeme: orun, base: true}, {lexeme: nom}], readings: {schluessel: orun}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {
+            schluessel: barmu}}]
+      reverse: بو یرده اورون بارمو
+  translations:
+    en: Is there (a place|a seat|room) (here|in this place)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.51
+  node: chg.u13.fish
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من بالیقغه باردیم.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: بالیقغه, lexemes: [{lexeme: baliq, surface: بالیق, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: baliqqa}}, {surface: باردیم, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: bardim}}]
+      reverse: |-
+        من بالیقغه باردیم
+        بالیقغه باردیم
+  translations:
+    en: I went (fishing|for fish).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.52
+  node: chg.u13.used-to
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو ولایتته کوب جانکاللار بار.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایتته, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: wilāyattä}},
+        {surface: کوب, lexeme: kop, readings: {schluessel: köp}}, {surface: جانکاللار, lexemes: [{lexeme: jangal, surface: جانکال, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: jaŋgallar}},
+        {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: بو ولایتته کوب جانکاللار بار
+  translations:
+    en: There are many (wildernesses|forests|scrublands) in this (country|land).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.53
+  node: chg.u13.fish
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول بیر بالیق توتوبتور.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: بالیق, lexemes: [{lexeme: baliq,
+              base: true}, {lexeme: nom}], readings: {schluessel: baliq}}, {surface: توتوبتور, lexemes: [{lexeme: tut, surface: توت, base: true}, {lexeme: narr, surface: وبتور}, {lexeme: p3}], readings: {
+            schluessel: tutuptur}}]
+      reverse: |-
+        اول بیر بالیق توتوبتور
+        بیر بالیق توتوبتور
+  translations:
+    en: (He|She) caught a fish, (they say|it is told|it seems).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.54
+  node: chg.u13.a-days-walk
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول کونجلوک یولنی باردی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کونجلوک, lexeme: kunchuluk, readings: {schluessel: künčülük}}, {surface: یولنی, lexemes: [
+            {lexeme: yol, surface: یول, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: yolni}}, {surface: باردی, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}], readings: {schluessel: bardi}}]
+      reverse: |-
+        اول کونجلوک یولنی باردی
+        کونجلوک یولنی باردی
+  translations:
+    en: (He|She) went a day's (journey|road).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.55
+  node: chg.u13.fish
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: یوتوب قاچتی.
+      tokens: [{surface: یوتوب, lexemes: [{lexeme: yot, surface: یوت, base: true}, {lexeme: cv-p, surface: وب}], readings: {schluessel: yötüp}}, {surface: قاچتی, lexemes: [{lexeme: qach, surface: قاچ, base: true},
+            {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: qačti}}]
+      reverse: یوتوب قاچتی
+  translations:
+    en: (He|She) swallowed (it|) and (fled|ran away).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.56
+  node: chg.u13.a-days-walk
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: یوروب تاغغه چیقتوق.
+      tokens: [{surface: یوروب, lexemes: [{lexeme: yur, surface: یور, base: true}, {lexeme: cv-p, surface: وب}], readings: {schluessel: yürüp}}, {surface: تاغغه, lexemes: [{lexeme: tagh, surface: تاغ, base: true},
+            {lexeme: dat, surface: غه}], readings: {schluessel: taǧǧa}}, {surface: چیقتوق, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: past, surface: تو}, {lexeme: pp1p, surface: ق}], readings: {
+            schluessel: čiqtuq}}]
+      reverse: یوروب تاغغه چیقتوق
+  translations:
+    en: We walked and climbed the mountain.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
 stories:
 - id: chg.story.the-giant
   node: chg.u13.story

@@ -432,3 +432,87 @@ sentences:
   provenance:
     author: llm:claude@chg-closed-first-v1
     status: draft
+- id: s.cf02.27
+  node: chg.cf02.yes-no
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "آری اول یخشی\u200cدور."
+      tokens: [{surface: آری, lexeme: ari, readings: {schluessel: āri}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "یخشی\u200cدور", lexemes: [
+            {lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "آری اول یخشی\u200cدور\nآری یخشی\u200cدور"
+  translations:
+    en: Yes, it is good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf02.28
+  node: chg.cf02.there-is
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: منده بیر پچاق بار.
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {
+          surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: منده بیر پچاق بار
+  translations:
+    en: I have (a|one) knife.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf02.29
+  node: chg.cf02.what-who
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "شو کیم\u200cدور؟"
+      tokens: [{surface: شو, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}], readings: {schluessel: šu}}, {surface: "کیم\u200cدور", lexemes: [{lexeme: kim, surface: "کیم\u200c", base: true}, {lexeme: nom}, {
+              lexeme: dur, surface: دور}], readings: {schluessel: kim·dur}}]
+      reverse: "شو کیم\u200cدور"
+  translations:
+    en: Who is that?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf02.30
+  node: chg.cf02.this-that
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "شول پچاق قسقه\u200cدور."
+      tokens: [{surface: شول, lexeme: shul, readings: {schluessel: šul}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: "قسقه\u200cدور", lexemes: [
+            {lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qisqa·dur}}]
+      reverse: "شول پچاق قسقه\u200cدور"
+  translations:
+    en: That knife is short.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf02.31
+  node: chg.cf02.there-is
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: منده پچاق یوق.
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}],
+          readings: {schluessel: pičaq}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: منده پچاق یوق
+  translations:
+    en: I have no knife.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf02.32
+  node: chg.cf02.what-who
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: پچاقته نمه بار؟
+      tokens: [{surface: پچاقته, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: pičaqta}}, {surface: نمه, lexemes: [{lexeme: nema, base: true},
+            {lexeme: nom}], readings: {schluessel: nemä}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: پچاقته نمه بار
+  translations:
+    en: What is on the knife?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft

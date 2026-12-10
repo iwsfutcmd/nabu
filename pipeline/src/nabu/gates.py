@@ -101,6 +101,13 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
             with_atoms.add(lexeme)
         else:
             own_atoms[lexeme].append(atom)
+    # A rule whose every host in the course is closed-class, or one lexeme, is no rule a learner
+    # can carry to a word never seen with it: it is those lexemes' own (the fleeting n of ul, bu,
+    # män and sän; su's fleeting y), gated with a closed lexeme, set aside with an open one.
+    hosts_of: dict[str, set[str]] = defaultdict(set)
+    for atom, by_track in r.atoms.get("rule", {}).items():
+        for h in by_track.values():
+            hosts_of[atom] |= h.askable | set(h.written) | set(h.stories)
     out: list[Track] = []
     for track in r.tracks:
         t = Track(track)
@@ -109,6 +116,14 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                 if kind == "allomorph" and atom.split("|", 1)[0] not in bound:
                     continue
                 if not r.reachable(kind, atom, track):
+                    continue
+                every: set[str] = hosts_of.get(atom, set()) if kind == "rule" else set()
+                if every and every <= r.closed:
+                    if every & r.introduced.get(track, set()):
+                        t.closed_own.append(atom)
+                    continue
+                if len(every) == 1:
+                    t.own.append(atom)
                     continue
                 h = by_atom[atom].get(track) or Hosts()
                 # A spelling or reading atom's new site is a form of a known word the track
@@ -282,7 +297,8 @@ def analyse(
                 for step in c.steps:
                     atom = step_id(step)
                     hosts = r.atoms.get("rule", {}).get(atom, {}).get(track)
-                    take(atom, host, not _seen_on(hosts, host))
+                    own = mine.get(atom) == "own"
+                    take(atom, None if own else host, own or not _seen_on(hosts, host))
                 for spelling in c.spellings:
                     for atom, n in Counter(spelling.atoms).items():
                         seen = r.seen_counts.get((track, host, atom), 0)

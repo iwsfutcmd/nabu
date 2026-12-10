@@ -405,6 +405,732 @@ sentences:
   provenance:
     author: llm:claude@chg-atoms-v1
     status: draft
+- id: s.09.41
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من انی تاپامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: ani}}, {surface: تاپامن, lexemes: [{lexeme: tap, surface: تاپ, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: tapamän}}]
+      reverse: |-
+        من انی تاپامن
+        انی تاپامن
+  translations:
+    en: I (find|will find) (him|her|it).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.42
+  node: chg.u09.a-proverb
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سیز ناننی کساسیز.
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: ناننی, lexemes: [{lexeme: nan, surface: نان, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: nanni}}, {surface: کساسیز, lexemes: [{lexeme: kes, surface: کس, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2, surface: سیز}], readings: {schluessel: kesäsiz}}]
+      reverse: |-
+        سیز ناننی کساسیز
+        ناننی کساسیز
+  translations:
+    en: You (cut|are cutting|will cut) the bread.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.43
+  node: chg.u09.if
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن مونی ایشیتاسنمو؟
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: مونی, lexemes: [{lexeme: bu, surface: مو, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: muni}}, {surface: ایشیتاسنمو, lexemes: [{lexeme: ishit, surface: ایشیت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2s, surface: سن}, {lexeme: q, surface: مو}], readings: {
+            schluessel: išitäsänmu}}]
+      reverse: |-
+        سن مونی ایشیتاسنمو
+        مونی ایشیتاسنمو
+  translations:
+    en: (Do you hear|Can you hear|Are you hearing) this?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.44
+  node: chg.u09.the-earth
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول کتابنی بو یرغه قویادور.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: kitābni}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرغه, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: dat, surface: غه}], readings: {
+            schluessel: yärgä}}, {surface: قویادور, lexemes: [{lexeme: qoy.put, surface: قوی, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: qoyadur}}]
+      reverse: |-
+        اول کتابنی بو یرغه قویادور
+        کتابنی بو یرغه قویادور
+  translations:
+    en: (He|She) (puts|is putting|will put) the book (here|in this place).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.45
+  node: chg.u09.if
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: کتابنی اوقوسانک بیلاسن.
+      tokens: [{surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: اوقوسانک, lexemes: [{lexeme: oqu, surface: اوقو,
+              base: true}, {lexeme: cond, surface: سا}, {lexeme: pp2s, surface: نک}], readings: {schluessel: oqusaŋ}}, {surface: بیلاسن, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: pres,
+              surface: ا}, {lexeme: p2s, surface: سن}], readings: {schluessel: biläsän}}]
+      reverse: کتابنی اوقوسانک بیلاسن
+  translations:
+    en: If you read the book, you will know.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.46
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تاغغه چیقساق شهرنی کورامیز.
+      tokens: [{surface: تاغغه, lexemes: [{lexeme: tagh, surface: تاغ, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: taǧǧa}}, {surface: چیقساق, lexemes: [{lexeme: chiq, surface: چیق,
+              base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ق}], readings: {schluessel: čiqsaq}}, {surface: شهرنی, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: šaharni}}, {surface: کورامیز, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {
+            schluessel: körämiz}}]
+      reverse: تاغغه چیقساق شهرنی کورامیز
+  translations:
+    en: If we climb the mountain, we (will see|see|can see) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.47
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اولار بیلسالار ایتادورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: بیلسالار, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: cond,
+              surface: سا}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: bilsälär}}, {surface: ایتادورلار, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: eytadurlar}}]
+      reverse: اولار بیلسالار ایتادورلار
+  translations:
+    en: If they know, they (will tell|tell|will say).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.48
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اولار ایچسالار بیز هم ایچامیز.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: ایچسالار, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: cond,
+              surface: سا}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: ičsälär}}, {surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}},
+        {surface: هم, lexeme: ham, readings: {schluessel: häm}}, {surface: ایچامیز, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {
+            schluessel: ičämiz}}]
+      reverse: |-
+        اولار ایچسالار بیز هم ایچامیز
+        اولار ایچسالار بیزلار هم ایچامیز
+        اولار ایچسالار هم ایچامیز
+        اولار ایچسه بیز هم ایچامیز
+        ایچسالار بیز هم ایچامیز
+        اولار ایچسه بیزلار هم ایچامیز
+        اولار ایچسه هم ایچامیز
+        ایچسالار بیزلار هم ایچامیز
+        ایچسالار هم ایچامیز
+        ایچسه بیز هم ایچامیز
+        ایچسه بیزلار هم ایچامیز
+        ایچسه هم ایچامیز
+  translations:
+    en: If they drink, we (will drink|drink) too.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.49
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اولار کورسالار یخشی بولور.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کورسالار, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: cond,
+              surface: سا}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: körsälär}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: بولور, lexemes: [{
+              lexeme: bol, surface: بول, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: bolur}}]
+      reverse: |-
+        اولار کورسالار یخشی بولور
+        اولار کورسه یخشی بولور
+        کورسالار یخشی بولور
+        کورسه یخشی بولور
+  translations:
+    en: If they see (it|), it will be good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.50
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول هیچ نمه دیمای چیقتی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: هیچ, lexeme: hech, readings: {schluessel: heč}}, {surface: نمه, lexemes: [{lexeme: nema,
+              base: true}, {lexeme: nom}], readings: {schluessel: nemä}}, {surface: دیمای, lexemes: [{lexeme: de, surface: دی, base: true}, {lexeme: cv-may, surface: مای}], readings: {schluessel: demäy}},
+        {surface: چیقتی, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: čiqti}}]
+      reverse: |-
+        اول هیچ نمه دیمای چیقتی
+        هیچ نمه دیمای چیقتی
+  translations:
+    en: (He|She) went out without saying anything.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.51
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول هر کون بزارغه کلور.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: بزارغه, lexemes: [{lexeme: bazar, surface: بزار, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: bazārǧa}},
+        {surface: کلور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: kälür}}]
+      reverse: |-
+        اول هر کون بزارغه کلور
+        هر کون بزارغه کلور
+  translations:
+    en: (He|She) comes to the (market|bazaar) every day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.52
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اولار هر کون نان الورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: نان, lexemes: [{lexeme: nan, base: true}, {lexeme: nom}], readings: {schluessel: nan}}, {surface: الورلار, lexemes: [{
+              lexeme: al, surface: ال, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: alurlar}}]
+      reverse: |-
+        اولار هر کون نان الورلار
+        اولار هر کون نان الور
+        هر کون نان الورلار
+        هر کون نان الور
+  translations:
+    en: They buy bread every day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.53
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تانک هر کون اتار.
+      tokens: [{surface: تانک, lexemes: [{lexeme: tang, base: true}, {lexeme: nom}], readings: {schluessel: taŋ}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اتار, lexemes: [{lexeme: at.shoot, surface: ات, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: atar}}]
+      reverse: تانک هر کون اتار
+  translations:
+    en: (Dawn|The dawn) breaks every day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.54
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول هر کون تانکده قوپار.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: تانکده, lexemes: [{lexeme: tang, surface: تانک, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: taŋda}},
+        {surface: قوپار, lexemes: [{lexeme: qop, surface: قوپ, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: qopar}}]
+      reverse: |-
+        اول هر کون تانکده قوپار
+        هر کون تانکده قوپار
+  translations:
+    en: (He|She) gets up at dawn every day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.55
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول هر کون شهردین چیقار.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: šahardin}},
+        {surface: چیقار, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: čiqar}}]
+      reverse: |-
+        اول هر کون شهردین چیقار
+        هر کون شهردین چیقار
+  translations:
+    en: (He|She) goes out of the (city|town) every day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.56
+  node: chg.u09.was
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول اوشته ایردی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اوشته, lexemes: [{lexeme: osh, surface: اوش, base: true}, {lexeme: loc, surface: ته}],
+          readings: {schluessel: Ošta}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: |-
+        اول اوشته ایردی
+        اوشته ایردی
+  translations:
+    en: (He|She) was in Osh.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.57
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ناننی السام یییمن.
+      tokens: [{surface: ناننی, lexemes: [{lexeme: nan, surface: نان, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: nanni}}, {surface: السام, lexemes: [{lexeme: al, surface: ال, base: true},
+            {lexeme: cond, surface: سا}, {lexeme: pp1s, surface: م}], readings: {schluessel: alsam}}, {surface: یییمن, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: pres, surface: ی}, {lexeme: p1s,
+              surface: من}], readings: {schluessel: yeymän}}]
+      reverse: ناننی السام یییمن
+  translations:
+    en: If I (buy|get) the bread, I (will eat|eat) (it|).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.58
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: خط یازسانکیز یخشی بولور.
+      tokens: [{surface: خط, lexemes: [{lexeme: khat, base: true}, {lexeme: nom}], readings: {schluessel: ḫaṭ}}, {surface: یازسانکیز, lexemes: [{lexeme: yaz, surface: یاز, base: true}, {lexeme: cond, surface: سا},
+            {lexeme: pp2, surface: نکیز}], readings: {schluessel: yazsaŋiz}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: بولور, lexemes: [{lexeme: bol, surface: بول, base: true},
+            {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: bolur}}]
+      reverse: خط یازسانکیز یخشی بولور
+  translations:
+    en: If you write a letter, it will be good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.59
+  node: chg.u09.the-earth
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: پادشاهنینک باغی بسیار کینک.
+      tokens: [{surface: پادشاهنینک, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: pādišāhniŋ}}, {surface: باغی, lexemes: [{lexeme: bagh,
+              surface: باغ, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: bāǧi}}, {surface: بسیار, lexeme: besyar, readings: {schluessel: besyār}}, {surface: کینک, lexeme: keng,
+          readings: {schluessel: keŋ}}]
+      reverse: پادشاهنینک باغی بسیار کینک
+  translations:
+    en: The king's (garden|orchard) is very (wide|broad|large).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.60
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: چند کون اولتوردوق.
+      tokens: [{surface: چند, lexeme: chand, readings: {schluessel: čand}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [
+            {lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: olturduq}}]
+      reverse: چند کون اولتوردوق
+  translations:
+    en: We stayed (for|) (some|a few) days.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.61
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: چند کشی کلدی.
+      tokens: [{surface: چند, lexeme: chand, readings: {schluessel: čand}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+            {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: چند کشی کلدی
+  translations:
+    en: (Some|A few) (people|men) came.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.62
+  node: chg.u09.was
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز باغده ایردوق.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: باغده, lexemes: [{lexeme: bagh, surface: باغ, base: true}, {lexeme: loc, surface: ده}],
+          readings: {schluessel: bāǧda}}, {surface: ایردوق, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: erduq}}]
+      reverse: |-
+        بیز باغده ایردوق
+        بیزلار باغده ایردوق
+        باغده ایردوق
+  translations:
+    en: We were in the (garden|orchard).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.63
+  node: chg.u09.was
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول شهرده ایردی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}],
+          readings: {schluessel: šahardä}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: |-
+        اول شهرده ایردی
+        شهرده ایردی
+  translations:
+    en: (He|She) was in the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.64
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: هر کشی بیلور.
+      tokens: [{surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: بیلور, lexemes: [{
+              lexeme: bil, surface: بیل, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: bilür}}]
+      reverse: هر کشی بیلور
+  translations:
+    en: Everyone knows.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.65
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: هر کون کتاب اوقورمن.
+      tokens: [{surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: کتاب, lexemes: [{lexeme: kitab,
+              base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: اوقورمن, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: aor, surface: ر}, {lexeme: p1s, surface: من}],
+          readings: {schluessel: oqurmän}}]
+      reverse: هر کون کتاب اوقورمن
+  translations:
+    en: I read (a book|books) every day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.66
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: هیچ کشی کلمادی.
+      tokens: [{surface: هیچ, lexeme: hech, readings: {schluessel: heč}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلمادی, lexemes: [
+            {lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kälmädi}}]
+      reverse: هیچ کشی کلمادی
+  translations:
+    en: No one came.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.67
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو یرده هیچ کشی یوق.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: هیچ,
+          lexeme: hech, readings: {schluessel: heč}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: بو یرده هیچ کشی یوق
+  translations:
+    en: There is no one (here|in this place).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.68
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز ایشیتتوق کیم اول کاشغرغه باردی.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: ایشیتتوق, lexemes: [{lexeme: ishit, surface: ایشیت, base: true}, {lexeme: past,
+              surface: تو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: išittuq}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: اول, lexemes: [{lexeme: ul, base: true},
+            {lexeme: nom}], readings: {schluessel: ul}}, {surface: کاشغرغه, lexemes: [{lexeme: kashghar, surface: کاشغر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: Kašǧarǧa}}, {surface: باردی,
+          lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: bardi}}]
+      reverse: |-
+        بیز ایشیتتوق کیم اول کاشغرغه باردی
+        بیز ایشیتتوق کیم کاشغرغه باردی
+        بیزلار ایشیتتوق کیم اول کاشغرغه باردی
+        ایشیتتوق کیم اول کاشغرغه باردی
+        بیزلار ایشیتتوق کیم کاشغرغه باردی
+        ایشیتتوق کیم کاشغرغه باردی
+  translations:
+    en: We heard that (he|she) went to Kashgar.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.69
+  node: chg.u09.self
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اوز کتابیم.
+      tokens: [{surface: اوز, lexemes: [{lexeme: oz, base: true}, {lexeme: nom}], readings: {schluessel: öz}}, {surface: کتابیم, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: poss1s, surface: یم},
+            {lexeme: nom}], readings: {schluessel: kitābim}}]
+      reverse: اوز کتابیم
+  translations:
+    en: My own book.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.70
+  node: chg.u09.self
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اوزی کلدی.
+      tokens: [{surface: اوزی, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: özi}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل,
+              base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: اوزی کلدی
+  translations:
+    en: (He|She) came (himself|herself).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.71
+  node: chg.u09.the-earth
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تقی بیر قوش کوردوم.
+      tokens: [{surface: تقی, lexeme: taqi, readings: {schluessel: taqi}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قوش, lexemes: [{lexeme: qush, base: true}, {lexeme: nom}],
+          readings: {schluessel: quš}}, {surface: کوردوم, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: kördüm}}]
+      reverse: تقی بیر قوش کوردوم
+  translations:
+    en: And I saw (another|a) bird.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.72
+  node: chg.u09.the-earth
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تقی بیر کون اولتوردوق.
+      tokens: [{surface: تقی, lexeme: taqi, readings: {schluessel: taqi}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {
+            schluessel: kün}}, {surface: اولتوردوق, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: olturduq}}]
+      reverse: تقی بیر کون اولتوردوق
+  translations:
+    en: And we stayed (another|one more) day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.73
+  node: chg.u09.a-proverb
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو کتاب یخشی تورور.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: یخشی, lexeme: yakhshi,
+          readings: {schluessel: yaḫši}}, {surface: تورور, lexeme: turur, readings: {schluessel: turur}}]
+      reverse: بو کتاب یخشی تورور
+  translations:
+    en: This book is good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.74
+  node: chg.u09.a-proverb
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: انینک اتاسی عالم تورور.
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: اتاسی, lexemes: [{lexeme: ata, surface: اتا, base: true},
+            {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: atasi}}, {surface: عالم, lexemes: [{lexeme: alim, base: true}, {lexeme: nom}], readings: {schluessel: ʿālim}}, {surface: تورور,
+          lexeme: turur, readings: {schluessel: turur}}]
+      reverse: انینک اتاسی عالم تورور
+  translations:
+    en: (His|Her) father is a scholar.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.75
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سو ایچسام یخشی بولور.
+      tokens: [{surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: ایچسام, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: cond, surface: سا},
+            {lexeme: pp1s, surface: م}], readings: {schluessel: ičsäm}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: بولور, lexemes: [{lexeme: bol, surface: بول, base: true},
+            {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: bolur}}]
+      reverse: سو ایچسام یخشی بولور
+  translations:
+    en: If I drink water, it will be good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.76
+  node: chg.u09.self
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اوزوم کتابنی اوقودیم.
+      tokens: [{surface: اوزوم, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: özüm}}, {surface: کتابنی, lexemes: [{lexeme: kitab,
+              surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: اوقودیم, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: past, surface: دی},
+            {lexeme: pp1s, surface: م}], readings: {schluessel: oqudim}}]
+      reverse: اوزوم کتابنی اوقودیم
+  translations:
+    en: I read the book myself.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.77
+  node: chg.u09.self
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اوز آطیم.
+      tokens: [{surface: اوز, lexemes: [{lexeme: oz, base: true}, {lexeme: nom}], readings: {schluessel: öz}}, {surface: آطیم, lexemes: [{lexeme: at, surface: آط, base: true}, {lexeme: poss1s, surface: یم},
+            {lexeme: nom}], readings: {schluessel: aṭim}}]
+      reverse: اوز آطیم
+  translations:
+    en: My own horse.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.78
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بلالار هر کون باغغه کیرورلار.
+      tokens: [{surface: بلالار, lexemes: [{lexeme: bala, surface: بلا, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: balalar}}, {surface: هر, lexeme: har, readings: {
+            schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: باغغه, lexemes: [{lexeme: bagh, surface: باغ, base: true}, {lexeme: dat,
+              surface: غه}], readings: {schluessel: bāǧǧa}}, {surface: کیرورلار, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}, {lexeme: p3pl, surface: لار}],
+          readings: {schluessel: kirürlär}}]
+      reverse: بلالار هر کون باغغه کیرورلار
+  translations:
+    en: The children go into the (garden|orchard) every day.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.79
+  node: chg.u09.was
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: کونوم یخشی ایردی.
+      tokens: [{surface: کونوم, lexemes: [{lexeme: kun, surface: کون, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: künüm}}, {surface: یخشی, lexeme: yakhshi, readings: {
+            schluessel: yaḫši}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: کونوم یخشی ایردی
+  translations:
+    en: My day was good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.80
+  node: chg.u09.a-proverb
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اوکسوزوم یوق.
+      tokens: [{surface: اوکسوزوم, lexemes: [{lexeme: oksuz, surface: اوکسوز, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: nom}], readings: {schluessel: öksüzüm}}, {surface: یوق, lexeme: yoq, readings: {
+            schluessel: yoq}}]
+      reverse: اوکسوزوم یوق
+  translations:
+    en: I have no orphan.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.81
+  node: chg.u09.a-proverb
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ناننی کسکان کشی.
+      tokens: [{surface: ناننی, lexemes: [{lexeme: nan, surface: نان, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: nanni}}, {surface: کسکان, lexemes: [{lexeme: kes, surface: کس, base: true},
+            {lexeme: pcp, surface: کان}], readings: {schluessel: keskän}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}]
+      reverse: ناننی کسکان کشی
+  translations:
+    en: The (person|man) who cut the bread.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.82
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سمرقندغه کلساک بزارغه بارامیز.
+      tokens: [{surface: سمرقندغه, lexemes: [{lexeme: samarqand, surface: سمرقند, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: Samarqandǧa}}, {surface: کلساک, lexemes: [{lexeme: kal,
+              surface: کل, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: kälsäk}}, {surface: بزارغه, lexemes: [{lexeme: bazar, surface: بزار, base: true},
+            {lexeme: dat, surface: غه}], readings: {schluessel: bazārǧa}}, {surface: بارامیز, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}],
+          readings: {schluessel: baramiz}}]
+      reverse: سمرقندغه کلساک بزارغه بارامیز
+  translations:
+    en: If we come to Samarkand, we (will go|go) to the (market|bazaar).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.83
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیلساک ایتامیز.
+      tokens: [{surface: بیلساک, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: bilsäk}}, {surface: ایتامیز, lexemes: [
+            {lexeme: eyt, surface: ایت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: eytamiz}}]
+      reverse: بیلساک ایتامیز
+  translations:
+    en: If we know, we (will tell|tell|will say).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.84
+  node: chg.u09.found-no-one
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تاپیب الدی.
+      tokens: [{surface: تاپیب, lexemes: [{lexeme: tap, surface: تاپ, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: tapip}}, {surface: الدی, lexemes: [{lexeme: al, surface: ال, base: true},
+            {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: aldi}}]
+      reverse: تاپیب الدی
+  translations:
+    en: (He|She) found (it|) and took (it|).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.85
+  node: chg.u09.a-proverb
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: کسیب ییدوق.
+      tokens: [{surface: کسیب, lexemes: [{lexeme: kes, surface: کس, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: kesip}}, {surface: ییدوق, lexemes: [{lexeme: ye, surface: یی, base: true},
+            {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: yeduq}}]
+      reverse: کسیب ییدوق
+  translations:
+    en: We cut (it|) and ate (it|).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.09.86
+  node: chg.u09.if
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ایشیتیب کلدیلار.
+      tokens: [{surface: ایشیتیب, lexemes: [{lexeme: ishit, surface: ایشیت, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: išitip}}, {surface: کلدیلار, lexemes: [{lexeme: kal, surface: کل,
+              base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: käldilär}}]
+      reverse: ایشیتیب کلدیلار
+  translations:
+    en: They heard and came.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
 stories:
 - id: chg.story.the-orphan
   node: chg.u09.story

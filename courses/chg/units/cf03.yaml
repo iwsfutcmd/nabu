@@ -226,7 +226,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سنکلینک قایده؟
-      tokens: [{surface: سنکلینک, lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: poss2s, surface: ینک}, {lexeme: nom}], readings: {schluessel: siŋiliŋ}}, {surface: قایده, lexeme: qayda,
+      tokens: [{surface: سنکلینک, lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: poss2s, surface: ینک}, {lexeme: nom}], readings: {schluessel: siŋliŋ}}, {surface: قایده, lexeme: qayda,
           readings: {schluessel: qayda}}]
       reverse: سنکلینک قایده
   translations:
@@ -414,7 +414,7 @@ sentences:
     chg-Arab/standard:
       text: بیزنینک سنکلیمیز اولارنینک اینیسی بیله.
       tokens: [{surface: بیزنینک, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: bizniŋ}}, {surface: سنکلیمیز, lexemes: [{lexeme: singil, surface: سنکل,
-              base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: siŋilimiz}}, {surface: اولارنینک, lexemes: [{lexeme: ular, surface: اولار, base: true}, {lexeme: gen, surface: نینک}],
+              base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: siŋlimiz}}, {surface: اولارنینک, lexemes: [{lexeme: ular, surface: اولار, base: true}, {lexeme: gen, surface: نینک}],
           readings: {schluessel: ularniŋ}}, {surface: اینیسی, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: inisi}}, {surface: بیله,
           lexeme: bila, readings: {schluessel: bilä}}]
       reverse: بیزنینک سنکلیمیز اولارنینک اینیسی بیله
@@ -508,4 +508,126 @@ sentences:
     en: Where is your apple?
   provenance:
     author: llm:claude@chg-atoms-v1
+    status: draft
+- id: s.cf03.32
+  node: chg.cf03.my-your
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    chg-Arab/standard:
+      text: سیزلار اینیمسیزلار.
+      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: اینیمسیزلار, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss1s,
+              surface: م}, {lexeme: cop.2, surface: سیز}, {lexeme: cop.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: inimsizlär}}]
+      reverse: |-
+        سیزلار اینیمسیزلار
+        سیزلار اینیم
+        اینیمسیزلار
+  translations:
+    en: You are my younger brothers.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf03.33
+  node: chg.cf03.my-your
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اولار سنکلیم\u200cدورلار."
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "سنکلیم\u200cدورلار", lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: poss1s,
+              surface: یم}, {lexeme: dur, surface: "\u200cدور"}, {lexeme: cop.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: siŋlim·durlar}}]
+      reverse: "اولار سنکلیم\u200cدورلار\nاولار سنکلیم\u200cدور\nاولار سنکلیم\nسنکلیم\u200cدورلار\nسنکلیم\u200cدور"
+  translations:
+    en: They are my younger sisters.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf03.34
+  node: chg.cf03.plural
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو بیر کوزدور.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: کوزدور, lexemes: [{lexeme: koz, surface: کوز, base: true}, {lexeme: nom},
+            {lexeme: dur, surface: دور}], readings: {schluessel: közdur}}]
+      reverse: بو بیر کوزدور
+  translations:
+    en: This is an eye.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf03.35
+  node: chg.cf03.my-your
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "المه\u200cم قنی\u200cدور؟"
+      tokens: [{surface: "المه\u200cم", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: poss1s, surface: م}, {lexeme: nom}], readings: {schluessel: alma·m}}, {surface: "قنی\u200cدور", lexemes: [
+            {lexeme: qani, surface: "قنی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qäni·dur}}]
+      reverse: "المه\u200cم قنی\u200cدور"
+  translations:
+    en: Where is my apple?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf03.36
+  node: chg.cf03.his-our
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "سنکلی قنی\u200cدور؟"
+      tokens: [{surface: سنکلی, lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: siŋli}}, {surface: "قنی\u200cدور", lexemes: [{lexeme: qani,
+              surface: "قنی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qäni·dur}}]
+      reverse: "سنکلی قنی\u200cدور"
+  translations:
+    en: Where is (his|her) younger sister?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf03.37
+  node: chg.cf03.of
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "سنکلنینک پچاقی قسقه\u200cدور."
+      tokens: [{surface: سنکلنینک, lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: siŋilniŋ}}, {surface: پچاقی, lexemes: [{lexeme: pichaq, surface: پچاق,
+              base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: pičaqi}}, {surface: "قسقه\u200cدور", lexemes: [{lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: dur, surface: دور}],
+          readings: {schluessel: qisqa·dur}}]
+      reverse: "سنکلنینک پچاقی قسقه\u200cدور"
+  translations:
+    en: The younger sister's knife is short.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf03.38
+  node: chg.cf03.his-our
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    chg-Arab/standard:
+      text: "المه\u200cنکیزلار یخشی\u200cدور."
+      tokens: [{surface: "المه\u200cنکیزلار", lexemes: [{lexeme: alma, surface: المه, base: true}, {lexeme: poss2, surface: "\u200cنکیز"}, {lexeme: poss.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: alma·ŋizlar}},
+        {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "المه\u200cنکیزلار یخشی\u200cدور"
+  translations:
+    en: Your apple is good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf03.39
+  node: chg.cf03.of
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: منینک پچاقیم قایده؟
+      tokens: [{surface: منینک, lexemes: [{lexeme: man, surface: م, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: meniŋ}}, {surface: پچاقیم, lexemes: [{lexeme: pichaq, surface: پچاق,
+              base: true}, {lexeme: poss1s, surface: یم}, {lexeme: nom}], readings: {schluessel: pičaqim}}, {surface: قایده, lexeme: qayda, readings: {schluessel: qayda}}]
+      reverse: منینک پچاقیم قایده
+  translations:
+    en: Where is my knife?
+  provenance:
+    author: llm:claude@chg-gates-v1
     status: draft

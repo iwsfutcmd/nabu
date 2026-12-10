@@ -253,6 +253,66 @@ sentences:
   provenance:
     author: llm:claude@chg-closed-first-v1
     status: draft
+- id: s.cv01.16
+  node: chg.cv01.fruit
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "میوه\u200cم یخشی\u200cدور."
+      tokens: [{surface: "میوه\u200cم", lexemes: [{lexeme: mewa, surface: "میوه\u200c", base: true}, {lexeme: poss1s, surface: م}, {lexeme: nom}], readings: {schluessel: mewä·m}}, {surface: "یخشی\u200cدور", lexemes: [
+            {lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "میوه\u200cم یخشی\u200cدور"
+  translations:
+    en: My fruit is good.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv01.17
+  node: chg.cv01.air
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بو بنفشه اول بنفشه\u200cدین لطیفراق."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: بنفشه, lexemes: [{lexeme: binafsha, base: true}, {lexeme: nom}], readings: {schluessel: binafša}}, {surface: اول, lexeme: ul.that,
+          readings: {schluessel: ul}}, {surface: "بنفشه\u200cدین", lexemes: [{lexeme: binafsha, surface: "بنفشه\u200c", base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: binafša·din}}, {surface: لطیفراق,
+          lexemes: [{lexeme: latif, surface: لطیف, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: laṭīfraq}}]
+      reverse: "بو بنفشه اول بنفشه\u200cدین لطیفراق"
+  translations:
+    en: This violet is (lovelier|more beautiful) than that violet.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv01.18
+  node: chg.cv01.air
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بنفشه\u200cلار لطیف\u200cدور."
+      tokens: [{surface: "بنفشه\u200cلار", lexemes: [{lexeme: binafsha, surface: "بنفشه\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: binafša·lar}}, {surface: "لطیف\u200cدور",
+          lexemes: [{lexeme: latif, surface: "لطیف\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: laṭīf·dur}}]
+      reverse: "بنفشه\u200cلار لطیف\u200cدور"
+  translations:
+    en: (The|) violets are (lovely|beautiful).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv01.19
+  node: chg.cv01.fruit
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    chg-Arab/standard:
+      text: "اشلیغینکیزلار فراوان\u200cدور."
+      tokens: [{surface: اشلیغینکیزلار, lexemes: [{lexeme: ashligh, surface: اشلیغ, base: true}, {lexeme: poss2, surface: ینکیز}, {lexeme: poss.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ašliǧiŋizlar}},
+        {surface: "فراوان\u200cدور", lexemes: [{lexeme: farawan, surface: "فراوان\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: farāwān·dur}}]
+      reverse: "اشلیغینکیزلار فراوان\u200cدور"
+  translations:
+    en: Your grain is plentiful.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
 stories:
 - id: chg.story.cv01
   node: chg.cv01.story

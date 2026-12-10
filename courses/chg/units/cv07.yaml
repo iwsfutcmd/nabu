@@ -289,6 +289,947 @@ sentences:
   provenance:
     author: llm:claude@chg-atoms-v1
     status: draft
+- id: s.cv07.17
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من شهردین چیقارده اینیمنی کوردوم.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: šahardin}}, {surface: چیقارده, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: aor.ptcp, surface: ار}, {lexeme: loc, surface: ده}], readings: {schluessel: čiqarda}},
+        {surface: اینیمنی, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss1s, surface: م}, {lexeme: acc, surface: نی}], readings: {schluessel: inimni}}, {surface: کوردوم, lexemes: [{lexeme: kor,
+              surface: کور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: kördüm}}]
+      reverse: |-
+        من شهردین چیقارده اینیمنی کوردوم
+        شهردین چیقارده اینیمنی کوردوم
+  translations:
+    en: As I was leaving the (city|town), I saw my younger brother.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.18
+  node: chg.cv07.journey
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اولار کناره\u200cده قونوبتورلار."
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "کناره\u200cده", lexemes: [{lexeme: kanara, surface: "کناره\u200c", base: true}, {lexeme: loc,
+              surface: ده}], readings: {schluessel: kanāra·da}}, {surface: قونوبتورلار, lexemes: [{lexeme: qon, base: true}, {lexeme: narr}, {lexeme: p3}, {lexeme: p3pl}], readings: {schluessel: qonupturlar}}]
+      reverse: "اولار کناره\u200cده قونوبتورلار\nاولار کناره\u200cده قونوبتور\nکناره\u200cده قونوبتورلار\nکناره\u200cده قونوبتور"
+  translations:
+    en: They (stopped|camped) on the (shore|bank), it seems.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.19
+  node: chg.cv07.journey
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من مونده قوندوم.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: مونده, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: loc, surface: ده}],
+          readings: {schluessel: munda}}, {surface: قوندوم, lexemes: [{lexeme: qon, surface: قون, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: qondum}}]
+      reverse: |-
+        من مونده قوندوم
+        مونده قوندوم
+  translations:
+    en: I (stopped|camped) here.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.20
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بیز شهرده\u200cمیز."
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: "شهرده\u200cمیز", lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc,
+              surface: "ده\u200c"}, {lexeme: cop.1p, surface: میز}], readings: {schluessel: šahardä·miz}}]
+      reverse: "بیز شهرده\u200cمیز\nبیز شهرده\nبیزلار شهرده\u200cمیز\nشهرده\u200cمیز\nبیزلار شهرده"
+  translations:
+    en: We are in the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.21
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "سیز شهرده\u200cسیز."
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: "شهرده\u200cسیز", lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc,
+              surface: "ده\u200c"}, {lexeme: cop.2, surface: سیز}], readings: {schluessel: šahardä·siz}}]
+      reverse: "سیز شهرده\u200cسیز\nسیز شهرده\nشهرده\u200cسیز"
+  translations:
+    en: You are in the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.22
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اینی شهردین چیقا المادی.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: šahardin}}, {surface: چیقا, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: čiqa}}, {surface: المادی, lexemes: [
+            {lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: almadi}}]
+      reverse: اینی شهردین چیقا المادی
+  translations:
+    en: The younger brother could not (leave|get out of) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.23
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز شهردین چیققاج کولدوق.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: šahardin}}, {surface: چیققاج, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: gac, surface: قاج}], readings: {schluessel: čiqqač}}, {surface: کولدوق, lexemes: [
+            {lexeme: kul, surface: کول, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: külduq}}]
+      reverse: |-
+        بیز شهردین چیققاج کولدوق
+        بیزلار شهردین چیققاج کولدوق
+        شهردین چیققاج کولدوق
+  translations:
+    en: As soon as we (left|got out of) the (city|town), we laughed.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.24
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اولار شهرغه کیرسون.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat,
+              surface: غه}], readings: {schluessel: šahargä}}, {surface: کیرسون, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: juss, surface: سون}], readings: {schluessel: kirsun}}]
+      reverse: اولار شهرغه کیرسون
+  translations:
+    en: Let them (enter|go into) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.25
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: شهردین چیقالی.
+      tokens: [{surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: šahardin}}, {surface: چیقالی, lexemes: [{lexeme: chiq, surface: چیق,
+              base: true}, {lexeme: let, surface: الی}], readings: {schluessel: čiqali}}]
+      reverse: شهردین چیقالی
+  translations:
+    en: Let's (leave|go out of) the (city|town)!
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.26
+  node: chg.cv07.dawn
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "ارته\u200cده اویغه بارالی."
+      tokens: [{surface: "ارته\u200cده", lexemes: [{lexeme: arta, surface: "ارته\u200c", base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: ärtä·dä}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی,
+              base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: öygä}}, {surface: بارالی, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: let, surface: الی}], readings: {schluessel: barali}}]
+      reverse: "ارته\u200cده اویغه بارالی"
+  translations:
+    en: Let's go home (in the early morning|the next day)!
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.27
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول شهرغه کیرمیش.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیرمیش, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}], readings: {schluessel: kirmiš}}]
+      reverse: |-
+        اول شهرغه کیرمیش
+        شهرغه کیرمیش
+  translations:
+    en: (He|She) (entered|has entered) the (city|town), it seems.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.28
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز شهرغه کیرمادوق.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیرمادوق, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {
+            schluessel: kirmäduq}}]
+      reverse: |-
+        بیز شهرغه کیرمادوق
+        بیزلار شهرغه کیرمادوق
+        شهرغه کیرمادوق
+  translations:
+    en: We did not (enter|go into) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.29
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز شهرغه کیرامیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیرامیز, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: kirämiz}}]
+      reverse: |-
+        بیز شهرغه کیرامیز
+        بیزلار شهرغه کیرامیز
+        شهرغه کیرامیز
+  translations:
+    en: We (are entering|enter|will enter) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.30
+  node: chg.cv07.journey
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من مونده قونامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: مونده, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: loc, surface: ده}],
+          readings: {schluessel: munda}}, {surface: قونامن, lexemes: [{lexeme: qon, surface: قون, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: qonamän}}]
+      reverse: |-
+        من مونده قونامن
+        مونده قونامن
+  translations:
+    en: I (will stop|am stopping|stop) here.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.31
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سیز شهرغه کیراسیز.
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیراسیز, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2, surface: سیز}], readings: {schluessel: kiräsiz}}]
+      reverse: |-
+        سیز شهرغه کیراسیز
+        شهرغه کیراسیز
+  translations:
+    en: You (enter|are entering|will enter) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.32
+  node: chg.cv07.city
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن شهرغه کیراسن.
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیراسن, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2s, surface: سن}], readings: {schluessel: kiräsän}}]
+      reverse: |-
+        سن شهرغه کیراسن
+        شهرغه کیراسن
+  translations:
+    en: You (enter|are entering|will enter) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.33
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اینی شهردین چیقادور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: šahardin}}, {surface: چیقادور, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: čiqadur}}]
+      reverse: اینی شهردین چیقادور
+  translations:
+    en: The younger brother (leaves|is leaving|will leave) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.34
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: عالملار شهرغه کیردیلار.
+      tokens: [{surface: عالملار, lexemes: [{lexeme: alim, surface: عالم, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ʿālimlar}}, {surface: شهرغه, lexemes: [{lexeme: shahar,
+              surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کیردیلار, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: kirdilär}}]
+      reverse: عالملار شهرغه کیردیلار
+  translations:
+    en: The scholars (entered|went into) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.35
+  node: chg.cv07.city
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن اندجانغه کیردینک.
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: اندجانغه, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: dat,
+              surface: غه}], readings: {schluessel: Andijānǧa}}, {surface: کیردینک, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی}, {lexeme: pp2s, surface: نک}], readings: {
+            schluessel: kirdiŋ}}]
+      reverse: |-
+        سن اندجانغه کیردینک
+        اندجانغه کیردینک
+  translations:
+    en: You (entered|went into) Andijan.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.36
+  node: chg.cv07.dawn
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من ارته قوپامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: ارته, lexemes: [{lexeme: arta, base: true}, {lexeme: nom}], readings: {schluessel: ärtä}},
+        {surface: قوپامن, lexemes: [{lexeme: qop, surface: قوپ, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: qopamän}}]
+      reverse: |-
+        من ارته قوپامن
+        ارته قوپامن
+  translations:
+    en: I (get up|will get up) (early in the morning|in the morning).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.37
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: شهرغه کیراین.
+      tokens: [{surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کیراین, lexemes: [{lexeme: kir, surface: کیر,
+              base: true}, {lexeme: vol-1s, surface: این}], readings: {schluessel: kiräyin}}]
+      reverse: شهرغه کیراین
+  translations:
+    en: (Let me|I shall|I will|I want to) (enter|go into) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.38
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بارچه شهرغه کیردی.
+      tokens: [{surface: بارچه, lexeme: barcha, readings: {schluessel: barčä}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}},
+        {surface: کیردی, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kirdi}}]
+      reverse: بارچه شهرغه کیردی
+  translations:
+    en: Everyone (entered|went into) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.39
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سنکل اینیسی بیله شهرغه باردی.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: اینیسی, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss3,
+              surface: سی}, {lexeme: nom}], readings: {schluessel: inisi}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true},
+            {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: باردی, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+            schluessel: bardi}}]
+      reverse: سنکل اینیسی بیله شهرغه باردی
+  translations:
+    en: The younger sister went to the (city|town) with her younger brother.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.40
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیزلار شهرغه کیردوق.
+      tokens: [{surface: بیزلار, lexemes: [{lexeme: bizlar, base: true}, {lexeme: nom}], readings: {schluessel: bizlär}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat,
+              surface: غه}], readings: {schluessel: šahargä}}, {surface: کیردوق, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {
+            schluessel: kirduq}}]
+      reverse: |-
+        بیزلار شهرغه کیردوق
+        بیز شهرغه کیردوق
+        شهرغه کیردوق
+  translations:
+    en: We (entered|went into) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.41
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: شهرداقی عالملار کلدیلار.
+      tokens: [{surface: شهرداقی, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: daki, surface: داقی}, {lexeme: nom}], readings: {schluessel: šahardäqi}}, {surface: عالملار, lexemes: [{
+              lexeme: alim, surface: عالم, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ʿālimlar}}, {surface: کلدیلار, lexemes: [{lexeme: kal, surface: کل, base: true},
+            {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: käldilär}}]
+      reverse: شهرداقی عالملار کلدیلار
+  translations:
+    en: The scholars (in|of) the (city|town) came.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.42
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: هر کون شهرغه بارامیز.
+      tokens: [{surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: شهرغه, lexemes: [{lexeme: shahar,
+              surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: بارامیز, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p1p, surface: میز}], readings: {schluessel: baramiz}}]
+      reverse: هر کون شهرغه بارامیز
+  translations:
+    en: Every day we go to the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.43
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ایکاولان شهرغه کیردیلار.
+      tokens: [{surface: ایکاولان, lexeme: ikkawlan, readings: {schluessel: ikkäwlän}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}},
+        {surface: کیردیلار, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: kirdilär}}]
+      reverse: ایکاولان شهرغه کیردیلار
+  translations:
+    en: The two of them (entered|went into) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.44
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: کیم شهرغه کیردی؟
+      tokens: [{surface: کیم, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}], readings: {schluessel: kim}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیردی, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kirdi}}]
+      reverse: کیم شهرغه کیردی
+  translations:
+    en: Who (entered|went into) the (city|town)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.45
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو شهرده مینک اوی بار.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}},
+        {surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}, {surface: بار, lexeme: bar, readings: {
+            schluessel: bar}}]
+      reverse: بو شهرده مینک اوی بار
+  translations:
+    en: There are a thousand houses in this (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.46
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو شهرده نمه بار؟
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}},
+        {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: بو شهرده نمه بار
+  translations:
+    en: What is there in this (city|town)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.47
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز اوزیمیز شهرغه باردوق.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اوزیمیز, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss1p, surface: یمیز},
+            {lexeme: nom}], readings: {schluessel: özimiz}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: باردوق,
+          lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: barduq}}]
+      reverse: |-
+        بیز اوزیمیز شهرغه باردوق
+        بیزلار اوزیمیز شهرغه باردوق
+        اوزیمیز شهرغه باردوق
+  translations:
+    en: We (ourselves|) went to the (city|town) (ourselves|).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.48
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: قچان شهرغه بارامیز؟
+      tokens: [{surface: قچان, lexeme: qachan, readings: {schluessel: qačan}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}},
+        {surface: بارامیز, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: baramiz}}]
+      reverse: قچان شهرغه بارامیز
+  translations:
+    en: When (do|will) we go to the (city|town)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.49
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: شهر قایده؟
+      tokens: [{surface: شهر, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}], readings: {schluessel: šahar}}, {surface: قایده, lexeme: qayda, readings: {schluessel: qayda}}]
+      reverse: شهر قایده
+  translations:
+    en: Where is the (city|town)?
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.50
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو شهرده سکسان اوی بار.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}},
+        {surface: سکسان, lexeme: saksan, readings: {schluessel: säksän}}, {surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}, {surface: بار, lexeme: bar, readings: {
+            schluessel: bar}}]
+      reverse: بو شهرده سکسان اوی بار
+  translations:
+    en: There are eighty houses in this (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.51
+  node: chg.cv07.city
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    chg-Arab/standard:
+      text: "سیزلار شهرده\u200cسیزلار."
+      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: "شهرده\u200cسیزلار", lexemes: [{lexeme: shahar, surface: شهر, base: true},
+            {lexeme: loc, surface: ده}, {lexeme: cop.2, surface: "\u200cسیز"}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: šahardä·sizlär}}]
+      reverse: "سیزلار شهرده\u200cسیزلار\nسیزلار شهرده\nشهرده\u200cسیزلار"
+  translations:
+    en: You are in the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.52
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول ینه شهرغه کیردی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: ینه, lexeme: yana, readings: {schluessel: yänä}}, {surface: شهرغه, lexemes: [{lexeme: shahar,
+              surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کیردی, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی}, {
+              lexeme: p3}], readings: {schluessel: kirdi}}]
+      reverse: |-
+        اول ینه شهرغه کیردی
+        ینه شهرغه کیردی
+  translations:
+    en: (He|She) (entered|went into) the (city|town) again.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.53
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اولار شهرده\u200cدورلار."
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "شهرده\u200cدورلار", lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc,
+              surface: "ده\u200c"}, {lexeme: dur, surface: دور}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: šahardä·durlar}}]
+      reverse: "اولار شهرده\u200cدورلار\nاولار شهرده\u200cدور\nاولار شهرده\nشهرده\u200cدورلار\nشهرده\u200cدور"
+  translations:
+    en: They are in the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.54
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو شهرده ییکرمه اوی بار.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}},
+        {surface: ییکرمه, lexeme: yigirma, readings: {schluessel: yigirmä}}, {surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}, {surface: بار, lexeme: bar, readings: {
+            schluessel: bar}}]
+      reverse: بو شهرده ییکرمه اوی بار
+  translations:
+    en: There are twenty houses in this (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.55
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بو شهرده یوز اوی بار.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}},
+        {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}, {surface: بار, lexeme: bar, readings: {
+            schluessel: bar}}]
+      reverse: بو شهرده یوز اوی بار
+  translations:
+    en: There are a hundred houses in this (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.56
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: شهردین المه الاین.
+      tokens: [{surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: šahardin}}, {surface: المه, lexemes: [{lexeme: alma, base: true},
+            {lexeme: nom}], readings: {schluessel: alma}}, {surface: الاین, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: vol-1s, surface: این}], readings: {schluessel: alayin}}]
+      reverse: شهردین المه الاین
+  translations:
+    en: (Let me|I shall|I will|I want to) buy (an apple|apples) in the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.57
+  node: chg.cv07.journey
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "بو کناره\u200cده قوناین."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "کناره\u200cده", lexemes: [{lexeme: kanara, surface: "کناره\u200c", base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: kanāra·da}},
+        {surface: قوناین, lexemes: [{lexeme: qon, surface: قون, base: true}, {lexeme: vol-1s, surface: این}], readings: {schluessel: qonayin}}]
+      reverse: "بو کناره\u200cده قوناین"
+  translations:
+    en: (Let me|I shall|I will|I want to) (stop|camp) on this (shore|bank).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.58
+  node: chg.cv07.dawn
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ارته قوپاین.
+      tokens: [{surface: ارته, lexemes: [{lexeme: arta, base: true}, {lexeme: nom}], readings: {schluessel: ärtä}}, {surface: قوپاین, lexemes: [{lexeme: qop, surface: قوپ, base: true}, {lexeme: vol-1s,
+              surface: این}], readings: {schluessel: qopayin}}]
+      reverse: ارته قوپاین
+  translations:
+    en: (Let me|I shall|I will|I want to) get up (early in the morning|in the morning).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.59
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز هر کون شهرغه کیرورمیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}},
+        {surface: کیرورمیز, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: aor, surface: ور}, {lexeme: p1p, surface: میز}], readings: {schluessel: kirürmiz}}]
+      reverse: |-
+        بیز هر کون شهرغه کیرورمیز
+        بیزلار هر کون شهرغه کیرورمیز
+        هر کون شهرغه کیرورمیز
+  translations:
+    en: Every day we (go into|enter) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.60
+  node: chg.cv07.journey
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من مونده قونورمن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: مونده, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: loc, surface: ده}],
+          readings: {schluessel: munda}}, {surface: قونورمن, lexemes: [{lexeme: qon, surface: قون, base: true}, {lexeme: aor, surface: ور}, {lexeme: p1s, surface: من}], readings: {schluessel: qonurmän}}]
+      reverse: |-
+        من مونده قونورمن
+        مونده قونورمن
+  translations:
+    en: I (stop|will stop|stay) here.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.61
+  node: chg.cv07.dawn
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ارته قوپقاج نماز اوتادیم.
+      tokens: [{surface: ارته, lexemes: [{lexeme: arta, base: true}, {lexeme: nom}], readings: {schluessel: ärtä}}, {surface: قوپقاج, lexemes: [{lexeme: qop, surface: قوپ, base: true}, {lexeme: gac, surface: قاج}],
+          readings: {schluessel: qopqač}}, {surface: نماز, lexemes: [{lexeme: namaz, base: true}, {lexeme: nom}], readings: {schluessel: namāz}}, {surface: اوتادیم, lexemes: [{lexeme: ota, surface: اوتا,
+              base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: ötädim}}]
+      reverse: ارته قوپقاج نماز اوتادیم
+  translations:
+    en: As soon as I got up in the morning, I prayed.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.62
+  node: chg.cv07.dawn
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: تانک اتقاج شهردین چیقتوق.
+      tokens: [{surface: تانک, lexemes: [{lexeme: tang, base: true}, {lexeme: nom}], readings: {schluessel: taŋ}}, {surface: اتقاج, lexemes: [{lexeme: at.shoot, surface: ات, base: true}, {lexeme: gac, surface: قاج}],
+          readings: {schluessel: atqač}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: šahardin}}, {surface: چیقتوق, lexemes: [
+            {lexeme: chiq, surface: چیق, base: true}, {lexeme: past, surface: تو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: čiqtuq}}]
+      reverse: تانک اتقاج شهردین چیقتوق
+  translations:
+    en: As soon as dawn broke, we went out of the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.63
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: پادشاه شهرغه بارغای.
+      tokens: [{surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat,
+              surface: غه}], readings: {schluessel: šahargä}}, {surface: بارغای, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: gay, surface: غای}, {lexeme: p3}], readings: {schluessel: barǧay}}]
+      reverse: پادشاه شهرغه بارغای
+  translations:
+    en: The king (may|will) go to the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.64
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سنکل سو ایچکالی چیقتی.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}},
+        {surface: ایچکالی, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: gali, surface: کالی}], readings: {schluessel: ičkäli}}, {surface: چیقتی, lexemes: [{lexeme: chiq, surface: چیق, base: true},
+            {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: čiqti}}]
+      reverse: سنکل سو ایچکالی چیقتی
+  translations:
+    en: The younger sister went out to drink water.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.65
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز شهرغه کیرساک پادشاهنی کورامیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیرساک, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: kirsäk}},
+        {surface: پادشاهنی, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: pādišāhni}}, {surface: کورامیز, lexemes: [{lexeme: kor, surface: کور,
+              base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: körämiz}}]
+      reverse: بیز شهرغه کیرساک پادشاهنی کورامیز
+  translations:
+    en: If we enter the (city|town), we (will see|see) the king.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.66
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز شهردین المه الدوق.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: šahardin}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: الدوق, lexemes: [{lexeme: al, surface: ال, base: true},
+            {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: alduq}}]
+      reverse: |-
+        بیز شهردین المه الدوق
+        بیزلار شهردین المه الدوق
+        شهردین المه الدوق
+  translations:
+    en: We (bought|got) apples in the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.67
+  node: chg.cv07.dawn
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز تانکده قوپتوق.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: تانکده, lexemes: [{lexeme: tang, surface: تانک, base: true}, {lexeme: loc, surface: ده}],
+          readings: {schluessel: taŋda}}, {surface: قوپتوق, lexemes: [{lexeme: qop, surface: قوپ, base: true}, {lexeme: past, surface: تو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoptuq}}]
+      reverse: |-
+        بیز تانکده قوپتوق
+        بیزلار تانکده قوپتوق
+        تانکده قوپتوق
+  translations:
+    en: We got up at dawn.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.68
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بیز شهرغه بارمادوق.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: بارمادوق, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}],
+          readings: {schluessel: barmaduq}}]
+      reverse: |-
+        بیز شهرغه بارمادوق
+        بیزلار شهرغه بارمادوق
+        شهرغه بارمادوق
+  translations:
+    en: We did not go to the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.69
+  node: chg.cv07.dawn
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "ارته\u200cغه کلینک."
+      tokens: [{surface: "ارته\u200cغه", lexemes: [{lexeme: arta, surface: "ارته\u200c", base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: ärtä·gä}}, {surface: کلینک, lexemes: [{lexeme: kal, surface: کل,
+              base: true}, {lexeme: imp, surface: ینک}], readings: {schluessel: keliŋ}}]
+      reverse: "ارته\u200cغه کلینک"
+  translations:
+    en: Come (in the morning|tomorrow)!
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.70
+  node: chg.cv07.city
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن شهرغه کیریبتورسن.
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیریبتورسن, lexemes: [{lexeme: kir, base: true}, {lexeme: narr}, {lexeme: p2s}], readings: {schluessel: kiriptursän}}]
+      reverse: |-
+        سن شهرغه کیریبتورسن
+        شهرغه کیریبتورسن
+  translations:
+    en: You (entered|have entered) the (city|town), it seems.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.71
+  node: chg.cv07.dawn
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اولار تانک اتقاج قوپوبتورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: تانک, lexemes: [{lexeme: tang, base: true}, {lexeme: nom}], readings: {schluessel: taŋ}},
+        {surface: اتقاج, lexemes: [{lexeme: at.shoot, surface: ات, base: true}, {lexeme: gac, surface: قاج}], readings: {schluessel: atqač}}, {surface: قوپوبتورلار, lexemes: [{lexeme: qop, base: true},
+            {lexeme: narr}, {lexeme: p3}, {lexeme: p3pl}], readings: {schluessel: qopupturlar}}]
+      reverse: |-
+        اولار تانک اتقاج قوپوبتورلار
+        اولار تانک اتقاج قوپوبتور
+        تانک اتقاج قوپوبتورلار
+        تانک اتقاج قوپوبتور
+  translations:
+    en: As soon as dawn broke, they got up, it seems.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.72
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بوغزومغه سو کیردی.
+      tokens: [{surface: بوغزومغه, lexemes: [{lexeme: boghuz, surface: بوغز, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: dat, surface: غه}], readings: {schluessel: boǧzumǧa}}, {surface: سو, lexemes: [
+            {lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: کیردی, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+            schluessel: kirdi}}]
+      reverse: بوغزومغه سو کیردی
+  translations:
+    en: Water went into my throat.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.73
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: بورنومغه سو کیردی.
+      tokens: [{surface: بورنومغه, lexemes: [{lexeme: burun, surface: بورن, base: true}, {lexeme: poss1s, surface: وم}, {lexeme: dat, surface: غه}], readings: {schluessel: burnumǧa}}, {surface: سو, lexemes: [
+            {lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}, {surface: کیردی, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+            schluessel: kirdi}}]
+      reverse: بورنومغه سو کیردی
+  translations:
+    en: Water went into my nose.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.74
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: ساوقغه چیقینک.
+      tokens: [{surface: ساوقغه, lexemes: [{lexeme: sawuq, surface: ساوق, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: sawuqqa}}, {surface: چیقینک, lexemes: [{lexeme: chiq, surface: چیق,
+              base: true}, {lexeme: imp, surface: ینک}], readings: {schluessel: čiqiŋ}}]
+      reverse: ساوقغه چیقینک
+  translations:
+    en: Go out into the cold!
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.75
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اولار شهردین چیققایلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: شهردین, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: abl,
+              surface: دین}], readings: {schluessel: šahardin}}, {surface: چیققایلار, lexemes: [{lexeme: chiq, surface: چیق, base: true}, {lexeme: gay, surface: قای}, {lexeme: p3pl, surface: لار}, {lexeme: p3}],
+          readings: {schluessel: čiqqaylar}}]
+      reverse: |-
+        اولار شهردین چیققایلار
+        اولار شهردین چیققای
+        شهردین چیققایلار
+        شهردین چیققای
+  translations:
+    en: They (may|will) (leave|go out of) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cv07.76
+  node: chg.cv07.city
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول هر کون شهرغه کیرور.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}},
+        {surface: کیرور, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: kirür}}]
+      reverse: |-
+        اول هر کون شهرغه کیرور
+        هر کون شهرغه کیرور
+  translations:
+    en: Every day (he|she) (enters|goes into) the (city|town).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
 stories:
 - id: chg.story.cv07
   node: chg.cv07.story

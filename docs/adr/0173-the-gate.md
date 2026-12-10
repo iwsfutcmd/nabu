@@ -128,7 +128,10 @@ forms are learned." A lexeme's atoms are what it lists (0172 §1): its own form,
 allomorphs (män's meṉ-, maṉ-; su's fleeting y; apc's teens). Each is practised, made ready and gated as a rule's
 atom is, but needs no second host: knowing it is memory of the lexeme, not generalization, so ready is 0100's known
 and the gate's novelty is the sentence. This answers 0172's open question (b): a base's own alternation is the
-lexeme's atom, gated with it.
+lexeme's atom, gated with it. So is a rule whose every host in the course is one lexeme, or closed-class lexemes
+only (chg's fleeting n, which only ul, bu, män and sän have; su's fleeting y): no learner carries it to a word never
+seen with it, so it is gated as those lexemes' own (anywhere, in a sentence never seen), and set aside where its one
+host is open-class, with the open-class lexemes.
 
 A bound lexeme (an affix, or a word of its own that merges onto another: chg's copula) is used productively, so its
 gate is a rule's: on a **new host**, a word it merges onto that the learner has never seen with it (the owner,
@@ -216,6 +219,10 @@ as the reserve pool is big enough we should be OK."
    info); `gate.missing` (a warning) names each first-pool target that cannot have a gate sentence of its own per
    direction, one that asks production: a passed gate shows its sentence, so a sentence serves one gate, and the
    pool is matched to the slots (augmenting paths), never counted per target. A part no gate tests stands at ready by core's own reading of the pool.
+   chg's pool, drafted 2026-12-10 (LLM, REVIEW; the builder and its specs are in the reference library,
+   `nabu/notes/chg/gates`): 436 sentences on the main track and 455 on the closed-first, every target matched; a few
+   words added where an atom had no new host (boǧuz, boyun, burun, orun, ʿumr for the fleeting vowel) and one lesson
+   sentence (s.18.31, seniŋ).
 3. Core: standings, the gate template, the bump and the retry; the simulation.
 4. UI; then uz.
 
