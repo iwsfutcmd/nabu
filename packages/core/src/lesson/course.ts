@@ -92,7 +92,8 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 13, format 12 with sentences composed by
+ * The bundle format this build reads (the manifest's `formatVersion`): 14, format 13 with the gate pool (ADR
+ * 0173: a unit's `gates`, which no lesson reads). 13 was format 12 with sentences composed by
  * the rules (ADR 0171: a unit's `composed`, the manifest's `composed`). 12 was format 11 with the gloss line (ADR
  * 0164: a bound lexeme's `label`, a token's `morphs`). 11 was format 10 with what a lexeme is
  * made of (`madeOf`, ADR 0163: the glossary lists it). 10 was format 9 with each closed-class lexeme marked
@@ -109,7 +110,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 13;
+export const BUNDLE_FORMAT = 14;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }

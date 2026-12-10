@@ -369,6 +369,13 @@ _LINTS = [
         "(default 1).",
     ),
     Lint(
+        "gate.new-part",
+        "error",
+        5,
+        "A gate sentence (ADR 0173) uses something no lesson sentence of its track uses by its "
+        "node: a gate tests what was taught, and teaches nothing.",
+    ),
+    Lint(
         "curriculum.unused",
         "warning",
         5,

@@ -1081,7 +1081,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 9 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 14 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1369,6 +1369,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   explorers read `lang.lexemes` (resolved), never the file's entries, for a part of speech or a form.
 - Lints: `lexeme.derivable` (a stored field equal to the derived one: take it out), `lexeme.override` (info, the review
   list), `lexeme.head-takes`, `lexeme.underivable`. Vectors: conformance/compose.json.
+
+## Gate notes (see docs/adr/0173, Proposed)
+- A gate sentence (`gate: true` on a unit's sentence) is the reserve pool a learner finishes learning by: it compiles
+  as any sentence but ships in its unit's `gates` (bundle format 14), never in `sentences` or a node's, and no story
+  option comes from one. It teaches nothing (`gate.new-part`: every part a lesson of its track uses by its node) and
+  is no lesson's use. Never show one outside a gate. Core reads none yet.
+- `cd pipeline && uv run nabu gates ../courses/<id>` measures what a track's pool must hold (rule atoms and bound
+  lexemes on new hosts, closed-class lexemes; open-class ones wait for the composer). Report only.
 
 ## Composed sentences notes (see docs/adr/0171)
 - A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the

@@ -1471,6 +1471,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "Men talabaman brings in lexeme:talaba and the copula's rule at once.",
         m(_iplus),
     ),
+    "gate.new-part": (
+        "Men talabaman, the only sentence with the copula's rule, is a gate sentence (ADR 0173).",
+        m(set_(["units", 0, "sentences", 3, "gate"], True)),
+    ),
     "curriculum.one-gender": (
         "The only sentence that names its speaker has a man speaking (ADR 0075).",
         m(set_(["units", 0, "sentences", 0, "tags"], [{"persons": {"speaker": "m"}}])),

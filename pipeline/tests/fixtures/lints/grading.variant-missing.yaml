@@ -1246,7 +1246,7 @@ own:
     notation:
       order: '[̴̸̵̱̩̦̤̯͙ͤͣ͛̆]'
       sets:
-        V: '[aäeiïoöuüŭāīūēōàAU]'
+        V: '[aäeiïoöuüŭāīūēōàAUĭŬĂ]'
         BV: '[aouāōūàïĀŪOŌŭ{eͣ}{e̩ͣ}{e̦ͣ}{e̯ͣ}{äͣ}{ä̩ͣ}{ä̦ͣ}{ä̯ͣ}{iͣ}{i̩ͣ}{i̦ͣ}{i̯ͣ}{öͣ}{ö̩ͣ}{ö̦ͣ}{ö̯ͣ}{üͣ}{ü̩ͣ}{ü̦ͣ}{ü̯ͣ}{ēͣ}{ē̩ͣ}{ē̦ͣ}{ē̯ͣ}]'
         FV: '[äöüeēÄÖÜEĒ{aͤ}{a̩ͤ}{a̦ͤ}{a̯ͤ}{oͤ}{o̩ͤ}{o̦ͤ}{o̯ͤ}{uͤ}{u̩ͤ}{u̦ͤ}{u̯ͤ}{āͤ}{ā̩ͤ}{ā̦ͤ}{ā̯ͤ}{ūͤ}{ū̩ͤ}{ū̦ͤ}{ū̯ͤ}{ōͤ}{ō̩ͤ}{ō̦ͤ}{ō̯ͤ}]'
         C: '[bpṗtṭjčḥḫdẕrzžsṣšżẓʿǧfqkgŋlmnwhyʾDGĞK{s̱}BČDFGǦHḤḪJKLMNQRSṢŠTṬWYZẒŻǴṉẏ]'
@@ -1254,7 +1254,7 @@ own:
         RV: '[oöuüūōŭ]'
         NJ: '[dẕrzžwāoöuüōū]'
         I: '[iīï]'
-        L: '[bpṗtṭjčḥḫdẕrzžsṣšżẓʿǧfqkgŋlmnwhyʾaäeiïoöuüŭāīūēōàAĀBČDFGǦHḤḪIĪJKLMNOQRSṢŠTṬUŪWYZẒŻÄÖÜEĒǴDGĞK{s̱}ṉẏ]'
+        L: '[bpṗtṭjčḥḫdẕrzžsṣšżẓʿǧfqkgŋlmnwhyʾaäeiïoöuüŭāīūēōàAĭŬĂĀBČDFGǦHḤḪIĪJKLMNOQRSṢŠTṬUŪWYZẒŻÄÖÜEĒǴDGĞK{s̱}ṉẏ]'
     phonology:
     - id: rule:chg-fleeting-n
       branch: drop
@@ -1300,6 +1300,32 @@ own:
       branch: stays
       find: ü̆
       to: ü
+    - id: rule:chg-linking-vowel
+      branch: drop
+      find: '[ĭŬ]'
+      after: '{V}*+'
+      to: ''
+    - id: rule:chg-linking-vowel
+      branch: y
+      find: Ă*
+      after: '{V}*+'
+      to: y
+    - id: rule:chg-linking-vowel
+      branch: stays
+      find: ĭ
+      to: i
+    - id: rule:chg-linking-vowel
+      branch: stays
+      find: Ŭ
+      to: U
+    - id: rule:chg-linking-vowel
+      branch: stays
+      find: Ă̩
+      to: A̩
+    - id: rule:chg-linking-vowel
+      branch: stays
+      find: Ă
+      to: A
     - id: rule:chg-stem
       find: -+
       to: +

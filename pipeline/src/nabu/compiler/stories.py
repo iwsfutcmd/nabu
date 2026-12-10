@@ -151,7 +151,7 @@ class _Compiler:
         self.track_of_unit = [unit.track for unit in units]
         for ui, unit in enumerate(units):
             for si, sentence in enumerate(unit.source.sentences):
-                if sentence.id.startswith("drill."):
+                if sentence.id.startswith("drill.") or sentence.gate:
                     continue
                 for orth, tagged in compiled_forms.get((ui, si), {}).items():
                     self.attest(orth, ui, sentence.id, tagged)

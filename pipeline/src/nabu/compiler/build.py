@@ -2172,7 +2172,7 @@ def _curriculum(
     rules = set(lang.rules()) | set(ctx.made_rules)
     k = course.iPlusOne or 1
     out: dict[tuple[int, int], list[str]] = {}
-    ordered: list[tuple[int, int, int]] = []
+    ordered: list[tuple[int, int, int, int]] = []
     untaught: set[tuple[str, str]] = set()
     for ui, unit in enumerate(units):
         for si, s in enumerate(unit.source.sentences):
@@ -2204,11 +2204,13 @@ def _curriculum(
                                 )
             parts += [u for u in dict.fromkeys(str(u) for u in s.uses or []) if u not in parts]
             out[(ui, si)] = parts
-            ordered.append((taught.node_pos[s.node], ui, si))
+            # A gate sentence (ADR 0173) comes after its node's lessons: it is held to what they
+            # have taught, and teaches nothing.
+            ordered.append((taught.node_pos[s.node], 1 if s.gate else 0, ui, si))
 
     seen_on: dict[str, set[str]] = {}
     used_on: dict[str, set[str]] = {}
-    for pos, ui, si in sorted(ordered):
+    for pos, _gate, ui, si in sorted(ordered):
         unit = units[ui]
         seen = seen_on.setdefault(unit.track, set())
         used = used_on.setdefault(unit.track, set())
@@ -2216,7 +2218,8 @@ def _curriculum(
         loc = unit.doc.loc("sentences", si)
         # A lexeme's own part (lexeme:mano|Gender) is taught with its lexeme, never apart.
         named = [part for part in out[(ui, si)] if "|" not in part]
-        used.update(named)
+        if not s.gate:
+            used.update(named)
         for part in named:
             kind = lx.kind_of(part)
             if (kind == "lexeme" and part not in lang.index) or (
@@ -2248,6 +2251,16 @@ def _curriculum(
             and part not in seen
             and not ((entry := lang.get(part)) is not None and is_zero(entry))
         ]
+        if s.gate:
+            # Every part of a gate sentence is one the learner has met in a lesson by then.
+            if new:
+                diags.report(
+                    "gate.new-part",
+                    f"{s.id} is a gate sentence and brings in {', '.join(new)}, which no lesson"
+                    " sentence of its track uses by its node",
+                    loc,
+                )
+            continue
         if len(new) > k:
             diags.report(
                 "curriculum.i-plus-one",
@@ -2881,6 +2894,7 @@ def _bundle_unit(
         return support_text(ctx, support_by_key.get(key, course.support[0]), text, target)
 
     sentences: list[dict[str, Any]] = []
+    gates: list[dict[str, Any]] = []
     for si, s in enumerate(src.sentences):
         out_forms: dict[str, Any] = {}
         for orth, tagged in forms[(ui, si)].items():
@@ -2923,7 +2937,8 @@ def _bundle_unit(
         tags = bundle_tags(s, support_tt)
         if tags:
             sentence["tags"] = tags
-        sentences.append(sentence)
+        # A gate sentence (ADR 0173) ships apart: nothing that reads a unit's sentences shows it.
+        (gates if s.gate else sentences).append(sentence)
 
     nodes: list[dict[str, Any]] = []
     for node in src.nodes:
@@ -2934,7 +2949,7 @@ def _bundle_unit(
             "reinforces": [str(t) for t in node.reinforces or []],
             "sentences": list(node.convert.sentences)
             if node.convert
-            else [s.id for s in src.sentences if s.node == node.id],
+            else [s.id for s in src.sentences if s.node == node.id and not s.gate],
         }
         if node.convert is not None:
             n["convert"] = {"from": node.convert.from_, "to": node.convert.to}
@@ -2953,6 +2968,8 @@ def _bundle_unit(
         graphemes.append(g)
 
     out: dict[str, Any] = {"id": src.id, "nodes": nodes, "sentences": sentences}
+    if gates:
+        out["gates"] = gates
     if unit.track != MAIN_TRACK:
         out["track"] = unit.track
     if src.phase is not None:

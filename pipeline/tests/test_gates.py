@@ -1,0 +1,69 @@
+"""ADR 0173: the gate pool. A gate sentence compiles as any sentence and ships apart, in its
+unit's `gates`: never among its sentences or its node's, never counted as a lesson's use."""
+
+from __future__ import annotations
+
+import copy
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from nabu import yamlio
+from nabu.compiler import compile_course, load_profiles
+from nabu.compiler.release import release
+
+from .conftest import FIXTURES, CoreCli
+
+CLEAN: dict[str, Any] = yaml.safe_load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
+GATE: dict[str, Any] = {
+    "id": "s.gate.1",
+    "node": "basics.1",
+    "gate": True,
+    "forms": {
+        "uz-Latn/standard": {
+            "text": "Talaba, salom!",
+            "tokens": [
+                {"surface": "Talaba", "lexeme": "talaba"},
+                {"surface": "salom", "lexeme": "salom"},
+            ],
+            "reverse": "Talaba, salom",
+        }
+    },
+    "translations": {"en": "Student, hello!\nHello, student!"},
+}
+
+
+def _course(tmp_path: Path, gate: dict[str, Any]) -> Path:
+    course = copy.deepcopy(CLEAN)
+    course["units"][0]["sentences"].append(gate)
+    path = tmp_path / "clean.yaml"
+    path.write_text(yamlio.dump(course), encoding="utf-8")
+    return path
+
+
+def test_a_gate_sentence_ships_apart(core_cli: CoreCli, tmp_path: Path) -> None:
+    diags, compiled = compile_course(_course(tmp_path, GATE), core_cli, load_profiles(), {})
+    assert [d.format() for d in diags.items] == []
+    assert compiled is not None
+    unit = compiled.units[0]
+    assert [s.id for s in unit.gates or []] == ["s.gate.1"]
+    assert "s.gate.1" not in [s.id for s in unit.sentences]
+    assert all("s.gate.1" not in node.sentences for node in unit.nodes)
+    gate = (unit.gates or [])[0]
+    assert set(gate.parts) == {"lexeme:talaba", "lexeme:salom"}
+    # A release build keeps a gate sentence only once it is reviewed.
+    released, _report = release(compiled)
+    assert all(not u.gates for u in released.units)
+
+
+def test_a_gate_sentence_teaches_nothing(core_cli: CoreCli, tmp_path: Path) -> None:
+    course = copy.deepcopy(CLEAN)
+    # Marking the copula's only sentence a gate leaves the rule untaught by any lesson.
+    course["units"][0]["sentences"][3]["gate"] = True
+    path = tmp_path / "clean.yaml"
+    path.write_text(yamlio.dump(course), encoding="utf-8")
+    diags, compiled = compile_course(path, core_cli, load_profiles(), {})
+    assert "gate.new-part" in [d.lint for d in diags.items]
+    assert "curriculum.unused" in [d.lint for d in diags.items]
+    assert compiled is None

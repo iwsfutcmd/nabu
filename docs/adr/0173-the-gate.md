@@ -164,6 +164,11 @@ as the reserve pool is big enough we should be OK."
   sentence in each direction its facets allow, whose other parts the track teaches by then; a second where it can,
   for retries (`gate.missing`, a warning, then an error once a course is converted). A pool sentence pins its tested
   atoms nowhere: the compiler finds every atom it can test from its tokens.
+  Built (2026-12-10, bundle format 14): a sentence marked `gate: true` compiles with its unit's sentences (every lint
+  they pass) and ships in the unit's `gates`, never in its `sentences` or a node's, so no reader of lessons sees one;
+  story options never come from one; it counts as no lesson's use of a part (`curriculum.unused`), and is held after
+  its node's lessons to what they have used (`gate.new-part`, an error: a gate teaches nothing); a release keeps a
+  reviewed one on a node that ships.
 - **Written by hand first** (the owner, 2026-12-10: "let's write by hand first"), the composer after. The first
   pools gate rule atoms (morphology, spelling and reading), bound lexemes and the closed-class lexemes (language.yaml's
   `closed`, ADR 0162); the open-class lexemes wait for the composer (the owner, 2026-12-10: "let's re-add spelling and
@@ -200,7 +205,8 @@ as the reserve pool is big enough we should be OK."
    rule atoms need words). The cycles wait for a pool. Then spelling and reading measured at new sites, lexemes set
    aside: first pools of 174 and 170 sentences for chg's tracks, 58 and 74 for uz's; then the closed class and bound
    lexemes in: 416 and 454 for chg, 202 and 294 for uz.
-2. chg's pool, drafted and compiled (its lints green); then the compiler's analysis.
+2. chg's pool, drafted and compiled (its lints green); then the compiler's analysis. The pool's compilation is built
+   (§7); the analysis (what each gate sentence tests, `gate.ready`, `gate.missing`, `gate.circular`) is not.
 3. Core: standings, the gate template, the bump and the retry; the simulation.
 4. UI; then uz.
 

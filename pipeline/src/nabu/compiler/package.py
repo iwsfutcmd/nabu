@@ -37,8 +37,9 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
-#: 13: 12 with sentences composed by the rules (a unit's `composed`, ADR 0171). 12: 11 with
-#: each bound lexeme's gloss `label` (ADR 0164).
+#: 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by
+#: the rules (a unit's `composed`, ADR 0171). 12: 11 with each bound lexeme's gloss `label`
+#: (ADR 0164).
 #: 11: 10 with what a lexeme is made of (`madeOf`, ADR 0163). 10: 9 with each closed-class lexeme
 #: marked (`closed`, ADR 0162 amendment).
 #: 5: 4 with the lexicon's `cells` and `principalParts` and each lexeme's `paradigm` and
@@ -46,7 +47,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 13
+FORMAT_VERSION = 14
 
 
 def _composes(compiled: Compiled) -> bool:

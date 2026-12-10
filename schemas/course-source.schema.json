@@ -278,6 +278,10 @@
           "description": "Used for L1→L2 production (needs `reverse` in every form). Default true.",
           "type": "boolean"
         },
+        "gate": {
+          "description": "A gate sentence (ADR 0173): one of the reserve pool a learner finishes learning by, produced or understood unaided. Compiled as any sentence but shipped in its unit's `gates`, never in a lesson, story, review, word bank or distractor; it may bring in nothing its node has not taught (`gate.new-part`). Default false.",
+          "type": "boolean"
+        },
         "provenance": { "$ref": "common.schema.json#/$defs/Provenance" },
         "license": { "$ref": "common.schema.json#/$defs/Spdx" },
         "uses": {

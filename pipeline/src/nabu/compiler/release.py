@@ -116,6 +116,11 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
         kept = [s for s in unit.sentences if _reviewed(s.provenance)]
         stories = [s for s in unit.stories or [] if _reviewed(s.provenance)]
         nodes = _nodes(unit, {s.id for s in kept}, {s.node for s in stories})
+        # A gate sentence (ADR 0173) ships reviewed, on a node that ships.
+        on = {n.id for n in nodes}
+        gates = [s for s in unit.gates or [] if _reviewed(s.provenance) and s.node in on]
+        _count(report.kept, "gates", len(gates))
+        _count(report.dropped, "gates", len(unit.gates or []) - len(gates))
         _count(report.kept, "sentences", len(kept))
         _count(report.dropped, "sentences", len(unit.sentences) - len(kept))
         _count(report.kept, "stories", len(stories))
@@ -123,6 +128,8 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
         update: dict[str, object] = {"sentences": kept, "nodes": nodes}
         if unit.stories is not None:
             update["stories"] = stories
+        if unit.gates is not None:
+            update["gates"] = gates or None
         if unit.composed is not None:
             # A composed sentence goes with the sentence it was made from, read by a person or not
             # (ADR 0171: the owner, 2026-12-08, "we're still very alpha").
@@ -165,6 +172,7 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
     audio_items = {k: v for k, v in compiled.audio_items.items() if k in items}
     files = {clip.path for item in audio_items.values() for clip in item.values()}
     # The summary counts sentences and clips by item id, images by their bundle path.
+    items |= {s.id for u in units for s in u.gates or []}
     counted = [c for c in compiled.counted if c.item in items or c.item in images]
     licenses: dict[str, int] = {}
     provenance: dict[str, int] = {}
