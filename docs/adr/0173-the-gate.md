@@ -40,9 +40,12 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
 - **It does not say what it tests** (the owner, 2026-12-10: "maybe we don't need to tell the learner what they're
   being tested on"). A name would give the answer away: "the dative after k (-qa)" is the condition and the form.
 - **Production**: the meaning (the sentence's English, its first accept-set line), and at most one hint: an
-  analogy, a word the learner has learned that the atom treats alike ("qishloq goes like park"; the owner's "kitab
-  patterns with kalb"), named, never shown in the tested form (REVIEW: the hint names the tested word, so it says
-  more than the card now does; whether to keep it). The learner types the whole sentence; the grader is the ordinary one, literal against the accept set (ADR 0085's every order and variant).
+  analogy, a word the learner has learned that the atom treats alike, worded "*qishloq* works like *park*" (the
+  owner, 2026-12-10; first "kitab patterns with kalb"), never shown in the tested form. Both words are quoted text
+  of the course's orthography (ADR 0161: a token's `quote`, set apart in its face and direction), so a word spelled
+  like an English one (uz *park*) is never read as English. REVIEW: when it is shown. It names the tested word, so
+  before the first try it says more than the card does; after a miss of the tested rule ("The dative was wrong")
+  it says nothing new. The learner types the whole sentence; the grader is the ordinary one, literal against the accept set (ADR 0085's every order and variant).
 - **Understanding**: a separate gate card, another sentence never seen, shown in the target language, the learner
   types its meaning, graded against its translations. A lexeme or atom is learned when both its gates are passed
   (REVIEW: whether understanding gates every atom, or only lexemes').
@@ -175,7 +178,7 @@ as the reserve pool is big enough we should be OK."
 
 - Whether understanding gates every atom, or only lexemes.
 - Whether "something else wrong" names the part.
-- Whether the analogy hint stays, now that the card does not say what it tests.
+- When the analogy hint is shown: before the first try, or only on the retry after a miss of the tested rule.
 - Whether re-confirmation needs a later local date.
 - `PACE.gateRetry`'s numbers.
 - A miss the alignment cannot place counted as the tested atom's.
