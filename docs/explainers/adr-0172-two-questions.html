@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- ADR 0172's two questions left open by the atoms report (docs/review-2026-12-09-atoms.md, "What it suggests"),
+     for the owner, 2026-12-10. Self-contained. Counts: lexicons/*/lexemes.yaml (allomorphs as stated; merged by
+     lexeme and form), the sk bundle's paradigms (the four example words' forms) and courses/sk/units (distinct nouns
+     written in each case, every track together) on main at d650831d3. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atoms: two open questions</title>
+<meta name="claude:search" content="An explainer for the Nabu language-learning app's ADR 0172 on knowing a rule: two open questions about what counts as one unit of memory (an atom). An interactive grid of Slovak feminine noun endings shows how many atoms there are and which lack example words under three ways of counting: one per stated ending, one per declension pattern, or one per ending as it sounds. A second part covers a word's own irregular forms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<style>
+/* VOICE  work: two rulings asked of the owner, the options side by side with what each costs, and a leaning
+   IDEA   a grammar's declension table, the thing a textbook prints, read three ways
+   PICTURE Slovak feminine nouns: twelve cases by four patterns, each cell the ending and how many words the course writes in it; a switch regroups the cells into atoms and colours what lacks words
+   COLOUR Nabu's explainer tokens: paper, ink, green band; green enough words, ochre one, red none
+   TYPE   Noto Sans 800 + Noto Sans (Latin, Slovak and Arabizi examples)
+   LAYOUT green band: title, status of each question, then the table full width with its switch; then one section per question */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161614);--surface:light-dark(#fff,#211f1c);--ink:light-dark(#1d1d1b,#edebe5);--mute:light-dark(#55534e,#bab6ac);--rule:light-dark(#d8d5cc,#3d3a34);--panel:light-dark(#efede6,#2a2824);--teal:light-dark(#1f6b4f,#74cfa3);--tealbg:light-dark(#e3f1ea,#173427);--warn:light-dark(#7a5a00,#f2cf6b);--warnbg:light-dark(#fbe3a3,#463b12);--red:light-dark(#a3241a,#f19a90);--redbg:light-dark(#f8e1de,#3d1d19);--band:light-dark(#1f6b4f,#10291f);--band-ink:#fff;--band-muted:light-dark(#cfe6da,#a9cdb9)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-block-end:12px}
+h3{font-size:17px;font-weight:600;margin-block:0 8px;letter-spacing:0}
+p{margin-block:0 12px;max-width:72ch}
+a{color:var(--teal)}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px;border-radius:4px}
+.mute{color:var(--mute)}
+.small{font-size:13.5px}
+.hero{background:var(--band);color:var(--band-ink)}
+.hero .lede{font-size:18px;max-width:64ch;margin-block:14px 0}
+.status{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-block:20px 24px}
+@media(max-width:760px){.status{grid-template-columns:minmax(0,1fr)}}
+.st{background:var(--surface);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:15px}
+.st b{display:block;font-size:16px;margin-block-end:4px}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;margin-block-end:6px}
+.pill.open{background:var(--warnbg);color:var(--warn)}
+.pill.done{background:var(--tealbg);color:var(--teal)}
+.board{background:var(--surface);color:var(--ink);border-radius:14px;padding:18px}
+.bhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-block-end:12px}
+.switch{display:flex;flex-wrap:wrap;gap:6px}
+.switch button{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--surface)}
+.switch button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.tally{font-size:15px}
+.tally strong{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-inline-end:4px;font-variant-numeric:tabular-nums}
+.gw{overflow-x:auto}
+.grid{display:grid;grid-template-columns:5.6em repeat(4,minmax(0,1fr));gap:4px;min-inline-size:500px}
+.ch{padding:8px 6px;border-radius:8px;background:var(--panel);font-size:14px;line-height:1.3}
+.ch b{display:block;font-size:16px}
+.ch.short{background:var(--warnbg)}
+.rl{font-size:13.5px;color:var(--mute);padding:6px 2px;align-self:center;line-height:1.2}
+.c{border-radius:8px;padding:6px 8px;background:var(--tealbg);border:1px solid transparent;line-height:1.25}
+.c.one{background:var(--warnbg)}
+.c.none{background:var(--redbg)}
+.c .e{font-size:18px;font-weight:800}
+.c .w{font-size:13px;color:var(--mute)}
+.c .n{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{display:inline-flex;gap:2px;vertical-align:1px;margin-inline-end:4px}
+.dots i{inline-size:6px;block-size:6px;border-radius:50%;background:var(--teal)}
+.c.one .dots i{background:var(--warn)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin-block-start:12px}
+.key span::before{content:"";display:inline-block;inline-size:12px;block-size:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.key .k2::before{background:var(--tealbg);border:1px solid var(--teal)}
+.key .k1::before{background:var(--warnbg);border:1px solid var(--warn)}
+.key .k0::before{background:var(--redbg);border:1px solid var(--red)}
+.explain{margin-block:12px 0;font-size:15px;max-width:none}
+section{border-block-end:1px solid var(--rule)}
+.question{font-size:18px;max-width:72ch;border-inline-start:3px solid var(--teal);padding-inline-start:14px;margin-block:10px 20px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:18px}
+@media(max-width:960px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.opt.lean-to{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;margin-block-end:8px;background:var(--panel);color:var(--mute)}
+.lean-to .tag{background:var(--tealbg);color:var(--teal)}
+.opt ul{margin:10px 0 0;padding-inline-start:20px;font-size:15px}
+.opt li{margin-block-end:4px}
+.lean{background:var(--tealbg);border-radius:10px;padding:12px 16px;max-width:80ch;margin-block:8px 0}
+.lean strong{color:var(--teal)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tw{overflow-x:auto;margin-block:8px 14px}
+table{border-collapse:collapse;font-size:14.5px;inline-size:100%}
+th,td{padding:7px 10px;border-block-end:1px solid var(--rule);text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:600px){.grid{grid-template-columns:3.2em repeat(4,minmax(0,1fr));min-inline-size:0;gap:3px}.c{padding:5px}.c .e{font-size:16px}.c .w{overflow-wrap:anywhere}.dots{display:none}.ch{padding:6px 4px}.board{padding:12px}}
+@media(prefers-reduced-motion:no-preference){.c{transition:background-color .25s}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>Atoms: two questions left open</h1>
+<p class="lede">ADR 0172 makes the atom, one way a rule comes out, the unit a learner remembers, and ADR 0173 says an
+atom is learned only by passing gates on words never seen with it. The atoms report asked two things the rulings do
+not settle. The first changes the work by an order of magnitude; the second is mostly answered already.</p>
+<div class="status">
+<div class="st"><span class="pill open">Open</span><b>(a) A class-conditioned ending</b>Is it one atom per class (as
+the data states it now), or is the pattern the unit? Slovak has 539 stated endings, 210 distinct sounds, 24 named
+classes.</div>
+<div class="st"><span class="pill done">Mostly ruled (0173 §5)</span><b>(b) A base's own allomorphs</b>apc's nine
+teens, chg's män and sän, su's fleeting y can never have two hosts. They are the lexeme's atoms, gated with it. One
+small choice is left.</div>
+</div>
+
+<div class="board" aria-labelledby="bt">
+<div class="bhead">
+<div><h3 id="bt" style="margin:0">Slovak feminine nouns, three ways of counting</h3>
+<div class="tally" id="tally" aria-live="polite"></div></div>
+<div class="switch" role="group" aria-label="Count atoms">
+<button id="mA" type="button" data-m="A" aria-pressed="true">A · each stated ending</button>
+<button id="mB" type="button" data-m="B" aria-pressed="false">B · the pattern</button>
+<button id="mC" type="button" data-m="C" aria-pressed="false">C · the ending as it sounds</button>
+</div>
+</div>
+<div class="gw"><div class="grid" id="grid"></div></div>
+<div class="key"><span class="k2">enough words</span><span class="k1">one word, or a pattern with one member</span><span class="k0">no word</span><span>dots: nouns the course writes in that case</span></div>
+<p class="explain" id="explain"></p>
+<p class="small mute" style="margin:6px 0 0">Endings from lexicons/sk (the case lexemes' allomorphs for each pattern);
+forms from the bundle's paradigms; words counted over every track together (the report counts each track apart,
+which only lowers the numbers).</p>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>(a) Is a class-conditioned ending one atom per class?</h2>
+<p class="question">Where an ending is chosen by the base's inflection class or its shape and gender, is the atom
+that ending in that class (a Slovak genitive per declension pattern, a Spanish preterite ending per conjugation),
+or is the class, the pattern a learner extends to a new member, the unit that needs two hosts?</p>
+
+<div class="two">
+<div>
+<p>Today the data answers by accident: every allomorph a bound lexeme states is an atom, and a lexeme states one per
+condition. Slovak's instrumental singular states <span lang="sk">-ou</span> eleven times for feminines alone (once per
+pattern, adjective class and pronoun class), so a learner who writes <span lang="sk">školou</span> and
+<span lang="sk">knihou</span> has proved one of the eleven and must prove <span lang="sk">ulicou</span> apart.</p>
+<p>Under the ruling on 0172's question 3, each atom needs two words on each track and a gate on a third. Most of the
+class tables cannot meet that: 469 of the report's 527 sk atoms are short of two words on a track, mostly a pattern no word of the track
+belongs to or a cell the course never writes.</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Lexicon</th><th class="n">stated (A)</th><th class="n">by sound (C)</th><th class="n">classes named</th></tr></thead>
+<tbody>
+<tr><td>sk</td><td class="n">539</td><td class="n">210</td><td class="n">24</td></tr>
+<tr><td>grc</td><td class="n">436</td><td class="n">207</td><td class="n">16</td></tr>
+<tr><td>hbo</td><td class="n">224</td><td class="n">150</td><td class="n">12</td></tr>
+<tr><td>es</td><td class="n">161</td><td class="n">105</td><td class="n">4</td></tr>
+<tr><td>mr</td><td class="n">111</td><td class="n">71</td><td class="n">10</td></tr>
+<tr><td>apc</td><td class="n">110</td><td class="n">95</td><td class="n">5</td></tr>
+<tr><td>chg</td><td class="n">328</td><td class="n">318</td><td class="n">0</td></tr>
+<tr><td>uz</td><td class="n">106</td><td class="n">106</td><td class="n">0</td></tr>
+</tbody></table>
+<p class="small mute">Allomorphs as stated in each lexemes.yaml; "by sound" merges those of one lexeme with the same
+form. Classes are the names allomorph conditions use; sk's sound-chosen endings (199) are patterns too, picked by the
+stem's last letter and its gender. chg and uz choose by sound alone: the question does not touch them.</p></div>
+</div>
+
+<div class="opts">
+<div class="opt"><span class="tag">A · as now</span><h3>One atom per stated ending</h3>
+<p>Every allomorph is an atom: the ending in that class, with that condition.</p>
+<ul><li>Nothing to derive; the data is the answer.</li>
+<li>Identical endings in different classes are proved apart (-ou eleven times).</li>
+<li>sk needs two words in every cell of every pattern on each track: some 1,000 gate passes a track (each atom in both directions), and words the
+course does not have (one <span lang="sk">kosť</span> noun, <span lang="sk">jar</span>).</li>
+<li>Counts move with how the data is written: split a condition and the learner's work doubles.</li></ul></div>
+<div class="opt"><span class="tag">B · the textbook's view</span><h3>The pattern is the unit</h3>
+<p>A class (sk's <span lang="sk">žena, ulica, dlaň, kosť</span>; es's -ar, -er, -ir) needs two members; each of its
+cells needs one word.</p>
+<ul><li>Fits 0172's "apply it to words never seen in that form": the gate puts a cell on a member never seen in it.</li>
+<li>Credits a cell from a pattern's evidence the learner may never have had for that cell.</li>
+<li>Needs a pattern named: sk's sound-chosen endings are patterns only by reading shape and gender together, which
+no field states.</li>
+<li>Still proves -ou apart per pattern, and a one-member pattern (<span lang="sk">kosť</span>) still cannot pass.</li></ul></div>
+<div class="opt lean-to"><span class="tag">C · leaning</span><h3>One atom per ending as it sounds</h3>
+<p>Allomorphs of one lexeme with the same form are one atom; the union of their conditions is its range, where its
+hosts and its gate's new host may come from.</p>
+<ul><li>Derived, never stored: group a lexeme's allomorphs by form.</li>
+<li>Keeps the choice the learner really makes: <span lang="sk">-ám</span> or <span lang="sk">-iam</span>, hard
+stem or soft.</li>
+<li>sk 539 to 210, grc 436 to 207; chg and uz unchanged.</li>
+<li>Can merge endings that sound alike for unrelated reasons (sk genitive -a on <span lang="sk">chlapa</span> and
+<span lang="sk">mesta</span>): a gate on a neuter may then credit what only masculines showed.</li></ul></div>
+</div>
+<p class="lean"><strong>Leaning: C, with B as the name.</strong> The atom is the ending as it sounds, its range read
+off the conditions; the pattern stays what 0172 already makes it, a derived grouping a learner is shown ("the
+feminine instrumental", "the <span lang="sk">ulica</span> pattern"), never a unit of memory. Two things for you: is
+merging across genders (the genitive -a) acceptable, or should C merge only allomorphs whose conditions share a
+gender; and should A stay for a course until its words exist (sk, grc), or switch every course at once?</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>(b) A base's own allomorphs</h2>
+<p class="question">A lexeme whose own form changes by context (apc <span lang="apc-Latn">khamsta3sh</span> alone,
+<span lang="apc-Latn">khamsta3shar</span> before a noun or another numeral) has an atom with one possible host:
+itself. No course can write it on two words. Restate it as one alternation, or let it be the lexeme's?</p>
+<div class="two">
+<div>
+<p><strong>ADR 0173 §5 answers this.</strong> A lexeme's own allomorphs are its atoms, practised, made ready and
+gated as a rule's are, but with no second host: ready is ADR 0100's known, and the gate's novelty is the sentence.
+A rule whose every host is one lexeme or closed-class lexemes (chg's fleeting n on <span lang="chg-Latn">ul, bu, män,
+sän</span>) is gated the same way, as those lexemes' own; one whose single host is open-class waits with the
+open-class lexemes for the composer.</p>
+<p><strong>What is left is the teens.</strong> 0172's "one generalization, one statement" would restate apc's nine
+teen alternations as one (the report's lint finds it repeated on nine lexemes). Restated, it is a rule with nine
+closed-class hosts, so §5 still gates it with each teen: the learner's work is the same either way. Only the data and
+the atom's name change ("the teens before a noun" against "the forms of fifteen"). Leaning: restate it, for the
+data's sake, in step 2.</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Course</th><th>Lexeme</th><th>Class</th><th>Under §5</th></tr></thead>
+<tbody>
+<tr><td>apc</td><td>the nine teens (<span lang="apc-Latn">7da3sh</span> … <span lang="apc-Latn">tsa3ta3sh</span>)</td><td>numerals, closed</td><td>each teen's own; restating is the open point</td></tr>
+<tr><td>chg</td><td><span lang="chg-Latn">män, sän</span> (<span lang="chg-Latn">meniŋ, maŋa</span>)</td><td>pronouns, closed</td><td>the pronoun's own, gated anywhere</td></tr>
+<tr><td>chg</td><td><span lang="chg-Latn">su</span> (its fleeting y)</td><td>noun, open</td><td>set aside until the composer</td></tr>
+<tr><td>hbo</td><td>et, hinneh, mah, min</td><td>closed</td><td>each lexeme's own</td></tr>
+<tr><td>fa</td><td>budan</td><td>auxiliary, closed</td><td>its own</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const cases=[["nom sg","nominative singular"],["gen sg","genitive singular"],["dat sg","dative singular"],["acc sg","accusative singular"],["loc sg","locative singular"],["ins sg","instrumental singular"],["nom pl","nominative plural"],["gen pl","genitive plural"],["dat pl","dative plural"],["acc pl","accusative plural"],["loc pl","locative plural"],["ins pl","instrumental plural"]];
+const pats=[
+ {name:"žena",word:"škola",members:49,ends:["a","y","e","u","e","ou","y","∅","ám","y","ách","ami"],forms:["škola","školy","škole","školu","škole","školou","školy","škôl","školám","školy","školách","školami"],hosts:[32,3,2,19,11,4,10,5,0,9,2,2]},
+ {name:"ulica",word:"ulica",members:17,ends:["a","e","i","u","i","ou","e","∅","iam","e","iach","ami"],forms:["ulica","ulice","ulici","ulicu","ulici","ulicou","ulice","ulíc","uliciam","ulice","uliciach","ulicami"],hosts:[9,3,0,9,5,0,2,0,0,4,0,0]},
+ {name:"dlaň",word:"posteľ",members:3,ends:["∅","e","i","∅","i","ou","e","í","iam","e","iach","ami"],forms:["posteľ","postele","posteli","posteľ","posteli","posteľou","postele","postelí","posteliam","postele","posteliach","posteľami"],hosts:[2,1,0,2,2,0,1,0,0,0,0,0]},
+ {name:"kosť",word:"jar",members:1,ends:["∅","i","i","∅","i","ou","i","í","iam","i","iach","ami"],forms:["jar","jari","jari","jar","jari","jarou","jari","jarí","jariam","jari","jariach","jarami"],hosts:[0,0,0,1,0,0,0,0,0,0,0,0]}];
+const explain={
+ A:"Each cell is an atom: the ending as that pattern states it. Each needs two words of its own pattern in that case. The instrumental -ou is four atoms here (eleven in the lexicon), and ulica's never-written cells cannot be taught or gated.",
+ B:"Each pattern is the unit: it needs two member words, and each of its cells one word. žena and ulica pass on members; dlaň has three; kosť has only jar. A cell the course never writes still has nothing to practise.",
+ C:"Cells of one case with the same ending are one atom, their words pooled. -ou and -ami are one atom each, written on four and two žena nouns, which also covers ulica, posteľ and jar, whose instrumental the course never writes. The dative plural, -ám and -iam alike, is still unwritten."};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const dots=n=>'<span class="dots" aria-hidden="true">'+Array.from({length:Math.min(n,8)},()=>"<i></i>").join("")+"</span>";
+const cls=(n,ok)=>n===0?"none":(n>=2&&ok!==false)||(ok===true&&n>=1)?"":"one";
+const cell=(e,w,n,c,span,title)=>`<div class="c ${c}"${span>1?` style="grid-column:span ${span}"`:""} title="${esc(title)}"><div class="e" lang="sk">-${esc(e)}</div><div class="w" lang="sk">${esc(w)}</div><div class="n">${dots(n)}${n} ${n===1?"word":"words"}</div></div>`;
+const grid=document.getElementById("grid"),tally=document.getElementById("tally"),ex=document.getElementById("explain");
+function draw(m){
+ let h='<div></div>'+pats.map(p=>{const short=m==="B"&&p.members<2;return `<div class="ch${short?" short":""}"><b lang="sk">${esc(p.name)}</b><span class="small">${m==="B"?`${p.members} ${p.members===1?"member":"members"}`:`like <span lang="sk">${esc(p.word)}</span>`}</span></div>`}).join("");
+ let atoms=0,short=0;
+ cases.forEach(([lab,full],r)=>{
+  h+=`<div class="rl" title="${esc(full)}">${esc(lab)}</div>`;
+  if(m==="C"){
+   let i=0;
+   while(i<4){let j=i,n=0;while(j<4&&pats[j].ends[r]===pats[i].ends[r]){n+=pats[j].hosts[r];j++}
+    const words=pats.slice(i,j).map(p=>p.forms[r]).join(", ");
+    const c=n>=2?"":n===1?"one":"none";atoms++;if(c)short++;
+    h+=cell(pats[i].ends[r],words,n,c,j-i,full);i=j}
+  }else{
+   pats.forEach(p=>{const n=p.hosts[r];let c;
+    if(m==="A"){c=n>=2?"":n===1?"one":"none";atoms++;if(c)short++}
+    else{c=n===0?"none":p.members<2?"one":"";if(c)short++}
+    h+=cell(p.ends[r],p.forms[r],n,c,1,full)})
+  }
+ });
+ grid.innerHTML=h;
+ if(m==="A")tally.innerHTML=`<strong>${atoms}</strong>atoms, ${short} short of two words`;
+ else if(m==="B")tally.innerHTML=`<strong>4</strong>patterns, ${pats.filter(p=>p.members<2).length} short of two members; ${short} of 48 cells without enough`;
+ else tally.innerHTML=`<strong>${atoms}</strong>atoms, ${short} short of two words`;
+ ex.textContent=explain[m];
+ document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));
+}
+document.querySelectorAll(".switch button").forEach(b=>b.addEventListener("click",()=>draw(b.dataset.m)));
+draw("A");
+}
+</script>
+</body>
+</html>
