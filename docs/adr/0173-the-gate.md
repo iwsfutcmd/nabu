@@ -224,6 +224,35 @@ as the reserve pool is big enough we should be OK."
    words added where an atom had no new host (boǧuz, boyun, burun, orun, ʿumr for the fleeting vowel) and one lesson
    sentence (s.18.31, seniŋ).
 3. Core: standings, the gate template, the bump and the retry; the simulation.
+   Built 2026-12-10 (core; the app's plans have no gate until step 4: `plan`'s `gates` option, which the
+   simulation turns on). The cards (`gate-produce`, `gate-understand`, @nabu/core/lesson gate.ts) carry no
+   solution, no prompt after, are never retried in their session and never become mistakes to practise; the
+   events say what a gate asked (`exercise.gate`) and, on a miss, what it missed (`outcome.gate`: the tested
+   atom, the other parts), so the fold reads no bundle; standings and the gates open now are projections
+   (@nabu/core/learner gate.ts). Where the build reads this ADR narrowly (REVIEW, for the owner):
+   - *Ready* for a rule's atom or a bound lexeme is 0172's "established" read as **supplied**: the word it stands on
+     (or the lexeme it is) typed or built right on a first try with no hint, or its form chosen where a card's
+     options differ there only (a gap-fill or story question asking the form), on two words, the second on a later
+     local date; on one word twice where the track writes it on one. 0172's "on a new pair" is not asked: no card
+     aims at a pair yet, so any pair counts.
+   - *Never seen*: a gate sentence is never shown outside a gate (`gate.seen`, `gate.new-part`), so the fold keeps
+     only which gate sentences were shown (an understanding gate presented, a production gate passed).
+   - *An understanding miss* counts as both (§3): its grade aligns English, which places no target atom.
+   - *The bump*: a suspended part is due at once (its produce card first in the next session); its standing
+     comes back after `GATE.reconfirm` cards supplying it.
+   - *How many*: a lesson or review ends with at most `GATE.perSession` gates (2), one per target, a target's
+     production before its understanding.
+   - *Which sentence*: the pool is matched to every pass still needed (as `gate.missing` matches it); a gate takes
+     its slot's sentence, else one no slot needs, else, last, one another slot is matched to (forbidding that last
+     held gates back more than it saved: 83 targets learned in the run below against 102).
+
+   The simulation (one chg learner, seed 41, ability 1.3, 300 days, gates on) does **not** reach every target
+   learned, so this ADR's consequence is not met yet. The path is done by day 60; targets learned at days 60, 120,
+   180, 240 and 300: 6, 34, 60, 73, 102 of 206 (174 ready); from day 210 on, no gate is open on most days. The
+   stuck targets have run out of sentences: the pool was matched with one sentence a slot and no spare, a
+   target's own production pass shows one of its two or three, and the other goes to a missed understanding gate
+   (which shows it) or to another target's gate. The rest wait on another atom not yet learned or a part not
+   known. What would finish it is the owner's call (Open, below).
 4. UI; then uz.
 
 ## Consequences
@@ -244,3 +273,8 @@ as the reserve pool is big enough we should be OK."
 - `GATE.passes` above 1, once the simulation and real logs say so.
 - `GATE.reconfirm` above 1, if one production card proves too little.
 - `PACE.gateRetry`'s numbers.
+- Step 3's narrow readings (above): "supplied" for 0172's "established", no new pair asked, an understanding miss as
+  both, `GATE.perSession` 2.
+- How the pool lets every target be learned (step 3's simulation): spares (more gate sentences than slots: every
+  missed understanding gate uses one), or a missed understanding sentence coming back for understanding (its
+  meaning was never shown, as §4 lets a missed production sentence come back), or both.
