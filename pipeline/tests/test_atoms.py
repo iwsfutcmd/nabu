@@ -30,3 +30,21 @@ def test_uz_writes_every_allomorph_on_two_words_of_each_track(core_cli: CoreCli)
     # uz-Cyrl's е and э: a spell atom, uz-Latn none.
     assert any(a.startswith("spell:uz-Cyrl/standard|") for a in r.atoms["spell"])
     assert r.plain == ["uz-Latn/standard"]
+
+
+def test_uz_gates_need_a_sentence_per_target_and_direction(core_cli: CoreCli) -> None:
+    """ADR 0173 step 1: the pool per track, and the dative's -ka with its new hosts."""
+    from nabu.gates import measure
+
+    _diags, compiled = compiled_course(core_cli, "uz")
+    assert compiled is not None and compiled.tokens is not None
+    r = report("uz", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
+    needs = measure(r, compiled.lexicon, None)
+    assert needs.directions == ["production", "understanding"]
+    main = next(t for t in needs.tracks if t.track == MAIN)
+    assert needs.pool(main) == main.targets * 2
+    # A bound lexeme with allomorphs is gated by them, never as a lexeme of its own.
+    assert "lexeme:dat" not in main.lexemes
+    k = next(x for x in main.rules if x.atom == "lexeme:dat|after.endsIn=k")
+    # mushuk: a word the track's paradigms take -ka on that no lesson writes with it.
+    assert "lexeme:mushuk" in k.new

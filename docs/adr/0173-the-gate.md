@@ -178,6 +178,9 @@ as the reserve pool is big enough we should be OK."
 
 1. Measure: per course and track, the gate sentences the pool needs (atoms × directions, and the cycles), chg and
    uz first.
+   Done 2026-12-10 for chg and uz: `nabu gates <course>`, docs/review-2026-12-10-gates.md (pools of 1.6 to 1.8 times
+   the lessons, three quarters of them lexemes; spelling atoms inside a stem have no new host by construction; a few
+   rule atoms need words). The cycles wait for a pool.
 2. chg's pool, drafted and compiled (its lints green); then the compiler's analysis.
 3. Core: standings, the gate template, the bump and the retry; the simulation.
 4. UI; then uz.

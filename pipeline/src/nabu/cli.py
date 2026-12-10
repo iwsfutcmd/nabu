@@ -577,6 +577,52 @@ def atoms_command(
         )
 
 
+@app.command("gates")
+def gates_command(
+    course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
+    verbose: Annotated[bool, typer.Option("--verbose", help="List each target.")] = False,
+) -> None:
+    """The gate (ADR 0173, step 1): per track, what its reserve pool of gate sentences must
+    hold. Its targets are the rule atoms the track can teach (each with its new hosts: words its
+    paradigms take the atom on that no lesson or story writes with it) and its lexemes' own
+    atoms; the pool holds at least a sentence per target, direction and pass. Atoms with no new
+    host, or one, are listed: the course needs words for them. Reports only."""
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.atoms import report
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.corecli import CoreCli
+    from nabu.gates import format_needs, measure
+
+    profiles = load_profiles()
+    with CoreCli() as cli:
+        diags, compiled = compile_course(course, cli, profiles, analyzers_by_tool(), audio=False)
+        if compiled is None or compiled.tokens is None:
+            for d in diags.sorted():
+                typer.echo(d.format(), err=True)
+            typer.echo(f"✗ {course}: does not compile, or its language has no rules", err=True)
+            raise typer.Exit(code=1)
+        import yaml
+
+        from nabu.paths import REPO
+
+        schemes = {
+            str(d["id"]): str(d["of"])
+            for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml"))
+            if (d := yaml.safe_load(f.read_text(encoding="utf-8"))).get("of")
+        }
+        result = report(
+            course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes
+        )
+    facets = (
+        [str(getattr(f, "value", f)) for f in compiled.course.facets]
+        if compiled.course.facets
+        else None
+    )
+    needs = measure(result, compiled.lexicon, facets)
+    for line in format_needs(needs, verbose):
+        typer.echo(line)
+
+
 @app.command("heads")
 def heads_command(
     course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
