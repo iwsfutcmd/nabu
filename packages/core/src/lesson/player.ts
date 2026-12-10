@@ -312,7 +312,8 @@ export const start = (lesson: string, exercises: readonly Exercise[], options: S
 };
 
 /** Exercises that come back after a mistake: not speaking (a recording is feedback, not a test) and not pairs (always completed). */
-const retryable = (ex: Exercise): boolean => !TEMPLATES[ex.template].modality.mic && TEMPLATES[ex.template].modality.input !== "pairs";
+// A gate is not asked again in its session (ADR 0173 §2): it comes back on another day, on another sentence.
+const retryable = (ex: Exercise): boolean => !TEMPLATES[ex.template].modality.mic && TEMPLATES[ex.template].modality.input !== "pairs" && ex.template !== "gate-produce" && ex.template !== "gate-understand";
 
 /** First tries so far: exercise id → right. A skip counts as a miss. */
 const firstTries = (session: Session): ReadonlyMap<string, boolean> => new Map(session.results.filter((r) => !r.retry).map((r) => [r.exercise, isCorrect(r.verdict)]));

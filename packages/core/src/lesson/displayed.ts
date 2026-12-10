@@ -103,6 +103,12 @@ const moments = (ex: Exercise): { readonly before: readonly Shown[]; readonly af
     case "compose-gloss":
       // Its words' glosses are the support language's.
       return { before: [], after: text(ex.canonical) };
+    case "gate-produce":
+      // Nothing of the answer, ever (ADR 0173 §2): only what the learner typed, which is theirs.
+      return { before: [], after: [] };
+    case "gate-understand":
+      // The sentence; its meaning is the support language's, and never shown.
+      return { before: text(ex.prompt), after: [] };
   }
 };
 

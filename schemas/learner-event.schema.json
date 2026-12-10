@@ -62,7 +62,9 @@
             "parts-whole",
             "whole-parts",
             "transform",
-            "compose-gloss"
+            "compose-gloss",
+            "gate-produce",
+            "gate-understand"
           ]
         },
         "item": {
@@ -74,6 +76,17 @@
           "description": "The sentence composed from `item` by the course's rules that the card asked (ADR 0171: its id in its unit's `composed`).",
           "type": "string",
           "minLength": 1
+        },
+        "gate": {
+          "description": "A gate card's (ADR 0173): what it tested, in which direction, on which word where its gate needs a new host. The sentence is `item`, one of its unit's `gates`.",
+          "type": "object",
+          "required": ["target", "direction"],
+          "additionalProperties": false,
+          "properties": {
+            "target": { "description": "As the gate sentence's test names it: lexeme:dat|after.endsIn=k, rule:chg-linking-vowel|y, lexeme:man.", "type": "string", "minLength": 1 },
+            "direction": { "enum": ["production", "understanding"] },
+            "host": { "$ref": "common.schema.json#/$defs/LexemeId" }
+          }
         },
         "asks": { "$ref": "common.schema.json#/$defs/Question" },
         "reading": {
@@ -375,6 +388,16 @@
               "type": "array",
               "uniqueItems": true,
               "items": { "$ref": "common.schema.json#/$defs/MissLabel" }
+            },
+            "gate": {
+              "description": "A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it.",
+              "type": "object",
+              "required": ["tested", "others"],
+              "additionalProperties": false,
+              "properties": {
+                "tested": { "type": "boolean" },
+                "others": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/PartId" } }
+              }
             },
             "correspondences": {
               "description": "The ids of the correspondences an orthographic miss was against (`<orthography>:<id>`, ADR 0148).",

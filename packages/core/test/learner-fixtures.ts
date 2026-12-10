@@ -107,7 +107,8 @@ export const eventFactory = (course: CourseView, bundle: string): EventFactory =
       attempt,
       // Self-rated speaking (tier 0) carries the learner's rating, as the player logs it (ADR 0099).
       input: { method: "choice", latencyMs, ...(ex.template === "speak.tier-0" ? { selfRating: correct ? ("good" as const) : ("again" as const) } : {}) },
-      outcome: { kind: correct ? "CORRECT" : "WRONG", notes: [], labels: [], parts: creditsOf(course, ex, correct) },
+      // A missed gate (ADR 0173 §3) logs what it missed: here what it tests, nothing else named.
+      outcome: { kind: correct ? "CORRECT" : "WRONG", notes: [], labels: [], parts: creditsOf(course, ex, correct), ...(!correct && (ex.template === "gate-produce" || ex.template === "gate-understand") ? { gate: { tested: true, others: [] } } : {}) },
       ...(prediction === undefined ? {} : { prediction }),
       // What the answer adds to what the card displayed (ADR 0146), as the player logs it.
       displayed: shownBy(() => displayedWith(course, ex)),

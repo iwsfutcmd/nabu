@@ -68,6 +68,9 @@ export const INSTRUCTIONS: Readonly<Record<Exercise["template"], MessageId>> = {
   "whole-parts": "player.instruction.whole-parts",
   transform: "player.instruction.transform",
   "compose-gloss": "player.instruction.compose-gloss",
+  // A gate (ADR 0173) never says what it tests: the plain instruction of its direction.
+  "gate-produce": "exercise.instruction.write-in",
+  "gate-understand": "player.instruction.translate-into-support",
 };
 
 /**
@@ -158,5 +161,10 @@ export const ExerciseView = (props: ViewProps & ViewExtras): JSX.Element => {
       return <StoryCompleteView {...props} ex={ex} />;
     case "story-arrange":
       return <StoryArrangeView {...props} ex={ex} />;
+    // The gate's card and feedback, which show nothing of the answer, are ADR 0173's step 4: until then no plan
+    // the app makes has one (core plan's `gates` is off).
+    case "gate-produce":
+    case "gate-understand":
+      throw new Error(`${ex.template}: no view yet (ADR 0173 step 4)`);
   }
 };

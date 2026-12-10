@@ -4877,7 +4877,9 @@ export interface ExerciseRef {
     | "parts-whole"
     | "whole-parts"
     | "transform"
-    | "compose-gloss";
+    | "compose-gloss"
+    | "gate-produce"
+    | "gate-understand";
   /**
    * What the exercise was built from: a sentence id, a lexeme id or a grapheme id.
    */
@@ -4886,6 +4888,17 @@ export interface ExerciseRef {
    * The sentence composed from `item` by the course's rules that the card asked (ADR 0171: its id in its unit's `composed`).
    */
   readonly composed?: string;
+  /**
+   * A gate card's (ADR 0173): what it tested, in which direction, on which word where its gate needs a new host. The sentence is `item`, one of its unit's `gates`.
+   */
+  readonly gate?: {
+    /**
+     * As the gate sentence's test names it: lexeme:dat|after.endsIn=k, rule:chg-linking-vowel|y, lexeme:man.
+     */
+    readonly target: string;
+    readonly direction: "production" | "understanding";
+    readonly host?: LexemeId;
+  };
   readonly asks?: Question;
   readonly reading?: SchemeId1;
   /**
@@ -4992,6 +5005,13 @@ export interface AnswerSubmitted {
      * What the miss is (ADR 0148). Empty for a right answer; a slip alone is a typo, accepted.
      */
     readonly labels: readonly MissLabel[];
+    /**
+     * A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it.
+     */
+    readonly gate?: {
+      readonly tested: boolean;
+      readonly others: readonly PartId[];
+    };
     /**
      * The ids of the correspondences an orthographic miss was against (`<orthography>:<id>`, ADR 0148).
      */

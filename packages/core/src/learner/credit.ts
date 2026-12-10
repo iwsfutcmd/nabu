@@ -91,7 +91,7 @@ type WordStatus = "right" | "spelling" | "form" | "wrong";
  * Units are compared without vowel marks: the displayed words carry the marks a course's
  * vocalization adds (ADR 0053), while the accept sets they are matched against may not.
  */
-const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile): readonly { readonly token: Token; readonly status: WordStatus; readonly swap?: LexemeSwap }[] => {
+const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile): readonly { readonly token: Token; readonly index: number; readonly status: WordStatus; readonly swap?: LexemeSwap }[] => {
   const key = (unit: string): string => profile.marks?.strip(unit) ?? unit;
   const byUnit = new Map<string, AlignOp[]>();
   for (const op of alignment) {
@@ -99,8 +99,8 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
     const k = key(op.expected);
     byUnit.set(k, [...(byUnit.get(k) ?? []), op]);
   }
-  const out: { token: Token; status: WordStatus; swap?: LexemeSwap }[] = [];
-  for (const token of canonical.tokens) {
+  const out: { token: Token; index: number; status: WordStatus; swap?: LexemeSwap }[] = [];
+  for (const [index, token] of canonical.tokens.entries()) {
     if (token.kind !== "lexical" && token.kind !== "number") continue;
     const units = profile.units(profile.normalize(token.surface)).map(key);
     const labels = new Set<MissLabel>();
@@ -127,7 +127,7 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
           : labels.has("grammatical") && !labels.has("lexical")
             ? "form"
             : "wrong";
-    out.push({ token, status, ...(swap !== undefined && { swap }) });
+    out.push({ token, index, status, ...(swap !== undefined && { swap }) });
   }
   return out;
 };
@@ -167,7 +167,7 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
     return unique([...asked, ...ex.parts]).map((part) => credit(part, set.has(part) ? (right ? "right" : "wrong") : "given"));
   }
   // Typed answers are credited word by word.
-  if ((ex.template === "translate-type.l1-l2" || ex.template === "listen-type" || ex.template === "compose-gloss") && outcome.alignment !== undefined) {
+  if ((ex.template === "translate-type.l1-l2" || ex.template === "listen-type" || ex.template === "compose-gloss" || ex.template === "gate-produce") && outcome.alignment !== undefined) {
     const profile = profiles.get(ex.orthography);
     if (profile !== undefined) {
       const words = new Map<PartId, "right" | "wrong">();
@@ -219,6 +219,35 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
 };
 
 /**
+ * What a gate missed (ADR 0173 §3): what it tests (`tested`), and the other parts the answer got wrong
+ * (`others`, the lexemes of the words wrong elsewhere: each is bumped and suspended until re-confirmed). A
+ * production gate places the miss by the alignment, word by word (`wordStatuses`); a miss it cannot place
+ * (nothing lined up, a word wrong nowhere though the answer is, a gate whose target stands on no word it
+ * can find) and every miss in understanding (typed in the support language, which places nothing of the
+ * target) count as both, every other part of the sentence bumped. Undefined for an answer accepted.
+ */
+export interface GateMiss {
+  readonly tested: boolean;
+  readonly others: readonly PartId[];
+}
+
+export const gateMissOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<string, CompiledProfile>): GateMiss | undefined => {
+  if ((ex.template !== "gate-produce" && ex.template !== "gate-understand") || isCorrect(outcome.verdict)) return undefined;
+  const own = new Set<PartId>(ex.gate.target.startsWith("lexeme:") ? [ex.gate.target.split("|")[0] as PartId] : []);
+  const both: GateMiss = { tested: true, others: ex.parts.filter((p) => !own.has(p)) };
+  if (ex.template === "gate-understand") return both;
+  const profile = profiles.get(ex.orthography);
+  if (profile === undefined || outcome.alignment === undefined || ex.tested.length === 0 || !outcome.alignment.some((op) => op.op === "match")) return both;
+  const statuses = wordStatuses(ex.canonical, outcome.alignment, profile);
+  const tested = new Set(ex.tested);
+  const missed = statuses.filter((w) => w.status !== "right");
+  if (missed.length === 0) return both;
+  const testedMissed = missed.some((w) => tested.has(w.index));
+  const others = unique(missed.filter((w) => !tested.has(w.index)).flatMap((w) => partIdsOf(w.token))).filter((p) => !own.has(p) && ex.parts.includes(p));
+  return { tested: testedMissed, others };
+};
+
+/**
  * Whether the course practises a skill (ADR 0071: its `facets`): a word's spelling leftover is
  * credited by write-script (ADR 0148), which a course that does not write (lzh) never asks.
  */
@@ -229,7 +258,7 @@ export const practised = (course: CourseView, skill: string): boolean => skill !
  * unit of its canonical text matched (as the grade lines up an answer typed as shown).
  */
 const rightOutcome = (ex: Exercise, profiles: ReadonlyMap<string, CompiledProfile>): Outcome => {
-  if (ex.template !== "translate-type.l1-l2" && ex.template !== "listen-type" && ex.template !== "compose-gloss") return { verdict: "CORRECT", notes: [] };
+  if (ex.template !== "translate-type.l1-l2" && ex.template !== "listen-type" && ex.template !== "compose-gloss" && ex.template !== "gate-produce") return { verdict: "CORRECT", notes: [] };
   const profile = profiles.get(ex.orthography);
   // Tests hand in cards of their own making, some with no canonical answer.
   const tokens = (ex as { readonly canonical?: TaggedText }).canonical?.tokens;

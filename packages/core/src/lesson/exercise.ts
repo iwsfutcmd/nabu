@@ -45,7 +45,10 @@ export type TemplateId =
   | "whole-parts"
   // Sentences composed by the rules (ADR 0171): one changed, and one asked by its words' glosses.
   | "transform"
-  | "compose-gloss";
+  | "compose-gloss"
+  // The gate (ADR 0173): a sentence never seen, produced from its meaning or understood, unaided.
+  | "gate-produce"
+  | "gate-understand";
 
 /**
  * The ways a lexeme, a rule or a letter is known (§9.1): each pair of one with a facet is its own
@@ -437,6 +440,47 @@ export interface ComposeGloss extends Common {
   readonly canonical: TaggedText;
 }
 
+/** What a gate card tests (ADR 0173): a target its sentence's tests name, in one direction. */
+export interface GateAsk {
+  /** As the gate sentence's test names it: lexeme:dat|after.endsIn=k, rule:chg-linking-vowel|y, lexeme:man. */
+  readonly target: string;
+  readonly direction: "production" | "understanding";
+  /** The word it stands on, where its gate needs a word never seen with it. */
+  readonly host?: LexemeId | undefined;
+}
+
+/**
+ * A gate in production (ADR 0173 §2): a sentence the learner has never seen, given only what it means, typed
+ * whole. It never says what it tests, and nothing shows the answer: no options, no glosses, no clip, no right
+ * answer after a miss. On the retry after a miss of what it tests, at most one hint: a word the learner has
+ * learned that the target treats alike ("qishloq works like park"), both quoted in the course's orthography.
+ */
+export interface GateProduce extends Common {
+  readonly template: "gate-produce";
+  readonly gate: GateAsk;
+  readonly prompt: TaggedText;
+  /** Who speaks and who is spoken to, where the target marks it and the prompt cannot. */
+  readonly persons?: Persons | undefined;
+  readonly accept: string;
+  /** The first accepted answer: what the grader aligns against, never shown. */
+  readonly canonical: TaggedText;
+  /** The words of `canonical` the target stands on: a miss there is a miss of what the gate tests (§3). */
+  readonly tested: readonly number[];
+  readonly hint?: { readonly word: TaggedText; readonly like: TaggedText } | undefined;
+}
+
+/**
+ * A gate in understanding (ADR 0173 §2): a sentence the learner has never seen, in the course's orthography;
+ * they type what it means, graded against its translations. Nothing shows the answer.
+ */
+export interface GateUnderstand extends Common {
+  readonly template: "gate-understand";
+  readonly gate: GateAsk;
+  readonly prompt: TaggedText;
+  readonly accept: string;
+  readonly canonical: TaggedText;
+}
+
 /** Speak tier 0 (§10.4): say it, record it, compare, rate yourself. */
 export interface Speak extends Common {
   readonly template: "speak.tier-0";
@@ -571,6 +615,8 @@ export type Exercise =
   | WholeParts
   | Transform
   | ComposeGloss
+  | GateProduce
+  | GateUnderstand
   | Speak
   | SpeakScored
   | ListenSpeak

@@ -1372,10 +1372,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 
 ## Gate notes (see docs/adr/0173, Proposed)
 - A gate sentence (`gate: true` on a unit's sentence) is the reserve pool a learner finishes learning by: it compiles
-  as any sentence but ships in its unit's `gates` (bundle format 14), never in `sentences` or a node's, and no story
+  as any sentence but ships in its unit's `gates` (bundle format 14; format 15 adds each sentence's `atoms`), never in `sentences` or a node's, and no story
   option comes from one. It teaches nothing (`gate.new-part`: every part a lesson of its track uses by its node) and
   is no lesson's use, and says nothing a lesson, story line, composed sentence or earlier gate says (`gate.seen`: the
-  same lexemes in the same order, any track). Never show one outside a gate. Core reads none yet.
+  same lexemes in the same order, any track). Never show one outside a gate.
 - In a course with gate sentences the compiler analyses the pool (nabu.gates `analyse`, over the atoms report): each
   ships its `tests` (target, kind, the new host, the parts that may stand at ready in a cycle); `gate.missing`
   (warning: a matching, a sentence serving one gate, since a pass shows it) and `gate.circular` (info) say what the
@@ -1387,6 +1387,15 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (`nabu/notes/chg/gates`: `build.py` over one spec line a sentence, each word through core's realiser and speller,
   placed where its lexemes and atoms are taught; `unwrite.py` takes them out to write them again), then
   `nabu variants ../courses/chg --write`. Edit the specs and rerun, or edit the YAML (then say so in the library).
+- Core (ADR 0173 step 3): @nabu/core/lesson `gateSentences`, `makeGate` (templates `gate-produce`, `gate-understand`:
+  no solution, no prompt after, never retried in a session, never a mistake to practise); @nabu/core/learner
+  `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections: never stored). The fold keeps
+  `supplied` (first tries right, typed or built, never hinted: `supplies`), `gates` (passes per direction, the last
+  miss), `gateSentences` (tried, shown) and `suspended` (parts a gate's miss put back until `GATE.reconfirm` cards
+  supply them); events carry `exercise.gate` and a miss's `outcome.gate` (`gateMissOf`: tested, others), so the fold
+  reads no bundle. Settings: `GATE` (learner/gate-settings.ts, imported by the fold: never from pacing.ts, which reads
+  state.ts at load) and `PACE[band].gateRetry`. `plan`'s `gates` option is off until the app shows a gate (step 4);
+  the simulation turns it on (`simulate(..., { gates: true })`).
 
 ## Composed sentences notes (see docs/adr/0171)
 - A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the

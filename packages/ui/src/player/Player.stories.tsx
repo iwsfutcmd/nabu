@@ -96,6 +96,9 @@ const rightTo = (ex: Exercise): Draft => {
     case "speak":
     case "listen-speak":
       return { tag: "self-rating", rating: "good" };
+    case "gate-produce":
+    case "gate-understand":
+      return { tag: "text", text: surfaceOf(ex.canonical) };
     default:
       return { tag: "choice", index: ex.answer };
   }

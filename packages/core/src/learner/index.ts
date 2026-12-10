@@ -1,4 +1,4 @@
-export { askedParts, creditedParts, creditOf, facetOf, ratingOf, readingOf, type Rating } from "./credit.ts";
+export { askedParts, creditedParts, creditOf, facetOf, gateMissOf, type GateMiss, ratingOf, readingOf, type Rating } from "./credit.ts";
 export { initialPerformance, PERFORMANCE_MODEL, predict, TEMPLATE_PRIORS, update, type Performance, type PredictionInput } from "./performance.ts";
 export { attemptOf, exerciseRefOf, learnerEventOf, placedParts, progressResetOf, type EventMeta, type SessionMeta } from "./events.ts";
 export { dueFacets, plan, plannable, PLANNER, practicableMistakes, predictExercise, type PlanOptions, type SessionPlan, type SessionRequest } from "./planner.ts";
@@ -54,3 +54,5 @@ export {
 export { continueOf, PACE, paceOf, practiceFirst, type ContinueTo, type Pace, type PaceBand, type PaceChoice, type PaceSettings } from "./pacing.ts";
 export { isStart, studiedCourses, type Studied } from "./studied.ts";
 export { closedPhaseUnits, closedProgress, hasClosedClasses, type ClosedGroup, type ClosedItem, type ClosedProgress, type ClosedStatus, type ClosedUnit } from "./closed.ts";
+export { gateCards, gateIndex, hintFor, knownPart, learnedOf, openGates, readyOf, standingOf, suspendedParts, type GateIndex, type GateOptions, type OpenGate, type Standing } from "./gate.ts";
+export { GATE } from "./gate-settings.ts";

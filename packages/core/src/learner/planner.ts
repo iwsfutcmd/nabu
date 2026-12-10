@@ -32,6 +32,7 @@ import { PERFORMANCE_MODEL, predict } from "./performance.ts";
 import { runTest } from "../lesson/adaptive.ts";
 import { placementTest, type PlacementTest } from "./placement.ts";
 import { cardKey, meanRetrievability, parseCardKey, readingSkill, retrievability, sameQuestion, type LearnerState } from "./state.ts";
+import { gateCards } from "./gate.ts";
 import { PACE, type PaceBand } from "./pacing.ts";
 import { NONE_OFF, skillsAsked } from "./words.ts";
 import { cardCrediting, creditedKeys, dueFacets, sentencesCarrying } from "./due.ts";
@@ -82,6 +83,11 @@ export interface PlanOptions {
    * are that tradition's where the orthography has several.
    */
   readonly reading?: SchemeId | false | undefined;
+  /**
+   * Whether a lesson or review may end with the gates open now (ADR 0173). Off until the app can show a gate
+   * card (the ADR's step 4); the simulation turns it on.
+   */
+  readonly gates?: boolean | undefined;
 }
 
 export interface SessionPlan {
@@ -366,6 +372,9 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // What is due and what words are asked, without the facets the learner turned off for good (D41).
   const facetsOff = options.facetsOff ?? NONE_OFF;
   const due = new Map(dueFacets(course, state, now, desired, facetsOff, reading).map((f) => [f.key, f.r]));
+  // A part a missed gate bumped (ADR 0173 §3) is due at once, its production first: a card that has the
+  // learner produce it re-confirms it.
+  for (const part of Object.keys(state.suspended)) due.set(key(part, "produce"), 0);
   // Skills words have yet to show (ADR 0100, 0101), and the words to type: a mistakes session
   // practises its mistakes only.
   const needs = request.mode === "mistakes" ? new Set<string>() : skillNeeds(course, state, options.today ?? now.slice(0, 10), facetsOff);
@@ -695,5 +704,14 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     chosen.push(easiest);
   }
   const marked = (ex: Exercise): Exercise => (reviewItems.has(ex.item) ? { ...ex, review: true } : ex);
-  return { request, exercises: chosen.map((c) => marked(c.ex)), predictions: chosen.map((c) => c.p), planner: PLANNER };
+  const exercises = chosen.map((c) => marked(c.ex));
+  const predictions = chosen.map((c) => c.p);
+  // ---- 6. the gate (ADR 0173): a lesson or a review ends with the gates open now, before its last card.
+  if (options.gates === true && (request.mode === "lesson" || request.mode === "review")) {
+    const gates = gateCards(course, state, { today: options.today ?? now.slice(0, 10), band: options.pace, facetsOff }).filter((ex) => !exclude.has(ex.template));
+    const at = Math.max(0, exercises.length - 1);
+    exercises.splice(at, 0, ...gates);
+    predictions.splice(at, 0, ...gates.map((ex) => predictExercise(state, ex, orthography, now)));
+  }
+  return { request, exercises, predictions, planner: PLANNER };
 };

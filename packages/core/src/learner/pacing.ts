@@ -37,13 +37,16 @@ export interface PaceSettings {
    * of; in a growing vocabulary there are always some (a new word's first intervals are a day or two).
    */
   readonly practiceAt: number;
+  /** Local days a gate waits after a miss of what it tests (ADR 0173 §4; REVIEW: tuned only against the simulation). */
+  readonly gateRetry: number;
 }
 
 export const PACE: Readonly<Record<PaceBand, PaceSettings>> = {
-  consolidate: { retention: 0.93, reviewShare: 0.35, practiceAt: 10 },
-  steady: { retention: DESIRED_RETENTION, reviewShare: 0.25, practiceAt: 20 },
-  accelerate: { retention: 0.85, reviewShare: 0.1, practiceAt: 60 },
+  consolidate: { retention: 0.93, reviewShare: 0.35, practiceAt: 10, gateRetry: 3 },
+  steady: { retention: DESIRED_RETENTION, reviewShare: 0.25, practiceAt: 20, gateRetry: 2 },
+  accelerate: { retention: 0.85, reviewShare: 0.1, practiceAt: 60, gateRetry: 1 },
 };
+
 
 /** How far under the target a word's recall has fallen when it is slipping. */
 const PACE_SLIP = 0.1;

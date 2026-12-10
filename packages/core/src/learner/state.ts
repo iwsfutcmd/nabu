@@ -11,6 +11,7 @@ import type { SkillRef, TemplateId } from "../lesson/exercise.ts";
 import { kindOf, lexemeFormKey } from "../lesson/lexemes.ts";
 import { asksOf, skillOf, SPEAKING, TEMPLATES } from "../lesson/templates.ts";
 import { ratingOf, type Pace, type Rating } from "./credit.ts";
+import { GATE } from "./gate-settings.ts";
 import { initialPerformance, learn, type Performance, type PerformanceDraft } from "./performance.ts";
 import { withRevisions } from "./revisions.ts";
 
@@ -120,6 +121,47 @@ export interface LearnerState {
    * they choose. A setting, not progress: starting the course over keeps it.
    */
   readonly track: string;
+  /**
+   * Words supplied right on a first try (ADR 0172 §2: typed or built in the language taught, or a form chosen
+   * among options that differ there), by `<item>|<lexeme>` (each lexeme credited right): the first and last
+   * local date, and the device time of the last. A rule's atom is ready once it was supplied on two words, the
+   * second on a later date (learner/gate.ts reads which sentence writes it on which word from the bundle).
+   */
+  readonly supplied: Readonly<Record<string, Supplied>>;
+  /**
+   * Gates (ADR 0173): by target, the local dates each direction was passed (each later than the last), and
+   * the last miss of what it tests (§4: the gate waits from it).
+   */
+  readonly gates: Readonly<Record<string, GateRecord>>;
+  /**
+   * Gate sentences answered or shown (§4), by item: when last tried, and when first shown in the target
+   * language (an understanding gate shows it, a passed production gate shows the learner's own text), after
+   * which it is used up for production.
+   */
+  readonly gateSentences: Readonly<Record<string, GateSentenceRecord>>;
+  /**
+   * Parts a missed gate bumped (§3), each with the first tries right since, on cards producing it: suspended
+   * until `GATE.reconfirm` of them; a miss in between starts the count again.
+   */
+  readonly suspended: Readonly<Record<string, number>>;
+}
+
+export interface Supplied {
+  readonly first: string;
+  readonly last: string;
+  readonly at: string;
+}
+
+export interface GateRecord {
+  readonly production: readonly string[];
+  readonly understanding: readonly string[];
+  /** The last miss of what the gate tests: its local date and device time. */
+  readonly missed?: { readonly date: string; readonly at: string };
+}
+
+export interface GateSentenceRecord {
+  readonly tried?: string;
+  readonly shown?: string;
 }
 
 /** The main track's id (ADR 0162): the course's own units, which no track lists. */
@@ -172,6 +214,10 @@ export const emptyLearnerState = (): LearnerState => ({
   letters: {},
   seen: {},
   track: MAIN_TRACK,
+  supplied: {},
+  gates: {},
+  gateSentences: {},
+  suspended: {},
 });
 
 /**
@@ -269,6 +315,10 @@ interface Draft {
   letters: Record<string, { missed: number; last: string }>;
   seen: Record<LexemeId, Record<FormKey, string>>;
   track: string;
+  supplied: Record<string, { first: string; last: string; at: string }>;
+  gates: Record<string, { production: string[]; understanding: string[]; missed?: { date: string; at: string } }>;
+  gateSentences: Record<string, { tried?: string; shown?: string }>;
+  suspended: Record<string, number>;
 }
 
 const draftOf = (s: LearnerState): Draft => structuredClone(s) as Draft;
@@ -380,13 +430,86 @@ const answered = (d: Draft, e: AnswerSubmitted): void => {
   if (correct) addXp(d, e.localDate, XP.answer);
   // A mistake stays open through the lesson's own retry; a later first try that is right closes it.
   // Story questions are not mistakes to practice: they only make sense inside their story.
-  if (template !== "speak.tier-0" && template !== "match-pairs" && template !== "letter-pairs" && !STORY_TEMPLATES.has(template) && (!correct || e.attempt === 1))
+  // A gate never enters the mistakes to practise (ADR 0173 §2): it would show its sentence.
+  if (template !== "speak.tier-0" && template !== "match-pairs" && template !== "letter-pairs" && !STORY_TEMPLATES.has(template) && !GATE_TEMPLATES.has(template) && (!correct || e.attempt === 1))
     noteMistake(d, item, template, e.clientTime, !correct, askOf(e.outcome.parts), questionOf(e));
+  if (e.attempt === 1 && e.input.selfRating === undefined) gated(d, e, correct, hinted);
+};
+
+/** Gate cards (ADR 0173). */
+const GATE_TEMPLATES: ReadonlySet<TemplateId> = new Set<TemplateId>(["gate-produce", "gate-understand"]);
+
+/** Cards answered in the support language, typed or built: they supply nothing of the language taught. */
+const SUPPORT_SIDE: ReadonlySet<TemplateId> = new Set<TemplateId>(["translate-tap.l2-l1", "gate-understand"]);
+
+/**
+ * Whether a card has the learner supply its words (ADR 0172 §2): typed or built from pieces in the language
+ * taught, or a form chosen among options that differ only there (ADR 0132); never another choice, which a
+ * guess passes.
+ */
+export const supplies = (template: TemplateId, asks?: Question): boolean => {
+  const input = TEMPLATES[template].modality.input;
+  if (input === "text" || input === "tiles") return !SUPPORT_SIDE.has(template);
+  return (template === "gap-fill" || template === "story-complete") && asks === "form";
+};
+
+/**
+ * A first try's part in the gate's standings (ADR 0173): words supplied, a gate passed or missed, a bumped
+ * part re-confirmed by a card that has the learner supply it, or its count started again by a miss.
+ */
+const gated = (d: Draft, e: AnswerSubmitted, correct: boolean, hinted: boolean): void => {
+  const { template, item } = e.exercise;
+  if (!supplies(template, e.exercise.asks)) return gatedAnswer(d, e, correct);
+  if (!hinted)
+    for (const c of e.outcome.parts) {
+      if (c.status !== "right") continue;
+      const key = `${item}|${c.part}`;
+      const was = d.supplied[key];
+      d.supplied[key] = { first: was?.first ?? e.localDate, last: e.localDate, at: e.clientTime };
+    }
+  for (const c of e.outcome.parts) {
+      const count = d.suspended[c.part];
+      if (count === undefined || c.status === "given") continue;
+      if (c.status === "wrong") d.suspended[c.part] = 0;
+      else if (count + 1 >= GATE.reconfirm) delete d.suspended[c.part];
+      else d.suspended[c.part] = count + 1;
+    }
+  gatedAnswer(d, e, correct);
+};
+
+/** A gate passed or missed (ADR 0173 §3, §4): its sentence tried (and shown), its target's passes, the miss and what it bumps. */
+const gatedAnswer = (d: Draft, e: AnswerSubmitted, correct: boolean): void => {
+  const { item } = e.exercise;
+  const gate = e.exercise.gate;
+  if (gate === undefined) return;
+  const sentence = (d.gateSentences[item] ??= {});
+  sentence.tried = e.localDate;
+  if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
+  const record = (d.gates[gate.target] ??= { production: [], understanding: [] });
+  if (correct) {
+    const dates = record[gate.direction];
+    const last = dates[dates.length - 1];
+    if (last === undefined || e.localDate > last) dates.push(e.localDate);
+    return;
+  }
+  const miss = e.outcome.gate;
+  // A miss the log does not place (none logged) counts as both, with nothing named to bump.
+  if (miss === undefined || miss.tested) record.missed = { date: e.localDate, at: e.clientTime };
+  for (const part of miss?.others ?? []) d.suspended[part] = 0;
 };
 
 const skipped = (d: Draft, e: ExerciseSkipped): void => {
   if (e.reason !== "skip") return; // can't listen / can't speak: no update
   const { template, parts } = e.exercise;
+  // A gate skipped reveals nothing (ADR 0173 §2): what it tests waits as after a miss; no memory takes it.
+  const gate = e.exercise.gate;
+  if (gate !== undefined) {
+    const sentence = (d.gateSentences[e.exercise.item] ??= {});
+    sentence.tried = e.localDate;
+    if (gate.direction === "understanding") sentence.shown ??= e.localDate;
+    (d.gates[gate.target] ??= { production: [], understanding: [] }).missed = { date: e.localDate, at: e.clientTime };
+    return;
+  }
   if (e.attempt === 1) d.recent = [...d.recent, false].slice(-RECENT_WINDOW);
   const shown = shownBy(template, parts);
   for (const { part, skill } of shown) {
@@ -450,6 +573,10 @@ const startOver = (d: Draft): void => {
   d.recent = fresh.recent;
   d.letters = fresh.letters;
   d.seen = fresh.seen;
+  d.supplied = fresh.supplied;
+  d.gates = fresh.gates;
+  d.gateSentences = fresh.gateSentences;
+  d.suspended = fresh.suspended;
 };
 
 /**
@@ -493,6 +620,10 @@ const applyOne = (d: Draft, e: LearnerEvent): void => {
       return;
     // What a card or a story line displayed (ADR 0146): the pairs seen, and nothing else.
     case "exercise_presented":
+      see(d, e);
+      // An understanding gate shows its sentence as it opens (ADR 0173 §4): used up for production.
+      if (e.exercise.gate?.direction === "understanding") (d.gateSentences[e.exercise.item] ??= {}).shown ??= e.localDate;
+      return;
     case "story_line_read":
       see(d, e);
       return;
@@ -543,6 +674,10 @@ const FOLDS: Readonly<Record<LearnerEvent["type"], boolean>> = {
   track_chosen: true,
 };
 
+/** Whether an event shows a gate sentence in the target language the state has not recorded as shown. */
+const showsGate = (state: LearnerState, e: LearnerEvent): boolean =>
+  e.type === "exercise_presented" && e.exercise.gate?.direction === "understanding" && state.gateSentences[e.exercise.item]?.shown === undefined;
+
 /** Whether an event displayed anything at all. */
 const displays = (e: LearnerEvent): boolean => (e.type === "exercise_presented" || e.type === "story_line_read") && (e.displayed ?? []).length > 0;
 
@@ -557,7 +692,7 @@ const displays = (e: LearnerEvent): boolean => (e.type === "exercise_presented" 
 export const applyEvents = (state: LearnerState, events: readonly LearnerEvent[]): LearnerState => {
   // After a reset in the same batch, what the state has seen is forgotten: every pair counts again.
   const reset = events.some((e) => e.type === "progress_reset");
-  const folded = events.filter((e) => FOLDS[e.type] || (reset ? displays(e) : seesNew(state, e)));
+  const folded = events.filter((e) => FOLDS[e.type] || showsGate(state, e) || (reset ? displays(e) : seesNew(state, e)));
   if (folded.length === 0) return state;
   const d = draftOf(state);
   const applied = new Set<string>();

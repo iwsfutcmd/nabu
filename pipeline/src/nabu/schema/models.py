@@ -2070,6 +2070,26 @@ class LexicalClass(BaseModel):
     ] = None
 
 
+class Gate(BaseModel):
+    """
+    A gate card's (ADR 0173): what it tested, in which direction, on which word where its gate needs a new host. The sentence is `item`, one of its unit's `gates`.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    target: Annotated[
+        str,
+        Field(
+            description="As the gate sentence's test names it: lexeme:dat|after.endsIn=k, rule:chg-linking-vowel|y, lexeme:man.",
+            min_length=1,
+        ),
+    ]
+    direction: Literal["production", "understanding"]
+    host: LexemeId | None = None
+
+
 class ExerciseRef(BaseModel):
     """
     What was presented: enough to recompute credit without the bundle.
@@ -2115,6 +2135,8 @@ class ExerciseRef(BaseModel):
         "whole-parts",
         "transform",
         "compose-gloss",
+        "gate-produce",
+        "gate-understand",
     ]
     item: Annotated[
         str,
@@ -2128,6 +2150,12 @@ class ExerciseRef(BaseModel):
         Field(
             description="The sentence composed from `item` by the course's rules that the card asked (ADR 0171: its id in its unit's `composed`).",
             min_length=1,
+        ),
+    ] = None
+    gate: Annotated[
+        Gate | None,
+        Field(
+            description="A gate card's (ADR 0173): what it tested, in which direction, on which word where its gate needs a new host. The sentence is `item`, one of its unit's `gates`."
         ),
     ] = None
     asks: Question | None = None
@@ -2192,6 +2220,19 @@ class Input(BaseModel):
     ] = None
 
 
+class Gate1(BaseModel):
+    """
+    A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    tested: bool
+    others: list[PartId]
+
+
 type Correspondence = Annotated[str, Field(min_length=1)]
 
 
@@ -2219,6 +2260,12 @@ class Outcome(BaseModel):
             description="What the miss is (ADR 0148). Empty for a right answer; a slip alone is a typo, accepted."
         ),
     ]
+    gate: Annotated[
+        Gate1 | None,
+        Field(
+            description="A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it."
+        ),
+    ] = None
     correspondences: Annotated[
         list[Correspondence] | None,
         Field(

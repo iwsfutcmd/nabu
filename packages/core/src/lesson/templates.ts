@@ -146,6 +146,10 @@ export const TEMPLATES: Readonly<Record<TemplateId, TemplateInfo>> = {
   // sentence from its words' glosses is as hard as from its translation. Guesses (REVIEW on real logs).
   transform: { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.6, perSession: 2 },
   "compose-gloss": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 1.0, perSession: 1 },
+  // A gate (ADR 0173): a sentence never seen, typed whole from its meaning or into its meaning. Never planned as a
+  // lesson's card: the planner offers one where a target is ready (learner/gate.ts).
+  "gate-produce": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 1.2, perSession: 1 },
+  "gate-understand": { facet: "recognize", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.6, perSession: 1 },
 };
 
 /** Templates that play audio: "can't listen now" leaves them out (§10, §11.5). */
@@ -2612,6 +2616,13 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
     case "transform":
     case "compose-gloss":
       return response.tag === "text" ? graded(grader, ex, response.text, ex.canonical) : mismatch(ex, response);
+    case "gate-produce":
+    case "gate-understand": {
+      // Nothing reveals the answer (ADR 0173 §2): the outcome carries no solution, only what grading needs.
+      if (response.tag !== "text") return mismatch(ex, response);
+      const { solution: _solution, closestIsSolution: _closest, ...outcome } = graded(grader, ex, response.text, ex.canonical);
+      return outcome;
+    }
     case "whole-parts": {
       if (response.tag !== "tiles") return mismatch(ex, response);
       // Every part, and no other: in whatever order they were picked.
@@ -2675,6 +2686,10 @@ export const solutionOf = (ex: Exercise): TaggedText | undefined => {
     case "match-pairs":
     case "letter-pairs":
       return undefined;
+    // Nothing reveals a gate's answer, skipped or not (ADR 0173 §2).
+    case "gate-produce":
+    case "gate-understand":
+      return undefined;
   }
 };
 
@@ -2722,6 +2737,8 @@ export const promptOf = (ex: Exercise): TaggedText | undefined => {
     case "match-pairs":
     case "letter-pairs":
     case "compose-gloss": // its prompt is its words' glosses, no text of one language
+    case "gate-produce": // a gate is never listed after a session (ADR 0173 §2)
+    case "gate-understand":
       return undefined;
   }
 };

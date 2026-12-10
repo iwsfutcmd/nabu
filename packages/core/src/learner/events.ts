@@ -8,10 +8,10 @@ import type { AnswerSubmitted, ExerciseRef, LearnerEvent, OrthographyId, PartId,
 import { lessonNodes } from "../lesson/nodes.ts";
 import { lexemesById, type CourseView } from "../lesson/course.ts";
 import { displayedBefore, displayedIn, displayedWith } from "../lesson/displayed.ts";
-import type { Exercise } from "../lesson/exercise.ts";
+import type { Exercise, Outcome } from "../lesson/exercise.ts";
 import type { LessonEvent } from "../lesson/player.ts";
 import { TEMPLATES } from "../lesson/templates.ts";
-import { creditOf, practised, readingOf } from "./credit.ts";
+import { creditOf, gateMissOf, practised, readingOf } from "./credit.ts";
 
 export { practised };
 
@@ -83,7 +83,15 @@ export const exerciseRefOf = (ex: Exercise): ExerciseRef => {
     ...((ex.template === "gap-fill" || ex.template === "story-complete") && ex.asks !== undefined ? { asks: ex.asks } : {}),
     ...(reading === undefined ? {} : { reading }),
     ...(ex.template === "transform" || ex.template === "compose-gloss" ? { composed: ex.composed } : {}),
+    // A gate says what it tested (ADR 0173): the fold reads its standings from the log alone.
+    ...(ex.template === "gate-produce" || ex.template === "gate-understand" ? { gate: { target: ex.gate.target, direction: ex.gate.direction, ...(ex.gate.host !== undefined && { host: ex.gate.host }) } } : {}),
   };
+};
+
+/** A missed gate's outcome (ADR 0173 §3): whether what it tests was missed, and the other parts to bump. */
+const gateOutcome = (ex: Exercise, graded: Outcome, course: CourseView): { readonly gate?: { tested: boolean; others: PartId[] } } => {
+  const miss = gateMissOf(ex, graded, course.profiles);
+  return miss === undefined ? {} : { gate: { tested: miss.tested, others: [...miss.others] } };
 };
 
 /**
@@ -141,6 +149,7 @@ export const learnerEventOf = (
           labels: [...(e.graded.labels ?? [])],
           ...(e.graded.correspondences !== undefined && e.graded.correspondences.length > 0 ? { correspondences: [...e.graded.correspondences] } : {}),
           parts: creditOf(e.ex, e.graded, course.profiles, lexemesById(course)).filter((c) => practised(course, c.skill)),
+          ...gateOutcome(e.ex, e.graded, course),
         },
         ...(extra.prediction === undefined ? {} : { prediction: extra.prediction }),
         // What the answer adds to what the card showed: its solution, what the answered card reveals.

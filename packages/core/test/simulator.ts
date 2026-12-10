@@ -60,6 +60,8 @@ const TRUE_TEMPLATE: Readonly<Record<TemplateId, number>> = {
   "whole-parts": 0.4,
   transform: 1.0,
   "compose-gloss": 1.4,
+  "gate-produce": 1.6,
+  "gate-understand": 0.8,
 };
 
 const gauss = (rng: Rng): number => Math.sqrt(-2 * Math.log(1 - rng.next())) * Math.cos(2 * Math.PI * rng.next());
@@ -124,6 +126,8 @@ export interface SimulationOptions {
   readonly track?: string;
   /** Card kinds every plan leaves out: a learner on a break from them, or a month without a kind, to compare with. */
   readonly exclude?: ReadonlySet<TemplateId>;
+  /** Whether plans end with the gates open (ADR 0173): off as in the app until it shows them. */
+  readonly gates?: boolean;
 }
 
 /** 30 days (or `days`) of a learner who follows the app; `onEvent` sees every event the device would log. */
@@ -165,7 +169,7 @@ export const simulate = (
       const practice = pace !== undefined && pace.due > 0 && (practiceFirst(pace) || next === undefined);
       if (!practice && next === undefined && dueFacets(course, state, iso()).length < 3) continue;
       const request = next !== undefined && !practice ? ({ mode: "lesson", node: next } as const) : ({ mode: "review" } as const);
-      const p = plan(course, state, request, { now: iso(), today: iso().slice(0, 10), seed: seed * 1000 + day * hours.length + slot, pace: pace?.band, ...(options.exclude === undefined ? {} : { exclude: options.exclude }) });
+      const p = plan(course, state, request, { now: iso(), today: iso().slice(0, 10), seed: seed * 1000 + day * hours.length + slot, pace: pace?.band, gates: options.gates, ...(options.exclude === undefined ? {} : { exclude: options.exclude }) });
       if (p.exercises.length === 0) continue;
       sessions++;
       if (request.mode === "lesson") lessons++;
@@ -199,7 +203,8 @@ export const simulate = (
           apply(events.presented(ex, shadow));
           apply(events.answer(ex, ok, attempt, latencyOf(ex, chance, rng), attempt === 1 ? { p: p.predictions[i] ?? 0.5, model: PERFORMANCE_MODEL } : undefined));
           if (attempt === 1) practise(truth, ex, ok, clock);
-          if (ok) break;
+          // A gate is asked once a session (ADR 0173 §2).
+          if (ok || ex.template === "gate-produce" || ex.template === "gate-understand") break;
         }
       }
       clock += 5_000;

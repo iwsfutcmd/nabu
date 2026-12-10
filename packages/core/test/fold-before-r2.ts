@@ -11,8 +11,9 @@ import type { AnswerSubmitted, DisplayedLexeme, ExerciseSkipped, LearnerEvent, Q
 import { createEmptyCard, fsrs, generatorParameters, Rating as FsrsRating, type Card, type FSRS, type Grade } from "ts-fsrs";
 import { ratingOf, type Pace, type Rating } from "../src/learner/credit.ts";
 import { initialPerformance, predict, type Performance, type PredictionInput } from "../src/learner/performance.ts";
+import { GATE } from "../src/learner/gate-settings.ts";
 import { withRevisions } from "../src/learner/revisions.ts";
-import { askOf, cardKey, DESIRED_RETENTION, readingSkill, RECENT_WINDOW, sameQuestion, WITNESSED_FACETS, XP, type LearnerState, type Mistake, type StoredCard } from "../src/learner/state.ts";
+import { askOf, cardKey, supplies, DESIRED_RETENTION, readingSkill, RECENT_WINDOW, sameQuestion, WITNESSED_FACETS, XP, type LearnerState, type Mistake, type StoredCard } from "../src/learner/state.ts";
 import type { SkillRef, TemplateId } from "../src/lesson/exercise.ts";
 import { asksOf, skillOf, SPEAKING, TEMPLATES } from "../src/lesson/templates.ts";
 import { lexemeFormKey } from "../src/lesson/lexemes.ts";
@@ -59,6 +60,10 @@ const emptyLearnerState = (): LearnerState => ({
   letters: {},
   seen: {},
   track: "main",
+  supplied: {},
+  gates: {},
+  gateSentences: {},
+  suspended: {},
 });
 
 const scheduler: FSRS = fsrs(generatorParameters({ request_retention: DESIRED_RETENTION, enable_fuzz: false }));
@@ -115,6 +120,10 @@ interface Draft {
   letters: Record<string, { missed: number; last: string }>;
   seen: Record<string, Record<string, string>>;
   track: string;
+  supplied: Record<string, { first: string; last: string; at: string }>;
+  gates: Record<string, { production: string[]; understanding: string[]; missed?: { date: string; at: string } }>;
+  gateSentences: Record<string, { tried?: string; shown?: string }>;
+  suspended: Record<string, number>;
 }
 
 const draftOf = (s: LearnerState): Draft => structuredClone(s) as Draft;
@@ -184,13 +193,54 @@ const answered = (d: Draft, e: AnswerSubmitted): void => {
   for (const credit of e.outcome.parts) d.met[credit.part] ??= e.localDate;
   if (!correct) for (const id of new Set(e.outcome.correspondences ?? [])) d.letters[id] = { missed: (d.letters[id]?.missed ?? 0) + 1, last: e.clientTime };
   if (correct) addXp(d, e.localDate, XP.answer);
-  if (template !== "speak.tier-0" && template !== "match-pairs" && template !== "letter-pairs" && !STORY_TEMPLATES.has(template) && (!correct || e.attempt === 1))
+  if (template !== "speak.tier-0" && template !== "match-pairs" && template !== "letter-pairs" && !STORY_TEMPLATES.has(template) && !GATE_TEMPLATES.has(template) && (!correct || e.attempt === 1))
     noteMistake(d, item, template, e.clientTime, !correct, askOf(e.outcome.parts), askOf(e.outcome.parts) === undefined ? undefined : e.exercise.asks);
+  if (e.attempt === 1 && e.input.selfRating === undefined) gated(d, e, correct, hinted);
+};
+
+const GATE_TEMPLATES: ReadonlySet<TemplateId> = new Set<TemplateId>(["gate-produce", "gate-understand"]);
+
+
+/** The gate's standings (ADR 0173): words supplied, gates passed or missed, bumped parts re-confirmed. */
+const gated = (d: Draft, e: AnswerSubmitted, correct: boolean, hinted: boolean): void => {
+  const { template, item } = e.exercise;
+  if (supplies(template, e.exercise.asks)) {
+    if (!hinted)
+      for (const c of e.outcome.parts)
+        if (c.status === "right") d.supplied[`${item}|${c.part}`] = { first: d.supplied[`${item}|${c.part}`]?.first ?? e.localDate, last: e.localDate, at: e.clientTime };
+    for (const c of e.outcome.parts) {
+      const count = d.suspended[c.part];
+      if (count === undefined || c.status === "given") continue;
+      if (c.status === "wrong") d.suspended[c.part] = 0;
+      else if (count + 1 >= GATE.reconfirm) delete d.suspended[c.part];
+      else d.suspended[c.part] = count + 1;
+    }
+  }
+  const gate = e.exercise.gate;
+  if (gate === undefined) return;
+  const sentence = (d.gateSentences[item] ??= {});
+  sentence.tried = e.localDate;
+  if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
+  const record = (d.gates[gate.target] ??= { production: [], understanding: [] });
+  if (correct) {
+    const dates = record[gate.direction];
+    if (dates.length === 0 || e.localDate > (dates[dates.length - 1] as string)) dates.push(e.localDate);
+    return;
+  }
+  if (e.outcome.gate === undefined || e.outcome.gate.tested) record.missed = { date: e.localDate, at: e.clientTime };
+  for (const part of e.outcome.gate?.others ?? []) d.suspended[part] = 0;
 };
 
 const skipped = (d: Draft, e: ExerciseSkipped): void => {
   if (e.reason !== "skip") return;
   const { template, parts } = e.exercise;
+  if (e.exercise.gate !== undefined) {
+    const sentence = (d.gateSentences[e.exercise.item] ??= {});
+    sentence.tried = e.localDate;
+    if (e.exercise.gate.direction === "understanding") sentence.shown ??= e.localDate;
+    (d.gates[e.exercise.gate.target] ??= { production: [], understanding: [] }).missed = { date: e.localDate, at: e.clientTime };
+    return;
+  }
   if (e.attempt === 1) d.recent = [...d.recent, false].slice(-RECENT_WINDOW);
   const shown = shownBy(template, parts);
   for (const { part, skill } of shown) {
@@ -232,6 +282,10 @@ const startOver = (d: Draft): void => {
   d.recent = fresh.recent;
   d.letters = fresh.letters;
   d.seen = fresh.seen;
+  d.supplied = fresh.supplied;
+  d.gates = fresh.gates;
+  d.gateSentences = fresh.gateSentences;
+  d.suspended = fresh.suspended;
 };
 
 /** The pairs an event displayed (ADR 0146), each form with the earliest local date it was displayed on. */
@@ -263,6 +317,9 @@ const applyOne = (d: Draft, e: LearnerEvent): void => {
       d.track = e.track;
       return;
     case "exercise_presented":
+      see(d, e);
+      if (e.exercise.gate?.direction === "understanding") (d.gateSentences[e.exercise.item] ??= {}).shown ??= e.localDate;
+      return;
     case "story_line_read":
       see(d, e);
       return;
