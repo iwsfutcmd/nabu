@@ -113,11 +113,62 @@ const waiting = (course: CourseView, state: LearnerState, target: string, today:
   return !supplied.some((s) => s.at > missed.at);
 };
 
+type Direction = "production" | "understanding";
+
+/**
+ * The pool matched to what is left to pass (§7's matching, on the learner's state): each pass a target still
+ * needs in each direction is a slot, each gate sentence not yet shown in the target language serves one, where
+ * its test's host has not been shown with the target and, for production, it can be produced. A maximum
+ * matching (augmenting paths, in course order) says which sentence each slot should use, so a gate never
+ * spends a sentence another target needs while one it alone needs is left: the sentence a slot is matched
+ * to, by its id, keyed `target direction`.
+ */
+const matching = (index: GateIndex, state: LearnerState, shownOn: ReadonlySet<string>): ReadonlyMap<string, ReadonlySet<string>> => {
+  const edges = new Map<string, string[]>();
+  for (const { sentence } of index.pool) {
+    if (state.gateSentences[sentence.id]?.shown !== undefined) continue;
+    for (const test of sentence.tests ?? []) {
+      if (test.host !== undefined && shownOn.has(`${test.target} ${test.host}`)) continue;
+      for (const direction of ["production", "understanding"] as const) {
+        if (direction === "production" && !sentence.production) continue;
+        const key = `${test.target} ${direction}`;
+        edges.set(key, [...(edges.get(key) ?? []), sentence.id]);
+      }
+    }
+  }
+  const slots: string[] = [];
+  for (const target of index.targets.keys())
+    for (const direction of ["production", "understanding"] as const) {
+      const left = GATE.passes - (state.gates[target]?.[direction].length ?? 0);
+      for (let k = 0; k < left; k++) slots.push(`${target} ${direction}`);
+    }
+  const owner = new Map<string, number>();
+  const augment = (slot: number, visited: Set<string>): boolean => {
+    for (const id of edges.get(slots[slot] as string) ?? []) {
+      if (visited.has(id)) continue;
+      visited.add(id);
+      const other = owner.get(id);
+      if (other === undefined || augment(other, visited)) {
+        owner.set(id, slot);
+        return true;
+      }
+    }
+    return false;
+  };
+  for (let slot = 0; slot < slots.length; slot++) augment(slot, new Set());
+  const out = new Map<string, Set<string>>();
+  for (const [id, slot] of owner) {
+    const key = slots[slot] as string;
+    out.set(key, (out.get(key) ?? new Set()).add(id));
+  }
+  return out;
+};
+
 /** One gate a learner may be offered now: a test of a gate sentence, in one direction. */
 export interface OpenGate {
   readonly sentence: BundleSentence;
   readonly test: BundleGateTest;
-  readonly direction: "production" | "understanding";
+  readonly direction: Direction;
 }
 
 export interface GateOptions {
@@ -133,7 +184,8 @@ export interface GateOptions {
  * waiting after a miss; on a sentence never shown in the target language whose node the learner has done,
  * whose host has never been shown with the target in a gate, whose other targets are learned (or ready,
  * where the sentence's test lets them: a cycle), whose other parts are known, and none of whose parts a
- * gate bumped and no card has re-confirmed since. A sentence not tried yet before one missed (§4).
+ * gate bumped and no card has re-confirmed since. Of those, the sentence the pool's matching gives the target
+ * (`matching`), else one no slot needs, else any; a sentence not tried yet before one missed (§4).
  */
 export const openGates = (course: CourseView, state: LearnerState, options: GateOptions): readonly OpenGate[] => {
   const index = gateIndex(course);
@@ -180,13 +232,17 @@ export const openGates = (course: CourseView, state: LearnerState, options: Gate
     const gated = new Set([...others, test.target].flatMap((t) => targetLexeme(t) ?? []));
     return sentence.parts.every((p) => gated.has(p) || isKnown(p));
   };
+  const matched = matching(index, state, shownOn);
+  const needed = new Set([...matched.values()].flatMap((ids) => [...ids]));
   const out: OpenGate[] = [];
   for (const target of index.targets.keys()) {
     if (learnedOf(state, target) || !isReady(target) || waiting(course, state, target, options.today, band)) continue;
     for (const direction of ["production", "understanding"] as const) {
       if (passedToday(target, direction)) continue;
       const candidates = index.pool.flatMap((g) => (g.sentence.tests ?? []).filter((t) => t.target === target && usable(g, t, direction)).map((test) => ({ g, test })));
-      const fresh = candidates.find(({ g }) => state.gateSentences[g.sentence.id]?.tried === undefined) ?? candidates[0];
+      const mine = matched.get(`${target} ${direction}`);
+      const rank = (id: string): number => (mine?.has(id) === true ? 0 : needed.has(id) ? 2 : 1) * 2 + (state.gateSentences[id]?.tried === undefined ? 0 : 1);
+      const fresh = candidates.reduce<(typeof candidates)[number] | undefined>((best, c) => (best === undefined || rank(c.g.sentence.id) < rank(best.g.sentence.id) ? c : best), undefined);
       if (fresh !== undefined) {
         out.push({ sentence: fresh.g.sentence, test: fresh.test, direction });
         break;
