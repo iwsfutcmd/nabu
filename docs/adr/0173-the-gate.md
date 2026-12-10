@@ -37,12 +37,12 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
 - **A sentence the learner has never seen** in the target language (the fold's `seen`, every sentence the log has
   displayed). The tested atom stands on a host the learner has never seen it on (0172 §2's new pair), or, for a
   lexeme atom, in a sentence never seen.
-- **It says what it tests.** "This tests: the dative after k (-qa)"; "This tests: the forms of män". Names are
-  derived (0172 ruling 2), worded in the support language through the catalogs; never the form itself.
-- **Production**: the meaning (the sentence's English, its first accept-set line) and the tested word's base, and at
-  most one hint: an analogy, a word the learner has learned that the atom treats alike ("qishloq goes like
-  park"; the owner's "kitab patterns with kalb"), named, never shown in the tested form. The learner types the whole
-  sentence; the grader is the ordinary one, literal against the accept set (ADR 0085's every order and variant).
+- **It does not say what it tests** (the owner, 2026-12-10: "maybe we don't need to tell the learner what they're
+  being tested on"). A name would give the answer away: "the dative after k (-qa)" is the condition and the form.
+- **Production**: the meaning (the sentence's English, its first accept-set line), and at most one hint: an
+  analogy, a word the learner has learned that the atom treats alike ("qishloq goes like park"; the owner's "kitab
+  patterns with kalb"), named, never shown in the tested form (REVIEW: the hint names the tested word, so it says
+  more than the card now does; whether to keep it). The learner types the whole sentence; the grader is the ordinary one, literal against the accept set (ADR 0085's every order and variant).
 - **Understanding**: a separate gate card, another sentence never seen, shown in the target language, the learner
   types its meaning, graded against its translations. A lexeme or atom is learned when both its gates are passed
   (REVIEW: whether understanding gates every atom, or only lexemes').
@@ -56,13 +56,15 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
 
 ### 3. After the answer
 
-- **Passed**: it says what was learned, by name ("You've learned the dative after k"; and where that completes one,
+- **Passed**: it says what was learned, by the atom's name (§3a; the owner: "you've learned dative after k-"; and
+  where that completes one,
   "You now know every form of qishloq", "You know the dative": the rule or lexeme it finishes). No sentence shown
   beyond what the learner typed.
 - **Missed**: it says which of two things went wrong, never what is right (the owner: "you got the thing being
   tested for wrong, and/or you got something else wrong"):
   - *the tested atom*: the grade's alignment puts a competitor (or nothing) where the atom stands (0172 §2: the miss
-    counts against the atom put in its place). The atom returns to practising its memory as any miss does, and the
+    counts against the atom put in its place). It says so by the rule's name, never the atom's ("The dative was
+    wrong": the owner, "if they get it wrong we can give the rule"). The atom returns to practising its memory as any miss does, and the
     gate waits a delay set by the learner's pace band (§4).
   - *something else*: any other part the alignment pins (a lexeme, another atom, a spelling, the order). Each such
     part is bumped: its memory takes the miss, it is due at once, and the planner puts a card for it first in the
@@ -74,6 +76,19 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
     atom's (REVIEW).
 - Whether "something else" may name the part (a word, never its form) is open (REVIEW: the owner's answer named only
   the two kinds).
+
+### 3a. Names
+
+Shown only after an answer, and only as above: the rule's name after a miss, the atom's after a pass. Internal ids
+(`rule:chg-linking-vowel`, `lexeme:dat|after.endsIn=k`) are never shown, whatever they say (the owner).
+
+- **A rule's name** says what it is for, never what it does: an ending's is its label in language.yaml ("the
+  dative"); a word's own atoms are the word's ("the forms of su"); a sound or spelling rule gets a name stored with
+  it (drafted, REVIEW), saying where it acts ("joining endings to words", "writing endings in Arabic script"), never
+  a form, a letter or what happens ("drops", "fleeting"). A lint refuses target-script text in one.
+- **An atom's name** is the rule's with its condition, derived (0172 ruling 2) and worded in the support language
+  through the catalogs: "the dative after k", "joining endings: after a vowel", "the forms of män: before n". A
+  stored branch name is only an override.
 
 ### 4. When a gate comes back
 
@@ -160,6 +175,7 @@ as the reserve pool is big enough we should be OK."
 
 - Whether understanding gates every atom, or only lexemes.
 - Whether "something else wrong" names the part.
+- Whether the analogy hint stays, now that the card does not say what it tests.
 - Whether re-confirmation needs a later local date.
 - `PACE.gateRetry`'s numbers.
 - A miss the alignment cannot place counted as the tested atom's.
