@@ -157,7 +157,12 @@ as the reserve pool is big enough we should be OK."
   sentence in each direction its facets allow, whose other parts the track teaches by then; a second where it can,
   for retries (`gate.missing`, a warning, then an error once a course is converted). A pool sentence pins its tested
   atoms nowhere: the compiler finds every atom it can test from its tokens.
-- **Written by hand first** (the owner, 2026-12-10: "let's write by hand first"), the composer after.
+- **Written by hand first** (the owner, 2026-12-10: "let's write by hand first"), the composer after. The first
+  pools gate rule atoms only, morphology, spelling and reading; lexeme atoms wait for the composer (the owner,
+  2026-12-10: "let's re-add spelling and reading, but we'll set lexemes aside until we get the composer").
+- **A spelling or reading atom's new site** (REVIEW): a form of a word the track teaches that it never writes, in
+  which the atom falls on more places than any written form of the word had it (a new ending). A stem's own letters
+  are its lexeme's: an atom found only in stems is gated with the lexemes.
 - **Not every lexeme need be gated** (the owner, 2026-12-10: "it's ok if certain lexemes aren't gated, if it doesn't
   make any sense for it to be so. But it should be kept to a minimum."): a lexeme left out is listed, with why, where
   the course says so, and the list is reviewed as the cycles are.
@@ -184,7 +189,8 @@ as the reserve pool is big enough we should be OK."
    uz first.
    Done 2026-12-10 for chg and uz: `nabu gates <course>`, docs/review-2026-12-10-gates.md (pools of 1.6 to 1.8 times
    the lessons, three quarters of them lexemes; spelling atoms inside a stem have no new host by construction; a few
-   rule atoms need words). The cycles wait for a pool.
+   rule atoms need words). The cycles wait for a pool. Then spelling and reading measured at new sites, lexemes set
+   aside: first pools of 174 and 170 sentences for chg's tracks, 58 and 74 for uz's.
 2. chg's pool, drafted and compiled (its lints green); then the compiler's analysis.
 3. Core: standings, the gate template, the bump and the retry; the simulation.
 4. UI; then uz.
@@ -201,9 +207,8 @@ as the reserve pool is big enough we should be OK."
 
 ## Open (REVIEW)
 
-- How spelling and reading rules are gated (the owner, 2026-12-10: "haven't really thought about how we're gonna deal
-  with spelling/reading in this world"). A spelling inside a known word's stem has no new host by construction
-  (docs/review-2026-12-10-gates.md, finding 2). Until it is decided, the first pools gate morphology and lexemes.
+- A spelling or reading atom's new site (§7), as measured: whether a site past the most the word's written forms had
+  is the right test, and whether stem-only atoms gated with their lexemes is enough.
 
 - `GATE.passes` above 1, once the simulation and real logs say so.
 - `GATE.reconfirm` above 1, if one production card proves too little.

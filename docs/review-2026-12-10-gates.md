@@ -56,9 +56,40 @@ By kind (sentences, both directions):
    genitive after men and sen (menni, mening: stated on the case affixes, on two hosts only, men and sen). Restated
    as the pronouns' own allomorphs, they are lexeme atoms and need no new host.
 
+## Spelling and reading at new sites (the owner, 2026-12-10)
+
+"Let's re-add spelling and reading, but we'll set lexemes aside until we get the composer." A spelling or reading
+atom's **new site** (the atoms report's `fresh`, REVIEW) is a form of a word the track teaches that none of its texts
+writes (a new ending), in which the atom falls on more places than any written form of the word had it: the learner
+spells or reads it there by the rule, not from memory of the word. The unseen forms are spelled by core in the
+orthography and in the scheme's answer orthography, and their readings related to the spelling (`reading-spells`), as
+the tokens' pinned readings are. An atom no unseen form gives a site falls only in stems so far: it goes with its
+lexemes, set aside with them.
+
+| course | track | morphology (allomorphs + branches) | spelling | readings | first pool | in stems only | set aside (lexemes + own) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| chg | main | 37 (26 + 11) | 28 | 22 | 174 | 66 | 936 (462 + 6) |
+| chg | closed-first | 37 (26 + 11) | 28 | 20 | 170 | 49 | 500 (244 + 6) |
+| uz | main | 29 (26 + 3) | 0 | 0 | 58 | 4 | 468 (234) |
+| uz | closed-first | 37 (34 + 3) | 0 | 0 | 74 | 4 | 518 (259) |
+
+(Pool: sentences, both directions. Morphology here counts every atom, those short of a new host included.)
+
+- chg's spelling atoms with new sites are the suffixes' archiphonemes as each orthography writes them (A, D, G, K, U
+  after a boundary; a short vowel left out or written at a word's end or before a join): the harmony and voicing of
+  endings, in the Arabic and in Schluessel's Latin (the alphabet track's and the transcribe cards' answer
+  orthography). Its reading atoms with new sites are the letters an ending brings that read more than one way (غ ǧ
+  or q, ک k or g, ی i or y, ه a or ä, و u or ü).
+- What stays in stems: chg's ā written ا, a word-initial vowel's carrier, ʿ and the Arabic letters of loanwords, the
+  scribes' free spellings; uz-Cyrl е and э, ye. A gate tests them with the lexeme, once the composer writes lexeme
+  gates.
+- Morphology short of a new host is as in finding 3, with su's fleeting y (a lexeme's own, finding 4) and on the main
+  track one new host each for the fleeting n's drop (san) and ng (ul) branches.
+
 ## The owner's answers (2026-12-10)
 
-- Spelling and reading in the gate: not thought through yet. The first pools gate morphology and lexemes.
+- Spelling and reading in the gate: not thought through yet. The first pools gate morphology and lexemes. Then, the
+  same day: spelling and reading back in, lexemes set aside until the composer (above).
 - Lexemes not gated where a gate makes no sense, kept to a minimum.
 - Write the pools by hand first.
 
