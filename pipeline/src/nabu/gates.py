@@ -219,6 +219,8 @@ class GateSentence:
     tests: list[Found]
     #: Every gated target the sentence takes, tested or not: each must be learned (§6).
     involved: set[str]
+    #: Each with the word it stands on (the base of its token): what the bundle ships as `atoms`.
+    pairs: set[tuple[str, str]] = field(default_factory=lambda: set())
 
 
 @dataclass
@@ -269,6 +271,8 @@ def analyse(
         for s in u.gates or []:
             found: dict[str, Found] = {}
             involved: set[str] = set()
+            pairs: set[tuple[str, str]] = set()
+            on: list[str] = [""]
 
             def take(
                 target: str,
@@ -277,11 +281,14 @@ def analyse(
                 mine: dict[str, str] = mine,
                 found: dict[str, Found] = found,
                 involved: set[str] = involved,
+                pairs: set[tuple[str, str]] = pairs,
+                on: list[str] = on,
             ) -> None:
                 kind = mine.get(target)
                 if kind is None:
                     return
                 involved.add(target)
+                pairs.add((target, on[0]))
                 if new and target not in found:
                     found[target] = Found(target, kind, host)
 
@@ -290,6 +297,7 @@ def analyse(
                 if base is None:
                     continue
                 host = str(base["lexeme"])
+                on[0] = host
                 for atom in c.allomorphs:
                     own = atom.split("|", 1)[0] not in r.bound
                     hosts = r.atoms.get("allomorph", {}).get(atom, {}).get(track)
@@ -312,7 +320,7 @@ def analyse(
                     take(m, None, True)
                 take(host, None, True)
             n = len(gates)
-            gates.append(GateSentence(s.id, track, bool(s.production), [], involved))
+            gates.append(GateSentence(s.id, track, bool(s.production), [], involved, pairs))
             gates[-1].tests = list(found.values())
             # Readings at new sites: the sentence's pinned readings against their spellings.
             for orth, form in s.forms.items():
@@ -349,6 +357,7 @@ def analyse(
             if atom not in mine:
                 continue
             g.involved.add(atom)
+            g.pairs.add((atom, host))
             if k > r.seen_counts.get((g.track, host, atom), 0) and all(
                 f.target != atom for f in g.tests
             ):

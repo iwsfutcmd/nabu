@@ -87,6 +87,9 @@ class Report:
     seen_counts: dict[tuple[str, str, str], int] = field(default_factory=lambda: {})
     #: (scheme, letter) → what the letter says across the course's texts (open where several).
     open_says: dict[tuple[str, str], set[str]] = field(default_factory=lambda: {})
+    #: Lesson sentence → the (atom, host) pairs its words take: every kind's atoms and the bound
+    #: lexemes merged onto a word (ADR 0173: what the bundle ships as a sentence's `atoms`).
+    by_item: dict[str, set[tuple[str, str]]] = field(default_factory=lambda: {})
 
     def reachable(self, kind: str, atom: str, track: str) -> bool:
         """Whether the track can teach the atom at all: an allomorph's lexeme is one it
@@ -150,22 +153,27 @@ def _conditions(atom: str) -> str:
     return atom.split("|", 1)[1].split("#", 1)[0]
 
 
-def _texts(node: Any, kind: str | None = None) -> Iterable[tuple[str, dict[str, Any]]]:
-    """Every tagged text of a unit (dumped), with whether it is a lesson's or a story's; a
-    composed sentence's are left out (the rules made them)."""
+def _texts(
+    node: Any, kind: str | None = None, item: str = ""
+) -> Iterable[tuple[str, str, dict[str, Any]]]:
+    """Every tagged text of a unit (dumped), with whether it is a lesson's or a story's and the
+    id of the sentence or story it is in; a composed sentence's and a gate sentence's are left
+    out (the rules made the one, and no lesson shows the other)."""
     if isinstance(node, dict):
         d = cast(dict[str, Any], node)
         if "tokens" in d and "orthography" in d and kind is not None:
-            yield kind, d
+            yield kind, item, d
             return
+        if "forms" in d and isinstance(d.get("id"), str):
+            item = str(d["id"])
         for k, v in d.items():
-            here = {"sentences": "lesson", "stories": "story", "composed": None}.get(k, kind)
-            if k == "composed":
+            if k in ("composed", "gates"):
                 continue
-            yield from _texts(v, here)
+            here = {"sentences": "lesson", "stories": "story"}.get(k, kind)
+            yield from _texts(v, here, item)
     elif isinstance(node, list):
         for v in cast(list[Any], node):
-            yield from _texts(v, kind)
+            yield from _texts(v, kind, item)
 
 
 def token_base(token: Mapping[str, Any]) -> str | None:
@@ -180,6 +188,7 @@ def readings(
     cli: CoreCli,
     atoms: dict[str, dict[str, dict[str, Hosts]]],
     seen_counts: dict[tuple[str, str, str], int] | None = None,
+    by_item: dict[str, set[tuple[str, str]]] | None = None,
 ) -> tuple[dict[str, dict[str, set[str]]], dict[tuple[str, str], set[str]]]:
     """The reading side (ADR 0172 §5). Where a scheme states the reading's relation to an
     orthography (`of`: schluessel, tiberian), each token's pinned reading is related to its
@@ -190,16 +199,18 @@ def readings(
     is its lexeme's: returned, per scheme, each ruby base read more than one way, with its
     readings (the polyphones, counted, not atoms)."""
     asks: list[tuple[str, str, str, dict[str, Any]]] = []
+    items: list[str] = []
     poly: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
     for u in units:
         track = str(u.track) if u.track else MAIN
-        for kind, text in _texts(u.model_dump(mode="json", by_alias=True)):
+        for kind, item, text in _texts(u.model_dump(mode="json", by_alias=True)):
             orth = str(text["orthography"])
             for token in cast(list[dict[str, Any]], text["tokens"]):
                 host = token_base(token)
                 pinned = cast(dict[str, Any], token.get("readings") or {})
                 for scheme, reading in pinned.items():
                     if schemes.get(scheme) == orth and host is not None:
+                        items.append(item)
                         asks.append(
                             (
                                 track,
@@ -235,6 +246,8 @@ def readings(
         hosts = atoms["reading"][atom][track]
         (hosts.written if kind == "lesson" else hosts.stories)[host].add(kind)
         per_token[i][atom] += 1
+        if by_item is not None and kind == "lesson":
+            by_item.setdefault(items[i], set()).add((atom, host))
     if seen_counts is not None:
         for i, counts in per_token.items():
             track, _, host, _ = asks[i]
@@ -290,6 +303,7 @@ def report(
     #: places one of them takes the atom (spellings and readings: a new site is past it).
     seen_forms: dict[tuple[str, str], set[str]] = defaultdict(set)
     seen_counts: dict[tuple[str, str, str], int] = {}
+    by_item: dict[str, set[tuple[str, str]]] = {}
     for check in tokens.checks:
         site = check.site
         item = site.item.split("#", 1)[0]
@@ -312,13 +326,17 @@ def report(
         for k, atom in taken:
             hosts = atoms[k][atom][track]
             (hosts.written if kind == "lesson" else hosts.stories)[host].add(site.item)
+            if kind == "lesson":
+                by_item.setdefault(item, set()).add((atom, host))
         for w in site.merged or site.written:
             m = str(w["lexeme"])
             if m != host and m in bound:
                 hosts = affixes[m][track]
                 (hosts.written if kind == "lesson" else hosts.stories)[host].add(site.item)
+                if kind == "lesson":
+                    by_item.setdefault(item, set()).add((m, host))
 
-    polyphones, open_says = readings(units, schemes or {}, cli, atoms, seen_counts)
+    polyphones, open_says = readings(units, schemes or {}, cli, atoms, seen_counts, by_item)
     inventory = cast(dict[str, Any], cli.result("atoms", **source))
     stated: dict[str, set[str]] = {
         "allomorph": {str(a) for e in cast(list[Any], inventory["allomorphs"]) for a in e["atoms"]},
@@ -579,6 +597,7 @@ def report(
         dict(seen_forms),
         seen_counts,
         dict(open_says),
+        by_item,
     )
 
 

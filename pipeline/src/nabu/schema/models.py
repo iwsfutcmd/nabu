@@ -4483,6 +4483,19 @@ class BundleTag3(BaseModel):
     variety: LangTag
 
 
+class BundleAtom(BaseModel):
+    """
+    An atom a lesson sentence takes, on a word (ADR 0172 §1, 0173): its id as a gate test's `target` names it, and the base lexeme of the word it stands on.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    atom: str
+    host: LexemeId
+
+
 class BundleGateTest(BaseModel):
     """
     One thing a gate sentence tests (ADR 0173): a rule's atom or a bound lexeme on a word the track's lessons and stories never write with it (`host`), a spelling's or reading's atom at a new site in its host's form, or a closed-class lexeme (or its own allomorph) in a sentence never seen. Every other gated part of the sentence must be learned, but those in `ready` (a cycle: each of their gates holds this target), which may stand at ready; a part no gate tests stands at ready as well.
@@ -6854,9 +6867,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[14],
+        Literal[15],
         Field(
-            description="14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -7760,6 +7773,13 @@ class BundleSentence(BaseModel):
     ] = None
     provenance: Provenance
     license: str
+    atoms: Annotated[
+        list[BundleAtom] | None,
+        Field(
+            description="In a course with a gate pool (ADR 0173), each gate target its words take (an allomorph, a rule's branch, a spelling's or reading's atom, a bound lexeme merged, a closed-class lexeme), with the word it stands on, found by core from its tokens: a lesson sentence's make a rule's atom ready, a gate sentence's are what must be learned besides what it tests. Absent where it takes none.",
+            min_length=1,
+        ),
+    ] = None
     tests: Annotated[
         list[BundleGateTest] | None,
         Field(

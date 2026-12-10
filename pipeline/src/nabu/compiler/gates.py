@@ -12,7 +12,7 @@ from pydantic import BaseModel
 
 from nabu.atoms import report, scheme_relations
 from nabu.gates import analyse, measure
-from nabu.schema.models import BundleGateTest
+from nabu.schema.models import BundleAtom, BundleGateTest
 
 if TYPE_CHECKING:
     from nabu.compiler.build import Compiled, Ctx, Unit
@@ -21,7 +21,8 @@ if TYPE_CHECKING:
 
 
 def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Compiled) -> None:
-    """Each gate sentence with what it tests; the lints at the source's gate sentences."""
+    """Each gate sentence with what it tests, each lesson sentence with the atoms it takes (the
+    gate's standings read them); the lints at the source's gate sentences."""
     if compiled.tokens is None or not any(u.gates for u in compiled.units):
         return
     schemes, answers = scheme_relations()
@@ -78,12 +79,39 @@ def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
         ]
         for g in found.gates
     }
+    # Only what some gate tests: the standings read nothing else (a zero, a letter no gate asks).
+    targets = {f.target for g in found.gates for f in g.tests}
+    atoms = {
+        item: [BundleAtom(atom=atom, host=host) for atom, host in sorted(pairs) if atom in targets]
+        for item, pairs in r.by_item.items()
+    }
+    # A gate sentence's: every gated target it takes, tested or not (each must be learned, §6).
+    involved = {
+        g.id: [BundleAtom(atom=atom, host=host) for atom, host in sorted(g.pairs)]
+        for g in found.gates
+    }
     compiled.units = [
-        u
-        if not u.gates
-        else u.model_copy(
+        u.model_copy(
             update={
-                "gates": [s.model_copy(update={"tests": tests.get(s.id) or None}) for s in u.gates]
+                "sentences": [
+                    s.model_copy(update={"atoms": atoms.get(str(s.id)) or None})
+                    for s in u.sentences
+                ],
+                **(
+                    {
+                        "gates": [
+                            s.model_copy(
+                                update={
+                                    "tests": tests.get(s.id) or None,
+                                    "atoms": involved.get(str(s.id)) or None,
+                                }
+                            )
+                            for s in u.gates
+                        ]
+                    }
+                    if u.gates
+                    else {}
+                ),
             }
         )
         for u in compiled.units
