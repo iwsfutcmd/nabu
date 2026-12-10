@@ -89,8 +89,9 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
     again. `GATE.reconfirm` is a setting beside `GATE.passes`, 2 to begin with (REVIEW). The gate comes back once
     every suspended part is re-confirmed.
   - *both*: both of the above.
-  - A miss the alignment cannot place (a sentence too far from any accepted answer to align) counts as the tested
-    atom's (REVIEW).
+  - A miss the alignment cannot place (a sentence too far from any accepted answer to align) counts as both (the
+    owner, 2026-12-10): the tested atom's, and something else's, with every other part of the sentence bumped and
+    suspended, since nothing says which one went wrong. The gate waits for both: the delay and every re-confirmation.
 - "Something else" does not name the part (the owner, 2026-12-10: naming it "might be difficult from an
   engineering perspective and may not give the learner much"). The bump practises it all the same.
 
@@ -194,4 +195,3 @@ as the reserve pool is big enough we should be OK."
 - `GATE.passes` above 1, once the simulation and real logs say so.
 - `GATE.reconfirm`'s number.
 - `PACE.gateRetry`'s numbers.
-- A miss the alignment cannot place counted as the tested atom's.
