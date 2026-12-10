@@ -42,7 +42,13 @@ def test_uz_gates_need_a_sentence_per_target_and_direction(core_cli: CoreCli) ->
     needs = measure(r, compiled.lexicon, None)
     assert needs.directions == ["production", "understanding"]
     main = next(t for t in needs.tracks if t.track == MAIN)
-    assert needs.pool(main) == main.targets * 2
+    # The first pool is the rule atoms'; lexemes wait for the composer (the owner, 2026-12-10).
+    assert needs.pool(main) == len(main.rules) * 2
+    assert needs.deferred(main) == (len(main.lexemes) + len(main.own)) * 2
+    # A spelling or reading atom is gated only where an unseen form gives it a new site;
+    # uz's е and э fall only in stems, which go with their lexemes.
+    assert all(x.new for x in main.rules if x.kind in ("spell", "reading"))
+    assert any(x.atom.startswith("spell:uz-Cyrl/standard|") for x in main.in_stems)
     # A bound lexeme with allomorphs is gated by them, never as a lexeme of its own.
     assert "lexeme:dat" not in main.lexemes
     k = next(x for x in main.rules if x.atom == "lexeme:dat|after.endsIn=k")

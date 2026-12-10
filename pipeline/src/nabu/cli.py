@@ -557,17 +557,9 @@ def atoms_command(
                 typer.echo(d.format(), err=True)
             typer.echo(f"✗ {course}: does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
-        import yaml
-
-        from nabu.paths import REPO
-
-        schemes = {
-            str(d["id"]): str(d["of"])
-            for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml"))
-            if (d := yaml.safe_load(f.read_text(encoding="utf-8"))).get("of")
-        }
+        schemes, answers = _scheme_relations()
         result = report(
-            course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes
+            course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes, answers
         )
     for line in format_report(result):
         typer.echo(line)
@@ -575,6 +567,24 @@ def atoms_command(
         json_out.write_text(
             json.dumps(summary(result), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
+
+
+def _scheme_relations() -> tuple[dict[str, str], dict[str, str]]:
+    """Each reading scheme stating `of`: the orthography it reads, and the profile its answers
+    are graded by (`answer`), for the atoms report."""
+    import yaml
+
+    from nabu.paths import REPO
+
+    of: dict[str, str] = {}
+    answer: dict[str, str] = {}
+    for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml")):
+        d = yaml.safe_load(f.read_text(encoding="utf-8"))
+        if d.get("of"):
+            of[str(d["id"])] = str(d["of"])
+            if d.get("answer"):
+                answer[str(d["id"])] = str(d["answer"])
+    return of, answer
 
 
 @app.command("gates")
@@ -601,17 +611,9 @@ def gates_command(
                 typer.echo(d.format(), err=True)
             typer.echo(f"✗ {course}: does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
-        import yaml
-
-        from nabu.paths import REPO
-
-        schemes = {
-            str(d["id"]): str(d["of"])
-            for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml"))
-            if (d := yaml.safe_load(f.read_text(encoding="utf-8"))).get("of")
-        }
+        schemes, answers = _scheme_relations()
         result = report(
-            course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes
+            course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes, answers
         )
     facets = (
         [str(getattr(f, "value", f)) for f in compiled.course.facets]

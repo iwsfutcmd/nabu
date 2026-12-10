@@ -18,7 +18,7 @@ core-cli does, and this reads its answers.
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, cast
@@ -43,6 +43,11 @@ class Hosts:
     """Base lexeme → the story lines that write it taking the atom."""
     askable: set[str] = field(default_factory=lambda: set())
     """Lexemes the track introduces whose paradigm takes the atom."""
+    fresh: set[str] = field(default_factory=lambda: set())
+    """A spelling's or reading's: lexemes the track introduces with a form no lesson or story of the
+    track writes that takes the atom at more places than any form of theirs the track writes (a
+    new site, in what the new form adds: ADR 0173's new host for a spelling rule, its stem's
+    spelling being the word's)."""
 
 
 @dataclass
@@ -161,7 +166,8 @@ def readings(
     schemes: Mapping[str, str],
     cli: CoreCli,
     atoms: dict[str, dict[str, dict[str, Hosts]]],
-) -> dict[str, dict[str, set[str]]]:
+    seen_counts: dict[tuple[str, str, str], int] | None = None,
+) -> tuple[dict[str, dict[str, set[str]]], dict[tuple[str, str], set[str]]]:
     """The reading side (ADR 0172 §5). Where a scheme states the reading's relation to an
     orthography (`of`: schluessel, tiberian), each token's pinned reading is related to its
     spelling by core (core-cli `reading-spells`: the sites of the path, each what the letter
@@ -201,21 +207,50 @@ def readings(
                         poly[scheme][str(piece["base"])].add(str(piece["text"]))
     answers = cli.batch([a for *_, a in asks]) if asks else []
     says: dict[tuple[str, str], set[str]] = defaultdict(set)
-    taken: list[tuple[str, str, str, str, str, str]] = []
-    for (track, kind, host, ask), sites in zip(asks, answers, strict=True):
+    taken: list[tuple[int, str, str, str, str, str, str]] = []
+    for i, ((track, kind, host, ask), sites) in enumerate(zip(asks, answers, strict=True)):
         for site in cast(list[dict[str, Any]], sites or []):
             key = (str(ask["scheme"]), str(site["written"]))
             says[key].add(str(site["says"]))
             free = "~free" if site.get("kind") == "free" else ""
-            taken.append((track, kind, host, key[0], key[1], str(site["says"]) + free))
-    for track, kind, host, scheme, written, said in taken:
+            taken.append((i, track, kind, host, key[0], key[1], str(site["says"]) + free))
+    per_token: dict[int, Counter[str]] = defaultdict(Counter)
+    for i, track, kind, host, scheme, written, said in taken:
         if len(says[(scheme, written)]) < 2:
             continue
-        hosts = atoms["reading"][f"reading:{scheme}|{written}={said}"][track]
+        atom = f"reading:{scheme}|{written}={said}"
+        hosts = atoms["reading"][atom][track]
         (hosts.written if kind == "lesson" else hosts.stories)[host].add(kind)
+        per_token[i][atom] += 1
+    if seen_counts is not None:
+        for i, counts in per_token.items():
+            track, _, host, _ = asks[i]
+            for atom, n in counts.items():
+                key = (track, host, atom)
+                seen_counts[key] = max(seen_counts.get(key, 0), n)
     return {
         scheme: {b: r for b, r in bases.items() if len(r) > 1} for scheme, bases in poly.items()
-    }
+    }, says
+
+
+def _new_site(
+    track: str,
+    x: str,
+    form: str,
+    atom: str,
+    n: int,
+    have: set[str],
+    form_needs: Mapping[str, Mapping[str, list[str]]],
+    seen_forms: Mapping[tuple[str, str], set[str]],
+    seen_counts: Mapping[tuple[str, str, str], int],
+) -> bool:
+    """Whether `form` of `x`, unwritten on the track and askable there, takes `atom` at more
+    places than any form of `x` the track writes."""
+    if form in seen_forms.get((track, x), set()):
+        return False
+    if not all(m in have for m in form_needs.get(x, {}).get(form, [])):
+        return False
+    return n > seen_counts.get((track, x, atom), 0)
 
 
 def report(
@@ -225,6 +260,7 @@ def report(
     lexicon: BundleLexicon,
     cli: CoreCli,
     schemes: Mapping[str, str] | None = None,
+    answers_by_scheme: Mapping[str, str] | None = None,
 ) -> Report:
     lang: Language = tokens.lang
     source = language_args(lang)
@@ -235,6 +271,10 @@ def report(
         for k in ("allomorph", "rule", "spell", "reading")
     }
     notes: list[str] = []
+    #: (track, host) → the forms the track's texts write of it; (track, host, atom) → the most
+    #: places one of them takes the atom (spellings and readings: a new site is past it).
+    seen_forms: dict[tuple[str, str], set[str]] = defaultdict(set)
+    seen_counts: dict[tuple[str, str, str], int] = {}
     for check in tokens.checks:
         site = check.site
         item = site.item.split("#", 1)[0]
@@ -248,11 +288,17 @@ def report(
         taken: list[tuple[str, str]] = [("allomorph", a) for a in check.allomorphs]
         taken += [("rule", _step(s)) for s in check.steps]
         taken += [("spell", a) for s in check.spellings for a in s.atoms]
+        if check.form is not None:
+            seen_forms[(track, host)].add(check.form)
+        for s in check.spellings:
+            for atom, n in Counter(s.atoms).items():
+                key = (track, host, atom)
+                seen_counts[key] = max(seen_counts.get(key, 0), n)
         for k, atom in taken:
             hosts = atoms[k][atom][track]
             (hosts.written if kind == "lesson" else hosts.stories)[host].add(site.item)
 
-    polyphones = readings(units, schemes or {}, cli, atoms)
+    polyphones, open_says = readings(units, schemes or {}, cli, atoms, seen_counts)
     inventory = cast(dict[str, Any], cli.result("atoms", **source))
     stated: dict[str, set[str]] = {
         "allomorph": {str(a) for e in cast(list[Any], inventory["allomorphs"]) for a in e["atoms"]},
@@ -282,6 +328,8 @@ def report(
     ]
     answers = cli.batch(requests) if requests else []
     forms: dict[str, set[str]] = {}
+    #: lexeme → form → the lexemes merged to make it (a track can ask it where it has them all).
+    form_needs: dict[str, dict[str, list[str]]] = defaultdict(dict)
     for x, answer in zip(asked, answers, strict=True):
         for r in cast(list[Any], answer):
             result = cast(dict[str, Any], r.get("result") or {})
@@ -292,6 +340,7 @@ def report(
             sides = cast(list[Any], [*(merged.get("before") or []), *(merged.get("after") or [])])
             needs = [str(m) for m in sides]
             forms.setdefault(x, set()).add(str(value["form"]))
+            form_needs[x].setdefault(str(value["form"]), needs)
             taken = [("allomorph", str(a)) for a in cast(list[Any], value.get("allomorphs") or [])]
             taken += [("rule", _step(s)) for s in cast(list[Any], value.get("steps") or [])]
             for track in tracks:
@@ -331,11 +380,82 @@ def report(
                 for _, st, f in spell_asks
             ]
         )
-        for (x, _, _), got in zip(spell_asks, spelled, strict=True):
-            for atom in cast(list[Any], cast(dict[str, Any], got).get("atoms") or []):
+        for (x, _, form), got in zip(spell_asks, spelled, strict=True):
+            counts = Counter(
+                str(a) for a in cast(list[Any], cast(dict[str, Any], got).get("atoms") or [])
+            )
+            for atom, n in counts.items():
                 for track in tracks:
-                    if x in introduced.get(track, set()):
-                        atoms["spell"][str(atom)][track].askable.add(x)
+                    have = introduced.get(track, set())
+                    if x not in have:
+                        continue
+                    atoms["spell"][atom][track].askable.add(x)
+                    if _new_site(
+                        track, x, form, atom, n, have, form_needs, seen_forms, seen_counts
+                    ):
+                        atoms["spell"][atom][track].fresh.add(x)
+
+    # Askable readings: where a scheme states its relation to an orthography and names the
+    # orthography its answers are typed in (`answer`), each new form's reading (spelled in that
+    # orthography) against its spelling, as the tokens' pinned readings are.
+    spelled_in = {s.where for c in tokens.checks for s in c.spellings}
+    for scheme, answer in sorted((answers_by_scheme or {}).items()):
+        of = (schemes or {}).get(scheme)
+        if of is None or of not in spelled_in or notation is None:
+            continue
+        unseen = [
+            (x, form)
+            for x in every
+            for form in sorted(forms.get(x, set()))
+            if any(
+                x in introduced.get(tr, set()) and form not in seen_forms[(tr, x)] for tr in tracks
+            )
+        ]
+        if not unseen:
+            continue
+        both = cli.batch(
+            [
+                {"op": "spell", "profile": p, "notation": notation, "form": f}
+                for _, f in unseen
+                for p in (of, answer)
+            ]
+        )
+        reads: list[tuple[str, str, dict[str, Any]]] = []
+        for k, (x, form) in enumerate(unseen):
+            spelling = cast(dict[str, Any], both[2 * k] or {}).get("spelling")
+            reading = cast(dict[str, Any], both[2 * k + 1] or {}).get("spelling")
+            if spelling and reading:
+                reads.append(
+                    (
+                        x,
+                        form,
+                        {
+                            "op": "reading-spells",
+                            "scheme": scheme,
+                            "reading": str(reading),
+                            "spelling": str(spelling),
+                        },
+                    )
+                )
+        sites_of = cli.batch([q for *_, q in reads]) if reads else []
+        for (x, form, _), sites in zip(reads, sites_of, strict=True):
+            counts = Counter[str]()
+            for site in cast(list[dict[str, Any]], sites or []):
+                written = str(site["written"])
+                if len(open_says.get((scheme, written), set())) < 2:
+                    continue
+                free = "~free" if site.get("kind") == "free" else ""
+                counts[f"reading:{scheme}|{written}={site['says']}{free}"] += 1
+            for atom, n in counts.items():
+                for track in tracks:
+                    have = introduced.get(track, set())
+                    if x not in have:
+                        continue
+                    atoms["reading"][atom][track].askable.add(x)
+                    if _new_site(
+                        track, x, form, atom, n, have, form_needs, seen_forms, seen_counts
+                    ):
+                        atoms["reading"][atom][track].fresh.add(x)
 
     # Repeated alternations: lexemes whose allomorphs are chosen by the same conditions.
     by_conditions: dict[tuple[str, ...], list[str]] = defaultdict(list)
