@@ -555,7 +555,7 @@ def check_tokens(
             request["nextText"] = site.following_text
         if site.context:
             request["context"] = list(site.context)
-        words = phrase_words(entry)
+        words = phrase_words(entry, lang)
         if words > 1:
             # The phrase whole (one token where an orthography writes it as one word: inshalla),
             # or a word of it.
@@ -714,14 +714,15 @@ def check_tokens(
     return TokenReport(out, lang, source)
 
 
-def phrase_words(entry: Any) -> int:
-    """A lexeme form's words: a phrase's, split at spaces, or a listed item's parts (ADR 0145)."""
+def phrase_words(entry: Any, lang: Language) -> int:
+    """A lexeme's words: a form's, split at spaces, or a phrase's parts (ADR 0170: free words with
+    no head, as core's composites find them)."""
     if entry is None:
         return 1
     form = getattr(entry, "form", None)
     if isinstance(form, str):
         return len(form.split(" "))
-    parts = getattr(getattr(form, "root", form), "parts", None)
+    parts = lang.composites.get(str(entry.id), {}).get("phrase")
     return len(parts) if parts else 1
 
 
@@ -836,7 +837,7 @@ def check_pinned(
             "pinned": False,
         }
         entry = lang.get(ident)
-        words = phrase_words(entry)
+        words = phrase_words(entry, lang)
         # A phrase's word stands in a token of its own (volať sa: volám), as the token check has it.
         alone = [request, *({**request, "word": k} for k in range(words) if words > 1)]
         # And in each context a rule reads (hbo's pause): what the rules give there is theirs.

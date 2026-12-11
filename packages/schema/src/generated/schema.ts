@@ -462,7 +462,7 @@ export type UdFeatures7 = Readonly<Record<string, string>>;
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "LexicalForm".
  */
-export type LexicalForm = string | RadicalForm | VowelForm | PatternForm | ListedParts | Logograph;
+export type LexicalForm = string | RadicalForm | VowelForm | PatternForm | Logograph;
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
@@ -1144,7 +1144,6 @@ export interface NabuSchemaIndex {
   readonly RadicalForm: RadicalForm;
   readonly VowelForm: VowelForm;
   readonly PatternForm: PatternForm;
-  readonly ListedParts: ListedParts;
   readonly Logograph: Logograph;
   readonly LexemeForm: LexemeForm;
   readonly Allomorph: Allomorph;
@@ -3709,7 +3708,7 @@ export interface Lexeme {
   readonly scope?: Scope;
   readonly concept?: ConceptId;
   /**
-   * The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam).
+   * The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam). Free words with no head and no stored form are a phrase (ADR 0170, the owner, 2026-12-11: tener que, palma real, 3a albak): each written as a word of its own, the lexemes merged onto the phrase taken by the part they merge onto (a token names its word; in a cell, the one part they merge onto, else the one of the phrase's part of speech), a part that agrees taking the phrase's values for what it requires (palmas reales), and a part merged onto its neighbour (`on.at`: apc 3a before albak) never taking them. A compound written as one word stores its form until a head says how its words join.
    *
    * @minItems 1
    */
@@ -3809,23 +3808,6 @@ export interface PatternForm {
   readonly templates: {
     readonly [k: string]: string;
   };
-}
-/**
- * A listed item whose form is its parts' (darse cuenta; writer, an author): only its meaning is listed. `inflects` names the part that takes the forms (me di cuenta); `agrees`, the parts that agree with it, each taking its values for the features its own category requires (palmas reales). Every other part stands in its citation cell.
- *
- * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
- * via the `definition` "ListedParts".
- */
-export interface ListedParts {
-  /**
-   * @minItems 2
-   */
-  readonly parts: readonly LexemeId[];
-  readonly inflects?: LexemeId;
-  /**
-   * @minItems 1
-   */
-  readonly agrees?: readonly LexemeId[];
 }
 /**
  * The one exception to a single tier (ADR 0145): a character cannot say its sound, so the form is the character with what picks its reading, in the notation of its tradition (lzh: its Qieyun position; yue: a reading only where the table gives several or a tone changes).

@@ -219,3 +219,29 @@ and 3.
 
 Built the same day: arb's 53, apc's 90 and hbo's 123 roots, patterns and vowel lexemes renamed, 211 roots glossed;
 the apc and hbo bundles change only in those ids, the roots' glosses and `madeOf`. Question 4 (phrases) still waits.
+
+## Amendment (2026-12-11): a phrase is a tuple too, and no lexeme says word or phrase
+
+The owner, on open question 4: "phrases should be tuples too. but why do we still need that word/phrase
+distinction?" We do not: whether a lexeme's parts come out as one word or several is not the lexeme's to say. A
+bound part (an affix, a clitic: its `on`) joins what it merges onto; free parts stand as words and merge across
+words (ADR 0158's one merge); and where the spaces fall is the orthography's business (a Persian compound joined, with
+a ZWNJ or apart; Hebrew's maqaf; German *anrufen* and *ruf … an*, one lexeme written as one word or two). This settles
+open question 4.
+
+- **A phrase is a tuple of free words with no head**, its parts in the order they are written (`lexemes: [tener,
+  que]`, `[palma, real]`, `[3a, 2alb]`, `[shu, b]`, `[3emel, 3eref]`, `[doost, dashtan]`). ListedParts (`form: {parts,
+  inflects, agrees}`) is gone from the schema; core's composites mark one (`Composite.phrase`, its parts), and its part
+  of speech, which no head makes, is stored.
+- **Its tokens name their word** (as before: `word`, the token's place in the phrase), and each word is its part
+  merged with the token's other lexemes; a part has the phrase's own values for what its category requires (real in
+  palmas reales: the phrase's feminine). So `agrees` is no longer stored.
+- **In a cell (a paradigm, the lemma) the cell's lexemes go to the part they merge onto**: the one part that takes
+  them, else the one of the phrase's part of speech (palma, not real); a part merged onto its neighbour (`on.at`: apc
+  3a before albak) never takes them, and another part that takes them agrees (palmas reales). So `inflects` is no
+  longer stored. Where two parts of the phrase's part of speech take them, the phrase has no cell of its own: apc's 3mol
+  ma3rouf (3emel and 3eref are both verbs; its old paradigm wrote 3eref's he-past, عمول عرف, where the course writes
+  معروف). Its tokens are unchanged. Making ma3rouf a lexeme of its own (Kline's "favour") would give it its cells
+  again: a linguistic call left to the owner (REVIEW).
+- **A compound written as one word** (fa دانشجو: دانش + جستن) is a tuple with no head that stores its form: an
+  override until a compounding head (a head lexeme that joins its bases, as the Forms do) is written. None is yet.

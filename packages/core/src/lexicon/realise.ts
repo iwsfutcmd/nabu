@@ -10,7 +10,7 @@
  * Pure: the declared language and its lexicon are passed in. No list of a language's letters,
  * endings or marks is here: sets, exponents and templates are data.
  */
-import type { Allomorph, Exponent, LanguageDeclaration, Lexeme, LexemeForm, LexicalForm, Lexicon, ListedParts, PartId, RadicalForm, RealisationRule, RuleId, Stem, StemChoice, UdFeatures, VowelForm } from "@nabu/schema";
+import type { Allomorph, Exponent, LanguageDeclaration, Lexeme, LexemeForm, LexicalForm, Lexicon, PartId, RadicalForm, RealisationRule, RuleId, Stem, StemChoice, UdFeatures, VowelForm } from "@nabu/schema";
 import { err, ok, type Result } from "../result.ts";
 import { caseFold } from "../text/case.ts";
 import { graphemes } from "../text/graphemes.ts";
@@ -263,6 +263,11 @@ export interface Composite {
   readonly form?: LexicalForm;
   readonly pos?: string;
   readonly feats?: UdFeatures;
+  /**
+   * A phrase (ADR 0170, the owner, 2026-12-11): free words with no head and no stored form, its parts in the order
+   * they are written, each a word of its own (`phraseOfParts`).
+   */
+  readonly phrase?: readonly string[];
   readonly findings: readonly CompositeFinding[];
 }
 
@@ -288,8 +293,6 @@ const sizeOf = (feats: UdFeatures | undefined): number => Object.keys(feats ?? {
 const isRadical = (form: Lexeme["form"]): form is RadicalForm => typeof form === "object" && "radicals" in form;
 /** A Form's vowels, a lexeme of their own (ADR 0170, 2026-12-09). */
 const isVowels = (form: Lexeme["form"]): form is VowelForm => typeof form === "object" && "vowels" in form && !("radicals" in form);
-/** A listed item whose form is its parts' (ADR 0145: darse cuenta, es tener que, fa doost-dashtan). */
-const isListedParts = (form: Lexeme["form"]): form is ListedParts => typeof form === "object" && "parts" in form;
 
 const MARK_CP = /^\p{M}$/u;
 
@@ -594,6 +597,15 @@ const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
       });
       // A Form's vowels are its own (form-i.past-a.present-u fills Form I's stems), never another Form's.
       if (vowelForm !== undefined && vowelForm.form !== head.stems) findings.push({ kind: "head-takes", base: vowelIds[0] ?? "", pattern: patternId, takes: head.takes, found: `the vowels of ${vowelForm.form}` });
+    }
+    // A phrase: free words, no head, no form stored (ADR 0170, the owner, 2026-12-11: tener que, palma real). Each part
+    // is a word of its own; its part of speech is stored (no head makes one).
+    if (heads.length === 0 && vowelIds.length === 0 && bases.length > 1 && l.form === undefined && parts.every((b) => b !== undefined)) {
+      if (l.pos === undefined) findings.push({ kind: "underivable", field: "pos", why: "a phrase states its part of speech" });
+      const made: Composite = { lexeme: l.id, phrase: bases, findings };
+      resolving.delete(l.id);
+      out.set(l.id, made);
+      return made;
     }
     let form: LexicalForm | undefined;
     let why = "";
@@ -1255,55 +1267,58 @@ const wordsOf = (units: readonly Unit[]): readonly (readonly Unit[])[] => {
 };
 
 /**
- * A token of a listed item whose form is its parts' (ADR 0145: es tener que is tener + que, tener inflecting). Its
- * word k (`options.word`) is its part k, standing in the token's place, merged with the token's other lexemes
- * (tienes is tener with pres and 2sg, its own listed stems and all; que is que alone). With no word asked, every word,
- * joined by spaces: the phrase in a cell, which is the part that `inflects` (tienes que). What the
+ * A token of a phrase (ADR 0170, the owner, 2026-12-11: free words, no head; es tener que is tener + que). Its word k
+ * (`options.word`) is its part k, standing in the token's place, merged with the token's other lexemes (tienes is
+ * tener with pres and 2sg, its own listed stems and all; que is que alone). With no word asked, every word, joined by
+ * spaces: the phrase in a cell. The cell's lexemes go to the part they merge onto: the one part that takes them, else
+ * the one of the phrase's part of speech (palma real's palma, not real); a part merged onto its neighbour (`on.at`:
+ * apc 3a before albak) never takes them. A part that takes them too agrees (palmas reales): it takes the inflecting
+ * part's values for the features its own category requires; every other part stands in its citation cell. What the
  * realisation names (its morphs) is the phrase's, never its part's: the token writes the phrase.
  */
-const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], baseAt: number, phrase: Lexeme, form: ListedParts, options: RealiseOptions): Result<Realisation, RealiseError> => {
+const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], baseAt: number, phrase: Lexeme, parts: readonly string[], options: RealiseOptions): Result<Realisation, RealiseError> => {
   const { word, variant, ...rest } = options;
-  // A word asked: its part merged with the token's other lexemes (any word of the phrase: allah ybarek fiki, its verb
-  // in the subjunctive and its fi with -ki). The whole phrase in a cell: the lexemes that make the cell are the
-  // inflecting part's, every other part stands alone.
-  const wordOf = (k: number, alone = false): Result<Realisation, RealiseError> => {
-    const part = form.parts[k];
-    if (part === undefined || !lang.lexemes.has(lexemeId(part))) return err({ kind: "form", lexeme: phrase.id });
-    if (alone) {
-      // A word that does not inflect in the phrase stands in its citation cell (3mol ma3rouf's 3eref: its he-past).
-      const lexeme = lang.lexemes.get(lexemeId(part)) as Lexeme;
-      return realise(lang, part, lexeme.citation ?? (lexeme.pos === undefined ? {} : (lang.declared.citation?.[lexeme.pos] ?? {})), rest);
-    }
-    // A part that agrees with the inflecting one (`agrees`) has the phrase's own values for the features it requires
-    // (real in palmas reales: palma's feminine); the token's lexemes bring the rest (its plural).
-    const own =
-      (form.agrees ?? []).includes(part) && phrase.feats !== undefined
-        ? Object.fromEntries(baseRequires(lang, lang.lexemes.get(lexemeId(part)) as Lexeme).flatMap((f) => (phrase.feats?.[f] === undefined ? [] : [[f, phrase.feats[f]]])))
-        : {};
+  const entryOf = (k: number): Lexeme | undefined => lang.lexemes.get(lexemeId(parts[k] ?? ""));
+  const citationOf = (lexeme: Lexeme): UdFeatures => lexeme.citation ?? (lexeme.pos === undefined ? {} : (lang.declared.citation?.[lexeme.pos] ?? {}));
+  // A part merged onto its neighbour in the phrase (apc 3a before albak): a word of its own, never a host.
+  const bound = (k: number): boolean => {
+    const at = entryOf(k)?.on?.at;
+    return (at === "before" && k + 1 < parts.length) || (at === "after" && k > 0);
+  };
+  // Part k merged with the token's other lexemes (any word of the phrase: allah ybarek fiki, its verb in the
+  // subjunctive and its fi with -ki). A part has the phrase's own values for the features its category requires
+  // (real in palmas reales: palma real's feminine); the token's lexemes bring the rest (its plural).
+  const wordOf = (k: number): Result<Realisation, RealiseError> => {
+    const part = parts[k];
+    const lexeme = entryOf(k);
+    if (part === undefined || lexeme === undefined) return err({ kind: "form", lexeme: phrase.id });
+    const own = phrase.feats === undefined ? {} : Object.fromEntries(baseRequires(lang, lexeme).flatMap((f) => (phrase.feats?.[f] === undefined || lexeme.feats?.[f] !== undefined ? [] : [[f, phrase.feats[f]]])));
     const got = realiseToken(lang, given.map((w, i) => (i === baseAt ? { ...w, lexeme: part, ...(Object.keys(own).length > 0 && { feats: { ...own, ...w.feats } }) } : w)), { ...rest, ...(variant !== undefined && { variant }) });
     if (!got.ok || got.value.morphs === undefined) return got;
     return ok({ ...got.value, morphs: got.value.morphs.map((m) => (m.lexeme === part ? { ...m, lexeme: phrase.id } : m)) });
   };
   if (word !== undefined) return wordOf(word);
-  // The inflecting part first: a part that agrees with it (`agrees`: palma real's real) takes its values for the
-  // features the part's own category requires (palmas reales), in the part's citation cell otherwise.
-  const at = Math.max(0, form.parts.indexOf(form.inflects ?? ""));
+  // The parts that take the cell's lexemes (every free part, where the cell brings none), and of them the inflecting one.
+  const merged = given.length > 1;
+  const takers = parts.map((_, k) => k).filter((k) => !bound(k) && (!merged || wordOf(k).ok));
+  const ofPos = takers.filter((k) => entryOf(k)?.pos === phrase.pos);
+  const at = takers.length === 1 ? takers[0] : ofPos.length === 1 ? ofPos[0] : undefined;
+  if (at === undefined) return err({ kind: "form", lexeme: phrase.id });
   const first = wordOf(at);
   if (!first.ok) return first;
   const inflecting = first.value;
   const words: Realisation[] = [];
-  for (let k = 0; k < form.parts.length; k++) {
-    const part = form.parts[k] as string;
-    const agrees = (form.agrees ?? []).includes(part) ? lang.lexemes.get(lexemeId(part)) : undefined;
+  for (let k = 0; k < parts.length; k++) {
+    const part = parts[k] as string;
+    const lexeme = entryOf(k) as Lexeme;
+    // A part that takes the cell's lexemes too agrees with the inflecting one (palmas reales); every other part
+    // stands in its citation cell (3mol ma3rouf's 3eref: its he-past).
     const got =
       k === at
         ? first
-        : agrees === undefined
-          ? wordOf(k, true)
-          : realise(lang, part, {
-              ...(agrees.citation ?? (agrees.pos === undefined ? {} : (lang.declared.citation?.[agrees.pos] ?? {}))),
-              ...Object.fromEntries(baseRequires(lang, agrees).flatMap((f) => (inflecting.feats?.[f] === undefined ? [] : [[f, inflecting.feats[f]]]))),
-            }, rest);
+        : takers.includes(k)
+          ? realise(lang, part, { ...citationOf(lexeme), ...Object.fromEntries(baseRequires(lang, lexeme).flatMap((f) => (inflecting.feats?.[f] === undefined ? [] : [[f, inflecting.feats[f]]]))) }, rest)
+          : realise(lang, part, citationOf(lexeme), rest);
     if (!got.ok) return got;
     words.push(got.value);
   }
@@ -1863,7 +1878,8 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   const baseAt = given.length === 1 ? 0 : given.findIndex((w) => w.base === true);
   if (baseAt < 0) return given.length > 1 && options.word === undefined ? equals(lang, given, options) : err({ kind: "no-rule", cell: {} });
   const phrase = lang.lexemes.get(lexemeId((given[baseAt] as WrittenLexeme).lexeme));
-  if (phrase !== undefined && isListedParts(phrase.form)) return phraseOfParts(lang, given, baseAt, phrase, phrase.form, options);
+  const parts = phrase === undefined ? undefined : lang.composites.get(phrase.id)?.phrase;
+  if (phrase !== undefined && parts !== undefined) return phraseOfParts(lang, given, baseAt, phrase, parts, options);
   const written = lang.declared.requires === undefined ? given : inMergeOrder(lang, given, baseAt);
   const base = written[baseAt] as WrittenLexeme;
   // What follows the base in the token, each lexeme in its own form, for a form of the base with

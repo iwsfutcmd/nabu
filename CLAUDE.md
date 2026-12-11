@@ -1364,6 +1364,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never `vowels` on a verb). A verb is `[root, Form, vowels]` with
   the `source`, `basis`, `note` that vouch for them. A nominal derivative's base is the verb where the lexicon has it
   (apc مفتح ← فتح). arb, apc and hbo are converted.
+- A phrase is a tuple of free words with no head and no stored form (the owner, 2026-12-11: `lexemes: [tener, que]`;
+  ListedParts is gone): `Composite.phrase`, its part of speech stored. No lexeme says word or phrase: bound parts join,
+  free parts stand as words, spaces are the orthography's. Its tokens name their word; in a cell the cell's lexemes go
+  to the part they merge onto (else the one of the phrase's part of speech; one merged onto its neighbour never), another
+  part that takes them agrees (core `phraseOfParts`). Two parts of its part of speech that take them: no cell (apc 3mol
+  ma3rouf). A compound written as one word (fa دانشجو) stores its form until a compounding head exists.
 - Core derives composites once, in `compileLanguage` (`CompiledLanguage.composites`); core-cli `composites` answers
   the lexicon so resolved, and `load_language` takes the derived fields from it: never derive in Python. Scripts and
   explorers read `lang.lexemes` (resolved), never the file's entries, for a part of speech or a form.

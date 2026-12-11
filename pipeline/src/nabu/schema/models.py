@@ -2898,20 +2898,6 @@ class PatternForm(BaseModel):
     templates: Annotated[dict[str, TemplatesAdditionalProperty], Field(min_length=1)]
 
 
-class ListedParts(BaseModel):
-    """
-    A listed item whose form is its parts' (darse cuenta; writer, an author): only its meaning is listed. `inflects` names the part that takes the forms (me di cuenta); `agrees`, the parts that agree with it, each taking its values for the features its own category requires (palmas reales). Every other part stands in its citation cell.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    parts: Annotated[list[LexemeId], Field(min_length=2)]
-    inflects: LexemeId | None = None
-    agrees: Annotated[list[LexemeId] | None, Field(min_length=1)] = None
-
-
 type ReadingAdditionalProperty = Annotated[str, Field(min_length=1)]
 
 
@@ -6245,7 +6231,7 @@ class AnswerReportedV1(BaseModel):
 
 
 type LexicalForm = Annotated[
-    LexicalForm1 | RadicalForm | VowelForm | PatternForm | ListedParts | Logograph,
+    LexicalForm1 | RadicalForm | VowelForm | PatternForm | Logograph,
     Field(
         description="A lexeme's one lexical form (ADR 0145): in its own script, fully specified, every spelling and the phonemes projected from it. Its shape depends on the kind of lexeme: a string in the language's notation (docs/lexical-forms/<lang>.md); a base's radicals, Form and vowels; a pattern's templates; a listed item's parts; a logograph with what picks its reading.",
         title="LexicalForm",
@@ -7276,7 +7262,7 @@ class Lexeme(BaseModel):
     lexemes: Annotated[
         list[LexemeId] | None,
         Field(
-            description="The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam).",
+            description="The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam). Free words with no head and no stored form are a phrase (ADR 0170, the owner, 2026-12-11: tener que, palma real, 3a albak): each written as a word of its own, the lexemes merged onto the phrase taken by the part they merge onto (a token names its word; in a cell, the one part they merge onto, else the one of the phrase's part of speech), a part that agrees taking the phrase's values for what it requires (palmas reales), and a part merged onto its neighbour (`on.at`: apc 3a before albak) never taking them. A compound written as one word stores its form until a head says how its words join.",
             min_length=1,
         ),
     ] = None

@@ -1171,7 +1171,7 @@
       "note": "A Form over a word, not a root: no form, and the head takes no noun."
     },
     {
-      "id": "compose/compound",
+      "id": "compose/phrase",
       "op": "composites",
       "args": {
         "language": {
@@ -1247,22 +1247,21 @@
         "composites": [
           {
             "lexeme": "lexeme:qoyruz",
+            "phrase": [
+              "lexeme:qoy",
+              "lexeme:ruz"
+            ],
             "findings": [
               {
                 "kind": "underivable",
-                "field": "form",
-                "why": "a compound with no head"
-              },
-              {
-                "kind": "underivable",
                 "field": "pos",
-                "why": "a compound with no head"
+                "why": "a phrase states its part of speech"
               }
             ]
           }
         ]
       },
-      "note": "A compound with no head derives nothing: its form and part of speech are underivable unless stored."
+      "note": "Free words with no head and no form stored are a phrase (ADR 0170, the owner, 2026-12-11): each part a word of its own, no form derived; its part of speech, which no head makes, is stored or underivable. A compound written as one word stores its form."
     },
     {
       "id": "compose/vowels-of-another-form",
