@@ -1,6 +1,6 @@
 # 0170. Lexemes made of lexemes: store as little as we can, derive as much as we can
 
-- Status: Proposed
+- Status: Accepted (the owner; recorded 2026-12-12, with the amendment of 2026-12-11)
 - Date: 2026-12-08
 - Amends [0145](0145-lexical-model.md) (a Semitic root is no object; families are computed from base links) and
   [0163](0163-word-formation-in-the-glossary.md) (`base` and `pattern` a record for the glossary); builds on
