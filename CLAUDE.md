@@ -1006,8 +1006,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `e`/`ipun` (the definite) and the clitics `ku`, `mu`. A verb is stored as its base (pangan) and cited in the
   active (`citation: {Voice: Act}`: mangan). A new token lists its lexemes, never `feats`.
 - Every unit, the lexicon and conformance/realise-jv.json, spell-jv.json are the generator's (library:
-  `nabu/notes/jv/generator`: `gen.py <repo>` over specs/*.txt; `build_lex.py`, `vectors.py`). Edit the specs and run
-  it, or edit the YAML directly (then the specs are stale: say so in the library).
+  `nabu/notes/jv/generator`, its README gives the order: build_lex, cvspecs, gen, abc, vectors). Edit the specs and
+  run it, or edit the YAML directly (then the specs are stale: say so in the library).
 - Gate sentences (ADR 0173) from the start: 379 on the main track, 438 on the closed-first, the generator's
   specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
   The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s

@@ -1065,7 +1065,9 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    krama inggil and krama andhap, and which words share a concept (mangan, nedha, dhahar; turu, tilem, saré; lunga,
    késah, tindak; teka, dhateng, rawuh). A word given no level is said in all four: check those that should have one.
    A word typed in another level than the prompt asks is marked "right meaning, another way of speaking" (the scope
-   label) and is wrong unless the judge accepts it.
+   label) and is wrong unless the judge accepts it. So is a word made with an affix of another level (kopiné for
+   kopinipun), and a form said in no level, which the merge never makes (ulamé, dipunwaca: the bundle lexeme's
+   `mixed`): check that the affixes' levels (`scope`) and counterparts (`concept`) are right.
 3. **Krama inggil and krama andhap in the alus levels**: of an honoured person only (Bapak tindak, Simbah dhahar,
    panjenengan for "you"), never of oneself; krama andhap (matur, sowan, nyuwun) only of one's own act toward someone
    honoured. Krama inggil said of the speaker's own child or of oneself is the commonest learner error: make sure no
