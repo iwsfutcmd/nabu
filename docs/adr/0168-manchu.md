@@ -1,6 +1,6 @@
 # 0168. Manchu: the Qing's written language, in its vertical script with Möllendorff's transliteration, read and written
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-13; the lexicon paragraph brought up to date the same day)
 - Date: 2026-12-03
 - The owner asked for a Manchu course built with two tracks from the start (ADR 0162), and put the books in the
   library: Gorelova (2002), Norman (1978, and 2013), Möllendorff (1892), Roth Li (2000) and the Qing primers
@@ -56,8 +56,12 @@ the books above. Vovin et al. (2023), *The Tungusic Languages*, charts each lett
   form is its transliteration; a verb is its stem and the one lexeme that brings its form (-mbi, -mbihe, -ha, -ra,
   -rakū, -hakū, -me, -fi, -ci, -ki, -kini, the bare stem), each an allomorph by the verb's harmony class (`e`, `o`;
   `ka`, `ke`, `ko` for the perfects in -ka); the question's -o (-n after -kū); the plural of nouns of people by
-  class. The case words are words of their own (ADP); the pronouns, which write their cases as one word with them,
-  choose their case, every form listed. Glosses follow UD and Leipzig.
+  class. The case words are words of their own (ADP), written apart. A personal or demonstrative pronoun writes its
+  case as one word with it, so there the case word merges onto it (the owner, 2026-12-06: mini is bi + i.gen); si,
+  i, ce, suwe and bi, be end in an unstable n (sin, min: sin-i, mim-be), not written at a word's end. bi and be
+  never stand alone (`requires: [Case]`): their nominative is listed and brought by a zero `nom` that merges only onto
+  a pronoun storing one (`on.stored`; the owner, 2026-12-08 and 12-09: a pronoun merges its case as any word does, and
+  a citation form has no bearing on grammar). docs/rules/mnc.md has the detail. Glosses follow UD and Leipzig.
 - **Tracks.** The main track (u01-u10): who someone is, where, going and coming, the market, the past, learning,
   numbers and time, the weather, the hunt, and the Qing's foundation myth (Bukūri Yongšon, retold in the course's
   own sentences, facts from Kim 2020). A closed-first track (ADR 0162; docs/rules/mnc-closed.md): the pronouns, case

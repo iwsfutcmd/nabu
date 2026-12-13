@@ -11,11 +11,12 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { askedParts, exerciseRefOf, paceOf, pathNodes, plan, replay, type SessionRequest } from "@nabu/core/learner";
-import { asksOf, lessonNodes, readCourse, retryOf, skillOf, speechSupportOf, type CourseView, type Exercise } from "@nabu/core/lesson";
+import { asksOf, lessonNodes, onTrack, readCourse, retryOf, skillOf, speechSupportOf, type CourseView, type Exercise } from "@nabu/core/lesson";
 import { graphemes, surfaceOf } from "@nabu/core/text";
 import type { BundleManifest, LearnerEvent, OrthographyId, PartCredit, PartId, SchemeId } from "@nabu/schema";
 import { expect, type Page } from "@playwright/test";
 import { exclusionsOf, facetsOffOf, type Off } from "../../src/breaks.ts";
+import { trackOfNode } from "../../src/track.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../../..");
 const BUNDLES = join(ROOT, "apps/web/public/bundles");
@@ -81,7 +82,8 @@ const localDateIn = (now: Date, timeZone: string): string => {
  * listening or speaking is off on the device, if it is (a break, or turned off in Preferences), from
  * which the app derives what it leaves out: their exercises, and listening turned off for good from
  * known words and what is due (D41). `reading`: the reading tradition the learner reads in (ADR 0138), as
- * the device keeps it; none chosen, the first.
+ * the device keeps it; none chosen, the first. On the track the app plans on (ADR 0162): a lesson's node's own,
+ * else the learner's.
  */
 export const planned = (
   course: CourseView,
@@ -94,11 +96,12 @@ export const planned = (
   reading?: SchemeId,
 ): readonly Exercise[] => {
   const state = replay(log);
+  const on = onTrack(course, (request.mode === "lesson" ? trackOfNode(course, request.node) : undefined) ?? state.track);
   const exclude = exclusionsOf(off);
   const facetsOff = facetsOffOf(off);
   // At the pace the app reads from the same log (ADR 0105); the tests never choose one.
-  const pace = paceOf(course, state, now.toISOString(), "auto", facetsOff).band;
-  return plan(course, state, request, { now: now.toISOString(), today: localDateIn(now, timeZone), seed, speech: speechSupportOf(course, 0), pace, facetsOff, reading, gates: true, ...(exclude.size === 0 ? {} : { exclude }) }).exercises;
+  const pace = paceOf(on, state, now.toISOString(), "auto", facetsOff).band;
+  return plan(on, state, request, { now: now.toISOString(), today: localDateIn(now, timeZone), seed, speech: speechSupportOf(course, 0), pace, facetsOff, reading, gates: true, ...(exclude.size === 0 ? {} : { exclude }) }).exercises;
 };
 
 /**

@@ -1,6 +1,6 @@
 # 0165. The device's database never hangs the app: connections give way, the worker never upgrades, startup says what it waits for
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-13; built 2026-12-01)
 - Date: 2026-12-01
 - Amends: [0047](0047-offline.md) (the service worker reads the database; it no longer opens it at the app's version)
 - The owner, 2026-12-01, after the demo hung on its loading screen in Firefox: "Let's figure out a more holistic fix".

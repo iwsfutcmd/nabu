@@ -137,6 +137,10 @@ is known on both.
    has one. The e2e solver plans with the learner's track. A fold test switches tracks mid-course and checks that
    nothing done is undone and every memory stays. The fixture courses stay green on their main tracks, which do not
    change.
+   Built (2026-12-13): a month on every closed-first track (test/simulation-tracks.test.ts; fa's in
+   simulation-lzh-apc-fa.test.ts), the fold's switch (tracks.test.ts), the solver on the session's track and an e2e
+   test that picks fa's (path.spec.ts). No golden plan per track: the simulations cover the planner on each. They
+   found two nodes of sk's track introducing a zero none of their sentences heard (inan, anim), moved to where it is.
 
 ## Consequences
 
@@ -158,7 +162,7 @@ is known on both.
 
 ## Amendment (2026-11-30): the grammar words page, and apc's track
 
-- Status: Proposed (the owner asked for the page, 2026-11-30: "build away").
+- Status: Accepted (the owner asked for the page, 2026-11-30: "build away"; built, and recorded Accepted 2026-12-13).
 - A closed-first track has a definite end: the closed inventory. A course with one links a page, "Grammar words"
   (`#/<course>/<orth>/grammar`, apps/web/src/Grammar.tsx), from its course page. It lists every closed lexeme, grouped by
   part of speech (bound lexemes together) in the order the learner's track teaches them, each known, being learned
