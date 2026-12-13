@@ -3609,6 +3609,12 @@ class ScriptTrack(BaseModel):
             description="Signs the track reads as marks on a letter beside the profile's `match.marks`, where grading must not take them for marks: an abugida's vowel signs, virama and anusvara (mr: क का कि …, a grapheme whose first form carries one is that sign). A cluster that holds several letters once they are taken away (a conjunct, त्र) is each of them. Read only by the compiler's alphabet track."
         ),
     ] = None
+    subjoins: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Marks after which the next letter is written in a form of its own (ADR 0174: Javanese's pangkon before a pasangan, ꦩ꧀ꦧ mb; Khmer's coeng). The track reads that letter with the mark before it as a letter of its own (꧀ꦧ, never ꦧ), so a word that has it needs it taught; the mark is no mark of the word there. A grapheme whose first form is a letter and the subjoined letter it carries (ꦏ꧀ꦧ) is that subjoined letter: its first letter only carries it, as ꦏ carries a vowel sign. Each is one of `marks` too. Read only by the compiler's alphabet track."
+        ),
+    ] = None
 
 
 class Equivalence(BaseModel):

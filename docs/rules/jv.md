@@ -50,6 +50,9 @@ nasal prefix makes of it (mangan). language.yaml's `notation` names the vowels V
   replaced (KAJ's rule, as the transliterator has it); grading removes both (`normalize`, `match.zwnj`).
 - Every word token of jv-Java/simplified pins its PUJL spelling (`readings: {pujl: …}`, the scheme `pujl`): the ruby
   over the word and what the alphabet track asks a word as (ADR 0133); the compiler checks it against the form.
+- The alphabet track reads the profile's letters (ADR 0124): a letter after a pangkon is its pasangan, a letter of its
+  own (`scriptTrack.subjoins`: ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten needs pasangan ba taught, and shows no pangkon there), and a sign of
+  two marks is found whole (ꦮꦺꦴꦁ wong has the taling tarung, never the taling; ADR 0174).
 
 ## The rules
 

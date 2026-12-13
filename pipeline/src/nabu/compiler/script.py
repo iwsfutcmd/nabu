@@ -8,10 +8,15 @@ script needs code only where its reading scheme's text is not Latin:
   (`match.marks.set`, and its track's own `scriptTrack.marks`: an abugida's vowel signs, which
   grading must not take for marks): Σωκράτης is σ ω κ ρ α τ η σ, the fold making Σ and the final
   ς one σ; a cluster that holds several letters once its marks are taken away is each of them (a
-  Devanagari conjunct: त्र is त and र), a multigraph the profile's `letters` names one (uz sh);
+  Devanagari conjunct: त्र is त and र), a multigraph the profile's `letters` names one (uz sh); a
+  letter after a mark of the track's `subjoins` is that mark and the letter, a letter of its own
+  (Javanese's pasangan: ꦩ꧀ꦧ is ꦩ and ꧀ꦧ, never ꦧ), and the mark is no mark of the word there;
 - a grapheme whose first form is one letter carrying marks of the profile's mark set is **that
-  mark** (the rough breathing: ἁ, ὁ, ῥ; the iota subscript: ᾳ, ῃ, ῳ), and a word has it where any
-  of its letters carries it;
+  mark** (the rough breathing: ἁ, ὁ, ῥ; the iota subscript: ᾳ, ῃ, ῳ), and a word has it where one
+  of its letters carries all of them, unless a taught mark of more marks takes them there (a sign
+  written in two parts: Javanese ꦺ taling is é, ꦺ with ꦴ tarung is o, so ꦏꦺꦴ ko has no taling);
+- a grapheme whose first form is a letter and the subjoined letter it carries (ꦏ꧀ꦧ) is **that
+  subjoined letter** (꧀ꦧ): the first letter only carries it, as ꦏ carries a vowel sign;
 - any other grapheme is **its letters** (a letter, a diphthong: α; αι), as any of its forms
   spells them (σ, ς, Σ; a final form no fold makes one, Hebrew ך beside כ, is listed among its
   letter's forms), and a word has it where those letters stand together.
@@ -36,7 +41,7 @@ letter stands for several sounds), its grapheme's own first form in the Latin or
 from __future__ import annotations
 
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from functools import partial
 from typing import TYPE_CHECKING, Any
@@ -87,6 +92,9 @@ class Spelled:
 
     letters: tuple[str, ...]
     marks: frozenset[str]
+    #: The marks each letter carries, in the letters' order: what a mark grapheme is found by.
+    #: Text is equal by what it spells, its letters and marks.
+    carried: tuple[frozenset[str], ...] = field(default=(), compare=False)
 
 
 @dataclass
@@ -101,45 +109,100 @@ class Reader:
     marks: frozenset[str]
     #: The profile's own `letters` (multigraphs among them: uz sh), each one letter.
     whole: frozenset[str] = frozenset()
+    #: The track's `subjoins`: marks after which a letter is a letter of its own (a pasangan).
+    subjoins: frozenset[str] = frozenset()
     _read: dict[str, Spelled] = field(default_factory=lambda: {})
 
     @classmethod
     def of(cls, cli: CoreCli, orthography: str, profile: OrthographyProfile) -> Reader:
         found = profile.match.marks if profile.match is not None else None
         sets = [found.set] if found is not None else []
-        if profile.scriptTrack is not None and profile.scriptTrack.marks is not None:
-            sets.append(profile.scriptTrack.marks)
+        script = profile.scriptTrack
+        if script is not None and script.marks is not None:
+            sets.append(script.marks)
         marks = [m for pattern in sets for m in cli.result("unicode-set", set=pattern)]
+        joins: list[str] = (
+            []
+            if script is None or script.subjoins is None
+            else cli.result("unicode-set", set=script.subjoins)
+        )
         whole = frozenset(unicodedata.normalize("NFC", w) for w in profile.letters or [])
-        return cls(cli, orthography, frozenset(m for m in marks if len(m) == 1), whole)
+        return cls(
+            cli,
+            orthography,
+            frozenset(m for m in marks if len(m) == 1),
+            whole,
+            frozenset(m for m in joins if len(m) == 1),
+        )
+
+    def subjoined(self, letter: str) -> bool:
+        """Whether a letter as this reader reads it is a subjoined one (꧀ꦧ: the module's
+        docstring)."""
+        return letter[:1] in self.subjoins
 
     def __call__(self, text: str) -> Spelled:
         known = self._read.get(text)
         if known is not None:
             return known
         units: list[str] = self.cli.result("letters", profile=self.orthography, text=text)
+        # Each letter, with what stands on it but marks of the set (ऱ's nukta stays on its र), and
+        # the marks it carries.
         letters: list[str] = []
+        carried: list[set[str]] = []
         marks: set[str] = set()
+        # A mark of `subjoins` waiting for the letter it makes a letter of its own (ꦩ꧀ꦧ: ꦧ is
+        # read ꧀ꦧ). Clusters may part them (the pangkon ends ꦩ꧀'s), so it waits across them;
+        # anything but a letter makes it a mark again (a ZWNJ after it, which keeps the next
+        # letter whole, or the word's end).
+        waiting = ""
+
+        def mark(c: str) -> None:
+            marks.add(c)
+            if carried:
+                carried[-1].add(c)
+
+        def unwait() -> None:
+            nonlocal waiting
+            if waiting:
+                mark(waiting)
+                waiting = ""
+
         for unit in units:
             decomposed = unicodedata.normalize("NFD", unit)
-            marks |= {c for c in decomposed if c in self.marks}
-            base = "".join(c for c in decomposed if c not in self.marks)
             if unicodedata.normalize("NFC", unit) in self.whole:
+                base = "".join(c for c in decomposed if c not in self.marks)
                 if base and unicodedata.category(base[0])[0] == "L":
-                    letters.append(unicodedata.normalize("NFC", base))
+                    letters.append(waiting + base)
+                    carried.append(set())
+                    waiting = ""
+                else:
+                    unwait()
+                for c in decomposed:
+                    if c in self.marks:
+                        mark(c)
                 continue
-            # Each letter with what stands on it but marks of the set (ऱ's nukta stays on its र).
-            current = ""
-            for c in base:
-                if unicodedata.category(c)[0] == "L":
-                    if current:
-                        letters.append(unicodedata.normalize("NFC", current))
-                    current = c
-                elif current:
-                    current += c
-            if current:
-                letters.append(unicodedata.normalize("NFC", current))
-        spelled = self._read[text] = Spelled(tuple(letters), frozenset(marks))
+            # What is not a letter or a mark stands on the letter before it in its cluster.
+            open_letter = False
+            for c in decomposed:
+                if c in self.subjoins:
+                    unwait()
+                    waiting, open_letter = c, False
+                elif c in self.marks:
+                    mark(c)
+                elif unicodedata.category(c)[0] == "L":
+                    letters.append(waiting + c)
+                    carried.append(set())
+                    waiting, open_letter = "", True
+                else:
+                    unwait()
+                    if open_letter:
+                        letters[-1] += c
+        unwait()
+        spelled = self._read[text] = Spelled(
+            tuple(unicodedata.normalize("NFC", letter) for letter in letters),
+            frozenset(marks),
+            tuple(frozenset(on) for on in carried),
+        )
         return spelled
 
 
@@ -158,9 +221,12 @@ class Grapheme:
     #: A mark: the marks it is.
     marks: frozenset[str]
 
-    def occurs(self, word: Spelled) -> bool:
+    def occurs(self, word: Spelled, taught: Iterable[Grapheme] = ()) -> bool:
+        """Whether the word has it (the module's docstring); `taught`: the graphemes taught with
+        it, of which a mark of more marks takes its marks where a letter carries them all."""
         if self.marks:
-            return bool(self.marks & word.marks)
+            wider = [g.marks for g in taught if g.marks > self.marks]
+            return any(self.marks <= on and not any(w <= on for w in wider) for on in word.carried)
         return any(_within(word.letters, s) for s in self.spellings)
 
 
@@ -169,6 +235,17 @@ def grapheme(ident: str, forms: list[str], read: Reader) -> Grapheme | None:
     first = read(forms[0])
     if first.marks and len(first.letters) == 1:
         return Grapheme(ident, forms[0], frozenset(), first.marks)
+    if (
+        len(first.letters) == 2
+        and read.subjoined(first.letters[1])
+        and not read.subjoined(first.letters[0])
+    ):
+        carried = [
+            s.letters[1:]
+            for s in map(read, forms)
+            if len(s.letters) == 2 and read.subjoined(s.letters[1])
+        ]
+        return Grapheme(ident, forms[0], frozenset(carried), frozenset())
     if not first.letters:
         return None
     spellings = frozenset(s for s in (read(f).letters for f in forms) if s)
@@ -358,7 +435,7 @@ def compile_alphabets(
                         latin,
                         ident,
                         word,
-                        [g.id for g in so_far if g.occurs(spelled)],
+                        [g.id for g in so_far if g.occurs(spelled, so_far)],
                     )
                 )
             out[node.id] = {

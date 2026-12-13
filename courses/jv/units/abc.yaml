@@ -1,13 +1,14 @@
-# Javanese (jv): aksara Jawa, a script track beside the units (ADR 0088, 0133). Six nodes teach the twenty letters
-# of the carakan in their order (ha na ca ra ka, da ta sa wa la, pa dha ja ya nya, ma ga ba tha nga) with the
-# sandhangan (the vowel signs, cecak, layar, wignyan, the pangkon and its pasangan), then cakra, keret, pa cerek and
-# nga lelet, so that words can be read from the first node (Wedhawati et al. 2001; KAJ 2021's Simplified). A
-# sign is taught on ꦏ and found in a word wherever it stands; a pasangan is read as its letters
-# (profiles/jv-Java.simplified.yaml `scriptTrack.marks`). Each node drills words of the course spelled with the
-# letters and signs taught by then, each with its PUJL reading. The murda, the mahaprana, the swara, the rekan and
-# pengkal are left out: Simplified writes none of them, or no word of the course does. Written by the course's
-# generator (reference library: nabu/notes/jv/generator, abc.py); drafted by an LLM (provenance llm:…, status
-# draft): awaits a reviewer.
+# Javanese (jv): aksara Jawa, a script track beside the units (ADR 0088, 0133). Six nodes teach the twenty letters of
+# the carakan in their order (ha na ca ra ka, da ta sa wa la, pa dha ja ya nya, ma ga ba tha nga) with the sandhangan
+# (the vowel signs, cecak, layar, wignyan and the pangkon), then cakra, keret, pa cerek and nga lelet, so that words can
+# be read from the first node (Wedhawati et al. 2001; KAJ 2021's Simplified); four more teach the pasangan of the twenty
+# letters and of pa cerek and nga lelet, those a word writes first, those only two words meeting write last. A sign is
+# taught on ꦏ and found in a word wherever it stands; a pasangan is taught under (or beside) a bare ꦏ and is a letter of
+# its own, found wherever a letter follows a pangkon (profiles/jv-Java.simplified.yaml `scriptTrack.marks` and
+# `subjoins`). Each node drills words of the course spelled with the letters, pasangan and signs taught by then, each
+# with its PUJL reading. The murda, the mahaprana, the swara, the rekan and pengkal are left out: Simplified writes none
+# of them, or no word of the course does. Written by the course's generator (reference library: nabu/notes/jv/generator,
+# abc.py); drafted by an LLM (provenance llm:…, status draft): awaits a reviewer.
 id: abc
 title:
   en: Aksara Jawa
@@ -37,8 +38,8 @@ graphemes:
 - {id: 'grapheme:ya', gloss: {en: ya (y as in yes)}, forms: {jv-Java/simplified: [ꦪ], jv-Latn/pujl: [ya]}, notes: {en: y with its a. It is written between i or é and another vowel (ꦢꦶꦪꦺꦴꦩ꧀ꦧꦺ diombé).}}
 - {id: 'grapheme:nya', gloss: {en: nya (ny as in canyon)}, forms: {jv-Java/simplified: [ꦚ], jv-Latn/pujl: [nya]}, notes: {en: 'One letter for ny: ꦚꦥꦸ nyapu.'}}
 - {id: 'grapheme:pangkon', gloss: {en: a letter without its a (pangkon)}, forms: {jv-Java/simplified: [ꦏ꧀], jv-Latn/pujl: [k]}, notes: {en: 'At a word''s end the pangkon takes a letter''s a away (ꦩꦔꦤ꧀ mangan).
-      Inside a word the next letter is written under the bare one as its pasangan (ꦧꦸꦏꦸꦤꦶꦥꦸꦤ꧀, ꦩ꧀ꦧ mb in ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀), and before an ending that begins with a vowel the last letter is written twice (ꦠꦱ꧀ꦱꦺ
-      tasé: tas and -é).'}}
+      Before another letter it does not show: that letter takes its pasangan shape under or beside the bare one (ꦩ꧀ꦧ mb in ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten; the track''s last nodes teach them), and before an ending that
+      begins with a vowel the last letter is written twice (ꦠꦱ꧀ꦱꦺ tasé: tas and -é).'}}
 - {id: 'grapheme:ma', gloss: {en: ma}, forms: {jv-Java/simplified: [ꦩ], jv-Latn/pujl: [ma]}, notes: {en: m with its a.}}
 - {id: 'grapheme:ga', gloss: {en: ga (g as in go)}, forms: {jv-Java/simplified: [ꦒ], jv-Latn/pujl: [ga]}, notes: {en: g with its a.}}
 - {id: 'grapheme:ba', gloss: {en: ba}, forms: {jv-Java/simplified: [ꦧ], jv-Latn/pujl: [ba]}, notes: {en: b with its a.}}
@@ -56,17 +57,62 @@ graphemes:
 - {id: 'grapheme:keret', gloss: {en: re after a letter (keret)}, forms: {jv-Java/simplified: [ꦏꦽ], jv-Latn/pujl: [kre]}, notes: {en: 'A sign under the letter for r and pepet after it: ꦱꦽꦔꦺꦔꦺ srengéngé.'}}
 - {id: 'grapheme:pa-cerek', gloss: {en: re (pa cerek)}, forms: {jv-Java/simplified: [ꦉ], jv-Latn/pujl: [re]}, notes: {en: 'One letter for r with pepet: ꦉꦒ rega.'}}
 - {id: 'grapheme:nga-lelet', gloss: {en: le (nga lelet)}, forms: {jv-Java/simplified: [ꦊ], jv-Latn/pujl: [le]}, notes: {en: 'One letter for l with pepet: ꦠꦶꦊꦩ꧀ tilem.'}}
+- {id: 'grapheme:pasangan-ba', gloss: {en: ba under a bare letter (pasangan ba)}, forms: {jv-Java/simplified: [ꦏ꧀ꦧ], jv-Latn/pujl: [k-ba]}, notes: {en: 'mb inside a word: ꦔꦺꦴꦩ꧀ꦧꦺ ngombé, ꦱꦶꦩ꧀ꦧꦃ simbah.'}}
+- {id: 'grapheme:pasangan-ta', gloss: {en: ta under a bare letter (pasangan ta)}, forms: {jv-Java/simplified: [ꦏ꧀ꦠ], jv-Latn/pujl: [k-ta]}, notes: {en: 'nt inside a word: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ wonten, ꦱꦶꦤ꧀ꦠꦼꦤ꧀ sinten.'}}
+- {id: 'grapheme:pasangan-da', gloss: {en: da under a bare letter (pasangan da)}, forms: {jv-Java/simplified: [ꦏ꧀ꦢ], jv-Latn/pujl: [k-da]}, notes: {en: 'nd inside a word: ꦥꦸꦤ꧀ꦢꦶ pundi, ꦠꦶꦤ꧀ꦢꦏ꧀ tindak.'}}
+- {id: 'grapheme:pasangan-ja', gloss: {en: ja under a bare letter (pasangan ja)}, forms: {jv-Java/simplified: [ꦏ꧀ꦗ], jv-Latn/pujl: [k-ja]}, notes: {en: 'nj inside a word: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ panjenengan; gj in ꦗꦺꦴꦒ꧀ꦗ
+      Jogja.'}}
+- {id: 'grapheme:pasangan-pa', gloss: {en: pa beside a bare letter (pasangan pa)}, forms: {jv-Java/simplified: [ꦏ꧀ꦥ], jv-Latn/pujl: [k-pa]}, notes: {en: 'Written beside the bare letter, not under it: ꦱꦩ꧀ꦥꦸꦤ꧀
+      sampun, ꦱꦩ꧀ꦥꦺꦪꦤ꧀ sampéyan.'}}
+- {id: 'grapheme:pasangan-dha', gloss: {en: dha under a bare letter (pasangan dha)}, forms: {jv-Java/simplified: [ꦏ꧀ꦝ], jv-Latn/pujl: [k-dha]}, notes: {en: 'ndh inside a word: ꦩꦸꦤ꧀ꦝꦸꦠ꧀ mundhut, ꦏꦤ꧀ꦝ kandha.'}}
+- {id: 'grapheme:pasangan-ca', gloss: {en: ca under a bare letter (pasangan ca)}, forms: {jv-Java/simplified: [ꦏ꧀ꦕ], jv-Latn/pujl: [k-ca]}, notes: {en: 'nc inside a word: ꦏꦤ꧀ꦕ kanca, ꦫꦺꦤ꧀ꦕꦁ réncang.'}}
+- {id: 'grapheme:pasangan-la', gloss: {en: la under a bare letter (pasangan la)}, forms: {jv-Java/simplified: [ꦏ꧀ꦭ], jv-Latn/pujl: [k-la]}, notes: {en: 'kl and ml at a word''s start: ꦏ꧀ꦭꦩ꧀ꦧꦶ klambi, ꦩ꧀ꦭꦏꦸ
+      mlaku.'}}
+- {id: 'grapheme:pasangan-sa', gloss: {en: sa beside a bare letter (pasangan sa)}, forms: {jv-Java/simplified: [ꦏ꧀ꦱ], jv-Latn/pujl: [k-sa]}, notes: {en: 'Written beside the bare letter, not under it: ꦠꦏ꧀ꦱꦶꦃ
+      taksih, ꦠꦱ꧀ꦱꦺ tasé.'}}
+- {id: 'grapheme:pasangan-ma', gloss: {en: ma under a bare letter (pasangan ma)}, forms: {jv-Java/simplified: [ꦏ꧀ꦩ], jv-Latn/pujl: [k-ma]}, notes: {en: 'ꦲꦱ꧀ꦩ asma, ꦧꦥꦏ꧀ꦩꦸ bapakmu.'}}
+- {id: 'grapheme:pasangan-ka', gloss: {en: ka under a bare letter (pasangan ka)}, forms: {jv-Java/simplified: [ꦏ꧀ꦏ], jv-Latn/pujl: [k-ka]}, notes: {en: 'ꦧꦥꦏ꧀ꦏꦸ bapakku, ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀ piyambakipun.'}}
+- {id: 'grapheme:pasangan-na', gloss: {en: na under a bare letter (pasangan na)}, forms: {jv-Java/simplified: [ꦏ꧀ꦤ], jv-Latn/pujl: [k-na]}, notes: {en: 'ꦥꦔꦤ꧀ꦤꦤ꧀ panganan: a root''s last letter is written
+      twice before an ending that begins with a vowel (pangan and -an).'}}
+- {id: 'grapheme:pasangan-ga', gloss: {en: ga under a bare letter (pasangan ga)}, forms: {jv-Java/simplified: [ꦏ꧀ꦒ], jv-Latn/pujl: [k-ga]}, notes: {en: 'ꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀ꦒꦺ endhogé (endhog and -é); and a word that
+      begins with g after one that ends in a consonant: ꦮꦸꦭꦤ꧀ꦒꦸꦫꦸ Wulan guru.'}}
+- {id: 'grapheme:pasangan-wa', gloss: {en: wa under a bare letter (pasangan wa)}, forms: {jv-Java/simplified: [ꦏ꧀ꦮ], jv-Latn/pujl: [k-wa]}, notes: {en: 'ꦢꦏ꧀ꦮꦕ dakwaca; and a word that begins with w after
+      one that ends in a consonant: ꦱꦩ꧀ꦥꦺꦪꦤ꧀ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ sampéyan wonten.'}}
+- {id: 'grapheme:pasangan-ha', gloss: {en: ha after a bare letter (pasangan ha)}, forms: {jv-Java/simplified: [ꦏ꧀ꦲ], jv-Latn/pujl: [k-ha]}, notes: {en: 'Written beside the bare letter, not under it. A word
+      that begins with a vowel takes it after a word that ends in a consonant, and its ha is not said: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦲꦶꦁ wonten ing.'}}
+- {id: 'grapheme:pasangan-ra', gloss: {en: ra under a bare letter (pasangan ra)}, forms: {jv-Java/simplified: [ꦏ꧀ꦫ], jv-Latn/pujl: [k-ra]}, notes: {en: 'A word that begins with r after one that ends in
+      a consonant: ꦠꦸꦩ꧀ꦧꦱ꧀ꦫꦺꦴꦠꦶ tumbas roti. An r inside a syllable is the cakra (ꦒꦿꦶꦪ griya).'}}
+- {id: 'grapheme:pasangan-nga', gloss: {en: nga under a bare letter (pasangan nga)}, forms: {jv-Java/simplified: [ꦏ꧀ꦔ], jv-Latn/pujl: [k-nga]}, notes: {en: 'A word that begins with ng after one that ends
+      in a consonant: ꦲꦉꦥ꧀ꦔꦺꦴꦩ꧀ꦧꦺ arep ngombé.'}}
+- {id: 'grapheme:pasangan-nya', gloss: {en: nya under a bare letter (pasangan nya)}, forms: {jv-Java/simplified: [ꦏ꧀ꦚ], jv-Latn/pujl: [k-nya]}, notes: {en: 'A word that begins with ny after one that ends
+      in a consonant: ꦱꦮꦼꦒ꧀ꦚꦼꦫꦠ꧀ saweg nyerat.'}}
+- {id: 'grapheme:pasangan-ya', gloss: {en: ya under a bare letter (pasangan ya)}, forms: {jv-Java/simplified: [ꦏ꧀ꦪ], jv-Latn/pujl: [k-ya]}, notes: {en: A word that begins with y takes it after a word that
+      ends in a consonant.}}
+- {id: 'grapheme:pasangan-tha', gloss: {en: tha under a bare letter (pasangan tha)}, forms: {jv-Java/simplified: [ꦏ꧀ꦛ], jv-Latn/pujl: [k-tha]}, notes: {en: A word that begins with th takes it after a word
+      that ends in a consonant.}}
+- {id: 'grapheme:pasangan-pa-cerek', gloss: {en: re beside a bare letter (pasangan pa cerek)}, forms: {jv-Java/simplified: [ꦏ꧀ꦉ], jv-Latn/pujl: [k-re]}, notes: {en: 'Written beside the bare letter, as pasangan
+      pa is. A word that begins with re after one that ends in a consonant: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦉꦤ panjenengan rena.'}}
+- {id: 'grapheme:pasangan-nga-lelet', gloss: {en: le under a bare letter (pasangan nga lelet)}, forms: {jv-Java/simplified: [ꦏ꧀ꦊ], jv-Latn/pujl: [k-le]}, notes: {en: 'A word that begins with le after one
+      that ends in a consonant: ꦥꦶꦱꦁꦔꦶꦥꦸꦤ꧀ꦊꦒꦶ pisangipun legi. Inside a word, le after a bare letter is pasangan la with a pepet.'}}
 nodes:
 - {id: jv.abc.letters-1, kind: script, introduces: ['grapheme:ha', 'grapheme:na', 'grapheme:ca', 'grapheme:ra', 'grapheme:ka', 'grapheme:suku', 'grapheme:wulu'], alphabet: {orthography: jv-Java/simplified,
     lexemes: ['lexeme:aku', 'lexeme:rini', 'lexeme:iki', 'lexeme:ana', 'lexeme:kana']}}
 - {id: jv.abc.letters-2, kind: script, introduces: ['grapheme:da', 'grapheme:ta', 'grapheme:sa', 'grapheme:wa', 'grapheme:la', 'grapheme:taling'], alphabet: {orthography: jv-Java/simplified, lexemes: [
-      'lexeme:duwe', 'lexeme:tuwa', 'lexeme:sade', 'lexeme:dalu', 'lexeme:sewu', 'lexeme:ewu']}}
+      'lexeme:duwe', 'lexeme:latu', 'lexeme:sade', 'lexeme:sewu', 'lexeme:dalu', 'lexeme:ewu']}}
 - {id: jv.abc.letters-3, kind: script, introduces: ['grapheme:pa', 'grapheme:dha', 'grapheme:ja', 'grapheme:ya', 'grapheme:nya', 'grapheme:pangkon'], alphabet: {orthography: jv-Java/simplified, lexemes: [
-      'lexeme:njupuk', 'lexeme:dhusun', 'lexeme:piye', 'lexeme:nyapu', 'lexeme:pak', 'lexeme:yen']}}
+      'lexeme:nyapu', 'lexeme:dhusun', 'lexeme:jaran', 'lexeme:piye', 'lexeme:pak', 'lexeme:pit']}}
 - {id: jv.abc.letters-4, kind: script, introduces: ['grapheme:ma', 'grapheme:ga', 'grapheme:ba', 'grapheme:tha', 'grapheme:nga', 'grapheme:taling-tarung'], alphabet: {orthography: jv-Java/simplified, lexemes: [
-      'lexeme:ngombe', 'lexeme:jogja', 'lexeme:kitha', 'lexeme:maos', 'lexeme:badhe', 'lexeme:karo']}}
+      'lexeme:mangan', 'lexeme:kagungan', 'lexeme:bu', 'lexeme:kitha', 'lexeme:maos', 'lexeme:ngirim']}}
 - {id: jv.abc.signs, kind: script, introduces: ['grapheme:pepet', 'grapheme:cecak', 'grapheme:layar', 'grapheme:wignyan'], alphabet: {orthography: jv-Java/simplified, lexemes: ['lexeme:ageng', 'lexeme:kersa',
       'lexeme:gerah', 'lexeme:dhateng', 'lexeme:gedhang', 'lexeme:inggih']}}
 - {id: jv.abc.joined, kind: script, introduces: ['grapheme:cakra', 'grapheme:keret', 'grapheme:pa-cerek', 'grapheme:nga-lelet'], alphabet: {orthography: jv-Java/simplified, lexemes: ['lexeme:griya', 'lexeme:asrep',
       'lexeme:mireng', 'lexeme:legi', 'lexeme:krungu', 'lexeme:lenggah']}}
+- {id: jv.abc.pasangan-1, kind: script, introduces: ['grapheme:pasangan-ba', 'grapheme:pasangan-ta', 'grapheme:pasangan-da', 'grapheme:pasangan-ja', 'grapheme:pasangan-pa'], alphabet: {orthography: jv-Java/simplified,
+    lexemes: ['lexeme:mbekta', 'lexeme:kondur', 'lexeme:banjur', 'lexeme:sampun', 'lexeme:bambang', 'lexeme:benjing']}}
+- {id: jv.abc.pasangan-2, kind: script, introduces: ['grapheme:pasangan-dha', 'grapheme:pasangan-ca', 'grapheme:pasangan-la', 'grapheme:pasangan-sa', 'grapheme:pasangan-ma'], alphabet: {orthography: jv-Java/simplified,
+    lexemes: ['lexeme:kandha', 'lexeme:rencang', 'lexeme:mlaku', 'lexeme:peksi', 'lexeme:asma', 'lexeme:priksa']}}
+- {id: jv.abc.pasangan-3, kind: script, introduces: ['grapheme:pasangan-ka', 'grapheme:pasangan-na', 'grapheme:pasangan-ga', 'grapheme:pasangan-wa', 'grapheme:pasangan-ha', 'grapheme:pasangan-ra'], alphabet: {
+    orthography: jv-Java/simplified, lexemes: ['lexeme:piyambakipun', 'lexeme:panganan', 'lexeme:panjenengane', 'lexeme:panjenenganipun', 'lexeme:ing', 'lexeme:mung']}}
+- {id: jv.abc.pasangan-4, kind: script, introduces: ['grapheme:pasangan-nga', 'grapheme:pasangan-nya', 'grapheme:pasangan-ya', 'grapheme:pasangan-tha', 'grapheme:pasangan-pa-cerek', 'grapheme:pasangan-nga-lelet'],
+  alphabet: {orthography: jv-Java/simplified, lexemes: ['lexeme:sing', 'lexeme:teh', 'lexeme:wong', 'lexeme:adhi', 'lexeme:adoh', 'lexeme:aja']}}
 sentences: []

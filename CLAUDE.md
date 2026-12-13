@@ -749,8 +749,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   a form with no letter is `script.no-letter` (ADR 0124). An abugida's vowel signs, virama and anusvara are marks to
   its track alone (`scriptTrack.marks`, ADR 0169; never `match.marks`, which grading reads): a grapheme whose first
   form carries one is that sign, shown on a letter (mr का), and a cluster of several letters once they are taken away
-  (a conjunct, त्र) is each of them; a profile's `letters` (uz sh) stay whole. A word no sentence spells needs its lexicon entry's
-  `readings` (`script.missing-reading`): an entry may give the reading of a spelling no token spells (ADR 0133).
+  (a conjunct, त्र) is each of them; a profile's `letters` (uz sh) stay whole. A mark of `scriptTrack.subjoins`
+  (Javanese's pangkon, ADR 0174) makes the letter after it one of its own (ꦩ꧀ꦧ mb is ꦩ and the pasangan ꧀ꦧ, never ꦧ),
+  taught as a grapheme on a bare letter (ꦏ꧀ꦧ). A sign is found on a letter that carries all its marks, unless a taught
+  sign of more marks takes them (ꦏꦺꦴ ko has the taling tarung, never the taling). A word no sentence spells needs its
+  lexicon entry's `readings` (`script.missing-reading`): an entry may give the reading of a spelling no token spells
+  (ADR 0133).
 
 ## Tracks notes (see docs/adr/0162)
 - A course may have other paths through it (`tracks:` in course.yaml: id, `kind`, `names`, its own `units`); `units`

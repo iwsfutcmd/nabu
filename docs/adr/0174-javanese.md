@@ -9,9 +9,9 @@
   are not displayed in the text presented to the learner, as they break shaping)".
 - Built 2026-12-13: twelve units on the main track (A1 to early A2: 63 lessons, 661 sentences, twelve stories), a
   closed-first track of twenty-one (cf01-cf11, 48 lessons and 404 sentences; cv01-cv10, 60 lessons, 572 sentences and
-  ten stories), an alphabet track of six lessons (33 letters and signs); 407 lexemes. Every sentence, story line
-  and lexeme is an LLM's draft awaiting a reviewer who speaks Javanese. No audio yet (below). The speech levels are
-  [ADR 0175](0175-speech-levels.md).
+  ten stories), an alphabet track of ten lessons (33 letters and signs, then the 22 pasangan); 407 lexemes. Every
+  sentence, story line and lexeme is an LLM's draft awaiting a reviewer who speaks Javanese. No audio yet (below). The
+  speech levels are [ADR 0175](0175-speech-levels.md).
 
 ## Context
 
@@ -86,8 +86,26 @@ speakers, in two orthographies, aksara first.**
   aspect words (wis, lagi, arep and their krama), the numbers and the conjunctions, eleven units over few open
   words, then ten vocabulary units with the main track's lessons and stories. An alphabet track (units/abc.yaml,
   ADR 0088, 0133): six lessons of the carakan in its order with the sandhangan, then cakra, keret, pa cerek and nga
-  lelet; a sign taught on ꦏ and found wherever it stands, a pasangan read as its letters (`scriptTrack.marks`,
-  ADR 0169); each word with its PUJL reading.
+  lelet, then four of the pasangan; a sign taught on ꦏ and found wherever it stands (`scriptTrack.marks`, ADR 0169);
+  each word with its PUJL reading.
+- **A pasangan is a letter of its own on the track.** A reader who knows ꦧ ba does not yet know ꧀ꦧ, the shape ba takes
+  under a letter whose pangkon it stands for (ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten), and most pasangan look little like their letters. A
+  profile's `scriptTrack.subjoins` (a new optional key, read only by the compiler's alphabet track) names the marks
+  after which a letter takes a form of its own: jv-Java's pangkon (Khmer's coeng would be another). The track reads
+  such a letter with the mark before it as one letter (꧀ꦧ), so a word with ꦩ꧀ꦧ needs pasangan ba taught, and the
+  pangkon there is no mark of the word (ꦔꦺꦴꦩ꧀ꦧꦺ ngombé shows no pangkon); a grapheme written as a bare ꦏ carrying a
+  pasangan (ꦏ꧀ꦧ, asked as k-ba) is that pasangan, as a sign is taught on ꦏ. The four lessons teach first the pasangan
+  the course's words write most (ba, ta, da, ja, pa: mbekta, kondur, banjur, sampun), then the others written inside
+  words (dha, ca, la, sa, ma: kandha, réncang, mlaku, peksi, asma), then those mostly a doubled letter, a suffix or
+  two words write (ka, na, ga, wa, ha, ra: piyambakipun, panganan), last those only two words meeting write (nga, nya,
+  ya, tha, pa cerek's and nga lelet's: ꦲꦉꦥ꧀ꦔꦺꦴꦩ꧀ꦧꦺ arep ngombé is two words), whose lesson drills words met before:
+  those pasangan are met in the lessons' sentences. KAJ's shapes: ha, sa and pa stand beside the letter, the others
+  under it; pa cerek's, pa's with its hook, stands beside it in the course's font, nga lelet's under it (ꦏ꧀ꦉ, ꦏ꧀ꦊ).
+- **A sign in two parts is found whole.** The taling (ꦺ) writes é and è; the taling with the tarung after the letter
+  (ꦺ…ꦴ) writes o. The track found a sign wherever the word had its marks, so ꦮꦺꦴꦁ wong credited the taling and
+  ꦠꦺꦃ tèh the taling tarung. A sign is now found on a letter that carries all of its marks, unless a sign of more
+  marks taught by then takes them there: wong has the taling tarung alone, tèh the taling alone. No other course's
+  track has a sign of two marks, and no other bundle changes.
 - **ADR 0172 from the start:** every allomorph, rule branch and spelling rule the course writes stands on at least
   two words of each track's lessons (`nabu atoms`). A voice prefix has no form before a verb with no voice (lunga,
   turu: the allomorph `none`); such an allomorph is a gap, which core's `atomInventory` names apart (`gaps`): no word
@@ -102,10 +120,14 @@ speakers, in two orthographies, aksara first.**
   gate asks their active: each branch of `rule:jv-nasal` and the bare active's empty prefix on a verb not seen with
   it); -é, -ipun, -ku and -mu on nouns not seen with them; and the aksara's spelling rules on words not seen spelled
   that way (a final l or r doubled before -é and -ipun: sambelé, montoré). Drafts (`llm:claude@jv-gates-v1`), REVIEW.
-- **ADR 0171: nothing to compose yet.** The composer swaps a word whose head marks its values (chg's subject and its
-  verb's person). No Javanese head marks a dependent: a verb says no person, number or gender of its subject, and a
-  possessor is a clitic of its noun's own word (bukuku) or, in krama, a word that changes nothing (buku kula), so
-  `nabu compose ../courses/jv` composes nothing and `composed` stays off. What Javanese would transform is the speech
+- **ADR 0171: nothing to compose yet.** The composer swaps a word whose head marks its values with bound lexemes
+  (chg's subject and its verb's person). No Javanese head marks a dependent so: a verb says no person, number or
+  gender of its subject, and a possessor is a clitic of its noun's own word (bukuku) or, in krama, a word that changes
+  nothing (buku kula), so `nabu compose ../courses/jv` composes nothing and `composed` stays off. What the alus levels
+  do agree in is honour, by choosing another lexeme of the same concept: a verb whose subject is honoured is its krama
+  inggil counterpart (Panjenengan kudu saré, you must sleep, beside Dhèwèké lagi turu; Bapakku isih turu in ngoko lugu
+  is Bapakku isih saré in ngoko alus). A composer that swapped a subject for one of another honour and the verb for
+  its concept's counterpart would compose that agreement: question 6. What Javanese would also transform is the speech
   level (ngoko to krama: the same meaning, every word in its counterpart), which the generator already writes as
   sentences of their own: a card that asks it is question 5.
 - **Sources.** Facts only (forms, speech levels, glosses, the spelling rules); no sentence, dialogue or definition
@@ -118,6 +140,9 @@ speakers, in two orthographies, aksara first.**
 
 - The first course whose primary orthography runs its words together in a script whose clusters join across them:
   a profile may now mark words in its source (`wordMark`), and the token check and the glossary read it.
+- A script track may teach subjoined letters (`scriptTrack.subjoins`), and a sign of several marks is found only
+  where one letter carries them all: both in the compiler's alphabet reader (pipeline/src/nabu/compiler/script.py)
+  alone; core's templates read the letters it lists, unchanged.
 - <T> renders a token as its own run where it must (ruby, a tap, a mark): there a word's last pangkon cannot take the
   next word's first letter as its pasangan, and the word shows its pangkon. Plain text keeps the joins.
 - No clips: the course's `facets` leave out listening and speaking until a voice is cast (question 3).
@@ -139,3 +164,7 @@ speakers, in two orthographies, aksara first.**
    line are the same meaning in each level; a card could show one and ask the learner to type another level's (ADR
    0171's `transform`, with the level in place of the word). Is it wanted, and should it count as producing every
    word it changes?
+6. Honour in composed sentences: the alus levels put a verb (or a possessed noun) in its krama inggil counterpart
+   where its subject (or owner) is honoured (Bapakku isih saré, ngoko alus). ADR 0171's composer could swap a subject
+   together with its verb's counterpart, by `concept`, in the alus levels alone: a swap the merge does not make, since
+   no bound lexeme carries the honour. Is it wanted for jv, beside or instead of question 5's card?

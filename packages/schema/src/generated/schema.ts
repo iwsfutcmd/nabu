@@ -896,6 +896,10 @@ export type UnicodeSetPattern11 = string;
  */
 export type UnicodeSetPattern12 = string;
 /**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern13 = string;
+/**
  * Key of a feedback note in the MF2 catalogs (feedback.note.<id>).
  */
 export type NoteId5 = string;
@@ -909,11 +913,11 @@ export type SoundSource = SoundFromSpelling | SoundFromReading;
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern13 = string;
+export type UnicodeSetPattern14 = string;
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern14 = string;
+export type UnicodeSetPattern15 = string;
 /**
  * A reading or annotation scheme, such as jyutping, pinyin, furigana or ipa.
  */
@@ -921,7 +925,7 @@ export type SchemeId4 = string & { readonly __brand: "SchemeId" };
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern15 = string;
+export type UnicodeSetPattern16 = string;
 /**
  * Key of a feedback note in the MF2 catalogs (feedback.note.<id>).
  */
@@ -6289,7 +6293,7 @@ export interface Segmentation {
   /**
    * An invisible mark the course's source text puts between words where the orthography writes none (ADR 0174: Javanese aksara, U+200B between words). The source is the orthography with its words marked: the compiler checks that each mark stands between two tokens of letters and that every two such tokens have one, and leaves the marks out of what it compiles, since a mark between words breaks how the script joins them (a pasangan across words). The profile's normalization removes it, so an answer or an accept set compares without it.
    */
-  readonly wordMark?: "​";
+  readonly wordMark?: "\u200b";
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -6804,6 +6808,7 @@ export interface Fonts {
 export interface ScriptTrack {
   readonly reading: SchemeId3;
   readonly marks?: UnicodeSetPattern10;
+  readonly subjoins?: UnicodeSetPattern11;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -6916,13 +6921,13 @@ export interface CorrespondenceContext {
    * At the start or the end of the word.
    */
   readonly at?: "start" | "end";
-  readonly before?: UnicodeSetPattern11;
-  readonly after?: UnicodeSetPattern12;
+  readonly before?: UnicodeSetPattern12;
+  readonly after?: UnicodeSetPattern13;
 }
 export interface SoundFromSpelling {
   readonly from: "spelling";
-  readonly ignores?: UnicodeSetPattern13;
-  readonly splits?: UnicodeSetPattern14;
+  readonly ignores?: UnicodeSetPattern14;
+  readonly splits?: UnicodeSetPattern15;
 }
 export interface SoundFromReading {
   readonly from: "reading";
@@ -6956,7 +6961,7 @@ export interface Stress {
    */
   readonly default: readonly {
     readonly when?: {
-      readonly ends: UnicodeSetPattern15;
+      readonly ends: UnicodeSetPattern16;
     };
     readonly on: "last" | "penult";
   }[];

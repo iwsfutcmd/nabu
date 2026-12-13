@@ -91,8 +91,8 @@ word, so no "another sound" is said of it.
   use them.
 - Not modelled: the honouring a verb takes from its subject (dhahar for Bapak, nedha for kula in krama alus) as a
   rule the merge could check or the composer use ([ADR 0171](0171-composed-sentences.md) swaps a subject only where a
-  head marks it); a card that asks for the same sentence in another level; krama madya and the other levels some
-  grammars count (krama désa, basa kedhaton).
+  head marks it; [ADR 0174](0174-javanese.md), question 6); a card that asks for the same sentence in another level
+  (question 5 there); krama madya and the other levels some grammars count (krama désa, basa kedhaton).
 
 ## Questions for the owner
 

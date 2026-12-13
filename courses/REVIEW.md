@@ -1089,8 +1089,11 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    ngoko or krama lugu; he speaks krama lugu to strangers (Pak Rudi, Pak Heri) and ngoko to Sari. Check that each
    line's level fits who speaks to whom, and the questions about the levels.
 9. **The alphabet track** (units/abc.yaml): the carakan's order (ha na ca ra ka …) over four lessons with suku, wulu,
-   taling and pangkon among them, then the other sandhangan, then cakra, keret, pa cerek and nga lelet; the words
-   chosen to show each sign. Pengkal is not taught: the course writes no word with it.
+   taling and pangkon among them, then the other sandhangan, then cakra, keret, pa cerek and nga lelet, then the 22
+   pasangan over four lessons, by where a word writes them; the words chosen to show each sign and pasangan, and each
+   pasangan's note (where it stands: beside the letter for ha, sa, pa and pa cerek, under it for the rest, as the
+   course's font draws them). The last lesson's pasangan (nga, nya, ya, tha, pa cerek's, nga lelet's) are written only
+   where two words meet, so its words are review. Pengkal is not taught: the course writes no word with it.
 10. **Left out** for a later pass (docs/rules/jv.md, docs/rules/jv-closed.md): the suffixes -i, -aké, -an and -a; ka-
     and -in-; krama madya; dialects (ADR 0174, question 4); Tradisional (question 1).
 11. **No audio.** No voice reads the course; there are no listening or speaking cards (ADR 0174, question 3).

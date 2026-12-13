@@ -29,9 +29,10 @@ definitions):
 ## Who it is for, and what follows from that
 
 - **An English speaker who cannot read aksara Jawa.** Aksara is the course's first orthography: what a learner sees
-  unless they choose Latin. The alphabet track (units/abc.yaml) teaches the carakan and its signs beside the units,
-  and each word's Latin spelling can be shown over it (ruby, scheme `pujl`) until the script is read. A learner who
-  would rather type Latin picks the Latin orthography; the aksara one is answered by choosing and building words.
+  unless they choose Latin. The alphabet track (units/abc.yaml) teaches the carakan, its signs and its pasangan beside
+  the units, and each word's Latin spelling can be shown over it (ruby, scheme `pujl`) until the script is read. A
+  learner who would rather type Latin picks the Latin orthography; the aksara one is answered by choosing and building
+  words.
 - **Every speech level.** Javanese says a thing differently to a friend and to an elder: ngoko lugu (plain), ngoko alus
   (plain, honouring the one spoken of), krama lugu (polite) and krama alus (polite, honouring the other and humbling
   oneself). A sentence is written once by its meaning and spelled in each level it is taught in; its `register` tags
@@ -109,11 +110,15 @@ numbers, the time words, can and must, the passive's prefixes and the conjunctio
 404 sentences, no stories); cv01 to cv10 then teach the main track's vocabulary with its lessons and stories (60
 lessons, 572 sentences, 10 stories).
 
-**Aksara Jawa** (units/abc.yaml, ADR 0088, 0133): six lessons, 33 letters and signs: the carakan in its order (ha na
-ca ra ka …) over four, with suku, wulu, taling and pangkon among them; then taling tarung, pepet, cecak, layar and
-wignyan; then cakra, keret, pa cerek and nga lelet. Each sign is taught on ꦏ and found in words wherever it stands; a
-pasangan is read as its letters. The profile's `scriptTrack.marks` names the sandhangan for the track alone, so grading never takes a
-vowel sign for a mark.
+**Aksara Jawa** (units/abc.yaml, ADR 0088, 0133): ten lessons, 33 letters and signs and the 22 pasangan: the carakan
+in its order (ha na ca ra ka …) over four, with suku, wulu, taling and pangkon among them; then taling tarung, pepet,
+cecak, layar and wignyan; then cakra, keret, pa cerek and nga lelet; then the pasangan over four, those a word writes
+most first (ba ta da ja pa: mbekta, kondur, banjur, sampun), those only two words meeting write last (nga nya ya tha,
+pa cerek's and nga lelet's: arep ngombé), whose lesson drills words met before. Each sign is taught on ꦏ and found in
+words wherever it stands; each pasangan is taught on a bare ꦏ (ꦏ꧀ꦧ, asked as k-ba) and is a letter of its own, found
+wherever a letter follows a pangkon (ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten needs pasangan ba). The profile's `scriptTrack.marks` names the
+sandhangan for the track alone, so grading never takes a vowel sign for a mark, and `scriptTrack.subjoins` the pangkon
+before a pasangan (ADR 0174).
 
 ## Gate sentences
 

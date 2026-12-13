@@ -62,8 +62,9 @@ layout: { vertical: none }
 fonts: { stack: [Noto Sans Javanese], lineHeight: 2.2, scale: 1.25 }
 # The alphabet track (units/abc.yaml) reads the sandhangan (wulu, suku, taling, pepet, tarung, cecak, layar, wignyan,
 # cakra, keret, pengkal and pangkon) as marks on their letters (ꦏ ꦏꦶ ꦏꦸ …: the carakan with its sandhangan), and a
-# pasangan as its letters. Grading never takes them for marks: a vowel sign is a vowel. REVIEW.
-scriptTrack: { reading: pujl, marks: "[\uA980-\uA983\uA9B3-\uA9C0]" }
+# letter after a pangkon as its pasangan, a letter of its own (`subjoins`: ꦩ꧀ꦧ mb is ꦩ and the pasangan ꧀ꦧ, whose
+# shape a reader learns apart from ꦧ's). Grading never takes them for marks: a vowel sign is a vowel. REVIEW.
+scriptTrack: { reading: pujl, marks: "[\uA980-\uA983\uA9B3-\uA9C0]", subjoins: "[\uA9C0]" }
 # How Simplified writes a lexical form (lexicons/jv/language.yaml, `notation`; docs/rules/jv.md): PUJL's letters, with
 # + where a prefix or suffix joins and = where a clitic does, as aksara. REVIEW, every rule: checked against the
 # transliterator on the course's words (conformance/spell-jv.json).
