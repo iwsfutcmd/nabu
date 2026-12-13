@@ -1,5 +1,5 @@
 {
- "$comment": "Javanese's merges (docs/rules/jv.md; lexicons/jv/language.yaml, lexemes.yaml): realise/jv runs jv's own lexicon over words the course writes, with `spellings: false` as the compiler's token check asks: the active's nasal prefix by the stem's first sound (Wedhawati et al. 2001, pp. 129-140), nothing on a verb whose active is bare (tuku), no voice at all on a verb that takes none (lunga: an error), the passive's di-, dipun-, dak- and kok-, a listed passive stem (didol), the definite -é and -ipun after a vowel or a consonant, -ku and -mu. A prefix's allomorph reads its base's class (`before: {class}`). A word is said where all its lexemes are (ADR 0175): a krama noun with ngoko's -é or -ku, or a ngoko verb with krama's dipun-, is no word (an error), a krama inggil noun takes -é (ngoko alus) and -ipun (krama alus). Asked for the forms said in no level (`unsaid`, the paradigm op: a lexeme's `mixed`), the merge gives those and no other: ulamé, omahipun, diwaos, dipunwaca, and nothing of a word said in every level. Written by the course's generator (vectors.py, its expected words by hand): read the diff.",
+ "$comment": "Javanese's merges (docs/rules/jv.md; lexicons/jv/language.yaml, lexemes.yaml): realise/jv runs jv's own lexicon over words the course writes, with `spellings: false` as the compiler's token check asks: the active's nasal prefix by the stem's first sound (Wedhawati et al. 2001, pp. 129-140), nothing on a verb whose active is bare (tuku), no voice at all on a verb that takes none (lunga: an error), the passive's di-, dipun-, dak- and kok-, a listed passive stem (didol), the definite -é and -ipun after a vowel or a consonant, -ku and -mu, the derived words of -aké, -aken, -i and -an (composites, ADR 0170) with the vowel a suffix changes (tukokaké, nunggoni), the ngoko commands -a, -en, -na and -ana (none on a passive, none in krama). A prefix's allomorph reads its base's class (`before: {class}`). A word is said where all its lexemes are (ADR 0175): a krama noun with ngoko's -é or -ku, or a ngoko verb with krama's dipun-, is no word (an error), a krama inggil noun takes -é (ngoko alus) and -ipun (krama alus). Asked for the forms said in no level (`unsaid`, the paradigm op: a lexeme's `mixed`), the merge gives those and no other: ulamé, omahipun, diwaos, dipunwaca, and nothing of a word said in every level. Written by the course's generator (vectors.py, its expected words by hand): read the diff.",
  "vectors": [
   {
    "id": "realise/jv/verb/av/nasal-w",
@@ -1584,6 +1584,928 @@
     }
    },
    "note": "cf06: piyambak+ipun: k doubled before -ipun."
+  },
+  {
+   "id": "realise/jv/derived/ake/av",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:nukokake",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "nuko+kaké",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-suffix-vowel",
+       "branch": "u"
+      },
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "t"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:nukokake",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u13: Aku nukokaké adhiku buku. tuku + -aké, a lexeme of its own (ADR 0170): u becomes o before -kaké's k (rule jv-suffix-vowel|u; Horne 1961, § 13)."
+  },
+  {
+   "id": "realise/jv/derived/ake/di",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:nukokake",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "di+tuko+kaké",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-suffix-vowel",
+       "branch": "u"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:di|else"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "Its passive takes di- as any verb (not in the course yet)."
+  },
+  {
+   "id": "realise/jv/derived/ake/after-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:nggawekake",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ng+gawè+kaké",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-suffix-vowel",
+       "branch": "e"
+      },
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "g"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u13: Ibu nggawèkaké aku kopi. -kaké after a vowel; é becomes è before it (rule jv-suffix-vowel|e)."
+  },
+  {
+   "id": "realise/jv/derived/aken/krama",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:numbasaken",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "numbas+aken",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "t"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:numbasaken",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Form",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u13: Kula numbasaken adhi kula buku. Krama's -aken after a consonant: the s doubled before it in the aksara."
+  },
+  {
+   "id": "realise/jv/derived/aken/dipun",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dipun"
+     },
+     {
+      "lexeme": "lexeme:numbasaken",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dipun+tumbas+aken",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:dipun|else"
+     ],
+     "feats": {
+      "Polite": "Form",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "Its passive takes krama's dipun- (not in the course yet)."
+  },
+  {
+   "id": "realise/jv/derived/i/vowel-change",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:nunggoni",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "nunggo+ni",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-suffix-vowel",
+       "branch": "u"
+      },
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "t"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:nunggoni",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u13: Aku nunggoni kowé ing pasar. tunggu + -i: -ni after a vowel, u becomes o before it."
+  },
+  {
+   "id": "realise/jv/derived/i/after-consonant",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:ngirimi",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ngirim+i",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "k"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ngirimi",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u13: Aku ngirimi ibu layang. -i after a consonant."
+  },
+  {
+   "id": "realise/jv/derived/i/after-h",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:nggadhahi",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ng+gadhah+i",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "g"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "feats": {
+      "Polite": "Form",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u13: Sinten nggadhahi griya punika? h doubled as wignyan and ha before -i."
+  },
+  {
+   "id": "realise/jv/derived/i/krama-inggil",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:mirsani",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mirsa+ni",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "p"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:mirsani",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Elev",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "pirsa + -i, krama inggil's see (u13's lexicon; not in a sentence yet)."
+  },
+  {
+   "id": "realise/jv/derived/an/after-consonant",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tulisan",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tulis+an",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polite": "Infm"
+     }
+    }
+   },
+   "note": "u13: Tulisanmu apik. tulis + -an, a noun of its own."
+  },
+  {
+   "id": "realise/jv/derived/an/after-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:wacan",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "waca+n",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polite": "Infm"
+     }
+    }
+   },
+   "note": "u13: Wacan iki apik. waca + -an: -n after a vowel."
+  },
+  {
+   "id": "realise/jv/imp/active",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:mangan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mangan+a",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "p"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act",
+      "Mood": "Imp"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u14: Mangana! The active's command: -a (Horne 1961, § 19)."
+  },
+  {
+   "id": "realise/jv/imp/active-bare",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:tuku",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tuku+a",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:av|before.class=bare-active"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:tuku",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act",
+      "Mood": "Imp"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u14: Tukua roti! -a after u: the aksara write wa between (as the transliterator does)."
+  },
+  {
+   "id": "realise/jv/imp/active-di",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:maca",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "attach",
+     "lexeme": "lexeme:imp",
+     "lacks": [
+      "lexeme:di",
+      "lexeme:dipun",
+      "lexeme:dak",
+      "lexeme:kok"
+     ]
+    }
+   },
+   "note": "A passive takes no -a: dibukaka is no word (imp `lacks` the passive's prefixes)."
+  },
+  {
+   "id": "realise/jv/imp/active-krama",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:maos",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "scope",
+     "lexemes": [
+      "lexeme:maos",
+      "lexeme:imp"
+     ]
+    }
+   },
+   "note": "Krama has no command of its own (Horne § 19.10): maos and the ngoko -a are said in no level in common."
+  },
+  {
+   "id": "realise/jv/imp/passive",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mangan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "pangan+en",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:imp.pass|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:mangan",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.pass",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Mood": "Imp",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u14: Rotiné panganen! The passive's command: -en on the bare stem, no prefix."
+  },
+  {
+   "id": "realise/jv/imp/passive-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:maca",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "waca+nen",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:imp.pass|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:maca",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.pass",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Mood": "Imp",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u14: Buku iki wacanen! -nen after a vowel."
+  },
+  {
+   "id": "realise/jv/imp/passive-ake",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nukokake",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tuko+kna",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-imperative",
+       "branch": "caus-v"
+      },
+      {
+       "rule": "rule:jv-suffix-vowel",
+       "branch": "u"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:imp.pass|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:nukokake",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.pass",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Mood": "Imp",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u14: Aku tukokna gedhang! A verb in -aké commands in -na (rule jv-imperative|caus)."
+  },
+  {
+   "id": "realise/jv/imp/passive-kake",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nggawekake",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gawè+kna",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-imperative",
+       "branch": "caus-v"
+      },
+      {
+       "rule": "rule:jv-suffix-vowel",
+       "branch": "e"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:imp.pass|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:nggawekake",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.pass",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Mood": "Imp",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-kaké's command -kna (rule jv-imperative|caus-v; not in the course yet)."
+  },
+  {
+   "id": "realise/jv/imp/passive-i",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nunggoni",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tunggo+nana",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-imperative",
+       "branch": "loc-v"
+      },
+      {
+       "rule": "rule:jv-suffix-vowel",
+       "branch": "u"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:imp.pass|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:nunggoni",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.pass",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Mood": "Imp",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u14: Bocahé tunggonana! A verb in -ni commands in -nana (rule jv-imperative|loc-v)."
+  },
+  {
+   "id": "realise/jv/imp/passive-i-consonant",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ngirimi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "kirim+ana",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-imperative",
+       "branch": "loc"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:imp.pass|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ngirimi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.pass",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Mood": "Imp",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-i's command -ana (rule jv-imperative|loc; not in the course yet)."
   },
   {
    "id": "realise/jv/unsaid/noun/krama",

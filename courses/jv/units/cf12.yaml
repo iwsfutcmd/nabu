@@ -1,0 +1,184 @@
+# Closed-first track, unit 12 (jv; docs/rules/jv-closed.md): commands, ngoko only (Horne § 19): -a on the active
+# (mangana, tukua) and -en, -nen about the thing done, with no prefix (panganen, wacanen, tukunen, ombénen);
+# krama has none (§ 19.10) and says mangga with the passive.
+# Written by the course's generator (reference library: nabu/notes/jv/generator); drafted by an LLM, every sentence REVIEW.
+id: cf12
+title:
+  en: Do it!
+cefr: A1
+nodes:
+- id: jv.cf12.do
+  kind: lesson
+  introduces:
+  - lexeme:imp
+- id: jv.cf12.eatit
+  kind: lesson
+  introduces:
+  - lexeme:imp.pass
+- id: jv.cf12.mangga
+  kind: lesson
+  introduces:
+  - lexeme:ngunjuk
+sentences:
+- id: s.cf12.1
+  node: jv.cf12.do
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: ꦩꦔꦤ꧀ꦤ꧉
+      tokens: [{surface: ꦩꦔꦤ꧀ꦤ, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}, {lexeme: imp}], readings: {pujl: mangana}}]
+      reverse: ꦩꦔꦤ꧀ꦤ꧉
+    jv-Latn/pujl:
+      text: Mangana!
+      tokens: [{surface: Mangana, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}, {lexeme: imp}]}]
+      reverse: Mangana!
+  translations:
+    en: (Eat|Have something to eat)!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.2
+  node: jv.cf12.do
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦠꦸꦏꦸꦮ\u200bꦠꦺꦃ꧉"
+      tokens: [{surface: ꦠꦸꦏꦸꦮ, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}, {lexeme: imp}], readings: {pujl: tukua}}, {surface: ꦠꦺꦃ, lexeme: teh, readings: {pujl: tèh}}]
+      reverse: "ꦠꦸꦏꦸꦮ\u200bꦠꦺꦃ꧉"
+    jv-Latn/pujl:
+      text: Tukua tèh!
+      tokens: [{surface: Tukua, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}, {lexeme: imp}]}, {surface: tèh, lexeme: teh}]
+      reverse: Tukua tèh!
+  translations:
+    en: Buy (some |)tea!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.3
+  node: jv.cf12.eatit
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦫꦺꦴꦠꦶꦤꦺ\u200bꦥꦔꦤ꧀ꦤꦼꦤ꧀꧈"
+      tokens: [{surface: ꦫꦺꦴꦠꦶꦤꦺ, lexemes: [{lexeme: roti, base: true}, {lexeme: e}], readings: {pujl: rotiné}}, {surface: ꦥꦔꦤ꧀ꦤꦼꦤ꧀, lexemes: [{lexeme: mangan, base: true}, {lexeme: imp.pass}], readings: {
+            pujl: panganen}}]
+      reverse: "ꦫꦺꦴꦠꦶꦤꦺ\u200bꦥꦔꦤ꧀ꦤꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Rotiné panganen!
+      tokens: [{surface: Rotiné, lexemes: [{lexeme: roti, base: true}, {lexeme: e}]}, {surface: panganen, lexemes: [{lexeme: mangan, base: true}, {lexeme: imp.pass}]}]
+      reverse: Rotiné panganen!
+  translations:
+    en: Eat the bread!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.4
+  node: jv.cf12.eatit
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦸꦏꦸꦤꦺ\u200bꦮꦕꦤꦼꦤ꧀꧈"
+      tokens: [{surface: ꦧꦸꦏꦸꦤꦺ, lexemes: [{lexeme: buku, base: true}, {lexeme: e}], readings: {pujl: bukuné}}, {surface: ꦮꦕꦤꦼꦤ꧀, lexemes: [{lexeme: maca, base: true}, {lexeme: imp.pass}], readings: {pujl: wacanen}}]
+      reverse: "ꦧꦸꦏꦸꦤꦺ\u200bꦮꦕꦤꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Bukuné wacanen!
+      tokens: [{surface: Bukuné, lexemes: [{lexeme: buku, base: true}, {lexeme: e}]}, {surface: wacanen, lexemes: [{lexeme: maca, base: true}, {lexeme: imp.pass}]}]
+      reverse: Bukuné wacanen!
+  translations:
+    en: Read the book!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.5
+  node: jv.cf12.eatit
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦺꦴꦥꦶꦤꦺ\u200bꦲꦺꦴꦩ꧀ꦧꦺꦤꦼꦤ꧀꧈"
+      tokens: [{surface: ꦏꦺꦴꦥꦶꦤꦺ, lexemes: [{lexeme: kopi, base: true}, {lexeme: e}], readings: {pujl: kopiné}}, {surface: ꦲꦺꦴꦩ꧀ꦧꦺꦤꦼꦤ꧀, lexemes: [{lexeme: ngombe, base: true}, {lexeme: imp.pass}], readings: {
+            pujl: ombénen}}]
+      reverse: "ꦏꦺꦴꦥꦶꦤꦺ\u200bꦲꦺꦴꦩ꧀ꦧꦺꦤꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kopiné ombénen!
+      tokens: [{surface: Kopiné, lexemes: [{lexeme: kopi, base: true}, {lexeme: e}]}, {surface: ombénen, lexemes: [{lexeme: ngombe, base: true}, {lexeme: imp.pass}]}]
+      reverse: Kopiné ombénen!
+  translations:
+    en: Drink (the|your) coffee!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.6
+  node: jv.cf12.eatit
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦫꦺꦴꦠꦶ\u200bꦠꦸꦏꦸꦤꦼꦤ꧀꧈"
+      tokens: [{surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {pujl: roti}}, {surface: ꦠꦸꦏꦸꦤꦼꦤ꧀, lexemes: [{lexeme: tuku, base: true}, {lexeme: imp.pass}], readings: {pujl: tukunen}}]
+      reverse: "ꦫꦺꦴꦠꦶ\u200bꦠꦸꦏꦸꦤꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Roti tukunen!
+      tokens: [{surface: Roti, lexeme: roti}, {surface: tukunen, lexemes: [{lexeme: tuku, base: true}, {lexeme: imp.pass}]}]
+      reverse: Roti tukunen!
+  translations:
+    en: Buy (some |)bread!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.7
+  node: jv.cf12.mangga
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦁꦒ\u200bꦢꦶꦥꦸꦤ꧀ꦝꦲꦂ꧉"
+      tokens: [{surface: ꦩꦁꦒ, lexeme: mangga, readings: {pujl: mangga}}, {surface: ꦢꦶꦥꦸꦤ꧀ꦝꦲꦂ, lexemes: [{lexeme: dipun}, {lexeme: dhahar, base: true}], readings: {pujl: dipundhahar}}]
+      reverse: "ꦩꦁꦒ\u200bꦢꦶꦥꦸꦤ꧀ꦝꦲꦂ꧉"
+    jv-Latn/pujl:
+      text: Mangga dipundhahar!
+      tokens: [{surface: Mangga, lexeme: mangga}, {surface: dipundhahar, lexemes: [{lexeme: dipun}, {lexeme: dhahar, base: true}]}]
+      reverse: Mangga dipundhahar!
+  translations:
+    en: Please (eat|have something to eat|help yourself)!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.8
+  node: jv.cf12.mangga
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦁꦒ\u200bꦢꦶꦥꦸꦤꦸꦤ꧀ꦗꦸꦏ꧀꧈"
+      tokens: [{surface: ꦩꦁꦒ, lexeme: mangga, readings: {pujl: mangga}}, {surface: ꦢꦶꦥꦸꦤꦸꦤ꧀ꦗꦸꦏ꧀, lexemes: [{lexeme: dipun}, {lexeme: ngunjuk, base: true}], readings: {pujl: dipununjuk}}]
+      reverse: "ꦩꦁꦒ\u200bꦢꦶꦥꦸꦤꦸꦤ꧀ꦗꦸꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Mangga dipununjuk!
+      tokens: [{surface: Mangga, lexeme: mangga}, {surface: dipununjuk, lexemes: [{lexeme: dipun}, {lexeme: ngunjuk, base: true}]}]
+      reverse: Mangga dipununjuk!
+  translations:
+    en: Please (have a drink|drink)!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.9
+  node: jv.cf12.mangga
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦁꦒ\u200bꦝꦠꦼꦁ꧉"
+      tokens: [{surface: ꦩꦁꦒ, lexeme: mangga, readings: {pujl: mangga}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng.come, readings: {pujl: dhateng}}]
+      reverse: "ꦩꦁꦒ\u200bꦝꦠꦼꦁ꧉"
+    jv-Latn/pujl:
+      text: Mangga dhateng!
+      tokens: [{surface: Mangga, lexeme: mangga}, {surface: dhateng, lexeme: dhateng.come}]
+      reverse: Mangga dhateng!
+  translations:
+    en: Please come (in|here)!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf12.10
+  node: jv.cf12.mangga
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦁꦒ\u200bꦫꦮꦸꦃ꧉"
+      tokens: [{surface: ꦩꦁꦒ, lexeme: mangga, readings: {pujl: mangga}}, {surface: ꦫꦮꦸꦃ, lexeme: rawuh, readings: {pujl: rawuh}}]
+      reverse: "ꦩꦁꦒ\u200bꦫꦮꦸꦃ꧉"
+    jv-Latn/pujl:
+      text: Mangga rawuh!
+      tokens: [{surface: Mangga, lexeme: mangga}, {surface: rawuh, lexeme: rawuh}]
+      reverse: Mangga rawuh!
+  translations:
+    en: Please come (in|here)!
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}

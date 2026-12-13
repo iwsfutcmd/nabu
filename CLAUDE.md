@@ -816,7 +816,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the main track by the course's generator (`nabu/notes/mr/generator`: `gen.py` over one spec a unit, `cvspecs.py`
   writes the cv specs from the main track's); docs/rules/mr-closed.md lists every closed lexeme with Deshpande &
   Salpekar's pages (`closed_table.py`).
-- jv's closed-first track: units/cf01-cf11 and cv01-cv10 (each cv a main-track unit's lessons and story), written with
+- jv's closed-first track: units/cf01-cf12 and cv01-cv12 (each cv a main-track unit's lessons and story), written with
   the main track by the course's generator (`nabu/notes/jv/generator`: `gen.py` over one spec a unit, every level of a
   line from one spec); docs/rules/jv-closed.md lists every closed lexeme, ngoko and krama taught together.
 
@@ -1008,7 +1008,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Every unit, the lexicon and conformance/realise-jv.json, spell-jv.json are the generator's (library:
   `nabu/notes/jv/generator`, its README gives the order: build_lex, cvspecs, gen, abc, vectors). Edit the specs and
   run it, or edit the YAML directly (then the specs are stale: say so in the library).
-- Gate sentences (ADR 0173) from the start: 379 on the main track, 438 on the closed-first, the generator's
+- Suffixes (docs/rules/jv.md): a word made with -i, -aké, -aken or -an is a lexeme of its own, a composite
+  (`lexemes: [tuku, ake]`, ADR 0170) whose head `makes` its part of speech; the vowel a suffix changes is
+  `rule:jv-suffix-vowel` (tukokaké, nunggoni). Commands are ngoko alone: `imp` (-a) onto a finished active verb,
+  `imp.pass` (-en, -nen) with no prefix; on a derived verb `rule:jv-imperative` makes -na, -kna, -ana, -nana. Krama
+  commands with mangga. A rule taken only inside derived words is theirs: nabu.gates gates it on no word of its own.
+- Gate sentences (ADR 0173) from the start: 400 on the main track, 459 on the closed-first, the generator's
   specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
   The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s
   branches). A voice's `none` before a no-voice verb is a gap (core `atomInventory`'s `gaps`): never gated. A bound

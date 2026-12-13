@@ -11,7 +11,7 @@
 #  - A consonant with no vowel is written with pangkon; before another letter, in the word or the next, the font draws
 #    the other as its pasangan. A word that begins with a nasal before a stop takes ha (ndadi ꦲꦤ꧀ꦢꦢꦶ, mbuwang ꦲꦩ꧀ꦧꦸꦮꦁ).
 #  - Simplified shows where a derived word's root ends (KAJ pp. 39-51): the root's last consonant is written twice
-#    before a suffix that begins with a vowel (omahé ꦲꦺꦴꦩꦃꦲꦺ, tulisan ꦠꦸꦭꦶꦱ꧀ꦱꦤ꧀), and -a after a vowel takes ha.
+#    before a suffix that begins with a vowel (omahé ꦲꦺꦴꦩꦃꦲꦺ, tulisan ꦠꦸꦭꦶꦱ꧀ꦱꦤ꧀), and -a after a takes ha (after i, é, u or o ya or wa: tukua ꦠꦸꦏꦸꦮ).
 #  - Words are written without spaces. The course's source marks them with U+200B between words (`wordMark`): the
 #    compiler checks and drops the marks, since a mark between words would keep the font from joining them (a pasangan
 #    after a pangkon). Where a word's last pangkon stands before a word whose first letter carries a pasangan of its own,
@@ -94,8 +94,8 @@ spell:
     - { find: "{C}", before: "\\+(an|ané|é|è|e|i|a|aké|aken|ipun|ana|en)(\\+|=|$)", to: "{C}{C}" }
     # ng is one letter: jenengé is jeneng and nga (ꦗꦼꦤꦼꦁꦔꦺ), never ga.
     - { find: "ngg", before: "\\+(an|ané|é|è|e|i|a|aké|aken|ipun|ana|en)(\\+|=|$)", to: "ngng" }
-    # -a after a vowel: ha (bisaa ꦧꦶꦱꦲ).
-    - { find: "\\+a", after: "{V}", before: "(\\+|=|$)", to: "ha" }
+    # -a after a: ha (bisaa ꦧꦶꦱꦲ); after another vowel it is ya or wa, as vowels in a row are (tukua ꦠꦸꦏꦸꦮ).
+    - { find: "\\+a", after: "a", before: "(\\+|=|$)", to: "ha" }
     - { find: "[\\+=]", to: "" }
     # A vowel that begins a word: ha. A nasal before a stop that begins one: ha with it (ndadi, mbuwang, nggawa, njaluk).
     - { find: "{V}", at: start, to: "h{V}" }
@@ -109,9 +109,10 @@ spell:
     - find: "(dh|th|ny|ng|[hncrkdtswlpjymgbfvz])"
       map: { dh: ꦝ, th: ꦛ, ny: ꦚ, ng: ꦔ, h: ꦲ, n: ꦤ, c: ꦕ, r: ꦫ, k: ꦏ, d: ꦢ, t: ꦠ, s: ꦱ, w: ꦮ, l: ꦭ, p: ꦥ, j: ꦗ, y: ꦪ,
              m: ꦩ, g: ꦒ, b: ꦧ, f: "ꦥ꦳", v: "ꦮ꦳", z: "ꦗ꦳" }
-    # re: keret after a consonant (kreteg), pa cerek elsewhere (arep); le after a consonant of the word: la with pepet
-    # (blenjani), nga lelet elsewhere (lemah, klelep).
-    - { find: "ꦫe", after: "{K}", to: "ꦽ" }
+    # re: keret after a consonant (kreteg), pa cerek elsewhere (arep), after an r or h that closes a syllable too (layar,
+    # wignyan: bayaren ꦧꦪꦂꦉꦤ꧀); le after a consonant of the word: la with pepet (blenjani), nga lelet elsewhere (lemah,
+    # klelep).
+    - { find: "ꦫe", after: "[ꦤꦕꦏꦢꦠꦱꦮꦭꦥꦝꦗꦪꦚꦩꦒꦧꦛꦔ]", to: "ꦽ" }
     - { find: "ꦫe", to: "ꦉ" }
     - { find: "ꦭe", after: "{K}", to: "ꦭꦼ" }
     - { find: "ꦭe", to: "ꦊ" }

@@ -7,9 +7,11 @@
   aksara Jawa: "the Latn orthography should be PUJL; the Java orthography should be Simplified (see the
   transliterasi library); the 'underlying' orthography should be jv-Java, but with U+200B separating words (which
   are not displayed in the text presented to the learner, as they break shaping)".
-- Built 2026-12-13: twelve units on the main track (A1 to early A2: 63 lessons, 661 sentences, twelve stories), a
-  closed-first track of twenty-one (cf01-cf11, 48 lessons and 404 sentences; cv01-cv10, 60 lessons, 572 sentences and
-  ten stories), an alphabet track of ten lessons (33 letters and signs, then the 22 pasangan); 407 lexemes. Every
+- Built 2026-12-13: fourteen units on the main track (A1 to early A2: 74 lessons, 735 sentences, fourteen stories), a
+  closed-first track of twenty-four (cf01-cf12, 51 lessons and 414 sentences; cv01-cv12, 71 lessons, 642 sentences and
+  twelve stories), an alphabet track of ten lessons (33 letters and signs, then the 22 pasangan); 448 lexemes. The
+  suffixes (u13, u14, cf12) were added the same day, at the owner's word ("You should model the suffixes. That's
+  important"). Every
   sentence, story line and lexeme is an LLM's draft awaiting a reviewer who speaks Javanese. No audio yet (below). The
   speech levels are [ADR 0175](0175-speech-levels.md).
 
@@ -99,12 +101,12 @@ speakers, in two orthographies, aksara first.**
   (and an elder's day, in krama inggil), the market, plans (when, where to, with whom), the passive, asking and
   telling (can, must, because), a visit (a guest, illness, having), what is around us (here and there, animals, the
   body, new and old), then times and the small words a main-track learner has not met yet (many, all, only, also,
-  then, for, the one that, don't); a story a unit, each line in the level its
+  then, for, the one that, don't), doing for others (the derived verbs and nouns) and commands; a story a unit, each line in the level its
   speaker uses to its listener (Budi greets Bu Wulan in krama alus, she answers in krama lugu, he turns to Sari in
   ngoko). A closed-first track (ADR 0162; docs/rules/jv-closed.md): the pronouns
   in every level, the demonstratives, the question words, the prepositions, the voice prefixes and suffixes, the
-  aspect words (wis, lagi, arep and their krama), the numbers and the conjunctions, eleven units over few open
-  words, then ten vocabulary units with the main track's lessons and stories. An alphabet track (units/abc.yaml,
+  aspect words (wis, lagi, arep and their krama), the numbers, the conjunctions and the commands, twelve units over
+  few open words, then twelve vocabulary units with the main track's lessons and stories. An alphabet track (units/abc.yaml,
   ADR 0088, 0133): six lessons of the carakan in its order with the sandhangan, then cakra, keret, pa cerek and nga
   lelet, then four of the pasangan; a sign taught on ꦏ and found wherever it stands (`scriptTrack.marks`, ADR 0169);
   each word with its PUJL reading.
@@ -129,20 +131,33 @@ speakers, in two orthographies, aksara first.**
   ꦠꦺꦃ tèh the taling tarung. A sign is now found on a letter that carries all of its marks, unless a sign of more
   marks taught by then takes them there: wong has the taling tarung alone, tèh the taling alone. No other course's
   track has a sign of two marks, and no other bundle changes.
+- **The suffixes: derived words, and commands** (docs/rules/jv.md). A word made with -i (the locative: nunggoni,
+  ngirimi), -aké and its krama -aken (the causative and benefactive: nukokaké, numbasaken) or -an (a noun: tulisan,
+  dolanan) is a lexeme of its own (the owner's ruling for derived words, ADR 0170): a composite of its base and a head
+  that `makes` its part of speech, its form what core makes of them, a level and a concept of its own (mènèhi,
+  nyukani, maringi, ngaturi: give to), the voices merging onto it as onto any verb (ditukokaké, dipuntumbasaken). The
+  vowel a suffix changes (tuku tukokaké, tunggu nunggoni, gawé nggawèkaké) is a phonology rule (`rule:jv-suffix-vowel`,
+  Horne 1961, § 13). Commands are bound lexemes of ngoko alone (krama has none, Horne § 19.10: mangga with the passive
+  or with a verb of no voice): `imp` (-a) onto a finished active verb, `imp.pass` (-en, -nen) bringing the passive
+  itself with no prefix; on a derived verb a rule rewrites the two suffixes as one (`rule:jv-imperative`: tukokna,
+  tunggonana, kirimana). A rule taken only inside derived words is theirs: core-cli's atoms find it, and nabu.gates
+  sets it aside as it does a rule of one lexeme (a learner learns each derived word whole), so no gate asks it. Not
+  built: a learner applying a suffix to a word the lexicon lacks, ka- and -in-, the irrealis beyond the command.
 - **ADR 0172 from the start:** every allomorph, rule branch and spelling rule the course writes stands on at least
   two words of each track's lessons (`nabu atoms`). A voice prefix has no form before a verb with no voice (lunga,
   turu: the allomorph `none`); such an allomorph is a gap, which core's `atomInventory` names apart (`gaps`): no word
   writes it, `nabu atoms` reports it as `gap`, and no gate asks for it.
-- **ADR 0173 from the start: a gate pool on both tracks.** 817 gate sentences (`gate: true`, on each unit's last
-  lesson), 379 on the main track and 438 on the closed-first track (258 in its closed phase, 180 in its vocabulary
+- **ADR 0173 from the start: a gate pool on both tracks.** 859 gate sentences (`gate: true`, on each unit's last
+  lesson), 400 on the main track and 459 on the closed-first track (258 in its closed phase, 201 in its vocabulary
   units), each a line of the generator's `specs/gates/<unit>.txt` spelled in every level it is right in, saying
   nothing a lesson, story line or other gate says (`gate.seen`) with nothing a lesson of its track has not used by then
   (`gate.new-part`). Every target the pool must hold (`nabu gates ../courses/jv`) has its two sentences, one a
   direction (`gate.missing`: none): each closed word; the voices on verbs no lesson writes with them (the lessons write
   methik, nampa and nampi, nyimpen, ngethok, mbuwang and mbucal, njaluk, nggoreng and masak in the passive alone, and a
   gate asks their active: each branch of `rule:jv-nasal` and the bare active's empty prefix on a verb not seen with
-  it); -é, -ipun, -ku and -mu on nouns not seen with them; and the aksara's spelling rules on words not seen spelled
-  that way (a final l or r doubled before -é and -ipun: sambelé, montoré). Drafts (`llm:claude@jv-gates-v1`), REVIEW.
+  it); -é, -ipun, -ku and -mu on nouns not seen with them; the commands on verbs not commanded (njupuka, gawanen); and
+  the aksara's spelling rules on words not seen spelled that way (a final l or r doubled before -é and -ipun: sambelé,
+  montoré; keret and nga lelet after a consonant: bayaren, cekelen). Drafts (`llm:claude@jv-gates-v1`), REVIEW.
 - **ADR 0171: nothing to compose yet.** The composer swaps a word whose head marks its values with bound lexemes
   (chg's subject and its verb's person). No Javanese head marks a dependent so: a verb says no person, number or
   gender of its subject, and a possessor is a clitic of its noun's own word (bukuku) or, in krama, a word that changes
@@ -157,7 +172,7 @@ speakers, in two orthographies, aksara first.**
   of any book. Robson and Wibisono's dictionary checks each word's level and gloss. Every sentence is an LLM's draft
   (`llm:claude@jv-draft-v1`, status draft); the course's generator (reference library, `nabu/notes/jv/generator`)
   writes the lexicon and every unit from one line a sentence and checks each token against the rules through
-  @nabu/core. The lexicon has 407 lexemes; the units 1,637 sentences, 817 gate sentences and 135 story lines.
+  @nabu/core. The lexicon has 448 lexemes; the units 1,791 sentences, 859 gate sentences and 155 story lines.
 
 ## Consequences
 
@@ -192,3 +207,18 @@ speakers, in two orthographies, aksara first.**
    where its subject (or owner) is honoured (Bapakku isih saré, ngoko alus). ADR 0171's composer could swap a subject
    together with its verb's counterpart, by `concept`, in the alus levels alone: a swap the merge does not make, since
    no bound lexeme carries the honour. Is it wanted for jv, beside or instead of question 5's card?
+
+## The owner's answers (2026-12-13)
+
+1. Tradisional: "no, we can skip tradisional for now". No `jv-Java/traditional`.
+2. é and è: "yes, they should be required". Built: jv-Latn/pujl's marks policy requires them (an accent left out,
+   added or traded is another vowel, as es's, ADR 0148).
+3. A voice: "let's try both, and see what sounds better". A bench of MMS-TTS's Javanese against OmniVoice cloning a
+   Javanese speaker, for the owner to hear; the course stays without clips until one is chosen.
+4. Dialects: "no, just standard, Central Javanese". No regional forms are accepted.
+5. The level card: "yes, that's a great idea". To build: a card that shows a sentence in one level and asks it in
+   another (its spec line's other spelling).
+6. Honour in composed sentences: "yes, exploring all of the levels is important". To build: the composer swaps a
+   subject with its verb's counterpart by `concept` in the alus levels.
+
+And: "You should model the suffixes. That's important." Built the same day (above: the suffixes).

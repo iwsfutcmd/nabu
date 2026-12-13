@@ -18,7 +18,8 @@
   and their krama), the aspect and modal words (wis, durung, lagi, isih, arep, bisa, kudu, gelem and theirs), the
   negations (ora, dudu, aja; mboten, sanès, sampun), the numbers and the conjunctions;
 - every bound lexeme: the active's nasal prefix (`av`), the passive's di- and dipun-, dak- and kok-, the definite -é
-  and -ipun, the possessors -ku and -mu;
+  and -ipun, the possessors -ku and -mu, the commands -a and -en, and the heads of derived words (-i, -aké, -aken,
+  -an: each derived word is a lexeme of its own, open, taught in the vocabulary phase);
 - 38 words counted with them as in the other closed-first tracks (`also`): the pronominal adverbs of place and manner
   (kéné, kono, kana, ngendi, piyé and their krama), the words of time (saiki, mengko, sésuk, wingi, kapan) and of
   degree and quantity (akèh, banget, mung), ana and wonten (there is), uga, banjur. Each is a word of its own in
@@ -26,9 +27,10 @@
 
 ## The track
 
-`courses/jv/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/jv/units/cf01.yaml` …
-`cf11.yaml`), 48 lessons and 404 sentences, no stories, and 258 gate sentences (ADR 0173). Written by the course's generator (reference library:
-`nabu/notes/jv/generator`: `gen.py <repo> closed-first` over `specs/cf01.txt` … `cf11.txt`, one line a sentence,
+`courses/jv/course.yaml` `tracks: [closed-first]`: twelve units of its own (`courses/jv/units/cf01.yaml` …
+`cf12.yaml`), 51 lessons and 414 sentences, no stories, and 258 gate sentences (ADR 0173). Written by the course's
+generator (reference library: `nabu/notes/jv/generator`: `gen.py <repo> closed-first` over `specs/cf01.txt` …
+`cf12.txt`, one line a sentence,
 written once by its concepts and spelled in each level it is taught in), which asks @nabu/core for every word
 (`realise-token`, `spell`) before it writes a unit. Every unit teaches its words in ngoko and krama together: a lesson
 that brings in aku brings in kula.
@@ -46,12 +48,14 @@ that brings in aku brings in kula.
 | cf09 | will, want to (arep, badhé); can (bisa, saged), must (kudu, kedah), willing (gelem, purun, kersa); don't (aja, sampun) |
 | cf10 | the bare active (tuku, tumbas); the passive di- (ngoko) and dipun- (krama); dak-, done by me, and kok-, done by you (ngoko) |
 | cf11 | and (lan), but (nanging), or (utawa, utawi), also (uga, ugi); because (amarga, amargi), if (yèn, menawi), then (banjur, lajeng); very (banget, sanget), only (mung, namung); who, which (sing, ingkang); for (kanggo, kangge) |
+| cf12 | commands, ngoko only: the active's -a (mangana, tukua) and the passive's -en, -nen (panganen, wacanen, tukunen); krama's mangga with the passive (mangga dipundhahar) |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): ten units, 60 lessons, 572 sentences and 180 gate
-sentences, the main track's lessons, each with the main track's story: cv01 greetings and the family (most of u01's lessons and
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): twelve units, 71 lessons, 642 sentences and 201
+gate sentences, the main track's lessons, each with the main track's story: cv01 greetings and the family (most of u01's lessons and
 u02's, u02's story), cv02 food and drink (u03), cv03 home and town (u04), cv04 the day (u05), cv05 the market (u06), cv06 plans
 (u07), cv07 done to it (u08), cv08 asking and telling and a visit (u09's and u10's lessons, u10's story), cv09 what is
-around us (u11), cv10 times and the small words (u12).
+around us (u11), cv10 times and the small words (u12), cv11 doing for others, the derived verbs and nouns (u13),
+cv12 commands on them (u14).
 
 The open words the closed phase needs (the compiler's `track.open-lexeme` list, 66): greetings and names, people and
 things (guru, murid, buku, tas, sekolah, omah and griya, pasar and peken), a few adjectives in both levels (cilik,
@@ -60,7 +64,8 @@ teka, rawuh; mangan, nedha, dhahar; turu, tilem, saré; maca, maos; tuku, tumbas
 
 ## Not taught yet
 
-- **The suffixes** -i, -aké (-aken), -an and -a: the applicative, the causative, the irrealis (docs/rules/jv.md).
+- **The irrealis -a** beyond the command, and the suffixes as rules a learner applies to a word never met with them
+  (each derived word is a lexeme, taught where a lesson writes it; docs/rules/jv.md).
 - **ka- and -in-**, the literary passive, and the passive with its agent named by déning (dipun- … déning).
 - **The reflexive and reciprocal** (dhéwé, piyambak; -an … -an), and the doubled verb with its changed vowel.
 - **Krama inggil's pronouns of the third person beside a name** (panjenenganipun Pak Lurah) and the address words

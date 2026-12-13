@@ -73,7 +73,10 @@ def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
     r = report("jv", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
     assert r.tracks == [MAIN, "closed-first"]
     voices = ("av", "di", "dipun", "dak", "kok")
-    assert r.gaps == {f"lexeme:{v}|before.class=no-voice" for v in voices}
+    # Nor has the passive's command (-en): a verb of no voice is its own (lunga!, never lungaen).
+    assert r.gaps == {f"lexeme:{v}|before.class=no-voice" for v in voices} | {
+        "lexeme:imp.pass|after.class=no-voice"
+    }
     for kind, atoms in r.atoms.items():
         for atom in atoms:
             want = ("gap",) if kind == "allomorph" and atom in r.gaps else ("ok", "-")
@@ -87,3 +90,7 @@ def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
         # verb's first sound.
         assert {f"rule:jv-nasal|{b}" for b in "bdgkpst"} <= gated
         assert "lexeme:av|before.class=bare-active" in gated
+        # A rule taken only inside derived words (ADR 0170: nukokaké, nunggoni, tukokna) is
+        # theirs: learned with each, never gated on a word of its own.
+        derived = {"rule:jv-suffix-vowel|u", "rule:jv-imperative|caus", "rule:jv-imperative|loc"}
+        assert derived <= set(t.own) and not derived & gated

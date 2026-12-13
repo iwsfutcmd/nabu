@@ -1,7 +1,7 @@
 # jv: Javanese
 
 A course in Javanese as Yogyakarta and Surakarta speak it (`jv-Java-ID`), for adult English speakers starting from
-nothing, A1 to early A2 in twelve units, in every speech level, in aksara Jawa and in Latin letters
+nothing, A1 to early A2 in fourteen units, in every speech level, in aksara Jawa and in Latin letters
 ([ADR 0174](../../docs/adr/0174-javanese.md) and [ADR 0175](../../docs/adr/0175-speech-levels.md), Proposed). This
 file is the brief the drafts were written from, brought up to what was built. Every sentence, story line and lexeme is
 an LLM's draft (`llm:claude@jv-draft-v1`, status draft) and compiles clean; [REVIEW.md](../REVIEW.md#jv-javanese)
@@ -17,7 +17,7 @@ The grammar and the words come from the library's books (facts only, never their
 definitions):
 
 - **W**: Wedhawati et al., *Tata Bahasa Jawa Mutakhir* (2001): the voices and their prefixes, the definite and
-  possessive suffixes, the speech levels.
+  possessive suffixes, the derivational suffixes (-i, -aké, -aken, -an), the speech levels.
 - **R&W**: Robson & Wibisono, *Javanese-English Dictionary* (2002): every word's speech level (ng, kr, ki, ka) and
   its counterparts in the others; the course's words were checked against its headwords.
 - Robson, *Javanese Grammar for Students* (1992), Horne, *Beginning Javanese* (1961), and Suharno, *A Descriptive
@@ -106,12 +106,14 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
 | u10 | A visit | at the door (kula nuwun, mangga), visiting, offering, taking leave |
 | u11 | Around us | here, there and over there (kéné, kono, kana; ngriki, ngriku, ngrika), animals, trees, stars and fire, the body, new and old |
 | u12 | All together | times of day and of the year, many and all, only and also, then, for, the one that, don't (aja, sampun), let's (ayo) |
+| u13 | For others | derived verbs in every level: -aké and -aken (nukokaké, numbasaken), -i (nunggoni, ngirimi; mènèhi, nyukani, maringi, ngaturi), -an nouns (tulisan, seratan, dolanan) |
+| u14 | Do it! | commands in ngoko: -a (mangana, tukua), -en (panganen, cekelen), -na and -ana on derived verbs (tukokna, tunggonana); krama's mangga with the passive or a verb of no voice |
 
-**Grammar words first** (ADR 0162; docs/rules/jv-closed.md): cf01 to cf11 teach the pronouns in every level, the
+**Grammar words first** (ADR 0162; docs/rules/jv-closed.md): cf01 to cf12 teach the pronouns in every level, the
 demonstratives, the possessives, where and the prepositions, going and coming, the aspect words and negation, the
-numbers, the time words, can and must, the passive's prefixes and the conjunctions over few open words (48 lessons,
-404 sentences, no stories); cv01 to cv10 then teach the main track's vocabulary with its lessons and stories (60
-lessons, 572 sentences, 10 stories).
+numbers, the time words, can and must, the passive's prefixes, the conjunctions and the commands over few open words
+(51 lessons, 414 sentences, no stories); cv01 to cv12 then teach the main track's vocabulary with its lessons and
+stories (71 lessons, 642 sentences, 12 stories).
 
 **Aksara Jawa** (units/abc.yaml, ADR 0088, 0133): ten lessons, 33 letters and signs and the 22 pasangan: the carakan
 in its order (ha na ca ra ka …) over four, with suku, wulu, taling and pangkon among them; then taling tarung, pepet,
@@ -125,16 +127,19 @@ before a pasangan (ADR 0174).
 
 ## Gate sentences
 
-The course finishes learning by gates (ADR 0173): 817 sentences no lesson shows, 379 on the main track and 438 on the
-closed-first track (258 in its closed phase, 180 in its vocabulary units), each on its unit's last lesson. Each says
+The course finishes learning by gates (ADR 0173): 859 sentences no lesson shows, 400 on the main track and 459 on the
+closed-first track (258 in its closed phase, 201 in its vocabulary units), each on its unit's last lesson. Each says
 with words the track has taught something no lesson, story line or other gate says, in each level it is right in. They
 ask what a learner can only show by using it on something new: every closed word (the pronouns, the numbers, the
 demonstratives, the conjunctions) in a sentence of its own; the voices on verbs no lesson writes with them (the
 nasal prefix on methik, nyimpen, ngethok, mbuwang, njaluk, nggoreng, masak and nampa, which the lessons write only in
-the passive; di-, dipun-, dak- and kok- on others); -é, -ipun, -ku and -mu on nouns no lesson writes with them; and the
+the passive; di-, dipun-, dak- and kok- on others); -é, -ipun, -ku and -mu on nouns no lesson writes with them; the
+commands -a and -en on verbs no lesson commands (njupuka, mlakua; gawanen, kumbahen, ombénen); and the
 aksara's spelling rules on words written that way for the first time (a consonant before a suffix, a vowel sign, the
-nasal before a stop at a word's start; a final l or r doubled before -é and -ipun: sambelé, montoré). `cd pipeline && uv run nabu gates ../courses/jv` measures the pool; the
-compiler's `gate.missing` finds none short. The generator writes them from its `specs/gates/<unit>.txt` (one line a
+nasal before a stop at a word's start; a final l or r doubled before -é and -ipun: sambelé, montoré; keret and nga
+lelet after a consonant: bayaren, pikiren, cekelen). A rule taken only inside derived words (the suffix's vowel,
+tukokaké, nunggoni) is theirs, and no gate asks it. `cd pipeline && uv run nabu gates ../courses/jv` measures the
+pool; the compiler's `gate.missing` finds none short. The generator writes them from its `specs/gates/<unit>.txt` (one line a
 sentence, as a lesson's; `llm:claude@jv-gates-v1`, status draft).
 
 ## Audio

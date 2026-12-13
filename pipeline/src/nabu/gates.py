@@ -20,6 +20,8 @@ Targets, per track, from the atoms report (nabu.atoms):
 - **A bound lexeme of one form** (`affix`: chg's ablative, uz's -chi): used productively, so
   gated as an atom is, on a new host (a word its paradigms merge it onto that no text of the
   track writes with it).
+- A rule's atom whose every host is one lexeme, or a derived word (a composite, ADR 0170), is
+  those lexemes' own: no new host can be found for it, since each is learned whole.
 - **A lexeme's atoms** (ADR 0173 §5): each lexeme the track introduces, zeros left out (never
   asked alone, ADR 0159) and bound lexemes (above); and a base's own allomorphs (chg män's
   meṉ-). Its gate needs no new host, only a sentence never seen. The closed-class ones
@@ -104,6 +106,9 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
     # A rule whose every host in the course is closed-class, or one lexeme, is no rule a learner
     # can carry to a word never seen with it: it is those lexemes' own (the fleeting n of ul, bu,
     # män and sän; su's fleeting y), gated with a closed lexeme, set aside with an open one.
+    # So is one taken only inside derived words (ADR 0170: composites, each learned whole as a
+    # lexeme of its own, its form what its parts make): jv's suffix vowel (nukokaké, nunggoni).
+    derived = {str(lx.id) for lx in lexicon.lexemes if lx.madeOf}
     hosts_of: dict[str, set[str]] = defaultdict(set)
     for atom, by_track in r.atoms.get("rule", {}).items():
         for h in by_track.values():
@@ -125,7 +130,7 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                     if every & r.introduced.get(track, set()):
                         t.closed_own.append(atom)
                     continue
-                if len(every) == 1:
+                if len(every) == 1 or (every and every <= derived):
                     t.own.append(atom)
                     continue
                 h = by_atom[atom].get(track) or Hosts()

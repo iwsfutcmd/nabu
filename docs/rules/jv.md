@@ -1,4 +1,4 @@
-# Rules in a lexicon: jv (Javanese), as built (2026-12-13)
+# Rules in a lexicon: jv (Javanese), as built (2026-12-13, the suffixes the same day)
 
 - Status: drafted with the course ([ADR 0174](../adr/0174-javanese.md)), written in the merge model from the start
   (ADR 0158, 0159), the speech levels as [ADR 0175](../adr/0175-speech-levels.md) states them; every line REVIEW.
@@ -13,17 +13,21 @@
 
 ## Counts
 
-- 407 lexemes (lexicons/jv/lexemes.yaml): 116 nouns, 98 verbs, 40 adjectives, 34 adverbs, 20 names, 20 numerals, 16
+- 448 lexemes (lexicons/jv/lexemes.yaml): 121 nouns, 128 verbs, 40 adjectives, 34 adverbs, 20 names, 20 numerals, 16
   pronouns, 13 interjections, 9 auxiliaries, 9 prepositions, 8 particles, 7 determiners, 4 subordinators and 4
-  coordinators. 9 bound lexemes: the active's nasal prefix `av`, the passives `di`, `dipun`, `dak` and `kok`, the
-  definite `e` and `ipun`, the possessors `ku` and `mu`. 8 phrases (`lexemes:` of free words, ADR 0170: matur nuwun,
-  sugeng énjing …). One entry lists a form the rules do not give (adol's passive stem dol, `status: listed`).
-- A speech level on 304 lexemes (`Polite`: 134 ngoko, 136 krama, 30 krama inggil, 4 krama andhap), the others said in
-  all four; 142 concepts link 303 of them (concept:eat: mangan, nedha, dhahar).
-- 1,637 sentences, 817 gate sentences (ADR 0173) and 135 story lines in 34 units; the compiler's token check realises
-  and spells all 8,892 word tokens of each orthography (`form.unaccounted`: none).
-- conformance/realise-jv.json (34 words the course writes) and spell-jv.json (64 spellings), written by the generator's
-  `vectors.py` from words written by hand and checked against what core gives and what the transliterator writes.
+  coordinators. 15 bound lexemes: the active's nasal prefix `av`, the passives `di`, `dipun`, `dak` and `kok`, the
+  definite `e` and `ipun`, the possessors `ku` and `mu`, the commands `imp` and `imp.pass`, and the heads of derived
+  words `i`, `ake`, `aken` and `an`. 31 derived words (ADR 0170: `lexemes: [base, head]`, below) and 8 phrases
+  (`lexemes:` of free words: matur nuwun, sugeng énjing …). One entry lists a form the rules do not give (adol's
+  passive stem dol, `status: listed`).
+- A speech level on 338 lexemes (`Polite`: 148 ngoko, 151 krama, 33 krama inggil, 6 krama andhap), the others said in
+  all four; 159 concepts link 341 of them (concept:eat: mangan, nedha, dhahar; concept:giveto: mènèhi, nyukani,
+  maringi, ngaturi).
+- 1,791 sentences, 859 gate sentences (ADR 0173) and 155 story lines in 39 units; the compiler's token check realises
+  and spells every word token of each orthography (`form.unaccounted`: none).
+- conformance/realise-jv.json (68 vectors: words the course writes, and words no level says) and spell-jv.json (108
+  spellings), written by the generator's `vectors.py` from words written by hand and checked against what core gives
+  and what the transliterator writes.
 
 ## The notation and the spellings
 
@@ -76,6 +80,23 @@ the rules read them, each with its condition.
   (my) or `mu` (your), ngoko only (bukuku, omahmu): krama says the pronoun after the noun (griya kula), as a word.
   Each is written by its one allomorph (as yue's 哋): a bound lexeme that writes nothing in any allomorph is a zero
   (`is_zero`), and a zero is never a part a card asks.
+- **Derived words** are lexemes of their own (the owner: a derived word's meaning is not wholly its parts'), each a
+  composite of its base and a head (ADR 0170: `lexemes: [tuku, ake]`), its form what core makes of them and its part of
+  speech the head's `makes`; it is learned whole, and takes the voices as any verb. The heads (Horne 1961, §§ 11, 13;
+  Wedhawati et al.): `i` (-ni after a vowel, -i after a consonant: the locative, nunggoni, ngirimi), `ake` (-kaké, -aké:
+  the causative and benefactive, nukokaké, nulisaké; ngoko) and its krama `aken` (-kaken, -aken: numbasaken; one
+  `concept:causative`), and `an` (-n after a vowel, -an after a consonant: a noun, tulisan, wacan, dolanan). Before
+  -ni, -kaké, -kaken, -nana, -kna and the noun's -n a last i is è, u o and é è (`rule:jv-suffix-vowel`, branches i, u,
+  e: nunggoni, tukokaké, nggawèkaké, mènèhi). A rule taken only inside derived words is theirs (nabu.gates: no gate
+  asks it on a word of its own). Levels pair as any lexemes: nukokaké and numbasaken share `concept:buyfor`, mènèhi,
+  nyukani, maringi and ngaturi `concept:giveto`; ningali and mirsani (see) are tingal + -i and pirsa + -i.
+- **Commands** are ngoko only (Horne § 19; krama has none of its own: mangga with the passive, mangga dipundhahar, or
+  with a verb of no voice, mangga lenggah). `imp` (-a) merges onto a finished active verb (`on: {complete: true,
+  lacks: [di, dipun, dak, kok]}`): mangana, tukua, mbukaka, muliha. `imp.pass` (-en, -nen after a vowel) brings the
+  passive itself and takes no prefix: panganen, wacanen, cekelen; it has no form after a verb of no voice (a gap), which
+  is its own command (lunga!). On a derived verb `rule:jv-imperative` rewrites the suffixes together: -i + -a or -en is
+  -ana, -ni + it -nana (kirimana, tunggonana); -aké + it -na, -kaké + it -kna (tulisna, tukokna, wacakna). In aksara,
+  -a after u is wa (tukua ꦠꦸꦏꦸꦮ, as the transliterator writes it) and after a ha.
 - No other rule: Javanese marks no person, number, tense or gender on a word; aspect and tense are words (wis, lagi,
   arep; sampun, saweg, badhé), and so are plural and number (akèh, kathah; a doubled noun).
 
@@ -99,7 +120,8 @@ forms said in no level included (ulamé for ulamipun, dipunwaca for diwaca): the
 
 - Which verbs are `bare-active` and `no-voice`, and the passive stems that are not the active's (adol, dol), are
   Claude's reading of Wedhawati et al. and Robson & Wibisono's headwords: REVIEW, each.
-- Not modelled yet: the suffixes -i, -aké (-aken), -an and -a (the applicative, the causative, the irrealis), the
-  nasal prefix with a suffix (nukokaké), ka- and -in- (the literary passive), krama's other affixes (dipun- and -ipun are the
-  only ones), and a doubled verb's changed vowel (mloka-mlaku). A sentence that needs one waits for it.
+- Not modelled yet: ka- and -in- (the literary passive), the irrealis -a beyond the command (the conditional, tukua
+  … mesthi …), -aké's and -i's other senses as rules a learner applies to a new word (each derived word is listed, so
+  a learner never builds one the lexicon lacks), krama's other affixes (dipun-, -ipun and -aken are the only ones), and
+  a doubled verb's changed vowel (mloka-mlaku). A sentence that needs one waits for it.
 - Tradisional (murda, mahaprana, swara: ADR 0174's question 2) has no profile.

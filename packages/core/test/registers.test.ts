@@ -77,9 +77,10 @@ describe("a word's forms, made only of lexemes said in a level in common (ADR 01
   });
 
   it("give a krama verb the krama passive, and no ngoko one", () => {
-    // Cells: active, passive, passive by me, passive by you.
-    expect(row("lexeme:maos")).toEqual(["maos", "dipunwaos", null, null]);
-    expect(row("lexeme:maca")).toEqual(["maca", "diwaca", "dakwaca", "kokwaca"]);
+    // Cells: the command of a verb of no voice (muliha), active, its command, passive, its command, passive by me,
+    // passive by you. The commands are ngoko alone (Horne § 19.10: krama says mangga with the passive).
+    expect(row("lexeme:maos")).toEqual([null, "maos", null, "dipunwaos", null, null, null]);
+    expect(row("lexeme:maca")).toEqual([null, "maca", "macaa", "diwaca", "wacanen", "dakwaca", "kokwaca"]);
   });
 
   it.each(["jv-Latn/pujl", "jv-Java/simplified"])("show no form said in no level among a tapped word's forms, though grading knows it, in %s", (orth) => {
