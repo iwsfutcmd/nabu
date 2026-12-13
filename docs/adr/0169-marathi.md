@@ -98,8 +98,8 @@ spellings are Claude's knowledge of the standard language, checked against the g
    Unicode clusters a sign with its consonant). श and ष are not stated until someone who knows is sure.
 2. The transcription: answered (the owner, 2026-12-13: "I agree on 15919 as said"). ISO 15919 as the word is said,
    as built (no unspoken schwa, ṁ for the anusvara: mulgā, karto), not letter by letter (mulagā) nor a popular
-   romanization (mulga). Its i/ī and u/ū still follow the spelling (pāṇī, gurū), though length is not contrastive
-   (question 1): unchanged unless the owner asks for one length.
+   romanization (mulga). Its i/ī and u/ū follow the spelling (pāṇī, gurū), length
+   specified though it is not contrastive (question 1; the owner, 2026-12-13: "with length specified").
 3. -ला on a person who is the object (मी राहुलला पाहिले) and the compound tenses (करत होतो, केले आहे) are not taught
    yet: which first?
 4. A voice: answered (the owner, 2026-12-03): OmniVoice's designed voices, above.
