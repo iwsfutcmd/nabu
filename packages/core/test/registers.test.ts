@@ -72,7 +72,7 @@ describe("a word's forms, made only of lexemes said in a level in common (ADR 01
     expect(row("lexeme:ulam")).toEqual([null, null, "ulamipun"]);
     expect(row("lexeme:omah")).toEqual(["omahku", "omahmu", "omahé"]);
     expect(row("lexeme:buku")).toEqual(["bukuku", "bukumu", "bukuné"]);
-    // Krama inggil is said in ngoko alus too, where the ngoko endings are.
+    // Krama inggil is said in every level (of someone spoken about), in ngoko with the ngoko endings.
     expect(row("lexeme:soca")).toEqual(["socaku", "socamu", "socané"]);
   });
 

@@ -23,7 +23,7 @@
 - A speech level on 338 lexemes (`Polite`: 148 ngoko, 151 krama, 33 krama inggil, 6 krama andhap), the others said in
   all four; 159 concepts link 341 of them (concept:eat: mangan, nedha, dhahar; concept:giveto: mènèhi, nyukani,
   maringi, ngaturi).
-- 1,791 sentences, 859 gate sentences (ADR 0173) and 155 story lines in 39 units; the compiler's token check realises
+- 1,705 sentences, 847 gate sentences (ADR 0173) and 155 story lines in 39 units; the compiler's token check realises
   and spells every word token of each orthography (`form.unaccounted`: none).
 - conformance/realise-jv.json (68 vectors: words the course writes, and words no level says) and spell-jv.json (108
   spellings), written by the generator's `vectors.py` from words written by hand and checked against what core gives
@@ -104,7 +104,9 @@ the rules read them, each with its condition.
 
 The four levels (ngoko lugu, ngoko alus, krama lugu, krama alus) are the language's `registers`; a lexeme's `Polite`
 (UD's feature) says where it is said (`scopes`: a ngoko word with a krama of its own in the ngoko levels, a krama word
-in the krama levels, krama inggil and krama andhap in the alus levels); one with none is said in all four. A bound
+in the krama levels, krama inggil and krama andhap in all four: someone spoken about is honoured in every level, the
+one spoken to in the alus levels alone, which the generator keeps and panjenengan's own `scope` says); one with none
+is said in all four. A bound
 lexeme states its own `scope` (di-, dak-, kok-, -é, -ku and -mu ngoko; dipun- and -ipun krama). A word is said where
 every lexeme it is made of is said: lexemes said in no level in common make no word (core `assess`, the error
 `scope`). So a krama noun's definite is -ipun alone (ulamipun, never ulamé), and -ku and -mu give it no form (krama

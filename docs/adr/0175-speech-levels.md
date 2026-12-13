@@ -13,9 +13,10 @@ Every Javanese sentence is said in a speech level (unggah-ungguh), chosen by who
 schools and the grammars (Wedhawati et al. 2001, the Balai Bahasa's reference grammar) teach four:
 
 - **ngoko lugu**, plain: to family, close friends, those younger;
-- **ngoko alus**, plain with honorifics: to someone close who is respected, or of someone respected (Bapak wis
-  kondur, "Father has come home": kondur, the krama inggil of mulih);
-- **krama lugu**, polite: to those older or less familiar, with no honorifics (Sampéyan badhé kesah dhateng pundi?);
+- **ngoko alus**, plain with honorifics for the one spoken to: to someone close who is respected (Panjenengan
+  wis kondur?, "Have you come home?": kondur, the krama inggil of mulih);
+- **krama lugu**, polite: to those older or less familiar, with no honorifics for them (Sampéyan badhé kesah
+  dhateng pundi?);
 - **krama alus**, polite with honorifics: to elders, teachers, strangers one respects (Panjenengan badhé tindak
   dhateng pundi?), the speaker humbling their own acts toward them (kula badhé matur, "I want to say [to you]").
 
@@ -32,8 +33,10 @@ its own, linked to its counterparts by a concept (`concept:eat`), and the level 
 - A word's level is UD's lexical feature `Polite` on its lexeme (`Infm` ngoko, `Form` krama, `Elev` krama inggil,
   `Humb` krama andhap), stored where the word has one; a word with none is said everywhere.
 - language.yaml's `scopes` says where each value is said (a new optional key of schemas/language.schema.json):
-  Infm in the ngoko levels, Form in the krama levels, Elev and Humb in the alus levels. A lexeme's scope is derived
-  from its feature, never stored (store little, derive much).
+  Infm in the ngoko levels, Form in the krama levels, Elev and Humb in all four (someone spoken about is honoured
+  in every level: the owner's answers, below). A lexeme's scope is derived from its feature, never stored (store
+  little, derive much), but where the lexeme says otherwise: panjenengan ("you", krama inggil) is said in the alus
+  levels alone, its entry's `scope`.
 - A concept links a word to its counterparts in the other levels (ADR 0145: `concept:eat`), so a reviewer, the
   Data page and feedback can find them. It has no learning state.
 - A bound lexeme of a level states its own `scope` (`registers`): -é, -ku, -mu, di-, dak- and kok- are said in the
@@ -42,7 +45,7 @@ its own, linked to its counterparts by a concept (`concept:eat`), and the level 
   merge refuses them (core `assess`, the error `scope`), as it refuses a lexeme whose `on` its host fails. So a cell
   takes the first merge that makes a word, and has no form where none does. ulam (krama) is ulamipun in the definite,
   never ulamé, and has no -ku or -mu: krama says ulam kula, a word apart. maos is dipunwaos in the passive, never
-  diwaos, and dak- and kok- make none of its cells: krama says kula waos. Krama inggil, said in ngoko alus too, takes
+  diwaos, and dak- and kok- make none of its cells: krama says kula waos. Krama inggil, said in ngoko too, takes
   the ngoko affixes there (socané, didhahar). A lexeme said everywhere constrains nothing. Vectors:
   conformance/realise-jv.json (`noun/e/krama-noun`, `verb/dak/krama-verb` and the like).
 
@@ -51,16 +54,19 @@ its own, linked to its counterparts by a concept (`concept:eat`), and the level 
 - A sentence carries a `{register: …}` tag for each level its text is right in (ADR 0147's tags). A course writes a
   line's meaning once and the generator writes it in each level the line is for; where two levels say it alike, it
   is one sentence tagged with both; a sentence right in all four carries no tag.
-- Ngoko alus is ngoko but for the honoured, so a line written for the unit's own levels (ngoko lugu, krama lugu,
-  krama alus) is taken for ngoko alus too where it reads there as in ngoko lugu, names no one honoured (bapak, ibu,
-  simbah, pak, bu) and says every word there. A line that names someone honoured is ngoko alus only where its spec
-  says so: its words for that person's acts may need krama inggil (Simbah wis sepuh, never tuwa). Of 1,637
-  sentences, 1,050 are tagged with two levels, 572 with one and 15 with none.
+- Ngoko alus is ngoko but for honour to the one spoken to, so a line written for the unit's own levels (ngoko
+  lugu, krama lugu, krama alus) is taken for ngoko alus too where it reads there as in ngoko lugu and says every
+  word there. Someone honoured who is spoken about (bapak, ibu, simbah, guru, pak, bu, or a pronoun marked so) is
+  honoured in every level: their acts and things take krama inggil in ngoko lugu as well (Bapakku lagi dhahar,
+  Simbah wis sepuh, never tuwa), so such a line is often one sentence for both ngoko levels. Of 1,705 sentences,
+  1,212 are tagged with two levels, 476 with one and 17 with none.
 - A story line says the level its speaker uses to its listener (`register` on the line, a new optional key of the
   course schema): Budi greets Bu Wulan in krama alus, she answers in krama lugu, he turns to Sari in ngoko.
 - **The compiler checks the words against the tags** (`register.scope`, an error, where a language states
   `scopes`): no word of a sentence or story line is said outside a level it is tagged with (aku in a krama
-  sentence, kondur in a ngoko lugu one).
+  sentence, nedha in a ngoko one). It cannot tell whom a krama inggil word honours (a word's level does not say):
+  that a ngoko lugu or krama lugu sentence honours no one spoken to is the generator's to keep, and a reviewer's to
+  check.
 
 **3. The prompt names the levels the answer is in.** Where the course teaches more than one register (the
 manifest's `registers`) and a sentence is not right in all of them, a card whose answer writes the sentence's words
@@ -104,7 +110,7 @@ word, so no "another sound" is said of it.
 
 ## Consequences
 
-- jv is the first course with speech levels; its 1,637 sentences, 817 gate sentences and 135 story lines are tagged
+- jv is the first course with speech levels; its 1,705 sentences, 847 gate sentences and 155 story lines are tagged
   by the generator.
   es, fa and uz keep their `register` tags as style notes, unshown (their courses teach no `registers`); apc's one
   register is never shown.
@@ -125,3 +131,24 @@ word, so no "another sound" is said of it.
    beside it ("ngoko lugu, as to a friend")?
 3. A card that gives a sentence in one level and asks for it in another ("say it to your teacher") is the exercise
    Javanese schools set most: wanted as a template of its own?
+
+## The owner's answers (2026-12-13)
+
+1. Krama lugu and krama inggil: "I'm not sure, check the references?" The references agree, and they settle more
+   than was asked:
+   - **Krama lugu has no krama inggil for the one spoken to.** Errington (1988, pp. 101-102) distinguishes krama
+     with honorifics for the addressee (mudhakrama, the course's krama alus) from krama without them (kramantara,
+     krama lugu), and ngoko with them (antyabasa, ngoko alus). The course wrote krama lugu so (Sampéyan nedha), and
+     still does.
+   - **Krama inggil for someone spoken about is said in every level.** Errington (1988, p. 89) and Horne (1961,
+     § 14.10) both state that honorifics for a respected person who is talked about are used whether the speaker
+     speaks ngoko or krama, and krama andhap for one's acts toward such a person likewise. What sets the alus levels
+     apart is honour for the one spoken to. So decision 1's scopes changed: Elev and Humb are said in all four
+     levels; panjenengan ("you") stays the alus levels' (its entry's `scope`); the third person's panjenengané is
+     ngoko's and panjenenganipun krama's. The generator honours someone spoken about (bapak, ibu, simbah, guru …, not
+     as a vocative) in every level, and the one spoken to in the alus levels alone: Bapakku lagi dhahar is ngoko
+     lugu as well as ngoko alus. Whether one's own family is honoured before an addressee of higher standing (a
+     courtesy some speakers keep: nedha, not dhahar, of one's own father to a superior) is not modelled (REVIEW).
+2. The prompt: "Mix them up. Start with level alone, then transition into situations (as to teach when to use which
+   level)." To build: a prompt names the level first, and later in the course the situation that calls for it.
+3. The level card: wanted (ADR 0174, question 5: "yes, that's a great idea"). To build.

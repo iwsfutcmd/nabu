@@ -335,45 +335,6 @@ sentences:
   node: jv.cv06.with
   tags:
   - {register: ngoko-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦥꦏ꧀\u200bꦧꦩ꧀ꦧꦁ\u200bꦠꦼꦏ\u200bꦱꦺꦱꦸꦏ꧀꧈"
-      tokens: [{surface: ꦥꦏ꧀, lexeme: pak, readings: {pujl: Pak}}, {surface: ꦧꦩ꧀ꦧꦁ, lexeme: bambang, readings: {pujl: Bambang}}, {surface: ꦠꦼꦏ, lexeme: teka, readings: {pujl: teka}}, {surface: ꦱꦺꦱꦸꦏ꧀, lexeme: sesuk,
-          readings: {pujl: sésuk}}]
-      reverse: "ꦥꦏ꧀\u200bꦧꦩ꧀ꦧꦁ\u200bꦠꦼꦏ\u200bꦱꦺꦱꦸꦏ꧀꧈\nꦱꦺꦱꦸꦏ꧀\u200bꦥꦏ꧀\u200bꦧꦩ꧀ꦧꦁ\u200bꦠꦼꦏ꧉\nꦥꦏ꧀\u200bꦱꦺꦱꦸꦏ꧀\u200bꦧꦩ꧀ꦧꦁ\u200bꦠꦼꦏ꧉"
-    jv-Latn/pujl:
-      text: Pak Bambang teka sésuk.
-      tokens: [{surface: Pak, lexeme: pak}, {surface: Bambang, lexeme: bambang}, {surface: teka, lexeme: teka}, {surface: sésuk, lexeme: sesuk}]
-      reverse: |-
-        Pak Bambang teka sésuk.
-        Sésuk Pak Bambang teka.
-        Pak sésuk Bambang teka.
-  translations:
-    en: (Mr|Pak) Bambang (is coming|will come|comes) tomorrow.
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.18
-  node: jv.cv06.with
-  tags:
-  - {register: krama-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦥꦏ꧀\u200bꦧꦩ꧀ꦧꦁ\u200bꦝꦠꦼꦁ\u200bꦧꦺꦤ꧀ꦗꦶꦁ꧉"
-      tokens: [{surface: ꦥꦏ꧀, lexeme: pak, readings: {pujl: Pak}}, {surface: ꦧꦩ꧀ꦧꦁ, lexeme: bambang, readings: {pujl: Bambang}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng.come, readings: {pujl: dhateng}}, {surface: ꦧꦺꦤ꧀ꦗꦶꦁ,
-          lexeme: benjing, readings: {pujl: bénjing}}]
-      reverse: "ꦥꦏ꧀\u200bꦧꦩ꧀ꦧꦁ\u200bꦝꦠꦼꦁ\u200bꦧꦺꦤ꧀ꦗꦶꦁ꧉\nꦧꦺꦤ꧀ꦗꦶꦁ\u200bꦥꦏ꧀\u200bꦧꦩ꧀ꦧꦁ\u200bꦝꦠꦼꦁ꧉\nꦥꦏ꧀\u200bꦧꦺꦤ꧀ꦗꦶꦁ\u200bꦧꦩ꧀ꦧꦁ\u200bꦝꦠꦼꦁ꧉"
-    jv-Latn/pujl:
-      text: Pak Bambang dhateng bénjing.
-      tokens: [{surface: Pak, lexeme: pak}, {surface: Bambang, lexeme: bambang}, {surface: dhateng, lexeme: dhateng.come}, {surface: bénjing, lexeme: benjing}]
-      reverse: |-
-        Pak Bambang dhateng bénjing.
-        Bénjing Pak Bambang dhateng.
-        Pak bénjing Bambang dhateng.
-  translations:
-    en: (Mr|Pak) Bambang (is coming|will come|comes) tomorrow.
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.19
-  node: jv.cv06.with
-  tags:
   - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
@@ -391,9 +352,10 @@ sentences:
   translations:
     en: (Mr|Pak) Bambang (is coming|will come|comes) tomorrow.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.20
+- id: s.cv06.18
   node: jv.cv06.with
   tags:
+  - {register: krama-lugu}
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
@@ -411,7 +373,7 @@ sentences:
   translations:
     en: (Mr|Pak) Bambang (is coming|will come|comes) tomorrow.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.21
+- id: s.cv06.19
   node: jv.cv06.back
   tags:
   - {register: ngoko-lugu}
@@ -430,7 +392,7 @@ sentences:
   translations:
     en: I('m| am) (inviting|asking) my friend to (go out|come out|hang out).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.22
+- id: s.cv06.20
   node: jv.cv06.back
   tags:
   - {register: krama-lugu}
@@ -449,7 +411,7 @@ sentences:
   translations:
     en: I('m| am) (inviting|asking) my friend to (go out|come out|hang out).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.23
+- id: s.cv06.21
   node: jv.cv06.back
   tags:
   - {register: ngoko-lugu}
@@ -466,7 +428,7 @@ sentences:
   translations:
     en: I('m| am|'ll| will) (inviting|invite) (Bu|Mrs|Ms) Wulan.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.24
+- id: s.cv06.22
   node: jv.cv06.back
   tags:
   - {register: krama-lugu}
@@ -483,7 +445,7 @@ sentences:
   translations:
     en: I('m| am|'ll| will) (inviting|invite) (Bu|Mrs|Ms) Wulan.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.25
+- id: s.cv06.23
   node: jv.cv06.back
   tags:
   - {register: ngoko-lugu}
@@ -503,7 +465,7 @@ sentences:
   translations:
     en: I('m| am) (leaving|setting off|going) now.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.26
+- id: s.cv06.24
   node: jv.cv06.back
   tags:
   - {register: krama-lugu}
@@ -523,7 +485,7 @@ sentences:
   translations:
     en: I('m| am) (leaving|setting off|going) now.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.27
+- id: s.cv06.25
   node: jv.cv06.back
   tags:
   - {register: ngoko-lugu}
@@ -541,7 +503,7 @@ sentences:
   translations:
     en: The train has (already |)(left|gone).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.28
+- id: s.cv06.26
   node: jv.cv06.back
   tags:
   - {register: krama-lugu}
@@ -559,7 +521,7 @@ sentences:
   translations:
     en: The train has (already |)(left|gone).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.29
+- id: s.cv06.27
   node: jv.cv06.weather
   tags:
   - {register: ngoko-lugu}
@@ -576,7 +538,7 @@ sentences:
   translations:
     en: (It's|Now it's|Now it is|It is) raining( now|).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.30
+- id: s.cv06.28
   node: jv.cv06.weather
   tags:
   - {register: krama-lugu}
@@ -593,7 +555,7 @@ sentences:
   translations:
     en: (It's|Now it's|Now it is|It is) raining( now|).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.31
+- id: s.cv06.29
   node: jv.cv06.weather
   tags:
   - {register: ngoko-lugu}
@@ -611,7 +573,7 @@ sentences:
   translations:
     en: (It's|It is) very hot today.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.32
+- id: s.cv06.30
   node: jv.cv06.weather
   tags:
   - {register: krama-lugu}
@@ -629,7 +591,7 @@ sentences:
   translations:
     en: (It's|It is) very hot today.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.33
+- id: s.cv06.31
   node: jv.cv06.weather
   tags:
   - {register: ngoko-lugu}
@@ -647,7 +609,7 @@ sentences:
   translations:
     en: The sun is (very|really|so) hot.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.34
+- id: s.cv06.32
   node: jv.cv06.weather
   tags:
   - {register: krama-lugu}
@@ -665,7 +627,7 @@ sentences:
   translations:
     en: The sun is (very|really|so) hot.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.35
+- id: s.cv06.33
   node: jv.cv06.weather
   tags:
   - {register: ngoko-lugu}
@@ -682,7 +644,7 @@ sentences:
   translations:
     en: (It'll|It will|It's going to|It is going to) rain tomorrow.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.36
+- id: s.cv06.34
   node: jv.cv06.weather
   tags:
   - {register: krama-lugu}
@@ -699,7 +661,7 @@ sentences:
   translations:
     en: (It'll|It will|It's going to|It is going to) rain tomorrow.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.37
+- id: s.cv06.35
   node: jv.cv06.weather
   tags:
   - {register: ngoko-lugu}
@@ -716,7 +678,7 @@ sentences:
   translations:
     en: (It's|It is) cold tonight.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.38
+- id: s.cv06.36
   node: jv.cv06.weather
   tags:
   - {register: krama-lugu}
@@ -733,7 +695,7 @@ sentences:
   translations:
     en: (It's|It is) cold tonight.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv06.39
+- id: s.cv06.37
   node: jv.cv06.weather
   gate: true
   tags:
@@ -752,7 +714,7 @@ sentences:
   translations:
     en: The rain is very heavy.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.40
+- id: s.cv06.38
   node: jv.cv06.weather
   gate: true
   tags:
@@ -771,7 +733,7 @@ sentences:
   translations:
     en: The rain is very heavy.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.41
+- id: s.cv06.39
   node: jv.cv06.weather
   gate: true
   tags:
@@ -789,7 +751,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (asked|invited|took) (Sari|Mbak Sari) (along|to come along|with him)|(Sari|Mbak Sari) (was|is|has been) (asked|invited) (along|to come along) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.42
+- id: s.cv06.40
   node: jv.cv06.weather
   gate: true
   tags:
@@ -807,7 +769,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (asked|invited|took) (Sari|Mbak Sari) (along|to come along|with him)|(Sari|Mbak Sari) (was|is|has been) (asked|invited) (along|to come along) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.43
+- id: s.cv06.41
   node: jv.cv06.weather
   gate: true
   tags:
@@ -826,7 +788,7 @@ sentences:
   translations:
     en: (My friend (asked|invited|took) (him|her) (along|to come along)|(He|She) (was|is|has been) (asked|invited) (along|to come along) by my friend).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.44
+- id: s.cv06.42
   node: jv.cv06.weather
   gate: true
   tags:
@@ -844,7 +806,7 @@ sentences:
   translations:
     en: (My friend (asked|invited|took) (him|her) (along|to come along)|(He|She) (was|is|has been) (asked|invited) (along|to come along) by my friend).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.45
+- id: s.cv06.43
   node: jv.cv06.weather
   gate: true
   tags:
@@ -862,7 +824,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (took|takes|is taking) the (child|kid) (along|with her)|The (child|kid) (was|is) (taken along|asked along|invited along) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.46
+- id: s.cv06.44
   node: jv.cv06.weather
   gate: true
   tags:
@@ -880,7 +842,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (took|takes|is taking) the (child|kid) (along|with her)|The (child|kid) (was|is) (taken along|asked along|invited along) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.47
+- id: s.cv06.45
   node: jv.cv06.weather
   gate: true
   tags:
@@ -899,7 +861,7 @@ sentences:
   translations:
     en: (My (father|dad) (took|takes|is taking|asked|invited) (Budi|Mas Budi) (along|with him|to come along)|(Budi|Mas Budi) (was|is) (taken along|asked along|invited along) by my (father|dad)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv06.48
+- id: s.cv06.46
   node: jv.cv06.weather
   gate: true
   tags:

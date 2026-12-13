@@ -295,39 +295,6 @@ sentences:
   node: jv.cv05.buy
   tags:
   - {register: ngoko-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦲꦶꦧꦸ\u200bꦠꦸꦏꦸ\u200bꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀\u200bꦭꦺꦴꦫꦺꦴ꧉"
-      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦠꦸꦏꦸ, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}], readings: {pujl: tuku}}, {surface: ꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀, lexeme: endhog, readings: {
-            pujl: endhog}}, {surface: ꦭꦺꦴꦫꦺꦴ, lexeme: loro, readings: {pujl: loro}}]
-      reverse: "ꦲꦶꦧꦸ\u200bꦠꦸꦏꦸ\u200bꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀\u200bꦭꦺꦴꦫꦺꦴ꧉"
-    jv-Latn/pujl:
-      text: Ibu tuku endhog loro.
-      tokens: [{surface: Ibu, lexeme: ibu}, {surface: tuku, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}]}, {surface: endhog, lexeme: endhog}, {surface: loro, lexeme: loro}]
-      reverse: Ibu tuku endhog loro.
-  translations:
-    en: (Mother|Mum|Mom) (is buying|buys|bought) two eggs.
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.16
-  node: jv.cv05.buy
-  tags:
-  - {register: krama-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦲꦶꦧꦸ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦠꦶꦒꦤ꧀\u200bꦏꦭꦶꦃ꧉"
-      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}], readings: {pujl: tumbas}}, {surface: ꦠꦶꦒꦤ꧀, lexeme: tigan, readings: {
-            pujl: tigan}}, {surface: ꦏꦭꦶꦃ, lexeme: kalih, readings: {pujl: kalih}}]
-      reverse: "ꦲꦶꦧꦸ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦠꦶꦒꦤ꧀\u200bꦏꦭꦶꦃ꧉"
-    jv-Latn/pujl:
-      text: Ibu tumbas tigan kalih.
-      tokens: [{surface: Ibu, lexeme: ibu}, {surface: tumbas, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}]}, {surface: tigan, lexeme: tigan}, {surface: kalih, lexeme: kalih}]
-      reverse: Ibu tumbas tigan kalih.
-  translations:
-    en: (Mother|Mum|Mom) (is buying|buys|bought) two eggs.
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.17
-  node: jv.cv05.buy
-  tags:
   - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
@@ -342,9 +309,10 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (is buying|buys|bought) two eggs.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.18
+- id: s.cv05.16
   node: jv.cv05.buy
   tags:
+  - {register: krama-lugu}
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
@@ -359,7 +327,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (is buying|buys|bought) two eggs.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.19
+- id: s.cv05.17
   node: jv.cv05.buy
   tags:
   - {register: ngoko-lugu}
@@ -377,7 +345,7 @@ sentences:
   translations:
     en: (He|She) (sells|is selling) bananas.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.20
+- id: s.cv05.18
   node: jv.cv05.buy
   tags:
   - {register: krama-lugu}
@@ -395,7 +363,7 @@ sentences:
   translations:
     en: (He|She) (sells|is selling) bananas.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.21
+- id: s.cv05.19
   node: jv.cv05.buy
   tags:
   - {register: ngoko-lugu}
@@ -413,7 +381,7 @@ sentences:
   translations:
     en: I (buy|am buying|'ll buy|will buy) three (oranges|mandarins).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.22
+- id: s.cv05.20
   node: jv.cv05.buy
   tags:
   - {register: krama-lugu}
@@ -431,7 +399,7 @@ sentences:
   translations:
     en: I (buy|am buying|'ll buy|will buy) three (oranges|mandarins).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.23
+- id: s.cv05.21
   node: jv.cv05.price
   tags:
   - {register: ngoko-lugu}
@@ -448,7 +416,7 @@ sentences:
   translations:
     en: (That's|It's|That is|It is) (very|too|so) expensive!
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.24
+- id: s.cv05.22
   node: jv.cv05.price
   tags:
   - {register: krama-lugu}
@@ -465,7 +433,7 @@ sentences:
   translations:
     en: (That's|It's|That is|It is) (very|too|so) expensive!
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.25
+- id: s.cv05.23
   node: jv.cv05.price
   tags:
   - {register: ngoko-lugu}
@@ -482,7 +450,7 @@ sentences:
   translations:
     en: The (shirt|clothes) (is|are) expensive.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.26
+- id: s.cv05.24
   node: jv.cv05.price
   tags:
   - {register: krama-lugu}
@@ -499,7 +467,7 @@ sentences:
   translations:
     en: The (shirt|clothes) (is|are) expensive.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.27
+- id: s.cv05.25
   node: jv.cv05.price
   tags:
   - {register: ngoko-lugu}
@@ -516,7 +484,7 @@ sentences:
   translations:
     en: The shoes are cheap.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.28
+- id: s.cv05.26
   node: jv.cv05.price
   tags:
   - {register: krama-lugu}
@@ -533,7 +501,7 @@ sentences:
   translations:
     en: The shoes are cheap.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.29
+- id: s.cv05.27
   node: jv.cv05.pay
   tags:
   - {register: ngoko-lugu}
@@ -550,7 +518,7 @@ sentences:
   translations:
     en: I('ll| will|) pay.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.30
+- id: s.cv05.28
   node: jv.cv05.pay
   tags:
   - {register: krama-lugu}
@@ -567,7 +535,7 @@ sentences:
   translations:
     en: I('ll| will|) pay.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.31
+- id: s.cv05.29
   node: jv.cv05.pay
   tags:
   - {register: ngoko-lugu}
@@ -585,7 +553,7 @@ sentences:
   translations:
     en: I(|'ll| will) (choose|take|pick) this (shirt|one).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.32
+- id: s.cv05.30
   node: jv.cv05.pay
   tags:
   - {register: krama-lugu}
@@ -603,7 +571,7 @@ sentences:
   translations:
     en: I(|'ll| will) (choose|take|pick) this (shirt|one).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.33
+- id: s.cv05.31
   node: jv.cv05.pay
   tags:
   - {register: ngoko-lugu}
@@ -621,7 +589,7 @@ sentences:
   translations:
     en: I(|'ll| will) pay five thousand(| rupiah).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.34
+- id: s.cv05.32
   node: jv.cv05.pay
   tags:
   - {register: krama-lugu}
@@ -639,7 +607,7 @@ sentences:
   translations:
     en: I(|'ll| will) pay five thousand(| rupiah).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.35
+- id: s.cv05.33
   node: jv.cv05.pay
   tags:
   - {register: ngoko-lugu}
@@ -656,7 +624,7 @@ sentences:
   translations:
     en: Who( is|'s) (paying|going to pay)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.36
+- id: s.cv05.34
   node: jv.cv05.pay
   tags:
   - {register: krama-lugu}
@@ -673,7 +641,7 @@ sentences:
   translations:
     en: Who( is|'s) (paying|going to pay)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv05.37
+- id: s.cv05.35
   node: jv.cv05.pay
   gate: true
   tags:
@@ -692,7 +660,7 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (pay|paying|paid) ten thousand.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.38
+- id: s.cv05.36
   node: jv.cv05.pay
   gate: true
   tags:
@@ -711,7 +679,7 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (pay|paying|paid) ten thousand.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.39
+- id: s.cv05.37
   node: jv.cv05.pay
   gate: true
   tags:
@@ -730,7 +698,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (chose|chooses|is choosing|has chosen) the (shirt|clothes)|The (shirt|clothes) (was|were|is|are|has been|have been) (chosen|being chosen) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.40
+- id: s.cv05.38
   node: jv.cv05.pay
   gate: true
   tags:
@@ -749,7 +717,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (chose|chooses|is choosing|has chosen) the (shirt|clothes)|The (shirt|clothes) (was|were|is|are|has been|have been) (chosen|being chosen) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.41
+- id: s.cv05.39
   node: jv.cv05.pay
   gate: true
   tags:
@@ -768,7 +736,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (chose|chooses|is choosing|has chosen) the bag|The bag (was|is|has been) (chosen|being chosen) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.42
+- id: s.cv05.40
   node: jv.cv05.pay
   gate: true
   tags:
@@ -787,7 +755,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (chose|chooses|is choosing|has chosen) the bag|The bag (was|is|has been) (chosen|being chosen) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.43
+- id: s.cv05.41
   node: jv.cv05.pay
   gate: true
   tags:
@@ -805,7 +773,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (bought|buys|is buying|has bought) the (shirt|clothes)|The (shirt|clothes) (was|were|is|are|has been|have been) (bought|being bought) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.44
+- id: s.cv05.42
   node: jv.cv05.pay
   gate: true
   tags:
@@ -823,7 +791,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (bought|buys|is buying|has bought) the (shirt|clothes)|The (shirt|clothes) (was|were|is|are|has been|have been) (bought|being bought) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.45
+- id: s.cv05.43
   node: jv.cv05.pay
   gate: true
   tags:
@@ -842,7 +810,7 @@ sentences:
   translations:
     en: I (have no|haven't got any|don't have any|do not have any) money.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.46
+- id: s.cv05.44
   node: jv.cv05.pay
   gate: true
   tags:
@@ -861,7 +829,7 @@ sentences:
   translations:
     en: I (have no|haven't got any|don't have any|do not have any) money.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.47
+- id: s.cv05.45
   node: jv.cv05.pay
   gate: true
   tags:
@@ -879,7 +847,7 @@ sentences:
   translations:
     en: What (are you buying|did you buy|do you buy)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.48
+- id: s.cv05.46
   node: jv.cv05.pay
   gate: true
   tags:
@@ -897,7 +865,7 @@ sentences:
   translations:
     en: What (are you buying|did you buy|do you buy)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.49
+- id: s.cv05.47
   node: jv.cv05.pay
   gate: true
   tags:
@@ -915,7 +883,7 @@ sentences:
   translations:
     en: What (are you buying|did you buy|do you buy)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.50
+- id: s.cv05.48
   node: jv.cv05.pay
   gate: true
   tags:
@@ -933,7 +901,7 @@ sentences:
   translations:
     en: What (are you buying|did you buy|do you buy)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.51
+- id: s.cv05.49
   node: jv.cv05.pay
   gate: true
   tags:
@@ -952,7 +920,7 @@ sentences:
   translations:
     en: (How much is the (shirt|top)|How much does the (shirt|top) cost)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv05.52
+- id: s.cv05.50
   node: jv.cv05.pay
   gate: true
   tags:

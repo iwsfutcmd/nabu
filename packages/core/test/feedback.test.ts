@@ -101,7 +101,7 @@ describe("what a wrong answer marks (P3)", () => {
 
   it("aksara Jawa comes back as it was typed, its words run together and the slipped one marked (ADR 0174)", () => {
     const jv = loadCourse("jv");
-    const ex = typed(jv, "s.u09.28");
+    const ex = typed(jv, "s.u09.26"); // Punapa panjenengan saged rawuh bénjing?
     // saged typed saget, the learner's words run together as Simplified writes them.
     const text = surfaceOf(ex.canonical).replace("\uA9B1\uA992\uA9BC\uA9A2\uA9C0", "\uA9B1\uA992\uA9BC\uA9A0\uA9C0");
     const o = gradeExercise(ex, { tag: "text", text }, createGrader(jv));

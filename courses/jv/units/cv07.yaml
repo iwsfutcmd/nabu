@@ -661,6 +661,7 @@ sentences:
   node: jv.cv07.passive
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦏꦩꦂꦫꦺ\u200bꦢꦶꦱꦥꦸ\u200bꦲꦶꦧꦸ꧉"
@@ -696,41 +697,6 @@ sentences:
   node: jv.cv07.passive
   tags:
   - {register: ngoko-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦏꦺꦴꦥꦶꦤꦺ\u200bꦢꦶꦪꦺꦴꦩ꧀ꦧꦺ\u200bꦧꦥꦏ꧀ꦏꦸ꧉"
-      tokens: [{surface: ꦏꦺꦴꦥꦶꦤꦺ, lexemes: [{lexeme: kopi, base: true}, {lexeme: e}], readings: {pujl: kopiné}}, {surface: ꦢꦶꦪꦺꦴꦩ꧀ꦧꦺ, lexemes: [{lexeme: di}, {lexeme: ngombe, base: true}], readings: {pujl: diombé}},
-        {surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}]
-      reverse: "ꦏꦺꦴꦥꦶꦤꦺ\u200bꦢꦶꦪꦺꦴꦩ꧀ꦧꦺ\u200bꦧꦥꦏ꧀ꦏꦸ꧉"
-    jv-Latn/pujl:
-      text: Kopiné diombé bapakku.
-      tokens: [{surface: Kopiné, lexemes: [{lexeme: kopi, base: true}, {lexeme: e}]}, {surface: diombé, lexemes: [{lexeme: di}, {lexeme: ngombe, base: true}]}, {surface: bapakku, lexemes: [{lexeme: bapak,
-              surface: bapak, base: true}, {lexeme: ku, surface: ku}]}]
-      reverse: Kopiné diombé bapakku.
-  translations:
-    en: (My (father|dad) (drank|drinks|is drinking) the coffee|The coffee (was|is) (drunk|being drunk) by my (father|dad)).
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.37
-  node: jv.cv07.passive
-  tags:
-  - {register: krama-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀\u200bꦢꦶꦥꦸꦤꦺꦴꦩ꧀ꦧꦺ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ꧉"
-      tokens: [{surface: ꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: kopi, base: true}, {lexeme: ipun}], readings: {pujl: kopinipun}}, {surface: ꦢꦶꦥꦸꦤꦺꦴꦩ꧀ꦧꦺ, lexemes: [{lexeme: dipun}, {lexeme: ngombe, base: true}],
-          readings: {pujl: dipunombé}}, {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}]
-      reverse: "ꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀\u200bꦢꦶꦥꦸꦤꦺꦴꦩ꧀ꦧꦺ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ꧉"
-    jv-Latn/pujl:
-      text: Kopinipun dipunombé bapak kula.
-      tokens: [{surface: Kopinipun, lexemes: [{lexeme: kopi, base: true}, {lexeme: ipun}]}, {surface: dipunombé, lexemes: [{lexeme: dipun}, {lexeme: ngombe, base: true}]}, {surface: bapak, lexeme: bapak},
-        {surface: kula, lexeme: kula}]
-      reverse: Kopinipun dipunombé bapak kula.
-  translations:
-    en: (My (father|dad) (drank|drinks|is drinking) the coffee|The coffee (was|is) (drunk|being drunk) by my (father|dad)).
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.38
-  node: jv.cv07.passive
-  tags:
   - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
@@ -746,9 +712,10 @@ sentences:
   translations:
     en: (My (father|dad) (drank|drinks|is drinking) the coffee|The coffee (was|is) (drunk|being drunk) by my (father|dad)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.39
+- id: s.cv07.37
   node: jv.cv07.passive
   tags:
+  - {register: krama-lugu}
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
@@ -764,7 +731,7 @@ sentences:
   translations:
     en: (My (father|dad) (drank|drinks|is drinking) the coffee|The coffee (was|is) (drunk|being drunk) by my (father|dad)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.40
+- id: s.cv07.38
   node: jv.cv07.passive2
   tags:
   - {register: ngoko-lugu}
@@ -782,7 +749,7 @@ sentences:
   translations:
     en: (Sari (picked|picks|is picking|has picked) the flower|The flower (was|is|has been) (picked|being picked) by Sari).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.41
+- id: s.cv07.39
   node: jv.cv07.passive2
   tags:
   - {register: krama-lugu}
@@ -800,7 +767,7 @@ sentences:
   translations:
     en: (Sari (picked|picks|is picking|has picked) the flower|The flower (was|is|has been) (picked|being picked) by Sari).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.42
+- id: s.cv07.40
   node: jv.cv07.passive2
   tags:
   - {register: ngoko-lugu}
@@ -818,7 +785,7 @@ sentences:
   translations:
     en: (Budi (received|receives|has received|got) the letter|The letter (was|is|has been) received by Budi).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.43
+- id: s.cv07.41
   node: jv.cv07.passive2
   tags:
   - {register: krama-lugu}
@@ -836,10 +803,11 @@ sentences:
   translations:
     en: (Budi (received|receives|has received|got) the letter|The letter (was|is|has been) received by Budi).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.44
+- id: s.cv07.42
   node: jv.cv07.passive2
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦝꦸꦮꦶꦠ꧀ꦠꦺ\u200bꦢꦶꦱꦶꦩ꧀ꦥꦼꦤ꧀\u200bꦲꦶꦧꦸ꧉"
@@ -853,7 +821,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (keeps|kept|puts away|put away|is keeping) the money|The money (is|was) (kept|put away) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.45
+- id: s.cv07.43
   node: jv.cv07.passive2
   tags:
   - {register: krama-lugu}
@@ -871,10 +839,11 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (keeps|kept|puts away|put away|is keeping) the money|The money (is|was) (kept|put away) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.46
+- id: s.cv07.44
   node: jv.cv07.passive2
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦫꦺꦴꦠꦶꦤꦺ\u200bꦢꦶꦏꦼꦛꦺꦴꦏ꧀\u200bꦧꦥꦏ꧀ꦏꦸ꧉"
@@ -889,7 +858,7 @@ sentences:
   translations:
     en: (My (father|dad) (cut|cuts|is cutting|has cut) the bread|The bread (was|is|has been) (cut|being cut) by my (father|dad)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.47
+- id: s.cv07.45
   node: jv.cv07.passive2
   tags:
   - {register: krama-lugu}
@@ -908,10 +877,11 @@ sentences:
   translations:
     en: (My (father|dad) (cut|cuts|is cutting|has cut) the bread|The bread (was|is|has been) (cut|being cut) by my (father|dad)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.48
+- id: s.cv07.46
   node: jv.cv07.passive3
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦏꦺꦴꦫꦤ꧀ꦤꦺ\u200bꦢꦶꦧꦸꦮꦁ\u200bꦲꦶꦧꦸ꧉"
@@ -925,7 +895,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (threw|throws|is throwing|has thrown) (the newspaper away|away the newspaper|the newspaper out)|The newspaper (was|is|has been) (thrown away|thrown out|being thrown away) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.49
+- id: s.cv07.47
   node: jv.cv07.passive3
   tags:
   - {register: krama-lugu}
@@ -943,10 +913,11 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (threw|throws|is throwing|has thrown) (the newspaper away|away the newspaper|the newspaper out)|The newspaper (was|is|has been) (thrown away|thrown out|being thrown away) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.50
+- id: s.cv07.48
   node: jv.cv07.passive3
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦮꦏ꧀ꦏꦺ\u200bꦢꦶꦒꦺꦴꦉꦁ\u200bꦲꦶꦧꦸ꧉"
@@ -960,7 +931,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (fried|fries|is frying|has fried) the fish|The fish (was|is|has been) (fried|being fried) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.51
+- id: s.cv07.49
   node: jv.cv07.passive3
   tags:
   - {register: krama-lugu}
@@ -978,10 +949,11 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (fried|fries|is frying|has fried) the fish|The fish (was|is|has been) (fried|being fried) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.52
+- id: s.cv07.50
   node: jv.cv07.passive3
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦱꦼꦒꦤꦺ\u200bꦢꦶꦩꦱꦏ꧀\u200bꦲꦶꦧꦸ꧉"
@@ -995,7 +967,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (cooked|cooks|is cooking|has cooked) the rice|The rice (was|is|has been) (cooked|being cooked) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.53
+- id: s.cv07.51
   node: jv.cv07.passive3
   tags:
   - {register: krama-lugu}
@@ -1013,7 +985,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (cooked|cooks|is cooking|has cooked) the rice|The rice (was|is|has been) (cooked|being cooked) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.54
+- id: s.cv07.52
   node: jv.cv07.passive3
   tags:
   - {register: ngoko-lugu}
@@ -1031,7 +1003,7 @@ sentences:
   translations:
     en: (My (younger|little) (brother|sister) (asked for|asks for|is asking for|wanted) the money|The money (was|is) (asked for|wanted) by my (younger|little) (brother|sister)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.55
+- id: s.cv07.53
   node: jv.cv07.bymeyou
   tags:
   - {register: ngoko-lugu}
@@ -1048,7 +1020,7 @@ sentences:
   translations:
     en: (I('ll| will|) send|I sent) the letter.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.56
+- id: s.cv07.54
   node: jv.cv07.bymeyou
   tags:
   - {register: ngoko-lugu}
@@ -1065,7 +1037,7 @@ sentences:
   translations:
     en: (Did you buy|Are you buying|Have you bought) the (shirt|clothes)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.57
+- id: s.cv07.55
   node: jv.cv07.bymeyou
   tags:
   - {register: ngoko-lugu}
@@ -1081,7 +1053,7 @@ sentences:
   translations:
     en: (Did you eat|Are you eating|Have you eaten) the rice?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.58
+- id: s.cv07.56
   node: jv.cv07.bymeyou
   tags:
   - {register: ngoko-lugu}
@@ -1098,7 +1070,7 @@ sentences:
   translations:
     en: (I('ll| will|) (close|shut)|I closed) the door.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv07.59
+- id: s.cv07.57
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1117,7 +1089,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (picks|is picking|picked) a flower.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.60
+- id: s.cv07.58
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1136,7 +1108,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (picks|is picking|picked) a flower.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.61
+- id: s.cv07.59
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1155,7 +1127,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (picks|is picking|picked) (oranges|an orange).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.62
+- id: s.cv07.60
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1174,11 +1146,12 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (picks|is picking|picked) (oranges|an orange).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.63
+- id: s.cv07.61
   node: jv.cv07.bymeyou
   gate: true
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦧꦸ\u200bꦤꦩ꧀ꦥ\u200bꦭꦪꦁ꧉"
@@ -1192,7 +1165,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (receives|received|gets|got) a letter.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.64
+- id: s.cv07.62
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1211,7 +1184,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (receives|received|gets|got) a letter.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.65
+- id: s.cv07.63
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1230,7 +1203,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (receives|received|gets|got) (money|some money).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.66
+- id: s.cv07.64
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1249,7 +1222,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (receives|received|gets|got) (money|some money).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.67
+- id: s.cv07.65
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1269,7 +1242,7 @@ sentences:
   translations:
     en: ((Did|Do) you (receive|get)|Have you (received|got)) a letter?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.68
+- id: s.cv07.66
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1289,7 +1262,7 @@ sentences:
   translations:
     en: ((Did|Do) you (receive|get)|Have you (received|got)) a letter?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.69
+- id: s.cv07.67
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1309,7 +1282,7 @@ sentences:
   translations:
     en: ((Did|Do) you (receive|get)|Have you (received|got)) a letter?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.70
+- id: s.cv07.68
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1329,7 +1302,7 @@ sentences:
   translations:
     en: ((Did|Do) you (receive|get)|Have you (received|got)) a letter?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.71
+- id: s.cv07.69
   node: jv.cv07.bymeyou
   gate: true
   forms:
@@ -1345,7 +1318,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (keeps|is keeping|kept|puts away|put away) the (books|book).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.72
+- id: s.cv07.70
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1364,7 +1337,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (keeps|is keeping|kept|puts away|put away) the money.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.73
+- id: s.cv07.71
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1383,7 +1356,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (keeps|is keeping|kept|puts away|put away) the money.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.74
+- id: s.cv07.72
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1401,7 +1374,7 @@ sentences:
   translations:
     en: What (are you keeping|do you keep|are you putting away|did you put away)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.75
+- id: s.cv07.73
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1419,7 +1392,7 @@ sentences:
   translations:
     en: What (are you keeping|do you keep|are you putting away|did you put away)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.76
+- id: s.cv07.74
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1437,7 +1410,7 @@ sentences:
   translations:
     en: What (are you keeping|do you keep|are you putting away|did you put away)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.77
+- id: s.cv07.75
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1455,13 +1428,9 @@ sentences:
   translations:
     en: What (are you keeping|do you keep|are you putting away|did you put away)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.78
+- id: s.cv07.76
   node: jv.cv07.bymeyou
   gate: true
-  tags:
-  - {register: ngoko-lugu}
-  - {register: krama-lugu}
-  - {register: krama-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦧꦸ\u200bꦔꦼꦛꦺꦴꦏ꧀\u200bꦫꦺꦴꦠꦶ꧉"
@@ -1475,7 +1444,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (cuts|is cutting|cut) the bread.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.79
+- id: s.cv07.77
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1494,7 +1463,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (cuts|is cutting|cut) the (orange|oranges).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.80
+- id: s.cv07.78
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1513,7 +1482,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (cuts|is cutting|cut) the (orange|oranges).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.81
+- id: s.cv07.79
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1531,7 +1500,7 @@ sentences:
   translations:
     en: What (are you cutting|do you cut|did you cut)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.82
+- id: s.cv07.80
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1549,7 +1518,7 @@ sentences:
   translations:
     en: What (are you cutting|do you cut|did you cut)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.83
+- id: s.cv07.81
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1567,7 +1536,7 @@ sentences:
   translations:
     en: What (are you cutting|do you cut|did you cut)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.84
+- id: s.cv07.82
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1585,7 +1554,7 @@ sentences:
   translations:
     en: What (are you cutting|do you cut|did you cut)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.85
+- id: s.cv07.83
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1604,7 +1573,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (pours|poured|throws|threw) (the water away|away the water|the water out|out the water).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.86
+- id: s.cv07.84
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1623,7 +1592,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (pours|poured|throws|threw) (the water away|away the water|the water out|out the water).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.87
+- id: s.cv07.85
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1642,7 +1611,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (throws|is throwing|threw) (the newspaper away|away the newspaper|the newspaper out|out the newspaper).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.88
+- id: s.cv07.86
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1661,7 +1630,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (throws|is throwing|threw) (the newspaper away|away the newspaper|the newspaper out|out the newspaper).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.89
+- id: s.cv07.87
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1679,7 +1648,7 @@ sentences:
   translations:
     en: What (are you throwing (away|out)|did you throw (away|out)|do you throw (away|out))?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.90
+- id: s.cv07.88
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1697,7 +1666,7 @@ sentences:
   translations:
     en: What (are you throwing (away|out)|did you throw (away|out)|do you throw (away|out))?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.91
+- id: s.cv07.89
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1715,7 +1684,7 @@ sentences:
   translations:
     en: What (are you throwing (away|out)|did you throw (away|out)|do you throw (away|out))?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.92
+- id: s.cv07.90
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1733,7 +1702,7 @@ sentences:
   translations:
     en: What (are you throwing (away|out)|did you throw (away|out)|do you throw (away|out))?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.93
+- id: s.cv07.91
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1751,7 +1720,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (asks|asked|is asking) for (tea|some tea|a tea).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.94
+- id: s.cv07.92
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1769,7 +1738,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (asks|asked|is asking) for (rice|some rice).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.95
+- id: s.cv07.93
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1787,7 +1756,7 @@ sentences:
   translations:
     en: The (child|kid) (asks|asked|is asking) for (an orange|oranges|some oranges).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.96
+- id: s.cv07.94
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1806,7 +1775,7 @@ sentences:
   translations:
     en: My friend (asks|asked|is asking) for (a book|the book|books).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.97
+- id: s.cv07.95
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1824,7 +1793,7 @@ sentences:
   translations:
     en: What (are you asking for|do you want|did you ask for)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.98
+- id: s.cv07.96
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1842,7 +1811,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (asks|asked|is asking) for (water|some water).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.99
+- id: s.cv07.97
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1861,7 +1830,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (fries|is frying|fried) (eggs|an egg|some eggs).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.100
+- id: s.cv07.98
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1880,7 +1849,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (fries|is frying|fried) (eggs|an egg|some eggs).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.101
+- id: s.cv07.99
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1899,7 +1868,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (fries|is frying|fried) (fish|the fish).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.102
+- id: s.cv07.100
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1918,7 +1887,7 @@ sentences:
   translations:
     en: (Budi|Mas Budi) (fries|is frying|fried) (fish|the fish).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.103
+- id: s.cv07.101
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1936,7 +1905,7 @@ sentences:
   translations:
     en: What (are you frying|do you fry|did you fry)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.104
+- id: s.cv07.102
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1954,7 +1923,7 @@ sentences:
   translations:
     en: What (are you frying|do you fry|did you fry)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.105
+- id: s.cv07.103
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1972,7 +1941,7 @@ sentences:
   translations:
     en: What (are you frying|do you fry|did you fry)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.106
+- id: s.cv07.104
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -1990,11 +1959,12 @@ sentences:
   translations:
     en: What (are you frying|do you fry|did you fry)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.107
+- id: s.cv07.105
   node: jv.cv07.bymeyou
   gate: true
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦧꦸ\u200bꦲꦁꦒꦺꦴꦉꦁ\u200bꦒꦼꦝꦁ꧉"
@@ -2008,7 +1978,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (fries|is frying|fried) (bananas|a banana).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.108
+- id: s.cv07.106
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2027,7 +1997,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (fries|is frying|fried) (bananas|a banana).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.109
+- id: s.cv07.107
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2046,7 +2016,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (cooks|is cooking|cooked) (rice|the rice).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.110
+- id: s.cv07.108
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2065,11 +2035,12 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) (cooks|is cooking|cooked) (rice|the rice).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.111
+- id: s.cv07.109
   node: jv.cv07.bymeyou
   gate: true
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦩꦱꦏ꧀\u200bꦲꦶꦮꦏ꧀꧈"
@@ -2084,7 +2055,7 @@ sentences:
   translations:
     en: My (father|dad) (cooks|is cooking|cooked) (fish|the fish).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.112
+- id: s.cv07.110
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2103,7 +2074,7 @@ sentences:
   translations:
     en: My (father|dad) (cooks|is cooking|cooked) (fish|the fish).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.113
+- id: s.cv07.111
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2121,7 +2092,7 @@ sentences:
   translations:
     en: What (are you cooking|do you cook|did you cook)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.114
+- id: s.cv07.112
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2139,7 +2110,7 @@ sentences:
   translations:
     en: What (are you cooking|do you cook|did you cook)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.115
+- id: s.cv07.113
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2157,7 +2128,7 @@ sentences:
   translations:
     en: What (are you cooking|do you cook|did you cook)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.116
+- id: s.cv07.114
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2175,7 +2146,7 @@ sentences:
   translations:
     en: What (are you cooking|do you cook|did you cook)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.117
+- id: s.cv07.115
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2195,7 +2166,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (is waiting|waits|waited) for my friend|My friend (is|was) (waited for|being waited for) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.118
+- id: s.cv07.116
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2214,11 +2185,12 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (is waiting|waits|waited) for my friend|My friend (is|was) (waited for|being waited for) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.119
+- id: s.cv07.117
   node: jv.cv07.bymeyou
   gate: true
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦱꦫꦶ\u200bꦢꦶꦠꦸꦁꦒꦸ\u200bꦲꦶꦧꦸ꧉"
@@ -2232,7 +2204,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (is waiting|waits|waited) for (Sari|Mbak Sari)|(Sari|Mbak Sari) (is|was) (waited for|being waited for) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.120
+- id: s.cv07.118
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2251,7 +2223,7 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) (is waiting|waits|waited) for (Sari|Mbak Sari)|(Sari|Mbak Sari) (is|was) (waited for|being waited for) by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.121
+- id: s.cv07.119
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2270,7 +2242,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (saw|sees|is looking at|looked at) the cat|The cat (was|is) (seen|being looked at) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.122
+- id: s.cv07.120
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2289,7 +2261,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (saw|sees|is looking at|looked at) the cat|The cat (was|is) (seen|being looked at) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.123
+- id: s.cv07.121
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2308,7 +2280,7 @@ sentences:
   translations:
     en: ((Mrs|Ms|Bu) Wulan (looked at|looks at|is looking at|saw) the book|The book (was|is) (looked at|being looked at|seen) by (Mrs|Ms|Bu) Wulan).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.124
+- id: s.cv07.122
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2327,7 +2299,7 @@ sentences:
   translations:
     en: ((Mrs|Ms|Bu) Wulan (looked at|looks at|is looking at|saw) the book|The book (was|is) (looked at|being looked at|seen) by (Mrs|Ms|Bu) Wulan).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.125
+- id: s.cv07.123
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2346,7 +2318,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (took|takes|is taking|has taken) the (shirt|clothes)|The (shirt|clothes) (was|were|is|are|has been|have been) (taken|being taken) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.126
+- id: s.cv07.124
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2365,7 +2337,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (took|takes|is taking|has taken) the (shirt|clothes)|The (shirt|clothes) (was|were|is|are|has been|have been) (taken|being taken) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.127
+- id: s.cv07.125
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2384,7 +2356,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (took|takes|is taking|has taken) the money|The money (was|is|has been) (taken|being taken) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.128
+- id: s.cv07.126
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2403,7 +2375,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (took|takes|is taking|has taken) the money|The money (was|is|has been) (taken|being taken) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.129
+- id: s.cv07.127
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2422,7 +2394,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (is holding|holds|held) the (egg|eggs)|The (egg|eggs) (is|are|was|were) (held|being held) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.130
+- id: s.cv07.128
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2441,7 +2413,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (is holding|holds|held) the (egg|eggs)|The (egg|eggs) (is|are|was|were) (held|being held) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.131
+- id: s.cv07.129
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2461,7 +2433,7 @@ sentences:
   translations:
     en: (My (younger|little) (brother|sister) (is holding|holds|held) the book|The book (is|was) (held|being held) by my (younger|little) (brother|sister)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.132
+- id: s.cv07.130
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2481,7 +2453,7 @@ sentences:
   translations:
     en: (My (younger|little) (brother|sister) (is holding|holds|held) the book|The book (is|was) (held|being held) by my (younger|little) (brother|sister)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.133
+- id: s.cv07.131
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2499,7 +2471,7 @@ sentences:
   translations:
     en: (Did you send|Have you sent|Are you sending) the letter?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.134
+- id: s.cv07.132
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2517,7 +2489,7 @@ sentences:
   translations:
     en: (Did you (close|shut)|Have you (closed|shut)|Are you (closing|shutting)) the door?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.135
+- id: s.cv07.133
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2535,7 +2507,7 @@ sentences:
   translations:
     en: (Did you wash|Have you washed|Are you washing) the (shirt|clothes)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.136
+- id: s.cv07.134
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2552,7 +2524,7 @@ sentences:
   translations:
     en: (Did you bring|Have you brought|Are you bringing) the bag?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.137
+- id: s.cv07.135
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2570,7 +2542,7 @@ sentences:
   translations:
     en: (Did you (put the money away|put away the money|keep the money)|Have you (put the money away|put away the money)|Are you keeping the money)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.138
+- id: s.cv07.136
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2587,7 +2559,7 @@ sentences:
   translations:
     en: (Did you cook|Have you cooked|Are you cooking) the fish?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.139
+- id: s.cv07.137
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2605,7 +2577,7 @@ sentences:
   translations:
     en: (Did you (receive|get)|Have you (received|got)) the letter?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.140
+- id: s.cv07.138
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2623,7 +2595,7 @@ sentences:
   translations:
     en: (I('ll| will|) pick|I picked) the (flower|flowers).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.141
+- id: s.cv07.139
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2641,7 +2613,7 @@ sentences:
   translations:
     en: I('ll| will|) cut the bread.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.142
+- id: s.cv07.140
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2659,7 +2631,7 @@ sentences:
   translations:
     en: (I('ll| will|) fry|I fried) the (eggs|egg).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.143
+- id: s.cv07.141
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2676,7 +2648,7 @@ sentences:
   translations:
     en: (I('ll| will|) eat|I ate) the fish.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.144
+- id: s.cv07.142
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2693,7 +2665,7 @@ sentences:
   translations:
     en: (I('ll| will|) (pour|throw)|I (poured|threw)) (the water away|away the water|the water out|out the water).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.145
+- id: s.cv07.143
   node: jv.cv07.bymeyou
   gate: true
   tags:
@@ -2712,7 +2684,7 @@ sentences:
   translations:
     en: The mountain is very (big|large|high|tall).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv07.146
+- id: s.cv07.144
   node: jv.cv07.bymeyou
   gate: true
   tags:

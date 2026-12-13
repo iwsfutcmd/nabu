@@ -7,8 +7,8 @@
   aksara Jawa: "the Latn orthography should be PUJL; the Java orthography should be Simplified (see the
   transliterasi library); the 'underlying' orthography should be jv-Java, but with U+200B separating words (which
   are not displayed in the text presented to the learner, as they break shaping)".
-- Built 2026-12-13: fourteen units on the main track (A1 to early A2: 74 lessons, 735 sentences, fourteen stories), a
-  closed-first track of twenty-four (cf01-cf12, 51 lessons and 414 sentences; cv01-cv12, 71 lessons, 642 sentences and
+- Built 2026-12-13: fourteen units on the main track (A1 to early A2: 75 lessons, 691 sentences, fourteen stories), a
+  closed-first track of twenty-four (cf01-cf12, 51 lessons and 412 sentences; cv01-cv12, 72 lessons, 602 sentences and
   twelve stories), an alphabet track of ten lessons (33 letters and signs, then the 22 pasangan); 448 lexemes. The
   suffixes (u13, u14, cf12) were added the same day, at the owner's word ("You should model the suffixes. That's
   important"). Every
@@ -147,8 +147,8 @@ speakers, in two orthographies, aksara first.**
   two words of each track's lessons (`nabu atoms`). A voice prefix has no form before a verb with no voice (lunga,
   turu: the allomorph `none`); such an allomorph is a gap, which core's `atomInventory` names apart (`gaps`): no word
   writes it, `nabu atoms` reports it as `gap`, and no gate asks for it.
-- **ADR 0173 from the start: a gate pool on both tracks.** 859 gate sentences (`gate: true`, on each unit's last
-  lesson), 400 on the main track and 459 on the closed-first track (258 in its closed phase, 201 in its vocabulary
+- **ADR 0173 from the start: a gate pool on both tracks.** 847 gate sentences (`gate: true`, on each unit's last
+  lesson), 398 on the main track and 449 on the closed-first track (256 in its closed phase, 193 in its vocabulary
   units), each a line of the generator's `specs/gates/<unit>.txt` spelled in every level it is right in, saying
   nothing a lesson, story line or other gate says (`gate.seen`) with nothing a lesson of its track has not used by then
   (`gate.new-part`). Every target the pool must hold (`nabu gates ../courses/jv`) has its two sentences, one a
@@ -161,10 +161,10 @@ speakers, in two orthographies, aksara first.**
 - **ADR 0171: nothing to compose yet.** The composer swaps a word whose head marks its values with bound lexemes
   (chg's subject and its verb's person). No Javanese head marks a dependent so: a verb says no person, number or
   gender of its subject, and a possessor is a clitic of its noun's own word (bukuku) or, in krama, a word that changes
-  nothing (buku kula), so `nabu compose ../courses/jv` composes nothing and `composed` stays off. What the alus levels
+  nothing (buku kula), so `nabu compose ../courses/jv` composes nothing and `composed` stays off. What the levels
   do agree in is honour, by choosing another lexeme of the same concept: a verb whose subject is honoured is its krama
-  inggil counterpart (Panjenengan kudu saré, you must sleep, beside Dhèwèké lagi turu; Bapakku isih turu in ngoko lugu
-  is Bapakku isih saré in ngoko alus). A composer that swapped a subject for one of another honour and the verb for
+  inggil counterpart (Panjenengan kudu saré, you must sleep, beside Dhèwèké lagi turu; Bapakku isih saré in every
+  level, ADR 0175's answers). A composer that swapped a subject for one of another honour and the verb for
   its concept's counterpart would compose that agreement: question 6. What Javanese would also transform is the speech
   level (ngoko to krama: the same meaning, every word in its counterpart), which the generator already writes as
   sentences of their own: a card that asks it is question 5.
@@ -172,7 +172,7 @@ speakers, in two orthographies, aksara first.**
   of any book. Robson and Wibisono's dictionary checks each word's level and gloss. Every sentence is an LLM's draft
   (`llm:claude@jv-draft-v1`, status draft); the course's generator (reference library, `nabu/notes/jv/generator`)
   writes the lexicon and every unit from one line a sentence and checks each token against the rules through
-  @nabu/core. The lexicon has 448 lexemes; the units 1,791 sentences, 859 gate sentences and 155 story lines.
+  @nabu/core. The lexicon has 448 lexemes; the units 1,705 sentences, 847 gate sentences and 155 story lines.
 
 ## Consequences
 
@@ -219,6 +219,7 @@ speakers, in two orthographies, aksara first.**
 5. The level card: "yes, that's a great idea". To build: a card that shows a sentence in one level and asks it in
    another (its spec line's other spelling).
 6. Honour in composed sentences: "yes, exploring all of the levels is important". To build: the composer swaps a
-   subject with its verb's counterpart by `concept` in the alus levels.
+   subject with its verb's counterpart by `concept`: in every level for someone spoken about, in the alus levels
+   for the one spoken to (the references settle it so: ADR 0175's answers).
 
 And: "You should model the suffixes. That's important." Built the same day (above: the suffixes).

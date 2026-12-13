@@ -994,7 +994,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   krama-alus); a lexeme's `Polite` (Infm, Form, Elev, Humb) says where it is said (`scopes`), a bound lexeme's
   `scope` likewise, and lexemes differing only in level share a `concept` (mangan, nedha, dhahar). A sentence is
   written once by concepts and spelled in each level it is taught in; its `register` tags are every level it is right
-  in (`register.scope` stops a word said elsewhere). A word is said where all its lexemes are: lexemes said in no
+  in (`register.scope` stops a word said elsewhere). Krama inggil and andhap are said in every level (someone spoken
+  about is honoured in all four; the one spoken to in the alus levels alone: panjenengan's own `scope`, and the
+  generator's choice, which no lint can check). A word is said where all its lexemes are: lexemes said in no
   level in common make no word (core `assess`'s error `scope`: ulamipun, never ulamé; no ulamku). Affixes of a level
   share a concept too (-é and -ipun, di- and dipun-): a word made with a counterpart affix is `scope` (kopiné for
   kopinipun), and credit misses that affix alone. The forms said in no level (ulamé, dipunwaca), which the merge
@@ -1013,7 +1015,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `rule:jv-suffix-vowel` (tukokaké, nunggoni). Commands are ngoko alone: `imp` (-a) onto a finished active verb,
   `imp.pass` (-en, -nen) with no prefix; on a derived verb `rule:jv-imperative` makes -na, -kna, -ana, -nana. Krama
   commands with mangga. A rule taken only inside derived words is theirs: nabu.gates gates it on no word of its own.
-- Gate sentences (ADR 0173) from the start: 400 on the main track, 459 on the closed-first, the generator's
+- Gate sentences (ADR 0173) from the start: 398 on the main track, 449 on the closed-first, the generator's
   specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
   The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s
   branches). A voice's `none` before a no-voice verb is a gap (core `atomInventory`'s `gaps`): never gated. A bound

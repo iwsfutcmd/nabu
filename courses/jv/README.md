@@ -35,10 +35,11 @@ definitions):
   words and by typing aksara (a keyboard app's Javanese layout), the words run together or spaced as the learner
   likes: a slip, a word in another speech level and a word left out are found word by word (ADR 0174).
 - **Every speech level.** Javanese says a thing differently to a friend and to an elder: ngoko lugu (plain), ngoko alus
-  (plain, honouring the one spoken of), krama lugu (polite) and krama alus (polite, honouring the other and humbling
-  oneself). A sentence is written once by its meaning and spelled in each level it is taught in; its `register` tags
-  are every level it is right in, and a prompt into Javanese says which (ADR 0175: 1,050 sentences are right in two
-  levels, 572 in one, 15 in all four). The levels come in together from unit 1, never ngoko first.
+  (plain, honouring the one spoken to), krama lugu (polite) and krama alus (polite, honouring the one spoken to and
+  humbling oneself); someone honoured who is spoken about takes krama inggil in every level (Bapakku lagi dhahar). A
+  sentence is written once by its meaning and spelled in each level it is taught in; its `register` tags are every
+  level it is right in, and a prompt into Javanese says which (ADR 0175: 1,212 sentences are right in two levels, 476
+  in one, 17 in all four). The levels come in together from unit 1, never ngoko first.
 - **Voices, not tenses.** A verb takes the active's nasal prefix (maca, nulis) or a passive's (diwaca, dipunwaos,
   dakwaca, kokwaca); time and aspect are words (wis, lagi, arep; sampun, saweg, badhé). Unit 8 teaches the passive.
 - **No gender, no person on the verb.** Javanese marks neither: no `persons` tags. English accept sets give he, she and
@@ -112,8 +113,8 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
 **Grammar words first** (ADR 0162; docs/rules/jv-closed.md): cf01 to cf12 teach the pronouns in every level, the
 demonstratives, the possessives, where and the prepositions, going and coming, the aspect words and negation, the
 numbers, the time words, can and must, the passive's prefixes, the conjunctions and the commands over few open words
-(51 lessons, 414 sentences, no stories); cv01 to cv12 then teach the main track's vocabulary with its lessons and
-stories (71 lessons, 642 sentences, 12 stories).
+(51 lessons, 412 sentences, no stories); cv01 to cv12 then teach the main track's vocabulary with its lessons and
+stories (72 lessons, 602 sentences, 12 stories).
 
 **Aksara Jawa** (units/abc.yaml, ADR 0088, 0133): ten lessons, 33 letters and signs and the 22 pasangan: the carakan
 in its order (ha na ca ra ka …) over four, with suku, wulu, taling and pangkon among them; then taling tarung, pepet,
@@ -127,8 +128,8 @@ before a pasangan (ADR 0174).
 
 ## Gate sentences
 
-The course finishes learning by gates (ADR 0173): 859 sentences no lesson shows, 400 on the main track and 459 on the
-closed-first track (258 in its closed phase, 201 in its vocabulary units), each on its unit's last lesson. Each says
+The course finishes learning by gates (ADR 0173): 847 sentences no lesson shows, 398 on the main track and 449 on the
+closed-first track (256 in its closed phase, 193 in its vocabulary units), each on its unit's last lesson. Each says
 with words the track has taught something no lesson, story line or other gate says, in each level it is right in. They
 ask what a learner can only show by using it on something new: every closed word (the pronouns, the numbers, the
 demonstratives, the conjunctions) in a sentence of its own; the voices on verbs no lesson writes with them (the

@@ -101,6 +101,7 @@ sentences:
   node: jv.u13.buyfor
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦧꦸ\u200bꦲꦁꦒꦮꦺꦏꦏꦺ\u200bꦲꦏꦸ\u200bꦏꦺꦴꦥꦶ꧉"
@@ -264,6 +265,7 @@ sentences:
   node: jv.u13.writefor
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦧꦸ\u200bꦤꦸꦫꦺꦴꦏꦏꦺ\u200bꦧꦺꦴꦕꦃꦲꦺ꧉"
@@ -518,39 +520,6 @@ sentences:
   node: jv.u13.giveto
   tags:
   - {register: ngoko-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦲꦏꦸ\u200bꦩꦺꦤꦺꦃꦲꦶ\u200bꦧꦥꦏ꧀\u200bꦝꦸꦮꦶꦠ꧀꧈"
-      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦩꦺꦤꦺꦃꦲꦶ, lexemes: [{lexeme: av}, {lexeme: meneh, base: true}], readings: {pujl: mènèhi}}, {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {
-            pujl: bapak}}, {surface: ꦝꦸꦮꦶꦠ꧀, lexeme: dhuwit, readings: {pujl: dhuwit}}]
-      reverse: "ꦲꦏꦸ\u200bꦩꦺꦤꦺꦃꦲꦶ\u200bꦧꦥꦏ꧀\u200bꦝꦸꦮꦶꦠ꧀꧈"
-    jv-Latn/pujl:
-      text: Aku mènèhi bapak dhuwit.
-      tokens: [{surface: Aku, lexeme: aku}, {surface: mènèhi, lexemes: [{lexeme: av}, {lexeme: meneh, base: true}]}, {surface: bapak, lexeme: bapak}, {surface: dhuwit, lexeme: dhuwit}]
-      reverse: Aku mènèhi bapak dhuwit.
-  translations:
-    en: I(|'m| am) (give|giving|gave) (Father|Dad|my father|my dad) (some |)money.
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.26
-  node: jv.u13.giveto
-  tags:
-  - {register: krama-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦏꦸꦭ\u200bꦚꦸꦏꦤꦶ\u200bꦧꦥꦏ꧀\u200bꦲꦂꦠ꧉"
-      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦚꦸꦏꦤꦶ, lexemes: [{lexeme: av}, {lexeme: nyukani, base: true}], readings: {pujl: nyukani}}, {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {
-            pujl: bapak}}, {surface: ꦲꦂꦠ, lexeme: arta, readings: {pujl: arta}}]
-      reverse: "ꦏꦸꦭ\u200bꦚꦸꦏꦤꦶ\u200bꦧꦥꦏ꧀\u200bꦲꦂꦠ꧉"
-    jv-Latn/pujl:
-      text: Kula nyukani bapak arta.
-      tokens: [{surface: Kula, lexeme: kula}, {surface: nyukani, lexemes: [{lexeme: av}, {lexeme: nyukani, base: true}]}, {surface: bapak, lexeme: bapak}, {surface: arta, lexeme: arta}]
-      reverse: Kula nyukani bapak arta.
-  translations:
-    en: I(|'m| am) (give|giving|gave) (Father|Dad|my father|my dad) (some |)money.
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.27
-  node: jv.u13.giveto
-  tags:
   - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
@@ -565,9 +534,10 @@ sentences:
   translations:
     en: I(|'m| am) (give|giving|gave) (Father|Dad|my father|my dad) (some |)money.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.28
+- id: s.u13.26
   node: jv.u13.giveto
   tags:
+  - {register: krama-lugu}
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
@@ -582,45 +552,10 @@ sentences:
   translations:
     en: I(|'m| am) (give|giving|gave) (Father|Dad|my father|my dad) (some |)money.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.29
+- id: s.u13.27
   node: jv.u13.giveto
   tags:
   - {register: ngoko-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦩꦺꦤꦺꦃꦲꦶ\u200bꦲꦏꦸ\u200bꦝꦸꦮꦶꦠ꧀꧈"
-      tokens: [{surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {surface: ꦩꦺꦤꦺꦃꦲꦶ, lexemes: [{lexeme: av}, {lexeme: meneh,
-              base: true}], readings: {pujl: mènèhi}}, {surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦝꦸꦮꦶꦠ꧀, lexeme: dhuwit, readings: {pujl: dhuwit}}]
-      reverse: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦩꦺꦤꦺꦃꦲꦶ\u200bꦲꦏꦸ\u200bꦝꦸꦮꦶꦠ꧀꧈"
-    jv-Latn/pujl:
-      text: Bapakku mènèhi aku dhuwit.
-      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: mènèhi, lexemes: [{lexeme: av}, {lexeme: meneh, base: true}]}, {surface: aku,
-          lexeme: aku}, {surface: dhuwit, lexeme: dhuwit}]
-      reverse: Bapakku mènèhi aku dhuwit.
-  translations:
-    en: My (father|dad) (gives|is giving|gave) me (|some )money.
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.30
-  node: jv.u13.giveto
-  tags:
-  - {register: krama-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦚꦸꦏꦤꦶ\u200bꦏꦸꦭ\u200bꦲꦂꦠ꧉"
-      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦚꦸꦏꦤꦶ, lexemes: [{lexeme: av}, {lexeme: nyukani, base: true}], readings: {
-            pujl: nyukani}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦲꦂꦠ, lexeme: arta, readings: {pujl: arta}}]
-      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦚꦸꦏꦤꦶ\u200bꦏꦸꦭ\u200bꦲꦂꦠ꧉"
-    jv-Latn/pujl:
-      text: Bapak kula nyukani kula arta.
-      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: nyukani, lexemes: [{lexeme: av}, {lexeme: nyukani, base: true}]}, {surface: kula, lexeme: kula}, {surface: arta,
-          lexeme: arta}]
-      reverse: Bapak kula nyukani kula arta.
-  translations:
-    en: My (father|dad) (gives|is giving|gave) me (|some )money.
-  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.31
-  node: jv.u13.giveto
-  tags:
   - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
@@ -636,9 +571,10 @@ sentences:
   translations:
     en: My (father|dad) (gives|is giving|gave) me (|some )money.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.32
+- id: s.u13.28
   node: jv.u13.giveto
   tags:
+  - {register: krama-lugu}
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
@@ -654,7 +590,7 @@ sentences:
   translations:
     en: My (father|dad) (gives|is giving|gave) me (|some )money.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.33
+- id: s.u13.29
   node: jv.u13.giveto
   tags:
   - {register: ngoko-lugu}
@@ -671,7 +607,7 @@ sentences:
   translations:
     en: Who (gave|gives) you (this|that) book?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.34
+- id: s.u13.30
   node: jv.u13.giveto
   tags:
   - {register: krama-lugu}
@@ -689,7 +625,7 @@ sentences:
   translations:
     en: Who (gave|gives) you (this|that) book?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.35
+- id: s.u13.31
   node: jv.u13.giveto
   tags:
   - {register: ngoko-alus}
@@ -707,7 +643,7 @@ sentences:
   translations:
     en: Who (gave|gives) you (this|that) book?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.36
+- id: s.u13.32
   node: jv.u13.giveto
   tags:
   - {register: krama-alus}
@@ -725,7 +661,7 @@ sentences:
   translations:
     en: Who (gave|gives) you (this|that) book?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.37
+- id: s.u13.33
   node: jv.u13.writing
   tags:
   - {register: ngoko-lugu}
@@ -741,7 +677,7 @@ sentences:
   translations:
     en: Your (handwriting|writing) is (nice|good|beautiful|pretty).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.38
+- id: s.u13.34
   node: jv.u13.writing
   tags:
   - {register: krama-lugu}
@@ -757,7 +693,7 @@ sentences:
   translations:
     en: Your (handwriting|writing) is (nice|good|beautiful|pretty).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.39
+- id: s.u13.35
   node: jv.u13.writing
   tags:
   - {register: ngoko-alus}
@@ -773,7 +709,7 @@ sentences:
   translations:
     en: Your (handwriting|writing) is (nice|good|beautiful|pretty).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.40
+- id: s.u13.36
   node: jv.u13.writing
   tags:
   - {register: krama-alus}
@@ -789,7 +725,7 @@ sentences:
   translations:
     en: Your (handwriting|writing) is (nice|good|beautiful|pretty).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.41
+- id: s.u13.37
   node: jv.u13.writing
   tags:
   - {register: ngoko-lugu}
@@ -806,7 +742,7 @@ sentences:
   translations:
     en: (This|That) (text|reading) is (good|nice).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.42
+- id: s.u13.38
   node: jv.u13.writing
   tags:
   - {register: krama-lugu}
@@ -823,7 +759,7 @@ sentences:
   translations:
     en: (This|That) (text|reading) is (good|nice).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.43
+- id: s.u13.39
   node: jv.u13.writing
   tags:
   - {register: ngoko-lugu}
@@ -841,7 +777,7 @@ sentences:
   translations:
     en: The (child|kid) has (a new toy|new toys).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.44
+- id: s.u13.40
   node: jv.u13.writing
   tags:
   - {register: krama-lugu}
@@ -859,7 +795,7 @@ sentences:
   translations:
     en: The (child|kid) has (a new toy|new toys).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.45
+- id: s.u13.41
   node: jv.u13.writing
   tags:
   - {register: ngoko-lugu}
@@ -877,7 +813,7 @@ sentences:
   translations:
     en: (This|That) toy is for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u13.46
+- id: s.u13.42
   node: jv.u13.writing
   tags:
   - {register: krama-lugu}

@@ -878,6 +878,7 @@ sentences:
   gate: true
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦭꦸꦔ\u200bꦏꦫꦺꦴ\u200bꦧꦥꦏ꧀ꦏꦸ꧉"
@@ -953,17 +954,18 @@ sentences:
   gate: true
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
-      text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
-      tokens: [{surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {surface: ꦭꦸꦔ, lexeme: lunga, readings: {pujl: lunga}}, {surface: ꦩꦼꦚꦁ,
-          lexeme: menyang, readings: {pujl: menyang}}, {surface: ꦗꦺꦴꦒ꧀ꦗ, lexeme: jogja, readings: {pujl: Jogja}}]
-      reverse: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
+      text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦠꦶꦤ꧀ꦢꦏ꧀\u200bꦩꦼꦚꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {surface: ꦠꦶꦤ꧀ꦢꦏ꧀, lexeme: tindak, readings: {pujl: tindak}},
+        {surface: ꦩꦼꦚꦁ, lexeme: menyang, readings: {pujl: menyang}}, {surface: ꦗꦺꦴꦒ꧀ꦗ, lexeme: jogja, readings: {pujl: Jogja}}]
+      reverse: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦠꦶꦤ꧀ꦢꦏ꧀\u200bꦩꦼꦚꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
     jv-Latn/pujl:
-      text: Bapakku lunga menyang Jogja.
-      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: lunga, lexeme: lunga}, {surface: menyang, lexeme: menyang}, {surface: Jogja,
+      text: Bapakku tindak menyang Jogja.
+      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: tindak, lexeme: tindak}, {surface: menyang, lexeme: menyang}, {surface: Jogja,
           lexeme: jogja}]
-      reverse: Bapakku lunga menyang Jogja.
+      reverse: Bapakku tindak menyang Jogja.
   translations:
     en: My (father|dad) (is going|'s going|goes|went) to (Jogja|Yogyakarta|Yogya).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
@@ -972,23 +974,6 @@ sentences:
   gate: true
   tags:
   - {register: krama-lugu}
-  forms:
-    jv-Java/simplified:
-      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
-      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng,
-          readings: {pujl: dhateng}}, {surface: ꦗꦺꦴꦒ꧀ꦗ, lexeme: jogja, readings: {pujl: Jogja}}]
-      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
-    jv-Latn/pujl:
-      text: Bapak kula kesah dhateng Jogja.
-      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: kesah, lexeme: kesah}, {surface: dhateng, lexeme: dhateng}, {surface: Jogja, lexeme: jogja}]
-      reverse: Bapak kula kesah dhateng Jogja.
-  translations:
-    en: My (father|dad) (is going|'s going|goes|went) to (Jogja|Yogyakarta|Yogya).
-  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf05.53
-  node: jv.cf05.with
-  gate: true
-  tags:
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
@@ -1003,7 +988,7 @@ sentences:
   translations:
     en: My (father|dad) (is going|'s going|goes|went) to (Jogja|Yogyakarta|Yogya).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf05.54
+- id: s.cf05.53
   node: jv.cf05.with
   gate: true
   tags:
@@ -1023,7 +1008,7 @@ sentences:
   translations:
     en: Are you from Semarang?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf05.55
+- id: s.cf05.54
   node: jv.cf05.with
   gate: true
   tags:
@@ -1043,7 +1028,7 @@ sentences:
   translations:
     en: Are you from Semarang?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf05.56
+- id: s.cf05.55
   node: jv.cf05.with
   gate: true
   tags:

@@ -11,18 +11,20 @@ id: jv
 license: CC-BY-SA-4.0
 provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 varieties: [jv-ID]
-# The four speech levels (ADR 0175): ngoko lugu (plain), ngoko alus (plain, honouring the honoured), krama lugu
-# (polite) and krama alus (polite, honouring the honoured and humbling oneself).
+# The four speech levels (ADR 0175): ngoko lugu (plain), ngoko alus (plain, honouring the one spoken to), krama lugu
+# (polite) and krama alus (polite, honouring the one spoken to and humbling oneself before them).
 registers: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
 # Where a word is said, by its speech level (Polite, UD's feature): a ngoko word with a krama of its own (Infm) in the
-# ngoko levels, a krama word (Form) in the krama levels, krama inggil (Elev, of an honoured person) and krama andhap
-# (Humb, a humble act toward one) in the alus levels. A word with no level is said in all four.
+# ngoko levels, a krama word (Form) in the krama levels. Krama inggil (Elev, of an honoured person) and krama andhap
+# (Humb, a humble act toward one) are said in every level, of someone honoured who is spoken about (Horne 1961,
+# § 14.10; Errington 1988, p. 89); what the alus levels add is honouring the one spoken to, and a word for "you"
+# says that (panjenengan's own scope). A word with no level is said in all four.
 scopes:
   Polite:
     Infm: [ngoko-lugu, ngoko-alus]
     Form: [krama-lugu, krama-alus]
-    Elev: [ngoko-alus, krama-alus]
-    Humb: [ngoko-alus, krama-alus]
+    Elev: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
+    Humb: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
 dimensions:
   VERB: [Voice, Person, Mood]
   NOUN: [Definite, 'Person[psor]']
@@ -71,7 +73,7 @@ labels:
 - {feats: {'Person[psor]': '2'}, gloss: {en: 'your: -mu (ngoko)'}, notes: {en: 'bukumu, your book; krama says buku sampéyan or buku panjenengan.'}}
 - {feats: {Polite: Infm}, gloss: {en: 'ngoko'}, notes: {en: 'A plain word with a krama of its own: said in ngoko, to family, friends and those younger.'}}
 - {feats: {Polite: Form}, gloss: {en: 'krama'}, notes: {en: 'A polite word: said in krama, to those older or less familiar.'}}
-- {feats: {Polite: Elev}, gloss: {en: 'krama inggil'}, notes: {en: 'A word that honours the one it is about: said of those honoured (an elder, a teacher, the one spoken to, in the alus levels).'}}
+- {feats: {Polite: Elev}, gloss: {en: 'krama inggil'}, notes: {en: 'A word that honours the one it is about: said of those honoured: an elder, a teacher, someone spoken about in any level, the one spoken to in the alus levels.'}}
 - {feats: {Polite: Humb}, gloss: {en: 'krama andhap'}, notes: {en: 'A word that humbles the speaker before someone honoured: matur (say to), sowan (visit), nyuwun (ask for).'}}
 rules:
 - id: 'rule:jv-nasal'
