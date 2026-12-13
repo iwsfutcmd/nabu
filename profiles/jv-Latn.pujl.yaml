@@ -4,8 +4,8 @@
 # (2002), for the jv course (ADR 0174). Policies marked REVIEW are Claude's proposals awaiting Ben's linguistic sign-off.
 #  - The letters are Indonesian's, with dh and th for the apical stops beside d and t, ny and ng for the nasals.
 #  - e is three vowels: the pepet (sega), and é and è, which PUJL writes with their accents "for particular purposes"
-#    (PUJL p. 52): the course writes them, as a dictionary does, so a learner knows which vowel to say; everyday writing
-#    leaves them out, and so may an answer.
+#    (PUJL p. 52): the course writes them, as a dictionary does, so a learner knows which vowel to say, and an answer
+#    must write them too (the owner, 2026-12-13): e for é or è, or one for the other, is another vowel.
 #  - a at a word's end is said [ɔ] (sega, lunga), as is an a before it in a syllable of its own (apa); o is [o] or [ɔ]
 #    (loro, mengko). PUJL spells each word one way: sega, not sego.
 #  - A word said twice is written with a hyphen (bocah-bocah, mlaku-mlaku); a prefix and a suffix are written joined
@@ -22,9 +22,11 @@ normalize:
   - whitespace: collapse
 match:
   case: { locale: jv }
-  # REVIEW: the accents of é and è (and a circumflex some write on the pepet, ê) are left out by everyday writing, and
-  # PUJL asks for them only for particular purposes: an answer without them, or with the other, is right.
-  marks: { set: "[\u0300\u0301\u0302]", policy: accept }
+  # The accents of é and è are required (the owner, 2026-12-13; as es's, ADR 0148): each says a vowel of its own beside
+  # the pepet's e, so an answer that leaves one out, adds one or writes the other says another vowel. One that spells
+  # another word of the course is that word (`distinguishes`: the grader's lexicon).
+  marks: { set: "[\u0300\u0301]", policy: accept-with-note, note: accent, distinguishes: true, wordNote: accent-word,
+           required: "[\u0300\u0301]", requiredNote: accent }
   typo:
     model: keyboard
     layout: cldr-kbd:en
@@ -39,7 +41,7 @@ match:
 # one vowel, [ɔ], and PUJL spells each word with one of them (sega, loro; never sego, lora): another is the right sound
 # with the wrong letter, an orthographic miss, and a word ending so has a spelling leftover to learn. Left out, for a
 # reviewer: the a said [ɔ] before such an a (apa, typed opo), which a correspondence cannot see (it reads the next
-# letter, not the next syllable); e for é and è, which the marks policy accepts; i and u said [ɪ] and [ʊ] in a closed
+# letter, not the next syllable); i and u said [ɪ] and [ʊ] in a closed
 # last syllable (pitik), which no spelling writes otherwise.
 sound: { from: spelling }
 correspondences:

@@ -1083,8 +1083,8 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    alone, which shows its pangkon, reads naturally. A typed aksara answer is cut into the words of the accepted answer
    it is closest to (ADR 0174): type a few answers run together, with a slip, a word of another level or a word left
    out, and check that feedback marks the right word.
-6. **The Latin** (PUJL): é and è as a dictionary writes them (an answer may leave the accents out: ADR 0174, question
-   2), a final a never o (sega, lunga: sego is the right sound with the wrong letter), doubled words with a hyphen.
+6. **The Latin** (PUJL): é and è as a dictionary writes them, required in an answer (the owner's answer to ADR 0174,
+   question 2: check that no accept set needs an unaccented word), a final a never o (sega, lunga: sego is the right sound with the wrong letter), doubled words with a hyphen.
 7. **Accept sets.** A time word first, after the subject or last; a yes-or-no question with or without its apa
    (punapa); ana (wonten) before ing optional; kana (ngrika) and kaé taken for an English "there" and "that" beside
    kono (ngriku) and kuwi. Javanese drops a subject the context gives and orders a sentence more

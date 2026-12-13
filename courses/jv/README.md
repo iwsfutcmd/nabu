@@ -70,8 +70,8 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
   spaces is cut into the words of the accepted answer it is closest to). A ZWNJ where KAJ keeps a third tier from a
   stack. Never written by hand: the generator writes both orthographies from one spec line and checks the aksara against
   the transliterator.
-- **Latin** (`jv-Latn/pujl`): PUJL, é and è with their accents as a dictionary writes them (an answer may leave them
-  out), dh and th, a doubled word with a hyphen (bocah-bocah). Every aksara token pins its PUJL spelling as its reading.
+- **Latin** (`jv-Latn/pujl`): PUJL, é and è with their accents as a dictionary writes them, and an answer must write
+  them too (the owner, 2026-12-13: e, é and è are three vowels), dh and th, a doubled word with a hyphen (bocah-bocah). Every aksara token pins its PUJL spelling as its reading.
 - **Units:** `units/uNN.yaml` (main), `units/cfNN.yaml` and `units/cvNN.yaml` (closed-first), `units/abc.yaml`
   (alphabet). Node ids `jv.uNN.<slug>`, sentence ids `s.uNN.<n>`, story nodes last.
 - **Lexicon:** lexicons/jv/lexemes.yaml (flat, sorted by id), lexicons/jv/language.yaml (the levels and their scopes,

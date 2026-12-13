@@ -44,8 +44,8 @@ speakers, in two orthographies, aksara first.**
   (OFL-1.1, `@fontsource/noto-sans-javanese`, one file for the block) at 1.25 times Latin text, line height 2.2.
   Typed answers are graded word by word, whatever spaces the learner types (below). It is the course's first
   orthography: what a learner sees unless they choose Latin.
-- **`jv-Latn/pujl`** (profiles/jv-Latn.pujl.yaml): PUJL, é and è written as a dictionary writes them and accepted
-  without their accents (everyday writing leaves them out); the [ɔ] of a word-final a or o a fixed correspondence
+- **`jv-Latn/pujl`** (profiles/jv-Latn.pujl.yaml): PUJL, é and è written as a dictionary writes them, their
+  accents required in an answer (the owner's answer to question 2); the [ɔ] of a word-final a or o a fixed correspondence
   (sega, never sego: an orthographic miss, ADR 0148); the possessor's -ku, -mu, -é and the passive's dak-, kok-, di-
   are contrast sets (ADR 0066: a slip from one to another is another word).
 - **PUJL as ruby over aksara** (scheme `pujl`): every aksara token pins its PUJL spelling, shown over the whole word

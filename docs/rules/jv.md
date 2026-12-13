@@ -34,8 +34,8 @@ cited in the active voice is stored as its base (`form: pangan`) with `citation:
 nasal prefix makes of it (mangan). language.yaml's `notation` names the vowels V `[aeéèiou]` and the consonants C.
 
 - **jv-Latn/pujl** writes the form as it is, its boundaries dropped (`spell` with no rules). Its `sound` states one
-  correspondence (a and o at a word's end both say [ɔ], `fixed`: sega, never sego) and its marks policy accepts an
-  answer without the accents of é and è, which everyday writing leaves out (PUJL p. 52).
+  correspondence (a and o at a word's end both say [ɔ], `fixed`: sega, never sego) and its marks policy requires
+  the accents of é and è (the owner, 2026-12-13; as es, ADR 0148): one left out, added or traded is another vowel.
 - **jv-Java/simplified** (`spell`, 26 rules): a capital is lower-cased (the script has none); a doubled word's
   halves are each spelled and written together; the root's last consonant is written twice before a suffix that begins
   with a vowel (KAJ pp. 39-51: omahé ꦲꦺꦴꦩꦃꦲꦺ, tulisan ꦠꦸꦭꦶꦱ꧀ꦱꦤ꧀; ng twice as nga, never ga); -a after a vowel is ha; a

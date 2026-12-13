@@ -9299,6 +9299,76 @@
         ]
       },
       "note": "kanggo is kanggé with a tarung: the cut never parts a word before a vowel sign (only between grapheme clusters, and inside one where a conjunct joins, after a sign and before a letter), so kanggo is kanggé's ngoko counterpart, never kanggé and a word of one sign."
+    },
+    {
+      "id": "grade/jv-Latn/accent-left-out",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Omahé gedhé.",
+        "answer": "Omahe gedhe."
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "notes": [
+          "accent"
+        ],
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "The owner, 2026-12-13: é and è are required in the Latin. e for é says the pepet, another vowel: phonemic, never an accepted mark."
+    },
+    {
+      "id": "grade/jv-Latn/accent-other",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Soré iki aku lunga.",
+        "answer": "Sorè iki aku lunga."
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "notes": [
+          "accent"
+        ],
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "è for é is the other vowel: a miss, as one left out."
+    },
+    {
+      "id": "grade/jv-Latn/accent-added",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Aku mangan sega.",
+        "answer": "Aku mangan séga."
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "notes": [
+          "accent"
+        ],
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "an accent on the pepet's e says é: a miss."
+    },
+    {
+      "id": "grade/jv-Latn/accent-nfd",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Omahé gedhé.",
+        "answer": "Omahe\u0301 gedhe\u0301."
+      },
+      "expected": {
+        "verdict": "CORRECT"
+      },
+      "note": "accents typed as combining marks are the same letters (NFC)."
     }
   ]
 }
