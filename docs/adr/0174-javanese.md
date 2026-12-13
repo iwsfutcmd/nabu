@@ -213,8 +213,14 @@ speakers, in two orthographies, aksara first.**
 1. Tradisional: "no, we can skip tradisional for now". No `jv-Java/traditional`.
 2. é and è: "yes, they should be required". Built: jv-Latn/pujl's marks policy requires them (an accent left out,
    added or traded is another vowel, as es's, ADR 0148).
-3. A voice: "let's try both, and see what sounds better". A bench of MMS-TTS's Javanese against OmniVoice cloning a
-   Javanese speaker, for the owner to hear; the course stays without clips until one is chosen.
+3. A voice: "let's try both, and see what sounds better". The bench is made (2026-12-13; the reference library's
+   `nabu/notes/jv/voice-bench`: its README, clips and scripts): twelve of the course's sentences, every level, said
+   by MMS-TTS's Javanese (one voice; its vocabulary has no é or è, so it says them as e) and by OmniVoice (language
+   jv) cloning a woman and a man of OpenSLR 41 (Javanese, CC BY-SA 4.0). Whisper's round trip (as jw: its Javanese is
+   weak) gives a mean CER of 0.23 for MMS, 0.15 and 0.13 for OmniVoice's woman and man; but Whisper writes the [ɔ] of
+   an open final a as o (Dino, Puniko, kulo), which MMS says and the CER counts against it, while OmniVoice is
+   heard as Dina, Punika (an Indonesian-like [a]?). The ear decides: the course stays without clips until the
+   owner has listened and chosen.
 4. Dialects: "no, just standard, Central Javanese". No regional forms are accepted.
 5. The level card: "yes, that's a great idea". Built (template `level-change`, core `makeLevelChange`): a sentence
    of a node is shown in its levels with what it means, and the learner types the same line where it is right in
