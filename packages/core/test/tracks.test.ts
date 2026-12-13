@@ -9,7 +9,9 @@ import type { BundleManifest, BundleUnit, LearnerEvent, OrthographyId } from "@n
 import { describe, expect, it } from "vitest";
 import { MAIN_TRACK, pathNodes, pathOf, replay, type LearnerState } from "../src/learner/index.ts";
 import { assembleCourse, coreFiles, lessonNodes, onTrack, type CourseView } from "../src/lesson/index.ts";
+import { loadCourse } from "./learner-fixtures.ts";
 import { walkPath } from "./planned.ts";
+import { simulate } from "./simulator.ts";
 
 const ROOT = join(import.meta.dirname, "../../..");
 const BUNDLES = join(ROOT, "apps/web/public/bundles");
@@ -100,4 +102,26 @@ describe("track_chosen", () => {
     const { track: __, ...none } = replay([]);
     expect(without).toEqual(none);
   });
+
+  it("undoes nothing when the learner switches part-way: nodes done and memories stay, and switching back finds them", () => {
+    const log: LearnerEvent[] = [];
+    simulate("fa", undefined, 7, 1.6, (e) => log.push(e), { days: 3 });
+    const last = log.at(-1);
+    if (last === undefined) throw new Error("no events");
+    const later = (n: number): LearnerEvent => ({ ...chose(n, "closed-first"), id: `00000000-0000-7000-8000-${String(900 + n).padStart(12, "0")}`, clientTime: new Date(Date.parse(last.clientTime) + n * 1000).toISOString(), localDate: last.localDate });
+    const before = replay(log);
+    const after = replay([...log, later(1)]);
+    expect(after.track).toBe("closed-first");
+    const { track: _, ...kept } = after;
+    const { track: __, ...was } = before;
+    expect(kept).toEqual(was);
+    const course = loadCourse("fa");
+    const done = (state: LearnerState, view: CourseView): string[] => pathOf(view, state).filter((n) => n.status === "done").map((n) => n.node);
+    expect(done(before, course).length).toBeGreaterThan(0);
+    // Back on the main track, its path is as it was; the closed-first track opens on its own first node.
+    const back = replay([...log, later(1), { ...chose(2, MAIN_TRACK), id: "00000000-0000-7000-8000-000000000999", clientTime: new Date(Date.parse(last.clientTime) + 2000).toISOString(), localDate: last.localDate }]);
+    expect(back.track).toBe(MAIN_TRACK);
+    expect(done(back, course)).toEqual(done(before, course));
+    expect(pathOf(onTrack(course, "closed-first"), after).some((n) => n.status === "available")).toBe(true);
+  }, 120_000);
 });

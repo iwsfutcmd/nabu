@@ -12,13 +12,14 @@
  * - finished units fold away, and open again from their heading;
  * - the page opens at Continue's lesson, focus on its heading;
  * - its other pages are linked under its title: the words, the sentences, Preferences, Offline.
+ * A course with a closed-first track (ADR 0162) offers it: chosen, the path is the track's, and its lessons play.
  */
 import { pathUnits, type PathUnit } from "@nabu/core/learner";
-import { cardGloss, lexemeOf, scriptNodes, type CourseView } from "@nabu/core/lesson";
+import { cardGloss, lexemeOf, onTrack, scriptNodes, type CourseView } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
 import type { LearnerEvent, OrthographyId } from "@nabu/schema";
 import { expect, test } from "@playwright/test";
-import { activate, historyBefore, loadCourse, pathUrl, seedLog, seriousAxeViolations, sessionUrl, type Mode } from "./solver.ts";
+import { activate, historyBefore, loadCourse, logOf, pathUrl, planned, playSession, seedLog, seriousAxeViolations, sessionUrl, type Mode } from "./solver.ts";
 
 const NOW = new Date("2026-06-02T08:00:00Z");
 const SEED = 7;
@@ -208,4 +209,37 @@ test("after placement, finished units fold away and open again; the page opens a
   await activate(page, mode, toggle);
   await expect(page.locator(toggle)).toHaveAttribute("aria-expanded", "false");
   await expect(unit.locator("[data-lesson-list]")).toBeHidden();
+});
+
+test("choosing the closed-first track: the path is the track's, and its first lesson plays on it (ADR 0162)", async ({ page }, info) => {
+  const mode = info.project.name as Mode;
+  const course = loadCourse("fa", "fa-Arab/standard");
+  const view = onTrack(course, "closed-first");
+  const lesson = pathUnits(view)[0]?.entries[0];
+  if (lesson === undefined) throw new Error("fa's closed-first track has lessons");
+  await page.clock.setFixedTime(NOW);
+  await page.goto(pathUrl(course, SEED));
+  const choice = page.locator("[data-tracks]");
+  await expect(choice).toHaveAttribute("data-track", "main");
+  const option = choice.locator('[data-track-option="closed-first"] input');
+  if (mode === "touch") await option.tap();
+  else {
+    await option.focus();
+    await page.keyboard.press("Space");
+  }
+  await expect(choice).toHaveAttribute("data-track", "closed-first");
+  await expect.poll(async () => (await logOf(page, "fa")).flatMap((e) => (e.type === "track_chosen" ? [e.track] : []))).toEqual(["closed-first"]);
+  // The path is the track's: its first lesson open, the main track's first lesson not on the page.
+  await expect(page.locator(`[data-lesson="${lesson.node.id}"]`)).toHaveAttribute("data-status", "available");
+  const mainFirst = pathUnits(course)[0]?.entries[0];
+  await expect(page.locator(`[data-lesson="${mainFirst?.node.id ?? ""}"]`)).toHaveCount(0);
+  expect(await seriousAxeViolations(page, "[data-tracks]")).toEqual([]);
+
+  // Its first lesson is planned on the track, as the solver plans it from the device's log, and plays to the end.
+  const request = { mode: "lesson", node: lesson.node.id } as const;
+  const exercises = planned(course, await logOf(page, "fa"), request, NOW, SEED);
+  await page.goto(sessionUrl(course, request, SEED));
+  const { seen } = await playSession(page, exercises, mode);
+  expect(seen).toEqual(exercises.map((e) => e.id));
+  await expect(page.locator("[data-lesson-player]")).toHaveAttribute("data-state", "finished");
 });
