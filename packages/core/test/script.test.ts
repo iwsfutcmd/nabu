@@ -175,3 +175,92 @@ describe("script track: the Arabic alphabet of Chaghatay (chg)", () => {
     }
   });
 });
+
+/**
+ * Aksara Jawa (ADR 0174): the carakan with its signs, then the pasangan. A pasangan is a letter of its
+ * own (the profile's `scriptTrack.subjoins`): a word with ꦩ꧀ꦧ needs pasangan ba, never ba, and the
+ * pangkon before it is no sign of the word. A sign in two parts is found whole (ꦺ…ꦴ, o, is not ꦺ, é).
+ */
+describe("script track: aksara Jawa (jv)", () => {
+  const jv = loadCourse("jv", "jv-Java/simplified");
+  const track = scriptNodes(jv);
+  const words = new Map(track.flatMap((n) => n.node.alphabet.lexemes).map((w) => [surfaceOf(w.text), w]));
+  const wordOf = (word: string) => {
+    const found = words.get(word);
+    if (found === undefined) throw new Error(`no word ${word} on the track`);
+    return found;
+  };
+  const lettersOf = (word: string): readonly string[] => wordOf(word).letters;
+
+  it("has ten alphabet nodes in aksara, the last four the 22 pasangan, each taught on a bare ꦏ", () => {
+    expect(track.map((n) => n.node.id)).toEqual([
+      "jv.abc.letters-1",
+      "jv.abc.letters-2",
+      "jv.abc.letters-3",
+      "jv.abc.letters-4",
+      "jv.abc.signs",
+      "jv.abc.joined",
+      "jv.abc.pasangan-1",
+      "jv.abc.pasangan-2",
+      "jv.abc.pasangan-3",
+      "jv.abc.pasangan-4",
+    ]);
+    expect(track.every((n) => n.node.alphabet.orthography === "jv-Java/simplified")).toBe(true);
+    const pasangan = track.slice(6).flatMap((n) => n.node.alphabet.letters);
+    expect(pasangan).toHaveLength(22);
+    expect(pasangan.every((l) => surfaceOf(l.text).startsWith("ꦏ꧀"))).toBe(true);
+    expect(pasangan.map((l) => [surfaceOf(l.text), surfaceOf(l.latin)])).toContainEqual(["ꦏ꧀ꦧ", "k-ba"]);
+    // The Latin side is the course's own Latin orthography, PUJL.
+    expect(pasangan.every((l) => l.latin.orthography === "jv-Latn/pujl")).toBe(true);
+  });
+
+  it("asks a word as its PUJL spelling and credits the pasangan it writes, never the letter", () => {
+    expect(surfaceOf(wordOf("ꦱꦩ꧀ꦥꦸꦤ꧀").latin)).toBe("sampun");
+    // sampun: pasangan pa after ma, and a pangkon of its own at the end.
+    expect(lettersOf("ꦱꦩ꧀ꦥꦸꦤ꧀")).toEqual(expect.arrayContaining(["grapheme:ma", "grapheme:pasangan-pa", "grapheme:pangkon"]));
+    expect(lettersOf("ꦱꦩ꧀ꦥꦸꦤ꧀")).not.toContain("grapheme:pa");
+    // mbekta: both pangkons stand for pasangan, so the word shows none.
+    expect(lettersOf("ꦲꦩ꧀ꦧꦼꦏ꧀ꦠ")).toEqual(expect.arrayContaining(["grapheme:pasangan-ba", "grapheme:pasangan-ta"]));
+    expect(lettersOf("ꦲꦩ꧀ꦧꦼꦏ꧀ꦠ")).not.toContain("grapheme:pangkon");
+    expect(lettersOf("ꦲꦩ꧀ꦧꦼꦏ꧀ꦠ")).not.toContain("grapheme:ba");
+  });
+
+  it("finds a sign in two parts whole: wong has the taling tarung, tèh the taling", () => {
+    expect(lettersOf("ꦮꦺꦴꦁ")).toContain("grapheme:taling-tarung");
+    expect(lettersOf("ꦮꦺꦴꦁ")).not.toContain("grapheme:taling");
+    expect(lettersOf("ꦠꦺꦃ")).toContain("grapheme:taling");
+    expect(lettersOf("ꦠꦺꦃ")).not.toContain("grapheme:taling-tarung");
+  });
+
+  it("plans each node from its letters and words, presents every new letter, and grades its own answers right", () => {
+    const grader = createGrader(jv);
+    const factory = eventFactory(jv, "test");
+    const events: LearnerEvent[] = [];
+    let state = emptyLearnerState();
+    for (const [i, n] of track.entries()) {
+      const session = plan(jv, state, { mode: "lesson", node: n.node.id }, { now: NOW, seed: 3 + i });
+      expect(session.exercises.length).toBeGreaterThan(3);
+      for (const ex of session.exercises) {
+        expect(SCRIPT_TEMPLATES.has(ex.template)).toBe(true);
+        expect(gradeExercise(ex, right(ex), grader).verdict).toBe("CORRECT");
+      }
+      const presented = new Set(session.exercises.flatMap((ex) => ex.parts));
+      for (const part of n.node.introduces) expect(presented, `${n.node.id}: ${part}`).toContain(part);
+      factory.session();
+      events.push(factory.started("lesson", n.node.id, session.exercises.length));
+      for (const ex of session.exercises) events.push(factory.answer(ex, true, 1));
+      events.push(factory.completed("lesson", n.node.id, { exercises: session.exercises.length, correctFirstTry: session.exercises.length, retries: 0 }));
+      state = replay(events);
+    }
+  });
+
+  it("offers only letters and words taught by then", () => {
+    for (const [i, n] of track.entries()) {
+      const allowed = new Set(track.slice(0, i + 1).flatMap((t) => [...t.node.alphabet.letters, ...t.node.alphabet.lexemes]).map((x) => surfaceOf(x.latin)));
+      const session = plan(jv, emptyLearnerState(), { mode: "lesson", node: n.node.id }, { now: NOW, seed: 11 });
+      for (const ex of session.exercises) {
+        if (ex.template === "letter-read" || ex.template === "word-read") for (const o of ex.options) expect(allowed).toContain(surfaceOf(o));
+      }
+    }
+  });
+});
