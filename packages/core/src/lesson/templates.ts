@@ -18,7 +18,7 @@ import { readingTradition, traditionKey } from "./traditions.ts";
 import { allSentences, composedFrom, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
 import { lexemesOfToken } from "./paradigms.ts";
 import { type PromptLevel, promptLevel } from "./situations.ts";
-import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
+import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, promptRegisters, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
 import type {
   CharRead,
   ChooseTranslation,
@@ -48,6 +48,7 @@ import type {
   TemplateId,
   ToneIdentify,
   Transform,
+  LevelChange,
   TranslateTap,
   TranslateType,
   WholeParts,
@@ -147,6 +148,9 @@ export const TEMPLATES: Readonly<Record<TemplateId, TemplateInfo>> = {
   // sentence from its words' glosses is as hard as from its translation. Guesses (REVIEW on real logs).
   transform: { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.6, perSession: 2 },
   "compose-gloss": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 1.0, perSession: 1 },
+  // A sentence said again in another speech level (ADR 0175): its meaning and most of its words are shown, the words
+  // of the other level typed. As hard as a transformation (a guess, REVIEW on real logs).
+  "level-change": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.6, perSession: 1 },
   // A gate (ADR 0173): a sentence never seen, typed whole from its meaning or into its meaning. Never planned as a
   // lesson's card: the planner offers one where a target is ready (learner/gate.ts).
   "gate-produce": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 1.2, perSession: 1 },
@@ -2439,6 +2443,77 @@ export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | 
   };
 };
 
+/** A course's lesson sentences by node: where a sentence's counterparts in other levels are. */
+const byNode = new WeakMap<CourseView, ReadonlyMap<string, readonly BundleSentence[]>>();
+
+const sentencesOfNode = (course: CourseView, node: string): readonly BundleSentence[] => {
+  let index = byNode.get(course);
+  if (index === undefined) {
+    const built = new Map<string, BundleSentence[]>();
+    for (const s of allSentences(course)) (built.get(s.node) ?? built.set(s.node, []).get(s.node))?.push(s);
+    index = built;
+    byNode.set(course, index);
+  }
+  return index.get(node) ?? [];
+};
+
+/**
+ * The same sentence in other speech levels (ADR 0175): sentences of its node that say what it says (the same
+ * translations, the same persons) in levels it is not right in. A course writes a line's meaning once and spells it in
+ * each level, so these are that line's other spellings; nothing links them but what they say.
+ */
+export const levelCounterparts = (course: CourseView, s: BundleSentence): readonly BundleSentence[] => {
+  const own = new Set(promptRegisters(course.registers, s) ?? []);
+  if (own.size === 0) return [];
+  const meaning = JSON.stringify([s.translations, sentencePersons(s) ?? null]);
+  return sentencesOfNode(course, s.node).filter((o) => {
+    if (o.id === s.id) return false;
+    const levels = promptRegisters(course.registers, o) ?? [];
+    return levels.length > 0 && levels.every((r) => !own.has(r)) && JSON.stringify([o.translations, sentencePersons(o) ?? null]) === meaning;
+  });
+};
+
+/**
+ * A sentence said again in another level (ADR 0175, the owner's answer 3): one of its counterparts shown with its
+ * level and its meaning, the sentence typed in its own level (or the situation that calls for it). Only a sentence
+ * the course has the learner produce; it asks the words the other level does not write.
+ */
+export const makeLevelChange = (ctx: MakeContext, s: BundleSentence): LevelChange | undefined => {
+  const form = formOf(ctx.course, s);
+  const translation = translationOf(ctx.course, s);
+  if (!s.production || form?.reverse === undefined || translation === undefined) return undefined;
+  const others = levelCounterparts(ctx.course, s).filter((o) => formOf(ctx.course, o) !== undefined);
+  if (others.length === 0) return undefined;
+  const from = others[ctx.rng.int(others.length)];
+  const shown = from === undefined ? undefined : formOf(ctx.course, from);
+  const fromRegisters = from === undefined ? undefined : promptRegisters(ctx.course.registers, from);
+  const level = promptLevel(ctx.course, s);
+  if (from === undefined || shown === undefined || fromRegisters === undefined || level.registers === undefined) return undefined;
+  const written = new Set(shown.text.tokens.flatMap((t) => partIdsOf(t)));
+  const changed = form.text.tokens.flatMap((t, i) => {
+    const ids = partIdsOf(t);
+    return ids.length > 0 && ids.some((p) => !written.has(p)) ? [i] : [];
+  });
+  if (changed.length === 0) return undefined;
+  return {
+    template: "level-change",
+    id: id("level-change", s.id),
+    item: s.id,
+    from: from.id,
+    parts: s.parts,
+    orthography: ctx.course.orthography,
+    prompt: shown.text,
+    fromRegisters,
+    translation: translation.text,
+    ...personsOf(s),
+    registers: level.registers,
+    ...(level.situation !== undefined && { situation: level.situation }),
+    accept: form.reverse,
+    canonical: form.text,
+    changed,
+  };
+};
+
 /**
  * A composed sentence by its words' glosses (ADR 0171): the learner types it. Only where every word has a gloss.
  */
@@ -2486,6 +2561,7 @@ export const SENTENCE_TEMPLATES: Readonly<Partial<Record<TemplateId, (ctx: MakeC
   "listen-type": makeListenType,
   transform: makeTransform,
   "compose-gloss": makeComposeGloss,
+  "level-change": makeLevelChange,
 };
 
 // ------------------------------------------------------------------------------------ grading
@@ -2627,6 +2703,7 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
       return response.tag === "text" ? graded(grader, ex, response.text, ex.whole) : mismatch(ex, response);
     case "transform":
     case "compose-gloss":
+    case "level-change":
       return response.tag === "text" ? graded(grader, ex, response.text, ex.canonical) : mismatch(ex, response);
     case "gate-produce":
     case "gate-understand": {
@@ -2692,6 +2769,7 @@ export const solutionOf = (ex: Exercise): TaggedText | undefined => {
       return ex.whole;
     case "transform":
     case "compose-gloss":
+    case "level-change":
       return ex.canonical;
     // A word's parts are several things, some named in the support language: the card marks them itself.
     case "whole-parts":
@@ -2730,6 +2808,7 @@ export const promptOf = (ex: Exercise): TaggedText | undefined => {
     case "story-arrange":
     case "whole-parts":
     case "transform":
+    case "level-change":
       return ex.prompt;
     case "gap-fill":
     case "spelling-choice":

@@ -2203,6 +2203,7 @@ class ExerciseRef(BaseModel):
         "whole-parts",
         "transform",
         "compose-gloss",
+        "level-change",
         "gate-produce",
         "gate-understand",
     ]

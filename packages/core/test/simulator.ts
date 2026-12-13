@@ -60,6 +60,7 @@ const TRUE_TEMPLATE: Readonly<Record<TemplateId, number>> = {
   "whole-parts": 0.4,
   transform: 1.0,
   "compose-gloss": 1.4,
+  "level-change": 1.0,
   "gate-produce": 1.6,
   "gate-understand": 0.8,
 };

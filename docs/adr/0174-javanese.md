@@ -216,8 +216,14 @@ speakers, in two orthographies, aksara first.**
 3. A voice: "let's try both, and see what sounds better". A bench of MMS-TTS's Javanese against OmniVoice cloning a
    Javanese speaker, for the owner to hear; the course stays without clips until one is chosen.
 4. Dialects: "no, just standard, Central Javanese". No regional forms are accepted.
-5. The level card: "yes, that's a great idea". To build: a card that shows a sentence in one level and asks it in
-   another (its spec line's other spelling).
+5. The level card: "yes, that's a great idea". Built (template `level-change`, core `makeLevelChange`): a sentence
+   of a node is shown in its levels with what it means, and the learner types the same line where it is right in
+   levels it is not (`levelCounterparts`: the same node, translations and persons, disjoint levels; nothing in the
+   bundle links them). The level asked is named as any prompt into Javanese names it (a situation where the unit's
+   `registerPrompt` says so). It asks and credits only the words whose lexemes the sentence shown does not write
+   (kula and badhé of "Aku arep ngombé kopi." → "Kula badhé ngombé kopi."), as `transform` does. A sentence written
+   once (right in every level) has none. On a walk of the path it is 69 of 1,431 cards on the main track and 146 of
+   2,325 on the closed-first (`perSession: 1`, prior 0.6, a guess: REVIEW on real logs).
 6. Honour in composed sentences: "yes, exploring all of the levels is important". To build: the composer swaps a
    subject with its verb's counterpart by `concept`: in every level for someone spoken about, in the alus levels
    for the one spoken to (the references settle it so: ADR 0175's answers).

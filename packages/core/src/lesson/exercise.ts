@@ -46,6 +46,8 @@ export type TemplateId =
   // Sentences composed by the rules (ADR 0171): one changed, and one asked by its words' glosses.
   | "transform"
   | "compose-gloss"
+  // A sentence said again in another speech level (ADR 0175, the owner's answer 3: "owahana dadi basa krama").
+  | "level-change"
   // The gate (ADR 0173): a sentence never seen, produced from its meaning or understood, unaided.
   | "gate-produce"
   | "gate-understand";
@@ -412,6 +414,33 @@ export interface WholeParts extends Common {
 }
 
 /**
+ * A sentence said again in another speech level (ADR 0175, the owner's answer to its third question): a sentence of
+ * the course in one level, what it means, and the level (or a situation) it is now to be said in; the learner types
+ * it there. Javanese schools drill it as "owahana dadi basa krama".
+ */
+export interface LevelChange extends Common {
+  readonly template: "level-change";
+  /** The sentence shown, the same meaning in another level (`item` is the sentence asked). */
+  readonly from: string;
+  /** The sentence as the course writes it in the level shown. */
+  readonly prompt: TaggedText;
+  /** The levels the sentence shown is in. */
+  readonly fromRegisters: readonly string[];
+  /** What it means. */
+  readonly translation: TaggedText;
+  /** Who speaks and who is spoken to. */
+  readonly persons?: Persons | undefined;
+  /** The levels the answer is in. */
+  readonly registers: readonly string[];
+  /** A situation that calls for one of `registers`, named in their place until answered. */
+  readonly situation?: string | undefined;
+  readonly accept: string;
+  readonly canonical: TaggedText;
+  /** The tokens of `canonical` whose lexemes the sentence shown does not write: what the card asks. */
+  readonly changed: readonly number[];
+}
+
+/**
  * A transformation (ADR 0171): a sentence of the course, what it means, and who or what it is now about (a
  * lexeme the rules put in place of one of its words, by its gloss). The learner types the sentence the rules
  * then make: the word put in, and its head made again (män kättim → siz kättiŋiz).
@@ -639,6 +668,7 @@ export type Exercise =
   | WholeParts
   | Transform
   | ComposeGloss
+  | LevelChange
   | GateProduce
   | GateUnderstand
   | Speak

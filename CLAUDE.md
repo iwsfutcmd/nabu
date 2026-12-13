@@ -506,7 +506,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `player.register.<id>`); a lexeme's `Polite` says where it is said (language.yaml `scopes`), `register.scope` stops
   a word said elsewhere, and a typed counterpart (one `concept`, ADR 0145) is the scope label. A unit's
   `registerPrompt` (level, mixed, situation) has the prompt name a situation in the level's place (course.yaml
-  `situations`, core `promptLevel`, `player.situation.<id>`), the level beside it once answered. Elsewhere no prompt
+  `situations`, core `promptLevel`, `player.situation.<id>`), the level beside it once answered. A `level-change`
+  card shows a line in its levels and asks it where it is right in others (core `levelCounterparts`: the same node,
+  translations and persons, disjoint levels: never a link stored), crediting the words that change. Elsewhere no prompt
   shows a register and no accept set is held to it. Gendered plurals (Hebrew atem/aten) will need a gendered pl.
 - A course's voices share its items (ADR 0078): each sentence, word and story character gets one voice at random
   (seeded by its id: `assignment` in nabu/audio/course.py), except where grammar says who speaks (a `persons` tag's

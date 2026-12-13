@@ -14,6 +14,7 @@ import type {
   VocalizeBuild,
   CompleteTranslation,
   ComposeGloss,
+  LevelChange,
   GapFill,
   GateProduce,
   GateUnderstand,
@@ -1792,6 +1793,50 @@ export const TransformView = (props: Props<Transform>): JSX.Element => {
       >
         <p className={styles.aboutLabel}>{t.format("player.transform.about.label")}</p>
         <T as="p" text={ex.about} />
+      </div>
+      <TypedAnswer
+        props={props}
+        label={t.format("exercise.answer.input-label", { language: props.language })}
+        answer={ex.canonical}
+        parts={["prompt", "hint", "gap"]}
+      />
+    </div>
+  );
+};
+
+/**
+ * A sentence said again in another speech level (ADR 0175): the sentence in its level, what it means, and the level
+ * or situation it is now to be said in; the learner types it there. The levels are named, never the words to change.
+ */
+export const LevelChangeView = (props: Props<LevelChange>): JSX.Element => {
+  const { ex } = props;
+  const t = useTranslator();
+  const answered = props.outcome !== undefined;
+  return (
+    <div className={styles.body}>
+      <div
+        className={styles.prompt}
+        role="group"
+        aria-label={t.format("player.level-change.sentence.label")}
+        id={partId(props.ids, "prompt")}
+        data-ink-container="prompt"
+        data-level-change-from=""
+      >
+        <T as="p" text={ex.prompt} ruby={props.ruby} {...tapsOn(props, "sentence", ex.prompt, "always")} />
+        <PersonsNote persons={undefined} registers={ex.fromRegisters} prompt={ex.prompt} />
+      </div>
+      <div className={styles.hint} role="group" aria-label={t.format("player.meaning.label")} id={partId(props.ids, "hint")}>
+        <T as="p" text={ex.translation} />
+      </div>
+      <div
+        className={styles.hint}
+        role="group"
+        aria-label={t.format("player.level-change.to.label")}
+        id={partId(props.ids, "gap")}
+        data-level-change-to=""
+      >
+        <p className={styles.aboutLabel}>{t.format("player.level-change.to.label")}</p>
+        <PersonsNote persons={ex.persons} registers={ex.registers} situation={ex.situation} answered={answered} prompt={ex.prompt} />
       </div>
       <TypedAnswer
         props={props}

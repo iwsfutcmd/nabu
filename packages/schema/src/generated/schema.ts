@@ -4978,6 +4978,7 @@ export interface ExerciseRef {
     | "whole-parts"
     | "transform"
     | "compose-gloss"
+    | "level-change"
     | "gate-produce"
     | "gate-understand";
   /**

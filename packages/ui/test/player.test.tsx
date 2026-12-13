@@ -242,6 +242,31 @@ describe("the speech levels an answer is in, under a prompt into Javanese (ADR 0
   });
 });
 
+describe("a sentence said again in another speech level (ADR 0175, the owner's answer 3)", () => {
+  const course = loadCourse("jv", "jv-Latn/pujl");
+  const ex = cardOf(course, "level-change");
+  if (ex.template !== "level-change") throw new Error("not a level change");
+
+  it("shows the sentence in its level and its meaning, and names the level it is now to be said in", () => {
+    const html = play(course, ex, stateOf(course, ex));
+    expect(html).toContain("data-level-change-from");
+    expect(html).toContain(`data-registers="${ex.fromRegisters.join(" ")}"`);
+    expect(html).toContain(`data-registers="${ex.registers.join(" ")}"`);
+    expect(html).toContain(">Now say it<");
+    // The words the level changes are not on the card before it is answered.
+    const changed = ex.changed.map((i) => ex.canonical.tokens[i]?.surface ?? "");
+    expect(changed.length).toBeGreaterThan(0);
+    for (const word of changed) expect(html, word).not.toContain(`>${word}<`);
+  });
+
+  it("names a situation in its level's place, as other cards into Javanese do", () => {
+    const tagged = { ...ex, registers: ["krama-alus"], situation: "grandparent" };
+    const html = play(course, tagged, stateOf(course, tagged));
+    expect(html).toContain('data-situation="grandparent"');
+    expect(html).not.toContain(">krama alus<");
+  });
+});
+
 describe("an answer claimed right in its feedback (P14, ADR 0113)", () => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const ex = cardOf(course, "choose-translation");

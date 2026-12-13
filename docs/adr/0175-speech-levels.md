@@ -164,4 +164,5 @@ word, so no "another sound" is said of it.
    picked by level, not by the line: a line that says "Bu" to a teacher may be asked "to your grandmother or
    grandfather" (REVIEW). The compiler's `course.situation` stops a situation of a register the course does not teach
    and a unit naming situations in a course with none. Bundle format 18.
-3. The level card: wanted (ADR 0174, question 5: "yes, that's a great idea"). To build.
+3. The level card: wanted (ADR 0174, question 5: "yes, that's a great idea"). Built: `level-change` (ADR 0174's
+   answers say how it finds a sentence's other levels and what it credits).

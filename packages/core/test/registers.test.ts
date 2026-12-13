@@ -6,8 +6,10 @@
 import { describe, expect, it } from "vitest";
 import { creditOf } from "../src/learner/index.ts";
 import { allSentences, createGrader, gradeExercise, lexemeForms, lexemesById, mixedOfLexeme, onTrack, paradigmWords, profileOf, promptLevel, promptRegisters, seededRng, sentenceRegisters, type TranslateType } from "../src/lesson/index.ts";
+import type { TaggedText } from "@nabu/schema";
 import { surfaceOf } from "../src/text/index.ts";
-import { makeCharRead, makeTranslateType } from "../src/lesson/templates.ts";
+import { levelCounterparts, makeCharRead, makeLevelChange, makeTranslateType } from "../src/lesson/templates.ts";
+import { isCorrect } from "../src/lesson/exercise.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const JAVANESE = ["ngoko-lugu", "ngoko-alus", "krama-lugu", "krama-alus"];
@@ -316,5 +318,49 @@ describe("aksara Jawa typed as its words are written, run together (ADR 0174)", 
       expect(outcome.labels, `${s.id}: ${typed}`).toEqual(["slip"]);
     }
     expect(tried).toBeGreaterThan(100);
+  });
+});
+
+describe("level-change (ADR 0175, the owner's answer 3)", () => {
+  const course = loadCourse("jv", "jv-Latn/pujl");
+  const formOf = (x: { readonly forms: Readonly<Record<string, { readonly text: TaggedText }>> }): TaggedText => {
+    const form = x.forms["jv-Latn/pujl"];
+    if (form === undefined) throw new Error("no jv-Latn form");
+    return form.text;
+  };
+  const grader = createGrader(course);
+
+  it("shows a sentence in another level, the same meaning, and asks the words that level writes otherwise", () => {
+    const s = allSentences(course).find((x) => surfaceOf(formOf(x)) === "Aku arep ngombé kopi.");
+    expect(s).toBeDefined();
+    if (s === undefined) return;
+    const others = levelCounterparts(course, s);
+    expect(others.map((o) => surfaceOf(formOf(o)))).toEqual(["Kula badhé ngombé kopi."]);
+    const other = others[0];
+    if (other === undefined) return;
+    const ex = makeLevelChange({ course, rng: seededRng(1), introduced: other.parts }, other);
+    expect(ex?.from).toBe(s.id);
+    expect(surfaceOf(ex?.prompt ?? { lang: "und", tokens: [] })).toBe("Aku arep ngombé kopi.");
+    expect(ex?.fromRegisters).toEqual(["ngoko-lugu", "ngoko-alus"]);
+    expect(ex?.registers).toEqual(["krama-lugu", "krama-alus"]);
+    // Kula and badhé: ngombé and kopi are the same in both.
+    expect(ex?.changed.map((i) => surfaceOf({ ...(ex.canonical), tokens: [ex.canonical.tokens[i]!] }))).toEqual(["Kula", "badhé"]);
+    if (ex === undefined) return;
+    expect(isCorrect(gradeExercise(ex, { tag: "text", text: "Kula badhé ngombé kopi." }, grader).verdict)).toBe(true);
+    // Said back in the level shown, it is wrong: the words of that level are another level's.
+    expect(isCorrect(gradeExercise(ex, { tag: "text", text: "Aku arep ngombé kopi." }, grader).verdict)).toBe(false);
+    // Only the words that change are credited.
+    const outcome = gradeExercise(ex, { tag: "text", text: "Kula badhé ngombé kopi." }, grader);
+    const credits = creditOf(ex, outcome, new Map([["jv-Latn/pujl", profileOf(course, "jv-Latn/pujl")]]), lexemesById(course));
+    const asked = credits.filter((c) => c.status === "right").map((c) => c.part);
+    expect(asked).toContain("lexeme:kula");
+    expect(asked).not.toContain("lexeme:kopi");
+  });
+
+  it("is made only where the course teaches levels, of a sentence with a counterpart", () => {
+    const es = loadCourse("es");
+    expect(allSentences(es).every((s, i) => makeLevelChange({ course: es, rng: seededRng(i), introduced: s.parts }, s) === undefined)).toBe(true);
+    const made = allSentences(course).filter((s, i) => makeLevelChange({ course, rng: seededRng(i), introduced: s.parts }, s) !== undefined);
+    expect(made.length).toBeGreaterThan(300);
   });
 });

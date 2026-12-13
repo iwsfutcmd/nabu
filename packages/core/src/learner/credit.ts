@@ -66,7 +66,8 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
   if (ex.template === "parts-whole") return formsOf(ex.wordParts, new Set(ex.parts));
   // A transformation (ADR 0171) shows its sentence: it asks only the words the change makes, the lexeme put in and
   // its head made again (their lexemes, those merged into a base too, of what the sentence teaches).
-  if (ex.template === "transform") {
+  // A sentence said again in another level (ADR 0175) asks likewise the words that level writes otherwise.
+  if (ex.template === "transform" || ex.template === "level-change") {
     const taught = new Set(ex.parts);
     return unique(ex.changed.flatMap((i) => (ex.canonical.tokens[i] === undefined ? [] : partIdsOf(ex.canonical.tokens[i]).filter((id) => taught.has(id)))));
   }
