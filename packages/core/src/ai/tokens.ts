@@ -30,12 +30,13 @@ const kindOf = (cluster: string): Kind =>
 
 /**
  * Splits text into tokens: runs of number or space clusters, and of word clusters where the
- * orthography's units are words; each punctuation or symbol cluster alone, and each word cluster
- * alone where its units are graphemes.
+ * orthography's units are words between spaces; each punctuation or symbol cluster alone, and each word
+ * cluster alone where its units are graphemes, or words its script runs together (aksara Jawa: text from
+ * outside the course marks none, so no word can be found in it).
  */
 export const autoTokens = (text: string, base: TextBase): TaggedText => {
   const tokens: Token[] = [];
-  const unspaced = base.unitKind === "grapheme";
+  const unspaced = base.unitKind === "grapheme" || base.unitKind === "word";
   for (const cluster of graphemes(text.normalize("NFC"))) {
     const kind = kindOf(cluster);
     const last = tokens.at(-1);

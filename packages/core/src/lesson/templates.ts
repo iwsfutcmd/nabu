@@ -2014,7 +2014,9 @@ export const makeToneIdentify = (ctx: MakeContext, s: BundleSentence): ToneIdent
  * `reverse` set takes every wording that would translate the same (ADR 0085), and a learner who
  * heard "Estoy bien." has not heard "Yo estoy bien.".
  */
-const heardAccept = (text: TaggedText): string => literalAccept(surfaceOf(text));
+const heardAccept = (course: CourseView, text: TaggedText): string =>
+  // Words a script runs together (ADR 0174) are set apart, so each is graded as a word.
+  literalAccept(profileOf(course, text.orthography).unitKind === "word" ? text.tokens.map((t) => t.surface).join(" ") : surfaceOf(text));
 
 export const makeListenTap = (ctx: MakeContext, s: BundleSentence): ListenTap | undefined => {
   const audio = audioOf(ctx, s.id);
@@ -2027,7 +2029,7 @@ export const makeListenTap = (ctx: MakeContext, s: BundleSentence): ListenTap | 
     "translate-tap.l1-l2",
     translation.text,
     form.text,
-    heardAccept(form.text),
+    heardAccept(ctx.course, form.text),
     otherSentences(ctx, s).flatMap((o) => formOf(ctx.course, o)?.text ?? []),
   );
   if (tap === undefined) return undefined;
@@ -2047,7 +2049,7 @@ export const makeListenType = (ctx: MakeContext, s: BundleSentence): ListenType 
     parts: s.parts,
     orthography: ctx.course.orthography,
     audio,
-    accept: heardAccept(form.text),
+    accept: heardAccept(ctx.course, form.text),
     canonical: form.text,
     translation: translation.text,
   };

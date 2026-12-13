@@ -16,6 +16,7 @@ import type { SoundComparison } from "../project/sound.ts";
 import { err, ok, type Result } from "../result.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { compareUnits, contrastOf, COST, type Comparison, type MatchKind, type WordForm } from "./compare.ts";
+import { cutIntoWords } from "./cut.ts";
 import { joinSplits, type CompiledJoin, type JoinSplit } from "./join.ts";
 
 export type Verdict =
@@ -481,7 +482,8 @@ const letterDistance = (a: readonly string[], b: readonly string[]): number => {
 export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOptions = {}): Grade => {
   const { profile } = set;
   const normalized = profile.normalize(answer);
-  const units = profile.units(normalized);
+  // Words a script runs together (ADR 0174): cut into the words of the closest accepted answer.
+  const units = profile.unitKind === "word" ? cutIntoWords(set.lattice, normalized, profile.typo?.model === "keyboard" ? profile.typo : undefined).units : profile.units(normalized);
 
   // Set from the closest path, once it is found (below).
   let verdict: Verdict = "CORRECT";

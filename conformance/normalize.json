@@ -1452,6 +1452,36 @@
       },
       "expected": "ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ",
       "note": "Text in the script is left as it is."
+    },
+    {
+      "id": "normalize/jv-Java/word-mark",
+      "op": "normalize",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "text": "ꦲꦏꦸ\u200Bꦩꦔꦤ꧀\u200Bꦱꦼꦒ꧉"
+      },
+      "expected": "ꦲꦏꦸ ꦩꦔꦤ꧀ ꦱꦼꦒ",
+      "note": "ADR 0174: the source's word marks are spaces once normalized (the words compared); the pada lungsi is punctuation."
+    },
+    {
+      "id": "normalize/jv-Java/zwnj",
+      "op": "normalize",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "text": "ꦧꦼꦤꦶꦏ꧀\u200Cꦏ꧀ꦭꦩ꧀ꦧꦶ"
+      },
+      "expected": "ꦧꦼꦤꦶꦏ꧀ꦏ꧀ꦭꦩ꧀ꦧꦶ",
+      "note": "The ZWNJ that keeps a third tier from a stack changes no letter."
+    },
+    {
+      "id": "normalize/jv-Java/digits",
+      "op": "normalize",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "text": "꧇12꧇"
+      },
+      "expected": "꧑꧒",
+      "note": "Latin digits typed are Javanese digits; the pada pangkat around them are punctuation."
     }
   ]
 }

@@ -4,7 +4,7 @@
  * with some of its words traded for other words of the course: one label; several, one of them
  * with two pairs; and the same while the judge may still accept the answer (lexical and order wait).
  */
-import type { AlignOp, MissLabel } from "@nabu/core";
+import { unitJoiner, type AlignOp, type MissLabel } from "@nabu/core";
 import { lexemesOfUnit, profileOf, sampleExercise, type CourseView, type Exercise, type Outcome } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -60,7 +60,7 @@ const Demo = ({ loaded, screen }: { loaded: LoadedCourse; screen: Screen }): JSX
   const ex = useMemo(() => sampleExercise(course, "translate-type.l1-l2", SEED), [course]);
   const outcome = useMemo(() => (ex === undefined ? undefined : missOf(course, ex, screen)), [course, ex, screen]);
   if (ex === undefined || outcome === undefined) return null;
-  const typed = (outcome.alignment ?? []).map((op) => (op.op === "delete" ? "" : op.actual)).join(profileOf(course, ex.orthography).unitKind === "grapheme" ? "" : " ");
+  const typed = (outcome.alignment ?? []).map((op) => (op.op === "delete" ? "" : op.actual)).join(unitJoiner(profileOf(course, ex.orthography).unitKind));
   return (
     <CourseUiProvider course={course}>
       <div data-feedback-story={screen}>

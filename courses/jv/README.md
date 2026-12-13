@@ -32,7 +32,8 @@ definitions):
   unless they choose Latin. The alphabet track (units/abc.yaml) teaches the carakan, its signs and its pasangan beside
   the units, and each word's Latin spelling can be shown over it (ruby, scheme `pujl`) until the script is read. A
   learner who would rather type Latin picks the Latin orthography; the aksara one is answered by choosing and building
-  words.
+  words and by typing aksara (a keyboard app's Javanese layout), the words run together or spaced as the learner
+  likes: a slip, a word in another speech level and a word left out are found word by word (ADR 0174).
 - **Every speech level.** Javanese says a thing differently to a friend and to an elder: ngoko lugu (plain), ngoko alus
   (plain, honouring the one spoken of), krama lugu (polite) and krama alus (polite, honouring the other and humbling
   oneself). A sentence is written once by its meaning and spelled in each level it is taught in; its `register` tags
@@ -62,11 +63,13 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
 - **Course:** `id: jv`, target `jv-Java-ID`, orthographies `jv-Java/simplified` (first) and `jv-Latn/pujl`, support
   `en`, lexicon `jv`, `registers` the four levels. `iPlusOne: 2`, `wordParts: true`, `consistentReadings: true`;
   `facets` recognize, produce, read-script and write-script (no clips yet).
-- **Aksara** (`jv-Java/simplified`, profiles/jv-Java.simplified.yaml): Simplified's twenty letters, no murda,
-  mahaprana or swara. The source writes U+200B between words (`segmentation.wordMark`): the compiler checks and drops
-  them, so no learner sees one and no bundle carries one (they would keep the font from joining a word's last pangkon
-  to the next word's pasangan). A ZWNJ where KAJ keeps a third tier from a stack. Never written by hand: the generator
-  writes both orthographies from one spec line and checks the aksara against the transliterator.
+- **Aksara** (`jv-Java/simplified`, profiles/jv-Java.simplified.yaml): Simplified's twenty letters, no murda, mahaprana
+  or swara. The source writes U+200B between words (`segmentation.wordMark`): the compiler checks them and drops them
+  from texts, so no learner sees one (they would keep the font from joining a word's last pangkon to the next word's
+  pasangan); the accept sets keep them, the words a typed answer is graded by (ADR 0174: an answer typed with or without
+  spaces is cut into the words of the accepted answer it is closest to). A ZWNJ where KAJ keeps a third tier from a
+  stack. Never written by hand: the generator writes both orthographies from one spec line and checks the aksara against
+  the transliterator.
 - **Latin** (`jv-Latn/pujl`): PUJL, é and è with their accents as a dictionary writes them (an answer may leave them
   out), dh and th, a doubled word with a hyphen (bocah-bocah). Every aksara token pins its PUJL spelling as its reading.
 - **Units:** `units/uNN.yaml` (main), `units/cfNN.yaml` and `units/cvNN.yaml` (closed-first), `units/abc.yaml`

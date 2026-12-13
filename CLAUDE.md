@@ -982,9 +982,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Two orthographies, every sentence pinned in both: jv-Java/simplified (first), aksara Jawa as KAJ's Simplified and
   the owner's transliterator (transliterasi-jawa) write it, in Noto Sans Javanese, each token's PUJL pinned as word
   ruby (scheme `pujl`); and jv-Latn/pujl. The aksara source writes U+200B between words (`segmentation.wordMark`): the
-  compiler checks them (`text.word-mark`) and drops them, so no bundle carries one (it would keep a word's last
-  pangkon from the next word's pasangan). Never write aksara by hand: the generator spells it through core and checks
-  it against the transliterator.
+  compiler checks them (`text.word-mark`) and drops them from texts, so no text shown carries one (it would keep a
+  word's last pangkon from the next word's pasangan); the accept sets keep them, the words grading compares. Typed
+  aksara is graded word by word (ADR 0174, `unitKind: "word"`): what the learner typed, run together or spaced, is cut
+  into the closest accepted answer's words (core `cutIntoWords`), never by a dictionary; a slip is counted in code
+  points (`typo.unit: code-points`). Show an answer again with `unitJoiner` (no spaces). Never write aksara by hand:
+  the generator spells it through core and checks it against the transliterator.
 - Speech levels (ADR 0175): the four are language.yaml's `registers` (ngoko-lugu, ngoko-alus, krama-lugu,
   krama-alus); a lexeme's `Polite` (Infm, Form, Elev, Humb) says where it is said (`scopes`), a bound lexeme's
   `scope` likewise, and lexemes differing only in level share a `concept` (mangan, nedha, dhahar). A sentence is

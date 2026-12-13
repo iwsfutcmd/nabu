@@ -24,6 +24,7 @@
  * what Continue did before.
  */
 import { answerDiff, answerTextOf, gradeExercise, promptOf, solutionMarks, solutionOf, type AnswerDiff, type CourseView, type Exercise, type Grader, lexemesById, principalParts, type Missed, type Response, type SessionSummary } from "@nabu/core/lesson";
+import { unitJoiner } from "@nabu/core";
 import { textOfSurface } from "@nabu/core/text";
 import type { SchemeId, TaggedText } from "@nabu/schema";
 import { useEffect, useId, useMemo, useRef, type JSX, type ReactNode } from "react";
@@ -177,7 +178,7 @@ const yoursOf = (course: CourseView, grader: Grader, ex: Exercise, response: Res
   if (response.tag !== "text" && response.tag !== "tiles") return undefined;
   const outcome = gradeExercise(ex, response, grader);
   const profile = course.profiles.get(ex.orthography);
-  const joiner = profile?.unitKind === "grapheme" ? "" : " ";
+  const joiner = unitJoiner(profile?.unitKind);
   const { alignment, solution } = outcome;
   if (solution !== undefined && alignment !== undefined && alignment.length > 0) {
     const own = outcome.closestIsSolution === true && profile !== undefined;

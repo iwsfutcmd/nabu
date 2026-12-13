@@ -12,7 +12,7 @@
  * about (`labelLines`); the headline says "a different word" only of a lexical miss.
  */
 import { answerDiff, chosenWordOf, closestAnswer, diffParts, isCorrect, lexemeSwaps, nearMiss, otherWordsOf, solutionMarks, type AnswerDiff, type CourseView, type Exercise, type LexemeSwapped, type Outcome, type Response } from "@nabu/core/lesson";
-import type { AlignOp, MissLabel, Verdict } from "@nabu/core";
+import { unitJoiner, type AlignOp, type MissLabel, type Verdict } from "@nabu/core";
 import { formMeanings, wordMeanings, writtenMeanings, type FormMeanings, type WordMeaning } from "@nabu/core/story";
 import { textOfSurface } from "@nabu/core/text";
 import { directionOf, type MessageId } from "@nabu/i18n";
@@ -309,7 +309,7 @@ export const Feedback = ({ ex, outcome, response, course, ruby, marks, glossing,
   // not one above the other.
   const solutionProfile = useOrthography(outcome.solution?.orthography ?? "");
   const sideBySide = outcome.solution !== undefined && alwaysVertical(solutionProfile, outcome.solution) !== undefined;
-  const joiner = profile?.unitKind === "grapheme" ? "" : " ";
+  const joiner = unitJoiner(profile?.unitKind);
   const diff =
     outcome.verdict !== "CORRECT" && outcome.alignment !== undefined && outcome.solution !== undefined && outcome.alignment.length > 0
       ? answerDiff(outcome.alignment, outcome.solution, joiner)

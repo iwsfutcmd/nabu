@@ -1078,7 +1078,9 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    (ꦠꦱ꧀ꦱꦺ tasé), ha before a word's first vowel and before an initial nasal and stop (ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten), names
    written as any word, no murda. A reader of aksara should check that the text shapes as expected in Noto Sans
    Javanese (the pasangan across words, the ZWNJ where KAJ keeps a third tier from a stack), and that a word tapped
-   alone, which shows its pangkon, reads naturally.
+   alone, which shows its pangkon, reads naturally. A typed aksara answer is cut into the words of the accepted answer
+   it is closest to (ADR 0174): type a few answers run together, with a slip, a word of another level or a word left
+   out, and check that feedback marks the right word.
 6. **The Latin** (PUJL): é and è as a dictionary writes them (an answer may leave the accents out: ADR 0174, question
    2), a final a never o (sega, lunga: sego is the right sound with the wrong letter), doubled words with a hyphen.
 7. **Accept sets.** A time word first, after the subject or last; a yes-or-no question with or without its apa

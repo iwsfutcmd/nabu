@@ -24,10 +24,9 @@ export const normalizedAnswer = (courses: Courses, course: string, orthography: 
   const view = courses.get(course, orthography);
   if (view === undefined) return answer.normalize("NFC").trim();
   const profile = profileOf(view, orthography);
-  return profile
-    .units(profile.normalize(answer))
-    .map((u) => profile.fold(u))
-    .join(" ");
+  const units = profile.units(profile.normalize(answer));
+  // Words a script runs together (ADR 0174) are graded whatever spaces were typed between them: none is kept.
+  return (profile.unitKind === "word" ? [units.join("")] : units).map((u) => profile.fold(u)).join(" ");
 };
 
 export interface ReportInput {

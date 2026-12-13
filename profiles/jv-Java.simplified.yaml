@@ -29,23 +29,34 @@ exemplarsExtra: ["ꦲ", "ꦤ", "ꦕ", "ꦫ", "ꦏ", "ꦢ", "ꦠ", "ꦱ", "ꦮ", 
 segmentation: { content: hand-pinned, runtime: grapheme, wordMark: "\u200B" }
 normalize:
   - nfc
-  # The word marks of the source, and the ZWNJ that keeps a third tier from a stack: an answer typed without them is the
-  # same answer. REVIEW.
-  - remove: ["\u200B", "\u200C"]
+  # The ZWNJ that keeps a third tier from a stack: an answer typed without it is the same answer. REVIEW.
+  - remove: ["\u200C"]
+  # The word marks of the source are spaces: the accept sets' words are the units compared (ADR 0174). A learner types
+  # none, or spaces where a Latin habit puts them; Simplified writes no space between words, and a space after a pada
+  # is the writer's choice, so an answer is cut into the words of the accepted answer it is closest to, whatever its
+  # spaces (never by a dictionary: gameplan §6.5).
+  - map: { "\u200B": " " }
   - digits: { canonical: java, accept: [java, latn] }
   - punctuation: strip
-  # Simplified writes no space between words, and a space after a pada is the writer's choice: spaces carry no
-  # meaning, and an answer is graded aksara by aksara (as yue's and lzh's characters).
-  - whitespace: remove
+  - whitespace: collapse
 match:
   case: none
   # The ZWNJ after a pangkon changes how the letters stack, never what they spell. REVIEW.
   zwnj: { equivalents: ["\u200C", ""], policy: ignore }
+  # A slip is counted in code points, each a key of an aksara keyboard (a letter, a sandhangan, the pangkon), as
+  # jv-Latn's are in letters: ꦱꦒꦼꦠ꧀ for ꦱꦒꦼꦢ꧀ (saget for saged), ꦧꦺꦤ꧀ꦗꦶ for ꦧꦺꦤ꧀ꦗꦶꦁ (the cecak left out). A grapheme
+  # cluster can hold a syllable of three letters and its vowel (ꦤ꧀ꦗꦶꦁ), too much to count as one. REVIEW.
   typo:
     model: keyboard
-    unit: graphemes
-    maxRatio: 0.15
-    minLength: 3
+    unit: code-points
+    maxRatio: 0.2
+    # REVIEW (ADR 0066), as jv-Latn's: a possessor's -ku, -mu and -né, and the passive's dak- (tak-), kok- and di-, say
+    # whose a thing is and who did it, and a slip that trades one for another is WRONG_WORD. Left out: -é after a
+    # consonant, which Simplified writes with the root's last consonant again (omahé ꦲꦺꦴꦩꦃꦲꦺ, pitiké ꦥꦶꦠꦶꦏ꧀ꦏꦺ), no one
+    # spelling a member can name.
+    contrasts:
+      - { id: possessor, note: contrast-possessive, members: [ꦏꦸ, ꦩꦸ, ꦤꦺ], inflected: true }
+      - { id: passive, note: contrast-person, at: start, members: [[ꦢꦏ꧀, ꦠꦏ꧀], ꦏꦺꦴꦏ꧀, ꦢꦶ], inflected: true }
 annotations:
   # Each word's PUJL Latin spelling (the scheme pujl), as ruby over the whole word: off until the learner turns it on,
   # then over every word or the words still new (fades by the reading skill, ADR 0131). REVIEW.

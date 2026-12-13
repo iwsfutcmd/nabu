@@ -42,8 +42,8 @@ speakers, in two orthographies, aksara first.**
   and nga lelet, a root's last consonant written twice before a vowel-initial suffix (ꦠꦱ꧀ꦱꦺ tasé), a word-initial
   nasal before a stop written after ha (ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten), pada lingsa and pada lungsi. Set in Noto Sans Javanese
   (OFL-1.1, `@fontsource/noto-sans-javanese`, one file for the block) at 1.25 times Latin text, line height 2.2.
-  Typed answers are graded aksara by aksara (grapheme clusters, spaces and punctuation removed: Simplified writes no
-  space). It is the course's first orthography: what a learner sees unless they choose Latin.
+  Typed answers are graded word by word, whatever spaces the learner types (below). It is the course's first
+  orthography: what a learner sees unless they choose Latin.
 - **`jv-Latn/pujl`** (profiles/jv-Latn.pujl.yaml): PUJL, é and è written as a dictionary writes them and accepted
   without their accents (everyday writing leaves them out); the [ɔ] of a word-final a or o a fixed correspondence
   (sega, never sego: an orthographic miss, ADR 0148); the possessor's -ku, -mu, -é and the passive's dak-, kok-, di-
@@ -52,16 +52,36 @@ speakers, in two orthographies, aksara first.**
   when the learner turns it on, then over every word or the words still new (ADR 0131). Never asked or graded in the
   aksara orthography: a learner who wants to type Latin picks the Latin orthography.
 - **Words marked in the source, never shown.** Aksara Jawa runs its words together, and the shaping engine joins a
-  word's last consonant (with its pangkon) to the next word's first, which takes its pasangan form. The source text
-  of every aksara form marks each boundary between words with U+200B: a profile's `segmentation.wordMark` (a new
-  optional key of schemas/orthography-profile.schema.json). The compiler checks the marks (`text.word-mark`, an
-  error: a mark that does not stand alone between two words, or two words that meet without one) and drops them:
-  no bundle carries one, since a mark between words would keep the font from joining them (the owner's rule in
-  transliterasi-jawa: "No U+200B in the aksara it writes"). Core's token check (`checkTaggedText`'s `wordMark`) lets a
-  token boundary fall inside a shaped cluster where the source marks a word there, and the glossary matcher keeps to
-  the marked words (a tap never glosses the end of one word with the start of the next). Where a word's last pangkon
-  stands before a word whose first letter carries a pasangan of its own, the text has a ZWNJ after it (KAJ's rule,
-  as the transliterator writes it); answers are graded without the ZWNJ and the marks.
+  word's last consonant (with its pangkon) to the next word's first, which takes its pasangan form. The source text of
+  every aksara form marks each boundary between words with U+200B: a profile's `segmentation.wordMark` (a new optional
+  key of schemas/orthography-profile.schema.json). The compiler checks the marks (`text.word-mark`, an error: a mark
+  that does not stand alone between two words, or two words that meet without one) and drops them from every text: no
+  text a learner is shown carries one, since a mark between words would keep the font from joining them (the owner's
+  rule in transliterasi-jawa: "No U+200B in the aksara it writes"). Core's token check (`checkTaggedText`'s `wordMark`)
+  lets a token boundary fall inside a shaped cluster where the source marks a word there, and the glossary matcher keeps
+  to the marked words (a tap never glosses the end of one word with the start of the next). Where a word's last pangkon
+  stands before a word whose first letter carries a pasangan of its own, the text has a ZWNJ after it (KAJ's rule, as
+  the transliterator writes it); answers are graded without the ZWNJ. The accept sets (`reverse`, never shown) keep the
+  marks: they are the words grading compares.
+- **Typed aksara is graded word by word.** Graded cluster by cluster, as a script with no word marks is (Han), every
+  slip was another word and another speech level was never seen: ꦱꦒꦼꦠ꧀ for ꦱꦒꦼꦢ꧀ (saget for saged) was wrong, and
+  ꦏꦺꦴꦮꦺ kowé for ꦥꦚ꧀ꦗꦼꦤꦼꦔꦤ꧀ panjenengan was not "another way of speaking" (ADR 0175's `scope`). A profile with a
+  `wordMark` whose spaces survive normalization is graded in word mode (core `unitKind: "word"`): jv-Java's normalize
+  makes the mark a space, so the accepted answers' units are their words, and what the learner typed, run together as
+  Simplified writes it or with spaces where a Latin habit puts them, is cut into the words of the accepted answer it
+  is closest to (core `cutIntoWords`, match/cut.ts): a segmentation over each alternative's words that takes, in
+  order, the fewest pieces not typed exactly, the most typed exactly, the fewest that are not a slip and the fewest
+  edits, the typed spaces ignored; failing a close cut, the alternative's words in another order. A cut falls between
+  grapheme clusters or, inside one, after a mark and before a letter: a word's last pangkon and the next word's first
+  letter are one cluster (Unicode 17's conjunct rule, GB9c). This is not the dictionary segmentation gameplan §6.5
+  forbids: the words are the accepted answer's own, pinned in the course. The cut words are then aligned and labelled
+  as any language's: a slip (counted in code points, `typo.unit: code-points`, at most one in five: a cluster can hold
+  a syllable of three letters, ꦤ꧀ꦗꦶꦁ), another word, another level, a word left out or added, another order; the
+  possessor's -ku, -mu, -né and the passive's dak-, kok-, di- are contrast sets as in the Latin. A typed level's
+  counterpart that is also a slip away from the word (banget for sanget) is WRONG_WORD, as in the Latin. Feedback
+  shows the answer with its words run together (core `unitJoiner`), a report's key and the judge's tokens read the
+  same mode, and the grader's lexicon of the course's words (a typo that spells another word is that word) is its
+  tokens' (core `buildSpellings`).
 - **The lexicon** (`lexicons/jv`, the merge model from the start, ADR 0158-0159; docs/rules/jv.md): a lexeme's form
   is the word in PUJL's letters, `+` where a prefix or suffix joins, `-` between a doubled word's halves; each
   profile's `spell` writes it (conformance/spell-jv.json, 64 vectors). A verb is stored as its base (pangan) and
@@ -142,7 +162,8 @@ speakers, in two orthographies, aksara first.**
 ## Consequences
 
 - The first course whose primary orthography runs its words together in a script whose clusters join across them:
-  a profile may now mark words in its source (`wordMark`), and the token check and the glossary read it.
+  a profile may now mark words in its source (`wordMark`), and the token check, the glossary and grading read it
+  (word mode: a third `unitKind` beside tokens and grapheme clusters, and a typo `unit` of code points).
 - A script track may teach subjoined letters (`scriptTrack.subjoins`), and a sign of several marks is found only
   where one letter carries them all: both in the compiler's alphabet reader (pipeline/src/nabu/compiler/script.py)
   alone; core's templates read the letters it lists, unchanged.

@@ -4,7 +4,7 @@
  * writes the sentence's words carry them; a card that asks a word's reading or marks does not.
  */
 import { describe, expect, it } from "vitest";
-import { allSentences, createGrader, gradeExercise, lexemesById, promptRegisters, seededRng, sentenceRegisters, type TranslateType } from "../src/lesson/index.ts";
+import { allSentences, createGrader, gradeExercise, lexemesById, profileOf, promptRegisters, seededRng, sentenceRegisters, type TranslateType } from "../src/lesson/index.ts";
 import { surfaceOf } from "../src/text/index.ts";
 import { makeCharRead, makeTranslateType } from "../src/lesson/templates.ts";
 import { loadCourse } from "./learner-fixtures.ts";
@@ -60,8 +60,7 @@ describe("Javanese cards into the target (ADR 0175)", () => {
   });
 });
 
-describe("a word of another speech level typed for the one asked (ADR 0175)", () => {
-  const ORTH = "jv-Latn/pujl";
+describe.each(["jv-Latn/pujl", "jv-Java/simplified"])("a word of another speech level typed for the one asked, in %s (ADR 0175)", (ORTH) => {
   const course = loadCourse("jv", ORTH);
   const grader = createGrader(course);
   const byId = lexemesById(course);
@@ -79,30 +78,85 @@ describe("a word of another speech level typed for the one asked (ADR 0175)", ()
     const other = course.lexicon.lexemes.find((l) => l.concept === concept && l.feats?.["Polite"] === "Infm" && written.has(l.id));
     return other === undefined ? undefined : written.get(other.id);
   };
-  // A sentence said only in krama, one of whose words is krama with a ngoko counterpart the course writes.
+  // A sentence said only in krama, one of whose words is krama with a ngoko counterpart the course writes: the sentence
+  // typed with the counterpart in its place (aksara Jawa run together, as its words are written; ADR 0174).
   const found = allSentences(course).flatMap((s) => {
     const form = s.forms[ORTH];
     const levels = sentenceRegisters(s);
     if (!s.production || form?.reverse === undefined || levels.length === 0 || !levels.every((r) => krama.has(r))) return [];
-    return form.text.tokens.flatMap((t) => {
+    const first = form.text.tokens.findIndex((t) => t.kind === "lexical");
+    return form.text.tokens.flatMap((t, i) => {
       const only = t.lexemes?.length === 1 ? t.lexemes[0] : undefined;
       // Not the sentence's first word, whose capital the counterpart would need.
-      if (only === undefined || only.merged !== undefined || byId.get(only.lexeme)?.feats?.["Polite"] !== "Form" || surfaceOf(form.text).startsWith(t.surface)) return [];
+      if (only === undefined || only.merged !== undefined || byId.get(only.lexeme)?.feats?.["Polite"] !== "Form" || i === first) return [];
       const ngoko = ngokoOf(only.lexeme);
-      return ngoko === undefined ? [] : [{ s, form, word: t.surface, ngoko }];
+      if (ngoko === undefined) return [];
+      return [{ s, form, word: t.surface, ngoko, typed: form.text.tokens.map((u, j) => (j === i ? ngoko : u.surface)).join("") }];
     });
   });
 
+  // A word as grading compares it: aksara Jawa's ZWNJ after a pangkon (KAJ) changes no letter.
+  const normalized = (word: string): string => profileOf(course, ORTH).normalize(word);
+
   it("is the scope label, never another word: WRONG, the pair named", () => {
     expect(found.length).toBeGreaterThan(0);
-    for (const { s, form, word, ngoko } of found.slice(0, 20)) {
+    for (const { s, form, word, ngoko, typed } of found) {
       const ex: TranslateType = { template: "translate-type.l1-l2", id: `translate-type.l1-l2:${s.id}`, item: s.id, parts: s.parts, orthography: ORTH, prompt: s.translations[course.supportKey]?.text ?? form.text, accept: form.reverse ?? "", canonical: form.text };
-      const typed = surfaceOf(form.text).replace(new RegExp(`(?<![\\p{L}\\p{M}])${word}(?![\\p{L}\\p{M}])`, "u"), ngoko);
       expect(typed, s.id).not.toBe(surfaceOf(form.text));
       const outcome = gradeExercise(ex, { tag: "text", text: typed }, grader);
-      expect(outcome.verdict, `${s.id}: ${typed}`).toBe("WRONG");
+      // WRONG_WORD where the counterpart is a slip away (banget for sanget): the slip explains the miss, and it is
+      // never the judge's; scope all the same.
+      expect(["WRONG", "WRONG_WORD"], `${s.id}: ${typed}`).toContain(outcome.verdict);
       expect(outcome.labels, `${s.id}: ${typed}`).toContain("scope");
       expect(outcome.labels, `${s.id}: ${typed}`).not.toContain("lexical");
+      // The pair is the word and its counterpart, each whole: in aksara too, though no space sets them apart.
+      const paired = outcome.alignment?.some((a) => (a.op === "substitute" || a.op === "match") && a.expected === normalized(word) && a.actual === normalized(ngoko));
+      expect(paired, `${s.id}: ${word} → ${ngoko}`).toBe(true);
     }
+  });
+});
+
+describe("aksara Jawa typed as its words are written, run together (ADR 0174)", () => {
+  const ORTH = "jv-Java/simplified";
+  const course = loadCourse("jv", ORTH);
+  const grader = createGrader(course);
+  const { normalize } = profileOf(course, ORTH);
+  const sentences = allSentences(course).filter((s) => s.production && s.forms[ORTH]?.reverse !== undefined);
+  const exercise = (s: (typeof sentences)[number]): TranslateType => {
+    const form = s.forms[ORTH];
+    if (form?.reverse === undefined) throw new Error(s.id);
+    return { template: "translate-type.l1-l2", id: `translate-type.l1-l2:${s.id}`, item: s.id, parts: s.parts, orthography: ORTH, prompt: s.translations[course.supportKey]?.text ?? form.text, accept: form.reverse, canonical: form.text };
+  };
+
+  it("is right run together, as the course shows it, or with a space between each word", () => {
+    expect(sentences.length).toBeGreaterThan(500);
+    for (const s of sentences) {
+      const ex = exercise(s);
+      for (const text of [surfaceOf(ex.canonical), ex.canonical.tokens.map((t) => t.surface).join(" ")]) {
+        expect(gradeExercise(ex, { tag: "text", text }, grader).verdict, `${s.id}: ${text}`).toBe("CORRECT");
+      }
+    }
+  });
+
+  it("is a slip where one code point of a long word is left out, never another word", () => {
+    let tried = 0;
+    for (const s of sentences) {
+      const ex = exercise(s);
+      const tokens = ex.canonical.tokens;
+      // The sentence's longest word, its last code point left out (a final cecak, pangkon or vowel sign).
+      const length = (t: (typeof tokens)[number] | undefined): number => (t?.kind === "lexical" ? Array.from(normalize(t.surface)).length : 0);
+      const at = tokens.reduce((best, t, i) => (length(t) > length(tokens[best]) ? i : best), 0);
+      const word = Array.from(normalize(tokens[at]?.surface ?? ""));
+      if (word.length < 7) continue;
+      const short = word.slice(0, -1).join("");
+      const typed = tokens.map((t, i) => (i === at ? short : t.surface)).join("");
+      const outcome = gradeExercise(ex, { tag: "text", text: typed }, grader);
+      // A word the course also writes is another word, rightly (the lexicon); any other is a slip.
+      if (outcome.verdict === "WRONG_WORD") continue;
+      tried++;
+      expect(outcome.verdict, `${s.id}: ${typed}`).toBe("CORRECT_WITH_TYPO");
+      expect(outcome.labels, `${s.id}: ${typed}`).toEqual(["slip"]);
+    }
+    expect(tried).toBeGreaterThan(100);
   });
 });

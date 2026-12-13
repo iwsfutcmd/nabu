@@ -227,10 +227,11 @@ export const compareUnits = (profile: CompiledProfile, expected: string, actual:
     }
   }
 
-  if (profile.typo?.model === "keyboard" && profile.unitKind === "token") {
-    const le = profile.letters(e);
+  // A slip is a slip within a word: words compared as tokens, or as the words a script runs together.
+  if (profile.typo?.model === "keyboard" && profile.unitKind !== "grapheme") {
+    const le = profile.typo.letters(e);
     if (le.length >= profile.typo.minLength) {
-      const distance = keyboardDistance(le, profile.letters(a), profile.typo.adjacent);
+      const distance = keyboardDistance(le, profile.typo.letters(a), profile.typo.adjacent);
       if (distance <= le.length * profile.typo.maxRatio) return { kind: "typo", cost: COST.typo + distance / 100, folds };
     }
   }
@@ -243,7 +244,7 @@ export const compareUnits = (profile: CompiledProfile, expected: string, actual:
 const startsAt = (word: readonly string[], at: number, part: readonly string[]): boolean =>
   at + part.length <= word.length && part.every((g, i) => word[at + i] === g);
 
-/** Whether graphemes `from…` of a key are nothing but endings of the profile's contrasts, stacked. */
+/** Whether pieces `from…` of a key (the profile's `typo.pieces`) are nothing but endings of the profile's contrasts, stacked. */
 const onlyEndings = (word: readonly string[], from: number, contrasts: readonly CompiledContrast[]): boolean => {
   const ok = new Array<boolean>(word.length + 1).fill(false);
   ok[word.length] = true;
@@ -266,7 +267,7 @@ const onlyEndings = (word: readonly string[], from: number, contrasts: readonly 
  *   course inflects, so a noun's first letter stays a typo.
  * - Sets with `forms` apply only when the expected word stands in one of them (`forms`: the forms
  *   of the course's tokens spelled so; ADR 0084).
- * Compared by graphemes of the units' contrast keys.
+ * Compared by pieces of the units' contrast keys (`typo.pieces`: graphemes, or code points).
  */
 /**
  * A form a token of the course stands in: its base lexeme's part of speech, and the feature values
@@ -304,8 +305,8 @@ export const contrastOf = (
     c.forms === undefined ? inflected || !c.inflected : forms.some((f) => c.forms?.some((condition) => inForm(f, condition)) === true);
   const sets = typo.contrasts.filter(applies);
   const endings = sets.filter((c) => c.at === "end");
-  const e = graphemes(typo.key(expected));
-  const a = graphemes(typo.key(actual));
+  const e = typo.pieces(typo.key(expected));
+  const a = typo.pieces(typo.key(actual));
   /** Whether `a` is `e` with the member at `at` (of length `len`) traded for another of `set`. */
   const traded = (set: CompiledContrast, i: number, at: number, len: number): boolean => {
     const rest = e.slice(at + len);

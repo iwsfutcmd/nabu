@@ -16,6 +16,8 @@ import type { BenchCase, BenchResult, CourseCase, FirstAnswerResult } from "./be
 const THROTTLE = 4;
 const BUDGET_MS = 5;
 const ZWNJ = "\u200c";
+/** The word mark an aksara Jawa accept set keeps between words (jv-Java's `segmentation.wordMark`, ADR 0174). */
+const MARK = "\u200b";
 
 const CASES: readonly BenchCase[] = [
   {
@@ -47,6 +49,13 @@ const CASES: readonly BenchCase[] = [
     profile: "tr-Latn/standard",
     accept: "[Ben] İstanbul'da yaşıyorum\n[Ben] İstanbul'da oturuyorum",
     answers: ["ISTANBUL'DA YAŞIYORUM", "ben istanbulda yasiyorum", "İstanbul'da yaşıyorum", "Ankara'da"],
+  },
+  {
+    // jv's s.u09.28 ("Can you come tomorrow?"): typed run together or with spaces, saget for saged, another word.
+    name: "jv-Java: 5 words run together, word marks, 4 orders, keyboard typos",
+    profile: "jv-Java/simplified",
+    accept: `ꦥꦸꦤꦥ${MARK}ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀${MARK}ꦱꦒꦼꦢ꧀${MARK}ꦫꦮꦸꦃ${MARK}ꦧꦺꦤ꧀ꦗꦶꦁ꧉\nꦧꦺꦤ꧀ꦗꦶꦁ${MARK}ꦥꦸꦤꦥ${MARK}ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀${MARK}ꦱꦒꦼꦢ꧀${MARK}ꦫꦮꦸꦃ꧉\nꦥꦸꦤꦥ${MARK}ꦧꦺꦤ꧀ꦗꦶꦁ${MARK}ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀${MARK}ꦱꦒꦼꦢ꧀${MARK}ꦫꦮꦸꦃ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀${MARK}ꦱꦒꦼꦢ꧀${MARK}ꦫꦮꦸꦃ${MARK}ꦧꦺꦤ꧀ꦗꦶꦁ꧉`,
+    answers: ["ꦥꦸꦤꦥꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦱꦒꦼꦢ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶꦁ", "ꦥꦸꦤꦥ ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ ꦱꦒꦼꦢ꧀ ꦫꦮꦸꦃ ꦧꦺꦤ꧀ꦗꦶꦁ꧉", "ꦥꦸꦤꦥꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦱꦒꦼꦠ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶꦁ꧉", "ꦧꦺꦤ꧀ꦗꦶꦁꦱꦩ꧀ꦥꦺꦪꦤ꧀ꦱꦒꦼꦢ꧀ꦝꦠꦼꦁ"],
   },
 ];
 

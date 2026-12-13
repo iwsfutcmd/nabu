@@ -3134,7 +3134,7 @@ class Segmentation(BaseModel):
     wordMark: Annotated[
         Literal["\u200b"] | None,
         Field(
-            description="An invisible mark the course's source text puts between words where the orthography writes none (ADR 0174: Javanese aksara, U+200B between words). The source is the orthography with its words marked: the compiler checks that each mark stands between two tokens of letters and that every two such tokens have one, and leaves the marks out of what it compiles, since a mark between words breaks how the script joins them (a pasangan across words). The profile's normalization removes it, so an answer or an accept set compares without it."
+            description="An invisible mark the course's source text puts between words where the orthography writes none (ADR 0174: Javanese aksara, U+200B between words). The source is the orthography with its words marked: the compiler checks that each mark stands between two tokens of letters and that every two such tokens have one, and leaves the marks out of what it compiles, since a mark between words breaks how the script joins them (a pasangan across words). The profile's normalization either removes it, the answers then compared grapheme by grapheme (§6.5), or makes it a space (ADR 0174): words are then the units compared, as an accept set marks them, and an answer typed without marks is cut into the words of the alternative it is closest to, grapheme by grapheme (never by a dictionary)."
         ),
     ] = None
 
@@ -7397,7 +7397,12 @@ class Typo(BaseModel):
     )
     model: Literal["keyboard", "marks", "ime-homophone"]
     layout: KeyboardRef | None = None
-    unit: Literal["graphemes", "letters"] | None = None
+    unit: Annotated[
+        Literal["graphemes", "letters", "code-points"] | None,
+        Field(
+            description="What a slip's distance is counted in: the profile's letters (its letter list, else grapheme clusters), as graphemes and letters both are, or code points (an abugida typed sign by sign: aksara Jawa, where a grapheme cluster can hold a syllable of three letters and its vowel, and a pangkon or a vowel sign is a key of its own; ADR 0174)."
+        ),
+    ] = None
     maxRatio: Annotated[float | None, Field(gt=0.0, le=1.0)] = None
     minLength: Annotated[
         int | None,

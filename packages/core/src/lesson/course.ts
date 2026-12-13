@@ -598,7 +598,9 @@ const buildSpellings = (course: CourseView, orthography: string): Spellings => {
   };
 
   const words = new Set<string>();
-  for (const text of texts) for (const unit of profile.units(profile.normalize(surfaceOf(text)))) words.add(keyOf(unit));
+  // Words a script runs together (ADR 0174) are its tokens: a text shown whole writes no word apart.
+  if (profile.unitKind === "word") for (const text of texts) for (const t of text.tokens) for (const k of keys(t.surface)) words.add(k);
+  else for (const text of texts) for (const unit of profile.units(profile.normalize(surfaceOf(text)))) words.add(keyOf(unit));
 
   const lexemes = lexemesById(course);
   const entryOfToken = (t: Token): BundleLexeme | undefined => lexemes.get(baseOf(t)?.lexeme ?? "");

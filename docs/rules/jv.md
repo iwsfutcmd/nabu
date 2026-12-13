@@ -45,9 +45,10 @@ nasal prefix makes of it (mangan). language.yaml's `notation` names the vowels V
   that close a syllable are wignyan, layar and cecak; r and y after a consonant are cakra and pengkal; a consonant with
   no vowel takes pangkon (the font draws the next letter as its pasangan); the vowels are their sandhangan, a nothing.
 - The course's aksara is written with U+200B between words (`segmentation.wordMark`, ADR 0174): the compiler checks the
-  marks against the tokens (`text.word-mark`) and drops them, so no bundle carries one, and the transliterator writes
-  none. A ZWNJ after a word's last pangkon keeps a third tier from the stack, or a pasangan after a comma the pangkon
-  replaced (KAJ's rule, as the transliterator has it); grading removes both (`normalize`, `match.zwnj`).
+  marks against the tokens (`text.word-mark`) and drops them from texts, so no text shown carries one (the accept sets
+  keep them: grading cuts a typed answer into their words), and the transliterator writes none. A ZWNJ after a word's
+  last pangkon keeps a third tier from the stack, or a pasangan after a comma the pangkon replaced (KAJ's rule, as the
+  transliterator has it); grading removes both (`normalize`, `match.zwnj`).
 - Every word token of jv-Java/simplified pins its PUJL spelling (`readings: {pujl: …}`, the scheme `pujl`): the ruby
   over the word and what the alphabet track asks a word as (ADR 0133); the compiler checks it against the form.
 - The alphabet track reads the profile's letters (ADR 0124): a letter after a pangkon is its pasangan, a letter of its
