@@ -1,0 +1,72 @@
+# Javanese (jv): aksara Jawa, a script track beside the units (ADR 0088, 0133). Six nodes teach the twenty letters
+# of the carakan in their order (ha na ca ra ka, da ta sa wa la, pa dha ja ya nya, ma ga ba tha nga) with the
+# sandhangan (the vowel signs, cecak, layar, wignyan, the pangkon and its pasangan), then cakra, keret, pa cerek and
+# nga lelet, so that words can be read from the first node (Wedhawati et al. 2001; KAJ 2021's Simplified). A
+# sign is taught on ꦏ and found in a word wherever it stands; a pasangan is read as its letters
+# (profiles/jv-Java.simplified.yaml `scriptTrack.marks`). Each node drills words of the course spelled with the
+# letters and signs taught by then, each with its PUJL reading. The murda, the mahaprana, the swara, the rekan and
+# pengkal are left out: Simplified writes none of them, or no word of the course does. Written by the course's
+# generator (reference library: nabu/notes/jv/generator, abc.py); drafted by an LLM (provenance llm:…, status
+# draft): awaits a reviewer.
+id: abc
+title:
+  en: Aksara Jawa
+cefr: A1
+graphemes:
+- {id: 'grapheme:ha', gloss: {en: ha; a vowel at a word's start}, forms: {jv-Java/simplified: [ꦲ], jv-Latn/pujl: [ha]}, notes: {en: 'ha, the first letter of the carakan. A word that begins with a vowel
+      begins with it (ꦲꦏꦸ aku, ꦲꦤ ana), and so does one that begins with a nasal before a stop (ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten): the ha is not said. Between a and another vowel it is written and hardly said (ꦱꦲꦶꦏꦶ saiki).'}}
+- {id: 'grapheme:na', gloss: {en: na}, forms: {jv-Java/simplified: [ꦤ], jv-Latn/pujl: [na]}, notes: {en: 'n with its a, like every letter of the carakan: a letter says its consonant and a.'}}
+- {id: 'grapheme:ca', gloss: {en: ca (ch as in church)}, forms: {jv-Java/simplified: [ꦕ], jv-Latn/pujl: [ca]}, notes: {en: 'c is said as in church: ꦕꦶꦭꦶꦏ꧀ cilik.'}}
+- {id: 'grapheme:ra', gloss: {en: ra}, forms: {jv-Java/simplified: [ꦫ], jv-Latn/pujl: [ra]}, notes: {en: A tapped r.}}
+- {id: 'grapheme:ka', gloss: {en: ka}, forms: {jv-Java/simplified: [ꦏ], jv-Latn/pujl: [ka]}, notes: {en: k with its a. At a syllable's end it is said as a catch in the throat (ꦧꦥꦏ꧀ bapak).}}
+- {id: 'grapheme:suku', gloss: {en: u after a letter (suku)}, forms: {jv-Java/simplified: [ꦏꦸ], jv-Latn/pujl: [ku]}, notes: {en: 'A hook under the letter: ꦏꦸ ku, ꦲꦏꦸ aku.'}}
+- {id: 'grapheme:wulu', gloss: {en: i after a letter (wulu)}, forms: {jv-Java/simplified: [ꦏꦶ], jv-Latn/pujl: [ki]}, notes: {en: 'A small circle over the letter: ꦏꦶ ki, ꦱꦫꦶ Sari.'}}
+- {id: 'grapheme:da', gloss: {en: da (d with the tongue on the teeth)}, forms: {jv-Java/simplified: [ꦢ], jv-Latn/pujl: [da]}, notes: {en: 'The dental d, with the tongue on the back of the teeth; ꦝ dha is
+      the other d.'}}
+- {id: 'grapheme:ta', gloss: {en: ta (t with the tongue on the teeth)}, forms: {jv-Java/simplified: [ꦠ], jv-Latn/pujl: [ta]}, notes: {en: 'The dental t, with the tongue on the back of the teeth; ꦛ tha is
+      the other t.'}}
+- {id: 'grapheme:sa', gloss: {en: sa}, forms: {jv-Java/simplified: [ꦱ], jv-Latn/pujl: [sa]}, notes: {en: s with its a.}}
+- {id: 'grapheme:wa', gloss: {en: wa}, forms: {jv-Java/simplified: [ꦮ], jv-Latn/pujl: [wa]}, notes: {en: w with its a.}}
+- {id: 'grapheme:la', gloss: {en: la}, forms: {jv-Java/simplified: [ꦭ], jv-Latn/pujl: [la]}, notes: {en: l with its a.}}
+- {id: 'grapheme:taling', gloss: {en: é or è after a letter (taling)}, forms: {jv-Java/simplified: [ꦏꦺ], jv-Latn/pujl: [ké]}, notes: {en: 'A sign before the letter, said after it: ꦏꦺ ké or kè (ꦏꦺꦤꦺ kéné).
+      Latin letters write é and è with their accents in a dictionary, often without them elsewhere.'}}
+- {id: 'grapheme:pa', gloss: {en: pa}, forms: {jv-Java/simplified: [ꦥ], jv-Latn/pujl: [pa]}, notes: {en: p with its a.}}
+- {id: 'grapheme:dha', gloss: {en: dha (d with the tongue curled back)}, forms: {jv-Java/simplified: [ꦝ], jv-Latn/pujl: [dha]}, notes: {en: 'The d said with the tongue''s tip turned up behind the ridge,
+      written dh in Latin letters (ꦝꦺꦮꦺꦏꦺ dhèwèké).'}}
+- {id: 'grapheme:ja', gloss: {en: ja (j as in jam)}, forms: {jv-Java/simplified: [ꦗ], jv-Latn/pujl: [ja]}, notes: {en: j with its a.}}
+- {id: 'grapheme:ya', gloss: {en: ya (y as in yes)}, forms: {jv-Java/simplified: [ꦪ], jv-Latn/pujl: [ya]}, notes: {en: y with its a. It is written between i or é and another vowel (ꦢꦶꦪꦺꦴꦩ꧀ꦧꦺ diombé).}}
+- {id: 'grapheme:nya', gloss: {en: nya (ny as in canyon)}, forms: {jv-Java/simplified: [ꦚ], jv-Latn/pujl: [nya]}, notes: {en: 'One letter for ny: ꦚꦥꦸ nyapu.'}}
+- {id: 'grapheme:pangkon', gloss: {en: a letter without its a (pangkon)}, forms: {jv-Java/simplified: [ꦏ꧀], jv-Latn/pujl: [k]}, notes: {en: 'At a word''s end the pangkon takes a letter''s a away (ꦩꦔꦤ꧀ mangan).
+      Inside a word the next letter is written under the bare one as its pasangan (ꦧꦸꦏꦸꦤꦶꦥꦸꦤ꧀, ꦩ꧀ꦧ mb in ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀), and before an ending that begins with a vowel the last letter is written twice (ꦠꦱ꧀ꦱꦺ
+      tasé: tas and -é).'}}
+- {id: 'grapheme:ma', gloss: {en: ma}, forms: {jv-Java/simplified: [ꦩ], jv-Latn/pujl: [ma]}, notes: {en: m with its a.}}
+- {id: 'grapheme:ga', gloss: {en: ga (g as in go)}, forms: {jv-Java/simplified: [ꦒ], jv-Latn/pujl: [ga]}, notes: {en: g with its a.}}
+- {id: 'grapheme:ba', gloss: {en: ba}, forms: {jv-Java/simplified: [ꦧ], jv-Latn/pujl: [ba]}, notes: {en: b with its a.}}
+- {id: 'grapheme:tha', gloss: {en: tha (t with the tongue curled back)}, forms: {jv-Java/simplified: [ꦛ], jv-Latn/pujl: [tha]}, notes: {en: 'The t said with the tongue''s tip turned up behind the ridge,
+      written th in Latin letters (ꦏꦛꦃ kathah).'}}
+- {id: 'grapheme:nga', gloss: {en: nga (ng as in singer)}, forms: {jv-Java/simplified: [ꦔ], jv-Latn/pujl: [nga]}, notes: {en: 'One letter for ng where a vowel follows it: ꦩꦔꦤ꧀ mangan, ꦔꦺꦴꦩ꧀ꦧꦺ ngombé.'}}
+- {id: 'grapheme:taling-tarung', gloss: {en: o after a letter (taling tarung)}, forms: {jv-Java/simplified: [ꦏꦺꦴ], jv-Latn/pujl: [ko]}, notes: {en: 'The taling before the letter and the tarung after it:
+      ꦏꦺꦴ ko, ꦏꦺꦴꦮꦺ kowé. An a at a word''s end is often said as o (ꦲꦤ ana): the letters still write a.'}}
+- {id: 'grapheme:pepet', gloss: {en: e as in the (pepet)}, forms: {jv-Java/simplified: [ꦏꦼ], jv-Latn/pujl: [ke]}, notes: {en: 'A sign over the letter for the short e of the: ꦏꦼ ke, ꦠꦼꦏ teka.'}}
+- {id: 'grapheme:cecak', gloss: {en: ng at a syllable's end (cecak)}, forms: {jv-Java/simplified: [ꦏꦁ], jv-Latn/pujl: [kang]}, notes: {en: 'A sign over the letter, ng closing its syllable: ꦏꦸꦕꦶꦁ kucing.
+      Where a vowel follows, ng is the letter ꦔ.'}}
+- {id: 'grapheme:layar', gloss: {en: r at a syllable's end (layar)}, forms: {jv-Java/simplified: [ꦏꦂ], jv-Latn/pujl: [kar]}, notes: {en: 'A sign over the letter, r closing its syllable: ꦥꦱꦂ pasar.'}}
+- {id: 'grapheme:wignyan', gloss: {en: h at a syllable's end (wignyan)}, forms: {jv-Java/simplified: [ꦏꦃ], jv-Latn/pujl: [kah]}, notes: {en: 'A sign after the letter, h closing its syllable: ꦲꦺꦴꦩꦃ omah.'}}
+- {id: 'grapheme:cakra', gloss: {en: r after a letter (cakra)}, forms: {jv-Java/simplified: [ꦏꦿ], jv-Latn/pujl: [kra]}, notes: {en: 'A sign under the letter for an r after it: ꦒꦿꦶꦪ griya, ꦔꦿꦶꦏꦶ ngriki.'}}
+- {id: 'grapheme:keret', gloss: {en: re after a letter (keret)}, forms: {jv-Java/simplified: [ꦏꦽ], jv-Latn/pujl: [kre]}, notes: {en: 'A sign under the letter for r and pepet after it: ꦱꦽꦔꦺꦔꦺ srengéngé.'}}
+- {id: 'grapheme:pa-cerek', gloss: {en: re (pa cerek)}, forms: {jv-Java/simplified: [ꦉ], jv-Latn/pujl: [re]}, notes: {en: 'One letter for r with pepet: ꦉꦒ rega.'}}
+- {id: 'grapheme:nga-lelet', gloss: {en: le (nga lelet)}, forms: {jv-Java/simplified: [ꦊ], jv-Latn/pujl: [le]}, notes: {en: 'One letter for l with pepet: ꦠꦶꦊꦩ꧀ tilem.'}}
+nodes:
+- {id: jv.abc.letters-1, kind: script, introduces: ['grapheme:ha', 'grapheme:na', 'grapheme:ca', 'grapheme:ra', 'grapheme:ka', 'grapheme:suku', 'grapheme:wulu'], alphabet: {orthography: jv-Java/simplified,
+    lexemes: ['lexeme:aku', 'lexeme:rini', 'lexeme:iki', 'lexeme:ana', 'lexeme:kana']}}
+- {id: jv.abc.letters-2, kind: script, introduces: ['grapheme:da', 'grapheme:ta', 'grapheme:sa', 'grapheme:wa', 'grapheme:la', 'grapheme:taling'], alphabet: {orthography: jv-Java/simplified, lexemes: [
+      'lexeme:duwe', 'lexeme:tuwa', 'lexeme:sade', 'lexeme:dalu', 'lexeme:sewu', 'lexeme:ewu']}}
+- {id: jv.abc.letters-3, kind: script, introduces: ['grapheme:pa', 'grapheme:dha', 'grapheme:ja', 'grapheme:ya', 'grapheme:nya', 'grapheme:pangkon'], alphabet: {orthography: jv-Java/simplified, lexemes: [
+      'lexeme:njupuk', 'lexeme:dhusun', 'lexeme:piye', 'lexeme:nyapu', 'lexeme:pak', 'lexeme:yen']}}
+- {id: jv.abc.letters-4, kind: script, introduces: ['grapheme:ma', 'grapheme:ga', 'grapheme:ba', 'grapheme:tha', 'grapheme:nga', 'grapheme:taling-tarung'], alphabet: {orthography: jv-Java/simplified, lexemes: [
+      'lexeme:ngombe', 'lexeme:jogja', 'lexeme:kitha', 'lexeme:maos', 'lexeme:badhe', 'lexeme:karo']}}
+- {id: jv.abc.signs, kind: script, introduces: ['grapheme:pepet', 'grapheme:cecak', 'grapheme:layar', 'grapheme:wignyan'], alphabet: {orthography: jv-Java/simplified, lexemes: ['lexeme:ageng', 'lexeme:kersa',
+      'lexeme:gerah', 'lexeme:dhateng', 'lexeme:gedhang', 'lexeme:inggih']}}
+- {id: jv.abc.joined, kind: script, introduces: ['grapheme:cakra', 'grapheme:keret', 'grapheme:pa-cerek', 'grapheme:nga-lelet'], alphabet: {orthography: jv-Java/simplified, lexemes: ['lexeme:griya', 'lexeme:asrep',
+      'lexeme:mireng', 'lexeme:legi', 'lexeme:krungu', 'lexeme:lenggah']}}
+sentences: []

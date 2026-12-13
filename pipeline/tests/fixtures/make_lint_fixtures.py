@@ -84,6 +84,56 @@ YUE: dict[str, Any] = {
     ],
 }
 
+JV_AKU = "\ua9b2\ua98f\ua9b8"  # aku
+JV_SARI = "\ua9b1\ua9ab\ua9b6"  # Sari
+JV_MARK = "\u200b"
+"""Javanese in aksara runs its words together; its source marks each boundary with U+200B (the
+profile's `segmentation.wordMark`, ADR 0174), which the compiler checks and drops."""
+JV_STOP = "\ua9c9"  # pada lungsi
+JV: dict[str, Any] = {
+    "id": "clean-jv",
+    "target": "jv-Java-ID",
+    "orthographies": ["jv-Java/simplified"],
+    "support": ["en-Latn/standard"],
+    "lexicon": "jv",
+    "iPlusOne": 2,
+    "names": {"en": {"course": "Javanese"}},
+    "license": "CC0-1.0",
+    "provenance": {"author": "human:fixture", "status": "draft"},
+    "own": own(
+        "jv",
+        [
+            {"id": "lexeme:aku", "pos": "PRON", "gloss": {"en": "I"}},
+            {"id": "lexeme:sari", "pos": "PROPN", "gloss": {"en": "Sari"}},
+        ],
+    ),
+    "units": [
+        {
+            "id": "basics",
+            "nodes": [
+                {"id": "basics.1", "kind": "lesson", "introduces": ["lexeme:aku", "lexeme:sari"]}
+            ],
+            "sentences": [
+                {
+                    "id": "s.1",
+                    "node": "basics.1",
+                    "forms": {
+                        "jv-Java/simplified": {
+                            "text": JV_AKU + JV_MARK + JV_SARI + JV_STOP,
+                            "tokens": [
+                                {"surface": JV_AKU, "lexeme": "aku", "readings": {"pujl": "aku"}},
+                                {"surface": JV_SARI, "lexeme": "sari", "readings": {"pujl": "Sari"}},
+                            ],
+                            "reverse": JV_AKU + JV_MARK + JV_SARI + JV_STOP,
+                        }
+                    },
+                    "translations": {"en": "I'm Sari."},
+                }
+            ],
+        }
+    ],
+}
+
 FA_WORD = "\u06a9\u062a\u0627\u0628"  # کتاب
 FA_VOCALIZED = "\u06a9\u0650\u062a\u0627\u0628"  # کِتاب
 FA: dict[str, Any] = {
@@ -547,6 +597,20 @@ TALABAMAN = [
     {"lexeme": "cop-1sg", "surface": "man"},
 ]
 """talabaman as the two lexemes it writes: the noun, and the copula on it."""
+
+
+def _jv_in_krama(c: Course) -> None:
+    """The JV course in two speech levels, aku ngoko and its sentence tagged krama lugu."""
+    c["registers"] = ["ngoko-lugu", "krama-lugu"]
+    language(c).update(
+        registers=["ngoko-lugu", "krama-lugu"],
+        scopes={"Polite": {"Infm": ["ngoko-lugu"], "Form": ["krama-lugu"]}},
+        lexical={"PRON": ["Polite"]},
+        features={"Polite": ["Infm", "Form"]},
+    )
+    aku = next(x for x in c["own"]["lexicon"]["lexemes"] if x["id"] == "lexeme:aku")
+    aku["feats"] = {"Polite": "Infm"}
+    sentence(c)["tags"] = [{"register": "krama-lugu"}]
 
 
 def m(fn: Callable[[Course], None], base: Course = CLEAN) -> Callable[[], Course]:
@@ -1381,6 +1445,19 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
             lambda c: uz_form(c).update(
                 text="O'zbek!", tokens=[{"surface": "O'zbek", "lexeme": "salom"}], reverse="O'zbek"
             )
+        ),
+    ),
+    "register.scope": (
+        "A sentence tagged krama lugu writes aku, a ngoko word (ADR 0175).",
+        m(lambda c: _jv_in_krama(c), JV),
+    ),
+    "text.word-mark": (
+        "Two words of the aksara source run together with no word mark between them.",
+        m(
+            lambda c: sentence(c)["forms"]["jv-Java/simplified"].update(
+                text=JV_AKU + JV_SARI + JV_STOP, reverse=JV_AKU + JV_SARI + JV_STOP
+            ),
+            JV,
         ),
     ),
     "enrich.missing-reading": (

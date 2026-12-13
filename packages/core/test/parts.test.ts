@@ -57,6 +57,8 @@ const COURSES: readonly (readonly [string, string, "asked" | "few" | "none"])[] 
   ["grc", "grc-Grek/polytonic", "asked"],
   ["hbo", "hbo-Hebr/tiberian", "asked"],
   ["mr", "mr-Deva/standard", "asked"],
+  ["jv", "jv-Java/simplified", "asked"],
+  ["jv", "jv-Latn/pujl", "asked"],
   ["lzh", "lzh-Hant/standard", "none"],
   ["tok", "tok-Latn/standard", "none"],
   ["tok", "tok-Qaap/sitelen-pona", "none"],

@@ -18,7 +18,7 @@ nodes:
   - lexeme:sugeng-dalu
   - lexeme:mas
   - lexeme:mbak
-- id: jv.cv01.name
+- id: jv.cv01.askname
   kind: lesson
   introduces: []
 - id: jv.cv01.from
@@ -26,9 +26,6 @@ nodes:
   introduces:
   - lexeme:wulan
   - lexeme:jakarta
-- id: jv.cv01.how
-  kind: lesson
-  introduces: []
 - id: jv.cv01.family
   kind: lesson
   introduces:
@@ -50,6 +47,9 @@ nodes:
   - lexeme:tuwa
   - lexeme:sepuh
   - lexeme:simbah
+- id: jv.cv01.young
+  kind: lesson
+  introduces:
   - lexeme:enom
   - lexeme:anem
   - lexeme:bocah
@@ -69,6 +69,7 @@ sentences:
   node: jv.cv01.yes
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: ꦲꦶꦪ꧉
@@ -102,6 +103,7 @@ sentences:
   node: jv.cv01.yes
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: ꦲꦺꦴꦫ꧉
@@ -217,9 +219,44 @@ sentences:
     en: Good (evening|afternoon).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.cv01.10
+  node: jv.cv01.askname
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦤꦩꦶ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200c\u200bꦧꦸ꧉"
+      tokens: [{surface: ꦱꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: sinten, readings: {pujl: sinten}}, {surface: ꦤꦩꦶ, lexeme: nami, readings: {pujl: nami}}, {surface: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200c", lexeme: sampeyan, readings: {pujl: sampéyan}},
+        {surface: ꦧꦸ, lexeme: bu, readings: {pujl: Bu}}]
+      reverse: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦤꦩꦶ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200c\u200bꦧꦸ꧉"
+    jv-Latn/pujl:
+      text: Sinten nami sampéyan, Bu?
+      tokens: [{surface: Sinten, lexeme: sinten}, {surface: nami, lexeme: nami}, {surface: sampéyan, lexeme: sampeyan}, {surface: Bu, lexeme: bu}]
+      reverse: Sinten nami sampéyan, Bu?
+  translations:
+    en: (What's|What is) your name(, ma'am|, madam|)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cv01.11
+  node: jv.cv01.askname
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦱ꧀ꦩ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200c\u200bꦧꦸ꧉"
+      tokens: [{surface: ꦱꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: sinten, readings: {pujl: sinten}}, {surface: ꦲꦱ꧀ꦩ, lexeme: asma, readings: {pujl: asma}}, {surface: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200c", lexeme: panjenengan, readings: {pujl: panjenengan}},
+        {surface: ꦧꦸ, lexeme: bu, readings: {pujl: Bu}}]
+      reverse: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦱ꧀ꦩ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200c\u200bꦧꦸ꧉"
+    jv-Latn/pujl:
+      text: Sinten asma panjenengan, Bu?
+      tokens: [{surface: Sinten, lexeme: sinten}, {surface: asma, lexeme: asma}, {surface: panjenengan, lexeme: panjenengan}, {surface: Bu, lexeme: bu}]
+      reverse: Sinten asma panjenengan, Bu?
+  translations:
+    en: (What's|What is) your name(, ma'am|, madam|)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cv01.12
   node: jv.cv01.from
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦩ꧀ꦧꦏ꧀\u200bꦱꦫꦶ\u200bꦱꦏ\u200bꦱꦼꦩꦫꦁ꧉"
@@ -233,7 +270,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) is from Semarang.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.11
+- id: s.cv01.13
   node: jv.cv01.from
   tags:
   - {register: krama-lugu}
@@ -251,7 +288,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) is from Semarang.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.12
+- id: s.cv01.14
   node: jv.cv01.from
   tags:
   - {register: ngoko-lugu}
@@ -268,7 +305,7 @@ sentences:
   translations:
     en: (Mrs|Ms|Bu) Wulan is from Jakarta.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.13
+- id: s.cv01.15
   node: jv.cv01.from
   tags:
   - {register: krama-lugu}
@@ -286,10 +323,11 @@ sentences:
   translations:
     en: (Mrs|Ms|Bu) Wulan is from Jakarta.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.14
+- id: s.cv01.16
   node: jv.cv01.family
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦏꦶ\u200bꦧꦥꦏ꧀ꦏꦸ꧉"
@@ -302,7 +340,7 @@ sentences:
   translations:
     en: This is my (father|dad).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.15
+- id: s.cv01.17
   node: jv.cv01.family
   tags:
   - {register: krama-lugu}
@@ -319,7 +357,7 @@ sentences:
   translations:
     en: (This|That) is my (father|dad).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.16
+- id: s.cv01.18
   node: jv.cv01.family
   tags:
   - {register: ngoko-lugu}
@@ -335,7 +373,7 @@ sentences:
   translations:
     en: This is my (mother|mum|mom).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.17
+- id: s.cv01.19
   node: jv.cv01.family
   tags:
   - {register: krama-lugu}
@@ -352,10 +390,11 @@ sentences:
   translations:
     en: (This|That) is my (mother|mum|mom).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.18
+- id: s.cv01.20
   node: jv.cv01.family
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦏꦶ\u200bꦲꦝꦶꦏꦸ꧉"
@@ -368,7 +407,7 @@ sentences:
   translations:
     en: This is my (younger|little) (brother|sister).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.19
+- id: s.cv01.21
   node: jv.cv01.family
   tags:
   - {register: krama-lugu}
@@ -385,10 +424,11 @@ sentences:
   translations:
     en: (This|That) is my (younger|little) (brother|sister).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.20
+- id: s.cv01.22
   node: jv.cv01.family
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦏꦶ\u200bꦏꦤ꧀ꦕꦏꦸ꧉"
@@ -401,7 +441,7 @@ sentences:
   translations:
     en: This is my friend.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.21
+- id: s.cv01.23
   node: jv.cv01.family
   tags:
   - {register: krama-lugu}
@@ -418,10 +458,11 @@ sentences:
   translations:
     en: (This|That) is my friend.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.22
+- id: s.cv01.24
   node: jv.cv01.family
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦏꦶ\u200bꦲꦤꦏ꧀ꦏꦸ꧉"
@@ -434,7 +475,7 @@ sentences:
   translations:
     en: This is my (child|son|daughter|kid).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.23
+- id: s.cv01.25
   node: jv.cv01.family
   tags:
   - {register: krama-lugu}
@@ -451,7 +492,7 @@ sentences:
   translations:
     en: (This|That) is my (child|son|daughter|kid).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.24
+- id: s.cv01.26
   node: jv.cv01.who
   tags:
   - {register: ngoko-lugu}
@@ -467,7 +508,7 @@ sentences:
   translations:
     en: Is that your (father|dad)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.25
+- id: s.cv01.27
   node: jv.cv01.who
   tags:
   - {register: krama-lugu}
@@ -483,7 +524,7 @@ sentences:
   translations:
     en: Is (that|this) your (father|dad)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.26
+- id: s.cv01.28
   node: jv.cv01.who
   tags:
   - {register: ngoko-alus}
@@ -499,7 +540,7 @@ sentences:
   translations:
     en: Is that your (father|dad)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.27
+- id: s.cv01.29
   node: jv.cv01.who
   tags:
   - {register: krama-alus}
@@ -515,10 +556,11 @@ sentences:
   translations:
     en: Is (that|this) your (father|dad)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.28
+- id: s.cv01.30
   node: jv.cv01.who
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦪ꧈ ꦲꦶꦏꦶ\u200bꦧꦥꦏ꧀ꦏꦸ꧉"
@@ -532,7 +574,7 @@ sentences:
   translations:
     en: Yes, (this|he) is my (father|dad).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.29
+- id: s.cv01.31
   node: jv.cv01.who
   tags:
   - {register: krama-lugu}
@@ -550,10 +592,11 @@ sentences:
   translations:
     en: Yes, (this|that|he) is my (father|dad).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.30
+- id: s.cv01.32
   node: jv.cv01.who
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦺꦴꦫ꧈ ꦲꦶꦏꦶ\u200bꦏꦤ꧀ꦕꦏꦸ꧉"
@@ -567,7 +610,7 @@ sentences:
   translations:
     en: No, (this|he|she) is my friend.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.31
+- id: s.cv01.33
   node: jv.cv01.who
   tags:
   - {register: krama-lugu}
@@ -585,7 +628,7 @@ sentences:
   translations:
     en: No, (this|that|he|she) is my friend.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.32
+- id: s.cv01.34
   node: jv.cv01.who
   tags:
   - {register: ngoko-lugu}
@@ -601,10 +644,11 @@ sentences:
   translations:
     en: Who( is|'s) that( over there|)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.33
+- id: s.cv01.35
   node: jv.cv01.he
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦝꦺꦮꦺꦏꦺ\u200bꦩꦸꦫꦶꦢ꧀꧈"
@@ -617,7 +661,7 @@ sentences:
   translations:
     en: (She|He)( is|'s) a (pupil|student).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.34
+- id: s.cv01.36
   node: jv.cv01.he
   tags:
   - {register: krama-lugu}
@@ -634,10 +678,11 @@ sentences:
   translations:
     en: (She|He)( is|'s) a (pupil|student).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.35
+- id: s.cv01.37
   node: jv.cv01.he
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦝꦺꦮꦺꦏꦺ\u200bꦏꦤ꧀ꦕꦏꦸ꧉"
@@ -650,7 +695,7 @@ sentences:
   translations:
     en: (She|He)( is|'s) my friend.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.36
+- id: s.cv01.38
   node: jv.cv01.he
   tags:
   - {register: krama-lugu}
@@ -667,10 +712,11 @@ sentences:
   translations:
     en: (She|He)( is|'s) my friend.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.37
+- id: s.cv01.39
   node: jv.cv01.he
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦝꦺꦮꦺꦏꦺ\u200bꦮꦺꦴꦁ\u200bꦲꦥꦶꦏ꧀꧈"
@@ -683,7 +729,7 @@ sentences:
   translations:
     en: (He|She)( is|'s) a (good|nice) person.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.38
+- id: s.cv01.40
   node: jv.cv01.he
   tags:
   - {register: krama-lugu}
@@ -700,10 +746,11 @@ sentences:
   translations:
     en: (He|She)( is|'s) a (good|nice) person.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.39
+- id: s.cv01.41
   node: jv.cv01.age
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦠꦸꦮ꧉"
@@ -716,7 +763,7 @@ sentences:
   translations:
     en: My (father|dad) is old.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.40
+- id: s.cv01.42
   node: jv.cv01.age
   tags:
   - {register: krama-lugu}
@@ -733,7 +780,7 @@ sentences:
   translations:
     en: My (father|dad) is old.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.41
+- id: s.cv01.43
   node: jv.cv01.age
   tags:
   - {register: ngoko-lugu}
@@ -750,7 +797,7 @@ sentences:
   translations:
     en: My (grandmother|grandfather|grandma|grandpa|grandparent) is very old.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.42
+- id: s.cv01.44
   node: jv.cv01.age
   tags:
   - {register: krama-lugu}
@@ -768,10 +815,11 @@ sentences:
   translations:
     en: My (grandmother|grandfather|grandma|grandpa|grandparent) is very old.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.43
-  node: jv.cv01.age
+- id: s.cv01.45
+  node: jv.cv01.young
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦤꦏ꧀ꦏꦸ\u200bꦲꦶꦱꦶꦃ\u200bꦕꦶꦭꦶꦏ꧀꧈"
@@ -785,8 +833,8 @@ sentences:
   translations:
     en: My (child|son|daughter|kid) is still (small|little|young).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.44
-  node: jv.cv01.age
+- id: s.cv01.46
+  node: jv.cv01.young
   tags:
   - {register: krama-lugu}
   - {register: krama-alus}
@@ -803,10 +851,11 @@ sentences:
   translations:
     en: My (child|son|daughter|kid) is still (small|little|young).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.45
-  node: jv.cv01.age
+- id: s.cv01.47
+  node: jv.cv01.young
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦝꦶꦏꦸ\u200bꦲꦶꦱꦶꦃ\u200bꦲꦼꦤꦺꦴꦩ꧀꧈"
@@ -820,8 +869,8 @@ sentences:
   translations:
     en: My (younger|little) (sister|brother) is still young.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.46
-  node: jv.cv01.age
+- id: s.cv01.48
+  node: jv.cv01.young
   tags:
   - {register: krama-lugu}
   - {register: krama-alus}
@@ -838,10 +887,11 @@ sentences:
   translations:
     en: My (younger|little) (sister|brother) is still young.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.47
-  node: jv.cv01.age
+- id: s.cv01.49
+  node: jv.cv01.young
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦺꦴꦕꦃꦲꦺ\u200bꦕꦶꦭꦶꦏ꧀꧈"
@@ -854,8 +904,8 @@ sentences:
   translations:
     en: The (child|kid) is (small|little).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.48
-  node: jv.cv01.age
+- id: s.cv01.50
+  node: jv.cv01.young
   tags:
   - {register: krama-lugu}
   - {register: krama-alus}
@@ -871,10 +921,11 @@ sentences:
   translations:
     en: The (child|kid) is (small|little).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.49
+- id: s.cv01.51
   node: jv.cv01.names
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦗꦼꦤꦼꦁꦔꦺ\u200bꦧꦩ꧀ꦧꦁ꧉"
@@ -889,7 +940,7 @@ sentences:
   translations:
     en: My (father|dad)'s name is Bambang.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.50
+- id: s.cv01.52
   node: jv.cv01.names
   tags:
   - {register: krama-lugu}
@@ -907,10 +958,11 @@ sentences:
   translations:
     en: My (father|dad)'s name is Bambang.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.51
+- id: s.cv01.53
   node: jv.cv01.names
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦝꦶꦏꦸ\u200bꦗꦼꦤꦼꦁꦔꦺ\u200bꦫꦶꦤꦶ꧉"
@@ -925,7 +977,7 @@ sentences:
   translations:
     en: My (younger|little) (sister|brother)'s name is Rini.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.52
+- id: s.cv01.54
   node: jv.cv01.names
   tags:
   - {register: krama-lugu}
@@ -943,10 +995,11 @@ sentences:
   translations:
     en: My (younger|little) (sister|brother)'s name is Rini.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.53
+- id: s.cv01.55
   node: jv.cv01.names
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦺꦴꦗꦺꦴꦏꦸ\u200bꦒꦸꦫꦸ꧉"
@@ -959,7 +1012,7 @@ sentences:
   translations:
     en: My (wife|husband) is a teacher.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.54
+- id: s.cv01.56
   node: jv.cv01.names
   tags:
   - {register: krama-lugu}
@@ -976,7 +1029,7 @@ sentences:
   translations:
     en: My (wife|husband) is a teacher.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.55
+- id: s.cv01.57
   node: jv.cv01.names
   tags:
   - {register: ngoko-lugu}
@@ -992,7 +1045,7 @@ sentences:
   translations:
     en: Is your (husband|wife) a teacher?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.56
+- id: s.cv01.58
   node: jv.cv01.names
   tags:
   - {register: krama-lugu}
@@ -1008,7 +1061,7 @@ sentences:
   translations:
     en: Is your (husband|wife) a teacher?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.57
+- id: s.cv01.59
   node: jv.cv01.names
   tags:
   - {register: ngoko-alus}
@@ -1025,10 +1078,11 @@ sentences:
   translations:
     en: Is your (husband|wife) a teacher?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.58
+- id: s.cv01.60
   node: jv.cv01.names
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦏꦤ꧀ꦕꦏꦸ\u200bꦗꦼꦤꦼꦁꦔꦺ\u200bꦮꦃꦪꦸ꧉"
@@ -1043,7 +1097,7 @@ sentences:
   translations:
     en: My friend's name is Wahyu.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv01.59
+- id: s.cv01.61
   node: jv.cv01.names
   tags:
   - {register: krama-lugu}

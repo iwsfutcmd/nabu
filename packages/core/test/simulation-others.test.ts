@@ -28,4 +28,7 @@ describeMonths([
   // Marathi (ADR 0169): Devanagari, a verb that agrees with who speaks, postpositions on the oblique.
   ["mr", undefined, 30, 1.0],
   ["mr", undefined, 31, 2.0],
+  // Javanese (ADR 0174): aksara Jawa and PUJL Latin, in every speech level.
+  ["jv", "jv-Java/simplified", 32, 1.0],
+  ["jv", "jv-Latn/pujl", 33, 2.0],
 ]);

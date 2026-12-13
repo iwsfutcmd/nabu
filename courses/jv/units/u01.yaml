@@ -37,6 +37,9 @@ nodes:
   - lexeme:jeneng
   - lexeme:ku
   - lexeme:nami
+- id: jv.u01.askname
+  kind: lesson
+  introduces:
   - lexeme:sapa
   - lexeme:mu
   - lexeme:sinten
@@ -72,6 +75,7 @@ sentences:
   node: jv.u01.yes
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: ꦲꦶꦪ꧉
@@ -105,6 +109,7 @@ sentences:
   node: jv.u01.yes
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: ꦲꦺꦴꦫ꧉
@@ -301,6 +306,7 @@ sentences:
   node: jv.u01.name
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦱꦫꦶ꧉"
@@ -334,6 +340,7 @@ sentences:
   node: jv.u01.name
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦧꦸꦢꦶ꧉"
@@ -367,6 +374,7 @@ sentences:
   node: jv.u01.name
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦗꦼꦤꦼꦁꦏꦸ\u200bꦱꦫꦶ꧉"
@@ -400,6 +408,7 @@ sentences:
   node: jv.u01.name
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦗꦼꦤꦼꦁꦏꦸ\u200bꦧꦸꦢꦶ꧉"
@@ -430,7 +439,7 @@ sentences:
     en: My name is Budi.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.u01.23
-  node: jv.u01.name
+  node: jv.u01.askname
   tags:
   - {register: ngoko-lugu}
   forms:
@@ -446,7 +455,7 @@ sentences:
     en: (What's|What is) your name?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.u01.24
-  node: jv.u01.name
+  node: jv.u01.askname
   tags:
   - {register: krama-lugu}
   forms:
@@ -462,7 +471,7 @@ sentences:
     en: (What's|What is) your name?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.u01.25
-  node: jv.u01.name
+  node: jv.u01.askname
   tags:
   - {register: ngoko-alus}
   forms:
@@ -478,7 +487,7 @@ sentences:
     en: (What's|What is) your name?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.u01.26
-  node: jv.u01.name
+  node: jv.u01.askname
   tags:
   - {register: krama-alus}
   forms:
@@ -494,9 +503,44 @@ sentences:
     en: (What's|What is) your name?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.u01.27
+  node: jv.u01.askname
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦤꦩꦶ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200c\u200bꦧꦸ꧉"
+      tokens: [{surface: ꦱꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: sinten, readings: {pujl: sinten}}, {surface: ꦤꦩꦶ, lexeme: nami, readings: {pujl: nami}}, {surface: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200c", lexeme: sampeyan, readings: {pujl: sampéyan}},
+        {surface: ꦧꦸ, lexeme: bu, readings: {pujl: Bu}}]
+      reverse: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦤꦩꦶ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200c\u200bꦧꦸ꧉"
+    jv-Latn/pujl:
+      text: Sinten nami sampéyan, Bu?
+      tokens: [{surface: Sinten, lexeme: sinten}, {surface: nami, lexeme: nami}, {surface: sampéyan, lexeme: sampeyan}, {surface: Bu, lexeme: bu}]
+      reverse: Sinten nami sampéyan, Bu?
+  translations:
+    en: (What's|What is) your name(, ma'am|, madam|)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u01.28
+  node: jv.u01.askname
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦱ꧀ꦩ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200c\u200bꦧꦸ꧉"
+      tokens: [{surface: ꦱꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: sinten, readings: {pujl: sinten}}, {surface: ꦲꦱ꧀ꦩ, lexeme: asma, readings: {pujl: asma}}, {surface: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200c", lexeme: panjenengan, readings: {pujl: panjenengan}},
+        {surface: ꦧꦸ, lexeme: bu, readings: {pujl: Bu}}]
+      reverse: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦱ꧀ꦩ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200c\u200bꦧꦸ꧉"
+    jv-Latn/pujl:
+      text: Sinten asma panjenengan, Bu?
+      tokens: [{surface: Sinten, lexeme: sinten}, {surface: asma, lexeme: asma}, {surface: panjenengan, lexeme: panjenengan}, {surface: Bu, lexeme: bu}]
+      reverse: Sinten asma panjenengan, Bu?
+  translations:
+    en: (What's|What is) your name(, ma'am|, madam|)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u01.29
   node: jv.u01.from
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦱꦏ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
@@ -509,7 +553,7 @@ sentences:
   translations:
     en: (I'm|I am) from (Jogja|Yogyakarta|Yogya).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.28
+- id: s.u01.30
   node: jv.u01.from
   tags:
   - {register: krama-lugu}
@@ -526,10 +570,11 @@ sentences:
   translations:
     en: (I'm|I am) from (Jogja|Yogyakarta|Yogya).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.29
+- id: s.u01.31
   node: jv.u01.from
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦱꦏ\u200bꦱꦺꦴꦭꦺꦴ꧉"
@@ -542,7 +587,7 @@ sentences:
   translations:
     en: (I'm|I am) from (Solo|Surakarta).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.30
+- id: s.u01.32
   node: jv.u01.from
   tags:
   - {register: krama-lugu}
@@ -559,7 +604,7 @@ sentences:
   translations:
     en: (I'm|I am) from (Solo|Surakarta).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.31
+- id: s.u01.33
   node: jv.u01.from
   tags:
   - {register: ngoko-lugu}
@@ -575,7 +620,7 @@ sentences:
   translations:
     en: Where are you from?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.32
+- id: s.u01.34
   node: jv.u01.from
   tags:
   - {register: krama-lugu}
@@ -591,7 +636,7 @@ sentences:
   translations:
     en: Where are you from?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.33
+- id: s.u01.35
   node: jv.u01.from
   tags:
   - {register: ngoko-alus}
@@ -607,7 +652,7 @@ sentences:
   translations:
     en: Where are you from?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.34
+- id: s.u01.36
   node: jv.u01.from
   tags:
   - {register: krama-alus}
@@ -623,10 +668,11 @@ sentences:
   translations:
     en: Where are you from?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.35
+- id: s.u01.37
   node: jv.u01.from
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦲꦩ꧀ꦧꦏ꧀\u200bꦱꦫꦶ\u200bꦱꦏ\u200bꦱꦼꦩꦫꦁ꧉"
@@ -640,7 +686,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) is from Semarang.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.36
+- id: s.u01.38
   node: jv.u01.from
   tags:
   - {register: krama-lugu}
@@ -658,7 +704,7 @@ sentences:
   translations:
     en: (Sari|Mbak Sari) is from Semarang.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.37
+- id: s.u01.39
   node: jv.u01.from
   tags:
   - {register: ngoko-lugu}
@@ -675,7 +721,7 @@ sentences:
   translations:
     en: (Mrs|Ms|Bu) Wulan is from Jakarta.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.38
+- id: s.u01.40
   node: jv.u01.from
   tags:
   - {register: krama-lugu}
@@ -693,10 +739,11 @@ sentences:
   translations:
     en: (Mrs|Ms|Bu) Wulan is from Jakarta.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.39
+- id: s.u01.41
   node: jv.u01.how
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦏꦧꦂ\u200bꦲꦥꦶꦏ꧀꧈"
@@ -709,7 +756,7 @@ sentences:
   translations:
     en: (I'm|I am) (fine|well|good).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.40
+- id: s.u01.42
   node: jv.u01.how
   tags:
   - {register: krama-lugu}
@@ -726,10 +773,11 @@ sentences:
   translations:
     en: (I'm|I am) (fine|well|good).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.41
+- id: s.u01.43
   node: jv.u01.how
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦏꦧꦂ\u200bꦲꦥꦶꦏ꧀\u200c\u200bꦩꦠꦸꦂ\u200bꦤꦸꦮꦸꦤ꧀꧈"
@@ -743,7 +791,7 @@ sentences:
   translations:
     en: (I'm|I am) (fine|well|good), (thank you|thanks).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.42
+- id: s.u01.44
   node: jv.u01.how
   tags:
   - {register: krama-lugu}
@@ -761,10 +809,11 @@ sentences:
   translations:
     en: (I'm|I am) (fine|well|good), (thank you|thanks).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.43
+- id: s.u01.45
   node: jv.u01.how
   tags:
   - {register: ngoko-lugu}
+  - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
       text: "ꦥꦶꦪꦺ\u200bꦏꦧꦂꦫꦺ꧉"
@@ -777,7 +826,7 @@ sentences:
   translations:
     en: How are you?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.44
+- id: s.u01.46
   node: jv.u01.how
   tags:
   - {register: krama-lugu}
@@ -794,7 +843,7 @@ sentences:
   translations:
     en: How are you?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.45
+- id: s.u01.47
   node: jv.u01.how
   tags:
   - {register: ngoko-lugu}
@@ -811,7 +860,7 @@ sentences:
   translations:
     en: How are you(, sir|)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u01.46
+- id: s.u01.48
   node: jv.u01.how
   tags:
   - {register: krama-lugu}

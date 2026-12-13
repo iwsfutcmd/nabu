@@ -971,6 +971,7 @@ def compile_course(
     _tracks(ctx, course, doc, units, taught)
     sentence_parts = _curriculum(ctx, course, units, compiled_forms, taught)
     stories = compile_stories(ctx, course, units, compiled_forms, taught)
+    _register_scopes(ctx, course, units, compiled_forms, stories.lines)
     scenarios = compile_scenarios(ctx, course, units)
     consistency.report(ctx.observed, diags, course)
     # ---- stage 6: grading
@@ -2303,6 +2304,82 @@ def _curriculum(
                 diags.report("curriculum.unused", f"{teachable} is never used in a sentence", loc)
     _one_gender(units, diags)
     return out
+
+
+def said_in(lang: lx.Language, ident: str) -> set[str] | None:
+    """The registers a lexeme is said in (ADR 0175), or None where it is said in every one: its own
+    `scope`, else what the language's `scopes` give for its feature values (jv kondur, Polite=Elev:
+    the alus registers), else everywhere."""
+    entry = lang.get(ident)
+    if entry is None:
+        return None
+    if entry.scope is not None and entry.scope.registers:
+        return {str(r) for r in entry.scope.registers}
+    scopes = lang.declared.scopes or {}
+    values = lang.lexical(entry)
+    out: set[str] | None = None
+    for feature, by_value in scopes.items():
+        value = values.get(str(feature))
+        if value is None or value not in by_value:
+            continue
+        registers = {str(r) for r in by_value[value]}
+        out = registers if out is None else out & registers
+    return out
+
+
+def _register_scopes(
+    ctx: Ctx,
+    course: CourseSource,
+    units: list[Unit],
+    forms: dict[tuple[int, int], dict[str, dict[str, Any]]],
+    story_lines: list[LineForm],
+) -> None:
+    """Where a language says where its words are said (`scopes`, ADR 0175), no word of a sentence
+    or a story line is said outside a register it is in (`register.scope`): aku in a krama sentence,
+    kondur in a ngoko lugu one. A sentence is in the registers its tags name and a line in its
+    `register`; one that names none, in every register the course teaches."""
+    lang = ctx.lang
+    if not lang.declared.scopes:
+        return
+    taught = [str(r) for r in course.registers or []]
+    cache: dict[str, set[str] | None] = {}
+
+    def check(item: str, orth: str, tokens: list[dict[str, Any]], registers: list[str], loc: Loc) -> None:
+        reported: set[str] = set()
+        for t in tokens:
+            for ident in tk.ids_of(t):
+                if ident not in cache:
+                    cache[ident] = said_in(lang, ident)
+                said = cache[ident]
+                if said is None or ident in reported:
+                    continue
+                outside = [r for r in registers if r not in said]
+                if not outside:
+                    continue
+                reported.add(ident)
+                ctx.diags.report(
+                    "register.scope",
+                    f"{item} ({orth}): {t['surface']!r} writes {ident}, said in "
+                    f"{', '.join(sorted(said))}, never in {', '.join(outside)}",
+                    loc,
+                )
+
+    for ui, unit in enumerate(units):
+        for si, s in enumerate(unit.source.sentences):
+            tagged = [
+                str(r)
+                for tag in s.tags or []
+                if (r := getattr(tag, "register_", None) or getattr(tag, "register", None)) is not None
+            ]
+            registers = tagged or taught
+            if not registers:
+                continue
+            for orth, form in forms.get((ui, si), {}).items():
+                check(s.id, orth, form["tokens"], registers, unit.doc.loc("sentences", si, "forms", orth))
+    for line in story_lines:
+        registers = [line.register] if line.register is not None else taught
+        if registers:
+            check("a story line", line.orthography, line.tokens, registers, line.doc.loc(*line.at))
 
 
 def _used(

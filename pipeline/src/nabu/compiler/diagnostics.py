@@ -355,6 +355,15 @@ _LINTS = [
         " brings it.",
     ),
     Lint(
+        "register.scope",
+        "error",
+        3,
+        "Where a language says where its words are said (`scopes`, ADR 0175), a sentence or story "
+        "line writes a lexeme said outside a register it is in: aku in a krama sentence, kondur in "
+        "a ngoko lugu one. A sentence is in the registers its tags name, a line in its `register`; "
+        "untagged, in every register the course teaches.",
+    ),
+    Lint(
         "token.chosen-value",
         "error",
         3,

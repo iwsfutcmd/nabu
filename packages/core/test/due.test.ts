@@ -12,7 +12,7 @@ import { eventFactory, loadCourse, manifestOf, type EventFactory } from "./learn
 
 /** Every fixture course in each of its orthographies, and Classical Chinese read in Baxter as well. */
 const RUNS: readonly { readonly id: string; readonly orthography: string; readonly reading?: SchemeId }[] = [
-  ...["fa", "yue", "uz", "apc", "lzh", "es", "hbo", "tok", "grc", "chg", "sk", "bar", "mnc", "mr"].flatMap((id) => manifestOf(id).orthographies.map((orthography) => ({ id, orthography }))),
+  ...["fa", "yue", "uz", "apc", "lzh", "es", "hbo", "tok", "grc", "chg", "sk", "bar", "mnc", "mr", "jv"].flatMap((id) => manifestOf(id).orthographies.map((orthography) => ({ id, orthography }))),
   { id: "lzh", orthography: "lzh-Hant/standard", reading: "baxter" as SchemeId },
 ];
 

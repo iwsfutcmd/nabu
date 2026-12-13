@@ -93,6 +93,7 @@ describe("every course token, the lexemes that merge written in any order on eac
     ["fa", "fa"],
     ["grc", "grc"],
     ["hbo", "hbo"],
+    ["jv", "jv"],
     ["mnc", "mnc"],
     ["mr", "mr"],
     ["sk", "sk"],

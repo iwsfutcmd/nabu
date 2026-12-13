@@ -33,6 +33,7 @@ const COURSES: readonly (readonly [string, string])[] = [
   ["bar", "bar-Latn/moser"],
   ["mnc", "mnc-Mong/standard"],
   ["mr", "mr-Deva/standard"],
+  ["jv", "jv-Java/simplified"],
   ["es", "es-Latn/standard"],
   ["fa", "fa-Arab/standard"],
   ["grc", "grc-Grek/polytonic"],

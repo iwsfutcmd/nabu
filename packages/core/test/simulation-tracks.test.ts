@@ -15,4 +15,5 @@ describeMonths([
   ["lzh", undefined, 47, 1.3, "closed-first"],
   ["mnc", "mnc-Mong/standard", 48, 1.3, "closed-first"],
   ["mr", undefined, 49, 1.3, "closed-first"],
+  ["jv", "jv-Java/simplified", 50, 1.3, "closed-first"],
 ]);
