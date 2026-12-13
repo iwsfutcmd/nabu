@@ -1490,12 +1490,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   compiler warns of those (`projection.unaccounted`, the review list; each course's are in tests/test_courses.py
   `EXPECTED_WARNINGS`) and writes each bundle lexeme's `leftovers`. Never a list of sound-alike letters or open vowels
   in code, and never the matching in Python.
-- A grade carries `labels` (worst first: lexical, grammatical, regularised, scope, order, phonemic, orthographic, slip;
-  regularised and scope are defined and never produced yet) and `correspondences`; each pair of its alignment carries
-  its own. The order (match/grade.ts): the profile's policies and free correspondences; then the slip, unless the two
-  say the same by a fixed correspondence or the typed word is another form of the word or another lexeme's
-  (`Spellings.lexemes`: decided by lexeme and form, never by string); then the sound (asked only of an attempt at the
-  word) and whose form it is.
+- A grade carries `labels` (worst first: lexical, grammatical, regularised, scope, order, phonemic, orthographic,
+  slip; regularised is defined and never produced yet; scope is a typed word of the same concept said in another
+  level, jv nedha for dhahar, ADR 0175) and `correspondences`; each pair of its alignment carries its own. The order
+  (match/grade.ts): the profile's policies and free correspondences; then the slip, unless the two say the same by a
+  fixed correspondence or the typed word is another form of the word or another lexeme's (`Spellings.lexemes`: decided
+  by lexeme and form, never by string); then the sound (asked only of an attempt at the word) and whose form it is.
 - Verdicts are views of the labels: a slip alone is `CORRECT_WITH_TYPO`; `PARTIAL` is only homophone characters;
   `WRONG_WORD` is a miss a slip, the same sounds or its marks explain, and is never the judge's (`judgeable` is
   `WRONG` alone); the rest is `WRONG`. `WRONG_WORD` no longer means "another word": what feedback says follows the
