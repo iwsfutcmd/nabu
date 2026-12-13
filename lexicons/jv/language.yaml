@@ -47,13 +47,17 @@ requires:
 stemmed: [VERB]
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
-  also: ['lexeme:akeh', 'lexeme:ana', 'lexeme:banget', 'lexeme:banjur', 'lexeme:benjing', 'lexeme:dereng', 'lexeme:durung', 'lexeme:isih', 'lexeme:kapan', 'lexeme:kathah', 'lexeme:lagi', 'lexeme:lajeng', 'lexeme:mangke', 'lexeme:mengko', 'lexeme:mung', 'lexeme:namung', 'lexeme:saiki', 'lexeme:sampun', 'lexeme:sanget', 'lexeme:sapunika', 'lexeme:saweg', 'lexeme:sesuk', 'lexeme:taksih', 'lexeme:uga', 'lexeme:ugi', 'lexeme:wingi', 'lexeme:wis', 'lexeme:wonten']
+  also: ['lexeme:akeh', 'lexeme:ana', 'lexeme:banget', 'lexeme:banjur', 'lexeme:benjing', 'lexeme:dereng', 'lexeme:durung', 'lexeme:isih', 'lexeme:kana', 'lexeme:kapan', 'lexeme:kathah', 'lexeme:kene', 'lexeme:kono', 'lexeme:lagi', 'lexeme:lajeng', 'lexeme:mangke', 'lexeme:mengko', 'lexeme:mung', 'lexeme:namung', 'lexeme:ngendi', 'lexeme:ngrika', 'lexeme:ngriki', 'lexeme:ngriku', 'lexeme:piye', 'lexeme:pripun', 'lexeme:pundi', 'lexeme:saiki', 'lexeme:sampun', 'lexeme:sanget', 'lexeme:sapunika', 'lexeme:saweg', 'lexeme:sesuk', 'lexeme:taksih', 'lexeme:uga', 'lexeme:ugi', 'lexeme:wingi', 'lexeme:wis', 'lexeme:wonten']
 features:
   Definite: [Def]
   Person: ['1', '2', '3']
   Person[psor]: ['1', '2']
   Polite: [Infm, Form, Elev, Humb]
   Voice: [Act, Pass]
+# Verbs by how they take a voice (REVIEW: Wedhawati et al. 2001, pp. 129-140; Robson & Wibisono 2002, the headwords).
+classes:
+- {id: bare-active, pos: VERB, gloss: {en: 'a verb whose active is bare: tuku, masak (aku tuku roti; rotiné dituku)'}, notes: {en: 'REVIEW: its active takes no nasal prefix, its passive di- or dipun-, dak-, kok- as any verb (tuku, dituku, daktuku; tumbas, dipuntumbas; masak, dimasak; dhahar, dipundhahar). adol''s passive is didol.'}}
+- {id: no-voice, pos: VERB, gloss: {en: 'a verb with no voice: lunga, turu, adus'}, notes: {en: 'REVIEW: said as it is, never with the nasal prefix, di-, dak- or kok- (verbs of going, coming, sitting, sleeping; kandha, takon and duwé take one only with a suffix: dikandhani, ditakoni, diduwèni).'}}
 labels:
 - {feats: {Voice: Act}, gloss: {en: 'active: the nasal prefix (maca, nulis, nggawa)'}, notes: {en: 'The doer is the subject: aku maca buku, I read a book. The prefix is m- before p and w (pangan, mangan; waca, maca), n- before t (tulis, nulis), ny- before s and c (suwun, nyuwun), ng- before k (kirim, ngirim), m- before b (mbukak), n- before d, dh and j (ndeleng, njupuk) and ng- before g, a vowel, l and r (nggawa, ngombé).'}}
 - {feats: {Voice: Pass}, gloss: {en: 'passive: di- (ngoko), dipun- (krama)'}, notes: {en: 'The thing done is the subject: bukuné diwaca, the book is read; in krama bukunipun dipunwaos.'}}

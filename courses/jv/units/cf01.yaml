@@ -1,0 +1,814 @@
+# Closed-first track, unit 1 (jv; docs/rules/jv-closed.md): the personal pronouns aku and kula (I), kowé, sampéyan and
+# panjenengan (you), dhèwèké, piyambakipun, panjenengané and panjenenganipun (he, she), kita (we); apa and punapa, the
+# yes-or-no question; ora and mboten (no). No verb "to be": Aku guru, I am a teacher (Horne 1961; Wedhawati et al.
+# 2001, pp. 247-260). Thanks and greetings.
+# Written by the course's generator (reference library: nabu/notes/jv/generator); drafted by an LLM, every sentence REVIEW.
+id: cf01
+title:
+  en: I and you
+cefr: A1
+nodes:
+- id: jv.cf01.hello
+  kind: lesson
+  introduces:
+  - lexeme:matur-nuwun
+  - lexeme:sami-sami
+  - lexeme:mangga
+  - lexeme:sugeng-enjing
+  - lexeme:sugeng-sonten
+- id: jv.cf01.i
+  kind: lesson
+  introduces:
+  - lexeme:aku
+  - lexeme:budi
+  - lexeme:kula
+  - lexeme:sari
+  - lexeme:guru
+  - lexeme:murid
+- id: jv.cf01.you
+  kind: lesson
+  introduces:
+  - lexeme:apa.q
+  - lexeme:kowe
+  - lexeme:punapa.q
+  - lexeme:sampeyan
+  - lexeme:panjenengan
+  - lexeme:iya
+  - lexeme:inggih
+  - lexeme:ora
+  - lexeme:mboten
+- id: jv.cf01.he
+  kind: lesson
+  introduces:
+  - lexeme:dheweke
+  - lexeme:piyambakipun
+  - lexeme:panjenengane
+  - lexeme:panjenenganipun
+- id: jv.cf01.we
+  kind: lesson
+  introduces:
+  - lexeme:kita
+sentences:
+- id: s.cf01.1
+  node: jv.cf01.hello
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦠꦸꦂ\u200bꦤꦸꦮꦸꦤ꧀꧈"
+      tokens: [{surface: ꦩꦠꦸꦂ, lexeme: matur-nuwun, readings: {pujl: matur}}, {surface: ꦤꦸꦮꦸꦤ꧀, lexeme: matur-nuwun, readings: {pujl: nuwun}}]
+      reverse: "ꦩꦠꦸꦂ\u200bꦤꦸꦮꦸꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Matur nuwun.
+      tokens: [{surface: Matur, lexeme: matur-nuwun}, {surface: nuwun, lexeme: matur-nuwun}]
+      reverse: Matur nuwun.
+  translations:
+    en: (Thank you|Thanks).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.2
+  node: jv.cf01.hello
+  forms:
+    jv-Java/simplified:
+      text: ꦱꦩꦶꦱꦩꦶ꧉
+      tokens: [{surface: ꦱꦩꦶꦱꦩꦶ, lexeme: sami-sami, readings: {pujl: sami-sami}}]
+      reverse: ꦱꦩꦶꦱꦩꦶ꧉
+    jv-Latn/pujl:
+      text: Sami-sami.
+      tokens: [{surface: Sami-sami, lexeme: sami-sami}]
+      reverse: Sami-sami.
+  translations:
+    en: (You're|You are) welcome.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.3
+  node: jv.cf01.hello
+  forms:
+    jv-Java/simplified:
+      text: ꦩꦁꦒ꧉
+      tokens: [{surface: ꦩꦁꦒ, lexeme: mangga, readings: {pujl: mangga}}]
+      reverse: ꦩꦁꦒ꧉
+    jv-Latn/pujl:
+      text: Mangga.
+      tokens: [{surface: Mangga, lexeme: mangga}]
+      reverse: Mangga.
+  translations:
+    en: |-
+      Please, go ahead.
+      (Please|Go ahead|Here you are).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.4
+  node: jv.cf01.hello
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦸꦒꦼꦁ\u200bꦲꦺꦤ꧀ꦗꦶꦁ꧉"
+      tokens: [{surface: ꦱꦸꦒꦼꦁ, lexeme: sugeng-enjing, readings: {pujl: sugeng}}, {surface: ꦲꦺꦤ꧀ꦗꦶꦁ, lexeme: sugeng-enjing, readings: {pujl: énjing}}]
+      reverse: "ꦱꦸꦒꦼꦁ\u200bꦲꦺꦤ꧀ꦗꦶꦁ꧉"
+    jv-Latn/pujl:
+      text: Sugeng énjing.
+      tokens: [{surface: Sugeng, lexeme: sugeng-enjing}, {surface: énjing, lexeme: sugeng-enjing}]
+      reverse: Sugeng énjing.
+  translations:
+    en: Good morning.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.5
+  node: jv.cf01.hello
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦸꦒꦼꦁ\u200bꦱꦺꦴꦤ꧀ꦠꦼꦤ꧀꧈"
+      tokens: [{surface: ꦱꦸꦒꦼꦁ, lexeme: sugeng-sonten, readings: {pujl: sugeng}}, {surface: ꦱꦺꦴꦤ꧀ꦠꦼꦤ꧀, lexeme: sugeng-sonten, readings: {pujl: sonten}}]
+      reverse: "ꦱꦸꦒꦼꦁ\u200bꦱꦺꦴꦤ꧀ꦠꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Sugeng sonten.
+      tokens: [{surface: Sugeng, lexeme: sugeng-sonten}, {surface: sonten, lexeme: sugeng-sonten}]
+      reverse: Sugeng sonten.
+  translations:
+    en: Good (evening|afternoon).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.6
+  node: jv.cf01.i
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦧꦸꦢꦶ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦧꦸꦢꦶ, lexeme: budi, readings: {pujl: Budi}}]
+      reverse: "ꦲꦏꦸ\u200bꦧꦸꦢꦶ꧉"
+    jv-Latn/pujl:
+      text: Aku Budi.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: Budi, lexeme: budi}]
+      reverse: Aku Budi.
+  translations:
+    en: (I'm|I am) Budi.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.7
+  node: jv.cf01.i
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦧꦸꦢꦶ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦧꦸꦢꦶ, lexeme: budi, readings: {pujl: Budi}}]
+      reverse: "ꦏꦸꦭ\u200bꦧꦸꦢꦶ꧉"
+    jv-Latn/pujl:
+      text: Kula Budi.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: Budi, lexeme: budi}]
+      reverse: Kula Budi.
+  translations:
+    en: (I'm|I am) Budi.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.8
+  node: jv.cf01.i
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦱꦫꦶ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦱꦫꦶ, lexeme: sari, readings: {pujl: Sari}}]
+      reverse: "ꦲꦏꦸ\u200bꦱꦫꦶ꧉"
+    jv-Latn/pujl:
+      text: Aku Sari.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: Sari, lexeme: sari}]
+      reverse: Aku Sari.
+  translations:
+    en: (I'm|I am) Sari.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.9
+  node: jv.cf01.i
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦫꦶ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦫꦶ, lexeme: sari, readings: {pujl: Sari}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦫꦶ꧉"
+    jv-Latn/pujl:
+      text: Kula Sari.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: Sari, lexeme: sari}]
+      reverse: Kula Sari.
+  translations:
+    en: (I'm|I am) Sari.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.10
+  node: jv.cf01.i
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦲꦏꦸ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Aku guru.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: guru, lexeme: guru}]
+      reverse: Aku guru.
+  translations:
+    en: (I'm|I am) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.11
+  node: jv.cf01.i
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦏꦸꦭ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Kula guru.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: guru, lexeme: guru}]
+      reverse: Kula guru.
+  translations:
+    en: (I'm|I am) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.12
+  node: jv.cf01.i
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦲꦏꦸ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku murid.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: murid, lexeme: murid}]
+      reverse: Aku murid.
+  translations:
+    en: (I'm|I am) a (pupil|student).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.13
+  node: jv.cf01.i
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦏꦸꦭ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula murid.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: murid, lexeme: murid}]
+      reverse: Kula murid.
+  translations:
+    en: (I'm|I am) a (pupil|student).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.14
+  node: jv.cf01.you
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦒꦸꦫꦸ꧉\nꦏꦺꦴꦮꦺ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Apa kowé guru?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kowé, lexeme: kowe}, {surface: guru, lexeme: guru}]
+      reverse: |-
+        Apa kowé guru?
+        Kowé guru?
+  translations:
+    en: Are you a teacher?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.15
+  node: jv.cf01.you
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦒꦸꦫꦸ꧉\nꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Punapa sampéyan guru?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: sampéyan, lexeme: sampeyan}, {surface: guru, lexeme: guru}]
+      reverse: |-
+        Punapa sampéyan guru?
+        Sampéyan guru?
+  translations:
+    en: Are you a teacher?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.16
+  node: jv.cf01.you
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦒꦸꦫꦸ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Apa panjenengan guru?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: guru, lexeme: guru}]
+      reverse: |-
+        Apa panjenengan guru?
+        Panjenengan guru?
+  translations:
+    en: Are you a teacher?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.17
+  node: jv.cf01.you
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦒꦸꦫꦸ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Punapa panjenengan guru?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: guru, lexeme: guru}]
+      reverse: |-
+        Punapa panjenengan guru?
+        Panjenengan guru?
+  translations:
+    en: Are you a teacher?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.18
+  node: jv.cf01.you
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦶꦪ꧈ ꦲꦏꦸ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦲꦶꦪ, lexeme: iya, readings: {pujl: iya}}, {surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦲꦶꦪ꧈ ꦲꦏꦸ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Iya, aku guru.
+      tokens: [{surface: Iya, lexeme: iya}, {surface: aku, lexeme: aku}, {surface: guru, lexeme: guru}]
+      reverse: Iya, aku guru.
+  translations:
+    en: Yes, (I'm|I am) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.19
+  node: jv.cf01.you
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦶꦁꦒꦶꦃ꧈ ꦏꦸꦭ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦲꦶꦁꦒꦶꦃ, lexeme: inggih, readings: {pujl: inggih}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦲꦶꦁꦒꦶꦃ꧈ ꦏꦸꦭ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Inggih, kula guru.
+      tokens: [{surface: Inggih, lexeme: inggih}, {surface: kula, lexeme: kula}, {surface: guru, lexeme: guru}]
+      reverse: Inggih, kula guru.
+  translations:
+    en: Yes, (I'm|I am) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.20
+  node: jv.cf01.you
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦩꦸꦫꦶꦢ꧀꧈\nꦏꦺꦴꦮꦺ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa kowé murid?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kowé, lexeme: kowe}, {surface: murid, lexeme: murid}]
+      reverse: |-
+        Apa kowé murid?
+        Kowé murid?
+  translations:
+    en: Are you a (pupil|student)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.21
+  node: jv.cf01.you
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈\nꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Punapa sampéyan murid?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: sampéyan, lexeme: sampeyan}, {surface: murid, lexeme: murid}]
+      reverse: |-
+        Punapa sampéyan murid?
+        Sampéyan murid?
+  translations:
+    en: Are you a (pupil|student)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.22
+  node: jv.cf01.you
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa panjenengan murid?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: murid, lexeme: murid}]
+      reverse: |-
+        Apa panjenengan murid?
+        Panjenengan murid?
+  translations:
+    en: Are you a (pupil|student)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.23
+  node: jv.cf01.you
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Punapa panjenengan murid?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: murid, lexeme: murid}]
+      reverse: |-
+        Punapa panjenengan murid?
+        Panjenengan murid?
+  translations:
+    en: Are you a (pupil|student)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.24
+  node: jv.cf01.you
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦺꦴꦫ꧈ ꦲꦏꦸ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦲꦺꦴꦫ꧈ ꦲꦏꦸ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Ora, aku guru.
+      tokens: [{surface: Ora, lexeme: ora}, {surface: aku, lexeme: aku}, {surface: guru, lexeme: guru}]
+      reverse: Ora, aku guru.
+  translations:
+    en: No, (I'm|I am) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.25
+  node: jv.cf01.you
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200c\u200bꦏꦸꦭ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: "ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200c", lexeme: mboten, readings: {pujl: mboten}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200c\u200bꦏꦸꦭ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Mboten, kula guru.
+      tokens: [{surface: Mboten, lexeme: mboten}, {surface: kula, lexeme: kula}, {surface: guru, lexeme: guru}]
+      reverse: Mboten, kula guru.
+  translations:
+    en: No, (I'm|I am) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.26
+  node: jv.cf01.you
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦱꦫꦶ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦱꦫꦶ, lexeme: sari, readings: {pujl: Sari}}]
+      reverse: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦱꦫꦶ꧉\nꦏꦺꦴꦮꦺ\u200bꦱꦫꦶ꧉"
+    jv-Latn/pujl:
+      text: Apa kowé Sari?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kowé, lexeme: kowe}, {surface: Sari, lexeme: sari}]
+      reverse: |-
+        Apa kowé Sari?
+        Kowé Sari?
+  translations:
+    en: Are you Sari?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.27
+  node: jv.cf01.you
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦫꦶ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦱꦫꦶ, lexeme: sari, readings: {pujl: Sari}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦫꦶ꧉\nꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦫꦶ꧉"
+    jv-Latn/pujl:
+      text: Punapa sampéyan Sari?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: sampéyan, lexeme: sampeyan}, {surface: Sari, lexeme: sari}]
+      reverse: |-
+        Punapa sampéyan Sari?
+        Sampéyan Sari?
+  translations:
+    en: Are you Sari?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.28
+  node: jv.cf01.you
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦫꦶ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦱꦫꦶ, lexeme: sari, readings: {pujl: Sari}}]
+      reverse: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦫꦶ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦫꦶ꧉"
+    jv-Latn/pujl:
+      text: Apa panjenengan Sari?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: Sari, lexeme: sari}]
+      reverse: |-
+        Apa panjenengan Sari?
+        Panjenengan Sari?
+  translations:
+    en: Are you Sari?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.29
+  node: jv.cf01.you
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦫꦶ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦱꦫꦶ, lexeme: sari, readings: {pujl: Sari}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦫꦶ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦫꦶ꧉"
+    jv-Latn/pujl:
+      text: Punapa panjenengan Sari?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: Sari, lexeme: sari}]
+      reverse: |-
+        Punapa panjenengan Sari?
+        Panjenengan Sari?
+  translations:
+    en: Are you Sari?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.30
+  node: jv.cf01.he
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦧꦸꦢꦶ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦧꦸꦢꦶ, lexeme: budi, readings: {pujl: Budi}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦧꦸꦢꦶ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké Budi.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: Budi, lexeme: budi}]
+      reverse: Dhèwèké Budi.
+  translations:
+    en: (He's|He is) Budi.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.31
+  node: jv.cf01.he
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦧꦸꦢꦶ꧉"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦧꦸꦢꦶ, lexeme: budi, readings: {pujl: Budi}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦧꦸꦢꦶ꧉"
+    jv-Latn/pujl:
+      text: Piyambakipun Budi.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: Budi, lexeme: budi}]
+      reverse: Piyambakipun Budi.
+  translations:
+    en: (He's|He is) Budi.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.32
+  node: jv.cf01.he
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké guru.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: guru, lexeme: guru}]
+      reverse: Dhèwèké guru.
+  translations:
+    en: (She|He)('s| is) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.33
+  node: jv.cf01.he
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Piyambakipun guru.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: guru, lexeme: guru}]
+      reverse: Piyambakipun guru.
+  translations:
+    en: (She|He)('s| is) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.34
+  node: jv.cf01.he
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦝꦺꦮꦺꦏꦺ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦲꦥ\u200bꦝꦺꦮꦺꦏꦺ\u200bꦩꦸꦫꦶꦢ꧀꧈\nꦝꦺꦮꦺꦏꦺ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa dhèwèké murid?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: dhèwèké, lexeme: dheweke}, {surface: murid, lexeme: murid}]
+      reverse: |-
+        Apa dhèwèké murid?
+        Dhèwèké murid?
+  translations:
+    en: Is (he|she) a (pupil|student)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.35
+  node: jv.cf01.he
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {
+            pujl: murid}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈\nꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Punapa piyambakipun murid?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: piyambakipun, lexeme: piyambakipun}, {surface: murid, lexeme: murid}]
+      reverse: |-
+        Punapa piyambakipun murid?
+        Piyambakipun murid?
+  translations:
+    en: Is (he|she) a (pupil|student)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.36
+  node: jv.cf01.he
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦺ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦺ, lexeme: panjenengane, readings: {pujl: panjenengané}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦺ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Panjenengané guru.
+      tokens: [{surface: Panjenengané, lexeme: panjenengane}, {surface: guru, lexeme: guru}]
+      reverse: Panjenengané guru.
+  translations:
+    en: (He|She)('s| is) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.37
+  node: jv.cf01.he
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀, lexeme: panjenenganipun, readings: {pujl: panjenenganipun}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Panjenenganipun guru.
+      tokens: [{surface: Panjenenganipun, lexeme: panjenenganipun}, {surface: guru, lexeme: guru}]
+      reverse: Panjenenganipun guru.
+  translations:
+    en: (He|She)('s| is) a teacher.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.38
+  node: jv.cf01.he
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦺ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦺ, lexeme: panjenengane, readings: {pujl: panjenengané}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦺ\u200bꦒꦸꦫꦸ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦺ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Apa panjenengané guru?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengané, lexeme: panjenengane}, {surface: guru, lexeme: guru}]
+      reverse: |-
+        Apa panjenengané guru?
+        Panjenengané guru?
+  translations:
+    en: Is (she|he) a teacher?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.39
+  node: jv.cf01.he
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀, lexeme: panjenenganipun, readings: {pujl: panjenenganipun}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {
+            pujl: guru}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀\u200bꦒꦸꦫꦸ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Punapa panjenenganipun guru?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenenganipun, lexeme: panjenenganipun}, {surface: guru, lexeme: guru}]
+      reverse: |-
+        Punapa panjenenganipun guru?
+        Panjenenganipun guru?
+  translations:
+    en: Is (she|he) a teacher?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.40
+  node: jv.cf01.we
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦏꦶꦠ, lexeme: kita, readings: {pujl: kita}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Kita murid.
+      tokens: [{surface: Kita, lexeme: kita}, {surface: murid, lexeme: murid}]
+      reverse: Kita murid.
+  translations:
+    en: (We're|We are) (pupils|students).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.41
+  node: jv.cf01.we
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦶꦠ\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦏꦶꦠ, lexeme: kita, readings: {pujl: kita}}, {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦏꦶꦠ\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Kita guru.
+      tokens: [{surface: Kita, lexeme: kita}, {surface: guru, lexeme: guru}]
+      reverse: Kita guru.
+  translations:
+    en: (We're|We are) teachers.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.42
+  node: jv.cf01.we
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦶꦠ, lexeme: kita, readings: {pujl: kita}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦲꦥ\u200bꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈\nꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa kita murid?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kita, lexeme: kita}, {surface: murid, lexeme: murid}]
+      reverse: |-
+        Apa kita murid?
+        Kita murid?
+  translations:
+    en: Are we (pupils|students)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.43
+  node: jv.cf01.we
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦏꦶꦠ, lexeme: kita, readings: {pujl: kita}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈\nꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Punapa kita murid?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: kita, lexeme: kita}, {surface: murid, lexeme: murid}]
+      reverse: |-
+        Punapa kita murid?
+        Kita murid?
+  translations:
+    en: Are we (pupils|students)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.44
+  node: jv.cf01.we
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦶꦪ꧈ ꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦲꦶꦪ, lexeme: iya, readings: {pujl: iya}}, {surface: ꦏꦶꦠ, lexeme: kita, readings: {pujl: kita}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦲꦶꦪ꧈ ꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Iya, kita murid.
+      tokens: [{surface: Iya, lexeme: iya}, {surface: kita, lexeme: kita}, {surface: murid, lexeme: murid}]
+      reverse: Iya, kita murid.
+  translations:
+    en: Yes, (we're|we are) (pupils|students).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf01.45
+  node: jv.cf01.we
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦶꦁꦒꦶꦃ꧈ ꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+      tokens: [{surface: ꦲꦶꦁꦒꦶꦃ, lexeme: inggih, readings: {pujl: inggih}}, {surface: ꦏꦶꦠ, lexeme: kita, readings: {pujl: kita}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}]
+      reverse: "ꦲꦶꦁꦒꦶꦃ꧈ ꦏꦶꦠ\u200bꦩꦸꦫꦶꦢ꧀꧈"
+    jv-Latn/pujl:
+      text: Inggih, kita murid.
+      tokens: [{surface: Inggih, lexeme: inggih}, {surface: kita, lexeme: kita}, {surface: murid, lexeme: murid}]
+      reverse: Inggih, kita murid.
+  translations:
+    en: Yes, (we're|we are) (pupils|students).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}

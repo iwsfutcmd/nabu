@@ -28,14 +28,19 @@ lexemes:
   form: adoh
 - id: lexeme:adol
   pos: VERB
-  requires: []
+  classes: [bare-active]
   feats: {Polite: Infm}
   concept: concept:sell
   gloss: {en: sell}
+  notes: {en: 'Its passive is didol, dakdol, kokdol (the stem dol). REVIEW.'}
   form: adol
+  citation: {Voice: Act}
+  forms:
+  - {feats: {Voice: Pass}, stem: dol, status: listed, statement: {author: 'llm:claude@jv-draft-v1', status: draft}}
 - id: lexeme:adus
   pos: VERB
   requires: []
+  classes: [no-voice]
   concept: concept:bathe
   gloss: {en: 'bathe, take a bath'}
   form: adus
@@ -84,6 +89,7 @@ lexemes:
 - id: lexeme:ana
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:exist
   gloss: {en: there is; be (somewhere)}
@@ -171,6 +177,8 @@ lexemes:
       buku. Wedhawati et al. (2001), pp. 129-140; Horne (1961). REVIEW.'}
   label: AV
   allomorphs:
+  - {none: true, before: {class: no-voice}}
+  - {form: '', before: {class: bare-active}}
   - {form: N}
 - id: lexeme:awan
   pos: NOUN
@@ -204,6 +212,7 @@ lexemes:
 - id: lexeme:bali
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:return
   gloss: {en: 'come back, return'}
@@ -259,6 +268,7 @@ lexemes:
 - id: lexeme:bidhal
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:leave
   gloss: {en: 'set off, leave'}
@@ -288,6 +298,7 @@ lexemes:
 - id: lexeme:budhal
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:leave
   gloss: {en: 'set off, leave'}
@@ -310,6 +321,7 @@ lexemes:
 - id: lexeme:caos
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Humb}
   gloss: {en: give (to someone honoured)}
   form: caos
@@ -328,6 +340,7 @@ lexemes:
 - id: lexeme:criyos
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:say
   gloss: {en: 'say, tell'}
@@ -340,6 +353,7 @@ lexemes:
   notes: {en: 'dakwaca (I read it), daktuku (I buy it): the thing done first, the doer in the prefix. Also written tak-; this course writes dak-, as PUJL does. Ngoko only. Wedhawati et al. (2001); Claude''s
       knowledge of the standard language. REVIEW.'}
   allomorphs:
+  - {none: true, before: {class: no-voice}}
   - {form: dak}
 - id: lexeme:dalan
   pos: NOUN
@@ -379,11 +393,12 @@ lexemes:
   form: Déwi
 - id: lexeme:dhahar
   pos: VERB
-  requires: []
+  classes: [bare-active]
   feats: {Polite: Elev}
   concept: concept:eat
   gloss: {en: eat (honouring)}
   form: dhahar
+  citation: {Voice: Act}
 - id: lexeme:dhateng
   pos: ADP
   feats: {Polite: Form}
@@ -393,6 +408,7 @@ lexemes:
 - id: lexeme:dhateng.come
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:come
   gloss: {en: 'come, arrive'}
@@ -422,6 +438,7 @@ lexemes:
   gloss: {en: 'passive: done (by him, her, them or someone)'}
   notes: {en: 'diwaca (is read), dituku (is bought), dipangan (is eaten). The thing done is the subject: bukuné diwaca Sari. Ngoko; krama says dipun-. Wedhawati et al. (2001); Horne (1961). REVIEW.'}
   allomorphs:
+  - {none: true, before: {class: no-voice}}
   - {form: di}
 - id: lexeme:dina
   pos: NOUN
@@ -444,10 +461,12 @@ lexemes:
   gloss: {en: 'passive, in krama: done (by him, her, them or someone)'}
   notes: {en: 'dipunwaos (is read), dipuntumbas (is bought): krama''s di-. Wedhawati et al. (2001); Robson & Wibisono (2002). REVIEW.'}
   allomorphs:
+  - {none: true, before: {class: no-voice}}
   - {form: dipun}
 - id: lexeme:dolan
   pos: VERB
   requires: []
+  classes: [no-voice]
   gloss: {en: 'visit, go out for fun, play'}
   form: dolan
 - id: lexeme:dudu
@@ -466,6 +485,7 @@ lexemes:
 - id: lexeme:duwe
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:have
   gloss: {en: 'have, own'}
@@ -534,6 +554,7 @@ lexemes:
 - id: lexeme:gadhah
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:have
   gloss: {en: 'have, own'}
@@ -720,6 +741,7 @@ lexemes:
 - id: lexeme:kagungan
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:have
   gloss: {en: 'have, own (honouring)'}
@@ -740,6 +762,12 @@ lexemes:
   pos: NOUN
   gloss: {en: room}
   form: kamar
+- id: lexeme:kana
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:overthere
+  gloss: {en: over there}
+  form: kana
 - id: lexeme:kanca
   pos: NOUN
   feats: {Polite: Infm}
@@ -749,6 +777,7 @@ lexemes:
 - id: lexeme:kandha
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:say
   gloss: {en: 'say, tell'}
@@ -804,6 +833,12 @@ lexemes:
   concept: concept:flower
   gloss: {en: flower}
   form: kembang
+- id: lexeme:kene
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:here
+  gloss: {en: here}
+  form: kéné
 - id: lexeme:kersa
   pos: AUX
   feats: {Polite: Elev}
@@ -813,6 +848,7 @@ lexemes:
 - id: lexeme:kesah
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:go
   gloss: {en: 'go (away, out)'}
@@ -847,14 +883,22 @@ lexemes:
   gloss: {en: done by you (ngoko)}
   notes: {en: 'kokwaca (you read it), koktuku (you buy it). Ngoko only. Wedhawati et al. (2001); Claude''s knowledge of the standard language. REVIEW.'}
   allomorphs:
+  - {none: true, before: {class: no-voice}}
   - {form: kok}
 - id: lexeme:kondur
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:gohome
   gloss: {en: go home (honouring)}
   form: kondur
+- id: lexeme:kono
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:there
+  gloss: {en: there (near you)}
+  form: kono
 - id: lexeme:kopi
   pos: NOUN
   gloss: {en: coffee}
@@ -879,6 +923,7 @@ lexemes:
 - id: lexeme:krungu
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:hear
   gloss: {en: hear}
@@ -1001,6 +1046,7 @@ lexemes:
 - id: lexeme:lenggah
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:sit
   gloss: {en: sit (honouring)}
@@ -1014,6 +1060,7 @@ lexemes:
 - id: lexeme:linggih
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:sit
   gloss: {en: sit}
@@ -1032,6 +1079,7 @@ lexemes:
 - id: lexeme:lunga
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:go
   gloss: {en: 'go (away, out)'}
@@ -1039,6 +1087,7 @@ lexemes:
 - id: lexeme:lungguh
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:sit
   gloss: {en: sit}
@@ -1070,6 +1119,7 @@ lexemes:
 - id: lexeme:mantuk
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:gohome
   gloss: {en: go home}
@@ -1100,12 +1150,14 @@ lexemes:
   form: Mas
 - id: lexeme:masak
   pos: VERB
-  requires: []
+  classes: [bare-active]
   gloss: {en: cook}
   form: masak
+  citation: {Voice: Act}
 - id: lexeme:matur
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Humb}
   concept: concept:say
   gloss: {en: 'say, tell (to someone honoured)'}
@@ -1156,6 +1208,13 @@ lexemes:
   pos: NOUN
   gloss: {en: table}
   form: méja
+- id: lexeme:menawi
+  pos: SCONJ
+  feats: {Polite: Form}
+  concept: concept:if
+  gloss: {en: 'if, when'}
+  notes: {en: 'R&W: menawi, krama of yèn; also said manawi. REVIEW.'}
+  form: menawi
 - id: lexeme:mendhet
   pos: VERB
   feats: {Polite: Form}
@@ -1198,6 +1257,7 @@ lexemes:
 - id: lexeme:mireng
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:hear
   gloss: {en: hear}
@@ -1212,6 +1272,7 @@ lexemes:
 - id: lexeme:mlaku
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:walk
   gloss: {en: walk}
@@ -1219,6 +1280,7 @@ lexemes:
 - id: lexeme:mlampah
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:walk
   gloss: {en: walk}
@@ -1244,6 +1306,7 @@ lexemes:
 - id: lexeme:mulih
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:gohome
   gloss: {en: go home}
@@ -1300,6 +1363,7 @@ lexemes:
 - id: lexeme:ndangu
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:ask
   gloss: {en: ask (honouring)}
@@ -1340,6 +1404,7 @@ lexemes:
 - id: lexeme:ngendika
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:say
   gloss: {en: 'say, tell (honouring)'}
@@ -1347,6 +1412,7 @@ lexemes:
 - id: lexeme:ngerti
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:know
   gloss: {en: 'know, understand'}
@@ -1354,6 +1420,7 @@ lexemes:
 - id: lexeme:ngertos
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:know
   gloss: {en: 'know, understand'}
@@ -1400,6 +1467,24 @@ lexemes:
   notes: {en: 'R&W give no krama of its own: ngombé is krama too; ngunjuk honours. REVIEW.'}
   form: ombé
   citation: {Voice: Act}
+- id: lexeme:ngrika
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:overthere
+  gloss: {en: over there}
+  form: ngrika
+- id: lexeme:ngriki
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:here
+  gloss: {en: here}
+  form: ngriki
+- id: lexeme:ngriku
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:there
+  gloss: {en: there (near you)}
+  form: ngriku
 - id: lexeme:ngumbah
   pos: VERB
   feats: {Polite: Infm}
@@ -1587,6 +1672,7 @@ lexemes:
 - id: lexeme:pinarak
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   gloss: {en: 'sit, stay (as a guest; honouring)'}
   form: pinarak
@@ -1637,6 +1723,7 @@ lexemes:
 - id: lexeme:priksa
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:know
   gloss: {en: 'know, understand (honouring)'}
@@ -1705,6 +1792,7 @@ lexemes:
 - id: lexeme:rawuh
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:come
   gloss: {en: 'come, arrive (honouring)'}
@@ -1771,11 +1859,12 @@ lexemes:
   form: saben
 - id: lexeme:sade
   pos: VERB
-  requires: []
+  classes: [bare-active]
   feats: {Polite: Form}
   concept: concept:sell
   gloss: {en: sell}
   form: sadé
+  citation: {Voice: Act}
 - id: lexeme:sae
   pos: ADJ
   feats: {Polite: Form}
@@ -1872,6 +1961,7 @@ lexemes:
 - id: lexeme:sare
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:sleep
   gloss: {en: sleep (honouring)}
@@ -2010,6 +2100,7 @@ lexemes:
 - id: lexeme:sinau
   pos: VERB
   requires: []
+  classes: [no-voice]
   gloss: {en: 'study, learn'}
   form: sinau
 - id: lexeme:sing
@@ -2027,6 +2118,7 @@ lexemes:
 - id: lexeme:siram
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:bathe
   gloss: {en: bathe (honouring)}
@@ -2068,6 +2160,7 @@ lexemes:
 - id: lexeme:sowan
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Humb}
   gloss: {en: visit (someone honoured)}
   form: sowan
@@ -2109,6 +2202,7 @@ lexemes:
 - id: lexeme:taken
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:ask
   gloss: {en: ask (a question)}
@@ -2116,6 +2210,7 @@ lexemes:
 - id: lexeme:takon
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:ask
   gloss: {en: ask (a question)}
@@ -2135,6 +2230,7 @@ lexemes:
 - id: lexeme:tangi
   pos: VERB
   requires: []
+  classes: [no-voice]
   concept: concept:getup
   gloss: {en: 'get up, wake up'}
   form: tangi
@@ -2160,6 +2256,7 @@ lexemes:
 - id: lexeme:teka
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:come
   gloss: {en: 'come, arrive'}
@@ -2185,6 +2282,7 @@ lexemes:
 - id: lexeme:tilem
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:sleep
   gloss: {en: sleep}
@@ -2192,6 +2290,7 @@ lexemes:
 - id: lexeme:tindak
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:go
   gloss: {en: go (honouring)}
@@ -2215,22 +2314,25 @@ lexemes:
   image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@jv-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
 - id: lexeme:tuku
   pos: VERB
-  requires: []
+  classes: [bare-active]
   feats: {Polite: Infm}
   concept: concept:buy
   gloss: {en: buy}
   notes: {en: Said as it is (aku tuku roti); di- and dak- join it. REVIEW.}
   form: tuku
+  citation: {Voice: Act}
 - id: lexeme:tumbas
   pos: VERB
-  requires: []
+  classes: [bare-active]
   feats: {Polite: Form}
   concept: concept:buy
   gloss: {en: buy}
   form: tumbas
+  citation: {Voice: Act}
 - id: lexeme:turu
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Infm}
   concept: concept:sleep
   gloss: {en: sleep}
@@ -2289,6 +2391,7 @@ lexemes:
 - id: lexeme:wangsul
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:return
   gloss: {en: 'come back, return'}
@@ -2338,6 +2441,7 @@ lexemes:
 - id: lexeme:wonten
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Form}
   concept: concept:exist
   gloss: {en: there is; be (somewhere)}
@@ -2349,11 +2453,14 @@ lexemes:
 - id: lexeme:wungu
   pos: VERB
   requires: []
+  classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:getup
   gloss: {en: 'get up, wake up (honouring)'}
   form: wungu
 - id: lexeme:yen
   pos: SCONJ
+  feats: {Polite: Infm}
+  concept: concept:if
   gloss: {en: 'if, when'}
   form: yèn

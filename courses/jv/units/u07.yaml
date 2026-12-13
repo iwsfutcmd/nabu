@@ -41,6 +41,7 @@ nodes:
   introduces:
   - lexeme:udan
   - lexeme:jawah
+  - lexeme:srengenge
   - lexeme:bengi
   - lexeme:dalu
 - {id: jv.u07.story, kind: story}
@@ -753,6 +754,41 @@ sentences:
   - {register: ngoko-lugu}
   forms:
     jv-Java/simplified:
+      text: "ꦱꦽꦔꦺꦔꦺꦤꦺ\u200bꦥꦤꦱ꧀\u200bꦧꦔꦼꦠ꧀꧈"
+      tokens: [{surface: ꦱꦽꦔꦺꦔꦺꦤꦺ, lexemes: [{lexeme: srengenge, base: true}, {lexeme: e}], readings: {pujl: srengéngéné}}, {surface: ꦥꦤꦱ꧀, lexeme: panas, readings: {pujl: panas}}, {surface: ꦧꦔꦼꦠ꧀, lexeme: banget,
+          readings: {pujl: banget}}]
+      reverse: "ꦱꦽꦔꦺꦔꦺꦤꦺ\u200bꦥꦤꦱ꧀\u200bꦧꦔꦼꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Srengéngéné panas banget.
+      tokens: [{surface: Srengéngéné, lexemes: [{lexeme: srengenge, base: true}, {lexeme: e}]}, {surface: panas, lexeme: panas}, {surface: banget, lexeme: banget}]
+      reverse: Srengéngéné panas banget.
+  translations:
+    en: The sun is (very|really|so) hot.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u07.40
+  node: jv.u07.weather
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦽꦔꦺꦔꦺꦤꦶꦥꦸꦤ꧀\u200bꦧꦼꦤ꧀ꦠꦺꦂ\u200bꦱꦔꦼꦠ꧀꧈"
+      tokens: [{surface: ꦱꦽꦔꦺꦔꦺꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: srengenge, base: true}, {lexeme: ipun}], readings: {pujl: srengéngénipun}}, {surface: ꦧꦼꦤ꧀ꦠꦺꦂ, lexeme: benter, readings: {pujl: bentèr}}, {surface: ꦱꦔꦼꦠ꧀,
+          lexeme: sanget, readings: {pujl: sanget}}]
+      reverse: "ꦱꦽꦔꦺꦔꦺꦤꦶꦥꦸꦤ꧀\u200bꦧꦼꦤ꧀ꦠꦺꦂ\u200bꦱꦔꦼꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Srengéngénipun bentèr sanget.
+      tokens: [{surface: Srengéngénipun, lexemes: [{lexeme: srengenge, base: true}, {lexeme: ipun}]}, {surface: bentèr, lexeme: benter}, {surface: sanget, lexeme: sanget}]
+      reverse: Srengéngénipun bentèr sanget.
+  translations:
+    en: The sun is (very|really|so) hot.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u07.41
+  node: jv.u07.weather
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
       text: "ꦱꦺꦱꦸꦏ꧀\u200bꦲꦸꦢꦤ꧀꧈"
       tokens: [{surface: ꦱꦺꦱꦸꦏ꧀, lexeme: sesuk, readings: {pujl: sésuk}}, {surface: ꦲꦸꦢꦤ꧀, lexeme: udan, readings: {pujl: udan}}]
       reverse: "ꦱꦺꦱꦸꦏ꧀\u200bꦲꦸꦢꦤ꧀꧈"
@@ -763,7 +799,7 @@ sentences:
   translations:
     en: (It'll|It will|It's going to|It is going to) rain tomorrow.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u07.40
+- id: s.u07.42
   node: jv.u07.weather
   tags:
   - {register: krama-lugu}
@@ -780,7 +816,7 @@ sentences:
   translations:
     en: (It'll|It will|It's going to|It is going to) rain tomorrow.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u07.41
+- id: s.u07.43
   node: jv.u07.weather
   tags:
   - {register: ngoko-lugu}
@@ -796,7 +832,7 @@ sentences:
   translations:
     en: (It's|It is) cold tonight.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u07.42
+- id: s.u07.44
   node: jv.u07.weather
   tags:
   - {register: krama-lugu}

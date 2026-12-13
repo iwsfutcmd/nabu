@@ -239,11 +239,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦝꦲꦂ\u200bꦲꦥ꧉"
-      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦝꦲꦂ, lexeme: dhahar, readings: {pujl: dhahar}}, {surface: ꦲꦥ, lexeme: apa, readings: {pujl: apa}}]
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦝꦲꦂ, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}, {surface: ꦲꦥ, lexeme: apa,
+          readings: {pujl: apa}}]
       reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦝꦲꦂ\u200bꦲꦥ꧉"
     jv-Latn/pujl:
       text: Panjenengan dhahar apa?
-      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: dhahar, lexeme: dhahar}, {surface: apa, lexeme: apa}]
+      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}, {surface: apa, lexeme: apa}]
       reverse: Panjenengan dhahar apa?
   translations:
     en: What (are you eating|do you eat)?
@@ -255,11 +256,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦝꦲꦂ\u200bꦥꦸꦤꦥ꧉"
-      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦝꦲꦂ, lexeme: dhahar, readings: {pujl: dhahar}}, {surface: ꦥꦸꦤꦥ, lexeme: punapa, readings: {pujl: punapa}}]
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦝꦲꦂ, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}, {surface: ꦥꦸꦤꦥ,
+          lexeme: punapa, readings: {pujl: punapa}}]
       reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦝꦲꦂ\u200bꦥꦸꦤꦥ꧉"
     jv-Latn/pujl:
       text: Panjenengan dhahar punapa?
-      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: dhahar, lexeme: dhahar}, {surface: punapa, lexeme: punapa}]
+      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}, {surface: punapa, lexeme: punapa}]
       reverse: Panjenengan dhahar punapa?
   translations:
     en: What (are you eating|do you eat)?
@@ -307,11 +309,12 @@ sentences:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦭꦒꦶ\u200bꦝꦲꦂ꧉"
       tokens: [{surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {surface: ꦭꦒꦶ, lexeme: lagi, readings: {pujl: lagi}}, {surface: ꦝꦲꦂ,
-          lexeme: dhahar, readings: {pujl: dhahar}}]
+          lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
       reverse: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦭꦒꦶ\u200bꦝꦲꦂ꧉"
     jv-Latn/pujl:
       text: Bapakku lagi dhahar.
-      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: lagi, lexeme: lagi}, {surface: dhahar, lexeme: dhahar}]
+      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: lagi, lexeme: lagi}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar,
+              base: true}]}]
       reverse: Bapakku lagi dhahar.
   translations:
     en: My (father|dad) is eating.
@@ -323,12 +326,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦮꦼꦒ꧀\u200bꦝꦲꦂ꧉"
-      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦮꦼꦒ꧀, lexeme: saweg, readings: {pujl: saweg}}, {surface: ꦝꦲꦂ, lexeme: dhahar,
-          readings: {pujl: dhahar}}]
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦮꦼꦒ꧀, lexeme: saweg, readings: {pujl: saweg}}, {surface: ꦝꦲꦂ, lexemes: [
+            {lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
       reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦮꦼꦒ꧀\u200bꦝꦲꦂ꧉"
     jv-Latn/pujl:
       text: Bapak kula saweg dhahar.
-      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: saweg, lexeme: saweg}, {surface: dhahar, lexeme: dhahar}]
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: saweg, lexeme: saweg}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
       reverse: Bapak kula saweg dhahar.
   translations:
     en: My (father|dad) is eating.

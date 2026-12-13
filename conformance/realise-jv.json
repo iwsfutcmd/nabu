@@ -1,0 +1,1345 @@
+{
+ "$comment": "Javanese's merges (docs/rules/jv.md; lexicons/jv/language.yaml, lexemes.yaml): realise/jv runs jv's own lexicon over words the course writes, with `spellings: false` as the compiler's token check asks: the active's nasal prefix by the stem's first sound (Wedhawati et al. 2001, pp. 129-140), nothing on a verb whose active is bare (tuku), no voice at all on a verb that takes none (lunga: an error), the passive's di-, dipun-, dak- and kok-, a listed passive stem (didol), the definite -é and -ipun after a vowel or a consonant, -ku and -mu. A prefix's allomorph reads its base's class (`before: {class}`). Written by the course's generator (vectors.py, its expected words by hand): read the diff.",
+ "vectors": [
+  {
+   "id": "realise/jv/verb/av/nasal-w",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:maca",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "maca",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "p"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf09: Aku bisa maca. The active's nasal on waca: m (Wedhawati et al. 2001, p. 129)."
+  },
+  {
+   "id": "realise/jv/verb/av/nasal-p",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:mangan",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mangan",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "p"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf06: Aku mangan. p becomes m (rule jv-nasal|p)."
+  },
+  {
+   "id": "realise/jv/verb/av/nasal-t",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:nulis",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "nulis",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "t"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u05: t becomes n (rule jv-nasal|t)."
+  },
+  {
+   "id": "realise/jv/verb/av/nasal-s",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:nyapu",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "nyapu",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "s"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "feats": {
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u05: s becomes ny (rule jv-nasal|s)."
+  },
+  {
+   "id": "realise/jv/verb/av/nasal-k",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:ngirim",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ngirim",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "k"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "k becomes ng (rule jv-nasal|k)."
+  },
+  {
+   "id": "realise/jv/verb/av/nasal-g",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:nggawa",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ng+gawa",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "g"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:nggawa",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "g takes ng before it (rule jv-nasal|g); at a word's start the aksara write it after ha (KAJ)."
+  },
+  {
+   "id": "realise/jv/verb/av/nasal-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:ngombe",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ng+ombé",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "g"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ngombe",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf06: Aku ngombé kopi. A vowel takes ng."
+  },
+  {
+   "id": "realise/jv/verb/av/bare-active",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:tuku",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tuku",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:av|before.class=bare-active"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:tuku",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Budi tuku roti. tuku's active is bare (class bare-active): never nuku."
+  },
+  {
+   "id": "realise/jv/verb/av/bare-active-adol",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:adol",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "adol",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:av|before.class=bare-active"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:av",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:adol",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "adol's active is bare: never ngadol (class bare-active; not in the course yet)."
+  },
+  {
+   "id": "realise/jv/verb/di/after-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:ngombe",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "di+ombé",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:di|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:di",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ngombe",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Kopiné diombé Budi. di- before a vowel: the aksara write ya between (KAJ)."
+  },
+  {
+   "id": "realise/jv/verb/di/plain",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:maca",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "di+waca",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:di|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:di",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:maca",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Bukuné diwaca Budi."
+  },
+  {
+   "id": "realise/jv/verb/di/bare-active",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:tuku",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "di+tuku",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:di|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:di",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:tuku",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Rotiné dituku Sari. A bare-active verb's passive takes di- as any verb."
+  },
+  {
+   "id": "realise/jv/verb/di/adol-listed",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:adol",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "di+dol",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:adol|stem:dol",
+     "allomorphs": [
+      "lexeme:di|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:di",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:adol",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "adol's passive is didol, its listed stem dol (Robson & Wibisono 2002, s.v. adol)."
+  },
+  {
+   "id": "realise/jv/verb/dipun/krama",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dipun"
+     },
+     {
+      "lexeme": "lexeme:maos",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dipun+waos",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:dipun|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:dipun",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:maos",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Form",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Bukunipun dipunwaos Budi. Krama's passive dipun-."
+  },
+  {
+   "id": "realise/jv/verb/dipun/after-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dipun"
+     },
+     {
+      "lexeme": "lexeme:ngundang",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dipun+undang",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:dipun|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:dipun",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ngundang",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Kula dipunundang Sari."
+  },
+  {
+   "id": "realise/jv/verb/dak/plain",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dak"
+     },
+     {
+      "lexeme": "lexeme:maca",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dak+waca",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:dak|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:dak",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:maca",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Bukuné dakwaca. By me: dak-."
+  },
+  {
+   "id": "realise/jv/verb/dak/after-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dak"
+     },
+     {
+      "lexeme": "lexeme:ngombe",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dak+ombé",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:dak|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:dak",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ngombe",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Voice": "Pass",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Kopiné dakombé."
+  },
+  {
+   "id": "realise/jv/verb/kok/plain",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kok"
+     },
+     {
+      "lexeme": "lexeme:tuku",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "kok+tuku",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:kok|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:kok",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:tuku",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Rotiné koktuku? By you: kok-."
+  },
+  {
+   "id": "realise/jv/verb/av/no-voice",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:lunga",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "form",
+     "lexeme": "lexeme:av"
+    }
+   },
+   "note": "lunga takes no voice (class no-voice): never nglunga."
+  },
+  {
+   "id": "realise/jv/verb/di/no-voice",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:turu",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "form",
+     "lexeme": "lexeme:di"
+    }
+   },
+   "note": "turu takes no voice: never dituru."
+  },
+  {
+   "id": "realise/jv/noun/e/after-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:buku",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:e"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "buku+né",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:e|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:buku",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:e",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf04: Bukuné ana ing ngendi? -é after a vowel is -né."
+  },
+  {
+   "id": "realise/jv/noun/e/after-consonant",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tas",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:e"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tas+é",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:e|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:tas",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:e",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf04: Tasé ana ing ngendi? The aksara double the last consonant before a vowel (KAJ: andhahan)."
+  },
+  {
+   "id": "realise/jv/noun/e/after-ng",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kucing",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:e"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "kucing+é",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:e|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:kucing",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:e",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf04: Kucingé ora ana ing kamar. ng doubled as cecak and nga."
+  },
+  {
+   "id": "realise/jv/noun/e/after-h",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:teh",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:e"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tèh+é",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:e|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:teh",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:e",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: Tèhé wis diombé. h doubled as wignyan and ha."
+  },
+  {
+   "id": "realise/jv/noun/ipun/after-vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:buku",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipun"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "buku+nipun",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:ipun|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:buku",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipun",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf04: Bukunipun wonten ing pundi? Krama's -ipun after a vowel is -nipun."
+  },
+  {
+   "id": "realise/jv/noun/ipun/after-consonant",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tas",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipun"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tas+ipun",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:ipun|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:tas",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipun",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf04: Tasipun wonten ing pundi?"
+  },
+  {
+   "id": "realise/jv/noun/ku",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bapak",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ku"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "bapak=ku",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:bapak",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ku",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Person[psor]": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf04: Bapakku ana ing omah. -ku, my: a clitic (ADR 0166)."
+  },
+  {
+   "id": "realise/jv/noun/mu",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:buku",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:mu"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "buku=mu",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:buku",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:mu",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Person[psor]": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf07: Pira bukumu? -mu, your."
+  },
+  {
+   "id": "realise/jv/word/initial-nasal",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mboten",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mboten",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polite": "Form"
+     }
+    }
+   },
+   "note": "cf02: Mboten. A nasal before a stop at a word's start is written after ha (KAJ)."
+  },
+  {
+   "id": "realise/jv/word/cakra",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ngriki",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ngriki",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polite": "Form"
+     }
+    }
+   },
+   "note": "cf04: Kula wonten ing ngriki. r after a consonant: cakra."
+  },
+  {
+   "id": "realise/jv/word/pa-cerek",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:rega",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:e"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "rega+né",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:e|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:rega",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:e",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf07: Regané pira? re: pa cerek."
+  },
+  {
+   "id": "realise/jv/word/nga-lelet",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tilem",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tilem",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polite": "Form"
+     }
+    }
+   },
+   "note": "cf06: Piyambakipun saweg tilem. le: nga lelet."
+  },
+  {
+   "id": "realise/jv/word/hiatus",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:saiki",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "saiki",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polite": "Infm"
+     }
+    }
+   },
+   "note": "cf08: Saiki aku ana ing omah. A vowel after a: ha between."
+  },
+  {
+   "id": "realise/jv/word/andhahan-ipun",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:piyambakipun",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "piyambak+ipun",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polite": "Form"
+     }
+    }
+   },
+   "note": "cf06: piyambak+ipun: k doubled before -ipun."
+  }
+ ]
+}

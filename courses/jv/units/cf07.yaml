@@ -1,0 +1,732 @@
+# Closed-first track, unit 7 (jv; docs/rules/jv-closed.md): the numbers one to ten in ngoko and krama (siji,
+# setunggal; loro, kalih; telu, tiga; papat, sekawan; lima, gangsal; enem, pitu, wolu, sanga in both; sepuluh,
+# sedasa), èwu and sèwu (thousand), pira and pinten (how many), akèh and kathah (many), kabèh and sedaya (all), saben
+# (every: Robson & Wibisono 2002, their speech levels). A number after its noun: buku telu, three books.
+# Written by the course's generator (reference library: nabu/notes/jv/generator); drafted by an LLM, every sentence REVIEW.
+id: cf07
+title:
+  en: How many?
+cefr: A1
+nodes:
+- id: jv.cf07.one
+  kind: lesson
+  introduces:
+  - lexeme:siji
+  - lexeme:loro
+  - lexeme:setunggal
+  - lexeme:kalih
+  - lexeme:telu
+  - lexeme:papat
+  - lexeme:tiga
+  - lexeme:sekawan
+  - lexeme:lima
+  - lexeme:enem
+  - lexeme:gangsal
+  - lexeme:pitu
+  - lexeme:wolu
+  - lexeme:sanga
+  - lexeme:sepuluh
+  - lexeme:sedasa
+- id: jv.cf07.count
+  kind: lesson
+  introduces:
+  - lexeme:pira
+  - lexeme:pinten
+- id: jv.cf07.price
+  kind: lesson
+  introduces:
+  - lexeme:rega
+  - lexeme:regi
+  - lexeme:sewu
+  - lexeme:ewu
+  - lexeme:bu
+- id: jv.cf07.many
+  kind: lesson
+  introduces:
+  - lexeme:akeh
+  - lexeme:kathah
+  - lexeme:kabeh
+  - lexeme:sedaya
+  - lexeme:saben
+  - lexeme:dina
+  - lexeme:dinten
+sentences:
+- id: s.cf07.1
+  node: jv.cf07.one
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: ꦱꦶꦗꦶ꧈ ꦭꦺꦴꦫꦺꦴ꧉
+      tokens: [{surface: ꦱꦶꦗꦶ, lexeme: siji, readings: {pujl: siji}}, {surface: ꦭꦺꦴꦫꦺꦴ, lexeme: loro, readings: {pujl: loro}}]
+      reverse: ꦱꦶꦗꦶ꧈ ꦭꦺꦴꦫꦺꦴ꧉
+    jv-Latn/pujl:
+      text: Siji, loro.
+      tokens: [{surface: Siji, lexeme: siji}, {surface: loro, lexeme: loro}]
+      reverse: Siji, loro.
+  translations:
+    en: One, two.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.2
+  node: jv.cf07.one
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦼꦠꦸꦁꦒꦭ꧀\u200c\u200bꦏꦭꦶꦃ꧉"
+      tokens: [{surface: "ꦱꦼꦠꦸꦁꦒꦭ꧀\u200c", lexeme: setunggal, readings: {pujl: setunggal}}, {surface: ꦏꦭꦶꦃ, lexeme: kalih, readings: {pujl: kalih}}]
+      reverse: "ꦱꦼꦠꦸꦁꦒꦭ꧀\u200c\u200bꦏꦭꦶꦃ꧉"
+    jv-Latn/pujl:
+      text: Setunggal, kalih.
+      tokens: [{surface: Setunggal, lexeme: setunggal}, {surface: kalih, lexeme: kalih}]
+      reverse: Setunggal, kalih.
+  translations:
+    en: One, two.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.3
+  node: jv.cf07.one
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: ꦠꦼꦭꦸ꧈ ꦥꦥꦠ꧀꧈
+      tokens: [{surface: ꦠꦼꦭꦸ, lexeme: telu, readings: {pujl: telu}}, {surface: ꦥꦥꦠ꧀, lexeme: papat, readings: {pujl: papat}}]
+      reverse: ꦠꦼꦭꦸ꧈ ꦥꦥꦠ꧀꧈
+    jv-Latn/pujl:
+      text: Telu, papat.
+      tokens: [{surface: Telu, lexeme: telu}, {surface: papat, lexeme: papat}]
+      reverse: Telu, papat.
+  translations:
+    en: Three, four.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.4
+  node: jv.cf07.one
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: ꦠꦶꦒ꧈ ꦱꦼꦏꦮꦤ꧀꧈
+      tokens: [{surface: ꦠꦶꦒ, lexeme: tiga, readings: {pujl: tiga}}, {surface: ꦱꦼꦏꦮꦤ꧀, lexeme: sekawan, readings: {pujl: sekawan}}]
+      reverse: ꦠꦶꦒ꧈ ꦱꦼꦏꦮꦤ꧀꧈
+    jv-Latn/pujl:
+      text: Tiga, sekawan.
+      tokens: [{surface: Tiga, lexeme: tiga}, {surface: sekawan, lexeme: sekawan}]
+      reverse: Tiga, sekawan.
+  translations:
+    en: Three, four.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.5
+  node: jv.cf07.one
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: ꦭꦶꦩ꧈ ꦲꦼꦤꦼꦩ꧀꧈
+      tokens: [{surface: ꦭꦶꦩ, lexeme: lima, readings: {pujl: lima}}, {surface: ꦲꦼꦤꦼꦩ꧀, lexeme: enem, readings: {pujl: enem}}]
+      reverse: ꦭꦶꦩ꧈ ꦲꦼꦤꦼꦩ꧀꧈
+    jv-Latn/pujl:
+      text: Lima, enem.
+      tokens: [{surface: Lima, lexeme: lima}, {surface: enem, lexeme: enem}]
+      reverse: Lima, enem.
+  translations:
+    en: Five, six.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.6
+  node: jv.cf07.one
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦒꦁꦱꦭ꧀\u200c\u200bꦲꦼꦤꦼꦩ꧀꧈"
+      tokens: [{surface: "ꦒꦁꦱꦭ꧀\u200c", lexeme: gangsal, readings: {pujl: gangsal}}, {surface: ꦲꦼꦤꦼꦩ꧀, lexeme: enem, readings: {pujl: enem}}]
+      reverse: "ꦒꦁꦱꦭ꧀\u200c\u200bꦲꦼꦤꦼꦩ꧀꧈"
+    jv-Latn/pujl:
+      text: Gangsal, enem.
+      tokens: [{surface: Gangsal, lexeme: gangsal}, {surface: enem, lexeme: enem}]
+      reverse: Gangsal, enem.
+  translations:
+    en: Five, six.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.7
+  node: jv.cf07.one
+  forms:
+    jv-Java/simplified:
+      text: ꦥꦶꦠꦸ꧈ ꦮꦺꦴꦭꦸ꧉
+      tokens: [{surface: ꦥꦶꦠꦸ, lexeme: pitu, readings: {pujl: pitu}}, {surface: ꦮꦺꦴꦭꦸ, lexeme: wolu, readings: {pujl: wolu}}]
+      reverse: ꦥꦶꦠꦸ꧈ ꦮꦺꦴꦭꦸ꧉
+    jv-Latn/pujl:
+      text: Pitu, wolu.
+      tokens: [{surface: Pitu, lexeme: pitu}, {surface: wolu, lexeme: wolu}]
+      reverse: Pitu, wolu.
+  translations:
+    en: Seven, eight.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.8
+  node: jv.cf07.one
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: ꦱꦔ꧈ ꦱꦼꦥꦸꦭꦸꦃ꧉
+      tokens: [{surface: ꦱꦔ, lexeme: sanga, readings: {pujl: sanga}}, {surface: ꦱꦼꦥꦸꦭꦸꦃ, lexeme: sepuluh, readings: {pujl: sepuluh}}]
+      reverse: ꦱꦔ꧈ ꦱꦼꦥꦸꦭꦸꦃ꧉
+    jv-Latn/pujl:
+      text: Sanga, sepuluh.
+      tokens: [{surface: Sanga, lexeme: sanga}, {surface: sepuluh, lexeme: sepuluh}]
+      reverse: Sanga, sepuluh.
+  translations:
+    en: Nine, ten.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.9
+  node: jv.cf07.one
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: ꦱꦔ꧈ ꦱꦼꦢꦱ꧉
+      tokens: [{surface: ꦱꦔ, lexeme: sanga, readings: {pujl: sanga}}, {surface: ꦱꦼꦢꦱ, lexeme: sedasa, readings: {pujl: sedasa}}]
+      reverse: ꦱꦔ꧈ ꦱꦼꦢꦱ꧉
+    jv-Latn/pujl:
+      text: Sanga, sedasa.
+      tokens: [{surface: Sanga, lexeme: sanga}, {surface: sedasa, lexeme: sedasa}]
+      reverse: Sanga, sedasa.
+  translations:
+    en: Nine, ten.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.10
+  node: jv.cf07.count
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦸꦏꦸꦏꦸ\u200bꦠꦼꦭꦸ꧉"
+      tokens: [{surface: ꦧꦸꦏꦸꦏꦸ, lexemes: [{lexeme: buku, surface: ꦧꦸꦏꦸ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bukuku}}, {surface: ꦠꦼꦭꦸ, lexeme: telu, readings: {pujl: telu}}]
+      reverse: "ꦧꦸꦏꦸꦏꦸ\u200bꦠꦼꦭꦸ꧉"
+    jv-Latn/pujl:
+      text: Bukuku telu.
+      tokens: [{surface: Bukuku, lexemes: [{lexeme: buku, surface: Buku, base: true}, {lexeme: ku, surface: ku}]}, {surface: telu, lexeme: telu}]
+      reverse: Bukuku telu.
+  translations:
+    en: |-
+      I have three books.
+      (My books are|There are) three( books|).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.11
+  node: jv.cf07.count
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦸꦏꦸ\u200bꦏꦸꦭ\u200bꦠꦶꦒ꧉"
+      tokens: [{surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦶꦒ, lexeme: tiga, readings: {pujl: tiga}}]
+      reverse: "ꦧꦸꦏꦸ\u200bꦏꦸꦭ\u200bꦠꦶꦒ꧉"
+    jv-Latn/pujl:
+      text: Buku kula tiga.
+      tokens: [{surface: Buku, lexeme: buku}, {surface: kula, lexeme: kula}, {surface: tiga, lexeme: tiga}]
+      reverse: Buku kula tiga.
+  translations:
+    en: |-
+      I have three books.
+      (My books are|There are) three( books|).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.12
+  node: jv.cf07.count
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦧꦸꦏꦸꦩꦸ\u200bꦭꦺꦴꦫꦺꦴ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦧꦸꦏꦸꦩꦸ, lexemes: [{lexeme: buku, surface: ꦧꦸꦏꦸ, base: true}, {lexeme: mu, surface: ꦩꦸ}], readings: {pujl: bukumu}}, {surface: ꦭꦺꦴꦫꦺꦴ,
+          lexeme: loro, readings: {pujl: loro}}]
+      reverse: "ꦲꦥ\u200bꦧꦸꦏꦸꦩꦸ\u200bꦭꦺꦴꦫꦺꦴ꧉\nꦧꦸꦏꦸꦩꦸ\u200bꦭꦺꦴꦫꦺꦴ꧉"
+    jv-Latn/pujl:
+      text: Apa bukumu loro?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: bukumu, lexemes: [{lexeme: buku, surface: buku, base: true}, {lexeme: mu, surface: mu}]}, {surface: loro, lexeme: loro}]
+      reverse: |-
+        Apa bukumu loro?
+        Bukumu loro?
+  translations:
+    en: Do you have two books?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.13
+  node: jv.cf07.count
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦧꦸꦏꦸ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦭꦶꦃ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦏꦭꦶꦃ,
+          lexeme: kalih, readings: {pujl: kalih}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦧꦸꦏꦸ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦭꦶꦃ꧉\nꦧꦸꦏꦸ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦭꦶꦃ꧉"
+    jv-Latn/pujl:
+      text: Punapa buku sampéyan kalih?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: buku, lexeme: buku}, {surface: sampéyan, lexeme: sampeyan}, {surface: kalih, lexeme: kalih}]
+      reverse: |-
+        Punapa buku sampéyan kalih?
+        Buku sampéyan kalih?
+  translations:
+    en: Do you have two books?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.14
+  node: jv.cf07.count
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦭꦺꦴꦫꦺꦴ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦭꦺꦴꦫꦺꦴ,
+          lexeme: loro, readings: {pujl: loro}}]
+      reverse: "ꦲꦥ\u200bꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦭꦺꦴꦫꦺꦴ꧉\nꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦭꦺꦴꦫꦺꦴ꧉"
+    jv-Latn/pujl:
+      text: Apa buku panjenengan loro?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: buku, lexeme: buku}, {surface: panjenengan, lexeme: panjenengan}, {surface: loro, lexeme: loro}]
+      reverse: |-
+        Apa buku panjenengan loro?
+        Buku panjenengan loro?
+  translations:
+    en: Do you have two books?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.15
+  node: jv.cf07.count
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦭꦶꦃ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}},
+        {surface: ꦏꦭꦶꦃ, lexeme: kalih, readings: {pujl: kalih}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦭꦶꦃ꧉\nꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦭꦶꦃ꧉"
+    jv-Latn/pujl:
+      text: Punapa buku panjenengan kalih?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: buku, lexeme: buku}, {surface: panjenengan, lexeme: panjenengan}, {surface: kalih, lexeme: kalih}]
+      reverse: |-
+        Punapa buku panjenengan kalih?
+        Buku panjenengan kalih?
+  translations:
+    en: Do you have two books?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.16
+  node: jv.cf07.count
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦕꦶꦁꦏꦸ\u200bꦱꦶꦗꦶ꧉"
+      tokens: [{surface: ꦏꦸꦕꦶꦁꦏꦸ, lexemes: [{lexeme: kucing, surface: ꦏꦸꦕꦶꦁ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: kucingku}}, {surface: ꦱꦶꦗꦶ, lexeme: siji, readings: {pujl: siji}}]
+      reverse: "ꦏꦸꦕꦶꦁꦏꦸ\u200bꦱꦶꦗꦶ꧉"
+    jv-Latn/pujl:
+      text: Kucingku siji.
+      tokens: [{surface: Kucingku, lexemes: [{lexeme: kucing, surface: Kucing, base: true}, {lexeme: ku, surface: ku}]}, {surface: siji, lexeme: siji}]
+      reverse: Kucingku siji.
+  translations:
+    en: I have (one|a) cat.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.17
+  node: jv.cf07.count
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦕꦶꦁ\u200bꦏꦸꦭ\u200bꦱꦼꦠꦸꦁꦒꦭ꧀꧈"
+      tokens: [{surface: ꦏꦸꦕꦶꦁ, lexeme: kucing, readings: {pujl: kucing}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦼꦠꦸꦁꦒꦭ꧀, lexeme: setunggal, readings: {pujl: setunggal}}]
+      reverse: "ꦏꦸꦕꦶꦁ\u200bꦏꦸꦭ\u200bꦱꦼꦠꦸꦁꦒꦭ꧀꧈"
+    jv-Latn/pujl:
+      text: Kucing kula setunggal.
+      tokens: [{surface: Kucing, lexeme: kucing}, {surface: kula, lexeme: kula}, {surface: setunggal, lexeme: setunggal}]
+      reverse: Kucing kula setunggal.
+  translations:
+    en: I have (one|a) cat.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.18
+  node: jv.cf07.count
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦫ\u200bꦧꦸꦏꦸꦩꦸ꧉"
+      tokens: [{surface: ꦥꦶꦫ, lexeme: pira, readings: {pujl: pira}}, {surface: ꦧꦸꦏꦸꦩꦸ, lexemes: [{lexeme: buku, surface: ꦧꦸꦏꦸ, base: true}, {lexeme: mu, surface: ꦩꦸ}], readings: {pujl: bukumu}}]
+      reverse: "ꦥꦶꦫ\u200bꦧꦸꦏꦸꦩꦸ꧉"
+    jv-Latn/pujl:
+      text: Pira bukumu?
+      tokens: [{surface: Pira, lexeme: pira}, {surface: bukumu, lexemes: [{lexeme: buku, surface: buku, base: true}, {lexeme: mu, surface: mu}]}]
+      reverse: Pira bukumu?
+  translations:
+    en: How many books do you have?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.19
+  node: jv.cf07.count
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦧꦸꦏꦸ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀꧈"
+      tokens: [{surface: ꦥꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: pinten, readings: {pujl: pinten}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}]
+      reverse: "ꦥꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦧꦸꦏꦸ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Pinten buku sampéyan?
+      tokens: [{surface: Pinten, lexeme: pinten}, {surface: buku, lexeme: buku}, {surface: sampéyan, lexeme: sampeyan}]
+      reverse: Pinten buku sampéyan?
+  translations:
+    en: How many books do you have?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.20
+  node: jv.cf07.count
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦫ\u200bꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈"
+      tokens: [{surface: ꦥꦶꦫ, lexeme: pira, readings: {pujl: pira}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}]
+      reverse: "ꦥꦶꦫ\u200bꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Pira buku panjenengan?
+      tokens: [{surface: Pira, lexeme: pira}, {surface: buku, lexeme: buku}, {surface: panjenengan, lexeme: panjenengan}]
+      reverse: Pira buku panjenengan?
+  translations:
+    en: How many books do you have?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.21
+  node: jv.cf07.count
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈"
+      tokens: [{surface: ꦥꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: pinten, readings: {pujl: pinten}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}]
+      reverse: "ꦥꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦧꦸꦏꦸ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Pinten buku panjenengan?
+      tokens: [{surface: Pinten, lexeme: pinten}, {surface: buku, lexeme: buku}, {surface: panjenengan, lexeme: panjenengan}]
+      reverse: Pinten buku panjenengan?
+  translations:
+    en: How many books do you have?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.22
+  node: jv.cf07.count
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦤ\u200bꦩꦸꦫꦶꦢ꧀\u200bꦭꦶꦩ\u200bꦲꦶꦁ\u200bꦏꦩꦂ꧉"
+      tokens: [{surface: ꦲꦤ, lexeme: ana, readings: {pujl: ana}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}, {surface: ꦭꦶꦩ, lexeme: lima, readings: {pujl: lima}}, {surface: ꦲꦶꦁ, lexeme: ing,
+          readings: {pujl: ing}}, {surface: ꦏꦩꦂ, lexeme: kamar, readings: {pujl: kamar}}]
+      reverse: "ꦲꦤ\u200bꦩꦸꦫꦶꦢ꧀\u200bꦭꦶꦩ\u200bꦲꦶꦁ\u200bꦏꦩꦂ꧉"
+    jv-Latn/pujl:
+      text: Ana murid lima ing kamar.
+      tokens: [{surface: Ana, lexeme: ana}, {surface: murid, lexeme: murid}, {surface: lima, lexeme: lima}, {surface: ing, lexeme: ing}, {surface: kamar, lexeme: kamar}]
+      reverse: Ana murid lima ing kamar.
+  translations:
+    en: There are five (pupils|students) in the room.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.23
+  node: jv.cf07.count
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀\u200bꦒꦁꦱꦭ꧀\u200bꦲꦶꦁ\u200bꦏꦩꦂ꧉"
+      tokens: [{surface: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀, lexeme: wonten, readings: {pujl: wonten}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}, {surface: ꦒꦁꦱꦭ꧀, lexeme: gangsal, readings: {pujl: gangsal}}, {
+          surface: ꦲꦶꦁ, lexeme: ing, readings: {pujl: ing}}, {surface: ꦏꦩꦂ, lexeme: kamar, readings: {pujl: kamar}}]
+      reverse: "ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦩꦸꦫꦶꦢ꧀\u200bꦒꦁꦱꦭ꧀\u200bꦲꦶꦁ\u200bꦏꦩꦂ꧉"
+    jv-Latn/pujl:
+      text: Wonten murid gangsal ing kamar.
+      tokens: [{surface: Wonten, lexeme: wonten}, {surface: murid, lexeme: murid}, {surface: gangsal, lexeme: gangsal}, {surface: ing, lexeme: ing}, {surface: kamar, lexeme: kamar}]
+      reverse: Wonten murid gangsal ing kamar.
+  translations:
+    en: There are five (pupils|students) in the room.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.24
+  node: jv.cf07.price
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦉꦒꦤꦺ\u200bꦥꦶꦫ꧉"
+      tokens: [{surface: ꦉꦒꦤꦺ, lexemes: [{lexeme: rega, base: true}, {lexeme: e}], readings: {pujl: regané}}, {surface: ꦥꦶꦫ, lexeme: pira, readings: {pujl: pira}}]
+      reverse: "ꦉꦒꦤꦺ\u200bꦥꦶꦫ꧉"
+    jv-Latn/pujl:
+      text: Regané pira?
+      tokens: [{surface: Regané, lexemes: [{lexeme: rega, base: true}, {lexeme: e}]}, {surface: pira, lexeme: pira}]
+      reverse: Regané pira?
+  translations:
+    en: How much (is it|does it cost)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.25
+  node: jv.cf07.price
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦉꦒꦶꦤꦶꦥꦸꦤ꧀\u200bꦥꦶꦤ꧀ꦠꦼꦤ꧀꧈"
+      tokens: [{surface: ꦉꦒꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: regi, base: true}, {lexeme: ipun}], readings: {pujl: reginipun}}, {surface: ꦥꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: pinten, readings: {pujl: pinten}}]
+      reverse: "ꦉꦒꦶꦤꦶꦥꦸꦤ꧀\u200bꦥꦶꦤ꧀ꦠꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Reginipun pinten?
+      tokens: [{surface: Reginipun, lexemes: [{lexeme: regi, base: true}, {lexeme: ipun}]}, {surface: pinten, lexeme: pinten}]
+      reverse: Reginipun pinten?
+  translations:
+    en: How much (is it|does it cost)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.26
+  node: jv.cf07.price
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦉꦒꦤꦺ\u200bꦱꦺꦮꦸ꧉"
+      tokens: [{surface: ꦉꦒꦤꦺ, lexemes: [{lexeme: rega, base: true}, {lexeme: e}], readings: {pujl: regané}}, {surface: ꦱꦺꦮꦸ, lexeme: sewu, readings: {pujl: sèwu}}]
+      reverse: "ꦉꦒꦤꦺ\u200bꦱꦺꦮꦸ꧉"
+    jv-Latn/pujl:
+      text: Regané sèwu.
+      tokens: [{surface: Regané, lexemes: [{lexeme: rega, base: true}, {lexeme: e}]}, {surface: sèwu, lexeme: sewu}]
+      reverse: Regané sèwu.
+  translations:
+    en: |-
+      It's a thousand.
+      (It|The price) (is|costs) (a|one) thousand( rupiah|).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.27
+  node: jv.cf07.price
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦉꦒꦶꦤꦶꦥꦸꦤ꧀\u200bꦱꦺꦮꦸ꧉"
+      tokens: [{surface: ꦉꦒꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: regi, base: true}, {lexeme: ipun}], readings: {pujl: reginipun}}, {surface: ꦱꦺꦮꦸ, lexeme: sewu, readings: {pujl: sèwu}}]
+      reverse: "ꦉꦒꦶꦤꦶꦥꦸꦤ꧀\u200bꦱꦺꦮꦸ꧉"
+    jv-Latn/pujl:
+      text: Reginipun sèwu.
+      tokens: [{surface: Reginipun, lexemes: [{lexeme: regi, base: true}, {lexeme: ipun}]}, {surface: sèwu, lexeme: sewu}]
+      reverse: Reginipun sèwu.
+  translations:
+    en: |-
+      It's a thousand.
+      (It|The price) (is|costs) (a|one) thousand( rupiah|).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.28
+  node: jv.cf07.price
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦉꦒꦤꦺ\u200bꦱꦼꦥꦸꦭꦸꦃ\u200bꦲꦺꦮꦸ꧉"
+      tokens: [{surface: ꦉꦒꦤꦺ, lexemes: [{lexeme: rega, base: true}, {lexeme: e}], readings: {pujl: regané}}, {surface: ꦱꦼꦥꦸꦭꦸꦃ, lexeme: sepuluh, readings: {pujl: sepuluh}}, {surface: ꦲꦺꦮꦸ, lexeme: ewu,
+          readings: {pujl: èwu}}]
+      reverse: "ꦉꦒꦤꦺ\u200bꦱꦼꦥꦸꦭꦸꦃ\u200bꦲꦺꦮꦸ꧉"
+    jv-Latn/pujl:
+      text: Regané sepuluh èwu.
+      tokens: [{surface: Regané, lexemes: [{lexeme: rega, base: true}, {lexeme: e}]}, {surface: sepuluh, lexeme: sepuluh}, {surface: èwu, lexeme: ewu}]
+      reverse: Regané sepuluh èwu.
+  translations:
+    en: |-
+      It's ten thousand.
+      (It|The price) (is|costs) ten thousand( rupiah|).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.29
+  node: jv.cf07.price
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦉꦒꦶꦤꦶꦥꦸꦤ꧀\u200bꦱꦼꦢꦱ\u200bꦲꦺꦮꦸ꧉"
+      tokens: [{surface: ꦉꦒꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: regi, base: true}, {lexeme: ipun}], readings: {pujl: reginipun}}, {surface: ꦱꦼꦢꦱ, lexeme: sedasa, readings: {pujl: sedasa}}, {surface: ꦲꦺꦮꦸ, lexeme: ewu,
+          readings: {pujl: èwu}}]
+      reverse: "ꦉꦒꦶꦤꦶꦥꦸꦤ꧀\u200bꦱꦼꦢꦱ\u200bꦲꦺꦮꦸ꧉"
+    jv-Latn/pujl:
+      text: Reginipun sedasa èwu.
+      tokens: [{surface: Reginipun, lexemes: [{lexeme: regi, base: true}, {lexeme: ipun}]}, {surface: sedasa, lexeme: sedasa}, {surface: èwu, lexeme: ewu}]
+      reverse: Reginipun sedasa èwu.
+  translations:
+    en: |-
+      It's ten thousand.
+      (It|The price) (is|costs) ten thousand( rupiah|).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.30
+  node: jv.cf07.price
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦉꦒꦤꦺ\u200bꦥꦶꦫ꧈ ꦧꦸ꧉"
+      tokens: [{surface: ꦉꦒꦤꦺ, lexemes: [{lexeme: rega, base: true}, {lexeme: e}], readings: {pujl: regané}}, {surface: ꦥꦶꦫ, lexeme: pira, readings: {pujl: pira}}, {surface: ꦧꦸ, lexeme: bu, readings: {
+            pujl: Bu}}]
+      reverse: "ꦉꦒꦤꦺ\u200bꦥꦶꦫ꧈ ꦧꦸ꧉"
+    jv-Latn/pujl:
+      text: Regané pira, Bu?
+      tokens: [{surface: Regané, lexemes: [{lexeme: rega, base: true}, {lexeme: e}]}, {surface: pira, lexeme: pira}, {surface: Bu, lexeme: bu}]
+      reverse: Regané pira, Bu?
+  translations:
+    en: How much (is it|does it cost)(, ma'am|)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.31
+  node: jv.cf07.price
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦉꦒꦶꦤꦶꦥꦸꦤ꧀\u200bꦥꦶꦤ꧀ꦠꦼꦤ꧀\u200c\u200bꦧꦸ꧉"
+      tokens: [{surface: ꦉꦒꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: regi, base: true}, {lexeme: ipun}], readings: {pujl: reginipun}}, {surface: "ꦥꦶꦤ꧀ꦠꦼꦤ꧀\u200c", lexeme: pinten, readings: {pujl: pinten}}, {surface: ꦧꦸ, lexeme: bu,
+          readings: {pujl: Bu}}]
+      reverse: "ꦉꦒꦶꦤꦶꦥꦸꦤ꧀\u200bꦥꦶꦤ꧀ꦠꦼꦤ꧀\u200c\u200bꦧꦸ꧉"
+    jv-Latn/pujl:
+      text: Reginipun pinten, Bu?
+      tokens: [{surface: Reginipun, lexemes: [{lexeme: regi, base: true}, {lexeme: ipun}]}, {surface: pinten, lexeme: pinten}, {surface: Bu, lexeme: bu}]
+      reverse: Reginipun pinten, Bu?
+  translations:
+    en: How much (is it|does it cost)(, ma'am|)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.32
+  node: jv.cf07.many
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦸꦫꦶꦢ꧀ꦢꦺ\u200bꦲꦏꦺꦃ꧉"
+      tokens: [{surface: ꦩꦸꦫꦶꦢ꧀ꦢꦺ, lexemes: [{lexeme: murid, base: true}, {lexeme: e}], readings: {pujl: muridé}}, {surface: ꦲꦏꦺꦃ, lexeme: akeh, readings: {pujl: akèh}}]
+      reverse: "ꦩꦸꦫꦶꦢ꧀ꦢꦺ\u200bꦲꦏꦺꦃ꧉"
+    jv-Latn/pujl:
+      text: Muridé akèh.
+      tokens: [{surface: Muridé, lexemes: [{lexeme: murid, base: true}, {lexeme: e}]}, {surface: akèh, lexeme: akeh}]
+      reverse: Muridé akèh.
+  translations:
+    en: There are (many|a lot of|lots of) (pupils|students).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.33
+  node: jv.cf07.many
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦸꦫꦶꦢ꧀ꦢꦶꦥꦸꦤ꧀\u200bꦏꦛꦃ꧉"
+      tokens: [{surface: ꦩꦸꦫꦶꦢ꧀ꦢꦶꦥꦸꦤ꧀, lexemes: [{lexeme: murid, base: true}, {lexeme: ipun}], readings: {pujl: muridipun}}, {surface: ꦏꦛꦃ, lexeme: kathah, readings: {pujl: kathah}}]
+      reverse: "ꦩꦸꦫꦶꦢ꧀ꦢꦶꦥꦸꦤ꧀\u200bꦏꦛꦃ꧉"
+    jv-Latn/pujl:
+      text: Muridipun kathah.
+      tokens: [{surface: Muridipun, lexemes: [{lexeme: murid, base: true}, {lexeme: ipun}]}, {surface: kathah, lexeme: kathah}]
+      reverse: Muridipun kathah.
+  translations:
+    en: There are (many|a lot of|lots of) (pupils|students).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.34
+  node: jv.cf07.many
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦸꦏꦸꦏꦸ\u200bꦲꦏꦺꦃ꧉"
+      tokens: [{surface: ꦧꦸꦏꦸꦏꦸ, lexemes: [{lexeme: buku, surface: ꦧꦸꦏꦸ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bukuku}}, {surface: ꦲꦏꦺꦃ, lexeme: akeh, readings: {pujl: akèh}}]
+      reverse: "ꦧꦸꦏꦸꦏꦸ\u200bꦲꦏꦺꦃ꧉"
+    jv-Latn/pujl:
+      text: Bukuku akèh.
+      tokens: [{surface: Bukuku, lexemes: [{lexeme: buku, surface: Buku, base: true}, {lexeme: ku, surface: ku}]}, {surface: akèh, lexeme: akeh}]
+      reverse: Bukuku akèh.
+  translations:
+    en: I have (a lot of|many|lots of) books.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.35
+  node: jv.cf07.many
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦸꦏꦸ\u200bꦏꦸꦭ\u200bꦏꦛꦃ꧉"
+      tokens: [{surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦛꦃ, lexeme: kathah, readings: {pujl: kathah}}]
+      reverse: "ꦧꦸꦏꦸ\u200bꦏꦸꦭ\u200bꦏꦛꦃ꧉"
+    jv-Latn/pujl:
+      text: Buku kula kathah.
+      tokens: [{surface: Buku, lexeme: buku}, {surface: kula, lexeme: kula}, {surface: kathah, lexeme: kathah}]
+      reverse: Buku kula kathah.
+  translations:
+    en: I have (a lot of|many|lots of) books.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.36
+  node: jv.cf07.many
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦧꦺꦃ\u200bꦩꦸꦫꦶꦢ꧀\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉"
+      tokens: [{surface: ꦏꦧꦺꦃ, lexeme: kabeh, readings: {pujl: kabèh}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}, {surface: ꦲꦤ, lexeme: ana, readings: {pujl: ana}}, {surface: ꦲꦶꦁ, lexeme: ing,
+          readings: {pujl: ing}}, {surface: ꦱꦼꦏꦺꦴꦭꦃ, lexeme: sekolah, readings: {pujl: sekolah}}]
+      reverse: "ꦏꦧꦺꦃ\u200bꦩꦸꦫꦶꦢ꧀\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉\nꦏꦧꦺꦃ\u200bꦩꦸꦫꦶꦢ꧀\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉"
+    jv-Latn/pujl:
+      text: Kabèh murid ana ing sekolah.
+      tokens: [{surface: Kabèh, lexeme: kabeh}, {surface: murid, lexeme: murid}, {surface: ana, lexeme: ana}, {surface: ing, lexeme: ing}, {surface: sekolah, lexeme: sekolah}]
+      reverse: |-
+        Kabèh murid ana ing sekolah.
+        Kabèh murid ing sekolah.
+  translations:
+    en: (All|All of) the (pupils|students) are (at|in) school.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.37
+  node: jv.cf07.many
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦼꦢꦪ\u200bꦩꦸꦫꦶꦢ꧀\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉"
+      tokens: [{surface: ꦱꦼꦢꦪ, lexeme: sedaya, readings: {pujl: sedaya}}, {surface: ꦩꦸꦫꦶꦢ꧀, lexeme: murid, readings: {pujl: murid}}, {surface: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀, lexeme: wonten, readings: {pujl: wonten}}, {surface: ꦲꦶꦁ,
+          lexeme: ing, readings: {pujl: ing}}, {surface: ꦱꦼꦏꦺꦴꦭꦃ, lexeme: sekolah, readings: {pujl: sekolah}}]
+      reverse: "ꦱꦼꦢꦪ\u200bꦩꦸꦫꦶꦢ꧀\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉\nꦱꦼꦢꦪ\u200bꦩꦸꦫꦶꦢ꧀\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉"
+    jv-Latn/pujl:
+      text: Sedaya murid wonten ing sekolah.
+      tokens: [{surface: Sedaya, lexeme: sedaya}, {surface: murid, lexeme: murid}, {surface: wonten, lexeme: wonten}, {surface: ing, lexeme: ing}, {surface: sekolah, lexeme: sekolah}]
+      reverse: |-
+        Sedaya murid wonten ing sekolah.
+        Sedaya murid ing sekolah.
+  translations:
+    en: (All|All of) the (pupils|students) are (at|in) school.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.38
+  node: jv.cf07.many
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦤ, lexeme: ana, readings: {pujl: ana}}, {surface: ꦲꦶꦁ, lexeme: ing, readings: {pujl: ing}}, {surface: ꦱꦼꦏꦺꦴꦭꦃ, lexeme: sekolah,
+          readings: {pujl: sekolah}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦢꦶꦤ, lexeme: dina, readings: {pujl: dina}}]
+      reverse: "ꦲꦏꦸ\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧉\nꦲꦏꦸ\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧉"
+    jv-Latn/pujl:
+      text: Aku ana ing sekolah saben dina.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: ana, lexeme: ana}, {surface: ing, lexeme: ing}, {surface: sekolah, lexeme: sekolah}, {surface: saben, lexeme: saben}, {surface: dina, lexeme: dina}]
+      reverse: |-
+        Aku ana ing sekolah saben dina.
+        Aku ing sekolah saben dina.
+  translations:
+    en: (I'm|I am) (at|in) school every day.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf07.39
+  node: jv.cf07.many
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧀ꦠꦼꦤ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀, lexeme: wonten, readings: {pujl: wonten}}, {surface: ꦲꦶꦁ, lexeme: ing, readings: {pujl: ing}}, {surface: ꦱꦼꦏꦺꦴꦭꦃ,
+          lexeme: sekolah, readings: {pujl: sekolah}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦢꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: dinten, readings: {pujl: dinten}}]
+      reverse: "ꦏꦸꦭ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧀ꦠꦼꦤ꧀꧈\nꦏꦸꦭ\u200bꦲꦶꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧀ꦠꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula wonten ing sekolah saben dinten.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: wonten, lexeme: wonten}, {surface: ing, lexeme: ing}, {surface: sekolah, lexeme: sekolah}, {surface: saben, lexeme: saben}, {surface: dinten, lexeme: dinten}]
+      reverse: |-
+        Kula wonten ing sekolah saben dinten.
+        Kula ing sekolah saben dinten.
+  translations:
+    en: (I'm|I am) (at|in) school every day.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}

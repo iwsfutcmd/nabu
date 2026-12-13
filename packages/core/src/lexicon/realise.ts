@@ -1108,6 +1108,12 @@ interface TokenBase {
   readonly blocking?: boolean;
   /** The token's base lexeme, on whichever side the lexeme stands: what an allomorph's `base` reads (its lexical form). */
   readonly of?: Lexeme;
+  /**
+   * The token's base where it follows this lexeme (a prefix's): what a `before` condition's `pos`, `class` and `own`
+   * read, as an `after` condition reads the base a suffix follows (jv's nasal prefix, nothing before a verb whose
+   * active is bare: tuku, never nuku). Its class is passed over with blocking off, as `lexeme`'s is.
+   */
+  readonly ahead?: Lexeme;
   /** The contexts the token stands in (`RealiseOptions.context`): what an allomorph's `context` reads. */
   readonly contexts?: readonly string[];
 }
@@ -1124,7 +1130,8 @@ interface NextWord {
  * `ends`, `starts`; with `nextWord`, of the next word as written (`nextText`) at the token's end. Of the word beside it (`word`: for `before`, the next word's base lexeme, where
  * nothing follows in the token): `pos`, `class`, `own`. Of the token's base (`base`): `feats`, its cell's
  * values (a suffix's series by its noun's number: hbo -ay, -êḵā); and, given its lexeme (for `after`,
- * of a lexeme that follows the base), `pos`, `class` (a preposition's suffixes) and `own`, the values
+ * of a lexeme that follows the base; for `before`, of one that precedes it, jv's nasal prefix before a
+ * verb whose active is bare), `pos`, `class` (a preposition's suffixes) and `own`, the values
  * it has of itself (a Slovak noun's ending by its gender and animacy, which an agreeing word's cell has
  * too, brought by its lexemes). `context` never.
  */
@@ -1161,13 +1168,14 @@ const contextHolds = (lang: CompiledLanguage, c: Condition, beside: readonly Uni
  * Whether an allomorph's conditions hold where it would stand: `after` of what it follows
  * (`preceding`), `before` of what it stands before (`following`, or the next word, `next`, where
  * nothing follows in the token); both of the token's base (`base`: its cell, and its lexeme given
- * only where this lexeme follows it, for `after`); `base` of the base lexeme's own lexical form
+ * only where this lexeme follows it, for `after`, or where it precedes it, `ahead`, for `before`); `base` of the base lexeme's own lexical form
  * (`formHolds`), on either side; `context` of the token (hbo הִנֵּ- in pause, הִנְ- elsewhere: JM § 102k).
  */
 const allomorphHolds = (lang: CompiledLanguage, a: Allomorph, preceding: readonly Unit[], following: readonly Unit[], next?: NextWord, base?: TokenBase): boolean =>
   (a.context === undefined || (base?.contexts ?? []).includes(a.context)) &&
   (a.after === undefined || contextHolds(lang, a.after, preceding, undefined, base)) &&
-  (a.before === undefined || contextHolds(lang, a.before, following, following.length === 0 ? next : undefined, base === undefined ? undefined : { cell: base.cell, ...(base.lexemes !== undefined && { lexemes: base.lexemes }) })) &&
+  (a.before === undefined ||
+    contextHolds(lang, a.before, following, following.length === 0 ? next : undefined, base === undefined ? undefined : { cell: base.cell, ...(base.lexemes !== undefined && { lexemes: base.lexemes }), ...(base.ahead !== undefined && { lexeme: base.ahead, ...(base.blocking !== undefined && { blocking: base.blocking }) }) })) &&
   (a.base === undefined || (base?.of !== undefined && formHolds(lang, a.base, base.of)));
 
 /** Whether an allomorph states a condition (`after`, `before`, `base`, `context`): else it is the one used elsewhere. */
@@ -2039,9 +2047,11 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
       }
       for (let k = baseAt - 1; k >= 0; k--) {
         if (fixed.has(k) || own[k] !== undefined || coveredAt(k)) continue;
-        const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) });
+        // A prefix's `before` reads the base it stands before (`ahead`).
+        const of: TokenBase = { cell, lexemes: present, of: baseLexeme, ahead: baseLexeme, blocking: options.blocking ?? true, ...(options.context !== undefined && { contexts: options.context }) };
+        const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, of);
         if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
-        picked[k] = chosenAllomorph(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) });
+        picked[k] = chosenAllomorph(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, of);
         pieces[k] = unitsOf(f);
       }
     }
@@ -2098,7 +2108,10 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
     const following = k < baseAt ? joinedIn(forms, k + 1, written.length) : a.units;
     const nextWord = k >= baseAt ? a.next : undefined;
     // The token's base, as `choose` gives it to each place.
-    const of: TokenBase = k > baseAt ? { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) } : { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) };
+    const of: TokenBase =
+      k > baseAt
+        ? { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) }
+        : { cell, lexemes: present, of: baseLexeme, ...(k < baseAt && { ahead: baseLexeme, blocking: options.blocking ?? true }), ...(options.context !== undefined && { contexts: options.context }) };
     return freeOf(lang, lexemes[k] as Lexeme, preceding, following, nextWord, of)
       .map(unitsOf)
       .filter((u) => textOf(u) !== textOf(f));

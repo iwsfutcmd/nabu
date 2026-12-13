@@ -319,11 +319,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦠꦸꦏꦸ\u200bꦫꦺꦴꦠꦶ꧉"
-      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦠꦸꦏꦸ, lexeme: tuku, readings: {pujl: tuku}}, {surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {pujl: roti}}]
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦠꦸꦏꦸ, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}], readings: {pujl: tuku}}, {surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {
+            pujl: roti}}]
       reverse: "ꦲꦏꦸ\u200bꦠꦸꦏꦸ\u200bꦫꦺꦴꦠꦶ꧉"
     jv-Latn/pujl:
       text: Aku tuku roti.
-      tokens: [{surface: Aku, lexeme: aku}, {surface: tuku, lexeme: tuku}, {surface: roti, lexeme: roti}]
+      tokens: [{surface: Aku, lexeme: aku}, {surface: tuku, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}]}, {surface: roti, lexeme: roti}]
       reverse: Aku tuku roti.
   translations:
     en: I (buy|am buying) bread.
@@ -336,11 +337,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦏꦸꦭ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦫꦺꦴꦠꦶ꧉"
-      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexeme: tumbas, readings: {pujl: tumbas}}, {surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {pujl: roti}}]
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}], readings: {pujl: tumbas}}, {surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {
+            pujl: roti}}]
       reverse: "ꦏꦸꦭ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦫꦺꦴꦠꦶ꧉"
     jv-Latn/pujl:
       text: Kula tumbas roti.
-      tokens: [{surface: Kula, lexeme: kula}, {surface: tumbas, lexeme: tumbas}, {surface: roti, lexeme: roti}]
+      tokens: [{surface: Kula, lexeme: kula}, {surface: tumbas, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}]}, {surface: roti, lexeme: roti}]
       reverse: Kula tumbas roti.
   translations:
     en: I (buy|am buying) bread.
@@ -352,12 +354,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦲꦉꦥ꧀\u200bꦠꦸꦏꦸ\u200bꦏ꧀ꦭꦩ꧀ꦧꦶ꧉"
-      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦠꦸꦏꦸ, lexeme: tuku, readings: {pujl: tuku}}, {surface: ꦏ꧀ꦭꦩ꧀ꦧꦶ, lexeme: klambi,
-          readings: {pujl: klambi}}]
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦠꦸꦏꦸ, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}], readings: {
+            pujl: tuku}}, {surface: ꦏ꧀ꦭꦩ꧀ꦧꦶ, lexeme: klambi, readings: {pujl: klambi}}]
       reverse: "ꦲꦏꦸ\u200bꦲꦉꦥ꧀\u200bꦠꦸꦏꦸ\u200bꦏ꧀ꦭꦩ꧀ꦧꦶ꧉"
     jv-Latn/pujl:
       text: Aku arep tuku klambi.
-      tokens: [{surface: Aku, lexeme: aku}, {surface: arep, lexeme: arep}, {surface: tuku, lexeme: tuku}, {surface: klambi, lexeme: klambi}]
+      tokens: [{surface: Aku, lexeme: aku}, {surface: arep, lexeme: arep}, {surface: tuku, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}]}, {surface: klambi, lexeme: klambi}]
       reverse: Aku arep tuku klambi.
   translations:
     en: I (want to|will|am going to|'m going to) buy (a shirt|some clothes|clothes).
@@ -370,12 +372,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦏꦸꦭ\u200bꦧꦝꦺ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦫꦱꦸꦏꦤ꧀꧈"
-      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexeme: tumbas, readings: {pujl: tumbas}}, {surface: ꦫꦱꦸꦏꦤ꧀,
-          lexeme: rasukan, readings: {pujl: rasukan}}]
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}], readings: {
+            pujl: tumbas}}, {surface: ꦫꦱꦸꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}]
       reverse: "ꦏꦸꦭ\u200bꦧꦝꦺ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦫꦱꦸꦏꦤ꧀꧈"
     jv-Latn/pujl:
       text: Kula badhé tumbas rasukan.
-      tokens: [{surface: Kula, lexeme: kula}, {surface: badhé, lexeme: badhe}, {surface: tumbas, lexeme: tumbas}, {surface: rasukan, lexeme: rasukan}]
+      tokens: [{surface: Kula, lexeme: kula}, {surface: badhé, lexeme: badhe}, {surface: tumbas, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}]}, {surface: rasukan, lexeme: rasukan}]
       reverse: Kula badhé tumbas rasukan.
   translations:
     en: I (want to|will|am going to|'m going to) buy (a shirt|some clothes|clothes).
@@ -387,12 +389,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦏꦺꦴꦮꦺ\u200bꦲꦉꦥ꧀\u200bꦠꦸꦏꦸ\u200bꦲꦥ꧉"
-      tokens: [{surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦠꦸꦏꦸ, lexeme: tuku, readings: {pujl: tuku}}, {surface: ꦲꦥ, lexeme: apa,
-          readings: {pujl: apa}}]
+      tokens: [{surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦠꦸꦏꦸ, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}], readings: {
+            pujl: tuku}}, {surface: ꦲꦥ, lexeme: apa, readings: {pujl: apa}}]
       reverse: "ꦏꦺꦴꦮꦺ\u200bꦲꦉꦥ꧀\u200bꦠꦸꦏꦸ\u200bꦲꦥ꧉"
     jv-Latn/pujl:
       text: Kowé arep tuku apa?
-      tokens: [{surface: Kowé, lexeme: kowe}, {surface: arep, lexeme: arep}, {surface: tuku, lexeme: tuku}, {surface: apa, lexeme: apa}]
+      tokens: [{surface: Kowé, lexeme: kowe}, {surface: arep, lexeme: arep}, {surface: tuku, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}]}, {surface: apa, lexeme: apa}]
       reverse: Kowé arep tuku apa?
   translations:
     en: What (do you want to|will you|are you going to) buy?
@@ -404,12 +406,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦧꦝꦺ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦥꦸꦤꦥ꧉"
-      tokens: [{surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexeme: tumbas, readings: {pujl: tumbas}}, {
-          surface: ꦥꦸꦤꦥ, lexeme: punapa, readings: {pujl: punapa}}]
+      tokens: [{surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}],
+          readings: {pujl: tumbas}}, {surface: ꦥꦸꦤꦥ, lexeme: punapa, readings: {pujl: punapa}}]
       reverse: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦧꦝꦺ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦥꦸꦤꦥ꧉"
     jv-Latn/pujl:
       text: Sampéyan badhé tumbas punapa?
-      tokens: [{surface: Sampéyan, lexeme: sampeyan}, {surface: badhé, lexeme: badhe}, {surface: tumbas, lexeme: tumbas}, {surface: punapa, lexeme: punapa}]
+      tokens: [{surface: Sampéyan, lexeme: sampeyan}, {surface: badhé, lexeme: badhe}, {surface: tumbas, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}]}, {surface: punapa, lexeme: punapa}]
       reverse: Sampéyan badhé tumbas punapa?
   translations:
     en: What (do you want to|will you|are you going to) buy?
@@ -455,12 +457,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦧꦸ\u200bꦠꦸꦏꦸ\u200bꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀\u200bꦭꦺꦴꦫꦺꦴ꧉"
-      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦠꦸꦏꦸ, lexeme: tuku, readings: {pujl: tuku}}, {surface: ꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀, lexeme: endhog, readings: {pujl: endhog}}, {surface: ꦭꦺꦴꦫꦺꦴ,
-          lexeme: loro, readings: {pujl: loro}}]
+      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦠꦸꦏꦸ, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}], readings: {pujl: tuku}}, {surface: ꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀, lexeme: endhog, readings: {
+            pujl: endhog}}, {surface: ꦭꦺꦴꦫꦺꦴ, lexeme: loro, readings: {pujl: loro}}]
       reverse: "ꦲꦶꦧꦸ\u200bꦠꦸꦏꦸ\u200bꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀\u200bꦭꦺꦴꦫꦺꦴ꧉"
     jv-Latn/pujl:
       text: Ibu tuku endhog loro.
-      tokens: [{surface: Ibu, lexeme: ibu}, {surface: tuku, lexeme: tuku}, {surface: endhog, lexeme: endhog}, {surface: loro, lexeme: loro}]
+      tokens: [{surface: Ibu, lexeme: ibu}, {surface: tuku, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}]}, {surface: endhog, lexeme: endhog}, {surface: loro, lexeme: loro}]
       reverse: Ibu tuku endhog loro.
   translations:
     en: (Mother|Mum|Mom) (is buying|buys|bought) two eggs.
@@ -472,12 +474,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦲꦶꦧꦸ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦠꦶꦒꦤ꧀\u200bꦏꦭꦶꦃ꧉"
-      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexeme: tumbas, readings: {pujl: tumbas}}, {surface: ꦠꦶꦒꦤ꧀, lexeme: tigan, readings: {pujl: tigan}}, {surface: ꦏꦭꦶꦃ,
-          lexeme: kalih, readings: {pujl: kalih}}]
+      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}], readings: {pujl: tumbas}}, {surface: ꦠꦶꦒꦤ꧀, lexeme: tigan, readings: {
+            pujl: tigan}}, {surface: ꦏꦭꦶꦃ, lexeme: kalih, readings: {pujl: kalih}}]
       reverse: "ꦲꦶꦧꦸ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦠꦶꦒꦤ꧀\u200bꦏꦭꦶꦃ꧉"
     jv-Latn/pujl:
       text: Ibu tumbas tigan kalih.
-      tokens: [{surface: Ibu, lexeme: ibu}, {surface: tumbas, lexeme: tumbas}, {surface: tigan, lexeme: tigan}, {surface: kalih, lexeme: kalih}]
+      tokens: [{surface: Ibu, lexeme: ibu}, {surface: tumbas, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}]}, {surface: tigan, lexeme: tigan}, {surface: kalih, lexeme: kalih}]
       reverse: Ibu tumbas tigan kalih.
   translations:
     en: (Mother|Mum|Mom) (is buying|buys|bought) two eggs.
@@ -523,11 +525,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦝꦺꦮꦺꦏꦺ\u200bꦲꦢꦺꦴꦭ꧀\u200bꦒꦼꦝꦁ꧉"
-      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦲꦢꦺꦴꦭ꧀, lexeme: adol, readings: {pujl: adol}}, {surface: ꦒꦼꦝꦁ, lexeme: gedhang, readings: {pujl: gedhang}}]
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦲꦢꦺꦴꦭ꧀, lexemes: [{lexeme: av}, {lexeme: adol, base: true}], readings: {pujl: adol}}, {surface: ꦒꦼꦝꦁ, lexeme: gedhang,
+          readings: {pujl: gedhang}}]
       reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦲꦢꦺꦴꦭ꧀\u200bꦒꦼꦝꦁ꧉"
     jv-Latn/pujl:
       text: Dhèwèké adol gedhang.
-      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: adol, lexeme: adol}, {surface: gedhang, lexeme: gedhang}]
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: adol, lexemes: [{lexeme: av}, {lexeme: adol, base: true}]}, {surface: gedhang, lexeme: gedhang}]
       reverse: Dhèwèké adol gedhang.
   translations:
     en: (He|She) (sells|is selling) bananas.
@@ -540,11 +543,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦱꦢꦺ\u200bꦥꦶꦱꦁ꧉"
-      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦱꦢꦺ, lexeme: sade, readings: {pujl: sadé}}, {surface: ꦥꦶꦱꦁ, lexeme: pisang, readings: {pujl: pisang}}]
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦱꦢꦺ, lexemes: [{lexeme: av}, {lexeme: sade, base: true}], readings: {pujl: sadé}}, {surface: ꦥꦶꦱꦁ,
+          lexeme: pisang, readings: {pujl: pisang}}]
       reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦱꦢꦺ\u200bꦥꦶꦱꦁ꧉"
     jv-Latn/pujl:
       text: Piyambakipun sadé pisang.
-      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: sadé, lexeme: sade}, {surface: pisang, lexeme: pisang}]
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: sadé, lexemes: [{lexeme: av}, {lexeme: sade, base: true}]}, {surface: pisang, lexeme: pisang}]
       reverse: Piyambakipun sadé pisang.
   translations:
     en: (He|She) (sells|is selling) bananas.
@@ -556,12 +560,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦠꦸꦏꦸ\u200bꦗꦼꦫꦸꦏ꧀\u200bꦠꦼꦭꦸ꧉"
-      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦠꦸꦏꦸ, lexeme: tuku, readings: {pujl: tuku}}, {surface: ꦗꦼꦫꦸꦏ꧀, lexeme: jeruk, readings: {pujl: jeruk}}, {surface: ꦠꦼꦭꦸ, lexeme: telu,
-          readings: {pujl: telu}}]
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦠꦸꦏꦸ, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}], readings: {pujl: tuku}}, {surface: ꦗꦼꦫꦸꦏ꧀, lexeme: jeruk, readings: {
+            pujl: jeruk}}, {surface: ꦠꦼꦭꦸ, lexeme: telu, readings: {pujl: telu}}]
       reverse: "ꦲꦏꦸ\u200bꦠꦸꦏꦸ\u200bꦗꦼꦫꦸꦏ꧀\u200bꦠꦼꦭꦸ꧉"
     jv-Latn/pujl:
       text: Aku tuku jeruk telu.
-      tokens: [{surface: Aku, lexeme: aku}, {surface: tuku, lexeme: tuku}, {surface: jeruk, lexeme: jeruk}, {surface: telu, lexeme: telu}]
+      tokens: [{surface: Aku, lexeme: aku}, {surface: tuku, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}]}, {surface: jeruk, lexeme: jeruk}, {surface: telu, lexeme: telu}]
       reverse: Aku tuku jeruk telu.
   translations:
     en: I (buy|am buying|'ll buy|will buy) three (oranges|mandarins).
@@ -574,12 +578,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦏꦸꦭ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦗꦼꦫꦩ꧀\u200bꦠꦶꦒ꧉"
-      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexeme: tumbas, readings: {pujl: tumbas}}, {surface: ꦗꦼꦫꦩ꧀, lexeme: jeram, readings: {pujl: jeram}}, {surface: ꦠꦶꦒ,
-          lexeme: tiga, readings: {pujl: tiga}}]
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}], readings: {pujl: tumbas}}, {surface: ꦗꦼꦫꦩ꧀, lexeme: jeram,
+          readings: {pujl: jeram}}, {surface: ꦠꦶꦒ, lexeme: tiga, readings: {pujl: tiga}}]
       reverse: "ꦏꦸꦭ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦗꦼꦫꦩ꧀\u200bꦠꦶꦒ꧉"
     jv-Latn/pujl:
       text: Kula tumbas jeram tiga.
-      tokens: [{surface: Kula, lexeme: kula}, {surface: tumbas, lexeme: tumbas}, {surface: jeram, lexeme: jeram}, {surface: tiga, lexeme: tiga}]
+      tokens: [{surface: Kula, lexeme: kula}, {surface: tumbas, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}]}, {surface: jeram, lexeme: jeram}, {surface: tiga, lexeme: tiga}]
       reverse: Kula tumbas jeram tiga.
   translations:
     en: I (buy|am buying|'ll buy|will buy) three (oranges|mandarins).
@@ -971,10 +975,11 @@ stories:
       forms:
         jv-Java/simplified:
           text: "ꦏꦸꦭ\u200bꦠꦸꦩ꧀ꦧꦱ꧀\u200bꦠꦶꦒ꧉"
-          tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexeme: tumbas, readings: {pujl: tumbas}}, {surface: ꦠꦶꦒ, lexeme: tiga, readings: {pujl: tiga}}]
+          tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}], readings: {pujl: tumbas}}, {surface: ꦠꦶꦒ, lexeme: tiga,
+              readings: {pujl: tiga}}]
         jv-Latn/pujl:
           text: Kula tumbas tiga.
-          tokens: [{surface: Kula, lexeme: kula}, {surface: tumbas, lexeme: tumbas}, {surface: tiga, lexeme: tiga}]
+          tokens: [{surface: Kula, lexeme: kula}, {surface: tumbas, lexemes: [{lexeme: av}, {lexeme: tumbas, base: true}]}, {surface: tiga, lexeme: tiga}]
       translations:
         en: I'll buy three.
   - line:

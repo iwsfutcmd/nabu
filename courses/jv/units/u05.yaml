@@ -946,11 +946,11 @@ sentences:
     jv-Java/simplified:
       text: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦮꦶꦱ꧀\u200bꦝꦲꦂ꧉"
       tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦝꦲꦂ,
-          lexeme: dhahar, readings: {pujl: dhahar}}]
+          lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
       reverse: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦮꦶꦱ꧀\u200bꦝꦲꦂ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦮꦶꦱ꧀\u200bꦝꦲꦂ꧉"
     jv-Latn/pujl:
       text: Apa panjenengan wis dhahar?
-      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: wis, lexeme: wis}, {surface: dhahar, lexeme: dhahar}]
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: wis, lexeme: wis}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
       reverse: |-
         Apa panjenengan wis dhahar?
         Panjenengan wis dhahar?
@@ -965,11 +965,11 @@ sentences:
     jv-Java/simplified:
       text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦝꦲꦂ꧉"
       tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}},
-        {surface: ꦝꦲꦂ, lexeme: dhahar, readings: {pujl: dhahar}}]
+        {surface: ꦝꦲꦂ, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
       reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦝꦲꦂ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦝꦲꦂ꧉"
     jv-Latn/pujl:
       text: Punapa panjenengan sampun dhahar?
-      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: sampun, lexeme: sampun}, {surface: dhahar, lexeme: dhahar}]
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: sampun, lexeme: sampun}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
       reverse: |-
         Punapa panjenengan sampun dhahar?
         Panjenengan sampun dhahar?
