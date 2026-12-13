@@ -254,6 +254,33 @@ as the reserve pool is big enough we should be OK."
    (which shows it) or to another target's gate. The rest wait on another atom not yet learned or a part not
    known. What would finish it is the owner's call (Open, below).
 4. UI; then uz.
+   The UI built 2026-12-13: the web app and the e2e solver plan with gates. A gate card (`GateView`) shows a
+   Checkpoint tag, the meaning or the sentence and the field, and on a retry the hint; no clip, no tappable words, no
+   new words. Its feedback (`GateFeedback`) says passed or not and what it tested, never the answer, on a colour of
+   its own (neither a mistake's nor a right answer's); a gate has no report or claim button (REVIEW: a learner who
+   thinks a gate graded wrongly has nowhere to say so). Names (§3a) come from core `gateNames`, worded by the
+   catalogs: "the dative ending", "the third person possessive ending: after a vowel", "the word من: before the
+   dative", "the stems of ul, bu, män and sän: before an ending with n", "writing Arabic script", "reading in
+   Transliteration (Schluessel)". Where this reads §3a narrowly (REVIEW):
+   - A bound lexeme is named by its gloss label's abbreviations in words (`gloss.abbr.*`), not by "the dative"
+     alone: a label is what the data has for every bound lexeme. One with none gets a `label` (chg ke: COMP).
+   - A free word's atoms are "the word X" with their condition, not "the forms of X".
+   - A spelling or reading atom is named as its rule (writing an orthography, reading by a scheme): their conditions
+     are letter classes the data does not name yet.
+   - Stored names: language.yaml `rules[].name` and `branches` for the rewrites, `conditionNames` for condition
+     values (chg's drafted). The lint refusing target-script text in a name is not built.
+   - Pool reuse, the owner's open question answered by its own principle (§4, REVIEW): a sentence is used up for
+     understanding only by a pass (the fold's `answered`), so a missed understanding sentence may come back for
+     understanding (its meaning was never shown); never for production once shown. A word counts as shown with a
+     target only by another gate sentence.
+
+   The simulation with reuse (as above: seed 41, ability 1.3, 300 days): learned at days 60, 120, 180, 240 and 300:
+   6, 39, 82, 110, 132 of 206 (185 ready), against 6, 34, 60, 73, 102 before. Still not every target. What stops the
+   rest is the pool, not the planner: for nearly every stuck target and direction every candidate sentence is used up
+   (passed for some target it tests, or shown), or its word was shown with the target by another sentence. A pass
+   uses a sentence up for every target it tests, and the pool was matched one sentence a slot with none to spare.
+   Matched two a slot (one spare), the main track's pool is 389 sentences short and the closed-first's 446 (lexemes
+   171 and 226, reading 72 and 74, spelling 112 on each, rules 34 on each): about double the pool.
 
 ## Consequences
 
@@ -275,6 +302,6 @@ as the reserve pool is big enough we should be OK."
 - `PACE.gateRetry`'s numbers.
 - Step 3's narrow readings (above): "supplied" for 0172's "established", no new pair asked, an understanding miss as
   both, `GATE.perSession` 2.
-- How the pool lets every target be learned (step 3's simulation): spares (more gate sentences than slots: every
-  missed understanding gate uses one), or a missed understanding sentence coming back for understanding (its
-  meaning was never shown, as §4 lets a missed production sentence come back), or both.
+- How the pool lets every target be learned. Reuse is built (step 4) and is not enough (132 of 206). Left: spares
+  (about double the pool, step 4's numbers), or a pass counting for every ready target its sentence tests, not one
+  (fewer sentences used up; a change to §2 and §6), or both.
