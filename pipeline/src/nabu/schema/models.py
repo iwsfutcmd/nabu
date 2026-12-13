@@ -1657,6 +1657,14 @@ type FeaturesAdditionalProperty = Annotated[
 ]
 
 
+type ConditionNamesAdditionalProperty1AdditionalProperty = Annotated[str, Field(min_length=1)]
+
+
+type ConditionNamesAdditionalProperty1 = Annotated[
+    dict[str, ConditionNamesAdditionalProperty1AdditionalProperty], Field(min_length=1)
+]
+
+
 type VowelsAdditionalProperty = Annotated[str, Field(min_length=1)]
 
 
@@ -2020,6 +2028,14 @@ class FeatureLabel(BaseModel):
     ] = None
 
 
+type BranchesAdditionalProperty1AdditionalProperty = Annotated[str, Field(min_length=1)]
+
+
+type BranchesAdditionalProperty1 = Annotated[
+    dict[str, BranchesAdditionalProperty1AdditionalProperty], Field(min_length=1)
+]
+
+
 class NamedRule(BaseModel):
     """
     A rule by its name, with what a learner is shown for it. It says nothing of what the rule does: that is the rule's own file, once it is written.
@@ -2034,6 +2050,24 @@ class NamedRule(BaseModel):
         dict[str, GlossAdditionalProperty] | None,
         Field(
             description="What a learner is shown for it, by support language (apc used-to: kent + a verb without b-).",
+            min_length=1,
+        ),
+    ] = None
+    name: Annotated[
+        dict[str, NameAdditionalProperty] | None,
+        Field(
+            description="Its name for a learner (ADR 0173 §3a), by support language: what it is for, never what it does, nor a form or a letter (chg's linking vowel: joining endings to words). A written rule (a `phonology` id) is named here too. Drafted names are REVIEW.",
+            min_length=1,
+        ),
+    ] = None
+    branches: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9-]*$")],
+            BranchesAdditionalProperty1,
+        ]
+        | None,
+        Field(
+            description="An atom's name where its condition cannot be read off the rule (a rewrite's branch), by branch and support language: where it acts (after a vowel), never what happens. An override of a derived name.",
             min_length=1,
         ),
     ] = None
@@ -7493,6 +7527,9 @@ class RoleplayTurn(BaseModel):
     provenance: AiProvenance
 
 
+type ConditionNamesAdditionalProperty = Annotated[dict[str, TaggedText], Field(min_length=1)]
+
+
 type FormsAdditionalProperty = Annotated[list[TaggedText], Field(min_length=1)]
 
 
@@ -7616,6 +7653,9 @@ class BundleLabel(BaseModel):
     gloss: Annotated[dict[str, TaggedText], Field(min_length=1)]
 
 
+type BranchesAdditionalProperty = Annotated[dict[str, TaggedText], Field(min_length=1)]
+
+
 class BundleRule(BaseModel):
     """
     A rule the course names, with what a learner is shown for it. Until rules are written (docs/migration-design.md, "Not designed here") a rule is its name and its gloss: what a `construction:` KC was.
@@ -7627,6 +7667,19 @@ class BundleRule(BaseModel):
     )
     id: RuleId
     gloss: Annotated[dict[str, TaggedText] | None, Field(min_length=1)] = None
+    name: Annotated[
+        dict[str, TaggedText] | None,
+        Field(
+            description="Its name for a learner (ADR 0173 §3a), by support language.", min_length=1
+        ),
+    ] = None
+    branches: Annotated[
+        dict[str, BranchesAdditionalProperty] | None,
+        Field(
+            description="An atom's name by branch, where its condition cannot be read off the rule, by support language.",
+            min_length=1,
+        ),
+    ] = None
 
 
 class BundleGrapheme(BaseModel):
@@ -8069,6 +8122,13 @@ class LanguageDeclaration(BaseModel):
             description="The language's stated classes (ADR 0148: stated, never counted). A lexeme that belongs to one stores it, and it is a part to learn (ADR 0146)."
         ),
     ] = None
+    conditionNames: Annotated[
+        dict[str, ConditionNamesAdditionalProperty1] | None,
+        Field(
+            description="What a learner is shown for a condition an allomorph is chosen by (ADR 0173 §3a: an atom's name is its rule's with its condition), by the condition's value as the lexicon writes it (`{VL}*`, `{RV}*{C}*`) and support language: a voiceless consonant. A condition with no name is left out of the atom's name. Drafted names are REVIEW.",
+            min_length=1,
+        ),
+    ] = None
     labels: Annotated[
         list[FeatureLabel] | None,
         Field(
@@ -8190,6 +8250,13 @@ class BundleLexicon(BaseModel):
         list[BundleRule] | None,
         Field(
             description="The rules the course names (the language's `rules`), each with what a learner is shown for it."
+        ),
+    ] = None
+    conditionNames: Annotated[
+        dict[str, ConditionNamesAdditionalProperty] | None,
+        Field(
+            description="What a learner is shown for a condition an allomorph is chosen by (the language's `conditionNames`), by the condition's value and support language: an atom's name is its rule's with its condition (ADR 0173 §3a).",
+            min_length=1,
         ),
     ] = None
     cells: Annotated[

@@ -98,7 +98,7 @@ export const planned = (
   const facetsOff = facetsOffOf(off);
   // At the pace the app reads from the same log (ADR 0105); the tests never choose one.
   const pace = paceOf(course, state, now.toISOString(), "auto", facetsOff).band;
-  return plan(course, state, request, { now: now.toISOString(), today: localDateIn(now, timeZone), seed, speech: speechSupportOf(course, 0), pace, facetsOff, reading, ...(exclude.size === 0 ? {} : { exclude }) }).exercises;
+  return plan(course, state, request, { now: now.toISOString(), today: localDateIn(now, timeZone), seed, speech: speechSupportOf(course, 0), pace, facetsOff, reading, gates: true, ...(exclude.size === 0 ? {} : { exclude }) }).exercises;
 };
 
 /**

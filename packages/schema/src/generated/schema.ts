@@ -2116,6 +2116,14 @@ export interface BundleLexicon {
    */
   readonly rules?: readonly BundleRule[];
   /**
+   * What a learner is shown for a condition an allomorph is chosen by (the language's `conditionNames`), by the condition's value and support language: an atom's name is its rule's with its condition (ADR 0173 §3a).
+   */
+  readonly conditionNames?: {
+    readonly [k: string]: {
+      readonly [k: string]: TaggedText;
+    };
+  };
+  /**
    * For each category the language's rules inflect, the cells its lexemes' paradigms list, in order (docs/rules-design.md, stage 4): those the course's tokens choose on the category, each value of them one the course teaches (a node introduces it, the category's citation or bare cell has it, or the course teaches no value of its feature), with the principal parts' cells. A lexeme's `paradigm` follows this order. Absent: the language has no rules, or the course writes no such cell.
    */
   readonly cells?: {
@@ -2295,6 +2303,20 @@ export interface BundleRule {
   readonly id: RuleId;
   readonly gloss?: {
     readonly [k: string]: TaggedText;
+  };
+  /**
+   * Its name for a learner (ADR 0173 §3a), by support language.
+   */
+  readonly name?: {
+    readonly [k: string]: TaggedText;
+  };
+  /**
+   * An atom's name by branch, where its condition cannot be read off the rule, by support language.
+   */
+  readonly branches?: {
+    readonly [k: string]: {
+      readonly [k: string]: TaggedText;
+    };
   };
 }
 /**
@@ -4169,6 +4191,14 @@ export interface LanguageDeclaration {
    */
   readonly classes?: readonly LexicalClass[];
   /**
+   * What a learner is shown for a condition an allomorph is chosen by (ADR 0173 §3a: an atom's name is its rule's with its condition), by the condition's value as the lexicon writes it (`{VL}*`, `{RV}*{C}*`) and support language: a voiceless consonant. A condition with no name is left out of the atom's name. Drafted names are REVIEW.
+   */
+  readonly conditionNames?: {
+    readonly [k: string]: {
+      readonly [k: string]: string;
+    };
+  };
+  /**
    * What a learner is shown for a feature value, or for several together where the language has one name for them (ADR 0146: a built gloss is a message over the names of feature values, which are language data). The most specific label whose values a form has names it.
    */
   readonly labels?: readonly FeatureLabel[];
@@ -4281,6 +4311,20 @@ export interface NamedRule {
    */
   readonly gloss?: {
     readonly [k: string]: string;
+  };
+  /**
+   * Its name for a learner (ADR 0173 §3a), by support language: what it is for, never what it does, nor a form or a letter (chg's linking vowel: joining endings to words). A written rule (a `phonology` id) is named here too. Drafted names are REVIEW.
+   */
+  readonly name?: {
+    readonly [k: string]: string;
+  };
+  /**
+   * An atom's name where its condition cannot be read off the rule (a rewrite's branch), by branch and support language: where it acts (after a vowel), never what happens. An override of a derived name.
+   */
+  readonly branches?: {
+    readonly [k: string]: {
+      readonly [k: string]: string;
+    };
   };
   readonly notes?: {
     readonly [k: string]: string;

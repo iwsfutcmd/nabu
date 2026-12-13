@@ -3113,9 +3113,17 @@ def _bundle_lexicon(
         named: dict[str, Any] = {"id": str(rule.id)}
         if rule.gloss:
             named["gloss"] = gloss_of(rule.gloss)
+        if rule.name:
+            named["name"] = gloss_of(rule.name)
+        if rule.branches:
+            branches = sorted(rule.branches.items())
+            named["branches"] = {branch: gloss_of(names) for branch, names in branches}
         rules.append(named)
     for ident, made in ctx.made_rules.items():
         rules.append({"id": ident, "gloss": gloss_of(made["gloss"])})
     if rules:
         out["rules"] = sorted(rules, key=lambda r: str(r["id"]))
+    if lang.declared.conditionNames:
+        conditions = sorted(lang.declared.conditionNames.items())
+        out["conditionNames"] = {cond: gloss_of(names) for cond, names in conditions}
     return out

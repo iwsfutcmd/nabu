@@ -2598,6 +2598,78 @@
       "message": ".input {$xp :number}\n{{+{$xp} XP}}",
       "description": "Experience points the session just earned, on the summary screen."
     },
+    "player.gate.comes-back": {
+      "message": "It comes back later, with another new sentence.",
+      "description": "After a checkpoint missed: it will be asked again in a later session, with a sentence the learner has not seen."
+    },
+    "player.gate.hint": {
+      "message": "{$word} works like {$like}.",
+      "description": "Hint on a checkpoint card the learner is trying again after missing it in an earlier session: {$word} is a word of the sentence to write, {$like} a word the learner knows that takes the same endings or changes the same way (both in the language being learned). Only said on the retry."
+    },
+    "player.gate.meaning-label": {
+      "message": "Type what it means",
+      "description": "Label of the answer field of a checkpoint card that shows a sentence in the language being learned: the learner types what it means in their own language."
+    },
+    "player.gate.missed": {
+      "message": "Not this time",
+      "description": "Headline of the feedback after a checkpoint card not answered right. It is not a mistake to practise: the checkpoint comes back later with another sentence. The answer is never shown."
+    },
+    "player.gate.missed-other": {
+      "message": "It tested {$rule}, which you got right; another part of the sentence was wrong, and those words come back to practise first.",
+      "description": "After a checkpoint missed where what it tested was right and another word was wrong: {$rule} is what it tested, as in player.gate.missed-tested."
+    },
+    "player.gate.missed-tested": {
+      "message": "It tested {$rule}, and that is what went wrong.",
+      "description": "After a checkpoint missed where what it tested was wrong (or, for a sentence to understand, anywhere): what it tested. {$rule} is a name such as \"the dative ending\" or \"joining endings to words\"."
+    },
+    "player.gate.name.label": {
+      "message": "the {$label} ending",
+      "description": "What a checkpoint tested, when it is an ending or another piece joined to a word: {$label} names what the piece means in grammatical terms, each from gloss.abbr.* (\"dative\", \"first person singular possessive\", \"copula third person subject\")."
+    },
+    "player.gate.name.reading": {
+      "message": "reading in {$scheme}",
+      "description": "What a checkpoint tested, when it is how a word is read: {$scheme} is the name of the reading scheme (\"Pinyin\", \"Schluessel's transliteration\")."
+    },
+    "player.gate.name.unnamed": {
+      "message": "a rule of the language",
+      "description": "What a checkpoint tested, when the course gives the rule no name."
+    },
+    "player.gate.name.word": {
+      "message": "the word {$word}",
+      "description": "What a checkpoint tested, when it is a word: {$word} is the word, in the language being learned."
+    },
+    "player.gate.name.writing": {
+      "message": "writing {$orthography}",
+      "description": "What a checkpoint tested, when it is spelling: {$orthography} is the name of the writing system (\"Arabic script\", \"Latin letters\")."
+    },
+    "player.gate.passed": {
+      "message": "Checkpoint passed",
+      "description": "Headline of the feedback after a checkpoint card answered right. The answer is never shown on a checkpoint."
+    },
+    "player.gate.passed-atom": {
+      "message": "It tested {$rule}: {$where}.",
+      "description": "After a checkpoint passed: what it tested and where that applies. {$rule} is a name such as \"the dative ending\" or \"joining endings to words\"; {$where} says where, such as \"after a vowel\", \"before the ending: plural\" or \"elsewhere\" (several joined as a list)."
+    },
+    "player.gate.passed-rule": {
+      "message": "It tested {$rule}.",
+      "description": "After a checkpoint passed: what it tested. {$rule} is a name such as \"the word bu\", \"the ending: dative\", \"writing Arabic script\" or a rule's own name (\"joining endings to words\")."
+    },
+    "player.gate.tag": {
+      "message": "Checkpoint",
+      "description": "Label above a checkpoint card (ADR 0173): a sentence the learner has never seen, to write or to understand with no help (no word meanings, no audio, and no answer shown after). Passing checkpoints is how a lesson's grammar and words count as learned."
+    },
+    "player.gate.where.after": {
+      "message": "after {$what}",
+      "description": "Where what a checkpoint tested applies: after something, such as \"a vowel\" or \"the plural ending\"."
+    },
+    "player.gate.where.before": {
+      "message": "before {$what}",
+      "description": "Where what a checkpoint tested applies: before something, such as \"the dative\" or \"the plural ending\"."
+    },
+    "player.gate.where.elsewhere": {
+      "message": "elsewhere",
+      "description": "Where what a checkpoint tested applies: everywhere not covered by its other forms (the default case)."
+    },
     "player.instruction.char-read-word": {
       "message": "How is the marked word read?",
       "description": "Instruction above a char-read exercise: a sentence without readings, one word marked; the learner chooses its reading (e.g. Jyutping) among a few (ADR 0098)."
@@ -3669,6 +3741,10 @@
     "gloss.abbr.cons": {
       "message": "construct state",
       "description": "The full name of the gloss abbreviation CONS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.comp": {
+      "message": "complementizer",
+      "description": "The full name of the gloss abbreviation COMP, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's): a word that introduces a clause, as English \"that\" in \"she said that\". A linguistic term; translate it as grammars in the language name it."
     },
     "gloss.abbr.cop": {
       "message": "copula",

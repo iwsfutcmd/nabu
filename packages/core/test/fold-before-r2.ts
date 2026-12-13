@@ -122,7 +122,7 @@ interface Draft {
   track: string;
   supplied: Record<string, { first: string; last: string; at: string }>;
   gates: Record<string, { production: string[]; understanding: string[]; missed?: { date: string; at: string } }>;
-  gateSentences: Record<string, { tried?: string; shown?: string }>;
+  gateSentences: Record<string, { tried?: string; shown?: string; answered?: string }>;
   suspended: Record<string, number>;
 }
 
@@ -221,6 +221,7 @@ const gated = (d: Draft, e: AnswerSubmitted, correct: boolean, hinted: boolean):
   const sentence = (d.gateSentences[item] ??= {});
   sentence.tried = e.localDate;
   if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
+  if (correct) sentence.answered ??= e.localDate;
   const record = (d.gates[gate.target] ??= { production: [], understanding: [] });
   if (correct) {
     const dates = record[gate.direction];

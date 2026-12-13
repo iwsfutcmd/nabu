@@ -160,8 +160,12 @@ export interface GateRecord {
 }
 
 export interface GateSentenceRecord {
+  /** The first local date a gate asked it. */
   readonly tried?: string;
+  /** The first local date it was shown in the target language (an understanding gate, a production gate passed): used up for production. */
   readonly shown?: string;
+  /** The first local date a gate on it was passed: the learner then knows its meaning and its text, used up for understanding too. */
+  readonly answered?: string;
 }
 
 /** The main track's id (ADR 0162): the course's own units, which no track lists. */
@@ -317,7 +321,7 @@ interface Draft {
   track: string;
   supplied: Record<string, { first: string; last: string; at: string }>;
   gates: Record<string, { production: string[]; understanding: string[]; missed?: { date: string; at: string } }>;
-  gateSentences: Record<string, { tried?: string; shown?: string }>;
+  gateSentences: Record<string, { tried?: string; shown?: string; answered?: string }>;
   suspended: Record<string, number>;
 }
 
@@ -485,6 +489,7 @@ const gatedAnswer = (d: Draft, e: AnswerSubmitted, correct: boolean): void => {
   const sentence = (d.gateSentences[item] ??= {});
   sentence.tried = e.localDate;
   if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
+  if (correct) sentence.answered ??= e.localDate;
   const record = (d.gates[gate.target] ??= { production: [], understanding: [] });
   if (correct) {
     const dates = record[gate.direction];

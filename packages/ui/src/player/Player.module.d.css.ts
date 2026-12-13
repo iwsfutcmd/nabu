@@ -38,6 +38,9 @@ declare const styles: {
   readonly footer: string;
   readonly gap: string;
   readonly gapSentence: string;
+  readonly gateAbout: string;
+  readonly gateFeedback: string;
+  readonly gateTag: string;
   readonly glossJoin: string;
   readonly glossedWord: string;
   readonly glossedWords: string;
