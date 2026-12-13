@@ -82,7 +82,8 @@ word, so no "another sound" is said of it.
 
 ## Consequences
 
-- jv is the first course with speech levels; its 1,295 sentences and 111 story lines are tagged by the generator.
+- jv is the first course with speech levels; its 1,637 sentences, 817 gate sentences and 135 story lines are tagged
+  by the generator.
   es, fa and uz keep their `register` tags as style notes, unshown (their courses teach no `registers`); apc's one
   register is never shown.
 - A level is a scope, never a dimension (ADR 0145): nothing merges for it, and no card asks it alone. The words of

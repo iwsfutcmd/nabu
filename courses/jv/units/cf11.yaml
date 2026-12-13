@@ -543,11 +543,13 @@ sentences:
       text: "ꦱꦶꦁ\u200bꦕꦶꦭꦶꦏ꧀\u200bꦏꦸꦮꦶ\u200bꦧꦸꦢꦶ꧉"
       tokens: [{surface: ꦱꦶꦁ, lexeme: sing, readings: {pujl: sing}}, {surface: ꦕꦶꦭꦶꦏ꧀, lexeme: cilik, readings: {pujl: cilik}}, {surface: ꦏꦸꦮꦶ, lexeme: kuwi, readings: {pujl: kuwi}}, {surface: ꦧꦸꦢꦶ, lexeme: budi,
           readings: {pujl: Budi}}]
-      reverse: "ꦱꦶꦁ\u200bꦕꦶꦭꦶꦏ꧀\u200bꦏꦸꦮꦶ\u200bꦧꦸꦢꦶ꧉"
+      reverse: "ꦱꦶꦁ\u200bꦕꦶꦭꦶꦏ꧀\u200bꦏꦸꦮꦶ\u200bꦧꦸꦢꦶ꧉\nꦱꦶꦁ\u200bꦕꦶꦭꦶꦏ꧀\u200bꦏꦲꦺ\u200bꦧꦸꦢꦶ꧉"
     jv-Latn/pujl:
       text: Sing cilik kuwi Budi.
       tokens: [{surface: Sing, lexeme: sing}, {surface: cilik, lexeme: cilik}, {surface: kuwi, lexeme: kuwi}, {surface: Budi, lexeme: budi}]
-      reverse: Sing cilik kuwi Budi.
+      reverse: |-
+        Sing cilik kuwi Budi.
+        Sing cilik kaé Budi.
   translations:
     en: The (small|little) one is Budi.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
@@ -1219,11 +1221,13 @@ sentences:
       text: "ꦱꦶꦁ\u200bꦒꦼꦝꦺ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦏꦸ꧉"
       tokens: [{surface: ꦱꦶꦁ, lexeme: sing, readings: {pujl: sing}}, {surface: ꦒꦼꦝꦺ, lexeme: gedhe, readings: {pujl: gedhé}}, {surface: ꦏꦸꦮꦶ, lexeme: kuwi, readings: {pujl: kuwi}}, {surface: ꦠꦱ꧀ꦏꦸ, lexemes: [
             {lexeme: tas, surface: ꦠꦱ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: tasku}}]
-      reverse: "ꦱꦶꦁ\u200bꦒꦼꦝꦺ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦏꦸ꧉"
+      reverse: "ꦱꦶꦁ\u200bꦒꦼꦝꦺ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦏꦸ꧉\nꦱꦶꦁ\u200bꦒꦼꦝꦺ\u200bꦏꦲꦺ\u200bꦠꦱ꧀ꦏꦸ꧉"
     jv-Latn/pujl:
       text: Sing gedhé kuwi tasku.
       tokens: [{surface: Sing, lexeme: sing}, {surface: gedhé, lexeme: gedhe}, {surface: kuwi, lexeme: kuwi}, {surface: tasku, lexemes: [{lexeme: tas, surface: tas, base: true}, {lexeme: ku, surface: ku}]}]
-      reverse: Sing gedhé kuwi tasku.
+      reverse: |-
+        Sing gedhé kuwi tasku.
+        Sing gedhé kaé tasku.
   translations:
     en: The (big|large) one is my bag.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}

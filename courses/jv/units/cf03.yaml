@@ -85,11 +85,13 @@ sentences:
     jv-Java/simplified:
       text: "ꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦏꦸ꧉"
       tokens: [{surface: ꦏꦸꦮꦶ, lexeme: kuwi, readings: {pujl: kuwi}}, {surface: ꦠꦱ꧀ꦏꦸ, lexemes: [{lexeme: tas, surface: ꦠꦱ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: tasku}}]
-      reverse: "ꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦏꦸ꧉"
+      reverse: "ꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦏꦸ꧉\nꦏꦲꦺ\u200bꦠꦱ꧀ꦏꦸ꧉"
     jv-Latn/pujl:
       text: Kuwi tasku.
       tokens: [{surface: Kuwi, lexeme: kuwi}, {surface: tasku, lexemes: [{lexeme: tas, surface: tas, base: true}, {lexeme: ku, surface: ku}]}]
-      reverse: Kuwi tasku.
+      reverse: |-
+        Kuwi tasku.
+        Kaé tasku.
   translations:
     en: (That's|That is) my bag.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
@@ -333,13 +335,15 @@ sentences:
       text: "ꦲꦥ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦩꦸ꧉"
       tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦸꦮꦶ, lexeme: kuwi, readings: {pujl: kuwi}}, {surface: ꦠꦱ꧀ꦩꦸ, lexemes: [{lexeme: tas, surface: ꦠꦱ꧀, base: true}, {lexeme: mu,
               surface: ꦩꦸ}], readings: {pujl: tasmu}}]
-      reverse: "ꦲꦥ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦩꦸ꧉\nꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦩꦸ꧉"
+      reverse: "ꦲꦥ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦩꦸ꧉\nꦏꦸꦮꦶ\u200bꦠꦱ꧀ꦩꦸ꧉\nꦏꦲꦺ\u200bꦠꦱ꧀ꦩꦸ꧉\nꦲꦥ\u200bꦏꦲꦺ\u200bꦠꦱ꧀ꦩꦸ꧉"
     jv-Latn/pujl:
       text: Apa kuwi tasmu?
       tokens: [{surface: Apa, lexeme: apa.q}, {surface: kuwi, lexeme: kuwi}, {surface: tasmu, lexemes: [{lexeme: tas, surface: tas, base: true}, {lexeme: mu, surface: mu}]}]
       reverse: |-
         Apa kuwi tasmu?
         Kuwi tasmu?
+        Kaé tasmu?
+        Apa kaé tasmu?
   translations:
     en: Is that your bag?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
@@ -371,13 +375,15 @@ sentences:
       text: "ꦲꦥ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈"
       tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦸꦮꦶ, lexeme: kuwi, readings: {pujl: kuwi}}, {surface: ꦠꦱ꧀, lexeme: tas, readings: {pujl: tas}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan,
           readings: {pujl: panjenengan}}]
-      reverse: "ꦲꦥ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈\nꦏꦸꦮꦶ\u200bꦠꦱ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈"
+      reverse: "ꦲꦥ\u200bꦏꦸꦮꦶ\u200bꦠꦱ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈\nꦏꦸꦮꦶ\u200bꦠꦱ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈\nꦏꦲꦺ\u200bꦠꦱ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈\nꦲꦥ\u200bꦏꦲꦺ\u200bꦠꦱ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀꧈"
     jv-Latn/pujl:
       text: Apa kuwi tas panjenengan?
       tokens: [{surface: Apa, lexeme: apa.q}, {surface: kuwi, lexeme: kuwi}, {surface: tas, lexeme: tas}, {surface: panjenengan, lexeme: panjenengan}]
       reverse: |-
         Apa kuwi tas panjenengan?
         Kuwi tas panjenengan?
+        Kaé tas panjenengan?
+        Apa kaé tas panjenengan?
   translations:
     en: Is that your bag?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}

@@ -20,8 +20,8 @@
   sugeng énjing …). One entry lists a form the rules do not give (adol's passive stem dol, `status: listed`).
 - A speech level on 304 lexemes (`Polite`: 134 ngoko, 136 krama, 30 krama inggil, 4 krama andhap), the others said in
   all four; 142 concepts link 303 of them (concept:eat: mangan, nedha, dhahar).
-- 1,325 sentences, 760 gate sentences (ADR 0173) and 111 story lines in 30 units; the compiler's token check realises
-  and spells all 7,417 word tokens of each orthography (`form.unaccounted`: none).
+- 1,637 sentences, 817 gate sentences (ADR 0173) and 135 story lines in 34 units; the compiler's token check realises
+  and spells all 8,892 word tokens of each orthography (`form.unaccounted`: none).
 - conformance/realise-jv.json (34 words the course writes) and spell-jv.json (64 spellings), written by the generator's
   `vectors.py` from words written by hand and checked against what core gives and what the transliterator writes.
 

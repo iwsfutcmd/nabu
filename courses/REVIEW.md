@@ -1048,15 +1048,15 @@ read it yet. Check first:
 
 ## jv (Javanese)
 
-Ten units, A1 to early A2, for adult English speakers, in every speech level, in aksara Jawa (Simplified) and PUJL
+Twelve units, A1 to early A2, for adult English speakers, in every speech level, in aksara Jawa (Simplified) and PUJL
 Latin, with a closed-first track and an aksara alphabet track ([ADR 0174](../docs/adr/0174-javanese.md),
 [ADR 0175](../docs/adr/0175-speech-levels.md); the brief is [jv/README.md](jv/README.md)). Every sentence, story
 and lexeme is an LLM draft, each word's level checked against Robson & Wibisono's *Javanese-English Dictionary*
 (2002) and the voices against Wedhawati et al. (2001). No one who speaks Javanese has read it yet. Check first:
 
 1. **Each sentence's speech levels.** A sentence is written once by its meaning and spelled in each level; its
-   `register` tags are the levels it is right in (446 krama lugu and alus, 407 ngoko lugu and alus, 145 ngoko lugu
-   alone, 106 krama lugu alone, 97 krama alus alone, 93 ngoko alus alone, 14 ngoko alus and krama alus, 2 ngoko lugu
+   `register` tags are the levels it is right in (542 krama lugu and alus, 503 ngoko lugu and alus, 183 ngoko lugu
+   alone, 136 krama lugu alone, 123 krama alus alone, 119 ngoko alus alone, 14 ngoko alus and krama alus, 2 ngoko lugu
    and krama lugu, 15 in all four; the gate sentences beside them). A line that honours no one
    was taken to be the same in ngoko alus as in ngoko lugu and in krama alus as in krama lugu, unless it names an
    elder (bapak, ibu, simbah, pak, bu): check that rule, and every sentence tagged with one level only. The Data page
@@ -1082,7 +1082,8 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
 6. **The Latin** (PUJL): é and è as a dictionary writes them (an answer may leave the accents out: ADR 0174, question
    2), a final a never o (sega, lunga: sego is the right sound with the wrong letter), doubled words with a hyphen.
 7. **Accept sets.** A time word first, after the subject or last; a yes-or-no question with or without its apa
-   (punapa); ana (wonten) before ing optional. Javanese drops a subject the context gives and orders a sentence more
+   (punapa); ana (wonten) before ing optional; kana (ngrika) and kaé taken for an English "there" and "that" beside
+   kono (ngriku) and kuwi. Javanese drops a subject the context gives and orders a sentence more
    freely than the sets allow: a natural sentence missing is a learner marked wrong.
 8. **The stories' levels**: Budi speaks krama alus to his mother, his teacher and his grandfather and is answered in
    ngoko or krama lugu; he speaks krama lugu to strangers (Pak Rudi, Pak Heri) and ngoko to Sari. Check that each
@@ -1093,7 +1094,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
 10. **Left out** for a later pass (docs/rules/jv.md, docs/rules/jv-closed.md): the suffixes -i, -aké, -an and -a; ka-
     and -in-; krama madya; dialects (ADR 0174, question 4); Tradisional (question 1).
 11. **No audio.** No voice reads the course; there are no listening or speaking cards (ADR 0174, question 3).
-12. **The gate sentences** (760, ADR 0173; jv/README.md, "Gate sentences"): sentences no lesson shows, which a learner
+12. **The gate sentences** (817, ADR 0173; jv/README.md, "Gate sentences"): sentences no lesson shows, which a learner
     is asked once the words in them are learned. Each should be something a speaker would say, in the level it is
     tagged with. Check first the actives of the verbs the lessons write only in the passive (Budi methik kembang, Sari
     njaluk teh, Ibu nggoreng gedhang), the numbers standing after their noun (Anaké Bu Wulan telu: Mrs Wulan has

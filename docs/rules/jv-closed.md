@@ -47,10 +47,11 @@ that brings in aku brings in kula.
 | cf10 | the bare active (tuku, tumbas); the passive di- (ngoko) and dipun- (krama); dak-, done by me, and kok-, done by you (ngoko) |
 | cf11 | and (lan), but (nanging), or (utawa, utawi), also (uga, ugi); because (amarga, amargi), if (yèn, menawi), then (banjur, lajeng); very (banget, sanget), only (mung, namung); who, which (sing, ingkang); for (kanggo, kangge) |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 48 lessons, 416 sentences and 176 gate
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): ten units, 60 lessons, 572 sentences and 180 gate
 sentences, the main track's lessons, each with the main track's story: cv01 greetings and the family (most of u01's lessons and
 u02's, u02's story), cv02 food and drink (u03), cv03 home and town (u04), cv04 the day (u05), cv05 the market (u06), cv06 plans
-(u07), cv07 done to it (u08), cv08 asking and telling and a visit (u09's and u10's lessons, u10's story).
+(u07), cv07 done to it (u08), cv08 asking and telling and a visit (u09's and u10's lessons, u10's story), cv09 what is
+around us (u11), cv10 times and the small words (u12).
 
 The open words the closed phase needs (the compiler's `track.open-lexeme` list, 66): greetings and names, people and
 things (guru, murid, buku, tas, sekolah, omah and griya, pasar and peken), a few adjectives in both levels (cilik,

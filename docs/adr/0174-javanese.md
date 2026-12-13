@@ -7,9 +7,9 @@
   aksara Jawa: "the Latn orthography should be PUJL; the Java orthography should be Simplified (see the
   transliterasi library); the 'underlying' orthography should be jv-Java, but with U+200B separating words (which
   are not displayed in the text presented to the learner, as they break shaping)".
-- Built 2026-12-13: ten units on the main track (A1 to early A2: 50 lessons, 490 sentences, ten stories), a
-  closed-first track of nineteen (cf01-cf11, 48 lessons and 404 sentences; cv01-cv08, 47 lessons, 401 sentences and
-  eight stories), an alphabet track of six lessons (33 letters and signs); 399 lexemes. Every sentence, story line
+- Built 2026-12-13: twelve units on the main track (A1 to early A2: 63 lessons, 661 sentences, twelve stories), a
+  closed-first track of twenty-one (cf01-cf11, 48 lessons and 404 sentences; cv01-cv10, 60 lessons, 572 sentences and
+  ten stories), an alphabet track of six lessons (33 letters and signs); 407 lexemes. Every sentence, story line
   and lexeme is an LLM's draft awaiting a reviewer who speaks Javanese. No audio yet (below). The speech levels are
   [ADR 0175](0175-speech-levels.md).
 
@@ -75,14 +75,16 @@ speakers, in two orthographies, aksara first.**
   part of speech, class and own values (`TokenBase.ahead` in core's realiser), as a suffix's `after` always has:
   the active prefix has no form before a bare-active verb, none at all before a no-voice one. Every other course's
   bundle is byte-identical.
-- **Tracks.** The main track (u01-u10): greetings and names, the family, food and drink, home and town, the day
+- **Tracks.** The main track (u01-u12): greetings and names, the family, food and drink, home and town, the day
   (and an elder's day, in krama inggil), the market, plans (when, where to, with whom), the passive, asking and
-  telling (can, must, because), a visit (a guest, illness, having); a story a unit, each line in the level its
+  telling (can, must, because), a visit (a guest, illness, having), what is around us (here and there, animals, the
+  body, new and old), then times and the small words a main-track learner has not met yet (many, all, only, also,
+  then, for, the one that, don't); a story a unit, each line in the level its
   speaker uses to its listener (Budi greets Bu Wulan in krama alus, she answers in krama lugu, he turns to Sari in
   ngoko). A closed-first track (ADR 0162; docs/rules/jv-closed.md): the pronouns
   in every level, the demonstratives, the question words, the prepositions, the voice prefixes and suffixes, the
   aspect words (wis, lagi, arep and their krama), the numbers and the conjunctions, eleven units over few open
-  words, then eight vocabulary units with the main track's lessons and stories. An alphabet track (units/abc.yaml,
+  words, then ten vocabulary units with the main track's lessons and stories. An alphabet track (units/abc.yaml,
   ADR 0088, 0133): six lessons of the carakan in its order with the sandhangan, then cakra, keret, pa cerek and nga
   lelet; a sign taught on ꦏ and found wherever it stands, a pasangan read as its letters (`scriptTrack.marks`,
   ADR 0169); each word with its PUJL reading.
@@ -90,8 +92,8 @@ speakers, in two orthographies, aksara first.**
   two words of each track's lessons (`nabu atoms`). A voice prefix has no form before a verb with no voice (lunga,
   turu: the allomorph `none`); such an allomorph is a gap, which core's `atomInventory` names apart (`gaps`): no word
   writes it, `nabu atoms` reports it as `gap`, and no gate asks for it.
-- **ADR 0173 from the start: a gate pool on both tracks.** 760 gate sentences (`gate: true`, on each unit's last
-  lesson), 326 on the main track and 434 on the closed-first track (258 in its closed phase, 176 in its vocabulary
+- **ADR 0173 from the start: a gate pool on both tracks.** 817 gate sentences (`gate: true`, on each unit's last
+  lesson), 379 on the main track and 438 on the closed-first track (258 in its closed phase, 180 in its vocabulary
   units), each a line of the generator's `specs/gates/<unit>.txt` spelled in every level it is right in, saying
   nothing a lesson, story line or other gate says (`gate.seen`) with nothing a lesson of its track has not used by then
   (`gate.new-part`). Every target the pool must hold (`nabu gates ../courses/jv`) has its two sentences, one a
@@ -99,7 +101,7 @@ speakers, in two orthographies, aksara first.**
   methik, nampa and nampi, nyimpen, ngethok, mbuwang and mbucal, njaluk, nggoreng and masak in the passive alone, and a
   gate asks their active: each branch of `rule:jv-nasal` and the bare active's empty prefix on a verb not seen with
   it); -é, -ipun, -ku and -mu on nouns not seen with them; and the aksara's spelling rules on words not seen spelled
-  that way. Drafts (`llm:claude@jv-gates-v1`), REVIEW.
+  that way (a final l or r doubled before -é and -ipun: sambelé, montoré). Drafts (`llm:claude@jv-gates-v1`), REVIEW.
 - **ADR 0171: nothing to compose yet.** The composer swaps a word whose head marks its values (chg's subject and its
   verb's person). No Javanese head marks a dependent: a verb says no person, number or gender of its subject, and a
   possessor is a clitic of its noun's own word (bukuku) or, in krama, a word that changes nothing (buku kula), so
@@ -110,7 +112,7 @@ speakers, in two orthographies, aksara first.**
   of any book. Robson and Wibisono's dictionary checks each word's level and gloss. Every sentence is an LLM's draft
   (`llm:claude@jv-draft-v1`, status draft); the course's generator (reference library, `nabu/notes/jv/generator`)
   writes the lexicon and every unit from one line a sentence and checks each token against the rules through
-  @nabu/core. The lexicon has 407 lexemes; the units 1,325 sentences, 760 gate sentences and 111 story lines.
+  @nabu/core. The lexicon has 407 lexemes; the units 1,637 sentences, 817 gate sentences and 135 story lines.
 
 ## Consequences
 
