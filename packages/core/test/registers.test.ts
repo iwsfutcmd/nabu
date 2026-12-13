@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { creditOf } from "../src/learner/index.ts";
-import { allSentences, createGrader, gradeExercise, lexemesById, profileOf, promptRegisters, seededRng, sentenceRegisters, type TranslateType } from "../src/lesson/index.ts";
+import { allSentences, createGrader, gradeExercise, lexemeForms, lexemesById, mixedOfLexeme, paradigmWords, profileOf, promptRegisters, seededRng, sentenceRegisters, type TranslateType } from "../src/lesson/index.ts";
 import { surfaceOf } from "../src/text/index.ts";
 import { makeCharRead, makeTranslateType } from "../src/lesson/templates.ts";
 import { loadCourse } from "./learner-fixtures.ts";
@@ -80,6 +80,19 @@ describe("a word's forms, made only of lexemes said in a level in common (ADR 01
     // Cells: active, passive, passive by me, passive by you.
     expect(row("lexeme:maos")).toEqual(["maos", "dipunwaos", null, null]);
     expect(row("lexeme:maca")).toEqual(["maca", "diwaca", "dakwaca", "kokwaca"]);
+  });
+
+  it.each(["jv-Latn/pujl", "jv-Java/simplified"])("show no form said in no level among a tapped word's forms, though grading knows it, in %s", (orth) => {
+    // ulamé, diwaos, dipunwaca: a learner mixing levels builds them (the bundle lexeme's `mixed`); nothing shows them.
+    const view = loadCourse("jv", orth);
+    const known = paradigmWords(view.lexicon, orth, (text) => [text]);
+    const mixed = view.lexicon.lexemes.flatMap((lexeme) => mixedOfLexeme(lexeme, orth).map((f) => ({ lexeme, word: f.spelling })));
+    expect(mixed.map((m) => m.word)).toContain(orth === "jv-Latn/pujl" ? "ulamé" : "ꦲꦸꦭꦩ꧀ꦩꦺ");
+    for (const { lexeme, word } of mixed) {
+      expect(known.some((k) => k.key === word && k.lexeme === lexeme.id), `${lexeme.id}: ${word} graded`).toBe(true);
+      const shown = (lexemeForms(view, lexeme.id, orth)?.rows ?? []).flatMap((r) => r.texts.map((t) => surfaceOf(t)));
+      expect(shown, `${lexeme.id}: ${word} shown`).not.toContain(word);
+    }
   });
 });
 
