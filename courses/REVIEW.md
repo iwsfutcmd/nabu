@@ -1055,7 +1055,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
 (2002) and the voices against Wedhawati et al. (2001). No one who speaks Javanese has read it yet. Check first:
 
 1. **Each sentence's speech levels.** A sentence is written once by its meaning and spelled in each level; its
-   `register` tags are the levels it is right in (542 krama lugu and alus, 503 ngoko lugu and alus, 183 ngoko lugu
+   `register` tags are the levels it is right in (542 krama lugu and alus, 492 ngoko lugu and alus, 194 ngoko lugu
    alone, 136 krama lugu alone, 123 krama alus alone, 119 ngoko alus alone, 14 ngoko alus and krama alus, 2 ngoko lugu
    and krama lugu, 15 in all four; the gate sentences beside them). A line that honours no one
    was taken to be the same in ngoko alus as in ngoko lugu and in krama alus as in krama lugu, unless it names an

@@ -37,8 +37,8 @@ definitions):
 - **Every speech level.** Javanese says a thing differently to a friend and to an elder: ngoko lugu (plain), ngoko alus
   (plain, honouring the one spoken of), krama lugu (polite) and krama alus (polite, honouring the other and humbling
   oneself). A sentence is written once by its meaning and spelled in each level it is taught in; its `register` tags
-  are every level it is right in, and a prompt into Javanese says which (ADR 0175: 1,061 sentences are right in two
-  levels, 561 in one, 15 in all four). The levels come in together from unit 1, never ngoko first.
+  are every level it is right in, and a prompt into Javanese says which (ADR 0175: 1,050 sentences are right in two
+  levels, 572 in one, 15 in all four). The levels come in together from unit 1, never ngoko first.
 - **Voices, not tenses.** A verb takes the active's nasal prefix (maca, nulis) or a passive's (diwaca, dipunwaos,
   dakwaca, kokwaca); time and aspect are words (wis, lagi, arep; sampun, saweg, badhé). Unit 8 teaches the passive.
 - **No gender, no person on the verb.** Javanese marks neither: no `persons` tags. English accept sets give he, she and
