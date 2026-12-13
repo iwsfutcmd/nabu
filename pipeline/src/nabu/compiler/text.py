@@ -221,6 +221,45 @@ def align(text: str, tokens: list[dict[str, Any]]) -> tuple[list[dict[str, Any]]
     return out, None
 
 
+def drop_word_marks(
+    tokens: list[dict[str, Any]], mark: str, authored: bool = True
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """An orthography that writes no space between words, whose source marks them (a profile's
+    `segmentation.wordMark`, ADR 0174: U+200B between Javanese words): the tokens without the
+    marks, and what is wrong with where they stand. A mark stands alone between two words (tokens
+    of letters or digits), and, where the tokens are authored, every two words that meet have one
+    between them. The marks never reach a bundle: between two words they would keep a font from
+    joining the letters (a pasangan after a pangkon)."""
+    problems: list[str] = []
+    out: list[dict[str, Any]] = []
+
+    def word(tok: dict[str, Any] | None) -> bool:
+        if tok is None or tok["surface"] == mark:
+            return False
+        return tok.get("kind", token_kind(tok["surface"])) in ("lexical", "number")
+
+    for n, tok in enumerate(tokens):
+        surface = tok["surface"]
+        before = tokens[n - 1] if n > 0 else None
+        after = tokens[n + 1] if n + 1 < len(tokens) else None
+        if surface == mark:
+            if not (word(before) and word(after)):
+                problems.append(
+                    f"a word mark (U+{ord(mark):04X}) stands between "
+                    f"{before['surface'] if before else 'the start'!r} and "
+                    f"{after['surface'] if after else 'the end'!r}: only between two words"
+                )
+            continue
+        if mark in surface:
+            problems.append(f"a word mark (U+{ord(mark):04X}) inside {surface!r}")
+            tok = {**tok, "surface": surface.replace(mark, "")}
+        if authored and word(before) and word(tok):
+            assert before is not None
+            problems.append(f"no word mark between {before['surface']!r} and {surface!r}")
+        out.append(tok)
+    return out, problems
+
+
 def auto_tokens(
     text: str, segment: Any = None, script: Script | None = None
 ) -> list[dict[str, Any]]:

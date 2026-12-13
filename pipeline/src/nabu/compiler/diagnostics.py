@@ -176,6 +176,14 @@ _LINTS = [
         "A word mixes scripts (UTS #39 confusables, e.g. Latin a in Cyrillic).",
     ),
     Lint(
+        "text.word-mark",
+        "error",
+        2,
+        "In an orthography that marks words in its source (a profile's `segmentation.wordMark`, "
+        "ADR 0174: U+200B between Javanese words), a mark that does not stand alone between two "
+        "words, or two words that meet with no mark between them.",
+    ),
+    Lint(
         "text.non-canonical",
         "warning",
         2,

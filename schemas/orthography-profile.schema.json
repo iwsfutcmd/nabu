@@ -140,6 +140,13 @@
           "enum": [
             "grapheme"
           ]
+        },
+        "wordMark": {
+          "description": "An invisible mark the course's source text puts between words where the orthography writes none (ADR 0174: Javanese aksara, U+200B between words). The source is the orthography with its words marked: the compiler checks that each mark stands between two tokens of letters and that every two such tokens have one, and leaves the marks out of what it compiles, since a mark between words breaks how the script joins them (a pasangan across words). The profile's normalization removes it, so an answer or an accept set compares without it.",
+          "type": "string",
+          "enum": [
+            "​"
+          ]
         }
       }
     },

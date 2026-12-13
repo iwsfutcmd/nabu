@@ -1587,6 +1587,18 @@ class KeyboardLayout(BaseModel):
     ] = None
 
 
+type ScopesAdditionalPropertyAdditionalProperty = Annotated[list[RegisterId], Field(min_length=1)]
+
+
+type ScopesAdditionalProperty = Annotated[
+    dict[
+        Annotated[str, StringConstraints(pattern=r"^[A-Z0-9][A-Za-z0-9]*$")],
+        ScopesAdditionalPropertyAdditionalProperty,
+    ],
+    Field(min_length=1),
+]
+
+
 type DimensionsAdditionalPropertyItem = Annotated[
     str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")
 ]
@@ -3119,6 +3131,12 @@ class Segmentation(BaseModel):
         Literal["grapheme"],
         Field(description="Runtime comparison unit. Never word segmentation (§6.5)."),
     ]
+    wordMark: Annotated[
+        Literal["\u200b"] | None,
+        Field(
+            description="An invisible mark the course's source text puts between words where the orthography writes none (ADR 0174: Javanese aksara, U+200B between words). The source is the orthography with its words marked: the compiler checks that each mark stands between two tokens of letters and that every two such tokens have one, and leaves the marks out of what it compiles, since a mark between words breaks how the script joins them (a pasangan across words). The profile's normalization removes it, so an answer or an accept set compares without it."
+        ),
+    ] = None
 
 
 type NfcStep = Annotated[
@@ -7084,6 +7102,13 @@ class StoryLineSource(BaseModel):
         str | None,
         Field(description="A character id; none for narration.", pattern="^[a-z][a-z0-9-]*$"),
     ] = None
+    register_: Annotated[
+        RegisterId | None,
+        Field(
+            alias="register",
+            description="The speech level the line is said in, one of the course's `registers` (ADR 0175: Budi speaks krama alus to Bu Wulan and ngoko to Sari); its words must fit it (`register.scope`). Left out: the line fits every level.",
+        ),
+    ] = None
     forms: Annotated[
         dict[OrthographyId, SentenceForm],
         Field(
@@ -8028,6 +8053,17 @@ class LanguageDeclaration(BaseModel):
     ] = None
     registers: Annotated[
         list[RegisterId] | None, Field(description="The registers a scope may name.", min_length=1)
+    ] = None
+    scopes: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*$")],
+            ScopesAdditionalProperty,
+        ]
+        | None,
+        Field(
+            description="Where a lexeme is said, read off its own feature values (ADR 0175): for a lexical feature, the registers each value is said in. A lexeme with one of the values is said in those registers alone, unless it states its own `scope`; one with none of them is said in every register. Javanese: Polite=Infm (ngoko) in ngoko-lugu and ngoko-alus, Polite=Form (krama) in krama-lugu and krama-alus, Polite=Elev and Polite=Humb (krama inggil, krama andhap) in the alus registers. A sentence tagged with a register writes no lexeme said outside it (`register.scope`).",
+            min_length=1,
+        ),
     ] = None
     dimensions: Annotated[
         dict[PartOfSpeech, DimensionsAdditionalProperty],

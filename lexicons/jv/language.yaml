@@ -1,0 +1,86 @@
+# Javanese (jv): the language's rules for the merge model (ADR 0158) and its speech levels (ADR 0175). Drafted by an
+# LLM from Wedhawati et al., Tata Bahasa Jawa Mutakhir (2001), Horne, Beginning Javanese (1961) and Robson &
+# Wibisono, Javanese-English Dictionary (2002); every line REVIEW. docs/rules/jv.md says how it was built.
+#
+# A lexical form is the word as it is said in PUJL's letters (é, è and e as PUJL writes them; dh, th, ny, ng one
+# sound each), + where a suffix or prefix joins inside a word, - between the halves of a doubled word. A verb cited in
+# the active voice is stored as its base (pangan) with `citation: {Voice: Act}`: its lemma is the base with the nasal
+# prefix (mangan), which merges onto it as the lexeme `av`. Profiles' `spell` write a form in aksara (jv-Java,
+# Simplified) and in Latin (jv-Latn, PUJL).
+id: jv
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+varieties: [jv-ID]
+# The four speech levels (ADR 0175): ngoko lugu (plain), ngoko alus (plain, honouring the honoured), krama lugu
+# (polite) and krama alus (polite, honouring the honoured and humbling oneself).
+registers: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
+# Where a word is said, by its speech level (Polite, UD's feature): a ngoko word with a krama of its own (Infm) in the
+# ngoko levels, a krama word (Form) in the krama levels, krama inggil (Elev, of an honoured person) and krama andhap
+# (Humb, a humble act toward one) in the alus levels. A word with no level is said in all four.
+scopes:
+  Polite:
+    Infm: [ngoko-lugu, ngoko-alus]
+    Form: [krama-lugu, krama-alus]
+    Elev: [ngoko-alus, krama-alus]
+    Humb: [ngoko-alus, krama-alus]
+dimensions:
+  VERB: [Voice, Person]
+  NOUN: [Definite, 'Person[psor]']
+lexical:
+  ADJ: [Polite]
+  ADP: [Polite]
+  ADV: [Polite]
+  AUX: [Polite]
+  CCONJ: [Polite]
+  DET: [Polite]
+  INTJ: [Polite]
+  NOUN: [Polite]
+  NUM: [Polite]
+  PART: [Polite]
+  PRON: [Polite]
+  SCONJ: [Polite]
+  VERB: [Polite]
+# A verb is said in a voice: the active's nasal prefix (mangan), the passive's di- or dipun- (dipangan), or dak- or
+# kok- (dakpangan, kokpangan). A verb that is said as it is (turu, tuku) has `requires: []`.
+requires:
+  VERB: [Voice]
+stemmed: [VERB]
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:akeh', 'lexeme:ana', 'lexeme:banget', 'lexeme:banjur', 'lexeme:benjing', 'lexeme:dereng', 'lexeme:durung', 'lexeme:isih', 'lexeme:kapan', 'lexeme:kathah', 'lexeme:lagi', 'lexeme:lajeng', 'lexeme:mangke', 'lexeme:mengko', 'lexeme:mung', 'lexeme:namung', 'lexeme:saiki', 'lexeme:sampun', 'lexeme:sanget', 'lexeme:sapunika', 'lexeme:saweg', 'lexeme:sesuk', 'lexeme:taksih', 'lexeme:uga', 'lexeme:ugi', 'lexeme:wingi', 'lexeme:wis', 'lexeme:wonten']
+features:
+  Definite: [Def]
+  Person: ['1', '2', '3']
+  Person[psor]: ['1', '2']
+  Polite: [Infm, Form, Elev, Humb]
+  Voice: [Act, Pass]
+labels:
+- {feats: {Voice: Act}, gloss: {en: 'active: the nasal prefix (maca, nulis, nggawa)'}, notes: {en: 'The doer is the subject: aku maca buku, I read a book. The prefix is m- before p and w (pangan, mangan; waca, maca), n- before t (tulis, nulis), ny- before s and c (suwun, nyuwun), ng- before k (kirim, ngirim), m- before b (mbukak), n- before d, dh and j (ndeleng, njupuk) and ng- before g, a vowel, l and r (nggawa, ngombé).'}}
+- {feats: {Voice: Pass}, gloss: {en: 'passive: di- (ngoko), dipun- (krama)'}, notes: {en: 'The thing done is the subject: bukuné diwaca, the book is read; in krama bukunipun dipunwaos.'}}
+- {feats: {Person: '1', Voice: Pass}, gloss: {en: 'done by me: dak- (dakwaca)'}, notes: {en: 'Ngoko: bukuné dakwaca, I read the book (the book I read).'}}
+- {feats: {Person: '2', Voice: Pass}, gloss: {en: 'done by you: kok- (kokwaca)'}, notes: {en: 'Ngoko: bukuné kokwaca, you read the book.'}}
+- {feats: {Definite: Def}, gloss: {en: 'the; his, her: -é, -né (ngoko), -ipun, -nipun (krama)'}, notes: {en: 'bukuné, omahé; bukunipun, sekolahipun: the book, the house, the school, or his, her, its.'}}
+- {feats: {'Person[psor]': '1'}, gloss: {en: 'my: -ku (ngoko)'}, notes: {en: 'bukuku, my book; krama says buku kula.'}}
+- {feats: {'Person[psor]': '2'}, gloss: {en: 'your: -mu (ngoko)'}, notes: {en: 'bukumu, your book; krama says buku sampéyan or buku panjenengan.'}}
+- {feats: {Polite: Infm}, gloss: {en: 'ngoko'}, notes: {en: 'A plain word with a krama of its own: said in ngoko, to family, friends and those younger.'}}
+- {feats: {Polite: Form}, gloss: {en: 'krama'}, notes: {en: 'A polite word: said in krama, to those older or less familiar.'}}
+- {feats: {Polite: Elev}, gloss: {en: 'krama inggil'}, notes: {en: 'A word that honours the one it is about: said of those honoured (an elder, a teacher, the one spoken to, in the alus levels).'}}
+- {feats: {Polite: Humb}, gloss: {en: 'krama andhap'}, notes: {en: 'A word that humbles the speaker before someone honoured: matur (say to), sowan (visit), nyuwun (ask for).'}}
+rules:
+- id: 'rule:jv-nasal'
+  name: {en: 'the nasal prefix of the active voice'}
+  branches: {p: {en: 'm- in place of p or w'}, t: {en: 'n- in place of t'}, s: {en: 'ny- in place of s or c'}, k: {en: 'ng- in place of k'}, b: {en: 'm- before b'}, d: {en: 'n- before d, dh or j'}, g: {en: 'ng- before g, a vowel, l or r'}}
+conditionNames:
+  '{V}': {en: a vowel}
+notation:
+  sets:
+    V: "[aeéèiou]"
+    C: "[bcdfghjklmnpqrstvwxyz]"
+phonology:  # in order, each once over the whole form
+- {id: 'rule:jv-nasal', branch: p, find: 'N+[pw]', to: 'm'}
+- {id: 'rule:jv-nasal', branch: t, find: 'N+t', to: 'n'}
+- {id: 'rule:jv-nasal', branch: s, find: 'N+[sc]', to: 'ny'}
+- {id: 'rule:jv-nasal', branch: k, find: 'N+k', to: 'ng'}
+- {id: 'rule:jv-nasal', branch: b, find: 'N', before: ['+b'], to: 'm'}
+- {id: 'rule:jv-nasal', branch: d, find: 'N', before: ['+d', '+j'], to: 'n'}
+- {id: 'rule:jv-nasal', branch: g, find: 'N', before: ['+g', '+{V}', '+l', '+r'], to: 'ng'}

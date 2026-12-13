@@ -508,6 +508,10 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*$"
         },
+        "register": {
+          "description": "The speech level the line is said in, one of the course's `registers` (ADR 0175: Budi speaks krama alus to Bu Wulan and ngoko to Sari); its words must fit it (`register.scope`). Left out: the line fits every level.",
+          "$ref": "common.schema.json#/$defs/RegisterId"
+        },
         "forms": {
           "description": "The line in every orthography of the course, tokenized like a sentence's forms.",
           "type": "object",

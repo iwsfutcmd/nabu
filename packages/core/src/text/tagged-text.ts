@@ -30,13 +30,26 @@ export type TextIssue =
 
 const subtags = (tag: string): string[] => tag.split("-");
 
+/** Options for checkTaggedText. */
+export interface TextCheck {
+  /**
+   * The orthography's word mark (its profile's `segmentation.wordMark`, ADR 0174): a script that runs its words
+   * together, a word's last letter shaped with the next word's first (aksara Jawa's pangkon and pasangan). Its
+   * source marks each boundary between two words, and the compiler drops the marks; a boundary between two words
+   * is checked as if the mark stood there (a format character, so a cluster boundary), every other one as it is.
+   */
+  readonly wordMark?: string;
+}
+
+const isWord = (token: Token): boolean => token.kind === "lexical" || token.kind === "number";
+
 /**
  * Invariants a JSON Schema cannot express (schemas/tagged-text.schema.json
  * $comment): NFC everywhere, token boundaries on grapheme-cluster boundaries,
  * ruby bases and lexemes' letters that concatenate to their token, and a
  * language tag within the orthography's language. Empty means valid.
  */
-export const checkTaggedText = (text: TaggedText): readonly TextIssue[] => {
+export const checkTaggedText = (text: TaggedText, check: TextCheck = {}): readonly TextIssue[] => {
   const issues: TextIssue[] = [];
   const orthLang = subtags(text.orthography.split("/")[0] ?? "");
   const lang = subtags(text.lang);
@@ -62,13 +75,20 @@ export const checkTaggedText = (text: TaggedText): readonly TextIssue[] => {
 
   // Every token must end on a grapheme-cluster boundary: each token prefix of the
   // text must also be a cluster prefix. Compared as strings, never by code-unit offsets.
+  // Where words run together (a word mark), the mark stands between two words.
+  const markAfter = (i: number): string => {
+    const token = text.tokens[i];
+    const next = text.tokens[i + 1];
+    return check.wordMark !== undefined && token !== undefined && next !== undefined && isWord(token) && isWord(next) ? check.wordMark : "";
+  };
   const clusterPrefixes = new Set<string>();
   let prefix = "";
-  for (const cluster of graphemes(surfaceOf(text))) clusterPrefixes.add((prefix += cluster));
+  for (const cluster of graphemes(text.tokens.map((t, i) => t.surface + markAfter(i)).join(""))) clusterPrefixes.add((prefix += cluster));
   let tokenPrefix = "";
   text.tokens.forEach((token, i) => {
     tokenPrefix += token.surface;
     if (!clusterPrefixes.has(tokenPrefix)) issues.push({ code: "splits-grapheme", token: i });
+    tokenPrefix += markAfter(i);
   });
   return issues;
 };

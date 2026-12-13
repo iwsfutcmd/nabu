@@ -271,7 +271,7 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     return system.toneOf(text(a, "syllable")) ?? null;
   },
   direction: (a) => ({ script: scriptOf(text(a, "tag")), dir: directionOf(text(a, "tag")) }),
-  "check-tagged-text": (a) => checkTaggedText(a["text"] as TaggedText).map((i) => i.code),
+  "check-tagged-text": (a) => checkTaggedText(a["text"] as TaggedText, typeof a["wordMark"] === "string" ? { wordMark: a["wordMark"] } : {}).map((i) => i.code),
   /** A token's form key (ADR 0146): the lexemes it writes, each in the form it has there; null for a token that names none. */
   "form-key": (a) => ({ key: formKey(a["token"] as Token) ?? null }),
   "parse-form-key": (a) => parseFormKey(text(a, "key")),

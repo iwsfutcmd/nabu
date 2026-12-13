@@ -323,7 +323,17 @@ def _allowed_invisibles(profile: OrthographyProfile) -> set[str]:
     allowed: set[str] = set()
     if profile.match is not None and profile.match.zwnj is not None:
         allowed.add(tx.ZWNJ)
+    mark = _word_mark(profile)
+    if mark is not None:
+        allowed.add(mark)
     return allowed
+
+
+def _word_mark(profile: OrthographyProfile) -> str | None:
+    """The invisible mark the source puts between words where the orthography writes none
+    (ADR 0174), if any."""
+    mark = profile.segmentation.wordMark
+    return None if mark is None else str(getattr(mark, "value", mark))
 
 
 # ------------------------------------------------------------ stage 2 & 3
@@ -395,10 +405,16 @@ def _hygiene(
                     f"{tok['surface']!r} mixes {' '.join(foreign)} into {script.code} text",
                     loc,
                 )
+    # An invisible the profile allows (a word mark, a ZWNJ) is the source's to keep, even where
+    # normalization removes it so that answers compare without it (ADR 0174).
+    kept = _allowed_invisibles(profile)
     folds = [
         k
         for k in _letter_maps(profile)
-        if k in text and unicodedata.category(k[0])[0] != "P" and not tx.is_variation_selector(k)
+        if k in text
+        and unicodedata.category(k[0])[0] != "P"
+        and not tx.is_variation_selector(k)
+        and k not in kept
     ]
     if folds:
         shown = " ".join(f"U+{ord(k):04X}" if len(k) == 1 else repr(k) for k in folds)
@@ -498,6 +514,11 @@ def compile_form(
             analyzer.segment if analyzer is not None and _unit_kind(profile) == "grapheme" else None
         )
         toks = tx.auto_tokens(text, segment, script)
+    mark = _word_mark(profile)
+    if mark is not None:
+        toks, problems = tx.drop_word_marks(toks, mark, authored=bool(form.tokens))
+        for problem in problems:
+            diags.report("text.word-mark", problem, doc.loc(*at, "text"))
 
     # kinds and default tile groups
     explicit = [t["tileGroup"] for t in toks if "tileGroup" in t]
@@ -559,7 +580,8 @@ def compile_form(
         **tagged,
         "tokens": [{k: v for k, v in t.items() if not k.startswith("_")} for t in toks],
     }
-    ok, issues = ctx.cli.try_result("check-tagged-text", text=public)
+    mark = _word_mark(profile)
+    ok, issues = ctx.cli.try_result("check-tagged-text", text=public, **({} if mark is None else {"wordMark": mark}))
     if ok:
         for issue in sorted(set(cast(list[str], issues))):
             lint = {
@@ -2687,6 +2709,7 @@ def _glossary(
                 )
         if not entries:
             continue
+        word_mark = _word_mark(ctx.profiles[orth])
         glossary = [{"id": ident, "text": surface} for ident, surface, _u, _l in entries]
         hits = [0] * len(entries)
         shadowed: set[str] = set()
@@ -2749,8 +2772,17 @@ def _glossary(
                 for g in tiles
                 for u in cast(list[str], cli.result("fold-units", profile=orth, text=tiles[g]))
             ]
-            text = "".join(t["surface"] for t in tokens)
-            units_ = cast(list[str], cli.result("fold-units", profile=orth, text=text))
+            if word_mark is None:
+                text = "".join(t["surface"] for t in tokens)
+                units_ = cast(list[str], cli.result("fold-units", profile=orth, text=text))
+            else:
+                # Words run together (ADR 0174): a boundary between words is a unit's, as the
+                # source's word mark makes it, though the shaped text may join the two letters.
+                units_ = [
+                    u
+                    for t in tokens
+                    for u in cast(list[str], cli.result("fold-units", profile=orth, text=t["surface"]))
+                ]
             if tile_units != units_:
                 diags.report(
                     "glossary.tile-split",

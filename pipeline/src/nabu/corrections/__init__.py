@@ -40,7 +40,7 @@ import yaml
 
 from nabu.notation import canonical_map, escape, literal
 from nabu.schema.models import SentenceCorrection
-from nabu.vocalization import unmarker
+from nabu.vocalization import remark, unmarker, word_mark
 from nabu.yamlio import INVISIBLE, FlowList, dump
 
 WORDISH = regex.compile(r"[\p{L}\p{M}\p{N}]")
@@ -516,9 +516,15 @@ def _apply_one(
                     f"{orth}: the correction's vowel marks were left to the vocalization: "
                     f"are they right? The learner wrote {change.text!r}"
                 )
-            moved = retokenize(current, new, surfaces)
+            # A source that marks its words (ADR 0174: U+200B between Javanese words) is compared
+            # without the marks, and written with them again between the corrected words.
+            mark = word_mark(str(orth))
+            plain = current if mark is None else current.replace(mark, "")
+            moved = retokenize(plain, new, surfaces)
             if isinstance(moved, str):
                 raise Conflict(f"{orth}: {moved}")
+            if mark is not None:
+                new = remark(new, [moved.get(k, s) for k, s in enumerate(surfaces)], mark)
             edits.append(_replace(text_node, new, text, flow=_flow(form)))
             applied.changes.append(f"{orth} text: {current} → {new}")
             for k, surface in sorted(moved.items()):
