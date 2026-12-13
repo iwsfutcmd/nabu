@@ -891,7 +891,8 @@ lexemes:
   classes: [no-voice]
   feats: {Polite: Elev}
   concept: concept:gohome
-  gloss: {en: go home (honouring)}
+  gloss: {en: 'go home, come back (honouring)'}
+  notes: {en: 'RW: kondur, krama inggil of mulih and of bali. REVIEW.'}
   form: kondur
 - id: lexeme:kono
   pos: ADV
@@ -935,7 +936,8 @@ lexemes:
   gloss: {en: my (ngoko)}
   notes: {en: 'bukuku (my book), omahku (my house). Krama says the word kula after the noun: griya kula. Wedhawati et al. (2001); Horne (1961). REVIEW.'}
   clitic: true
-  form: ku
+  allomorphs:
+  - {form: ku}
 - id: lexeme:kucing
   pos: NOUN
   gloss: {en: cat}
@@ -1197,12 +1199,27 @@ lexemes:
   gloss: {en: not; no}
   notes: {en: Also said and written boten. REVIEW.}
   form: mboten
+- id: lexeme:mbucal
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:throwaway
+  gloss: {en: 'throw away, throw out'}
+  form: bucal
+  citation: {Voice: Act}
 - id: lexeme:mbukak
   pos: VERB
   feats: {Polite: Infm}
   concept: concept:open
   gloss: {en: open}
   form: bukak
+  citation: {Voice: Act}
+- id: lexeme:mbuwang
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:throwaway
+  gloss: {en: 'throw away, throw out'}
+  notes: {en: 'R&W: buwang, mbuwang ng, mbucal kr. REVIEW.'}
+  form: buwang
   citation: {Voice: Act}
 - id: lexeme:meja
   pos: NOUN
@@ -1234,6 +1251,12 @@ lexemes:
   concept: concept:to
   gloss: {en: to (a place)}
   form: menyang
+- id: lexeme:methik
+  pos: VERB
+  gloss: {en: 'pick, pluck'}
+  notes: {en: 'R&W: pethik, methik; said in every level. REVIEW.'}
+  form: pethik
+  citation: {Voice: Act}
 - id: lexeme:mikir
   pos: VERB
   gloss: {en: think}
@@ -1302,7 +1325,8 @@ lexemes:
   gloss: {en: your (ngoko)}
   notes: {en: 'bukumu (your book), omahmu (your house). Krama says the word sampéyan or panjenengan after the noun: griya sampéyan, dalem panjenengan. Wedhawati et al. (2001); Horne (1961). REVIEW.'}
   clitic: true
-  form: mu
+  allomorphs:
+  - {form: mu}
 - id: lexeme:mulih
   pos: VERB
   requires: []
@@ -1343,6 +1367,21 @@ lexemes:
   gloss: {en: name}
   form: nami
   image: {file: ../../courses/images/name-tag.svg, license: CC0-1.0, provenance: {author: 'llm:claude@jv-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:nampa
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:receive
+  gloss: {en: 'receive, accept'}
+  notes: {en: 'R&W: tampa ng, tampi kr. REVIEW.'}
+  form: tampa
+  citation: {Voice: Act}
+- id: lexeme:nampi
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:receive
+  gloss: {en: 'receive, accept'}
+  form: tampi
+  citation: {Voice: Act}
 - id: lexeme:namung
   pos: ADV
   feats: {Polite: Form}
@@ -1425,6 +1464,12 @@ lexemes:
   concept: concept:know
   gloss: {en: 'know, understand'}
   form: ngertos
+- id: lexeme:ngethok
+  pos: VERB
+  gloss: {en: cut (off)}
+  notes: {en: 'R&W: kethok, ngethok; said in every level. REVIEW.'}
+  form: kethok
+  citation: {Voice: Act}
 - id: lexeme:nggawa
   pos: VERB
   feats: {Polite: Infm}
@@ -1438,6 +1483,12 @@ lexemes:
   concept: concept:make
   gloss: {en: 'make, do'}
   form: gawé
+  citation: {Voice: Act}
+- id: lexeme:nggoreng
+  pos: VERB
+  gloss: {en: fry}
+  notes: {en: 'R&W: nggoreng; said in every level. REVIEW.'}
+  form: goreng
   citation: {Voice: Act}
 - id: lexeme:ngimbah
   pos: VERB
@@ -1578,6 +1629,12 @@ lexemes:
   concept: concept:write
   gloss: {en: write}
   form: serat
+  citation: {Voice: Act}
+- id: lexeme:nyimpen
+  pos: VERB
+  gloss: {en: 'keep, store, put away'}
+  notes: {en: 'R&W: simpen, nyimpen; said in every level. REVIEW.'}
+  form: simpen
   citation: {Voice: Act}
 - id: lexeme:nyuwun
   pos: VERB

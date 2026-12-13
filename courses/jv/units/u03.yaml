@@ -983,6 +983,483 @@ sentences:
   translations:
     en: I (want to|will|am going to|'m going to) eat (an orange|oranges|a mandarin).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u03.53
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦲꦉꦥ꧀\u200bꦩꦔꦤ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦩꦔꦤ꧀, lexemes: [
+            {lexeme: av}, {lexeme: mangan, base: true}], readings: {pujl: mangan}}]
+      reverse: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦲꦉꦥ꧀\u200bꦩꦔꦤ꧀꧈\nꦏꦺꦴꦮꦺ\u200bꦲꦉꦥ꧀\u200bꦩꦔꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa kowé arep mangan?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kowé, lexeme: kowe}, {surface: arep, lexeme: arep}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}]
+      reverse: |-
+        Apa kowé arep mangan?
+        Kowé arep mangan?
+  translations:
+    en: (Do you want to eat|Are you going to eat|Will you eat)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.54
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦧꦝꦺ\u200bꦤꦼꦝ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦤꦼꦝ,
+          lexemes: [{lexeme: av}, {lexeme: nedha, base: true}], readings: {pujl: nedha}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦧꦝꦺ\u200bꦤꦼꦝ꧉\nꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦧꦝꦺ\u200bꦤꦼꦝ꧉"
+    jv-Latn/pujl:
+      text: Punapa sampéyan badhé nedha?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: sampéyan, lexeme: sampeyan}, {surface: badhé, lexeme: badhe}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}]
+      reverse: |-
+        Punapa sampéyan badhé nedha?
+        Sampéyan badhé nedha?
+  translations:
+    en: (Do you want to eat|Are you going to eat|Will you eat)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.55
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦧꦝꦺ\u200bꦝꦲꦂ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}},
+        {surface: ꦝꦲꦂ, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦧꦝꦺ\u200bꦝꦲꦂ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦧꦝꦺ\u200bꦝꦲꦂ꧉"
+    jv-Latn/pujl:
+      text: Punapa panjenengan badhé dhahar?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: badhé, lexeme: badhe}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
+      reverse: |-
+        Punapa panjenengan badhé dhahar?
+        Panjenengan badhé dhahar?
+  translations:
+    en: (Do you want to eat|Are you going to eat|Will you eat)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.56
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦭꦒꦶ\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦏꦺꦴꦥꦶ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦭꦒꦶ, lexeme: lagi, readings: {pujl: lagi}}, {surface: ꦔꦺꦴꦩ꧀ꦧꦺ, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}], readings: {
+            pujl: ngombé}}, {surface: ꦏꦺꦴꦥꦶ, lexeme: kopi, readings: {pujl: kopi}}]
+      reverse: "ꦲꦏꦸ\u200bꦭꦒꦶ\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦏꦺꦴꦥꦶ꧉"
+    jv-Latn/pujl:
+      text: Aku lagi ngombé kopi.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: lagi, lexeme: lagi}, {surface: ngombé, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}]}, {surface: kopi, lexeme: kopi}]
+      reverse: Aku lagi ngombé kopi.
+  translations:
+    en: I('m| am) (drinking|having) (coffee|a coffee|some coffee).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.57
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦮꦼꦒ꧀\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦏꦺꦴꦥꦶ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦮꦼꦒ꧀, lexeme: saweg, readings: {pujl: saweg}}, {surface: ꦔꦺꦴꦩ꧀ꦧꦺ, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}], readings: {
+            pujl: ngombé}}, {surface: ꦏꦺꦴꦥꦶ, lexeme: kopi, readings: {pujl: kopi}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦮꦼꦒ꧀\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦏꦺꦴꦥꦶ꧉"
+    jv-Latn/pujl:
+      text: Kula saweg ngombé kopi.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: saweg, lexeme: saweg}, {surface: ngombé, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}]}, {surface: kopi, lexeme: kopi}]
+      reverse: Kula saweg ngombé kopi.
+  translations:
+    en: I('m| am) (drinking|having) (coffee|a coffee|some coffee).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.58
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦲꦺ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa, readings: {pujl: apa}}, {surface: ꦏꦲꦺ, lexeme: kae, readings: {pujl: kaé}}]
+      reverse: "ꦲꦥ\u200bꦏꦲꦺ꧉"
+    jv-Latn/pujl:
+      text: Apa kaé?
+      tokens: [{surface: Apa, lexeme: apa}, {surface: kaé, lexeme: kae}]
+      reverse: Apa kaé?
+  translations:
+    en: What( is|'s) that( over there|)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.59
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦲꦥ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦔꦺꦴꦩ꧀ꦧꦺ, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}], readings: {pujl: ngombé}}, {surface: ꦲꦥ, lexeme: apa,
+          readings: {pujl: apa}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦲꦥ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké ngombé apa?
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: ngombé, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}]}, {surface: apa, lexeme: apa}]
+      reverse: Dhèwèké ngombé apa?
+  translations:
+    en: What (is (he|she) drinking|does (he|she) drink)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.60
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦥꦸꦤꦥ꧉"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦔꦺꦴꦩ꧀ꦧꦺ, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}], readings: {pujl: ngombé}}, {surface: ꦥꦸꦤꦥ,
+          lexeme: punapa, readings: {pujl: punapa}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦥꦸꦤꦥ꧉"
+    jv-Latn/pujl:
+      text: Piyambakipun ngombé punapa?
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: ngombé, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}]}, {surface: punapa, lexeme: punapa}]
+      reverse: Piyambakipun ngombé punapa?
+  translations:
+    en: What (is (he|she) drinking|does (he|she) drink)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.61
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦲꦉꦥ꧀\u200bꦩꦔꦤ꧀\u200bꦫꦺꦴꦠꦶ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦩꦔꦤ꧀, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}],
+          readings: {pujl: mangan}}, {surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {pujl: roti}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦲꦉꦥ꧀\u200bꦩꦔꦤ꧀\u200bꦫꦺꦴꦠꦶ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké arep mangan roti.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: arep, lexeme: arep}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}, {surface: roti, lexeme: roti}]
+      reverse: Dhèwèké arep mangan roti.
+  translations:
+    en: (He|She) (wants to|is going to|will) eat (bread|some bread).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.62
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦧꦝꦺ\u200bꦤꦼꦝ\u200bꦫꦺꦴꦠꦶ꧉"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦤꦼꦝ, lexemes: [{lexeme: av}, {lexeme: nedha,
+              base: true}], readings: {pujl: nedha}}, {surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {pujl: roti}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦧꦝꦺ\u200bꦤꦼꦝ\u200bꦫꦺꦴꦠꦶ꧉"
+    jv-Latn/pujl:
+      text: Piyambakipun badhé nedha roti.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: badhé, lexeme: badhe}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}, {surface: roti, lexeme: roti}]
+      reverse: Piyambakipun badhé nedha roti.
+  translations:
+    en: (He|She) (wants to|is going to|will) eat (bread|some bread).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.63
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦩꦔꦤ꧀\u200bꦫꦺꦴꦠꦶ\u200bꦭꦤ꧀\u200bꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦩꦔꦤ꧀, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}], readings: {pujl: mangan}}, {surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {
+            pujl: roti}}, {surface: ꦭꦤ꧀, lexeme: lan, readings: {pujl: lan}}, {surface: ꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀, lexeme: endhog, readings: {pujl: endhog}}]
+      reverse: "ꦲꦏꦸ\u200bꦩꦔꦤ꧀\u200bꦫꦺꦴꦠꦶ\u200bꦭꦤ꧀\u200bꦲꦼꦤ꧀ꦝꦺꦴꦒ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku mangan roti lan endhog.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}, {surface: roti, lexeme: roti}, {surface: lan, lexeme: lan}, {surface: endhog, lexeme: endhog}]
+      reverse: Aku mangan roti lan endhog.
+  translations:
+    en: I(|'m| am) (eat|eating|have|having) (bread|some bread) and (eggs|an egg|some eggs).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.64
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦤꦼꦝ\u200bꦫꦺꦴꦠꦶ\u200bꦭꦤ꧀\u200bꦠꦶꦒꦤ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦤꦼꦝ, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}], readings: {pujl: nedha}}, {surface: ꦫꦺꦴꦠꦶ, lexeme: roti, readings: {
+            pujl: roti}}, {surface: ꦭꦤ꧀, lexeme: lan, readings: {pujl: lan}}, {surface: ꦠꦶꦒꦤ꧀, lexeme: tigan, readings: {pujl: tigan}}]
+      reverse: "ꦏꦸꦭ\u200bꦤꦼꦝ\u200bꦫꦺꦴꦠꦶ\u200bꦭꦤ꧀\u200bꦠꦶꦒꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula nedha roti lan tigan.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}, {surface: roti, lexeme: roti}, {surface: lan, lexeme: lan}, {surface: tigan, lexeme: tigan}]
+      reverse: Kula nedha roti lan tigan.
+  translations:
+    en: I(|'m| am) (eat|eating|have|having) (bread|some bread) and (eggs|an egg|some eggs).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.65
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦺꦴꦥꦶꦤꦺ\u200bꦊꦒꦶ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦺꦴꦥꦶꦤꦺ, lexemes: [{lexeme: kopi, base: true}, {lexeme: e}], readings: {pujl: kopiné}}, {surface: ꦊꦒꦶ, lexeme: legi, readings: {
+            pujl: legi}}]
+      reverse: "ꦲꦥ\u200bꦏꦺꦴꦥꦶꦤꦺ\u200bꦊꦒꦶ꧉\nꦏꦺꦴꦥꦶꦤꦺ\u200bꦊꦒꦶ꧉"
+    jv-Latn/pujl:
+      text: Apa kopiné legi?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kopiné, lexemes: [{lexeme: kopi, base: true}, {lexeme: e}]}, {surface: legi, lexeme: legi}]
+      reverse: |-
+        Apa kopiné legi?
+        Kopiné legi?
+  translations:
+    en: Is the coffee sweet?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.66
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀\u200bꦊꦒꦶ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: kopi, base: true}, {lexeme: ipun}], readings: {pujl: kopinipun}}, {surface: ꦊꦒꦶ, lexeme: legi,
+          readings: {pujl: legi}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀\u200bꦊꦒꦶ꧉\nꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀\u200bꦊꦒꦶ꧉"
+    jv-Latn/pujl:
+      text: Punapa kopinipun legi?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: kopinipun, lexemes: [{lexeme: kopi, base: true}, {lexeme: ipun}]}, {surface: legi, lexeme: legi}]
+      reverse: |-
+        Punapa kopinipun legi?
+        Kopinipun legi?
+  translations:
+    en: Is the coffee sweet?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.67
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦭꦒꦶ\u200bꦩꦔꦤ꧀\u200bꦲꦶꦮꦏ꧀꧈"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦭꦒꦶ, lexeme: lagi, readings: {pujl: lagi}}, {surface: ꦩꦔꦤ꧀, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}],
+          readings: {pujl: mangan}}, {surface: ꦲꦶꦮꦏ꧀, lexeme: iwak, readings: {pujl: iwak}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦭꦒꦶ\u200bꦩꦔꦤ꧀\u200bꦲꦶꦮꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Dhèwèké lagi mangan iwak.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: lagi, lexeme: lagi}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}, {surface: iwak, lexeme: iwak}]
+      reverse: Dhèwèké lagi mangan iwak.
+  translations:
+    en: (He's|He is|She's|She is) (eating|having) fish.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.68
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦱꦮꦼꦒ꧀\u200bꦤꦼꦝ\u200bꦲꦸꦭꦩ꧀꧈"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦱꦮꦼꦒ꧀, lexeme: saweg, readings: {pujl: saweg}}, {surface: ꦤꦼꦝ, lexemes: [{lexeme: av}, {lexeme: nedha,
+              base: true}], readings: {pujl: nedha}}, {surface: ꦲꦸꦭꦩ꧀, lexeme: ulam, readings: {pujl: ulam}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦱꦮꦼꦒ꧀\u200bꦤꦼꦝ\u200bꦲꦸꦭꦩ꧀꧈"
+    jv-Latn/pujl:
+      text: Piyambakipun saweg nedha ulam.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: saweg, lexeme: saweg}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}, {surface: ulam, lexeme: ulam}]
+      reverse: Piyambakipun saweg nedha ulam.
+  translations:
+    en: (He's|He is|She's|She is) (eating|having) fish.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.69
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦺꦴꦮꦺ\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦲꦥ꧉"
+      tokens: [{surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦔꦺꦴꦩ꧀ꦧꦺ, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}], readings: {pujl: ngombé}}, {surface: ꦲꦥ, lexeme: apa, readings: {
+            pujl: apa}}]
+      reverse: "ꦏꦺꦴꦮꦺ\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦲꦥ꧉"
+    jv-Latn/pujl:
+      text: Kowé ngombé apa?
+      tokens: [{surface: Kowé, lexeme: kowe}, {surface: ngombé, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}]}, {surface: apa, lexeme: apa}]
+      reverse: Kowé ngombé apa?
+  translations:
+    en: What (are you drinking|do you drink)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.70
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦥꦸꦤꦥ꧉"
+      tokens: [{surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦔꦺꦴꦩ꧀ꦧꦺ, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}], readings: {pujl: ngombé}}, {surface: ꦥꦸꦤꦥ, lexeme: punapa,
+          readings: {pujl: punapa}}]
+      reverse: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦔꦺꦴꦩ꧀ꦧꦺ\u200bꦥꦸꦤꦥ꧉"
+    jv-Latn/pujl:
+      text: Sampéyan ngombé punapa?
+      tokens: [{surface: Sampéyan, lexeme: sampeyan}, {surface: ngombé, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}]}, {surface: punapa, lexeme: punapa}]
+      reverse: Sampéyan ngombé punapa?
+  translations:
+    en: What (are you drinking|do you drink)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.71
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦔꦸꦤ꧀ꦗꦸꦏ꧀\u200bꦥꦸꦤꦥ꧉"
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦔꦸꦤ꧀ꦗꦸꦏ꧀, lexemes: [{lexeme: av}, {lexeme: ngunjuk, base: true}], readings: {pujl: ngunjuk}}, {surface: ꦥꦸꦤꦥ,
+          lexeme: punapa, readings: {pujl: punapa}}]
+      reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦔꦸꦤ꧀ꦗꦸꦏ꧀\u200bꦥꦸꦤꦥ꧉"
+    jv-Latn/pujl:
+      text: Panjenengan ngunjuk punapa?
+      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: ngunjuk, lexemes: [{lexeme: av}, {lexeme: ngunjuk, base: true}]}, {surface: punapa, lexeme: punapa}]
+      reverse: Panjenengan ngunjuk punapa?
+  translations:
+    en: What (are you drinking|do you drink)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.72
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦲꦉꦥ꧀\u200bꦔꦺꦴꦩ꧀ꦧꦺ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦔꦺꦴꦩ꧀ꦧꦺ, lexemes: [
+            {lexeme: av}, {lexeme: ngombe, base: true}], readings: {pujl: ngombé}}]
+      reverse: "ꦲꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦲꦉꦥ꧀\u200bꦔꦺꦴꦩ꧀ꦧꦺ꧉"
+    jv-Latn/pujl:
+      text: Aku ora arep ngombé.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: ora, lexeme: ora}, {surface: arep, lexeme: arep}, {surface: ngombé, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}]}]
+      reverse: Aku ora arep ngombé.
+  translations:
+    en: I (don't|do not) want to drink(| anything).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.73
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦧꦝꦺ\u200bꦔꦺꦴꦩ꧀ꦧꦺ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀, lexeme: mboten, readings: {pujl: mboten}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦔꦺꦴꦩ꧀ꦧꦺ,
+          lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}], readings: {pujl: ngombé}}]
+      reverse: "ꦏꦸꦭ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦧꦝꦺ\u200bꦔꦺꦴꦩ꧀ꦧꦺ꧉"
+    jv-Latn/pujl:
+      text: Kula mboten badhé ngombé.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: mboten, lexeme: mboten}, {surface: badhé, lexeme: badhe}, {surface: ngombé, lexemes: [{lexeme: av}, {lexeme: ngombe, base: true}]}]
+      reverse: Kula mboten badhé ngombé.
+  translations:
+    en: I (don't|do not) want to drink(| anything).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.74
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦗꦼꦫꦸꦏ꧀ꦏꦺ\u200bꦊꦒꦶ\u200bꦭꦤ꧀\u200bꦲꦺꦤꦏ꧀꧈"
+      tokens: [{surface: ꦗꦼꦫꦸꦏ꧀ꦏꦺ, lexemes: [{lexeme: jeruk, base: true}, {lexeme: e}], readings: {pujl: jeruké}}, {surface: ꦊꦒꦶ, lexeme: legi, readings: {pujl: legi}}, {surface: ꦭꦤ꧀, lexeme: lan, readings: {
+            pujl: lan}}, {surface: ꦲꦺꦤꦏ꧀, lexeme: enak, readings: {pujl: énak}}]
+      reverse: "ꦗꦼꦫꦸꦏ꧀ꦏꦺ\u200bꦊꦒꦶ\u200bꦭꦤ꧀\u200bꦲꦺꦤꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Jeruké legi lan énak.
+      tokens: [{surface: Jeruké, lexemes: [{lexeme: jeruk, base: true}, {lexeme: e}]}, {surface: legi, lexeme: legi}, {surface: lan, lexeme: lan}, {surface: énak, lexeme: enak}]
+      reverse: Jeruké legi lan énak.
+  translations:
+    en: The (orange|oranges) (is|are) sweet and (tasty|delicious|good).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.75
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦗꦼꦫꦩ꧀ꦩꦶꦥꦸꦤ꧀\u200bꦊꦒꦶ\u200bꦭꦤ꧀\u200bꦲꦺꦕ꧉"
+      tokens: [{surface: ꦗꦼꦫꦩ꧀ꦩꦶꦥꦸꦤ꧀, lexemes: [{lexeme: jeram, base: true}, {lexeme: ipun}], readings: {pujl: jeramipun}}, {surface: ꦊꦒꦶ, lexeme: legi, readings: {pujl: legi}}, {surface: ꦭꦤ꧀, lexeme: lan,
+          readings: {pujl: lan}}, {surface: ꦲꦺꦕ, lexeme: eca, readings: {pujl: éca}}]
+      reverse: "ꦗꦼꦫꦩ꧀ꦩꦶꦥꦸꦤ꧀\u200bꦊꦒꦶ\u200bꦭꦤ꧀\u200bꦲꦺꦕ꧉"
+    jv-Latn/pujl:
+      text: Jeramipun legi lan éca.
+      tokens: [{surface: Jeramipun, lexemes: [{lexeme: jeram, base: true}, {lexeme: ipun}]}, {surface: legi, lexeme: legi}, {surface: lan, lexeme: lan}, {surface: éca, lexeme: eca}]
+      reverse: Jeramipun legi lan éca.
+  translations:
+    en: The (orange|oranges) (is|are) sweet and (tasty|delicious|good).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.76
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦒꦼꦝꦁꦔꦺ\u200bꦲꦺꦤꦏ꧀\u200bꦧꦔꦼꦠ꧀꧈"
+      tokens: [{surface: ꦒꦼꦝꦁꦔꦺ, lexemes: [{lexeme: gedhang, base: true}, {lexeme: e}], readings: {pujl: gedhangé}}, {surface: ꦲꦺꦤꦏ꧀, lexeme: enak, readings: {pujl: énak}}, {surface: ꦧꦔꦼꦠ꧀, lexeme: banget,
+          readings: {pujl: banget}}]
+      reverse: "ꦒꦼꦝꦁꦔꦺ\u200bꦲꦺꦤꦏ꧀\u200bꦧꦔꦼꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Gedhangé énak banget.
+      tokens: [{surface: Gedhangé, lexemes: [{lexeme: gedhang, base: true}, {lexeme: e}]}, {surface: énak, lexeme: enak}, {surface: banget, lexeme: banget}]
+      reverse: Gedhangé énak banget.
+  translations:
+    en: The (banana|bananas) (is|are) very (tasty|delicious|good).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u03.77
+  node: jv.u03.want
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦱꦁꦔꦶꦥꦸꦤ꧀\u200bꦲꦺꦕ\u200bꦱꦔꦼꦠ꧀꧈"
+      tokens: [{surface: ꦥꦶꦱꦁꦔꦶꦥꦸꦤ꧀, lexemes: [{lexeme: pisang, base: true}, {lexeme: ipun}], readings: {pujl: pisangipun}}, {surface: ꦲꦺꦕ, lexeme: eca, readings: {pujl: éca}}, {surface: ꦱꦔꦼꦠ꧀, lexeme: sanget,
+          readings: {pujl: sanget}}]
+      reverse: "ꦥꦶꦱꦁꦔꦶꦥꦸꦤ꧀\u200bꦲꦺꦕ\u200bꦱꦔꦼꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Pisangipun éca sanget.
+      tokens: [{surface: Pisangipun, lexemes: [{lexeme: pisang, base: true}, {lexeme: ipun}]}, {surface: éca, lexeme: eca}, {surface: sanget, lexeme: sanget}]
+      reverse: Pisangipun éca sanget.
+  translations:
+    en: The (banana|bananas) (is|are) very (tasty|delicious|good).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
 stories:
 - id: jv.story.u03
   node: jv.u03.story

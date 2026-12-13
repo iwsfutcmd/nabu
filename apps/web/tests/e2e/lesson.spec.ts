@@ -34,6 +34,7 @@ const RUNS: Readonly<Record<Mode, readonly (readonly [string, string, string])[]
     ["bar", "bar-Latn/moser", "bar.u01.hoassn"],
     ["mnc", "mnc-Mong/standard", "mnc.u01.i-you"],
     ["mr", "mr-Deva/standard", "mr.u01.hello"],
+    ["jv", "jv-Java/simplified", "jv.u01.name"],
   ],
   touch: [
     ["fa", "fa-Arab/standard", "fa.i-am"],
@@ -50,6 +51,7 @@ const RUNS: Readonly<Record<Mode, readonly (readonly [string, string, string])[]
     ["bar", "bar-Latn/moser", "bar.u02.redn"],
     ["mnc", "mnc-Latn/mollendorff", "mnc.u01.this-that"],
     ["mr", "mr-Deva/standard", "mr.u01.name"],
+    ["jv", "jv-Latn/pujl", "jv.u01.greet"],
   ],
 };
 

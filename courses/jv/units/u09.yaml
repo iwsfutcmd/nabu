@@ -843,6 +843,592 @@ sentences:
   translations:
     en: (He's|He is|She's|She is) (ill|sick|unwell) because (he's|he is|she's|she is) tired.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.45
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦧꦶꦱ\u200bꦩꦕ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦧꦶꦱ, lexeme: bisa, readings: {pujl: bisa}}, {surface: ꦩꦕ, lexemes: [{lexeme: av}, {lexeme: maca, base: true}], readings: {
+            pujl: maca}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦧꦶꦱ\u200bꦩꦕ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké bisa maca.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: bisa, lexeme: bisa}, {surface: maca, lexemes: [{lexeme: av}, {lexeme: maca, base: true}]}]
+      reverse: Dhèwèké bisa maca.
+  translations:
+    en: (He|She) can read.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.46
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦱꦒꦼꦢ꧀\u200bꦩꦲꦺꦴꦱ꧀꧈"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦱꦒꦼꦢ꧀, lexeme: saged, readings: {pujl: saged}}, {surface: ꦩꦲꦺꦴꦱ꧀, lexemes: [{lexeme: av}, {lexeme: maos,
+              base: true}], readings: {pujl: maos}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦱꦒꦼꦢ꧀\u200bꦩꦲꦺꦴꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Piyambakipun saged maos.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: saged, lexeme: saged}, {surface: maos, lexemes: [{lexeme: av}, {lexeme: maos, base: true}]}]
+      reverse: Piyambakipun saged maos.
+  translations:
+    en: (He|She) can read.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.47
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦧꦶꦱ\u200bꦠꦼꦏ\u200bꦱꦺꦱꦸꦏ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦧꦶꦱ, lexeme: bisa, readings: {pujl: bisa}}, {surface: ꦠꦼꦏ, lexeme: teka, readings: {pujl: teka}}, {surface: ꦱꦺꦱꦸꦏ꧀, lexeme: sesuk,
+          readings: {pujl: sésuk}}]
+      reverse: "ꦲꦏꦸ\u200bꦧꦶꦱ\u200bꦠꦼꦏ\u200bꦱꦺꦱꦸꦏ꧀꧈\nꦱꦺꦱꦸꦏ꧀\u200bꦲꦏꦸ\u200bꦧꦶꦱ\u200bꦠꦼꦏ꧉\nꦲꦏꦸ\u200bꦱꦺꦱꦸꦏ꧀\u200bꦧꦶꦱ\u200bꦠꦼꦏ꧉"
+    jv-Latn/pujl:
+      text: Aku bisa teka sésuk.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: bisa, lexeme: bisa}, {surface: teka, lexeme: teka}, {surface: sésuk, lexeme: sesuk}]
+      reverse: |-
+        Aku bisa teka sésuk.
+        Sésuk aku bisa teka.
+        Aku sésuk bisa teka.
+  translations:
+    en: I can come tomorrow.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.48
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦒꦼꦢ꧀\u200bꦝꦠꦼꦁ\u200bꦧꦺꦤ꧀ꦗꦶꦁ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦒꦼꦢ꧀, lexeme: saged, readings: {pujl: saged}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng.come, readings: {pujl: dhateng}}, {surface: ꦧꦺꦤ꧀ꦗꦶꦁ,
+          lexeme: benjing, readings: {pujl: bénjing}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦒꦼꦢ꧀\u200bꦝꦠꦼꦁ\u200bꦧꦺꦤ꧀ꦗꦶꦁ꧉\nꦧꦺꦤ꧀ꦗꦶꦁ\u200bꦏꦸꦭ\u200bꦱꦒꦼꦢ꧀\u200bꦝꦠꦼꦁ꧉\nꦏꦸꦭ\u200bꦧꦺꦤ꧀ꦗꦶꦁ\u200bꦱꦒꦼꦢ꧀\u200bꦝꦠꦼꦁ꧉"
+    jv-Latn/pujl:
+      text: Kula saged dhateng bénjing.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: saged, lexeme: saged}, {surface: dhateng, lexeme: dhateng.come}, {surface: bénjing, lexeme: benjing}]
+      reverse: |-
+        Kula saged dhateng bénjing.
+        Bénjing kula saged dhateng.
+        Kula bénjing saged dhateng.
+  translations:
+    en: I can come tomorrow.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.49
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦏꦸꦢꦸ\u200bꦩꦸꦭꦶꦃ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦏꦸꦢꦸ, lexeme: kudu, readings: {pujl: kudu}}, {surface: ꦩꦸꦭꦶꦃ, lexeme: mulih, readings: {pujl: mulih}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦏꦸꦢꦸ\u200bꦩꦸꦭꦶꦃ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké kudu mulih.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: kudu, lexeme: kudu}, {surface: mulih, lexeme: mulih}]
+      reverse: Dhèwèké kudu mulih.
+  translations:
+    en: (He|She) (has to|must|needs to) go home.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.50
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦩꦤ꧀ꦠꦸꦏ꧀꧈"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦏꦼꦢꦃ, lexeme: kedah, readings: {pujl: kedah}}, {surface: ꦩꦤ꧀ꦠꦸꦏ꧀, lexeme: mantuk, readings: {pujl: mantuk}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦩꦤ꧀ꦠꦸꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Piyambakipun kedah mantuk.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: kedah, lexeme: kedah}, {surface: mantuk, lexeme: mantuk}]
+      reverse: Piyambakipun kedah mantuk.
+  translations:
+    en: (He|She) (has to|must|needs to) go home.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.51
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦺꦴꦮꦺ\u200bꦏꦸꦢꦸ\u200bꦩꦔꦤ꧀꧈"
+      tokens: [{surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦏꦸꦢꦸ, lexeme: kudu, readings: {pujl: kudu}}, {surface: ꦩꦔꦤ꧀, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}], readings: {
+            pujl: mangan}}]
+      reverse: "ꦏꦺꦴꦮꦺ\u200bꦏꦸꦢꦸ\u200bꦩꦔꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kowé kudu mangan.
+      tokens: [{surface: Kowé, lexeme: kowe}, {surface: kudu, lexeme: kudu}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}]
+      reverse: Kowé kudu mangan.
+  translations:
+    en: You (must|have to|need to|should) eat.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.52
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦤꦼꦝ꧉"
+      tokens: [{surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦏꦼꦢꦃ, lexeme: kedah, readings: {pujl: kedah}}, {surface: ꦤꦼꦝ, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}],
+          readings: {pujl: nedha}}]
+      reverse: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦤꦼꦝ꧉"
+    jv-Latn/pujl:
+      text: Sampéyan kedah nedha.
+      tokens: [{surface: Sampéyan, lexeme: sampeyan}, {surface: kedah, lexeme: kedah}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}]
+      reverse: Sampéyan kedah nedha.
+  translations:
+    en: You (must|have to|need to|should) eat.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.53
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦝꦲꦂ꧉"
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦏꦼꦢꦃ, lexeme: kedah, readings: {pujl: kedah}}, {surface: ꦝꦲꦂ, lexemes: [{lexeme: av}, {lexeme: dhahar,
+              base: true}], readings: {pujl: dhahar}}]
+      reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦝꦲꦂ꧉"
+    jv-Latn/pujl:
+      text: Panjenengan kedah dhahar.
+      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: kedah, lexeme: kedah}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
+      reverse: Panjenengan kedah dhahar.
+  translations:
+    en: You (must|have to|need to|should) eat.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.54
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦒꦼꦊꦩ꧀\u200bꦭꦸꦔ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦒꦼꦊꦩ꧀, lexeme: gelem, readings: {pujl: gelem}}, {surface: ꦭꦸꦔ, lexeme: lunga,
+          readings: {pujl: lunga}}]
+      reverse: "ꦲꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦒꦼꦊꦩ꧀\u200bꦭꦸꦔ꧉"
+    jv-Latn/pujl:
+      text: Aku ora gelem lunga.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: ora, lexeme: ora}, {surface: gelem, lexeme: gelem}, {surface: lunga, lexeme: lunga}]
+      reverse: Aku ora gelem lunga.
+  translations:
+    en: I (don't|do not) want to go.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.55
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦥꦸꦫꦸꦤ꧀\u200bꦏꦼꦱꦃ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀, lexeme: mboten, readings: {pujl: mboten}}, {surface: ꦥꦸꦫꦸꦤ꧀, lexeme: purun, readings: {pujl: purun}}, {surface: ꦏꦼꦱꦃ,
+          lexeme: kesah, readings: {pujl: kesah}}]
+      reverse: "ꦏꦸꦭ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦥꦸꦫꦸꦤ꧀\u200bꦏꦼꦱꦃ꧉"
+    jv-Latn/pujl:
+      text: Kula mboten purun kesah.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: mboten, lexeme: mboten}, {surface: purun, lexeme: purun}, {surface: kesah, lexeme: kesah}]
+      reverse: Kula mboten purun kesah.
+  translations:
+    en: I (don't|do not) want to go.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.56
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦝꦶꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦒꦼꦊꦩ꧀\u200bꦩꦔꦤ꧀꧈"
+      tokens: [{surface: ꦲꦝꦶꦏꦸ, lexemes: [{lexeme: adhi, surface: ꦲꦝꦶ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: adhiku}}, {surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦒꦼꦊꦩ꧀,
+          lexeme: gelem, readings: {pujl: gelem}}, {surface: ꦩꦔꦤ꧀, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}], readings: {pujl: mangan}}]
+      reverse: "ꦲꦝꦶꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦒꦼꦊꦩ꧀\u200bꦩꦔꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Adhiku ora gelem mangan.
+      tokens: [{surface: Adhiku, lexemes: [{lexeme: adhi, surface: Adhi, base: true}, {lexeme: ku, surface: ku}]}, {surface: ora, lexeme: ora}, {surface: gelem, lexeme: gelem}, {surface: mangan, lexemes: [
+            {lexeme: av}, {lexeme: mangan, base: true}]}]
+      reverse: Adhiku ora gelem mangan.
+  translations:
+    en: My (younger|little) (brother|sister) (doesn't|does not|won't|will not) (want to |)eat.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.57
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦥꦸꦫꦸꦤ꧀\u200bꦤꦼꦝ꧉"
+      tokens: [{surface: ꦲꦝꦶ, lexeme: adhi, readings: {pujl: adhi}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀, lexeme: mboten, readings: {pujl: mboten}}, {surface: ꦥꦸꦫꦸꦤ꧀,
+          lexeme: purun, readings: {pujl: purun}}, {surface: ꦤꦼꦝ, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}], readings: {pujl: nedha}}]
+      reverse: "ꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦥꦸꦫꦸꦤ꧀\u200bꦤꦼꦝ꧉"
+    jv-Latn/pujl:
+      text: Adhi kula mboten purun nedha.
+      tokens: [{surface: Adhi, lexeme: adhi}, {surface: kula, lexeme: kula}, {surface: mboten, lexeme: mboten}, {surface: purun, lexeme: purun}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha,
+              base: true}]}]
+      reverse: Adhi kula mboten purun nedha.
+  translations:
+    en: My (younger|little) (brother|sister) (doesn't|does not|won't|will not) (want to |)eat.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.58
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦂꦱ\u200bꦝꦲꦂ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦏꦼꦂꦱ, lexeme: kersa, readings: {pujl: kersa}}, {
+          surface: ꦝꦲꦂ, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
+      reverse: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦂꦱ\u200bꦝꦲꦂ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦂꦱ\u200bꦝꦲꦂ꧉"
+    jv-Latn/pujl:
+      text: Apa panjenengan kersa dhahar?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: kersa, lexeme: kersa}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
+      reverse: |-
+        Apa panjenengan kersa dhahar?
+        Panjenengan kersa dhahar?
+  translations:
+    en: (Would you like to eat|Do you want to eat|Would you like something to eat)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.59
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦂꦱ\u200bꦝꦲꦂ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦏꦼꦂꦱ, lexeme: kersa, readings: {pujl: kersa}},
+        {surface: ꦝꦲꦂ, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦂꦱ\u200bꦝꦲꦂ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦂꦱ\u200bꦝꦲꦂ꧉"
+    jv-Latn/pujl:
+      text: Punapa panjenengan kersa dhahar?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: kersa, lexeme: kersa}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
+      reverse: |-
+        Punapa panjenengan kersa dhahar?
+        Panjenengan kersa dhahar?
+  translations:
+    en: (Would you like to eat|Do you want to eat|Would you like something to eat)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.60
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦲꦺꦴꦫ\u200bꦏꦼꦂꦱ\u200bꦱꦫꦺ꧉"
+      tokens: [{surface: ꦱꦶꦩ꧀ꦧꦃ, lexeme: simbah, readings: {pujl: simbah}}, {surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦏꦼꦂꦱ, lexeme: kersa, readings: {pujl: kersa}}, {surface: ꦱꦫꦺ, lexeme: sare,
+          readings: {pujl: saré}}]
+      reverse: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦲꦺꦴꦫ\u200bꦏꦼꦂꦱ\u200bꦱꦫꦺ꧉"
+    jv-Latn/pujl:
+      text: Simbah ora kersa saré.
+      tokens: [{surface: Simbah, lexeme: simbah}, {surface: ora, lexeme: ora}, {surface: kersa, lexeme: kersa}, {surface: saré, lexeme: sare}]
+      reverse: Simbah ora kersa saré.
+  translations:
+    en: (Grandma|Grandpa|Grandmother|Grandfather) (doesn't|does not|won't|will not) (want to |)sleep.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.61
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦏꦼꦂꦱ\u200bꦱꦫꦺ꧉"
+      tokens: [{surface: ꦱꦶꦩ꧀ꦧꦃ, lexeme: simbah, readings: {pujl: simbah}}, {surface: ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀, lexeme: mboten, readings: {pujl: mboten}}, {surface: ꦏꦼꦂꦱ, lexeme: kersa, readings: {pujl: kersa}}, {surface: ꦱꦫꦺ,
+          lexeme: sare, readings: {pujl: saré}}]
+      reverse: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦏꦼꦂꦱ\u200bꦱꦫꦺ꧉"
+    jv-Latn/pujl:
+      text: Simbah mboten kersa saré.
+      tokens: [{surface: Simbah, lexeme: simbah}, {surface: mboten, lexeme: mboten}, {surface: kersa, lexeme: kersa}, {surface: saré, lexeme: sare}]
+      reverse: Simbah mboten kersa saré.
+  translations:
+    en: (Grandma|Grandpa|Grandmother|Grandfather) (doesn't|does not|won't|will not) (want to |)sleep.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.62
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦪꦺꦤ꧀\u200bꦲꦸꦢꦤ꧀\u200c\u200bꦲꦏꦸ\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦲꦺꦴꦩꦃ꧉"
+      tokens: [{surface: ꦪꦺꦤ꧀, lexeme: yen, readings: {pujl: yèn}}, {surface: "ꦲꦸꦢꦤ꧀\u200c", lexeme: udan, readings: {pujl: udan}}, {surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦤ, lexeme: ana,
+          readings: {pujl: ana}}, {surface: ꦲꦶꦁ, lexeme: ing, readings: {pujl: ing}}, {surface: ꦲꦺꦴꦩꦃ, lexeme: omah, readings: {pujl: omah}}]
+      reverse: "ꦪꦺꦤ꧀\u200bꦲꦸꦢꦤ꧀\u200c\u200bꦲꦏꦸ\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦲꦺꦴꦩꦃ꧉\nꦪꦺꦤ꧀\u200bꦲꦸꦢꦤ꧀\u200c\u200bꦲꦏꦸ\u200bꦲꦶꦁ\u200bꦲꦺꦴꦩꦃ꧉"
+    jv-Latn/pujl:
+      text: Yèn udan, aku ana ing omah.
+      tokens: [{surface: Yèn, lexeme: yen}, {surface: udan, lexeme: udan}, {surface: aku, lexeme: aku}, {surface: ana, lexeme: ana}, {surface: ing, lexeme: ing}, {surface: omah, lexeme: omah}]
+      reverse: |-
+        Yèn udan, aku ana ing omah.
+        Yèn udan, aku ing omah.
+  translations:
+    en: If it rains, I('ll| will) (stay|be) (at home|home).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.63
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦼꦤꦮꦶ\u200bꦗꦮꦃ꧈ ꦏꦸꦭ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦒꦿꦶꦪ꧉"
+      tokens: [{surface: ꦩꦼꦤꦮꦶ, lexeme: menawi, readings: {pujl: menawi}}, {surface: ꦗꦮꦃ, lexeme: jawah, readings: {pujl: jawah}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀,
+          lexeme: wonten, readings: {pujl: wonten}}, {surface: ꦲꦶꦁ, lexeme: ing, readings: {pujl: ing}}, {surface: ꦒꦿꦶꦪ, lexeme: griya, readings: {pujl: griya}}]
+      reverse: "ꦩꦼꦤꦮꦶ\u200bꦗꦮꦃ꧈ ꦏꦸꦭ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦒꦿꦶꦪ꧉\nꦩꦼꦤꦮꦶ\u200bꦗꦮꦃ꧈ ꦏꦸꦭ\u200bꦲꦶꦁ\u200bꦒꦿꦶꦪ꧉"
+    jv-Latn/pujl:
+      text: Menawi jawah, kula wonten ing griya.
+      tokens: [{surface: Menawi, lexeme: menawi}, {surface: jawah, lexeme: jawah}, {surface: kula, lexeme: kula}, {surface: wonten, lexeme: wonten}, {surface: ing, lexeme: ing}, {surface: griya, lexeme: griya}]
+      reverse: |-
+        Menawi jawah, kula wonten ing griya.
+        Menawi jawah, kula ing griya.
+  translations:
+    en: If it rains, I('ll| will) (stay|be) (at home|home).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.64
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦪꦺꦤ꧀\u200bꦏꦺꦴꦮꦺ\u200bꦏꦼꦱꦼꦭ꧀\u200c\u200bꦏꦺꦴꦮꦺ\u200bꦏꦸꦢꦸ\u200bꦠꦸꦫꦸ꧉"
+      tokens: [{surface: ꦪꦺꦤ꧀, lexeme: yen, readings: {pujl: yèn}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: "ꦏꦼꦱꦼꦭ꧀\u200c", lexeme: kesel, readings: {pujl: kesel}}, {surface: ꦏꦺꦴꦮꦺ,
+          lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦏꦸꦢꦸ, lexeme: kudu, readings: {pujl: kudu}}, {surface: ꦠꦸꦫꦸ, lexeme: turu, readings: {pujl: turu}}]
+      reverse: "ꦪꦺꦤ꧀\u200bꦏꦺꦴꦮꦺ\u200bꦏꦼꦱꦼꦭ꧀\u200c\u200bꦏꦺꦴꦮꦺ\u200bꦏꦸꦢꦸ\u200bꦠꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Yèn kowé kesel, kowé kudu turu.
+      tokens: [{surface: Yèn, lexeme: yen}, {surface: kowé, lexeme: kowe}, {surface: kesel, lexeme: kesel}, {surface: kowé, lexeme: kowe}, {surface: kudu, lexeme: kudu}, {surface: turu, lexeme: turu}]
+      reverse: Yèn kowé kesel, kowé kudu turu.
+  translations:
+    en: If you('re| are) tired, you (must|have to|should|need to) (sleep|go to sleep|get some sleep).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.65
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦼꦤꦮꦶ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦪꦃ꧈ ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦠꦶꦊꦩ꧀꧈"
+      tokens: [{surface: ꦩꦼꦤꦮꦶ, lexeme: menawi, readings: {pujl: menawi}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦱꦪꦃ, lexeme: sayah, readings: {pujl: sayah}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀,
+          lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦏꦼꦢꦃ, lexeme: kedah, readings: {pujl: kedah}}, {surface: ꦠꦶꦊꦩ꧀, lexeme: tilem, readings: {pujl: tilem}}]
+      reverse: "ꦩꦼꦤꦮꦶ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦪꦃ꧈ ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦠꦶꦊꦩ꧀꧈"
+    jv-Latn/pujl:
+      text: Menawi sampéyan sayah, sampéyan kedah tilem.
+      tokens: [{surface: Menawi, lexeme: menawi}, {surface: sampéyan, lexeme: sampeyan}, {surface: sayah, lexeme: sayah}, {surface: sampéyan, lexeme: sampeyan}, {surface: kedah, lexeme: kedah}, {surface: tilem,
+          lexeme: tilem}]
+      reverse: Menawi sampéyan sayah, sampéyan kedah tilem.
+  translations:
+    en: If you('re| are) tired, you (must|have to|should|need to) (sleep|go to sleep|get some sleep).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.66
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦼꦤꦮꦶ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦪꦃ꧈ ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦱꦫꦺ꧉"
+      tokens: [{surface: ꦩꦼꦤꦮꦶ, lexeme: menawi, readings: {pujl: menawi}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦱꦪꦃ, lexeme: sayah, readings: {pujl: sayah}},
+        {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦏꦼꦢꦃ, lexeme: kedah, readings: {pujl: kedah}}, {surface: ꦱꦫꦺ, lexeme: sare, readings: {pujl: saré}}]
+      reverse: "ꦩꦼꦤꦮꦶ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦪꦃ꧈ ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦼꦢꦃ\u200bꦱꦫꦺ꧉"
+    jv-Latn/pujl:
+      text: Menawi panjenengan sayah, panjenengan kedah saré.
+      tokens: [{surface: Menawi, lexeme: menawi}, {surface: panjenengan, lexeme: panjenengan}, {surface: sayah, lexeme: sayah}, {surface: panjenengan, lexeme: panjenengan}, {surface: kedah, lexeme: kedah},
+        {surface: saré, lexeme: sare}]
+      reverse: Menawi panjenengan sayah, panjenengan kedah saré.
+  translations:
+    en: If you('re| are) tired, you (must|have to|should|need to) (sleep|go to sleep|get some sleep).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.67
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦩꦔꦤ꧀\u200bꦲꦩꦂꦒ\u200bꦲꦏꦸ\u200bꦭꦫ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦩꦔꦤ꧀, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}], readings: {
+            pujl: mangan}}, {surface: ꦲꦩꦂꦒ, lexeme: amarga, readings: {pujl: amarga}}, {surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦭꦫ, lexeme: lara, readings: {pujl: lara}}]
+      reverse: "ꦲꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦩꦔꦤ꧀\u200bꦲꦩꦂꦒ\u200bꦲꦏꦸ\u200bꦭꦫ꧉"
+    jv-Latn/pujl:
+      text: Aku ora mangan amarga aku lara.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: ora, lexeme: ora}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}, {surface: amarga, lexeme: amarga}, {surface: aku, lexeme: aku},
+        {surface: lara, lexeme: lara}]
+      reverse: Aku ora mangan amarga aku lara.
+  translations:
+    en: I('m| am) not eating because I('m| am) (ill|sick|unwell).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.68
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦤꦼꦝ\u200bꦲꦩꦂꦒꦶ\u200bꦏꦸꦭ\u200bꦱꦏꦶꦠ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀, lexeme: mboten, readings: {pujl: mboten}}, {surface: ꦤꦼꦝ, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}],
+          readings: {pujl: nedha}}, {surface: ꦲꦩꦂꦒꦶ, lexeme: amargi, readings: {pujl: amargi}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦏꦶꦠ꧀, lexeme: sakit, readings: {pujl: sakit}}]
+      reverse: "ꦏꦸꦭ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦤꦼꦝ\u200bꦲꦩꦂꦒꦶ\u200bꦏꦸꦭ\u200bꦱꦏꦶꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula mboten nedha amargi kula sakit.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: mboten, lexeme: mboten}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}, {surface: amargi, lexeme: amargi}, {surface: kula,
+          lexeme: kula}, {surface: sakit, lexeme: sakit}]
+      reverse: Kula mboten nedha amargi kula sakit.
+  translations:
+    en: I('m| am) not eating because I('m| am) (ill|sick|unwell).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.69
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦩꦸꦭꦶꦃ\u200bꦲꦩꦂꦒ\u200bꦲꦸꦢꦤ꧀꧈"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦩꦸꦭꦶꦃ, lexeme: mulih, readings: {pujl: mulih}}, {surface: ꦲꦩꦂꦒ, lexeme: amarga, readings: {pujl: amarga}}, {surface: ꦲꦸꦢꦤ꧀,
+          lexeme: udan, readings: {pujl: udan}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦩꦸꦭꦶꦃ\u200bꦲꦩꦂꦒ\u200bꦲꦸꦢꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Dhèwèké mulih amarga udan.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: mulih, lexeme: mulih}, {surface: amarga, lexeme: amarga}, {surface: udan, lexeme: udan}]
+      reverse: Dhèwèké mulih amarga udan.
+  translations:
+    en: |-
+      He's going home because it's raining.
+      (He|She) ('s going|is going|goes|went) home because (it's|it is|it was) raining.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.70
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦩꦤ꧀ꦠꦸꦏ꧀\u200bꦲꦩꦂꦒꦶ\u200bꦗꦮꦃ꧉"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦩꦤ꧀ꦠꦸꦏ꧀, lexeme: mantuk, readings: {pujl: mantuk}}, {surface: ꦲꦩꦂꦒꦶ, lexeme: amargi, readings: {
+            pujl: amargi}}, {surface: ꦗꦮꦃ, lexeme: jawah, readings: {pujl: jawah}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦩꦤ꧀ꦠꦸꦏ꧀\u200bꦲꦩꦂꦒꦶ\u200bꦗꦮꦃ꧉"
+    jv-Latn/pujl:
+      text: Piyambakipun mantuk amargi jawah.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: mantuk, lexeme: mantuk}, {surface: amargi, lexeme: amargi}, {surface: jawah, lexeme: jawah}]
+      reverse: Piyambakipun mantuk amargi jawah.
+  translations:
+    en: |-
+      He's going home because it's raining.
+      (He|She) ('s going|is going|goes|went) home because (it's|it is|it was) raining.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.71
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦲꦉꦥ꧀\u200bꦭꦸꦔ꧈ ꦤꦔꦶꦁ\u200bꦲꦸꦢꦤ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦭꦸꦔ, lexeme: lunga, readings: {pujl: lunga}}, {surface: ꦤꦔꦶꦁ, lexeme: nanging,
+          readings: {pujl: nanging}}, {surface: ꦲꦸꦢꦤ꧀, lexeme: udan, readings: {pujl: udan}}]
+      reverse: "ꦲꦏꦸ\u200bꦲꦉꦥ꧀\u200bꦭꦸꦔ꧈ ꦤꦔꦶꦁ\u200bꦲꦸꦢꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku arep lunga, nanging udan.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: arep, lexeme: arep}, {surface: lunga, lexeme: lunga}, {surface: nanging, lexeme: nanging}, {surface: udan, lexeme: udan}]
+      reverse: Aku arep lunga, nanging udan.
+  translations:
+    en: I (want to|wanted to|was going to|'m going to|am going to) go, but (it's|it is|it was) raining.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.72
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦧꦝꦺ\u200bꦏꦼꦱꦃ꧈ ꦤꦔꦶꦁ\u200bꦗꦮꦃ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦤꦔꦶꦁ, lexeme: nanging,
+          readings: {pujl: nanging}}, {surface: ꦗꦮꦃ, lexeme: jawah, readings: {pujl: jawah}}]
+      reverse: "ꦏꦸꦭ\u200bꦧꦝꦺ\u200bꦏꦼꦱꦃ꧈ ꦤꦔꦶꦁ\u200bꦗꦮꦃ꧉"
+    jv-Latn/pujl:
+      text: Kula badhé kesah, nanging jawah.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: badhé, lexeme: badhe}, {surface: kesah, lexeme: kesah}, {surface: nanging, lexeme: nanging}, {surface: jawah, lexeme: jawah}]
+      reverse: Kula badhé kesah, nanging jawah.
+  translations:
+    en: I (want to|wanted to|was going to|'m going to|am going to) go, but (it's|it is|it was) raining.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.73
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦧꦶꦱ\u200bꦩꦕ꧈ ꦤꦔꦶꦁ\u200bꦲꦺꦴꦫ\u200bꦧꦶꦱ\u200bꦤꦸꦭꦶꦱ꧀꧈"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦧꦶꦱ, lexeme: bisa, readings: {pujl: bisa}}, {surface: ꦩꦕ, lexemes: [{lexeme: av}, {lexeme: maca, base: true}], readings: {
+            pujl: maca}}, {surface: ꦤꦔꦶꦁ, lexeme: nanging, readings: {pujl: nanging}}, {surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦧꦶꦱ, lexeme: bisa, readings: {pujl: bisa}}, {surface: ꦤꦸꦭꦶꦱ꧀,
+          lexemes: [{lexeme: av}, {lexeme: nulis, base: true}], readings: {pujl: nulis}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦧꦶꦱ\u200bꦩꦕ꧈ ꦤꦔꦶꦁ\u200bꦲꦺꦴꦫ\u200bꦧꦶꦱ\u200bꦤꦸꦭꦶꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Dhèwèké bisa maca, nanging ora bisa nulis.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: bisa, lexeme: bisa}, {surface: maca, lexemes: [{lexeme: av}, {lexeme: maca, base: true}]}, {surface: nanging, lexeme: nanging}, {surface: ora,
+          lexeme: ora}, {surface: bisa, lexeme: bisa}, {surface: nulis, lexemes: [{lexeme: av}, {lexeme: nulis, base: true}]}]
+      reverse: Dhèwèké bisa maca, nanging ora bisa nulis.
+  translations:
+    en: (He|She) can read, but (he|she) (can't|cannot|can not) write.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u09.74
+  node: jv.u09.because
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦱꦒꦼꦢ꧀\u200bꦩꦲꦺꦴꦱ꧀\u200c\u200bꦤꦔꦶꦁ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦱꦒꦼꦢ꧀\u200bꦚꦼꦫꦠ꧀꧈"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦱꦒꦼꦢ꧀, lexeme: saged, readings: {pujl: saged}}, {surface: "ꦩꦲꦺꦴꦱ꧀\u200c", lexemes: [{lexeme: av}, {lexeme: maos,
+              base: true}], readings: {pujl: maos}}, {surface: ꦤꦔꦶꦁ, lexeme: nanging, readings: {pujl: nanging}}, {surface: ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀, lexeme: mboten, readings: {pujl: mboten}}, {surface: ꦱꦒꦼꦢ꧀, lexeme: saged,
+          readings: {pujl: saged}}, {surface: ꦚꦼꦫꦠ꧀, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}], readings: {pujl: nyerat}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦱꦒꦼꦢ꧀\u200bꦩꦲꦺꦴꦱ꧀\u200c\u200bꦤꦔꦶꦁ\u200bꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀\u200bꦱꦒꦼꦢ꧀\u200bꦚꦼꦫꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Piyambakipun saged maos, nanging mboten saged nyerat.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: saged, lexeme: saged}, {surface: maos, lexemes: [{lexeme: av}, {lexeme: maos, base: true}]}, {surface: nanging, lexeme: nanging},
+        {surface: mboten, lexeme: mboten}, {surface: saged, lexeme: saged}, {surface: nyerat, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}]}]
+      reverse: Piyambakipun saged maos, nanging mboten saged nyerat.
+  translations:
+    en: (He|She) can read, but (he|she) (can't|cannot|can not) write.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
 stories:
 - id: jv.story.u09
   node: jv.u09.story

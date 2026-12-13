@@ -60,3 +60,30 @@ def test_uz_gates_need_a_sentence_per_target_and_direction(core_cli: CoreCli) ->
     k = next(x for x in main.rules if x.atom == "lexeme:dat|after.endsIn=k")
     # mushuk: a word the track's paradigms take -ka on that no lesson writes with it.
     assert "lexeme:mushuk" in k.new
+
+
+def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
+    """A voice prefix has no form before a verb with no voice (lunga, turu: the allomorph
+    `none`): a gap, which no word writes and no gate asks for. Every other allomorph and the
+    nasal's branches stand on two words of each track."""
+    from nabu.gates import measure
+
+    _diags, compiled = compiled_course(core_cli, "jv")
+    assert compiled is not None and compiled.tokens is not None
+    r = report("jv", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
+    assert r.tracks == [MAIN, "closed-first"]
+    voices = ("av", "di", "dipun", "dak", "kok")
+    assert r.gaps == {f"lexeme:{v}|before.class=no-voice" for v in voices}
+    for kind, atoms in r.atoms.items():
+        for atom in atoms:
+            want = ("gap",) if kind == "allomorph" and atom in r.gaps else ("ok", "-")
+            for track in r.tracks:
+                assert r.status(kind, atom, track) in want, (kind, atom, track)
+    needs = measure(r, compiled.lexicon, None)
+    for t in needs.tracks:
+        gated = {x.atom for x in t.rules}
+        assert not gated & r.gaps
+        # The active prefix on a verb a track writes only in the passive: its branch by the
+        # verb's first sound.
+        assert {f"rule:jv-nasal|{b}" for b in "bdgkpst"} <= gated
+        assert "lexeme:av|before.class=bare-active" in gated

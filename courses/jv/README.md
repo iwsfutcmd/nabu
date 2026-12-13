@@ -35,8 +35,8 @@ definitions):
 - **Every speech level.** Javanese says a thing differently to a friend and to an elder: ngoko lugu (plain), ngoko alus
   (plain, honouring the one spoken of), krama lugu (polite) and krama alus (polite, honouring the other and humbling
   oneself). A sentence is written once by its meaning and spelled in each level it is taught in; its `register` tags
-  are every level it is right in, and a prompt into Javanese says which (ADR 0175: 849 sentences are right in two
-  levels, 431 in one, 15 in all four). The levels come in together from unit 1, never ngoko first.
+  are every level it is right in, and a prompt into Javanese says which (ADR 0175: 869 sentences are right in two
+  levels, 441 in one, 15 in all four). The levels come in together from unit 1, never ngoko first.
 - **Voices, not tenses.** A verb takes the active's nasal prefix (maca, nulis) or a passive's (diwaca, dipunwaos,
   dakwaca, kokwaca); time and aspect are words (wis, lagi, arep; sampun, saweg, badhé). Unit 8 teaches the passive.
 - **No gender, no person on the verb.** Javanese marks neither: no `persons` tags. English accept sets give he, she and
@@ -96,21 +96,35 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
 | u05 | My day | getting up, bathing (adus, siram), night, going, studying, already and not yet |
 | u06 | At the market | the numbers in ngoko and krama, how many, buying, the price, paying |
 | u07 | Plans | when, with whom, coming back, the weather |
-| u08 | Done to it | the active prefix, fetching and sending, the passive di- and dipun-, dak- and kok- |
+| u08 | Done to it | the active prefix, fetching and sending, the passive di- and dipun-, dak- and kok-; verbs met in the passive alone (methik, nyimpen, nggoreng …), whose active a gate asks |
 | u09 | Asking and telling | asking, knowing, can and must, because |
 | u10 | A visit | at the door (kula nuwun, mangga), visiting, offering, taking leave |
 
 **Grammar words first** (ADR 0162; docs/rules/jv-closed.md): cf01 to cf11 teach the pronouns in every level, the
 demonstratives, the possessives, where and the prepositions, going and coming, the aspect words and negation, the
 numbers, the time words, can and must, the passive's prefixes and the conjunctions over few open words (48 lessons,
-404 sentences, no stories); cv01 to cv08 then teach the main track's vocabulary with its lessons and stories (47
-lessons, 401 sentences, 8 stories).
+404 sentences, no stories); cv01 to cv08 then teach the main track's vocabulary with its lessons and stories (48
+lessons, 416 sentences, 8 stories).
 
 **Aksara Jawa** (units/abc.yaml, ADR 0088, 0133): six lessons, 33 letters and signs: the carakan in its order (ha na
 ca ra ka …) over four, with suku, wulu, taling and pangkon among them; then taling tarung, pepet, cecak, layar and
 wignyan; then cakra, keret, pa cerek and nga lelet. Each sign is taught on ꦏ and found in words wherever it stands; a
 pasangan is read as its letters. The profile's `scriptTrack.marks` names the sandhangan for the track alone, so grading never takes a
 vowel sign for a mark.
+
+## Gate sentences
+
+The course finishes learning by gates (ADR 0173): 760 sentences no lesson shows, 326 on the main track and 434 on the
+closed-first track (258 in its closed phase, 176 in its vocabulary units), each on its unit's last lesson. Each says
+with words the track has taught something no lesson, story line or other gate says, in each level it is right in. They
+ask what a learner can only show by using it on something new: every closed word (the pronouns, the numbers, the
+demonstratives, the conjunctions) in a sentence of its own; the voices on verbs no lesson writes with them (the
+nasal prefix on methik, nyimpen, ngethok, mbuwang, njaluk, nggoreng, masak and nampa, which the lessons write only in
+the passive; di-, dipun-, dak- and kok- on others); -é, -ipun, -ku and -mu on nouns no lesson writes with them; and the
+aksara's spelling rules on words written that way for the first time (a consonant before a suffix, a vowel sign, the
+nasal before a stop at a word's start). `cd pipeline && uv run nabu gates ../courses/jv` measures the pool; the
+compiler's `gate.missing` finds none short. The generator writes them from its `specs/gates/<unit>.txt` (one line a
+sentence, as a lesson's; `llm:claude@jv-gates-v1`, status draft).
 
 ## Audio
 

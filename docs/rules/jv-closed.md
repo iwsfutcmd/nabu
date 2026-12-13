@@ -27,7 +27,7 @@
 ## The track
 
 `courses/jv/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/jv/units/cf01.yaml` …
-`cf11.yaml`), 48 lessons and 404 sentences, no stories. Written by the course's generator (reference library:
+`cf11.yaml`), 48 lessons and 404 sentences, no stories, and 258 gate sentences (ADR 0173). Written by the course's generator (reference library:
 `nabu/notes/jv/generator`: `gen.py <repo> closed-first` over `specs/cf01.txt` … `cf11.txt`, one line a sentence,
 written once by its concepts and spelled in each level it is taught in), which asks @nabu/core for every word
 (`realise-token`, `spell`) before it writes a unit. Every unit teaches its words in ngoko and krama together: a lesson
@@ -47,8 +47,8 @@ that brings in aku brings in kula.
 | cf10 | the bare active (tuku, tumbas); the passive di- (ngoko) and dipun- (krama); dak-, done by me, and kok-, done by you (ngoko) |
 | cf11 | and (lan), but (nanging), or (utawa, utawi), also (uga, ugi); because (amarga, amargi), if (yèn, menawi), then (banjur, lajeng); very (banget, sanget), only (mung, namung); who, which (sing, ingkang); for (kanggo, kangge) |
 
-Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 47 lessons and 401 sentences, the
-main track's lessons, each with the main track's story: cv01 greetings and the family (most of u01's lessons and
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units, 48 lessons, 416 sentences and 176 gate
+sentences, the main track's lessons, each with the main track's story: cv01 greetings and the family (most of u01's lessons and
 u02's, u02's story), cv02 food and drink (u03), cv03 home and town (u04), cv04 the day (u05), cv05 the market (u06), cv06 plans
 (u07), cv07 done to it (u08), cv08 asking and telling and a visit (u09's and u10's lessons, u10's story).
 

@@ -1055,8 +1055,9 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
 (2002) and the voices against Wedhawati et al. (2001). No one who speaks Javanese has read it yet. Check first:
 
 1. **Each sentence's speech levels.** A sentence is written once by its meaning and spelled in each level; its
-   `register` tags are the levels it is right in (432 krama lugu and alus, 401 ngoko lugu and alus, 135 ngoko lugu
-   alone, 106 krama lugu alone, 97 krama alus alone, 93 ngoko alus alone, 15 in all four). A line that honours no one
+   `register` tags are the levels it is right in (446 krama lugu and alus, 407 ngoko lugu and alus, 145 ngoko lugu
+   alone, 106 krama lugu alone, 97 krama alus alone, 93 ngoko alus alone, 14 ngoko alus and krama alus, 2 ngoko lugu
+   and krama lugu, 15 in all four; the gate sentences beside them). A line that honours no one
    was taken to be the same in ngoko alus as in ngoko lugu and in krama alus as in krama lugu, unless it names an
    elder (bapak, ibu, simbah, pak, bu): check that rule, and every sentence tagged with one level only. The Data page
    (debug mode, `#/jv/jv-Latn.pujl/data`) finds a sentence by its tag (`register=krama-alus`).
@@ -1092,3 +1093,8 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
 10. **Left out** for a later pass (docs/rules/jv.md, docs/rules/jv-closed.md): the suffixes -i, -aké, -an and -a; ka-
     and -in-; krama madya; dialects (ADR 0174, question 4); Tradisional (question 1).
 11. **No audio.** No voice reads the course; there are no listening or speaking cards (ADR 0174, question 3).
+12. **The gate sentences** (760, ADR 0173; jv/README.md, "Gate sentences"): sentences no lesson shows, which a learner
+    is asked once the words in them are learned. Each should be something a speaker would say, in the level it is
+    tagged with. Check first the actives of the verbs the lessons write only in the passive (Budi methik kembang, Sari
+    njaluk teh, Ibu nggoreng gedhang), the numbers standing after their noun (Anaké Bu Wulan telu: Mrs Wulan has
+    three children) and the questions with an object last (Kowé nggoreng apa?).

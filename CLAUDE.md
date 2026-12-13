@@ -991,6 +991,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Every unit, the lexicon and conformance/realise-jv.json, spell-jv.json are the generator's (library:
   `nabu/notes/jv/generator`: `gen.py <repo>` over specs/*.txt; `build_lex.py`, `vectors.py`). Edit the specs and run
   it, or edit the YAML directly (then the specs are stale: say so in the library).
+- Gate sentences (ADR 0173) from the start: 326 on the main track, 434 on the closed-first, the generator's
+  specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
+  The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s
+  branches). A voice's `none` before a no-voice verb is a gap (core `atomInventory`'s `gaps`): never gated. A bound
+  lexeme writes through its `allomorphs` (ku, mu: one each), or it is taken for a zero.
 
 ## Word parts notes (see docs/adr/0152)
 - Two cards ask a word by its parts: `parts-whole` (the sentence with the word left out, its own word and its forms

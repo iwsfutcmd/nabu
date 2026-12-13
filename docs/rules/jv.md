@@ -13,15 +13,15 @@
 
 ## Counts
 
-- 399 lexemes (lexicons/jv/lexemes.yaml): 116 nouns, 90 verbs, 40 adjectives, 34 adverbs, 20 names, 20 numerals, 16
+- 407 lexemes (lexicons/jv/lexemes.yaml): 116 nouns, 98 verbs, 40 adjectives, 34 adverbs, 20 names, 20 numerals, 16
   pronouns, 13 interjections, 9 auxiliaries, 9 prepositions, 8 particles, 7 determiners, 4 subordinators and 4
   coordinators. 9 bound lexemes: the active's nasal prefix `av`, the passives `di`, `dipun`, `dak` and `kok`, the
   definite `e` and `ipun`, the possessors `ku` and `mu`. 8 phrases (`lexemes:` of free words, ADR 0170: matur nuwun,
   sugeng énjing …). One entry lists a form the rules do not give (adol's passive stem dol, `status: listed`).
-- A speech level on 300 lexemes (`Polite`: 132 ngoko, 134 krama, 30 krama inggil, 4 krama andhap), the others said in
-  all four; 140 concepts link 299 of them (concept:eat: mangan, nedha, dhahar).
-- 1,295 sentences and 111 story lines in 30 units; the compiler's token check realises and spells all 4,684 word
-  tokens of each orthography (`form.unaccounted`: none).
+- A speech level on 304 lexemes (`Polite`: 134 ngoko, 136 krama, 30 krama inggil, 4 krama andhap), the others said in
+  all four; 142 concepts link 303 of them (concept:eat: mangan, nedha, dhahar).
+- 1,325 sentences, 760 gate sentences (ADR 0173) and 111 story lines in 30 units; the compiler's token check realises
+  and spells all 7,417 word tokens of each orthography (`form.unaccounted`: none).
 - conformance/realise-jv.json (34 words the course writes) and spell-jv.json (64 spellings), written by the generator's
   `vectors.py` from words written by hand and checked against what core gives and what the transliterator writes.
 
@@ -70,6 +70,8 @@ the rules read them, each with its condition.
 - **A noun's definite** is `e` in ngoko (-né after a vowel, -é after a consonant: bukuné, omahé) and `ipun` in krama
   (-nipun, -ipun: griyanipun, sekolahipun), after it; it says the, or his, her, its. **A possessor** is the clitic `ku`
   (my) or `mu` (your), ngoko only (bukuku, omahmu): krama says the pronoun after the noun (griya kula), as a word.
+  Each is written by its one allomorph (as yue's 哋): a bound lexeme that writes nothing in any allomorph is a zero
+  (`is_zero`), and a zero is never a part a card asks.
 - No other rule: Javanese marks no person, number, tense or gender on a word; aspect and tense are words (wis, lagi,
   arep; sampun, saweg, badhé), and so are plural and number (akèh, kathah; a doubled noun).
 

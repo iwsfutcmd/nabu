@@ -87,8 +87,19 @@ speakers, in two orthographies, aksara first.**
   lelet; a sign taught on ꦏ and found wherever it stands, a pasangan read as its letters (`scriptTrack.marks`,
   ADR 0169); each word with its PUJL reading.
 - **ADR 0172 from the start:** every allomorph, rule branch and spelling rule the course writes stands on at least
-  two words of each track's lessons (`nabu atoms`; the active prefix's `none` allomorphs are zeros, written by no
-  word).
+  two words of each track's lessons (`nabu atoms`). A voice prefix has no form before a verb with no voice (lunga,
+  turu: the allomorph `none`); such an allomorph is a gap, which core's `atomInventory` names apart (`gaps`): no word
+  writes it, `nabu atoms` reports it as `gap`, and no gate asks for it.
+- **ADR 0173 from the start: a gate pool on both tracks.** 760 gate sentences (`gate: true`, on each unit's last
+  lesson), 326 on the main track and 434 on the closed-first track (258 in its closed phase, 176 in its vocabulary
+  units), each a line of the generator's `specs/gates/<unit>.txt` spelled in every level it is right in, saying
+  nothing a lesson, story line or other gate says (`gate.seen`) with nothing a lesson of its track has not used by then
+  (`gate.new-part`). Every target the pool must hold (`nabu gates ../courses/jv`) has its two sentences, one a
+  direction (`gate.missing`: none): each closed word; the voices on verbs no lesson writes with them (the lessons write
+  methik, nampa and nampi, nyimpen, ngethok, mbuwang and mbucal, njaluk, nggoreng and masak in the passive alone, and a
+  gate asks their active: each branch of `rule:jv-nasal` and the bare active's empty prefix on a verb not seen with
+  it); -é, -ipun, -ku and -mu on nouns not seen with them; and the aksara's spelling rules on words not seen spelled
+  that way. Drafts (`llm:claude@jv-gates-v1`), REVIEW.
 - **ADR 0171: nothing to compose yet.** The composer swaps a word whose head marks its values (chg's subject and its
   verb's person). No Javanese head marks a dependent: a verb says no person, number or gender of its subject, and a
   possessor is a clitic of its noun's own word (bukuku) or, in krama, a word that changes nothing (buku kula), so
@@ -99,7 +110,7 @@ speakers, in two orthographies, aksara first.**
   of any book. Robson and Wibisono's dictionary checks each word's level and gloss. Every sentence is an LLM's draft
   (`llm:claude@jv-draft-v1`, status draft); the course's generator (reference library, `nabu/notes/jv/generator`)
   writes the lexicon and every unit from one line a sentence and checks each token against the rules through
-  @nabu/core.
+  @nabu/core. The lexicon has 407 lexemes; the units 1,325 sentences, 760 gate sentences and 111 story lines.
 
 ## Consequences
 
