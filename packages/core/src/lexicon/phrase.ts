@@ -85,6 +85,21 @@ const baseOf = (word: PhraseWord): WrittenLexeme | undefined => (word.lexemes.le
 /** The features a host's conditions read off its phrase. */
 const mentioned = (c: MergeConditions): readonly string[] => [...new Set([...Object.keys(c.has ?? {}), ...(c.needs ?? []), ...(c.lacks ?? []).filter((f) => !f.startsWith("lexeme:"))])];
 
+/** Each language's lexemes by concept (ADR 0145): those that differ only socially. */
+const conceptIndex = new WeakMap<CompiledLanguage, ReadonlyMap<string, readonly Lexeme[]>>();
+
+/** The lexemes of `l`'s concept and part of speech but `l` itself, by id: what honour may put in its place. */
+const counterpartsOf = (lang: CompiledLanguage, l: Lexeme): readonly Lexeme[] => {
+  let index = conceptIndex.get(lang);
+  if (index === undefined) {
+    const built = new Map<string, Lexeme[]>();
+    for (const x of [...lang.lexemes.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) if (x.concept !== undefined) (built.get(x.concept) ?? built.set(x.concept, []).get(x.concept))?.push(x);
+    index = built;
+    conceptIndex.set(lang, index);
+  }
+  return l.concept === undefined ? [] : (index.get(l.concept) ?? []).filter((x) => x.id !== l.id && x.pos === l.pos);
+};
+
 /** A host and its place among its part of speech's (0 its `on`). */
 interface Host {
   readonly conditions: MergeOn;
@@ -236,10 +251,11 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
   };
 
   const build = (n: number): Result<PhraseRealisedWord, PhraseError> => {
-    const word = byN.get(n) as PhraseWord;
-    const base = baseOf(word) as WrittenLexeme;
+    let word = byN.get(n) as PhraseWord;
+    let base = baseOf(word) as WrittenLexeme;
     const baseLexeme = baseLexemeOf(word);
     if (!baseLexeme.ok) return baseLexeme;
+    let baseEntry: Lexeme = baseLexeme.value;
     const host = hostFor(word);
     if (!host.ok) return host;
     const agrees: Derived[] = [];
@@ -256,6 +272,8 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     }
     // What its dependents have it mark (`marks`: head-marking agreement), each value under this word's feature.
     const marked: Derived[] = [];
+    // What its dependents have its base mark (`marksOnly`), each with the only values marked.
+    const byBase: { readonly feature: string; readonly value: string; readonly only: readonly string[]; readonly from: number }[] = [];
     // The features it marks that its dependents leave without a value (sizlär says no Polite): a lexeme bringing a value
     // it marks may bring one of these too (-siz says Polite=Form beside -lär).
     const leftOpen = new Set<string>();
@@ -270,6 +288,12 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       for (const [from, to] of Object.entries(theirs.value?.conditions.marks ?? {})) {
         const v = phraseValue(d.n, from);
         if (!v.ok) return v;
+        // Only some values marked (`marksOnly`: honour): taken by the base's counterpart, below, never by a lexeme it lists.
+        const only = theirs.value?.conditions.marksOnly?.[from];
+        if (only !== undefined) {
+          if (v.value.value !== undefined && !byBase.some((m) => m.feature === to)) byBase.push({ feature: to, value: v.value.value, only, from: d.n });
+          continue;
+        }
         if (v.value.value === undefined) {
           leftOpen.add(to);
           continue;
@@ -279,6 +303,36 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         if (other === undefined) marked.push({ feature: to, value: v.value.value, by: "marks", from: d.n });
       }
     }
+    // Its base takes what they mark by honour: its counterpart of the same concept that has the value, or, the value given
+    // up, one that has none of the marked values (the dependent's own value first). None such: left as written.
+    const swappedFrom = baseEntry.id;
+    // What it marks by honour: reported with its values, never a value its own lexemes must bring.
+    const honoured: Derived[] = [];
+    for (const m of byBase) {
+      const own0 = lang.own.get(baseEntry.id) ?? baseEntry.feats ?? {};
+      const has = own0[m.feature];
+      const wanted = m.only.includes(m.value);
+      if (wanted ? has === m.value : has === undefined || !m.only.includes(has)) {
+        honoured.push({ feature: m.feature, value: m.value, by: "marks", from: m.from });
+        continue;
+      }
+      const others = counterpartsOf(lang, baseEntry);
+      const valueOf = (l: Lexeme): string | undefined => (lang.own.get(l.id) ?? l.feats ?? {})[m.feature];
+      // Given up, a counterpart said whatever the honour (jv ngombé, no Polite of its own) will do.
+      const put = wanted ? others.find((l) => valueOf(l) === m.value) : (others.find((l) => valueOf(l) === m.value) ?? others.find((l) => { const v = valueOf(l); return v === undefined || !m.only.includes(v); }));
+      // None at all (jv nulis, said alike in every level): it honours as it is. Counterparts but none with the value
+      // (krungu, mireng, and no krama inggil in the lexicon): left as written, the honour unmarked.
+      if (put === undefined) {
+        if (others.length === 0) honoured.push({ feature: m.feature, value: m.value, by: "marks", from: m.from });
+        continue;
+      }
+      honoured.push({ feature: m.feature, value: m.value, by: "marks", from: m.from });
+      const next: WrittenLexeme = { ...base, lexeme: put.id };
+      word = { ...word, lexemes: word.lexemes.map((l) => (l === base ? next : l)) };
+      base = next;
+      baseEntry = put;
+    }
+    const baseSwap = baseEntry.id === swappedFrom ? undefined : { added: baseEntry.id, removed: swappedFrom };
     // It marks them where a lexeme it lists brings one of those features (taken away, to be found again), or where its
     // word lacks one it requires; a word that writes none (chg's predicate with no copula: män bay) is left as written.
     // A feature its dependents leave without a value is one it marks too: what it was given for it goes (siz for ular:
@@ -293,10 +347,10 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     }
     const kept = marking ? word.lexemes.filter((w) => !removed.includes(w)) : word.lexemes;
     // What the word is given: its base's own values and those its lexemes bring. Its host may bring none of them again.
-    const own = lang.own.get(baseLexeme.value.id) ?? baseLexeme.value.feats ?? {};
+    const own = lang.own.get(baseEntry.id) ?? baseEntry.feats ?? {};
     const given: Record<string, { value: string; by: string }> = {};
-    for (const [f, v] of Object.entries(own)) given[f] = { value: v, by: baseLexeme.value.id };
-    for (const [f, v] of Object.entries(base.feats ?? {})) given[f] = { value: v, by: baseLexeme.value.id };
+    for (const [f, v] of Object.entries(own)) given[f] = { value: v, by: baseEntry.id };
+    for (const [f, v] of Object.entries(base.feats ?? {})) given[f] = { value: v, by: baseEntry.id };
     for (const w of kept) {
       if (w === base) continue;
       const l = lang.lexemes.get(lexemeId(w.lexeme));
@@ -316,7 +370,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       const realised = realiseToken(lang, word.lexemes, realiseOptions);
       if (!realised.ok) return err({ kind: "word", n, error: realised.error });
       if (realised.value.missing !== undefined && realised.value.missing.length > 0) return err({ kind: "incomplete", n, missing: realised.value.missing });
-      return ok({ n, lexemes: word.lexemes, added: [], removed: [], ...(host.value !== undefined && { host: host.value.index }), agrees, phrase: [], realisation: realised.value });
+      return ok({ n, lexemes: word.lexemes, added: baseSwap === undefined ? [] : [baseSwap.added], removed: baseSwap === undefined ? [] : [baseSwap.removed], ...(host.value !== undefined && { host: host.value.index }), agrees: [...agrees, ...honoured], phrase: [], realisation: realised.value });
     }
     // The word's values (those it keeps, then those its host gives and those it marks), and the lexemes that bring them
     // all. What it marks is tried whole, then with fewer values: a value no lexeme of it can bring is left unmarked.
@@ -339,7 +393,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       return [{ subset, cell, open: [] as readonly string[] }, ...(marking && open.length > 0 ? [{ subset, cell, open }] : [])];
     });
     for (const { subset, cell, open: leaves } of attempts) {
-      const found = mergeFor(lang, baseLexeme.value.id, cell, { ...options, open: leaves });
+      const found = mergeFor(lang, baseEntry.id, cell, { ...options, open: leaves });
       if (found === undefined) {
         last = { kind: "no-merge", n, cell };
         continue;
@@ -351,7 +405,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         last = { kind: "word", n, error: { kind: "twice", feature: f, lexemes: [stray, lexemeId(headId)] } };
         continue;
       }
-      const written: readonly WrittenLexeme[] = [...inertBefore, ...found.before.map((l) => ({ lexeme: l })), { ...base, lexeme: baseLexeme.value.id, base: true }, ...found.after.map((l) => ({ lexeme: l })), ...inertAfter];
+      const written: readonly WrittenLexeme[] = [...inertBefore, ...found.before.map((l) => ({ lexeme: l })), { ...base, lexeme: baseEntry.id, base: true }, ...found.after.map((l) => ({ lexeme: l })), ...inertAfter];
       const realised = realiseToken(lang, written, realiseOptions);
       if (!realised.ok) {
         last = { kind: "word", n, error: realised.error };
@@ -361,9 +415,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         last = { kind: "incomplete", n, missing: realised.value.missing };
         continue;
       }
-      const added = all.filter((id) => !listed.includes(id) && !removed.some((w) => lexemeId(w.lexeme) === id));
-      const taken = removed.map((w) => lexemeId(w.lexeme)).filter((id) => !all.includes(id));
-      return ok({ n, lexemes: written, added, removed: taken, ...(host.value !== undefined && { host: host.value.index }), agrees: [...agrees, ...subset], phrase: [], realisation: realised.value });
+      const added = [...(baseSwap === undefined ? [] : [baseSwap.added]), ...all.filter((id) => !listed.includes(id) && !removed.some((w) => lexemeId(w.lexeme) === id))];
+      const taken = [...(baseSwap === undefined ? [] : [baseSwap.removed]), ...removed.map((w) => lexemeId(w.lexeme)).filter((id) => !all.includes(id))];
+      return ok({ n, lexemes: written, added, removed: taken, ...(host.value !== undefined && { host: host.value.index }), agrees: [...agrees, ...subset, ...honoured], phrase: [], realisation: realised.value });
     }
     return err(last);
   };
@@ -523,13 +577,40 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
       .join("|");
   const rest = own(entry.feats, false);
   const values = own(entry.feats, true);
+  // An interrogative or a relative (UD PronType=Int, Rel) asks or points: another in its place says something else
+  // (jv sapa, apa), whatever its values.
+  if (["Int", "Rel"].includes(entry.feats?.["PronType"] ?? "")) return ok([]);
+  // Honour (`marksOnly`, jv): a swap that gives it or gives it up says nothing of the phrase's other words, which may
+  // honour the same person (jv kersa, putra, rama). While another word has a counterpart on the other side of it, the
+  // swap is not made: kowé kersa ngunjuk would mix them.
+  const valueOf = (l: Lexeme, feature: string): string | undefined => (lang.own.get(l.id) ?? l.feats ?? {})[feature];
+  const honour = conditions.flatMap((c) => Object.entries(c.marksOnly ?? {}).map(([from, only]) => ({ from, to: c.marks?.[from] ?? from, only })));
+  const others = words.filter((w) => w.n !== n && w.n !== word.head);
+  const variable = (to: string, only: readonly string[]): boolean =>
+    others.some((w) => {
+      const b = baseOf(w);
+      const e = b === undefined ? undefined : lang.lexemes.get(lexemeId(b.lexeme));
+      if (e === undefined) return false;
+      const sides = new Set([e, ...counterpartsOf(lang, e)].map((l) => { const v = valueOf(l, to); return v !== undefined && only.includes(v); }));
+      return sides.size > 1;
+    });
   const out: PhraseSwap[] = [];
   for (const [id, other] of [...lang.lexemes].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (id === lexemeId(base.lexeme) || other.pos !== entry.pos || own(other.feats, false) !== rest || own(other.feats, true) === values) continue;
+    const crosses = honour.filter((h) => {
+      const was = valueOf(entry, h.from);
+      const now = valueOf(other, h.from);
+      return (was !== undefined && h.only.includes(was)) !== (now !== undefined && h.only.includes(now));
+    });
+    if (crosses.some((h) => variable(h.to, h.only))) continue;
     const put = { ...base, lexeme: id };
     const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
     const r = realisePhrase(lang, swapped, options);
-    if (r.ok) out.push({ lexeme: id, words: r.value });
+    if (!r.ok) continue;
+    // Its head marks the honour given or given up, or the swap would leave it unmarked (panjenengan krungu).
+    const head = r.value.find((x) => x.n === word.head);
+    if (crosses.some((h) => !(head?.agrees ?? []).some((d) => d.by === "marks" && d.from === n && d.feature === h.to))) continue;
+    out.push({ lexeme: id, words: r.value });
   }
   return ok(out);
 };
@@ -585,7 +666,9 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     for (const d of r.phrase) values[d.feature] = d.value;
     const fits = (where: UdFeatures | undefined): boolean => Object.entries(where ?? {}).every(([f, v]) => values[f] === v);
     const leaves = (c.unmarked ?? []).filter((u) => fits(u.where));
-    const alikes = [...lang.lexemes.values()].filter((l) => l.id !== entry.id && l.pos === entry.pos && featsOf(l) === featsOf(entry) && sameGloss(l, entry)).map((l) => l.id).sort();
+    // Said in the same speech levels too (a lexeme's own `scope`, ADR 0175): jv panjenengané is ngoko's, panjenenganipun
+    // krama's, the same pronoun otherwise.
+    const alikes = [...lang.lexemes.values()].filter((l) => l.id !== entry.id && l.pos === entry.pos && featsOf(l) === featsOf(entry) && sameGloss(l, entry) && JSON.stringify(l.scope ?? null) === JSON.stringify(entry.scope ?? null)).map((l) => l.id).sort();
     const choices: VariantChoice[] = [];
     for (const alike of [undefined, ...alikes]) {
       choices.push({ drop: false, ...(alike !== undefined && { alike }) });

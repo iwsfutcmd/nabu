@@ -1007,6 +1007,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never makes, are a bundle lexeme's `mixed` (core `RealiseOptions.unsaid`, format 17): grading knows them, so a
   learner mixing levels hears "another way of speaking", never "another sound"; nothing shows them. Never teach
   ngoko first: every lesson brings in both.
+- Honour is head-marking by concept (ADR 0174, answer 6): language.yaml's `phrase` has a subject pronoun make its verb
+  or adjective take its counterpart with `Polite=Elev` (`marksOnly`: the head's base swapped by `concept`, never a
+  lexeme it lists), or give it up. Only the composer reads it (jv `composed: true`): a swap that crosses honour is not
+  made while another word could honour the same person (kersa, putra, rama), nor where the head has counterparts but
+  no honorific (krungu: the lexicon lacks midhanget). Pronouns store `Person` and `PronType`; question words are
+  never swapped.
 - Merges from the start: a verb requires a voice (`av`, the nasal prefix, `rule:jv-nasal` by the stem's first sound;
   `di`, `dipun`, `dak`, `kok`), classes `bare-active` (tuku) and `no-voice` (lunga, `requires: []`); a noun takes
   `e`/`ipun` (the definite) and the clitics `ku`, `mu`. A verb is stored as its base (pangan) and cited in the
@@ -1146,7 +1152,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 18 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 19 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1383,7 +1389,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   onto its head's phrase as a lexeme onto its word: by its part of speech's `on` (language.yaml `phrase`; `MergeOn`, the
   lexicon's own conditions, plus `rel`), read by the word merge's `hostVerdict` off the head's phrase, the first host that
   takes it. There it shares `agrees` (agreement), has `as` (government: arb's genitive owner, its deflected plural) and has
-  its head word take `marks` (head-marking: chg's verb its subject's person, the head's lexemes for it swapped); what a
+  its head word take `marks` (head-marking: chg's verb its subject's person, the head's lexemes for it swapped; with
+  `marksOnly`, only those values, by the head's base taking its counterpart of the same `concept`: jv honour); what a
   word or a lexeme `brings` (an owner's definiteness) and what a head's category `realises` (a name is definite) stand outside
   the head word's values. Core `realisePhrase` (core-cli `realise-phrase`) finds a word's lexemes with `mergeFor`; its errors
   are the word merge's (`attach`, `twice`). Never a phrase rule beside `on`. A lexeme's `on.stored` merges it only
@@ -1478,12 +1485,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and reading by their orthography or scheme. Never an internal id. Colours: `--nabu-color-gate-bg`.
 
 ## Composed sentences notes (see docs/adr/0171)
-- A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the
+- A course with `composed: true` (course.yaml; chg, the owner's "chg first", and jv) ships sentences the rules make: the
   compiler (`nabu.compiler.composed.compose_into`) swaps each sentence's subject as `nabu compose` does and compiles
   each through `compile_form` (unchanged words are the source's tokens; a changed one is the course's token for the
   same lexemes and surface, else built from core's lexemes, parted by core `token-morphs` where it can). A unit's
   `composed` (bundle format 13) keeps one only where every orthography makes it, no authored sentence has its text,
-  nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text. Its
+  nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text; in a
+  course with speech levels, its `tags` are the levels every word of it is said in (none shared: not shipped; format 19),
+  which `transform` and `compose-gloss` name. Its
   provenance is `generated:compose@1`, draft: release builds keep it with its source sentence, unread (the owner, 2026-12-08).
 - Two sentence templates read them from the source sentence (core `composedFrom`): `transform` (the sentence, its
   meaning and the word to change marked, what it is now about by `distinctGloss`; typed; asks only the changed

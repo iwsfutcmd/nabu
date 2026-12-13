@@ -118,6 +118,14 @@ so is the expected word's form made with a counterpart affix (kopiné for kopini
 forms said in no level included (ulamé for ulamipun, dipunwaca for diwaca): the compiler ships those as a lexeme's
 `mixed` (core's `unsaid`), what grading knows of a learner mixing levels, and nothing shows them.
 
+Honour is head-marking (ADR 0174, answer 6): `phrase.PRON` has a subject pronoun before its verb or adjective make
+it mark `Polite`, only `Elev` (`marksOnly`), by taking its base's counterpart of the same `concept` (dhèwèké turu →
+panjenengané saré); given up, a counterpart with no honour (ngunjuk → ngombé). A pronoun stores `Person` and
+`PronType` (the generator's `PRON_FEATS`), so a subject is swapped only for one of the same person, never an
+interrogative or a relative. The course composes (`composed: true`): a composed sentence is tagged with the levels
+all its words are said in, and a swap that crosses honour is made only where no other word of the phrase could
+honour the same person and the head has the honour to take. Composed: 8 (all of someone spoken about).
+
 ## Listed, and waiting for the owner
 
 - Which verbs are `bare-active` and `no-voice`, and the passive stems that are not the active's (adol, dol), are

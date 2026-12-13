@@ -485,6 +485,10 @@ export interface ComposeGloss extends Common {
   readonly composed: string;
   /** Its words, glossed, in its order: the prompt. */
   readonly glosses: readonly GlossedWord[];
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in all (ADR 0175). */
+  readonly registers?: readonly string[] | undefined;
+  /** A situation that calls for one of `registers`, named in their place until answered. */
+  readonly situation?: string | undefined;
   readonly accept: string;
   readonly canonical: TaggedText;
 }

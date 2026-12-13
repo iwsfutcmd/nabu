@@ -220,6 +220,14 @@
       "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" },
       "additionalProperties": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" }
     },
+    "MarksOnly": {
+      "title": "MarksOnly",
+      "description": "Of `marks`, by feature (the word's own), the only values its head marks (honorific agreement): the head takes such a value where the word has it and gives it up where the word has another; nothing where the word has none. A head whose base stores the feature takes it by its base, put for its counterpart of the same `concept` (ADR 0145, 0175) that stores the value (or, given up, one that stores none of these values, the word's own value first); a head with no such counterpart is left as written. jv: a verb or adjective takes its krama inggil beside an honoured subject (Polite=Elev: panjenengan tindak, dhèwèké lunga) and gives it up beside another (ADR 0174, the owner's answer 6).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" },
+      "additionalProperties": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z0-9][A-Za-z0-9]*$" } }
+    },
     "Unmarked": {
       "title": "Unmarked",
       "description": "In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.",
@@ -275,6 +283,7 @@
               "as": { "$ref": "#/$defs/UdFeatures" },
               "brings": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
               "marks": { "$ref": "#/$defs/Marks" },
+              "marksOnly": { "$ref": "#/$defs/MarksOnly" },
               "drop": { "const": true },
               "unmarked": { "$ref": "#/$defs/Unmarked" },
               "stored": { "type": "boolean" }
@@ -286,6 +295,7 @@
         "as": { "description": "In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).", "$ref": "#/$defs/UdFeatures" },
         "brings": { "description": "Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
         "marks": { "$ref": "#/$defs/Marks" },
+        "marksOnly": { "$ref": "#/$defs/MarksOnly" },
         "drop": { "description": "In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants.", "const": true },
         "unmarked": { "$ref": "#/$defs/Unmarked" },
         "at": { "description": "Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.", "enum": ["before", "after"] }

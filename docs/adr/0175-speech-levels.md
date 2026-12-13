@@ -118,10 +118,12 @@ word, so no "another sound" is said of it.
   apart lexemes said in no level in common (decision 1): a paradigm and the gloss dialog's forms hold no form said in
   no level (ulamé, diwaos); grading knows them only as what a learner mixing levels builds (`mixed`, decision 4). The words of each level are learned as lexemes (nedha and
   dhahar each), and the levels are learned through the sentences that use them.
-- Not modelled: the honouring a verb takes from its subject (dhahar for Bapak, nedha for kula in krama alus) as a
-  rule the merge could check or the composer use ([ADR 0171](0171-composed-sentences.md) swaps a subject only where a
-  head marks it; [ADR 0174](0174-javanese.md), question 6); a card that asks for the same sentence in another level
-  (question 5 there); krama madya and the other levels some grammars count (krama désa, basa kedhaton).
+- The honouring a verb takes from its subject (dhahar for Bapak) is head-marking by concept since 2026-12-13
+  (`marksOnly` on language.yaml's `phrase`: the head takes its base's counterpart of the same concept;
+  [ADR 0174](0174-javanese.md), answer 6), read by the composer ([ADR 0171](0171-composed-sentences.md)) and never a
+  check on authored sentences: the humbling a speaker takes (nedha for kula in krama alus) is not modelled. Not
+  modelled either: krama madya and the other levels some grammars count (krama désa, basa kedhaton). The card that
+  asks for the same sentence in another level is built (`level-change`, question 5 there).
 
 ## Questions for the owner
 

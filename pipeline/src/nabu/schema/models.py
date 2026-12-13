@@ -753,6 +753,27 @@ type Marks = Annotated[
 ]
 
 
+type MarksOnlyAdditionalPropertyItem = Annotated[str, Field(pattern="^[A-Z0-9][A-Za-z0-9]*$")]
+
+
+type MarksOnlyAdditionalProperty = Annotated[
+    list[MarksOnlyAdditionalPropertyItem], Field(min_length=1)
+]
+
+
+type MarksOnly = Annotated[
+    dict[
+        Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*(\[[a-z0-9]+\])?$")],
+        MarksOnlyAdditionalProperty,
+    ],
+    Field(
+        description="Of `marks`, by feature (the word's own), the only values its head marks (honorific agreement): the head takes such a value where the word has it and gives it up where the word has another; nothing where the word has none. A head whose base stores the feature takes it by its base, put for its counterpart of the same `concept` (ADR 0145, 0175) that stores the value (or, given up, one that stores none of these values, the word's own value first); a head with no such counterpart is left as written. jv: a verb or adjective takes its krama inggil beside an honoured subject (Polite=Elev: panjenengan tindak, dhèwèké lunga) and gives it up beside another (ADR 0174, the owner's answer 6).",
+        min_length=1,
+        title="MarksOnly",
+    ),
+]
+
+
 type LeaveItem = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
@@ -4744,6 +4765,7 @@ class OrItem(BaseModel):
     as_: Annotated[UdFeatures | None, Field(alias="as")] = None
     brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
     marks: Marks | None = None
+    marksOnly: MarksOnly | None = None
     drop: Literal[True] | None = None
     unmarked: Unmarked | None = None
     stored: bool | None = None
@@ -4834,6 +4856,7 @@ class MergeOn(BaseModel):
         ),
     ] = None
     marks: Marks | None = None
+    marksOnly: MarksOnly | None = None
     drop: Annotated[
         Literal[True] | None,
         Field(
@@ -6996,9 +7019,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[18],
+        Literal[19],
         Field(
-            description="18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -7811,25 +7834,6 @@ class Forms1(BaseModel):
     ]
 
 
-class BundleComposed(BaseModel):
-    """
-    A sentence composed by the course's rules (ADR 0171): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    id: str
-    from_: Annotated[str, Field(alias="from", description="The sentence it is composed from.")]
-    node: Annotated[str, Field(description="Its sentence's node: what it is taught by.")]
-    swap: Swap
-    forms: dict[str, Forms1]
-    parts: list[PartId]
-    provenance: Provenance
-    license: str
-
-
 class ScriptItem(BaseModel):
     """
     A letter or a lexeme of an alphabet node: what it is, how the orthography writes it, and its reading in Latin letters (ADR 0133): a lexeme's pinned reading in its track's scheme's `latin`, a letter as that scheme writes it.
@@ -8385,6 +8389,32 @@ class BundleLexicon(BaseModel):
             min_length=1,
         ),
     ] = None
+
+
+class BundleComposed(BaseModel):
+    """
+    A sentence composed by the course's rules (ADR 0171): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: str
+    from_: Annotated[str, Field(alias="from", description="The sentence it is composed from.")]
+    node: Annotated[str, Field(description="Its sentence's node: what it is taught by.")]
+    swap: Swap
+    forms: dict[str, Forms1]
+    parts: list[PartId]
+    tags: Annotated[
+        list[BundleTag] | None,
+        Field(
+            description="The speech levels it is said in (ADR 0175), where the course teaches several and it is not right in all: the levels every word of it is said in. Its sentence's own may differ (an honour swap moves kowé lunga, ngoko lugu, to panjenengan tindak, the alus levels). Who speaks and who is spoken to are its sentence's.",
+            min_length=1,
+        ),
+    ] = None
+    provenance: Provenance
+    license: str
 
 
 class BundleStoryStep(BaseModel):

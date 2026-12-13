@@ -39,7 +39,7 @@ lexical:
   NOUN: [Polite]
   NUM: [Polite]
   PART: [Polite]
-  PRON: [Polite]
+  PRON: [Polite, Person, PronType, Clusivity]
   SCONJ: [Polite]
   VERB: [Polite]
 # A verb is said in a voice: the active's nasal prefix (mangan), the passive's di- or dipun- (dipangan), or dak- or
@@ -47,6 +47,22 @@ lexical:
 requires:
   VERB: [Voice]
 stemmed: [VERB]
+# One merge across words (ADR 0158 carried to phrases): a subject pronoun stands before its verb or adjective and has
+# it mark its honour (ADR 0174, the owner's answer 6; ADR 0175): beside an honoured subject (Polite=Elev: panjenengan,
+# panjenengané) the head is its krama inggil (tindak, saré, gerah), beside another not (lunga, turu, lara). Its speech
+# level is the level's, which no subject decides (scope). Read by core realisePhrase, findHeads and swapsAt: the
+# composer swaps a subject pronoun with its head made again. REVIEW.
+phrase:
+  PRON:
+    "on":
+      rel: nsubj
+      at: before
+      pos: [VERB, ADJ]
+      marks: {Polite: Polite}
+      marksOnly: {Polite: [Elev]}
+    notes:
+      en: "A subject pronoun stands before its verb or adjective, which honours it: panjenengan tindak, dhèwèké lunga;
+        panjenengané saré, dhèwèké turu (Robson & Wibisono 2002; Horne 1961, § 14.10)."
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:akeh', 'lexeme:ana', 'lexeme:banget', 'lexeme:banjur', 'lexeme:benjing', 'lexeme:dereng', 'lexeme:durung', 'lexeme:isih', 'lexeme:kana', 'lexeme:kapan', 'lexeme:kathah', 'lexeme:kene', 'lexeme:kono', 'lexeme:lagi', 'lexeme:lajeng', 'lexeme:mangke', 'lexeme:mengko', 'lexeme:mung', 'lexeme:namung', 'lexeme:ngendi', 'lexeme:ngrika', 'lexeme:ngriki', 'lexeme:ngriku', 'lexeme:piye', 'lexeme:pripun', 'lexeme:pundi', 'lexeme:saiki', 'lexeme:sampun', 'lexeme:sanget', 'lexeme:sapunika', 'lexeme:saweg', 'lexeme:sesuk', 'lexeme:taksih', 'lexeme:uga', 'lexeme:ugi', 'lexeme:wingi', 'lexeme:wis', 'lexeme:wonten']
@@ -54,6 +70,8 @@ features:
   Definite: [Def]
   Person: ['1', '2', '3']
   Person[psor]: ['1', '2']
+  PronType: [Prs, Int, Rel]
+  Clusivity: [In]
   Polite: [Infm, Form, Elev, Humb]
   Mood: [Imp]
   Voice: [Act, Pass]

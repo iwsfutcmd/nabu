@@ -339,13 +339,14 @@ describe("level-change (ADR 0175, the owner's answer 3)", () => {
     const other = others[0];
     if (other === undefined) return;
     const ex = makeLevelChange({ course, rng: seededRng(1), introduced: other.parts }, other);
-    expect(ex?.from).toBe(s.id);
-    expect(surfaceOf(ex?.prompt ?? { lang: "und", tokens: [] })).toBe("Aku arep ngombé kopi.");
-    expect(ex?.fromRegisters).toEqual(["ngoko-lugu", "ngoko-alus"]);
-    expect(ex?.registers).toEqual(["krama-lugu", "krama-alus"]);
-    // Kula and badhé: ngombé and kopi are the same in both.
-    expect(ex?.changed.map((i) => surfaceOf({ ...(ex.canonical), tokens: [ex.canonical.tokens[i]!] }))).toEqual(["Kula", "badhé"]);
+    expect(ex).toBeDefined();
     if (ex === undefined) return;
+    expect(ex.from).toBe(s.id);
+    expect(surfaceOf(ex.prompt)).toBe("Aku arep ngombé kopi.");
+    expect(ex.fromRegisters).toEqual(["ngoko-lugu", "ngoko-alus"]);
+    expect(ex.registers).toEqual(["krama-lugu", "krama-alus"]);
+    // Kula and badhé: ngombé and kopi are the same in both.
+    expect(ex.changed.map((i) => ex.canonical.tokens[i]?.surface)).toEqual(["Kula", "badhé"]);
     expect(isCorrect(gradeExercise(ex, { tag: "text", text: "Kula badhé ngombé kopi." }, grader).verdict)).toBe(true);
     // Said back in the level shown, it is wrong: the words of that level are another level's.
     expect(isCorrect(gradeExercise(ex, { tag: "text", text: "Aku arep ngombé kopi." }, grader).verdict)).toBe(false);

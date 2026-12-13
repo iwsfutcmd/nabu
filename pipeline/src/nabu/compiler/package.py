@@ -37,6 +37,7 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175).
 #: 18: 17 with the situations that call for each speech level and a unit's `registerPrompt`
 #: (ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`,
 #: ADR 0175).
@@ -52,7 +53,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 18
+FORMAT_VERSION = 19
 
 
 def _composes(compiled: Compiled) -> bool:

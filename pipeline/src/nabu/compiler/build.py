@@ -323,13 +323,13 @@ def _allowed_invisibles(profile: OrthographyProfile) -> set[str]:
     allowed: set[str] = set()
     if profile.match is not None and profile.match.zwnj is not None:
         allowed.add(tx.ZWNJ)
-    mark = _word_mark(profile)
+    mark = word_mark(profile)
     if mark is not None:
         allowed.add(mark)
     return allowed
 
 
-def _word_mark(profile: OrthographyProfile) -> str | None:
+def word_mark(profile: OrthographyProfile) -> str | None:
     """The invisible mark the source puts between words where the orthography writes none
     (ADR 0174), if any."""
     mark = profile.segmentation.wordMark
@@ -514,7 +514,7 @@ def compile_form(
             analyzer.segment if analyzer is not None and _unit_kind(profile) == "grapheme" else None
         )
         toks = tx.auto_tokens(text, segment, script)
-    mark = _word_mark(profile)
+    mark = word_mark(profile)
     if mark is not None:
         toks, problems = tx.drop_word_marks(toks, mark, authored=bool(form.tokens))
         for problem in problems:
@@ -580,7 +580,7 @@ def compile_form(
         **tagged,
         "tokens": [{k: v for k, v in t.items() if not k.startswith("_")} for t in toks],
     }
-    mark = _word_mark(profile)
+    mark = word_mark(profile)
     ok, issues = ctx.cli.try_result(
         "check-tagged-text", text=public, **({} if mark is None else {"wordMark": mark})
     )
@@ -2817,7 +2817,7 @@ def _glossary(
                 )
         if not entries:
             continue
-        word_mark = _word_mark(ctx.profiles[orth])
+        marker = word_mark(ctx.profiles[orth])
         glossary = [{"id": ident, "text": surface} for ident, surface, _u, _l in entries]
         hits = [0] * len(entries)
         shadowed: set[str] = set()
@@ -2880,7 +2880,7 @@ def _glossary(
                 for g in tiles
                 for u in cast(list[str], cli.result("fold-units", profile=orth, text=tiles[g]))
             ]
-            if word_mark is None:
+            if marker is None:
                 text = "".join(t["surface"] for t in tokens)
                 units_ = cast(list[str], cli.result("fold-units", profile=orth, text=text))
             else:

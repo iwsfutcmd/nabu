@@ -1889,6 +1889,7 @@ export const ComposeGlossView = (props: Props<ComposeGloss>): JSX.Element => {
           <GlossedWordView key={k} word={word} />
         ))}
       </ol>
+      <PersonsNote persons={undefined} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.canonical} />
       <TypedAnswer
         props={props}
         label={t.format("exercise.answer.input-label", { language: props.language })}

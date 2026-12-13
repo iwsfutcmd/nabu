@@ -13,7 +13,7 @@ import copy
 import dataclasses
 import unicodedata
 from collections.abc import Mapping, Sequence
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from nabu import notation
 from nabu.compiler import tokens as tk
@@ -136,7 +136,7 @@ def compose_into(
     ctx: Ctx, units: list[Unit], compiled: Compiled, taught: Taught, orthographies: Sequence[str]
 ) -> list[BundleUnit]:
     """The bundle's units, each with its sentences composed (ADR 0171)."""
-    from nabu.compiler.build import compile_form, parts_of
+    from nabu.compiler.build import compile_form, parts_of, word_mark
 
     course = compiled.course
     report = compiled.tokens
@@ -208,7 +208,11 @@ def compose_into(
                 tokens.append(made)
             if not ok:
                 break
-            form = SentenceForm.model_construct(text=c.text, tokens=tokens, reverse=None)
+            mark = word_mark(ctx.profiles[orth])
+            text = _marked(c.text, tokens, mark)
+            if text is None:
+                break
+            form = SentenceForm.model_construct(text=text, tokens=tokens, reverse=None)
             errors = len(scratch.diags.errors)
             tagged = compile_form(
                 scratch, course, unit.doc, ("sentences", si, "forms", orth), form, orth, warn=False
@@ -231,10 +235,17 @@ def compose_into(
             parts_of(ctx, taught, position, public, parts)
             built[orth] = {
                 "text": {**tagged, "tokens": public},
-                "reverse": _accept([c.text, *c.variants]),
+                "reverse": _accept(_marked_lines([text, *c.variants], tokens, mark)),
                 "changed": changed_at,
             }
         if set(built) != set(orthographies):
+            continue
+        # The speech levels it is said in (ADR 0175): those every word of it is said in. A swap
+        # whose words share none (kula beside ngoko words) makes no sentence; an honour swap may
+        # move it to other levels than its sentence's (dhèwèké turu, ngoko lugu: panjenengané
+        # saré, every level).
+        levels = _levels(ctx, built[orthographies[0]]["text"]["tokens"], course.registers or [])
+        if levels == []:
             continue
         texts.add(seen)
         first = forms[orthographies[0]]
@@ -250,6 +261,7 @@ def compose_into(
                     "swap": {"replaced": first.replaced, "lexeme": lexeme},
                     "forms": built,
                     "parts": parts,
+                    **({"tags": [{"register": r} for r in levels]} if levels else {}),
                     "provenance": {"author": AUTHOR, "status": "draft"},
                     "license": s.license or course.license,
                 },
@@ -274,6 +286,81 @@ def compose_into(
         else unit
         for ui, unit in enumerate(compiled.units)
     ]
+
+
+def _levels(
+    ctx: Ctx, tokens: Sequence[Mapping[str, Any]], taught: Sequence[Any]
+) -> list[str] | None:
+    """The course's speech levels every word of `tokens` is said in (ADR 0175), in the course's
+    order: None where that is every level (or the course teaches fewer than two), [] where none."""
+    from nabu.compiler.build import said_in
+
+    levels = [str(r) for r in taught]
+    if len(levels) < 2:
+        return None
+    out = set(levels)
+    for t in tokens:
+        for part in tk.lexemes_of(t):
+            merged = cast(Sequence[Any], part.get("merged") or [])
+            for ident in [str(part["lexeme"]), *(str(m) for m in merged)]:
+                said = said_in(ctx.lang, ident)
+                if said is not None:
+                    out &= said
+    return None if out == set(levels) else [r for r in levels if r in out]
+
+
+def _marked(text: str, tokens: Sequence[SourceToken], mark: str | None) -> str | None:
+    """`text` (a bundle text: no word marks) as its source writes it: in an orthography whose source
+    marks its words (`segmentation.wordMark`, ADR 0174), the mark between every two words that meet
+    (None where the tokens' surfaces are not found in order)."""
+    if mark is None:
+        return text
+    out: list[str] = []
+    at = 0
+    word = False
+    for t in tokens:
+        surface = t.surface
+        i = text.find(surface, at)
+        if i < 0:
+            return None
+        gap = text[at:i]
+        out.append(mark + gap if word and gap == "" and tk.written(t) else gap)
+        out.append(surface)
+        at = i + len(surface)
+        word = bool(tk.written(t))
+    return "".join(out) + text[at:]
+
+
+def _marked_lines(
+    lines: Sequence[str], tokens: Sequence[SourceToken], mark: str | None
+) -> list[str]:
+    """An accept set's lines with their word marks, as the course's authored sets keep them (the
+    words typed aksara is graded by, ADR 0174): the first is marked already; another is cut into
+    the sentence's own words, longest first, and left out where a letter is in none of them."""
+    if mark is None or not lines:
+        return list(lines)
+    words = sorted({t.surface for t in tokens if tk.written(t)}, key=len, reverse=True)
+    out = [lines[0]]
+    for line in lines[1:]:
+        cut: list[str] = []
+        at = 0
+        word = False
+        while at < len(line):
+            found = next((w for w in words if line.startswith(w, at)), None)
+            if found is None:
+                ch = line[at]
+                if unicodedata.category(ch)[0] in "LMN":
+                    break
+                cut.append(ch)
+                at += 1
+                word = False
+                continue
+            cut.append(mark + found if word else found)
+            at += len(found)
+            word = True
+        else:
+            out.append("".join(cut))
+    return out
 
 
 def _plain(text: Mapping[str, Any]) -> str:

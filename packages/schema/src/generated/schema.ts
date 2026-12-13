@@ -1052,6 +1052,7 @@ export interface NabuSchemaIndex {
   readonly ConceptId: ConceptId;
   readonly RegisterId: RegisterId;
   readonly Marks: Marks;
+  readonly MarksOnly: MarksOnly;
   readonly Unmarked: Unmarked;
   readonly MergeOn: MergeOn;
   readonly UdRelation: UdRelation;
@@ -1906,9 +1907,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 18;
+  readonly formatVersion: 19;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2711,6 +2712,12 @@ export interface BundleComposed {
     };
   };
   readonly parts: readonly PartId[];
+  /**
+   * The speech levels it is said in (ADR 0175), where the course teaches several and it is not right in all: the levels every word of it is said in. Its sentence's own may differ (an honour swap moves kowé lunga, ngoko lugu, to panjenengan tindak, the alus levels). Who speaks and who is spoken to are its sentence's.
+   *
+   * @minItems 1
+   */
+  readonly tags?: readonly BundleTag[];
   readonly provenance: Provenance;
   readonly license: string;
 }
@@ -2803,6 +2810,18 @@ export interface Marks {
   readonly [k: string]: string;
 }
 /**
+ * Of `marks`, by feature (the word's own), the only values its head marks (honorific agreement): the head takes such a value where the word has it and gives it up where the word has another; nothing where the word has none. A head whose base stores the feature takes it by its base, put for its counterpart of the same `concept` (ADR 0145, 0175) that stores the value (or, given up, one that stores none of these values, the word's own value first); a head with no such counterpart is left as written. jv: a verb or adjective takes its krama inggil beside an honoured subject (Polite=Elev: panjenengan tindak, dhèwèké lunga) and gives it up beside another (ADR 0174, the owner's answer 6).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "MarksOnly".
+ */
+export interface MarksOnly {
+  /**
+   * @minItems 1
+   */
+  readonly [k: string]: readonly string[];
+}
+/**
  * What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -2871,6 +2890,7 @@ export interface MergeOn {
      */
     readonly brings?: readonly string[];
     readonly marks?: Marks;
+    readonly marksOnly?: MarksOnly;
     readonly drop?: true;
     readonly unmarked?: Unmarked;
     readonly stored?: boolean;
@@ -2893,6 +2913,7 @@ export interface MergeOn {
    */
   readonly brings?: readonly string[];
   readonly marks?: Marks;
+  readonly marksOnly?: MarksOnly;
   /**
    * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants.
    */

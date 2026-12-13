@@ -85,7 +85,7 @@ lexemes:
   - {form: aken}
 - id: lexeme:aku
   pos: PRON
-  feats: {Polite: Infm}
+  feats: {Polite: Infm, Person: '1', PronType: Prs}
   concept: concept:i
   gloss: {en: 'I, me'}
   form: aku
@@ -143,7 +143,7 @@ lexemes:
   form: anyar
 - id: lexeme:apa
   pos: PRON
-  feats: {Polite: Infm}
+  feats: {Polite: Infm, PronType: Int}
   concept: concept:what
   gloss: {en: what}
   form: apa
@@ -452,7 +452,7 @@ lexemes:
   form: dhateng
 - id: lexeme:dheweke
   pos: PRON
-  feats: {Polite: Infm}
+  feats: {Polite: Infm, Person: '3', PronType: Prs}
   concept: concept:he
   gloss: {en: 'he, she'}
   form: dhèwèké
@@ -719,7 +719,7 @@ lexemes:
   form: inggih
 - id: lexeme:ingkang
   pos: PRON
-  feats: {Polite: Form}
+  feats: {Polite: Form, PronType: Rel}
   concept: concept:rel
   gloss: {en: 'who, which, that (the one that)'}
   form: ingkang
@@ -934,6 +934,7 @@ lexemes:
   form: kesel
 - id: lexeme:kita
   pos: PRON
+  feats: {Person: '1', PronType: Prs, Clusivity: In}
   gloss: {en: 'we, us'}
   notes: {en: Ngoko also says awaké dhéwé; kita is said in every level. REVIEW.}
   form: kita
@@ -990,9 +991,11 @@ lexemes:
   form: kori
 - id: lexeme:kowe
   pos: PRON
-  feats: {Polite: Infm}
+  feats: {Polite: Infm, Person: '2', PronType: Prs}
   concept: concept:you
+  scope: {registers: [ngoko-lugu]}
   gloss: {en: you}
+  notes: {en: You between equals or to someone younger; ngoko alus honours the one spoken to with panjenengan. REVIEW.}
   form: kowé
 - id: lexeme:krungu
   pos: VERB
@@ -1023,7 +1026,7 @@ lexemes:
   form: kudu
 - id: lexeme:kula
   pos: PRON
-  feats: {Polite: Form}
+  feats: {Polite: Form, Person: '1', PronType: Prs}
   concept: concept:i
   gloss: {en: 'I, me; my (after a noun)'}
   notes: {en: 'Also my, after a noun (griya kula, my house): krama has no -ku. REVIEW.'}
@@ -1423,7 +1426,7 @@ lexemes:
 - id: lexeme:mu
   realises: {'Person[psor]': '2'}
   'on': {at: after, pos: [NOUN]}
-  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  scope: {registers: [ngoko-lugu]}
   gloss: {en: your (ngoko)}
   notes: {en: 'bukumu (your book), omahmu (your house). Krama says the word sampéyan or panjenengan after the noun: griya sampéyan, dalem panjenengan. Wedhawati et al. (2001); Horne (1961). REVIEW.'}
   clitic: true
@@ -1891,7 +1894,7 @@ lexemes:
   form: pangan+an
 - id: lexeme:panjenengan
   pos: PRON
-  feats: {Polite: Elev}
+  feats: {Polite: Elev, Person: '2', PronType: Prs}
   concept: concept:you
   scope: {registers: [ngoko-alus, krama-alus]}
   gloss: {en: you (honouring); your (after a noun)}
@@ -1899,7 +1902,7 @@ lexemes:
   form: panjenengan
 - id: lexeme:panjenengane
   pos: PRON
-  feats: {Polite: Elev}
+  feats: {Polite: Elev, Person: '3', PronType: Prs}
   concept: concept:he
   scope: {registers: [ngoko-lugu, ngoko-alus]}
   gloss: {en: 'he, she (honouring)'}
@@ -1907,7 +1910,7 @@ lexemes:
   form: panjenengan+é
 - id: lexeme:panjenenganipun
   pos: PRON
-  feats: {Polite: Elev}
+  feats: {Polite: Elev, Person: '3', PronType: Prs}
   concept: concept:he
   scope: {registers: [krama-lugu, krama-alus]}
   gloss: {en: 'he, she (honouring)'}
@@ -1996,7 +1999,7 @@ lexemes:
   form: pitu
 - id: lexeme:piyambakipun
   pos: PRON
-  feats: {Polite: Form}
+  feats: {Polite: Form, Person: '3', PronType: Prs}
   concept: concept:he
   gloss: {en: 'he, she'}
   form: piyambak+ipun
@@ -2023,7 +2026,7 @@ lexemes:
   form: pripun
 - id: lexeme:punapa
   pos: PRON
-  feats: {Polite: Form}
+  feats: {Polite: Form, PronType: Int}
   concept: concept:what
   gloss: {en: what}
   notes: {en: Often said menapa. REVIEW.}
@@ -2198,8 +2201,9 @@ lexemes:
   form: sami-sami
 - id: lexeme:sampeyan
   pos: PRON
-  feats: {Polite: Form}
+  feats: {Polite: Form, Person: '2', PronType: Prs}
   concept: concept:you
+  scope: {registers: [krama-lugu]}
   gloss: {en: you; your (after a noun)}
   notes: {en: 'Krama''s you, between equals; your after a noun (griya sampéyan). REVIEW.'}
   form: sampéyan
@@ -2234,7 +2238,7 @@ lexemes:
   form: sanget
 - id: lexeme:sapa
   pos: PRON
-  feats: {Polite: Infm}
+  feats: {Polite: Infm, PronType: Int}
   concept: concept:who
   gloss: {en: who}
   form: sapa
@@ -2396,13 +2400,13 @@ lexemes:
   form: sinau
 - id: lexeme:sing
   pos: PRON
-  feats: {Polite: Infm}
+  feats: {Polite: Infm, PronType: Rel}
   concept: concept:rel
   gloss: {en: 'who, which, that (the one that)'}
   form: sing
 - id: lexeme:sinten
   pos: PRON
-  feats: {Polite: Form}
+  feats: {Polite: Form, PronType: Int}
   concept: concept:who
   gloss: {en: who}
   form: sinten

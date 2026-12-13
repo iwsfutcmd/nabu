@@ -603,6 +603,12 @@ TALABAMAN = [
 """talabaman as the two lexemes it writes: the noun, and the copula on it."""
 
 
+def _jv_situation(c: Course) -> None:
+    """The JV course in two speech levels, with a situation calling for a third."""
+    _jv_in_krama(c)
+    c.update(situations=[{"id": "teacher", "register": "krama-alus"}])
+
+
 def _jv_in_krama(c: Course) -> None:
     """The JV course in two speech levels, aku ngoko and its sentence tagged krama lugu."""
     c["registers"] = ["ngoko-lugu", "krama-lugu"]
@@ -1453,13 +1459,7 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     ),
     "course.situation": (
         "A situation calls for krama alus, which the course does not teach (ADR 0175).",
-        m(
-            lambda c: (
-                _jv_in_krama(c),
-                c.update(situations=[{"id": "teacher", "register": "krama-alus"}]),
-            ),
-            JV,
-        ),
+        m(_jv_situation, JV),
     ),
     "register.scope": (
         "A sentence tagged krama lugu writes aku, a ngoko word (ADR 0175).",

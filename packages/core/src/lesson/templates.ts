@@ -368,6 +368,15 @@ const promptTagsOf = (course: CourseView, s: BundleSentence): { readonly persons
   return { ...(persons !== undefined && { persons }), ...promptLevel(course, s) };
 };
 
+/**
+ * The same for a composed sentence (ADR 0171): its source's persons, and the speech levels the composed sentence is
+ * said in (its own `tags`: an honour swap may move it to other levels than its source's; none, every level).
+ */
+const composedPromptTagsOf = (course: CourseView, s: BundleSentence, c: BundleComposed): { readonly persons?: Persons } & PromptLevel => {
+  const persons = sentencePersons(s);
+  return { ...(persons !== undefined && { persons }), ...promptLevel(course, { ...s, id: c.id, tags: c.tags ?? [] }) };
+};
+
 const producible = (course: CourseView, s: BundleSentence): string | undefined => (s.production ? formOf(course, s)?.reverse : undefined);
 
 /** Up to `n` distractors from `pool`, none colliding with `taken` or each other (by key), each one `admit`s (by its key). */
@@ -2433,7 +2442,7 @@ export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | 
     orthography: ctx.course.orthography,
     prompt: form.text,
     translation: translation.text,
-    ...promptTagsOf(ctx.course, s),
+    ...composedPromptTagsOf(ctx.course, s, c),
     word,
     about,
     swap: { replaced: c.swap.replaced, lexeme: c.swap.lexeme },
@@ -2532,6 +2541,7 @@ export const makeComposeGloss = (ctx: MakeContext, s: BundleSentence): ComposeGl
     parts: c.parts,
     orthography: ctx.course.orthography,
     glosses,
+    ...promptLevel(ctx.course, { ...s, id: c.id, tags: c.tags ?? [] }),
     accept: form.reverse,
     canonical: form.text,
   };

@@ -224,8 +224,23 @@ speakers, in two orthographies, aksara first.**
    (kula and badhé of "Aku arep ngombé kopi." → "Kula badhé ngombé kopi."), as `transform` does. A sentence written
    once (right in every level) has none. On a walk of the path it is 69 of 1,431 cards on the main track and 146 of
    2,325 on the closed-first (`perSession: 1`, prior 0.6, a guess: REVIEW on real logs).
-6. Honour in composed sentences: "yes, exploring all of the levels is important". To build: the composer swaps a
-   subject with its verb's counterpart by `concept`: in every level for someone spoken about, in the alus levels
-   for the one spoken to (the references settle it so: ADR 0175's answers).
+6. Honour in composed sentences: "yes, exploring all of the levels is important". Built (2026-12-13; jv's
+   `composed: true`, bundle format 19). Honour is head-marking by concept: language.yaml's `phrase` has a subject
+   pronoun make its verb or adjective mark its `Polite`, but only the value `marksOnly` names (`{Polite: [Elev]}`),
+   and the head marks it by taking its base's counterpart of the same `concept` that has it (turu → saré), or,
+   the honour given up, one that has none of those values (ngunjuk → ngombé, which has no level of its own); a
+   counterpart is never a lexeme it lists. A pronoun stores its person and kind (`Person`, `PronType`), so the
+   composer swaps a subject only for another of the same person: never sapa for apa (an interrogative or a relative
+   is not swapped at all). A composed sentence is tagged with the levels every word of it is said in
+   (`BundleComposed.tags`); a swap whose words share none makes nothing, and `transform` and `compose-gloss` name
+   the composed sentence's levels, not its source's. Two cautions keep it from teaching a mixed line. A swap that
+   gives honour or gives it up is not made while another word of the phrase has a counterpart on the other side of
+   it (kersa, putra, rama may honour the same person: no kowé kersa ngunjuk). And it is not made where the head has
+   counterparts but none with the honour (krungu and mireng, and no midhanget in the lexicon; bali, whose kondur is
+   mulih's): a word with no counterparts at all (nulis) honours as it is. So the course composes 8 sentences, all of
+   someone spoken about (Panjenengané lagi dhahar, Dhèwèké takon apa?, Piyambakipun takèn punapa?). The second
+   caution is the lexicon's gap: adding the krama inggil the references give (midhanget, ndangu, ngasta, mundhut,
+   ngentosi, kondur for bali) to a unit would let the alus levels' sentences for the one spoken to through
+   (REVIEW: which, and in which unit).
 
 And: "You should model the suffixes. That's important." Built the same day (above: the suffixes).

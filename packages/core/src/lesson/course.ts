@@ -94,8 +94,9 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 18, format 17 with the situations that call for
- * each speech level and how a unit's prompts name one (ADR 0175: the manifest's `situations`, a unit's
+ * The bundle format this build reads (the manifest's `formatVersion`): 19, format 18 with the speech levels a composed
+ * sentence is said in (ADR 0175: its `tags`, an honour swap's, ADR 0174's answer 6). 18 was format 17 with the
+ * situations that call for each speech level and how a unit's prompts name one (ADR 0175: the manifest's `situations`, a unit's
  * `registerPrompt`). 17 was format 16 with the forms a learner mixing
  * speech levels builds (ADR 0175: a lexeme's `mixed`, what grading knows of a word said in no level). 16 was format 15
  * with the concept a lexeme stands for (ADR 0145: a lexeme's `concept`; a typed counterpart is the scope label, ADR
@@ -118,7 +119,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 18;
+export const BUNDLE_FORMAT = 19;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
