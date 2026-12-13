@@ -54,8 +54,8 @@ its own, linked to its counterparts by a concept (`concept:eat`), and the level 
 - Ngoko alus is ngoko but for the honoured, so a line written for the unit's own levels (ngoko lugu, krama lugu,
   krama alus) is taken for ngoko alus too where it reads there as in ngoko lugu, names no one honoured (bapak, ibu,
   simbah, pak, bu) and says every word there. A line that names someone honoured is ngoko alus only where its spec
-  says so: its words for that person's acts may need krama inggil (Simbah wis sepuh, never tuwa). Of 1,295
-  sentences, 849 are tagged with two levels, 431 with one and 15 with none.
+  says so: its words for that person's acts may need krama inggil (Simbah wis sepuh, never tuwa). Of 1,637
+  sentences, 1,050 are tagged with two levels, 572 with one and 15 with none.
 - A story line says the level its speaker uses to its listener (`register` on the line, a new optional key of the
   course schema): Budi greets Bu Wulan in krama alus, she answers in krama lugu, he turns to Sari in ngoko.
 - **The compiler checks the words against the tags** (`register.scope`, an error, where a language states
