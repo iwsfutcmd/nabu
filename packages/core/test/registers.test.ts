@@ -4,6 +4,7 @@
  * writes the sentence's words carry them; a card that asks a word's reading or marks does not.
  */
 import { describe, expect, it } from "vitest";
+import { creditOf } from "../src/learner/index.ts";
 import { allSentences, createGrader, gradeExercise, lexemesById, profileOf, promptRegisters, seededRng, sentenceRegisters, type TranslateType } from "../src/lesson/index.ts";
 import { surfaceOf } from "../src/text/index.ts";
 import { makeCharRead, makeTranslateType } from "../src/lesson/templates.ts";
@@ -134,6 +135,44 @@ describe.each(["jv-Latn/pujl", "jv-Java/simplified"])("a word of another speech 
       // The pair is the word and its counterpart, each whole: in aksara too, though no space sets them apart.
       const paired = outcome.alignment?.some((a) => (a.op === "substitute" || a.op === "match") && a.expected === normalized(word) && a.actual === normalized(ngoko));
       expect(paired, `${s.id}: ${word} → ${ngoko}`).toBe(true);
+    }
+  });
+});
+
+describe.each(["jv-Latn/pujl", "jv-Java/simplified"])("a form made with another speech level's affix, typed for the one asked, in %s (ADR 0175)", (ORTH) => {
+  const course = loadCourse("jv", ORTH);
+  const grader = createGrader(course);
+  const byId = lexemesById(course);
+  const krama = new Set(["krama-lugu", "krama-alus"]);
+  const definite = course.lexicon.cells?.["NOUN"]?.indexOf("Definite=Def") ?? -1;
+  // A krama sentence's noun said in every level, made definite with krama's -ipun: typed with the definite its
+  // paradigm lists, ngoko's (kopiné for kopinipun), the sentence's other words as they are.
+  const found = allSentences(course).flatMap((s) => {
+    const form = s.forms[ORTH];
+    const levels = sentenceRegisters(s);
+    if (!s.production || form?.reverse === undefined || levels.length === 0 || !levels.every((r) => krama.has(r))) return [];
+    const first = form.text.tokens.findIndex((t) => t.kind === "lexical");
+    return form.text.tokens.flatMap((t, i) => {
+      const only = t.lexemes?.length === 1 ? t.lexemes[0] : undefined;
+      const base = only === undefined ? undefined : byId.get(only.lexeme);
+      if (only === undefined || base === undefined || i === first || base.feats?.["Polite"] !== undefined || only.merged?.join() !== "lexeme:ipun") return [];
+      const ngoko = base.paradigm?.[ORTH]?.[definite];
+      const typed = typeof ngoko === "string" ? ngoko : ngoko?.[0];
+      if (typed === undefined || typed === null) return [];
+      return [{ s, form, base: base.id, typed: form.text.tokens.map((u, j) => (j === i ? typed : u.surface)).join("") }];
+    });
+  });
+
+  it("is the scope label, and misses the affix alone: the noun is right", () => {
+    expect(found.length).toBeGreaterThan(0);
+    for (const { s, form, base, typed } of found) {
+      const ex: TranslateType = { template: "translate-type.l1-l2", id: `translate-type.l1-l2:${s.id}`, item: s.id, parts: s.parts, orthography: ORTH, prompt: s.translations[course.supportKey]?.text ?? form.text, accept: form.reverse ?? "", canonical: form.text };
+      const outcome = gradeExercise(ex, { tag: "text", text: typed }, grader);
+      expect(outcome.labels, `${s.id}: ${typed}`).toContain("scope");
+      expect(outcome.labels, `${s.id}: ${typed}`).not.toContain("lexical");
+      const credits = new Map(creditOf(ex, outcome, new Map([[ORTH, profileOf(course, ORTH)]]), byId).map((c) => [c.part, c.status]));
+      if (credits.has(base)) expect(credits.get(base), `${s.id}: ${base}`).toBe("right");
+      if (credits.has("lexeme:ipun")) expect(credits.get("lexeme:ipun"), `${s.id}: -ipun`).toBe("wrong");
     }
   });
 });

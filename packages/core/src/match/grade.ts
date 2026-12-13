@@ -72,7 +72,7 @@ export type AlignOp =
       readonly labels?: readonly MissLabel[];
       /** Written onto the next unit's `actual`, with no space: a joining word typed onto its word (lshay for el shay). */
       readonly joined?: boolean;
-      /** Where it is another form of the expected word, the lexemes that differ (ADR 0159). */
+      /** Where it is another form of the expected word, or its word of another register, the lexemes that differ (ADR 0159, 0175). */
       readonly lexemes?: LexemeSwap;
     }
   | { readonly op: "substitute"; readonly expected: string; readonly actual: string; readonly note?: string; readonly labels?: readonly MissLabel[]; readonly lexemes?: LexemeSwap }
@@ -553,7 +553,26 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     // form the other is not (خانوادهٔ, the noun with its ezafe, beside خانواده), it is another form.
     const same = (a: LexemeForm, b: LexemeForm): boolean => a.form === b.form && (a.unwritten ?? "") === (b.unwritten ?? "");
     const covers = (xs: readonly LexemeForm[], ys: readonly LexemeForm[]): boolean => xs.filter((x) => shared.has(x.lexeme)).every((x) => ys.some((y) => same(x, y)));
-    return covers(own, typed) && covers(typed, own) ? "same" : "grammatical";
+    if (!covers(own, typed) || !covers(typed, own)) return "grammatical";
+    // The same form made with a lexeme of another register in place of one of the answer's (ADR 0175:
+    // kopiné, ngoko -é, for kopinipun, krama -ipun): the right form, said in another register.
+    return own.some((x) => typed.some((y) => same(x, y) && counterparts(x.merged ?? [], y.merged ?? []))) ? "scope" : "same";
+  };
+  /**
+   * Whether two lists of merged lexemes differ, and only by counterparts (ADR 0145: lexemes of one
+   * concept): each lexeme one has that the other lacks shares its concept with one the other has.
+   */
+  const counterparts = (xs: readonly string[], ys: readonly string[]): boolean => {
+    const concepts = options.concepts;
+    if (concepts === undefined) return false;
+    const onlyX = xs.filter((x) => !ys.includes(x));
+    const onlyY = ys.filter((y) => !xs.includes(y));
+    const matched = (these: readonly string[], those: readonly string[]): boolean =>
+      these.every((l) => {
+        const concept = concepts.get(l);
+        return concept !== undefined && those.some((o) => concepts.get(o) === concept);
+      });
+    return onlyX.length > 0 && onlyY.length > 0 && matched(onlyX, onlyY) && matched(onlyY, onlyX);
   };
   const formLabel = (r: Relation): readonly MissLabel[] => (r === "grammatical" ? ["grammatical"] : r === "lexical" ? ["lexical"] : r === "scope" ? ["scope"] : []);
   /** Whether a relation makes the typed word another word than the expected one, or another form of it. */
@@ -644,7 +663,8 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
   };
   const done = (shown: AlignOp, miss?: Miss): void => {
     const at = alignment.length;
-    const swap = miss?.labels.includes("grammatical") === true && (shown.op === "match" || shown.op === "substitute") ? swapOf(shown.expected, shown.actual) : undefined;
+    // Another form, or a word of another register, read back as the lexemes that differ: credit misses those alone.
+    const swap = (miss?.labels.includes("grammatical") === true || miss?.labels.includes("scope") === true) && (shown.op === "match" || shown.op === "substitute") ? swapOf(shown.expected, shown.actual) : undefined;
     const labelled = miss === undefined ? shown : { ...shown, labels: byWorst(miss.labels), ...(swap !== undefined && { lexemes: swap }) };
     alignment.push(raised === undefined || labelled.op === "insert" || labelled.op === "delete" ? labelled : { ...labelled, note: raised });
     if (miss === undefined) return;

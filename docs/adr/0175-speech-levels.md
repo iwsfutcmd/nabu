@@ -85,9 +85,14 @@ nedha, not mangan."). The answer is still wrong (WRONG, never WRONG_WORD: the ju
 waits for it as lexical does); credit misses the expected lexeme. A counterpart is never an attempt at the expected
 word, so no "another sound" is said of it.
 
+- An affix of one level has its counterpart too: -é and -ipun share `concept:definite`, di- and dipun-
+  `concept:passive`. A typed word that is the expected word's own form, made with a counterpart in place of one of
+  its lexemes, is `scope` as well: kopiné (ngoko -é) for kopinipun (krama -ipun). Credit then misses only the lexemes
+  that differ (-ipun), and the noun is right. The grade carries the lexemes that differ on its pair, as it does for
+  another form.
 - A bundle lexeme ships its `concept` (bundle format 16); `createGrader` passes the course's concepts to `grade`
   (`GradeOptions.concepts`); a course whose lexicon links none grades as before. Vectors: conformance/grade.json
-  `grade/labels/jv-*`.
+  `grade/labels/jv-*` (`jv-scope-affix`, `jv-scope-prefix`: a form made with a counterpart).
 
 ## Consequences
 

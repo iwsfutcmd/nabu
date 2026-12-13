@@ -8252,6 +8252,160 @@
       "note": "Where the lexicon links no concepts, a counterpart is another word, as before."
     },
     {
+      "id": "grade/labels/jv-scope-affix",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kopinipun sampun asrep.",
+        "answer": "Kopiné sampun asrep.",
+        "lexemes": {
+          "kopinipun": [
+            {
+              "form": "lexeme:kopi|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "kopiné": [
+            {
+              "form": "lexeme:kopi|form:Definite=Def",
+              "merged": [
+                "lexeme:e"
+              ]
+            }
+          ],
+          "sampun": [
+            "lexeme:sampun"
+          ],
+          "asrep": [
+            "lexeme:asrep"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "ADR 0175: the noun right, made with ngoko -é where krama says -ipun (the two linked by a concept): the same form with a counterpart merged into it, the right form said in another register."
+    },
+    {
+      "id": "grade/labels/jv-scope-affix-unlinked",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kopinipun sampun asrep.",
+        "answer": "Kopiné sampun asrep.",
+        "lexemes": {
+          "kopinipun": [
+            {
+              "form": "lexeme:kopi|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "kopiné": [
+            {
+              "form": "lexeme:kopi|form:Definite=Def",
+              "merged": [
+                "lexeme:e"
+              ]
+            }
+          ],
+          "sampun": [
+            "lexeme:sampun"
+          ],
+          "asrep": [
+            "lexeme:asrep"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "Where the two endings are linked by no concept, the same form merged otherwise is not another register's: it is graded by its sound, as before."
+    },
+    {
+      "id": "grade/labels/jv-scope-prefix",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Seratipun dipunwaos.",
+        "answer": "Seratipun diwaos.",
+        "lexemes": {
+          "seratipun": [
+            {
+              "form": "lexeme:serat|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "dipunwaos": [
+            {
+              "form": "lexeme:maos|form:Voice=Pass",
+              "merged": [
+                "lexeme:dipun"
+              ]
+            }
+          ],
+          "diwaos": [
+            {
+              "form": "lexeme:maos|form:Voice=Pass",
+              "merged": [
+                "lexeme:di"
+              ]
+            }
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "The krama verb right, its passive made with ngoko di- where krama says dipun-: another register's form (ADR 0175)."
+    },
+    {
       "id": "grade/jv-Java/run-together",
       "op": "grade",
       "args": {

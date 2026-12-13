@@ -222,16 +222,18 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       typeof given === "object" && given !== null && !Array.isArray(given)
         ? new Map(Object.entries(given).map(([w, fs]) => [lexiconKey(set.profile, w), Array.isArray(fs) ? fs.map(wordForm) : []]))
         : undefined;
-    // Whose form each word is: { word: [form key, …] }, each form key's lexemes its own (ADR 0148).
+    // Whose form each word is: { word: [form key, …] }, each form key's lexemes its own (ADR 0148); a form key may
+    // come with the lexemes merged into it, as a token lists them: { form, merged: [lexeme, …] } (ADR 0159).
     const written = a["lexemes"];
+    const lexemeForms = (entry: unknown): LexemeForm[] => {
+      const given = typeof entry === "object" && entry !== null ? (entry as { form?: unknown; merged?: unknown }) : undefined;
+      const form = given === undefined ? String(entry) : String(given.form);
+      const merged = Array.isArray(given?.merged) ? given.merged.map(String) : undefined;
+      return parseFormKey(form).map(({ lexeme }) => ({ lexeme, form, ...(merged !== undefined && { merged }) }));
+    };
     let lexemes: ReadonlyMap<string, readonly LexemeForm[]> | undefined =
       typeof written === "object" && written !== null && !Array.isArray(written)
-        ? new Map(
-            Object.entries(written).map(([w, keys]): [string, LexemeForm[]] => [
-              lexiconKey(set.profile, w),
-              (Array.isArray(keys) ? keys.map(String) : []).flatMap((form) => parseFormKey(form).map(({ lexeme }) => ({ lexeme, form }))),
-            ]),
-          )
+        ? new Map(Object.entries(written).map(([w, keys]): [string, LexemeForm[]] => [lexiconKey(set.profile, w), (Array.isArray(keys) ? keys : []).flatMap(lexemeForms)]))
         : undefined;
     // A lexicon's paradigms (docs/rules-design.md, stage 4: { cells, lexemes: [{ id, pos, feats?, paradigm }] },
     // as a bundle ships them): each form known in the profile's orthography as a token in its cell

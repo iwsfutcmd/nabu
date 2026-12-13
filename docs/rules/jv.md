@@ -85,12 +85,13 @@ The four levels (ngoko lugu, ngoko alus, krama lugu, krama alus) are the languag
 (UD's feature) says where it is said (`scopes`: a ngoko word with a krama of its own in the ngoko levels, a krama word
 in the krama levels, krama inggil and krama andhap in the alus levels); one with none is said in all four. A bound
 lexeme states its own `scope` (di-, dak-, kok-, -é, -ku and -mu ngoko; dipun- and -ipun krama). A word is said where
-every lexeme it is made of is said: lexemes said in no level in common make no word (core `assess`, the error `scope`).
-So a krama noun's definite is -ipun alone (ulamipun, never ulamé), and -ku and -mu give it no form (krama says ulam
-kula). A krama verb's passive is dipun- alone (dipunwaos), and dak- and kok- give it no form (kula waos). A sentence's `register`
-tags are the levels it is right in; the compiler's `register.scope` stops a sentence that writes a word not said in a
-level it is tagged with. Lexemes that differ only in level share a `concept`; a typed counterpart is the `scope` label
-(ADR 0175).
+every lexeme it is made of is said: lexemes said in no level in common make no word (core `assess`, the error
+`scope`). So a krama noun's definite is -ipun alone (ulamipun, never ulamé), and -ku and -mu give it no form (krama
+says ulam kula). A krama verb's passive is dipun- alone (dipunwaos), and dak- and kok- give it no form (kula waos). A
+sentence's `register` tags are the levels it is right in; the compiler's `register.scope` stops a sentence that writes
+a word not said in a level it is tagged with. Lexemes that differ only in level share a `concept`, affixes too (-é and
+-ipun `concept:definite`, di- and dipun- `concept:passive`). A typed counterpart is the `scope` label (ADR 0175), and
+so is the expected word's form made with a counterpart affix (kopiné for kopinipun: credit misses -ipun alone).
 
 ## Listed, and waiting for the owner
 
