@@ -1230,13 +1230,17 @@ export const allomorphAtom = (lexeme: Lexeme, a: Allomorph): string => {
 
 /**
  * A language's atoms as its rules state them (ADR 0172 §1): each lexeme's allomorphs where it has more than one to
- * choose among (`allomorphAtom`), each realisation exponent with a branch and each rewrite or accent (`rule|branch`,
- * or the rule alone). A stem template's branch, chosen inside a rule, is named only where a realisation takes it.
+ * choose among (`allomorphAtom`; its `none` ones, gaps no word writes, named apart too), each realisation exponent
+ * with a branch and each rewrite or accent (`rule|branch`, or the rule alone). A stem template's branch, chosen inside
+ * a rule, is named only where a realisation takes it.
  */
-export const atomInventory = (lang: CompiledLanguage): { readonly allomorphs: readonly { readonly lexeme: string; readonly atoms: readonly string[] }[]; readonly rules: readonly string[] } => {
+export const atomInventory = (lang: CompiledLanguage): { readonly allomorphs: readonly { readonly lexeme: string; readonly atoms: readonly string[]; readonly gaps?: readonly string[] }[]; readonly rules: readonly string[] } => {
   const allomorphs = [...lang.lexemes.values()].flatMap((l) => {
     const all = choosable(l);
-    return all.length > 1 ? [{ lexeme: l.id, atoms: all.map((a) => allomorphAtom(l, a)) }] : [];
+    if (all.length <= 1) return [];
+    // A `none` allomorph is a gap (the lexeme does not merge there: jv's voices before lunga): no word writes it.
+    const gaps = all.filter((a) => a.none === true).map((a) => allomorphAtom(l, a));
+    return [{ lexeme: l.id, atoms: all.map((a) => allomorphAtom(l, a)), ...(gaps.length > 0 ? { gaps } : {}) }];
   });
   const named = (id: string, branch: string | undefined): string => (branch === undefined ? id : `${id}|${branch}`);
   const rules = new Set<string>();

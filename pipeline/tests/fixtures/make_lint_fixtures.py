@@ -122,7 +122,11 @@ JV: dict[str, Any] = {
                             "text": JV_AKU + JV_MARK + JV_SARI + JV_STOP,
                             "tokens": [
                                 {"surface": JV_AKU, "lexeme": "aku", "readings": {"pujl": "aku"}},
-                                {"surface": JV_SARI, "lexeme": "sari", "readings": {"pujl": "Sari"}},
+                                {
+                                    "surface": JV_SARI,
+                                    "lexeme": "sari",
+                                    "readings": {"pujl": "Sari"},
+                                },
                             ],
                             "reverse": JV_AKU + JV_MARK + JV_SARI + JV_STOP,
                         }

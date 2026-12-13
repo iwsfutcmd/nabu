@@ -13,7 +13,7 @@
 import { acceptForJudge, accepts, answerUnitsPrompt, checkTurn, explanationOf, gateOpen, judgeable, knownForms, productionAccept, provisionalOutcome, autoTokens, ROLEPLAY_HISTORY, textBase, type ExplanationContext, type TextBase } from "@nabu/core/ai";
 import { localDateOf } from "@nabu/core/game";
 import { replay } from "@nabu/core/learner";
-import { allSentences, sentenceRegister, TEMPLATES, type CourseView, type TemplateId } from "@nabu/core/lesson";
+import { allSentences, sentenceRegisters, TEMPLATES, type CourseView, type TemplateId } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
 import type { AnswerSubmitted, BundleScenario, BundleSentence, EvalGate, ExplanationOutput, JudgeOutput, JudgeVerdict, OutcomeRevised, RoleplayOutput, RoleplayTurn, TaggedText } from "@nabu/schema";
 import { createHash } from "node:crypto";
@@ -74,7 +74,8 @@ const failure = (c: Context, error: GatewayError) => {
 
 /**
  * What the judge prompt is filled with (§13.2): the course's own sentence and accept set, the answer
- * as data. The register is the sentence's where it tags one, else its course's (ADR 0147).
+ * as data. The register is the sentence's where it tags one, else its course's (ADR 0147); every one
+ * where it tags several (a Javanese sentence right in two speech levels, ADR 0175).
  */
 export const judgeVars = (course: CourseView, sentence: BundleSentence, orthography: string, supportKey: string, accept: string, raw: string): Record<string, string> => {
   const support = sentence.translations[supportKey];
@@ -83,7 +84,7 @@ export const judgeVars = (course: CourseView, sentence: BundleSentence, orthogra
     to: languageName(sentence.forms[orthography]?.text.lang ?? orthography),
     prompt: text(support?.text),
     accept: acceptForJudge(accept).join("\n"),
-    register: sentenceRegister(sentence) ?? course.registers?.[0] ?? "everyday",
+    register: (sentenceRegisters(sentence).length > 0 ? sentenceRegisters(sentence) : (course.registers ?? ["everyday"])).join(" or "),
     answer: asData(raw),
   };
 };

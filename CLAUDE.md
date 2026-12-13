@@ -20,7 +20,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - What the prompt does not decide, the learner may choose (ADR 0085): accept sets take every order, word choice,
   optional word and form whose translation would be the prompt, in both directions; never one that would translate
   otherwise. The grader stays literal: the answers are listed in the accept set.
-- The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc, mr) must stay green, and UI changes must pass the visual matrix (LTR, RTL, vertical).
+- The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc, mr, jv) must stay green, and UI changes must pass the visual matrix (LTR, RTL, vertical).
 - Never hand-edit packages/schema or the Pydantic models. Edit schemas/ and regenerate.
 
 ## Style
@@ -496,12 +496,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Exercise every person the language marks, never one default (ADR 0075): a woman speaking as well as a man, to a
   woman, to one/two/several people. Draft the set together (kifak / kifik / kifkon) and check the spread per course
   before committing (counts in docs/adr/0075). Never let "a man speaking to one man" be the norm.
-- Register is the same idea, half modelled: a sentence may carry a `register` tag (`- {register: formal}`: es, fa, uz;
-  a language declares its `registers` in language.yaml) and the AI judge is told it (`sentenceRegister`), but no prompt
-  shows it and no accept set is held to it (ADR 0147's prompt tags are not built). Speech levels are not modelled at
-  all: Javanese (ngoko/krama/krama inggil), Korean/Japanese honorifics. When a register language arrives: an ADR, a tag
-  the prompt shows, accept sets that fit it, and every level exercised. Gendered plurals (Hebrew atem/aten) will need
-  a gendered pl.
+- Register is the same idea: a sentence may carry `register` tags (`- {register: formal}`: es, fa, uz; a language
+  declares its `registers` in language.yaml, a course the ones it teaches in course.yaml), and the AI judge is told
+  them (`sentenceRegisters`, else the course's). Speech levels are modelled for Javanese (ADR 0175, Javanese notes):
+  a sentence's tags are every level it is right in; where a course teaches several and a sentence is not right in all,
+  a prompt into the target shows them (`promptRegisters`, `Exercise.registers`, `PersonsNote`; messages
+  `player.register.<id>`); a lexeme's `Polite` says where it is said (language.yaml `scopes`), `register.scope` stops
+  a word said elsewhere, and a typed counterpart (one `concept`, ADR 0145) is the scope label. Elsewhere no prompt
+  shows a register and no accept set is held to it. Gendered plurals (Hebrew atem/aten) will need a gendered pl.
 - A course's voices share its items (ADR 0078): each sentence, word and story character gets one voice at random
   (seeded by its id: `assignment` in nabu/audio/course.py), except where grammar says who speaks (a `persons` tag's
   `speaker`, a story character's `speaker`): then a voice of that gender, if cast. A one-voice cast reads everything
@@ -806,6 +808,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the main track by the course's generator (`nabu/notes/mr/generator`: `gen.py` over one spec a unit, `cvspecs.py`
   writes the cv specs from the main track's); docs/rules/mr-closed.md lists every closed lexeme with Deshpande &
   Salpekar's pages (`closed_table.py`).
+- jv's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's lessons and story), written with
+  the main track by the course's generator (`nabu/notes/jv/generator`: `gen.py` over one spec a unit, every level of a
+  line from one spec); docs/rules/jv-closed.md lists every closed lexeme, ngoko and krama taught together.
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
@@ -963,10 +968,34 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `nabu/notes/mr/generator`: build_lex, gen main, cvspecs, gen closed-first, abc, vectors). Edit the specs and run it,
   or edit the YAML directly (then the specs are stale: say so in the library).
 
+## Javanese notes (see docs/adr/0174-0175)
+- courses/jv is Javanese as Yogyakarta and Surakarta speak it (jv-Java-ID) for English speakers, A1 to early A2, in
+  every speech level; the brief is courses/jv/README.md, the rules docs/rules/jv.md and jv-closed.md. Facts from
+  Wedhawati et al. (2001), Robson & Wibisono (2002: every word's level), Robson (1992), Horne (1961), the PUJL (2011)
+  and KAJ (2021); notes and the generator in `nabu/notes/jv/`. Every sentence is an LLM's draft (REVIEW). No audio yet.
+- Two orthographies, every sentence pinned in both: jv-Java/simplified (first), aksara Jawa as KAJ's Simplified and
+  the owner's transliterator (transliterasi-jawa) write it, in Noto Sans Javanese, each token's PUJL pinned as word
+  ruby (scheme `pujl`); and jv-Latn/pujl. The aksara source writes U+200B between words (`segmentation.wordMark`): the
+  compiler checks them (`text.word-mark`) and drops them, so no bundle carries one (it would keep a word's last
+  pangkon from the next word's pasangan). Never write aksara by hand: the generator spells it through core and checks
+  it against the transliterator.
+- Speech levels (ADR 0175): the four are language.yaml's `registers` (ngoko-lugu, ngoko-alus, krama-lugu,
+  krama-alus); a lexeme's `Polite` (Infm, Form, Elev, Humb) says where it is said (`scopes`), a bound lexeme's
+  `scope` likewise, and lexemes differing only in level share a `concept` (mangan, nedha, dhahar). A sentence is
+  written once by concepts and spelled in each level it is taught in; its `register` tags are every level it is right
+  in (`register.scope` stops a word said elsewhere). Never teach ngoko first: every lesson brings in both.
+- Merges from the start: a verb requires a voice (`av`, the nasal prefix, `rule:jv-nasal` by the stem's first sound;
+  `di`, `dipun`, `dak`, `kok`), classes `bare-active` (tuku) and `no-voice` (lunga, `requires: []`); a noun takes
+  `e`/`ipun` (the definite) and the clitics `ku`, `mu`. A verb is stored as its base (pangan) and cited in the
+  active (`citation: {Voice: Act}`: mangan). A new token lists its lexemes, never `feats`.
+- Every unit, the lexicon and conformance/realise-jv.json, spell-jv.json are the generator's (library:
+  `nabu/notes/jv/generator`: `gen.py <repo>` over specs/*.txt; `build_lex.py`, `vectors.py`). Edit the specs and run
+  it, or edit the YAML directly (then the specs are stale: say so in the library).
+
 ## Word parts notes (see docs/adr/0152)
 - Two cards ask a word by its parts: `parts-whole` (the sentence with the word left out, its own word and its forms
   given; typed) and `whole-parts` (the word marked in its sentence, its parts picked among others in any order). A
-  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, mnc, mr, sk, uz; yue has one form,
+  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, jv, mnc, mr, sk, uz; yue has one form,
   nothing to tell it from); elsewhere `courseExclusions` leaves them out.
 - A part is the word's own lexeme (its first spelling), another lexeme its token writes (a clitic, an article; an
   ending or suffixed pronoun no orthography spells, `bound`, is named by its gloss) or its form (`formPart`: the
@@ -999,7 +1028,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   code (`nabu/no-manual-tagged-text`); ids and tags are code, in the interface's own face, left to right.
 - One search matcher: @nabu/core/lesson `textMatcher` (letters as the profile compares them, readings with or without
   tones, support text in its own language, ids). The word list's `wordMatcher` and the Data page's `dataMatcher` call
-  it; never write another. A sentence is also found by a part it lists (feature:Case=Dat, lexeme:dat).
+  it; never write another. A sentence is also found by a part it lists (feature:Case=Dat, lexeme:dat) or a tag it
+  carries (speaker=f, register=krama-alus).
 - Its Lexicon view (`lexiconData`) lists every lexeme of the lexicon, bound ones too, each opening to its entry as
   lexemes.yaml has it, its bundle lexeme (features marked stored or given by a default) and what the course does with
   it; its Language view shows language.yaml. The files come from lexicon-source/<course>.json beside the app

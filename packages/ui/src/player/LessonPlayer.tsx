@@ -119,7 +119,7 @@ export interface LessonPlayerProps {
   readonly judged?: ReadonlySet<string> | undefined;
   /**
    * Whether the judge may still accept an answer (asked, or to be asked, and not answered no: ADR
-   * 0148): its feedback holds back the labels lexical, grammatical and order until it has.
+   * 0148): its feedback holds back the labels lexical, grammatical, scope and order until it has.
    */
   readonly judging?: ((ex: Exercise, outcome: Outcome) => boolean) | undefined;
   /** What can score speech (Phase 9): the device's calibration, and the server when the app has one. */

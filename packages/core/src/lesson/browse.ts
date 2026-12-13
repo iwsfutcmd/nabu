@@ -9,7 +9,7 @@ import type { BundleLexeme, BundleSentence, LexemeId, SchemeId, TaggedText, Toke
 import { lexemesInOrder, unitIndexOf, type CourseView } from "./course.ts";
 import { readingAsText } from "./homographs.ts";
 import type { LexemeRow } from "./lexicon-data.ts";
-import { baseIdOf, bound, sentencePersons } from "./lexemes.ts";
+import { baseIdOf, bound, sentencePersons, sentenceRegisters } from "./lexemes.ts";
 import { textMatcher } from "./search.ts";
 import { labelId, tokenParts, tokenText, type TokenParts } from "./templates.ts";
 
@@ -104,7 +104,10 @@ export interface SentenceRow {
   readonly sentence: BundleSentence;
   /** The parts it lists, in its own order. */
   readonly listed: readonly EntryId[];
-  /** Its review status, and who speaks to whom where the course says (speaker=f, addressee=pl). */
+  /**
+   * Its review status, who speaks to whom where the course says (speaker=f, addressee=pl), and the registers it is
+   * right in (register=krama-alus, ADR 0175). The search finds a sentence by any of them.
+   */
   readonly tags: readonly string[];
   readonly unit: number;
   readonly text: TaggedText;
@@ -204,7 +207,12 @@ export const courseData = (course: CourseView): CourseData => {
         if (way.sentences.at(-1) !== s.id) way.sentences.push(s.id);
       }
       const persons = sentencePersons(s);
-      const tags = [s.provenance.status as string, ...(persons?.speaker === undefined ? [] : [`speaker=${persons.speaker}`]), ...(persons?.addressee === undefined ? [] : [`addressee=${persons.addressee}`])];
+      const tags = [
+        s.provenance.status as string,
+        ...(persons?.speaker === undefined ? [] : [`speaker=${persons.speaker}`]),
+        ...(persons?.addressee === undefined ? [] : [`addressee=${persons.addressee}`]),
+        ...sentenceRegisters(s).map((r) => `register=${r}`),
+      ];
       sentences.push({ sentence: s, listed: s.parts.map(idOf), tags, unit, text, translation: s.translations[supportKey]?.text, words });
     }
   }
@@ -289,7 +297,7 @@ export const dataMatcher = (course: CourseView, query: string): DataMatcher => {
     words: (row) => matches({ target: [...row.forms, ...row.written.map((w) => w.text)], support: support(row.gloss), ids: [row.id.id] }),
     forms: (row) => matches({ support: support(row.gloss), ids: [row.id.id, ...row.tags] }),
     letters: (row) => matches({ target: row.forms, support: support(row.gloss), ids: [row.id.id] }),
-    sentences: (row) => matches({ target: [row.text], support: support(row.translation), ids: [row.sentence.id, ...row.sentence.parts] }),
+    sentences: (row) => matches({ target: [row.text], support: support(row.translation), ids: [row.sentence.id, ...row.sentence.parts, ...row.tags] }),
     lexicon: (row) => matches(row.searched),
   };
 };

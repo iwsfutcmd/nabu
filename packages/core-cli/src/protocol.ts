@@ -256,7 +256,18 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       typeof pinned === "object" && pinned !== null && !Array.isArray(pinned)
         ? new Map(Object.entries(pinned).map(([w, rs]) => [lexiconKey(set.profile, w), Array.isArray(rs) ? rs.map(String) : []]))
         : undefined;
-    return grade(set, text(a, "answer"), { ...(lexicon && { lexicon }), ...(inflected && { inflected }), ...(forms && { forms }), ...(lexemes && { lexemes }), ...(readings && { readings }) });
+    // The concept each lexeme stands for: { lexeme: concept } (ADR 0145, the scope label of ADR 0175).
+    const linked = a["concepts"];
+    const concepts =
+      typeof linked === "object" && linked !== null && !Array.isArray(linked) ? new Map(Object.entries(linked).map(([l, c]) => [l, String(c)])) : undefined;
+    return grade(set, text(a, "answer"), {
+      ...(lexicon && { lexicon }),
+      ...(inflected && { inflected }),
+      ...(forms && { forms }),
+      ...(lexemes && { lexemes }),
+      ...(readings && { readings }),
+      ...(concepts && { concepts }),
+    });
   },
   /** A word's vowel marks as the learner wrote them, against its vocalized form (ADR 0054). */
   "grade-vowels": (a) => gradeVowels(profile(a).marks, text(a, "expected"), text(a, "answer")),

@@ -17,7 +17,7 @@ import { courseHomophones, otherSpellings } from "./spellings.ts";
 import { readingTradition, traditionKey } from "./traditions.ts";
 import { allSentences, composedFrom, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
 import { lexemesOfToken } from "./paradigms.ts";
-import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
+import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, promptRegisters, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
 import type {
   CharRead,
   ChooseTranslation,
@@ -354,6 +354,16 @@ const personsOf = (s: BundleSentence): { readonly persons?: Persons } => {
   return persons === undefined ? {} : { persons };
 };
 
+/**
+ * What a prompt into the target says the answer must be (ADR 0147): the speaker and addressee, and the speech levels
+ * (ADR 0175), for an exercise whose answer writes the sentence's words.
+ */
+const promptTagsOf = (course: CourseView, s: BundleSentence): { readonly persons?: Persons; readonly registers?: readonly string[] } => {
+  const persons = sentencePersons(s);
+  const registers = promptRegisters(course.registers, s);
+  return { ...(persons !== undefined && { persons }), ...(registers !== undefined && { registers }) };
+};
+
 const producible = (course: CourseView, s: BundleSentence): string | undefined => (s.production ? formOf(course, s)?.reverse : undefined);
 
 /** Up to `n` distractors from `pool`, none colliding with `taken` or each other (by key), each one `admit`s (by its key). */
@@ -675,7 +685,7 @@ const makeTap = (
     accept,
     canonical: answer,
     // Writing into the target: who speaks and who is spoken to, where the prompt cannot say.
-    ...(template === "translate-tap.l1-l2" ? personsOf(s) : {}),
+    ...(template === "translate-tap.l1-l2" ? promptTagsOf(ctx.course, s) : {}),
   };
 };
 
@@ -710,7 +720,7 @@ export const makeTranslateType = (ctx: MakeContext, s: BundleSentence): Translat
     prompt: translation.text,
     accept,
     canonical: form.text,
-    ...personsOf(s),
+    ...promptTagsOf(ctx.course, s),
   };
 };
 
@@ -747,7 +757,7 @@ export const makeCompleteTranslation = (ctx: MakeContext, s: BundleSentence): Co
     blank: single(form.text, form.text.tokens[at] as Token),
     accept,
     canonical: form.text,
-    ...personsOf(s),
+    ...promptTagsOf(ctx.course, s),
   };
 };
 
@@ -1083,7 +1093,7 @@ export const makeGapFill = (ctx: MakeContext, s: BundleSentence): GapFill | unde
         answer,
         asks,
         ...(place === undefined ? {} : { place: place.place }),
-        ...personsOf(s),
+        ...promptTagsOf(ctx.course, s),
       };
     }
   }
@@ -2417,7 +2427,7 @@ export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | 
     orthography: ctx.course.orthography,
     prompt: form.text,
     translation: translation.text,
-    ...personsOf(s),
+    ...promptTagsOf(ctx.course, s),
     word,
     about,
     swap: { replaced: c.swap.replaced, lexeme: c.swap.lexeme },

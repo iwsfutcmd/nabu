@@ -125,6 +125,8 @@ export interface TranslateTap extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
 }
 
 /** Type the translation of a support-language sentence. */
@@ -135,6 +137,8 @@ export interface TranslateType extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
 }
 
 /** The translation with one word missing; type the missing word. */
@@ -148,6 +152,8 @@ export interface CompleteTranslation extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
 }
 
 /**
@@ -183,6 +189,8 @@ export interface GapFill extends Common {
    * which the hint alone cannot choose between.
    */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
   /** A spelling choice's word as read (its Jyutping), where the course's first reading scheme writes it. */
   readonly reading?: TaggedText | undefined;
 }
@@ -410,6 +418,8 @@ export interface Transform extends Common {
   readonly translation: TaggedText;
   /** Who speaks and who is spoken to in the sentence shown (its tags; the composed sentence's may differ). */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
   /** The word the change is about: its token in the prompt. */
   readonly word: number;
   /** What it is now about: the lexeme put in, by what it means. */
@@ -461,6 +471,8 @@ export interface GateProduce extends Common {
   readonly prompt: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot. */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
   readonly accept: string;
   /** The first accepted answer: what the grader aligns against, never shown. */
   readonly canonical: TaggedText;

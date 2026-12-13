@@ -115,6 +115,9 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
             for atom in sorted(by_atom):
                 if kind == "allomorph" and atom.split("|", 1)[0] not in bound:
                     continue
+                # A gap (a `none` allomorph: jv's voices before lunga) is written on no word.
+                if kind == "allomorph" and atom in r.gaps:
+                    continue
                 if not r.reachable(kind, atom, track):
                     continue
                 every: set[str] = hosts_of.get(atom, set()) if kind == "rule" else set()

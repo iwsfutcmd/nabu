@@ -40,9 +40,13 @@ its own, linked to its counterparts by a concept (`concept:eat`), and the level 
 **2. Every sentence is in the levels it is said in.**
 
 - A sentence carries a `{register: …}` tag for each level its text is right in (ADR 0147's tags). A course writes a
-  line's meaning once and the generator writes it in each level the unit teaches; where two levels say it alike
-  (a line that honours no one is the same in ngoko alus as in ngoko lugu), it is one sentence tagged with both; a
-  sentence said alike in every level carries no tag.
+  line's meaning once and the generator writes it in each level the line is for; where two levels say it alike, it
+  is one sentence tagged with both; a sentence right in all four carries no tag.
+- Ngoko alus is ngoko but for the honoured, so a line written for the unit's own levels (ngoko lugu, krama lugu,
+  krama alus) is taken for ngoko alus too where it reads there as in ngoko lugu, names no one honoured (bapak, ibu,
+  simbah, pak, bu) and says every word there. A line that names someone honoured is ngoko alus only where its spec
+  says so: its words for that person's acts may need krama inggil (Simbah wis sepuh, never tuwa). Of 1,295
+  sentences, 849 are tagged with two levels, 431 with one and 15 with none.
 - A story line says the level its speaker uses to its listener (`register` on the line, a new optional key of the
   course schema): Budi greets Bu Wulan in krama alus, she answers in krama lugu, he turns to Sari in ngoko.
 - **The compiler checks the words against the tags** (`register.scope`, an error, where a language states
@@ -50,21 +54,35 @@ its own, linked to its counterparts by a concept (`concept:eat`), and the level 
   sentence, kondur in a ngoko lugu one).
 
 **3. The prompt names the levels the answer is in.** Where the course teaches more than one register (the
-manifest's `registers`), a card that asks for the target language from a prompt in the learner's own (translate
-into Javanese, a word bank into Javanese, a gap-fill's hint) shows its sentence's levels beside the persons tags
-(ADR 0056): the level's situation and its name, from the UI catalog (`player.register.<id>`: "to a friend (ngoko
-lugu)", "politely, to an elder (krama alus)"), several joined by "or" in the UI's language. Never on a card whose
-answer is in the learner's own language: there every rendering is right (ADR 0147). The accept set holds only the
-level's own sentence, since each level's sentence is a sentence of its own.
+manifest's `registers`) and a sentence is not right in all of them, a card whose answer writes the sentence's words
+from a prompt in the learner's own language shows its levels beside the persons tags (ADR 0056): a translation into
+Javanese, typed or from a word bank; completing one; a gap-fill (under its hint); a transform (ADR 0171); a gate's
+production (ADR 0173). Core's `promptRegisters` gives them, in the course's order; the exercise carries them as
+`registers`. Each level is named by the UI catalog (`player.register.<id>`), several as one tag joined by "or" in
+the UI's language (`Intl.ListFormat`, disjunction): "ngoko lugu or ngoko alus". Never on a card whose answer is in
+the learner's own language (there every rendering is right, ADR 0147), nor on one that asks a word's reading or
+marks (the sentence shows its level). The accept set holds only the level's own sentence, since each level's
+sentence is a sentence of its own. The AI judge is told every level a sentence is tagged with.
+
+The tag names the level, not a situation, against ADR 0147's "tags name the situation": in Javanese the situation
+does not fix the level (one family speaks to its grandmother in krama alus, another in ngoko alus), and the levels'
+names are what every book and school teaches (the catalog's descriptions say the situation, for translators).
 
 **4. A word of another level is the `scope` label** (ADR 0148: defined, never produced until now). Where a typed
-word is a counterpart of the expected word (another lexeme of its concept, in another level: mangan for nedha),
-the grade labels it `scope`, not `lexical`: the right meaning in another way of speaking, and feedback says so
-("Right meaning, another way of speaking.") with the pair. The answer is still wrong: the prompt named the level.
+word is a counterpart of the expected word (another lexeme of its concept, in another level: mangan for nedha;
+dituku for dipuntumbas, a word one of whose lexemes is), the grade labels it `scope`, not `lexical`: the right
+meaning in another way of speaking, and feedback says so with the pair ("Right meaning, another way of speaking:
+nedha, not mangan."). The answer is still wrong (WRONG, never WRONG_WORD: the judge may be asked, and the label
+waits for it as lexical does); credit misses the expected lexeme. A counterpart is never an attempt at the expected
+word, so no "another sound" is said of it.
+
+- A bundle lexeme ships its `concept` (bundle format 16); `createGrader` passes the course's concepts to `grade`
+  (`GradeOptions.concepts`); a course whose lexicon links none grades as before. Vectors: conformance/grade.json
+  `grade/labels/jv-*`.
 
 ## Consequences
 
-- jv is the first course with speech levels; its 1,291 sentences and 111 story lines are tagged by the generator.
+- jv is the first course with speech levels; its 1,295 sentences and 111 story lines are tagged by the generator.
   es, fa and uz keep their `register` tags as style notes, unshown (their courses teach no `registers`); apc's one
   register is never shown.
 - A level is a scope, never a dimension (ADR 0145): nothing merges for it, and no card asks it alone. The words of
@@ -79,6 +97,7 @@ the grade labels it `scope`, not `lexical`: the right meaning in another way of 
 
 1. The four levels and their lines: krama lugu with no krama inggil at all (Sampéyan nedha), as the course writes
    it, or with krama inggil for the one spoken to (as some grammars allow)?
-2. The prompt's wording for each level (catalog messages, REVIEW): situation first, the level's name after?
+2. The prompt's wording for each level (catalog messages, REVIEW): the level's name alone, as built, or a situation
+   beside it ("ngoko lugu, as to a friend")?
 3. A card that gives a sentence in one level and asks for it in another ("say it to your teacher") is the exercise
    Javanese schools set most: wanted as a template of its own?

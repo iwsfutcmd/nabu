@@ -7,8 +7,8 @@
   aksara Jawa: "the Latn orthography should be PUJL; the Java orthography should be Simplified (see the
   transliterasi library); the 'underlying' orthography should be jv-Java, but with U+200B separating words (which
   are not displayed in the text presented to the learner, as they break shaping)".
-- Built 2026-12-13: ten units on the main track (A1 to early A2: 52 lessons, 488 sentences, ten stories), a
-  closed-first track of nineteen (cf01-cf11, 47 lessons and 404 sentences; cv01-cv08, 50 lessons, 399 sentences and
+- Built 2026-12-13: ten units on the main track (A1 to early A2: 50 lessons, 490 sentences, ten stories), a
+  closed-first track of nineteen (cf01-cf11, 48 lessons and 404 sentences; cv01-cv08, 47 lessons, 401 sentences and
   eight stories), an alphabet track of six lessons (33 letters and signs); 399 lexemes. Every sentence, story line
   and lexeme is an LLM's draft awaiting a reviewer who speaks Javanese. No audio yet (below). The speech levels are
   [ADR 0175](0175-speech-levels.md).
@@ -89,6 +89,12 @@ speakers, in two orthographies, aksara first.**
 - **ADR 0172 from the start:** every allomorph, rule branch and spelling rule the course writes stands on at least
   two words of each track's lessons (`nabu atoms`; the active prefix's `none` allomorphs are zeros, written by no
   word).
+- **ADR 0171: nothing to compose yet.** The composer swaps a word whose head marks its values (chg's subject and its
+  verb's person). No Javanese head marks a dependent: a verb says no person, number or gender of its subject, and a
+  possessor is a clitic of its noun's own word (bukuku) or, in krama, a word that changes nothing (buku kula), so
+  `nabu compose ../courses/jv` composes nothing and `composed` stays off. What Javanese would transform is the speech
+  level (ngoko to krama: the same meaning, every word in its counterpart), which the generator already writes as
+  sentences of their own: a card that asks it is question 5.
 - **Sources.** Facts only (forms, speech levels, glosses, the spelling rules); no sentence, dialogue or definition
   of any book. Robson and Wibisono's dictionary checks each word's level and gloss. Every sentence is an LLM's draft
   (`llm:claude@jv-draft-v1`, status draft); the course's generator (reference library, `nabu/notes/jv/generator`)
@@ -116,3 +122,7 @@ speakers, in two orthographies, aksara first.**
    clone a Javanese speaker. Which should be heard first?
 4. Dialects: the course is the standard of Yogyakarta and Surakarta. Should East Javanese (Surabaya) or Banyumasan
    forms be accepted where they differ?
+5. A level card: Javanese schools drill "change it into krama" (owahana dadi basa krama). The sentences of one spec
+   line are the same meaning in each level; a card could show one and ask the learner to type another level's (ADR
+   0171's `transform`, with the level in place of the word). Is it wanted, and should it count as producing every
+   word it changes?

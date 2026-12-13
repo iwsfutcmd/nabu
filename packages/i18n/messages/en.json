@@ -1886,6 +1886,10 @@
       "message": "Right meaning, another way of speaking.",
       "description": "Feedback, under the headline (ADR 0148): the answer means the right thing but in another register or variety than the prompt asks for (a formal word for an informal one)."
     },
+    "feedback.label.scope-pair": {
+      "message": "Right meaning, another way of speaking: {$expected}, not {$answer}.",
+      "description": "Feedback, under the headline (ADR 0148, ADR 0175), about one word: the learner wrote $answer, which means what $expected means but belongs to another register than the prompt asks for (Javanese ngoko mangan where the prompt asks for krama, nedha). $expected and $answer are words of the language being learned and are shown as they are."
+    },
     "feedback.label.slip": {
       "message": "A slip of the keys.",
       "description": "Feedback, under the headline, after a wrong answer (ADR 0148): one word of the answer has a typing slip (a letter swapped, doubled or left out), which on its own would have been accepted; it is listed beside what else was wrong."
@@ -2989,6 +2993,22 @@
     "player.persons.speaker.m": {
       "message": "a man speaking",
       "description": "Tag under a prompt in the learner's language: the sentence is said by a man, so the answer uses the forms that agree with a male speaker (e.g. Arabic adjectives)."
+    },
+    "player.register.ngoko-lugu": {
+      "message": "ngoko lugu",
+      "description": "Tag under a prompt in the learner's language (ADR 0175): the answer is in ngoko lugu, Javanese's plain speech level, said to a friend, a child or someone younger in the family, with no word of respect. The Javanese name of the level, as books on Javanese write it: keep it, in your script's usual spelling of it."
+    },
+    "player.register.ngoko-alus": {
+      "message": "ngoko alus",
+      "description": "Tag under a prompt in the learner's language (ADR 0175): the answer is in ngoko alus, Javanese's plain speech level with words of respect (krama inggil) for the person spoken to or about, said to someone close whom one looks up to. The Javanese name of the level: keep it, in your script's usual spelling of it."
+    },
+    "player.register.krama-lugu": {
+      "message": "krama lugu",
+      "description": "Tag under a prompt in the learner's language (ADR 0175): the answer is in krama lugu, Javanese's polite speech level without words of respect, said to a stranger or an acquaintance of one's own standing. The Javanese name of the level: keep it, in your script's usual spelling of it."
+    },
+    "player.register.krama-alus": {
+      "message": "krama alus",
+      "description": "Tag under a prompt in the learner's language (ADR 0175): the answer is in krama alus, Javanese's polite speech level with words of respect for the person spoken to or about and humble words for oneself, said to an elder, a superior or someone one honours. The Javanese name of the level: keep it, in your script's usual spelling of it."
     },
     "player.preferences": {
       "message": "Preferences",

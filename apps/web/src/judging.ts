@@ -2,7 +2,7 @@
  * Whether the judge may still accept an answer (ADR 0148): the server judges this course
  * orthography (`judge`, with an account to ask it with), the answer is one the judge is asked of
  * (`judgeable`; before the answer is recorded, a typed card of a judged kind graded WRONG), and it
- * has not answered no (`refused`). Its feedback holds back lexical, grammatical and order until
+ * has not answered no (`refused`). Its feedback holds back lexical, grammatical, scope and order until
  * then, so a learner is not told "another word" and then "right". An answer queued while the
  * server is unreachable stays held: the judge may yet accept it.
  */

@@ -203,6 +203,34 @@ describe("who is spoken to, under a prompt into the target (ADR 0056, 0147)", ()
   });
 });
 
+describe("the speech levels an answer is in, under a prompt into Javanese (ADR 0175)", () => {
+  const course = loadCourse("jv", "jv-Java/simplified");
+  const ex = cardOf(course, "translate-type.l1-l2");
+  if (ex.template !== "translate-type.l1-l2") throw new Error("not typed");
+
+  it("names each level the course teaches by its message, never by its id", () => {
+    expect(course.registers).toEqual(["ngoko-lugu", "ngoko-alus", "krama-lugu", "krama-alus"]);
+    for (const level of course.registers ?? []) {
+      const tagged = { ...ex, registers: [level] };
+      const html = play(course, tagged, stateOf(course, tagged));
+      expect(html).toContain(`data-registers="${level}"`);
+      expect(html).toContain(`>${level.replace("-", " ")}<`);
+    }
+  });
+
+  it("names several levels as one tag, joined by or", () => {
+    const tagged = { ...ex, registers: ["ngoko-lugu", "ngoko-alus"] };
+    const html = play(course, tagged, stateOf(course, tagged));
+    expect(html).toContain('data-registers="ngoko-lugu ngoko-alus"');
+    expect(html).toContain(">ngoko lugu or ngoko alus<");
+  });
+
+  it("says nothing where the answer is right in every level", () => {
+    const untagged = { ...ex, registers: undefined };
+    expect(play(course, untagged, stateOf(course, untagged))).not.toContain("data-registers");
+  });
+});
+
 describe("an answer claimed right in its feedback (P14, ADR 0113)", () => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const ex = cardOf(course, "choose-translation");

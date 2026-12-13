@@ -642,7 +642,7 @@ export const GapFillView = (props: Props<GapFill>): JSX.Element => {
         id={partId(props.ids, "hint")}
       >
         <T as="p" text={ex.hint} />
-        <PersonsNote persons={ex.persons} prompt={ex.hint} />
+        <PersonsNote persons={ex.persons} registers={ex.registers} prompt={ex.hint} />
         {/* A spelling choice gives the word's sound (ADR 0142): which of its spellings is the word's. */}
         {ex.reading !== undefined && (
           <p data-spelling-reading="">
@@ -968,29 +968,56 @@ const ADDRESSEE: Readonly<
   pl: "player.persons.addressee.pl",
 };
 
+/** A speech level's name (ADR 0175): a register a course teaches beside others. */
+const REGISTER: Readonly<Record<string, MessageId>> = {
+  "ngoko-lugu": "player.register.ngoko-lugu",
+  "ngoko-alus": "player.register.ngoko-alus",
+  "krama-lugu": "player.register.krama-lugu",
+  "krama-alus": "player.register.krama-alus",
+};
+
 /**
  * Who speaks and who is spoken to, under a prompt in the support language, where the target
  * language marks it and the prompt cannot (a feminine or plural "you" in Arabic, a singular one
  * in Cantonese, a familiar or polite one in Persian): the accept set holds only the forms that fit.
+ * And the speech levels the answer is in, where its course teaches several (Javanese ngoko lugu,
+ * krama alus: ADR 0175), one tag naming them all ("ngoko lugu or ngoko alus").
  */
 const PersonsNote = ({
   persons,
+  registers,
   prompt,
 }: {
   readonly persons: Persons | undefined;
+  readonly registers?: readonly string[] | undefined;
   readonly prompt: TaggedText;
 }): JSX.Element | null => {
   const t = useTranslator();
-  if (persons === undefined) return null;
+  const levels = registers ?? [];
+  if (persons === undefined && levels.length === 0) return null;
   const tags = [
-    ...(persons.speaker === undefined ? [] : [SPEAKER[persons.speaker]]),
-    ...(persons.addressee === undefined ? [] : [ADDRESSEE[persons.addressee]]),
-    ...(persons.address === undefined ? [] : [ADDRESS[persons.address]]),
+    ...(persons?.speaker === undefined ? [] : [{ key: "speaker", text: t.format(SPEAKER[persons.speaker]) }]),
+    ...(persons?.addressee === undefined ? [] : [{ key: "addressee", text: t.format(ADDRESSEE[persons.addressee]) }]),
+    ...(persons?.address === undefined ? [] : [{ key: "address", text: t.format(ADDRESS[persons.address]) }]),
+    ...(levels.length === 0
+      ? []
+      : [
+          {
+            key: "registers",
+            // A level no message names is shown by its id: a course's registers are data.
+            text: new Intl.ListFormat(t.formattingLocale, { type: "disjunction" }).format(
+              levels.map((r) => {
+                const id = REGISTER[r];
+                return id === undefined ? r : t.format(id);
+              }),
+            ),
+          },
+        ]),
   ];
   const data = [
-    persons.speaker === undefined ? [] : [`speaker:${persons.speaker}`],
-    persons.addressee === undefined ? [] : [`addressee:${persons.addressee}`],
-    persons.address === undefined ? [] : [`address:${persons.address}`],
+    persons?.speaker === undefined ? [] : [`speaker:${persons.speaker}`],
+    persons?.addressee === undefined ? [] : [`addressee:${persons.addressee}`],
+    persons?.address === undefined ? [] : [`address:${persons.address}`],
   ]
     .flat()
     .join(" ");
@@ -999,11 +1026,12 @@ const PersonsNote = ({
     <p
       className={styles.persons}
       dir={directionOf(prompt.lang)}
-      data-persons={data}
+      {...(persons !== undefined && { "data-persons": data })}
+      {...(levels.length > 0 && { "data-registers": levels.join(" ") })}
     >
-      {tags.map((id) => (
-        <span key={id} className={styles.personTag} lang={t.locale} dir={t.dir}>
-          {t.format(id)}
+      {tags.map(({ key, text }) => (
+        <span key={key} className={styles.personTag} lang={t.locale} dir={t.dir}>
+          {text}
         </span>
       ))}
     </p>
@@ -1030,7 +1058,7 @@ export const TilesView = (props: Props<TranslateTap>): JSX.Element => {
           data-ink-container="prompt"
         >
           <T as="p" text={ex.prompt} />
-          <PersonsNote persons={ex.persons} prompt={ex.prompt} />
+          <PersonsNote persons={ex.persons} registers={ex.registers} prompt={ex.prompt} />
         </div>
       )}
       {ex.template !== "translate-tap.l2-l1" && <AnswerAudio props={props} />}
@@ -1093,7 +1121,7 @@ export const GateView = (props: Props<GateProduce | GateUnderstand>): JSX.Elemen
     <div className={styles.body} data-gate={ex.gate.direction}>
       <div className={styles.prompt} role="group" aria-label={t.format("exercise.prompt.label")} id={partId(props.ids, "prompt")} data-ink-container="prompt">
         <T as="p" text={ex.prompt} />
-        {produce && <PersonsNote persons={ex.persons} prompt={ex.prompt} />}
+        {produce && <PersonsNote persons={ex.persons} registers={ex.registers} prompt={ex.prompt} />}
       </div>
       {produce && ex.hint !== undefined && (
         <p className={styles.hint} id={partId(props.ids, "hint")} data-gate-hint="">
@@ -1123,7 +1151,7 @@ export const TranslateTypeView = (props: Props<TranslateType>): JSX.Element => {
         data-ink-container="prompt"
       >
         <T as="p" text={ex.prompt} />
-        <PersonsNote persons={ex.persons} prompt={ex.prompt} />
+        <PersonsNote persons={ex.persons} registers={ex.registers} prompt={ex.prompt} />
       </div>
       <AnswerAudio props={props} />
       <TypedAnswer
@@ -1175,7 +1203,7 @@ export const CompleteTranslationView = (
         id={partId(props.ids, "hint")}
       >
         <T as="p" text={ex.prompt} />
-        <PersonsNote persons={ex.persons} prompt={ex.prompt} />
+        <PersonsNote persons={ex.persons} registers={ex.registers} prompt={ex.prompt} />
       </div>
       <AnswerAudio props={props} />
       <GapSentence
@@ -1374,6 +1402,7 @@ const WordInSentence = ({
   word,
   translation,
   persons,
+  registers,
   ruby,
   ids,
   taps,
@@ -1384,6 +1413,8 @@ const WordInSentence = ({
   translation: TaggedText;
   /** Who speaks and who is spoken to: a word's marks or reading can be its person (كيفَك, كيفِك). */
   persons: Persons | undefined;
+  /** The speech levels the sentence is in, where a card asks the learner to write it (transform, ADR 0175). */
+  registers?: readonly string[] | undefined;
   /** The reading layer shown (the learner's choice), or none: cards that ask a word's marks show the sentence bare. */
   ruby: SchemeId | false;
   ids: ViewProps["ids"];
@@ -1420,7 +1451,7 @@ const WordInSentence = ({
         data-pronounce-meaning=""
       >
         <T as="p" text={translation} />
-        <PersonsNote persons={persons} prompt={translation} />
+        <PersonsNote persons={persons} registers={registers} prompt={translation} />
       </div>
     </>
   );
@@ -1721,6 +1752,7 @@ export const TransformView = (props: Props<Transform>): JSX.Element => {
         word={ex.word}
         translation={ex.translation}
         persons={ex.persons}
+        registers={ex.registers}
         ruby={props.ruby}
         ids={props.ids}
         taps={tapsOn(props, "sentence", ex.prompt, "always")}

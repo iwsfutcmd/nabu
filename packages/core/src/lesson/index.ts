@@ -68,7 +68,7 @@ export { textMatcher, type Searched } from "./search.ts";
 export { COMPOSED, composedExclusions, courseExclusions, facetExclusions, PARTS, partsExclusions, speechExclusions, speechSupportOf, voiceExclusions, type SpeechSupport } from "./exclusions.ts";
 export { lessonNodes, type LessonNode } from "./nodes.ts";
 export { allLexemes, allSentences, assembleCourse, BUNDLE_FORMAT, composedFrom, coreFiles, createGrader, entryOf, glossOfPart, graphemesById, introducedAt, labelOf, lexemeOf, lexemesById, lexemesInOrder, lexemesOfUnit, marked, MEDIA_ROLES, onTrack, ownFeatureLabel, prepareGrading, profileOf, readCourse, ruleOf, spellingsIn, unitIndexOf, type CourseError, type CourseFiles, type CourseView, type Grader, type Spellings } from "./course.ts";
-export { analysed, askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formKey, formPartsOf, formSignature, isLexeme, kindOf, lexemeFormKey, lexemeIdsOf, lexemesOf, nodeOf, parseFormKey, sameKind, sentencePersons, sentenceRegister, type PartKind } from "./lexemes.ts";
+export { analysed, askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formKey, formPartsOf, formSignature, isLexeme, kindOf, lexemeFormKey, lexemeIdsOf, lexemesOf, nodeOf, parseFormKey, sameKind, promptRegisters, sentencePersons, sentenceRegisters, type PartKind } from "./lexemes.ts";
 export { displayedBefore, displayedIn, displayedWith, type Beside, type DisplayedLexeme } from "./displayed.ts";
 export { placedBy, runTest, type AdaptiveTest, type TestBlock, type TestRun, type TestStep } from "./adaptive.ts";
 export { answerDiff, closestAnswer, diffParts, nearMiss, otherWordsOf, solutionMarks, type AnswerDiff, type DiffPart } from "./diff.ts";

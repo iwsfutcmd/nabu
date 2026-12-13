@@ -7,8 +7,11 @@
  */
 import { BUNDLE_FORMAT, TEMPLATES, type Exercise } from "@nabu/core/lesson";
 
-/** Raise when an exercise's shape changes so that an older link cannot be read as one. */
-const FORMAT = 3;
+/**
+ * Raise when an exercise's shape changes so that an older link cannot be read as one. 4: the speech levels a prompt
+ * into the target names (`registers`, ADR 0175).
+ */
+const FORMAT = 4;
 
 const toBase64Url = (bytes: Uint8Array): string => {
   let binary = "";

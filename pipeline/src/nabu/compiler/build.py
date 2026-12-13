@@ -581,7 +581,9 @@ def compile_form(
         "tokens": [{k: v for k, v in t.items() if not k.startswith("_")} for t in toks],
     }
     mark = _word_mark(profile)
-    ok, issues = ctx.cli.try_result("check-tagged-text", text=public, **({} if mark is None else {"wordMark": mark}))
+    ok, issues = ctx.cli.try_result(
+        "check-tagged-text", text=public, **({} if mark is None else {"wordMark": mark})
+    )
     if ok:
         for issue in sorted(set(cast(list[str], issues))):
             lint = {
@@ -2344,7 +2346,9 @@ def _register_scopes(
     taught = [str(r) for r in course.registers or []]
     cache: dict[str, set[str] | None] = {}
 
-    def check(item: str, orth: str, tokens: list[dict[str, Any]], registers: list[str], loc: Loc) -> None:
+    def check(
+        item: str, orth: str, tokens: list[dict[str, Any]], registers: list[str], loc: Loc
+    ) -> None:
         reported: set[str] = set()
         for t in tokens:
             for ident in tk.ids_of(t):
@@ -2369,13 +2373,20 @@ def _register_scopes(
             tagged = [
                 str(r)
                 for tag in s.tags or []
-                if (r := getattr(tag, "register_", None) or getattr(tag, "register", None)) is not None
+                if (r := getattr(tag, "register_", None) or getattr(tag, "register", None))
+                is not None
             ]
             registers = tagged or taught
             if not registers:
                 continue
             for orth, form in forms.get((ui, si), {}).items():
-                check(s.id, orth, form["tokens"], registers, unit.doc.loc("sentences", si, "forms", orth))
+                check(
+                    s.id,
+                    orth,
+                    form["tokens"],
+                    registers,
+                    unit.doc.loc("sentences", si, "forms", orth),
+                )
     for line in story_lines:
         registers = [line.register] if line.register is not None else taught
         if registers:
@@ -2858,7 +2869,9 @@ def _glossary(
                 units_ = [
                     u
                     for t in tokens
-                    for u in cast(list[str], cli.result("fold-units", profile=orth, text=t["surface"]))
+                    for u in cast(
+                        list[str], cli.result("fold-units", profile=orth, text=t["surface"])
+                    )
                 ]
             if tile_units != units_:
                 diags.report(
@@ -3175,6 +3188,10 @@ def _bundle_lexicon(
             k["feats"] = feats
         if entry.chooses:
             k["chooses"] = list(entry.chooses)
+        # What links it to the lexemes said elsewhere for the same meaning (ADR 0145): a typed
+        # counterpart is the right meaning in another register (the scope label, ADR 0175).
+        if entry.concept is not None:
+            k["concept"] = str(entry.concept)
         own = lang.parts(entry)
         if own:
             k["parts"] = own

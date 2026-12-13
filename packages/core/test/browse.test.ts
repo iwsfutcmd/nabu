@@ -149,6 +149,14 @@ describe("ids on the Data page", () => {
     const tagged = es.sentences.find((s) => sentencePersons(s.sentence)?.speaker !== undefined);
     expect(tagged?.tags).toContain(`speaker=${String(tagged === undefined ? undefined : sentencePersons(tagged.sentence)?.speaker)}`);
 
+    // A Javanese sentence is tagged with every speech level it is right in, and found by one (ADR 0175).
+    const jvCourse = loadCourse("jv", "jv-Latn/pujl");
+    const jv = courseData(jvCourse);
+    const krama = jv.sentences.filter((s) => s.tags.includes("register=krama-alus"));
+    expect(krama.length).toBeGreaterThan(0);
+    const found = dataMatcher(jvCourse, "register=krama-alus");
+    expect(jv.sentences.filter((s) => found.sentences(s)).map((s) => s.sentence.id)).toEqual(krama.map((s) => s.sentence.id));
+
     const lzh = courseData(loadCourse("lzh", "lzh-Hant/standard"));
     const word = lzh.sentences[0]?.words[0];
     expect(word?.readings.map((r) => r.scheme).sort()).toEqual(["baxter", "jyutping", "pinyin"]);

@@ -8115,6 +8115,141 @@
         ]
       },
       "note": "A vowel letter at a syllable's start is stated apart from the signs (says #u), with the same verdict."
+    },
+    {
+      "id": "grade/labels/jv-scope",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kula nedha.",
+        "answer": "Kula mangan.",
+        "lexemes": {
+          "kula": [
+            "lexeme:kula"
+          ],
+          "nedha": [
+            "lexeme:nedha"
+          ],
+          "mangan": [
+            "lexeme:mangan"
+          ],
+          "turu": [
+            "lexeme:turu"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "ADR 0175: the ngoko word where the prompt asks for krama is the right meaning in another register (both eat), never another word."
+    },
+    {
+      "id": "grade/labels/jv-scope-affixed",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Roti dipuntumbas.",
+        "answer": "Roti dituku.",
+        "lexemes": {
+          "roti": [
+            "lexeme:roti"
+          ],
+          "dipuntumbas": [
+            "lexeme:dipun+lexeme:tumbas"
+          ],
+          "dituku": [
+            "lexeme:di+lexeme:tuku"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "A word of several lexemes is the other register's where one of its lexemes is a counterpart (tuku of tumbas), whatever its affixes."
+    },
+    {
+      "id": "grade/labels/jv-lexical-not-scope",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kula nedha.",
+        "answer": "Kula turu.",
+        "lexemes": {
+          "kula": [
+            "lexeme:kula"
+          ],
+          "nedha": [
+            "lexeme:nedha"
+          ],
+          "turu": [
+            "lexeme:turu"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "lexical"
+        ]
+      },
+      "note": "Another concept is another word (sleep for eat)."
+    },
+    {
+      "id": "grade/labels/jv-no-concepts",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kula nedha.",
+        "answer": "Kula mangan.",
+        "lexemes": {
+          "kula": [
+            "lexeme:kula"
+          ],
+          "nedha": [
+            "lexeme:nedha"
+          ],
+          "mangan": [
+            "lexeme:mangan"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "lexical"
+        ]
+      },
+      "note": "Where the lexicon links no concepts, a counterpart is another word, as before."
     }
   ]
 }

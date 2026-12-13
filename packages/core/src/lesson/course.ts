@@ -92,8 +92,9 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 15, format 14 with what each lesson sentence
- * writes of the rules (ADR 0173: a sentence's `atoms`, read by the gate's standings). 14 was format 13 with the gate
+ * The bundle format this build reads (the manifest's `formatVersion`): 16, format 15 with the concept a lexeme stands
+ * for (ADR 0145: a lexeme's `concept`; a typed counterpart is the scope label, ADR 0175). 15 was format 14 with what
+ * each lesson sentence writes of the rules (ADR 0173: a sentence's `atoms`, read by the gate's standings). 14 was format 13 with the gate
  * pool (ADR 0173: a unit's `gates`, which no lesson reads). 13 was format 12 with sentences composed by
  * the rules (ADR 0171: a unit's `composed`, the manifest's `composed`). 12 was format 11 with the gloss line (ADR
  * 0164: a bound lexeme's `label`, a token's `morphs`). 11 was format 10 with what a lexeme is
@@ -111,7 +112,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 15;
+export const BUNDLE_FORMAT = 16;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -752,6 +753,8 @@ export const prepareGrading = (course: CourseView): void => {
  */
 export const createGrader = (course: CourseView): Grader => {
   const sets = new Map<string, CompiledAcceptSet>();
+  // The concept each lexeme stands for (ADR 0145): a typed counterpart is another register's word (ADR 0175).
+  const concepts = new Map([...lexemesById(course).values()].flatMap((l) => (l.concept === undefined ? [] : [[l.id, l.concept] as const])));
   return {
     grade: (orthography, accept, answer) => {
       const key = `${orthography}\u0000${accept}`;
@@ -763,7 +766,7 @@ export const createGrader = (course: CourseView): Grader => {
         sets.set(key, set);
       }
       const { words, inflected, forms, lexemes, readings } = spellingsIn(course, orthography);
-      return grade(set, answer, { lexicon: words, inflected, forms, lexemes, readings });
+      return grade(set, answer, { lexicon: words, inflected, forms, lexemes, readings, ...(concepts.size > 0 && { concepts }) });
     },
   };
 };
