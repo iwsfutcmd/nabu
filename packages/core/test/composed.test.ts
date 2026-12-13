@@ -167,6 +167,6 @@ describe("composed sentences in jv's bundle: honour (ADR 0174, the owner's answe
     const aksara = loadCourse("jv", "jv-Java/simplified");
     const sets = [aksara, onTrack(aksara, "closed-first")].flatMap((view) => allSentences(view).flatMap((s) => composedFrom(view, s.id))).map((c) => c.forms["jv-Java/simplified"]?.reverse ?? "");
     expect(sets.length).toBeGreaterThan(0);
-    expect(sets.every((r) => r.includes("​"))).toBe(true);
+    expect(sets.every((r) => r.includes("\u200b"))).toBe(true);
   });
 });
