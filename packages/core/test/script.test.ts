@@ -225,6 +225,19 @@ describe("script track: aksara Jawa (jv)", () => {
     expect(lettersOf("ꦲꦩ꧀ꦧꦼꦏ꧀ꦠ")).not.toContain("grapheme:ba");
   });
 
+  it("asks a pasangan among pasangan, never among plain letters it would stand out from (P2)", () => {
+    // ICU reads ꦏ꧀ꦧ as one grapheme cluster, as long as ꦧ: only the node's own letters keep k-ba among its kind.
+    for (const n of track.slice(6)) {
+      for (const seed of [1, 2, 3, 4, 5]) {
+        const session = plan(jv, emptyLearnerState(), { mode: "lesson", node: n.node.id }, { now: NOW, seed });
+        for (const ex of session.exercises) {
+          if (ex.template !== "letter-read") continue;
+          expect(ex.options.map(surfaceOf).every((o) => o.startsWith("k-")), `${n.node.id}: ${ex.options.map(surfaceOf).join(" ")}`).toBe(true);
+        }
+      }
+    }
+  });
+
   it("finds a sign in two parts whole: wong has the taling tarung, tèh the taling", () => {
     expect(lettersOf("ꦮꦺꦴꦁ")).toContain("grapheme:taling-tarung");
     expect(lettersOf("ꦮꦺꦴꦁ")).not.toContain("grapheme:taling");

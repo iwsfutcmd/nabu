@@ -742,7 +742,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (Attic: nabu/greek_translit.py); a letter is the plug-in's rendering, or its grapheme's form in that orthography (chg).
   Never a romanization of the spelling. `script.untaught-letter` stops a word with untaught letters.
 - Its four templates (letter-read, letter-pairs, word-read, word-write; @nabu/core/lesson/script.ts) are built only
-  for script nodes: never add them to SENTENCE_TEMPLATES (every course's lessons and goldens would change).
+  for script nodes: never add them to SENTENCE_TEMPLATES (every course's lessons and goldens would change). A
+  letter-read card's other options are its node's own letters first (of a kind: a pasangan among pasangan), then
+  letters as long as it in grapheme clusters, then any; ICU's clusters join a conjunct (ꦏ꧀ꦧ is one, as long as ꦧ).
 - The row (`scriptPathOf`) sits above the units and never gates them; a script node is planned as `{mode: "lesson"}`.
   Letters (`grapheme:`) are not glossary entries. Convert nodes (uz, apc) still do not run.
 - A script track's letters and marks come from the profile (core-cli `letters` and `unicode-set`), never a list in code;

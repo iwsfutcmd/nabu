@@ -57,11 +57,18 @@ const withAnswer = <T>(ctx: MakeContext, answer: T, others: readonly T[]): { rea
 /** How many letters an item's text writes: a letter is one, a diphthong or a syllable more. */
 const lengthOf = (i: ScriptItem): number => graphemes(textKey(i)).length;
 
-/** A letter; choose its Latin value. The other options are of its own length where the pool has
- * enough (syllables beside syllables, P2: a lone letter among them would be easy to rule out). */
-export const makeLetterRead = (ctx: MakeContext, letter: ScriptItem, pool: readonly ScriptItem[]): CharRead | undefined => {
-  const alike = distinct(ctx, pool.filter((p) => lengthOf(p) === lengthOf(letter)), [letter], latinKey, 3);
-  const others = alike.length === 3 ? alike : [...alike, ...distinct(ctx, pool, [letter, ...alike], latinKey, 3 - alike.length)];
+/** A letter; choose its Latin value. The other options are first the letters its node brings in with
+ * it, of its own length (taught together, they are of a kind, P2: a pasangan, k-ba, among plain letters
+ * would be easy to pick out, and a letter learned before is easy to rule out), then other letters of its
+ * own length (syllables beside syllables: a lone letter among them would be easy to rule out), then any.
+ * `own`: the letters of the letter's node. */
+export const makeLetterRead = (ctx: MakeContext, letter: ScriptItem, pool: readonly ScriptItem[], own: readonly ScriptItem[] = []): CharRead | undefined => {
+  const sameLength = (items: readonly ScriptItem[]): readonly ScriptItem[] => items.filter((p) => lengthOf(p) === lengthOf(letter));
+  const others: ScriptItem[] = [];
+  for (const from of [sameLength(own), sameLength(pool), pool]) {
+    if (others.length === 3) break;
+    others.push(...distinct(ctx, from, [letter, ...others], latinKey, 3 - others.length));
+  }
   if (others.length < 2) return undefined;
   const { options, answer } = withAnswer(ctx, letter.latin, others.map((o) => o.latin));
   return {
@@ -161,7 +168,7 @@ export const scriptCandidates = (ctx: MakeContext, at: ScriptNode, exclude: Read
   const add = (ex: Exercise | undefined): void => {
     if (ex !== undefined && !exclude.has(ex.template) && !out.some((e) => e.id === ex.id)) out.push(ex);
   };
-  for (const letter of letters) add(makeLetterRead(ctx, letter, allLetters));
+  for (const letter of letters) add(makeLetterRead(ctx, letter, allLetters, letters));
   add(makeLetterPairs(ctx, letters.length >= 3 ? letters : allLetters));
   for (const word of words) {
     add(makeWordRead(ctx, word, allWords));

@@ -100,7 +100,10 @@ speakers, in two orthographies, aksara first.**
   two words write (ka, na, ga, wa, ha, ra: piyambakipun, panganan), last those only two words meeting write (nga, nya,
   ya, tha, pa cerek's and nga lelet's: ꦲꦉꦥ꧀ꦔꦺꦴꦩ꧀ꦧꦺ arep ngombé is two words), whose lesson drills words met before:
   those pasangan are met in the lessons' sentences. KAJ's shapes: ha, sa and pa stand beside the letter, the others
-  under it; pa cerek's, pa's with its hook, stands beside it in the course's font, nga lelet's under it (ꦏ꧀ꦉ, ꦏ꧀ꦊ).
+  under it; pa cerek's, pa's with its hook, stands beside it in the course's font, nga lelet's under it (ꦏ꧀ꦉ, ꦏ꧀ꦊ). A
+  letter-read card offers its node's own letters first (core `makeLetterRead`): ICU (Unicode 17) reads ꦏ꧀ꦧ as one
+  grapheme cluster, as long as ꦧ, so letters of its own length put k-ba among plain letters, where its shape gave it
+  away.
 - **A sign in two parts is found whole.** The taling (ꦺ) writes é and è; the taling with the tarung after the letter
   (ꦺ…ꦴ) writes o. The track found a sign wherever the word had its marks, so ꦮꦺꦴꦁ wong credited the taling and
   ꦠꦺꦃ tèh the taling tarung. A sign is now found on a letter that carries all of its marks, unless a sign of more
