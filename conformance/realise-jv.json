@@ -1,5 +1,5 @@
 {
- "$comment": "Javanese's merges (docs/rules/jv.md; lexicons/jv/language.yaml, lexemes.yaml): realise/jv runs jv's own lexicon over words the course writes, with `spellings: false` as the compiler's token check asks: the active's nasal prefix by the stem's first sound (Wedhawati et al. 2001, pp. 129-140), nothing on a verb whose active is bare (tuku), no voice at all on a verb that takes none (lunga: an error), the passive's di-, dipun-, dak- and kok-, a listed passive stem (didol), the definite -é and -ipun after a vowel or a consonant, -ku and -mu. A prefix's allomorph reads its base's class (`before: {class}`). Written by the course's generator (vectors.py, its expected words by hand): read the diff.",
+ "$comment": "Javanese's merges (docs/rules/jv.md; lexicons/jv/language.yaml, lexemes.yaml): realise/jv runs jv's own lexicon over words the course writes, with `spellings: false` as the compiler's token check asks: the active's nasal prefix by the stem's first sound (Wedhawati et al. 2001, pp. 129-140), nothing on a verb whose active is bare (tuku), no voice at all on a verb that takes none (lunga: an error), the passive's di-, dipun-, dak- and kok-, a listed passive stem (didol), the definite -é and -ipun after a vowel or a consonant, -ku and -mu. A prefix's allomorph reads its base's class (`before: {class}`). A word is said where all its lexemes are (ADR 0175): a krama noun with ngoko's -é or -ku, or a ngoko verb with krama's dipun-, is no word (an error), a krama inggil noun takes -é (ngoko alus) and -ipun (krama alus). Written by the course's generator (vectors.py, its expected words by hand): read the diff.",
  "vectors": [
   {
    "id": "realise/jv/verb/av/nasal-w",
@@ -1084,6 +1084,250 @@
     }
    },
    "note": "cf04: Tasipun wonten ing pundi?"
+  },
+  {
+   "id": "realise/jv/noun/ipun/krama-noun",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ulam",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipun"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ulam+ipun",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:ipun|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ulam",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipun",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Form",
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u03: Ulamipun éca sanget. ulam is krama: it takes krama's -ipun."
+  },
+  {
+   "id": "realise/jv/noun/e/krama-noun",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ulam",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:e"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "scope",
+     "lexemes": [
+      "lexeme:ulam",
+      "lexeme:e"
+     ]
+    }
+   },
+   "note": "ulam is krama and -é ngoko: said in no level in common, so they make no word (ADR 0175)."
+  },
+  {
+   "id": "realise/jv/noun/ku/krama-noun",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ulam",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ku"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "scope",
+     "lexemes": [
+      "lexeme:ulam",
+      "lexeme:ku"
+     ]
+    }
+   },
+   "note": "ulam is krama and -ku ngoko: no word (ADR 0175); krama says ulam kula."
+  },
+  {
+   "id": "realise/jv/noun/e/krama-inggil",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:soca",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:e"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "soca+né",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:e|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:soca",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:e",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Elev",
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cv09: Socané simbah isih apik. soca is krama inggil, said in ngoko alus, where it takes ngoko's -é."
+  },
+  {
+   "id": "realise/jv/noun/ipun/krama-inggil",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:soca",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipun"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "soca+nipun",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:ipun|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:soca",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipun",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Elev",
+      "Definite": "Def"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cv09: Socanipun simbah taksih saé. In krama alus, krama's -ipun."
+  },
+  {
+   "id": "realise/jv/verb/dipun/ngoko-verb",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dipun"
+     },
+     {
+      "lexeme": "lexeme:maca",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "scope",
+     "lexemes": [
+      "lexeme:maca",
+      "lexeme:dipun"
+     ]
+    }
+   },
+   "note": "maca is ngoko and dipun- krama: no word (ADR 0175); krama's passive is dipunwaos."
+  },
+  {
+   "id": "realise/jv/verb/dak/krama-verb",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dak"
+     },
+     {
+      "lexeme": "lexeme:maos",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "scope",
+     "lexemes": [
+      "lexeme:maos",
+      "lexeme:dak"
+     ]
+    }
+   },
+   "note": "maos is krama and dak- ngoko: no word (ADR 0175)."
   },
   {
    "id": "realise/jv/noun/ku",

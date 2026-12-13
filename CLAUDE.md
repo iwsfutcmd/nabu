@@ -994,7 +994,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   krama-alus); a lexeme's `Polite` (Infm, Form, Elev, Humb) says where it is said (`scopes`), a bound lexeme's
   `scope` likewise, and lexemes differing only in level share a `concept` (mangan, nedha, dhahar). A sentence is
   written once by concepts and spelled in each level it is taught in; its `register` tags are every level it is right
-  in (`register.scope` stops a word said elsewhere). Never teach ngoko first: every lesson brings in both.
+  in (`register.scope` stops a word said elsewhere). A word is said where all its lexemes are: lexemes said in no
+  level in common make no word (core `assess`'s error `scope`: ulamipun, never ulamé; no ulamku). Never teach ngoko
+  first: every lesson brings in both.
 - Merges from the start: a verb requires a voice (`av`, the nasal prefix, `rule:jv-nasal` by the stem's first sound;
   `di`, `dipun`, `dak`, `kok`), classes `bare-active` (tuku) and `no-voice` (lunga, `requires: []`); a noun takes
   `e`/`ipun` (the definite) and the clitics `ku`, `mu`. A verb is stored as its base (pangan) and cited in the

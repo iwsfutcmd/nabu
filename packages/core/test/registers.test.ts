@@ -60,6 +60,28 @@ describe("Javanese cards into the target (ADR 0175)", () => {
   });
 });
 
+describe("a word's forms, made only of lexemes said in a level in common (ADR 0175)", () => {
+  const course = loadCourse("jv", "jv-Latn/pujl");
+  const byId = lexemesById(course);
+  const row = (id: string) => byId.get(id)?.paradigm?.["jv-Latn/pujl"];
+
+  it("give a krama noun the krama definite, and no ngoko possessive or definite", () => {
+    // Cells: my, your, the. Krama says "my fish" apart (ulam kula); -ku, -mu and -é are ngoko, -ipun krama.
+    expect(byId.get("lexeme:ulam")?.feats?.["Polite"]).toBe("Form");
+    expect(row("lexeme:ulam")).toEqual([null, null, "ulamipun"]);
+    expect(row("lexeme:omah")).toEqual(["omahku", "omahmu", "omahé"]);
+    expect(row("lexeme:buku")).toEqual(["bukuku", "bukumu", "bukuné"]);
+    // Krama inggil is said in ngoko alus too, where the ngoko endings are.
+    expect(row("lexeme:soca")).toEqual(["socaku", "socamu", "socané"]);
+  });
+
+  it("give a krama verb the krama passive, and no ngoko one", () => {
+    // Cells: active, passive, passive by me, passive by you.
+    expect(row("lexeme:maos")).toEqual(["maos", "dipunwaos", null, null]);
+    expect(row("lexeme:maca")).toEqual(["maca", "diwaca", "dakwaca", "kokwaca"]);
+  });
+});
+
 describe.each(["jv-Latn/pujl", "jv-Java/simplified"])("a word of another speech level typed for the one asked, in %s (ADR 0175)", (ORTH) => {
   const course = loadCourse("jv", ORTH);
   const grader = createGrader(course);

@@ -95,6 +95,7 @@ export const ERROR_MESSAGES = {
   variant: "rules.error.variant",
   attach: "rules.error.attach",
   twice: "rules.error.twice",
+  scope: "rules.error.scope",
   "not-ready": "rules.error.not-ready",
 } as const;
 

@@ -36,6 +36,15 @@ its own, linked to its counterparts by a concept (`concept:eat`), and the level 
   from its feature, never stored (store little, derive much).
 - A concept links a word to its counterparts in the other levels (ADR 0145: `concept:eat`), so a reviewer, the
   Data page and feedback can find them. It has no learning state.
+- A bound lexeme of a level states its own `scope` (`registers`): -é, -ku, -mu, di-, dak- and kok- are said in the
+  ngoko levels, -ipun and dipun- in the krama ones.
+- **A word is said where every lexeme it is made of is said.** Lexemes said in no level in common make no word: the
+  merge refuses them (core `assess`, the error `scope`), as it refuses a lexeme whose `on` its host fails. So a cell
+  takes the first merge that makes a word, and has no form where none does. ulam (krama) is ulamipun in the definite,
+  never ulamé, and has no -ku or -mu: krama says ulam kula, a word apart. maos is dipunwaos in the passive, never
+  diwaos, and dak- and kok- make none of its cells: krama says kula waos. Krama inggil, said in ngoko alus too, takes
+  the ngoko affixes there (socané, didhahar). A lexeme said everywhere constrains nothing. Vectors:
+  conformance/realise-jv.json (`noun/e/krama-noun`, `verb/dak/krama-verb` and the like).
 
 **2. Every sentence is in the levels it is said in.**
 
@@ -86,9 +95,10 @@ word, so no "another sound" is said of it.
   by the generator.
   es, fa and uz keep their `register` tags as style notes, unshown (their courses teach no `registers`); apc's one
   register is never shown.
-- A level is a scope, never a dimension (ADR 0145): nothing merges for it, and no card asks it alone. The words of
-  each level are learned as lexemes (nedha and dhahar each), and the levels are learned through the sentences that
-  use them.
+- A level is a scope, never a dimension (ADR 0145): no lexeme brings it, and no card asks it alone. It only keeps
+  apart lexemes said in no level in common (decision 1): a paradigm, the gloss dialog's forms and what grading knows
+  of a word hold no form said in no level (ulamé, diwaos). The words of each level are learned as lexemes (nedha and
+  dhahar each), and the levels are learned through the sentences that use them.
 - Not modelled: the honouring a verb takes from its subject (dhahar for Bapak, nedha for kula in krama alus) as a
   rule the merge could check or the composer use ([ADR 0171](0171-composed-sentences.md) swaps a subject only where a
   head marks it; [ADR 0174](0174-javanese.md), question 6); a card that asks for the same sentence in another level

@@ -313,6 +313,8 @@ export const detailsOf = (error: RealiseError): ExploredError["details"] => {
         { key: "feature", value: error.feature },
         { key: "lexemes", value: error.lexemes.join(" | ") },
       ];
+    case "scope":
+      return [{ key: "lexemes", value: error.lexemes.join(" | ") }];
   }
 };
 

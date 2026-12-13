@@ -134,7 +134,12 @@ export type RealiseError =
       readonly rel?: string;
     }
   /** Two lexemes of a token bring the same feature (ADR 0158: no value is brought twice). */
-  | { readonly kind: "twice"; readonly feature: string; readonly lexemes: readonly string[] };
+  | { readonly kind: "twice"; readonly feature: string; readonly lexemes: readonly string[] }
+  /**
+   * Lexemes said in no register in common (ADR 0175): a word is said where every lexeme it is made of is, so these make
+   * none (jv ulam, krama, with the ngoko -ku). `lexemes`: those said in some registers only.
+   */
+  | { readonly kind: "scope"; readonly lexemes: readonly string[] };
 
 export interface RealiseOptions {
   /** false: ignore listed forms and stated classes, keep pinned ones (ADR 0145: the regularised form). */
@@ -235,6 +240,8 @@ export interface CompiledLanguage {
   readonly patterns: ReadonlyMap<string, Pattern>;
   /** Each composite lexeme (ADR 0170: a tuple of lexemes merged), with what its parts give and what its entry stores beside them. */
   readonly composites: ReadonlyMap<string, Composite>;
+  /** Where each lexeme said in some registers only is said (ADR 0175, `saidInOf`); one said in every register is not in it. */
+  readonly saidIn: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
 /** A field of a lexeme its parts may give (ADR 0170). */
@@ -360,6 +367,32 @@ const ownOf = (declared: LanguageDeclaration, lexeme: Lexeme): UdFeatures => {
       if (best === undefined || length > best.length) best = { value, length };
     }
     if (best !== undefined) out[feature] = best.value;
+  }
+  return out;
+};
+
+/**
+ * Where each lexeme is said, where that is not everywhere (ADR 0175): the registers of its own `scope`, else those the
+ * language's `scopes` give its own values (of several features, the registers all of them give). A lexeme said in
+ * every register the language declares is left out, and so is every lexeme of a language that declares none.
+ */
+const saidInOf = (declared: LanguageDeclaration, lexemes: Iterable<Lexeme>, own: ReadonlyMap<string, UdFeatures>): ReadonlyMap<string, ReadonlySet<string>> => {
+  const out = new Map<string, ReadonlySet<string>>();
+  const scopes = Object.entries(declared.scopes ?? {});
+  const everywhere = (said: ReadonlySet<string>): boolean => (declared.registers ?? []).every((r) => said.has(r));
+  for (const lexeme of lexemes) {
+    const stated = lexeme.scope?.registers;
+    let said: ReadonlySet<string> | undefined = stated !== undefined && stated.length > 0 ? new Set(stated) : undefined;
+    if (said === undefined) {
+      const values = own.get(lexeme.id) ?? {};
+      for (const [feature, byValue] of scopes) {
+        const value = values[feature];
+        const registers = value === undefined ? undefined : byValue[value];
+        if (registers === undefined) continue;
+        said = new Set(said === undefined ? registers : registers.filter((r) => said?.has(r) === true));
+      }
+    }
+    if (said !== undefined && !everywhere(said)) out.set(lexeme.id, said);
   }
   return out;
 };
@@ -528,7 +561,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
   for (const d of declared.defaults ?? []) conditionPatterns(`default ${d.id}`, d.when);
 
   if (errors.length > 0) return err(errors);
-  const raw: CompiledLanguage = { declared, notation, lexemes, rootClasses, stems, rules, own: new Map(), phonology, patterns, composites: new Map(), ...(prosody !== undefined && { prosody }), ...(stress !== undefined && { stress }) };
+  const raw: CompiledLanguage = { declared, notation, lexemes, rootClasses, stems, rules, own: new Map(), phonology, patterns, composites: new Map(), saidIn: new Map(), ...(prosody !== undefined && { prosody }), ...(stress !== undefined && { stress }) };
   // Composites are derived once, here (ADR 0170): nothing after this step knows a lexeme's form or part of speech
   // came from its parts.
   const composites = composeAll(raw);
@@ -536,7 +569,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
   for (const [id, lexeme] of lexemes) resolved.set(id, resolvedLexeme(lexeme, composites.get(id)));
   const own = new Map<string, UdFeatures>();
   for (const lexeme of resolved.values()) own.set(lexeme.id, ownOf(declared, lexeme));
-  return ok({ ...raw, lexemes: resolved, own, composites });
+  return ok({ ...raw, lexemes: resolved, own, composites, saidIn: saidInOf(declared, resolved.values(), own) });
 };
 
 /** A lexeme with what its parts give filled in where its entry stores none (ADR 0170). */
@@ -1549,6 +1582,10 @@ const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexeme
       for (const f of verdict.features) if (!missing.includes(f)) missing.push(f);
     }
   }
+  // A word is said where every lexeme it is made of is said (ADR 0175): lexemes said in no register in common make none.
+  const scoped = [base, ...lexemes].filter((l) => lang.saidIn.has(l.id));
+  const [first, ...rest] = scoped.map((l) => lang.saidIn.get(l.id) ?? new Set<string>());
+  if (first !== undefined && rest.length > 0 && ![...first].some((r) => rest.every((said) => said.has(r)))) return err({ kind: "scope", lexemes: scoped.map((l) => l.id) });
   return ok({ cell, brought, required, missing, waiting });
 };
 
