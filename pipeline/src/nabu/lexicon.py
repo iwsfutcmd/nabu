@@ -262,7 +262,8 @@ class Language:
         """Whether a lexeme is closed-class (ADR 0162): a value or function head (`realises`,
         `head`), of a part of speech language.yaml's `closed` names, or named in its `also`; never
         one in its `except`. Core has no twin: the compiler marks each closed lexeme in the bundle
-        (`closed`), which core reads. A language with no `closed` states no closed class but its heads."""
+        (`closed`), which core reads. A language with no `closed` states no closed class but its
+        heads."""
         closed = self.declared.closed
         ident = str(entry.id)
         if closed is not None and ident in {str(x) for x in closed.except_ or []}:
