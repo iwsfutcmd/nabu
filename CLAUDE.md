@@ -321,7 +321,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   wrong form makes it ungrammatical, never one the line also takes. Nothing else may mark the answer (a manuscript
   spelling, a capital). `story.distractor-form` and `story.distractor-pos` are errors.
 - One glossary matcher: @nabu/core `glossTokens` (exact and folded passes, longer wins). The app's tap-for-gloss and
-  stage 7's lints both use it (core-cli `gloss`); never re-implement matching in Python.
+  stage 7's lints both use it (core-cli `gloss`); never re-implement matching in Python. A tapped word glosses the
+  lexeme its token names (`glossAt`): an entry of another lexeme over the word alone (es son, sk si, jv Apa) never
+  wins; a word of a phrase spelled only word by word (a composite) glosses its own entry, as `wordMeanings` does.
 - The story reader nests the lesson player per question (@nabu/core/story); story sessions are mode "story".
 - `pathNodes` (lessons and stories) drives the path; placement and the planner use lessons only.
 - Tappable words: `<T onTokenPress>`; never wrap tokens by hand.
