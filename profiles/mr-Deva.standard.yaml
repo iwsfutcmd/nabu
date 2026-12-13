@@ -33,13 +33,20 @@ match:
       - { id: present, note: contrast-person, members: ["तो", "ते", "तोस", "तेस", "ता", "तात"] }
       - { id: past, note: contrast-person, members: ["ला", "ली", "ले", "ल्या", "लो", "लास", "लीस", "लात"] }
       - { id: future, note: contrast-person, members: ["ेन", "ीन", "शील", "ेल", "ील", "ू", "ाल", "तील"] }
-# REVIEW (ADR 0148): what the spelling writes of the sound. Marathi's spelling writes its sounds closely, and nothing
-# is stated as lost yet. Left out, for a reviewer: श and ष say one sound; ि and ी, ु and ू are hardly told apart in
-# speech (the standard's rules fix which a word takes); the inherent a a word does not say (मुलगा) is written and not
-# said; च ज say ts dz before a back vowel and tsh dzh before a front one. Each would make a typed word with the right
-# sound and the wrong letter an orthographic miss: none is stated until a reviewer has measured what it merges.
-sound: { from: spelling }
-correspondences: []
+# REVIEW (ADR 0148): what the spelling writes of the sound. Vowel length is not contrastive in Marathi (the owner,
+# 2026-12-13): ि and ी, ु and ू say one vowel each, and the standard's rules fix which a word takes (कवी, पाणी,
+# गुरू). So a word typed with the other one has the right sound and the wrong letter: an orthographic miss, and the
+# word's spelling a leftover to learn. The vowel signs are units of their own (`splits`), so one statement names a
+# sign on whatever consonant carries it; a vowel letter (इ ई, उ ऊ) stands where a vowel begins a syllable, and is
+# stated apart (says #i), so a letter is never offered for a sign. Left out, for a reviewer: श and ष (one sound for
+# most speakers, but the owner is not sure: a retroflex ष in careful speech); the inherent a a word does not say
+# (मुलगा); च ज, which say ts dz before a back vowel and tsh dzh before a front one.
+sound: { from: spelling, splits: "[\u093E-\u094C]" }
+correspondences:
+  - { says: i, written: ["\u093F", "\u0940"], kind: fixed, note: sound-alike }
+  - { says: u, written: ["\u0941", "\u0942"], kind: fixed, note: sound-alike }
+  - { says: "#i", written: ["\u0907", "\u0908"], kind: fixed, note: sound-alike }
+  - { says: "#u", written: ["\u0909", "\u090A"], kind: fixed, note: sound-alike }
 # How the course writes a lexical form (lexicons/mr/language.yaml, `notation`; docs/rules/mr.md): its Latin letters as
 # Devanagari. A vowel at a word's start or after another vowel is its letter (आई, पाऊस); a consonant its letter, a
 # vowel after it its sign (मु, गा), an a after it nothing (its inherent a), _ a virama (त्र). A consonant before another

@@ -5,7 +5,7 @@
  *
  * A word is one grading unit, already through the profile's normalization. It is prepared once:
  * NFC, case folded as the profile folds (where `match.case` is not none), the marks of
- * `sound.ignores` removed, and, where `stress` is stated, the stress mark noted on its letter and
+ * `sound.ignores` removed (and the signs of `sound.splits` read as units of their own), and, where `stress` is stated, the stress mark noted on its letter and
  * removed. Then it is read left to right: at each place, among every correspondence's non-empty
  * written forms that match there with their `when` holding, the longest wins, the earlier
  * correspondence on a tie; where none matches, the letter is itself and says itself.
@@ -132,6 +132,13 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
   } catch (e) {
     errors.push(`sound.ignores: ${(e as Error).message}`);
   }
+  let splits: ReadonlySet<string> | undefined;
+  try {
+    if (sound.splits !== undefined) splits = new Set(parseExemplarSet(sound.splits).flatMap((m) => Array.from(m.normalize("NFC"))));
+  } catch (e) {
+    errors.push(`sound.splits: ${(e as Error).message}`);
+  }
+  const units = (text: string): readonly string[] => spellingUnits(text, splits);
   const stress = profile.stress;
   const mark = stress?.mark.normalize("NFD");
   const vowels = new Set(stress?.vowels ?? []);
@@ -144,7 +151,7 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
       errors.push(`stress.default: ${(e as Error).message}`);
     }
   }
-  const compiled = compileRules(profile.correspondences ?? [], { says: (s) => s, units: spellingUnits, written: (s) => fold(s).normalize("NFC") });
+  const compiled = compileRules(profile.correspondences ?? [], { says: (s) => s, units, written: (s) => fold(s).normalize("NFC") });
   if (!compiled.ok) errors.push(...compiled.error);
   if (errors.length > 0 || !compiled.ok) return err(errors);
   const rules: readonly Rule[] = compiled.value;
@@ -153,7 +160,7 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
 
   const prepare = (word: string): Unit[] => {
     const out: Unit[] = [];
-    for (const text of spellingUnits(word)) {
+    for (const text of units(word)) {
       const folded = fold(text).normalize("NFC");
       let marked = false;
       let removed = "";

@@ -60,7 +60,8 @@ correspondences:                   # the lossy part only
 - **Preparing a word** (one grading unit, already through `normalize`): NFC; case folded as the profile
   folds (unless `match.case` is none); the marks of `sound.ignores` removed (fa's vowel marks: the unmarked
   spelling is the usual one); where `stress` is stated, the letter carrying `stress.mark` noted and the mark
-  removed. Units are grapheme clusters, a format character (ZWNJ) a unit of its own.
+  removed. Units are grapheme clusters, a format character (ZWNJ) a unit of its own, and each sign of
+  `sound.splits` (an abugida's vowel signs: mr) a unit of its own, what follows it in its cluster a unit after it.
 - **Reading** (`read`): left to right; at each place, among every correspondence's non-empty `written` forms
   that match there with their `when` holding, the longest wins, the earlier correspondence on a tie (so a
   narrower context is stated before the wider one: c before e or i, then c). `at: start` holds where the form

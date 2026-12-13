@@ -3578,6 +3578,131 @@
         ]
       },
       "note": "ie is a free spelling of the diphthong ia: wie for wia."
+    },
+    {
+      "id": "projection/mr/vowel-length",
+      "op": "sound-compare",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "expected": "पाणी",
+        "typed": "पाणि"
+      },
+      "expected": {
+        "same": true,
+        "free": false,
+        "differs": [
+          {
+            "expected": "ी",
+            "typed": "ि",
+            "rule": "i",
+            "kind": "fixed"
+          }
+        ]
+      },
+      "note": "Marathi does not tell i from ī (the owner, 2026-12-13): the vowel signs are units of their own (sound.splits), so one fixed correspondence names the sign on any consonant."
+    },
+    {
+      "id": "projection/mr/vowel-length-u",
+      "op": "sound-compare",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "expected": "गुरू",
+        "typed": "गूरु"
+      },
+      "expected": {
+        "same": true,
+        "free": false,
+        "differs": [
+          {
+            "expected": "ु",
+            "typed": "ू",
+            "rule": "u",
+            "kind": "fixed"
+          },
+          {
+            "expected": "ू",
+            "typed": "ु",
+            "rule": "u",
+            "kind": "fixed"
+          }
+        ]
+      },
+      "note": "Both places listed, each against the u statement."
+    },
+    {
+      "id": "projection/mr/vowel-letter",
+      "op": "sound-compare",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "expected": "उद्या",
+        "typed": "ऊद्या"
+      },
+      "expected": {
+        "same": true,
+        "free": false,
+        "differs": [
+          {
+            "expected": "उ",
+            "typed": "ऊ",
+            "rule": "#u",
+            "kind": "fixed"
+          }
+        ]
+      },
+      "note": "A vowel letter at a syllable's start is stated apart from the signs."
+    },
+    {
+      "id": "projection/mr/other-vowel",
+      "op": "sound-compare",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "expected": "पाणी",
+        "typed": "पाणे"
+      },
+      "expected": {
+        "same": false,
+        "free": false,
+        "differs": []
+      },
+      "note": "Another vowel is another sound."
+    },
+    {
+      "id": "projection/mr/spellings/pani",
+      "op": "sound-spellings",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "text": "पाणी"
+      },
+      "expected": [
+        "पाणि"
+      ],
+      "note": "The sign traded on its consonant; a vowel letter is never offered for a sign."
+    },
+    {
+      "id": "projection/mr/read/kin",
+      "op": "sound-read",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "text": "कीं"
+      },
+      "expected": {
+        "sites": [
+          {
+            "says": "क"
+          },
+          {
+            "says": "i",
+            "written": "ी",
+            "rule": "i",
+            "kind": "fixed",
+            "note": "sound-alike"
+          },
+          {
+            "says": "ं"
+          }
+        ]
+      },
+      "note": "A split sign is a unit alone; what follows it in its cluster (the anusvara) is a unit after it."
     }
   ]
 }

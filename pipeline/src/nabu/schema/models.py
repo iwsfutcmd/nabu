@@ -3653,6 +3653,12 @@ class SoundFromSpelling(BaseModel):
             description="Marks the sound reading leaves aside (fa's vowel marks: the unmarked spelling is the usual one)."
         ),
     ] = None
+    splits: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Signs read as units of their own, though Unicode clusters them with the letter before: an abugida's vowel signs (mr ि and ी), so a correspondence can name a sign whatever consonant carries it. Each sign of the set is a unit alone; what follows it in its cluster (an anusvara) is a unit after it. Format characters (ZWNJ) are always split off."
+        ),
+    ] = None
 
 
 class SoundFromReading(BaseModel):

@@ -911,13 +911,17 @@ export type SoundSource = SoundFromSpelling | SoundFromReading;
  */
 export type UnicodeSetPattern13 = string;
 /**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern14 = string;
+/**
  * A reading or annotation scheme, such as jyutping, pinyin, furigana or ipa.
  */
 export type SchemeId4 = string & { readonly __brand: "SchemeId" };
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern14 = string;
+export type UnicodeSetPattern15 = string;
 /**
  * Key of a feedback note in the MF2 catalogs (feedback.note.<id>).
  */
@@ -6851,6 +6855,7 @@ export interface CorrespondenceContext {
 export interface SoundFromSpelling {
   readonly from: "spelling";
   readonly ignores?: UnicodeSetPattern13;
+  readonly splits?: UnicodeSetPattern14;
 }
 export interface SoundFromReading {
   readonly from: "reading";
@@ -6884,7 +6889,7 @@ export interface Stress {
    */
   readonly default: readonly {
     readonly when?: {
-      readonly ends: UnicodeSetPattern14;
+      readonly ends: UnicodeSetPattern15;
     };
     readonly on: "last" | "penult";
   }[];

@@ -91,9 +91,11 @@ spellings are Claude's knowledge of the standard language, checked against the g
 
 ## Questions for the owner
 
-1. The sound statement (profiles/mr-Deva.standard.yaml, `correspondences: []`): should श and ष, ि and ी, ु and ू
-   be stated as one sound each (a typed word with the wrong one an orthographic miss, not a wrong word)? None is
-   stated until a reviewer has measured what each merges.
+1. The sound statement: answered (the owner, 2026-12-13: "Vowel length is non-contrastive in Marathi, but I'm not
+   so sure about the sibilants"). ि and ी, ु and ू (and the letters इ ई, उ ऊ) say one vowel each, stated as fixed
+   correspondences: a typed word with the other one is an orthographic miss, and the word's spelling a leftover. The
+   vowel signs are read as units of their own for it (`sound.splits`, a new optional key of the sound statement:
+   Unicode clusters a sign with its consonant). श and ष are not stated until someone who knows is sure.
 2. The transcription: ISO 15919 as said (no unspoken schwa, ṁ for the anusvara) or letter by letter (mulagā)? Or a
    popular romanization learners meet on signs and in chat (mulga, karto)?
 3. -ला on a person who is the object (मी राहुलला पाहिले) and the compound tenses (करत होतो, केले आहे) are not taught

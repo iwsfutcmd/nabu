@@ -13,15 +13,17 @@ const FORMAT = /^\p{Cf}$/u;
 
 /**
  * A spelling's units as the writing side reads them: its grapheme clusters, with each format
- * character (ZWNJ) split off as a unit of its own, so a letter before a half-space is still that letter.
+ * character (ZWNJ) split off as a unit of its own, so a letter before a half-space is still that letter,
+ * and each sign of `splits` (a profile's `sound.splits`: an abugida's vowel signs) a unit of its own too,
+ * what follows it in its cluster a unit after it.
  */
-export const spellingUnits = (text: string): readonly string[] => {
+export const spellingUnits = (text: string, splits?: ReadonlySet<string>): readonly string[] => {
   const out: string[] = [];
   for (const cluster of graphemes(text.normalize("NFC"))) {
     let current = "";
-    // Within one cluster, by code point: only to split off format characters.
+    // Within one cluster, by code point: only to split off format characters and the signs of `splits`.
     for (const c of cluster) {
-      if (FORMAT.test(c)) {
+      if (FORMAT.test(c) || splits?.has(c) === true) {
         if (current !== "") out.push(current);
         out.push(c);
         current = "";
