@@ -91,7 +91,9 @@ says ulam kula). A krama verb's passive is dipun- alone (dipunwaos), and dak- an
 sentence's `register` tags are the levels it is right in; the compiler's `register.scope` stops a sentence that writes
 a word not said in a level it is tagged with. Lexemes that differ only in level share a `concept`, affixes too (-é and
 -ipun `concept:definite`, di- and dipun- `concept:passive`). A typed counterpart is the `scope` label (ADR 0175), and
-so is the expected word's form made with a counterpart affix (kopiné for kopinipun: credit misses -ipun alone).
+so is the expected word's form made with a counterpart affix (kopiné for kopinipun: credit misses -ipun alone), the
+forms said in no level included (ulamé for ulamipun, dipunwaca for diwaca): the compiler ships those as a lexeme's
+`mixed` (core's `unsaid`), what grading knows of a learner mixing levels, and nothing shows them.
 
 ## Listed, and waiting for the owner
 

@@ -37,6 +37,7 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175).
 #: 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0175: the scope label).
 #: 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173).
 #: 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by
@@ -49,7 +50,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 16
+FORMAT_VERSION = 17
 
 
 def _composes(compiled: Compiled) -> bool:

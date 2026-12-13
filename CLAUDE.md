@@ -997,7 +997,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   in (`register.scope` stops a word said elsewhere). A word is said where all its lexemes are: lexemes said in no
   level in common make no word (core `assess`'s error `scope`: ulamipun, never ulamé; no ulamku). Affixes of a level
   share a concept too (-é and -ipun, di- and dipun-): a word made with a counterpart affix is `scope` (kopiné for
-  kopinipun), and credit misses that affix alone. Never teach ngoko first: every lesson brings in both.
+  kopinipun), and credit misses that affix alone. The forms said in no level (ulamé, dipunwaca), which the merge
+  never makes, are a bundle lexeme's `mixed` (core `RealiseOptions.unsaid`, format 17): grading knows them, so a
+  learner mixing levels hears "another way of speaking", never "another sound"; nothing shows them. Never teach
+  ngoko first: every lesson brings in both.
 - Merges from the start: a verb requires a voice (`av`, the nasal prefix, `rule:jv-nasal` by the stem's first sound;
   `di`, `dipun`, `dak`, `kok`), classes `bare-active` (tuku) and `no-voice` (lunga, `requires: []`); a noun takes
   `e`/`ipun` (the definite) and the clitics `ku`, `mu`. A verb is stored as its base (pangan) and cited in the
@@ -1132,7 +1135,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 14 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 17 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1165,8 +1168,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the lexicon's `cells` (per category a rule covers, the cells its tokens choose whose values the course teaches) and
   `principalParts` (language.yaml: apc VERB, the he-present), each inflecting lexeme's `paradigm` (per orthography one
   form a cell: a spelling, `[spelling, marked]`, or null) and `regularised` (only where blocking off differs: a
-  learner's over-regularisation). nabu/paradigms.py writes them through core-cli; a lexeme written but never inflected
-  has none. A form spelled outside its script, or beginning with a joining carrier, is not shipped
+  learner's over-regularisation), and in a language with `scopes` its `mixed` (forms said in no speech level, ADR 0175:
+  what a learner mixing levels builds, for grading alone). nabu/paradigms.py writes them through core-cli; a lexeme
+  written but never inflected has none. A form spelled outside its script, or beginning with a joining carrier, is not shipped
   (`form.spelling-script`). Never realise or spell on the device.
 - Grading knows every paradigm spelling (core `paradigmWords` in `spellingsIn`): an unwritten regular form of the
   answer's lexeme is another form, of another lexeme lexical. Only the default spelling ships, so a free variant of an

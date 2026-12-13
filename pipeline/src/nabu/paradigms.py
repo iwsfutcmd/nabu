@@ -2,7 +2,10 @@
 forms, the device looks them up): for a language with realisation rules, the lexicon's `cells` per
 category, each lexeme's `paradigm` (per course orthography, each cell's spelling as its profile's
 `spell` writes the realisation, with the marked text where the orthography has a layer that spells),
-and `regularised` where realising with blocking off gives another form.
+`regularised` where realising with blocking off gives another form, and, in a language whose words
+are said in some speech levels only (its `scopes`, ADR 0175), `mixed`: each cell's form made of
+lexemes said in no level in common, which the merge never makes, with those lexemes (what a learner
+mixing levels builds: griyané for griyanipun; grading knows it, nothing shows it).
 
 Python never realises or spells: every form comes from @nabu/core through core-cli (`paradigm`,
 `spell`), in one batch for the course. What is decided here is only which cells are worth listing:
@@ -385,7 +388,7 @@ class Refused:
     lexeme: str
     cell: str
     orth: str
-    #: `paradigm` or `regularised`.
+    #: `paradigm`, `regularised` or `mixed`.
     where: str
     spelling: str
     outside: list[str]
@@ -480,12 +483,12 @@ def paradigms(
     outside: Callable[[str, str, bool], list[str]] | None = None,
     refused: list[Refused] | None = None,
 ) -> BundleLexicon:
-    """The lexicon with its `cells` and `principalParts`, and each lexeme's `paradigm` and
-    `regularised`. Unchanged for a language with no realisation rules (nor lexemes that merge), or
-    a course whose tokens choose no cell worth listing. A form whose spelling (or marked text) has
-    characters outside its orthography's script (`outside(orthography, text, marked)`: the script
-    audit's test) is not shipped: null in the paradigm, left out of `regularised`, and added to
-    `refused`."""
+    """The lexicon with its `cells` and `principalParts`, and each lexeme's `paradigm`,
+    `regularised` and `mixed`. Unchanged for a language with no realisation rules (nor lexemes
+    that merge), or a course whose tokens choose no cell worth listing. A form whose spelling (or
+    marked text) has characters outside its orthography's script (`outside(orthography, text,
+    marked)`: the script audit's test) is not shipped: null in the paradigm, left out of
+    `regularised` and `mixed`, and added to `refused`."""
     declared = _dumped(lang.declared)
     notation = declared.get("notation")
     if not (_items(declared.get("realisation")) or merging(lang)) or notation is None:
@@ -508,6 +511,10 @@ def paradigms(
         return lexicon
     source = language_args(lang)
     lexical = _names(declared.get("lexical"))
+    # Where words are said in some speech levels only (ADR 0175), a third question: the forms a
+    # learner mixing levels builds, each cell made of lexemes said in no level in common (core's
+    # `unsaid`), which grading knows as `mixed`.
+    scoped = bool(_table(declared.get("scopes")))
 
     # One question per lexeme and blocking: its category's cells, realised.
     asked = [
@@ -529,14 +536,31 @@ def paradigms(
             if not blocking:
                 request["blocking"] = False
             requests.append(request)
+        if scoped:
+            requests.append(
+                {
+                    "op": "paradigm",
+                    **source,
+                    "lexeme": str(lx.id),
+                    "cells": cells[str(lx.pos)],
+                    "spellings": False,
+                    "strict": True,
+                    "unsaid": True,
+                }
+            )
     answers = iter(cli.batch(requests))
     realised: dict[str, tuple[list[tuple[str | None, bool]], list[tuple[str | None, bool]]]] = {}
     #: Per lexeme, the lexemes each cell merged with it (blocking on), where the language merges.
     made_of: dict[str, list[list[str] | None]] = {}
+    #: Per lexeme, each cell's form said in no speech level and the lexemes it merged (ADR 0175).
+    unsaid: dict[str, list[tuple[str | None, list[str] | None]]] = {}
     for lx in asked:
         on, off = _items(next(answers)), _items(next(answers))
         realised[str(lx.id)] = ([_realised(r) for r in on], [_realised(r) for r in off])
         made_of[str(lx.id)] = [_merged(r) for r in on]
+        if scoped:
+            mixed = _items(next(answers))
+            unsaid[str(lx.id)] = [(_realised(r)[0], _merged(r)) for r in mixed]
 
     # A cell no rule gives any lexeme (only citation forms stand in it: a noun's singular, a
     # plural-only noun's plural) says nothing the lexicon does not: kept only as the category's
@@ -558,8 +582,10 @@ def paradigms(
     if not cells:
         return lexicon
 
-    # Each lexeme's forms, cell by cell, with and without blocking; each spelled once.
+    # Each lexeme's forms, cell by cell, with and without blocking, and said in no level; each
+    # spelled once.
     forms: dict[str, tuple[list[str | None], list[str | None]]] = {}
+    mixed_of: dict[str, list[tuple[str | None, list[str] | None]]] = {}
     asks: dict[str, dict[str, Any]] = {}
     for lx in asked:
         ident = str(lx.id)
@@ -582,7 +608,17 @@ def paradigms(
         given = [None if conflicts[i] else on[k][0] for i, k in enumerate(kept[category])]
         regular = [None if conflicts[i] else off[k][0] for i, k in enumerate(kept[category])]
         forms[ident] = (given, regular)
-        for form in [*given, *regular]:
+        mixed = (
+            [
+                (None, None) if conflicts[i] else unsaid[ident][k]
+                for i, k in enumerate(kept[category])
+            ]
+            if ident in unsaid
+            else []
+        )
+        if any(f is not None and m for f, m in mixed):
+            mixed_of[ident] = mixed
+        for form in [*given, *regular, *(f for f, _ in mixed)]:
             if form is not None:
                 for w in wheres:
                     ask = _spell_request(w, notation, form)
@@ -666,6 +702,24 @@ def paradigms(
                 data["paradigm"] = paradigm
             if regularised:
                 data["regularised"] = regularised
+            # What a learner mixing speech levels builds (ADR 0175): per cell, the lexemes merged
+            # and the form spelled.
+            mixed_cells: dict[str, dict[str, Any]] = {}
+            for k, (form, made) in enumerate(mixed_of.get(ident, [])):
+                if form is None or not made:
+                    continue
+                cell = cell_key(listed[k])
+                spelled_in = {
+                    orth: e
+                    for orth in orths
+                    if (e := entry(form, orth)) is not None
+                    and e != entry(given[k], orth)
+                    and in_script(e, orth, ident, cell, "mixed", outside, refused)
+                }
+                if spelled_in:
+                    mixed_cells[cell] = {"merged": made, "forms": spelled_in}
+            if mixed_cells:
+                data["mixed"] = mixed_cells
         lexemes.append(data)
     principal: dict[str, list[str]] = {}
     dims = _names(declared.get("dimensions"))

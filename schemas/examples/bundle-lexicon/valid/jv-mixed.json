@@ -1,0 +1,27 @@
+{
+  "language": "jv",
+  "cells": {
+    "NOUN": ["Person[psor]=1", "Person[psor]=2", "Definite=Def"]
+  },
+  "merges": {
+    "NOUN": [["lexeme:ku"], ["lexeme:mu"], ["lexeme:e"]]
+  },
+  "lexemes": [
+    {
+      "id": "lexeme:ulam",
+      "pos": "NOUN",
+      "feats": { "Polite": "Form" },
+      "concept": "concept:fish",
+      "paradigm": {
+        "jv-Latn/pujl": [null, null, "ulamipun"]
+      },
+      "merges": {
+        "Definite=Def": ["lexeme:ipun"]
+      },
+      "mixed": {
+        "Person[psor]=1": { "merged": ["lexeme:ku"], "forms": { "jv-Latn/pujl": "ulamku" } },
+        "Definite=Def": { "merged": ["lexeme:e"], "forms": { "jv-Latn/pujl": "ulamé" } }
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "$comment": "Javanese's merges (docs/rules/jv.md; lexicons/jv/language.yaml, lexemes.yaml): realise/jv runs jv's own lexicon over words the course writes, with `spellings: false` as the compiler's token check asks: the active's nasal prefix by the stem's first sound (Wedhawati et al. 2001, pp. 129-140), nothing on a verb whose active is bare (tuku), no voice at all on a verb that takes none (lunga: an error), the passive's di-, dipun-, dak- and kok-, a listed passive stem (didol), the definite -é and -ipun after a vowel or a consonant, -ku and -mu. A prefix's allomorph reads its base's class (`before: {class}`). A word is said where all its lexemes are (ADR 0175): a krama noun with ngoko's -é or -ku, or a ngoko verb with krama's dipun-, is no word (an error), a krama inggil noun takes -é (ngoko alus) and -ipun (krama alus). Written by the course's generator (vectors.py, its expected words by hand): read the diff.",
+ "$comment": "Javanese's merges (docs/rules/jv.md; lexicons/jv/language.yaml, lexemes.yaml): realise/jv runs jv's own lexicon over words the course writes, with `spellings: false` as the compiler's token check asks: the active's nasal prefix by the stem's first sound (Wedhawati et al. 2001, pp. 129-140), nothing on a verb whose active is bare (tuku), no voice at all on a verb that takes none (lunga: an error), the passive's di-, dipun-, dak- and kok-, a listed passive stem (didol), the definite -é and -ipun after a vowel or a consonant, -ku and -mu. A prefix's allomorph reads its base's class (`before: {class}`). A word is said where all its lexemes are (ADR 0175): a krama noun with ngoko's -é or -ku, or a ngoko verb with krama's dipun-, is no word (an error), a krama inggil noun takes -é (ngoko alus) and -ipun (krama alus). Asked for the forms said in no level (`unsaid`, the paradigm op: a lexeme's `mixed`), the merge gives those and no other: ulamé, omahipun, diwaos, dipunwaca, and nothing of a word said in every level. Written by the course's generator (vectors.py, its expected words by hand): read the diff.",
  "vectors": [
   {
    "id": "realise/jv/verb/av/nasal-w",
@@ -1584,6 +1584,634 @@
     }
    },
    "note": "cf06: piyambak+ipun: k doubled before -ipun."
+  },
+  {
+   "id": "realise/jv/unsaid/noun/krama",
+   "op": "paradigm",
+   "args": {
+    "lang": "jv",
+    "lexeme": "lexeme:ulam",
+    "cells": [
+     {
+      "Person[psor]": "1"
+     },
+     {
+      "Person[psor]": "2"
+     },
+     {
+      "Definite": "Def"
+     }
+    ],
+    "spellings": false,
+    "strict": true,
+    "unsaid": true
+   },
+   "expected": [
+    {
+     "cell": {
+      "Person[psor]": "1"
+     },
+     "result": {
+      "ok": true,
+      "value": {
+       "form": "ulam=ku",
+       "status": "given",
+       "steps": [],
+       "morphs": [
+        {
+         "lexeme": "lexeme:ulam",
+         "written": true
+        },
+        {
+         "lexeme": "lexeme:ku",
+         "written": true,
+         "clitic": true
+        }
+       ],
+       "feats": {
+        "Polite": "Form",
+        "Person[psor]": "1"
+       },
+       "inflected": true,
+       "merged": {
+        "before": [],
+        "after": [
+         "lexeme:ku"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Person[psor]": "2"
+     },
+     "result": {
+      "ok": true,
+      "value": {
+       "form": "ulam=mu",
+       "status": "given",
+       "steps": [],
+       "morphs": [
+        {
+         "lexeme": "lexeme:ulam",
+         "written": true
+        },
+        {
+         "lexeme": "lexeme:mu",
+         "written": true,
+         "clitic": true
+        }
+       ],
+       "feats": {
+        "Polite": "Form",
+        "Person[psor]": "2"
+       },
+       "inflected": true,
+       "merged": {
+        "before": [],
+        "after": [
+         "lexeme:mu"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Definite": "Def"
+     },
+     "result": {
+      "ok": true,
+      "value": {
+       "form": "ulam+é",
+       "status": "given",
+       "steps": [],
+       "allomorphs": [
+        "lexeme:e|else"
+       ],
+       "morphs": [
+        {
+         "lexeme": "lexeme:ulam",
+         "written": true
+        },
+        {
+         "lexeme": "lexeme:e",
+         "written": true
+        }
+       ],
+       "feats": {
+        "Polite": "Form",
+        "Definite": "Def"
+       },
+       "inflected": true,
+       "merged": {
+        "before": [],
+        "after": [
+         "lexeme:e"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "note": "ulam is krama: with ngoko's -ku, -mu and -é it makes words said in no level, as a learner mixing levels does."
+  },
+  {
+   "id": "realise/jv/unsaid/noun/ngoko",
+   "op": "paradigm",
+   "args": {
+    "lang": "jv",
+    "lexeme": "lexeme:omah",
+    "cells": [
+     {
+      "Person[psor]": "1"
+     },
+     {
+      "Person[psor]": "2"
+     },
+     {
+      "Definite": "Def"
+     }
+    ],
+    "spellings": false,
+    "strict": true,
+    "unsaid": true
+   },
+   "expected": [
+    {
+     "cell": {
+      "Person[psor]": "1"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Person[psor]": "1"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Person[psor]": "2"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Person[psor]": "2"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Definite": "Def"
+     },
+     "result": {
+      "ok": true,
+      "value": {
+       "form": "omah+ipun",
+       "status": "given",
+       "steps": [],
+       "allomorphs": [
+        "lexeme:ipun|else"
+       ],
+       "morphs": [
+        {
+         "lexeme": "lexeme:omah",
+         "written": true
+        },
+        {
+         "lexeme": "lexeme:ipun",
+         "written": true
+        }
+       ],
+       "feats": {
+        "Polite": "Infm",
+        "Definite": "Def"
+       },
+       "inflected": true,
+       "merged": {
+        "before": [],
+        "after": [
+         "lexeme:ipun"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "note": "omah is ngoko: krama's -ipun makes omahipun, said in no level; omahku, omahmu, omahé are said in ngoko."
+  },
+  {
+   "id": "realise/jv/unsaid/noun/every-level",
+   "op": "paradigm",
+   "args": {
+    "lang": "jv",
+    "lexeme": "lexeme:kopi",
+    "cells": [
+     {
+      "Person[psor]": "1"
+     },
+     {
+      "Person[psor]": "2"
+     },
+     {
+      "Definite": "Def"
+     }
+    ],
+    "spellings": false,
+    "strict": true,
+    "unsaid": true
+   },
+   "expected": [
+    {
+     "cell": {
+      "Person[psor]": "1"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Person[psor]": "1"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Person[psor]": "2"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Person[psor]": "2"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Definite": "Def"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Definite": "Def"
+       }
+      }
+     }
+    }
+   ],
+   "note": "kopi is said in every level: kopiné and kopinipun are each said in one, so none of its forms is said in none."
+  },
+  {
+   "id": "realise/jv/unsaid/noun/krama-inggil",
+   "op": "paradigm",
+   "args": {
+    "lang": "jv",
+    "lexeme": "lexeme:soca",
+    "cells": [
+     {
+      "Person[psor]": "1"
+     },
+     {
+      "Person[psor]": "2"
+     },
+     {
+      "Definite": "Def"
+     }
+    ],
+    "spellings": false,
+    "strict": true,
+    "unsaid": true
+   },
+   "expected": [
+    {
+     "cell": {
+      "Person[psor]": "1"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Person[psor]": "1"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Person[psor]": "2"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Person[psor]": "2"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Definite": "Def"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Definite": "Def"
+       }
+      }
+     }
+    }
+   ],
+   "note": "soca, krama inggil, is said in ngoko alus and krama alus: -é is said with it in the one, -ipun in the other."
+  },
+  {
+   "id": "realise/jv/unsaid/verb/krama",
+   "op": "paradigm",
+   "args": {
+    "lang": "jv",
+    "lexeme": "lexeme:maos",
+    "cells": [
+     {
+      "Voice": "Act"
+     },
+     {
+      "Voice": "Pass"
+     },
+     {
+      "Person": "1",
+      "Voice": "Pass"
+     },
+     {
+      "Person": "2",
+      "Voice": "Pass"
+     }
+    ],
+    "spellings": false,
+    "strict": true,
+    "unsaid": true
+   },
+   "expected": [
+    {
+     "cell": {
+      "Voice": "Act"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Voice": "Act"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Voice": "Pass"
+     },
+     "result": {
+      "ok": true,
+      "value": {
+       "form": "di+waos",
+       "status": "given",
+       "steps": [],
+       "allomorphs": [
+        "lexeme:di|else"
+       ],
+       "morphs": [
+        {
+         "lexeme": "lexeme:di",
+         "written": true
+        },
+        {
+         "lexeme": "lexeme:maos",
+         "written": true
+        }
+       ],
+       "feats": {
+        "Polite": "Form",
+        "Voice": "Pass"
+       },
+       "inflected": true,
+       "merged": {
+        "before": [
+         "lexeme:di"
+        ],
+        "after": []
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Person": "1",
+      "Voice": "Pass"
+     },
+     "result": {
+      "ok": true,
+      "value": {
+       "form": "dak+waos",
+       "status": "given",
+       "steps": [],
+       "allomorphs": [
+        "lexeme:dak|else"
+       ],
+       "morphs": [
+        {
+         "lexeme": "lexeme:dak",
+         "written": true
+        },
+        {
+         "lexeme": "lexeme:maos",
+         "written": true
+        }
+       ],
+       "feats": {
+        "Polite": "Form",
+        "Voice": "Pass",
+        "Person": "1"
+       },
+       "inflected": true,
+       "merged": {
+        "before": [
+         "lexeme:dak"
+        ],
+        "after": []
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Person": "2",
+      "Voice": "Pass"
+     },
+     "result": {
+      "ok": true,
+      "value": {
+       "form": "kok+waos",
+       "status": "given",
+       "steps": [],
+       "allomorphs": [
+        "lexeme:kok|else"
+       ],
+       "morphs": [
+        {
+         "lexeme": "lexeme:kok",
+         "written": true
+        },
+        {
+         "lexeme": "lexeme:maos",
+         "written": true
+        }
+       ],
+       "feats": {
+        "Polite": "Form",
+        "Voice": "Pass",
+        "Person": "2"
+       },
+       "inflected": true,
+       "merged": {
+        "before": [
+         "lexeme:kok"
+        ],
+        "after": []
+       }
+      }
+     }
+    }
+   ],
+   "note": "maos is krama: ngoko's di-, dak- and kok- make words said in no level; maos and dipunwaos are said."
+  },
+  {
+   "id": "realise/jv/unsaid/verb/ngoko",
+   "op": "paradigm",
+   "args": {
+    "lang": "jv",
+    "lexeme": "lexeme:maca",
+    "cells": [
+     {
+      "Voice": "Act"
+     },
+     {
+      "Voice": "Pass"
+     },
+     {
+      "Person": "1",
+      "Voice": "Pass"
+     },
+     {
+      "Person": "2",
+      "Voice": "Pass"
+     }
+    ],
+    "spellings": false,
+    "strict": true,
+    "unsaid": true
+   },
+   "expected": [
+    {
+     "cell": {
+      "Voice": "Act"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Voice": "Act"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Voice": "Pass"
+     },
+     "result": {
+      "ok": true,
+      "value": {
+       "form": "dipun+waca",
+       "status": "given",
+       "steps": [],
+       "allomorphs": [
+        "lexeme:dipun|else"
+       ],
+       "morphs": [
+        {
+         "lexeme": "lexeme:dipun",
+         "written": true
+        },
+        {
+         "lexeme": "lexeme:maca",
+         "written": true
+        }
+       ],
+       "feats": {
+        "Polite": "Infm",
+        "Voice": "Pass"
+       },
+       "inflected": true,
+       "merged": {
+        "before": [
+         "lexeme:dipun"
+        ],
+        "after": []
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Person": "1",
+      "Voice": "Pass"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Person": "1",
+        "Voice": "Pass"
+       }
+      }
+     }
+    },
+    {
+     "cell": {
+      "Person": "2",
+      "Voice": "Pass"
+     },
+     "result": {
+      "ok": false,
+      "error": {
+       "kind": "no-rule",
+       "cell": {
+        "Person": "2",
+        "Voice": "Pass"
+       }
+      }
+     }
+    }
+   ],
+   "note": "maca is ngoko: krama's dipun- makes dipunwaca, said in no level; dak- and kok- have no krama counterpart."
   }
  ]
 }

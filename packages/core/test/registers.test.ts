@@ -177,6 +177,49 @@ describe.each(["jv-Latn/pujl", "jv-Java/simplified"])("a form made with another 
   });
 });
 
+describe.each(["jv-Latn/pujl", "jv-Java/simplified"])("a form said in no speech level, typed for the one asked, in %s (ADR 0175)", (ORTH) => {
+  const course = loadCourse("jv", ORTH);
+  const grader = createGrader(course);
+  const byId = lexemesById(course);
+  const concept = (lexeme: string): string | undefined => byId.get(lexeme)?.concept;
+  // A word of a sentence made with one affix of a level (ulamipun: krama ulam, krama -ipun; diwaca: ngoko di-), typed as
+  // its lexeme's form said in no level that its counterpart affix makes (ulamé; dipunwaca): a lexeme's `mixed`.
+  const found = allSentences(course).flatMap((s) => {
+    const form = s.forms[ORTH];
+    if (!s.production || form?.reverse === undefined) return [];
+    const first = form.text.tokens.findIndex((t) => t.kind === "lexical");
+    return form.text.tokens.flatMap((t, i) => {
+      const only = t.lexemes?.length === 1 ? t.lexemes[0] : undefined;
+      const affix = only?.merged?.length === 1 ? only.merged[0] : undefined;
+      const base = only === undefined ? undefined : byId.get(only.lexeme);
+      if (affix === undefined || base?.mixed === undefined || i === first || concept(affix) === undefined) return [];
+      return Object.values(base.mixed).flatMap((made) => {
+        const other = made.merged.length === 1 ? made.merged[0] : undefined;
+        const spelled = made.forms[ORTH];
+        const typed = typeof spelled === "string" ? spelled : spelled?.[0];
+        if (other === undefined || other === affix || concept(other) !== concept(affix) || typed === undefined || typed === null) return [];
+        return [{ s, form, base, affix, typed: form.text.tokens.map((u, j) => (j === i ? typed : u.surface)).join("") }];
+      });
+    });
+  });
+
+  it("is known as the word's own form, and graded the scope label: the base right, the affix missed", () => {
+    // Bases of a level (ulam, griya, omah, maos) as well as words said in every level: none of these forms is made by
+    // the merge, so grading knows them only from the bundle.
+    expect(found.some((f) => f.base.feats?.["Polite"] !== undefined)).toBe(true);
+    for (const { s, form, base, affix, typed } of found) {
+      const ex: TranslateType = { template: "translate-type.l1-l2", id: `translate-type.l1-l2:${s.id}`, item: s.id, parts: s.parts, orthography: ORTH, prompt: s.translations[course.supportKey]?.text ?? form.text, accept: form.reverse ?? "", canonical: form.text };
+      const outcome = gradeExercise(ex, { tag: "text", text: typed }, grader);
+      expect(outcome.labels, `${s.id}: ${typed}`).toContain("scope");
+      expect(outcome.labels, `${s.id}: ${typed}`).not.toContain("lexical");
+      expect(outcome.labels, `${s.id}: ${typed}`).not.toContain("phonemic");
+      const credits = new Map(creditOf(ex, outcome, new Map([[ORTH, profileOf(course, ORTH)]]), byId).map((c) => [c.part, c.status]));
+      if (credits.has(base.id)) expect(credits.get(base.id), `${s.id}: ${base.id}`).toBe("right");
+      if (credits.has(affix)) expect(credits.get(affix), `${s.id}: ${affix}`).toBe("wrong");
+    }
+  });
+});
+
 describe("aksara Jawa typed as its words are written, run together (ADR 0174)", () => {
   const ORTH = "jv-Java/simplified";
   const course = loadCourse("jv", ORTH);

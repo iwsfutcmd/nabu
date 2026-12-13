@@ -87,7 +87,7 @@ const feats = (given: unknown, what: string): UdFeatures => {
   return Object.fromEntries(Object.entries(given).map(([k, v]) => [k, String(v)]));
 };
 
-const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?: boolean; word?: number; next?: string; nextText?: string; strict?: boolean; context?: readonly string[]; variant?: number } => {
+const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?: boolean; word?: number; next?: string; nextText?: string; strict?: boolean; unsaid?: boolean; context?: readonly string[]; variant?: number } => {
   const word = args["word"];
   const next = args["next"];
   const nextText = args["nextText"];
@@ -105,6 +105,7 @@ const options = (args: Args): { blocking?: boolean; spellings?: boolean; pinned?
     ...(args["spellings"] === false && { spellings: false }),
     ...(args["pinned"] === false && { pinned: false }),
     ...(args["strict"] === true && { strict: true }),
+    ...(args["unsaid"] === true && { unsaid: true }),
     ...(typeof word === "number" && { word }),
     ...(typeof next === "string" && { next }),
     ...(typeof nextText === "string" && { nextText }),
@@ -168,7 +169,7 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   },
   /** The language's atoms as its rules state them (ADR 0172): allomorphs by lexeme, and realisation and rewrite branches. */
   atoms: (a) => atomInventory(languageOf(a)),
-  /** A lexeme in each of `cells` (`strict: true`: as the bundle's paradigms list them, a cell no exponent names is no-rule). */
+  /** A lexeme in each of `cells` (`strict: true`: as the bundle's paradigms list them, a cell no exponent names is no-rule; `unsaid: true`: each made only of lexemes said in no speech level in common, ADR 0175). */
   paradigm: (a) => {
     const cells = a["cells"];
     if (!Array.isArray(cells)) throw new Error('"cells" must be an array of cells');

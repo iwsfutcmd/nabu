@@ -90,9 +90,17 @@ word, so no "another sound" is said of it.
   its lexemes, is `scope` as well: kopiné (ngoko -é) for kopinipun (krama -ipun). Credit then misses only the lexemes
   that differ (-ipun), and the noun is right. The grade carries the lexemes that differ on its pair, as it does for
   another form.
+- So is a form said in no level, which the merge never makes (decision 1): ulamé (krama ulam with ngoko -é) for
+  ulamipun, omahipun for omahé, diwaos for dipunwaos, dipunwaca for diwaca. A learner mixing levels builds exactly
+  these, so grading must know them as the word's own form made with those lexemes, or it would call them another
+  sound. The compiler asks core for them (`RealiseOptions.unsaid`: a cell made only of lexemes said in no level in
+  common, `mergeFor`'s first such set) and ships each lexeme's as its `mixed` (per cell, the lexemes merged and the
+  form in each orthography; bundle format 17); `paradigmWords` gives them to grading beside the paradigm's forms, and
+  nothing shows them (no paradigm table, gloss dialog or principal part).
 - A bundle lexeme ships its `concept` (bundle format 16); `createGrader` passes the course's concepts to `grade`
   (`GradeOptions.concepts`); a course whose lexicon links none grades as before. Vectors: conformance/grade.json
-  `grade/labels/jv-*` (`jv-scope-affix`, `jv-scope-prefix`: a form made with a counterpart).
+  `grade/labels/jv-*` (`jv-scope-affix`, `jv-scope-prefix`: a form made with a counterpart; `jv-scope-mixed`,
+  `jv-scope-mixed-prefix`: one said in no level, known from `mixed`), conformance/realise-jv.json `realise/jv/unsaid/*`.
 
 ## Consequences
 
@@ -101,8 +109,8 @@ word, so no "another sound" is said of it.
   es, fa and uz keep their `register` tags as style notes, unshown (their courses teach no `registers`); apc's one
   register is never shown.
 - A level is a scope, never a dimension (ADR 0145): no lexeme brings it, and no card asks it alone. It only keeps
-  apart lexemes said in no level in common (decision 1): a paradigm, the gloss dialog's forms and what grading knows
-  of a word hold no form said in no level (ulamé, diwaos). The words of each level are learned as lexemes (nedha and
+  apart lexemes said in no level in common (decision 1): a paradigm and the gloss dialog's forms hold no form said in
+  no level (ulamé, diwaos); grading knows them only as what a learner mixing levels builds (`mixed`, decision 4). The words of each level are learned as lexemes (nedha and
   dhahar each), and the levels are learned through the sentences that use them.
 - Not modelled: the honouring a verb takes from its subject (dhahar for Bapak, nedha for kula in krama alus) as a
   rule the merge could check or the composer use ([ADR 0171](0171-composed-sentences.md) swaps a subject only where a

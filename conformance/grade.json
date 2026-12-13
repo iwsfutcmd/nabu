@@ -8406,6 +8406,300 @@
       "note": "The krama verb right, its passive made with ngoko di- where krama says dipun-: another register's form (ADR 0175)."
     },
     {
+      "id": "grade/labels/jv-scope-mixed",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Ulamipun éca sanget.",
+        "answer": "Ulamé éca sanget.",
+        "lexemes": {
+          "ulamipun": [
+            {
+              "form": "lexeme:ulam|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "éca": [
+            "lexeme:eca"
+          ],
+          "sanget": [
+            "lexeme:sanget"
+          ]
+        },
+        "paradigm": {
+          "cells": {
+            "NOUN": [
+              "Person[psor]=1",
+              "Person[psor]=2",
+              "Definite=Def"
+            ]
+          },
+          "merges": {
+            "NOUN": [
+              [
+                "lexeme:ku"
+              ],
+              [
+                "lexeme:mu"
+              ],
+              [
+                "lexeme:e"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:ulam",
+              "pos": "NOUN",
+              "feats": {
+                "Polite": "Form"
+              },
+              "paradigm": {
+                "jv-Latn/pujl": [
+                  null,
+                  null,
+                  "ulamipun"
+                ]
+              },
+              "merges": {
+                "Definite=Def": [
+                  "lexeme:ipun"
+                ]
+              },
+              "mixed": {
+                "Person[psor]=1": {
+                  "merged": [
+                    "lexeme:ku"
+                  ],
+                  "forms": {
+                    "jv-Latn/pujl": "ulamku"
+                  }
+                },
+                "Person[psor]=2": {
+                  "merged": [
+                    "lexeme:mu"
+                  ],
+                  "forms": {
+                    "jv-Latn/pujl": "ulammu"
+                  }
+                },
+                "Definite=Def": {
+                  "merged": [
+                    "lexeme:e"
+                  ],
+                  "forms": {
+                    "jv-Latn/pujl": "ulamé"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "ADR 0175: krama ulam with ngoko -é is said in no level, so the merge never makes it; the bundle ships it as the lexeme's form said in no level (`mixed`), made with -é, and the noun right with the counterpart of -ipun is the right form in another register."
+    },
+    {
+      "id": "grade/labels/jv-scope-mixed-unshipped",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Ulamipun éca sanget.",
+        "answer": "Ulamé éca sanget.",
+        "lexemes": {
+          "ulamipun": [
+            {
+              "form": "lexeme:ulam|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "éca": [
+            "lexeme:eca"
+          ],
+          "sanget": [
+            "lexeme:sanget"
+          ]
+        },
+        "paradigm": {
+          "cells": {
+            "NOUN": [
+              "Person[psor]=1",
+              "Person[psor]=2",
+              "Definite=Def"
+            ]
+          },
+          "merges": {
+            "NOUN": [
+              [
+                "lexeme:ku"
+              ],
+              [
+                "lexeme:mu"
+              ],
+              [
+                "lexeme:e"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:ulam",
+              "pos": "NOUN",
+              "feats": {
+                "Polite": "Form"
+              },
+              "paradigm": {
+                "jv-Latn/pujl": [
+                  null,
+                  null,
+                  "ulamipun"
+                ]
+              },
+              "merges": {
+                "Definite=Def": [
+                  "lexeme:ipun"
+                ]
+              }
+            }
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "Without the forms said in no level, ulamé is no word grading knows: it is graded by its sound, as before."
+    },
+    {
+      "id": "grade/labels/jv-scope-mixed-prefix",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Bukuné diwaca Budi.",
+        "answer": "Bukuné dipunwaca Budi.",
+        "lexemes": {
+          "bukuné": [
+            {
+              "form": "lexeme:buku|form:Definite=Def",
+              "merged": [
+                "lexeme:e"
+              ]
+            }
+          ],
+          "budi": [
+            "lexeme:budi"
+          ]
+        },
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Voice=Act",
+              "Voice=Pass",
+              "Person=1;Voice=Pass",
+              "Person=2;Voice=Pass"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:av"
+              ],
+              [
+                "lexeme:di"
+              ],
+              [
+                "lexeme:dak"
+              ],
+              [
+                "lexeme:kok"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:maca",
+              "pos": "VERB",
+              "feats": {
+                "Polite": "Infm"
+              },
+              "paradigm": {
+                "jv-Latn/pujl": [
+                  "maca",
+                  "diwaca",
+                  "dakwaca",
+                  "kokwaca"
+                ]
+              },
+              "mixed": {
+                "Voice=Pass": {
+                  "merged": [
+                    "lexeme:dipun"
+                  ],
+                  "forms": {
+                    "jv-Latn/pujl": "dipunwaca"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "ngoko maca with krama dipun- is said in no level (ADR 0175): known from the bundle's `mixed`, the passive made with krama's prefix where ngoko says di- is the right form in another register."
+    },
+    {
       "id": "grade/jv-Java/run-together",
       "op": "grade",
       "args": {

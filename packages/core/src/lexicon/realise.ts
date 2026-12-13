@@ -190,6 +190,13 @@ export interface RealiseOptions {
    * writes is checked as it is.
    */
   readonly strict?: boolean;
+  /**
+   * true: the forms a learner mixing speech levels builds (ADR 0175), which the merge never makes: a cell made only of
+   * lexemes said in no register in common (`mergeFor`: jv griya, krama, with the ngoko -é), a token whose lexemes may
+   * be said in none. A cell no such merge gives is `no-rule`, as is every cell of a language that does not merge.
+   * What grading knows of a word said in no level (a bundle lexeme's `mixed`); nothing shows it.
+   */
+  readonly unsaid?: boolean;
 }
 
 /** A lexeme as one piece of a realised token (`Realisation.morphs`). */
@@ -1108,7 +1115,7 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
   // A word of its own that also merges (ADR 0166: a clitic with a part of speech, es lo) is a base here too.
   if (base !== undefined && (base.on === undefined || base.pos !== undefined)) {
     const found = mergeFor(lang, lexeme, cell, options);
-    if (found === undefined && options.strict === true && Object.keys(cell).length > 0) return err({ kind: "no-rule", cell });
+    if (found === undefined && (options.unsaid === true || (options.strict === true && Object.keys(cell).length > 0))) return err({ kind: "no-rule", cell });
     const written: readonly WrittenLexeme[] =
       found === undefined
         ? [{ lexeme, feats: cell, base: true }]
@@ -1124,6 +1131,8 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
     }
     return got;
   }
+  // Speech levels keep lexemes apart only as they merge (ADR 0175): no word outside the merge is said in none.
+  if (options.unsaid === true) return err({ kind: "no-rule", cell });
   const built = build(lang, lexeme, cell, options);
   if (!built.ok) return built;
   if (built.value.whole) return ok(realisation(built.value, built.value.units, built.value.steps));
@@ -1551,9 +1560,19 @@ interface Assessed {
  * two lexemes, or by a lexeme and the base of itself), then each lexeme's `on` read off the finished word (`verdictOf`)
  * and no own value of the base written outside it (`writtenOutside`), the first refusal an error. `lexemes`: the
  * word's lexemes but its base, as written (what they bring is read in that order); `checked`: the order their `on`s are
- * read in, so that of two that exclude each other the error names the one written outside.
+ * read in, so that of two that exclude each other the error names the one written outside. Last, the word is said where
+ * every lexeme it is made of is said (ADR 0175): lexemes said in no register in common are `scope`, unless `unsaid`
+ * asks for such words (`RealiseOptions.unsaid`).
  */
-const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexemes: readonly Lexeme[], checked: readonly Lexeme[] = lexemes, blocking = true): Result<Assessed, RealiseError> => {
+const assess = (
+  lang: CompiledLanguage,
+  base: Lexeme,
+  chosen: UdFeatures,
+  lexemes: readonly Lexeme[],
+  checked: readonly Lexeme[] = lexemes,
+  blocking = true,
+  unsaid = false,
+): Result<Assessed, RealiseError> => {
   const brought: Record<string, string> = {};
   const by: Record<string, string> = {};
   for (const lexeme of lexemes) {
@@ -1582,11 +1601,22 @@ const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexeme
       for (const f of verdict.features) if (!missing.includes(f)) missing.push(f);
     }
   }
-  // A word is said where every lexeme it is made of is said (ADR 0175): lexemes said in no register in common make none.
-  const scoped = [base, ...lexemes].filter((l) => lang.saidIn.has(l.id));
-  const [first, ...rest] = scoped.map((l) => lang.saidIn.get(l.id) ?? new Set<string>());
-  if (first !== undefined && rest.length > 0 && ![...first].some((r) => rest.every((said) => said.has(r)))) return err({ kind: "scope", lexemes: scoped.map((l) => l.id) });
+  // A word is said where every lexeme it is made of is said (ADR 0175): lexemes said in no register in common make none,
+  // but where the forms a learner mixing registers builds are asked for (`RealiseOptions.unsaid`).
+  const scoped = saidInNone(lang, [base, ...lexemes]);
+  if (scoped !== undefined && !unsaid) return err({ kind: "scope", lexemes: scoped });
   return ok({ cell, brought, required, missing, waiting });
+};
+
+/**
+ * Where a word's lexemes are said in no register in common (ADR 0175): those of them said in some registers only, which
+ * share none. Undefined where the word is said in some register (each lexeme said everywhere, or one alone scoped).
+ */
+const saidInNone = (lang: CompiledLanguage, lexemes: readonly Lexeme[]): readonly string[] | undefined => {
+  const scoped = lexemes.filter((l) => lang.saidIn.has(l.id));
+  const [first, ...rest] = scoped.map((l) => lang.saidIn.get(l.id) ?? new Set<string>());
+  if (first === undefined || rest.length === 0 || [...first].some((r) => rest.every((said) => said.has(r)))) return undefined;
+  return scoped.map((l) => l.id);
 };
 
 /**
@@ -1741,19 +1771,22 @@ export const mergeable = (lang: CompiledLanguage, base: string, feats: UdFeature
  * citation and a token's chosen values are realised so in a language that merges lexemes. Undefined
  * where no set gives the cell. `open` names features the cell leaves open: a lexeme bringing a value the cell asks for
  * may bring a value of one of them too, where the cell has none (a head marking what its subject brings: chg sizlär's
- * -siz, which also says Polite=Form, beside -lär).
+ * -siz, which also says Polite=Form, beside -lär). `unsaid`: the first set whose lexemes are said in no register in
+ * common, which the merge otherwise refuses (ADR 0175: what a learner mixing registers builds), and none where the base
+ * alone gives the cell.
  */
 export const mergeFor = (
   lang: CompiledLanguage,
   base: string,
   cell: UdFeatures,
-  options: Pick<RealiseOptions, "blocking"> & { readonly open?: readonly string[] } = {},
+  options: Pick<RealiseOptions, "blocking" | "unsaid"> & { readonly open?: readonly string[] } = {},
 ): { readonly before: readonly string[]; readonly after: readonly string[] } | undefined => {
   const baseLexeme = lang.lexemes.get(lexemeId(base));
   if (baseLexeme === undefined) return undefined;
   const own = lang.own.get(baseLexeme.id) ?? baseLexeme.feats ?? {};
   const wanted = Object.fromEntries(Object.entries(cell).filter(([f, v]) => own[f] !== v)) as Record<string, string>;
-  if (Object.keys(wanted).length === 0) return { before: [], after: [] };
+  const unsaid = options.unsaid === true;
+  if (Object.keys(wanted).length === 0) return unsaid ? undefined : { before: [], after: [] };
   const open = new Set((options.open ?? []).filter((f) => cell[f] === undefined && own[f] === undefined));
   const fits = (f: string, v: string): boolean => wanted[f] === v || (wanted[f] === undefined && open.has(f));
   const affixes = [...lang.lexemes.values()]
@@ -1762,8 +1795,8 @@ export const mergeFor = (
   const search = (left: readonly string[], chosen: readonly Lexeme[]): readonly Lexeme[] | undefined => {
     const feature = left[0];
     if (feature === undefined) {
-      const word = assess(lang, baseLexeme, {}, chosen, chosen, options.blocking !== false);
-      return word.ok && !word.value.waiting ? chosen : undefined;
+      const word = assess(lang, baseLexeme, {}, chosen, chosen, options.blocking !== false, unsaid);
+      return word.ok && !word.value.waiting && (!unsaid || saidInNone(lang, [baseLexeme, ...chosen]) !== undefined) ? chosen : undefined;
     }
     for (const affix of affixes) {
       const brings = Object.keys(affix.realises ?? {});
@@ -1869,6 +1902,7 @@ const mergeOf = (
   written: readonly WrittenLexeme[],
   baseAt: number,
   blocking = true,
+  unsaid = false,
 ): Result<{ readonly cell: UdFeatures; readonly merged?: Merged; readonly missing?: readonly string[] }, RealiseError> => {
   const base = written[baseAt] as WrittenLexeme;
   const baseLexeme = lang.lexemes.get(lexemeId(base.lexeme));
@@ -1899,7 +1933,7 @@ const mergeOf = (
     const lexeme = lang.lexemes.get(lexemeId(w.lexeme));
     return lexeme === undefined ? [] : [lexeme];
   });
-  const word = assess(lang, baseLexeme, base.feats ?? {}, others, outermost, blocking);
+  const word = assess(lang, baseLexeme, base.feats ?? {}, others, outermost, blocking, unsaid);
   if (!word.ok) return word;
   const { cell, brought, required, missing } = word.value;
   return ok({ cell, merged: { brought, required, ...(selects !== undefined && { selects }) }, ...(missing.length > 0 && { missing }) });
@@ -1960,7 +1994,7 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
       return units;
     };
   }
-  const merging = mergeOf(lang, written, baseAt, options.blocking !== false);
+  const merging = mergeOf(lang, written, baseAt, options.blocking !== false, options.unsaid === true);
   if (!merging.ok) return merging;
   const built = build(lang, base.lexeme, merging.value.cell, options, following, undefined, merging.value.merged);
   if (!built.ok) return built;

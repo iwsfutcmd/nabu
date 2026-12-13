@@ -212,6 +212,10 @@ type Mode =
   | "regularised"
   /** A record of cells under an orthography (`regularised`): keys are cells, strings spellings in that orthography. */
   | "cells"
+  /** Under a bundle lexeme's `mixed` (ADR 0175): keys are cells (code), each holding a `mixed-cell`. */
+  | "mixed"
+  /** A cell under `mixed`: the lexemes merged (`merged`, code) and the form they make in each orthography (`forms`, as `paradigm`'s). */
+  | "mixed-cell"
   /** Under `readings` (or a logograph's `reading`): keys are schemes. */
   | "readings"
   /** Under `gloss` or `notes`: keys are support languages. */
@@ -276,6 +280,10 @@ const childMode = (mode: Mode, key: string, value: unknown): Mode => {
     case "regularised":
     case "cells":
       return "cells";
+    case "mixed":
+      return "mixed-cell";
+    case "mixed-cell":
+      return key === "forms" ? "spelled" : "code";
     case "lexical":
       // A form's object (radicals and Form, a pattern's templates, a listed item's parts, a logograph).
       if (key === "reading" || key === "readings") return "readings";
@@ -291,6 +299,7 @@ const childMode = (mode: Mode, key: string, value: unknown): Mode => {
     case "auto":
       if (key === "spelled" || key === "paradigm") return "spelled";
       if (key === "regularised") return "regularised";
+      if (key === "mixed") return "mixed";
       if (key === "readings") return "readings";
       if (key === "gloss" || key === "notes") return "support";
       // A circumfix's part before the base (an allomorph's `prefix`) is a lexical form as its `form` is.
