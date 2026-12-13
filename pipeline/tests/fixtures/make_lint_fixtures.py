@@ -1451,6 +1451,16 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
             )
         ),
     ),
+    "course.situation": (
+        "A situation calls for krama alus, which the course does not teach (ADR 0175).",
+        m(
+            lambda c: (
+                _jv_in_krama(c),
+                c.update(situations=[{"id": "teacher", "register": "krama-alus"}]),
+            ),
+            JV,
+        ),
+    ),
     "register.scope": (
         "A sentence tagged krama lugu writes aku, a ngoko word (ADR 0175).",
         m(lambda c: _jv_in_krama(c), JV),

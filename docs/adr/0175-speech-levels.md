@@ -150,5 +150,18 @@ word, so no "another sound" is said of it.
      lugu as well as ngoko alus. Whether one's own family is honoured before an addressee of higher standing (a
      courtesy some speakers keep: nedha, not dhahar, of one's own father to a superior) is not modelled (REVIEW).
 2. The prompt: "Mix them up. Start with level alone, then transition into situations (as to teach when to use which
-   level)." To build: a prompt names the level first, and later in the course the situation that calls for it.
+   level)." Built: a course names situations that call for each level it teaches (course.yaml `situations`: id and
+   register, shipped in the manifest; jv's eight are drafts, REVIEW: to a friend, to your younger brother or sister,
+   ngoko lugu; to your older brother or sister, to an older friend you are close to, ngoko alus; to a stranger your
+   own age, to a seller at the market, krama lugu; to your teacher, to your grandmother or grandfather, krama alus),
+   and a unit says how its prompts name the level (`registerPrompt`: `level`, the default; `mixed`; `situation`).
+   jv's generator sets it by place: the level in u01-u04 and cf01-cf04, either (by the sentence) in u05-u09 and
+   cf05-cf12, a situation from u10 and in cv01-cv12. Core `promptLevel` picks the situation among those calling for
+   a level the sentence is right in, seeded by the sentence's id (the same on every device and visit), and an
+   exercise carries it as `situation` beside `registers`; the note under the prompt names it in the level's place
+   (`player.situation.<id>`) and, once the card is answered, the level beside it (`player.situation.level`: "to your
+   teacher: krama alus"). A situation the course names and no message does is shown by its id. The situation is
+   picked by level, not by the line: a line that says "Bu" to a teacher may be asked "to your grandmother or
+   grandfather" (REVIEW). The compiler's `course.situation` stops a situation of a register the course does not teach
+   and a unit naming situations in a course with none. Bundle format 18.
 3. The level card: wanted (ADR 0174, question 5: "yes, that's a great idea"). To build.

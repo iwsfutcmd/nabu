@@ -5,13 +5,53 @@
  */
 import { describe, expect, it } from "vitest";
 import { creditOf } from "../src/learner/index.ts";
-import { allSentences, createGrader, gradeExercise, lexemeForms, lexemesById, mixedOfLexeme, paradigmWords, profileOf, promptRegisters, seededRng, sentenceRegisters, type TranslateType } from "../src/lesson/index.ts";
+import { allSentences, createGrader, gradeExercise, lexemeForms, lexemesById, mixedOfLexeme, onTrack, paradigmWords, profileOf, promptLevel, promptRegisters, seededRng, sentenceRegisters, type TranslateType } from "../src/lesson/index.ts";
 import { surfaceOf } from "../src/text/index.ts";
 import { makeCharRead, makeTranslateType } from "../src/lesson/templates.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const JAVANESE = ["ngoko-lugu", "ngoko-alus", "krama-lugu", "krama-alus"];
 const tagged = (...registers: string[]) => ({ tags: registers.map((register) => ({ register })) });
+
+describe("promptLevel (ADR 0175, the owner's answer 2: the level alone first, then situations)", () => {
+  const main = loadCourse("jv");
+  const closed = onTrack(main, "closed-first");
+  const levelOf = (unit: string) => {
+    const jv = unit.startsWith("c") ? closed : main;
+    const u = jv.units.find((x) => x.id === unit);
+    if (u === undefined) throw new Error(unit);
+    return u.sentences.filter((s) => promptRegisters(jv.registers, s) !== undefined).map((s) => promptLevel(jv, s));
+  };
+  const jv = main;
+
+  it("names the level alone in the first units", () => {
+    const levels = levelOf("u02");
+    expect(levels.length).toBeGreaterThan(10);
+    expect(levels.every((l) => l.situation === undefined && (l.registers?.length ?? 0) > 0)).toBe(true);
+  });
+
+  it("names a situation or the level, by the sentence, in the middle units, and a situation later", () => {
+    const mixed = levelOf("u06");
+    const named = mixed.filter((l) => l.situation !== undefined).length;
+    expect(named).toBeGreaterThan(mixed.length / 4);
+    expect(named).toBeLessThan((mixed.length * 3) / 4);
+    expect(levelOf("u11").every((l) => l.situation !== undefined)).toBe(true);
+  });
+
+  it("names a situation that calls for a level the sentence is right in, the same on every call", () => {
+    const by = new Map((jv.situations ?? []).map((x) => [x.id, x.register]));
+    for (const unit of ["u06", "u11", "cf02", "cf07", "cv04"])
+      for (const l of levelOf(unit)) if (l.situation !== undefined) expect(l.registers).toContain(by.get(l.situation));
+    const u = jv.units.find((x) => x.id === "u11")?.sentences.find((s) => promptRegisters(jv.registers, s) !== undefined);
+    if (u === undefined) throw new Error("u11");
+    expect(promptLevel(jv, u)).toEqual(promptLevel(jv, u));
+  });
+
+  it("takes every situation the course names somewhere", () => {
+    const seen = new Set(["u06", "u07", "u08", "u09", "u10", "u11", "u12"].flatMap((u) => levelOf(u).flatMap((l) => (l.situation === undefined ? [] : [l.situation]))));
+    expect([...seen].sort()).toEqual((jv.situations ?? []).map((x) => x.id).sort());
+  });
+});
 
 describe("promptRegisters", () => {
   it("names a sentence's levels in the order its course lists them", () => {

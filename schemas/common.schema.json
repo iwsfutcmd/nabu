@@ -347,6 +347,23 @@
       "type": "string",
       "enum": ["closed-first"]
     },
+    "RegisterPrompt": {
+      "title": "RegisterPrompt",
+      "description": "How a unit's prompts into the target name the speech level the answer is in (ADR 0175, the owner's answer 2): `level`, its name (the default); `situation`, a situation that calls for it, from the course's `situations`; `mixed`, either, by the sentence.",
+      "type": "string",
+      "enum": ["level", "mixed", "situation"]
+    },
+    "Situation": {
+      "title": "Situation",
+      "description": "A situation a learner may speak in and the register it calls for (ADR 0175): its name is the UI catalog's `player.situation.<id>`.",
+      "type": "object",
+      "required": ["id", "register"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/RegisterId" },
+        "register": { "$ref": "#/$defs/RegisterId" }
+      }
+    },
     "UnitPhase": {
       "title": "UnitPhase",
       "description": "A unit's phase on a closed-first track (ADR 0162): the units before the first `vocabulary` unit are its closed phase.",

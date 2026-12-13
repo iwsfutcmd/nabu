@@ -891,6 +891,28 @@ type TrackKind = Annotated[
 ]
 
 
+type RegisterPrompt = Annotated[
+    Literal["level", "mixed", "situation"],
+    Field(
+        description="How a unit's prompts into the target name the speech level the answer is in (ADR 0175, the owner's answer 2): `level`, its name (the default); `situation`, a situation that calls for it, from the course's `situations`; `mixed`, either, by the sentence.",
+        title="RegisterPrompt",
+    ),
+]
+
+
+class Situation(BaseModel):
+    """
+    A situation a learner may speak in and the register it calls for (ADR 0175): its name is the UI catalog's `player.situation.<id>`.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: RegisterId
+    register_: Annotated[RegisterId, Field(alias="register")]
+
+
 type UnitPhase = Annotated[
     Literal["vocabulary"],
     Field(
@@ -6973,9 +6995,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[17],
+        Literal[18],
         Field(
-            description="17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -7001,6 +7023,13 @@ class BundleManifest(BaseModel):
     registers: Annotated[
         list[RegisterId] | None,
         Field(description="The registers the course teaches, where it names them.", min_length=1),
+    ] = None
+    situations: Annotated[
+        list[Situation] | None,
+        Field(
+            description="Situations that call for each register the course teaches, where it names them (ADR 0175).",
+            min_length=1,
+        ),
     ] = None
     names: Annotated[
         CourseNames | None,
@@ -8497,6 +8526,7 @@ class UnitSource(BaseModel):
     ] = None
     cefr: Cefr | None = None
     phase: UnitPhase | None = None
+    registerPrompt: RegisterPrompt | None = None
     nodes: Annotated[list[PathNodeSource], Field(min_length=1)]
     sentences: list[SentenceSource]
     stories: Annotated[
@@ -8533,6 +8563,7 @@ class BundleUnit(BaseModel):
         Field(description="The track the unit is on (ADR 0162); absent: the main track."),
     ] = None
     phase: UnitPhase | None = None
+    registerPrompt: RegisterPrompt | None = None
     title: dict[str, TaggedText] | None = None
     graphemes: list[BundleGrapheme] | None = None
     nodes: list[BundleNode]
@@ -8679,6 +8710,13 @@ class CourseSource(BaseModel):
     registers: Annotated[
         list[RegisterId] | None,
         Field(description="The registers the course teaches, of its language's.", min_length=1),
+    ] = None
+    situations: Annotated[
+        list[Situation] | None,
+        Field(
+            description="Situations that call for each register the course teaches (ADR 0175), which a unit's prompts may name in place of the register (`registerPrompt`).",
+            min_length=1,
+        ),
     ] = None
 
 

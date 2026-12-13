@@ -94,6 +94,13 @@ _LINTS = [
         "declare (lexicons/<lang>/language.yaml).",
     ),
     Lint(
+        "course.situation",
+        "error",
+        1,
+        "A situation (course.yaml `situations`, ADR 0175) calls for a register the course does not "
+        "teach, or a unit's `registerPrompt` names situations where the course has none.",
+    ),
+    Lint(
         "lexicon.part",
         "error",
         1,
@@ -359,8 +366,8 @@ _LINTS = [
         "error",
         3,
         "Where a language says where its words are said (`scopes`, ADR 0175), a sentence or story "
-        "line writes a lexeme said outside a register it is in: aku in a krama sentence, kondur in "
-        "a ngoko lugu one. A sentence is in the registers its tags name, a line in its `register`; "
+        "line writes a lexeme said outside a register it is in: aku in a krama sentence, nedha in "
+        "a ngoko one. A sentence is in the registers its tags name, a line in its `register`; "
         "untagged, in every register the course teaches.",
     ),
     Lint(

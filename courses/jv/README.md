@@ -39,7 +39,10 @@ definitions):
   humbling oneself); someone honoured who is spoken about takes krama inggil in every level (Bapakku lagi dhahar). A
   sentence is written once by its meaning and spelled in each level it is taught in; its `register` tags are every
   level it is right in, and a prompt into Javanese says which (ADR 0175: 1,212 sentences are right in two levels, 476
-  in one, 17 in all four). The levels come in together from unit 1, never ngoko first.
+  in one, 17 in all four). The levels come in together from unit 1, never ngoko first. A prompt names the level
+  in the first units, then a situation that calls for it as often as the level (u05-u09, cf05-cf12), then the
+  situation alone (u10 on, cv01-cv12): "to your teacher", answered "to your teacher: krama alus" (course.yaml
+  `situations`, drafts).
 - **Voices, not tenses.** A verb takes the active's nasal prefix (maca, nulis) or a passive's (diwaca, dipunwaos,
   dakwaca, kokwaca); time and aspect are words (wis, lagi, arep; sampun, saweg, badhé). Unit 8 teaches the passive.
 - **No gender, no person on the verb.** Javanese marks neither: no `persons` tags. English accept sets give he, she and

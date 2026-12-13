@@ -504,7 +504,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   a sentence's tags are every level it is right in; where a course teaches several and a sentence is not right in all,
   a prompt into the target shows them (`promptRegisters`, `Exercise.registers`, `PersonsNote`; messages
   `player.register.<id>`); a lexeme's `Polite` says where it is said (language.yaml `scopes`), `register.scope` stops
-  a word said elsewhere, and a typed counterpart (one `concept`, ADR 0145) is the scope label. Elsewhere no prompt
+  a word said elsewhere, and a typed counterpart (one `concept`, ADR 0145) is the scope label. A unit's
+  `registerPrompt` (level, mixed, situation) has the prompt name a situation in the level's place (course.yaml
+  `situations`, core `promptLevel`, `player.situation.<id>`), the level beside it once answered. Elsewhere no prompt
   shows a register and no accept set is held to it. Gendered plurals (Hebrew atem/aten) will need a gendered pl.
 - A course's voices share its items (ADR 0078): each sentence, word and story character gets one voice at random
   (seeded by its id: `assignment` in nabu/audio/course.py), except where grammar says who speaks (a `persons` tag's
@@ -1142,7 +1144,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 17 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 18 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'

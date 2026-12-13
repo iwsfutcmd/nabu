@@ -542,6 +542,59 @@ own:
           Person: '3'
         notes:
           en: 'A name, as a noun: Bābur bardi.'
+    rules:
+    - id: rule:chg-fleeting-n
+      name:
+        en: the stems of ul, bu, män and sän
+      branches:
+        drop:
+          en: before an ending with n
+        ng:
+          en: before the dative
+        n:
+          en: elsewhere
+    - id: rule:chg-fleeting-vowel
+      name:
+        en: a word's last syllable before an ending
+      branches:
+        drop:
+          en: before an ending that begins with a vowel
+        stays:
+          en: elsewhere
+    - id: rule:chg-linking-vowel
+      name:
+        en: joining endings to words
+      branches:
+        drop:
+          en: after a vowel
+        y:
+          en: after a vowel, in an ending that keeps a glide
+        stays:
+          en: after a consonant
+    - id: rule:chg-stem
+      name:
+        en: a verb's stem inside a word
+    conditionNames:
+      '{V}*':
+        en: a vowel
+      '{VL}*':
+        en: a voiceless consonant
+      '{L}*':
+        en: another ending
+      '{NJ}*':
+        en: a letter that does not join the next
+      '{RV}*{C}*':
+        en: a rounded vowel and a consonant
+      '{RV}*{C}*{C}*':
+        en: a rounded vowel and two consonants
+      m#:
+        en: the ending for "I"
+      K#:
+        en: the ending for "we"
+      n:
+        en: an ending with n
+      Ğ:
+        en: the dative
     labels:
     - feats:
         Case: Dat
@@ -1244,7 +1297,7 @@ own:
       gloss:
         en: they
     notation:
-      order: '[̴̸̵̱̩̦̤̯͙ͤͣ͛̆]'
+      order: '[̴̸̵̱̩̦̤̯̮͙ͤͣ͛̆]'
       sets:
         V: '[aäeiïoöuüŭāīūēōàAUĭŬĂ]'
         BV: '[aouāōūàïĀŪOŌŭ{eͣ}{e̩ͣ}{e̦ͣ}{e̯ͣ}{äͣ}{ä̩ͣ}{ä̦ͣ}{ä̯ͣ}{iͣ}{i̩ͣ}{i̦ͣ}{i̯ͣ}{öͣ}{ö̩ͣ}{ö̦ͣ}{ö̯ͣ}{üͣ}{ü̩ͣ}{ü̦ͣ}{ü̯ͣ}{ēͣ}{ē̩ͣ}{ē̦ͣ}{ē̯ͣ}]'
@@ -1293,6 +1346,11 @@ own:
       before: '{C}*+{V}*'
       to: ''
     - id: rule:chg-fleeting-vowel
+      branch: drop
+      find: i̮
+      before: '{C}*+{V}*'
+      to: ''
+    - id: rule:chg-fleeting-vowel
       branch: stays
       find: ŭ
       to: u
@@ -1300,6 +1358,10 @@ own:
       branch: stays
       find: ü̆
       to: ü
+    - id: rule:chg-fleeting-vowel
+      branch: stays
+      find: i̮
+      to: i
     - id: rule:chg-linking-vowel
       branch: drop
       find: '[ĭŬ]'

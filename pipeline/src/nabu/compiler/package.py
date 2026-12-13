@@ -37,7 +37,9 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
-#: 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175).
+#: 18: 17 with the situations that call for each speech level and a unit's `registerPrompt`
+#: (ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`,
+#: ADR 0175).
 #: 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0175: the scope label).
 #: 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173).
 #: 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by
@@ -50,7 +52,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 17
+FORMAT_VERSION = 18
 
 
 def _composes(compiled: Compiled) -> bool:
@@ -353,6 +355,16 @@ def write_bundle(
         "lexicon": course.lexicon,
         **({"variety": course.variety} if course.variety is not None else {}),
         **({"registers": list(course.registers)} if course.registers else {}),
+        # Situations that call for each register (ADR 0175): what a unit's prompts may name.
+        **(
+            {
+                "situations": [
+                    {"id": str(x.id), "register": str(x.register_)} for x in course.situations
+                ]
+            }
+            if course.situations
+            else {}
+        ),
         # What the app calls the course and its orthographies (ADR 0109): course data, not messages.
         **({"names": names_of(course)} if course.names else {}),
         # Only where the course names them (ADR 0071): other manifests stay as they were.

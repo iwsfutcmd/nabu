@@ -17,7 +17,8 @@ import { courseHomophones, otherSpellings } from "./spellings.ts";
 import { readingTradition, traditionKey } from "./traditions.ts";
 import { allSentences, composedFrom, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
 import { lexemesOfToken } from "./paradigms.ts";
-import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, promptRegisters, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
+import { type PromptLevel, promptLevel } from "./situations.ts";
+import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
 import type {
   CharRead,
   ChooseTranslation,
@@ -358,10 +359,9 @@ const personsOf = (s: BundleSentence): { readonly persons?: Persons } => {
  * What a prompt into the target says the answer must be (ADR 0147): the speaker and addressee, and the speech levels
  * (ADR 0175), for an exercise whose answer writes the sentence's words.
  */
-const promptTagsOf = (course: CourseView, s: BundleSentence): { readonly persons?: Persons; readonly registers?: readonly string[] } => {
+const promptTagsOf = (course: CourseView, s: BundleSentence): { readonly persons?: Persons } & PromptLevel => {
   const persons = sentencePersons(s);
-  const registers = promptRegisters(course.registers, s);
-  return { ...(persons !== undefined && { persons }), ...(registers !== undefined && { registers }) };
+  return { ...(persons !== undefined && { persons }), ...promptLevel(course, s) };
 };
 
 const producible = (course: CourseView, s: BundleSentence): string | undefined => (s.production ? formOf(course, s)?.reverse : undefined);

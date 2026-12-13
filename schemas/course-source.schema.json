@@ -111,6 +111,12 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": { "$ref": "common.schema.json#/$defs/RegisterId" }
+    },
+    "situations": {
+      "description": "Situations that call for each register the course teaches (ADR 0175), which a unit's prompts may name in place of the register (`registerPrompt`).",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/Situation" }
     }
   },
   "$defs": {
@@ -147,6 +153,7 @@
         },
         "cefr": { "$ref": "#/$defs/Cefr" },
         "phase": { "$ref": "common.schema.json#/$defs/UnitPhase" },
+        "registerPrompt": { "$ref": "common.schema.json#/$defs/RegisterPrompt" },
         "nodes": {
           "type": "array",
           "minItems": 1,

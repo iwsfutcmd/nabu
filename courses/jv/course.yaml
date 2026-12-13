@@ -8,6 +8,17 @@ support:
 lexicon: jv
 variety: jv-ID
 registers: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
+# Situations that call for each level (ADR 0175, the owner's answer 2): a unit's prompts name one in place of the
+# level from unit 5 (u05, cf05: `registerPrompt`), so a learner learns which level fits whom. Drafted, REVIEW.
+situations:
+  - {id: friend, register: ngoko-lugu}
+  - {id: younger-sibling, register: ngoko-lugu}
+  - {id: older-sibling, register: ngoko-alus}
+  - {id: older-friend, register: ngoko-alus}
+  - {id: stranger, register: krama-lugu}
+  - {id: seller, register: krama-lugu}
+  - {id: teacher, register: krama-alus}
+  - {id: grandparent, register: krama-alus}
 names:
   en:
     course: Javanese

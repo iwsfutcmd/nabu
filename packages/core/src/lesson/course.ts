@@ -3,7 +3,7 @@
  * for one taught orthography and one support language. Assembling it is pure;
  * the shell fetches the files (gameplan §7.5 stage 9) and passes them in.
  */
-import type { BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, Situation, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { keyboardDistance, type WordForm } from "../match/compare.ts";
 import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet, type Grade, type LexemeForm } from "../match/grade.ts";
 import { compileProfile, type CompiledProfile } from "../profile/compile.ts";
@@ -64,6 +64,8 @@ export interface CourseView {
   readonly composed?: true | undefined;
   /** The registers the course's sentences are in where they say nothing else (ADR 0147): apc is colloquial throughout. */
   readonly registers?: readonly string[] | undefined;
+  /** Situations that call for each register it teaches (ADR 0175), which a unit's prompts may name in its place. */
+  readonly situations?: readonly Situation[] | undefined;
 }
 
 /** Bundle files that stay URLs (pictures, audio); every other file is JSON the course needs. */
@@ -92,7 +94,9 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 17, format 16 with the forms a learner mixing
+ * The bundle format this build reads (the manifest's `formatVersion`): 18, format 17 with the situations that call for
+ * each speech level and how a unit's prompts name one (ADR 0175: the manifest's `situations`, a unit's
+ * `registerPrompt`). 17 was format 16 with the forms a learner mixing
  * speech levels builds (ADR 0175: a lexeme's `mixed`, what grading knows of a word said in no level). 16 was format 15
  * with the concept a lexeme stands for (ADR 0145: a lexeme's `concept`; a typed counterpart is the scope label, ADR
  * 0175). 15 was format 14 with what
@@ -114,7 +118,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 17;
+export const BUNDLE_FORMAT = 18;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -229,6 +233,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     ...(manifest.wordParts === true ? { wordParts: true as const } : {}),
     ...(manifest.composed === true ? { composed: true as const } : {}),
     ...(manifest.registers === undefined ? {} : { registers: manifest.registers }),
+    ...(manifest.situations === undefined ? {} : { situations: manifest.situations }),
   });
 };
 

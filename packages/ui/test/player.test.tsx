@@ -229,6 +229,17 @@ describe("the speech levels an answer is in, under a prompt into Javanese (ADR 0
     const untagged = { ...ex, registers: undefined };
     expect(play(course, untagged, stateOf(course, untagged))).not.toContain("data-registers");
   });
+
+  it("names a situation in place of the level, and the level beside it once answered (the owner's answer 2)", () => {
+    const tagged = { ...ex, registers: ["krama-alus"], situation: "teacher" };
+    const asked = play(course, tagged, stateOf(course, tagged));
+    expect(asked).toContain('data-situation="teacher"');
+    expect(asked).toContain(">to your teacher<");
+    expect(asked).not.toContain("krama alus");
+    const answered = play(course, tagged, stateOf(course, tagged, { tag: "text", text: "x" }));
+    // Each name isolated (MF2's bidi isolation): a level's name may be in another script than the message.
+    expect(answered).toContain(">\u2068to your teacher\u2069: \u2068krama alus\u2069<");
+  });
 });
 
 describe("an answer claimed right in its feedback (P14, ADR 0113)", () => {

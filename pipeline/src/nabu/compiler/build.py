@@ -974,6 +974,17 @@ def compile_course(
     sentence_parts = _curriculum(ctx, course, units, compiled_forms, taught)
     stories = compile_stories(ctx, course, units, compiled_forms, taught)
     _register_scopes(ctx, course, units, compiled_forms, stories.lines)
+    if not course.situations:
+        for unit in units:
+            if (
+                unit.source.registerPrompt is not None
+                and str(unit.source.registerPrompt) != "level"
+            ):
+                ctx.diags.report(
+                    "course.situation",
+                    f"unit {unit.source.id} names situations, and the course has none",
+                    unit.doc.loc("registerPrompt"),
+                )
     scenarios = compile_scenarios(ctx, course, units)
     consistency.report(ctx.observed, diags, course)
     # ---- stage 6: grading
@@ -2310,8 +2321,8 @@ def _curriculum(
 
 def said_in(lang: lx.Language, ident: str) -> set[str] | None:
     """The registers a lexeme is said in (ADR 0175), or None where it is said in every one: its own
-    `scope`, else what the language's `scopes` give for its feature values (jv kondur, Polite=Elev:
-    the alus registers), else everywhere."""
+    `scope`, else what the language's `scopes` give for its feature values (jv nedha, Polite=Form:
+    the krama registers), else everywhere."""
     entry = lang.get(ident)
     if entry is None:
         return None
@@ -2338,7 +2349,7 @@ def _register_scopes(
 ) -> None:
     """Where a language says where its words are said (`scopes`, ADR 0175), no word of a sentence
     or a story line is said outside a register it is in (`register.scope`): aku in a krama sentence,
-    kondur in a ngoko lugu one. A sentence is in the registers its tags name and a line in its
+    nedha in a ngoko one. A sentence is in the registers its tags name and a line in its
     `register`; one that names none, in every register the course teaches."""
     lang = ctx.lang
     if not lang.declared.scopes:
@@ -2516,6 +2527,15 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
             f"the course teaches {course.variety}, which {lang.code} does not declare",
             doc.loc("variety"),
         )
+    taught = {str(r) for r in course.registers or []}
+    for situation in course.situations or []:
+        if str(situation.register_) not in taught:
+            diags.report(
+                "course.situation",
+                f"the situation {situation.id} calls for {situation.register_}, which the course "
+                "does not teach",
+                doc.loc("situations"),
+            )
     for register in course.registers or []:
         if str(register) not in (declared.registers or []):
             diags.report(
@@ -3101,6 +3121,8 @@ def _bundle_unit(
         out["track"] = unit.track
     if src.phase is not None:
         out["phase"] = str(src.phase)
+    if src.registerPrompt is not None and str(src.registerPrompt) != "level":
+        out["registerPrompt"] = str(src.registerPrompt)
     if graphemes:
         out["graphemes"] = graphemes
     if src.cefr is not None:

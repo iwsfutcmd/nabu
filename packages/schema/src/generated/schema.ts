@@ -188,6 +188,13 @@ export type BundleCell = string;
  */
 export type UnitPhase = "vocabulary";
 /**
+ * How a unit's prompts into the target name the speech level the answer is in (ADR 0175, the owner's answer 2): `level`, its name (the default); `situation`, a situation that calls for it, from the course's `situations`; `mixed`, either, by the sentence.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "RegisterPrompt".
+ */
+export type RegisterPrompt = "level" | "mixed" | "situation";
+/**
  * What a path node may introduce: a lexeme, a feature value, a rule, or a letter of a script track (ADR 0149: a grapheme stays the track's).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -1054,6 +1061,8 @@ export interface NabuSchemaIndex {
   readonly Provenance: Provenance;
   readonly TrackNames: TrackNames;
   readonly TrackKind: TrackKind;
+  readonly RegisterPrompt: RegisterPrompt;
+  readonly Situation: Situation;
   readonly UnitPhase: UnitPhase;
   readonly Slug: Slug;
   readonly Spdx: Spdx;
@@ -1897,9 +1906,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 17;
+  readonly formatVersion: 18;
   /**
    * sha256 of the manifest without this field.
    */
@@ -1919,6 +1928,12 @@ export interface BundleManifest {
    * @minItems 1
    */
   readonly registers?: readonly RegisterId[];
+  /**
+   * Situations that call for each register the course teaches, where it names them (ADR 0175).
+   *
+   * @minItems 1
+   */
+  readonly situations?: readonly Situation[];
   readonly names?: CourseNames;
   /**
    * The facets the course practises, where it names them (course source `facets`, ADR 0071); absent: all of them.
@@ -1979,6 +1994,16 @@ export interface BundleManifest {
    * A release build (ADR 0073): only content a reviewer signed off. Absent in the demo's full builds, which keep drafts.
    */
   readonly release?: boolean;
+}
+/**
+ * A situation a learner may speak in and the register it calls for (ADR 0175): its name is the UI catalog's `player.situation.<id>`.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Situation".
+ */
+export interface Situation {
+  readonly id: RegisterId;
+  readonly register: RegisterId;
 }
 /**
  * What the app calls the course and its orthographies, as the course source names them (ADR 0109). Also in the bundles' index.json, for a list of courses.
@@ -2377,6 +2402,7 @@ export interface BundleUnit {
    */
   readonly track?: string;
   readonly phase?: UnitPhase;
+  readonly registerPrompt?: RegisterPrompt;
   readonly title?: {
     readonly [k: string]: TaggedText;
   };
@@ -3066,6 +3092,12 @@ export interface CourseSource {
    * @minItems 1
    */
   readonly registers?: readonly RegisterId[];
+  /**
+   * Situations that call for each register the course teaches (ADR 0175), which a unit's prompts may name in place of the register (`registerPrompt`).
+   *
+   * @minItems 1
+   */
+  readonly situations?: readonly Situation[];
 }
 /**
  * What the app calls the course and its orthographies, in the support language at least (ADR 0109; lint course.names).
@@ -3120,6 +3152,7 @@ export interface UnitSource {
   };
   readonly cefr?: Cefr;
   readonly phase?: UnitPhase;
+  readonly registerPrompt?: RegisterPrompt;
   /**
    * @minItems 1
    */
