@@ -77,10 +77,11 @@ const markStripper = (set: string | undefined): RegExp | undefined => {
 
 /**
  * Scripts whose readings are lifted by each word's ink (ruby-lift.ts), as T.module.css lifts them:
- * Arabic, where Nastaliq stacks letters far over the em box, and Devanagari, whose vowel signs, candrabindu and reph
- * stand over the headline (मी, कै, र्य), where a browser sets the reading on them.
+ * Arabic, where Nastaliq stacks letters far over the em box, Devanagari, whose vowel signs, candrabindu and reph
+ * stand over the headline (मी, कै, र्य), and Javanese, whose wulu, pepet, layar and cecak stand over the letter
+ * (ꦏꦼ, ꦒꦼꦫꦃ, ꦲꦶꦁ), where a browser sets the reading on them.
  */
-const INK_LIFTED: ReadonlySet<string> = new Set(["Arab", "Deva"]);
+const INK_LIFTED: ReadonlySet<string> = new Set(["Arab", "Deva", "Java"]);
 
 /** Numbers up to this many graphemes are set horizontally in vertical text (tate-chū-yoko). */
 const TATE_CHU_YOKO_MAX = 2;

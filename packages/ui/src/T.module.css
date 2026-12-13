@@ -100,7 +100,14 @@
   padding-block-end: calc(0.5em / 0.55);
 }
 
-.text:is([data-script="Arab"], [data-script="Deva"]) .ruby[data-lift] rt {
+/* Javanese likewise (jv's PUJL over aksara Jawa, ADR 0174): the pepet, wulu, layar and cecak stand over the letter
+   (to 1.00 em of the word's size in Noto Sans Javanese, the letters to 0.54 em), where a browser sets ruby (0.72 em
+   up in Chromium). Until a word is measured, its reading clears the pepet (a lift of 0.63 em). */
+.text[data-script="Java"] .ruby:not([data-lift]) rt {
+  padding-block-end: calc(0.65em / 0.55);
+}
+
+.text:is([data-script="Arab"], [data-script="Deva"], [data-script="Java"]) .ruby[data-lift] rt {
   padding-block-end: calc(var(--nabu-ruby-lift) / 0.55 * 1em);
 }
 
