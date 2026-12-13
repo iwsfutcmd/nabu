@@ -130,6 +130,33 @@ phrase:
         - {leave: [Number], where: {Person: '3', Number: Plur}}
     realises: {Person: '3'}
     notes: {en: 'A name, as a noun: Bābur bardi.'}
+# What a learner is shown for a written rule and its atoms (ADR 0173 §3a): a rule's name says what it is for, never
+# what it does; a branch's, where it acts. Drafted 2026-12-13, every one REVIEW.
+rules:
+- id: 'rule:chg-fleeting-n'
+  name: {en: "the stems of ul, bu, män and sän"}
+  branches: {drop: {en: before an ending with n}, ng: {en: before the dative}, n: {en: elsewhere}}
+- id: 'rule:chg-fleeting-vowel'
+  name: {en: "a word's last syllable before an ending"}
+  branches: {drop: {en: before an ending that begins with a vowel}, stays: {en: elsewhere}}
+- id: 'rule:chg-linking-vowel'
+  name: {en: joining endings to words}
+  branches: {drop: {en: after a vowel}, y: {en: "after a vowel, in an ending that keeps a glide"}, stays: {en: after a consonant}}
+- id: 'rule:chg-stem'
+  name: {en: a verb's stem inside a word}
+# What a learner is shown for a condition an allomorph is chosen by, as "after …" or "before …" (ADR 0173 §3a).
+# Drafted 2026-12-13, every one REVIEW.
+conditionNames:
+  '{V}*': {en: a vowel}
+  '{VL}*': {en: a voiceless consonant}
+  '{L}*': {en: another ending}
+  '{NJ}*': {en: a letter that does not join the next}
+  '{RV}*{C}*': {en: a rounded vowel and a consonant}
+  '{RV}*{C}*{C}*': {en: a rounded vowel and two consonants}
+  'm#': {en: "the ending for \"I\""}
+  'K#': {en: "the ending for \"we\""}
+  'n': {en: an ending with n}
+  'Ğ': {en: the dative}
 labels:
 - {feats: {Case: Dat}, gloss: {en: 'dative (to, for)'}}
 - {feats: {Degree: Cmp}, gloss: {en: 'comparative (-raq)'}}

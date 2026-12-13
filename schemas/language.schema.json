@@ -137,6 +137,12 @@
       "type": "array",
       "items": { "$ref": "#/$defs/LexicalClass" }
     },
+    "conditionNames": {
+      "description": "What a learner is shown for a condition an allomorph is chosen by (ADR 0173 §3a: an atom's name is its rule's with its condition), by the condition's value as the lexicon writes it (`{VL}*`, `{RV}*{C}*`) and support language: a voiceless consonant. A condition with no name is left out of the atom's name. Drafted names are REVIEW.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
+    },
     "labels": {
       "description": "What a learner is shown for a feature value, or for several together where the language has one name for them (ADR 0146: a built gloss is a message over the names of feature values, which are language data). The most specific label whose values a form has names it.",
       "type": "array",
@@ -531,6 +537,19 @@
           "type": "object",
           "minProperties": 1,
           "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "name": {
+          "description": "Its name for a learner (ADR 0173 §3a), by support language: what it is for, never what it does, nor a form or a letter (chg's linking vowel: joining endings to words). A written rule (a `phonology` id) is named here too. Drafted names are REVIEW.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "branches": {
+          "description": "An atom's name where its condition cannot be read off the rule (a rewrite's branch), by branch and support language: where it acts (after a vowel), never what happens. An override of a derived name.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "additionalProperties": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
         },
         "notes": {
           "type": "object",

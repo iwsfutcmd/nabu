@@ -1266,7 +1266,7 @@ const plannedSetup = (props: SessionProps, route: string): Setup => {
   const pace = paceOf(course, state, now.toISOString(), paceChoiceOf(course.id), facetsOff).band;
   // Reading cards ask the tradition the learner reads in, with its own progress (ADR 0138).
   const reading = storedTradition(course.orthography);
-  const planned = plan(course, state, request, { now: now.toISOString(), today: localDate(now), seed, speech, pace, facetsOff, reading, ...(exclude.size > 0 ? { exclude } : {}) });
+  const planned = plan(course, state, request, { now: now.toISOString(), today: localDate(now), seed, speech, pace, facetsOff, reading, gates: true, ...(exclude.size > 0 ? { exclude } : {}) });
   const session = uuidv7(now.getTime());
   const open: OpenSession | undefined = planned.exercises.length === 0 ? undefined : { route, course: course.id, session, seed, bundle: loaded.manifest.id, opened: now.getTime(), plan: planned };
   return { seed, planned, session, open };

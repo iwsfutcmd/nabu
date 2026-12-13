@@ -44,6 +44,7 @@ import { ArrowForwardIcon, SettingsIcon } from "../icons.tsx";
 import { FadeReadings, HomographsProvider, WordStatusProvider } from "../marks.tsx";
 import type { DisplayChoice } from "./Display.tsx";
 import { Feedback } from "./Feedback.tsx";
+import { GateFeedback } from "./GateFeedback.tsx";
 import { GlossDialog, useGlosses, useOtherReadings, type WordTap } from "./Gloss.tsx";
 import { DebugCard } from "./DebugCard.tsx";
 import { lookupIsHint, withHint } from "./hints.ts";
@@ -336,6 +337,8 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
   // Why this card is back: an earlier mistake, or a skip (P4).
   const back = cameBack(state.session, ex);
   // The lesson's new words this card shows first (P1): none came on a card before it.
+  // A gate (ADR 0173): its own tag, and feedback that shows no answer.
+  const gate = ex.template === "gate-produce" || ex.template === "gate-understand";
   const fresh = newOnCard(ex, state.session.queue.slice(0, state.session.position), introduces);
   const glossing = {
     tapped,
@@ -399,8 +402,13 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
         Said before the instruction: earlier material brought back because it is due (ADR 0097), and a
         card of this lesson back after a mistake or a skip (P4).
       */}
-      {(ex.review === true || back !== undefined || fresh.length > 0) && (
+      {(ex.review === true || back !== undefined || fresh.length > 0 || gate) && (
         <div className={styles.tags}>
+          {gate && (
+            <p className={styles.gateTag} data-gate-tag="">
+              {t.format("player.gate.tag")}
+            </p>
+          )}
           {ex.review === true && (
             <p className={styles.reviewTag} data-review-tag="">
               {t.format("player.review.tag")}
@@ -445,10 +453,12 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
 
       <div className={styles.feedbackSlot} role="status" aria-live="polite" data-live-region="">
         {/* The solution shows its marks unless the learner hid them (a vocalize card's always: they are its answer). */}
-        {active.tag === "feedback" && <Feedback ex={ex} outcome={active.outcome} response={active.response} course={course} ruby={ruby} marks={ex.template === "vocalize" || ex.template === "vocalize-build" || marks !== "hide" ? "show" : "hide"} glossing={glossing} held={props.judging?.(ex, active.outcome) === true} />}
+        {active.tag === "feedback" && gate && <GateFeedback ex={ex} outcome={active.outcome} course={course} />}
+        {active.tag === "feedback" && !gate && <Feedback ex={ex} outcome={active.outcome} response={active.response} course={course} ruby={ruby} marks={ex.template === "vocalize" || ex.template === "vocalize-build" || marks !== "hide" ? "show" : "hide"} glossing={glossing} held={props.judging?.(ex, active.outcome) === true} />}
       </div>
-      {active.tag === "feedback" && <NewWordsAnswered course={course} template={ex.template} lexemes={fresh} ruby={ruby} marks={marks} />}
-      {active.tag === "feedback" && props.feedbackExtra?.(ex, active.outcome, active.response, (verdict) => dispatch({ tag: "revise", exercise: ex.id, verdict }))}
+      {active.tag === "feedback" && !gate && <NewWordsAnswered course={course} template={ex.template} lexemes={fresh} ruby={ruby} marks={marks} />}
+      {/* A gate shows no answer to report or claim (REVIEW). */}
+      {active.tag === "feedback" && !gate && props.feedbackExtra?.(ex, active.outcome, active.response, (verdict) => dispatch({ tag: "revise", exercise: ex.id, verdict }))}
 
       {/*
         Putting off listening or speaking is its own, quieter action, apart from Skip (P13): a listening
@@ -474,7 +484,7 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
 
       <footer ref={footer} className={styles.footer}>
         {active.tag === "feedback" ? (
-          <Button ref={continueButton} className={`${styles.primary} ${isCorrect(countsAs(active)) || active.outcome.selfRated === true ? "" : styles.primaryWrong}`} onPress={() => dispatch({ tag: "continue" })} data-action="continue" data-counts-as={countsAs(active)}>
+          <Button ref={continueButton} className={`${styles.primary} ${isCorrect(countsAs(active)) || active.outcome.selfRated === true || gate ? "" : styles.primaryWrong}`} onPress={() => dispatch({ tag: "continue" })} data-action="continue" data-counts-as={countsAs(active)}>
             {t.format("player.action.continue")}
             <ArrowForwardIcon />
           </Button>

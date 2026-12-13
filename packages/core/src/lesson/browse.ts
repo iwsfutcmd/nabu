@@ -246,7 +246,7 @@ export const courseData = (course: CourseView): CourseData => {
     });
   }
   for (const rule of course.lexicon.rules ?? []) {
-    forms.push({ id: idOf(rule.id), tags: ["rule"], unit: unitOf(rule.id), gloss: rule.gloss?.[supportKey], carriers: [], sentences: listed.get(rule.id) ?? 0 });
+    forms.push({ id: idOf(rule.id), tags: ["rule"], unit: unitOf(rule.id), gloss: rule.gloss?.[supportKey] ?? rule.name?.[supportKey], carriers: [], sentences: listed.get(rule.id) ?? 0 });
   }
   const letters: LetterRow[] = [];
   for (const [unit, u] of course.units.entries()) {

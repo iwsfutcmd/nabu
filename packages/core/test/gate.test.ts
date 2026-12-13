@@ -75,5 +75,22 @@ describe("a learner who follows the app", () => {
     );
     expect((r.templates["gate-produce"] ?? 0) + (r.templates["gate-understand"] ?? 0)).toBeGreaterThan(0);
     expect(Object.keys(state.gates).length).toBeGreaterThan(0);
+    // Only a pass uses a sentence up (§4): a missed understanding gate's sentence is shown but never answered, so it
+    // may come back for understanding; a passed one is answered.
+    for (const e of log) {
+      if (e.type !== "answer_submitted" || e.exercise.gate === undefined) continue;
+      const record = state.gateSentences[e.exercise.item];
+      expect(record?.tried, e.exercise.item).toBeDefined();
+      if (e.exercise.gate.direction === "understanding") expect(record?.shown).toBeDefined();
+      if (e.outcome.kind.startsWith("CORRECT")) expect(record?.answered, e.exercise.item).toBeDefined();
+    }
+    // An understanding gate passed uses its sentence up; missed, it is shown and never answered.
+    const any = log.find((e) => e.type === "answer_submitted" && e.exercise.gate !== undefined);
+    if (any?.type !== "answer_submitted" || any.exercise.gate === undefined) throw new Error("no gate answered");
+    const understood = (kind: string): LearnerEvent => ({ ...any, exercise: { ...any.exercise, template: "gate-understand", gate: { ...any.exercise.gate!, direction: "understanding" } }, outcome: { ...any.outcome, kind, ...(kind === "WRONG" && { gate: { tested: true, others: [] } }) } } as LearnerEvent);
+    const missed = replay([understood("WRONG")]).gateSentences[any.exercise.item];
+    expect(missed?.shown).toBeDefined();
+    expect(missed?.answered).toBeUndefined();
+    expect(replay([understood("CORRECT")]).gateSentences[any.exercise.item]?.answered).toBeDefined();
   });
 });

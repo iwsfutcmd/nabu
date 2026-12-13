@@ -84,8 +84,8 @@ export interface PlanOptions {
    */
   readonly reading?: SchemeId | false | undefined;
   /**
-   * Whether a lesson or review may end with the gates open now (ADR 0173). Off until the app can show a gate
-   * card (the ADR's step 4); the simulation turns it on.
+   * Whether a lesson or review may end with the gates open now (ADR 0173). The web app and its e2e solver
+   * turn it on (the ADR's step 4), and so does the simulation; tests of plans without gates leave it off.
    */
   readonly gates?: boolean | undefined;
 }

@@ -11,6 +11,7 @@ import {
   CompleteTranslationView,
   ComposeGlossView,
   GapFillView,
+  GateView,
   ListenChoiceView,
   ListenTapView,
   ListenTypeView,
@@ -161,10 +162,8 @@ export const ExerciseView = (props: ViewProps & ViewExtras): JSX.Element => {
       return <StoryCompleteView {...props} ex={ex} />;
     case "story-arrange":
       return <StoryArrangeView {...props} ex={ex} />;
-    // The gate's card and feedback, which show nothing of the answer, are ADR 0173's step 4: until then no plan
-    // the app makes has one (core plan's `gates` is off).
     case "gate-produce":
     case "gate-understand":
-      throw new Error(`${ex.template}: no view yet (ADR 0173 step 4)`);
+      return <GateView {...props} ex={ex} />;
   }
 };

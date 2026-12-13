@@ -132,6 +132,12 @@
           "type": "array",
           "items": { "$ref": "#/$defs/BundleRule" }
         },
+        "conditionNames": {
+          "description": "What a learner is shown for a condition an allomorph is chosen by (the language's `conditionNames`), by the condition's value and support language: an atom's name is its rule's with its condition (ADR 0173 §3a).",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "tagged-text.schema.json" } }
+        },
         "cells": {
           "description": "For each category the language's rules inflect, the cells its lexemes' paradigms list, in order (docs/rules-design.md, stage 4): those the course's tokens choose on the category, each value of them one the course teaches (a node introduces it, the category's citation or bare cell has it, or the course teaches no value of its feature), with the principal parts' cells. A lexeme's `paradigm` follows this order. Absent: the language has no rules, or the course writes no such cell.",
           "type": "object",
@@ -305,7 +311,14 @@
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/RuleId" },
-        "gloss": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "tagged-text.schema.json" } }
+        "gloss": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "tagged-text.schema.json" } },
+        "name": { "description": "Its name for a learner (ADR 0173 §3a), by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "tagged-text.schema.json" } },
+        "branches": {
+          "description": "An atom's name by branch, where its condition cannot be read off the rule, by support language.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "tagged-text.schema.json" } }
+        }
       }
     },
     "BundleGrapheme": {

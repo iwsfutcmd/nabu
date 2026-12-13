@@ -1402,8 +1402,16 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   miss), `gateSentences` (tried, shown) and `suspended` (parts a gate's miss put back until `GATE.reconfirm` cards
   supply them); events carry `exercise.gate` and a miss's `outcome.gate` (`gateMissOf`: tested, others), so the fold
   reads no bundle. Settings: `GATE` (learner/gate-settings.ts, imported by the fold: never from pacing.ts, which reads
-  state.ts at load) and `PACE[band].gateRetry`. `plan`'s `gates` option is off until the app shows a gate (step 4);
-  the simulation turns it on (`simulate(..., { gates: true })`).
+  state.ts at load) and `PACE[band].gateRetry`. `plan`'s `gates` option is on in the web app and the e2e solver and
+  in the simulation (`simulate(..., { gates: true })`). A missed understanding gate's sentence may come back for
+  understanding (its meaning never shown: the fold's `answered`, only a passed gate uses a sentence up), never for
+  production once shown (REVIEW).
+- The UI (step 4): `GateView` (player/Views.tsx: the prompt, the field, the hint on a retry; no clip, no taps, no new
+  words) and `GateFeedback` (player/GateFeedback.tsx: passed or not and what it tested, never the answer; no report or
+  claim). What it names comes from core `gateNames` (lesson/gate-names.ts): a bound lexeme by its gloss label's
+  abbreviations (`gloss.abbr.*`; give a bound lexeme with none a `label`), a free one as the word, a rule by its
+  language.yaml `rules[].name` and `branches`, a condition's value by `conditionNames` (all drafted, REVIEW), spelling
+  and reading by their orthography or scheme. Never an internal id. Colours: `--nabu-color-gate-bg`.
 
 ## Composed sentences notes (see docs/adr/0171)
 - A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the

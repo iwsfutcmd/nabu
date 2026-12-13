@@ -15,6 +15,8 @@ import type {
   CompleteTranslation,
   ComposeGloss,
   GapFill,
+  GateProduce,
+  GateUnderstand,
   ListenSelect,
   ListenSpeak,
   ListenTap,
@@ -68,6 +70,7 @@ import {
 import { Radio, RadioGroup } from "react-aria-components";
 import { useIsTarget, useOrthography, useTranslator } from "../context.tsx";
 import { ChoiceWords } from "../marks.tsx";
+import { WithWords } from "../WithWords.tsx";
 import { alwaysVertical, T, type TProps } from "../T.tsx";
 import { AnswerInput } from "./AnswerInput.tsx";
 import {
@@ -1074,6 +1077,36 @@ const TypedAnswer = ({
       }
       onSubmit={() => dispatch({ tag: "submit" })}
     />
+  );
+};
+
+/**
+ * A gate (ADR 0173 §2): a sentence the learner has never seen, produced from its meaning or understood into
+ * it, with no help: no word taps, no clip, no new words, and nothing of the answer before or after. On the
+ * retry after a miss of what it tests, a production gate says which word its word works like (the hint).
+ */
+export const GateView = (props: Props<GateProduce | GateUnderstand>): JSX.Element => {
+  const { ex } = props;
+  const t = useTranslator();
+  const produce = ex.template === "gate-produce";
+  return (
+    <div className={styles.body} data-gate={ex.gate.direction}>
+      <div className={styles.prompt} role="group" aria-label={t.format("exercise.prompt.label")} id={partId(props.ids, "prompt")} data-ink-container="prompt">
+        <T as="p" text={ex.prompt} />
+        {produce && <PersonsNote persons={ex.persons} prompt={ex.prompt} />}
+      </div>
+      {produce && ex.hint !== undefined && (
+        <p className={styles.hint} id={partId(props.ids, "hint")} data-gate-hint="">
+          <WithWords id="player.gate.hint" words={{ word: ex.hint.word, like: ex.hint.like }} />
+        </p>
+      )}
+      <TypedAnswer
+        props={props}
+        label={produce ? t.format("exercise.answer.input-label", { language: props.language }) : t.format("player.gate.meaning-label")}
+        answer={ex.canonical}
+        parts={produce && ex.hint !== undefined ? ["prompt", "hint"] : ["prompt"]}
+      />
+    </div>
   );
 };
 
