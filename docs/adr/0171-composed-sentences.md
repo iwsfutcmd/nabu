@@ -90,3 +90,8 @@ and made again by the merge on the new stem.
   comparison: `nabu.compiler.gates.gate_texts`, `says`); with nouns swapped, some would.
 - The transformation card marks the word to change at a place the composed sentence changed, where its lexeme
   stands more than once.
+- A transformation types only what its change makes and is given the rest, as a word built from its parts is (ADR
+  0152): the planner treats both alike (`PART_TYPED`). Neither takes a sentence's typing slot; both wait while a
+  sentence could still take one, and they share one slot of their own a session. With nouns swapped, nearly every
+  sentence had a transformation bringing in a new noun. Transformations then took the typing slots (a simulated month
+  of chg: 45 of them, no typed translation, no gate card). With the change: 9, and five gates.

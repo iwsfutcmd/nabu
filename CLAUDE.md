@@ -1435,6 +1435,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   class, no zero, in a hashed order), core decides (`putsAt`, core-cli `phrase-puts`: same pos, same own values, another
   gloss, the merge accepts it). Never list verbs until the rules state valency; a light verb's noun or an ezafe on the
   wrong host is the rules' to fix (REVIEW). The composer drops a sentence that says what a gate says (`gate_texts`).
+  A transformation is part-typed as a built word is (planner `PART_TYPED`): it never takes a sentence's typing slot.
 
 ## Losses and labels notes (see docs/adr/0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md,

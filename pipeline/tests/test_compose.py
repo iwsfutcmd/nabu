@@ -110,8 +110,8 @@ def test_composed_sentences_ship_in_their_units(core_cli: CoreCli) -> None:
 
 
 def test_a_noun_given_another_lexeme_ships(core_cli: CoreCli) -> None:
-    # chg lists nouns (course.yaml `lexicalSwaps`): män pičaqni ačamän (s.cf05.1) puts ini for pičaq,
-    # its -ni kept and made again by the merge; only that word changed.
+    # chg lists nouns (course.yaml `lexicalSwaps`): män pičaqni ačamän (s.cf05.1) puts ini for
+    # pičaq, its -ni kept and made again by the merge; only that word changed.
     _diags, compiled = compiled_course(core_cli, "chg")
     assert compiled is not None
     composed = {c.id: c for unit in compiled.units for c in unit.composed or []}

@@ -119,6 +119,13 @@ const CALIBRATION_WEIGHT = 90;
 
 /** Variety (§9.4): no template more than three times a session, and at most two speaking turns. */
 const MAX_PER_TEMPLATE_DEFAULT = 3;
+/**
+ * Cards that type part of a sentence and are given the rest: a word built from its parts (ADR 0152) and a
+ * transformation (ADR 0171). They show that a word can be produced, never that a sentence can be typed, so they wait
+ * while a sentence could still take a typing slot, and share one slot of their own a session.
+ */
+const PART_TYPED: ReadonlySet<TemplateId> = new Set<TemplateId>(["parts-whole", "transform"]);
+
 /** At most this many of a template a session (§9.4): its own cap (`TEMPLATES[t].perSession`), else three. */
 const capOf = (template: TemplateId): number => TEMPLATES[template].perSession ?? MAX_PER_TEMPLATE_DEFAULT;
 
@@ -512,11 +519,12 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // not yet exercised so in this plan. A word built from its parts (ADR 0152) is typed, and shows that
   // its forms can be produced, never its words: only a sentence typed shows that. So it takes none of
   // the sentences' typing slots, counts toward none, and says nothing of how well this learner types
-  // sentences; it has a slot of its own (`builds`, below).
+  // sentences; it has a slot of its own (`builds`, below). So does a transformation (ADR 0171), which
+  // types only what its change makes and is given the rest (`PART_TYPED`).
   const lacks = (c: Candidate, facet: Facet): boolean =>
     facetOf(c.ex.template) === facet && keysOf(c).some((k) => needs.has(k) && !covered.has(k));
-  const shows = (c: Candidate, facet: Facet): boolean => c.ex.template !== "parts-whole" && lacks(c, facet);
-  const builds = (c: Candidate): boolean => c.ex.template === "parts-whole" && lacks(c, "produce");
+  const shows = (c: Candidate, facet: Facet): boolean => !PART_TYPED.has(c.ex.template) && lacks(c, facet);
+  const builds = (c: Candidate): boolean => PART_TYPED.has(c.ex.template) && lacks(c, "produce");
   // How many a session: a share for a skill this learner does well, one for a skill they find hard.
   const quotas = SKILL_SHARES.flatMap(({ facet, share }) => {
     const ps = candidates.filter((c) => shows(c, facet)).map((c) => c.p);
@@ -544,7 +552,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // What a card needs besides room in the session: what it asks must have been met as it requires.
   const gated = (c: Candidate): boolean => {
     if (RECOGNITION.has(c.ex.template)) return true;
-    if (c.ex.template === "parts-whole" && builtWordsWait) return false;
+    if (PART_TYPED.has(c.ex.template) && builtWordsWait) return false;
     if (!readyFor(c.ex)) return false;
     // A new part is recognized before it is produced or read. A pronunciation card asks about one word
     // of its sentence (ADR 0095): that word must have been recognized; the rest is context.
