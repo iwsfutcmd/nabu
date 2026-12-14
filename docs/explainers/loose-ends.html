@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- Loose ends: a workplan of the work still outstanding that agents can take, written 2026-12-14 on main 33309e6e.
+     Every count was taken from the files or by running the code that day (probes in packages/core, `nabu build --check`
+     over all fifteen courses, `nabu atoms`); where a figure is carried over from the 12-09 architecture explainer it says so.
+     The same plan, terse, for agents: docs/workplan-2026-12-14.md. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabu loose ends</title>
+<meta name="claude:search" content="A workplan of the unfinished work in a language-learning codebase: bugs learners meet today, designs accepted but not built, tests that skip most courses, server hardening and stale documentation. Each item is explained with a worked example, where it lives in the code, what to do and when it is done. A board at the top lays the items out in four waves, coloured by stream.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Sans+Hebrew&family=Noto+Sans+Devanagari&family=Noto+Sans+Javanese&family=Noto+Sans+Mongolian&family=Noto+Nastaliq+Urdu&family=Noto+Sans+TC&display=swap">
+<style>
+/* VOICE  a workplan for the owner and the agents who will take it; every item checked against main that day
+   PICTURE the plan as a board: four waves, each item a chip in its stream's colour, a click away from its explanation
+   COLOUR Nabu's own tokens, as the other explainers: paper, ink, scribe green band; red for what misleads learners today
+   TYPE   Noto Sans 800 + Noto Sans; each script in its own Noto face */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161614);--surface:light-dark(#fff,#211f1c);--ink:light-dark(#1d1d1b,#edebe5);--mute:light-dark(#55534e,#bab6ac);--rule:light-dark(#d8d5cc,#3d3a34);--panel:light-dark(#efede6,#2a2824);--teal:light-dark(#1f6b4f,#74cfa3);--tealbg:light-dark(#e3f1ea,#173427);--hot:light-dark(#b4531b,#f4a76f);--red:light-dark(#a3241a,#f19a90);--redbg:light-dark(#f8e2df,#3a1c18);--band:light-dark(#1f6b4f,#10291f);--band-ink:#fff;--band-muted:light-dark(#cfe6da,#a9cdb9);
+--sa:light-dark(#a3241a,#f19a90);--sb:light-dark(#1f6b4f,#74cfa3);--sc:light-dark(#2a5ea8,#8fb5ec);--sd:light-dark(#8a5d00,#e8c063);--se:light-dark(#7a3f7a,#d9a1d9);--sf:light-dark(#3f5f6f,#9fc0cf);--sg:light-dark(#b4531b,#f4a76f);--sh:light-dark(#55534e,#bab6ac)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);margin-block-end:10px}
+h3{font-size:21px;line-height:1.2;margin-block:6px 10px}
+p{margin-block:0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:64ch;margin-block-start:16px}
+.mute{color:var(--mute)}
+small,.small{font-size:13.5px}
+a{color:var(--teal)}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px;border-radius:4px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14.5px;padding-block:12px;border-block-end:1px solid var(--rule)}
+nav.scroll a{text-decoration:none;color:var(--ink)}
+nav.scroll a:hover{color:var(--teal)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hero{background:var(--band);color:var(--band-ink)}
+.hero h1{color:var(--band-ink);margin-block-end:14px}
+.hero .lede{color:var(--band-ink);margin:0}
+.hero .asof{color:var(--band-muted);font-size:14px;margin-block:14px 0}
+.hero code{background:transparent;color:inherit}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+@media(max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.fig-n{background:color-mix(in srgb,var(--band-ink) 10%,transparent);border-radius:10px;padding:10px 12px}
+.fig-n b{display:block;font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;white-space:nowrap}
+.fig-n span{font-size:13.5px;color:var(--band-muted);line-height:1.35;display:block;margin-block-start:4px}
+.fig-n.red{background:light-dark(#8c2f24,#6e241c)}
+.fig-n.red span{color:#f6d9d4}
+/* the board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-block-start:18px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.board{grid-template-columns:minmax(0,1fr)}}
+.wave{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px}
+.wave h3{font-size:17px;margin:0 0 2px}
+.wave p{font-size:13.5px;color:var(--mute);margin:0 0 10px}
+.wave ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wave a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--rule);border-inline-start:6px solid var(--c);text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.3;background:var(--bg)}
+.wave a:hover{border-color:var(--c)}
+.wave a:focus-visible,.chip:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.wave a.own{border-style:dashed;border-inline-start-style:solid}
+.wave a i{font-style:normal;font-size:12px;color:var(--mute);margin-inline-start:auto;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin-block-start:12px}
+.legend span::before{content:"";display:inline-block;inline-size:11px;block-size:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+.legend .dash::before{background:transparent;border:1.5px dashed var(--mute)}
+/* streams and items */
+.stream{border-block-start:1px solid var(--rule)}
+.stream>.wrap>header{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-block-end:8px}
+.stream>.wrap>header .k{display:inline-block;inline-size:fit-content;padding:2px 10px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--bg);background:var(--c)}
+.item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 28px;padding-block:24px;border-block-start:1px solid var(--rule)}
+.item:first-of-type{border-block-start:0}
+@media(max-width:860px){.item{grid-template-columns:minmax(0,1fr)}}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px;color:var(--mute)}
+.meta .id{font-weight:700;color:var(--c)}
+.meta .sz{border:1px solid var(--rule);border-radius:999px;padding:0 8px}
+.meta .own{border:1.5px dashed var(--hot);color:var(--hot);border-radius:999px;padding:0 8px}
+.ex{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;align-self:start}
+.ex>b:first-child{display:block;font-size:13.5px;color:var(--mute);font-weight:600;margin-block-end:6px}
+.ex p{font-size:15px}
+.ex table{margin-block:4px 8px}
+.do b,.done b{font-weight:600}
+.do ul{margin:4px 0 10px;padding-inline-start:20px}
+.do li{margin-block:3px;max-width:68ch}
+.done{border-inline-start:3px solid var(--c);padding-inline-start:12px;margin-block-start:6px}
+.say{display:block;font-size:19px;line-height:1.5;margin-block:2px}
+.verdict{display:inline-block;padding:1px 8px;border-radius:6px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.v-bad{background:var(--redbg);color:var(--red)}
+.v-ok{background:var(--tealbg);color:var(--teal)}
+.bad{color:var(--red)}
+.ok{color:var(--teal)}
+table{border-collapse:collapse;inline-size:100%;font-size:14.5px}
+th,td{text-align:start;vertical-align:top;padding:6px 8px;border-block-end:1px solid var(--rule)}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+td.n{text-align:end;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.bars{display:grid;gap:5px;margin-block:6px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:13.5px}
+.bar s{display:block;block-size:12px;border-radius:3px;background:var(--c,var(--teal));text-decoration:none}
+.bar .t{background:var(--panel);border-radius:3px}
+.scripts{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px;margin-block:6px 10px}
+.scripts div{border:1px solid var(--rule);border-radius:8px;padding:8px;text-align:center;min-block-size:7.5em;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px}
+.scripts div small{color:var(--mute);line-height:1.25}
+.scripts .w{font-size:24px;line-height:1.5}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:10px;list-style:none;padding:0;margin:10px 0 0}
+.calls li{background:var(--surface);border:1.5px dashed var(--hot);border-radius:10px;padding:10px 14px;font-size:15px}
+.calls li a{font-weight:600}
+.cols{columns:2 22em;column-gap:28px}
+.cols p{break-inside:avoid}
+/* scripts */
+.he{font-family:"Noto Sans Hebrew",sans-serif}
+.dv{font-family:"Noto Sans Devanagari",sans-serif}
+.jv{font-family:"Noto Sans Javanese",sans-serif}
+.mn{font-family:"Noto Sans Mongolian",sans-serif;writing-mode:vertical-lr}
+.nq{font-family:"Noto Nastaliq Urdu",serif;line-height:2.2}
+.zh{font-family:"Noto Sans TC",sans-serif}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+<div class="wrap hero-grid">
+<div>
+<h1>Forty-four loose ends, in four waves</h1>
+<p class="lede">The code is in good shape: all fifteen courses compile with no errors and CI is green. What is left falls into eight streams. Start with the five things that give learners a wrong answer today; they are small. Then finish the gate and the atoms, which are half built, and widen the tests, which still look mostly at the first four courses.</p>
+<p class="asof">Checked against main <code>33309e6e</code>, 2026-12-14. Native review, unheard clips and REVIEW sign-offs are left out, as asked. Eight items need a yes from you first; they are listed under the board.</p>
+</div>
+<div class="figs">
+<div class="fig-n red"><b>5</b><span>faults a learner meets today</span></div>
+<div class="fig-n"><b>2 of 15</b><span>courses with gate sentences (chg, jv)</span></div>
+<div class="fig-n"><b>4 of 15</b><span>targets in the visual matrix</span></div>
+<div class="fig-n"><b>648</b><span>of 1,208 messages missing in each draft UI catalog</span></div>
+<div class="fig-n"><b>0</b><span>lints of the three ADR 0172 asks for</span></div>
+<div class="fig-n"><b>~30</b><span>ADR status lines that say the wrong thing</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="plan" aria-labelledby="plan-h">
+<div class="wrap">
+<h2 id="plan-h">The plan on one board</h2>
+<p>Each chip opens its explanation. Waves are an order, not a schedule: a wave's items are independent of one another and can go to agents in parallel. A dashed chip needs your answer before an agent starts.</p>
+<div class="board" id="board"></div>
+<div class="legend" id="legend"></div>
+
+<h3 style="margin-block-start:28px">What needs you first</h3>
+<ul class="calls">
+<li><a href="#regularised">A2</a> What a suppletive verb's over-regular form is: probably none (<i lang="es">ir</i> has no <i lang="es">*o</i>), so the label never fires for it.</li>
+<li><a href="#provenance">A5</a> Which SPDX identifier a public-domain passage carries (there is no SPDX id for "public domain"; <code>LicenseRef-PublicDomain</code> is the usual workaround).</li>
+<li><a href="#pool">B5</a> How the gate pool finishes every target: spares (about twice the sentences), one pass counting for every ready target it tests, or both. An agent can run both in the simulation first.</li>
+<li><a href="#two-hosts">B6</a> ADR 0172's question (a): is a class-conditioned ending one atom per class? Until then only sound-conditioned atoms get their second word.</li>
+<li><a href="#fonts">C3</a> ADR 0150's two parked choices: slots at 18% in dark mode, and one font copy per theme instead of <code>@font-palette-values</code>.</li>
+<li><a href="#notes">C8</a> Where a learner sees a lexicon note, given that ADR 0157's dialog is already too busy.</li>
+<li><a href="#yue-ge">D3</a> Whether yue's possessive 嘅 and its attributive 嘅 are one linker.</li>
+<li><a href="#neighbour">D6</a> Accepting ADR 0167, with its three rulings (apc's weak verbs, -en/-in before a possessive, the uz and chg pronoun stems).</li>
+</ul>
+</div>
+</section>
+
+<nav class="scroll band" style="padding-block:10px" aria-label="Streams">
+<a href="#s-a">Wrong answers today</a><a href="#s-b">Gate and atoms</a><a href="#s-c">Accepted, not built</a><a href="#s-d">Language data</a><a href="#s-e">Tests</a><a href="#s-f">Server</a><a href="#s-g">Interface</a><a href="#s-h">Docs</a><a href="#later">Not in this plan</a>
+</nav>
+
+<!-- ===================================================== A -->
+<section class="stream band" id="s-a" style="--c:var(--sa)">
+<div class="wrap">
+<header><span class="k">A · Wrong answers today</span><h2>Five things learners are told wrong, all small to fix</h2>
+<p class="mute">Each was reproduced on 2026-12-14 against the committed bundles.</p></header>
+
+<article class="item" id="optional">
+<div>
+<div class="meta"><span class="id">A1</span><span class="sz">S</span><code>packages/core/src/learner/credit.ts:96–135</code></div>
+<h3>A word the accept set makes optional is still credited, and debited</h3>
+<p><code>wordStatuses</code> walks the canonical sentence, not the answer the learner matched. A word in square brackets in the accept set, which the learner may leave out, is never found in the alignment when they do. Then two things go wrong. If the rest is right, the word they never typed is credited <code>produce: right</code>. If the rest is wrong, it is debited <code>produce: wrong</code>, and the planner schedules practice for a word they had no reason to type.</p>
+<p>This is the "credit debits optional words" fault from the 11-24 review. It has been open since.</p>
+<div class="do"><b>Do</b><ul>
+<li>Give a canonical token no produce credit at all when the matched alternative leaves it out. The grader already knows which alternative matched, and the write-script credit already skips the word, as the example shows.</li>
+<li>Pin the three answers below in a test. Then re-run the simulation goldens: fewer debits will change some plans.</li>
+</ul></div>
+<p class="done"><b>Done when</b> neither answer that leaves out <i lang="es">Yo</i> gives <code>lexeme:yo</code> any produce credit, right or wrong.</p>
+</div>
+<div class="ex"><b>Example: es <code>s.u11.32</code>, translate into Spanish</b>
+<p>Accept set: <span lang="es">[Yo] hablo español pero [yo] escribo sin (tildes|acentos)</span></p>
+<table>
+<tr><th>Typed</th><th>Verdict</th><th><code>yo</code>, produce</th></tr>
+<tr><td lang="es">Yo hablo español pero escribo sin tildes</td><td><span class="verdict v-ok">CORRECT</span></td><td class="ok">right</td></tr>
+<tr><td lang="es">Hablo español pero escribo sin tildes</td><td><span class="verdict v-ok">CORRECT_ALT</span></td><td class="bad">right (never typed)</td></tr>
+<tr><td lang="es">Hablo francés pero escribo sin tildes</td><td><span class="verdict v-bad">WRONG</span></td><td class="bad">wrong (never typed)</td></tr>
+</table>
+<p class="small mute">From a probe run through <code>gradeExercise</code> and <code>creditOf</code> on the committed es bundle. In the second row, <code>yo</code> correctly gets no write-script credit, so the code already knows the word was not written.</p>
+</div>
+</article>
+
+<article class="item" id="regularised">
+<div>
+<div class="meta"><span class="id">A2</span><span class="sz">S–M</span><code>packages/core/src/match/grade.ts:763</code><code>lesson/paradigms.ts:189</code><span class="own">one point for you</span></div>
+<h3>An over-regular form is told it is "another sound"</h3>
+<p>The miss label <code>regularised</code> exists, and so does its message (<code>feedback.label.regularised</code>), but nothing ever produces it. The code comment says regularised forms aren't shipped yet ("none ships yet"). They are shipped now: every bundle lexeme whose blocking-off form differs carries it.</p>
+<p>So a heritage speaker who writes <i lang="es">decido</i> for <i lang="es">dicho</i> is told they wrote another sound. That is the most misleading feedback the course can give for the most natural mistake.</p>
+<div class="do"><b>Do</b><ul>
+<li>Feed each lexeme's <code>regularised</code> spellings into <code>paradigmWords</code>, the way <code>mixed</code> already feeds the <code>scope</code> label (ADR 0175). Then label a typed word equal to one as <code>regularised</code>, worst after <code>grammatical</code>.</li>
+<li>Credit it as the right lexeme in the wrong form: the lexeme is shown, the form is missed.</li>
+<li>Add vectors to <code>conformance/grade.json</code> that pass in both harnesses.</li>
+<li>Your point: a suppletive cell (<i lang="es">ir</i>, <i lang="es">ser</i>, <i lang="grc">ὁράω</i>/<i lang="grc">εἶδον</i>) probably has no regularised form. Check <code>docs/rules/grc.md:200</code> for the odd Greek ones.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the two answers below grade with <code>labels: ["regularised"]</code>, and feedback says the right word was built the regular way.</p>
+</div>
+<div class="ex"><b>Example: es, two perfect participles</b>
+<table>
+<tr><th>Expected</th><th>Typed</th><th>Today</th></tr>
+<tr><td lang="es">Ya te he dicho que no</td><td lang="es">Ya te he <b>decido</b> que no</td><td><span class="verdict v-bad">WRONG · phonemic</span></td></tr>
+<tr><td lang="es">¿Qué tú has hecho hoy?</td><td lang="es">¿Qué tú has <b>hacido</b> hoy?</td><td><span class="verdict v-bad">WRONG · phonemic</span></td></tr>
+</table>
+<p>Lexemes shipping a <code>regularised</code> form, by course:</p>
+<div class="bars" style="--c:var(--sa)">
+<div class="bar"><span>sk</span><span class="t"><s style="inline-size:100%"></s></span><span class="n">119</span></div>
+<div class="bar"><span>es</span><span class="t"><s style="inline-size:55%"></s></span><span class="n">66</span></div>
+<div class="bar"><span>mr</span><span class="t"><s style="inline-size:34%"></s></span><span class="n">40</span></div>
+<div class="bar"><span>grc</span><span class="t"><s style="inline-size:29%"></s></span><span class="n">35</span></div>
+<div class="bar"><span>mnc</span><span class="t"><s style="inline-size:25%"></s></span><span class="n">30</span></div>
+<div class="bar"><span>jv</span><span class="t"><s style="inline-size:23%"></s></span><span class="n">27</span></div>
+<div class="bar"><span>bar</span><span class="t"><s style="inline-size:21%"></s></span><span class="n">25</span></div>
+<div class="bar"><span>8 others</span><span class="t"><s style="inline-size:46%"></s></span><span class="n">54</span></div>
+</div>
+<p class="small mute">The other eight: hbo 19, fa 17, apc 15, uz 3, and none for chg, lzh, tok or yue.</p>
+</div>
+</article>
+
+<article class="item" id="stories">
+<div>
+<div class="meta"><span class="id">A3</span><span class="sz">S–M</span><code>pipeline/tests/test_stories.py:39</code><span>generators in the reference library</span></div>
+<h3>The newest courses' stories never ask a word: only multiple choice</h3>
+<p>Every course is meant to put both kinds of question in its stories: <code>choose</code> steps, and lines the learner completes or arranges (ADR 0043, ADR 0132). jv, mnc and mr were written by generators. Their stories have only <code>choose</code> steps. Nobody noticed because the test that checks "every fixture course" lists seven courses, the first seven.</p>
+<div class="do"><b>Do</b><ul>
+<li>Teach each generator (<code>nabu/notes/{jv,mnc,mr}/generator</code>) to mark one or two lines a story as <code>ask: complete</code> (which lexeme or which form, with distractors under ADR 0132's rules) or <code>ask: arrange</code>. Then regenerate the stories.</li>
+<li>Widen <code>COURSES</code> in <code>test_stories.py</code> to all fifteen. bar, chg, es, grc and sk already pass the assertion.</li>
+<li>The closed-first tracks' vocabulary stories have the same gap: none of the eight in fa, yue, uz, apc, es, hbo or sk asks a typed or arranged line (chg's do, but cv05). And <code>asks: form</code> appears in no story of yue, lzh, tok, sk, bar, mnc, mr or jv. Where a story line has a form to ask, add one.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the widened test passes, and a jv story's gap shows aksara Jawa distractors of the gap's part of speech.</p>
+</div>
+<div class="ex"><b>Example: story steps by kind</b>
+<table>
+<tr><th>Course</th><th class="n">choose</th><th class="n">complete or arrange</th></tr>
+<tr><td>es</td><td class="n">102</td><td class="n">102</td></tr>
+<tr><td>chg</td><td class="n">55</td><td class="n">44</td></tr>
+<tr><td>jv</td><td class="n">49</td><td class="n bad">0</td></tr>
+<tr><td>mnc</td><td class="n">38</td><td class="n bad">0</td></tr>
+<tr><td>mr</td><td class="n">36</td><td class="n bad">0</td></tr>
+</table>
+<p class="small mute">Counted in <code>courses/*/units/*.yaml</code>. The bundles say the same.</p>
+</div>
+</article>
+
+<article class="item" id="pictures">
+<div>
+<div class="meta"><span class="id">A4</span><span class="sz">S each</span><code>courses/images/README.md</code><code>lexicons/*/lexemes.yaml</code> <code>image:</code></div>
+<h3>A dozen pictures stand for words they don't show</h3>
+<p>CLAUDE.md says a lexeme's picture shows what it means, and never to reuse a picture for another meaning. The image index lists many reuses that break this. A learner matching pictures to words is taught that a sun means "day" in four languages and "light" in a fifth, and that a loaf of bread means "to eat". These reuses were first listed on 11-24 and have grown since: jv added four.</p>
+<div class="do"><b>Do</b><ul>
+<li>Draw the missing meanings in the house style (<code>courses/images</code>, CC0): day, light, to eat, to drink, hot, to fight, night, month, river, lake. Where a word cannot be drawn plainly, drop its <code>image</code>.</li>
+<li>Add a lint so this can't drift back. A picture whose lexemes' glosses share no sense across languages gets <code>image.meanings</code> as a warning. Fixture it in <code>make_lint_fixtures.py</code>.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the lint is clean on all fifteen courses and the README lists one meaning per picture.</p>
+</div>
+<div class="ex"><b>Example: picture → what it is also used for</b>
+<table>
+<tr><th>Picture</th><th>Used for</th></tr>
+<tr><td>sun.svg</td><td>day (chg, grc <span lang="grc">ἡμέρα</span>, jv, mr <span lang="mr" class="dv">दिवस</span>), light (hbo <span lang="hbo" dir="rtl" class="he">אוֹר</span>)</td></tr>
+<tr><td>sunrise.svg</td><td>sun (lzh <span lang="lzh" class="zh">日</span>)</td></tr>
+<tr><td>bread.svg</td><td>to eat (hbo, tok <span lang="tok">moku</span>)</td></tr>
+<tr><td>water.svg</td><td>to drink (hbo <span lang="hbo" dir="rtl" class="he">שָׁתָה</span>)</td></tr>
+<tr><td>fire.svg</td><td>hot (jv twice, tok <span lang="tok">seli</span>)</td></tr>
+<tr><td>moon.svg</td><td>night (grc, hbo, jv), month (chg)</td></tr>
+<tr><td>sword.svg</td><td>to fight (tok <span lang="tok">utala</span>)</td></tr>
+<tr><td>waves.svg</td><td>river and lake (chg <span lang="chg-Latn">daryā</span>, <span lang="chg-Latn">köl</span>)</td></tr>
+</table>
+</div>
+</article>
+
+<article class="item" id="provenance">
+<div>
+<div class="meta"><span class="id">A5</span><span class="sz">M</span><code>schemas/common.schema.json</code> Provenance<code>pipeline/src/nabu/compiler</code><span class="own">one point for you</span></div>
+<h3>Public-domain passages ship as an LLM's text under CC BY-SA</h3>
+<p>Every content item must carry true provenance and an SPDX licence; that is a non-negotiable. The provenance schema allows only three kinds of author: <code>human:</code>, <code>llm:</code> and <code>generated:</code>. It has no source and no licence field. So the authentic passages a unit reads compile with the course's LLM author and the course's licence. That covers the Westminster Leningrad Codex, Perseus, the Analects, Babur and Navai, Dobšinský and Martí.</p>
+<p>Lexicon images already carry <code>source</code> and <code>license</code>, so the pattern exists.</p>
+<div class="do"><b>Do</b><ul>
+<li>Give a story, and any line quoted from a text, a <code>source</code> (work, edition, passage, URL) and a <code>license</code>. Add an author kind for quoted text, for example <code>text:wlc</code>.</li>
+<li>Write them for each authentic passage: hbo, grc, lzh, chg, sk u17, es (Martí).</li>
+<li>Have the compiler, release builds and the landing page's credits carry them through.</li>
+<li>Your point: which identifier public domain gets.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the Genesis story below compiles with the Codex as its source and a public-domain licence, and a lint refuses a story that names a source but no licence.</p>
+</div>
+<div class="ex"><b>Example: hbo unit 1, Genesis 1:3–5</b>
+<p><span class="say he" lang="hbo" dir="rtl">וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃</span></p>
+<table>
+<tr><th>Field</th><th>In the bundle today</th><th>Should be</th></tr>
+<tr><td>author</td><td class="bad"><code>llm:claude@hbo-draft-v1</code></td><td>the Codex (WLC 4.20)</td></tr>
+<tr><td>license</td><td class="bad"><code>CC-BY-SA-4.0</code></td><td>public domain</td></tr>
+<tr><td>source</td><td class="bad">none (no field exists)</td><td>Genesis 1:3–5, WLC</td></tr>
+</table>
+<p class="small mute">From <code>apps/web/public/bundles/hbo/units/*.json</code>, story <code>hbo.story.let-there-be-light</code>.</p>
+</div>
+</article>
+</div>
+</section>
+
+<!-- ===================================================== B -->
+<section class="stream band" id="s-b" style="--c:var(--sb)">
+<div class="wrap">
+<header><span class="k">B · The gate and the atoms</span><h2>ADRs 0172 and 0173 are half built: chg and jv work, the rest of the plan stops there</h2>
+<p class="mute">Both ADRs' status lines say "nothing here is built". Steps 1–4 of the gate and steps 1–3 of the atoms (for chg) are on main.</p></header>
+
+<article class="item" id="rule-lints">
+<div>
+<div class="meta"><span class="id">B1</span><span class="sz">S–M</span><code>pipeline/src/nabu/atoms.py</code> → <code>compiler/diagnostics.py</code></div>
+<h3>The lints you ruled on for ADR 0172 don't exist</h3>
+<p>On 12-09 you ruled that a course must write every atom it teaches, on two words of each track. You asked for <code>rule.unexercised</code>, a warning that later becomes an error. The ADR also names <code>rule.single-host</code> and <code>rule.repeated-alternation</code>, and its line 122 says single-host "is a warning now". None of the three is in the registry. Only <code>nabu atoms</code> reports these problems, and only when someone runs it.</p>
+<div class="do"><b>Do</b><ul>
+<li>Move <code>atoms.py</code>'s host count into the compiler. Then add the three lints, each with a registry entry and a fixture mutation that proves it fires.</li>
+<li>Start them as warnings. Add the counts they find today to <code>EXPECTED_WARNINGS</code> per course, so CI stays green while B2 and B6 drive them to zero.</li>
+</ul></div>
+<p class="done"><b>Done when</b> <code>nabu build ../courses/es --check</code> lists every atom that lacks a second word, with the lexeme and the condition the missing word needs.</p>
+</div>
+<div class="ex"><b>Example: what the lints would say today (<code>nabu atoms</code>, main track, allomorph atoms)</b>
+<div class="scroll"><table>
+<tr><th>Course</th><th class="n">on one lesson word</th><th class="n">on no lesson word</th></tr>
+<tr><td>sk</td><td class="n">90</td><td class="n">121</td></tr>
+<tr><td>grc</td><td class="n">56</td><td class="n">188</td></tr>
+<tr><td>hbo</td><td class="n">51</td><td class="n">49</td></tr>
+<tr><td>apc</td><td class="n">14</td><td class="n">10</td></tr>
+<tr><td>mr</td><td class="n">9</td><td class="n">9</td></tr>
+<tr><td>es</td><td class="n">6</td><td class="n">20</td></tr>
+<tr><td>mnc</td><td class="n">6</td><td class="n">3</td></tr>
+<tr><td>fa</td><td class="n">5</td><td class="n">6</td></tr>
+<tr><td>bar</td><td class="n">2</td><td class="n">0</td></tr>
+</table></div>
+<p class="small mute">chg and uz were brought to two words on 12-09, and jv is nearly there. The counts include class-conditioned atoms, which B6 leaves until your question (a) is answered: sk's and grc's are mostly those.</p>
+</div>
+</article>
+
+<article class="item" id="uz-restate">
+<div>
+<div class="meta"><span class="id">B2</span><span class="sz">M</span><code>lexicons/uz/language.yaml</code><code>lexicons/uz/lexemes.yaml</code></div>
+<h3>uz still states two alternations eleven times over</h3>
+<p>Your answer to ADR 0172's question 8 was to restate repeated alternations first, chg then uz. chg's step 2 is done (<code>rule:chg-linking-vowel</code>, 12-09). uz's is not. Eleven affixes each state their own two allomorphs: one for the i that drops after a vowel, one for a that becomes y. And three rewrite branches are written on no lesson word of a track.</p>
+<div class="do"><b>Do</b><ul>
+<li>Replace the eleven affixes' allomorph pairs with two rewrites, as chg did. The bundle should stay byte-identical; if it doesn't, read the diff.</li>
+<li>Add words and sentences in both scripts for the bare branches: k→g on the main track, q→gʻ on both tracks, the vowel drop on closed-first. The clips for these wait for Navoiy.</li>
+</ul></div>
+<p class="done"><b>Done when</b> <code>nabu atoms ../courses/uz</code> reports no repeated alternation and no branch under two words on either track. The same report finds repeated alternations in sk (5), grc (3), jv (3), fa (2), apc (1) and chg (1): those come next, in the same way.</p>
+</div>
+<div class="ex"><b>Example: the same rule, stated per affix</b>
+<table>
+<tr><th>Affix</th><th>After a consonant</th><th>After a vowel</th></tr>
+<tr><td>poss-1sg</td><td lang="uz">kitob<b>im</b></td><td lang="uz">ona<b>m</b></td></tr>
+<tr><td>pres</td><td lang="uz">kel<b>a</b>man</td><td lang="uz">ishla<b>y</b>man</td></tr>
+</table>
+<p>The same pair is also stated in cvb-a, cvb-b, imp, opt-1pl, poss-1pl, poss-2, poss-2sg, poss-3 and vn.</p>
+<p>Branches on no lesson word: <code>rule:uz-voicing|k</code> (main), <code>|q</code> (both tracks: <span lang="uz">qishloq → qishlogʻim</span>), <code>rule:uz-vowel-drop</code> (closed-first).</p>
+</div>
+</article>
+
+<article class="item" id="uz-gates">
+<div>
+<div class="meta"><span class="id">B3</span><span class="sz">L</span><code>courses/uz/units/*.yaml</code> <code>gate: true</code><span>builder: <code>nabu/notes/chg/gates</code></span></div>
+<h3>uz has no gate sentences, and its rules have no names to show</h3>
+<p>ADR 0173's order of work ends "UI; then uz". The UI shipped on 12-13, so uz is next. Its pool was measured on 12-10: 202 sentences on the main track and 294 on closed-first. These cover rule atoms, spelling and reading at new sites, closed-class lexemes, and bound lexemes on new hosts.</p>
+<p>uz's <code>language.yaml</code> also has no <code>rules[].name</code>, <code>branches</code> or <code>conditionNames</code>; its bundle ships <code>rules: []</code>. Without them a gate's feedback falls back to "a rule of the language". Only chg and jv name their rules. The rest have unnamed rewrites too: hbo 30, grc 22, es 17, sk 17, apc 14, bar 14, mr 12, fa 10, mnc 3, uz 2. Each needs names before it gets a pool.</p>
+<div class="do"><b>Do</b><ul>
+<li>Name uz's rules, branches and condition values in its <code>language.yaml</code>. Draft them and mark them REVIEW, as chg's are.</li>
+<li>Port chg's builder: one spec line per sentence, every word realised and spelled through core, each sentence placed where its lexemes and atoms are taught. Write both scripts from one line.</li>
+<li>Run <code>nabu variants ../courses/uz --write</code>, then the compile; <code>gate.missing</code> must be 0. Then run the simulation with <code>gates: true</code> on uz.</li>
+</ul></div>
+<p class="done"><b>Done when</b> uz ships gates on both tracks with <code>gate.missing</code> at 0, and its gate feedback names the rule ("the dative ending: after k") instead of the fallback.</p>
+</div>
+<div class="ex"><b>Example: what a uz gate would test</b>
+<p>The dative <i lang="uz">-qa</i> on a word in <i lang="uz">q</i> that the track has never written with it. The learner has met <span lang="uz">qishloqqa</span> and <span lang="uz">qoshiqqa</span>; the gate gives an English sentence whose answer needs, say, <span lang="uz">oʻrtoq<b>qa</b></span> "to the friend", in a sentence they have never been shown.</p>
+<p>Today its feedback would say <span class="bad">"It tested a rule of the language"</span>, because uz names no rule.</p>
+<div class="bars" style="--c:var(--sb)">
+<div class="bar"><span>chg main</span><span class="t"><s style="inline-size:96%"></s></span><span class="n">436</span></div>
+<div class="bar"><span>chg c-first</span><span class="t"><s style="inline-size:100%"></s></span><span class="n">455</span></div>
+<div class="bar"><span>uz main</span><span class="t"><s style="inline-size:44%;opacity:.45"></s></span><span class="n">202</span></div>
+<div class="bar"><span>uz c-first</span><span class="t"><s style="inline-size:65%;opacity:.45"></s></span><span class="n">294</span></div>
+</div>
+<p class="small mute">chg: sentences written. uz (faded): sentences measured as needed, none written.</p>
+</div>
+</article>
+
+<article class="item" id="gate-ends">
+<div>
+<div class="meta"><span class="id">B4</span><span class="sz">M</span><code>packages/core/src/learner/gate.ts</code><code>packages/ui/src/player/GateFeedback.tsx</code></div>
+<h3>Four gate pieces the ADR promises are missing</h3>
+<p>The gate works end to end in chg and jv. Four pieces the ADR describes are still missing:</p>
+<div class="do"><ul>
+<li><b>The name lint.</b> §3a says a lint refuses target-script text in a rule's stored name, and line 271 says it isn't built. Without it, a name like "ـدا after a vowel" in <code>language.yaml</code> would show as untagged English.</li>
+<li><b>A way to object.</b> §2 says "a claim still works". As built, a gate has no report or claim button, so a learner who thinks a gate graded them wrongly has nowhere to say so.</li>
+<li><b>Showing "learned".</b> The Consequences say the word list, progress and the course page can count learned parts. <code>learnedOf</code>, <code>readyOf</code> and <code>standingOf</code> exist in core, but nothing in the app calls them.</li>
+<li><b><code>gate.missing</code> as an error</b> once a course has a pool. It is 0 in chg and jv, so it can be promoted for them now.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the word list shows each word as learning, ready or learned; a gate's feedback has a report link that never reveals the answer; and the lint has a fixture.</p>
+</div>
+<div class="ex"><b>Example: the word list today versus with standings</b>
+<table>
+<tr><th>Word</th><th>Today</th><th>With <code>standingOf</code></th></tr>
+<tr><td lang="chg-Latn">kitāb</td><td>known</td><td>learned (gate passed both ways)</td></tr>
+<tr><td lang="chg-Latn">-ǧa (dat)</td><td>known</td><td>ready: its gate is waiting</td></tr>
+<tr><td lang="chg-Latn">-lAr (p3pl)</td><td>learning</td><td>learning</td></tr>
+</table>
+<p class="small mute">Illustrative rows. Today "known" comes from ADR 0100's facets alone, so a part that has passed a gate and one that hasn't look the same.</p>
+</div>
+</article>
+
+<article class="item" id="pool">
+<div>
+<div class="meta"><span class="id">B5</span><span class="sz">M</span><code>packages/core/test/simulation*.test.ts</code><span class="own">your call; measure first</span></div>
+<h3>The gate pool runs out before every target is learned</h3>
+<p>The ADR's consequence is that every atom reaches "learned" on every course's path. The simulation doesn't get there. One chg learner, gates on, 300 days: 132 of 206 targets are learned and 185 are ready.</p>
+<p>What stops the rest is the pool, not the planner. A pass uses up its sentence for every target it tests, and the pool was matched one sentence to a slot, with none to spare.</p>
+<div class="do"><b>Do</b><ul>
+<li>Before you choose, have an agent run both remedies in the simulator and report targets learned at days 60 to 300:
+<ul><li><b>(a)</b> one spare sentence per slot, which in chg means 389 more on main and 446 on closed-first;</li>
+<li><b>(b)</b> one pass counting for every ready target its sentence tests.</li></ul></li>
+<li>Then build the one you pick. (a) is content work for B3's builder; (b) changes §2 and §6 of the ADR and the fold.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the simulation reaches every target learned on chg's main track, and the test asserts it.</p>
+</div>
+<div class="ex"><b>Example: targets learned, chg, seed 41, ability 1.3</b>
+<div class="bars" style="--c:var(--sb)">
+<div class="bar"><span>day 60</span><span class="t"><s style="inline-size:3%"></s></span><span class="n">6</span></div>
+<div class="bar"><span>day 120</span><span class="t"><s style="inline-size:19%"></s></span><span class="n">39</span></div>
+<div class="bar"><span>day 180</span><span class="t"><s style="inline-size:40%"></s></span><span class="n">82</span></div>
+<div class="bar"><span>day 240</span><span class="t"><s style="inline-size:53%"></s></span><span class="n">110</span></div>
+<div class="bar"><span>day 300</span><span class="t"><s style="inline-size:64%"></s></span><span class="n">132</span></div>
+<div class="bar"><span>target</span><span class="t"><s style="inline-size:100%;opacity:.35"></s></span><span class="n">206</span></div>
+</div>
+<p class="small mute">Figures from ADR 0173 §9, after pool reuse was built (12-13).</p>
+</div>
+</article>
+
+<article class="item" id="two-hosts">
+<div>
+<div class="meta"><span class="id">B6</span><span class="sz">L, per course</span><code>courses/*/units</code><span class="own">class atoms wait on your question (a)</span></div>
+<h3>Other courses aren't yet at two words per atom</h3>
+<p>Your ruling says that where a course has too few words for an atom, words and sentences are added, and the threshold is never lowered. chg and uz were brought up to it on 12-09. The rest weren't. B1's lint gives the list.</p>
+<p>Atoms chosen by sound (after a vowel, before a sun letter) can be written now. Atoms chosen by class wait for your answer: is a class-conditioned ending one atom per class, or is the class the unit? Without that answer the counts aren't meaningful; sk alone has 527 such atoms, 469 of them short.</p>
+<div class="do"><b>Do</b><ul>
+<li>Work course by course in the pilot order you set: es, then mr, apc and mnc. For each sound-conditioned atom short of two words, add a word, a sentence or both, in every orthography.</li>
+<li>Draft as <code>llm:</code> sentences, marked REVIEW.</li>
+</ul></div>
+<p class="done"><b>Done when</b> <code>rule.single-host</code> and <code>rule.unexercised</code> are at 0 for sound-conditioned atoms in every course, and are promoted to errors.</p>
+</div>
+<div class="ex"><b>Example: what "one word" means</b>
+<p>If a course writes the dative <i lang="uz">-qa</i> only on <span lang="uz">qishloqqa</span>, a learner can memorise that one word and still not know the rule. A second host, <span lang="uz">qoshiqqa</span>, lets a card set two known words against a competitor. This is how uz was fixed on 12-09: <i lang="uz">qishloq</i> "village", then <i lang="uz">qoshiq</i> "spoon" and <i lang="uz">qirgʻoq</i> "shore".</p>
+</div>
+</article>
+</div>
+</section>
+
+<!-- ===================================================== C -->
+<section class="stream band" id="s-c" style="--c:var(--sc)">
+<div class="wrap">
+<header><span class="k">C · Accepted, not built</span><h2>Decisions on the books with little or no code behind them</h2></header>
+
+<article class="item" id="convert">
+<div>
+<div class="meta"><span class="id">C1</span><span class="sz">M–L</span><code>packages/core/src/lesson/script.ts:21</code><code>lesson/nodes.ts:23</code><code>learner/words.ts:361</code></div>
+<h3>Script-conversion nodes are compiled and shipped but never run</h3>
+<p>uz (Latin to Cyrillic) and apc (Arabic script to Arabizi) both have script nodes with <code>convert</code>. The compiler builds them and the bundle schema carries them. But core's <code>scriptNodes</code> takes only alphabet nodes, and a comment says "script-convert … come later". A learner who reads one of uz's scripts never gets a card that moves them into the other.</p>
+<p>ADR 0149 also wants an alphabet track wherever a script is not the learner's: fa, hbo, apc-Arab and uz-Cyrl have none (chg, grc, jv, mnc and mr do). And it promises "watched" letters: a correspondence a learner keeps missing reopens its card. The fold already counts misses per correspondence (<code>missedLetters</code>), but only a test reads that count.</p>
+<div class="do"><b>Do</b><ul>
+<li>Build convert templates in <code>lesson/script.ts</code>: a known word in one script, answered in the other, graded by the target orthography's profile. Keep them out of <code>SENTENCE_TEMPLATES</code>, as the script-track rule says.</li>
+<li>Show <code>missedLetters</code> on the word list, and offer a reopen when one passes a threshold. Make the threshold a constant to tune on real logs.</li>
+</ul></div>
+<p class="done"><b>Done when</b> an e2e test walks uz's convert node in both directions, and a learner who keeps typing <span lang="uz">sh</span> for <span lang="uz">ch</span> sees it on their word list.</p>
+</div>
+<div class="ex"><b>Example: a convert card uz would get</b>
+<p>Shown: <span class="say" lang="uz">kitob</span> Asked: write it in Cyrillic. Answer: <span class="say" lang="uz-Cyrl">китоб</span></p>
+<p>apc goes the other way, Arabic script into Arabizi: <span class="say" lang="apc" dir="rtl">بيت</span> answered <span lang="apc-Latn">bet</span>. Its node introduces the Arabizi digits 7, 3 and 2.</p>
+<p class="small mute">The bundle already ships these nodes with their lexemes. Nothing plans them.</p>
+</div>
+</article>
+
+<article class="item" id="read-first">
+<div>
+<div class="meta"><span class="id">C2</span><span class="sz">L</span><code>docs/adr/0144-read-first-then-write.md</code> §order of work</div>
+<h3>"Read first, then write" (ADR 0144) is accepted with no code</h3>
+<p>The idea: a word met in a passage is read first and drilled to writing after. A unit's story then introduces words instead of only reusing them, which matters for chg, whose passages are full of words the lessons never teach.</p>
+<p>None of its five steps exists: <code>drill</code> on lexemes, story nodes that introduce words, the two curriculum lints, drill sessions with a <code>write-word</code> card and typed blanks on story lines, and the UI.</p>
+<div class="do"><b>Do</b><ul>
+<li>Follow the ADR's own order (lines 137–142), starting with schema and compiler: <code>drill</code>, a story node's <code>introduces</code>, <code>curriculum.introduced-twice</code> and <code>curriculum.core</code>.</li>
+<li>Pilot on chg's early words, as the ADR names them.</li>
+<li>Two questions for you come up at build time: whether a passage may introduce grammar (a feature value), and where <code>drill: false</code> is written.</li>
+</ul></div>
+<p class="done"><b>Done when</b> chg's u01 story introduces <span lang="chg-Latn">yurt</span>, a drill session asks a learner to write it afterwards, and the planner's goldens are re-checked.</p>
+</div>
+<div class="ex"><b>Example: chg's early words, read before written</b>
+<p lang="chg-Latn" class="say">ḫudā · dunyā · yurt · ḫwāja · čöl · āḫūnd · dost · daraḫt · Ḫotan</p>
+<p class="small mute">ADR 0144's pilot list: words the first passages use that the first lessons never teach.</p>
+</div>
+</article>
+
+<article class="item" id="fonts">
+<div>
+<div class="meta"><span class="id">C3</span><span class="sz">M</span><code>docs/adr/0151-fonts-build-step.md</code><code>docs/prototypes/pattern-slots</code><span class="own">0150's two choices are yours</span></div>
+<h3>The fonts build step (ADR 0151) was never built, and ADR 0150 depends on it</h3>
+<p>ADR 0151 says fonts are built rather than committed. That means a manifest, a turbo <code>fonts</code> task, an OFL licence check, and the build in the web Dockerfile and CI. The sitelen pona subset is still a committed <code>.woff2</code>, which the ADR says goes once the task builds the same file.</p>
+<p>ADR 0150 (faint pattern slots in a colour font) sits on top of it and has its own two open problems. You parked those on 12-09: the dark slots are invisible at 6%, and your browser ignored <code>@font-palette-values</code>.</p>
+<div class="do"><b>Do</b><ul>
+<li>Build 0151 first: the manifest, the task, the licence check, and the sitelen pona subset rebuilt byte for byte.</li>
+<li>Then build 0150 using the proposed fixes, once you agree to them: 18% in dark mode, and one font copy per theme.</li>
+</ul></div>
+<p class="done"><b>Done when</b> <code>pnpm fonts</code> rebuilds the committed subset identically, and the committed copy is deleted.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p><code>packages/ui/src/fonts/sitelen-seli-kiwen/sitelen-seli-kiwen-juniko.woff2</code> is a hand-made subset, and its README says how it was cut. The build step would make that file from the upstream font and a list of code points, and check its OFL licence on the way.</p>
+</div>
+</article>
+
+<article class="item" id="signoff">
+<div>
+<div class="meta"><span class="id">C4</span><span class="sz">S–M</span><code>packages/core/src/corrections/signoff.ts:32–39</code><code>pipeline/src/nabu/review</code></div>
+<h3>A sign-off doesn't cover a sentence's tags, so changing the tags keeps the sign-off</h3>
+<p>ADR 0147 made tags part of what a sentence says: who speaks, to whom, in which register or level. Prompts show them, and accept sets are held to them. But the signed-off hash covers forms and translations only. A reviewer approves a line as said to a man. Someone later re-tags it as said to a woman. The sign-off still matches, and the line stays "reviewed" though its meaning changed.</p>
+<p>The same ADR leaves two more pieces unbuilt. One is a lint for accept-set alternatives that differ in what the answer must say, with nothing in the prompt to pick between them. The other is the "which use" question: <code>stories.py:373</code> errors on every <code>asks: use</code>.</p>
+<div class="do"><b>Do</b><ul>
+<li>Hash the prompt tags in <code>signoffText</code> and its Python twin together. Update the pinned text in both tests.</li>
+<li>Write a migration that re-pins existing sign-offs, if any exist outside the fixtures.</li>
+<li>Build the accept-set lint, with a fixture.</li>
+<li>Re-tag the polite "you" that bar (10 sentences) and sk (4) still mark <code>{register: formal}</code> as <code>persons: {addressee: sg, address: polite}</code>, as ADR 0147's amendment says (bar <span lang="bar">Wia geat's Eana, Frau Pichler?</span>).</li>
+</ul></div>
+<p class="done"><b>Done when</b> changing a sentence's <code>persons</code> tag invalidates its sign-off, in both harnesses.</p>
+</div>
+<div class="ex"><b>Example: apc, the same text, two meanings</b>
+<table>
+<tr><th>Text</th><th>Tag</th><th>Accept set</th></tr>
+<tr><td lang="apc-Latn">kifak?</td><td><code>addressee: m</code></td><td lang="apc-Latn">kifak</td></tr>
+<tr><td lang="apc-Latn">kifik?</td><td><code>addressee: f</code></td><td lang="apc-Latn">kifik</td></tr>
+</table>
+<p>The tag decides which form is right. A hash that ignores it can't tell when someone changes the question.</p>
+</div>
+</article>
+
+<article class="item" id="merge-cards">
+<div>
+<div class="meta"><span class="id">C5</span><span class="sz">M</span><code>docs/adr/0159</code>:89, 137<code>docs/adr/0152</code>:251<code>learner/credit.ts:74</code></div>
+<h3>Three cards and one credit rule that ADRs 0152 and 0159 still owe</h3>
+<div class="do"><ul>
+<li><b>A word that breaks an <code>on</code> condition</b> should say which condition. The merge already reports <code>attach</code>, but feedback never says "this ending doesn't go on a verb".</li>
+<li><b>A place card where the course writes no two competitors.</b> A form question is asked only where the course writes two other forms differing at that place. A competitor the paradigm has but no sentence writes is never offered (within ADR 0050's rule of distractors from the unit or earlier).</li>
+<li><b>Credit per part.</b> A <code>whole-parts</code> answer is credited from the solution, not from the tiles picked. One wrong tile counts against every part of the word, and a lucky right one isn't told apart.</li>
+<li>No card asks how two words join (hbo <span lang="hbo" dir="rtl" class="he">לְ</span>+<span lang="hbo" dir="rtl" class="he">הַ</span> → <span lang="hbo" dir="rtl" class="he">לַ</span>; apc <span lang="apc-Latn">3a + el</span> → <span lang="apc-Latn">3al</span>).</li>
+</ul></div>
+<p class="done"><b>Done when</b> each has a card or label, conformance vectors where grading changes, and the goldens re-checked.</p>
+</div>
+<div class="ex"><b>Example: credit per part, es</b>
+<p>Word: <span lang="es">hablo</span> (<span lang="es">hablar</span> + <code>pres</code> + <code>1sg</code>). Tiles picked: <span lang="es">hablar</span> + <span class="bad"><code>pret</code></span> + <code>1sg</code>.</p>
+<p>Today every part of the word is debited. Per part, <span lang="es">hablar</span> and <code>1sg</code> would be right, and only the tense missed.</p>
+</div>
+</article>
+
+<article class="item" id="clitics">
+<div>
+<div class="meta"><span class="id">C6</span><span class="sz">M</span><code>lexicons/apc/lexemes.yaml</code><code>lexicons/hbo/lexemes.yaml</code><code>docs/adr/0166</code></div>
+<h3>apc's and hbo's pronoun suffixes still bring nothing</h3>
+<p>ADR 0166 says a pronoun clitic brings its person under its role (<code>Person[psor]</code>, <code>Person[obj]</code>), so that two possessives on one noun are <code>twice</code>. Its Consequences say "apc's pronoun suffixes come first". fa is done. apc's and hbo's suffixes still carry their person as their own <code>feats</code> and bring nothing to the word, so nothing in the merge stops a second possessive.</p>
+<div class="do"><b>Do</b><ul>
+<li>Give apc's and hbo's suffixes their layered values, then check every token still realises (<code>form.unaccounted</code> at 0).</li>
+<li>Then do fa's copula on its host (<span lang="fa" dir="rtl">کجاست</span>), which the ADR left "for a later step", and arb's proclitic slots.</li>
+<li>Leave clitics on prepositions alone (apc writes 198); that is your open question 3.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the rules explorer refuses a second possessive on <span lang="apc-Latn">bayyo</span> as <code>twice</code>.</p>
+</div>
+<div class="ex"><b>Example: apc</b>
+<p><span class="say" lang="apc" dir="rtl">بيّه</span><span lang="apc-Latn">bayyo</span> "his father": <span lang="apc-Latn">bayy</span> + <code>poss-3ms</code> <span lang="apc-Latn">-o</span>.</p>
+<p>Today <code>poss-3ms</code> stores <code>{Person: 3, Gender: Masc, Number: Sing, Poss: Yes}</code> as its own. Bringing <code>Person[psor]=3</code> instead, a second possessive is refused by the merge itself, with no special case.</p>
+</div>
+</article>
+
+<article class="item" id="grc-marks">
+<div>
+<div class="meta"><span class="id">C7</span><span class="sz">M</span><code>profiles/grc-Grek.polytonic.yaml:29</code><span>pattern: ADR 0137 <code>vocalize-build</code></span></div>
+<h3>Greek still lets missing accents through with a note, waiting for mark buttons</h3>
+<p>Spanish became strict about accents in ADR 0148. Greek was kept lenient (<code>accept-with-note</code>) only because a phone keyboard can't easily type a polytonic accent or breathing. The decision was that Greek turns strict once the app can put the marks on from buttons, as hbo and apc already do for vowel points.</p>
+<div class="do"><b>Do</b><ul>
+<li>Give grc's profile an <code>input.markBuilder</code> over its accents and breathings, read from the profile's mark set rather than a list in code.</li>
+<li>Then move the policy to required, as es has it, with vectors in both harnesses.</li>
+<li>fa can have the same buttons for its vowel marks by one line in its profile (ADR 0137: "it can, by one line"); apc and hbo have them.</li>
+</ul></div>
+<p class="done"><b>Done when</b> <span lang="grc">λογος</span> for <span lang="grc">λόγος</span> is a miss, and the learner has buttons to put the acute on.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p>Expected <span class="say" lang="grc">ὁ λόγος</span> Typed <span lang="grc">ο λογος</span>: today <span class="verdict v-ok">CORRECT_MARKS</span> with a note. After: a spelling miss, and a mark-building card the next time.</p>
+</div>
+</article>
+
+<article class="item" id="notes">
+<div>
+<div class="meta"><span class="id">C8</span><span class="sz">M</span><code>pipeline/src/nabu/compiler/build.py</code> <code>_bundle_lexicon</code><span class="own">where to show them is yours</span></div>
+<h3>About 2,800 lexicon notes never reach a learner</h3>
+<p>Lexicon entries carry <code>notes</code> written for learners, but the bundle drops them. Bundle lexemes carry only <code>closed</code>, <code>gloss</code>, <code>id</code>, <code>label</code> and <code>realises</code>. The gloss dialog would be the natural home, but ADR 0157's acceptance note says it is already too busy.</p>
+<div class="do"><b>Do</b><ul>
+<li>Sort the notes into learner-facing and author-facing; some are reminders to the next author. Move author notes to YAML comments.</li>
+<li>Ship learner notes on the bundle lexeme (raise the bundle format) and show them where you choose: the word list's entry is less crowded than the dialog.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the word list shows the note below under <span lang="es">hablar</span>.</p>
+</div>
+<div class="ex"><b>Example: es <code>lexeme:hablar</code></b>
+<p><i>"Hablo, hablé, hablaré, hablaría: the ending says the tense too."</i></p>
+<p>Note lines by lexicon: es 737, mr 275, lzh 236, apc 230, chg 190, sk 174, fa 165, mnc 145, bar 134, uz 121, yue 106, tok 90, grc 70, jv 62, hbo 50.</p>
+</div>
+</article>
+
+<article class="item" id="unimorph">
+<div>
+<div class="meta"><span class="id">C9</span><span class="sz">M</span><code>docs/adr/0164</code> §6</div>
+<h3>The UniMorph cross-check (ADR 0164) was never built</h3>
+<p>Gloss labels and the Leipzig line are built. The ADR's status line says nothing is, which is stale. What remains is the check: compare each paradigm against UniMorph's tables, as a test only, never as a source.</p>
+<div class="do"><b>Do</b><ul>
+<li>Write <code>nabu unimorph</code>: it pins a release (commit and sha256 per language) and caches it in <code>NABU_UNIMORPH_DIR</code>.</li>
+<li>Keep a UD→UniMorph mapping for tests only, with an opt-in test (<code>NABU_UNIMORPH=1</code>) that pins disagreement counts for es, sk, grc, fa, uz and arb.</li>
+<li>Network access to UniMorph's GitHub is needed. Check the environment's allowlist first.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the test lists, per language, the cells where the rules and UniMorph disagree, and each disagreement has been read.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p>For instance, sk <span lang="sk">brat</span> "brother" has the irregular nominative plural <span lang="sk">bratia</span>. If the rules made something else, or UniMorph listed something else, the check would show the cell. It points to a rule or a listed form to look at, and nothing is copied in.</p>
+</div>
+</article>
+</div>
+</section>
+
+<!-- ===================================================== D -->
+<section class="stream band" id="s-d" style="--c:var(--sd)">
+<div class="wrap">
+<header><span class="k">D · Language data</span><h2>Rules and data an agent can draft, cite and mark REVIEW</h2></header>
+
+<article class="item" id="jv-morph">
+<div>
+<div class="meta"><span class="id">D1</span><span class="sz">M</span><code>docs/rules/jv.md:162</code><code>lexicons/jv/language.yaml</code></div>
+<h3>Four Javanese formations are still not modelled</h3>
+<p>You said "You should model the suffixes. That's important." Most are modelled: -i, -aké/-aken, the commands, ka-, -in-, ke-, the irrealis and the changed-vowel doubling. Four are not, and any sentence that needs one waits:</p>
+<div class="do"><ul>
+<li>a verb doubled whole (<span lang="jv-Latn">mlaku-mlaku</span>);</li>
+<li>a noun doubled for a plural (only as a lexeme's own form today);</li>
+<li>ka- and -in- together with a suffix;</li>
+<li>-an as a rule: every -an noun is listed as a lexeme of its own.</li>
+</ul>
+<b>Do</b><ul><li>Whole reduplication is the <code>copy</code> allomorph already built for <code>dwi</code>, without the vowel change. -an follows -i's pattern (a head merging onto a base) plus <code>rule:jv-suffix-vowel</code>. Gate each on new hosts.</li></ul></div>
+<p class="done"><b>Done when</b> each has conformance vectors in <code>realise-jv.json</code>, and the -an nouns become composites where their meaning is not their parts'.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p><span class="say" lang="jv-Latn">mlaku → mlaku-mlaku</span>"walk" → "stroll": the whole stem doubled, no vowel changed. Today it can only be a lexeme of its own.</p>
+<p>Beside it, the doubling with changed vowels is modelled: <span lang="jv-Latn">mlaku → mloka-mlaku</span> "walk back and forth" (<code>dwi</code>, <code>rule:jv-salin-swara</code>).</p>
+</div>
+</article>
+
+<article class="item" id="hbo-rules">
+<div>
+<div class="meta"><span class="id">D2</span><span class="sz">S–M</span><code>docs/rules/hbo.md:336, 564–566</code></div>
+<h3>Three Tiberian rules are not yet written</h3>
+<p>Your stress ruling (computed by rule, overridden by a cantillation mark) is built. Three rules it enables are still stated as open: the stress lost before a maqaf, pretonic lengthening, and the pausal form of <span lang="hbo" dir="rtl" class="he">אָמַר</span>'s wayyiqtol.</p>
+<div class="do"><b>Do</b><ul>
+<li>Write each as a rewrite keyed to <code>prosody</code> and the boundary, with a page of Joüon–Muraoka or Khan cited. Keep them general: any language with the notation can use them.</li>
+<li>Check the computed reading against the pinned <code>tiberian</code> readings. Every token must still agree.</li>
+</ul></div>
+<p class="done"><b>Done when</b> no hbo token needs a stored form for any of the three.</p>
+</div>
+<div class="ex"><b>Example: maqaf</b>
+<p><span class="say he" lang="hbo" dir="rtl">וַיְהִי־אוֹר</span><span lang="hbo-Latn">wayhî-ʾôr</span>: the first word gives up its stress to the second. The reading's final "-" already says so; the rule would make it, not copy it.</p>
+</div>
+</article>
+
+<article class="item" id="yue-ge">
+<div>
+<div class="meta"><span class="id">D3</span><span class="sz">S</span><code>lexicons/yue/lexemes.yaml:460</code><code>docs/lexemes.md:195</code><span class="own">one question</span></div>
+<h3>Cantonese 嘅 is one lexeme glossed "'s", and half its uses aren't possessive</h3>
+<p>It was decided (docs/lexemes.md) that 嘅 is several morphemes: the linker <i>ge3</i>, and the sentence-final <i>ge3</i> of assertion and <i>ge2</i> of surprise. The lexicon still has one <code lang="yue">lexeme:嘅</code>, glossed "possessive particle ('s, of)" with <code>Poss=Yes</code>. Half its tokens are attributive with no head: a learner tapping 嘅 in 凍嘅 "a cold one" is told it means "'s".</p>
+<div class="do"><b>Do</b><ul>
+<li>Your question first: is the possessive linker the same as the attributive one? If two, split them, glosses and <code>Poss</code> apart; if one, gloss it as a linker ("of; the one that is"), never "'s" alone. Re-point each token and keep <code>aliases.yaml</code> in step.</li>
+<li>Add the sentence-final particles as lexemes of their own when a sentence first needs one; the course writes none yet.</li>
+</ul></div>
+<p class="done"><b>Done when</b> tapping 嘅 in 凍嘅 no longer says "'s".</p>
+</div>
+<div class="ex"><b>Example</b>
+<p><span class="say zh" lang="yue">呢本書係我<b>嘅</b>。</span><span lang="yue-Latn">ni1 bun2 syu1 hai6 ngo5 ge3</span> "This book is mine": possessive, its head left out.</p>
+<p><span class="say zh" lang="yue">凍<b>嘅</b>，唔該。</span><span lang="yue-Latn">dung3 ge3, m4 goi1</span> "A cold one, please": attributive, and glossed "'s" today.</p>
+</div>
+</article>
+
+<article class="item" id="mr-gloss">
+<div>
+<div class="meta"><span class="id">D4</span><span class="sz">S–M</span><code>packages/core/src/lexicon</code> <code>segmentSpelling</code><code>docs/adr/0169:85</code></div>
+<h3>A Marathi word whose ending is a vowel sign gets no Leipzig pieces</h3>
+<p><code>segmentSpelling</code> cannot part a vowel sign from its consonant. A Marathi noun's oblique is often only that: <span lang="mr" class="dv">घर</span> → <span lang="mr" class="dv">घरा</span> adds the sign <span lang="mr" class="dv">ा</span> to <span lang="mr" class="dv">र</span>, and <span lang="mr" class="dv">शाळा</span> → <span lang="mr" class="dv">शाळे</span> swaps <span lang="mr" class="dv">ा</span> for <span lang="mr" class="dv">े</span>. So <span lang="mr" class="dv">घरात</span> and <span lang="mr" class="dv">शाळेत</span> get no gloss-line pieces and stand whole over their glosses joined by dots (ADR 0169's Consequences). Words whose oblique writes nothing (<span lang="mr" class="dv">आईने</span>, <span lang="mr" class="dv">तिला</span>) are parted. jv's aksara has the same shape.</p>
+<div class="do"><b>Do</b><ul>
+<li>Let a morph boundary fall inside a cluster where the realiser's pieces say so. Show the sign as its own piece on a dotted circle (<span lang="mr" class="dv">◌े</span>), never by breaking the word's own rendering.</li>
+<li>Add vectors for mr and jv.</li>
+</ul></div>
+<p class="done"><b>Done when</b> <span lang="mr" class="dv">शाळेत</span>'s gloss line shows its stem, its oblique and <span lang="mr" class="dv">-त</span>, each over its gloss.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p><span class="say dv" lang="mr">शाळेत</span><span lang="mr-Latn">śāḷet</span> "in the school". Today: one block over <span class="bad">school.OBL.LOC</span>. After: <span lang="mr" class="dv">शाळ</span> · <span lang="mr" class="dv">◌े</span> · <span lang="mr" class="dv">त</span> over school · OBL · LOC.</p>
+</div>
+</article>
+
+<article class="item" id="closed-tracks">
+<div>
+<div class="meta"><span class="id">D5</span><span class="sz">L each</span><code>courses/{grc,bar}/course.yaml</code> <code>tracks:</code></div>
+<h3>What the newer courses lack: grc and bar's closed-first tracks, jv and mnc's roleplays</h3>
+<p>Every other course with an open lexicon has a closed-first track, and ADR 0162's Consequences say each course needs its own inventory and track. tok is exempt by your ruling, since its whole lexicon is closed. And jv and mnc have no roleplay scenarios; every other course has some, lzh (with no audio) seven.</p>
+<div class="do"><b>Do</b><ul>
+<li>Write <code>closed</code> in each <code>language.yaml</code>, then a generator in the reference library on the sk model: about 11 closed units and 8 vocabulary units.</li>
+<li>Add a <code>docs/rules/{grc,bar}-closed.md</code> citing CGCG and Moser per lexeme.</li>
+<li>Draft scenarios for jv (one per speech level a unit teaches) and mnc, as course content with no target text.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the compiler's <code>track.*</code> lints are clean and the course page offers the track.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p>A grc closed phase would teach <span lang="grc">ὁ ἡ τό</span>, <span lang="grc">καί</span>, <span lang="grc">δέ</span>, <span lang="grc">οὐ</span>, <span lang="grc">ἐγώ</span> and <span lang="grc">ἐν</span> with a handful of open hosts, before any vocabulary unit.</p>
+</div>
+</article>
+
+<article class="item" id="neighbour">
+<div>
+<div class="meta"><span class="id">D6</span><span class="sz">L</span><code>docs/adr/0167</code> §8<span class="own">accept ADR 0167 first</span></div>
+<h3>Lexemes still chosen by their neighbour, in es, uz and hbo</h3>
+<p>ADR 0167 (Proposed) says no lexeme's form is chosen by a neighbouring lexeme's value; a fused ending is a lexeme of its own. apc and chg are converted. es, uz and hbo are decided in §8 but not built, and sk, grc, bar and fa are "still to go through".</p>
+<div class="do"><b>Do</b><ul>
+<li>es: build <code>pret.1sg</code>, <code>pres.1sg</code>, <code>fut.1sg</code>, <code>fut.1pl</code> and <code>imp.2sg</code>; take out the allomorphs that read the tense (<code>lexemes.yaml:30–40</code>).</li>
+<li>uz: mark the fleeting vowel in the stem, use an archiphoneme I over seven affixes, and give u(n), bu(n) a fleeting n.</li>
+<li>Add the <code>form.neighbour</code> lint, and <code>upgrade</code> aliases for the memories that move.</li>
+<li>Three rulings are yours: apc's weak verbs, -en/-in before a possessive, and the uz and chg pronoun stems.</li>
+</ul></div>
+<p class="done"><b>Done when</b> <code>form.neighbour</code> is 0 in es, uz and hbo.</p>
+</div>
+<div class="ex"><b>Example: es 1sg</b>
+<p>Today <code>1sg</code> picks <i lang="es">-o</i>, <i lang="es">-é</i> or <i lang="es">-ré</i> by reading the tense next to it (<span lang="es">hablo</span>, <span lang="es">hablé</span>, <span lang="es">hablaré</span>). Under 0167 the fused ending is the lexeme: <code>pret.1sg</code> is <i lang="es">-é</i>, and nothing looks sideways.</p>
+</div>
+</article>
+
+<article class="item" id="pronouns">
+<div>
+<div class="meta"><span class="id">D7</span><span class="sz">M</span><code>pipeline/src/nabu/compiler/build.py:1508</code> <code>_chosen_values</code><code>lexicons/*/language.yaml</code> <code>requires</code></div>
+<h3>Tokens that still choose a value a lexeme should bring</h3>
+<p>Your 12-08 ruling (a pronoun merges its case like any word) is done in sk, grc, mr, bar, uz and chg, and es merges what you designed on 12-09. What is left slipped past the lint, which looks only at a token's base: a value chosen on another lexeme of a fused token is never flagged.</p>
+<div class="do"><b>Do</b><ul>
+<li><b>bar:</b> the clitic <span lang="bar">'s</span> chooses <code>Case: Nom</code> in 23 fused tokens (<span lang="bar">geat's, gip's, isch's</span>), and the article's <span lang="bar">n</span> chooses case, gender and number in <span lang="bar">afn, mitn</span> (16). Merge them as the free words do.</li>
+<li><b>mr:</b> the genitive <span lang="mr" class="dv">-चा</span> chooses the gender, number and case of the thing owned in 41 of its 48 tokens. It agrees, so it takes the zeros an adjective takes.</li>
+<li><b>Smaller:</b> sk's reflexives <span lang="sk">sa</span>, <span lang="sk">si</span> take no case lexeme; grc's <span lang="grc">τί</span> has <code>requires: []</code> while <span lang="grc">τίς</span> merges.</li>
+<li><b><code>requires</code> lags the tokens:</b> sk and bar require nothing of a pronoun though theirs merge case; apc requires only of verbs, though 2,530 of its 2,604 noun tokens list their number (118 nominal tokens do not). Three es tokens of <span lang="es">hora</span> list no number and compile clean: check that a one-lexeme token is held to <code>requires</code>.</li>
+<li>Then widen the lint to every lexeme of a token, and correct its registry text, which still says a pronoun is "not asked about".</li>
+</ul></div>
+<p class="done"><b>Done when</b> the widened lint is clean in every merging course.</p>
+</div>
+<div class="ex"><b>Example: bar, s.u01.41</b>
+<p><span class="say" lang="bar">Wia geat's?</span></p>
+<p><span lang="bar">geat's</span> = <code>gian</code> + <code>pres</code> + <code>3sg</code> + <code>es.it</code> <span class="bad"><code>feats: {Case: Nom}</code></span>. The clitic should merge <code>nom</code> as <span lang="bar">es</span> standing alone does.</p>
+<p>mr: <span lang="mr" class="dv">राहुलची बहीण</span> "Rahul's sister": <span lang="mr" class="dv">-ची</span> is <code>ca</code> choosing <code>{Gender: Fem, Number: Sing, Case: Nom}</code>.</p>
+</div>
+</article>
+
+<article class="item" id="tuples">
+<div>
+<div class="meta"><span class="id">D10</span><span class="sz">S–M</span><code>lexicons/{sk,bar,es}/lexemes.yaml</code><span>ruling: ADR 0170 amendment, 12-11</span></div>
+<h3>Phrases still stored as whole forms in sk, bar and es</h3>
+<p>You ruled on 12-11 that a phrase is a tuple of free words with no stored form (<code>lexemes: [tener, que]</code>). apc, fa, chg, jv and some of es were converted. sk still stores 23 phrases whole (14 of them reflexive verbs such as <span lang="sk">mať sa</span>), bar 9, and es 25 more.</p>
+<div class="do"><b>Do</b><ul>
+<li>Rewrite each as a tuple of its words' lexemes, adding a lexeme where a word has none. <code>form.unaccounted</code> must stay 0 and the bundles should not change.</li>
+<li>Leave names (<span lang="es">Ropa Vieja</span> as a dish's name?) for you to decide, listed in the commit.</li>
+</ul></div>
+<p class="done"><b>Done when</b> no lexeme whose form has a space is left but names.</p>
+</div>
+<div class="ex"><b>Example</b>
+<table>
+<tr><th>Lexeme</th><th>Today</th><th>As a tuple</th></tr>
+<tr><td><code>dobrý-deň</code></td><td><code>form: dobrý deň</code></td><td><code>lexemes: [dobrý, deň]</code></td></tr>
+<tr><td><code>griaß-di</code></td><td><code>form: griaß di</code></td><td><code>lexemes: [griaßen, du]</code></td></tr>
+<tr><td><code>por-favor</code></td><td><code>form: por favor</code></td><td><code>lexemes: [por, favor]</code></td></tr>
+</table>
+<p class="small mute">The tuples are a sketch; which lexemes each word is gets checked against the lexicon.</p>
+</div>
+</article>
+
+<article class="item" id="switches">
+<div>
+<div class="meta"><span class="id">D8</span><span class="sz">S</span><code>courses/yue/course.yaml</code><code>pipeline/src/nabu/compiler</code> <code>enrich.transliteration-mismatch</code></div>
+<h3>Small switches: turn on reading checks, fix uz's 288 false alarms, fill two profile gaps</h3>
+<div class="do"><ul>
+<li><b>yue <code>consistentReadings: true</code>.</b> A compile with it on finds no new error. It is off only because nobody turned it on, and with it on, a form read two ways becomes an error, as in the other courses. sk and bar have it unset too: try them.</li>
+<li><b>mr-Deva has no <code>speech</code> statement</b> though its voices are good, and <b>jv-Java's typo model is <code>keyboard</code> with no layout</b> (no jv file in <code>profiles/keyboards</code>). Write both.</li>
+<li><b>uz's 288 <code>enrich.transliteration-mismatch</code></b> infos come from ICU 74.2's own Latin→Cyrillic transform (е→э, йўқ→ёʻқ). They are not the course's mistakes. <code>docs/sources-of-truth.md:588</code> says uz "holds at 0" and should become an error. Fix the comparison (a stated exception table, or the profile's own spell), get it to 0, then promote it.</li>
+</ul></div>
+<p class="done"><b>Done when</b> both lints run clean as errors.</p>
+</div>
+<div class="ex"><b>Example: uz</b>
+<p>The course writes <span lang="uz-Cyrl">йўқ</span>; ICU turns <span lang="uz">yoʻq</span> into <span lang="uz-Cyrl">ёʻқ</span>. The course is right and ICU is not.</p>
+</div>
+</article>
+
+<article class="item" id="audio-chores">
+<div>
+<div class="meta"><span class="id">D9</span><span class="sz">S + GPU time</span><code>courses/*/audio/index.yaml</code><code>courses/{hbo,grc}/course.yaml</code></div>
+<h3>Audio that needs compute, not ears</h3>
+<p>Listening is left out of this plan, but three audio chores need no listener:</p>
+<div class="do"><ul>
+<li><b>Pin the voices.</b> hbo's <code>ar_JO-kareem-medium</code> and grc's <code>el_GR-rapunzelina-low</code> name no revision. Every other course pins <code>model:</code> to a commit.</li>
+<li><b>Word timings.</b> As of 12-09, es, sk and bar had none, fa half, and mr's man's voice none. Run <code>nabu audio align</code> for each.</li>
+<li><b>Missing clips.</b> As of 12-09, uz's closed-first track (452 items), hbo (141 lexemes), fa 16 and yue 2. Make them on Modal or Kaggle.</li>
+</ul></div>
+<p class="done"><b>Done when</b> every voice is pinned, and karaoke highlighting works in every course with good audio.</p>
+</div>
+<div class="ex"><b>Example: course.yaml</b>
+<p>apc: <code>model: oddadmix/lahgtna-omnivoice-v2@55c38a6…</code></p>
+<p>hbo: <code>voice: ar_JO-kareem-medium</code>, with no <code>model</code> and no commit.</p>
+</div>
+</article>
+</div>
+</section>
+
+<!-- ===================================================== E -->
+<section class="stream band" id="s-e" style="--c:var(--se)">
+<div class="wrap">
+<header><span class="k">E · Tests</span><h2>The checks that guard scripts still guard mostly the first four courses</h2></header>
+
+<article class="item" id="visual">
+<div>
+<div class="meta"><span class="id">E1</span><span class="sz">M</span><code>packages/ui/tests/visual/matrix.ts</code><code>src/demo/fixtures.ts</code></div>
+<h3>The visual matrix knows four targets out of fifteen</h3>
+<p>The matrix crosses UI language (en, en-XA, ar-XB) with target (fa, yue, uz-Latn, apc-Arab) and writing mode. It was written when there were four courses. Since then, every script that most needs a visual check has been added without one:</p>
+<ul>
+<li>Manchu, which is only ever written vertically;</li>
+<li>pointed Hebrew;</li>
+<li>Nastaliq with readings lifted above it;</li>
+<li>Devanagari;</li>
+<li>aksara Jawa with its ruby lifted by ink;</li>
+<li>sitelen pona's private-use logographs.</li>
+</ul>
+<div class="do"><b>Do</b><ul>
+<li>Add a demo exercise per new target to <code>DEMO_EXERCISES</code>, and its literal direction to <code>TARGET_DIRS</code>. A vertical cell comes from the profile automatically, which gives mnc its only cell, vertical-lr.</li>
+<li>Write baselines only in the pinned container (<code>pnpm test:visual:update</code> under Docker), and review every new PNG.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the matrix has a cell for every course orthography, and CI's visual jobs stay green.</p>
+</div>
+<div class="ex"><b>Example: "water" in five scripts no visual test checks</b>
+<div class="scripts">
+<div><span class="w mn" lang="mnc">ᠮᡠᡴᡝ</span><small>mnc, vertical-lr</small></div>
+<div><span class="w he" lang="hbo" dir="rtl">מַיִם</span><small>hbo, pointed</small></div>
+<div><span class="w nq" lang="chg" dir="rtl">سو</span><small>chg, Nastaliq</small></div>
+<div><span class="w dv" lang="mr">पाणी</span><small>mr, Devanagari</small></div>
+<div><span class="w jv" lang="jv">ꦧꦚꦸ</span><small>jv, aksara Jawa</small></div>
+</div>
+<p class="small mute">Words from <code>courses/images/README.md</code>'s water row. A regression in vertical Mongolian or in lifted Nastaliq readings would pass CI today.</p>
+</div>
+</article>
+
+<article class="item" id="e2e">
+<div>
+<div class="meta"><span class="id">E2</span><span class="sz">S–M</span><code>apps/web/tests/e2e/listening.spec.ts:12</code><code>lesson.spec.ts</code></div>
+<h3>End-to-end gaps: Greek lessons, and listening in four courses with good voices</h3>
+<p>The lesson e2e runs every course by keyboard and touch except grc. The listening e2e runs fa, yue, uz, apc and bar. es, sk, mr and jv have voices rated good and listening cards, and no end-to-end test of them. jv's listening cards were turned on today.</p>
+<div class="do"><ul>
+<li>Add grc to <code>lesson.spec.ts</code>'s runs.</li>
+<li>Add es, sk, mr and jv to the listening runs.</li>
+<li>Turn the "gallery has no X card" skips (<code>listening.spec.ts:28</code>, <code>pairs-audio.spec.ts:93, 111</code>) into failures for courses that should have the card, so lost coverage shows up.</li>
+</ul></div>
+<p class="done"><b>Done when</b> both specs name every course their feature applies to.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p><code>// hbo and tok have no listening exercises … and grc ships no clips</code>: the spec's comment explains the courses it leaves out, but not es, sk, mr or jv, which were added later.</p>
+</div>
+</article>
+
+<article class="item" id="hygiene">
+<div>
+<div class="meta"><span class="id">E3</span><span class="sz">S each</span><span>six places</span></div>
+<h3>Tests that pass when they shouldn't</h3>
+<div class="do"><ul>
+<li><b>A missing golden is written, not failed.</b> <code>packages/core/test/learner.test.ts:253</code> writes the file when it is absent. A deleted golden passes silently in CI.</li>
+<li><b>Expected warnings never go stale.</b> <code>test_courses.py:158</code> checks <code>warnings ⊆ EXPECTED</code>, so an entry that stops firing is never noticed. Assert equality.</li>
+<li><b><code>NABU_REQUIRE_TOOLS</code> is ignored</b> by nine skips (<code>test_tiberian.py:127</code>; <code>test_omnivoice.py</code>, <code>test_navoiy.py</code>, <code>test_voxcpm.py</code>, <code>test_providers.py</code>). CI sets the variable so a missing tool fails, but these skips don't read it.</li>
+<li><b>An API test uploads events the server refuses.</b> <code>apps/api/test/nativepush.test.ts:146</code> builds schema-1 events. The server answers 200 and rejects them, so the "finished lesson" the test sets up was never recorded.</li>
+<li><b><code>bench:game</code> still builds schema-1 events</b> with <code>kcs</code> (<code>packages/core/scripts/bench-game.ts:64</code>).</li>
+<li><b>The story test covers seven courses</b>: see A3.</li>
+<li><b>Only chg is simulated with gates</b> (<code>gate.test.ts:66</code>): jv's 1,093-sentence pool never is. And jv's honour swap across words has no conformance vectors (only arb and chg have <code>realise-*-phrases.json</code>).</li>
+</ul></div>
+<p class="done"><b>Done when</b> deleting a golden or an expected warning fails CI, and the nativepush test asserts <code>rejected</code> is empty.</p>
+</div>
+<div class="ex"><b>Example: the golden</b>
+<p><code>if (process.env["UPDATE_GOLDEN"] === "1" || !existsSync(path)) writeFileSync(path, text);</code></p>
+<p>The second condition should throw in CI, saying how to write the golden.</p>
+</div>
+</article>
+
+<article class="item" id="licenses">
+<div>
+<div class="meta"><span class="id">E4</span><span class="sz">S</span><code>packages/lint/scripts/licenses.ts</code></div>
+<h3>The licence check skips the speech image and the fonts</h3>
+<p><code>pnpm license-check</code> covers the production dependencies of the web app, the API and the mobile shell. It does not cover the optional speech image's Python packages, as next-steps.md already noted, or the shipped fonts. ADR 0151 wants OFL fonts checked.</p>
+<div class="do"><ul><li>Read the speech image's <code>uv</code> lock and the fonts' licences into the same allow-list check.</li></ul></div>
+<p class="done"><b>Done when</b> a GPL wheel in the speech group fails the check.</p>
+</div>
+<div class="ex"><b>Example</b><p>The speech group pulls PyTorch, Whisper and their dependencies. None of those is checked against <code>packages/lint/src/licenses.ts</code> today.</p></div>
+</article>
+</div>
+</section>
+
+<!-- ===================================================== F -->
+<section class="stream band" id="s-f" style="--c:var(--sf)">
+<div class="wrap">
+<header><span class="k">F · Server and self-hosting</span><h2>Faults from the 11-24 review, still open on 12-14</h2></header>
+
+<article class="item" id="reminders">
+<div>
+<div class="meta"><span class="id">F1</span><span class="sz">S</span><code>apps/api/src/reminders.ts:248–258</code></div>
+<h3>One push that fails stops the reminders for everyone after it</h3>
+<p><code>sendReminders</code> loops over learners. For each, it first claims the day in <code>push_log</code> (so a reminder is never sent twice), then calls Web Push. The native sends have a <code>.catch</code>; the Web Push send has none. One endpoint that throws (DNS, a reset, a TLS error) aborts the whole pass. That learner's day is already claimed, so they lose today's reminder, and everyone after them in the loop gets none.</p>
+<div class="do"><ul>
+<li>Catch per subscription as the native branch does. Count failures, and give the fetch a timeout (see F4).</li>
+<li>Add a test with a push stand-in that throws for one learner of three.</li>
+</ul></div>
+<p class="done"><b>Done when</b> the other two learners are reminded and the job reports one failure.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p>Learners A, B, C. B's browser endpoint has gone and the push host resets the connection. Today: A is reminded; B's day is claimed but nothing is sent; C gets nothing. With the fix: A and C are reminded and B is logged as failed.</p>
+</div>
+</article>
+
+<article class="item" id="compose">
+<div>
+<div class="meta"><span class="id">F2</span><span class="sz">S</span><code>deploy/compose.yaml:37–52</code><code>deploy/README.md</code></div>
+<h3>A self-hosted instance can't set half the API's settings</h3>
+<p>The compose file passes a fixed list of environment variables to the API. About fifteen that the API reads aren't on it. An instance deployed by the README can't set its game rules, its AI budgets or kill switch, its push credentials or per-limit rate limits, however its <code>.env</code> is written.</p>
+<div class="do"><ul><li>Add each to the <code>api</code> service with an empty default, and document it in <code>deploy/README.md</code> and <code>.env.example</code>. Have <code>deploy/smoke.sh</code> check that one passes through, for example <code>NABU_GAME</code>.</li></ul></div>
+<p class="done"><b>Done when</b> every <code>NABU_*</code> the API reads (but the test-only ones) is in compose.</p>
+</div>
+<div class="ex"><b>Example: read by <code>apps/api/src</code>, absent from compose</b>
+<p><code>NABU_GAME</code> · <code>NABU_GATES</code> · <code>NABU_AI_BUDGET_INSTANCE</code> · <code>NABU_AI_BUDGET_USER</code> · <code>NABU_AI_KILL</code> · <code>NABU_LLM_TIMEOUT_MS</code> · <code>NABU_VAPID_PRIVATE_JWK</code> · <code>NABU_FCM_SERVICE_ACCOUNT</code> · <code>NABU_APNS_KEY</code>, <code>_KEY_ID</code>, <code>_TEAM_ID</code>, <code>_TOPIC</code>, <code>_SANDBOX</code> · <code>NABU_RATE_LIMIT_*</code> · <code>NABU_BUNDLES</code></p>
+</div>
+</article>
+
+<article class="item" id="export">
+<div>
+<div class="meta"><span class="id">F3</span><span class="sz">S</span><code>apps/api/src/privacy.ts</code></div>
+<h3>The account export leaves out the push history the server keeps</h3>
+<p>The rule is that a new table naming a learner must be in both export and delete. <code>push_log</code> is deleted with the account (by cascade) but not exported. The export gives counts of push registrations, while the server keeps a dated record of every reminder it sent and which template it used.</p>
+<div class="do"><ul><li>Add <code>push_log</code> rows (local date, template, sent at) to <code>GET /v1/export</code>. Then add a test that walks <code>db/schema.ts</code> and fails on any table with a <code>user_id</code> that neither export nor delete names.</li></ul></div>
+<p class="done"><b>Done when</b> that test passes and lists no exceptions.</p>
+</div>
+<div class="ex"><b>Example: <code>push_log</code></b><p><code>user_id · local_date · template · sent_at</code>: thirty days of it are read for every reminder decision, and none of it is in the export.</p></div>
+</article>
+
+<article class="item" id="timeouts">
+<div>
+<div class="meta"><span class="id">F4</span><span class="sz">S–M</span><code>pipeline/src/nabu/jsonlines.py:34</code><code>apps/web/src/http.ts:15</code><code>apps/api/src/app.ts</code></div>
+<h3>No timeouts, no body limit, no CSP</h3>
+<div class="do"><ul>
+<li><b>The compiler can hang.</b> <code>JsonLines.ask</code> blocks on <code>readline()</code> forever if core-cli stops answering; the timeout applies only on close. Use a selector with a deadline and fail with the message that was asked.</li>
+<li><b>Sync can stall.</b> <code>request()</code> in the web app and the service worker has no <code>AbortSignal</code>. Give it one; an abort is the existing <code>unreachable</code> state.</li>
+<li><b>The API</b> has no body limit (Hono's <code>bodyLimit</code>), no Content-Security-Policy from Caddy, and no sweep of expired <code>auth_sessions</code>.</li>
+<li>Email verification, the last of ADR 0038's "not yet built", belongs here too.</li>
+</ul></div>
+<p class="done"><b>Done when</b> a test with a core-cli that never answers fails in seconds, a 10 MB POST is refused with 413, and Caddy sends a CSP the app passes under.</p>
+</div>
+<div class="ex"><b>Example</b>
+<p><code>line = stdout.readline()</code>: if core-cli deadlocks on one token, a <code>nabu build</code> on CI waits until the job's six-hour limit.</p>
+</div>
+</article>
+</div>
+</section>
+
+<!-- ===================================================== G -->
+<section class="stream band" id="s-g" style="--c:var(--sg)">
+<div class="wrap">
+<header><span class="k">G · Interface</span><h2>English-only chrome, and Phase 14's access work</h2></header>
+
+<article class="item" id="catalogs">
+<div>
+<div class="meta"><span class="id">G1</span><span class="sz">M</span><code>packages/i18n/messages/*.json</code><code>check-catalogs.ts --stamp</code></div>
+<h3>Each draft catalog has fallen to under half of English</h3>
+<p>The five draft catalogs (Arabic, Persian, Uzbek in both scripts, Hong Kong Chinese) were complete when they were drafted. English has since grown to 1,208 messages, and each draft still has 560. Two of those are stale. Everything added since, including the whole gate, the rules explorer and speech levels, shows in English to a reviewer opening <code>?ui=fa&amp;drafts=1</code>.</p>
+<div class="do"><ul>
+<li>Draft the 648 missing messages in each, with <code>llm:</code> provenance and translator notes taken from each message's <code>description</code>. Stamp them. Re-translate the two stale ones (<code>app.error.account.unreachable</code>, <code>feedback.note.translit-marks</code>).</li>
+<li>Nothing ships: they stay in <code>DRAFTS</code> until reviewed. The point is that reviewers see the whole app.</li>
+</ul></div>
+<p class="done"><b>Done when</b> <code>pnpm check:catalogs</code> reports 1,208 of 1,208 for each draft, with no warnings.</p>
+</div>
+<div class="ex"><b>Example: missing in fa</b>
+<p><code>player.gate.tag</code> "Checkpoint", <code>player.gate.passed</code>, <code>player.gate.hint</code> "{$word} works like {$like}.", and 645 more.</p>
+<div class="bars" style="--c:var(--sg)">
+<div class="bar"><span>en</span><span class="t"><s style="inline-size:100%"></s></span><span class="n">1,208</span></div>
+<div class="bar"><span>each draft</span><span class="t"><s style="inline-size:46%"></s></span><span class="n">560</span></div>
+</div>
+</div>
+</article>
+
+<article class="item" id="a11y">
+<div>
+<div class="meta"><span class="id">G2</span><span class="sz">M</span><span>next-steps.md Phases 12, 14</span></div>
+<h3>Accessibility and offline items from Phase 14, and person-name order</h3>
+<div class="do"><ul>
+<li><b>Captions for audio.</b> The transcripts exist, so this is a display task: show the clip's text as a caption when a learner turns captions on (never before an answer that the text would give away).</li>
+<li><b>A dyslexia-friendly font option</b> for Latin-script chrome and targets, as a preference.</li>
+<li><b>Storage estimates</b> (<code>navigator.storage.estimate</code>) on the Offline page, and <b>downloading the next unit</b> before the learner reaches it.</li>
+<li><b>CLDR person-name order</b> (§12.7) for leagues and the review workspace. Native digits, calendars and week starts are done.</li>
+<li>The VoiceOver and TalkBack pass needs devices and is left out.</li>
+</ul></div>
+<p class="done"><b>Done when</b> each has an e2e or visual check.</p>
+</div>
+<div class="ex"><b>Example: captions</b><p>A listening card's clip, once answered, already shows what was heard (<code>ListenPrompt</code>'s translation). A caption setting would show the text under every other clip as it plays: stories, answered cards and the word list.</p></div>
+</article>
+</div>
+</section>
+
+<!-- ===================================================== H -->
+<section class="stream band" id="s-h" style="--c:var(--sh)">
+<div class="wrap">
+<header><span class="k">H · Docs</span><h2>What the next agent reads first is wrong in places</h2>
+<p class="mute">Agents start from CLAUDE.md, the ADR index and the ADRs' status lines. Each of these says something untrue today.</p></header>
+
+<article class="item" id="adr-status">
+<div>
+<div class="meta"><span class="id">H1</span><span class="sz">S</span><code>docs/adr/README.md</code><code>docs/adr/*.md</code> line 3–9</div>
+<h3>About thirty ADR status lines, and six index rows, are wrong</h3>
+<div class="do"><ul>
+<li><b>The index shows six accepted ADRs as Proposed:</b> 0165, 0168, 0170, 0171, 0174 and 0175. Its 0170 row describes <code>base</code> and <code>pattern</code>, which your tuple ruling replaced. Its 0171 row says release builds drop composed sentences; they keep them.</li>
+<li><b>"Nothing here is built" is false</b> in 0172, 0173 and 0164.</li>
+<li><b>"Decided, not yet built (ADRs 0145–0151)"</b> heads about nineteen ADRs whose pointer is only to 0145 or 0148, both built (0045, 0053, 0054, 0061, 0066, 0071, 0082, 0084, 0086, 0087, 0098, 0117, 0126, 0127, 0129, 0131, 0135, 0138, 0139).</li>
+<li>Smaller: 0141, 0142, 0153, 0156, 0159, 0167 and 0038 each carry one stale claim.</li>
+</ul>
+<b>Do</b><ul><li>Correct what is built. Never change Proposed to Accepted: only you accept.</li></ul></div>
+<p class="done"><b>Done when</b> every status line's built or not-built claim matches the code.</p>
+</div>
+<div class="ex"><b>Example: 0173, line 3</b><p><code>- Status: Proposed (nothing here is built)</code></p><p>Its own §9 says steps 1–4 were built on 12-10 and 12-13, and chg and jv ship 1,984 gate sentences.</p></div>
+</article>
+
+<article class="item" id="claude-md">
+<div>
+<div class="meta"><span class="id">H2</span><span class="sz">S</span><code>CLAUDE.md</code></div>
+<h3>CLAUDE.md contradicts the code in five places</h3>
+<div class="do"><ul>
+<li>Line 589: "es-Latn/standard: a missing accent is CORRECT_MARKS". Since ADR 0148, es marks are <code>required</code>.</li>
+<li>Line 16: direction "from … <code>Intl.Locale#maximize</code>". Erratum 4 and ADR 0017 make the build-time CLDR data the source, with the engine as a cross-check only.</li>
+<li>The <code>wordParts</code> list leaves out bar, which has it on.</li>
+<li>The <code>consistentReadings</code> list leaves out jv, mnc and mr, which have it on.</li>
+<li>"<code>form.rule-debt</code> (info: apc 25 pinned forms)": it is 0 everywhere, and no lexicon has a pinned form.</li>
+</ul></div>
+<p class="done"><b>Done when</b> each line says what the code does. These are edits to project instructions, so read the diff before it lands.</p>
+</div>
+<div class="ex"><b>Example</b><p><code>profiles/es-Latn.standard.yaml</code>: <code>required: "[́̈]"</code>. A missing acute is a miss, not a note.</p></div>
+</article>
+
+<article class="item" id="code-words">
+<div>
+<div class="meta"><span class="id">H3</span><span class="sz">S</span><span>comments, exports, schema</span></div>
+<h3>Old words in live code, and dead exports</h3>
+<div class="do"><ul>
+<li><b>"KC" in eight live comments and one variable</b> (<code>lesson/exercise.ts:728</code>, <code>speech/score.ts:59</code>, <code>speech/tone.ts:191</code>, <code>lesson/search.ts:17</code>, <code>AudioCheck.tsx:29</code>, <code>word-corrections.spec.ts:4</code>, <code>simulator.ts:24</code>, <code>audio/course.py:433</code> <code>kc_written</code>). There are no KCs any more.</li>
+<li><b>The lint recommends <code>tileGroups</code></b>, which CLAUDE.md forbids for tiles (<code>packages/lint/README.md:22</code>, <code>no-manual-tagged-text.ts:23</code>). Point it at <code>tilesOf</code>.</li>
+<li><b>Stale comments:</b> <code>grade.ts:763</code> (A2), <code>gates.py:1</code> ("report only"), <code>nodes.ts:23</code> (C1).</li>
+<li><b>Unused exports:</b> <code>mergedParts</code>, <code>PHRASE_DEFAULTS</code>, <code>phone_error_rate</code>; <code>standingOf</code> and <code>suspendedParts</code> until B4 uses them.</li>
+<li><b>The schema allows what the code throws on:</b> <code>foldWidth.katakana: "half"</code> (<code>steps.ts:62</code>).</li>
+</ul></div>
+<p class="done"><b>Done when</b> <code>grep -rn '\bKC' packages apps pipeline/src</code> finds only <code>upgrade</code> and the alias table.</p>
+</div>
+<div class="ex"><b>Example</b><p><code>// their KCs are debited</code> (<code>exercise.ts:728</code>) now means "their lexemes are debited". Under the lexical model a reader can't tell what a KC is.</p></div>
+</article>
+
+<article class="item" id="explainers">
+<div>
+<div class="meta"><span class="id">H4</span><span class="sz">M</span><code>docs/next-steps.md</code><code>docs/explainers/architecture.html</code></div>
+<h3>The roadmap is from November and the explainers are a week old</h3>
+<p><code>next-steps.md</code> is dated 11-04. It speaks of "four fixture courses" and of ADRs 0013–0048 as Proposed. The architecture explainer and its companion are as of 12-09: they predate jv, ADRs 0174–0176, the gate's UI and bundle format 19.</p>
+<div class="do"><ul>
+<li>Rewrite <code>next-steps.md</code> from this plan: what is done, these streams, and what needs people.</li>
+<li>Refresh both explainers per <code>docs/handoff-explainers.md</code>, then republish their artifacts.</li>
+</ul></div>
+<p class="done"><b>Done when</b> both explainers say "as of" a commit after this plan's first wave.</p>
+</div>
+<div class="ex"><b>Example</b><p>architecture.html §18 still lists "Credit debits optional words" as open (true: A1) and "Release drops drills" as open. No course writes a number drill now, so that one can go.</p></div>
+</article>
+</div>
+</section>
+
+<!-- ===================================================== later -->
+<section class="stream band" id="later" style="--c:var(--sh)">
+<div class="wrap">
+<h2>Not in this plan</h2>
+<div class="cols">
+<p><b>Needs people.</b> Native review of every course, listening in the audio check, the REVIEW sign-offs, Cantonese tone recordings, a judge model and its evals, push credentials, phones and a Mac, a real old log through <code>upgrade</code>, and installing the Renovate app.</p>
+<p><b>Needs real learner data first.</b> Per-learner FSRS parameters, the experiments framework, true adaptive placement, server-authoritative difficulties, and the <code>GATE</code> and <code>PACE</code> numbers.</p>
+<p><b>Large, later.</b> On-screen keyboards, an on-device recognizer, goodness-of-pronunciation feedback, speech tiers for uz-Cyrl and apc-Latn, grading the learner's turns in roleplay, the English grammar module that composed sentences will need for English prompts, opt-in OpenTelemetry, and Phase 16's social features.</p>
+<p><b>Owner-gated by design.</b> Extending chg's subject drop (<code>phrase</code>, <code>drop</code>, <code>nabu variants</code>) to the courses that list an optional subject by hand (es 304, fa 186, uz 74, apc 52, sk 11), since merging across words is still a test run; jv's composed sentences (12 today), which wait on your krama inggil words; ADR 0176 (a lexeme's stratum), which would retire chg's <code>lexicalSwaps.attested</code> stopgap; ADR 0169's question 3 on mr's order; jv's open penult before a final [ɔ]; Tradisional aksara; a redesign of the tapped-word dialog; device tone scoring.</p>
+</div>
+<p class="small mute">How this was made: four parallel readers went through the handoff docs, the ADRs, the code and the courses, and each claim above was re-checked against main. Two probes ran on the committed bundles (A1, A2), and so did a lint-only compile of all fifteen courses (0 errors), and <code>nabu atoms</code>. The agents' version of this plan is <code>docs/workplan-2026-12-14.md</code>.</p>
+</div>
+</section>
+
+<script>
+{
+const S={a:['Wrong answers today','--sa'],b:['Gate and atoms','--sb'],c:['Accepted, not built','--sc'],d:['Language data','--sd'],e:['Tests','--se'],f:['Server','--sf'],g:['Interface','--sg'],h:['Docs','--sh']};
+const W=[
+ ['Wave 1 · now','Small, and each one stops something misleading.',[
+  ['optional','a','A1 Optional words credited'],['regularised','a','A2 Over-regular forms',1],['stories','a','A3 Stories that never ask a word'],['pictures','a','A4 Pictures with the wrong meaning'],['provenance','a','A5 Passages mislabelled',1],['reminders','f','F1 One push stops reminders'],['export','f','F3 Export misses push_log'],['hygiene','e','E3 Tests that pass wrongly'],['adr-status','h','H1 ADR status lines'],['claude-md','h','H2 CLAUDE.md drift'],['code-words','h','H3 Old words, dead code']]],
+ ['Wave 2 · next','Finish what is half built; widen the checks.',[
+  ['rule-lints','b','B1 The rule.* lints'],['uz-restate','b','B2 uz alternations'],['uz-gates','b','B3 uz gate pool'],['gate-ends','b','B4 Gate loose ends'],['pool','b','B5 Pool runs out',1],['visual','e','E1 Visual matrix: 4 of 15'],['e2e','e','E2 e2e gaps'],['compose','f','F2 Compose settings'],['timeouts','f','F4 Timeouts, limits, CSP'],['catalogs','g','G1 Draft catalogs'],['switches','d','D8 Small switches'],['explainers','h','H4 Roadmap and explainers']]],
+ ['Wave 3 · then','Accepted designs and language data.',[
+  ['convert','c','C1 Convert nodes'],['signoff','c','C4 Sign-offs and tags'],['merge-cards','c','C5 Cards 0159 owes'],['clitics','c','C6 Clitic slots'],['grc-marks','c','C7 Greek mark buttons'],['notes','c','C8 Lexicon notes',1],['jv-morph','d','D1 jv formations'],['hbo-rules','d','D2 hbo rules'],['yue-ge','d','D3 yue 嘅',1],['mr-gloss','d','D4 mr gloss pieces'],['pronouns','d','D7 Values still chosen'],['tuples','d','D10 Phrases stored whole'],['two-hosts','b','B6 Two words per atom',1]]],
+ ['Wave 4 · later','Large builds, each its own project.',[
+  ['read-first','c','C2 Read first, then write'],['fonts','c','C3 Fonts build step',1],['unimorph','c','C9 UniMorph check'],['closed-tracks','d','D5 Parity: tracks, roleplays'],['neighbour','d','D6 ADR 0167',1],['audio-chores','d','D9 Audio chores'],['licenses','e','E4 Licence check'],['a11y','g','G2 Access, offline']]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('board').innerHTML=W.map(([h,p,items])=>`<section class="wave"><h3>${esc(h)}</h3><p>${esc(p)}</p><ol>${items.map(([id,s,l,o])=>`<li><a href="#${id}" class="${o?'own':''}" style="--c:var(${S[s][1]})">${esc(l)}${o?'<i>your call</i>':''}</a></li>`).join('')}</ol></section>`).join('');
+document.getElementById('legend').innerHTML=Object.values(S).map(([n,c])=>`<span style="--c:var(${c})">${esc(n)}</span>`).join('')+'<span class="dash">needs your answer first</span>';
+}
+</script>
+</body>
+</html>
