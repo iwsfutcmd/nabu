@@ -5,14 +5,14 @@ one the learner can have seen (`gate.seen`)."""
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any, cast
 
 from pydantic import BaseModel
 
 from nabu.atoms import report, scheme_relations
 from nabu.gates import analyse, measure
-from nabu.schema.models import BundleAtom, BundleGateTest
+from nabu.schema.models import BundleAtom, BundleGateTest, BundleUnit
 
 if TYPE_CHECKING:
     from nabu.compiler.build import Compiled, Ctx, Unit
@@ -156,6 +156,18 @@ def _texts(node: object) -> list[tuple[str, tuple[object, ...]]]:
         for v in cast("list[object]", node):
             out += _texts(v)
     return out
+
+
+def gate_texts(units: Sequence[BundleUnit]) -> set[tuple[str, tuple[object, ...]]]:
+    """What the gate sentences of `units` say, per orthography: what no other text of the course
+    may say (`gate.seen`; the composer leaves out a sentence that would)."""
+    return {said for u in units for g in _dumped(u.gates) for said in _texts(g["forms"])}
+
+
+def says(text: Mapping[str, Any]) -> tuple[str, tuple[object, ...]] | None:
+    """What a compiled text (its orthography and tokens) says, as `gate.seen` compares texts."""
+    found = _texts(text)
+    return found[0] if found else None
 
 
 def _dumped(x: Sequence[BaseModel] | None) -> list[dict[str, Any]]:

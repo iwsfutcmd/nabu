@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, phraseVariants, putsAt, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/chg/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -198,6 +198,30 @@ for (const [id, spec, why] of SWAPS) {
 }
 
 out += `
+## A noun put in another's place
+
+A composed sentence may also put another lexeme in a noun's place (core \`putsAt\`, ADR 0171 amendment): one of the same
+part of speech, the same values of its own and another meaning, its merged lexemes kept, and the one merge makes the
+word again (the allomorphs follow the new stem). A lexeme of another part of speech, or the word's own, is passed over.
+Each row is a course sentence, the noun at the place named, and the lexemes offered.
+
+| sentence | offered | the puts |
+|---|---|---|
+`;
+const PUTS = [
+  ["s.cf05.1", "*man,nom>3:nsubj *pichaq,acc *ach,pres,p1s", 2, ["lexeme:kitab", "lexeme:at.name", "lexeme:kat", "lexeme:pichaq"], "an object with -ni"],
+  ["s.09.9", "*ul,nom>4:nsubj *oz,nom *kitab,poss3,acc *oqu,past,p3", 3, ["lexeme:pichaq", "lexeme:at.name"], "a possessed object"],
+] as const;
+for (const [id, spec, n, offered, why] of PUTS) {
+  const words = parsePhrase(spec);
+  const r = putsAt(lang.value, words, n, offered, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, words: x.words.map((w) => ({ n: w.n, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-puts/chg/${id}`, op: "phrase-puts", args: { lang: "chg", words, n, lexemes: offered, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${id}: ${why}.` });
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
+  out += `| ${id}: ${why} | ${offered.map((o) => `\`${o.replace("lexeme:", "")}\``).join(", ")} | ${text} |\n`;
+}
+
+out += `
 ## Left out, left unmarked
 
 What the prompt does not decide, the learner may choose (ADR 0085): the subject rules say what a sentence may leave out
@@ -236,7 +260,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       $comment:
-        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`), swapped (`phrase-swaps`), and left out or left unmarked (`phrase-variants`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
+        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`), swapped (`phrase-swaps`), a noun put in another's place (`phrase-puts`), and left out or left unmarked (`phrase-variants`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

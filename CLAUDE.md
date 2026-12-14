@@ -1430,6 +1430,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Where core cannot part a composed word, its lexemes fold into its base and its gloss stands whole. A word the
   composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`: chg's -mu
   among the copula's persons); never fix one in the composer.
+- A course may also list parts of speech whose words get another lexeme (`lexicalSwaps: {pos, each}`, ADR 0171
+  amendment, Proposed; chg: NOUN, 1): Python picks the candidates (`nabu.compose.candidates`: taught at the place, open
+  class, no zero, in a hashed order), core decides (`putsAt`, core-cli `phrase-puts`: same pos, same own values, another
+  gloss, the merge accepts it). Never list verbs until the rules state valency; a light verb's noun or an ezafe on the
+  wrong host is the rules' to fix (REVIEW). The composer drops a sentence that says what a gate says (`gate_texts`).
 
 ## Losses and labels notes (see docs/adr/0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md,
@@ -1521,7 +1526,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - ADRs 0013–0143 are Accepted (2026-11-18, the owner), and 0145–0151 (2026-11-20: the lexical model; the older ADRs
   they amend say so in their headers), and 0144, 0152 and 0153 (2026-11-22: the owner's answers to that day's open
   questions; 0144 is not built). 0160 and 0162 were accepted on 2026-11-29; 0154–0157 and 0163 on 2026-12-01 (0157 with a note: the dialog is too busy, a
-  better way to show its data is wanted). 0164 on 2026-12-01 too, and 0170 (recorded 2026-12-12); 0165 and 0168 on 2026-12-13. A new ADR is Proposed until the owner accepts it.
+  better way to show its data is wanted). 0164 on 2026-12-01 too, and 0170 (recorded 2026-12-12); 0165 and 0168 on 2026-12-13; 0171 on 2026-12-14 (not its amendment of that day). A new ADR is Proposed until the owner accepts it.
   docs/gameplan-errata.md lists where the gameplan was wrong.
 - The lexical model follows docs/migration-design.md, which the owner approved on 2026-11-20 with three changes: the
   lexicon is flat (lexicons/<lang>/lexemes.yaml; units point at it, it is never arranged by unit), old events may be

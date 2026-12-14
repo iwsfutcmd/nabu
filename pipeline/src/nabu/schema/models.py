@@ -1066,6 +1066,25 @@ class SentenceCorrection(BaseModel):
     createdAt: AwareDatetime
 
 
+class LexicalSwaps(BaseModel):
+    """
+    Where the course composes (`composed`), the words whose lexeme the composer may also put another in place of (ADR 0171 amendment: a lexical swap, man kitābni oqudum → man atni oqudum): a word whose base has one of `pos` takes, in turn, lexemes of that part of speech with its values of its own and another meaning that its sentence's place has taught and no closed class holds, in an order fixed by the sentence, the word and the lexeme, until `each` compose; the merge keeps the word's other lexemes. A part of speech whose words select their dependents (a verb's valency) is not one to list until the rules state it. Absent: only the swaps a head marks (a subject).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[
+        list[PartOfSpeech],
+        Field(description="The parts of speech swapped (UD tags).", min_length=1),
+    ]
+    each: Annotated[
+        int | None,
+        Field(description="How many lexemes a word takes in turn, at most (default 1).", ge=1),
+    ] = None
+
+
 type Vocalization = Annotated[str, Field(pattern="^[A-Za-z0-9_./-]+\\.yaml$")]
 
 
@@ -8562,6 +8581,12 @@ class CourseSource(BaseModel):
         bool | None,
         Field(
             description="The course asks sentences composed by its rules (ADR 0171): the compiler swaps one word of a sentence for another its head merges with (a subject: man kättim → ular kättilär), has the merge make the head again, and ships each composed sentence every part of which the sentence's place has taught; a lesson may ask one by a transformation (`transform`: the sentence shown, the swap named, the new one typed) or by its words' glosses (`compose-gloss`). Off unless set: a course switches it on once its phrase rules (language.yaml `phrase`) have been checked."
+        ),
+    ] = None
+    lexicalSwaps: Annotated[
+        LexicalSwaps | None,
+        Field(
+            description="Where the course composes (`composed`), the words whose lexeme the composer may also put another in place of (ADR 0171 amendment: a lexical swap, man kitābni oqudum → man atni oqudum): a word whose base has one of `pos` takes, in turn, lexemes of that part of speech with its values of its own and another meaning that its sentence's place has taught and no closed class holds, in an order fixed by the sentence, the word and the lexeme, until `each` compose; the merge keeps the word's other lexemes. A part of speech whose words select their dependents (a verb's valency) is not one to list until the rules state it. Absent: only the swaps a head marks (a subject)."
         ),
     ] = None
     iPlusOne: Annotated[

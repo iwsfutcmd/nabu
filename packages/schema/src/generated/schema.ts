@@ -3011,6 +3011,21 @@ export interface CourseSource {
    */
   readonly composed?: boolean;
   /**
+   * Where the course composes (`composed`), the words whose lexeme the composer may also put another in place of (ADR 0171 amendment: a lexical swap, man kitābni oqudum → man atni oqudum): a word whose base has one of `pos` takes, in turn, lexemes of that part of speech with its values of its own and another meaning that its sentence's place has taught and no closed class holds, in an order fixed by the sentence, the word and the lexeme, until `each` compose; the merge keeps the word's other lexemes. A part of speech whose words select their dependents (a verb's valency) is not one to list until the rules state it. Absent: only the swaps a head marks (a subject).
+   */
+  readonly lexicalSwaps?: {
+    /**
+     * The parts of speech swapped (UD tags).
+     *
+     * @minItems 1
+     */
+    readonly pos: readonly PartOfSpeech[];
+    /**
+     * How many lexemes a word takes in turn, at most (default 1).
+     */
+    readonly each?: number;
+  };
+  /**
    * Maximum new parts (lexemes, feature values, rules) per sentence (§7.5). Default 1.
    */
   readonly iPlusOne?: number;

@@ -2387,9 +2387,17 @@ const composedOf = (ctx: MakeContext, s: BundleSentence): { readonly c: BundleCo
   return again ?? pool[ctx.rng.int(pool.length)];
 };
 
-/** The token of a sentence's text whose base lexeme is `lexeme`: the word a transformation changes. */
-const wordOf = (text: TaggedText, lexeme: LexemeId): number | undefined => {
-  const at = text.tokens.findIndex((t) => baseIdOf(t) === lexeme || (lexemesOf(t).length === 1 && lexemeIdsOf(t).includes(lexeme)));
+/**
+ * The token of a sentence's text whose base lexeme is `lexeme`: the word a transformation changes. One the composed
+ * sentence changed first (`changed`: a swap puts one token for one, so the places are the source's), where the lexeme
+ * stands more than once (a noun given another lexeme in one of its places).
+ */
+const wordOf = (text: TaggedText, lexeme: LexemeId, changed: readonly number[] = []): number | undefined => {
+  const is = (i: number): boolean => {
+    const t = text.tokens[i];
+    return t !== undefined && (baseIdOf(t) === lexeme || (lexemesOf(t).length === 1 && lexemeIdsOf(t).includes(lexeme)));
+  };
+  const at = changed.find(is) ?? text.tokens.findIndex((_, i) => is(i));
   return at < 0 ? undefined : at;
 };
 
@@ -2405,7 +2413,7 @@ export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | 
   const found = composedOf(ctx, s);
   if (found === undefined) return undefined;
   const { c, form: composed } = found;
-  const word = wordOf(form.text, c.swap.replaced);
+  const word = wordOf(form.text, c.swap.replaced, composed.changed);
   const about = distinctGloss(ctx.course, c.swap.lexeme);
   if (word === undefined || about === undefined) return undefined;
   return {

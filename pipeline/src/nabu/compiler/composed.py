@@ -1,8 +1,10 @@
 """Composed sentences in the bundle (ADR 0171): each sentence of the course with one word swapped
-for another its head merges with, the head made again by the one merge across words (nabu.compose,
-through core-cli), compiled as an authored sentence's form is, and shipped in its unit's `composed`
-where every part of it is taught at the sentence's place. No translation: its words' glosses
-stand in (the owner, 2026-12-07). Its accept set is its text and its variants by the phrase rules.
+for another its head merges with, the head made again by the one merge across words, or a word of
+a part of speech the course lists (`lexicalSwaps`) given another lexeme (nabu.compose, through
+core-cli), compiled as an authored sentence's form is, and shipped in its unit's `composed` where
+every part of it is taught at the sentence's place and it says nothing a gate sentence says (ADR
+0173's `gate.seen`). No translation: its words' glosses stand in (the owner, 2026-12-07). Its
+accept set is its text and its variants by the phrase rules.
 
 Only a course that switches it on (`composed: true`) composes; a release build keeps none until a
 person has read them (`release`)."""
@@ -18,6 +20,7 @@ from typing import TYPE_CHECKING, Any
 from nabu import notation
 from nabu.compiler import tokens as tk
 from nabu.compiler.diagnostics import Diagnostics
+from nabu.compiler.gates import gate_texts, says
 from nabu.compose import Composed, ComposedToken, compose, lexeme_key
 from nabu.forms import language_args
 from nabu.lexicon import LEXEME
@@ -143,9 +146,19 @@ def compose_into(
     if not course.composed or report is None or not ctx.lang.declared.phrase:
         return compiled.units
     found: dict[str, list[Composed]] = {
-        orth: compose(report, compiled.units, compiled.lexicon, orth, ctx.profiles, ctx.cli)
+        orth: compose(
+            report,
+            compiled.units,
+            compiled.lexicon,
+            orth,
+            ctx.profiles,
+            ctx.cli,
+            lexical=course.lexicalSwaps,
+        )
         for orth in orthographies
     }
+    # What the gate pool says: a composed sentence saying it would show a gate (`gate.seen`).
+    gated = gate_texts(compiled.units)
     # A swap is one in every orthography: the same sentence, word and lexeme.
     by_swap: dict[tuple[str, int, str], dict[str, Composed]] = {}
     for orth, composed in found.items():
@@ -226,7 +239,7 @@ def compose_into(
                 for k, w in zip(wordtokens, [t for t in tokens if tk.written(t)], strict=False)
                 if id(w) in ids
             ]
-            if not changed_at:
+            if not changed_at or says({**tagged, "tokens": public}) in gated:
                 break
             parts_of(ctx, taught, position, public, parts)
             built[orth] = {

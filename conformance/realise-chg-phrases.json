@@ -1,5 +1,5 @@
 {
- "$comment": "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`), swapped (`phrase-swaps`), and left out or left unmarked (`phrase-variants`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
+ "$comment": "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`), swapped (`phrase-swaps`), a noun put in another's place (`phrase-puts`), and left out or left unmarked (`phrase-variants`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
  "vectors": [
   {
    "id": "realise/chg/phrase/past/man",
@@ -3447,6 +3447,251 @@
     "value": []
    },
    "note": "s.09.9: a reflexive: no swap."
+  },
+  {
+   "id": "phrase-puts/chg/s.cf05.1",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pichaq",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ach",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:kitab",
+     "lexeme:at.name",
+     "lexeme:kat",
+     "lexeme:pichaq"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:kitab",
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "män"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "kitāb+ni"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "ač+A̩+mä̦n"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:at.name",
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "män"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "a̴t+ni"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "ač+A̩+mä̦n"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "s.cf05.1: an object with -ni."
+  },
+  {
+   "id": "phrase-puts/chg/s.09.9",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 4,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:poss3"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oqu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:p3"
+       }
+      ]
+     }
+    ],
+    "n": 3,
+    "lexemes": [
+     "lexeme:pichaq",
+     "lexeme:at.name"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:pichaq",
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ul"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "öz"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "piča̩q+i+ni"
+        }
+       },
+       {
+        "n": 4,
+        "realisation": {
+         "form": "oqu+Di"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:at.name",
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ul"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "öz"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "a̴t+i+ni"
+        }
+       },
+       {
+        "n": 4,
+        "realisation": {
+         "form": "oqu+Di"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "s.09.9: a possessed object."
   },
   {
    "id": "phrase-variants/chg/drop-verb",
