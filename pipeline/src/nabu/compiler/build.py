@@ -3214,6 +3214,15 @@ def _bundle_lexicon(
         # counterpart is the right meaning in another register (the scope label, ADR 0175).
         if entry.concept is not None:
             k["concept"] = str(entry.concept)
+        # Where it is said, where its entry says (ADR 0145): with the lexicon's `scopes`, what the gloss
+        # dialog names (ADR 0177).
+        if entry.scope is not None and (entry.scope.registers or entry.scope.varieties):
+            scope: dict[str, Any] = {}
+            if entry.scope.registers:
+                scope["registers"] = [str(r) for r in entry.scope.registers]
+            if entry.scope.varieties:
+                scope["varieties"] = [str(v) for v in entry.scope.varieties]
+            k["scope"] = scope
         own = lang.parts(entry)
         if own:
             k["parts"] = own
@@ -3245,6 +3254,16 @@ def _bundle_lexicon(
     out: dict[str, Any] = {"language": lang.code, "lexemes": lexemes}
     if lang.declared.bare:
         out["bare"] = {str(pos): lx.sorted_feats(cell) for pos, cell in lang.declared.bare.items()}
+    # Where its words are said (ADR 0177): the gloss dialog names a word's place and orders its counterparts.
+    if lang.declared.registers:
+        out["registers"] = [str(r) for r in lang.declared.registers]
+    if lang.declared.varieties:
+        out["varieties"] = [str(v) for v in lang.declared.varieties]
+    if lang.declared.scopes:
+        out["scopes"] = {
+            str(feature): {str(value): [str(r) for r in registers] for value, registers in by_value.items()}
+            for feature, by_value in lang.declared.scopes.items()
+        }
     labels: list[dict[str, Any]] = []
     for label in lang.declared.labels or []:
         if not label.gloss:

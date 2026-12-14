@@ -85,6 +85,7 @@ import { schemeName } from "./Readings.tsx";
 import { GlossLabel } from "./Leipzig.tsx";
 import { PartLabel, PartsList } from "./Parts.tsx";
 import { FEEDBACK_SOUND_MS, playFeedbackSound } from "./sound.ts";
+import { registerName } from "./registers.ts";
 import {
   toPcm16k,
   useRecorder,
@@ -969,14 +970,6 @@ const ADDRESSEE: Readonly<
   pl: "player.persons.addressee.pl",
 };
 
-/** A speech level's name (ADR 0175): a register a course teaches beside others. */
-const REGISTER: Readonly<Record<string, MessageId>> = {
-  "ngoko-lugu": "player.register.ngoko-lugu",
-  "ngoko-alus": "player.register.ngoko-alus",
-  "krama-lugu": "player.register.krama-lugu",
-  "krama-alus": "player.register.krama-alus",
-};
-
 /** A situation that calls for a speech level (ADR 0175), named in its place by a unit whose prompts name situations. */
 const SITUATION: Readonly<Record<string, MessageId>> = {
   friend: "player.situation.friend",
@@ -1016,10 +1009,7 @@ const PersonsNote = ({
   // A level or a situation no message names is shown by its id: a course's registers and situations are data.
   const levelText = (): string =>
     new Intl.ListFormat(t.formattingLocale, { type: "disjunction" }).format(
-      levels.map((r) => {
-        const id = REGISTER[r];
-        return id === undefined ? r : t.format(id);
-      }),
+      levels.map((r) => registerName(t, r)),
     );
   const situationId = situation === undefined ? undefined : SITUATION[situation];
   const situationText = situation === undefined ? undefined : situationId === undefined ? situation : t.format(situationId);

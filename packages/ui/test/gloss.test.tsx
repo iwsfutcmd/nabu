@@ -126,4 +126,21 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     // A word the lexicon lists no parts for has none.
     expect(render(<Content course={fa} tap={tapOf(fa, "lexeme:ketab")} />)).not.toContain("data-gloss-made-of");
   });
+
+  it("says where a word is said and lists the words said elsewhere for its meaning (ADR 0177: jv punika, iki)", () => {
+    const jv = loadCourse("jv");
+    const html = render(<Content course={jv} tap={tapOf(jv, "lexeme:punika")} />);
+    const entry = html.slice(html.indexOf('data-gloss-id="lexeme:punika"'));
+    expect(entry.slice(0, entry.indexOf("</dd>"))).toMatch(/data-gloss-where="named"[^>]*>(<[^>]+>)*krama</u);
+    const others = html.slice(html.indexOf('data-gloss-counterparts="lexeme:punika"'));
+    expect(others.slice(0, others.indexOf("</section>")).replace(/<[^>]+>/gu, "")).toContain("Said elsewhere");
+    expect(others).toContain('data-gloss-counterpart="lexeme:iki"');
+    const iki = others.slice(others.indexOf('data-gloss-counterpart="lexeme:iki"'));
+    expect(iki.slice(0, iki.indexOf("</div>")).replace(/<[^>]+>/gu, "")).toContain("ngoko");
+    // A course that says nothing of where its words are said shows nothing of it.
+    const es = loadCourse("es");
+    const bien = render(<Content course={es} tap={tapOf(es, "lexeme:bien")} />);
+    expect(bien).not.toContain("data-gloss-where");
+    expect(bien).not.toContain("data-gloss-counterparts");
+  });
 });

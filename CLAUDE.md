@@ -338,6 +338,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   named by `gloss.abbr.*`) or another's meaning; a lexeme that writes nothing in the word is glossed with the piece that
   says it (PRS.F, Leipzig's rule 4), never a ∅ of its own. A word the compiler could not part stands whole over
   its glosses joined by ".".
+- The dialog says where each entry is said and lists the words said elsewhere for its meaning (ADR 0177, core
+  `whereSaid`, `counterparts`): a lexeme's own `scope`, else what its language's `scopes` give its own values, named by
+  the language's `labels` for them (Polite=Elev: krama inggil), else by a value whose scope its own equals (-ipun:
+  krama), else by its registers and varieties; its counterparts are its `concept`'s other lexemes. From the lexicon
+  alone (bundle format 20: the lexicon's `registers`, `varieties`, `scopes`, a lexeme's `scope`): never a level in code.
 
 ## Phase 7 notes (see docs/adr/0044)
 - Game state is a projection: @nabu/core/game `replayGame(events, config, clock)`. Never store it; change the rules.
@@ -1164,7 +1169,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 19 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 20 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'

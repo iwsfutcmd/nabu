@@ -153,6 +153,13 @@ export type PartOfSpeech1 =
  */
 export type UdFeatures2 = Readonly<Record<string, string>>;
 /**
+ * A well-formed BCP 47 language tag in canonical case (language lowercase, Script titlecase, REGION uppercase). Extlangs and grandfathered tags are not accepted; use their canonical replacements.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "LangTag".
+ */
+export type LangTag1 = string & { readonly __brand: "LangTag" };
+/**
  * A cell's form in one orthography, as its profile's `spell` writes the realisation: the spelling, or where the orthography has a marked layer (apc's vocalized) the spelling and the marked text, in that order; null where the rules give the lexeme no form there (no rule for the cell, no template for its root, a phrase).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -222,13 +229,6 @@ export type BundleTag =
         readonly [k: string]: TaggedText;
       };
     };
-/**
- * A well-formed BCP 47 language tag in canonical case (language lowercase, Script titlecase, REGION uppercase). Extlangs and grandfathered tags are not accepted; use their canonical replacements.
- *
- * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
- * via the `definition` "LangTag".
- */
-export type LangTag1 = string & { readonly __brand: "LangTag" };
 /**
  * The one thing a choice asks (ADR 0132, 0147): which lexeme, which form of the answer's lexeme, or which use (a contrast only the passage decides). Replaces `Asks`, whose first value called a lexeme a word.
  *
@@ -1907,9 +1907,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 19;
+  readonly formatVersion: 20;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2142,6 +2142,29 @@ export interface BundleLexicon {
     readonly [k: string]: UdFeatures1;
   };
   /**
+   * The registers a scope may name (the language's `registers`), in its order: where a word is said is listed in it (ADR 0177).
+   *
+   * @minItems 1
+   */
+  readonly registers?: readonly RegisterId[];
+  /**
+   * The varieties a scope may name (the language's `varieties`), in its order (ADR 0177).
+   *
+   * @minItems 1
+   */
+  readonly varieties?: readonly LangTag1[];
+  /**
+   * Where a lexeme is said, read off its own feature values (the language's `scopes`, ADR 0175): for a lexical feature, the registers each value is said in. With a lexeme's own `scope`, where the gloss dialog says a word is said and names it (ADR 0177).
+   */
+  readonly scopes?: {
+    readonly [k: string]: {
+      /**
+       * @minItems 1
+       */
+      readonly [k: string]: readonly RegisterId[];
+    };
+  };
+  /**
    * The names of feature values, alone or several together (the language's `labels`). The most specific label whose values a form has names it.
    */
   readonly labels?: readonly BundleLabel[];
@@ -2219,6 +2242,19 @@ export interface BundleLexeme {
    * @minItems 1
    */
   readonly chooses?: readonly string[];
+  /**
+   * Where it is said, where its entry states it (ADR 0145): its registers and varieties. Absent: where it is said is what the lexicon's `scopes` give its own values, else everywhere (ADR 0177).
+   */
+  readonly scope?: {
+    /**
+     * @minItems 1
+     */
+    readonly registers?: readonly RegisterId[];
+    /**
+     * @minItems 1
+     */
+    readonly varieties?: readonly LangTag1[];
+  };
   /**
    * The concept it stands for (ADR 0145), where its lexicon links it to lexemes that differ from it only in where they are said (Javanese mangan, nedha, dhahar: eat in three speech levels). A typed word that is another lexeme of its concept is the right meaning in another register (the scope label, ADR 0175), never another word.
    */

@@ -1649,13 +1649,13 @@ class KeyboardLayout(BaseModel):
     ] = None
 
 
-type ScopesAdditionalPropertyAdditionalProperty = Annotated[list[RegisterId], Field(min_length=1)]
+type ScopesAdditionalProperty1AdditionalProperty = Annotated[list[RegisterId], Field(min_length=1)]
 
 
-type ScopesAdditionalProperty = Annotated[
+type ScopesAdditionalProperty1 = Annotated[
     dict[
         Annotated[str, StringConstraints(pattern=r"^[A-Z0-9][A-Za-z0-9]*$")],
-        ScopesAdditionalPropertyAdditionalProperty,
+        ScopesAdditionalProperty1AdditionalProperty,
     ],
     Field(min_length=1),
 ]
@@ -4591,6 +4591,18 @@ class BundleFile(BaseModel):
     ]
 
 
+type ScopesAdditionalPropertyAdditionalProperty = Annotated[list[RegisterId], Field(min_length=1)]
+
+
+type ScopesAdditionalProperty = Annotated[
+    dict[
+        Annotated[str, StringConstraints(pattern=r"^[A-Z0-9][A-Za-z0-9]*$")],
+        ScopesAdditionalPropertyAdditionalProperty,
+    ],
+    Field(min_length=1),
+]
+
+
 type CellsAdditionalProperty = Annotated[list[BundleCell], Field(min_length=1)]
 
 
@@ -4598,6 +4610,19 @@ type MergesAdditionalProperty = Annotated[list[list[LexemeId]], Field(min_length
 
 
 type PrincipalPartsAdditionalProperty = Annotated[list[BundleCell], Field(min_length=1)]
+
+
+class ScopeModel(BaseModel):
+    """
+    Where it is said, where its entry states it (ADR 0145): its registers and varieties. Absent: where it is said is what the lexicon's `scopes` give its own values, else everywhere (ADR 0177).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    registers: Annotated[list[RegisterId] | None, Field(min_length=1)] = None
+    varieties: Annotated[list[LangTag] | None, Field(min_length=1)] = None
 
 
 class Mixed(BaseModel):
@@ -7064,9 +7089,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[19],
+        Literal[20],
         Field(
-            description="19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -7733,6 +7758,12 @@ class BundleLexeme(BaseModel):
             min_length=1,
         ),
     ] = None
+    scope: Annotated[
+        ScopeModel | None,
+        Field(
+            description="Where it is said, where its entry states it (ADR 0145): its registers and varieties. Absent: where it is said is what the lexicon's `scopes` give its own values, else everywhere (ADR 0177)."
+        ),
+    ] = None
     concept: Annotated[
         ConceptId | None,
         Field(
@@ -8169,7 +8200,7 @@ class LanguageDeclaration(BaseModel):
     scopes: Annotated[
         dict[
             Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*$")],
-            ScopesAdditionalProperty,
+            ScopesAdditionalProperty1,
         ]
         | None,
         Field(
@@ -8392,6 +8423,31 @@ class BundleLexicon(BaseModel):
         dict[PartOfSpeech, UdFeatures] | None,
         Field(
             description="For each category, the feature values of its form with nothing added (the language's `bare`): grading counts a lexeme the course writes in another form as one it inflects (ADR 0081)."
+        ),
+    ] = None
+    registers: Annotated[
+        list[RegisterId] | None,
+        Field(
+            description="The registers a scope may name (the language's `registers`), in its order: where a word is said is listed in it (ADR 0177).",
+            min_length=1,
+        ),
+    ] = None
+    varieties: Annotated[
+        list[LangTag] | None,
+        Field(
+            description="The varieties a scope may name (the language's `varieties`), in its order (ADR 0177).",
+            min_length=1,
+        ),
+    ] = None
+    scopes: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*$")],
+            ScopesAdditionalProperty,
+        ]
+        | None,
+        Field(
+            description="Where a lexeme is said, read off its own feature values (the language's `scopes`, ADR 0175): for a lexical feature, the registers each value is said in. With a lexeme's own `scope`, where the gloss dialog says a word is said and names it (ADR 0177).",
+            min_length=1,
         ),
     ] = None
     labels: Annotated[
