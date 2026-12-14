@@ -1435,7 +1435,6 @@ sentences:
   node: jv.cv09.newold
   tags:
   - {register: krama-lugu}
-  - {register: krama-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦒꦸꦔꦤ꧀\u200bꦩꦺꦴꦤ꧀ꦠꦺꦴꦂ\u200bꦭꦩꦶ꧉"
@@ -1450,6 +1449,23 @@ sentences:
     en: My (father|dad) has an old car.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.cv09.77
+  node: jv.cv09.newold
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦒꦝꦃ\u200bꦩꦺꦴꦤ꧀ꦠꦺꦴꦂ\u200bꦭꦩꦶ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦒꦝꦃ, lexeme: gadhah, readings: {pujl: gadhah}}, {surface: ꦩꦺꦴꦤ꧀ꦠꦺꦴꦂ,
+          lexeme: montor, readings: {pujl: montor}}, {surface: ꦭꦩꦶ, lexeme: lami, readings: {pujl: lami}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦒꦝꦃ\u200bꦩꦺꦴꦤ꧀ꦠꦺꦴꦂ\u200bꦭꦩꦶ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula gadhah montor lami.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: gadhah, lexeme: gadhah}, {surface: montor, lexeme: montor}, {surface: lami, lexeme: lami}]
+      reverse: Bapak kula gadhah montor lami.
+  translations:
+    en: My (father|dad) has an old car.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cv09.78
   node: jv.cv09.newold
   gate: true
   tags:
@@ -1470,7 +1486,7 @@ sentences:
   translations:
     en: The car is (over there|there).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv09.78
+- id: s.cv09.79
   node: jv.cv09.newold
   gate: true
   tags:

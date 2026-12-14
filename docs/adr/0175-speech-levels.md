@@ -151,6 +151,11 @@ word, so no "another sound" is said of it.
      as a vocative) in every level, and the one spoken to in the alus levels alone: Bapakku lagi dhahar is ngoko
      lugu as well as ngoko alus. Whether one's own family is honoured before an addressee of higher standing (a
      courtesy some speakers keep: nedha, not dhahar, of one's own father to a superior) is not modelled (REVIEW).
+   Amended 2026-12-14 (the owner: "honour: fix it"): it is, in krama alus (the generator's `own_family`: a line that
+   honours only the speaker's own, bapak kula, gives them krama there: bapak kula saweg nedha); whether krama lugu and
+   ngoko alus keep the honour is REVIEW (the course keeps it). The speaker humbles their own act toward someone
+   honoured with krama andhap (matur, sowan, ngaturi) in every level, and the one spoken to is honoured in the alus
+   levels (panjenengan … dhahar), in written and composed sentences alike (ADR 0174, the answers of 2026-12-14).
 2. The prompt: "Mix them up. Start with level alone, then transition into situations (as to teach when to use which
    level)." Built: a course names situations that call for each level it teaches (course.yaml `situations`: id and
    register, shipped in the manifest; jv's eight are drafts, REVIEW: to a friend, to your younger brother or sister,

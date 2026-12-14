@@ -975,7 +975,6 @@ sentences:
   gate: true
   tags:
   - {register: krama-lugu}
-  - {register: krama-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦶꦤ꧀ꦢꦏ꧀\u200bꦝꦠꦼꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
@@ -990,6 +989,24 @@ sentences:
     en: My (father|dad) (is going|'s going|goes|went) to (Jogja|Yogyakarta|Yogya).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
 - id: s.cf05.53
+  node: jv.cf05.with
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng,
+          readings: {pujl: dhateng}}, {surface: ꦗꦺꦴꦒ꧀ꦗ, lexeme: jogja, readings: {pujl: Jogja}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦗꦺꦴꦒ꧀ꦗ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula kesah dhateng Jogja.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: kesah, lexeme: kesah}, {surface: dhateng, lexeme: dhateng}, {surface: Jogja, lexeme: jogja}]
+      reverse: Bapak kula kesah dhateng Jogja.
+  translations:
+    en: My (father|dad) (is going|'s going|goes|went) to (Jogja|Yogyakarta|Yogya).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.cf05.54
   node: jv.cf05.with
   gate: true
   tags:
@@ -1009,7 +1026,7 @@ sentences:
   translations:
     en: Are you from Semarang?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf05.54
+- id: s.cf05.55
   node: jv.cf05.with
   gate: true
   tags:
@@ -1029,7 +1046,7 @@ sentences:
   translations:
     en: Are you from Semarang?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf05.55
+- id: s.cf05.56
   node: jv.cf05.with
   gate: true
   tags:

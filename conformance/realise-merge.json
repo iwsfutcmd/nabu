@@ -8710,6 +8710,509 @@
         }
       },
       "note": "After a prefix (+) the word has not begun: no rewrite after the edge."
+    },
+    {
+      "id": "realise/merge/copy-before",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Aspect",
+              "Number"
+            ]
+          },
+          "features": {
+            "Aspect": [
+              "Iter"
+            ],
+            "Number": [
+              "Plur"
+            ]
+          },
+          "requires": {},
+          "classes": [
+            {
+              "id": "dbl",
+              "pos": "VERB",
+              "gloss": {
+                "en": "a verb that doubles"
+              }
+            }
+          ],
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]",
+              "V": "[aeiou]"
+            }
+          },
+          "rules": [
+            {
+              "id": "rule:zz-copy-vowel",
+              "name": {
+                "en": "the copy's vowel"
+              },
+              "branches": {
+                "o": {
+                  "en": "a before the hyphen is o"
+                }
+              }
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-copy-vowel",
+              "branch": "o",
+              "find": "a",
+              "before": [
+                "{C}-"
+              ],
+              "to": "o",
+              "when": {
+                "with": [
+                  "lexeme:iter"
+                ]
+              }
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:lak",
+              "pos": "VERB",
+              "form": "lak",
+              "classes": [
+                "dbl"
+              ]
+            },
+            {
+              "id": "lexeme:tum",
+              "pos": "VERB",
+              "form": "tum"
+            },
+            {
+              "id": "lexeme:iter",
+              "realises": {
+                "Aspect": "Iter"
+              },
+              "on": {
+                "at": "before",
+                "pos": [
+                  "VERB"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "-",
+                  "copy": true,
+                  "before": {
+                    "class": "dbl"
+                  }
+                },
+                {
+                  "none": true
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "VERB"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "~",
+                  "copy": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:iter"
+          },
+          {
+            "lexeme": "lexeme:lak",
+            "base": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "lok-+lak",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:zz-copy-vowel",
+              "branch": "o"
+            }
+          ],
+          "allomorphs": [
+            "lexeme:iter|before.class=dbl"
+          ],
+          "morphs": [
+            {
+              "lexeme": "lexeme:iter",
+              "written": true
+            },
+            {
+              "lexeme": "lexeme:lak",
+              "written": true
+            }
+          ],
+          "feats": {
+            "Aspect": "Iter"
+          },
+          "inflected": true
+        }
+      },
+      "note": "A reduplication before its base (`copy`): the word as made inside it written again before it, its form (the hyphen) between; a rewrite reading the hyphen changes the copy's vowel (jv mlaku, mloka-mlaku)."
+    },
+    {
+      "id": "realise/merge/copy-none",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Aspect",
+              "Number"
+            ]
+          },
+          "features": {
+            "Aspect": [
+              "Iter"
+            ],
+            "Number": [
+              "Plur"
+            ]
+          },
+          "requires": {},
+          "classes": [
+            {
+              "id": "dbl",
+              "pos": "VERB",
+              "gloss": {
+                "en": "a verb that doubles"
+              }
+            }
+          ],
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]",
+              "V": "[aeiou]"
+            }
+          },
+          "rules": [
+            {
+              "id": "rule:zz-copy-vowel",
+              "name": {
+                "en": "the copy's vowel"
+              },
+              "branches": {
+                "o": {
+                  "en": "a before the hyphen is o"
+                }
+              }
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-copy-vowel",
+              "branch": "o",
+              "find": "a",
+              "before": [
+                "{C}-"
+              ],
+              "to": "o",
+              "when": {
+                "with": [
+                  "lexeme:iter"
+                ]
+              }
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:lak",
+              "pos": "VERB",
+              "form": "lak",
+              "classes": [
+                "dbl"
+              ]
+            },
+            {
+              "id": "lexeme:tum",
+              "pos": "VERB",
+              "form": "tum"
+            },
+            {
+              "id": "lexeme:iter",
+              "realises": {
+                "Aspect": "Iter"
+              },
+              "on": {
+                "at": "before",
+                "pos": [
+                  "VERB"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "-",
+                  "copy": true,
+                  "before": {
+                    "class": "dbl"
+                  }
+                },
+                {
+                  "none": true
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "VERB"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "~",
+                  "copy": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:iter"
+          },
+          {
+            "lexeme": "lexeme:tum",
+            "base": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "form",
+          "lexeme": "lexeme:iter"
+        }
+      },
+      "note": "The same lexeme on a verb not of its class: its other allomorph is none, and the word cannot be made."
+    },
+    {
+      "id": "realise/merge/copy-after",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Aspect",
+              "Number"
+            ]
+          },
+          "features": {
+            "Aspect": [
+              "Iter"
+            ],
+            "Number": [
+              "Plur"
+            ]
+          },
+          "requires": {},
+          "classes": [
+            {
+              "id": "dbl",
+              "pos": "VERB",
+              "gloss": {
+                "en": "a verb that doubles"
+              }
+            }
+          ],
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]",
+              "V": "[aeiou]"
+            }
+          },
+          "rules": [
+            {
+              "id": "rule:zz-copy-vowel",
+              "name": {
+                "en": "the copy's vowel"
+              },
+              "branches": {
+                "o": {
+                  "en": "a before the hyphen is o"
+                }
+              }
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-copy-vowel",
+              "branch": "o",
+              "find": "a",
+              "before": [
+                "{C}-"
+              ],
+              "to": "o",
+              "when": {
+                "with": [
+                  "lexeme:iter"
+                ]
+              }
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:lak",
+              "pos": "VERB",
+              "form": "lak",
+              "classes": [
+                "dbl"
+              ]
+            },
+            {
+              "id": "lexeme:tum",
+              "pos": "VERB",
+              "form": "tum"
+            },
+            {
+              "id": "lexeme:iter",
+              "realises": {
+                "Aspect": "Iter"
+              },
+              "on": {
+                "at": "before",
+                "pos": [
+                  "VERB"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "-",
+                  "copy": true,
+                  "before": {
+                    "class": "dbl"
+                  }
+                },
+                {
+                  "none": true
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "VERB"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "~",
+                  "copy": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:lak",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "lak+~lak",
+          "status": "given",
+          "steps": [],
+          "morphs": [
+            {
+              "lexeme": "lexeme:lak",
+              "written": true
+            },
+            {
+              "lexeme": "lexeme:pl",
+              "written": true
+            }
+          ],
+          "feats": {
+            "Number": "Plur"
+          },
+          "inflected": true
+        }
+      },
+      "note": "A reduplication after its base: its form, then the word again."
     }
   ]
 }

@@ -30,7 +30,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:kapan
-  - lexeme:kondur
+  - lexeme:kondur.return
 sentences:
 - id: s.cf08.1
   node: jv.cf08.now
@@ -586,11 +586,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦏꦥꦤ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
-      tokens: [{surface: ꦏꦥꦤ꧀, lexeme: kapan, readings: {pujl: kapan}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ, lexeme: kondur, readings: {pujl: kondur}}]
+      tokens: [{surface: ꦏꦥꦤ꧀, lexeme: kapan, readings: {pujl: kapan}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ, lexeme: kondur.return, readings: {
+            pujl: kondur}}]
       reverse: "ꦏꦥꦤ꧀\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
     jv-Latn/pujl:
       text: Kapan panjenengan kondur?
-      tokens: [{surface: Kapan, lexeme: kapan}, {surface: panjenengan, lexeme: panjenengan}, {surface: kondur, lexeme: kondur}]
+      tokens: [{surface: Kapan, lexeme: kapan}, {surface: panjenengan, lexeme: panjenengan}, {surface: kondur, lexeme: kondur.return}]
       reverse: Kapan panjenengan kondur?
   translations:
     en: When (are you coming back|will you come back|will you return)?
@@ -1059,11 +1060,11 @@ sentences:
     jv-Java/simplified:
       text: "ꦮꦶꦔꦶ\u200bꦧꦥꦏ꧀ꦏꦸ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
       tokens: [{surface: ꦮꦶꦔꦶ, lexeme: wingi, readings: {pujl: wingi}}, {surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {
-          surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ, lexeme: kondur, readings: {pujl: kondur}}]
+          surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ, lexeme: kondur.return, readings: {pujl: kondur}}]
       reverse: "ꦮꦶꦔꦶ\u200bꦧꦥꦏ꧀ꦏꦸ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉\nꦧꦥꦏ꧀ꦏꦸ\u200bꦮꦶꦔꦶ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉\nꦧꦥꦏ꧀ꦏꦸ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ\u200bꦮꦶꦔꦶ꧉"
     jv-Latn/pujl:
       text: Wingi bapakku kondur.
-      tokens: [{surface: Wingi, lexeme: wingi}, {surface: bapakku, lexemes: [{lexeme: bapak, surface: bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: kondur, lexeme: kondur}]
+      tokens: [{surface: Wingi, lexeme: wingi}, {surface: bapakku, lexemes: [{lexeme: bapak, surface: bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: kondur, lexeme: kondur.return}]
       reverse: |-
         Wingi bapakku kondur.
         Bapakku wingi kondur.
@@ -1076,20 +1077,40 @@ sentences:
   gate: true
   tags:
   - {register: krama-lugu}
-  - {register: krama-alus}
   forms:
     jv-Java/simplified:
       text: "ꦮꦶꦔꦶ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
       tokens: [{surface: ꦮꦶꦔꦶ, lexeme: wingi, readings: {pujl: wingi}}, {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ,
-          lexeme: kondur, readings: {pujl: kondur}}]
+          lexeme: kondur.return, readings: {pujl: kondur}}]
       reverse: "ꦮꦶꦔꦶ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉\nꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦶꦔꦶ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉\nꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ\u200bꦮꦶꦔꦶ꧉"
     jv-Latn/pujl:
       text: Wingi bapak kula kondur.
-      tokens: [{surface: Wingi, lexeme: wingi}, {surface: bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: kondur, lexeme: kondur}]
+      tokens: [{surface: Wingi, lexeme: wingi}, {surface: bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: kondur, lexeme: kondur.return}]
       reverse: |-
         Wingi bapak kula kondur.
         Bapak kula wingi kondur.
         Bapak kula kondur wingi.
+  translations:
+    en: (Yesterday my (father|dad) (came back|returned|came home)|My (father|dad) (came back|returned|came home) yesterday).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.cf08.53
+  node: jv.cf08.when
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦮꦶꦔꦶ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦁꦱꦸꦭ꧀꧈"
+      tokens: [{surface: ꦮꦶꦔꦶ, lexeme: wingi, readings: {pujl: wingi}}, {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦮꦁꦱꦸꦭ꧀, lexeme: wangsul,
+          readings: {pujl: wangsul}}]
+      reverse: "ꦮꦶꦔꦶ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦁꦱꦸꦭ꧀꧈\nꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦶꦔꦶ\u200bꦮꦁꦱꦸꦭ꧀꧈\nꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦁꦱꦸꦭ꧀\u200bꦮꦶꦔꦶ꧉"
+    jv-Latn/pujl:
+      text: Wingi bapak kula wangsul.
+      tokens: [{surface: Wingi, lexeme: wingi}, {surface: bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: wangsul, lexeme: wangsul}]
+      reverse: |-
+        Wingi bapak kula wangsul.
+        Bapak kula wingi wangsul.
+        Bapak kula wangsul wingi.
   translations:
     en: (Yesterday my (father|dad) (came back|returned|came home)|My (father|dad) (came back|returned|came home) yesterday).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}

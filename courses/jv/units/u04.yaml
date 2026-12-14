@@ -231,7 +231,6 @@ sentences:
   node: jv.u04.where
   tags:
   - {register: krama-lugu}
-  - {register: krama-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦢꦊꦩ꧀꧈"
@@ -248,6 +247,25 @@ sentences:
     en: My (father|dad) is (at home|home|in the house).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.u04.11
+  node: jv.u04.where
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦒꦿꦶꦪ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀, lexeme: wonten, readings: {pujl: wonten}}, {surface: ꦲꦶꦁ,
+          lexeme: ing, readings: {pujl: ing}}, {surface: ꦒꦿꦶꦪ, lexeme: griya, readings: {pujl: griya}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦒꦿꦶꦪ꧉\nꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦲꦶꦁ\u200bꦒꦿꦶꦪ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula wonten ing griya.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: wonten, lexeme: wonten}, {surface: ing, lexeme: ing}, {surface: griya, lexeme: griya}]
+      reverse: |-
+        Bapak kula wonten ing griya.
+        Bapak kula ing griya.
+  translations:
+    en: My (father|dad) is (at home|home|in the house).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u04.12
   node: jv.u04.where
   tags:
   - {register: ngoko-lugu}
@@ -267,7 +285,7 @@ sentences:
   translations:
     en: My (younger|little) (brother|sister) is at school.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.12
+- id: s.u04.13
   node: jv.u04.where
   tags:
   - {register: krama-lugu}
@@ -287,7 +305,7 @@ sentences:
   translations:
     en: My (younger|little) (brother|sister) is at school.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.13
+- id: s.u04.14
   node: jv.u04.where
   tags:
   - {register: ngoko-lugu}
@@ -307,7 +325,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom|My mother) is in the kitchen.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.14
+- id: s.u04.15
   node: jv.u04.where
   tags:
   - {register: krama-lugu}
@@ -327,7 +345,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom|My mother) is in the kitchen.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.15
+- id: s.u04.16
   node: jv.u04.where
   tags:
   - {register: krama-lugu}
@@ -348,7 +366,7 @@ sentences:
   translations:
     en: Excuse me, where( is|'s) the market?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.16
+- id: s.u04.17
   node: jv.u04.there
   tags:
   - {register: ngoko-lugu}
@@ -366,7 +384,7 @@ sentences:
   translations:
     en: There( is|'s) a cat in the room.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.17
+- id: s.u04.18
   node: jv.u04.there
   tags:
   - {register: krama-lugu}
@@ -384,7 +402,7 @@ sentences:
   translations:
     en: There( is|'s) a cat in the room.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.18
+- id: s.u04.19
   node: jv.u04.there
   tags:
   - {register: ngoko-lugu}
@@ -402,7 +420,7 @@ sentences:
   translations:
     en: There( is|'s) a book on the table.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.19
+- id: s.u04.20
   node: jv.u04.there
   tags:
   - {register: krama-lugu}
@@ -420,7 +438,7 @@ sentences:
   translations:
     en: There( is|'s) a book on the table.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.20
+- id: s.u04.21
   node: jv.u04.there
   tags:
   - {register: ngoko-lugu}
@@ -440,7 +458,7 @@ sentences:
   translations:
     en: Is there a chair in the room?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.21
+- id: s.u04.22
   node: jv.u04.there
   tags:
   - {register: krama-lugu}
@@ -460,7 +478,7 @@ sentences:
   translations:
     en: Is there a chair in the room?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.22
+- id: s.u04.23
   node: jv.u04.there
   tags:
   - {register: ngoko-lugu}
@@ -477,7 +495,7 @@ sentences:
   translations:
     en: There (isn't|is not) (one|any)(| here).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.23
+- id: s.u04.24
   node: jv.u04.there
   tags:
   - {register: krama-lugu}
@@ -494,7 +512,7 @@ sentences:
   translations:
     en: There (isn't|is not) (one|any)(| here).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.24
+- id: s.u04.25
   node: jv.u04.there
   tags:
   - {register: ngoko-lugu}
@@ -512,7 +530,7 @@ sentences:
   translations:
     en: There( is|'s) a (child|kid) (in|on) the (street|road).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.25
+- id: s.u04.26
   node: jv.u04.there
   tags:
   - {register: krama-lugu}
@@ -530,7 +548,7 @@ sentences:
   translations:
     en: There( is|'s) a (child|kid) (in|on) the (street|road).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.26
+- id: s.u04.27
   node: jv.u04.size
   tags:
   - {register: ngoko-lugu}
@@ -547,7 +565,7 @@ sentences:
   translations:
     en: The house is big.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.27
+- id: s.u04.28
   node: jv.u04.size
   tags:
   - {register: krama-lugu}
@@ -564,7 +582,7 @@ sentences:
   translations:
     en: The house is big.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.28
+- id: s.u04.29
   node: jv.u04.size
   tags:
   - {register: ngoko-lugu}
@@ -581,7 +599,7 @@ sentences:
   translations:
     en: The room is (small|little).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.29
+- id: s.u04.30
   node: jv.u04.size
   tags:
   - {register: krama-lugu}
@@ -598,7 +616,7 @@ sentences:
   translations:
     en: The room is (small|little).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.30
+- id: s.u04.31
   node: jv.u04.size
   tags:
   - {register: ngoko-lugu}
@@ -615,7 +633,7 @@ sentences:
   translations:
     en: The school is (near|close)(| by).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.31
+- id: s.u04.32
   node: jv.u04.size
   tags:
   - {register: krama-lugu}
@@ -632,7 +650,7 @@ sentences:
   translations:
     en: The school is (near|close)(| by).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.32
+- id: s.u04.33
   node: jv.u04.size
   tags:
   - {register: ngoko-lugu}
@@ -649,7 +667,7 @@ sentences:
   translations:
     en: The market is far(| away).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.33
+- id: s.u04.34
   node: jv.u04.size
   tags:
   - {register: krama-lugu}
@@ -666,7 +684,7 @@ sentences:
   translations:
     en: The market is far(| away).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.34
+- id: s.u04.35
   node: jv.u04.size
   tags:
   - {register: ngoko-lugu}
@@ -684,7 +702,7 @@ sentences:
   translations:
     en: My (house|home) is (near|close to) the market.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.35
+- id: s.u04.36
   node: jv.u04.size
   tags:
   - {register: krama-lugu}
@@ -702,7 +720,7 @@ sentences:
   translations:
     en: My (house|home) is (near|close to) the market.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.36
+- id: s.u04.37
   node: jv.u04.town
   tags:
   - {register: ngoko-lugu}
@@ -719,7 +737,7 @@ sentences:
   translations:
     en: My village is far( away|).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.37
+- id: s.u04.38
   node: jv.u04.town
   tags:
   - {register: krama-lugu}
@@ -736,7 +754,7 @@ sentences:
   translations:
     en: My village is far( away|).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.38
+- id: s.u04.39
   node: jv.u04.town
   tags:
   - {register: ngoko-lugu}
@@ -756,7 +774,7 @@ sentences:
   translations:
     en: The office is in (town|the city|the town).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.39
+- id: s.u04.40
   node: jv.u04.town
   tags:
   - {register: krama-lugu}
@@ -776,7 +794,7 @@ sentences:
   translations:
     en: The office is in (town|the city|the town).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.40
+- id: s.u04.41
   node: jv.u04.town
   tags:
   - {register: ngoko-lugu}
@@ -793,7 +811,7 @@ sentences:
   translations:
     en: The (shop|store) is big.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.41
+- id: s.u04.42
   node: jv.u04.town
   tags:
   - {register: krama-lugu}
@@ -810,7 +828,7 @@ sentences:
   translations:
     en: The (shop|store) is big.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.42
+- id: s.u04.43
   node: jv.u04.town
   tags:
   - {register: ngoko-lugu}
@@ -830,7 +848,7 @@ sentences:
   translations:
     en: I('m| am) in (town|the city|the town).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.43
+- id: s.u04.44
   node: jv.u04.town
   tags:
   - {register: krama-lugu}
@@ -850,7 +868,7 @@ sentences:
   translations:
     en: I('m| am) in (town|the city|the town).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.44
+- id: s.u04.45
   node: jv.u04.town
   tags:
   - {register: ngoko-lugu}
@@ -870,7 +888,7 @@ sentences:
   translations:
     en: Where( is|'s) the (shop|store)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.45
+- id: s.u04.46
   node: jv.u04.town
   tags:
   - {register: krama-lugu}
@@ -890,7 +908,7 @@ sentences:
   translations:
     en: Where( is|'s) the (shop|store)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u04.46
+- id: s.u04.47
   node: jv.u04.town
   gate: true
   tags:
@@ -911,7 +929,7 @@ sentences:
   translations:
     en: (He's|He is|She's|She is) in the kitchen.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.47
+- id: s.u04.48
   node: jv.u04.town
   gate: true
   tags:
@@ -932,7 +950,7 @@ sentences:
   translations:
     en: (He's|He is|She's|She is) in the kitchen.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.48
+- id: s.u04.49
   node: jv.u04.town
   gate: true
   tags:
@@ -953,7 +971,7 @@ sentences:
   translations:
     en: (Is there a child|Are there (any|) children) (at|in) the school?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.49
+- id: s.u04.50
   node: jv.u04.town
   gate: true
   tags:
@@ -974,7 +992,7 @@ sentences:
   translations:
     en: (Is there a child|Are there (any|) children) (at|in) the school?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.50
+- id: s.u04.51
   node: jv.u04.town
   gate: true
   tags:
@@ -995,7 +1013,7 @@ sentences:
   translations:
     en: My book is in the (room|bedroom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.51
+- id: s.u04.52
   node: jv.u04.town
   gate: true
   tags:
@@ -1016,7 +1034,7 @@ sentences:
   translations:
     en: My book is in the (room|bedroom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.52
+- id: s.u04.53
   node: jv.u04.town
   gate: true
   tags:
@@ -1036,7 +1054,7 @@ sentences:
   translations:
     en: Where( is|'s) your cat?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.53
+- id: s.u04.54
   node: jv.u04.town
   gate: true
   tags:
@@ -1056,7 +1074,7 @@ sentences:
   translations:
     en: Where( is|'s) your cat?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.54
+- id: s.u04.55
   node: jv.u04.town
   gate: true
   tags:
@@ -1076,7 +1094,7 @@ sentences:
   translations:
     en: Where( is|'s) your cat?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.55
+- id: s.u04.56
   node: jv.u04.town
   gate: true
   tags:
@@ -1095,7 +1113,7 @@ sentences:
   translations:
     en: There('s| is) a table in the kitchen.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.56
+- id: s.u04.57
   node: jv.u04.town
   gate: true
   tags:
@@ -1114,7 +1132,7 @@ sentences:
   translations:
     en: There('s| is) a table in the kitchen.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.57
+- id: s.u04.58
   node: jv.u04.town
   gate: true
   tags:
@@ -1132,7 +1150,7 @@ sentences:
   translations:
     en: The (road|street) is (big|wide).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.58
+- id: s.u04.59
   node: jv.u04.town
   gate: true
   tags:
@@ -1150,7 +1168,7 @@ sentences:
   translations:
     en: The (road|street) is (big|wide).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.59
+- id: s.u04.60
   node: jv.u04.town
   gate: true
   tags:
@@ -1168,7 +1186,7 @@ sentences:
   translations:
     en: The village is (near|close|nearby|close by).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.60
+- id: s.u04.61
   node: jv.u04.town
   gate: true
   tags:
@@ -1186,7 +1204,7 @@ sentences:
   translations:
     en: The village is (near|close|nearby|close by).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.61
+- id: s.u04.62
   node: jv.u04.town
   gate: true
   tags:
@@ -1203,7 +1221,7 @@ sentences:
   translations:
     en: Your (house|home) is big.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.62
+- id: s.u04.63
   node: jv.u04.town
   gate: true
   tags:
@@ -1220,7 +1238,7 @@ sentences:
   translations:
     en: Your (house|home) is big.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.63
+- id: s.u04.64
   node: jv.u04.town
   gate: true
   tags:
@@ -1237,7 +1255,7 @@ sentences:
   translations:
     en: Your (house|home) is big.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.64
+- id: s.u04.65
   node: jv.u04.town
   gate: true
   tags:
@@ -1255,7 +1273,7 @@ sentences:
   translations:
     en: The (town|city) is far(| away).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.65
+- id: s.u04.66
   node: jv.u04.town
   gate: true
   tags:
@@ -1273,7 +1291,7 @@ sentences:
   translations:
     en: The (town|city) is far(| away).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.66
+- id: s.u04.67
   node: jv.u04.town
   gate: true
   tags:
@@ -1291,7 +1309,7 @@ sentences:
   translations:
     en: The cat is (big|large).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u04.67
+- id: s.u04.68
   node: jv.u04.town
   gate: true
   tags:

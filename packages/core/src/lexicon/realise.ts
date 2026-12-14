@@ -561,6 +561,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
       conditionPatterns(`${lexeme.id} allomorph`, a.base);
       // A circumfix's part before the base is of a lexeme after it; an allomorph that is no form has no part of one.
       if (a.prefix !== undefined && lexeme.on?.at === "before") errors.push(`${lexeme.id}: an allomorph's prefix is a circumfix's, of a lexeme after its base`);
+      if (a.copy === true && (a.form === undefined || a.prefix !== undefined)) errors.push(`${lexeme.id}: a copy's allomorph has a form (what stands between the copy and the word) and no prefix`);
       if (a.none === true && (a.form !== undefined || a.prefix !== undefined || a.free === true)) errors.push(`${lexeme.id}: an allomorph that is none has no form, prefix or free variant`);
     }
     for (const f of lexeme.forms ?? []) conditionPatterns(`${lexeme.id} form`, f.before);
@@ -2137,13 +2138,16 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   const forms = settled.value.pieces;
   // Joined: the base and what follows it, each circumfix's part before the base as its lexeme merges, then each
   // lexeme before it, nearest first; then the rewrites.
-  const assemble = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): readonly Unit[] => {
+  // A reduplication's piece (`copy`): the word made inside it, then its form (the hyphen) before it, or after it.
+  const copied = (picked: readonly (Allomorph | undefined)[], k: number, piece: readonly Unit[], inner: readonly Unit[]): readonly Unit[] =>
+    picked[k]?.copy !== true ? piece : k < baseAt ? [...inner, ...piece] : [...piece, ...inner];
+  const assemble = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[], picked: readonly (Allomorph | undefined)[]): readonly Unit[] => {
     let units = pieces[baseAt] as readonly Unit[];
     for (let k = baseAt + 1; k < written.length; k++) {
-      units = join(lang, units, pieces[k] as readonly Unit[], "suffix", clitic(k));
+      units = join(lang, units, copied(picked, k, pieces[k] as readonly Unit[], units), "suffix", clitic(k));
       if ((around[k]?.length ?? 0) > 0) units = join(lang, around[k] as readonly Unit[], units, "prefix", clitic(k));
     }
-    for (let k = baseAt - 1; k >= 0; k--) units = join(lang, pieces[k] as readonly Unit[], units, "prefix", clitic(k));
+    for (let k = baseAt - 1; k >= 0; k--) units = join(lang, copied(picked, k, pieces[k] as readonly Unit[], units), units, "prefix", clitic(k));
     return units;
   };
   // A whole form from blocking is final where nothing is joined to it: no rule runs over it, as over a lexeme alone. In
@@ -2151,13 +2155,13 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   // covers: hbo's אֱכֹל, akhal with inf), and nothing is joined either.
   const alone = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): boolean =>
     written.length === 1 || (lang.declared.requires !== undefined && pieces.every((p, k) => k === baseAt || p.length === 0) && around.every((a) => a.length === 0));
-  const finish = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
-    const units = assemble(pieces, around);
+  const finish = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[], picked: readonly (Allomorph | undefined)[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
+    const units = assemble(pieces, around, picked);
     if (built.value.whole && alone(pieces, around)) return { units, steps: built.value.steps };
     const rewritten = rewrite(lang, units, built.value.lexeme, cell, options.blocking ?? true, options.context, present);
     return { units: rewritten.units, steps: [...built.value.steps, ...ownSteps, ...rewritten.steps] };
   };
-  const chosen = finish(forms, settled.value.around);
+  const chosen = finish(forms, settled.value.around, settled.value.picked);
   const morphs = written.length > 1 ? morphsOf(written, forms, settled.value.around, baseAt, textOf(chosen.units)) : undefined;
   // The allomorph each place chose, where its lexeme had more than one to choose among (ADR 0172's atoms).
   const allomorphs = settled.value.picked.flatMap((a, k) => (a !== undefined && choosable(lexemes[k] as Lexeme).length > 1 ? [allomorphAtom(lexemes[k] as Lexeme, a)] : []));
@@ -2212,7 +2216,7 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
       fixed,
     );
     if (!around.ok) continue;
-    const variant = finish(around.value.pieces, around.value.around);
+    const variant = finish(around.value.pieces, around.value.around, around.value.picked);
     const form = textOf(variant.units);
     if (seen.has(form)) continue;
     seen.add(form);

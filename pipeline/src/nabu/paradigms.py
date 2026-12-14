@@ -703,8 +703,17 @@ def paradigms(
             if regularised:
                 data["regularised"] = regularised
             # What a learner mixing speech levels builds (ADR 0175): per cell, the lexemes merged
-            # and the form spelled.
+            # and the form spelled; never a spelling some cell says in a level (dhahara, the
+            # active's irrealis, beside krama's bare passive with ngoko's -a).
             mixed_cells: dict[str, dict[str, Any]] = {}
+
+            def hashed(e: str | list[str]) -> str | tuple[str, ...]:
+                return e if isinstance(e, str) else tuple(e)
+
+            said = {
+                orth: {hashed(e) for g in given if (e := entry(g, orth)) is not None}
+                for orth in orths
+            }
             for k, (form, made) in enumerate(mixed_of.get(ident, [])):
                 if form is None or not made:
                     continue
@@ -713,7 +722,7 @@ def paradigms(
                     orth: e
                     for orth in orths
                     if (e := entry(form, orth)) is not None
-                    and e != entry(given[k], orth)
+                    and hashed(e) not in said[orth]
                     and in_script(e, orth, ident, cell, "mixed", outside, refused)
                 }
                 if spelled_in:

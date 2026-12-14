@@ -24,6 +24,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:dak
+  - lexeme:pass.kr
 - id: jv.cf10.byyou
   kind: lesson
   introduces:
@@ -335,6 +336,24 @@ sentences:
 - id: s.cf10.18
   node: jv.cf10.byme
   tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦸꦏꦸꦤꦶꦥꦸꦤ꧀\u200bꦏꦸꦭ\u200bꦮꦲꦺꦴꦱ꧀꧈"
+      tokens: [{surface: ꦧꦸꦏꦸꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: buku, base: true}, {lexeme: ipun}], readings: {pujl: bukunipun}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦮꦲꦺꦴꦱ꧀, lexemes: [
+            {lexeme: pass.kr}, {lexeme: maos, base: true}], readings: {pujl: waos}}]
+      reverse: "ꦧꦸꦏꦸꦤꦶꦥꦸꦤ꧀\u200bꦏꦸꦭ\u200bꦮꦲꦺꦴꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Bukunipun kula waos.
+      tokens: [{surface: Bukunipun, lexemes: [{lexeme: buku, base: true}, {lexeme: ipun}]}, {surface: kula, lexeme: kula}, {surface: waos, lexemes: [{lexeme: pass.kr}, {lexeme: maos, base: true}]}]
+      reverse: Bukunipun kula waos.
+  translations:
+    en: (I('m| am) reading|I (read|'ll read|will read)) the book.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf10.19
+  node: jv.cf10.byme
+  tags:
   - {register: ngoko-lugu}
   forms:
     jv-Java/simplified:
@@ -348,7 +367,25 @@ sentences:
   translations:
     en: (I('ll| will|) buy|I bought) the bread.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cf10.19
+- id: s.cf10.20
+  node: jv.cf10.byme
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀\u200bꦏꦸꦭ\u200bꦠꦸꦩ꧀ꦧꦱ꧀꧈"
+      tokens: [{surface: ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: roti, base: true}, {lexeme: ipun}], readings: {pujl: rotinipun}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀, lexemes: [
+            {lexeme: pass.kr}, {lexeme: tumbas, base: true}], readings: {pujl: tumbas}}]
+      reverse: "ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀\u200bꦏꦸꦭ\u200bꦠꦸꦩ꧀ꦧꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Rotinipun kula tumbas.
+      tokens: [{surface: Rotinipun, lexemes: [{lexeme: roti, base: true}, {lexeme: ipun}]}, {surface: kula, lexeme: kula}, {surface: tumbas, lexemes: [{lexeme: pass.kr}, {lexeme: tumbas, base: true}]}]
+      reverse: Rotinipun kula tumbas.
+  translations:
+    en: (I('ll| will|) buy|I bought) the bread.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf10.21
   node: jv.cf10.byme
   tags:
   - {register: ngoko-lugu}
@@ -364,7 +401,25 @@ sentences:
   translations:
     en: (I('ll| will|) drink|I drank) the coffee.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cf10.20
+- id: s.cf10.22
+  node: jv.cf10.byme
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀\u200bꦏꦸꦭ\u200bꦲꦺꦴꦩ꧀ꦧꦺ꧉"
+      tokens: [{surface: ꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: kopi, base: true}, {lexeme: ipun}], readings: {pujl: kopinipun}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦲꦺꦴꦩ꧀ꦧꦺ, lexemes: [
+            {lexeme: pass.kr}, {lexeme: ngombe, base: true}], readings: {pujl: ombé}}]
+      reverse: "ꦏꦺꦴꦥꦶꦤꦶꦥꦸꦤ꧀\u200bꦏꦸꦭ\u200bꦲꦺꦴꦩ꧀ꦧꦺ꧉"
+    jv-Latn/pujl:
+      text: Kopinipun kula ombé.
+      tokens: [{surface: Kopinipun, lexemes: [{lexeme: kopi, base: true}, {lexeme: ipun}]}, {surface: kula, lexeme: kula}, {surface: ombé, lexemes: [{lexeme: pass.kr}, {lexeme: ngombe, base: true}]}]
+      reverse: Kopinipun kula ombé.
+  translations:
+    en: (I('ll| will|) drink|I drank) the coffee.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf10.23
   node: jv.cf10.byyou
   tags:
   - {register: ngoko-lugu}
@@ -380,7 +435,24 @@ sentences:
   translations:
     en: (Did you read|Are you reading|Have you read) the book?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cf10.21
+- id: s.cf10.24
+  node: jv.cf10.byyou
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦸꦏꦸꦤꦶꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦮꦲꦺꦴꦱ꧀꧈"
+      tokens: [{surface: ꦧꦸꦏꦸꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: buku, base: true}, {lexeme: ipun}], readings: {pujl: bukunipun}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦮꦲꦺꦴꦱ꧀,
+          lexemes: [{lexeme: pass.kr}, {lexeme: maos, base: true}], readings: {pujl: waos}}]
+      reverse: "ꦧꦸꦏꦸꦤꦶꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦮꦲꦺꦴꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Bukunipun sampéyan waos?
+      tokens: [{surface: Bukunipun, lexemes: [{lexeme: buku, base: true}, {lexeme: ipun}]}, {surface: sampéyan, lexeme: sampeyan}, {surface: waos, lexemes: [{lexeme: pass.kr}, {lexeme: maos, base: true}]}]
+      reverse: Bukunipun sampéyan waos?
+  translations:
+    en: (Did you read|Are you reading|Have you read) the book?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf10.25
   node: jv.cf10.byyou
   tags:
   - {register: ngoko-lugu}
@@ -396,7 +468,24 @@ sentences:
   translations:
     en: (Did you buy|Are you buying|Have you bought) the bread?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cf10.22
+- id: s.cf10.26
+  node: jv.cf10.byyou
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦠꦸꦩ꧀ꦧꦱ꧀꧈"
+      tokens: [{surface: ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: roti, base: true}, {lexeme: ipun}], readings: {pujl: rotinipun}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦠꦸꦩ꧀ꦧꦱ꧀,
+          lexemes: [{lexeme: pass.kr}, {lexeme: tumbas, base: true}], readings: {pujl: tumbas}}]
+      reverse: "ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦠꦸꦩ꧀ꦧꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Rotinipun sampéyan tumbas?
+      tokens: [{surface: Rotinipun, lexemes: [{lexeme: roti, base: true}, {lexeme: ipun}]}, {surface: sampéyan, lexeme: sampeyan}, {surface: tumbas, lexemes: [{lexeme: pass.kr}, {lexeme: tumbas, base: true}]}]
+      reverse: Rotinipun sampéyan tumbas?
+  translations:
+    en: (Did you buy|Are you buying|Have you bought) the bread?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf10.27
   node: jv.cf10.byyou
   tags:
   - {register: ngoko-lugu}
@@ -412,7 +501,24 @@ sentences:
   translations:
     en: (Did you drink|Are you drinking|Have you drunk) the tea?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cf10.23
+- id: s.cf10.28
+  node: jv.cf10.byyou
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦠꦺꦃꦲꦶꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦲꦺꦴꦩ꧀ꦧꦺ꧉"
+      tokens: [{surface: ꦠꦺꦃꦲꦶꦥꦸꦤ꧀, lexemes: [{lexeme: teh, base: true}, {lexeme: ipun}], readings: {pujl: tèhipun}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦲꦺꦴꦩ꧀ꦧꦺ,
+          lexemes: [{lexeme: pass.kr}, {lexeme: ngombe, base: true}], readings: {pujl: ombé}}]
+      reverse: "ꦠꦺꦃꦲꦶꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦲꦺꦴꦩ꧀ꦧꦺ꧉"
+    jv-Latn/pujl:
+      text: Tèhipun sampéyan ombé?
+      tokens: [{surface: Tèhipun, lexemes: [{lexeme: teh, base: true}, {lexeme: ipun}]}, {surface: sampéyan, lexeme: sampeyan}, {surface: ombé, lexemes: [{lexeme: pass.kr}, {lexeme: ngombe, base: true}]}]
+      reverse: Tèhipun sampéyan ombé?
+  translations:
+    en: (Did you drink|Are you drinking|Have you drunk) the tea?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cf10.29
   node: jv.cf10.byyou
   gate: true
   tags:
@@ -431,26 +537,26 @@ sentences:
   translations:
     en: (My (father|dad) (ate|eats|is eating) the bread|The bread (was|is) (eaten|being eaten) by my (father|dad)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf10.24
+- id: s.cf10.30
   node: jv.cf10.byyou
   gate: true
   tags:
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
-      text: "ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀\u200bꦢꦶꦥꦸꦤ꧀ꦝꦲꦂ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ꧉"
-      tokens: [{surface: ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: roti, base: true}, {lexeme: ipun}], readings: {pujl: rotinipun}}, {surface: ꦢꦶꦥꦸꦤ꧀ꦝꦲꦂ, lexemes: [{lexeme: dipun}, {lexeme: dhahar, base: true}],
-          readings: {pujl: dipundhahar}}, {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}]
-      reverse: "ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀\u200bꦢꦶꦥꦸꦤ꧀ꦝꦲꦂ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ꧉"
+      text: "ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀\u200bꦢꦶꦥꦸꦤ꧀ꦠꦼꦝ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ꧉"
+      tokens: [{surface: ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀, lexemes: [{lexeme: roti, base: true}, {lexeme: ipun}], readings: {pujl: rotinipun}}, {surface: ꦢꦶꦥꦸꦤ꧀ꦠꦼꦝ, lexemes: [{lexeme: dipun}, {lexeme: nedha, base: true}], readings: {
+            pujl: dipuntedha}}, {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}]
+      reverse: "ꦫꦺꦴꦠꦶꦤꦶꦥꦸꦤ꧀\u200bꦢꦶꦥꦸꦤ꧀ꦠꦼꦝ\u200bꦧꦥꦏ꧀\u200bꦏꦸꦭ꧉"
     jv-Latn/pujl:
-      text: Rotinipun dipundhahar bapak kula.
-      tokens: [{surface: Rotinipun, lexemes: [{lexeme: roti, base: true}, {lexeme: ipun}]}, {surface: dipundhahar, lexemes: [{lexeme: dipun}, {lexeme: dhahar, base: true}]}, {surface: bapak, lexeme: bapak},
+      text: Rotinipun dipuntedha bapak kula.
+      tokens: [{surface: Rotinipun, lexemes: [{lexeme: roti, base: true}, {lexeme: ipun}]}, {surface: dipuntedha, lexemes: [{lexeme: dipun}, {lexeme: nedha, base: true}]}, {surface: bapak, lexeme: bapak},
         {surface: kula, lexeme: kula}]
-      reverse: Rotinipun dipundhahar bapak kula.
+      reverse: Rotinipun dipuntedha bapak kula.
   translations:
     en: (My (father|dad) (ate|eats|is eating) the bread|The bread (was|is) (eaten|being eaten) by my (father|dad)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf10.25
+- id: s.cf10.31
   node: jv.cf10.byyou
   gate: true
   tags:
@@ -467,7 +573,7 @@ sentences:
   translations:
     en: (I('ll| will|) invite|I invited) (Budi|Mas Budi).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf10.26
+- id: s.cf10.32
   node: jv.cf10.byyou
   gate: true
   tags:
@@ -484,7 +590,7 @@ sentences:
   translations:
     en: (Did you invite|Have you invited|Are you inviting) (Sari|Mbak Sari)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf10.27
+- id: s.cf10.33
   node: jv.cf10.byyou
   gate: true
   tags:
@@ -501,7 +607,7 @@ sentences:
   translations:
     en: (I('ll| will|) eat|I ate) the bread.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cf10.28
+- id: s.cf10.34
   node: jv.cf10.byyou
   gate: true
   tags:

@@ -3067,6 +3067,13 @@ class Allomorph(BaseModel):
             min_length=1,
         ),
     ] = None
+    copy_: Annotated[
+        Literal[True] | None,
+        Field(
+            alias="copy",
+            description="true: a reduplication (jv's dwilingga): the word as made inside this lexeme is written again on its side, `form` (a hyphen) between the copy and the word (mlaku, mloka-mlaku: the copy's vowels changed by rewrites that read the hyphen). Needs `form`.",
+        ),
+    ] = None
     none: Annotated[
         Literal[True] | None,
         Field(

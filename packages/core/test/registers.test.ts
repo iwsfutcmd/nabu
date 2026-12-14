@@ -119,10 +119,14 @@ describe("a word's forms, made only of lexemes said in a level in common (ADR 01
   });
 
   it("give a krama verb the krama passive, and no ngoko one", () => {
-    // Cells: the command of a verb of no voice (muliha), active, its command, passive, its command, passive by me,
-    // passive by you. The commands are ngoko alone (Horne § 19.10: krama says mangga with the passive).
-    expect(row("lexeme:maos")).toEqual([null, "maos", null, "dipunwaos", null, null, null]);
-    expect(row("lexeme:maca")).toEqual([null, "maca", "macaa", "diwaca", "wacanen", "dakwaca", "kokwaca"]);
+    // Cells: a verb of no voice doubled (tura-turu), its command (turua) and its irrealis; the active, doubled
+    // (moca-maca), its command and its irrealis; the passive, formal (ka-), literary (-in-), its command, by accident
+    // (ke-), by me, by you. The commands and the irrealis are ngoko alone (Horne § 19.10: krama says mangga with the
+    // passive), and so are dak- and kok- (krama's passive by a person is the bare verb, kula waos, which the passive's
+    // cell shows as dipunwaos). maos doubles not: dwilingga salin swara is its verb's own (maca's).
+    expect(row("lexeme:maos")).toEqual([null, null, null, "maos", null, null, null, "dipunwaos", "kawaos", "winaos", null, "kewaos", null, null]);
+    expect(row("lexeme:maca")).toEqual([null, null, null, "maca", "moca-maca", "macaa", "macaa", "diwaca", "kawaca", "winaca", "wacanen", "kewaca", "dakwaca", "kokwaca"]);
+    expect(row("lexeme:turu")).toEqual(["tura-turu", "turua", "turua", null, null, null, null, null, null, null, null, null, null, null]);
   });
 
   it.each(["jv-Latn/pujl", "jv-Java/simplified"])("show no form said in no level among a tapped word's forms, though grading knows it, in %s", (orth) => {

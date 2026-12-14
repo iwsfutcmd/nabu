@@ -268,3 +268,28 @@ speakers, in two orthographies, aksara first.**
    (REVIEW: which, and in which unit).
 
 And: "You should model the suffixes. That's important." Built the same day (above: the suffixes).
+
+## The owner's answers (2026-12-14)
+
+1. The lexicon's gap for honour (answer 6's last caution): "fix that". Built: the krama inggil the references give
+   (midhanget, ndangu, ngasta, mundhut, kondur) are taught, so the composer makes sentences that honour the one
+   spoken to in the alus levels (panjenengan pundhut, dhahar, midhanget): 12 composed sentences, 4 of them so.
+2. Grammar: "fix it", every affix the course lacked (docs/rules/jv.md, "The rules"). Built: krama's passive by a
+   person (`pass.kr`: kula waos); ke- (PASS.POT, `Mood=Pot`), ka- (PASS.FORM, `Style=Form`) and the infix -in-
+   (PASS.ARCH, `Style=Arch`, `rule:jv-infix`); the irrealis -a beyond the command (`irr`, `Mood=Irr`, ngoko); the
+   doubled verb with changed vowels (`dwi`, `Aspect=Iter`: mloka-mlaku), by a new allomorph key, `copy` (the schema's
+   reduplication: the word as made inside the lexeme written again on its side, its form between; vectors in
+   conformance/realise-merge.json), on the verbs of class `salin-swara` alone, with `rule:jv-salin-swara`; and -i,
+   -aké and -aken as heads that merge onto any verb, so a learner applies them as rules (gates ask them on verbs the
+   lessons never wrote with them), a word whose meaning is not its parts' still a lexeme of its own. The nasal prefix
+   writes nothing before a stem already nasal (`rule:jv-nasal|m`: mireng, mlaku). A unit more on each track (u15,
+   cf13, cv13) teaches them; gate.missing finds none short. Every line REVIEW.
+3. The [ɔ] in jv-Latn's sound statement: asked what there is to fix (below, "Open questions").
+4. Tradisional and native review: deferred.
+
+### Open questions
+
+- jv-Latn/pujl states a final a said [ɔ] (`{says: ɔ, written: [a, o], kind: fixed, when: {at: end}}`), so opo for
+  apa is an orthographic miss on its last letter but a phonemic one on its first: the a of an open penult before a
+  final [ɔ] (apa [ɔpɔ], lara [lɔrɔ]) is [ɔ] too, which the statement does not say. Stating it (an a before a syllable
+  whose a is [ɔ]) would make opo wholly orthographic.

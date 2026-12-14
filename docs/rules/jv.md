@@ -1,4 +1,4 @@
-# Rules in a lexicon: jv (Javanese), as built (2026-12-13, the suffixes the same day)
+# Rules in a lexicon: jv (Javanese), as built (2026-12-13, the suffixes the same day; the other affixes 2026-12-14)
 
 - Status: drafted with the course ([ADR 0174](../adr/0174-javanese.md)), written in the merge model from the start
   (ADR 0158, 0159), the speech levels as [ADR 0175](../adr/0175-speech-levels.md) states them; every line REVIEW.
@@ -13,21 +13,22 @@
 
 ## Counts
 
-- 448 lexemes (lexicons/jv/lexemes.yaml): 121 nouns, 128 verbs, 40 adjectives, 34 adverbs, 20 names, 20 numerals, 16
-  pronouns, 13 interjections, 9 auxiliaries, 9 prepositions, 8 particles, 7 determiners, 4 subordinators and 4
-  coordinators. 15 bound lexemes: the active's nasal prefix `av`, the passives `di`, `dipun`, `dak` and `kok`, the
-  definite `e` and `ipun`, the possessors `ku` and `mu`, the commands `imp` and `imp.pass`, and the heads of derived
-  words `i`, `ake`, `aken` and `an`. 31 derived words (ADR 0170: `lexemes: [base, head]`, below) and 8 phrases
-  (`lexemes:` of free words: matur nuwun, sugeng énjing …). One entry lists a form the rules do not give (adol's
-  passive stem dol, `status: listed`).
-- A speech level on 338 lexemes (`Polite`: 148 ngoko, 151 krama, 33 krama inggil, 6 krama andhap), the others said in
-  all four; 159 concepts link 341 of them (concept:eat: mangan, nedha, dhahar; concept:giveto: mènèhi, nyukani,
+- 441 lexemes (lexicons/jv/lexemes.yaml): 116 nouns, 107 verbs, 40 adjectives, 34 adverbs, 20 names, 20 numerals, 16
+  pronouns, 9 auxiliaries, 9 prepositions, 8 particles, 7 determiners, 5 interjections, 4 subordinators and 4
+  coordinators. 20 bound lexemes: the voices `av`, `di`, `dipun`, `dak`, `kok`, `pass.kr`, `ke`, `ka` and `in`, the
+  definite `e` and `ipun`, the possessors `ku` and `mu`, the commands `imp` and `imp.pass`, the irrealis `irr`, the
+  doubled verb `dwi`, and the suffixes `i`, `ake` and `aken` (heads that merge) and `an`. 13 derived words (ADR 0170:
+  `lexemes: [base, head]`: 8 with -i whose meaning is not their parts', 5 with -an) and 8 phrases (`lexemes:` of free
+  words: matur nuwun, sugeng énjing …). One entry lists a form the rules do not give (adol's passive stem dol,
+  `status: listed`).
+- A speech level on 325 lexemes (`Polite`: 139 ngoko, 142 krama, 38 krama inggil, 6 krama andhap), the others said in
+  all four; 150 concepts link 328 of them (concept:eat: mangan, nedha, dhahar; concept:giveto: mènèhi, nyukani,
   maringi, ngaturi).
-- 1,705 sentences, 847 gate sentences (ADR 0173) and 155 story lines in 39 units; the compiler's token check realises
-  and spells every word token of each orthography (`form.unaccounted`: none).
-- conformance/realise-jv.json (68 vectors: words the course writes, and words no level says) and spell-jv.json (108
-  spellings), written by the generator's `vectors.py` from words written by hand and checked against what core gives
-  and what the transliterator writes.
+- 1,840 sentences and 1,093 gate sentences (ADR 0173) in 42 units, with a story each but the closed units'; the
+  compiler's token check realises and spells every word token of each orthography (`form.unaccounted`: none).
+- conformance/realise-jv.json (96 vectors: words the course writes, words the rules make that it does not, and words
+  no level says) and spell-jv.json (156 spellings), written by the generator's `vectors.py` from words written by hand
+  and checked against what core gives and what the transliterator writes.
 
 ## The notation and the spellings
 
@@ -67,29 +68,50 @@ the rules read them, each with its condition.
 - **A verb requires a voice** (`requires: {VERB: [Voice]}`), which one lexeme brings, before it (`on: {at: before, pos:
   [VERB]}`): the active `av`, the passives `di` (ngoko) and `dipun` (krama), and `dak` and `kok`, the passive done by me
   and by you (ngoko). The citation cell is the active (`stemmed: [VERB]`).
+- **Krama's passive by a person** is `pass.kr` (Horne § 10), the bare verb after the doer's word: bukunipun kula waos,
+  sampéyan tumbas, panjenengan pirsani. It writes nothing (its allomorphs differ only by what they stand with: -i,
+  -aken, or none on a verb of no voice); krama has no dak- or kok-.
+- **Three other passives**, each `Voice=Pass` with a value of its own: `ke` (`Mood=Pot`, PASS.POT), what happens to the
+  thing unmeant or as it can (kegawa, kecekel, kebuwang), said in every level; `ka` (`Style=Form`, PASS.FORM), formal
+  speech and writing (kaserat, katampa, kaundang); and `in` (`Style=Arch`, PASS.ARCH), the literary infix, written
+  before its base and moved after its first consonant by `rule:jv-infix` (tinulis, ginawé; dh and th are one sound:
+  dhinahar). None has a form on a verb of no voice.
 - **The active's nasal prefix** (Wedhawati et al. pp. 129-140) is `av`'s form N, which `rule:jv-nasal` rewrites by the
   stem's first sound, in order: N with p or w is m (pangan mangan, waca maca), with t n (tulis nulis), with s or c ny
   (suwun nyuwun), with k ng (kirim ngirim); before b it is m (mbukak), before d, dh or j n (ndeleng, njupuk), before g,
-  a vowel, l or r ng (nggawa, ngombé). Each branch is a memory under the rule (`p`, `t`, `s`, `k`, `b`, `d`, `g`).
+  a vowel, l or r ng (nggawa, ngombé); before m or n, a stem already nasal, nothing (mireng, mlaku: `m`). Each branch
+  is a memory under the rule (`p`, `t`, `s`, `k`, `b`, `d`, `g`, `m`).
 - **Classes** say where a verb departs: `bare-active` (tuku, masak, tumbas, dhahar …: the active is the bare stem, `av`'s
   allomorph empty; the passives join it as any verb's) and `no-voice` (lunga, turu, lungguh, adus …: no voice at all,
   every voice's allomorph `none`; such a verb states `requires: []`, so it stands as it is). adol's passive stem dol is
-  listed (didol, dakdol).
+  listed (didol, dakdol). `salin-swara` (mlaku, bali, wangsul, maca, lungguh, nulis, turu, tuku, takon, adus) is the
+  verb whose doubling changes its vowels (below).
 - **A noun's definite** is `e` in ngoko (-né after a vowel, -é after a consonant: bukuné, omahé) and `ipun` in krama
   (-nipun, -ipun: griyanipun, sekolahipun), after it; it says the, or his, her, its. **A possessor** is the clitic `ku`
   (my) or `mu` (your), ngoko only (bukuku, omahmu): krama says the pronoun after the noun (griya kula), as a word.
   Each is written by its one allomorph (as yue's 哋): a bound lexeme that writes nothing in any allomorph is a zero
   (`is_zero`), and a zero is never a part a card asks.
-- **Derived words** are lexemes of their own (the owner: a derived word's meaning is not wholly its parts'), each a
-  composite of its base and a head (ADR 0170: `lexemes: [tuku, ake]`), its form what core makes of them and its part of
-  speech the head's `makes`; it is learned whole, and takes the voices as any verb. The heads (Horne 1961, §§ 11, 13;
-  Wedhawati et al.): `i` (-ni after a vowel, -i after a consonant: the locative, nunggoni, ngirimi), `ake` (-kaké, -aké:
-  the causative and benefactive, nukokaké, nulisaké; ngoko) and its krama `aken` (-kaken, -aken: numbasaken; one
-  `concept:causative`), and `an` (-n after a vowel, -an after a consonant: a noun, tulisan, wacan, dolanan). Before
-  -ni, -kaké, -kaken, -nana, -kna and the noun's -n a last i is è, u o and é è (`rule:jv-suffix-vowel`, branches i, u,
-  e: nunggoni, tukokaké, nggawèkaké, mènèhi). A rule taken only inside derived words is theirs (nabu.gates: no gate
-  asks it on a word of its own). Levels pair as any lexemes: nukokaké and numbasaken share `concept:buyfor`, mènèhi,
-  nyukani, maringi and ngaturi `concept:giveto`; ningali and mirsani (see) are tingal + -i and pirsa + -i.
+- **The suffixes -i, -aké and -aken** (Horne 1961, §§ 11, 13; Wedhawati et al.) are heads that merge (`head` with
+  `on`): `i` (-ni after a vowel, -i after a consonant: the locative, nunggoni, ngirimi), `ake` (-kaké, -aké: the
+  causative and benefactive, nukokaké, nulisaké, nurokaké; ngoko) and its krama `aken` (-kaken, -aken: numbasaken; one
+  `concept:causative`). A learner applies them as rules to any verb (a gate asks them on a verb the lessons never wrote
+  with one), and the voices join the word as any verb's (dituku, ditukokaké, dakkandhani, kokgawèkaké). A word whose
+  meaning is not its parts' is a lexeme of its own (the owner), a composite (ADR 0170: `lexemes: [base, head]`, its part
+  of speech the head's `makes`), learned whole: 8 with -i (nunggoni, nekani, nduwèni; ningali and mirsani, see, are
+  tingal + -i and pirsa + -i) and the words of `an` (-n after a vowel, -an after a consonant: a noun, tulisan, wacan,
+  dolanan). Before -ni, -kaké, -kaken, -nana, -kna and the noun's -n a last i is è, u o and é è
+  (`rule:jv-suffix-vowel`, branches i, u, e: nunggoni, tukokaké, nggawèkaké, mbalèkaké, mènèhi). Levels pair as any
+  lexemes: mènèhi, nyukani, maringi and ngaturi share `concept:giveto`.
+- **The irrealis** `irr` (-a, `Mood=Irr`, ngoko; Horne § 19) merges onto a finished verb, active or passive: would, were
+  to, even if (ngertia, udana, tukua, dipangana); after -i it is -ana and after -aké -na, as the command's. Krama has
+  none (it says a word: upami, sanadyan).
+- **The doubled verb with changed vowels** (dwilingga salin swara) is `dwi` (`Aspect=Iter`, ITER): its allomorph on a
+  `salin-swara` verb is a copy (`copy: true`, the schema's reduplication: the word as made inside it written again
+  before it, a hyphen between), and `rule:jv-salin-swara` changes the copy's vowels, a to o before the last syllable
+  (`o`) and the last vowel to a (`a`): mloka-mlaku, bola-bali, wongsal-wangsul, moca-maca, lunggah-lungguh,
+  nulas-nulis, tura-turu, tuka-tuku, tokan-takon, odas-adus. It merges onto a complete word (`on: {complete:
+  true}`, as the command's -a), so a verb that takes a voice doubles with it (moca-maca) and one that takes none alone
+  (tura-turu). On any other verb it has no form (`none`): a verb that doubles whole (mlaku-mlaku) is not modelled.
 - **Commands** are ngoko only (Horne § 19; krama has none of its own: mangga with the passive, mangga dipundhahar, or
   with a verb of no voice, mangga lenggah). `imp` (-a) merges onto a finished active verb (`on: {complete: true,
   lacks: [di, dipun, dak, kok]}`): mangana, tukua, mbukaka, muliha. `imp.pass` (-en, -nen after a vowel) brings the
@@ -124,14 +146,21 @@ panjenengané saré); given up, a counterpart with no honour (ngunjuk → ngomb�
 `PronType` (the generator's `PRON_FEATS`), so a subject is swapped only for one of the same person, never an
 interrogative or a relative. The course composes (`composed: true`): a composed sentence is tagged with the levels
 all its words are said in, and a swap that crosses honour is made only where no other word of the phrase could
-honour the same person and the head has the honour to take. Composed: 8 (all of someone spoken about).
+honour the same person and the head has the honour to take. Composed: 12, 8 of someone spoken about and 4 of the one
+spoken to (panjenengan pundhut, dhahar, midhanget: the alus levels alone).
+
+The generator writes the honour a line gives (its specs mark it): krama inggil for what someone honoured does and has,
+in every level when spoken about, in the alus levels when spoken to; krama andhap for the speaker's own act toward
+someone honoured (matur, sowan, ngaturi), in every level. In krama alus, spoken up to someone, the speaker's own family
+is not honoured (bapak kula saweg nedha, never dhahar: Robson & Wibisono, Introduction; Errington 1988); whether krama
+lugu and ngoko alus keep that honour is REVIEW (the course keeps it).
 
 ## Listed, and waiting for the owner
 
 - Which verbs are `bare-active` and `no-voice`, and the passive stems that are not the active's (adol, dol), are
   Claude's reading of Wedhawati et al. and Robson & Wibisono's headwords: REVIEW, each.
-- Not modelled yet: ka- and -in- (the literary passive), the irrealis -a beyond the command (the conditional, tukua
-  … mesthi …), -aké's and -i's other senses as rules a learner applies to a new word (each derived word is listed, so
-  a learner never builds one the lexicon lacks), krama's other affixes (dipun-, -ipun and -aken are the only ones), and
-  a doubled verb's changed vowel (mloka-mlaku). A sentence that needs one waits for it.
+- Not modelled yet: a verb doubled whole (mlaku-mlaku) or a noun doubled for a plural (as a lexeme's own form only),
+  ka- and -in- with a suffix, and -an as a rule (each -an noun is listed). A sentence that needs one waits for it. Which
+  verbs are `salin-swara`, and which take ke-, ka- or -in- in use, are Claude's reading of Wedhawati et al. and Robson &
+  Wibisono's headwords: REVIEW.
 - Tradisional (murda, mahaprana, swara: ADR 0174's question 2) has no profile.

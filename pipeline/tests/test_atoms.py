@@ -72,14 +72,24 @@ def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
     assert compiled is not None and compiled.tokens is not None
     r = report("jv", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
     assert r.tracks == [MAIN, "closed-first"]
-    voices = ("av", "di", "dipun", "dak", "kok")
-    # Nor has the passive's command (-en): a verb of no voice is its own (lunga!, never lungaen).
+    voices = ("av", "di", "dipun", "dak", "kok", "pass.kr", "ke", "ka", "in")
+    # Nor has the passive's command (-en): a verb of no voice is its own (lunga!, never lungaen);
+    # and the doubled verb with changed vowels is only a salin-swara verb's (mloka-mlaku).
     assert r.gaps == {f"lexeme:{v}|before.class=no-voice" for v in voices} | {
-        "lexeme:imp.pass|after.class=no-voice"
+        "lexeme:imp.pass|after.class=no-voice",
+        "lexeme:dwi|else",
     }
+    # -in- after dh or th (dhinahar): dhahar is the lexicon's one verb in dh or th, so one word.
+    one = {"rule:jv-infix|h"}
     for kind, atoms in r.atoms.items():
         for atom in atoms:
-            want = ("gap",) if kind == "allomorph" and atom in r.gaps else ("ok", "-")
+            want = (
+                ("gap",)
+                if kind == "allomorph" and atom in r.gaps
+                else ("one-word",)
+                if atom in one
+                else ("ok", "-")
+            )
             for track in r.tracks:
                 assert r.status(kind, atom, track) in want, (kind, atom, track)
     needs = measure(r, compiled.lexicon, None)
@@ -90,7 +100,7 @@ def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
         # verb's first sound.
         assert {f"rule:jv-nasal|{b}" for b in "bdgkpst"} <= gated
         assert "lexeme:av|before.class=bare-active" in gated
-        # A rule taken only inside derived words (ADR 0170: nukokaké, nunggoni, tukokna) is
-        # theirs: learned with each, never gated on a word of its own.
-        derived = {"rule:jv-suffix-vowel|u", "rule:jv-imperative|caus", "rule:jv-imperative|loc"}
-        assert derived <= set(t.own) and not derived & gated
+        # -aké and -i merge onto any verb (a learner's rule, 2026-12-14): the vowel they change
+        # and the commands made with them are gated on verbs the lessons never wrote with them.
+        suffixed = {"rule:jv-suffix-vowel|u", "rule:jv-imperative|caus", "rule:jv-imperative|loc"}
+        assert suffixed <= gated and not suffixed & set(t.own)

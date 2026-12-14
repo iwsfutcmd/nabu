@@ -13,6 +13,7 @@ nodes:
   introduces:
   - lexeme:takon
   - lexeme:taken
+  - lexeme:ndangu
   - lexeme:kandha
   - lexeme:criyos
   - lexeme:ngendika
@@ -25,6 +26,7 @@ nodes:
   - lexeme:priksa
   - lexeme:krungu
   - lexeme:mireng
+  - lexeme:midhanget
 - id: jv.u09.can
   kind: lesson
   introduces:
@@ -85,6 +87,70 @@ sentences:
   node: jv.u09.ask
   tags:
   - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦺꦴꦮꦺ\u200bꦠꦏꦺꦴꦤ꧀\u200bꦲꦥ꧉"
+      tokens: [{surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦠꦏꦺꦴꦤ꧀, lexeme: takon, readings: {pujl: takon}}, {surface: ꦲꦥ, lexeme: apa, readings: {pujl: apa}}]
+      reverse: "ꦏꦺꦴꦮꦺ\u200bꦠꦏꦺꦴꦤ꧀\u200bꦲꦥ꧉"
+    jv-Latn/pujl:
+      text: Kowé takon apa?
+      tokens: [{surface: Kowé, lexeme: kowe}, {surface: takon, lexeme: takon}, {surface: apa, lexeme: apa}]
+      reverse: Kowé takon apa?
+  translations:
+    en: What (did|do) you (ask|want to know)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.4
+  node: jv.u09.ask
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦠꦏꦺꦤ꧀\u200bꦥꦸꦤꦥ꧉"
+      tokens: [{surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦠꦏꦺꦤ꧀, lexeme: taken, readings: {pujl: takèn}}, {surface: ꦥꦸꦤꦥ, lexeme: punapa, readings: {pujl: punapa}}]
+      reverse: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦠꦏꦺꦤ꧀\u200bꦥꦸꦤꦥ꧉"
+    jv-Latn/pujl:
+      text: Sampéyan takèn punapa?
+      tokens: [{surface: Sampéyan, lexeme: sampeyan}, {surface: takèn, lexeme: taken}, {surface: punapa, lexeme: punapa}]
+      reverse: Sampéyan takèn punapa?
+  translations:
+    en: What (did|do) you (ask|want to know)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.5
+  node: jv.u09.ask
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦲꦤ꧀ꦢꦔꦸ\u200bꦲꦥ꧉"
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦲꦤ꧀ꦢꦔꦸ, lexeme: ndangu, readings: {pujl: ndangu}}, {surface: ꦲꦥ, lexeme: apa, readings: {pujl: apa}}]
+      reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦲꦤ꧀ꦢꦔꦸ\u200bꦲꦥ꧉"
+    jv-Latn/pujl:
+      text: Panjenengan ndangu apa?
+      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: ndangu, lexeme: ndangu}, {surface: apa, lexeme: apa}]
+      reverse: Panjenengan ndangu apa?
+  translations:
+    en: What (did|do) you (ask|want to know)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.6
+  node: jv.u09.ask
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦲꦤ꧀ꦢꦔꦸ\u200bꦥꦸꦤꦥ꧉"
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦲꦤ꧀ꦢꦔꦸ, lexeme: ndangu, readings: {pujl: ndangu}}, {surface: ꦥꦸꦤꦥ, lexeme: punapa, readings: {pujl: punapa}}]
+      reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦲꦤ꧀ꦢꦔꦸ\u200bꦥꦸꦤꦥ꧉"
+    jv-Latn/pujl:
+      text: Panjenengan ndangu punapa?
+      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: ndangu, lexeme: ndangu}, {surface: punapa, lexeme: punapa}]
+      reverse: Panjenengan ndangu punapa?
+  translations:
+    en: What (did|do) you (ask|want to know)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.7
+  node: jv.u09.ask
+  tags:
+  - {register: ngoko-lugu}
   - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
@@ -98,7 +164,7 @@ sentences:
   translations:
     en: What (did|does) (he|she) say?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.4
+- id: s.u09.8
   node: jv.u09.ask
   tags:
   - {register: krama-lugu}
@@ -116,7 +182,7 @@ sentences:
   translations:
     en: What (did|does) (he|she) say?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.5
+- id: s.u09.9
   node: jv.u09.ask
   tags:
   - {register: ngoko-alus}
@@ -132,7 +198,7 @@ sentences:
   translations:
     en: What (did|does) (she|he) say?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.6
+- id: s.u09.10
   node: jv.u09.ask
   tags:
   - {register: krama-alus}
@@ -149,7 +215,7 @@ sentences:
   translations:
     en: What (did|does) (she|he) say?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.7
+- id: s.u09.11
   node: jv.u09.ask
   tags:
   - {register: ngoko-lugu}
@@ -167,7 +233,7 @@ sentences:
   translations:
     en: I (told|said it to|spoke to|talked to) (Bu|Mrs|Ms) Wulan.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.8
+- id: s.u09.12
   node: jv.u09.ask
   tags:
   - {register: krama-lugu}
@@ -185,7 +251,7 @@ sentences:
   translations:
     en: I (told|said it to|spoke to|talked to) (Bu|Mrs|Ms) Wulan.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.9
+- id: s.u09.13
   node: jv.u09.know
   tags:
   - {register: ngoko-lugu}
@@ -202,7 +268,7 @@ sentences:
   translations:
     en: I (don't|do not) (know|understand).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.10
+- id: s.u09.14
   node: jv.u09.know
   tags:
   - {register: krama-lugu}
@@ -219,7 +285,7 @@ sentences:
   translations:
     en: I (don't|do not) (know|understand).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.11
+- id: s.u09.15
   node: jv.u09.know
   tags:
   - {register: ngoko-lugu}
@@ -237,7 +303,7 @@ sentences:
   translations:
     en: Do you (know|understand)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.12
+- id: s.u09.16
   node: jv.u09.know
   tags:
   - {register: krama-lugu}
@@ -255,7 +321,7 @@ sentences:
   translations:
     en: Do you (know|understand)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.13
+- id: s.u09.17
   node: jv.u09.know
   tags:
   - {register: ngoko-alus}
@@ -273,7 +339,7 @@ sentences:
   translations:
     en: Do you (know|understand)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.14
+- id: s.u09.18
   node: jv.u09.know
   tags:
   - {register: krama-alus}
@@ -291,7 +357,7 @@ sentences:
   translations:
     en: Do you (know|understand)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.15
+- id: s.u09.19
   node: jv.u09.know
   tags:
   - {register: ngoko-lugu}
@@ -308,7 +374,7 @@ sentences:
   translations:
     en: I (hear|can hear) the rain.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.16
+- id: s.u09.20
   node: jv.u09.know
   tags:
   - {register: krama-lugu}
@@ -325,7 +391,7 @@ sentences:
   translations:
     en: I (hear|can hear) the rain.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.17
+- id: s.u09.21
   node: jv.u09.know
   tags:
   - {register: ngoko-lugu}
@@ -342,7 +408,7 @@ sentences:
   translations:
     en: I (can't|cannot|don't|do not) hear(| it).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.18
+- id: s.u09.22
   node: jv.u09.know
   tags:
   - {register: krama-lugu}
@@ -359,7 +425,7 @@ sentences:
   translations:
     en: I (can't|cannot|don't|do not) hear(| it).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.19
+- id: s.u09.23
   node: jv.u09.know
   tags:
   - {register: ngoko-lugu}
@@ -377,7 +443,7 @@ sentences:
   translations:
     en: (Can|Do) you hear(| it)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.20
+- id: s.u09.24
   node: jv.u09.know
   tags:
   - {register: krama-lugu}
@@ -395,7 +461,83 @@ sentences:
   translations:
     en: (Can|Do) you hear(| it)?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.21
+- id: s.u09.25
+  node: jv.u09.know
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦏꦿꦸꦔꦸ\u200bꦲꦸꦢꦤ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦏꦿꦸꦔꦸ, lexeme: krungu, readings: {pujl: krungu}}, {surface: ꦲꦸꦢꦤ꧀, lexeme: udan,
+          readings: {pujl: udan}}]
+      reverse: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦏꦿꦸꦔꦸ\u200bꦲꦸꦢꦤ꧀꧈\nꦏꦺꦴꦮꦺ\u200bꦏꦿꦸꦔꦸ\u200bꦲꦸꦢꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa kowé krungu udan?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kowé, lexeme: kowe}, {surface: krungu, lexeme: krungu}, {surface: udan, lexeme: udan}]
+      reverse: |-
+        Apa kowé krungu udan?
+        Kowé krungu udan?
+  translations:
+    en: (Can|Do) you hear the rain?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.26
+  node: jv.u09.know
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦩꦶꦉꦁ\u200bꦗꦮꦃ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦩꦶꦉꦁ, lexeme: mireng, readings: {pujl: mireng}},
+        {surface: ꦗꦮꦃ, lexeme: jawah, readings: {pujl: jawah}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦩꦶꦉꦁ\u200bꦗꦮꦃ꧉\nꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦩꦶꦉꦁ\u200bꦗꦮꦃ꧉"
+    jv-Latn/pujl:
+      text: Punapa sampéyan mireng jawah?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: sampéyan, lexeme: sampeyan}, {surface: mireng, lexeme: mireng}, {surface: jawah, lexeme: jawah}]
+      reverse: |-
+        Punapa sampéyan mireng jawah?
+        Sampéyan mireng jawah?
+  translations:
+    en: (Can|Do) you hear the rain?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.27
+  node: jv.u09.know
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦶꦝꦔꦼꦠ꧀\u200bꦲꦸꦢꦤ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦩꦶꦝꦔꦼꦠ꧀, lexeme: midhanget, readings: {pujl: midhanget}},
+        {surface: ꦲꦸꦢꦤ꧀, lexeme: udan, readings: {pujl: udan}}]
+      reverse: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦶꦝꦔꦼꦠ꧀\u200bꦲꦸꦢꦤ꧀꧈\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦶꦝꦔꦼꦠ꧀\u200bꦲꦸꦢꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa panjenengan midhanget udan?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: midhanget, lexeme: midhanget}, {surface: udan, lexeme: udan}]
+      reverse: |-
+        Apa panjenengan midhanget udan?
+        Panjenengan midhanget udan?
+  translations:
+    en: (Can|Do) you hear the rain?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.28
+  node: jv.u09.know
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦶꦝꦔꦼꦠ꧀\u200bꦗꦮꦃ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦩꦶꦝꦔꦼꦠ꧀, lexeme: midhanget, readings: {pujl: midhanget}},
+        {surface: ꦗꦮꦃ, lexeme: jawah, readings: {pujl: jawah}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦶꦝꦔꦼꦠ꧀\u200bꦗꦮꦃ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦩꦶꦝꦔꦼꦠ꧀\u200bꦗꦮꦃ꧉"
+    jv-Latn/pujl:
+      text: Punapa panjenengan midhanget jawah?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: midhanget, lexeme: midhanget}, {surface: jawah, lexeme: jawah}]
+      reverse: |-
+        Punapa panjenengan midhanget jawah?
+        Panjenengan midhanget jawah?
+  translations:
+    en: (Can|Do) you hear the rain?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u09.29
   node: jv.u09.can
   tags:
   - {register: ngoko-lugu}
@@ -414,7 +556,7 @@ sentences:
   translations:
     en: I can write my name.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.22
+- id: s.u09.30
   node: jv.u09.can
   tags:
   - {register: krama-lugu}
@@ -432,7 +574,7 @@ sentences:
   translations:
     en: I can write my name.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.23
+- id: s.u09.31
   node: jv.u09.can
   tags:
   - {register: ngoko-lugu}
@@ -453,7 +595,7 @@ sentences:
   translations:
     en: Can you come tomorrow?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.24
+- id: s.u09.32
   node: jv.u09.can
   tags:
   - {register: krama-lugu}
@@ -474,7 +616,7 @@ sentences:
   translations:
     en: Can you come tomorrow?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.25
+- id: s.u09.33
   node: jv.u09.can
   tags:
   - {register: ngoko-alus}
@@ -495,7 +637,7 @@ sentences:
   translations:
     en: Can you come tomorrow?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.26
+- id: s.u09.34
   node: jv.u09.can
   tags:
   - {register: krama-alus}
@@ -516,7 +658,7 @@ sentences:
   translations:
     en: Can you come tomorrow?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.27
+- id: s.u09.35
   node: jv.u09.can
   tags:
   - {register: ngoko-lugu}
@@ -533,7 +675,7 @@ sentences:
   translations:
     en: I (have to|must|need to) study.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.28
+- id: s.u09.36
   node: jv.u09.can
   tags:
   - {register: krama-lugu}
@@ -550,7 +692,7 @@ sentences:
   translations:
     en: I (have to|must|need to) study.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.29
+- id: s.u09.37
   node: jv.u09.can
   tags:
   - {register: ngoko-lugu}
@@ -571,7 +713,7 @@ sentences:
   translations:
     en: I (have to|must|need to) go home now.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.30
+- id: s.u09.38
   node: jv.u09.can
   tags:
   - {register: krama-lugu}
@@ -592,7 +734,7 @@ sentences:
   translations:
     en: I (have to|must|need to) go home now.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.31
+- id: s.u09.39
   node: jv.u09.can
   tags:
   - {register: ngoko-lugu}
@@ -611,7 +753,7 @@ sentences:
   translations:
     en: (Would you like (a drink|something to drink|to drink)|Do you want (a drink|something to drink|to drink))?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.32
+- id: s.u09.40
   node: jv.u09.can
   tags:
   - {register: krama-lugu}
@@ -630,7 +772,7 @@ sentences:
   translations:
     en: (Would you like (a drink|something to drink|to drink)|Do you want (a drink|something to drink|to drink))?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.33
+- id: s.u09.41
   node: jv.u09.can
   tags:
   - {register: ngoko-alus}
@@ -649,7 +791,7 @@ sentences:
   translations:
     en: (Would you like (a drink|something to drink|to drink)|Do you want (a drink|something to drink|to drink))?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.34
+- id: s.u09.42
   node: jv.u09.can
   tags:
   - {register: krama-alus}
@@ -668,7 +810,7 @@ sentences:
   translations:
     en: (Would you like (a drink|something to drink|to drink)|Do you want (a drink|something to drink|to drink))?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.35
+- id: s.u09.43
   node: jv.u09.because
   tags:
   - {register: ngoko-lugu}
@@ -686,7 +828,7 @@ sentences:
   translations:
     en: I('m| am) not going because (it's|it is) raining.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.36
+- id: s.u09.44
   node: jv.u09.because
   tags:
   - {register: krama-lugu}
@@ -704,7 +846,7 @@ sentences:
   translations:
     en: I('m| am) not going because (it's|it is) raining.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.37
+- id: s.u09.45
   node: jv.u09.because
   tags:
   - {register: ngoko-lugu}
@@ -722,7 +864,7 @@ sentences:
   translations:
     en: I('m| am) tired, but I (have to|must|need to) study.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.38
+- id: s.u09.46
   node: jv.u09.because
   tags:
   - {register: krama-lugu}
@@ -740,7 +882,7 @@ sentences:
   translations:
     en: I('m| am) tired, but I (have to|must|need to) study.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.39
+- id: s.u09.47
   node: jv.u09.because
   tags:
   - {register: ngoko-lugu}
@@ -758,7 +900,7 @@ sentences:
   translations:
     en: If it rains, I (won't|will not|am not going to|'m not going to) go.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.40
+- id: s.u09.48
   node: jv.u09.because
   tags:
   - {register: krama-lugu}
@@ -776,7 +918,7 @@ sentences:
   translations:
     en: If it rains, I (won't|will not|am not going to|'m not going to) go.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.41
+- id: s.u09.49
   node: jv.u09.because
   tags:
   - {register: ngoko-lugu}
@@ -794,7 +936,7 @@ sentences:
   translations:
     en: (He's|He is|She's|She is) (ill|sick|unwell) because (he's|he is|she's|she is) tired.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.42
+- id: s.u09.50
   node: jv.u09.because
   tags:
   - {register: krama-lugu}
@@ -812,7 +954,7 @@ sentences:
   translations:
     en: (He's|He is|She's|She is) (ill|sick|unwell) because (he's|he is|she's|she is) tired.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.u09.43
+- id: s.u09.51
   node: jv.u09.because
   gate: true
   tags:
@@ -831,7 +973,7 @@ sentences:
   translations:
     en: (He|She) can read.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.44
+- id: s.u09.52
   node: jv.u09.because
   gate: true
   tags:
@@ -850,7 +992,7 @@ sentences:
   translations:
     en: (He|She) can read.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.45
+- id: s.u09.53
   node: jv.u09.because
   gate: true
   tags:
@@ -872,7 +1014,7 @@ sentences:
   translations:
     en: I can come tomorrow.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.46
+- id: s.u09.54
   node: jv.u09.because
   gate: true
   tags:
@@ -894,7 +1036,7 @@ sentences:
   translations:
     en: I can come tomorrow.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.47
+- id: s.u09.55
   node: jv.u09.because
   gate: true
   tags:
@@ -912,7 +1054,7 @@ sentences:
   translations:
     en: (He|She) (has to|must|needs to) go home.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.48
+- id: s.u09.56
   node: jv.u09.because
   gate: true
   tags:
@@ -930,7 +1072,7 @@ sentences:
   translations:
     en: (He|She) (has to|must|needs to) go home.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.49
+- id: s.u09.57
   node: jv.u09.because
   gate: true
   tags:
@@ -948,7 +1090,7 @@ sentences:
   translations:
     en: You (must|have to|need to|should) eat.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.50
+- id: s.u09.58
   node: jv.u09.because
   gate: true
   tags:
@@ -966,7 +1108,7 @@ sentences:
   translations:
     en: You (must|have to|need to|should) eat.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.51
+- id: s.u09.59
   node: jv.u09.because
   gate: true
   tags:
@@ -984,7 +1126,7 @@ sentences:
   translations:
     en: You (must|have to|need to|should) eat.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.52
+- id: s.u09.60
   node: jv.u09.because
   gate: true
   tags:
@@ -1003,7 +1145,7 @@ sentences:
   translations:
     en: I (don't|do not) want to go.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.53
+- id: s.u09.61
   node: jv.u09.because
   gate: true
   tags:
@@ -1022,7 +1164,7 @@ sentences:
   translations:
     en: I (don't|do not) want to go.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.54
+- id: s.u09.62
   node: jv.u09.because
   gate: true
   tags:
@@ -1042,7 +1184,7 @@ sentences:
   translations:
     en: My (younger|little) (brother|sister) (doesn't|does not|won't|will not) (want to |)eat.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.55
+- id: s.u09.63
   node: jv.u09.because
   gate: true
   tags:
@@ -1062,7 +1204,7 @@ sentences:
   translations:
     en: My (younger|little) (brother|sister) (doesn't|does not|won't|will not) (want to |)eat.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.56
+- id: s.u09.64
   node: jv.u09.because
   gate: true
   tags:
@@ -1082,7 +1224,7 @@ sentences:
   translations:
     en: (Would you like to eat|Do you want to eat|Would you like something to eat)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.57
+- id: s.u09.65
   node: jv.u09.because
   gate: true
   tags:
@@ -1102,7 +1244,7 @@ sentences:
   translations:
     en: (Would you like to eat|Do you want to eat|Would you like something to eat)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.58
+- id: s.u09.66
   node: jv.u09.because
   gate: true
   tags:
@@ -1120,7 +1262,7 @@ sentences:
   translations:
     en: (Grandma|Grandpa|Grandmother|Grandfather) (doesn't|does not|won't|will not) (want to |)sleep.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.59
+- id: s.u09.67
   node: jv.u09.because
   gate: true
   tags:
@@ -1138,7 +1280,7 @@ sentences:
   translations:
     en: (Grandma|Grandpa|Grandmother|Grandfather) (doesn't|does not|won't|will not) (want to |)sleep.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.60
+- id: s.u09.68
   node: jv.u09.because
   gate: true
   tags:
@@ -1159,7 +1301,7 @@ sentences:
   translations:
     en: If it rains, I('ll| will) (stay|be) (at home|home).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.61
+- id: s.u09.69
   node: jv.u09.because
   gate: true
   tags:
@@ -1180,7 +1322,7 @@ sentences:
   translations:
     en: If it rains, I('ll| will) (stay|be) (at home|home).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.62
+- id: s.u09.70
   node: jv.u09.because
   gate: true
   tags:
@@ -1198,7 +1340,7 @@ sentences:
   translations:
     en: If you('re| are) tired, you (must|have to|should|need to) (sleep|go to sleep|get some sleep).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.63
+- id: s.u09.71
   node: jv.u09.because
   gate: true
   tags:
@@ -1217,7 +1359,7 @@ sentences:
   translations:
     en: If you('re| are) tired, you (must|have to|should|need to) (sleep|go to sleep|get some sleep).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.64
+- id: s.u09.72
   node: jv.u09.because
   gate: true
   tags:
@@ -1236,7 +1378,7 @@ sentences:
   translations:
     en: If you('re| are) tired, you (must|have to|should|need to) (sleep|go to sleep|get some sleep).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.65
+- id: s.u09.73
   node: jv.u09.because
   gate: true
   tags:
@@ -1256,7 +1398,7 @@ sentences:
   translations:
     en: I('m| am) not eating because I('m| am) (ill|sick|unwell).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.66
+- id: s.u09.74
   node: jv.u09.because
   gate: true
   tags:
@@ -1276,7 +1418,7 @@ sentences:
   translations:
     en: I('m| am) not eating because I('m| am) (ill|sick|unwell).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.67
+- id: s.u09.75
   node: jv.u09.because
   gate: true
   tags:
@@ -1297,7 +1439,7 @@ sentences:
       He's going home because it's raining.
       (He|She) ('s going|is going|goes|went) home because (it's|it is|it was) raining.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.68
+- id: s.u09.76
   node: jv.u09.because
   gate: true
   tags:
@@ -1318,7 +1460,7 @@ sentences:
       He's going home because it's raining.
       (He|She) ('s going|is going|goes|went) home because (it's|it is|it was) raining.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.69
+- id: s.u09.77
   node: jv.u09.because
   gate: true
   tags:
@@ -1337,7 +1479,7 @@ sentences:
   translations:
     en: I (want to|wanted to|was going to|'m going to|am going to) go, but (it's|it is|it was) raining.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.70
+- id: s.u09.78
   node: jv.u09.because
   gate: true
   tags:
@@ -1356,7 +1498,7 @@ sentences:
   translations:
     en: I (want to|wanted to|was going to|'m going to|am going to) go, but (it's|it is|it was) raining.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.71
+- id: s.u09.79
   node: jv.u09.because
   gate: true
   tags:
@@ -1377,7 +1519,7 @@ sentences:
   translations:
     en: (He|She) can read, but (he|she) (can't|cannot|can not) write.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u09.72
+- id: s.u09.80
   node: jv.u09.because
   gate: true
   tags:

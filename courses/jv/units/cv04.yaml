@@ -30,6 +30,7 @@ nodes:
   introduces:
   - lexeme:mulih
   - lexeme:mantuk
+  - lexeme:kondur
   - lexeme:mlaku
   - lexeme:mlampah
 - id: jv.cv04.study
@@ -138,7 +139,6 @@ sentences:
   node: jv.cv04.morning
   tags:
   - {register: krama-lugu}
-  - {register: krama-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦸꦔꦸ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
@@ -153,6 +153,23 @@ sentences:
     en: My (father|dad) (gets|wakes) up at four(| o'clock).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.cv04.7
+  node: jv.cv04.morning
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}, {surface: ꦗꦩ꧀, lexeme: jam,
+          readings: {pujl: jam}}, {surface: ꦱꦼꦏꦮꦤ꧀, lexeme: sekawan, readings: {pujl: sekawan}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Bapak kula tangi jam sekawan.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: tangi, lexeme: tangi}, {surface: jam, lexeme: jam}, {surface: sekawan, lexeme: sekawan}]
+      reverse: Bapak kula tangi jam sekawan.
+  translations:
+    en: My (father|dad) (gets|wakes) up at four(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cv04.8
   node: jv.cv04.bath
   tags:
   - {register: ngoko-lugu}
@@ -169,7 +186,7 @@ sentences:
   translations:
     en: I('m| am) (taking a bath|having a bath|bathing).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.8
+- id: s.cv04.9
   node: jv.cv04.bath
   tags:
   - {register: krama-lugu}
@@ -186,7 +203,7 @@ sentences:
   translations:
     en: I('m| am) (taking a bath|having a bath|bathing).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.9
+- id: s.cv04.10
   node: jv.cv04.bath
   tags:
   - {register: ngoko-lugu}
@@ -204,7 +221,7 @@ sentences:
   translations:
     en: I (take a bath|bathe|have a bath|shower) every morning.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.10
+- id: s.cv04.11
   node: jv.cv04.bath
   tags:
   - {register: krama-lugu}
@@ -222,7 +239,7 @@ sentences:
   translations:
     en: I (take a bath|bathe|have a bath|shower) every morning.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.11
+- id: s.cv04.12
   node: jv.cv04.bath
   tags:
   - {register: ngoko-lugu}
@@ -240,7 +257,7 @@ sentences:
   translations:
     en: (Grandpa|Grandma|Grandfather|Grandmother) (bathes|takes a bath|has a bath) every morning.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.12
+- id: s.cv04.13
   node: jv.cv04.bath
   tags:
   - {register: krama-lugu}
@@ -258,7 +275,7 @@ sentences:
   translations:
     en: (Grandpa|Grandma|Grandfather|Grandmother) (bathes|takes a bath|has a bath) every morning.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.13
+- id: s.cv04.14
   node: jv.cv04.night
   tags:
   - {register: ngoko-lugu}
@@ -276,7 +293,7 @@ sentences:
   translations:
     en: I (go to sleep|sleep|go to bed) at ten(| o'clock).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.14
+- id: s.cv04.15
   node: jv.cv04.night
   tags:
   - {register: krama-lugu}
@@ -294,7 +311,7 @@ sentences:
   translations:
     en: I (go to sleep|sleep|go to bed) at ten(| o'clock).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.15
+- id: s.cv04.16
   node: jv.cv04.night
   tags:
   - {register: ngoko-lugu}
@@ -311,7 +328,7 @@ sentences:
   translations:
     en: (Grandma|Grandpa|Grandmother|Grandfather) is (sleeping|asleep).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.16
+- id: s.cv04.17
   node: jv.cv04.night
   tags:
   - {register: krama-lugu}
@@ -328,7 +345,7 @@ sentences:
   translations:
     en: (Grandma|Grandpa|Grandmother|Grandfather) is (sleeping|asleep).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.17
+- id: s.cv04.18
   node: jv.cv04.go
   tags:
   - {register: ngoko-lugu}
@@ -347,11 +364,10 @@ sentences:
   translations:
     en: My (father|dad) (goes|is going) to (the office|work).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.18
+- id: s.cv04.19
   node: jv.cv04.go
   tags:
   - {register: krama-lugu}
-  - {register: krama-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦶꦤ꧀ꦢꦏ꧀\u200bꦝꦠꦼꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
@@ -365,7 +381,24 @@ sentences:
   translations:
     en: My (father|dad) (goes|is going) to (the office|work).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.19
+- id: s.cv04.20
+  node: jv.cv04.go
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng,
+          readings: {pujl: dhateng}}, {surface: ꦏꦤ꧀ꦠꦺꦴꦂ, lexeme: kantor, readings: {pujl: kantor}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula kesah dhateng kantor.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: kesah, lexeme: kesah}, {surface: dhateng, lexeme: dhateng}, {surface: kantor, lexeme: kantor}]
+      reverse: Bapak kula kesah dhateng kantor.
+  translations:
+    en: My (father|dad) (goes|is going) to (the office|work).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cv04.21
   node: jv.cv04.go
   tags:
   - {register: ngoko-lugu}
@@ -383,7 +416,7 @@ sentences:
   translations:
     en: I (go|come) home at four(| o'clock).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.20
+- id: s.cv04.22
   node: jv.cv04.go
   tags:
   - {register: krama-lugu}
@@ -401,7 +434,7 @@ sentences:
   translations:
     en: I (go|come) home at four(| o'clock).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.21
+- id: s.cv04.23
   node: jv.cv04.go
   tags:
   - {register: ngoko-lugu}
@@ -418,7 +451,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) has (gone|come) home.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.22
+- id: s.cv04.24
   node: jv.cv04.go
   tags:
   - {register: krama-lugu}
@@ -435,7 +468,7 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) has (gone|come) home.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.23
+- id: s.cv04.25
   node: jv.cv04.go
   tags:
   - {register: ngoko-lugu}
@@ -453,7 +486,7 @@ sentences:
   translations:
     en: I (walk|am walking) to the market.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.24
+- id: s.cv04.26
   node: jv.cv04.go
   tags:
   - {register: krama-lugu}
@@ -471,7 +504,7 @@ sentences:
   translations:
     en: I (walk|am walking) to the market.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.25
+- id: s.cv04.27
   node: jv.cv04.study
   tags:
   - {register: ngoko-lugu}
@@ -489,7 +522,7 @@ sentences:
   translations:
     en: I study every day.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.26
+- id: s.cv04.28
   node: jv.cv04.study
   tags:
   - {register: krama-lugu}
@@ -507,7 +540,7 @@ sentences:
   translations:
     en: I study every day.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.27
+- id: s.cv04.29
   node: jv.cv04.study
   tags:
   - {register: ngoko-lugu}
@@ -525,7 +558,7 @@ sentences:
   translations:
     en: I (write|am writing) a letter.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.28
+- id: s.cv04.30
   node: jv.cv04.study
   tags:
   - {register: krama-lugu}
@@ -543,7 +576,7 @@ sentences:
   translations:
     en: I (write|am writing) a letter.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.29
+- id: s.cv04.31
   node: jv.cv04.study
   tags:
   - {register: ngoko-lugu}
@@ -562,7 +595,7 @@ sentences:
   translations:
     en: My (younger|little) (brother|sister) is reading the (newspaper|paper).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.30
+- id: s.cv04.32
   node: jv.cv04.study
   tags:
   - {register: krama-lugu}
@@ -580,7 +613,7 @@ sentences:
   translations:
     en: My (younger|little) (brother|sister) is reading the (newspaper|paper).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.31
+- id: s.cv04.33
   node: jv.cv04.study
   tags:
   - {register: ngoko-lugu}
@@ -597,7 +630,7 @@ sentences:
   translations:
     en: What are you writing?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.32
+- id: s.cv04.34
   node: jv.cv04.study
   tags:
   - {register: krama-lugu}
@@ -614,7 +647,7 @@ sentences:
   translations:
     en: What are you writing?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.33
+- id: s.cv04.35
   node: jv.cv04.study
   tags:
   - {register: krama-alus}
@@ -631,7 +664,7 @@ sentences:
   translations:
     en: What are you writing?
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.34
+- id: s.cv04.36
   node: jv.cv04.already
   tags:
   - {register: ngoko-lugu}
@@ -648,7 +681,7 @@ sentences:
   translations:
     en: I (haven't|have not) (bathed|had a bath|taken a bath) yet.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.35
+- id: s.cv04.37
   node: jv.cv04.already
   tags:
   - {register: krama-lugu}
@@ -665,7 +698,7 @@ sentences:
   translations:
     en: I (haven't|have not) (bathed|had a bath|taken a bath) yet.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.36
+- id: s.cv04.38
   node: jv.cv04.already
   tags:
   - {register: ngoko-lugu}
@@ -686,7 +719,7 @@ sentences:
   translations:
     en: I('m| am) going to (take a bath|have a bath|bathe) now.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.37
+- id: s.cv04.39
   node: jv.cv04.already
   tags:
   - {register: krama-lugu}
@@ -707,7 +740,7 @@ sentences:
   translations:
     en: I('m| am) going to (take a bath|have a bath|bathe) now.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.38
+- id: s.cv04.40
   node: jv.cv04.already
   tags:
   - {register: ngoko-lugu}
@@ -725,11 +758,10 @@ sentences:
   translations:
     en: My (father|dad) has (already |)(left|gone( out|)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.39
+- id: s.cv04.41
   node: jv.cv04.already
   tags:
   - {register: krama-lugu}
-  - {register: krama-alus}
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦠꦶꦤ꧀ꦢꦏ꧀꧈"
@@ -743,7 +775,24 @@ sentences:
   translations:
     en: My (father|dad) has (already |)(left|gone( out|)).
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
-- id: s.cv04.40
+- id: s.cv04.42
+  node: jv.cv04.already
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦏꦼꦱꦃ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦏꦼꦱꦃ,
+          lexeme: kesah, readings: {pujl: kesah}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦏꦼꦱꦃ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula sampun kesah.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: sampun, lexeme: sampun}, {surface: kesah, lexeme: kesah}]
+      reverse: Bapak kula sampun kesah.
+  translations:
+    en: My (father|dad) has (already |)(left|gone( out|)).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.cv04.43
   node: jv.cv04.already
   gate: true
   tags:
@@ -762,7 +811,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (wrote|writes|is writing|has written) the letter|The letter (was|is|has been) (written|being written) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv04.41
+- id: s.cv04.44
   node: jv.cv04.already
   gate: true
   tags:
@@ -781,7 +830,7 @@ sentences:
   translations:
     en: ((Sari|Mbak Sari) (wrote|writes|is writing|has written) the letter|The letter (was|is|has been) (written|being written) by (Sari|Mbak Sari)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv04.42
+- id: s.cv04.45
   node: jv.cv04.already
   gate: true
   tags:
@@ -800,7 +849,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (wrote|writes|is writing|has written) the book|The book (was|is|has been) (written|being written) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv04.43
+- id: s.cv04.46
   node: jv.cv04.already
   gate: true
   tags:
@@ -819,7 +868,7 @@ sentences:
   translations:
     en: ((Budi|Mas Budi) (wrote|writes|is writing|has written) the book|The book (was|is|has been) (written|being written) by (Budi|Mas Budi)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv04.44
+- id: s.cv04.47
   node: jv.cv04.already
   gate: true
   tags:
@@ -837,7 +886,7 @@ sentences:
   translations:
     en: (Did you write|Have you written|Are you writing) the letter?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv04.45
+- id: s.cv04.48
   node: jv.cv04.already
   gate: true
   tags:
@@ -859,7 +908,7 @@ sentences:
   translations:
     en: The (clock|watch) is in my (room|bedroom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.cv04.46
+- id: s.cv04.49
   node: jv.cv04.already
   gate: true
   tags:

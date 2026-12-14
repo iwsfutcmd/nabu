@@ -4070,6 +4070,10 @@ export interface Allomorph {
    */
   readonly prefix?: string;
   /**
+   * true: a reduplication (jv's dwilingga): the word as made inside this lexeme is written again on its side, `form` (a hyphen) between the copy and the word (mlaku, mloka-mlaku: the copy's vowels changed by rewrites that read the hyphen). Needs `form`.
+   */
+  readonly copy?: true;
+  /**
    * true: where its conditions hold the lexeme has no form, and the word cannot be made (a defective paradigm: a plural-only noun's singular, an adjective with no comparative). No `form`, `prefix` or `free`.
    */
   readonly none?: true;
