@@ -192,7 +192,7 @@ describe("script track: aksara Jawa (jv)", () => {
   };
   const lettersOf = (word: string): readonly string[] => wordOf(word).letters;
 
-  it("has ten alphabet nodes in aksara, the last four the 22 pasangan, each taught on a bare ꦏ", () => {
+  it("has eleven alphabet nodes in aksara: four of the 22 pasangan, each taught on a bare ꦏ, then the swara", () => {
     expect(track.map((n) => n.node.id)).toEqual([
       "jv.abc.letters-1",
       "jv.abc.letters-2",
@@ -204,9 +204,10 @@ describe("script track: aksara Jawa (jv)", () => {
       "jv.abc.pasangan-2",
       "jv.abc.pasangan-3",
       "jv.abc.pasangan-4",
+      "jv.abc.swara",
     ]);
     expect(track.every((n) => n.node.alphabet.orthography === "jv-Java/simplified")).toBe(true);
-    const pasangan = track.slice(6).flatMap((n) => n.node.alphabet.letters);
+    const pasangan = track.slice(6, 10).flatMap((n) => n.node.alphabet.letters);
     expect(pasangan).toHaveLength(22);
     expect(pasangan.every((l) => surfaceOf(l.text).startsWith("ꦏ꧀"))).toBe(true);
     expect(pasangan.map((l) => [surfaceOf(l.text), surfaceOf(l.latin)])).toContainEqual(["ꦏ꧀ꦧ", "k-ba"]);
@@ -227,7 +228,7 @@ describe("script track: aksara Jawa (jv)", () => {
 
   it("asks a pasangan among pasangan, never among plain letters it would stand out from (P2)", () => {
     // ICU reads ꦏ꧀ꦧ as one grapheme cluster, as long as ꦧ: only the node's own letters keep k-ba among its kind.
-    for (const n of track.slice(6)) {
+    for (const n of track.slice(6, 10)) {
       for (const seed of [1, 2, 3, 4, 5]) {
         const session = plan(jv, emptyLearnerState(), { mode: "lesson", node: n.node.id }, { now: NOW, seed });
         for (const ex of session.exercises) {

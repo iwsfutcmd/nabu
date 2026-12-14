@@ -30,8 +30,8 @@ export type WhereSaid =
 /** A lexeme said elsewhere for the same meaning (its concept's), as the dialog lists it. */
 export interface Counterpart {
   readonly id: string;
-  /** How the course writes it in the orthography asked for (its first form). */
-  readonly text: TaggedText;
+  /** How the course writes it in the orthography asked for (its first form); none for a bound lexeme (-ipun), shown by its meaning. */
+  readonly text: TaggedText | undefined;
   /** What it means, in the support language. */
   readonly meaning: TaggedText | undefined;
   readonly where: WhereSaid;
@@ -128,8 +128,8 @@ const compareRanks = (a: readonly number[], b: readonly number[]): number => {
 };
 
 /**
- * The words said elsewhere for what a lexeme means (ADR 0177): the other lexemes of its concept that the
- * course writes in `orthography`, each with where it is said, in the language's order of where words are
+ * The words said elsewhere for what a lexeme means (ADR 0177): the other lexemes of its concept, each as the
+ * course writes it in `orthography` (a bound lexeme that writes nothing alone by its meaning) and where it is said, in the language's order of where words are
  * said (Javanese: ngoko, krama, krama inggil, krama andhap), then by id. Empty where it has no concept, or
  * its concept no other lexeme.
  */
@@ -141,7 +141,8 @@ export const counterparts = (course: CourseView, id: string, orthography: string
   const ranked = others.map((l) => ({ l, rank: rankOf(course, l) })).sort((a, b) => compareRanks(a.rank, b.rank) || (a.l.id < b.l.id ? -1 : a.l.id > b.l.id ? 1 : 0));
   return ranked.flatMap(({ l }) => {
     const text = l.forms?.[orthography]?.[0];
+    const meaning = l.gloss?.[course.supportKey];
     const where = whereSaid(course, l.id);
-    return text === undefined || where === undefined ? [] : [{ id: l.id, text, meaning: l.gloss?.[course.supportKey], where }];
+    return (text === undefined && meaning === undefined) || where === undefined ? [] : [{ id: l.id, text, meaning, where }];
   });
 };

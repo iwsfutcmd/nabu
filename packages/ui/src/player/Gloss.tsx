@@ -243,11 +243,10 @@ const Counterparts = ({ entry, named, ruby, marks }: { readonly entry: EntryWher
       <GlossList>
         {entry.others.map((other) => (
           <div key={other.id} className={styles.glossEntry} data-gloss-counterpart={other.id}>
-            <dt>
-              <T text={other.text} ruby={ruby} marks={marks} />
-            </dt>
+            {/* A bound lexeme that writes nothing alone (-ipun) is shown by its meaning, which names it. */}
+            <dt>{other.text !== undefined ? <T text={other.text} ruby={ruby} marks={marks} /> : other.meaning !== undefined && <T text={other.meaning} />}</dt>
             <dd>
-              {other.meaning !== undefined && <T text={other.meaning} />}
+              {other.text !== undefined && other.meaning !== undefined && <T text={other.meaning} />}
               <WhereNote where={other.where} />
             </dd>
           </div>

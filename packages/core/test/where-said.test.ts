@@ -39,7 +39,7 @@ describe("where a word is said (ADR 0177)", () => {
     const eat = counterparts(jv, "lexeme:nedha", jv.orthography);
     expect(eat.map((c) => c.id)).toEqual(["lexeme:mangan", "lexeme:dhahar"]);
     expect(eat.map((c) => name(c.where))).toEqual(["ngoko", "krama inggil"]);
-    expect(eat[0]?.text.orthography).toBe(jv.orthography);
+    expect(eat[0]?.text?.orthography).toBe(jv.orthography);
     const say = counterparts(jv, "lexeme:kandha", jv.orthography);
     expect(say.map((c) => c.id)).toEqual(["lexeme:criyos", "lexeme:ngendika", "lexeme:matur"]);
     expect(counterparts(jv, "lexeme:rayi", jv.orthography).map((c) => [c.id, name(c.where)])).toEqual([["lexeme:adhi", "anywhere"]]);
