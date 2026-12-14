@@ -1,5 +1,5 @@
 {
-  "$comment": "Projections (ADR 0148; docs/migration-design.md, 'Stages 5 and 6'): what a spelling says, read forwards off its letters by the profile's stated correspondences (sound-read), two spellings compared by sound (sound-compare: same, free, and the places they differ), a word's other spellings of its sound (sound-spellings); and a reading scheme's relation to the spelling it annotates (reading-spells, by dynamic programming), the pieces a script leaves open (reading-variants) and minimal ruby (reading-open). Profiles: es-Latn/standard (Cuban: seseo, yeísmo, b/v, silent h, stress), fa-Arab/standard (ADR 0142's sets); schemes: schluessel (of chg-Arab/standard), tiberian (of hbo-Hebr/tiberian's consonantal text, its points ignored),pinyin and baxter (sets only).",
+  "$comment": "Projections (ADR 0148; docs/migration-design.md, 'Stages 5 and 6'): what a spelling says, read forwards off its letters by the profile's stated correspondences (sound-read), two spellings compared by sound (sound-compare: same, free, and the places they differ), a word's other spellings of its sound (sound-spellings); and a reading scheme's relation to the spelling it annotates (reading-spells, by dynamic programming), the pieces a script leaves open (reading-variants) and minimal ruby (reading-open). Profiles: es-Latn/standard (Cuban: seseo, yeísmo, b/v, silent h, stress), fa-Arab/standard (ADR 0142's sets), jv-Latn/pujl (an [ɔ] by what follows it, `rest`); schemes: schluessel (of chg-Arab/standard), tiberian (of hbo-Hebr/tiberian's consonantal text, its points ignored),pinyin and baxter (sets only).",
   "vectors": [
     {
       "id": "projection/es/b-v",
@@ -3703,6 +3703,204 @@
         ]
       },
       "note": "A split sign is a unit alone; what follows it in its cluster (the anusvara) is a unit after it."
+    },
+    {
+      "id": "projection/jv/penult/apa-opo",
+      "op": "sound-compare",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "expected": "apa",
+        "typed": "opo"
+      },
+      "expected": {
+        "same": true,
+        "sounds": true,
+        "free": false,
+        "differs": [
+          {
+            "expected": "a",
+            "typed": "o",
+            "rule": "ɔ",
+            "kind": "fixed",
+            "note": "sound-alike"
+          },
+          {
+            "expected": "a",
+            "typed": "o",
+            "rule": "ɔ",
+            "kind": "fixed",
+            "note": "sound-alike"
+          }
+        ]
+      },
+      "note": "apa is [ɔpɔ]: the a before a last syllable said [ɔ] is [ɔ] too (the `rest` context), so opo is the right sound with the wrong letter twice over: orthographic."
+    },
+    {
+      "id": "projection/jv/penult/kanca-konco",
+      "op": "sound-compare",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "expected": "kanca",
+        "typed": "konco"
+      },
+      "expected": {
+        "same": true,
+        "sounds": true,
+        "free": false,
+        "differs": [
+          {
+            "expected": "a",
+            "typed": "o",
+            "rule": "ɔ",
+            "kind": "fixed",
+            "note": "sound-alike"
+          },
+          {
+            "expected": "a",
+            "typed": "o",
+            "rule": "ɔ",
+            "kind": "fixed",
+            "note": "sound-alike"
+          }
+        ]
+      },
+      "note": "A closed syllable before the last: kanca [kɔɲcɔ], two consonants in `rest`."
+    },
+    {
+      "id": "projection/jv/penult/apane-opane",
+      "op": "sound-compare",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "expected": "apané",
+        "typed": "opané"
+      },
+      "expected": {
+        "same": false,
+        "sounds": false,
+        "free": false,
+        "differs": []
+      },
+      "note": "Before a suffix the a is [a] again: no [ɔ] after it, so opané is another sound."
+    },
+    {
+      "id": "projection/jv/penult/sega-sego",
+      "op": "sound-compare",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "expected": "sega",
+        "typed": "sego"
+      },
+      "expected": {
+        "same": true,
+        "sounds": true,
+        "free": false,
+        "differs": [
+          {
+            "expected": "a",
+            "typed": "o",
+            "rule": "ɔ",
+            "kind": "fixed",
+            "note": "sound-alike"
+          }
+        ]
+      },
+      "note": "The last a alone: sega's e is no a."
+    },
+    {
+      "id": "projection/jv/read/wanita",
+      "op": "sound-read",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "text": "wanita"
+      },
+      "expected": {
+        "sites": [
+          {
+            "says": "w",
+            "written": "w"
+          },
+          {
+            "says": "a",
+            "written": "a"
+          },
+          {
+            "says": "n",
+            "written": "n"
+          },
+          {
+            "says": "i",
+            "written": "i"
+          },
+          {
+            "says": "t",
+            "written": "t"
+          },
+          {
+            "says": "ɔ",
+            "written": "a",
+            "rule": "ɔ",
+            "kind": "fixed",
+            "note": "sound-alike"
+          }
+        ]
+      },
+      "note": "Only the syllable right before the last: wanita's first a is [a] (a vowel stands between)."
+    },
+    {
+      "id": "projection/jv/read/segara",
+      "op": "sound-read",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "text": "segara"
+      },
+      "expected": {
+        "sites": [
+          {
+            "says": "s",
+            "written": "s"
+          },
+          {
+            "says": "e",
+            "written": "e"
+          },
+          {
+            "says": "g",
+            "written": "g"
+          },
+          {
+            "says": "ɔ",
+            "written": "a",
+            "rule": "ɔ",
+            "kind": "fixed",
+            "note": "sound-alike"
+          },
+          {
+            "says": "r",
+            "written": "r"
+          },
+          {
+            "says": "ɔ",
+            "written": "a",
+            "rule": "ɔ",
+            "kind": "fixed",
+            "note": "sound-alike"
+          }
+        ]
+      },
+      "note": "segara [səgɔrɔ]: the penult and the last."
+    },
+    {
+      "id": "projection/jv/spellings/apa",
+      "op": "sound-spellings",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "text": "apa"
+      },
+      "expected": [
+        "opa",
+        "apo"
+      ],
+      "note": "One place at a time: opa and apo, never opo (a spelling card offers a letter traded, not two)."
     }
   ]
 }

@@ -7015,6 +7015,16 @@ export interface CorrespondenceContext {
   readonly at?: "start" | "end";
   readonly before?: UnicodeSetPattern12;
   readonly after?: UnicodeSetPattern13;
+  /**
+   * What follows it, to the word's end: letters of each step's set in turn, `min` to `max` of them (one each unless given). Javanese's a said [ɔ] before a last syllable said so: a consonant or more, then a or o.
+   *
+   * @minItems 1
+   */
+  readonly rest?: readonly {
+    readonly set: UnicodeSetPattern;
+    readonly min?: number;
+    readonly max?: number;
+  }[];
 }
 export interface SoundFromSpelling {
   readonly from: "spelling";

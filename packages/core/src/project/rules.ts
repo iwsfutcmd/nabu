@@ -57,6 +57,15 @@ export interface Rule {
   readonly at?: "start" | "end" | undefined;
   readonly before?: ReadonlySet<string> | undefined;
   readonly after?: ReadonlySet<string> | undefined;
+  /** What follows it to the word's end, step by step (the context's `rest`). */
+  readonly rest?: readonly RestStep[] | undefined;
+}
+
+/** One step of a `rest` context: `min` to `max` letters of `set`. */
+export interface RestStep {
+  readonly set: ReadonlySet<string>;
+  readonly min: number;
+  readonly max: number;
 }
 
 export interface RuleOptions {
@@ -102,6 +111,12 @@ export const compileRules = (list: readonly Correspondence[], options: RuleOptio
         at: c.when?.at,
         before: setOf(c.when?.before, options.written),
         after: setOf(c.when?.after, options.written),
+        rest: c.when?.rest?.map((step): RestStep => {
+          const min = step.min ?? 1;
+          const max = step.max ?? (step.min === undefined ? 1 : Number.POSITIVE_INFINITY);
+          if (max < min) throw new Error(`a step of rest has max ${max} below min ${min}`);
+          return { set: setOf(step.set, options.written) as ReadonlySet<string>, min, max };
+        }),
       });
     } catch (e) {
       errors.push(`correspondence ${index + 1}: ${(e as Error).message}`);
@@ -122,7 +137,22 @@ export const holds = (rule: Rule, units: readonly string[], start: number, end: 
     const prev = start > 0 ? units[start - 1] : undefined;
     if (prev === undefined || !rule.after.has(prev)) return false;
   }
+  if (rule.rest !== undefined && !restHolds(rule.rest, units, end)) return false;
   return true;
+};
+
+/** Whether `units` from `start` to their end are `steps` in turn (each its `min` to `max` letters). */
+const restHolds = (steps: readonly RestStep[], units: readonly string[], start: number): boolean => {
+  const from = (step: number, at: number): boolean => {
+    const current = steps[step];
+    if (current === undefined) return at === units.length;
+    // Take as many of this step's letters as it allows, then give them back one by one.
+    let most = 0;
+    while (most < current.max && at + most < units.length && current.set.has(units[at + most] as string)) most++;
+    for (let n = most; n >= current.min; n--) if (from(step + 1, at + n)) return true;
+    return false;
+  };
+  return from(0, start);
 };
 
 /** Whether `units` from `start` begin with `want`. */

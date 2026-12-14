@@ -79,6 +79,9 @@ iPlusOne: 2
 # `mms_text`): which e it says is its own guess. The round trip is not run (`--no-check`): Whisper's Javanese is too
 # weak to judge it. REVIEW: every clip waits for a listener in the audio check (#/jv/jv-Latn.pujl/audio).
 audio:
+  # ADR 0091: the owner, 2026-12-14, on listening: "I think the audio isn't good enough to call 'good'. we're gonna need to
+  # mark it iffy". Its clips play where the text is shown; no exercise relies on hearing them.
+  quality: iffy
   voices:
   - id: mms
     provider: mms

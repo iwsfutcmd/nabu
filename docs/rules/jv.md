@@ -45,7 +45,7 @@ nasal prefix makes of it (mangan). language.yaml's `notation` names the vowels V
   halves are each spelled and written together; the root's last consonant is written twice before a suffix that begins
   with a vowel (KAJ pp. 39-51: omahé ꦲꦺꦴꦩꦃꦲꦺ, tulisan ꦠꦸꦭꦶꦱ꧀ꦱꦤ꧀; ng twice as nga, never ga); -a after a vowel is ha; a
   vowel that begins a word is ha (aku ꦲꦏꦸ), and so is a nasal before a stop there (ndadi ꦲꦤ꧀ꦢꦢꦶ); vowels in a row are
-  joined by ha after a, ya after i é è, wa after u o (kaé ꦏꦲꦺ); each consonant is its letter (f, v and z with cecak telu);
+  joined by ha after a and the pepet, ya after i é è, wa after u o (kaé ꦏꦲꦺ, keombé ꦏꦼꦲꦺꦴꦩ꧀ꦧꦺ); each consonant is its letter (f, v and z with cecak telu);
   re is keret after a consonant and pa cerek elsewhere, le la with pepet after one and nga lelet elsewhere; h, r and ng
   that close a syllable are wignyan, layar and cecak; r and y after a consonant are cakra and pengkal; a consonant with
   no vowel takes pangkon (the font draws the next letter as its pasangan); the vowels are their sandhangan, a nothing.
@@ -163,4 +163,9 @@ lugu and ngoko alus keep that honour is REVIEW (the course keeps it).
   ka- and -in- with a suffix, and -an as a rule (each -an noun is listed). A sentence that needs one waits for it. Which
   verbs are `salin-swara`, and which take ke-, ka- or -in- in use, are Claude's reading of Wedhawati et al. and Robson &
   Wibisono's headwords: REVIEW.
-- Tradisional (murda, mahaprana, swara: ADR 0174's question 2) has no profile.
+- Tradisional (murda, mahaprana: ADR 0174's question 1) has no profile. The swara are not Tradisional's alone (the
+  owner, 2026-12-14): Simplified writes them too, for a loan's or a name's vowel with no consonant before it (KAJ pp.
+  6-7, 25). Which words take one no rule says: the lexical form marks the vowel with ˆ (U+02C6, as the owner's
+  transforms read it: ˆAmérika, ˆInggris, maˆaf), which jv-Java/simplified writes as its swara (ꦄ ꦆ ꦈ ꦌ ꦎ, ꦄꦼ for a
+  pepet) and jv-Latn/pujl leaves out; a Javanese word keeps ha. The course's are Amérika, Inggris, Indonésia, Éropah,
+  Oktober and Umar (u15, and the alphabet track's last node), the words transliterasi-jawa's texts write so.

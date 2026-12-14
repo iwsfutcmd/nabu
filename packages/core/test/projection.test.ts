@@ -62,6 +62,13 @@ describe("the statement compiles", () => {
       { says: "b", written: "b" },
     ]);
   });
+  it("reads a `rest` context to the word's end, step by step", () => {
+    const rest = [{ set: "[b-d]", min: 0, max: 2 }, { set: "[a o]" }];
+    const r = compileProjection({ ...base, sound: { from: "spelling" }, correspondences: [{ says: "X", written: ["a"], kind: "fixed", when: { rest } }] }, (t) => t, "es");
+    const says = (w: string): string => (r.ok && r.value?.from === "spelling" ? r.value.read(w).sites.map((x) => x.says).join("") : "");
+    // No consonant (min 0), one, two: the a reads X; three (past max), a vowel between, or nothing after: itself.
+    expect(["aa", "aba", "abco", "abcda", "abia", "a", "aab"].map(says)).toEqual(["Xa", "Xba", "Xbco", "abcda", "abia", "a", "aab"]);
+  });
   it("in every scheme", () => {
     for (const s of readingSchemes()) expect(() => compileReadingProjection(s)).not.toThrow();
     expect(() => compileReadingProjection({ id: "x", names: { en: { scheme: "x" } }, language: "und", correspondences: [{ says: "", written: [""], kind: "fixed" }] } as unknown as ReadingScheme)).toThrow(/says nothing/);

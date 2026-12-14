@@ -3,7 +3,8 @@
 # Wibisono, Javanese-English Dictionary (2002); every line REVIEW. docs/rules/jv.md says how it was built.
 #
 # A lexical form is the word as it is said in PUJL's letters (é, è and e as PUJL writes them; dh, th, ny, ng one
-# sound each), + where a suffix or prefix joins inside a word, - between the halves of a doubled word. A verb cited in
+# sound each), + where a suffix or prefix joins inside a word, - between the halves of a doubled word, ˆ (U+02C6)
+# before a loan's or a name's vowel that aksara write as its swara (ˆInggris ꦆꦁꦒꦿꦶꦱ꧀; KAJ pp. 6-7, 25). A verb cited in
 # the active voice is stored as its base (pangan) with `citation: {Voice: Act}`: its lemma is the base with the nasal
 # prefix (mangan), which merges onto it as the lexeme `av`. Profiles' `spell` write a form in aksara (jv-Java,
 # Simplified) and in Latin (jv-Latn, PUJL).
@@ -91,6 +92,9 @@ labels:
 - {feats: {Person: '1', Voice: Pass}, gloss: {en: 'done by me: dak- (dakwaca)'}, notes: {en: 'Ngoko: bukuné dakwaca, I read the book (the book I read).'}}
 - {feats: {Person: '2', Voice: Pass}, gloss: {en: 'done by you: kok- (kokwaca)'}, notes: {en: 'Ngoko: bukuné kokwaca, you read the book.'}}
 - {feats: {Mood: Imp}, gloss: {en: 'a command: -a (ngoko)'}, notes: {en: 'mangana, eat!; tukua, buy!; turua, go to sleep! Ngoko only: krama says mangga with the passive (mangga dipundhahar).'}}
+- {feats: {Mood: Imp, Voice: Act}, gloss: {en: 'a command: -a (ngoko)'}}
+- {feats: {Mood: Irr, Voice: Act}, gloss: {en: 'would, even if: -a (ngoko)'}}
+- {feats: {Aspect: Iter, Voice: Act}, gloss: {en: 'over and over: a doubled verb (mloka-mlaku, bola-bali)'}}
 - {feats: {Mood: Imp, Voice: Pass}, gloss: {en: 'a command about the thing done: -en, -nen (ngoko)'}, notes: {en: 'panganen, eat it!; wacanen, read it!; tulisana, write on it!; tukokna, buy it for me! With no prefix; ngoko only.'}}
 - {feats: {Mood: Irr}, gloss: {en: 'would, even if: -a (ngoko)'}, notes: {en: 'yèn aku ngertia, had I known; senajan udana, even if it rains. The command''s -a is the same suffix; krama says the verb as it is.'}}
 - {feats: {Mood: Pot, Voice: Pass}, gloss: {en: 'happens to it: ke- (kegawa, kecekel)'}, notes: {en: 'What happens to the thing, unmeant or as it can: dompété kegawa, the wallet got taken along; maling kecekel, the thief was caught.'}}

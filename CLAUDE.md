@@ -998,7 +998,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   aksara is graded word by word (ADR 0174, `unitKind: "word"`): what the learner typed, run together or spaced, is cut
   into the closest accepted answer's words (core `cutIntoWords`), never by a dictionary; a slip is counted in code
   points (`typo.unit: code-points`). Show an answer again with `unitJoiner` (no spaces). Never write aksara by hand:
-  the generator spells it through core and checks it against the transliterator.
+  the generator spells it through core and checks it against the transliterator. The swara are Simplified's too (the
+  owner, 2026-12-14): a loan's or a name's vowel with no consonant before it is marked ˆ in its lexical form (as the
+  owner's transforms read it: ˆInggris ꦆꦁꦒꦿꦶꦱ꧀), which jv-Latn leaves out; a Javanese word keeps ha.
 - Speech levels (ADR 0175): the four are language.yaml's `registers` (ngoko-lugu, ngoko-alus, krama-lugu,
   krama-alus); a lexeme's `Polite` (Infm, Form, Elev, Humb) says where it is said (`scopes`), a bound lexeme's
   `scope` likewise, and lexemes differing only in level share a `concept` (mangan, nedha, dhahar). A sentence is

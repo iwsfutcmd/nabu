@@ -200,7 +200,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):g",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):w",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:a"
@@ -500,7 +500,7 @@
     "spelling": "ꦢꦶꦥꦸꦤ꧀ꦮꦲꦺꦴꦱ꧀",
     "alternatives": [],
     "atoms": [
-     "spell:jv-Java/simplified|find={V};after=a",
+     "spell:jv-Java/simplified|find={V};after=[ae]",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):d",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):p",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
@@ -549,7 +549,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):d",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:i",
      "spell:jv-Java/simplified|find={V}:u",
      "spell:jv-Java/simplified|find={V}:u",
@@ -703,7 +703,7 @@
     "spelling": "ꦮꦲꦺꦴꦱ꧀",
     "alternatives": [],
     "atoms": [
-     "spell:jv-Java/simplified|find={V};after=a",
+     "spell:jv-Java/simplified|find={V};after=[ae]",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):w",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):s",
@@ -768,6 +768,46 @@
    "note": "u15: Dhuwité kegawa. ke-: done by accident (Wedhawati et al. 2001)."
   },
   {
+   "id": "spell/jv/script/verb/ke/before-vowel",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Java/simplified",
+    "form": "ke+ombé",
+    "expected": "ꦏꦼꦲꦺꦴꦩ꧀ꦧꦺ"
+   },
+   "expected": {
+    "spelling": "ꦏꦼꦲꦺꦴꦩ꧀ꦧꦺ",
+    "alternatives": [],
+    "atoms": [
+     "spell:jv-Java/simplified|find={V};after=[ae]",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):k",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):m",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):b",
+     "spell:jv-Java/simplified|find={V}:e",
+     "spell:jv-Java/simplified|find={V}:o",
+     "spell:jv-Java/simplified|find={V}:é"
+    ],
+    "expected": "spelling"
+   },
+   "note": "A paradigm cell (the gloss dialog's forms): ha between the pepet and a vowel, as the aksara texts write kěhamanan, kěhuntuṅan."
+  },
+  {
+   "id": "spell/jv/latin/verb/ke/before-vowel",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Latn/pujl",
+    "form": "ke+ombé",
+    "expected": "keombé"
+   },
+   "expected": {
+    "spelling": "keombé",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A paradigm cell (the gloss dialog's forms): ha between the pepet and a vowel, as the aksara texts write kěhamanan, kěhuntuṅan."
+  },
+  {
    "id": "spell/jv/script/verb/ka/formal",
    "op": "spell",
    "args": {
@@ -818,13 +858,13 @@
     "spelling": "ꦏꦲꦸꦤ꧀ꦢꦁ",
     "alternatives": [],
     "atoms": [
-     "spell:jv-Java/simplified|find={V};after=a",
+     "spell:jv-Java/simplified|find={V};after=[ae]",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):k",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):d",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:u",
      "spell:jv-Java/simplified|find={V}:a"
@@ -940,7 +980,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):r",
-     "spell:jv-Java/simplified|find=ꦫ;before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦫ;before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:i",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:a"
@@ -1145,8 +1185,8 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):s",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):l",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:o",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:a",
@@ -1273,10 +1313,10 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):g",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
-     "spell:jv-Java/simplified|find=ꦲ;before=({K}|ꦉ|ꦊ|$)",
-     "spell:jv-Java/simplified|find=ꦲ;before=({K}|ꦉ|ꦊ|$)",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦲ;before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦲ;before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:u",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:u",
@@ -1300,6 +1340,238 @@
     "expected": "spelling"
    },
    "note": "u15 (a gate): Adhiku lunggah-lungguh (Robson & Wibisono 2002)."
+  },
+  {
+   "id": "spell/jv/script/name/swara-a",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Java/simplified",
+    "form": "ˆAmérika",
+    "expected": "ꦄꦩꦺꦫꦶꦏ"
+   },
+   "expected": {
+    "spelling": "ꦄꦩꦺꦫꦶꦏ",
+    "alternatives": [],
+    "atoms": [
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):m",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):r",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):k",
+     "spell:jv-Java/simplified|find={V}:é",
+     "spell:jv-Java/simplified|find={V}:i",
+     "spell:jv-Java/simplified|find={V}:a"
+    ],
+    "expected": "spelling"
+   },
+   "note": "u15: Aku saka Amérika. A loan's first vowel is its swara (ˆ in the form; KAJ pp. 6-7, 25), where aku takes ha."
+  },
+  {
+   "id": "spell/jv/latin/name/swara-a",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Latn/pujl",
+    "form": "ˆAmérika",
+    "expected": "Amérika"
+   },
+   "expected": {
+    "spelling": "Amérika",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "u15: Aku saka Amérika. A loan's first vowel is its swara (ˆ in the form; KAJ pp. 6-7, 25), where aku takes ha."
+  },
+  {
+   "id": "spell/jv/script/name/swara-i",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Java/simplified",
+    "form": "ˆInggris",
+    "expected": "ꦆꦁꦒꦿꦶꦱ꧀"
+   },
+   "expected": {
+    "spelling": "ꦆꦁꦒꦿꦶꦱ꧀",
+    "alternatives": [],
+    "atoms": [
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):g",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):r",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):s",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦫ;after={K};before={V}",
+     "spell:jv-Java/simplified|find={V}:i"
+    ],
+    "expected": "spelling"
+   },
+   "note": "u15: sinau basa Inggris. Swara i; the cecak after it as after any vowel."
+  },
+  {
+   "id": "spell/jv/latin/name/swara-i",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Latn/pujl",
+    "form": "ˆInggris",
+    "expected": "Inggris"
+   },
+   "expected": {
+    "spelling": "Inggris",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "u15: sinau basa Inggris. Swara i; the cecak after it as after any vowel."
+  },
+  {
+   "id": "spell/jv/script/name/swara-i-pasangan",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Java/simplified",
+    "form": "ˆIndonésia",
+    "expected": "ꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ"
+   },
+   "expected": {
+    "spelling": "ꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ",
+    "alternatives": [],
+    "atoms": [
+     "spell:jv-Java/simplified|find={V};after=[iéè]",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):d",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):s",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):y",
+     "spell:jv-Java/simplified|find={V}:o",
+     "spell:jv-Java/simplified|find={V}:é",
+     "spell:jv-Java/simplified|find={V}:i",
+     "spell:jv-Java/simplified|find={V}:a"
+    ],
+    "expected": "spelling"
+   },
+   "note": "u15: Umar saka Indonésia."
+  },
+  {
+   "id": "spell/jv/latin/name/swara-i-pasangan",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Latn/pujl",
+    "form": "ˆIndonésia",
+    "expected": "Indonésia"
+   },
+   "expected": {
+    "spelling": "Indonésia",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "u15: Umar saka Indonésia."
+  },
+  {
+   "id": "spell/jv/script/name/swara-u",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Java/simplified",
+    "form": "ˆUmar",
+    "expected": "ꦈꦩꦂ"
+   },
+   "expected": {
+    "spelling": "ꦈꦩꦂ",
+    "alternatives": [],
+    "atoms": [
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):m",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):r",
+     "spell:jv-Java/simplified|find=ꦫ;before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find={V}:a"
+    ],
+    "expected": "spelling"
+   },
+   "note": "u15: Jenengku Umar. Swara u, written at a sentence's start as anywhere."
+  },
+  {
+   "id": "spell/jv/latin/name/swara-u",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Latn/pujl",
+    "form": "ˆUmar",
+    "expected": "Umar"
+   },
+   "expected": {
+    "spelling": "Umar",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "u15: Jenengku Umar. Swara u, written at a sentence's start as anywhere."
+  },
+  {
+   "id": "spell/jv/script/name/swara-e",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Java/simplified",
+    "form": "ˆÉropah",
+    "expected": "ꦌꦫꦺꦴꦥꦃ"
+   },
+   "expected": {
+    "spelling": "ꦌꦫꦺꦴꦥꦃ",
+    "alternatives": [],
+    "atoms": [
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):r",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):p",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
+     "spell:jv-Java/simplified|find=ꦲ;before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find={V}:o",
+     "spell:jv-Java/simplified|find={V}:a"
+    ],
+    "expected": "spelling"
+   },
+   "note": "u15: Swara é (taling's vowel)."
+  },
+  {
+   "id": "spell/jv/latin/name/swara-e",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Latn/pujl",
+    "form": "ˆÉropah",
+    "expected": "Éropah"
+   },
+   "expected": {
+    "spelling": "Éropah",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "u15: Swara é (taling's vowel)."
+  },
+  {
+   "id": "spell/jv/script/name/swara-o",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Java/simplified",
+    "form": "ˆOktober",
+    "expected": "ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ"
+   },
+   "expected": {
+    "spelling": "ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ",
+    "alternatives": [],
+    "atoms": [
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):k",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):t",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):b",
+     "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):r",
+     "spell:jv-Java/simplified|find=ꦫ;before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find={V}:o",
+     "spell:jv-Java/simplified|find={V}:e"
+    ],
+    "expected": "spelling"
+   },
+   "note": "u15: Swara o (taling tarung's vowel)."
+  },
+  {
+   "id": "spell/jv/latin/name/swara-o",
+   "op": "spell",
+   "args": {
+    "profile": "jv-Latn/pujl",
+    "form": "ˆOktober",
+    "expected": "Oktober"
+   },
+   "expected": {
+    "spelling": "Oktober",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "u15: Swara o (taling tarung's vowel)."
   },
   {
    "id": "spell/jv/script/noun/e/after-vowel",
@@ -1394,7 +1666,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):c",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:u",
      "spell:jv-Java/simplified|find={V}:i",
      "spell:jv-Java/simplified|find={V}:é"
@@ -1434,7 +1706,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):t",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
-     "spell:jv-Java/simplified|find=ꦲ;before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦲ;before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:è",
      "spell:jv-Java/simplified|find={V}:é"
     ],
@@ -1905,7 +2177,7 @@
     "spelling": "ꦱꦲꦶꦏꦶ",
     "alternatives": [],
     "atoms": [
-     "spell:jv-Java/simplified|find={V};after=a",
+     "spell:jv-Java/simplified|find={V};after=[ae]",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):s",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):k",
@@ -2079,7 +2351,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):w",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):k",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):k",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:è",
@@ -2214,7 +2486,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):ng",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):g",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:u",
      "spell:jv-Java/simplified|find={V}:o",
      "spell:jv-Java/simplified|find={V}:i"
@@ -2589,7 +2861,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):k",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
      "spell:jv-Java/simplified|find=ꦫe",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:i",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:e"
@@ -2674,8 +2946,8 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):g",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):h",
-     "spell:jv-Java/simplified|find=ꦲ;before=({K}|ꦉ|ꦊ|$)",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦲ;before=({K}|{S}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:a",
@@ -2716,7 +2988,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):r",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):s",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
-     "spell:jv-Java/simplified|find=ꦫ;before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦫ;before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:i",
      "spell:jv-Java/simplified|find={V}:a",
      "spell:jv-Java/simplified|find={V}:i"
@@ -3072,7 +3344,7 @@
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):g",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
      "spell:jv-Java/simplified|find=(dh|th|ny|ng|[hncrkdtswlpjymgbfvz]):n",
-     "spell:jv-Java/simplified|find=ꦔ;after=({V}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|ꦉ|ꦊ|$)",
+     "spell:jv-Java/simplified|find=ꦔ;after=({V}|{S}|ꦉ|ꦊ|ꦽ|ꦼ);before=({K}|{S}|ꦉ|ꦊ|$)",
      "spell:jv-Java/simplified|find={V}:u",
      "spell:jv-Java/simplified|find={V}:o",
      "spell:jv-Java/simplified|find={V}:a",

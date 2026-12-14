@@ -1349,6 +1349,21 @@
         "after": {
           "description": "The letter right before it is one of these (never at the word's start).",
           "$ref": "#/$defs/UnicodeSetPattern"
+        },
+        "rest": {
+          "description": "What follows it, to the word's end: letters of each step's set in turn, `min` to `max` of them (one each unless given). Javanese's a said [ɔ] before a last syllable said so: a consonant or more, then a or o.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["set"],
+            "additionalProperties": false,
+            "properties": {
+              "set": { "$ref": "#/$defs/UnicodeSetPattern" },
+              "min": { "type": "integer", "minimum": 0 },
+              "max": { "type": "integer", "minimum": 1 }
+            }
+          }
         }
       }
     },

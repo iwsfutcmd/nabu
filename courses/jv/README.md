@@ -67,8 +67,8 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
 - **Course:** `id: jv`, target `jv-Java-ID`, orthographies `jv-Java/simplified` (first) and `jv-Latn/pujl`, support
   `en`, lexicon `jv`, `registers` the four levels. `iPlusOne: 2`, `wordParts: true`, `consistentReadings: true`;
   `facets` recognize, produce, read-script and write-script (no clips yet).
-- **Aksara** (`jv-Java/simplified`, profiles/jv-Java.simplified.yaml): Simplified's twenty letters, no murda, mahaprana
-  or swara. The source writes U+200B between words (`segmentation.wordMark`): the compiler checks them and drops them
+- **Aksara** (`jv-Java/simplified`, profiles/jv-Java.simplified.yaml): Simplified's twenty letters and the swara of loans
+  and names (Amérika ꦄꦩꦺꦫꦶꦏ, Inggris ꦆꦁꦒꦿꦶꦱ꧀: ˆ before the vowel in the lexical form), no murda or mahaprana. The source writes U+200B between words (`segmentation.wordMark`): the compiler checks them and drops them
   from texts, so no learner sees one (they would keep the font from joining a word's last pangkon to the next word's
   pasangan); the accept sets keep them, the words a typed answer is graded by (ADR 0174: an answer typed with or without
   spaces is cut into the words of the accepted answer it is closest to). A ZWNJ where KAJ keeps a third tier from a

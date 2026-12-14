@@ -3741,6 +3741,16 @@ class SpellAlternative(BaseModel):
     to: str
 
 
+class RestItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    set: UnicodeSetPattern
+    min: Annotated[int | None, Field(ge=0)] = None
+    max: Annotated[int | None, Field(ge=1)] = None
+
+
 class CorrespondenceContext(BaseModel):
     """
     Where a correspondence holds, tested on the written side. Every key given must hold.
@@ -3761,6 +3771,13 @@ class CorrespondenceContext(BaseModel):
         UnicodeSetPattern | None,
         Field(
             description="The letter right before it is one of these (never at the word's start)."
+        ),
+    ] = None
+    rest: Annotated[
+        list[RestItem] | None,
+        Field(
+            description="What follows it, to the word's end: letters of each step's set in turn, `min` to `max` of them (one each unless given). Javanese's a said [ɔ] before a last syllable said so: a consonant or more, then a or o.",
+            min_length=1,
         ),
     ] = None
 

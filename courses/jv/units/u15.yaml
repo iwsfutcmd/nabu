@@ -32,6 +32,16 @@ nodes:
 - id: jv.u15.forothers
   kind: lesson
   introduces: []
+- id: jv.u15.abroad
+  kind: lesson
+  introduces:
+  - lexeme:amerika
+  - lexeme:inggris
+  - lexeme:umar
+  - lexeme:indonesia
+  - lexeme:basa
+  - lexeme:eropah
+  - lexeme:oktober
 - {id: jv.u15.story, kind: story}
 sentences:
 - id: s.u15.1
@@ -331,9 +341,9 @@ sentences:
   - {register: ngoko-alus}
   forms:
     jv-Java/simplified:
-      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦧꦺꦴꦭꦧꦭꦶ꧉"
-      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦧꦺꦴꦭꦧꦭꦶ, lexemes: [{lexeme: dwi}, {lexeme: bali, base: true}], readings: {pujl: bola-bali}}]
-      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦧꦺꦴꦭꦧꦭꦶ꧉"
+      text: "ꦝꦺꦮꦺꦏ꧀ꦏꦺ\u200bꦧꦺꦴꦭꦧꦭꦶ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏ꧀ꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦧꦺꦴꦭꦧꦭꦶ, lexemes: [{lexeme: dwi}, {lexeme: bali, base: true}], readings: {pujl: bola-bali}}]
+      reverse: "ꦝꦺꦮꦺꦏ꧀ꦏꦺ\u200bꦧꦺꦴꦭꦧꦭꦶ꧉"
     jv-Latn/pujl:
       text: Dhèwèké bola-bali.
       tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: bola-bali, lexemes: [{lexeme: dwi}, {lexeme: bali, base: true}]}]
@@ -883,7 +893,219 @@ sentences:
     en: (Father|Dad) (carries|is carrying|carried|takes|took) the bag for my friend.
   provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
 - id: s.u15.49
-  node: jv.u15.forothers
+  node: jv.u15.abroad
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦱꦏ\u200bꦄꦩꦺꦫꦶꦏ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦱꦏ, lexeme: saka, readings: {pujl: saka}}, {surface: ꦄꦩꦺꦫꦶꦏ, lexeme: amerika, readings: {pujl: Amérika}}]
+      reverse: "ꦲꦏꦸ\u200bꦱꦏ\u200bꦄꦩꦺꦫꦶꦏ꧉"
+    jv-Latn/pujl:
+      text: Aku saka Amérika.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: saka, lexeme: saka}, {surface: Amérika, lexeme: amerika}]
+      reverse: Aku saka Amérika.
+  translations:
+    en: (I'm|I am) from America.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.50
+  node: jv.u15.abroad
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦏꦶꦁ\u200bꦄꦩꦺꦫꦶꦏ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦏꦶꦁ, lexeme: saking, readings: {pujl: saking}}, {surface: ꦄꦩꦺꦫꦶꦏ, lexeme: amerika, readings: {pujl: Amérika}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦏꦶꦁ\u200bꦄꦩꦺꦫꦶꦏ꧉"
+    jv-Latn/pujl:
+      text: Kula saking Amérika.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: saking, lexeme: saking}, {surface: Amérika, lexeme: amerika}]
+      reverse: Kula saking Amérika.
+  translations:
+    en: (I'm|I am) from America.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.51
+  node: jv.u15.abroad
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦤ꧀ꦕꦏꦸ\u200bꦱꦏ\u200bꦆꦁꦒꦿꦶꦱ꧀꧈"
+      tokens: [{surface: ꦏꦤ꧀ꦕꦏꦸ, lexemes: [{lexeme: kanca, surface: ꦏꦤ꧀ꦕ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: kancaku}}, {surface: ꦱꦏ, lexeme: saka, readings: {pujl: saka}}, {surface: ꦆꦁꦒꦿꦶꦱ꧀,
+          lexeme: inggris, readings: {pujl: Inggris}}]
+      reverse: "ꦏꦤ꧀ꦕꦏꦸ\u200bꦱꦏ\u200bꦆꦁꦒꦿꦶꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Kancaku saka Inggris.
+      tokens: [{surface: Kancaku, lexemes: [{lexeme: kanca, surface: Kanca, base: true}, {lexeme: ku, surface: ku}]}, {surface: saka, lexeme: saka}, {surface: Inggris, lexeme: inggris}]
+      reverse: Kancaku saka Inggris.
+  translations:
+    en: My friend( is|'s) from (England|Britain).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.52
+  node: jv.u15.abroad
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦫꦺꦤ꧀ꦕꦁ\u200bꦏꦸꦭ\u200bꦱꦏꦶꦁ\u200bꦆꦁꦒꦿꦶꦱ꧀꧈"
+      tokens: [{surface: ꦫꦺꦤ꧀ꦕꦁ, lexeme: rencang, readings: {pujl: réncang}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦏꦶꦁ, lexeme: saking, readings: {pujl: saking}}, {surface: ꦆꦁꦒꦿꦶꦱ꧀,
+          lexeme: inggris, readings: {pujl: Inggris}}]
+      reverse: "ꦫꦺꦤ꧀ꦕꦁ\u200bꦏꦸꦭ\u200bꦱꦏꦶꦁ\u200bꦆꦁꦒꦿꦶꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Réncang kula saking Inggris.
+      tokens: [{surface: Réncang, lexeme: rencang}, {surface: kula, lexeme: kula}, {surface: saking, lexeme: saking}, {surface: Inggris, lexeme: inggris}]
+      reverse: Réncang kula saking Inggris.
+  translations:
+    en: My friend( is|'s) from (England|Britain).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.53
+  node: jv.u15.abroad
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦈꦩꦂ\u200bꦱꦏ\u200bꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ꧉"
+      tokens: [{surface: ꦈꦩꦂ, lexeme: umar, readings: {pujl: Umar}}, {surface: ꦱꦏ, lexeme: saka, readings: {pujl: saka}}, {surface: ꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ, lexeme: indonesia, readings: {pujl: Indonésia}}]
+      reverse: "ꦈꦩꦂ\u200bꦱꦏ\u200bꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ꧉"
+    jv-Latn/pujl:
+      text: Umar saka Indonésia.
+      tokens: [{surface: Umar, lexeme: umar}, {surface: saka, lexeme: saka}, {surface: Indonésia, lexeme: indonesia}]
+      reverse: Umar saka Indonésia.
+  translations:
+    en: Umar( is|'s) from Indonesia.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.54
+  node: jv.u15.abroad
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦈꦩꦂ\u200bꦱꦏꦶꦁ\u200bꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ꧉"
+      tokens: [{surface: ꦈꦩꦂ, lexeme: umar, readings: {pujl: Umar}}, {surface: ꦱꦏꦶꦁ, lexeme: saking, readings: {pujl: saking}}, {surface: ꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ, lexeme: indonesia, readings: {pujl: Indonésia}}]
+      reverse: "ꦈꦩꦂ\u200bꦱꦏꦶꦁ\u200bꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ꧉"
+    jv-Latn/pujl:
+      text: Umar saking Indonésia.
+      tokens: [{surface: Umar, lexeme: umar}, {surface: saking, lexeme: saking}, {surface: Indonésia, lexeme: indonesia}]
+      reverse: Umar saking Indonésia.
+  translations:
+    en: Umar( is|'s) from Indonesia.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.55
+  node: jv.u15.abroad
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦗꦼꦤꦼꦁꦏꦸ\u200bꦈꦩꦂ꧉"
+      tokens: [{surface: ꦗꦼꦤꦼꦁꦏꦸ, lexemes: [{lexeme: jeneng, surface: ꦗꦼꦤꦼꦁ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: jenengku}}, {surface: ꦈꦩꦂ, lexeme: umar, readings: {pujl: Umar}}]
+      reverse: "ꦗꦼꦤꦼꦁꦏꦸ\u200bꦈꦩꦂ꧉"
+    jv-Latn/pujl:
+      text: Jenengku Umar.
+      tokens: [{surface: Jenengku, lexemes: [{lexeme: jeneng, surface: Jeneng, base: true}, {lexeme: ku, surface: ku}]}, {surface: Umar, lexeme: umar}]
+      reverse: Jenengku Umar.
+  translations:
+    en: My name( is|'s) Umar.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.56
+  node: jv.u15.abroad
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦤꦩꦶ\u200bꦏꦸꦭ\u200bꦈꦩꦂ꧉"
+      tokens: [{surface: ꦤꦩꦶ, lexeme: nami, readings: {pujl: nami}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦈꦩꦂ, lexeme: umar, readings: {pujl: Umar}}]
+      reverse: "ꦤꦩꦶ\u200bꦏꦸꦭ\u200bꦈꦩꦂ꧉"
+    jv-Latn/pujl:
+      text: Nami kula Umar.
+      tokens: [{surface: Nami, lexeme: nami}, {surface: kula, lexeme: kula}, {surface: Umar, lexeme: umar}]
+      reverse: Nami kula Umar.
+  translations:
+    en: My name( is|'s) Umar.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.57
+  node: jv.u15.abroad
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ\u200bꦧꦱ\u200bꦆꦁꦒꦿꦶꦱ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}, {surface: ꦧꦱ, lexeme: basa, readings: {pujl: basa}}, {surface: ꦆꦁꦒꦿꦶꦱ꧀, lexeme: inggris,
+          readings: {pujl: Inggris}}]
+      reverse: "ꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ\u200bꦧꦱ\u200bꦆꦁꦒꦿꦶꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku sinau basa Inggris.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: sinau, lexeme: sinau}, {surface: basa, lexeme: basa}, {surface: Inggris, lexeme: inggris}]
+      reverse: Aku sinau basa Inggris.
+  translations:
+    en: I('m| am|) (studying|learning|study|learn) English.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.58
+  node: jv.u15.abroad
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ\u200bꦧꦱ\u200bꦆꦁꦒꦿꦶꦱ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}, {surface: ꦧꦱ, lexeme: basa, readings: {pujl: basa}}, {surface: ꦆꦁꦒꦿꦶꦱ꧀, lexeme: inggris,
+          readings: {pujl: Inggris}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ\u200bꦧꦱ\u200bꦆꦁꦒꦿꦶꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula sinau basa Inggris.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: sinau, lexeme: sinau}, {surface: basa, lexeme: basa}, {surface: Inggris, lexeme: inggris}]
+      reverse: Kula sinau basa Inggris.
+  translations:
+    en: I('m| am|) (studying|learning|study|learn) English.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.59
+  node: jv.u15.abroad
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏ꧀ꦏꦺ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦌꦫꦺꦴꦥꦃ\u200bꦲꦶꦁ\u200bꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏ꧀ꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦭꦸꦔ, lexeme: lunga, readings: {pujl: lunga}}, {surface: ꦩꦼꦚꦁ, lexeme: menyang, readings: {pujl: menyang}}, {surface: ꦌꦫꦺꦴꦥꦃ,
+          lexeme: eropah, readings: {pujl: Éropah}}, {surface: ꦲꦶꦁ, lexeme: ing, readings: {pujl: ing}}, {surface: ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ, lexeme: oktober, readings: {pujl: Oktober}}]
+      reverse: "ꦝꦺꦮꦺꦏ꧀ꦏꦺ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦌꦫꦺꦴꦥꦃ\u200bꦲꦶꦁ\u200bꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké lunga menyang Éropah ing Oktober.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: lunga, lexeme: lunga}, {surface: menyang, lexeme: menyang}, {surface: Éropah, lexeme: eropah}, {surface: ing, lexeme: ing}, {surface: Oktober,
+          lexeme: oktober}]
+      reverse: Dhèwèké lunga menyang Éropah ing Oktober.
+  translations:
+    en: (He|She)('s| is) going to Europe in October.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.60
+  node: jv.u15.abroad
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦌꦫꦺꦴꦥꦃ\u200bꦲꦶꦁ\u200bꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ꧉"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng, readings: {pujl: dhateng}},
+        {surface: ꦌꦫꦺꦴꦥꦃ, lexeme: eropah, readings: {pujl: Éropah}}, {surface: ꦲꦶꦁ, lexeme: ing, readings: {pujl: ing}}, {surface: ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ, lexeme: oktober, readings: {pujl: Oktober}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦌꦫꦺꦴꦥꦃ\u200bꦲꦶꦁ\u200bꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ꧉"
+    jv-Latn/pujl:
+      text: Piyambakipun kesah dhateng Éropah ing Oktober.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: kesah, lexeme: kesah}, {surface: dhateng, lexeme: dhateng}, {surface: Éropah, lexeme: eropah}, {surface: ing, lexeme: ing}, {surface: Oktober,
+          lexeme: oktober}]
+      reverse: Piyambakipun kesah dhateng Éropah ing Oktober.
+  translations:
+    en: (He|She)('s| is) going to Europe in October.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u15.61
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -902,8 +1124,8 @@ sentences:
   translations:
     en: (If I had (money|the money|some money), I( would|'d) buy a book|I('d| would) buy a book if I had (money|the money|some money)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.50
-  node: jv.u15.forothers
+- id: s.u15.62
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -922,8 +1144,8 @@ sentences:
   translations:
     en: (If I had drunk (coffee|the coffee)|Had I drunk (coffee|the coffee)), I (wouldn't|would not) (sleep|have slept).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.51
-  node: jv.u15.forothers
+- id: s.u15.63
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -941,8 +1163,8 @@ sentences:
   translations:
     en: The money (got|was) taken( by mistake| by accident|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.52
-  node: jv.u15.forothers
+- id: s.u15.64
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -960,8 +1182,8 @@ sentences:
   translations:
     en: The money (got|was) taken( by mistake| by accident|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.53
-  node: jv.u15.forothers
+- id: s.u15.65
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -979,8 +1201,8 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) caught hold of the bag|The bag (got|was) caught by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.54
-  node: jv.u15.forothers
+- id: s.u15.66
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -998,8 +1220,8 @@ sentences:
   translations:
     en: ((Mother|Mum|Mom) caught hold of the bag|The bag (got|was) caught by (Mother|Mum|Mom)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.55
-  node: jv.u15.forothers
+- id: s.u15.67
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1017,8 +1239,8 @@ sentences:
   translations:
     en: (The letter was received by Budi|Budi received the letter).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.56
-  node: jv.u15.forothers
+- id: s.u15.68
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1036,8 +1258,8 @@ sentences:
   translations:
     en: (The letter was received by Budi|Budi received the letter).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.57
-  node: jv.u15.forothers
+- id: s.u15.69
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1054,8 +1276,8 @@ sentences:
   translations:
     en: (The bread was eaten by the cat|The cat ate the bread).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.58
-  node: jv.u15.forothers
+- id: s.u15.70
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1074,8 +1296,8 @@ sentences:
   translations:
     en: (My (father|dad) read the letter|The letter was read by my (father|dad)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.59
-  node: jv.u15.forothers
+- id: s.u15.71
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1093,8 +1315,8 @@ sentences:
   translations:
     en: Budi (keeps|kept) (going|coming) back (home|to the house).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.60
-  node: jv.u15.forothers
+- id: s.u15.72
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1112,8 +1334,8 @@ sentences:
   translations:
     en: Budi (keeps|kept) (going|coming) back (home|to the house).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.61
-  node: jv.u15.forothers
+- id: s.u15.73
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1134,8 +1356,8 @@ sentences:
       I('m| am|'ll| will|) (carrying|carry|carried|bring|bringing|brought) the bag for (Mother|Mum|Mom).
       I('m| am|'ll| will|) (bring|bringing|brought) (Mother|Mum|Mom) the bag.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.62
-  node: jv.u15.forothers
+- id: s.u15.74
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1156,8 +1378,8 @@ sentences:
       I('m| am|'ll| will|) (carrying|carry|carried|bring|bringing|brought) the bag for (Mother|Mum|Mom).
       I('m| am|'ll| will|) (bring|bringing|brought) (Mother|Mum|Mom) the bag.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.63
-  node: jv.u15.forothers
+- id: s.u15.75
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1176,8 +1398,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (open|opening|opened) the door for my friend.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.64
-  node: jv.u15.forothers
+- id: s.u15.76
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1196,8 +1418,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (open|opening|opened) the door for my friend.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.65
-  node: jv.u15.forothers
+- id: s.u15.77
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1216,18 +1438,18 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (washes|is washing|washed) (the |)(clothes|shirt|shirts) for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.66
-  node: jv.u15.forothers
+- id: s.u15.78
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
-      text: "ꦲꦶꦧꦸ\u200bꦔꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀\u200bꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦫꦱꦸꦏꦤ꧀꧈"
+      text: "ꦲꦶꦧꦸ\u200bꦔꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀\u200bꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦫꦱꦸꦏ꧀ꦏꦤ꧀꧈"
       tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦔꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀, lexemes: [{lexeme: av}, {lexeme: ngimbah, base: true}, {lexeme: aken}], readings: {pujl: ngimbahaken}}, {surface: ꦲꦝꦶ,
-          lexeme: adhi, readings: {pujl: adhi}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦫꦱꦸꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}]
-      reverse: "ꦲꦶꦧꦸ\u200bꦔꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀\u200bꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦫꦱꦸꦏꦤ꧀꧈"
+          lexeme: adhi, readings: {pujl: adhi}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦫꦱꦸꦏ꧀ꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}]
+      reverse: "ꦲꦶꦧꦸ\u200bꦔꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀\u200bꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦫꦱꦸꦏ꧀ꦏꦤ꧀꧈"
     jv-Latn/pujl:
       text: Ibu ngimbahaken adhi kula rasukan.
       tokens: [{surface: Ibu, lexeme: ibu}, {surface: ngimbahaken, lexemes: [{lexeme: av}, {lexeme: ngimbah, base: true}, {lexeme: aken}]}, {surface: adhi, lexeme: adhi}, {surface: kula, lexeme: kula},
@@ -1236,8 +1458,8 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (washes|is washing|washed) (the |)(clothes|shirt|shirts) for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.67
-  node: jv.u15.forothers
+- id: s.u15.79
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1255,8 +1477,8 @@ sentences:
   translations:
     en: I('m| am|) (listening|listen|listened) to the rain.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.68
-  node: jv.u15.forothers
+- id: s.u15.80
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1274,8 +1496,8 @@ sentences:
   translations:
     en: I('m| am|) (listening|listen|listened) to the rain.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.69
-  node: jv.u15.forothers
+- id: s.u15.81
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1293,8 +1515,8 @@ sentences:
   translations:
     en: (Father|Dad|My father|My dad) (drives|is driving|drove) the (car|motorbike).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.70
-  node: jv.u15.forothers
+- id: s.u15.82
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1312,8 +1534,8 @@ sentences:
   translations:
     en: (Father|Dad|My father|My dad) (drives|is driving|drove) the (car|motorbike).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.71
-  node: jv.u15.forothers
+- id: s.u15.83
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1332,8 +1554,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (fry|frying|fried) (an egg|eggs|some eggs) for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.72
-  node: jv.u15.forothers
+- id: s.u15.84
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1352,8 +1574,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (fry|frying|fried) (an egg|eggs|some eggs) for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.73
-  node: jv.u15.forothers
+- id: s.u15.85
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1372,8 +1594,8 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (cooks|is cooking|cooked) (rice|the rice) for my (father|dad).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.74
-  node: jv.u15.forothers
+- id: s.u15.86
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1392,8 +1614,8 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (cooks|is cooking|cooked) (rice|the rice) for my (father|dad).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.75
-  node: jv.u15.forothers
+- id: s.u15.87
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1411,8 +1633,8 @@ sentences:
   translations:
     en: I(|'m| am) (pick|picking|picked) (a flower|flowers|some flowers) for (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.76
-  node: jv.u15.forothers
+- id: s.u15.88
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1430,8 +1652,8 @@ sentences:
   translations:
     en: I(|'m| am) (pick|picking|picked) (a flower|flowers|some flowers) for (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.77
-  node: jv.u15.forothers
+- id: s.u15.89
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1450,18 +1672,18 @@ sentences:
   translations:
     en: My friend (chose|chooses|is choosing|picked|picks) (a shirt|clothes) for me.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.78
-  node: jv.u15.forothers
+- id: s.u15.90
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
   - {register: krama-alus}
   forms:
     jv-Java/simplified:
-      text: "ꦫꦺꦤ꧀ꦕꦁ\u200bꦏꦸꦭ\u200bꦩꦶꦭꦶꦃꦲꦏꦼꦤ꧀\u200bꦏꦸꦭ\u200bꦫꦱꦸꦏꦤ꧀꧈"
+      text: "ꦫꦺꦤ꧀ꦕꦁ\u200bꦏꦸꦭ\u200bꦩꦶꦭꦶꦃꦲꦏꦼꦤ꧀\u200bꦏꦸꦭ\u200bꦫꦱꦸꦏ꧀ꦏꦤ꧀꧈"
       tokens: [{surface: ꦫꦺꦤ꧀ꦕꦁ, lexeme: rencang, readings: {pujl: réncang}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦩꦶꦭꦶꦃꦲꦏꦼꦤ꧀, lexemes: [{lexeme: av}, {lexeme: milih, base: true},
-            {lexeme: aken}], readings: {pujl: milihaken}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦫꦱꦸꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}]
-      reverse: "ꦫꦺꦤ꧀ꦕꦁ\u200bꦏꦸꦭ\u200bꦩꦶꦭꦶꦃꦲꦏꦼꦤ꧀\u200bꦏꦸꦭ\u200bꦫꦱꦸꦏꦤ꧀꧈"
+            {lexeme: aken}], readings: {pujl: milihaken}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦫꦱꦸꦏ꧀ꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}]
+      reverse: "ꦫꦺꦤ꧀ꦕꦁ\u200bꦏꦸꦭ\u200bꦩꦶꦭꦶꦃꦲꦏꦼꦤ꧀\u200bꦏꦸꦭ\u200bꦫꦱꦸꦏ꧀ꦏꦤ꧀꧈"
     jv-Latn/pujl:
       text: Réncang kula milihaken kula rasukan.
       tokens: [{surface: Réncang, lexeme: rencang}, {surface: kula, lexeme: kula}, {surface: milihaken, lexemes: [{lexeme: av}, {lexeme: milih, base: true}, {lexeme: aken}]}, {surface: kula, lexeme: kula},
@@ -1470,8 +1692,8 @@ sentences:
   translations:
     en: My friend (chose|chooses|is choosing|picked|picks) (a shirt|clothes) for me.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.79
-  node: jv.u15.forothers
+- id: s.u15.91
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1490,8 +1712,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (hold|holding|held) the bag for (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.80
-  node: jv.u15.forothers
+- id: s.u15.92
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1510,8 +1732,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (hold|holding|held) the bag for (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.81
-  node: jv.u15.forothers
+- id: s.u15.93
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1530,8 +1752,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (keep|keeping|kept) (the |)money for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.82
-  node: jv.u15.forothers
+- id: s.u15.94
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1550,8 +1772,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (keep|keeping|kept) (the |)money for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.83
-  node: jv.u15.forothers
+- id: s.u15.95
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1568,8 +1790,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (ask|asking|asked) the teacher.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.84
-  node: jv.u15.forothers
+- id: s.u15.96
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1586,8 +1808,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (ask|asking|asked) the teacher.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.85
-  node: jv.u15.forothers
+- id: s.u15.97
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1604,8 +1826,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (tell|telling|told) (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.86
-  node: jv.u15.forothers
+- id: s.u15.98
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1622,8 +1844,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (tell|telling|told) (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.87
-  node: jv.u15.forothers
+- id: s.u15.99
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1641,8 +1863,8 @@ sentences:
   translations:
     en: The (child|kid) (sits|is sitting|sat) on the chair.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.88
-  node: jv.u15.forothers
+- id: s.u15.100
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1660,8 +1882,8 @@ sentences:
   translations:
     en: The (child|kid) (sits|is sitting|sat) on the chair.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.89
-  node: jv.u15.forothers
+- id: s.u15.101
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1679,8 +1901,8 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (covers|is covering|covered) the rice.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.90
-  node: jv.u15.forothers
+- id: s.u15.102
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1698,8 +1920,8 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (covers|is covering|covered) the rice.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.91
-  node: jv.u15.forothers
+- id: s.u15.103
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1716,8 +1938,8 @@ sentences:
   translations:
     en: I(|'m| am|'ll| will) (water|watering|watered) the flowers.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.92
-  node: jv.u15.forothers
+- id: s.u15.104
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1736,8 +1958,8 @@ sentences:
   translations:
     en: I('m| am|'ll| will|) (paying|pay|paid) for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.93
-  node: jv.u15.forothers
+- id: s.u15.105
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1755,8 +1977,8 @@ sentences:
   translations:
     en: I('m| am|'ll| will|) (paying|pay|paid) for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.94
-  node: jv.u15.forothers
+- id: s.u15.106
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1774,8 +1996,8 @@ sentences:
   translations:
     en: Budi (asks|is asking|asked) my (father|dad) for (|some )money.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.95
-  node: jv.u15.forothers
+- id: s.u15.107
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1794,8 +2016,8 @@ sentences:
   translations:
     en: (Who's|Who is|Who) (sitting|sits|sat) on (this|that) chair?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.96
-  node: jv.u15.forothers
+- id: s.u15.108
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1814,8 +2036,8 @@ sentences:
   translations:
     en: (Who's|Who is|Who) (sitting|sits|sat) on (this|that) chair?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.97
-  node: jv.u15.forothers
+- id: s.u15.109
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1835,8 +2057,8 @@ sentences:
   translations:
     en: The coffee (was|is|has been) made for my (father|dad).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.98
-  node: jv.u15.forothers
+- id: s.u15.110
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1856,8 +2078,8 @@ sentences:
   translations:
     en: The coffee (was|is|has been) made for my (father|dad).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.99
-  node: jv.u15.forothers
+- id: s.u15.111
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1876,8 +2098,8 @@ sentences:
   translations:
     en: The bag (was|is|has been) (brought|carried) for (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.100
-  node: jv.u15.forothers
+- id: s.u15.112
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1896,8 +2118,8 @@ sentences:
   translations:
     en: The bag (was|is|has been) (brought|carried) for (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.101
-  node: jv.u15.forothers
+- id: s.u15.113
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1914,8 +2136,8 @@ sentences:
   translations:
     en: I('ll| will) (carry|bring) your bag (for you|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.102
-  node: jv.u15.forothers
+- id: s.u15.114
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -1932,8 +2154,8 @@ sentences:
   translations:
     en: I('ll| will) (carry|bring) your bag (for you|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.103
-  node: jv.u15.forothers
+- id: s.u15.115
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1951,17 +2173,17 @@ sentences:
   translations:
     en: I('ll| will) wash your (shirt|clothes) (for you|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.104
-  node: jv.u15.forothers
+- id: s.u15.116
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
   forms:
     jv-Java/simplified:
-      text: "ꦫꦱꦸꦏꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦸꦭ\u200bꦏꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀꧈"
-      tokens: [{surface: ꦫꦱꦸꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀,
-          lexemes: [{lexeme: pass.kr}, {lexeme: ngimbah, base: true}, {lexeme: aken}], readings: {pujl: kimbahaken}}]
-      reverse: "ꦫꦱꦸꦏꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦸꦭ\u200bꦏꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀꧈"
+      text: "ꦫꦱꦸꦏ꧀ꦏꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦸꦭ\u200bꦏꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀꧈"
+      tokens: [{surface: ꦫꦱꦸꦏ꧀ꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {
+          surface: ꦏꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀, lexemes: [{lexeme: pass.kr}, {lexeme: ngimbah, base: true}, {lexeme: aken}], readings: {pujl: kimbahaken}}]
+      reverse: "ꦫꦱꦸꦏ꧀ꦏꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦸꦭ\u200bꦏꦶꦩ꧀ꦧꦃꦲꦏꦼꦤ꧀꧈"
     jv-Latn/pujl:
       text: Rasukan sampéyan kula kimbahaken.
       tokens: [{surface: Rasukan, lexeme: rasukan}, {surface: sampéyan, lexeme: sampeyan}, {surface: kula, lexeme: kula}, {surface: kimbahaken, lexemes: [{lexeme: pass.kr}, {lexeme: ngimbah, base: true},
@@ -1970,8 +2192,8 @@ sentences:
   translations:
     en: I('ll| will) wash your (shirt|clothes) (for you|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.105
-  node: jv.u15.forothers
+- id: s.u15.117
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -1990,8 +2212,8 @@ sentences:
       Who did you make (this|that|it) for?
       (For whom|Whom) did you make (this|that|it)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.106
-  node: jv.u15.forothers
+- id: s.u15.118
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2011,8 +2233,8 @@ sentences:
       Who did you make (this|that|it) for?
       (For whom|Whom) did you make (this|that|it)?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.107
-  node: jv.u15.forothers
+- id: s.u15.119
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2031,8 +2253,8 @@ sentences:
       Who did you buy (this|that) book for?
       For whom did you buy (this|that) book?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.108
-  node: jv.u15.forothers
+- id: s.u15.120
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2052,8 +2274,8 @@ sentences:
       Who did you buy (this|that) book for?
       For whom did you buy (this|that) book?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.109
-  node: jv.u15.forothers
+- id: s.u15.121
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2072,8 +2294,8 @@ sentences:
   translations:
     en: (My (little|younger) (brother|sister) was asked by the teacher|The teacher asked my (little|younger) (brother|sister)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.110
-  node: jv.u15.forothers
+- id: s.u15.122
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2091,8 +2313,8 @@ sentences:
   translations:
     en: (My (little|younger) (brother|sister) was asked by the teacher|The teacher asked my (little|younger) (brother|sister)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.111
-  node: jv.u15.forothers
+- id: s.u15.123
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2110,8 +2332,8 @@ sentences:
   translations:
     en: (The cat (is sitting|sits|sat) on the chair|The chair (is|was) sat on by the cat).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.112
-  node: jv.u15.forothers
+- id: s.u15.124
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2130,8 +2352,8 @@ sentences:
   translations:
     en: (The cat (is sitting|sits|sat) on the chair|The chair (is|was) sat on by the cat).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.113
-  node: jv.u15.forothers
+- id: s.u15.125
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2147,8 +2369,8 @@ sentences:
   translations:
     en: I('ll| will) tell (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.114
-  node: jv.u15.forothers
+- id: s.u15.126
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2165,8 +2387,8 @@ sentences:
   translations:
     en: I('ll| will) tell (Mother|Mum|Mom).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.115
-  node: jv.u15.forothers
+- id: s.u15.127
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2183,8 +2405,8 @@ sentences:
   translations:
     en: I('ll| will) cover the rice.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.116
-  node: jv.u15.forothers
+- id: s.u15.128
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2202,8 +2424,8 @@ sentences:
   translations:
     en: I('ll| will) cover the rice.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.117
-  node: jv.u15.forothers
+- id: s.u15.129
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2219,8 +2441,8 @@ sentences:
   translations:
     en: Who(|m) did you ask?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.118
-  node: jv.u15.forothers
+- id: s.u15.130
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2237,8 +2459,8 @@ sentences:
   translations:
     en: Who(|m) did you ask?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.119
-  node: jv.u15.forothers
+- id: s.u15.131
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2256,8 +2478,8 @@ sentences:
   translations:
     en: You('ve| have|) already paid for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.120
-  node: jv.u15.forothers
+- id: s.u15.132
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2275,8 +2497,8 @@ sentences:
   translations:
     en: You('ve| have|) already paid for my (little|younger) (brother|sister).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.121
-  node: jv.u15.forothers
+- id: s.u15.133
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2293,8 +2515,8 @@ sentences:
   translations:
     en: (Carry|Bring) the bag( for me|)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.122
-  node: jv.u15.forothers
+- id: s.u15.134
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2310,8 +2532,8 @@ sentences:
   translations:
     en: Open the door( for me|)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.123
-  node: jv.u15.forothers
+- id: s.u15.135
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2328,8 +2550,8 @@ sentences:
   translations:
     en: Fry the egg( for (him|her|me|them)|)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.124
-  node: jv.u15.forothers
+- id: s.u15.136
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2346,8 +2568,8 @@ sentences:
   translations:
     en: Wash the (shirt|clothes)( for me|)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.125
-  node: jv.u15.forothers
+- id: s.u15.137
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2363,8 +2585,8 @@ sentences:
   translations:
     en: (Make (me |)(some |)coffee|Make (some |)coffee for me)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.126
-  node: jv.u15.forothers
+- id: s.u15.138
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2380,8 +2602,8 @@ sentences:
   translations:
     en: Tell (Mother|Mum|Mom)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.127
-  node: jv.u15.forothers
+- id: s.u15.139
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2398,8 +2620,8 @@ sentences:
   translations:
     en: Ask the teacher!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.128
-  node: jv.u15.forothers
+- id: s.u15.140
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2416,8 +2638,8 @@ sentences:
   translations:
     en: Cover the rice!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.129
-  node: jv.u15.forothers
+- id: s.u15.141
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2434,8 +2656,8 @@ sentences:
   translations:
     en: Water the (flowers|flower)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.130
-  node: jv.u15.forothers
+- id: s.u15.142
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2451,8 +2673,8 @@ sentences:
   translations:
     en: The (child|kid) (sleeps all the time|keeps sleeping|is always sleeping).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.131
-  node: jv.u15.forothers
+- id: s.u15.143
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2469,8 +2691,8 @@ sentences:
   translations:
     en: My (little|younger) (brother|sister) (keeps asking|is always asking|asks and asks).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.132
-  node: jv.u15.forothers
+- id: s.u15.144
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2487,8 +2709,8 @@ sentences:
   translations:
     en: The (child|kid) (keeps bathing|is always bathing|bathes again and again).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.133
-  node: jv.u15.forothers
+- id: s.u15.145
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2505,8 +2727,8 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (keeps buying|is always buying) (things |)(at|in) the market.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.134
-  node: jv.u15.forothers
+- id: s.u15.146
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2525,8 +2747,8 @@ sentences:
   translations:
     en: (If the (child|kid) (were|was) asleep|If the (child|kid) (slept|had slept)), I( would|'d) (read|have read) a book.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.135
-  node: jv.u15.forothers
+- id: s.u15.147
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2544,8 +2766,8 @@ sentences:
   translations:
     en: (If I had sat down|Had I sat down|If I sat down), I (wouldn't|would not) be tired.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.136
-  node: jv.u15.forothers
+- id: s.u15.148
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2563,8 +2785,8 @@ sentences:
   translations:
     en: My money (got|was) thrown (away|out)( by mistake| by accident|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.137
-  node: jv.u15.forothers
+- id: s.u15.149
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2582,8 +2804,8 @@ sentences:
   translations:
     en: My money (got|was) thrown (away|out)( by mistake| by accident|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.138
-  node: jv.u15.forothers
+- id: s.u15.150
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2601,8 +2823,8 @@ sentences:
   translations:
     en: (I cut my hand( by accident| by mistake|)|My hand (got|was) cut( by accident|)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.139
-  node: jv.u15.forothers
+- id: s.u15.151
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2620,8 +2842,8 @@ sentences:
   translations:
     en: (I cut my hand( by accident| by mistake|)|My hand (got|was) cut( by accident|)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.140
-  node: jv.u15.forothers
+- id: s.u15.152
+  node: jv.u15.abroad
   gate: true
   forms:
     jv-Java/simplified:
@@ -2635,8 +2857,8 @@ sentences:
   translations:
     en: Budi (got|was) (chosen|picked|elected).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.141
-  node: jv.u15.forothers
+- id: s.u15.153
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2654,8 +2876,8 @@ sentences:
   translations:
     en: ((This|That) bread was made by (Mother|Mum|Mom)|(Mother|Mum|Mom) made (this|that) bread).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.142
-  node: jv.u15.forothers
+- id: s.u15.154
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2674,8 +2896,8 @@ sentences:
   translations:
     en: (My friend was invited by my (father|dad)|My (father|dad) invited my friend).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.143
-  node: jv.u15.forothers
+- id: s.u15.155
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2692,8 +2914,8 @@ sentences:
   translations:
     en: Rini (was|got) (chosen|picked|elected).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.144
-  node: jv.u15.forothers
+- id: s.u15.156
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2711,8 +2933,8 @@ sentences:
   translations:
     en: My friend (was|got) (chosen|picked|elected).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.145
-  node: jv.u15.forothers
+- id: s.u15.157
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2730,8 +2952,8 @@ sentences:
   translations:
     en: My friend (was|got) (chosen|picked|elected).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.146
-  node: jv.u15.forothers
+- id: s.u15.158
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2749,8 +2971,8 @@ sentences:
   translations:
     en: (The bag was (carried|brought) by Budi|Budi (carried|brought) the bag).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.147
-  node: jv.u15.forothers
+- id: s.u15.159
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2768,8 +2990,8 @@ sentences:
   translations:
     en: (The bag was (carried|brought) by Budi|Budi (carried|brought) the bag).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.148
-  node: jv.u15.forothers
+- id: s.u15.160
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2787,8 +3009,8 @@ sentences:
   translations:
     en: I('ll| will) keep your money (for you|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.149
-  node: jv.u15.forothers
+- id: s.u15.161
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2805,8 +3027,8 @@ sentences:
   translations:
     en: I('ll| will) keep your money (for you|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.150
-  node: jv.u15.forothers
+- id: s.u15.162
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2823,8 +3045,8 @@ sentences:
   translations:
     en: I('ll| will) hold your bag (for you|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.151
-  node: jv.u15.forothers
+- id: s.u15.163
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2843,8 +3065,8 @@ sentences:
       Who did you (fetch|get) the water for?
       For whom did you (fetch|get) the water?
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.152
-  node: jv.u15.forothers
+- id: s.u15.164
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2860,8 +3082,8 @@ sentences:
   translations:
     en: I('ll| will) open the door (for you|).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.153
-  node: jv.u15.forothers
+- id: s.u15.165
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2877,8 +3099,8 @@ sentences:
   translations:
     en: I('ll| will) open the door.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.154
-  node: jv.u15.forothers
+- id: s.u15.166
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -2895,8 +3117,8 @@ sentences:
   translations:
     en: I('ll| will) open the door.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.155
-  node: jv.u15.forothers
+- id: s.u15.167
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2914,17 +3136,17 @@ sentences:
   translations:
     en: You('ve| have|) already washed my (shirt|clothes).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.156
-  node: jv.u15.forothers
+- id: s.u15.168
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
   forms:
     jv-Java/simplified:
-      text: "ꦫꦱꦸꦏꦤ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦶꦩ꧀ꦧꦃ꧉"
-      tokens: [{surface: ꦫꦱꦸꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀,
+      text: "ꦫꦱꦸꦏ꧀ꦏꦤ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦶꦩ꧀ꦧꦃ꧉"
+      tokens: [{surface: ꦫꦱꦸꦏ꧀ꦏꦤ꧀, lexeme: rasukan, readings: {pujl: rasukan}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀,
           lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦏꦶꦩ꧀ꦧꦃ, lexemes: [{lexeme: pass.kr}, {lexeme: ngimbah, base: true}], readings: {pujl: kimbah}}]
-      reverse: "ꦫꦱꦸꦏꦤ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦶꦩ꧀ꦧꦃ꧉"
+      reverse: "ꦫꦱꦸꦏ꧀ꦏꦤ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦏꦶꦩ꧀ꦧꦃ꧉"
     jv-Latn/pujl:
       text: Rasukan kula sampun sampéyan kimbah.
       tokens: [{surface: Rasukan, lexeme: rasukan}, {surface: kula, lexeme: kula}, {surface: sampun, lexeme: sampun}, {surface: sampéyan, lexeme: sampeyan}, {surface: kimbah, lexemes: [{lexeme: pass.kr},
@@ -2933,8 +3155,8 @@ sentences:
   translations:
     en: You('ve| have|) already washed my (shirt|clothes).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.157
-  node: jv.u15.forothers
+- id: s.u15.169
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2951,8 +3173,8 @@ sentences:
   translations:
     en: The (child|kid) (keeps reading|is always reading|reads and reads) (books|a book|the book).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.158
-  node: jv.u15.forothers
+- id: s.u15.170
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2969,8 +3191,8 @@ sentences:
   translations:
     en: My (little|younger) (brother|sister) (keeps sitting down and getting up|can't sit still|keeps getting up and sitting down).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.159
-  node: jv.u15.forothers
+- id: s.u15.171
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -2987,8 +3209,8 @@ sentences:
   translations:
     en: I(|'m| am) (keep writing|always writing|writing and writing) (letters|a letter).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.160
-  node: jv.u15.forothers
+- id: s.u15.172
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3008,8 +3230,8 @@ sentences:
       I('m| am|'ll| will|) (giving|give|gave) the book back.
       I('m| am|'ll| will|) (return|returning|returned) the book.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.161
-  node: jv.u15.forothers
+- id: s.u15.173
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -3030,8 +3252,8 @@ sentences:
       I('m| am|'ll| will|) (giving|give|gave) the book back.
       I('m| am|'ll| will|) (return|returning|returned) the book.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.162
-  node: jv.u15.forothers
+- id: s.u15.174
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3049,8 +3271,8 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (wakes|is waking|woke) (my (little|younger) (brother|sister)( up|)|up my (little|younger) (brother|sister)).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.163
-  node: jv.u15.forothers
+- id: s.u15.175
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3067,8 +3289,8 @@ sentences:
   translations:
     en: (Give the book back|Return the book|Give back the book)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.164
-  node: jv.u15.forothers
+- id: s.u15.176
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3085,8 +3307,8 @@ sentences:
   translations:
     en: Wake (my (little|younger) (brother|sister)( up|)|up my (little|younger) (brother|sister))!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.165
-  node: jv.u15.forothers
+- id: s.u15.177
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3103,8 +3325,8 @@ sentences:
   translations:
     en: Sweep (|out )the room!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.166
-  node: jv.u15.forothers
+- id: s.u15.178
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3122,8 +3344,8 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (gives|is giving|gave) my (little|younger) (brother|sister) (a drink|something to drink).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.167
-  node: jv.u15.forothers
+- id: s.u15.179
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: krama-lugu}
@@ -3142,8 +3364,8 @@ sentences:
   translations:
     en: (The teacher was invited by my (father|dad)|My (father|dad) invited the teacher).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.168
-  node: jv.u15.forothers
+- id: s.u15.180
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3160,8 +3382,8 @@ sentences:
   translations:
     en: (If I had heard(| it)|Had I heard( it|)), I( would|'d) have come.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.169
-  node: jv.u15.forothers
+- id: s.u15.181
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3178,8 +3400,8 @@ sentences:
   translations:
     en: (If I had studied|Had I studied), I( would|'d) know(| it).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.170
-  node: jv.u15.forothers
+- id: s.u15.182
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3195,8 +3417,8 @@ sentences:
   translations:
     en: Budi (keeps sitting down and getting up|can't sit still|keeps getting up and sitting down).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.171
-  node: jv.u15.forothers
+- id: s.u15.183
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3213,8 +3435,8 @@ sentences:
   translations:
     en: My friend (keeps sitting down and getting up|can't sit still|keeps getting up and sitting down).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.172
-  node: jv.u15.forothers
+- id: s.u15.184
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3230,8 +3452,8 @@ sentences:
   translations:
     en: (Grandfather|Grandmother|Grandpa|Grandma|Granddad|Granny) (keeps sitting down and getting up|can't sit still|keeps getting up and sitting down).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.173
-  node: jv.u15.forothers
+- id: s.u15.185
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3248,8 +3470,8 @@ sentences:
   translations:
     en: Budi (keeps reading|is always reading|reads and rereads) the (newspaper|paper).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.174
-  node: jv.u15.forothers
+- id: s.u15.186
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3266,8 +3488,8 @@ sentences:
   translations:
     en: Tell my (little|younger) (brother|sister)!
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.175
-  node: jv.u15.forothers
+- id: s.u15.187
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}
@@ -3284,8 +3506,8 @@ sentences:
   translations:
     en: (Father|Dad|My father|My dad) (waters|is watering|watered|gives water to) the horse.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
-- id: s.u15.176
-  node: jv.u15.forothers
+- id: s.u15.188
+  node: jv.u15.abroad
   gate: true
   tags:
   - {register: ngoko-lugu}

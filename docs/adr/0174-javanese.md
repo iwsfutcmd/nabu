@@ -188,7 +188,8 @@ speakers, in two orthographies, aksara first.**
 - No clips at first: the course's `facets` left out listening and speaking until a voice was cast (question 3; MMS
   since 2026-12-14).
 - A Javanese a word-finally, and before such an a, is said [ɔ]: the Latin's one correspondence states the first and
-  leaves the second for a reviewer (a correspondence reads the next letter, not the next syllable).
+  leaves the second for a reviewer (a correspondence reads the next letter, not the next syllable). Amended
+  2026-12-14: both are stated (Open questions, below).
 
 ## Questions for the owner
 
@@ -212,7 +213,11 @@ speakers, in two orthographies, aksara first.**
 
 ## The owner's answers (2026-12-13)
 
-1. Tradisional: "no, we can skip tradisional for now". No `jv-Java/traditional`.
+1. Tradisional: "no, we can skip tradisional for now". No `jv-Java/traditional`. Corrected 2026-12-14 (the owner:
+   "swara isn't 'traditional', it's a normal part of spelling and should be accounted for"): the question lumped the
+   swara with the murda and mahaprana, but KAJ's Simplified writes them too, for loans and names. Built: a lexical
+   form marks such a vowel with ˆ (as the owner's transforms do), jv-Java/simplified writes its swara, the course
+   teaches six such words (u15) and the alphabet track a node of the five swara (docs/rules/jv.md).
 2. é and è: "yes, they should be required". Built: jv-Latn/pujl's marks policy requires them (an accent left out,
    added or traded is another vowel, as es's, ADR 0148).
 3. A voice: "let's try both, and see what sounds better". The bench is made (2026-12-13; the reference library's
@@ -289,7 +294,19 @@ And: "You should model the suffixes. That's important." Built the same day (abov
 
 ### Open questions
 
-- jv-Latn/pujl states a final a said [ɔ] (`{says: ɔ, written: [a, o], kind: fixed, when: {at: end}}`), so opo for
-  apa is an orthographic miss on its last letter but a phonemic one on its first: the a of an open penult before a
-  final [ɔ] (apa [ɔpɔ], lara [lɔrɔ]) is [ɔ] too, which the statement does not say. Stating it (an a before a syllable
-  whose a is [ɔ]) would make opo wholly orthographic.
+- (Settled, the owner, 2026-12-14: "seems good".) The [ɔ] of the syllable before a last [ɔ]: jv-Latn/pujl states it
+  with a correspondence context of its own, `rest` (what follows, to the word's end: a consonant or more, then a or
+  o), so opo for apa is orthographic twice over. Its cost: the statement reads an o there as [ɔ] too, so lara and
+  loro, kana and kono say the same (all four are words of the course, so typing one for another is still another word).
+
+The owner's "not sure yet, leave those as open questions" (2026-12-14), each Claude's drafting:
+
+- Which verbs double with changed vowels (class `salin-swara`: mlaku, bali, wangsul, maca, lungguh, nulis, turu,
+  tuku, takon, adus), and which take ke-, ka- or -in- in use.
+- Which verbs take no voice prefix (`no-voice`: lunga) or a bare active (`bare-active`: tuku), and the passive stems
+  that are not the active's (adol, dol).
+- Whether krama lugu and ngoko alus keep honouring the speaker's own family before an addressee of standing (the
+  course keeps it; krama alus gives them krama: bapak kula saweg nedha).
+- The eight situations that stand in for a level's name in prompts and the level each is given (course.yaml
+  `situations`: a friend and a younger sibling ngoko lugu, an older sibling and an older friend ngoko alus, a stranger
+  and a seller krama lugu, a teacher and a grandparent krama alus).
