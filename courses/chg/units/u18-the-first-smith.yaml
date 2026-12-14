@@ -13,7 +13,7 @@ nodes:
 - {id: chg.u18.the-craft, kind: lesson, introduces: ['lexeme:kasb', 'lexeme:ahangar', 'lexeme:ahangarlik', 'lexeme:yaghachchilik']}
 - {id: chg.u18.easy-and-hard, kind: lesson, introduces: ['lexeme:asan', 'lexeme:mushkil', 'lexeme:kar', 'lexeme:bizlar']}
 - {id: chg.u18.i-have-made, kind: lesson, introduces: ['lexeme:yarat', 'lexeme:jannat', 'lexeme:saat', 'lexeme:shul', 'lexeme:darhal']}
-- {id: chg.u18.the-command, kind: lesson, introduces: ['lexeme:farman', 'lexeme:juss', 'lexeme:dawud', 'lexeme:jibrail', 'lexeme:munajat', 'lexeme:parwardigar', 'lexeme:dargah', 'lexeme:haqq']}
+- {id: chg.u18.the-command, kind: lesson, introduces: ['lexeme:farman', 'lexeme:juss', 'lexeme:dawud', 'lexeme:jibrail', 'lexeme:parwardigar', 'lexeme:munajat-qil', 'lexeme:dargah-haqq']}
 - {id: chg.u18.story, kind: story}
 sentences:
 - id: s.18.1
@@ -259,7 +259,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: مناجات قیلدی.
-      tokens: [{surface: مناجات, lexemes: [{lexeme: munajat, base: true}, {lexeme: nom}], readings: {schluessel: munājāt}}, {surface: قیلدی, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
+      tokens: [{surface: مناجات, lexemes: [{lexeme: munajat-qil, base: true}, {lexeme: nom}], readings: {schluessel: munājāt}}, {surface: قیلدی, lexemes: [{lexeme: munajat-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
       reverse: مناجات (قیلدی|قلدی)
   translations:
     en: (He|She) prayed.
@@ -277,7 +277,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: درکاه حق.
-      tokens: [{surface: درکاه, lexemes: [{lexeme: dargah, surface: درکاه, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: dargāh-i}}, {surface: حق, lexemes: [{lexeme: haqq, base: true}, {lexeme: nom}], readings: {schluessel: ḥaqq}}]
+      tokens: [{surface: درکاه, lexemes: [{lexeme: dargah-haqq, surface: درکاه, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: dargāh-i}}, {surface: حق, lexemes: [{lexeme: dargah-haqq, base: true}, {lexeme: nom}], readings: {schluessel: ḥaqq}}]
       reverse: درکاه حق
   translations:
     en: The presence of God.
@@ -286,7 +286,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: جبرائیل درکاه حقغه باردی.
-      tokens: [{surface: جبرائیل, lexemes: [{lexeme: jibrail, base: true}, {lexeme: nom}], readings: {schluessel: Jibrāʾīl}}, {surface: درکاه, lexemes: [{lexeme: dargah, surface: درکاه, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: dargāh-i}}, {surface: حقغه, lexemes: [{lexeme: haqq, surface: حق, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: ḥaqqgä}}, {surface: باردی, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: bardi}}]
+      tokens: [{surface: جبرائیل, lexemes: [{lexeme: jibrail, base: true}, {lexeme: nom}], readings: {schluessel: Jibrāʾīl}}, {surface: درکاه, lexemes: [{lexeme: dargah-haqq, surface: درکاه, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: dargāh-i}}, {surface: حقغه, lexemes: [{lexeme: dargah-haqq, surface: حق, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: ḥaqqgä}}, {surface: باردی, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: bardi}}]
       reverse: (جبرائیل|جبرئیل) درکاه (حقغه|حقکه|حققه|حقغا) باردی
   translations:
     en: (Gabriel|Jibrail) went (in|) to the presence of God.
@@ -602,7 +602,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: حضرت جبرائیل… درکاه حقکه باریب، حضرت داود سوزینی قیلدیلار.
-          tokens: [{surface: حضرت, lexemes: [{lexeme: hazrat, surface: حضرت, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: ḥażrat-i}}, {surface: جبرائیل, lexemes: [{lexeme: jibrail, base: true}, {lexeme: nom}], readings: {schluessel: Jibrāʾīl}}, {surface: درکاه, lexemes: [{lexeme: dargah, surface: درکاه, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: dargāh-i}}, {surface: حقکه, lexemes: [{lexeme: haqq, surface: حق, base: true}, {lexeme: dat, surface: که}], readings: {schluessel: ḥaqqgä}}, {surface: باریب, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: barip}}, {surface: حضرت, lexemes: [{lexeme: hazrat, surface: حضرت, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: ḥażrat-i}}, {surface: داود, lexemes: [{lexeme: dawud, base: true}, {lexeme: nom}], readings: {schluessel: Dāwud}}, {surface: سوزینی, lexemes: [{lexeme: soz, surface: سوز, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: sözini}}, {surface: قیلدیلار, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}]
+          tokens: [{surface: حضرت, lexemes: [{lexeme: hazrat, surface: حضرت, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: ḥażrat-i}}, {surface: جبرائیل, lexemes: [{lexeme: jibrail, base: true}, {lexeme: nom}], readings: {schluessel: Jibrāʾīl}}, {surface: درکاه, lexemes: [{lexeme: dargah-haqq, surface: درکاه, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: dargāh-i}}, {surface: حقکه, lexemes: [{lexeme: dargah-haqq, surface: حق, base: true}, {lexeme: dat, surface: که}], readings: {schluessel: ḥaqqgä}}, {surface: باریب, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: barip}}, {surface: حضرت, lexemes: [{lexeme: hazrat, surface: حضرت, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: ḥażrat-i}}, {surface: داود, lexemes: [{lexeme: dawud, base: true}, {lexeme: nom}], readings: {schluessel: Dāwud}}, {surface: سوزینی, lexemes: [{lexeme: soz, surface: سوز, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: sözini}}, {surface: قیلدیلار, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}]
       translations:
         en: Jibrāʾīl (peace be upon him) went into the presence of God and spoke of Dawud.
   - line:
@@ -629,7 +629,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: … حضرت داود مناجات قیلدیلار کیم، دیدیکه، «ای، فروردیکاریم، هر کارلار سنکا اسان، و بزلارکه مشکل ترور!»
-          tokens: [{surface: حضرت, lexemes: [{lexeme: hazrat, surface: حضرت, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: ḥażrat-i}}, {surface: داود, lexemes: [{lexeme: dawud, base: true}, {lexeme: nom}], readings: {schluessel: Dāwud}}, {surface: مناجات, lexemes: [{lexeme: munajat, base: true}, {lexeme: nom}], readings: {schluessel: munājāt}}, {surface: قیلدیلار, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: دیدیکه, lexemes: [{lexeme: de, surface: دی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: ke, surface: که}], readings: {schluessel: dedike}}, {surface: ای, lexeme: ay.voc, readings: {schluessel: ay}}, {surface: فروردیکاریم, lexemes: [{lexeme: parwardigar, surface: فروردیکار, base: true}, {lexeme: poss1s, surface: یم}, {lexeme: nom}], readings: {schluessel: ṗarwardigārim}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کارلار, lexemes: [{lexeme: kar, surface: کار, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: kārlar}}, {surface: سنکا, lexemes: [{lexeme: san, surface: س, base: true}, {lexeme: dat, surface: نکا}], readings: {schluessel: saŋa}}, {surface: اسان, lexeme: asan, readings: {schluessel: asān}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: بزلارکه, lexemes: [{lexeme: bizlar, surface: بزلار, base: true}, {lexeme: dat, surface: که}], readings: {schluessel: bizlärgä}}, {surface: مشکل, lexeme: mushkil, readings: {schluessel: muškil}}, {surface: ترور, lexeme: turur, readings: {schluessel: turur}}]
+          tokens: [{surface: حضرت, lexemes: [{lexeme: hazrat, surface: حضرت, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: ḥażrat-i}}, {surface: داود, lexemes: [{lexeme: dawud, base: true}, {lexeme: nom}], readings: {schluessel: Dāwud}}, {surface: مناجات, lexemes: [{lexeme: munajat-qil, base: true}, {lexeme: nom}], readings: {schluessel: munājāt}}, {surface: قیلدیلار, lexemes: [{lexeme: munajat-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: دیدیکه, lexemes: [{lexeme: de, surface: دی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: ke, surface: که}], readings: {schluessel: dedike}}, {surface: ای, lexeme: ay.voc, readings: {schluessel: ay}}, {surface: فروردیکاریم, lexemes: [{lexeme: parwardigar, surface: فروردیکار, base: true}, {lexeme: poss1s, surface: یم}, {lexeme: nom}], readings: {schluessel: ṗarwardigārim}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کارلار, lexemes: [{lexeme: kar, surface: کار, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: kārlar}}, {surface: سنکا, lexemes: [{lexeme: san, surface: س, base: true}, {lexeme: dat, surface: نکا}], readings: {schluessel: saŋa}}, {surface: اسان, lexeme: asan, readings: {schluessel: asān}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: بزلارکه, lexemes: [{lexeme: bizlar, surface: بزلار, base: true}, {lexeme: dat, surface: که}], readings: {schluessel: bizlärgä}}, {surface: مشکل, lexeme: mushkil, readings: {schluessel: muškil}}, {surface: ترور, lexeme: turur, readings: {schluessel: turur}}]
       translations:
         en: … Dawud prayed, saying, “Oh, my Lord, every craft is easy for you, and hard for us!”
   - line:

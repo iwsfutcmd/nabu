@@ -1066,6 +1066,9 @@ class SentenceCorrection(BaseModel):
     createdAt: AwareDatetime
 
 
+type AttestedItem = Annotated[str, Field(pattern="^lexeme:")]
+
+
 class LexicalSwaps(BaseModel):
     """
     Where the course composes (`composed`), the words whose lexeme the composer may also put another in place of (ADR 0171 amendment: a lexical swap, man kitābni oqudum → man atni oqudum): a word whose base has one of `pos` takes, in turn, lexemes of that part of speech with its values of its own and another meaning that its sentence's place has taught and no closed class holds, in an order fixed by the sentence, the word and the lexeme, until `each` compose; the merge keeps the word's other lexemes. A part of speech whose words select their dependents (a verb's valency) is not one to list until the rules state it. Absent: only the swaps a head marks (a subject).
@@ -1082,6 +1085,12 @@ class LexicalSwaps(BaseModel):
     each: Annotated[
         int | None,
         Field(description="How many lexemes a word takes in turn, at most (default 1).", ge=1),
+    ] = None
+    attested: Annotated[
+        list[AttestedItem] | None,
+        Field(
+            description="Bound lexemes whose hosts the rules cannot yet tell apart (chg's ezafe, which a Persian or Arabic noun takes and a Turkic one does not): a word carrying one takes only a lexeme the course writes with it. Until the lexicon says what tells them apart."
+        ),
     ] = None
 
 

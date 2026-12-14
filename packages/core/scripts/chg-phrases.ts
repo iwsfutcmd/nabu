@@ -202,7 +202,8 @@ out += `
 
 A composed sentence may also put another lexeme in a noun's place (core \`putsAt\`, ADR 0171 amendment): one of the same
 part of speech, the same values of its own and another meaning, its merged lexemes kept, and the one merge makes the
-word again (the allomorphs follow the new stem). A lexeme of another part of speech, or the word's own, is passed over.
+word again (the allomorphs follow the new stem). A lexeme of another part of speech, or the word's own, is passed over,
+and so is a word of a phrase (ADR 0170: a light verb's noun, a set ezafe phrase's words), whose meaning is the phrase's.
 Each row is a course sentence, the noun at the place named, and the lexemes offered.
 
 | sentence | offered | the puts |
@@ -211,6 +212,7 @@ Each row is a course sentence, the noun at the place named, and the lexemes offe
 const PUTS = [
   ["s.cf05.1", "*man,nom>3:nsubj *pichaq,acc *ach,pres,p1s", 2, ["lexeme:kitab", "lexeme:at.name", "lexeme:kat", "lexeme:pichaq"], "an object with -ni"],
   ["s.09.9", "*ul,nom>4:nsubj *oz,nom *kitab,poss3,acc *oqu,past,p3", 3, ["lexeme:pichaq", "lexeme:at.name"], "a possessed object"],
+  ["s.14.22", "*shukr-qil,nom *shukr-qil,past,p3", 1, ["lexeme:kitab", "lexeme:namaz"], "a word of a phrase (šukr qïl-, a light verb): none"],
 ] as const;
 for (const [id, spec, n, offered, why] of PUTS) {
   const words = parsePhrase(spec);

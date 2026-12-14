@@ -256,10 +256,25 @@ names `lexeme:q`, so a composed sentence about a third person writes mullāmu, n
 Since 2026-12-14 a noun may also be given another lexeme (course.yaml `lexicalSwaps: {pos: [NOUN], each: 1}`, the ADR
 0171 amendment, Proposed): män pičaqni ačamän becomes män inini ačamän, the -ni made again by the merge on the new stem.
 Core takes a noun of the same values of its own and another gloss (`putsAt`; docs/rules/chg-phrases.md, "A noun put in
-another's place"), tried among the nouns taught at the sentence's place in a hashed order. Meaning is not checked. Two
-kinds of line come out ungrammatical, and both are the rules' to state (REVIEW): a light verb's noun given another
-(riwāyat qil- "tell" becomes siŋil qil-), and the ezafe on a Turkic noun put for a Persian or Arabic one (aṣḥāb-i kahf
-becomes aṭ-i kahf): the ezafe's `on` does not yet say which words take it.
+another's place"), tried among the nouns taught at the sentence's place in a hashed order. Meaning is not checked.
+
+Two kinds of line came out ungrammatical at first: a light verb's noun given another (riwāyat qil- "tell" became siŋil
+qil-) and the ezafe on a Turkic noun put for a Persian or Arabic one (aṣḥāb-i kahf became aṭ-i kahf). Since the same
+day (the owner: "ezafe constructions may have to be seen as atomic … same with light verb constructions"):
+
+- A noun with qïl- that says one thing with it (šukr qïl- "give thanks", ʿazm qïl- "set out", riwāyat qïl- "tell",
+  bayān qïl-, fikir qïl-, ǧalaba qïl-, urūš qïl-, sayr qïl-, munājāt qïl-) is a phrase lexeme (ADR 0170: `lexemes:
+  [lexeme:shukr, lexeme:qil]`, VERB), its two tokens naming it, the verb's lexemes on qïl-'s word. None of these nouns
+  takes -ni in the course: they are not the verb's objects. A word of a phrase is never swapped, nor is a phrase put
+  in (`putsAt`). namāz qïl- stays two words: its one sentence is a gate's, and a gate brings nothing in.
+- A set ezafe phrase (aṣḥāb-i kahf, dargāh-i ḥaqq, sajdāt-i šukr, rūy-i ʿālam, Šajara-i Turk) is a phrase lexeme
+  whose parts list its first word's nominative and ezafe (`[lexeme:dargah, lexeme:nom, lexeme:ezafe, lexeme:haqq]`):
+  an affix in a phrase joins the free part beside it (core `phraseWords`), so the first word is whole and the case
+  goes to the last (dargāh-i ḥaqqkä, never dargāhqa ḥaqqkä). ḥażrat-i + a name, tārīḫ-i + a year, malik-i jabbār and
+  āwāz-i ḫoš stay free: the ezafe is productive there.
+- A noun that carries the ezafe is given only a noun the course writes with the ezafe (`lexicalSwaps.attested:
+  [lexeme:ezafe]`): the ezafe's `on` cannot yet say that a Persian or Arabic noun takes it and a Turkic one does not.
+  A lexicon field naming a word's stratum would let it (proposed separately).
 
 ## Accept sets by rule (2026-12-08)
 

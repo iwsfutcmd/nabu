@@ -465,7 +465,8 @@ export const waysOf = (explorer: RulesExplorer, base: string): readonly Explorer
       // A phrase lexeme's token with lexemes merged into it (tener que + pres + 3sg: tiene) is realised a word at a time,
       // as the compiler's check realises it: the word that spells as the token is written.
       const form = explorer.compiled?.lexemes.get(w.request.base)?.form;
-      const words = typeof form === "string" ? form.split(" ").length : 1;
+      const phraseWords = explorer.compiled?.composites.get(w.request.base)?.words?.length;
+      const words = typeof form === "string" ? form.split(" ").length : (phraseWords ?? 1);
       for (let k = 0; k < words && words > 1; k++) {
         const one = judged(w, k);
         if (one.verdict !== "differs" && one.verdict !== "error") return one;

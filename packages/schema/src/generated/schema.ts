@@ -3024,6 +3024,10 @@ export interface CourseSource {
      * How many lexemes a word takes in turn, at most (default 1).
      */
     readonly each?: number;
+    /**
+     * Bound lexemes whose hosts the rules cannot yet tell apart (chg's ezafe, which a Persian or Arabic noun takes and a Turkic one does not): a word carrying one takes only a lexeme the course writes with it. Until the lexicon says what tells them apart.
+     */
+    readonly attested?: readonly string[];
   };
   /**
    * Maximum new parts (lexemes, feature values, rules) per sentence (§7.5). Default 1.

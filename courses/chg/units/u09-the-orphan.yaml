@@ -11,10 +11,10 @@ cefr: A2
 nodes:
 - {id: chg.u09.was, kind: lesson, introduces: ['lexeme:er']}
 - {id: chg.u09.self, kind: lesson, introduces: ['lexeme:oz']}
-- {id: chg.u09.found-no-one, kind: lesson, introduces: ['lexeme:hech', 'lexeme:tap', 'lexeme:munasib', 'lexeme:har', 'lexeme:fikir', 'lexeme:chand', 'lexeme:zurur', 'lexeme:sabab']}
+- {id: chg.u09.found-no-one, kind: lesson, introduces: ['lexeme:hech', 'lexeme:tap', 'lexeme:munasib', 'lexeme:har', 'lexeme:chand', 'lexeme:zurur', 'lexeme:sabab', 'lexeme:fikir-qil']}
 - {id: chg.u09.a-proverb, kind: lesson, introduces: ['lexeme:mithl', 'lexeme:turur', 'lexeme:oksuz', 'lexeme:kes', 'lexeme:kindik']}
 - {id: chg.u09.if, kind: lesson, introduces: ['lexeme:ishit', 'lexeme:ajab']}
-- {id: chg.u09.the-earth, kind: lesson, introduces: ['lexeme:yuz.face', 'lexeme:keng', 'lexeme:taqi', 'lexeme:shajara', 'lexeme:qoy.put']}
+- {id: chg.u09.the-earth, kind: lesson, introduces: ['lexeme:yuz.face', 'lexeme:keng', 'lexeme:taqi', 'lexeme:shajara', 'lexeme:qoy.put', 'lexeme:shajara-turk']}
 - {id: chg.u09.story, kind: story}
 sentences:
 - id: s.09.1
@@ -169,7 +169,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: فکر قیلدیم.
-      tokens: [{surface: فکر, lexemes: [{lexeme: fikir, base: true}, {lexeme: nom}], readings: {schluessel: fikir}}, {surface: قیلدیم, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: qildim}}]
+      tokens: [{surface: فکر, lexemes: [{lexeme: fikir-qil, base: true}, {lexeme: nom}], readings: {schluessel: fikir}}, {surface: قیلدیم, lexemes: [{lexeme: fikir-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: qildim}}]
       reverse: فکر (قیلدیم|قلدیم)
   translations:
     en: I (thought|considered) (it|).
@@ -178,7 +178,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: هر چند فکر قیلدوق، هیچ مناسب کشی تاپمادوق.
-      tokens: [{surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: چند, lexeme: chand, readings: {schluessel: čand}}, {surface: فکر, lexemes: [{lexeme: fikir, base: true}, {lexeme: nom}], readings: {schluessel: fikir}}, {surface: قیلدوق, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qilduq}}, {surface: هیچ, lexeme: hech, readings: {schluessel: heč}}, {surface: مناسب, lexeme: munasib, readings: {schluessel: munāsib}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: تاپمادوق, lexemes: [{lexeme: tap, surface: تاپ, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: tapmaduq}}]
+      tokens: [{surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: چند, lexeme: chand, readings: {schluessel: čand}}, {surface: فکر, lexemes: [{lexeme: fikir-qil, base: true}, {lexeme: nom}], readings: {schluessel: fikir}}, {surface: قیلدوق, lexemes: [{lexeme: fikir-qil, surface: قیل, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qilduq}}, {surface: هیچ, lexeme: hech, readings: {schluessel: heč}}, {surface: مناسب, lexeme: munasib, readings: {schluessel: munāsib}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: تاپمادوق, lexemes: [{lexeme: tap, surface: تاپ, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: tapmaduq}}]
       reverse: هر چند فکر (قیلدوق|قیلدوک|قلدوق|قلدوک) هیچ مناسب (کشی|کیشی) (تاپمادوق|تاپمادوک|تابمادوق|تابمادوک)
   translations:
     en: However much we thought, we found no (suitable|fitting) (person|man).
@@ -373,7 +373,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: کتابنی «شجرهٔ تورک» تیب آت قویدوق.
-      tokens: [{surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: شجرهٔ, lexemes: [{lexeme: shajara, surface: شجرهٔ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: šajarah-i}}, {surface: تورک, lexemes: [{lexeme: turk, base: true}, {lexeme: nom}], readings: {schluessel: Türk}}, {surface: تیب, lexemes: [{lexeme: de, surface: تی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: tep}}, {surface: آت, lexemes: [{lexeme: at.name, base: true}, {lexeme: nom}], readings: {schluessel: at}}, {surface: قویدوق, lexemes: [{lexeme: qoy.put, surface: قوی, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoyduq}}]
+      tokens: [{surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: شجرهٔ, lexemes: [{lexeme: shajara-turk, surface: شجرهٔ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: šajarah-i}}, {surface: تورک, lexemes: [{lexeme: shajara-turk, base: true}, {lexeme: nom}], readings: {schluessel: Türk}}, {surface: تیب, lexemes: [{lexeme: de, surface: تی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: tep}}, {surface: آت, lexemes: [{lexeme: at.name, base: true}, {lexeme: nom}], readings: {schluessel: at}}, {surface: قویدوق, lexemes: [{lexeme: qoy.put, surface: قوی, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoyduq}}]
       reverse: کتابنی شجرهٔ (تورک|ترک) تیب (آت|ات) (قویدوق|قویدوک)
   translations:
     en: (We named|We called) the book “(The Genealogy of the Turks|Shajara-i Turk)”.
@@ -1141,7 +1141,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: هر چند فکر قیلدوق، هیچ مناسب کشی تابمادوق.
-          tokens: [{surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: چند, lexeme: chand, readings: {schluessel: čand}}, {surface: فکر, lexemes: [{lexeme: fikir, base: true}, {lexeme: nom}], readings: {schluessel: fikir}}, {surface: قیلدوق, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qilduq}}, {surface: هیچ, lexeme: hech, readings: {schluessel: heč}}, {surface: مناسب, lexeme: munasib, readings: {schluessel: munāsib}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: تابمادوق, lexemes: [{lexeme: tap, surface: تاب, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: tapmaduq}}]
+          tokens: [{surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: چند, lexeme: chand, readings: {schluessel: čand}}, {surface: فکر, lexemes: [{lexeme: fikir-qil, base: true}, {lexeme: nom}], readings: {schluessel: fikir}}, {surface: قیلدوق, lexemes: [{lexeme: fikir-qil, surface: قیل, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qilduq}}, {surface: هیچ, lexeme: hech, readings: {schluessel: heč}}, {surface: مناسب, lexeme: munasib, readings: {schluessel: munāsib}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: تابمادوق, lexemes: [{lexeme: tap, surface: تاب, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: tapmaduq}}]
       translations:
         en: However much we thought about it, we found no one suitable.
   - line:
@@ -1203,7 +1203,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: تقی «شجرهٔ ترک» تیب آت قویدوق.
-          tokens: [{surface: تقی, lexeme: taqi, readings: {schluessel: taqi}}, {surface: شجرهٔ, lexemes: [{lexeme: shajara, surface: شجرهٔ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: šajarah-i}}, {surface: ترک, lexemes: [{lexeme: turk, base: true}, {lexeme: nom}], readings: {schluessel: Türk}}, {surface: تیب, lexemes: [{lexeme: de, surface: تی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: tep}}, {surface: آت, lexemes: [{lexeme: at.name, base: true}, {lexeme: nom}], readings: {schluessel: at}}, {surface: قویدوق, lexemes: [{lexeme: qoy.put, surface: قوی, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoyduq}}]
+          tokens: [{surface: تقی, lexeme: taqi, readings: {schluessel: taqi}}, {surface: شجرهٔ, lexemes: [{lexeme: shajara-turk, surface: شجرهٔ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: šajarah-i}}, {surface: ترک, lexemes: [{lexeme: shajara-turk, base: true}, {lexeme: nom}], readings: {schluessel: Türk}}, {surface: تیب, lexemes: [{lexeme: de, surface: تی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: tep}}, {surface: آت, lexemes: [{lexeme: at.name, base: true}, {lexeme: nom}], readings: {schluessel: at}}, {surface: قویدوق, lexemes: [{lexeme: qoy.put, surface: قوی, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: qoyduq}}]
       translations:
         en: And we named it “The Genealogy of the Turks”.
 scenarios:
