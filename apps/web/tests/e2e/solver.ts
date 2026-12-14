@@ -255,6 +255,7 @@ export const answer = async (page: Page, ex: Exercise, mode: Mode): Promise<void
     case "parts-whole":
     case "transform":
     case "compose-gloss":
+    case "level-change":
     case "gate-produce":
     case "gate-understand": {
       const text = surfaceOf(ex.template === "complete-translation" ? ex.blank : ex.template === "parts-whole" ? ex.whole : ex.canonical);

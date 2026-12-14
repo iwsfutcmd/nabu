@@ -1,0 +1,149 @@
+id: jv
+target: jv-Java-ID
+orthographies:
+- jv-Java/simplified
+- jv-Latn/pujl
+support:
+- en-Latn/standard
+lexicon: jv
+variety: jv-ID
+registers: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
+# Situations that call for each level (ADR 0175, the owner's answer 2): a unit's prompts name one in place of the
+# level from unit 5 (u05, cf05: `registerPrompt`), so a learner learns which level fits whom. Drafted, REVIEW.
+situations:
+  - {id: friend, register: ngoko-lugu}
+  - {id: younger-sibling, register: ngoko-lugu}
+  - {id: older-sibling, register: ngoko-alus}
+  - {id: older-friend, register: ngoko-alus}
+  - {id: stranger, register: krama-lugu}
+  - {id: seller, register: krama-lugu}
+  - {id: teacher, register: krama-alus}
+  - {id: grandparent, register: krama-alus}
+names:
+  en:
+    course: Javanese
+    blurb: The language of Central and East Java, in aksara Jawa or in Latin letters, in every speech level.
+    orthographies:
+      jv-Java/simplified: Javanese script (aksara Jawa)
+      jv-Latn/pujl: Latin letters
+  # The other languages' names are an LLM's drafts, made for the draft UI catalogs (ADR 0070), and
+  # await review as those do.
+  ar:
+    course: الجاوية
+    orthographies:
+      jv-Java/simplified: الخط الجاوي
+      jv-Latn/pujl: الحروف اللاتينية
+    provenance:
+      author: llm:claude@jv-draft-v1
+      status: draft
+  fa:
+    course: "جاوه\u200cای"
+    orthographies:
+      jv-Java/simplified: "خط جاوه\u200cای"
+      jv-Latn/pujl: حروف لاتین
+    provenance:
+      author: llm:claude@jv-draft-v1
+      status: draft
+  uz:
+    course: Yava tili
+    orthographies:
+      jv-Java/simplified: Yava yozuvi
+      jv-Latn/pujl: Lotin harflari
+    provenance:
+      author: llm:claude@jv-draft-v1
+      status: draft
+  uz-Cyrl:
+    course: Ява тили
+    orthographies:
+      jv-Java/simplified: Ява ёзуви
+      jv-Latn/pujl: Лотин ҳарфлари
+    provenance:
+      author: llm:claude@jv-draft-v1
+      status: draft
+  zh-Hant-HK:
+    course: 爪哇語
+    orthographies:
+      jv-Java/simplified: 爪哇文
+      jv-Latn/pujl: 拉丁字母
+    provenance:
+      author: llm:claude@jv-draft-v1
+      status: draft
+license: CC-BY-SA-4.0
+provenance:
+  author: llm:claude@jv-draft-v1
+  status: draft
+iPlusOne: 2
+# Audio (ADR 0174, answer 3): MMS-TTS's Javanese, chosen by the owner over OmniVoice cloning OpenSLR 41 speakers (two
+# rounds of blind listening, 2026-12-14: only MMS said an open-final a as [ɔ]). One voice reads every line, a woman's
+# too (ADR 0078). It reads the Latin; its vocabulary has no é or è, so it is given e (nabu.audio.providers
+# `mms_text`): which e it says is its own guess. The round trip is not run (`--no-check`): Whisper's Javanese is too
+# weak to judge it. REVIEW: every clip waits for a listener in the audio check (#/jv/jv-Latn.pujl/audio).
+audio:
+  voices:
+  - id: mms
+    provider: mms
+    voice: jav
+    model: facebook/mms-tts-jav@20b9afe52479f931f08bbdd9b737c4d9cd0bf764
+    orthography: jv-Latn/pujl
+    reading: text
+    license: CC-BY-NC-4.0
+wordParts: true
+# Sentences composed by the rules (ADR 0171, ADR 0174's answer 6): a subject pronoun swapped for another of its person,
+# its verb or adjective honouring it by its krama inggil or not (language.yaml `phrase`): kowé lunga becomes
+# panjenengan tindak (the alus levels), dhèwèké turu panjenengané saré. A swap that mixes levels makes none.
+composed: true
+consistentReadings: true
+units:
+- units/abc.yaml
+- units/u01.yaml
+- units/u02.yaml
+- units/u03.yaml
+- units/u04.yaml
+- units/u05.yaml
+- units/u06.yaml
+- units/u07.yaml
+- units/u08.yaml
+- units/u09.yaml
+- units/u10.yaml
+- units/u11.yaml
+- units/u12.yaml
+- units/u13.yaml
+- units/u14.yaml
+- units/u15.yaml
+# Another path through the course (ADR 0162): the closed classes first, in every speech level (docs/rules/jv-closed.md),
+# then the vocabulary.
+tracks:
+- id: closed-first
+  kind: closed-first
+  names:
+    en:
+      track: Grammar words first
+      blurb: The pronouns, question words, prepositions, voice prefixes and small words of Javanese first, in ngoko and krama, then the vocabulary.
+      provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+  units:
+  - units/cf01.yaml
+  - units/cf02.yaml
+  - units/cf03.yaml
+  - units/cf04.yaml
+  - units/cf05.yaml
+  - units/cf06.yaml
+  - units/cf07.yaml
+  - units/cf08.yaml
+  - units/cf09.yaml
+  - units/cf10.yaml
+  - units/cf11.yaml
+  - units/cf12.yaml
+  - units/cf13.yaml
+  - units/cv01.yaml
+  - units/cv02.yaml
+  - units/cv03.yaml
+  - units/cv04.yaml
+  - units/cv05.yaml
+  - units/cv06.yaml
+  - units/cv07.yaml
+  - units/cv08.yaml
+  - units/cv09.yaml
+  - units/cv10.yaml
+  - units/cv11.yaml
+  - units/cv12.yaml
+  - units/cv13.yaml

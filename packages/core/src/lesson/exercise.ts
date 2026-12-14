@@ -46,6 +46,8 @@ export type TemplateId =
   // Sentences composed by the rules (ADR 0171): one changed, and one asked by its words' glosses.
   | "transform"
   | "compose-gloss"
+  // A sentence said again in another speech level (ADR 0175, the owner's answer 3: "owahana dadi basa krama").
+  | "level-change"
   // The gate (ADR 0173): a sentence never seen, produced from its meaning or understood, unaided.
   | "gate-produce"
   | "gate-understand";
@@ -125,6 +127,10 @@ export interface TranslateTap extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
+  /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
+  readonly situation?: string | undefined;
 }
 
 /** Type the translation of a support-language sentence. */
@@ -135,6 +141,10 @@ export interface TranslateType extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
+  /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
+  readonly situation?: string | undefined;
 }
 
 /** The translation with one word missing; type the missing word. */
@@ -148,6 +158,10 @@ export interface CompleteTranslation extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
+  /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
+  readonly situation?: string | undefined;
 }
 
 /**
@@ -183,6 +197,10 @@ export interface GapFill extends Common {
    * which the hint alone cannot choose between.
    */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
+  /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
+  readonly situation?: string | undefined;
   /** A spelling choice's word as read (its Jyutping), where the course's first reading scheme writes it. */
   readonly reading?: TaggedText | undefined;
 }
@@ -396,6 +414,33 @@ export interface WholeParts extends Common {
 }
 
 /**
+ * A sentence said again in another speech level (ADR 0175, the owner's answer to its third question): a sentence of
+ * the course in one level, what it means, and the level (or a situation) it is now to be said in; the learner types
+ * it there. Javanese schools drill it as "owahana dadi basa krama".
+ */
+export interface LevelChange extends Common {
+  readonly template: "level-change";
+  /** The sentence shown, the same meaning in another level (`item` is the sentence asked). */
+  readonly from: string;
+  /** The sentence as the course writes it in the level shown. */
+  readonly prompt: TaggedText;
+  /** The levels the sentence shown is in. */
+  readonly fromRegisters: readonly string[];
+  /** What it means. */
+  readonly translation: TaggedText;
+  /** Who speaks and who is spoken to. */
+  readonly persons?: Persons | undefined;
+  /** The levels the answer is in. */
+  readonly registers: readonly string[];
+  /** A situation that calls for one of `registers`, named in their place until answered. */
+  readonly situation?: string | undefined;
+  readonly accept: string;
+  readonly canonical: TaggedText;
+  /** The tokens of `canonical` whose lexemes the sentence shown does not write: what the card asks. */
+  readonly changed: readonly number[];
+}
+
+/**
  * A transformation (ADR 0171): a sentence of the course, what it means, and who or what it is now about (a
  * lexeme the rules put in place of one of its words, by its gloss). The learner types the sentence the rules
  * then make: the word put in, and its head made again (män kättim → siz kättiŋiz).
@@ -410,6 +455,10 @@ export interface Transform extends Common {
   readonly translation: TaggedText;
   /** Who speaks and who is spoken to in the sentence shown (its tags; the composed sentence's may differ). */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
+  /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
+  readonly situation?: string | undefined;
   /** The word the change is about: its token in the prompt. */
   readonly word: number;
   /** What it is now about: the lexeme put in, by what it means. */
@@ -436,6 +485,10 @@ export interface ComposeGloss extends Common {
   readonly composed: string;
   /** Its words, glossed, in its order: the prompt. */
   readonly glosses: readonly GlossedWord[];
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in all (ADR 0175). */
+  readonly registers?: readonly string[] | undefined;
+  /** A situation that calls for one of `registers`, named in their place until answered. */
+  readonly situation?: string | undefined;
   readonly accept: string;
   readonly canonical: TaggedText;
 }
@@ -461,6 +514,10 @@ export interface GateProduce extends Common {
   readonly prompt: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot. */
   readonly persons?: Persons | undefined;
+  /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
+  readonly registers?: readonly string[] | undefined;
+  /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
+  readonly situation?: string | undefined;
   readonly accept: string;
   /** The first accepted answer: what the grader aligns against, never shown. */
   readonly canonical: TaggedText;
@@ -615,6 +672,7 @@ export type Exercise =
   | WholeParts
   | Transform
   | ComposeGloss
+  | LevelChange
   | GateProduce
   | GateUnderstand
   | Speak

@@ -32,6 +32,11 @@ One local model for dialects the others do not serve (ADR 0058):
   Every clip clones the course's reference voice (`nabu audio cast`), so one course voice is one
   speaker; each clip's sampling is seeded from its identity. No timings.
 
+And Meta's MMS-TTS for a language no other voice speaks well (Javanese, ADR 0174):
+
+- **mms**: a facebook/mms-tts-<iso> checkpoint (VITS, transformers), one voice; letters its
+  vocabulary lacks are read without their marks (`mms_text`). Seeded; no timings.
+
 Hosted providers read their key from the environment (ELEVENLABS_API_KEY, CARTESIA_API_KEY),
 never from course files, and only when synthesizing. Their audio is not reproducible
 bit-for-bit (the provider's model may change under the same id); clips are committed, so
@@ -48,6 +53,7 @@ import math
 import os
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from array import array
@@ -471,6 +477,125 @@ class PiperProvider:
                 if route is None
                 else self._sentences(engine, raw, r, route)
             )
+        return out
+
+
+#: MMS-TTS (facebook/mms-tts-<iso>, ADR 0174 answer 3): VITS, one voice a checkpoint. Its clips
+#: begin on the first sound, which a listener (and a recognizer) can miss: MMS_LEAD_S of silence
+#: goes before every clip.
+MMS_LEAD_S = 0.15
+
+
+class MmsEngine(Protocol):
+    """What the provider needs of an MMS checkpoint (a fake one in tests)."""
+
+    sampling_rate: int
+    #: The characters the checkpoint's tokenizer knows.
+    vocabulary: frozenset[str]
+
+    def speak(self, text: str, seed: int, rate: float, noise: float, noise_duration: float) -> Any:
+        """Float samples in [-1, 1]."""
+        ...
+
+
+class _Mms:
+    def __init__(self, tokenizer: Any, model: Any, device: str) -> None:
+        self.tokenizer = tokenizer
+        self.model = model
+        self.device = device
+        self.sampling_rate = int(model.config.sampling_rate)
+        self.vocabulary = frozenset(tokenizer.get_vocab())
+
+    def speak(self, text: str, seed: int, rate: float, noise: float, noise_duration: float) -> Any:
+        torch = optional("torch")
+        self.model.speaking_rate = rate
+        self.model.noise_scale = noise
+        self.model.noise_scale_duration = noise_duration
+        ids = self.tokenizer(text, return_tensors="pt").to(self.device)
+        torch.manual_seed(seed)
+        with torch.no_grad():
+            return self.model(**ids).waveform[0].float().cpu().numpy()
+
+
+@cache
+def load_mms(repo: str, revision: str) -> MmsEngine:
+    """The MMS checkpoint at that commit (cached), on the GPU when there is one."""
+    transformers = optional("transformers")
+    torch = optional("torch")
+    device = "cuda:0" if torch.cuda.is_available() else "cpu"
+    tokenizer = transformers.AutoTokenizer.from_pretrained(repo, revision=revision)
+    model = transformers.VitsModel.from_pretrained(repo, revision=revision).to(device)
+    return _Mms(tokenizer, model, device)
+
+
+def transformers_version() -> str:
+    from importlib.metadata import version
+
+    return version("transformers")
+
+
+def mms_text(text: str, vocabulary: frozenset[str]) -> str:
+    """The text as a checkpoint whose tokenizer knows only `vocabulary` can take it: a letter it
+    lacks is given without its marks where its base letter is known (jv é, è as e), anything else
+    it lacks (punctuation) as a space, and spaces collapsed. The tokenizer lower-cases its input,
+    so a letter is looked up case-folded."""
+    known = {c.casefold() for c in vocabulary}
+    out: list[str] = []
+    for c in unicodedata.normalize("NFC", text):
+        if c.casefold() in known:
+            out.append(c)
+            continue
+        base = "".join(d for d in unicodedata.normalize("NFD", c) if not unicodedata.combining(d))
+        out.append(base if base and all(d.casefold() in known for d in base) else " ")
+    return " ".join("".join(out).split())
+
+
+class MmsProvider:
+    """An MMS-TTS checkpoint (`model`: facebook/mms-tts-<iso>@commit), one voice. VITS samples
+    durations and noise, seeded per clip (`seed_of`), so the same input and rate give the same clip
+    on the same kind of machine and library versions."""
+
+    name = "mms"
+    seeded = True
+    #: The checkpoints' own noise scales (their config.json), pinned so a change of defaults cannot
+    #: change new clips silently.
+    NOISE = 0.667
+    NOISE_DURATION = 0.8
+    TRIES = 4
+
+    def __init__(
+        self,
+        voice: AudioVoice,
+        load: Callable[[str, str], MmsEngine] = load_mms,
+        package: Callable[[], str] = transformers_version,
+    ) -> None:
+        self.repo, self.revision = checkpoint(_required(voice, "model"))
+        self.load = load
+        self.package = package
+
+    def version(self) -> str:
+        return f"{self.repo}#{self.revision}+transformers-{self.package()}"
+
+    def settings(self) -> dict[str, Any]:
+        return {"noise": self.NOISE, "noiseDuration": self.NOISE_DURATION, "lead": MMS_LEAD_S}
+
+    def speed(self, rate: float) -> float:
+        return rate
+
+    def synthesize(self, requests: list[Request]) -> list[Clip]:
+        engine = self.load(self.repo, self.revision)
+        rate = engine.sampling_rate
+        lead = to_pcm([0.0] * round(MMS_LEAD_S * rate))
+        out: list[Clip] = []
+        for r in requests:
+            text = mms_text(r.input, engine.vocabulary)
+
+            def said(seed: int, text: str = text, speed: float = r.rate) -> bytes:
+                samples = engine.speak(text, seed, speed, self.NOISE, self.NOISE_DURATION)
+                return to_pcm(samples)
+
+            pcm = retried(said, seed_of(r), self.TRIES, rate)
+            out.append(Clip(lead + pcm, rate, None, text))
         return out
 
 
@@ -1508,6 +1633,7 @@ PROVIDERS: dict[str, Callable[[AudioVoice, Reference | None], Provider]] = {
     "elevenlabs": lambda voice, _ref: ElevenLabsProvider(voice),
     "cartesia": lambda voice, _ref: CartesiaProvider(voice),
     "omnivoice": lambda voice, ref: OmniVoiceProvider(voice, ref),
+    "mms": lambda voice, _ref: MmsProvider(voice),
     "navoiy": lambda voice, ref: NavoiyProvider(voice, ref),
     "voxcpm": lambda voice, ref: VoxCPMProvider(voice, ref),
 }

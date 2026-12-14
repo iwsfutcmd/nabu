@@ -30,7 +30,7 @@ from nabu.schema.models import BundleLexicon, BundleUnit
 
 MAIN = "main"
 #: An atom's statuses on a track, the worst last (`Report.status`).
-STATUSES = ("ok", "sentences", "one-word", "story-only", "no-word", "-")
+STATUSES = ("ok", "gap", "sentences", "one-word", "story-only", "no-word", "-")
 
 
 @dataclass
@@ -90,6 +90,9 @@ class Report:
     #: Lesson sentence → the (atom, host) pairs its words take: every kind's atoms and the bound
     #: lexemes merged onto a word (ADR 0173: what the bundle ships as a sentence's `atoms`).
     by_item: dict[str, set[tuple[str, str]]] = field(default_factory=lambda: {})
+    #: Allomorph atoms that are gaps (`none`: the lexeme does not merge there, jv's voices before
+    #: lunga): no word writes one, so none needs words or a gate.
+    gaps: set[str] = field(default_factory=lambda: set())
 
     def reachable(self, kind: str, atom: str, track: str) -> bool:
         """Whether the track can teach the atom at all: an allomorph's lexeme is one it
@@ -103,9 +106,11 @@ class Report:
         """What the track lacks for the atom (ADR 0172 §1a: two words a track): `-` not the
         track's, `no-word` no word it introduces could host it, `one-word` one could,
         `sentences` it has the words and writes fewer than two of them, `ok`; `story-only` where
-        only a story writes it and no word could be asked it."""
+        only a story writes it and no word could be asked it; `gap` an allomorph no word writes."""
         if not self.reachable(kind, atom, track):
             return "-"
+        if kind == "allomorph" and atom in self.gaps:
+            return "gap"
         h = self.atoms[kind][atom].get(track) or Hosts()
         candidates = set(h.written) | h.askable
         if not candidates:
@@ -598,6 +603,11 @@ def report(
         seen_counts,
         dict(open_says),
         by_item,
+        gaps={
+            str(a)
+            for e in cast(list[dict[str, Any]], inventory["allomorphs"])
+            for a in cast(list[Any], e.get("gaps") or [])
+        },
     )
 
 
@@ -672,7 +682,7 @@ def format_report(r: Report) -> list[str]:
                     cols.append(f"{track} -")
                     continue
                 cols.append(f"{track} {len(h.written)}/{len(h.stories)}s/{len(h.askable)}a")
-            short = sorted({r.status(kind, atom, t) for t in r.tracks} - {"-", "ok"})
+            short = sorted({r.status(kind, atom, t) for t in r.tracks} - {"-", "ok", "gap"})
             flag = f" ! {','.join(short)}" if short else ""
             lines.append(f"  {atom}: {', '.join(cols)}{flag}")
     if r.alternations:

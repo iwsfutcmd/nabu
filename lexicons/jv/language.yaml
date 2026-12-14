@@ -1,0 +1,156 @@
+# Javanese (jv): the language's rules for the merge model (ADR 0158) and its speech levels (ADR 0175). Drafted by an
+# LLM from Wedhawati et al., Tata Bahasa Jawa Mutakhir (2001), Horne, Beginning Javanese (1961) and Robson &
+# Wibisono, Javanese-English Dictionary (2002); every line REVIEW. docs/rules/jv.md says how it was built.
+#
+# A lexical form is the word as it is said in PUJL's letters (é, è and e as PUJL writes them; dh, th, ny, ng one
+# sound each), + where a suffix or prefix joins inside a word, - between the halves of a doubled word. A verb cited in
+# the active voice is stored as its base (pangan) with `citation: {Voice: Act}`: its lemma is the base with the nasal
+# prefix (mangan), which merges onto it as the lexeme `av`. Profiles' `spell` write a form in aksara (jv-Java,
+# Simplified) and in Latin (jv-Latn, PUJL).
+id: jv
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+varieties: [jv-ID]
+# The four speech levels (ADR 0175): ngoko lugu (plain), ngoko alus (plain, honouring the one spoken to), krama lugu
+# (polite) and krama alus (polite, honouring the one spoken to and humbling oneself before them).
+registers: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
+# Where a word is said, by its speech level (Polite, UD's feature): a ngoko word with a krama of its own (Infm) in the
+# ngoko levels, a krama word (Form) in the krama levels. Krama inggil (Elev, of an honoured person) and krama andhap
+# (Humb, a humble act toward one) are said in every level, of someone honoured who is spoken about (Horne 1961,
+# § 14.10; Errington 1988, p. 89); what the alus levels add is honouring the one spoken to, and a word for "you"
+# says that (panjenengan's own scope). A word with no level is said in all four.
+scopes:
+  Polite:
+    Infm: [ngoko-lugu, ngoko-alus]
+    Form: [krama-lugu, krama-alus]
+    Elev: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
+    Humb: [ngoko-lugu, ngoko-alus, krama-lugu, krama-alus]
+dimensions:
+  VERB: [Voice, Person, Mood, Aspect, Style]
+  NOUN: [Definite, 'Person[psor]']
+lexical:
+  ADJ: [Polite]
+  ADP: [Polite]
+  ADV: [Polite]
+  AUX: [Polite]
+  CCONJ: [Polite]
+  DET: [Polite]
+  INTJ: [Polite]
+  NOUN: [Polite]
+  NUM: [Polite]
+  PART: [Polite]
+  PRON: [Polite, Person, PronType, Clusivity]
+  SCONJ: [Polite]
+  VERB: [Polite]
+# A verb is said in a voice: the active's nasal prefix (mangan), the passive's di- or dipun- (dipangan), or dak- or
+# kok- (dakpangan, kokpangan). A verb that is said as it is (turu, tuku) has `requires: []`.
+requires:
+  VERB: [Voice]
+stemmed: [VERB]
+# One merge across words (ADR 0158 carried to phrases): a subject pronoun stands before its verb or adjective and has
+# it mark its honour (ADR 0174, the owner's answer 6; ADR 0175): beside an honoured subject (Polite=Elev: panjenengan,
+# panjenengané) the head is its krama inggil (tindak, saré, gerah), beside another not (lunga, turu, lara). Its speech
+# level is the level's, which no subject decides (scope). Read by core realisePhrase, findHeads and swapsAt: the
+# composer swaps a subject pronoun with its head made again. REVIEW.
+phrase:
+  PRON:
+    "on":
+      rel: nsubj
+      at: before
+      pos: [VERB, ADJ]
+      marks: {Polite: Polite}
+      marksOnly: {Polite: [Elev]}
+    notes:
+      en: "A subject pronoun stands before its verb or adjective, which honours it: panjenengan tindak, dhèwèké lunga;
+        panjenengané saré, dhèwèké turu (Robson & Wibisono 2002; Horne 1961, § 14.10)."
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:akeh', 'lexeme:ana', 'lexeme:banget', 'lexeme:banjur', 'lexeme:benjing', 'lexeme:dereng', 'lexeme:durung', 'lexeme:isih', 'lexeme:kana', 'lexeme:kapan', 'lexeme:kathah', 'lexeme:kene', 'lexeme:kono', 'lexeme:lagi', 'lexeme:lajeng', 'lexeme:mangke', 'lexeme:mengko', 'lexeme:mung', 'lexeme:namung', 'lexeme:ngendi', 'lexeme:ngrika', 'lexeme:ngriki', 'lexeme:ngriku', 'lexeme:piye', 'lexeme:pripun', 'lexeme:pundi', 'lexeme:saiki', 'lexeme:sampun', 'lexeme:sanget', 'lexeme:sapunika', 'lexeme:saweg', 'lexeme:sesuk', 'lexeme:taksih', 'lexeme:uga', 'lexeme:ugi', 'lexeme:wingi', 'lexeme:wis', 'lexeme:wonten']
+features:
+  Definite: [Def]
+  Person: ['1', '2', '3']
+  Person[psor]: ['1', '2']
+  PronType: [Prs, Int, Rel]
+  Clusivity: [In]
+  Polite: [Infm, Form, Elev, Humb]
+  Mood: [Imp, Irr, Pot]
+  Aspect: [Iter]
+  Style: [Form, Arch]
+  Voice: [Act, Pass]
+# Verbs by how they take a voice (REVIEW: Wedhawati et al. 2001, pp. 129-140; Robson & Wibisono 2002, the headwords).
+classes:
+- {id: bare-active, pos: VERB, gloss: {en: 'a verb whose active is bare: tuku, masak (aku tuku roti; rotiné dituku)'}, notes: {en: 'REVIEW: its active takes no nasal prefix, its passive di- or dipun-, dak-, kok- as any verb (tuku, dituku, daktuku; tumbas, dipuntumbas; masak, dimasak; dhahar, dipundhahar). adol''s passive is didol.'}}
+- {id: no-voice, pos: VERB, gloss: {en: 'a verb with no voice: lunga, turu, adus'}, notes: {en: 'REVIEW: said as it is, never with the nasal prefix, di-, dak- or kok- (verbs of going, coming, sitting, sleeping; kandha, takon and duwé take one only with a suffix: dikandhani, ditakoni, diduwèni).'}}
+- {id: salin-swara, pos: VERB, gloss: {en: 'a verb doubled with changed vowels: mlaku, mloka-mlaku; bali, bola-bali'}, notes: {en: 'REVIEW: dwilingga salin swara is the verb''s own, not every verb''s (Wedhawati et al. 2001; Robson & Wibisono 2002 list bola-bali, lunggah-lungguh, mloka-mlaku, moca-maca, nulas-nulis, wongsal-wangsul); tura-turu, tuka-tuku, tokan-takon and odas-adus are the textbooks''. Another verb doubles whole (mlaku-mlaku), which is not modelled.'}}
+glossLabels:
+  Style=Form: {label: FORM, why: 'jv''s ka-, the formal passive: UD''s Style=Form (no bound lexeme of jv brings Polite)'}
+  Style=Arch: {label: ARCH, why: 'jv''s -in-, the literary passive: UD''s Style=Arch'}
+labels:
+- {feats: {Voice: Act}, gloss: {en: 'active: the nasal prefix (maca, nulis, nggawa)'}, notes: {en: 'The doer is the subject: aku maca buku, I read a book. The prefix is m- before p and w (pangan, mangan; waca, maca), n- before t (tulis, nulis), ny- before s and c (suwun, nyuwun), ng- before k (kirim, ngirim), m- before b (mbukak), n- before d, dh and j (ndeleng, njupuk) and ng- before g, a vowel, l and r (nggawa, ngombé).'}}
+- {feats: {Voice: Pass}, gloss: {en: 'passive: di- (ngoko), dipun- (krama)'}, notes: {en: 'The thing done is the subject: bukuné diwaca, the book is read; in krama bukunipun dipunwaos.'}}
+- {feats: {Person: '1', Voice: Pass}, gloss: {en: 'done by me: dak- (dakwaca)'}, notes: {en: 'Ngoko: bukuné dakwaca, I read the book (the book I read).'}}
+- {feats: {Person: '2', Voice: Pass}, gloss: {en: 'done by you: kok- (kokwaca)'}, notes: {en: 'Ngoko: bukuné kokwaca, you read the book.'}}
+- {feats: {Mood: Imp}, gloss: {en: 'a command: -a (ngoko)'}, notes: {en: 'mangana, eat!; tukua, buy!; turua, go to sleep! Ngoko only: krama says mangga with the passive (mangga dipundhahar).'}}
+- {feats: {Mood: Imp, Voice: Pass}, gloss: {en: 'a command about the thing done: -en, -nen (ngoko)'}, notes: {en: 'panganen, eat it!; wacanen, read it!; tulisana, write on it!; tukokna, buy it for me! With no prefix; ngoko only.'}}
+- {feats: {Mood: Irr}, gloss: {en: 'would, even if: -a (ngoko)'}, notes: {en: 'yèn aku ngertia, had I known; senajan udana, even if it rains. The command''s -a is the same suffix; krama says the verb as it is.'}}
+- {feats: {Mood: Pot, Voice: Pass}, gloss: {en: 'happens to it: ke- (kegawa, kecekel)'}, notes: {en: 'What happens to the thing, unmeant or as it can: dompété kegawa, the wallet got taken along; maling kecekel, the thief was caught.'}}
+- {feats: {Style: Form, Voice: Pass}, gloss: {en: 'passive, formal: ka- (kaserat)'}, notes: {en: 'Formal speech and writing: layang punika kaserat Bapak, this letter was written by Father.'}}
+- {feats: {Style: Arch, Voice: Pass}, gloss: {en: 'passive, literary: -in- (tinulis)'}, notes: {en: 'Literary: tinulis, written; ginawé, made. The -in- stands after the first consonant.'}}
+- {feats: {Aspect: Iter}, gloss: {en: 'over and over: a doubled verb (mloka-mlaku, bola-bali)'}, notes: {en: 'The first half''s last vowel is a, an a before it o: mlaku, mloka-mlaku, walk back and forth; bali, bola-bali, keep coming back.'}}
+- {feats: {Definite: Def}, gloss: {en: 'the; his, her: -é, -né (ngoko), -ipun, -nipun (krama)'}, notes: {en: 'bukuné, omahé; bukunipun, sekolahipun: the book, the house, the school, or his, her, its.'}}
+- {feats: {'Person[psor]': '1'}, gloss: {en: 'my: -ku (ngoko)'}, notes: {en: 'bukuku, my book; krama says buku kula.'}}
+- {feats: {'Person[psor]': '2'}, gloss: {en: 'your: -mu (ngoko)'}, notes: {en: 'bukumu, your book; krama says buku sampéyan or buku panjenengan.'}}
+- {feats: {Polite: Infm}, gloss: {en: 'ngoko'}, notes: {en: 'A plain word with a krama of its own: said in ngoko, to family, friends and those younger.'}}
+- {feats: {Polite: Form}, gloss: {en: 'krama'}, notes: {en: 'A polite word: said in krama, to those older or less familiar.'}}
+- {feats: {Polite: Elev}, gloss: {en: 'krama inggil'}, notes: {en: 'A word that honours the one it is about: said of those honoured: an elder, a teacher, someone spoken about in any level, the one spoken to in the alus levels.'}}
+- {feats: {Polite: Humb}, gloss: {en: 'krama andhap'}, notes: {en: 'A word that humbles the speaker before someone honoured: matur (say to), sowan (visit), nyuwun (ask for).'}}
+rules:
+- id: 'rule:jv-nasal'
+  name: {en: 'the nasal prefix of the active voice'}
+  branches: {p: {en: 'm- in place of p or w'}, t: {en: 'n- in place of t'}, s: {en: 'ny- in place of s or c'}, k: {en: 'ng- in place of k'}, b: {en: 'm- before b'}, d: {en: 'n- before d, dh or j'}, g: {en: 'ng- before g, a vowel, l or r'}, m: {en: 'nothing before m or n, already nasal (mireng, masak, mlaku)'}}
+- id: 'rule:jv-suffix-vowel'
+  name: {en: 'the last vowel before a suffix'}
+  branches: {i: {en: 'è in place of a last i (mbalèni)'}, u: {en: 'o in place of a last u (nunggoni, nukokaké)'}, e: {en: 'è in place of a last é (nduwèni, nggawèkaké)'}}
+  notes: {en: 'Before -ni, -kaké, -kaken, -nana, -kna and the -n of -an: a stem''s last vowel, i, u or é, opens (Horne § 11, § 13). Not before -né, -nipun or -nen (bukuné, tukunen). REVIEW.'}
+- id: 'rule:jv-imperative'
+  name: {en: 'a command after -i or -aké'}
+  branches: {loc: {en: '-ana after -i (tulisana)'}, loc-v: {en: '-nana after -ni (balènana)'}, caus: {en: '-na after -aké (tulisna)'}, caus-v: {en: '-kna after -kaké (tukokna, gawèkna)'}}
+  notes: {en: 'A command''s -a or -en on a verb in -i is -ana, on one in -aké -na (Horne § 19.3, 19.4). REVIEW.'}
+- id: 'rule:jv-infix'
+  name: {en: '-in- after the first consonant'}
+  branches: {h: {en: 'after dh or th (dhinahar)'}, c: {en: 'after the first consonant (tinulis, ginawé)'}}
+  notes: {en: 'The literary passive -in- is written before its base and stands after its first consonant, or after dh and th, which are one sound. Before a vowel it stays a prefix (REVIEW).'}
+- id: 'rule:jv-salin-swara'
+  name: {en: 'a doubled verb''s changed vowels'}
+  branches: {o: {en: 'o in place of the first half''s a before its last vowel (mloka-mlaku, bola-bali)'}, a: {en: 'a in place of the first half''s last vowel (mloka-mlaku, tolah-tolèh, wira-wiri)'}}
+  notes: {en: 'Dwilingga salin swara (Wedhawati et al. 2001; Robson & Wibisono 2002: bola-bali, mloka-mlaku, tolah-tolèh, wira-wiri, wongsal-wangsul). REVIEW.'}
+conditionNames:
+  '{V}': {en: a vowel}
+notation:
+  sets:
+    V: "[aeéèiou]"
+    C: "[bcdfghjklmnpqrstvwxyz]"
+phonology:  # in order, each once over the whole form
+- {id: 'rule:jv-imperative', branch: loc, find: '+i+a', before: '#', to: '+ana'}
+- {id: 'rule:jv-imperative', branch: loc, find: '+i+nen', before: '#', to: '+ana'}
+- {id: 'rule:jv-imperative', branch: loc-v, find: '+ni+a', before: '#', to: '+nana'}
+- {id: 'rule:jv-imperative', branch: loc-v, find: '+ni+nen', before: '#', to: '+nana'}
+- {id: 'rule:jv-imperative', branch: caus, find: '+aké+a', before: '#', to: '+na'}
+- {id: 'rule:jv-imperative', branch: caus, find: '+aké+nen', before: '#', to: '+na'}
+- {id: 'rule:jv-imperative', branch: caus-v, find: '+kaké+a', before: '#', to: '+kna'}
+- {id: 'rule:jv-imperative', branch: caus-v, find: '+kaké+nen', before: '#', to: '+kna'}
+- {id: 'rule:jv-suffix-vowel', branch: i, find: 'i', before: ['+ni#', '+nana#', '+kak', '+kna#', '+n#'], to: 'è'}
+- {id: 'rule:jv-suffix-vowel', branch: u, find: 'u', before: ['+ni#', '+nana#', '+kak', '+kna#', '+n#'], to: 'o'}
+- {id: 'rule:jv-suffix-vowel', branch: e, find: 'é', before: ['+ni#', '+nana#', '+kak', '+kna#', '+n#'], to: 'è'}
+- {id: 'rule:jv-infix', branch: h, find: 'in+{C}h', to: '{C}hin', when: {with: ['lexeme:in']}}
+- {id: 'rule:jv-infix', branch: c, find: 'in+{C}', to: '{C}in', when: {with: ['lexeme:in']}}
+- {id: 'rule:jv-salin-swara', branch: o, find: 'a', before: ['{C}{V}-', '{C}{V}{C}-', '{C}{V}{C}{C}-', '{C}{C}{V}-', '{C}{C}{V}{C}-', '{C}{C}{V}{C}{C}-', '{C}{C}{C}{V}-', '{C}{C}{C}{V}{C}-'], to: 'o', when: {with: ['lexeme:dwi']}}
+- {id: 'rule:jv-salin-swara', branch: a, find: '{V}', before: ['-', '{C}-', '{C}{C}-'], to: 'a', when: {with: ['lexeme:dwi']}}
+- {id: 'rule:jv-nasal', branch: p, find: 'N+[pw]', to: 'm'}
+- {id: 'rule:jv-nasal', branch: t, find: 'N+t', to: 'n'}
+- {id: 'rule:jv-nasal', branch: s, find: 'N+[sc]', to: 'ny'}
+- {id: 'rule:jv-nasal', branch: k, find: 'N+k', to: 'ng'}
+- {id: 'rule:jv-nasal', branch: b, find: 'N', before: ['+b'], to: 'm'}
+- {id: 'rule:jv-nasal', branch: d, find: 'N', before: ['+d', '+j'], to: 'n'}
+- {id: 'rule:jv-nasal', branch: g, find: 'N', before: ['+g', '+{V}', '+l', '+r'], to: 'ng'}
+- {id: 'rule:jv-nasal', branch: m, find: 'N', before: ['+m', '+n'], to: ''}

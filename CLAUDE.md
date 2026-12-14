@@ -20,7 +20,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - What the prompt does not decide, the learner may choose (ADR 0085): accept sets take every order, word choice,
   optional word and form whose translation would be the prompt, in both directions; never one that would translate
   otherwise. The grader stays literal: the answers are listed in the accept set.
-- The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc, mr) must stay green, and UI changes must pass the visual matrix (LTR, RTL, vertical).
+- The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc, mr, jv) must stay green, and UI changes must pass the visual matrix (LTR, RTL, vertical).
 - Never hand-edit packages/schema or the Pydantic models. Edit schemas/ and regenerate.
 
 ## Style
@@ -321,7 +321,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   wrong form makes it ungrammatical, never one the line also takes. Nothing else may mark the answer (a manuscript
   spelling, a capital). `story.distractor-form` and `story.distractor-pos` are errors.
 - One glossary matcher: @nabu/core `glossTokens` (exact and folded passes, longer wins). The app's tap-for-gloss and
-  stage 7's lints both use it (core-cli `gloss`); never re-implement matching in Python.
+  stage 7's lints both use it (core-cli `gloss`); never re-implement matching in Python. A tapped word glosses the
+  lexeme its token names (`glossAt`): an entry of another lexeme over the word alone (es son, sk si, jv Apa) never
+  wins; a word of a phrase spelled only word by word (a composite) glosses its own entry, as `wordMeanings` does.
 - The story reader nests the lesson player per question (@nabu/core/story); story sessions are mode "story".
 - `pathNodes` (lessons and stories) drives the path; placement and the planner use lessons only.
 - Tappable words: `<T onTokenPress>`; never wrap tokens by hand.
@@ -496,12 +498,18 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Exercise every person the language marks, never one default (ADR 0075): a woman speaking as well as a man, to a
   woman, to one/two/several people. Draft the set together (kifak / kifik / kifkon) and check the spread per course
   before committing (counts in docs/adr/0075). Never let "a man speaking to one man" be the norm.
-- Register is the same idea, half modelled: a sentence may carry a `register` tag (`- {register: formal}`: es, fa, uz;
-  a language declares its `registers` in language.yaml) and the AI judge is told it (`sentenceRegister`), but no prompt
-  shows it and no accept set is held to it (ADR 0147's prompt tags are not built). Speech levels are not modelled at
-  all: Javanese (ngoko/krama/krama inggil), Korean/Japanese honorifics. When a register language arrives: an ADR, a tag
-  the prompt shows, accept sets that fit it, and every level exercised. Gendered plurals (Hebrew atem/aten) will need
-  a gendered pl.
+- Register is the same idea: a sentence may carry `register` tags (`- {register: formal}`: es, fa, uz; a language
+  declares its `registers` in language.yaml, a course the ones it teaches in course.yaml), and the AI judge is told
+  them (`sentenceRegisters`, else the course's). Speech levels are modelled for Javanese (ADR 0175, Javanese notes):
+  a sentence's tags are every level it is right in; where a course teaches several and a sentence is not right in all,
+  a prompt into the target shows them (`promptRegisters`, `Exercise.registers`, `PersonsNote`; messages
+  `player.register.<id>`); a lexeme's `Polite` says where it is said (language.yaml `scopes`), `register.scope` stops
+  a word said elsewhere, and a typed counterpart (one `concept`, ADR 0145) is the scope label. A unit's
+  `registerPrompt` (level, mixed, situation) has the prompt name a situation in the level's place (course.yaml
+  `situations`, core `promptLevel`, `player.situation.<id>`), the level beside it once answered. A `level-change`
+  card shows a line in its levels and asks it where it is right in others (core `levelCounterparts`: the same node,
+  translations and persons, disjoint levels: never a link stored), crediting the words that change. Elsewhere no prompt
+  shows a register and no accept set is held to it. Gendered plurals (Hebrew atem/aten) will need a gendered pl.
 - A course's voices share its items (ADR 0078): each sentence, word and story character gets one voice at random
   (seeded by its id: `assignment` in nabu/audio/course.py), except where grammar says who speaks (a `persons` tag's
   `speaker`, a story character's `speaker`): then a voice of that gender, if cast. A one-voice cast reads everything
@@ -740,15 +748,21 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (Attic: nabu/greek_translit.py); a letter is the plug-in's rendering, or its grapheme's form in that orthography (chg).
   Never a romanization of the spelling. `script.untaught-letter` stops a word with untaught letters.
 - Its four templates (letter-read, letter-pairs, word-read, word-write; @nabu/core/lesson/script.ts) are built only
-  for script nodes: never add them to SENTENCE_TEMPLATES (every course's lessons and goldens would change).
+  for script nodes: never add them to SENTENCE_TEMPLATES (every course's lessons and goldens would change). A
+  letter-read card's other options are its node's own letters first (of a kind: a pasangan among pasangan), then
+  letters as long as it in grapheme clusters, then any; ICU's clusters join a conjunct (ꦏ꧀ꦧ is one, as long as ꦧ).
 - The row (`scriptPathOf`) sits above the units and never gates them; a script node is planned as `{mode: "lesson"}`.
   Letters (`grapheme:`) are not glossary entries. Convert nodes (uz, apc) still do not run.
 - A script track's letters and marks come from the profile (core-cli `letters` and `unicode-set`), never a list in code;
   a form with no letter is `script.no-letter` (ADR 0124). An abugida's vowel signs, virama and anusvara are marks to
   its track alone (`scriptTrack.marks`, ADR 0169; never `match.marks`, which grading reads): a grapheme whose first
   form carries one is that sign, shown on a letter (mr का), and a cluster of several letters once they are taken away
-  (a conjunct, त्र) is each of them; a profile's `letters` (uz sh) stay whole. A word no sentence spells needs its lexicon entry's
-  `readings` (`script.missing-reading`): an entry may give the reading of a spelling no token spells (ADR 0133).
+  (a conjunct, त्र) is each of them; a profile's `letters` (uz sh) stay whole. A mark of `scriptTrack.subjoins`
+  (Javanese's pangkon, ADR 0174) makes the letter after it one of its own (ꦩ꧀ꦧ mb is ꦩ and the pasangan ꧀ꦧ, never ꦧ),
+  taught as a grapheme on a bare letter (ꦏ꧀ꦧ). A sign is found on a letter that carries all its marks, unless a taught
+  sign of more marks takes them (ꦏꦺꦴ ko has the taling tarung, never the taling). A word no sentence spells needs its
+  lexicon entry's `readings` (`script.missing-reading`): an entry may give the reading of a spelling no token spells
+  (ADR 0133).
 
 ## Tracks notes (see docs/adr/0162)
 - A course may have other paths through it (`tracks:` in course.yaml: id, `kind`, `names`, its own `units`); `units`
@@ -806,6 +820,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the main track by the course's generator (`nabu/notes/mr/generator`: `gen.py` over one spec a unit, `cvspecs.py`
   writes the cv specs from the main track's); docs/rules/mr-closed.md lists every closed lexeme with Deshpande &
   Salpekar's pages (`closed_table.py`).
+- jv's closed-first track: units/cf01-cf13 and cv01-cv13 (each cv a main-track unit's lessons and story), written with
+  the main track by the course's generator (`nabu/notes/jv/generator`: `gen.py` over one spec a unit, every level of a
+  line from one spec); docs/rules/jv-closed.md lists every closed lexeme, ngoko and krama taught together.
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
@@ -963,10 +980,71 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `nabu/notes/mr/generator`: build_lex, gen main, cvspecs, gen closed-first, abc, vectors). Edit the specs and run it,
   or edit the YAML directly (then the specs are stale: say so in the library).
 
+## Javanese notes (see docs/adr/0174-0175)
+- courses/jv is Javanese as Yogyakarta and Surakarta speak it (jv-Java-ID) for English speakers, A1 to early A2, in
+  every speech level; the brief is courses/jv/README.md, the rules docs/rules/jv.md and jv-closed.md. Facts from
+  Wedhawati et al. (2001), Robson & Wibisono (2002: every word's level), Robson (1992), Horne (1961), the PUJL (2011)
+  and KAJ (2021); notes and the generator in `nabu/notes/jv/`. Every sentence is an LLM's draft (REVIEW).
+- The voice (ADR 0174, answer 3; the owner, 2026-12-14, over OmniVoice, which said an open final a as [a]): MMS-TTS's
+  Javanese (provider `mms`, a pinned facebook/mms-tts-<iso> checkpoint, CC-BY-NC-4.0), one voice, reading the Latin
+  with é and è given as e (`mms_text`). `nabu audio generate ../courses/jv` (speech group; CPU is enough), then
+  `nabu audio align` (eSpeak NG's Indonesian phones: jv-Latn/pujl's `speech.phones`; eSpeak has no Javanese). No
+  round trip (Whisper's Javanese cannot judge it); every clip awaits a listener in the audio check.
+- Two orthographies, every sentence pinned in both: jv-Java/simplified (first), aksara Jawa as KAJ's Simplified and
+  the owner's transliterator (transliterasi-jawa) write it, in Noto Sans Javanese, each token's PUJL pinned as word
+  ruby (scheme `pujl`); and jv-Latn/pujl. The aksara source writes U+200B between words (`segmentation.wordMark`): the
+  compiler checks them (`text.word-mark`) and drops them from texts, so no text shown carries one (it would keep a
+  word's last pangkon from the next word's pasangan); the accept sets keep them, the words grading compares. Typed
+  aksara is graded word by word (ADR 0174, `unitKind: "word"`): what the learner typed, run together or spaced, is cut
+  into the closest accepted answer's words (core `cutIntoWords`), never by a dictionary; a slip is counted in code
+  points (`typo.unit: code-points`). Show an answer again with `unitJoiner` (no spaces). Never write aksara by hand:
+  the generator spells it through core and checks it against the transliterator.
+- Speech levels (ADR 0175): the four are language.yaml's `registers` (ngoko-lugu, ngoko-alus, krama-lugu,
+  krama-alus); a lexeme's `Polite` (Infm, Form, Elev, Humb) says where it is said (`scopes`), a bound lexeme's
+  `scope` likewise, and lexemes differing only in level share a `concept` (mangan, nedha, dhahar). A sentence is
+  written once by concepts and spelled in each level it is taught in; its `register` tags are every level it is right
+  in (`register.scope` stops a word said elsewhere). Krama inggil and andhap are said in every level (someone spoken
+  about is honoured in all four; the one spoken to in the alus levels alone: panjenengan's own `scope`, and the
+  generator's choice, which no lint can check). A word is said where all its lexemes are: lexemes said in no
+  level in common make no word (core `assess`'s error `scope`: ulamipun, never ulamé; no ulamku). Affixes of a level
+  share a concept too (-é and -ipun, di- and dipun-): a word made with a counterpart affix is `scope` (kopiné for
+  kopinipun), and credit misses that affix alone. The forms said in no level (ulamé, dipunwaca), which the merge
+  never makes, are a bundle lexeme's `mixed` (core `RealiseOptions.unsaid`, format 17): grading knows them, so a
+  learner mixing levels hears "another way of speaking", never "another sound"; nothing shows them. Never teach
+  ngoko first: every lesson brings in both.
+- Honour is head-marking by concept (ADR 0174, answer 6): language.yaml's `phrase` has a subject pronoun make its verb
+  or adjective take its counterpart with `Polite=Elev` (`marksOnly`: the head's base swapped by `concept`, never a
+  lexeme it lists), or give it up. Only the composer reads it (jv `composed: true`): a swap that crosses honour is not
+  made while another word could honour the same person (kersa, putra, rama), nor where the head has counterparts but
+  no honorific (krungu: the lexicon lacks midhanget). Pronouns store `Person` and `PronType`; question words are
+  never swapped.
+- Merges from the start: a verb requires a voice (`av`, the nasal prefix, `rule:jv-nasal` by the stem's first sound;
+  `di`, `dipun`, `dak`, `kok`), classes `bare-active` (tuku) and `no-voice` (lunga, `requires: []`); a noun takes
+  `e`/`ipun` (the definite) and the clitics `ku`, `mu`. A verb is stored as its base (pangan) and cited in the
+  active (`citation: {Voice: Act}`: mangan). A new token lists its lexemes, never `feats`.
+- Every unit, the lexicon and conformance/realise-jv.json, spell-jv.json are the generator's (library:
+  `nabu/notes/jv/generator`, its README gives the order: build_lex, cvspecs, gen, abc, vectors). Edit the specs and
+  run it, or edit the YAML directly (then the specs are stale: say so in the library).
+- Affixes (docs/rules/jv.md): -i, -aké and -aken are heads that merge onto any verb (a learner's rule; gates ask them
+  on new hosts); a word whose meaning is not its parts' is a composite of its own (`lexemes: [tuku, i]`, ADR 0170), as
+  are the nouns of -an. The vowel a suffix changes is `rule:jv-suffix-vowel` (tukokaké, nunggoni). Commands are ngoko
+  alone: `imp` (-a) onto a finished active verb, `imp.pass` (-en, -nen) with no prefix; on a derived verb
+  `rule:jv-imperative` makes -na, -kna, -ana, -nana; the irrealis `irr` (-a, ngoko) onto any finished verb. Krama
+  commands with mangga, and its passive by a person is `pass.kr`, the bare verb after the doer (kula waos). `ke`
+  (PASS.POT), `ka` (PASS.FORM) and the infix `in` (PASS.ARCH, `rule:jv-infix`: tinulis) are passives of their own.
+  The doubled verb with changed vowels is `dwi` on a `salin-swara` verb: a `copy` allomorph (the schema's
+  reduplication) and `rule:jv-salin-swara` (mloka-mlaku); on any other verb it is `none`. A rule taken only inside
+  derived words is theirs: nabu.gates gates it on no word of its own.
+- Gate sentences (ADR 0173) from the start: 526 on the main track, 567 on the closed-first, the generator's
+  specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
+  The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s
+  branches). A voice's `none` before a no-voice verb is a gap (core `atomInventory`'s `gaps`): never gated. A bound
+  lexeme writes through its `allomorphs` (ku, mu: one each), or it is taken for a zero.
+
 ## Word parts notes (see docs/adr/0152)
 - Two cards ask a word by its parts: `parts-whole` (the sentence with the word left out, its own word and its forms
   given; typed) and `whole-parts` (the word marked in its sentence, its parts picked among others in any order). A
-  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, mnc, mr, sk, uz; yue has one form,
+  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, jv, mnc, mr, sk, uz; yue has one form,
   nothing to tell it from); elsewhere `courseExclusions` leaves them out.
 - A part is the word's own lexeme (its first spelling), another lexeme its token writes (a clitic, an article; an
   ending or suffixed pronoun no orthography spells, `bound`, is named by its gloss) or its form (`formPart`: the
@@ -999,7 +1077,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   code (`nabu/no-manual-tagged-text`); ids and tags are code, in the interface's own face, left to right.
 - One search matcher: @nabu/core/lesson `textMatcher` (letters as the profile compares them, readings with or without
   tones, support text in its own language, ids). The word list's `wordMatcher` and the Data page's `dataMatcher` call
-  it; never write another. A sentence is also found by a part it lists (feature:Case=Dat, lexeme:dat).
+  it; never write another. A sentence is also found by a part it lists (feature:Case=Dat, lexeme:dat) or a tag it
+  carries (speaker=f, register=krama-alus).
 - Its Lexicon view (`lexiconData`) lists every lexeme of the lexicon, bound ones too, each opening to its entry as
   lexemes.yaml has it, its bundle lexeme (features marked stored or given by a default) and what the course does with
   it; its Language view shows language.yaml. The files come from lexicon-source/<course>.json beside the app
@@ -1083,7 +1162,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 14 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 19 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1116,8 +1195,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the lexicon's `cells` (per category a rule covers, the cells its tokens choose whose values the course teaches) and
   `principalParts` (language.yaml: apc VERB, the he-present), each inflecting lexeme's `paradigm` (per orthography one
   form a cell: a spelling, `[spelling, marked]`, or null) and `regularised` (only where blocking off differs: a
-  learner's over-regularisation). nabu/paradigms.py writes them through core-cli; a lexeme written but never inflected
-  has none. A form spelled outside its script, or beginning with a joining carrier, is not shipped
+  learner's over-regularisation), and in a language with `scopes` its `mixed` (forms said in no speech level, ADR 0175:
+  what a learner mixing levels builds, for grading alone). nabu/paradigms.py writes them through core-cli; a lexeme
+  written but never inflected has none. A form spelled outside its script, or beginning with a joining carrier, is not shipped
   (`form.spelling-script`). Never realise or spell on the device.
 - Grading knows every paradigm spelling (core `paradigmWords` in `spellingsIn`): an unwritten regular form of the
   answer's lexeme is another form, of another lexeme lexical. Only the default spelling ships, so a free variant of an
@@ -1319,7 +1399,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   onto its head's phrase as a lexeme onto its word: by its part of speech's `on` (language.yaml `phrase`; `MergeOn`, the
   lexicon's own conditions, plus `rel`), read by the word merge's `hostVerdict` off the head's phrase, the first host that
   takes it. There it shares `agrees` (agreement), has `as` (government: arb's genitive owner, its deflected plural) and has
-  its head word take `marks` (head-marking: chg's verb its subject's person, the head's lexemes for it swapped); what a
+  its head word take `marks` (head-marking: chg's verb its subject's person, the head's lexemes for it swapped; with
+  `marksOnly`, only those values, by the head's base taking its counterpart of the same `concept`: jv honour); what a
   word or a lexeme `brings` (an owner's definiteness) and what a head's category `realises` (a name is definite) stand outside
   the head word's values. Core `realisePhrase` (core-cli `realise-phrase`) finds a word's lexemes with `mergeFor`; its errors
   are the word merge's (`attach`, `twice`). Never a phrase rule beside `on`. A lexeme's `on.stored` merges it only
@@ -1414,12 +1495,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and reading by their orthography or scheme. Never an internal id. Colours: `--nabu-color-gate-bg`.
 
 ## Composed sentences notes (see docs/adr/0171)
-- A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the
+- A course with `composed: true` (course.yaml; chg, the owner's "chg first", and jv) ships sentences the rules make: the
   compiler (`nabu.compiler.composed.compose_into`) swaps each sentence's subject as `nabu compose` does and compiles
   each through `compile_form` (unchanged words are the source's tokens; a changed one is the course's token for the
   same lexemes and surface, else built from core's lexemes, parted by core `token-morphs` where it can). A unit's
   `composed` (bundle format 13) keeps one only where every orthography makes it, no authored sentence has its text,
-  nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text. Its
+  nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text; in a
+  course with speech levels, its `tags` are the levels every word of it is said in (none shared: not shipped; format 19),
+  which `transform` and `compose-gloss` name. Its
   provenance is `generated:compose@1`, draft: release builds keep it with its source sentence, unread (the owner, 2026-12-08).
 - Two sentence templates read them from the source sentence (core `composedFrom`): `transform` (the sentence, its
   meaning and the word to change marked, what it is now about by `distinctGloss`; typed; asks only the changed
@@ -1461,12 +1544,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   compiler warns of those (`projection.unaccounted`, the review list; each course's are in tests/test_courses.py
   `EXPECTED_WARNINGS`) and writes each bundle lexeme's `leftovers`. Never a list of sound-alike letters or open vowels
   in code, and never the matching in Python.
-- A grade carries `labels` (worst first: lexical, grammatical, regularised, scope, order, phonemic, orthographic, slip;
-  regularised and scope are defined and never produced yet) and `correspondences`; each pair of its alignment carries
-  its own. The order (match/grade.ts): the profile's policies and free correspondences; then the slip, unless the two
-  say the same by a fixed correspondence or the typed word is another form of the word or another lexeme's
-  (`Spellings.lexemes`: decided by lexeme and form, never by string); then the sound (asked only of an attempt at the
-  word) and whose form it is.
+- A grade carries `labels` (worst first: lexical, grammatical, regularised, scope, order, phonemic, orthographic,
+  slip; regularised is defined and never produced yet; scope is a typed word of the same concept said in another
+  level, jv nedha for dhahar, ADR 0175) and `correspondences`; each pair of its alignment carries its own. The order
+  (match/grade.ts): the profile's policies and free correspondences; then the slip, unless the two say the same by a
+  fixed correspondence or the typed word is another form of the word or another lexeme's (`Spellings.lexemes`: decided
+  by lexeme and form, never by string); then the sound (asked only of an attempt at the word) and whose form it is.
 - Verdicts are views of the labels: a slip alone is `CORRECT_WITH_TYPO`; `PARTIAL` is only homophone characters;
   `WRONG_WORD` is a miss a slip, the same sounds or its marks explain, and is never the judge's (`judgeable` is
   `WRONG` alone); the rest is `WRONG`. `WRONG_WORD` no longer means "another word": what feedback says follows the
@@ -1531,7 +1614,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - ADRs 0013–0143 are Accepted (2026-11-18, the owner), and 0145–0151 (2026-11-20: the lexical model; the older ADRs
   they amend say so in their headers), and 0144, 0152 and 0153 (2026-11-22: the owner's answers to that day's open
   questions; 0144 is not built). 0160 and 0162 were accepted on 2026-11-29; 0154–0157 and 0163 on 2026-12-01 (0157 with a note: the dialog is too busy, a
-  better way to show its data is wanted). 0164 on 2026-12-01 too, and 0170 (recorded 2026-12-12); 0165 and 0168 on 2026-12-13; 0171 on 2026-12-14 (not its amendment of that day). A new ADR is Proposed until the owner accepts it.
+  better way to show its data is wanted). 0164 on 2026-12-01 too, and 0170 (recorded 2026-12-12); 0165 and 0168 on 2026-12-13; 0171 on 2026-12-14 (not its amendment of that day), and 0174 and 0175 the same day. A new ADR is Proposed until the owner accepts it.
   docs/gameplan-errata.md lists where the gameplan was wrong.
 - The lexical model follows docs/migration-design.md, which the owner approved on 2026-11-20 with three changes: the
   lexicon is flat (lexicons/<lang>/lexemes.yaml; units point at it, it is never arranged by unit), old events may be

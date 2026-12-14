@@ -155,6 +155,7 @@ const draftFor = (ex: Exercise, bad: boolean): Draft => {
     case "listen-type":
     case "transform":
     case "compose-gloss":
+    case "level-change":
     case "gate-produce":
     case "gate-understand":
       return { tag: "text", text: bad ? "zzz" : surfaceOf(ex.canonical) };

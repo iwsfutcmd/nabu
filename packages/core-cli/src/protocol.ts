@@ -222,16 +222,18 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       typeof given === "object" && given !== null && !Array.isArray(given)
         ? new Map(Object.entries(given).map(([w, fs]) => [lexiconKey(set.profile, w), Array.isArray(fs) ? fs.map(wordForm) : []]))
         : undefined;
-    // Whose form each word is: { word: [form key, …] }, each form key's lexemes its own (ADR 0148).
+    // Whose form each word is: { word: [form key, …] }, each form key's lexemes its own (ADR 0148); a form key may
+    // come with the lexemes merged into it, as a token lists them: { form, merged: [lexeme, …] } (ADR 0159).
     const written = a["lexemes"];
+    const lexemeForms = (entry: unknown): LexemeForm[] => {
+      const given = typeof entry === "object" && entry !== null ? (entry as { form?: unknown; merged?: unknown }) : undefined;
+      const form = given === undefined ? String(entry) : String(given.form);
+      const merged = Array.isArray(given?.merged) ? given.merged.map(String) : undefined;
+      return parseFormKey(form).map(({ lexeme }) => ({ lexeme, form, ...(merged !== undefined && { merged }) }));
+    };
     let lexemes: ReadonlyMap<string, readonly LexemeForm[]> | undefined =
       typeof written === "object" && written !== null && !Array.isArray(written)
-        ? new Map(
-            Object.entries(written).map(([w, keys]): [string, LexemeForm[]] => [
-              lexiconKey(set.profile, w),
-              (Array.isArray(keys) ? keys.map(String) : []).flatMap((form) => parseFormKey(form).map(({ lexeme }) => ({ lexeme, form }))),
-            ]),
-          )
+        ? new Map(Object.entries(written).map(([w, keys]): [string, LexemeForm[]] => [lexiconKey(set.profile, w), (Array.isArray(keys) ? keys : []).flatMap(lexemeForms)]))
         : undefined;
     // A lexicon's paradigms (docs/rules-design.md, stage 4: { cells, lexemes: [{ id, pos, feats?, paradigm }] },
     // as a bundle ships them): each form known in the profile's orthography as a token in its cell
@@ -256,7 +258,18 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       typeof pinned === "object" && pinned !== null && !Array.isArray(pinned)
         ? new Map(Object.entries(pinned).map(([w, rs]) => [lexiconKey(set.profile, w), Array.isArray(rs) ? rs.map(String) : []]))
         : undefined;
-    return grade(set, text(a, "answer"), { ...(lexicon && { lexicon }), ...(inflected && { inflected }), ...(forms && { forms }), ...(lexemes && { lexemes }), ...(readings && { readings }) });
+    // The concept each lexeme stands for: { lexeme: concept } (ADR 0145, the scope label of ADR 0175).
+    const linked = a["concepts"];
+    const concepts =
+      typeof linked === "object" && linked !== null && !Array.isArray(linked) ? new Map(Object.entries(linked).map(([l, c]) => [l, String(c)])) : undefined;
+    return grade(set, text(a, "answer"), {
+      ...(lexicon && { lexicon }),
+      ...(inflected && { inflected }),
+      ...(forms && { forms }),
+      ...(lexemes && { lexemes }),
+      ...(readings && { readings }),
+      ...(concepts && { concepts }),
+    });
   },
   /** A word's vowel marks as the learner wrote them, against its vocalized form (ADR 0054). */
   "grade-vowels": (a) => gradeVowels(profile(a).marks, text(a, "expected"), text(a, "answer")),
@@ -271,7 +284,7 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     return system.toneOf(text(a, "syllable")) ?? null;
   },
   direction: (a) => ({ script: scriptOf(text(a, "tag")), dir: directionOf(text(a, "tag")) }),
-  "check-tagged-text": (a) => checkTaggedText(a["text"] as TaggedText).map((i) => i.code),
+  "check-tagged-text": (a) => checkTaggedText(a["text"] as TaggedText, typeof a["wordMark"] === "string" ? { wordMark: a["wordMark"] } : {}).map((i) => i.code),
   /** A token's form key (ADR 0146): the lexemes it writes, each in the form it has there; null for a token that names none. */
   "form-key": (a) => ({ key: formKey(a["token"] as Token) ?? null }),
   "parse-form-key": (a) => parseFormKey(text(a, "key")),

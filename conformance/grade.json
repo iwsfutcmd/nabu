@@ -8115,6 +8115,1260 @@
         ]
       },
       "note": "A vowel letter at a syllable's start is stated apart from the signs (says #u), with the same verdict."
+    },
+    {
+      "id": "grade/labels/jv-scope",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kula nedha.",
+        "answer": "Kula mangan.",
+        "lexemes": {
+          "kula": [
+            "lexeme:kula"
+          ],
+          "nedha": [
+            "lexeme:nedha"
+          ],
+          "mangan": [
+            "lexeme:mangan"
+          ],
+          "turu": [
+            "lexeme:turu"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "ADR 0175: the ngoko word where the prompt asks for krama is the right meaning in another register (both eat), never another word."
+    },
+    {
+      "id": "grade/labels/jv-scope-affixed",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Roti dipuntumbas.",
+        "answer": "Roti dituku.",
+        "lexemes": {
+          "roti": [
+            "lexeme:roti"
+          ],
+          "dipuntumbas": [
+            "lexeme:dipun+lexeme:tumbas"
+          ],
+          "dituku": [
+            "lexeme:di+lexeme:tuku"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "A word of several lexemes is the other register's where one of its lexemes is a counterpart (tuku of tumbas), whatever its affixes."
+    },
+    {
+      "id": "grade/labels/jv-lexical-not-scope",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kula nedha.",
+        "answer": "Kula turu.",
+        "lexemes": {
+          "kula": [
+            "lexeme:kula"
+          ],
+          "nedha": [
+            "lexeme:nedha"
+          ],
+          "turu": [
+            "lexeme:turu"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "lexical"
+        ]
+      },
+      "note": "Another concept is another word (sleep for eat)."
+    },
+    {
+      "id": "grade/labels/jv-no-concepts",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kula nedha.",
+        "answer": "Kula mangan.",
+        "lexemes": {
+          "kula": [
+            "lexeme:kula"
+          ],
+          "nedha": [
+            "lexeme:nedha"
+          ],
+          "mangan": [
+            "lexeme:mangan"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "lexical"
+        ]
+      },
+      "note": "Where the lexicon links no concepts, a counterpart is another word, as before."
+    },
+    {
+      "id": "grade/labels/jv-scope-affix",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kopinipun sampun asrep.",
+        "answer": "Kopiné sampun asrep.",
+        "lexemes": {
+          "kopinipun": [
+            {
+              "form": "lexeme:kopi|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "kopiné": [
+            {
+              "form": "lexeme:kopi|form:Definite=Def",
+              "merged": [
+                "lexeme:e"
+              ]
+            }
+          ],
+          "sampun": [
+            "lexeme:sampun"
+          ],
+          "asrep": [
+            "lexeme:asrep"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "ADR 0175: the noun right, made with ngoko -é where krama says -ipun (the two linked by a concept): the same form with a counterpart merged into it, the right form said in another register."
+    },
+    {
+      "id": "grade/labels/jv-scope-affix-unlinked",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Kopinipun sampun asrep.",
+        "answer": "Kopiné sampun asrep.",
+        "lexemes": {
+          "kopinipun": [
+            {
+              "form": "lexeme:kopi|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "kopiné": [
+            {
+              "form": "lexeme:kopi|form:Definite=Def",
+              "merged": [
+                "lexeme:e"
+              ]
+            }
+          ],
+          "sampun": [
+            "lexeme:sampun"
+          ],
+          "asrep": [
+            "lexeme:asrep"
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "Where the two endings are linked by no concept, the same form merged otherwise is not another register's: it is graded by its sound, as before."
+    },
+    {
+      "id": "grade/labels/jv-scope-prefix",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Seratipun dipunwaos.",
+        "answer": "Seratipun diwaos.",
+        "lexemes": {
+          "seratipun": [
+            {
+              "form": "lexeme:serat|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "dipunwaos": [
+            {
+              "form": "lexeme:maos|form:Voice=Pass",
+              "merged": [
+                "lexeme:dipun"
+              ]
+            }
+          ],
+          "diwaos": [
+            {
+              "form": "lexeme:maos|form:Voice=Pass",
+              "merged": [
+                "lexeme:di"
+              ]
+            }
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "The krama verb right, its passive made with ngoko di- where krama says dipun-: another register's form (ADR 0175)."
+    },
+    {
+      "id": "grade/labels/jv-scope-mixed",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Ulamipun éca sanget.",
+        "answer": "Ulamé éca sanget.",
+        "lexemes": {
+          "ulamipun": [
+            {
+              "form": "lexeme:ulam|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "éca": [
+            "lexeme:eca"
+          ],
+          "sanget": [
+            "lexeme:sanget"
+          ]
+        },
+        "paradigm": {
+          "cells": {
+            "NOUN": [
+              "Person[psor]=1",
+              "Person[psor]=2",
+              "Definite=Def"
+            ]
+          },
+          "merges": {
+            "NOUN": [
+              [
+                "lexeme:ku"
+              ],
+              [
+                "lexeme:mu"
+              ],
+              [
+                "lexeme:e"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:ulam",
+              "pos": "NOUN",
+              "feats": {
+                "Polite": "Form"
+              },
+              "paradigm": {
+                "jv-Latn/pujl": [
+                  null,
+                  null,
+                  "ulamipun"
+                ]
+              },
+              "merges": {
+                "Definite=Def": [
+                  "lexeme:ipun"
+                ]
+              },
+              "mixed": {
+                "Person[psor]=1": {
+                  "merged": [
+                    "lexeme:ku"
+                  ],
+                  "forms": {
+                    "jv-Latn/pujl": "ulamku"
+                  }
+                },
+                "Person[psor]=2": {
+                  "merged": [
+                    "lexeme:mu"
+                  ],
+                  "forms": {
+                    "jv-Latn/pujl": "ulammu"
+                  }
+                },
+                "Definite=Def": {
+                  "merged": [
+                    "lexeme:e"
+                  ],
+                  "forms": {
+                    "jv-Latn/pujl": "ulamé"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "ADR 0175: krama ulam with ngoko -é is said in no level, so the merge never makes it; the bundle ships it as the lexeme's form said in no level (`mixed`), made with -é, and the noun right with the counterpart of -ipun is the right form in another register."
+    },
+    {
+      "id": "grade/labels/jv-scope-mixed-unshipped",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Ulamipun éca sanget.",
+        "answer": "Ulamé éca sanget.",
+        "lexemes": {
+          "ulamipun": [
+            {
+              "form": "lexeme:ulam|form:Definite=Def",
+              "merged": [
+                "lexeme:ipun"
+              ]
+            }
+          ],
+          "éca": [
+            "lexeme:eca"
+          ],
+          "sanget": [
+            "lexeme:sanget"
+          ]
+        },
+        "paradigm": {
+          "cells": {
+            "NOUN": [
+              "Person[psor]=1",
+              "Person[psor]=2",
+              "Definite=Def"
+            ]
+          },
+          "merges": {
+            "NOUN": [
+              [
+                "lexeme:ku"
+              ],
+              [
+                "lexeme:mu"
+              ],
+              [
+                "lexeme:e"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:ulam",
+              "pos": "NOUN",
+              "feats": {
+                "Polite": "Form"
+              },
+              "paradigm": {
+                "jv-Latn/pujl": [
+                  null,
+                  null,
+                  "ulamipun"
+                ]
+              },
+              "merges": {
+                "Definite=Def": [
+                  "lexeme:ipun"
+                ]
+              }
+            }
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "Without the forms said in no level, ulamé is no word grading knows: it is graded by its sound, as before."
+    },
+    {
+      "id": "grade/labels/jv-scope-mixed-prefix",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Bukuné diwaca Budi.",
+        "answer": "Bukuné dipunwaca Budi.",
+        "lexemes": {
+          "bukuné": [
+            {
+              "form": "lexeme:buku|form:Definite=Def",
+              "merged": [
+                "lexeme:e"
+              ]
+            }
+          ],
+          "budi": [
+            "lexeme:budi"
+          ]
+        },
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Voice=Act",
+              "Voice=Pass",
+              "Person=1;Voice=Pass",
+              "Person=2;Voice=Pass"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:av"
+              ],
+              [
+                "lexeme:di"
+              ],
+              [
+                "lexeme:dak"
+              ],
+              [
+                "lexeme:kok"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:maca",
+              "pos": "VERB",
+              "feats": {
+                "Polite": "Infm"
+              },
+              "paradigm": {
+                "jv-Latn/pujl": [
+                  "maca",
+                  "diwaca",
+                  "dakwaca",
+                  "kokwaca"
+                ]
+              },
+              "mixed": {
+                "Voice=Pass": {
+                  "merged": [
+                    "lexeme:dipun"
+                  ],
+                  "forms": {
+                    "jv-Latn/pujl": "dipunwaca"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "concepts": {
+          "lexeme:mangan": "concept:eat",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:dhahar": "concept:eat",
+          "lexeme:tuku": "concept:buy",
+          "lexeme:tumbas": "concept:buy",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:e": "concept:definite",
+          "lexeme:ipun": "concept:definite",
+          "lexeme:di": "concept:passive",
+          "lexeme:dipun": "concept:passive"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "ngoko maca with krama dipun- is said in no level (ADR 0175): known from the bundle's `mixed`, the passive made with krama's prefix where ngoko says di- is the right form in another register."
+    },
+    {
+      "id": "grade/jv-Java/run-together",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦲꦏꦸ\u200Bꦩꦔꦤ꧀\u200Bꦱꦼꦒ꧉",
+        "answer": "ꦲꦏꦸꦩꦔꦤ꧀ꦱꦼꦒ"
+      },
+      "expected": {
+        "verdict": "CORRECT"
+      },
+      "note": "ADR 0174: aksara Jawa writes no space between words. The accept set marks them (U+200B, a space once normalized), and an answer typed without them is cut into the accepted answer's words."
+    },
+    {
+      "id": "grade/jv-Java/spaced",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦲꦏꦸ\u200Bꦩꦔꦤ꧀\u200Bꦱꦼꦒ꧉",
+        "answer": "ꦲꦏꦸ ꦩꦔꦤ꧀ ꦱꦼꦒ ꧉"
+      },
+      "expected": {
+        "verdict": "CORRECT"
+      },
+      "note": "Spaces typed between the words, or after a pada, carry no meaning: the same answer."
+    },
+    {
+      "id": "grade/jv-Java/spaced-inside-word",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦲꦏꦸ\u200Bꦩꦔꦤ꧀\u200Bꦱꦼꦒ꧉",
+        "answer": "ꦲꦏꦸꦩ ꦔꦤ꧀ꦱꦼꦒ"
+      },
+      "expected": {
+        "verdict": "CORRECT"
+      },
+      "note": "A space inside a word is passed over too: the cut never reads the learner's spaces."
+    },
+    {
+      "id": "grade/jv-Java/slip-across-cluster",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦥꦸꦤꦥ\u200Bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200Bꦱꦒꦼꦢ꧀\u200Bꦫꦮꦸꦃ\u200Bꦧꦺꦤ꧀ꦗꦶꦁ꧉",
+        "answer": "ꦥꦸꦤꦥꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦱꦒꦼꦠ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶꦁ"
+      },
+      "expected": {
+        "verdict": "CORRECT_WITH_TYPO",
+        "labels": [
+          "slip"
+        ],
+        "alignment": [
+          {
+            "op": "match",
+            "kind": "exact"
+          },
+          {
+            "op": "match",
+            "kind": "exact"
+          },
+          {
+            "op": "match",
+            "expected": "ꦱꦒꦼꦢ꧀",
+            "actual": "ꦱꦒꦼꦠ꧀",
+            "kind": "typo"
+          },
+          {
+            "op": "match",
+            "kind": "exact"
+          },
+          {
+            "op": "match",
+            "kind": "exact"
+          }
+        ]
+      },
+      "note": "saget for saged, a slip within the word, though the word ends inside a grapheme cluster (ꦠ꧀ꦫ: its pangkon joined to rawuh's ra, Unicode's GB9c): the cut is between code points, and a slip is counted in them (typo.unit code-points)."
+    },
+    {
+      "id": "grade/jv-Java/slip-cecak",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦥꦸꦤꦥ\u200Bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200Bꦱꦒꦼꦢ꧀\u200Bꦫꦮꦸꦃ\u200Bꦧꦺꦤ꧀ꦗꦶꦁ꧉",
+        "answer": "ꦥꦸꦤꦥꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦱꦒꦼꦢ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶ"
+      },
+      "expected": {
+        "verdict": "CORRECT_WITH_TYPO",
+        "labels": [
+          "slip"
+        ]
+      },
+      "note": "benjing with its cecak left out: one code point of seven, a slip. Counted in grapheme clusters it would be one of two (ꦤ꧀ꦗꦶꦁ for ꦤ꧀ꦗꦶ), another word."
+    },
+    {
+      "id": "grade/jv-Java/slip-pangkon",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦥꦸꦤꦥ\u200Bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200Bꦱꦒꦼꦢ꧀\u200Bꦫꦮꦸꦃ\u200Bꦧꦺꦤ꧀ꦗꦶꦁ꧉",
+        "answer": "ꦥꦸꦤꦥꦥꦤꦗꦼꦤꦼꦔꦤ꧀ꦱꦒꦼꦢ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶꦁ"
+      },
+      "expected": {
+        "verdict": "CORRECT_WITH_TYPO",
+        "labels": [
+          "slip"
+        ]
+      },
+      "note": "A pangkon left out inside panjenengan: a key of its own, a slip."
+    },
+    {
+      "id": "grade/jv-Java/scope",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦥꦸꦤꦥ\u200Bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200Bꦱꦒꦼꦢ꧀\u200Bꦫꦮꦸꦃ\u200Bꦧꦺꦤ꧀ꦗꦶꦁ꧉",
+        "answer": "ꦥꦸꦤꦥꦱꦩ꧀ꦥꦺꦪꦤ꧀ꦱꦒꦼꦢ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶꦁ",
+        "lexemes": {
+          "ꦥꦸꦤꦥ": [
+            "lexeme:punapa.q"
+          ],
+          "ꦲꦥ": [
+            "lexeme:apa.q"
+          ],
+          "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀": [
+            "lexeme:panjenengan"
+          ],
+          "ꦱꦩ꧀ꦥꦺꦪꦤ꧀": [
+            "lexeme:sampeyan"
+          ],
+          "ꦏꦺꦴꦮꦺ": [
+            "lexeme:kowe"
+          ],
+          "ꦱꦒꦼꦢ꧀": [
+            "lexeme:saged"
+          ],
+          "ꦫꦮꦸꦃ": [
+            "lexeme:rawuh"
+          ],
+          "ꦧꦺꦤ꧀ꦗꦶꦁ": [
+            "lexeme:benjing"
+          ],
+          "ꦏꦸꦭ": [
+            "lexeme:kula"
+          ],
+          "ꦤꦼꦝ": [
+            "lexeme:nedha"
+          ],
+          "ꦩꦔꦤ꧀": [
+            "lexeme:mangan"
+          ],
+          "ꦠꦸꦫꦸ": [
+            "lexeme:turu"
+          ]
+        },
+        "concepts": {
+          "lexeme:panjenengan": "concept:you",
+          "lexeme:sampeyan": "concept:you",
+          "lexeme:kowe": "concept:you",
+          "lexeme:punapa.q": "concept:q",
+          "lexeme:apa.q": "concept:q",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:mangan": "concept:eat",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ],
+        "alignment": [
+          {
+            "op": "match"
+          },
+          {
+            "op": "substitute",
+            "expected": "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀",
+            "actual": "ꦱꦩ꧀ꦥꦺꦪꦤ꧀"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          }
+        ]
+      },
+      "note": "ADR 0175, as jv-Latn's: sampéyan where the prompt asks for panjenengan is the same concept in another speech level. The cut keeps the word whole."
+    },
+    {
+      "id": "grade/jv-Java/scope-ngoko",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦥꦸꦤꦥ\u200Bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200Bꦱꦒꦼꦢ꧀\u200Bꦫꦮꦸꦃ\u200Bꦧꦺꦤ꧀ꦗꦶꦁ꧉",
+        "answer": "ꦥꦸꦤꦥꦏꦺꦴꦮꦺꦱꦒꦼꦢ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶꦁ",
+        "lexemes": {
+          "ꦥꦸꦤꦥ": [
+            "lexeme:punapa.q"
+          ],
+          "ꦲꦥ": [
+            "lexeme:apa.q"
+          ],
+          "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀": [
+            "lexeme:panjenengan"
+          ],
+          "ꦱꦩ꧀ꦥꦺꦪꦤ꧀": [
+            "lexeme:sampeyan"
+          ],
+          "ꦏꦺꦴꦮꦺ": [
+            "lexeme:kowe"
+          ],
+          "ꦱꦒꦼꦢ꧀": [
+            "lexeme:saged"
+          ],
+          "ꦫꦮꦸꦃ": [
+            "lexeme:rawuh"
+          ],
+          "ꦧꦺꦤ꧀ꦗꦶꦁ": [
+            "lexeme:benjing"
+          ],
+          "ꦏꦸꦭ": [
+            "lexeme:kula"
+          ],
+          "ꦤꦼꦝ": [
+            "lexeme:nedha"
+          ],
+          "ꦩꦔꦤ꧀": [
+            "lexeme:mangan"
+          ],
+          "ꦠꦸꦫꦸ": [
+            "lexeme:turu"
+          ]
+        },
+        "concepts": {
+          "lexeme:panjenengan": "concept:you",
+          "lexeme:sampeyan": "concept:you",
+          "lexeme:kowe": "concept:you",
+          "lexeme:punapa.q": "concept:q",
+          "lexeme:apa.q": "concept:q",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:mangan": "concept:eat",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ],
+        "alignment": [
+          {
+            "op": "match"
+          },
+          {
+            "op": "substitute",
+            "expected": "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀",
+            "actual": "ꦏꦺꦴꦮꦺ"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          }
+        ]
+      },
+      "note": "kowé for panjenengan: a word typed wrong never takes in its neighbour (punapa), which stays a word typed exactly."
+    },
+    {
+      "id": "grade/jv-Java/scope-short-word",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "(ꦥꦸꦤꦥ\u200B)ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200Bꦱꦒꦼꦢ꧀\u200Bꦫꦮꦸꦃ꧉",
+        "answer": "ꦲꦥꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦱꦒꦼꦢ꧀ꦫꦮꦸꦃ",
+        "lexemes": {
+          "ꦥꦸꦤꦥ": [
+            "lexeme:punapa.q"
+          ],
+          "ꦲꦥ": [
+            "lexeme:apa.q"
+          ],
+          "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀": [
+            "lexeme:panjenengan"
+          ],
+          "ꦱꦩ꧀ꦥꦺꦪꦤ꧀": [
+            "lexeme:sampeyan"
+          ],
+          "ꦏꦺꦴꦮꦺ": [
+            "lexeme:kowe"
+          ],
+          "ꦱꦒꦼꦢ꧀": [
+            "lexeme:saged"
+          ],
+          "ꦫꦮꦸꦃ": [
+            "lexeme:rawuh"
+          ],
+          "ꦧꦺꦤ꧀ꦗꦶꦁ": [
+            "lexeme:benjing"
+          ],
+          "ꦏꦸꦭ": [
+            "lexeme:kula"
+          ],
+          "ꦤꦼꦝ": [
+            "lexeme:nedha"
+          ],
+          "ꦩꦔꦤ꧀": [
+            "lexeme:mangan"
+          ],
+          "ꦠꦸꦫꦸ": [
+            "lexeme:turu"
+          ]
+        },
+        "concepts": {
+          "lexeme:panjenengan": "concept:you",
+          "lexeme:sampeyan": "concept:you",
+          "lexeme:kowe": "concept:you",
+          "lexeme:punapa.q": "concept:q",
+          "lexeme:apa.q": "concept:q",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:mangan": "concept:eat",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ]
+      },
+      "note": "apa is two code points (its vowel unwritten): never taken in as a slip of panjenengan where the question's punapa may be left out. It is punapa's ngoko counterpart."
+    },
+    {
+      "id": "grade/jv-Java/lexical",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦏꦸꦭ\u200Bꦤꦼꦝ꧉",
+        "answer": "ꦏꦸꦭꦠꦸꦫꦸ",
+        "lexemes": {
+          "ꦥꦸꦤꦥ": [
+            "lexeme:punapa.q"
+          ],
+          "ꦲꦥ": [
+            "lexeme:apa.q"
+          ],
+          "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀": [
+            "lexeme:panjenengan"
+          ],
+          "ꦱꦩ꧀ꦥꦺꦪꦤ꧀": [
+            "lexeme:sampeyan"
+          ],
+          "ꦏꦺꦴꦮꦺ": [
+            "lexeme:kowe"
+          ],
+          "ꦱꦒꦼꦢ꧀": [
+            "lexeme:saged"
+          ],
+          "ꦫꦮꦸꦃ": [
+            "lexeme:rawuh"
+          ],
+          "ꦧꦺꦤ꧀ꦗꦶꦁ": [
+            "lexeme:benjing"
+          ],
+          "ꦏꦸꦭ": [
+            "lexeme:kula"
+          ],
+          "ꦤꦼꦝ": [
+            "lexeme:nedha"
+          ],
+          "ꦩꦔꦤ꧀": [
+            "lexeme:mangan"
+          ],
+          "ꦠꦸꦫꦸ": [
+            "lexeme:turu"
+          ]
+        },
+        "concepts": {
+          "lexeme:panjenengan": "concept:you",
+          "lexeme:sampeyan": "concept:you",
+          "lexeme:kowe": "concept:you",
+          "lexeme:punapa.q": "concept:q",
+          "lexeme:apa.q": "concept:q",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:mangan": "concept:eat",
+          "lexeme:turu": "concept:sleep"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "lexical"
+        ]
+      },
+      "note": "Another concept is another word (sleep for eat), as jv-Latn's."
+    },
+    {
+      "id": "grade/jv-Java/word-left-out",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦥꦸꦤꦥ\u200Bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200Bꦱꦒꦼꦢ꧀\u200Bꦫꦮꦸꦃ\u200Bꦧꦺꦤ꧀ꦗꦶꦁ꧉",
+        "answer": "ꦥꦸꦤꦥꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶꦁ"
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "lexical"
+        ],
+        "alignment": [
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "delete",
+            "expected": "ꦱꦒꦼꦢ꧀"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          }
+        ]
+      },
+      "note": "saged left out: its neighbours keep their code points (panjenengan's last pangkon is never saged's)."
+    },
+    {
+      "id": "grade/jv-Java/word-added",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦥꦸꦤꦥ\u200Bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200Bꦱꦒꦼꦢ꧀\u200Bꦫꦮꦸꦃ\u200Bꦧꦺꦤ꧀ꦗꦶꦁ꧉",
+        "answer": "ꦥꦸꦤꦥꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀ꦱꦒꦼꦢ꧀ꦫꦮꦸꦃꦧꦺꦤ꧀ꦗꦶꦁꦩꦁꦏꦺ"
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "lexical"
+        ],
+        "alignment": [
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "insert",
+            "actual": "ꦩꦁꦏꦺ"
+          }
+        ]
+      },
+      "note": "A word added (mangké) is a word of its own, never a long slip of benjing."
+    },
+    {
+      "id": "grade/jv-Java/order",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦲꦏꦸ\u200Bꦩꦔꦤ꧀\u200Bꦱꦼꦒ꧉",
+        "answer": "ꦱꦼꦒꦲꦏꦸꦩꦔꦤ꧀"
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "order"
+        ]
+      },
+      "note": "The accepted answer's words in an order it does not list: order, and nothing else."
+    },
+    {
+      "id": "grade/jv-Java/contrast-possessor",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦲꦺꦴꦩꦃꦏꦸ\u200Bꦒꦼꦝꦺ꧉",
+        "answer": "ꦲꦺꦴꦩꦃꦩꦸꦒꦼꦝꦺ",
+        "inflected": [
+          "ꦲꦺꦴꦩꦃꦏꦸ"
+        ]
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "notes": [
+          "contrast-possessive"
+        ]
+      },
+      "note": "ADR 0066, as jv-Latn's: omahmu (your house) for omahku (my house) is one code point apart but says whose: the possessor's contrast, counted in code points."
+    },
+    {
+      "id": "grade/jv-Java/scope-vowel-sign",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦥꦸꦤꦶꦏ\u200Bꦏꦁꦒꦺ\u200Bꦱꦩ꧀ꦥꦺꦪꦤ꧀꧈",
+        "answer": "ꦥꦸꦤꦶꦏꦏꦁꦒꦺꦴꦱꦩ꧀ꦥꦺꦪꦤ꧀",
+        "lexemes": {
+          "ꦥꦸꦤꦥ": [
+            "lexeme:punapa.q"
+          ],
+          "ꦲꦥ": [
+            "lexeme:apa.q"
+          ],
+          "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀": [
+            "lexeme:panjenengan"
+          ],
+          "ꦱꦩ꧀ꦥꦺꦪꦤ꧀": [
+            "lexeme:sampeyan"
+          ],
+          "ꦏꦺꦴꦮꦺ": [
+            "lexeme:kowe"
+          ],
+          "ꦱꦒꦼꦢ꧀": [
+            "lexeme:saged"
+          ],
+          "ꦫꦮꦸꦃ": [
+            "lexeme:rawuh"
+          ],
+          "ꦧꦺꦤ꧀ꦗꦶꦁ": [
+            "lexeme:benjing"
+          ],
+          "ꦏꦸꦭ": [
+            "lexeme:kula"
+          ],
+          "ꦤꦼꦝ": [
+            "lexeme:nedha"
+          ],
+          "ꦩꦔꦤ꧀": [
+            "lexeme:mangan"
+          ],
+          "ꦠꦸꦫꦸ": [
+            "lexeme:turu"
+          ],
+          "ꦥꦸꦤꦶꦏ": [
+            "lexeme:punika"
+          ],
+          "ꦏꦁꦒꦺ": [
+            "lexeme:kangge"
+          ],
+          "ꦏꦁꦒꦺꦴ": [
+            "lexeme:kanggo"
+          ]
+        },
+        "concepts": {
+          "lexeme:panjenengan": "concept:you",
+          "lexeme:sampeyan": "concept:you",
+          "lexeme:kowe": "concept:you",
+          "lexeme:punapa.q": "concept:q",
+          "lexeme:apa.q": "concept:q",
+          "lexeme:nedha": "concept:eat",
+          "lexeme:mangan": "concept:eat",
+          "lexeme:turu": "concept:sleep",
+          "lexeme:kangge": "concept:for",
+          "lexeme:kanggo": "concept:for"
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "scope"
+        ],
+        "alignment": [
+          {
+            "op": "match",
+            "kind": "exact"
+          },
+          {
+            "op": "substitute",
+            "expected": "ꦏꦁꦒꦺ",
+            "actual": "ꦏꦁꦒꦺꦴ"
+          },
+          {
+            "op": "match",
+            "kind": "exact"
+          }
+        ]
+      },
+      "note": "kanggo is kanggé with a tarung: the cut never parts a word before a vowel sign (only between grapheme clusters, and inside one where a conjunct joins, after a sign and before a letter), so kanggo is kanggé's ngoko counterpart, never kanggé and a word of one sign."
+    },
+    {
+      "id": "grade/jv-Latn/accent-left-out",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Omahé gedhé.",
+        "answer": "Omahe gedhe."
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "notes": [
+          "accent"
+        ],
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "The owner, 2026-12-13: é and è are required in the Latin. e for é says the pepet, another vowel: phonemic, never an accepted mark."
+    },
+    {
+      "id": "grade/jv-Latn/accent-other",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Soré iki aku lunga.",
+        "answer": "Sorè iki aku lunga."
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "notes": [
+          "accent"
+        ],
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "è for é is the other vowel: a miss, as one left out."
+    },
+    {
+      "id": "grade/jv-Latn/accent-added",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Aku mangan sega.",
+        "answer": "Aku mangan séga."
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "notes": [
+          "accent"
+        ],
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "an accent on the pepet's e says é: a miss."
+    },
+    {
+      "id": "grade/jv-Latn/accent-nfd",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Latn/pujl",
+        "accept": "Omahé gedhé.",
+        "answer": "Omahe\u0301 gedhe\u0301."
+      },
+      "expected": {
+        "verdict": "CORRECT"
+      },
+      "note": "accents typed as combining marks are the same letters (NFC)."
     }
   ]
 }

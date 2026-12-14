@@ -120,6 +120,20 @@ def lexeme_key(lexemes: Iterable[Mapping[str, Any]]) -> tuple[str, ...]:
     return tuple(sorted(out))
 
 
+def _cased(
+    writes: Counter[tuple[str, tuple[tuple[str, str], ...]]], like: str
+) -> tuple[tuple[str, tuple[tuple[str, str], ...]], int]:
+    """The course's most common way of writing a word whose first letter is in the case of the
+    word it replaces (jv Panjenengan to open a sentence, panjenengan inside one; a script with no
+    case has one), else its most common way. Never a case changed in code."""
+    ranked = writes.most_common()
+    upper = like[:1] != like[:1].lower()
+    for way, count in ranked:
+        if (way[0][:1] != way[0][:1].lower()) == upper:
+            return way, count
+    return ranked[0]
+
+
 def respell(text: str, surfaces: Sequence[str], words: Mapping[int, str | None]) -> str | None:
     """`text` with word n (its lexical tokens are `surfaces`, in order) written as `words[n]`, or
     left out where that is None, with the space beside it (None where the surfaces are not found
@@ -404,7 +418,7 @@ def compose(
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
             writes = course.get(lexeme_key(w["lexemes"]))
             if writes:
-                (surface, pinned), _ = writes.most_common(1)[0]
+                (surface, pinned), _ = _cased(writes, f.sites[int(w["n"]) - 1].surface)
                 readings = {**readings, **dict(pinned)}
                 if surface not in ways:
                     differs.append((surface, sorted(ways)))

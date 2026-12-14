@@ -37,6 +37,12 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175).
+#: 18: 17 with the situations that call for each speech level and a unit's `registerPrompt`
+#: (ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`,
+#: ADR 0175).
+#: 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0175: the scope label).
+#: 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173).
 #: 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by
 #: the rules (a unit's `composed`, ADR 0171). 12: 11 with each bound lexeme's gloss `label`
 #: (ADR 0164).
@@ -47,7 +53,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 15
+FORMAT_VERSION = 19
 
 
 def _composes(compiled: Compiled) -> bool:
@@ -191,8 +197,8 @@ def _strings(data: object) -> set[str]:
 def unit_assets(unit: BundleUnit, compiled: Compiled) -> list[str]:
     """The media a unit's items use (Phase 10 per-unit downloads): the pictures of the lexemes it
     names, and the bundled clips of every item id it names (its sentences, drills and story
-    lines, and the lexemes its nodes and tokens name). An item another unit also uses is
-    included in each, so a downloaded unit never misses a clip."""
+    lines, the lexemes its nodes and tokens name and those they are made of). An item another
+    unit also uses is included in each, so a downloaded unit never misses a clip."""
     # Story lines are items by position ("<story>#<step>"), a string the unit itself never holds;
     # neither does it hold the key of a form one of its tokens writes.
     items = list(iter_items(Content([unit])))
@@ -210,9 +216,20 @@ def unit_assets(unit: BundleUnit, compiled: Compiled) -> list[str]:
         for lexeme in compiled.lexicon.lexemes
         if lexeme.image is not None and str(lexeme.id) in named and lexeme.image in compiled.images
     }
+    # The gloss dialog lists what a word's lexemes are made of (ADR 0163): the clip of a part no
+    # unit names itself (jv's nuwun of matur nuwun) comes with each unit naming a lexeme it is
+    # part of. Not its picture: the dialog shows none.
+    parts = {str(x.id): [str(m) for m in x.madeOf or []] for x in compiled.lexicon.lexemes}
+    voiced = set(named)
+    todo = list(named & parts.keys())
+    while todo:
+        for part in parts.get(todo.pop(), []):
+            if part not in voiced:
+                voiced.add(part)
+                todo.append(part)
     clips = {
         clip.path
-        for item in sorted(named & compiled.audio_items.keys())
+        for item in sorted(voiced & compiled.audio_items.keys())
         for clip in compiled.audio_items[item].values()
         if clip.path in compiled.audio_files
     }
@@ -350,6 +367,16 @@ def write_bundle(
         "lexicon": course.lexicon,
         **({"variety": course.variety} if course.variety is not None else {}),
         **({"registers": list(course.registers)} if course.registers else {}),
+        # Situations that call for each register (ADR 0175): what a unit's prompts may name.
+        **(
+            {
+                "situations": [
+                    {"id": str(x.id), "register": str(x.register_)} for x in course.situations
+                ]
+            }
+            if course.situations
+            else {}
+        ),
         # What the app calls the course and its orthographies (ADR 0109): course data, not messages.
         **({"names": names_of(course)} if course.names else {}),
         # Only where the course names them (ADR 0071): other manifests stay as they were.

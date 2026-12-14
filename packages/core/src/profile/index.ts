@@ -6,5 +6,6 @@ export {
   type ProfileData,
   type ProfileError,
   type UnitKind,
+  unitJoiner,
 } from "./compile.ts";
 export { readingProjection, readingScheme, readingSchemes, readingTag, shownReadingTag } from "./schemes.ts";

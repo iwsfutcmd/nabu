@@ -81,6 +81,7 @@ const rightTo = (ex: Exercise): Draft => {
     case "listen-type":
     case "transform":
     case "compose-gloss":
+    case "level-change":
       return { tag: "text", text: surfaceOf(ex.canonical) };
     case "complete-translation":
       return { tag: "text", text: surfaceOf(ex.blank) };

@@ -1886,6 +1886,10 @@
       "message": "Right meaning, another way of speaking.",
       "description": "Feedback, under the headline (ADR 0148): the answer means the right thing but in another register or variety than the prompt asks for (a formal word for an informal one)."
     },
+    "feedback.label.scope-pair": {
+      "message": "Right meaning, another way of speaking: {$expected}, not {$answer}.",
+      "description": "Feedback, under the headline (ADR 0148, ADR 0175), about one word: the learner wrote $answer, which means what $expected means but belongs to another register than the prompt asks for (Javanese ngoko mangan where the prompt asks for krama, nedha). $expected and $answer are words of the language being learned and are shown as they are."
+    },
     "feedback.label.slip": {
       "message": "A slip of the keys.",
       "description": "Feedback, under the headline, after a wrong answer (ADR 0148): one word of the answer has a typing slip (a letter swapped, doubled or left out), which on its own would have been accepted; it is listed beside what else was wrong."
@@ -2990,6 +2994,58 @@
       "message": "a man speaking",
       "description": "Tag under a prompt in the learner's language: the sentence is said by a man, so the answer uses the forms that agree with a male speaker (e.g. Arabic adjectives)."
     },
+    "player.register.ngoko-lugu": {
+      "message": "ngoko lugu",
+      "description": "Tag under a prompt in the learner's language (ADR 0175): the answer is in ngoko lugu, Javanese's plain speech level, said to a friend, a child or someone younger in the family, with no word of respect. The Javanese name of the level, as books on Javanese write it: keep it, in your script's usual spelling of it."
+    },
+    "player.register.ngoko-alus": {
+      "message": "ngoko alus",
+      "description": "Tag under a prompt in the learner's language (ADR 0175): the answer is in ngoko alus, Javanese's plain speech level with words of respect (krama inggil) for the person spoken to, said to someone close whom one looks up to. The Javanese name of the level: keep it, in your script's usual spelling of it."
+    },
+    "player.register.krama-lugu": {
+      "message": "krama lugu",
+      "description": "Tag under a prompt in the learner's language (ADR 0175): the answer is in krama lugu, Javanese's polite speech level without words of respect, said to a stranger or an acquaintance of one's own standing. The Javanese name of the level: keep it, in your script's usual spelling of it."
+    },
+    "player.register.krama-alus": {
+      "message": "krama alus",
+      "description": "Tag under a prompt in the learner's language (ADR 0175): the answer is in krama alus, Javanese's polite speech level with words of respect for the person spoken to or about and humble words for oneself, said to an elder, a superior or someone one honours. The Javanese name of the level: keep it, in your script's usual spelling of it."
+    },
+    "player.situation.friend": {
+      "message": "to a friend",
+      "description": "Tag under a prompt in the learner's language (ADR 0175), in place of a speech level's name: the answer is said to a friend of one's own age (Javanese: ngoko lugu, the plain speech level). Translate the situation, not the level."
+    },
+    "player.situation.younger-sibling": {
+      "message": "to your younger brother or sister",
+      "description": "Tag under a prompt in the learner's language (ADR 0175), in place of a speech level's name: the answer is said to the learner's younger brother or sister (Javanese: ngoko lugu, the plain speech level). Translate the situation, not the level."
+    },
+    "player.situation.older-sibling": {
+      "message": "to your older brother or sister",
+      "description": "Tag under a prompt in the learner's language (ADR 0175), in place of a speech level's name: the answer is said to the learner's older brother or sister, someone close whom one looks up to (Javanese: ngoko alus, plain speech with words of respect for them). Translate the situation, not the level."
+    },
+    "player.situation.older-friend": {
+      "message": "to an older friend you are close to",
+      "description": "Tag under a prompt in the learner's language (ADR 0175), in place of a speech level's name: the answer is said to a close friend older than the learner (Javanese: ngoko alus, plain speech with words of respect for them). Translate the situation, not the level."
+    },
+    "player.situation.stranger": {
+      "message": "to a stranger your own age",
+      "description": "Tag under a prompt in the learner's language (ADR 0175), in place of a speech level's name: the answer is said politely to someone the learner does not know, of their own age (Javanese: krama lugu, polite speech without words of respect). Translate the situation, not the level."
+    },
+    "player.situation.seller": {
+      "message": "to a seller at the market",
+      "description": "Tag under a prompt in the learner's language (ADR 0175), in place of a speech level's name: the answer is said politely to a seller at the market, an acquaintance of one's own standing (Javanese: krama lugu, polite speech without words of respect). Translate the situation, not the level."
+    },
+    "player.situation.teacher": {
+      "message": "to your teacher",
+      "description": "Tag under a prompt in the learner's language (ADR 0175), in place of a speech level's name: the answer is said to the learner's teacher, someone one honours (Javanese: krama alus, polite speech with words of respect for the teacher and humble words for oneself). Translate the situation, not the level."
+    },
+    "player.situation.grandparent": {
+      "message": "to your grandmother or grandfather",
+      "description": "Tag under a prompt in the learner's language (ADR 0175), in place of a speech level's name: the answer is said to the learner's grandparent, an elder one honours (Javanese: krama alus, polite speech with words of respect for them and humble words for oneself). Translate the situation, not the level."
+    },
+    "player.situation.level": {
+      "message": "{$situation}: {$level}",
+      "description": "Tag under a prompt in the learner's language once the card is answered (ADR 0175): the situation the prompt named ({$situation}, e.g. \"to your teacher\") and the speech level it calls for ({$level}, e.g. \"krama alus\"), so the learner sees which level fits which situation."
+    },
     "player.preferences": {
       "message": "Preferences",
       "description": "Accessible name of the link with a cog-wheel icon in the header of a lesson: it opens the preferences screen (text size, sound, listening and speaking exercises). The lesson waits where it was, and goes on when the learner comes back."
@@ -3810,6 +3866,30 @@
       "message": "habitual",
       "description": "The full name of the gloss abbreviation HAB, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
     },
+    "gloss.abbr.av": {
+      "message": "active voice",
+      "description": "The full name of the gloss abbreviation AV, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.caus": {
+      "message": "causative",
+      "description": "The full name of the gloss abbreviation CAUS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.irr": {
+      "message": "irrealis",
+      "description": "The full name of the gloss abbreviation IRR, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.pot": {
+      "message": "potential",
+      "description": "The full name of the gloss abbreviation POT, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.iter": {
+      "message": "iterative",
+      "description": "The full name of the gloss abbreviation ITER, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.arch": {
+      "message": "archaic, literary",
+      "description": "The full name of the gloss abbreviation ARCH, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
     "gloss.abbr.imp": {
       "message": "imperative",
       "description": "The full name of the gloss abbreviation IMP, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
@@ -4422,6 +4502,10 @@
       "message": "Two lexemes bring the same feature.",
       "description": "Debug mode, the rules explorer: what went wrong: two of the lexemes merged bring a value of the same feature (person twice, say)."
     },
+    "rules.error.scope": {
+      "message": "Its lexemes are said in no speech level in common, so they make no word.",
+      "description": "Debug mode, the rules explorer: what went wrong: a word is said where every lexeme it is made of is said, and these lexemes share no speech level (Javanese: a krama noun with the ngoko ending -ku). The lexemes are listed after it, as code."
+    },
     "rules.merged": {
       "message": "What its lexemes bring",
       "description": "Debug mode, the rules explorer, in a language that merges lexemes: label before the feature values the word's lexemes bring (Aspect=Imp;Person=3, shown as code)."
@@ -4733,6 +4817,18 @@
     "player.instruction.compose-gloss": {
       "message": "Write the sentence these glosses spell out in {$language}",
       "description": "Instruction above a card that shows a sentence word by word as glosses (each word's meaning and its endings' grammatical labels, such as 'go-PST-1SG'), not as a translation: the learner types the sentence they describe in the language being learned (ADR 0171). $language is a course name (course.name.*)."
+    },
+    "player.instruction.level-change": {
+      "message": "Say the same thing in another speech level",
+      "description": "Instruction above a card (Javanese, ADR 0175) that shows a sentence in one speech level (such as 'ngoko lugu', the plain level used with friends) and what it means: the learner types the same sentence in the level, or for the situation, named below it (such as 'krama alus', or 'to your teacher')."
+    },
+    "player.level-change.sentence.label": {
+      "message": "The sentence as it is said now",
+      "description": "Accessible name of the sentence on a card that asks the learner to say it again in another speech level (ADR 0175); its own level is named under it."
+    },
+    "player.level-change.to.label": {
+      "message": "Now say it",
+      "description": "Visible heading and accessible name of what a sentence is to be said in on a card that asks the learner to say it again in another speech level (ADR 0175). Followed by a speech level (such as 'krama alus') or a situation that calls for one (such as 'to your teacher'), and who speaks and who is spoken to."
     },
     "player.compose-gloss.label": {
       "message": "The sentence, word by word",

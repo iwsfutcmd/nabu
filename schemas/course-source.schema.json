@@ -122,6 +122,12 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": { "$ref": "common.schema.json#/$defs/RegisterId" }
+    },
+    "situations": {
+      "description": "Situations that call for each register the course teaches (ADR 0175), which a unit's prompts may name in place of the register (`registerPrompt`).",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/Situation" }
     }
   },
   "$defs": {
@@ -158,6 +164,7 @@
         },
         "cefr": { "$ref": "#/$defs/Cefr" },
         "phase": { "$ref": "common.schema.json#/$defs/UnitPhase" },
+        "registerPrompt": { "$ref": "common.schema.json#/$defs/RegisterPrompt" },
         "nodes": {
           "type": "array",
           "minItems": 1,
@@ -519,6 +526,10 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*$"
         },
+        "register": {
+          "description": "The speech level the line is said in, one of the course's `registers` (ADR 0175: Budi speaks krama alus to Bu Wulan and ngoko to Sari); its words must fit it (`register.scope`). Left out: the line fits every level.",
+          "$ref": "common.schema.json#/$defs/RegisterId"
+        },
         "forms": {
           "description": "The line in every orthography of the course, tokenized like a sentence's forms.",
           "type": "object",
@@ -594,15 +605,15 @@
         "provider": {
           "description": "A provider of nabu.audio.providers.",
           "type": "string",
-          "enum": ["espeak-ng", "piper", "elevenlabs", "cartesia", "omnivoice", "navoiy", "voxcpm"]
+          "enum": ["espeak-ng", "piper", "elevenlabs", "cartesia", "omnivoice", "navoiy", "voxcpm", "mms"]
         },
         "voice": {
-          "description": "The provider's voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice's file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, or for OmniVoice, Navoiy and VoxCPM2 a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones.",
+          "description": "The provider's voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice's file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, for OmniVoice, Navoiy and VoxCPM2 a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones, or for MMS-TTS (one voice a checkpoint) its language code (\"jav\").",
           "type": "string",
           "minLength": 1
         },
         "model": {
-          "description": "Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia \"sonic-3.6-2026-08-27\"; ElevenLabs \"eleven_v4\"). OmniVoice, Navoiy, VoxCPM2, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit (\"openbmb/VoxCPM2@…\", \"MahtaFetrat/Mana-Persian-Piper@ad9dd851…\", \"oddadmix/lahgtna-omnivoice-v2@55c38a61…\", \"aisha-org/navoiy-tts@9445f41e…\"). It is the clips' recorded version.",
+          "description": "Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia \"sonic-3.6-2026-08-27\"; ElevenLabs \"eleven_v4\"). OmniVoice, Navoiy, VoxCPM2, MMS-TTS, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit (\"openbmb/VoxCPM2@…\", \"MahtaFetrat/Mana-Persian-Piper@ad9dd851…\", \"oddadmix/lahgtna-omnivoice-v2@55c38a61…\", \"aisha-org/navoiy-tts@9445f41e…\"). It is the clips' recorded version.",
           "type": "string",
           "minLength": 1
         },

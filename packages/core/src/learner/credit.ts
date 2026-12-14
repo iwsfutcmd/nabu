@@ -66,7 +66,8 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
   if (ex.template === "parts-whole") return formsOf(ex.wordParts, new Set(ex.parts));
   // A transformation (ADR 0171) shows its sentence: it asks only the words the change makes, the lexeme put in and
   // its head made again (their lexemes, those merged into a base too, of what the sentence teaches).
-  if (ex.template === "transform") {
+  // A sentence said again in another level (ADR 0175) asks likewise the words that level writes otherwise.
+  if (ex.template === "transform" || ex.template === "level-change") {
     const taught = new Set(ex.parts);
     return unique(ex.changed.flatMap((i) => (ex.canonical.tokens[i] === undefined ? [] : partIdsOf(ex.canonical.tokens[i]).filter((id) => taught.has(id)))));
   }
@@ -82,9 +83,10 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
 /**
  * What a typed answer shows of one word of the canonical answer, from its units' labels (ADR 0148):
  * `right` (matched, or a slip alone); `spelling` (orthographic alone: the right sound, the wrong
- * letter); `form` (grammatical without lexical: the right lexeme in another form); else `wrong`.
+ * letter); `form` (grammatical without lexical: the right lexeme in another form); `scope` (another
+ * register's word or form, read back as the lexemes that differ: ADR 0175); else `wrong`.
  */
-type WordStatus = "right" | "spelling" | "form" | "wrong";
+type WordStatus = "right" | "spelling" | "form" | "scope" | "wrong";
 
 /**
  * Per word of a typed answer, its status, the units of the word each lined up with in the alignment.
@@ -126,7 +128,9 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
           ? "spelling"
           : labels.has("grammatical") && !labels.has("lexical")
             ? "form"
-            : "wrong";
+            : labels.has("scope") && !labels.has("lexical") && swap !== undefined
+              ? "scope"
+              : "wrong";
     out.push({ token, index, status, ...(swap !== undefined && { swap }) });
   }
   return out;
@@ -197,6 +201,11 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
           for (const id of ids) if (id !== base) mark(id, missed === undefined || missed.has(id) ? "wrong" : "right");
           for (const [name, said] of Object.entries(baseOf(token)?.feats ?? {}))
             for (const value of said.split(",")) mark(featureId(name, value), values === undefined || values[name] === value ? "wrong" : "right");
+        } else if (status === "scope" && swap !== undefined) {
+          // Another register's word or form (ADR 0175): the lexemes the answer has another register's in place of
+          // missed, the rest right (kopiné for kopinipun: the krama -ipun missed, the noun right).
+          const missed = new Set(swap.expected);
+          for (const id of ids) mark(id, missed.has(id) ? "wrong" : "right");
         } else for (const id of ids) mark(id, "wrong");
       }
       // What no word carries (a rule, a value no word missed) follows the answer: shown where the

@@ -103,6 +103,7 @@ TOOLS = {
     "bar": [],
     "mnc": [],
     "mr": [],
+    "jv": [],
 }
 
 
@@ -445,7 +446,10 @@ def test_classical_chinese_reads_a_character_by_its_lexeme(core_cli: CoreCli) ->
 
 
 # Courses whose words are asked by their parts (ADR 0152): their tokens carry forms to tell apart.
-WORD_PARTS = {"apc", "bar", "chg", "es", "fa", "grc", "hbo", "mnc", "mr", "sk", "uz"}
+WORD_PARTS = {"apc", "bar", "chg", "es", "fa", "grc", "hbo", "jv", "mnc", "mr", "sk", "uz"}
+# Javanese marks less on its words than the courses that inflect (its voice prefixes, its definite
+# suffixes): fewer forms, each one a part a card can ask.
+FEWER_FORMS = {"jv": 7}
 
 
 def _token_forms(compiled: Compiled) -> set[str]:
@@ -483,7 +487,7 @@ def test_words_are_asked_by_their_parts_only_where_they_carry_forms(
     forms = _token_forms(compiled)
     assert bool(compiled.course.wordParts) == (course in WORD_PARTS)
     if course in WORD_PARTS:
-        assert len(forms) >= 10, sorted(forms)
+        assert len(forms) >= FEWER_FORMS.get(course, 10), sorted(forms)
     else:
         assert len(forms) <= 1, sorted(forms)
 

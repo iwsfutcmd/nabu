@@ -753,6 +753,27 @@ type Marks = Annotated[
 ]
 
 
+type MarksOnlyAdditionalPropertyItem = Annotated[str, Field(pattern="^[A-Z0-9][A-Za-z0-9]*$")]
+
+
+type MarksOnlyAdditionalProperty = Annotated[
+    list[MarksOnlyAdditionalPropertyItem], Field(min_length=1)
+]
+
+
+type MarksOnly = Annotated[
+    dict[
+        Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*(\[[a-z0-9]+\])?$")],
+        MarksOnlyAdditionalProperty,
+    ],
+    Field(
+        description="Of `marks`, by feature (the word's own), the only values its head marks (honorific agreement): the head takes such a value where the word has it and gives it up where the word has another; nothing where the word has none. A head whose base stores the feature takes it by its base, put for its counterpart of the same `concept` (ADR 0145, 0175) that stores the value (or, given up, one that stores none of these values, the word's own value first); a head with no such counterpart is left as written. jv: a verb or adjective takes its krama inggil beside an honoured subject (Polite=Elev: panjenengan tindak, dhèwèké lunga) and gives it up beside another (ADR 0174, the owner's answer 6).",
+        min_length=1,
+        title="MarksOnly",
+    ),
+]
+
+
 type LeaveItem = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
@@ -889,6 +910,28 @@ type TrackKind = Annotated[
         title="TrackKind",
     ),
 ]
+
+
+type RegisterPrompt = Annotated[
+    Literal["level", "mixed", "situation"],
+    Field(
+        description="How a unit's prompts into the target name the speech level the answer is in (ADR 0175, the owner's answer 2): `level`, its name (the default); `situation`, a situation that calls for it, from the course's `situations`; `mixed`, either, by the sentence.",
+        title="RegisterPrompt",
+    ),
+]
+
+
+class Situation(BaseModel):
+    """
+    A situation a learner may speak in and the register it calls for (ADR 0175): its name is the UI catalog's `player.situation.<id>`.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: RegisterId
+    register_: Annotated[RegisterId, Field(alias="register")]
 
 
 type UnitPhase = Annotated[
@@ -1615,6 +1658,18 @@ class KeyboardLayout(BaseModel):
     ] = None
 
 
+type ScopesAdditionalPropertyAdditionalProperty = Annotated[list[RegisterId], Field(min_length=1)]
+
+
+type ScopesAdditionalProperty = Annotated[
+    dict[
+        Annotated[str, StringConstraints(pattern=r"^[A-Z0-9][A-Za-z0-9]*$")],
+        ScopesAdditionalPropertyAdditionalProperty,
+    ],
+    Field(min_length=1),
+]
+
+
 type DimensionsAdditionalPropertyItem = Annotated[
     str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")
 ]
@@ -2197,6 +2252,7 @@ class ExerciseRef(BaseModel):
         "whole-parts",
         "transform",
         "compose-gloss",
+        "level-change",
         "gate-produce",
         "gate-understand",
     ]
@@ -3020,6 +3076,13 @@ class Allomorph(BaseModel):
             min_length=1,
         ),
     ] = None
+    copy_: Annotated[
+        Literal[True] | None,
+        Field(
+            alias="copy",
+            description="true: a reduplication (jv's dwilingga): the word as made inside this lexeme is written again on its side, `form` (a hyphen) between the copy and the word (mlaku, mloka-mlaku: the copy's vowels changed by rewrites that read the hyphen). Needs `form`.",
+        ),
+    ] = None
     none: Annotated[
         Literal[True] | None,
         Field(
@@ -3147,6 +3210,12 @@ class Segmentation(BaseModel):
         Literal["grapheme"],
         Field(description="Runtime comparison unit. Never word segmentation (§6.5)."),
     ]
+    wordMark: Annotated[
+        Literal["\u200b"] | None,
+        Field(
+            description="An invisible mark the course's source text puts between words where the orthography writes none (ADR 0174: Javanese aksara, U+200B between words). The source is the orthography with its words marked: the compiler checks that each mark stands between two tokens of letters and that every two such tokens have one, and leaves the marks out of what it compiles, since a mark between words breaks how the script joins them (a pasangan across words). The profile's normalization either removes it, the answers then compared grapheme by grapheme (§6.5), or makes it a space (ADR 0174): words are then the units compared, as an accept set marks them, and an answer typed without marks is cut into the words of the alternative it is closest to, grapheme by grapheme (never by a dictionary)."
+        ),
+    ] = None
 
 
 type NfcStep = Annotated[
@@ -3617,6 +3686,12 @@ class ScriptTrack(BaseModel):
         UnicodeSetPattern | None,
         Field(
             description="Signs the track reads as marks on a letter beside the profile's `match.marks`, where grading must not take them for marks: an abugida's vowel signs, virama and anusvara (mr: क का कि …, a grapheme whose first form carries one is that sign). A cluster that holds several letters once they are taken away (a conjunct, त्र) is each of them. Read only by the compiler's alphabet track."
+        ),
+    ] = None
+    subjoins: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Marks after which the next letter is written in a form of its own (ADR 0174: Javanese's pangkon before a pasangan, ꦩ꧀ꦧ mb; Khmer's coeng). The track reads that letter with the mark before it as a letter of its own (꧀ꦧ, never ꦧ), so a word that has it needs it taught; the mark is no mark of the word there. A grapheme whose first form is a letter and the subjoined letter it carries (ꦏ꧀ꦧ) is that subjoined letter: its first letter only carries it, as ꦏ carries a vowel sign. Each is one of `marks` too. Read only by the compiler's alphabet track."
         ),
     ] = None
 
@@ -4517,6 +4592,15 @@ type MergesAdditionalProperty = Annotated[list[list[LexemeId]], Field(min_length
 type PrincipalPartsAdditionalProperty = Annotated[list[BundleCell], Field(min_length=1)]
 
 
+class Mixed(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    merged: Annotated[list[LexemeId], Field(min_length=1)]
+    forms: Annotated[dict[OrthographyId, BundleParadigmForm], Field(min_length=1)]
+
+
 class ReadingItem(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -4716,6 +4800,7 @@ class OrItem(BaseModel):
     as_: Annotated[UdFeatures | None, Field(alias="as")] = None
     brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
     marks: Marks | None = None
+    marksOnly: MarksOnly | None = None
     drop: Literal[True] | None = None
     unmarked: Unmarked | None = None
     stored: bool | None = None
@@ -4806,6 +4891,7 @@ class MergeOn(BaseModel):
         ),
     ] = None
     marks: Marks | None = None
+    marksOnly: MarksOnly | None = None
     drop: Annotated[
         Literal[True] | None,
         Field(
@@ -4913,20 +4999,22 @@ class AudioVoice(BaseModel):
         ),
     ] = None
     provider: Annotated[
-        Literal["espeak-ng", "piper", "elevenlabs", "cartesia", "omnivoice", "navoiy", "voxcpm"],
+        Literal[
+            "espeak-ng", "piper", "elevenlabs", "cartesia", "omnivoice", "navoiy", "voxcpm", "mms"
+        ],
         Field(description="A provider of nabu.audio.providers."),
     ]
     voice: Annotated[
         str,
         Field(
-            description="The provider's voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice's file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, or for OmniVoice, Navoiy and VoxCPM2 a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones.",
+            description="The provider's voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice's file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, for OmniVoice, Navoiy and VoxCPM2 a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones, or for MMS-TTS (one voice a checkpoint) its language code (\"jav\").",
             min_length=1,
         ),
     ]
     model: Annotated[
         str | None,
         Field(
-            description='Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia "sonic-3.6-2026-08-27"; ElevenLabs "eleven_v4"). OmniVoice, Navoiy, VoxCPM2, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit ("openbmb/VoxCPM2@…", "MahtaFetrat/Mana-Persian-Piper@ad9dd851…", "oddadmix/lahgtna-omnivoice-v2@55c38a61…", "aisha-org/navoiy-tts@9445f41e…"). It is the clips\' recorded version.',
+            description='Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia "sonic-3.6-2026-08-27"; ElevenLabs "eleven_v4"). OmniVoice, Navoiy, VoxCPM2, MMS-TTS, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit ("openbmb/VoxCPM2@…", "MahtaFetrat/Mana-Persian-Piper@ad9dd851…", "oddadmix/lahgtna-omnivoice-v2@55c38a61…", "aisha-org/navoiy-tts@9445f41e…"). It is the clips\' recorded version.',
             min_length=1,
         ),
     ] = None
@@ -6968,9 +7056,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[15],
+        Literal[19],
         Field(
-            description="15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6996,6 +7084,13 @@ class BundleManifest(BaseModel):
     registers: Annotated[
         list[RegisterId] | None,
         Field(description="The registers the course teaches, where it names them.", min_length=1),
+    ] = None
+    situations: Annotated[
+        list[Situation] | None,
+        Field(
+            description="Situations that call for each register the course teaches, where it names them (ADR 0175).",
+            min_length=1,
+        ),
     ] = None
     names: Annotated[
         CourseNames | None,
@@ -7111,6 +7206,13 @@ class StoryLineSource(BaseModel):
     speaker: Annotated[
         str | None,
         Field(description="A character id; none for narration.", pattern="^[a-z][a-z0-9-]*$"),
+    ] = None
+    register_: Annotated[
+        RegisterId | None,
+        Field(
+            alias="register",
+            description="The speech level the line is said in, one of the course's `registers` (ADR 0175: Budi speaks krama alus to Bu Wulan and ngoko to Sari); its words must fit it (`register.scope`). Left out: the line fits every level.",
+        ),
     ] = None
     forms: Annotated[
         dict[OrthographyId, SentenceForm],
@@ -7394,7 +7496,12 @@ class Typo(BaseModel):
     )
     model: Literal["keyboard", "marks", "ime-homophone"]
     layout: KeyboardRef | None = None
-    unit: Literal["graphemes", "letters"] | None = None
+    unit: Annotated[
+        Literal["graphemes", "letters", "code-points"] | None,
+        Field(
+            description="What a slip's distance is counted in: the profile's letters (its letter list, else grapheme clusters), as graphemes and letters both are, or code points (an abugida typed sign by sign: aksara Jawa, where a grapheme cluster can hold a syllable of three letters and its vowel, and a pangkon or a vowel sign is a key of its own; ADR 0174)."
+        ),
+    ] = None
     maxRatio: Annotated[float | None, Field(gt=0.0, le=1.0)] = None
     minLength: Annotated[
         int | None,
@@ -7618,6 +7725,12 @@ class BundleLexeme(BaseModel):
             min_length=1,
         ),
     ] = None
+    concept: Annotated[
+        ConceptId | None,
+        Field(
+            description="The concept it stands for (ADR 0145), where its lexicon links it to lexemes that differ from it only in where they are said (Javanese mangan, nedha, dhahar: eat in three speech levels). A typed word that is another lexeme of its concept is the right meaning in another register (the scope label, ADR 0175), never another word."
+        ),
+    ] = None
     parts: Annotated[
         list[PartId] | None,
         Field(
@@ -7662,6 +7775,13 @@ class BundleLexeme(BaseModel):
         dict[OrthographyId, RegularisedAdditionalProperty] | None,
         Field(
             description="Where realising with blocking off (no listed form or stated class: ADR 0145) gives another form than `paradigm`: per orthography, that form by cell. The regularised form a learner may build (tenió for tuvo). Absent: none differs.",
+            min_length=1,
+        ),
+    ] = None
+    mixed: Annotated[
+        dict[BundleCell, Mixed] | None,
+        Field(
+            description="Where lexemes said in no register in common, which never make a word (ADR 0175), would merge with it to make a cell: per cell, those lexemes and the form they make, per orthography. What a learner mixing registers builds (jv ulamé, krama ulam with ngoko -é, for ulamipun): the grader knows it as this lexeme's form in that cell, made with those lexemes; nothing shows it. Absent: none.",
             min_length=1,
         ),
     ] = None
@@ -7749,25 +7869,6 @@ class Forms1(BaseModel):
             min_length=1,
         ),
     ]
-
-
-class BundleComposed(BaseModel):
-    """
-    A sentence composed by the course's rules (ADR 0171): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    id: str
-    from_: Annotated[str, Field(alias="from", description="The sentence it is composed from.")]
-    node: Annotated[str, Field(description="Its sentence's node: what it is taught by.")]
-    swap: Swap
-    forms: dict[str, Forms1]
-    parts: list[PartId]
-    provenance: Provenance
-    license: str
 
 
 class ScriptItem(BaseModel):
@@ -8057,6 +8158,17 @@ class LanguageDeclaration(BaseModel):
     registers: Annotated[
         list[RegisterId] | None, Field(description="The registers a scope may name.", min_length=1)
     ] = None
+    scopes: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*$")],
+            ScopesAdditionalProperty,
+        ]
+        | None,
+        Field(
+            description="Where a lexeme is said, read off its own feature values (ADR 0175): for a lexical feature, the registers each value is said in. A lexeme with one of the values is said in those registers alone, unless it states its own `scope`; one with none of them is said in every register. Javanese: Polite=Infm (ngoko) in ngoko-lugu and ngoko-alus, Polite=Form (krama) in krama-lugu and krama-alus, Polite=Elev and Polite=Humb (krama inggil, krama andhap) in the alus registers. A sentence tagged with a register writes no lexeme said outside it (`register.scope`).",
+            min_length=1,
+        ),
+    ] = None
     dimensions: Annotated[
         dict[PartOfSpeech, DimensionsAdditionalProperty],
         Field(
@@ -8316,6 +8428,32 @@ class BundleLexicon(BaseModel):
     ] = None
 
 
+class BundleComposed(BaseModel):
+    """
+    A sentence composed by the course's rules (ADR 0171): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: str
+    from_: Annotated[str, Field(alias="from", description="The sentence it is composed from.")]
+    node: Annotated[str, Field(description="Its sentence's node: what it is taught by.")]
+    swap: Swap
+    forms: dict[str, Forms1]
+    parts: list[PartId]
+    tags: Annotated[
+        list[BundleTag] | None,
+        Field(
+            description="The speech levels it is said in (ADR 0175), where the course teaches several and it is not right in all: the levels every word of it is said in. Its sentence's own may differ (an honour swap moves kowé lunga, ngoko lugu, to panjenengan tindak, the alus levels). Who speaks and who is spoken to are its sentence's.",
+            min_length=1,
+        ),
+    ] = None
+    provenance: Provenance
+    license: str
+
+
 class BundleStoryStep(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -8456,6 +8594,7 @@ class UnitSource(BaseModel):
     ] = None
     cefr: Cefr | None = None
     phase: UnitPhase | None = None
+    registerPrompt: RegisterPrompt | None = None
     nodes: Annotated[list[PathNodeSource], Field(min_length=1)]
     sentences: list[SentenceSource]
     stories: Annotated[
@@ -8492,6 +8631,7 @@ class BundleUnit(BaseModel):
         Field(description="The track the unit is on (ADR 0162); absent: the main track."),
     ] = None
     phase: UnitPhase | None = None
+    registerPrompt: RegisterPrompt | None = None
     title: dict[str, TaggedText] | None = None
     graphemes: list[BundleGrapheme] | None = None
     nodes: list[BundleNode]
@@ -8644,6 +8784,13 @@ class CourseSource(BaseModel):
     registers: Annotated[
         list[RegisterId] | None,
         Field(description="The registers the course teaches, of its language's.", min_length=1),
+    ] = None
+    situations: Annotated[
+        list[Situation] | None,
+        Field(
+            description="Situations that call for each register the course teaches (ADR 0175), which a unit's prompts may name in place of the register (`registerPrompt`).",
+            min_length=1,
+        ),
     ] = None
 
 

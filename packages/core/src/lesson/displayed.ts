@@ -100,6 +100,9 @@ const moments = (ex: Exercise): { readonly before: readonly Shown[]; readonly af
     case "transform":
       // The sentence as the course writes it; once answered, the sentence the rules made of it.
       return { before: text(ex.prompt), after: text(ex.canonical) };
+    case "level-change":
+      // The sentence in the level shown; once answered, the sentence in its own.
+      return { before: text(ex.prompt), after: text(ex.canonical) };
     case "compose-gloss":
       // Its words' glosses are the support language's.
       return { before: [], after: text(ex.canonical) };

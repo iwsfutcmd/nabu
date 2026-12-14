@@ -3,7 +3,7 @@
  * for one taught orthography and one support language. Assembling it is pure;
  * the shell fetches the files (gameplan §7.5 stage 9) and passes them in.
  */
-import type { BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, Situation, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { keyboardDistance, type WordForm } from "../match/compare.ts";
 import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet, type Grade, type LexemeForm } from "../match/grade.ts";
 import { compileProfile, type CompiledProfile } from "../profile/compile.ts";
@@ -64,6 +64,8 @@ export interface CourseView {
   readonly composed?: true | undefined;
   /** The registers the course's sentences are in where they say nothing else (ADR 0147): apc is colloquial throughout. */
   readonly registers?: readonly string[] | undefined;
+  /** Situations that call for each register it teaches (ADR 0175), which a unit's prompts may name in its place. */
+  readonly situations?: readonly Situation[] | undefined;
 }
 
 /** Bundle files that stay URLs (pictures, audio); every other file is JSON the course needs. */
@@ -92,8 +94,14 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 15, format 14 with what each lesson sentence
- * writes of the rules (ADR 0173: a sentence's `atoms`, read by the gate's standings). 14 was format 13 with the gate
+ * The bundle format this build reads (the manifest's `formatVersion`): 19, format 18 with the speech levels a composed
+ * sentence is said in (ADR 0175: its `tags`, an honour swap's, ADR 0174's answer 6). 18 was format 17 with the
+ * situations that call for each speech level and how a unit's prompts name one (ADR 0175: the manifest's `situations`, a unit's
+ * `registerPrompt`). 17 was format 16 with the forms a learner mixing
+ * speech levels builds (ADR 0175: a lexeme's `mixed`, what grading knows of a word said in no level). 16 was format 15
+ * with the concept a lexeme stands for (ADR 0145: a lexeme's `concept`; a typed counterpart is the scope label, ADR
+ * 0175). 15 was format 14 with what
+ * each lesson sentence writes of the rules (ADR 0173: a sentence's `atoms`, read by the gate's standings). 14 was format 13 with the gate
  * pool (ADR 0173: a unit's `gates`, which no lesson reads). 13 was format 12 with sentences composed by
  * the rules (ADR 0171: a unit's `composed`, the manifest's `composed`). 12 was format 11 with the gloss line (ADR
  * 0164: a bound lexeme's `label`, a token's `morphs`). 11 was format 10 with what a lexeme is
@@ -111,7 +119,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 15;
+export const BUNDLE_FORMAT = 19;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -226,6 +234,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     ...(manifest.wordParts === true ? { wordParts: true as const } : {}),
     ...(manifest.composed === true ? { composed: true as const } : {}),
     ...(manifest.registers === undefined ? {} : { registers: manifest.registers }),
+    ...(manifest.situations === undefined ? {} : { situations: manifest.situations }),
   });
 };
 
@@ -597,7 +606,9 @@ const buildSpellings = (course: CourseView, orthography: string): Spellings => {
   };
 
   const words = new Set<string>();
-  for (const text of texts) for (const unit of profile.units(profile.normalize(surfaceOf(text)))) words.add(keyOf(unit));
+  // Words a script runs together (ADR 0174) are its tokens: a text shown whole writes no word apart.
+  if (profile.unitKind === "word") for (const text of texts) for (const t of text.tokens) for (const k of keys(t.surface)) words.add(k);
+  else for (const text of texts) for (const unit of profile.units(profile.normalize(surfaceOf(text)))) words.add(keyOf(unit));
 
   const lexemes = lexemesById(course);
   const entryOfToken = (t: Token): BundleLexeme | undefined => lexemes.get(baseOf(t)?.lexeme ?? "");
@@ -752,6 +763,8 @@ export const prepareGrading = (course: CourseView): void => {
  */
 export const createGrader = (course: CourseView): Grader => {
   const sets = new Map<string, CompiledAcceptSet>();
+  // The concept each lexeme stands for (ADR 0145): a typed counterpart is another register's word (ADR 0175).
+  const concepts = new Map([...lexemesById(course).values()].flatMap((l) => (l.concept === undefined ? [] : [[l.id, l.concept] as const])));
   return {
     grade: (orthography, accept, answer) => {
       const key = `${orthography}\u0000${accept}`;
@@ -763,7 +776,7 @@ export const createGrader = (course: CourseView): Grader => {
         sets.set(key, set);
       }
       const { words, inflected, forms, lexemes, readings } = spellingsIn(course, orthography);
-      return grade(set, answer, { lexicon: words, inflected, forms, lexemes, readings });
+      return grade(set, answer, { lexicon: words, inflected, forms, lexemes, readings, ...(concepts.size > 0 && { concepts }) });
     },
   };
 };

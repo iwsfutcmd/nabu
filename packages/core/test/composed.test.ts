@@ -17,6 +17,7 @@ import {
   isCorrect,
   makeComposeGloss,
   makeTransform,
+  onTrack,
   seededRng,
   type MakeContext,
   type Transform,
@@ -122,5 +123,50 @@ describe("a gloss card", () => {
     expect(san).toBeDefined();
     expect(siz).toBeDefined();
     if (san !== undefined && siz !== undefined) expect(surfaceOf(san.about)).not.toBe(surfaceOf(siz.about));
+  });
+});
+
+describe("composed sentences in jv's bundle: honour (ADR 0174, the owner's answer 6)", () => {
+  const jv = loadCourse("jv", "jv-Latn/pujl");
+  // Both tracks: the closed-first track's sentences compose too.
+  const composed = [jv, onTrack(jv, "closed-first")].flatMap((view) => allSentences(view).flatMap((s) => composedFrom(view, s.id).map((c) => ({ s, c }))));
+  const text = (c: (typeof composed)[number]["c"]): string => (c.forms["jv-Latn/pujl"]?.text.tokens ?? []).map((t) => t.surface).join("");
+  const lexemes = (c: (typeof composed)[number]["c"]): readonly string[] => (c.forms["jv-Latn/pujl"]?.text.tokens ?? []).flatMap((t) => partIdsOf(t));
+
+  it("has the verb take its honour from its subject (dhèwèké mangan → panjenengané dhahar)", () => {
+    const made = composed.find(({ s, c }) => s.id === "s.cf08.3" && c.swap.lexeme === "lexeme:panjenengane");
+    expect(made).toBeDefined();
+    if (made === undefined) return;
+    expect(text(made.c)).toBe("Saiki panjenengané lagi dhahar.");
+    expect(made.c.tags).toEqual([{ register: "ngoko-lugu" }, { register: "ngoko-alus" }]);
+  });
+
+  it("tags every one with the levels all its words are said in, and mixes none", () => {
+    expect(composed.length).toBeGreaterThan(0);
+    for (const { c } of composed) {
+      expect((c.tags ?? []).length).toBeGreaterThan(0);
+      const ids = lexemes(c);
+      // A plain "you" beside an honouring word, or a question word swapped, would be a mixed or another line.
+      expect(ids.includes("lexeme:kowe") && ids.some((i) => ["lexeme:ngunjuk", "lexeme:kersa", "lexeme:putra", "lexeme:rama"].includes(i))).toBe(false);
+      expect(["lexeme:apa", "lexeme:sapa", "lexeme:punapa", "lexeme:sinten"]).not.toContain(c.swap.lexeme);
+    }
+  });
+
+  it("names the composed sentence's levels on a transformation and a gloss card, not its source's", () => {
+    const made = composed.find(({ c }) => JSON.stringify(c.tags) === JSON.stringify([{ register: "krama-lugu" }, { register: "krama-alus" }]));
+    expect(made).toBeDefined();
+    if (made === undefined) return;
+    const ctx = (): MakeContext => ({ course: jv, rng: seededRng(1), introduced: [] });
+    const gloss = makeComposeGloss(ctx(), made.s);
+    expect(gloss?.registers).toEqual(["krama-lugu", "krama-alus"]);
+    const transform = makeTransform(ctx(), made.s);
+    if (transform !== undefined) expect(transform.registers).toEqual(["krama-lugu", "krama-alus"]);
+  });
+
+  it("keeps the word marks in an aksara accept set, as authored sets do", () => {
+    const aksara = loadCourse("jv", "jv-Java/simplified");
+    const sets = [aksara, onTrack(aksara, "closed-first")].flatMap((view) => allSentences(view).flatMap((s) => composedFrom(view, s.id))).map((c) => c.forms["jv-Java/simplified"]?.reverse ?? "");
+    expect(sets.length).toBeGreaterThan(0);
+    expect(sets.every((r) => r.includes("\u200b"))).toBe(true);
   });
 });

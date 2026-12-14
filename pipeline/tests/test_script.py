@@ -93,3 +93,47 @@ def test_an_abugida_s_vowel_signs_are_its_track_s_marks(core_cli: CoreCli) -> No
     ta = grapheme("grapheme:ta", ["त"], read)
     assert ta is not None and ta.occurs(mitra)
     assert read("दुसऱ्या").letters == ("द", "स", "ऱ", "य")
+
+
+def test_a_letter_after_a_subjoining_mark_is_a_letter_of_its_own(core_cli: CoreCli) -> None:
+    """Javanese's pasangan (`scriptTrack.subjoins`, ADR 0174 amendment): a letter after a pangkon
+    inside a word is written under the one before it, in a shape of its own, so the track reads it
+    as a letter of its own (꧀ꦧ in ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten), never as ꦧ, and that pangkon as no mark of
+    the word: a pangkon is one where it shows (the word's end). A grapheme shown on ꦏ (ꦏ꧀ꦧ) is the
+    pasangan alone, as ꦏꦸ is the suku alone."""
+    read = reader(core_cli, "jv-Java/simplified")
+    pangkon, taling, tarung, pepet = "\ua9c0", "\ua9ba", "\ua9b4", "\ua9bc"
+    mboten = read("ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀")
+    assert mboten.letters == ("ꦲ", "ꦩ", f"{pangkon}ꦧ", "ꦠ", "ꦤ")
+    assert mboten.marks == {taling, tarung, pepet, pangkon}
+    ngombe = read("ꦔꦺꦴꦩ꧀ꦧꦺ")
+    assert ngombe.letters == ("ꦔ", "ꦩ", f"{pangkon}ꦧ")
+    assert ngombe.marks == {taling, tarung}
+    ba_under = grapheme("grapheme:pasangan-ba", ["ꦏ꧀ꦧ"], read)
+    assert ba_under is not None and ba_under.spellings == {(f"{pangkon}ꦧ",)} and not ba_under.marks
+    assert ba_under.occurs(mboten) and ba_under.occurs(ngombe)
+    ba = grapheme("grapheme:ba", ["ꦧ"], read)
+    assert ba is not None and not ba.occurs(mboten) and ba.occurs(read("ꦧꦥꦏ꧀"))
+    pangkon_sign = grapheme("grapheme:pangkon", ["ꦏ꧀"], read)
+    assert pangkon_sign is not None and pangkon_sign.marks == {pangkon}
+    assert pangkon_sign.occurs(mboten) and not pangkon_sign.occurs(ngombe)
+    # A Devanagari conjunct stays its letters: mr's track names no subjoining mark.
+    assert reader(core_cli, "mr-Deva/standard")("मित्र").letters == ("म", "त", "र")
+
+
+def test_a_sign_in_two_parts_is_not_its_first_part(core_cli: CoreCli) -> None:
+    """A mark is found on a letter that carries all of it, and a taught mark of more marks takes
+    them there: Javanese's taling (ꦺ) is é or è, the taling with the tarung (ꦴ) after the letter is
+    o, so ꦮꦺꦴꦁ wong has the taling tarung and no taling, ꦠꦺꦃ tèh the taling and no taling tarung,
+    and ꦏꦺꦏꦺꦴ both, one on each letter."""
+    read = reader(core_cli, "jv-Java/simplified")
+    taling = grapheme("grapheme:taling", ["ꦏꦺ"], read)
+    tarung = grapheme("grapheme:taling-tarung", ["ꦏꦺꦴ"], read)
+    assert taling is not None and tarung is not None and taling.marks < tarung.marks
+    taught = [taling, tarung]
+    wong, teh, both = read("ꦮꦺꦴꦁ"), read("ꦠꦺꦃ"), read("ꦏꦺꦏꦺꦴ")
+    assert tarung.occurs(wong, taught) and not taling.occurs(wong, taught)
+    assert taling.occurs(teh, taught) and not tarung.occurs(teh, taught)
+    assert taling.occurs(both, taught) and tarung.occurs(both, taught)
+    # Taught alone, the taling is found wherever a letter carries it.
+    assert taling.occurs(wong)

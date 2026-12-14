@@ -7,6 +7,7 @@ import type { BundleGateTest, BundleLexeme, BundleSentence, BundleUnit, LexemeId
 import { lexemesById, type CourseView } from "./course.ts";
 import type { GateAsk, GateProduce, GateUnderstand } from "./exercise.ts";
 import { lexemesOf, sentencePersons } from "./lexemes.ts";
+import { promptLevel } from "./situations.ts";
 
 /** One gate sentence with its unit, as the view's track reads it. */
 export interface GateSentence {
@@ -96,6 +97,7 @@ export const makeGate = (
     };
   if (!sentence.production || form.reverse === undefined) return undefined;
   const persons = sentencePersons(sentence);
+  const level = promptLevel(course, sentence);
   return {
     template: "gate-produce",
     id: `gate-produce:${sentence.id}`,
@@ -105,6 +107,7 @@ export const makeGate = (
     gate,
     prompt: translation.text,
     ...(persons !== undefined && { persons }),
+    ...level,
     accept: form.reverse,
     canonical: form.text,
     tested: testedTokens(sentence, test, form.text),

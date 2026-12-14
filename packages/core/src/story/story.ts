@@ -264,16 +264,30 @@ const glossesAt_ = (course: CourseView, glossary: StoryGlossary, glosses: readon
   // word is, glosses the lexeme the token names rather than whichever entry the glossary met first.
   const named = own !== undefined && isWord(own) ? baseIdOf(own) : undefined;
   // The named lexeme's own form spelled as the word is: the entry it glosses is that form, with that
-  // lexeme's readings (bir "one", never the verb bär- that بیر also spells).
-  const spelling = (id: string): TaggedText | undefined =>
-    (lexemes.get(id)?.forms?.[text.orthography] ?? []).find((f) => surfaceOf(f).normalize("NFC") === own?.surface.normalize("NFC"));
+  // lexeme's readings (bir "one", never the verb bär- that بیر also spells). Else a form the word is
+  // as the glossary's folded pass reads it: a sentence's first word with its capital (Apa, the question's
+  // apa, never apa "what").
+  const spelling = (id: string): TaggedText | undefined => {
+    const forms = lexemes.get(id)?.forms?.[text.orthography] ?? [];
+    if (own === undefined) return undefined;
+    const exact = forms.find((f) => surfaceOf(f).normalize("NFC") === own.surface.normalize("NFC"));
+    if (exact !== undefined) return exact;
+    const profile = profileOf(course, text.orthography);
+    const key = lexiconKey(profile, own.surface);
+    return forms.find((f) => lexiconKey(profile, surfaceOf(f)) === key);
+  };
+  // A word of a phrase the lexicon spells only word by word (a composite, ADR 0170) glosses its own entry.
+  const phrase = (id: string): boolean => lexemes.get(id)?.madeOf !== undefined && (lexemes.get(id)?.forms?.[text.orthography] ?? []).length === 0;
   const hits = glossesAt(glosses, token).flatMap((g): Gloss[] => {
     const form = glossary.forms[g.entry];
     if (form === undefined) return [];
     const span = g.partial ? "part" : g.tokenEnd - g.tokenStart > 1 ? "phrase" : "whole";
-    const namedForm = span === "whole" && named !== undefined && named !== g.id ? spelling(named) : undefined;
-    const id = namedForm === undefined ? g.id : (named ?? g.id);
-    return [{ id, form: namedForm ?? form, meaning: meaning(id), span }];
+    // An entry over the word alone of another lexeme than the word names: the word's own, in its own
+    // form spelled as the word is, else as the word is written (son, ser's they are, never the music).
+    if (span === "whole" && named !== undefined && named !== g.id && own !== undefined && !phrase(named)) {
+      return [{ id: named, form: spelling(named) ?? { ...text, tokens: [own] }, meaning: meaning(named), span }];
+    }
+    return [{ id: g.id, form, meaning: meaning(g.id), span }];
   });
   if (hits.length > 0) return hits;
   if (own === undefined || !isWord(own)) return [];

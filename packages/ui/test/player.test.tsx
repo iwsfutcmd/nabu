@@ -203,6 +203,70 @@ describe("who is spoken to, under a prompt into the target (ADR 0056, 0147)", ()
   });
 });
 
+describe("the speech levels an answer is in, under a prompt into Javanese (ADR 0175)", () => {
+  const course = loadCourse("jv", "jv-Java/simplified");
+  const ex = cardOf(course, "translate-type.l1-l2");
+  if (ex.template !== "translate-type.l1-l2") throw new Error("not typed");
+
+  it("names each level the course teaches by its message, never by its id", () => {
+    expect(course.registers).toEqual(["ngoko-lugu", "ngoko-alus", "krama-lugu", "krama-alus"]);
+    for (const level of course.registers ?? []) {
+      const tagged = { ...ex, registers: [level] };
+      const html = play(course, tagged, stateOf(course, tagged));
+      expect(html).toContain(`data-registers="${level}"`);
+      expect(html).toContain(`>${level.replace("-", " ")}<`);
+    }
+  });
+
+  it("names several levels as one tag, joined by or", () => {
+    const tagged = { ...ex, registers: ["ngoko-lugu", "ngoko-alus"] };
+    const html = play(course, tagged, stateOf(course, tagged));
+    expect(html).toContain('data-registers="ngoko-lugu ngoko-alus"');
+    expect(html).toContain(">ngoko lugu or ngoko alus<");
+  });
+
+  it("says nothing where the answer is right in every level", () => {
+    const untagged = { ...ex, registers: undefined };
+    expect(play(course, untagged, stateOf(course, untagged))).not.toContain("data-registers");
+  });
+
+  it("names a situation in place of the level, and the level beside it once answered (the owner's answer 2)", () => {
+    const tagged = { ...ex, registers: ["krama-alus"], situation: "teacher" };
+    const asked = play(course, tagged, stateOf(course, tagged));
+    expect(asked).toContain('data-situation="teacher"');
+    expect(asked).toContain(">to your teacher<");
+    expect(asked).not.toContain("krama alus");
+    const answered = play(course, tagged, stateOf(course, tagged, { tag: "text", text: "x" }));
+    // Each name isolated (MF2's bidi isolation): a level's name may be in another script than the message.
+    expect(answered).toContain(">\u2068to your teacher\u2069: \u2068krama alus\u2069<");
+  });
+});
+
+describe("a sentence said again in another speech level (ADR 0175, the owner's answer 3)", () => {
+  const course = loadCourse("jv", "jv-Latn/pujl");
+  const ex = cardOf(course, "level-change");
+  if (ex.template !== "level-change") throw new Error("not a level change");
+
+  it("shows the sentence in its level and its meaning, and names the level it is now to be said in", () => {
+    const html = play(course, ex, stateOf(course, ex));
+    expect(html).toContain("data-level-change-from");
+    expect(html).toContain(`data-registers="${ex.fromRegisters.join(" ")}"`);
+    expect(html).toContain(`data-registers="${ex.registers.join(" ")}"`);
+    expect(html).toContain(">Now say it<");
+    // The words the level changes are not on the card before it is answered.
+    const changed = ex.changed.map((i) => ex.canonical.tokens[i]?.surface ?? "");
+    expect(changed.length).toBeGreaterThan(0);
+    for (const word of changed) expect(html, word).not.toContain(`>${word}<`);
+  });
+
+  it("names a situation in its level's place, as other cards into Javanese do", () => {
+    const tagged = { ...ex, registers: ["krama-alus"], situation: "grandparent" };
+    const html = play(course, tagged, stateOf(course, tagged));
+    expect(html).toContain('data-situation="grandparent"');
+    expect(html).not.toContain(">krama alus<");
+  });
+});
+
 describe("an answer claimed right in its feedback (P14, ADR 0113)", () => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const ex = cardOf(course, "choose-translation");

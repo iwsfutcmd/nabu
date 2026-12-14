@@ -27,6 +27,7 @@ import {
 import { lexemeIdsOf } from "../src/lesson/lexemes.ts";
 import { makeTranslateType } from "../src/lesson/templates.ts";
 import type { AlignOp } from "../src/match/grade.ts";
+import { unitJoiner } from "../src/profile/index.ts";
 import { wordMeanings, writtenMeanings, type WordMeaning } from "../src/story/index.ts";
 import { surfaceOf, textOfSurface } from "../src/text/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
@@ -96,6 +97,19 @@ describe("what a wrong answer marks (P3)", () => {
     const diff = answerDiff(ops, yue, "");
     expect(diff.gaps).toEqual([1]);
     expect(parts(diff)).toEqual(["我", "<gap>", "書"]);
+  });
+
+  it("aksara Jawa comes back as it was typed, its words run together and the slipped one marked (ADR 0174)", () => {
+    const jv = loadCourse("jv");
+    const ex = typed(jv, "s.u09.34"); // Punapa panjenengan saged rawuh bénjing?
+    // saged typed saget, the learner's words run together as Simplified writes them.
+    const text = surfaceOf(ex.canonical).replace("\uA9B1\uA992\uA9BC\uA9A2\uA9C0", "\uA9B1\uA992\uA9BC\uA9A0\uA9C0");
+    const o = gradeExercise(ex, { tag: "text", text }, createGrader(jv));
+    expect(o.verdict).toBe("CORRECT_WITH_TYPO");
+    const jvProfile = profileOf(jv, ex.orthography);
+    const diff = answerDiff(o.alignment ?? [], ex.canonical, unitJoiner(jvProfile.unitKind));
+    expect(surfaceOf(diff.text)).toBe(jvProfile.normalize(text));
+    expect(surfaces(diff.text, diff.marked)).toEqual(["\uA9B1\uA992\uA9BC\uA9A0\uA9C0"]);
   });
 
   it("a missing accent is marked in the answer and the solution, and so are marks that make another word", () => {

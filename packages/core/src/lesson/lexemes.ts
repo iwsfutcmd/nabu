@@ -18,10 +18,20 @@ export const sentencePersons = (s: { readonly tags?: readonly BundleTag[] | unde
   return undefined;
 };
 
-/** The register a sentence says it is in (ADR 0147), where its tags say; its course's range otherwise. */
-export const sentenceRegister = (s: { readonly tags?: readonly BundleTag[] | undefined }): string | undefined => {
-  for (const tag of s.tags ?? []) if ("register" in tag) return tag.register;
-  return undefined;
+/** Every register a sentence's tags say it is right in: a Javanese sentence may be right in several levels (ADR 0175). */
+export const sentenceRegisters = (s: { readonly tags?: readonly BundleTag[] | undefined }): readonly string[] =>
+  (s.tags ?? []).flatMap((tag) => ("register" in tag ? [tag.register] : []));
+
+/**
+ * The speech levels a prompt into the target names (ADR 0175): the sentence's registers, in the order its course
+ * lists them (`taught`, course.yaml `registers`), where the course teaches several and the sentence is not right in
+ * every one. An untagged sentence is right in all of them, and nothing is named.
+ */
+export const promptRegisters = (taught: readonly string[] | undefined, s: { readonly tags?: readonly BundleTag[] | undefined }): readonly string[] | undefined => {
+  if (taught === undefined || taught.length < 2) return undefined;
+  const tagged = new Set(sentenceRegisters(s));
+  const named = taught.filter((r) => tagged.has(r));
+  return named.length === 0 || named.length === taught.length ? undefined : named;
 };
 
 /** What a part or a teachable is: a lexeme, a feature value, a rule or a letter. */

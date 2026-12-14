@@ -2,7 +2,7 @@
  * Feedback names every label of a miss (ADR 0148): one line a label, the worst first, each with the
  * words it is about; a profile note about the same words says it instead; the headline says "a
  * different word" only of a miss that is one; and while the judge may still accept the answer,
- * lexical, grammatical and order wait.
+ * lexical, grammatical, scope and order wait.
  */
 import type { AlignOp } from "@nabu/core";
 import { allSentences, createGrader, gradeExercise, paradigmForms, profileOf, type Outcome, type TranslateType } from "@nabu/core/lesson";
@@ -155,11 +155,15 @@ describe("every label, the worst first, each with its words", () => {
     expect(linesOf(html)).toEqual([{ label: "lexical", text: "Another word." }]);
   });
 
-  it("while the judge may still accept it, lexical, grammatical and order wait; the rest is said", () => {
+  it("while the judge may still accept it, lexical, grammatical, scope and order wait; the rest is said", () => {
     const held = render(<Feedback ex={ex} outcome={outcome} course={es} ruby={false} marks="show" held />);
     expect(linesOf(held).map((l) => l.label)).toEqual(["orthographic", "slip"]);
     expect(labelLines({ ...outcome, labels: ["order"], alignment: [{ op: "substitute", expected: "a", actual: "casa", labels: ["order"] }] }, () => false, true)).toEqual([]);
     expect(labelLines({ ...outcome, labels: ["order"], alignment: [{ op: "substitute", expected: "a", actual: "casa", labels: ["order"] }] }, () => false, false)).toEqual([{ label: "order", pairs: [["a", "casa"]] }]);
+    // A word of another speech level (ADR 0175): the judge may take it, so it waits too.
+    const scope = { ...outcome, labels: ["scope" as const], alignment: [{ op: "substitute" as const, expected: "nedha", actual: "mangan", labels: ["scope" as const] }] };
+    expect(labelLines(scope, () => false, true)).toEqual([]);
+    expect(labelLines(scope, () => false, false)).toEqual([{ label: "scope", pairs: [["nedha", "mangan"]] }]);
   });
 
   it("an accepted answer gets no label line: a slip is its headline's", () => {

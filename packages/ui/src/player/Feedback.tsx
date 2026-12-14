@@ -12,7 +12,7 @@
  * about (`labelLines`); the headline says "a different word" only of a lexical miss.
  */
 import { answerDiff, chosenWordOf, closestAnswer, diffParts, isCorrect, lexemeSwaps, nearMiss, otherWordsOf, solutionMarks, type AnswerDiff, type CourseView, type Exercise, type LexemeSwapped, type Outcome, type Response } from "@nabu/core/lesson";
-import type { AlignOp, MissLabel, Verdict } from "@nabu/core";
+import { unitJoiner, type AlignOp, type MissLabel, type Verdict } from "@nabu/core";
 import { formMeanings, wordMeanings, writtenMeanings, type FormMeanings, type WordMeaning } from "@nabu/core/story";
 import { textOfSurface } from "@nabu/core/text";
 import { directionOf, type MessageId } from "@nabu/i18n";
@@ -194,7 +194,7 @@ const HEADLINES: Readonly<Record<Verdict, MessageId>> = {
  * The labels whose line waits while the judge may still accept the answer (ADR 0148): a learner is
  * not told "another word" and then "right".
  */
-const HELD: ReadonlySet<MissLabel> = new Set<MissLabel>(["lexical", "grammatical", "order"]);
+const HELD: ReadonlySet<MissLabel> = new Set<MissLabel>(["lexical", "grammatical", "scope", "order"]);
 
 /** One line of the feedback for a label of the miss (ADR 0148): the pairs of words it is about, expected then typed. */
 export interface LabelLine {
@@ -215,7 +215,7 @@ export interface LabelLine {
  *   or another word sounds otherwise as a matter of course (Azizman and Aziz, está and esta), so its
  *   pair is left out of the phonemic line, held or not, and the line goes where no pair is left.
  *   The right sound in another word's spelling is worth saying (caza for casa), and so is a slip;
- * - `held`: while the judge may still accept the answer, lexical, grammatical and order wait.
+ * - `held`: while the judge may still accept the answer, lexical, grammatical, scope and order wait.
  */
 export const labelLines = (outcome: Outcome, shownNote: (note: string) => boolean, held: boolean): readonly LabelLine[] => {
   if (isCorrect(outcome.verdict)) return [];
@@ -309,7 +309,7 @@ export const Feedback = ({ ex, outcome, response, course, ruby, marks, glossing,
   // not one above the other.
   const solutionProfile = useOrthography(outcome.solution?.orthography ?? "");
   const sideBySide = outcome.solution !== undefined && alwaysVertical(solutionProfile, outcome.solution) !== undefined;
-  const joiner = profile?.unitKind === "grapheme" ? "" : " ";
+  const joiner = unitJoiner(profile?.unitKind);
   const diff =
     outcome.verdict !== "CORRECT" && outcome.alignment !== undefined && outcome.solution !== undefined && outcome.alignment.length > 0
       ? answerDiff(outcome.alignment, outcome.solution, joiner)

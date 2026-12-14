@@ -1,0 +1,1785 @@
+# Javanese (jv), unit 5: the day (tangi, adus, turu; lunga, mulih; sinau, maca, nulis), clock times (jam), every day
+# (saben dina), already and not yet (wis, durung; sampun, dèrèng), in the middle of (lagi, saweg); honouring an elder's
+# acts (wungu, siram, saré, tindak, kondur); a story.
+# Written by the course's generator (reference library: nabu/notes/jv/generator); drafted by an LLM, every sentence REVIEW.
+id: u05
+title:
+  en: My day
+cefr: A1
+registerPrompt: mixed
+nodes:
+- id: jv.u05.morning
+  kind: lesson
+  introduces:
+  - lexeme:tangi
+  - lexeme:jam
+  - lexeme:lima
+  - lexeme:gangsal
+  - lexeme:wungu
+  - lexeme:papat
+  - lexeme:sekawan
+- id: jv.u05.bath
+  kind: lesson
+  introduces:
+  - lexeme:adus
+  - lexeme:saben
+  - lexeme:esuk
+  - lexeme:enjing
+  - lexeme:siram
+- id: jv.u05.night
+  kind: lesson
+  introduces:
+  - lexeme:turu
+  - lexeme:sepuluh
+  - lexeme:tilem
+  - lexeme:sedasa
+  - lexeme:sare
+- id: jv.u05.go
+  kind: lesson
+  introduces:
+  - lexeme:lunga
+  - lexeme:menyang
+  - lexeme:kesah
+  - lexeme:dhateng
+  - lexeme:tindak
+  - lexeme:mulih
+  - lexeme:mantuk
+  - lexeme:wis
+  - lexeme:kondur
+  - lexeme:sampun
+  - lexeme:mlaku
+  - lexeme:mlampah
+- id: jv.u05.study
+  kind: lesson
+  introduces:
+  - lexeme:sinau
+  - lexeme:dina
+  - lexeme:dinten
+  - lexeme:maca
+  - lexeme:maos
+  - lexeme:nulis
+  - lexeme:layang
+  - lexeme:nyerat
+  - lexeme:serat
+  - lexeme:koran
+- id: jv.u05.already
+  kind: lesson
+  introduces:
+  - lexeme:durung
+  - lexeme:dereng
+  - lexeme:saiki
+  - lexeme:sapunika
+- {id: jv.u05.story, kind: story}
+sentences:
+- id: s.u05.1
+  node: jv.u05.morning
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦠꦔꦶ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}]
+      reverse: "ꦲꦏꦸ\u200bꦠꦔꦶ꧉"
+    jv-Latn/pujl:
+      text: Aku tangi.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: tangi, lexeme: tangi}]
+      reverse: Aku tangi.
+  translations:
+    en: I('m| am) (getting up|up|awake).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.2
+  node: jv.u05.morning
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦠꦔꦶ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}]
+      reverse: "ꦏꦸꦭ\u200bꦠꦔꦶ꧉"
+    jv-Latn/pujl:
+      text: Kula tangi.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: tangi, lexeme: tangi}]
+      reverse: Kula tangi.
+  translations:
+    en: I('m| am) (getting up|up|awake).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.3
+  node: jv.u05.morning
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦭꦶꦩ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦭꦶꦩ, lexeme: lima,
+          readings: {pujl: lima}}]
+      reverse: "ꦲꦏꦸ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦭꦶꦩ꧉"
+    jv-Latn/pujl:
+      text: Aku tangi jam lima.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: tangi, lexeme: tangi}, {surface: jam, lexeme: jam}, {surface: lima, lexeme: lima}]
+      reverse: Aku tangi jam lima.
+  translations:
+    en: I (get|wake) up at five(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.4
+  node: jv.u05.morning
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦒꦁꦱꦭ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦒꦁꦱꦭ꧀, lexeme: gangsal,
+          readings: {pujl: gangsal}}]
+      reverse: "ꦏꦸꦭ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦒꦁꦱꦭ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula tangi jam gangsal.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: tangi, lexeme: tangi}, {surface: jam, lexeme: jam}, {surface: gangsal, lexeme: gangsal}]
+      reverse: Kula tangi jam gangsal.
+  translations:
+    en: I (get|wake) up at five(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.5
+  node: jv.u05.morning
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦮꦸꦔꦸ\u200bꦗꦩ꧀\u200bꦥꦥꦠ꧀꧈"
+      tokens: [{surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {surface: ꦮꦸꦔꦸ, lexeme: wungu, readings: {pujl: wungu}}, {
+          surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦥꦥꦠ꧀, lexeme: papat, readings: {pujl: papat}}]
+      reverse: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦮꦸꦔꦸ\u200bꦗꦩ꧀\u200bꦥꦥꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Bapakku wungu jam papat.
+      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: wungu, lexeme: wungu}, {surface: jam, lexeme: jam}, {surface: papat, lexeme: papat}]
+      reverse: Bapakku wungu jam papat.
+  translations:
+    en: My (father|dad) (gets|wakes) up at four(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.6
+  node: jv.u05.morning
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦸꦔꦸ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦮꦸꦔꦸ, lexeme: wungu, readings: {pujl: wungu}}, {surface: ꦗꦩ꧀, lexeme: jam,
+          readings: {pujl: jam}}, {surface: ꦱꦼꦏꦮꦤ꧀, lexeme: sekawan, readings: {pujl: sekawan}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦮꦸꦔꦸ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Bapak kula wungu jam sekawan.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: wungu, lexeme: wungu}, {surface: jam, lexeme: jam}, {surface: sekawan, lexeme: sekawan}]
+      reverse: Bapak kula wungu jam sekawan.
+  translations:
+    en: My (father|dad) (gets|wakes) up at four(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.7
+  node: jv.u05.morning
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}, {surface: ꦗꦩ꧀, lexeme: jam,
+          readings: {pujl: jam}}, {surface: ꦱꦼꦏꦮꦤ꧀, lexeme: sekawan, readings: {pujl: sekawan}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Bapak kula tangi jam sekawan.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: tangi, lexeme: tangi}, {surface: jam, lexeme: jam}, {surface: sekawan, lexeme: sekawan}]
+      reverse: Bapak kula tangi jam sekawan.
+  translations:
+    en: My (father|dad) (gets|wakes) up at four(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.8
+  node: jv.u05.bath
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦲꦢꦸꦱ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}]
+      reverse: "ꦲꦏꦸ\u200bꦲꦢꦸꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku adus.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: adus, lexeme: adus}]
+      reverse: Aku adus.
+  translations:
+    en: I('m| am) (taking a bath|having a bath|bathing).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.9
+  node: jv.u05.bath
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦲꦢꦸꦱ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}]
+      reverse: "ꦏꦸꦭ\u200bꦲꦢꦸꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula adus.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: adus, lexeme: adus}]
+      reverse: Kula adus.
+  translations:
+    en: I('m| am) (taking a bath|having a bath|bathing).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.10
+  node: jv.u05.bath
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦲꦢꦸꦱ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦱꦸꦏ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦲꦺꦱꦸꦏ꧀, lexeme: esuk,
+          readings: {pujl: ésuk}}]
+      reverse: "ꦲꦏꦸ\u200bꦲꦢꦸꦱ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦱꦸꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku adus saben ésuk.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: adus, lexeme: adus}, {surface: saben, lexeme: saben}, {surface: ésuk, lexeme: esuk}]
+      reverse: Aku adus saben ésuk.
+  translations:
+    en: I (take a bath|bathe|have a bath|shower) every morning.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.11
+  node: jv.u05.bath
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦲꦢꦸꦱ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦤ꧀ꦗꦶꦁ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦲꦺꦤ꧀ꦗꦶꦁ,
+          lexeme: enjing, readings: {pujl: énjing}}]
+      reverse: "ꦏꦸꦭ\u200bꦲꦢꦸꦱ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦤ꧀ꦗꦶꦁ꧉"
+    jv-Latn/pujl:
+      text: Kula adus saben énjing.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: adus, lexeme: adus}, {surface: saben, lexeme: saben}, {surface: énjing, lexeme: enjing}]
+      reverse: Kula adus saben énjing.
+  translations:
+    en: I (take a bath|bathe|have a bath|shower) every morning.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.12
+  node: jv.u05.bath
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦱꦶꦫꦩ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦱꦸꦏ꧀꧈"
+      tokens: [{surface: ꦱꦶꦩ꧀ꦧꦃ, lexeme: simbah, readings: {pujl: simbah}}, {surface: ꦱꦶꦫꦩ꧀, lexeme: siram, readings: {pujl: siram}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦲꦺꦱꦸꦏ꧀,
+          lexeme: esuk, readings: {pujl: ésuk}}]
+      reverse: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦱꦶꦫꦩ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦱꦸꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Simbah siram saben ésuk.
+      tokens: [{surface: Simbah, lexeme: simbah}, {surface: siram, lexeme: siram}, {surface: saben, lexeme: saben}, {surface: ésuk, lexeme: esuk}]
+      reverse: Simbah siram saben ésuk.
+  translations:
+    en: (Grandpa|Grandma|Grandfather|Grandmother) (bathes|takes a bath|has a bath) every morning.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.13
+  node: jv.u05.bath
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦱꦶꦫꦩ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦤ꧀ꦗꦶꦁ꧉"
+      tokens: [{surface: ꦱꦶꦩ꧀ꦧꦃ, lexeme: simbah, readings: {pujl: simbah}}, {surface: ꦱꦶꦫꦩ꧀, lexeme: siram, readings: {pujl: siram}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦲꦺꦤ꧀ꦗꦶꦁ,
+          lexeme: enjing, readings: {pujl: énjing}}]
+      reverse: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦱꦶꦫꦩ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦤ꧀ꦗꦶꦁ꧉"
+    jv-Latn/pujl:
+      text: Simbah siram saben énjing.
+      tokens: [{surface: Simbah, lexeme: simbah}, {surface: siram, lexeme: siram}, {surface: saben, lexeme: saben}, {surface: énjing, lexeme: enjing}]
+      reverse: Simbah siram saben énjing.
+  translations:
+    en: (Grandpa|Grandma|Grandfather|Grandmother) (bathes|takes a bath|has a bath) every morning.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.14
+  node: jv.u05.night
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦠꦸꦫꦸ\u200bꦗꦩ꧀\u200bꦱꦼꦥꦸꦭꦸꦃ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦠꦸꦫꦸ, lexeme: turu, readings: {pujl: turu}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦱꦼꦥꦸꦭꦸꦃ, lexeme: sepuluh,
+          readings: {pujl: sepuluh}}]
+      reverse: "ꦲꦏꦸ\u200bꦠꦸꦫꦸ\u200bꦗꦩ꧀\u200bꦱꦼꦥꦸꦭꦸꦃ꧉"
+    jv-Latn/pujl:
+      text: Aku turu jam sepuluh.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: turu, lexeme: turu}, {surface: jam, lexeme: jam}, {surface: sepuluh, lexeme: sepuluh}]
+      reverse: Aku turu jam sepuluh.
+  translations:
+    en: I (go to sleep|sleep|go to bed) at ten(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.15
+  node: jv.u05.night
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦠꦶꦊꦩ꧀\u200bꦗꦩ꧀\u200bꦱꦼꦢꦱ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦶꦊꦩ꧀, lexeme: tilem, readings: {pujl: tilem}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦱꦼꦢꦱ, lexeme: sedasa,
+          readings: {pujl: sedasa}}]
+      reverse: "ꦏꦸꦭ\u200bꦠꦶꦊꦩ꧀\u200bꦗꦩ꧀\u200bꦱꦼꦢꦱ꧉"
+    jv-Latn/pujl:
+      text: Kula tilem jam sedasa.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: tilem, lexeme: tilem}, {surface: jam, lexeme: jam}, {surface: sedasa, lexeme: sedasa}]
+      reverse: Kula tilem jam sedasa.
+  translations:
+    en: I (go to sleep|sleep|go to bed) at ten(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.16
+  node: jv.u05.night
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦭꦒꦶ\u200bꦱꦫꦺ꧉"
+      tokens: [{surface: ꦱꦶꦩ꧀ꦧꦃ, lexeme: simbah, readings: {pujl: simbah}}, {surface: ꦭꦒꦶ, lexeme: lagi, readings: {pujl: lagi}}, {surface: ꦱꦫꦺ, lexeme: sare, readings: {pujl: saré}}]
+      reverse: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦭꦒꦶ\u200bꦱꦫꦺ꧉"
+    jv-Latn/pujl:
+      text: Simbah lagi saré.
+      tokens: [{surface: Simbah, lexeme: simbah}, {surface: lagi, lexeme: lagi}, {surface: saré, lexeme: sare}]
+      reverse: Simbah lagi saré.
+  translations:
+    en: (Grandma|Grandpa|Grandmother|Grandfather) is (sleeping|asleep).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.17
+  node: jv.u05.night
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦱꦮꦼꦒ꧀\u200bꦱꦫꦺ꧉"
+      tokens: [{surface: ꦱꦶꦩ꧀ꦧꦃ, lexeme: simbah, readings: {pujl: simbah}}, {surface: ꦱꦮꦼꦒ꧀, lexeme: saweg, readings: {pujl: saweg}}, {surface: ꦱꦫꦺ, lexeme: sare, readings: {pujl: saré}}]
+      reverse: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦱꦮꦼꦒ꧀\u200bꦱꦫꦺ꧉"
+    jv-Latn/pujl:
+      text: Simbah saweg saré.
+      tokens: [{surface: Simbah, lexeme: simbah}, {surface: saweg, lexeme: saweg}, {surface: saré, lexeme: sare}]
+      reverse: Simbah saweg saré.
+  translations:
+    en: (Grandma|Grandpa|Grandmother|Grandfather) is (sleeping|asleep).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.18
+  node: jv.u05.go
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦭꦸꦔ, lexeme: lunga, readings: {pujl: lunga}}, {surface: ꦩꦼꦚꦁ, lexeme: menyang, readings: {pujl: menyang}}, {surface: ꦱꦼꦏꦺꦴꦭꦃ,
+          lexeme: sekolah, readings: {pujl: sekolah}}]
+      reverse: "ꦲꦏꦸ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉"
+    jv-Latn/pujl:
+      text: Aku lunga menyang sekolah.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: lunga, lexeme: lunga}, {surface: menyang, lexeme: menyang}, {surface: sekolah, lexeme: sekolah}]
+      reverse: Aku lunga menyang sekolah.
+  translations:
+    en: I (go|am going) to school.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.19
+  node: jv.u05.go
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng, readings: {pujl: dhateng}}, {surface: ꦱꦼꦏꦺꦴꦭꦃ,
+          lexeme: sekolah, readings: {pujl: sekolah}}]
+      reverse: "ꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦱꦼꦏꦺꦴꦭꦃ꧉"
+    jv-Latn/pujl:
+      text: Kula kesah dhateng sekolah.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: kesah, lexeme: kesah}, {surface: dhateng, lexeme: dhateng}, {surface: sekolah, lexeme: sekolah}]
+      reverse: Kula kesah dhateng sekolah.
+  translations:
+    en: I (go|am going) to school.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.20
+  node: jv.u05.go
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦠꦶꦤ꧀ꦢꦏ꧀\u200bꦩꦼꦚꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {surface: ꦠꦶꦤ꧀ꦢꦏ꧀, lexeme: tindak, readings: {pujl: tindak}},
+        {surface: ꦩꦼꦚꦁ, lexeme: menyang, readings: {pujl: menyang}}, {surface: ꦏꦤ꧀ꦠꦺꦴꦂ, lexeme: kantor, readings: {pujl: kantor}}]
+      reverse: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦠꦶꦤ꧀ꦢꦏ꧀\u200bꦩꦼꦚꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
+    jv-Latn/pujl:
+      text: Bapakku tindak menyang kantor.
+      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: tindak, lexeme: tindak}, {surface: menyang, lexeme: menyang}, {surface: kantor,
+          lexeme: kantor}]
+      reverse: Bapakku tindak menyang kantor.
+  translations:
+    en: My (father|dad) (goes|is going) to (the office|work).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.21
+  node: jv.u05.go
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦶꦤ꧀ꦢꦏ꧀\u200bꦝꦠꦼꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦶꦤ꧀ꦢꦏ꧀, lexeme: tindak, readings: {pujl: tindak}}, {surface: ꦝꦠꦼꦁ,
+          lexeme: dhateng, readings: {pujl: dhateng}}, {surface: ꦏꦤ꧀ꦠꦺꦴꦂ, lexeme: kantor, readings: {pujl: kantor}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦶꦤ꧀ꦢꦏ꧀\u200bꦝꦠꦼꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula tindak dhateng kantor.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: tindak, lexeme: tindak}, {surface: dhateng, lexeme: dhateng}, {surface: kantor, lexeme: kantor}]
+      reverse: Bapak kula tindak dhateng kantor.
+  translations:
+    en: My (father|dad) (goes|is going) to (the office|work).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.22
+  node: jv.u05.go
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng,
+          readings: {pujl: dhateng}}, {surface: ꦏꦤ꧀ꦠꦺꦴꦂ, lexeme: kantor, readings: {pujl: kantor}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦏꦤ꧀ꦠꦺꦴꦂ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula kesah dhateng kantor.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: kesah, lexeme: kesah}, {surface: dhateng, lexeme: dhateng}, {surface: kantor, lexeme: kantor}]
+      reverse: Bapak kula kesah dhateng kantor.
+  translations:
+    en: My (father|dad) (goes|is going) to (the office|work).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.23
+  node: jv.u05.go
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦩꦸꦭꦶꦃ\u200bꦗꦩ꧀\u200bꦥꦥꦠ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦩꦸꦭꦶꦃ, lexeme: mulih, readings: {pujl: mulih}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦥꦥꦠ꧀, lexeme: papat,
+          readings: {pujl: papat}}]
+      reverse: "ꦲꦏꦸ\u200bꦩꦸꦭꦶꦃ\u200bꦗꦩ꧀\u200bꦥꦥꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku mulih jam papat.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: mulih, lexeme: mulih}, {surface: jam, lexeme: jam}, {surface: papat, lexeme: papat}]
+      reverse: Aku mulih jam papat.
+  translations:
+    en: I (go|come) home at four(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.24
+  node: jv.u05.go
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦩꦤ꧀ꦠꦸꦏ꧀\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦩꦤ꧀ꦠꦸꦏ꧀, lexeme: mantuk, readings: {pujl: mantuk}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦱꦼꦏꦮꦤ꧀, lexeme: sekawan,
+          readings: {pujl: sekawan}}]
+      reverse: "ꦏꦸꦭ\u200bꦩꦤ꧀ꦠꦸꦏ꧀\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula mantuk jam sekawan.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: mantuk, lexeme: mantuk}, {surface: jam, lexeme: jam}, {surface: sekawan, lexeme: sekawan}]
+      reverse: Kula mantuk jam sekawan.
+  translations:
+    en: I (go|come) home at four(| o'clock).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.25
+  node: jv.u05.go
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦶꦧꦸ\u200bꦮꦶꦱ꧀\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
+      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ, lexeme: kondur, readings: {pujl: kondur}}]
+      reverse: "ꦲꦶꦧꦸ\u200bꦮꦶꦱ꧀\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
+    jv-Latn/pujl:
+      text: Ibu wis kondur.
+      tokens: [{surface: Ibu, lexeme: ibu}, {surface: wis, lexeme: wis}, {surface: kondur, lexeme: kondur}]
+      reverse: Ibu wis kondur.
+  translations:
+    en: (Mother|Mum|Mom) has (gone|come) home.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.26
+  node: jv.u05.go
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦶꦧꦸ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
+      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ, lexeme: kondur, readings: {pujl: kondur}}]
+      reverse: "ꦲꦶꦧꦸ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
+    jv-Latn/pujl:
+      text: Ibu sampun kondur.
+      tokens: [{surface: Ibu, lexeme: ibu}, {surface: sampun, lexeme: sampun}, {surface: kondur, lexeme: kondur}]
+      reverse: Ibu sampun kondur.
+  translations:
+    en: (Mother|Mum|Mom) has (gone|come) home.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.27
+  node: jv.u05.go
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦩ꧀ꦭꦏꦸ\u200bꦩꦼꦚꦁ\u200bꦥꦱꦂ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦩ꧀ꦭꦏꦸ, lexeme: mlaku, readings: {pujl: mlaku}}, {surface: ꦩꦼꦚꦁ, lexeme: menyang, readings: {pujl: menyang}}, {surface: ꦥꦱꦂ, lexeme: pasar,
+          readings: {pujl: pasar}}]
+      reverse: "ꦲꦏꦸ\u200bꦩ꧀ꦭꦏꦸ\u200bꦩꦼꦚꦁ\u200bꦥꦱꦂ꧉"
+    jv-Latn/pujl:
+      text: Aku mlaku menyang pasar.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: mlaku, lexeme: mlaku}, {surface: menyang, lexeme: menyang}, {surface: pasar, lexeme: pasar}]
+      reverse: Aku mlaku menyang pasar.
+  translations:
+    en: I (walk|am walking) to the market.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.28
+  node: jv.u05.go
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦩ꧀ꦭꦩ꧀ꦥꦃ\u200bꦝꦠꦼꦁ\u200bꦥꦼꦏꦼꦤ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦩ꧀ꦭꦩ꧀ꦥꦃ, lexeme: mlampah, readings: {pujl: mlampah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng, readings: {pujl: dhateng}}, {surface: ꦥꦼꦏꦼꦤ꧀,
+          lexeme: peken, readings: {pujl: peken}}]
+      reverse: "ꦏꦸꦭ\u200bꦩ꧀ꦭꦩ꧀ꦥꦃ\u200bꦝꦠꦼꦁ\u200bꦥꦼꦏꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula mlampah dhateng peken.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: mlampah, lexeme: mlampah}, {surface: dhateng, lexeme: dhateng}, {surface: peken, lexeme: peken}]
+      reverse: Kula mlampah dhateng peken.
+  translations:
+    en: I (walk|am walking) to the market.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.29
+  node: jv.u05.study
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦢꦶꦤ, lexeme: dina,
+          readings: {pujl: dina}}]
+      reverse: "ꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧉"
+    jv-Latn/pujl:
+      text: Aku sinau saben dina.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: sinau, lexeme: sinau}, {surface: saben, lexeme: saben}, {surface: dina, lexeme: dina}]
+      reverse: Aku sinau saben dina.
+  translations:
+    en: I study every day.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.30
+  node: jv.u05.study
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧀ꦠꦼꦤ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦢꦶꦤ꧀ꦠꦼꦤ꧀,
+          lexeme: dinten, readings: {pujl: dinten}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧀ꦠꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula sinau saben dinten.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: sinau, lexeme: sinau}, {surface: saben, lexeme: saben}, {surface: dinten, lexeme: dinten}]
+      reverse: Kula sinau saben dinten.
+  translations:
+    en: I study every day.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.31
+  node: jv.u05.study
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦩꦕ\u200bꦧꦸꦏꦸ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦩꦕ, lexemes: [{lexeme: av}, {lexeme: maca, base: true}], readings: {pujl: maca}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}]
+      reverse: "ꦲꦏꦸ\u200bꦩꦕ\u200bꦧꦸꦏꦸ꧉"
+    jv-Latn/pujl:
+      text: Aku maca buku.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: maca, lexemes: [{lexeme: av}, {lexeme: maca, base: true}]}, {surface: buku, lexeme: buku}]
+      reverse: Aku maca buku.
+  translations:
+    en: I (read|am reading) a book.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.32
+  node: jv.u05.study
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦩꦲꦺꦴꦱ꧀\u200bꦧꦸꦏꦸ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦩꦲꦺꦴꦱ꧀, lexemes: [{lexeme: av}, {lexeme: maos, base: true}], readings: {pujl: maos}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {
+            pujl: buku}}]
+      reverse: "ꦏꦸꦭ\u200bꦩꦲꦺꦴꦱ꧀\u200bꦧꦸꦏꦸ꧉"
+    jv-Latn/pujl:
+      text: Kula maos buku.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: maos, lexemes: [{lexeme: av}, {lexeme: maos, base: true}]}, {surface: buku, lexeme: buku}]
+      reverse: Kula maos buku.
+  translations:
+    en: I (read|am reading) a book.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.33
+  node: jv.u05.study
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦤꦸꦭꦶꦱ꧀\u200bꦭꦪꦁ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦤꦸꦭꦶꦱ꧀, lexemes: [{lexeme: av}, {lexeme: nulis, base: true}], readings: {pujl: nulis}}, {surface: ꦭꦪꦁ, lexeme: layang, readings: {
+            pujl: layang}}]
+      reverse: "ꦲꦏꦸ\u200bꦤꦸꦭꦶꦱ꧀\u200bꦭꦪꦁ꧉"
+    jv-Latn/pujl:
+      text: Aku nulis layang.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: nulis, lexemes: [{lexeme: av}, {lexeme: nulis, base: true}]}, {surface: layang, lexeme: layang}]
+      reverse: Aku nulis layang.
+  translations:
+    en: I (write|am writing) a letter.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.34
+  node: jv.u05.study
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦚꦼꦫꦠ꧀\u200bꦱꦼꦫꦠ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦚꦼꦫꦠ꧀, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}], readings: {pujl: nyerat}}, {surface: ꦱꦼꦫꦠ꧀, lexeme: serat, readings: {
+            pujl: serat}}]
+      reverse: "ꦏꦸꦭ\u200bꦚꦼꦫꦠ꧀\u200bꦱꦼꦫꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula nyerat serat.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: nyerat, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}]}, {surface: serat, lexeme: serat}]
+      reverse: Kula nyerat serat.
+  translations:
+    en: I (write|am writing) a letter.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.35
+  node: jv.u05.study
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦝꦶꦏꦸ\u200bꦭꦒꦶ\u200bꦩꦕ\u200bꦏꦺꦴꦫꦤ꧀꧈"
+      tokens: [{surface: ꦲꦝꦶꦏꦸ, lexemes: [{lexeme: adhi, surface: ꦲꦝꦶ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: adhiku}}, {surface: ꦭꦒꦶ, lexeme: lagi, readings: {pujl: lagi}}, {surface: ꦩꦕ,
+          lexemes: [{lexeme: av}, {lexeme: maca, base: true}], readings: {pujl: maca}}, {surface: ꦏꦺꦴꦫꦤ꧀, lexeme: koran, readings: {pujl: koran}}]
+      reverse: "ꦲꦝꦶꦏꦸ\u200bꦭꦒꦶ\u200bꦩꦕ\u200bꦏꦺꦴꦫꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Adhiku lagi maca koran.
+      tokens: [{surface: Adhiku, lexemes: [{lexeme: adhi, surface: Adhi, base: true}, {lexeme: ku, surface: ku}]}, {surface: lagi, lexeme: lagi}, {surface: maca, lexemes: [{lexeme: av}, {lexeme: maca, base: true}]},
+        {surface: koran, lexeme: koran}]
+      reverse: Adhiku lagi maca koran.
+  translations:
+    en: My (younger|little) (brother|sister) is reading the (newspaper|paper).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.36
+  node: jv.u05.study
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦱꦮꦼꦒ꧀\u200bꦩꦲꦺꦴꦱ꧀\u200bꦏꦺꦴꦫꦤ꧀꧈"
+      tokens: [{surface: ꦲꦝꦶ, lexeme: adhi, readings: {pujl: adhi}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦮꦼꦒ꧀, lexeme: saweg, readings: {pujl: saweg}}, {surface: ꦩꦲꦺꦴꦱ꧀, lexemes: [
+            {lexeme: av}, {lexeme: maos, base: true}], readings: {pujl: maos}}, {surface: ꦏꦺꦴꦫꦤ꧀, lexeme: koran, readings: {pujl: koran}}]
+      reverse: "ꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦱꦮꦼꦒ꧀\u200bꦩꦲꦺꦴꦱ꧀\u200bꦏꦺꦴꦫꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Adhi kula saweg maos koran.
+      tokens: [{surface: Adhi, lexeme: adhi}, {surface: kula, lexeme: kula}, {surface: saweg, lexeme: saweg}, {surface: maos, lexemes: [{lexeme: av}, {lexeme: maos, base: true}]}, {surface: koran, lexeme: koran}]
+      reverse: Adhi kula saweg maos koran.
+  translations:
+    en: My (younger|little) (brother|sister) is reading the (newspaper|paper).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.37
+  node: jv.u05.study
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦺꦴꦮꦺ\u200bꦭꦒꦶ\u200bꦤꦸꦭꦶꦱ꧀\u200bꦲꦥ꧉"
+      tokens: [{surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦭꦒꦶ, lexeme: lagi, readings: {pujl: lagi}}, {surface: ꦤꦸꦭꦶꦱ꧀, lexemes: [{lexeme: av}, {lexeme: nulis, base: true}], readings: {
+            pujl: nulis}}, {surface: ꦲꦥ, lexeme: apa, readings: {pujl: apa}}]
+      reverse: "ꦏꦺꦴꦮꦺ\u200bꦭꦒꦶ\u200bꦤꦸꦭꦶꦱ꧀\u200bꦲꦥ꧉"
+    jv-Latn/pujl:
+      text: Kowé lagi nulis apa?
+      tokens: [{surface: Kowé, lexeme: kowe}, {surface: lagi, lexeme: lagi}, {surface: nulis, lexemes: [{lexeme: av}, {lexeme: nulis, base: true}]}, {surface: apa, lexeme: apa}]
+      reverse: Kowé lagi nulis apa?
+  translations:
+    en: What are you writing?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.38
+  node: jv.u05.study
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦮꦼꦒ꧀\u200bꦚꦼꦫꦠ꧀\u200bꦥꦸꦤꦥ꧉"
+      tokens: [{surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦱꦮꦼꦒ꧀, lexeme: saweg, readings: {pujl: saweg}}, {surface: ꦚꦼꦫꦠ꧀, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}],
+          readings: {pujl: nyerat}}, {surface: ꦥꦸꦤꦥ, lexeme: punapa, readings: {pujl: punapa}}]
+      reverse: "ꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦮꦼꦒ꧀\u200bꦚꦼꦫꦠ꧀\u200bꦥꦸꦤꦥ꧉"
+    jv-Latn/pujl:
+      text: Sampéyan saweg nyerat punapa?
+      tokens: [{surface: Sampéyan, lexeme: sampeyan}, {surface: saweg, lexeme: saweg}, {surface: nyerat, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}]}, {surface: punapa, lexeme: punapa}]
+      reverse: Sampéyan saweg nyerat punapa?
+  translations:
+    en: What are you writing?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.39
+  node: jv.u05.study
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦮꦼꦒ꧀\u200bꦚꦼꦫꦠ꧀\u200bꦥꦸꦤꦥ꧉"
+      tokens: [{surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦱꦮꦼꦒ꧀, lexeme: saweg, readings: {pujl: saweg}}, {surface: ꦚꦼꦫꦠ꧀, lexemes: [{lexeme: av}, {lexeme: nyerat,
+              base: true}], readings: {pujl: nyerat}}, {surface: ꦥꦸꦤꦥ, lexeme: punapa, readings: {pujl: punapa}}]
+      reverse: "ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦮꦼꦒ꧀\u200bꦚꦼꦫꦠ꧀\u200bꦥꦸꦤꦥ꧉"
+    jv-Latn/pujl:
+      text: Panjenengan saweg nyerat punapa?
+      tokens: [{surface: Panjenengan, lexeme: panjenengan}, {surface: saweg, lexeme: saweg}, {surface: nyerat, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}]}, {surface: punapa, lexeme: punapa}]
+      reverse: Panjenengan saweg nyerat punapa?
+  translations:
+    en: What are you writing?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.40
+  node: jv.u05.already
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦮꦶꦱ꧀\u200bꦩꦔꦤ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦩꦔꦤ꧀, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}], readings: {
+            pujl: mangan}}]
+      reverse: "ꦲꦏꦸ\u200bꦮꦶꦱ꧀\u200bꦩꦔꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku wis mangan.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: wis, lexeme: wis}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}]
+      reverse: Aku wis mangan.
+  translations:
+    en: I( have|'ve) (eaten|already eaten).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.41
+  node: jv.u05.already
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦤꦼꦝ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦤꦼꦝ, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}], readings: {
+            pujl: nedha}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦤꦼꦝ꧉"
+    jv-Latn/pujl:
+      text: Kula sampun nedha.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: sampun, lexeme: sampun}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}]
+      reverse: Kula sampun nedha.
+  translations:
+    en: I( have|'ve) (eaten|already eaten).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.42
+  node: jv.u05.already
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦮꦶꦱ꧀\u200bꦩꦔꦤ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦩꦔꦤ꧀, lexemes: [
+            {lexeme: av}, {lexeme: mangan, base: true}], readings: {pujl: mangan}}]
+      reverse: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦮꦶꦱ꧀\u200bꦩꦔꦤ꧀꧈\nꦏꦺꦴꦮꦺ\u200bꦮꦶꦱ꧀\u200bꦩꦔꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa kowé wis mangan?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kowé, lexeme: kowe}, {surface: wis, lexeme: wis}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}]
+      reverse: |-
+        Apa kowé wis mangan?
+        Kowé wis mangan?
+  translations:
+    en: Have you (eaten|had something to eat)(| yet)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.43
+  node: jv.u05.already
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦤꦼꦝ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}},
+        {surface: ꦤꦼꦝ, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}], readings: {pujl: nedha}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦤꦼꦝ꧉\nꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦤꦼꦝ꧉"
+    jv-Latn/pujl:
+      text: Punapa sampéyan sampun nedha?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: sampéyan, lexeme: sampeyan}, {surface: sampun, lexeme: sampun}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}]
+      reverse: |-
+        Punapa sampéyan sampun nedha?
+        Sampéyan sampun nedha?
+  translations:
+    en: Have you (eaten|had something to eat)(| yet)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.44
+  node: jv.u05.already
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦮꦶꦱ꧀\u200bꦝꦲꦂ꧉"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦝꦲꦂ,
+          lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
+      reverse: "ꦲꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦮꦶꦱ꧀\u200bꦝꦲꦂ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦮꦶꦱ꧀\u200bꦝꦲꦂ꧉"
+    jv-Latn/pujl:
+      text: Apa panjenengan wis dhahar?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: wis, lexeme: wis}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
+      reverse: |-
+        Apa panjenengan wis dhahar?
+        Panjenengan wis dhahar?
+  translations:
+    en: Have you (eaten|had something to eat)(| yet)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.45
+  node: jv.u05.already
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦝꦲꦂ꧉"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}},
+        {surface: ꦝꦲꦂ, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}], readings: {pujl: dhahar}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦝꦲꦂ꧉\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦝꦲꦂ꧉"
+    jv-Latn/pujl:
+      text: Punapa panjenengan sampun dhahar?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: sampun, lexeme: sampun}, {surface: dhahar, lexemes: [{lexeme: av}, {lexeme: dhahar, base: true}]}]
+      reverse: |-
+        Punapa panjenengan sampun dhahar?
+        Panjenengan sampun dhahar?
+  translations:
+    en: Have you (eaten|had something to eat)(| yet)?
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.46
+  node: jv.u05.already
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: ꦢꦸꦫꦸꦁ꧉
+      tokens: [{surface: ꦢꦸꦫꦸꦁ, lexeme: durung, readings: {pujl: durung}}]
+      reverse: ꦢꦸꦫꦸꦁ꧉
+    jv-Latn/pujl:
+      text: Durung.
+      tokens: [{surface: Durung, lexeme: durung}]
+      reverse: Durung.
+  translations:
+    en: Not yet.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.47
+  node: jv.u05.already
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: ꦢꦺꦫꦺꦁ꧉
+      tokens: [{surface: ꦢꦺꦫꦺꦁ, lexeme: dereng, readings: {pujl: dèrèng}}]
+      reverse: ꦢꦺꦫꦺꦁ꧉
+    jv-Latn/pujl:
+      text: Dèrèng.
+      tokens: [{surface: Dèrèng, lexeme: dereng}]
+      reverse: Dèrèng.
+  translations:
+    en: Not yet.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.48
+  node: jv.u05.already
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦢꦸꦫꦸꦁ\u200bꦲꦢꦸꦱ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦢꦸꦫꦸꦁ, lexeme: durung, readings: {pujl: durung}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}]
+      reverse: "ꦲꦏꦸ\u200bꦢꦸꦫꦸꦁ\u200bꦲꦢꦸꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku durung adus.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: durung, lexeme: durung}, {surface: adus, lexeme: adus}]
+      reverse: Aku durung adus.
+  translations:
+    en: I (haven't|have not) (bathed|had a bath|taken a bath) yet.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.49
+  node: jv.u05.already
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦢꦺꦫꦺꦁ\u200bꦲꦢꦸꦱ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦢꦺꦫꦺꦁ, lexeme: dereng, readings: {pujl: dèrèng}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}]
+      reverse: "ꦏꦸꦭ\u200bꦢꦺꦫꦺꦁ\u200bꦲꦢꦸꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula dèrèng adus.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: dèrèng, lexeme: dereng}, {surface: adus, lexeme: adus}]
+      reverse: Kula dèrèng adus.
+  translations:
+    en: I (haven't|have not) (bathed|had a bath|taken a bath) yet.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.50
+  node: jv.u05.already
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦲꦉꦥ꧀\u200bꦲꦢꦸꦱ꧀\u200bꦱꦲꦶꦏꦶ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}, {surface: ꦱꦲꦶꦏꦶ, lexeme: saiki,
+          readings: {pujl: saiki}}]
+      reverse: "ꦲꦏꦸ\u200bꦲꦉꦥ꧀\u200bꦲꦢꦸꦱ꧀\u200bꦱꦲꦶꦏꦶ꧉\nꦱꦲꦶꦏꦶ\u200bꦲꦏꦸ\u200bꦲꦉꦥ꧀\u200bꦲꦢꦸꦱ꧀꧈\nꦲꦏꦸ\u200bꦱꦲꦶꦏꦶ\u200bꦲꦉꦥ꧀\u200bꦲꦢꦸꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku arep adus saiki.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: arep, lexeme: arep}, {surface: adus, lexeme: adus}, {surface: saiki, lexeme: saiki}]
+      reverse: |-
+        Aku arep adus saiki.
+        Saiki aku arep adus.
+        Aku saiki arep adus.
+  translations:
+    en: I('m| am) going to (take a bath|have a bath|bathe) now.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.51
+  node: jv.u05.already
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦧꦝꦺ\u200bꦲꦢꦸꦱ꧀\u200bꦱꦥꦸꦤꦶꦏ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦧꦝꦺ, lexeme: badhe, readings: {pujl: badhé}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}, {surface: ꦱꦥꦸꦤꦶꦏ, lexeme: sapunika,
+          readings: {pujl: sapunika}}]
+      reverse: "ꦏꦸꦭ\u200bꦧꦝꦺ\u200bꦲꦢꦸꦱ꧀\u200bꦱꦥꦸꦤꦶꦏ꧉\nꦱꦥꦸꦤꦶꦏ\u200bꦏꦸꦭ\u200bꦧꦝꦺ\u200bꦲꦢꦸꦱ꧀꧈\nꦏꦸꦭ\u200bꦱꦥꦸꦤꦶꦏ\u200bꦧꦝꦺ\u200bꦲꦢꦸꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula badhé adus sapunika.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: badhé, lexeme: badhe}, {surface: adus, lexeme: adus}, {surface: sapunika, lexeme: sapunika}]
+      reverse: |-
+        Kula badhé adus sapunika.
+        Sapunika kula badhé adus.
+        Kula sapunika badhé adus.
+  translations:
+    en: I('m| am) going to (take a bath|have a bath|bathe) now.
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.52
+  node: jv.u05.already
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦮꦶꦱ꧀\u200bꦠꦶꦤ꧀ꦢꦏ꧀꧈"
+      tokens: [{surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦠꦶꦤ꧀ꦢꦏ꧀,
+          lexeme: tindak, readings: {pujl: tindak}}]
+      reverse: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦮꦶꦱ꧀\u200bꦠꦶꦤ꧀ꦢꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Bapakku wis tindak.
+      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: wis, lexeme: wis}, {surface: tindak, lexeme: tindak}]
+      reverse: Bapakku wis tindak.
+  translations:
+    en: My (father|dad) has (already |)(left|gone( out|)).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.53
+  node: jv.u05.already
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦠꦶꦤ꧀ꦢꦏ꧀꧈"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦠꦶꦤ꧀ꦢꦏ꧀,
+          lexeme: tindak, readings: {pujl: tindak}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦠꦶꦤ꧀ꦢꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Bapak kula sampun tindak.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: sampun, lexeme: sampun}, {surface: tindak, lexeme: tindak}]
+      reverse: Bapak kula sampun tindak.
+  translations:
+    en: My (father|dad) has (already |)(left|gone( out|)).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.54
+  node: jv.u05.already
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦏꦼꦱꦃ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦏꦼꦱꦃ,
+          lexeme: kesah, readings: {pujl: kesah}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦏꦼꦱꦃ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula sampun kesah.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: sampun, lexeme: sampun}, {surface: kesah, lexeme: kesah}]
+      reverse: Bapak kula sampun kesah.
+  translations:
+    en: My (father|dad) has (already |)(left|gone( out|)).
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+- id: s.u05.55
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦮꦶꦱ꧀\u200bꦩꦕ\u200bꦏꦺꦴꦫꦤ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦩꦕ, lexemes: [{lexeme: av}, {lexeme: maca, base: true}], readings: {pujl: maca}},
+        {surface: ꦏꦺꦴꦫꦤ꧀, lexeme: koran, readings: {pujl: koran}}]
+      reverse: "ꦲꦏꦸ\u200bꦮꦶꦱ꧀\u200bꦩꦕ\u200bꦏꦺꦴꦫꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku wis maca koran.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: wis, lexeme: wis}, {surface: maca, lexemes: [{lexeme: av}, {lexeme: maca, base: true}]}, {surface: koran, lexeme: koran}]
+      reverse: Aku wis maca koran.
+  translations:
+    en: I('ve| have) (|already )read the (newspaper|paper).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.56
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦩꦲꦺꦴꦱ꧀\u200bꦏꦺꦴꦫꦤ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦩꦲꦺꦴꦱ꧀, lexemes: [{lexeme: av}, {lexeme: maos, base: true}],
+          readings: {pujl: maos}}, {surface: ꦏꦺꦴꦫꦤ꧀, lexeme: koran, readings: {pujl: koran}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦩꦲꦺꦴꦱ꧀\u200bꦏꦺꦴꦫꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula sampun maos koran.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: sampun, lexeme: sampun}, {surface: maos, lexemes: [{lexeme: av}, {lexeme: maos, base: true}]}, {surface: koran, lexeme: koran}]
+      reverse: Kula sampun maos koran.
+  translations:
+    en: I('ve| have) (|already )read the (newspaper|paper).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.57
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦢꦸꦫꦸꦁ\u200bꦠꦔꦶ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦢꦸꦫꦸꦁ, lexeme: durung, readings: {pujl: durung}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦢꦸꦫꦸꦁ\u200bꦠꦔꦶ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké durung tangi.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: durung, lexeme: durung}, {surface: tangi, lexeme: tangi}]
+      reverse: Dhèwèké durung tangi.
+  translations:
+    en: (He|She) (hasn't|has not) (got|gotten) up yet.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.58
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦢꦺꦫꦺꦁ\u200bꦠꦔꦶ꧉"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦢꦺꦫꦺꦁ, lexeme: dereng, readings: {pujl: dèrèng}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦢꦺꦫꦺꦁ\u200bꦠꦔꦶ꧉"
+    jv-Latn/pujl:
+      text: Piyambakipun dèrèng tangi.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: dèrèng, lexeme: dereng}, {surface: tangi, lexeme: tangi}]
+      reverse: Piyambakipun dèrèng tangi.
+  translations:
+    en: (He|She) (hasn't|has not) (got|gotten) up yet.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.59
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦢꦸꦫꦸꦁ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
+      tokens: [{surface: ꦱꦶꦩ꧀ꦧꦃ, lexeme: simbah, readings: {pujl: simbah}}, {surface: ꦢꦸꦫꦸꦁ, lexeme: durung, readings: {pujl: durung}}, {surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ, lexeme: kondur, readings: {pujl: kondur}}]
+      reverse: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦢꦸꦫꦸꦁ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
+    jv-Latn/pujl:
+      text: Simbah durung kondur.
+      tokens: [{surface: Simbah, lexeme: simbah}, {surface: durung, lexeme: durung}, {surface: kondur, lexeme: kondur}]
+      reverse: Simbah durung kondur.
+  translations:
+    en: (Grandpa|Grandma|Grandfather|Grandmother) (hasn't|has not) (gone|come) home yet.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.60
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦢꦺꦫꦺꦁ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
+      tokens: [{surface: ꦱꦶꦩ꧀ꦧꦃ, lexeme: simbah, readings: {pujl: simbah}}, {surface: ꦢꦺꦫꦺꦁ, lexeme: dereng, readings: {pujl: dèrèng}}, {surface: ꦏꦺꦴꦤ꧀ꦢꦸꦂ, lexeme: kondur, readings: {pujl: kondur}}]
+      reverse: "ꦱꦶꦩ꧀ꦧꦃ\u200bꦢꦺꦫꦺꦁ\u200bꦏꦺꦴꦤ꧀ꦢꦸꦂ꧉"
+    jv-Latn/pujl:
+      text: Simbah dèrèng kondur.
+      tokens: [{surface: Simbah, lexeme: simbah}, {surface: dèrèng, lexeme: dereng}, {surface: kondur, lexeme: kondur}]
+      reverse: Simbah dèrèng kondur.
+  translations:
+    en: (Grandpa|Grandma|Grandfather|Grandmother) (hasn't|has not) (gone|come) home yet.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.61
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦥꦱꦂ\u200bꦱꦲꦶꦏꦶ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦭꦸꦔ, lexeme: lunga, readings: {pujl: lunga}}, {surface: ꦩꦼꦚꦁ, lexeme: menyang, readings: {pujl: menyang}}, {surface: ꦥꦱꦂ, lexeme: pasar,
+          readings: {pujl: pasar}}, {surface: ꦱꦲꦶꦏꦶ, lexeme: saiki, readings: {pujl: saiki}}]
+      reverse: "ꦲꦏꦸ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦥꦱꦂ\u200bꦱꦲꦶꦏꦶ꧉\nꦱꦲꦶꦏꦶ\u200bꦲꦏꦸ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦥꦱꦂ꧉\nꦲꦏꦸ\u200bꦱꦲꦶꦏꦶ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦥꦱꦂ꧉"
+    jv-Latn/pujl:
+      text: Aku lunga menyang pasar saiki.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: lunga, lexeme: lunga}, {surface: menyang, lexeme: menyang}, {surface: pasar, lexeme: pasar}, {surface: saiki, lexeme: saiki}]
+      reverse: |-
+        Aku lunga menyang pasar saiki.
+        Saiki aku lunga menyang pasar.
+        Aku saiki lunga menyang pasar.
+  translations:
+    en: I('m| am) going to the market now.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.62
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦥꦼꦏꦼꦤ꧀\u200bꦱꦥꦸꦤꦶꦏ꧉"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng, readings: {pujl: dhateng}}, {surface: ꦥꦼꦏꦼꦤ꧀,
+          lexeme: peken, readings: {pujl: peken}}, {surface: ꦱꦥꦸꦤꦶꦏ, lexeme: sapunika, readings: {pujl: sapunika}}]
+      reverse: "ꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦥꦼꦏꦼꦤ꧀\u200bꦱꦥꦸꦤꦶꦏ꧉\nꦱꦥꦸꦤꦶꦏ\u200bꦏꦸꦭ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦥꦼꦏꦼꦤ꧀꧈\nꦏꦸꦭ\u200bꦱꦥꦸꦤꦶꦏ\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦥꦼꦏꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula kesah dhateng peken sapunika.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: kesah, lexeme: kesah}, {surface: dhateng, lexeme: dhateng}, {surface: peken, lexeme: peken}, {surface: sapunika, lexeme: sapunika}]
+      reverse: |-
+        Kula kesah dhateng peken sapunika.
+        Sapunika kula kesah dhateng peken.
+        Kula sapunika kesah dhateng peken.
+  translations:
+    en: I('m| am) going to the market now.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.63
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦝꦺꦮꦺꦏꦺ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦗꦏꦂꦠ꧉"
+      tokens: [{surface: ꦝꦺꦮꦺꦏꦺ, lexeme: dheweke, readings: {pujl: dhèwèké}}, {surface: ꦭꦸꦔ, lexeme: lunga, readings: {pujl: lunga}}, {surface: ꦩꦼꦚꦁ, lexeme: menyang, readings: {pujl: menyang}}, {surface: ꦗꦏꦂꦠ,
+          lexeme: jakarta, readings: {pujl: Jakarta}}]
+      reverse: "ꦝꦺꦮꦺꦏꦺ\u200bꦭꦸꦔ\u200bꦩꦼꦚꦁ\u200bꦗꦏꦂꦠ꧉"
+    jv-Latn/pujl:
+      text: Dhèwèké lunga menyang Jakarta.
+      tokens: [{surface: Dhèwèké, lexeme: dheweke}, {surface: lunga, lexeme: lunga}, {surface: menyang, lexeme: menyang}, {surface: Jakarta, lexeme: jakarta}]
+      reverse: Dhèwèké lunga menyang Jakarta.
+  translations:
+    en: |-
+      He's going to Jakarta.
+      (He|She) ('s going|is going|goes|went) to Jakarta.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.64
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦗꦏꦂꦠ꧉"
+      tokens: [{surface: ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀, lexeme: piyambakipun, readings: {pujl: piyambakipun}}, {surface: ꦏꦼꦱꦃ, lexeme: kesah, readings: {pujl: kesah}}, {surface: ꦝꦠꦼꦁ, lexeme: dhateng, readings: {pujl: dhateng}},
+        {surface: ꦗꦏꦂꦠ, lexeme: jakarta, readings: {pujl: Jakarta}}]
+      reverse: "ꦥꦶꦪꦩ꧀ꦧꦏ꧀ꦏꦶꦥꦸꦤ꧀\u200bꦏꦼꦱꦃ\u200bꦝꦠꦼꦁ\u200bꦗꦏꦂꦠ꧉"
+    jv-Latn/pujl:
+      text: Piyambakipun kesah dhateng Jakarta.
+      tokens: [{surface: Piyambakipun, lexeme: piyambakipun}, {surface: kesah, lexeme: kesah}, {surface: dhateng, lexeme: dhateng}, {surface: Jakarta, lexeme: jakarta}]
+      reverse: Piyambakipun kesah dhateng Jakarta.
+  translations:
+    en: |-
+      He's going to Jakarta.
+      (He|She) ('s going|is going|goes|went) to Jakarta.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.65
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦥꦥꦠ꧀꧈"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦥꦥꦠ꧀, lexeme: papat,
+          readings: {pujl: papat}}]
+      reverse: "ꦲꦏꦸ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦥꦥꦠ꧀꧈"
+    jv-Latn/pujl:
+      text: Aku tangi jam papat.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: tangi, lexeme: tangi}, {surface: jam, lexeme: jam}, {surface: papat, lexeme: papat}]
+      reverse: Aku tangi jam papat.
+  translations:
+    en: I (get|got|'m getting|am getting) up at four(| o'clock).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.66
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦱꦼꦏꦮꦤ꧀, lexeme: sekawan,
+          readings: {pujl: sekawan}}]
+      reverse: "ꦏꦸꦭ\u200bꦠꦔꦶ\u200bꦗꦩ꧀\u200bꦱꦼꦏꦮꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula tangi jam sekawan.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: tangi, lexeme: tangi}, {surface: jam, lexeme: jam}, {surface: sekawan, lexeme: sekawan}]
+      reverse: Kula tangi jam sekawan.
+  translations:
+    en: I (get|got|'m getting|am getting) up at four(| o'clock).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.67
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦝꦶꦏꦸ\u200bꦠꦸꦫꦸ\u200bꦗꦩ꧀\u200bꦱꦼꦥꦸꦭꦸꦃ꧉"
+      tokens: [{surface: ꦲꦝꦶꦏꦸ, lexemes: [{lexeme: adhi, surface: ꦲꦝꦶ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: adhiku}}, {surface: ꦠꦸꦫꦸ, lexeme: turu, readings: {pujl: turu}}, {surface: ꦗꦩ꧀,
+          lexeme: jam, readings: {pujl: jam}}, {surface: ꦱꦼꦥꦸꦭꦸꦃ, lexeme: sepuluh, readings: {pujl: sepuluh}}]
+      reverse: "ꦲꦝꦶꦏꦸ\u200bꦠꦸꦫꦸ\u200bꦗꦩ꧀\u200bꦱꦼꦥꦸꦭꦸꦃ꧉"
+    jv-Latn/pujl:
+      text: Adhiku turu jam sepuluh.
+      tokens: [{surface: Adhiku, lexemes: [{lexeme: adhi, surface: Adhi, base: true}, {lexeme: ku, surface: ku}]}, {surface: turu, lexeme: turu}, {surface: jam, lexeme: jam}, {surface: sepuluh, lexeme: sepuluh}]
+      reverse: Adhiku turu jam sepuluh.
+  translations:
+    en: My (younger|little) (brother|sister) (goes to sleep|sleeps|goes to bed) at ten(| o'clock).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.68
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦠꦶꦊꦩ꧀\u200bꦗꦩ꧀\u200bꦱꦼꦢꦱ꧉"
+      tokens: [{surface: ꦲꦝꦶ, lexeme: adhi, readings: {pujl: adhi}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦶꦊꦩ꧀, lexeme: tilem, readings: {pujl: tilem}}, {surface: ꦗꦩ꧀, lexeme: jam,
+          readings: {pujl: jam}}, {surface: ꦱꦼꦢꦱ, lexeme: sedasa, readings: {pujl: sedasa}}]
+      reverse: "ꦲꦝꦶ\u200bꦏꦸꦭ\u200bꦠꦶꦊꦩ꧀\u200bꦗꦩ꧀\u200bꦱꦼꦢꦱ꧉"
+    jv-Latn/pujl:
+      text: Adhi kula tilem jam sedasa.
+      tokens: [{surface: Adhi, lexeme: adhi}, {surface: kula, lexeme: kula}, {surface: tilem, lexeme: tilem}, {surface: jam, lexeme: jam}, {surface: sedasa, lexeme: sedasa}]
+      reverse: Adhi kula tilem jam sedasa.
+  translations:
+    en: My (younger|little) (brother|sister) (goes to sleep|sleeps|goes to bed) at ten(| o'clock).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.69
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦩꦸꦭꦶꦃ\u200bꦗꦩ꧀\u200bꦭꦶꦩ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦩꦸꦭꦶꦃ, lexeme: mulih, readings: {pujl: mulih}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦭꦶꦩ, lexeme: lima,
+          readings: {pujl: lima}}]
+      reverse: "ꦲꦏꦸ\u200bꦩꦸꦭꦶꦃ\u200bꦗꦩ꧀\u200bꦭꦶꦩ꧉"
+    jv-Latn/pujl:
+      text: Aku mulih jam lima.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: mulih, lexeme: mulih}, {surface: jam, lexeme: jam}, {surface: lima, lexeme: lima}]
+      reverse: Aku mulih jam lima.
+  translations:
+    en: I (go|went|'ll go|will go) home at five(| o'clock).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.70
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦩꦤ꧀ꦠꦸꦏ꧀\u200bꦗꦩ꧀\u200bꦒꦁꦱꦭ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦩꦤ꧀ꦠꦸꦏ꧀, lexeme: mantuk, readings: {pujl: mantuk}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦒꦁꦱꦭ꧀, lexeme: gangsal,
+          readings: {pujl: gangsal}}]
+      reverse: "ꦏꦸꦭ\u200bꦩꦤ꧀ꦠꦸꦏ꧀\u200bꦗꦩ꧀\u200bꦒꦁꦱꦭ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula mantuk jam gangsal.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: mantuk, lexeme: mantuk}, {surface: jam, lexeme: jam}, {surface: gangsal, lexeme: gangsal}]
+      reverse: Kula mantuk jam gangsal.
+  translations:
+    en: I (go|went|'ll go|will go) home at five(| o'clock).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.71
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦩꦕ\u200bꦏꦺꦴꦫꦤ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦱꦸꦏ꧀꧈"
+      tokens: [{surface: ꦧꦥꦏ꧀ꦏꦸ, lexemes: [{lexeme: bapak, surface: ꦧꦥꦏ꧀, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: bapakku}}, {surface: ꦩꦕ, lexemes: [{lexeme: av}, {lexeme: maca, base: true}],
+          readings: {pujl: maca}}, {surface: ꦏꦺꦴꦫꦤ꧀, lexeme: koran, readings: {pujl: koran}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦲꦺꦱꦸꦏ꧀, lexeme: esuk, readings: {pujl: ésuk}}]
+      reverse: "ꦧꦥꦏ꧀ꦏꦸ\u200bꦩꦕ\u200bꦏꦺꦴꦫꦤ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦱꦸꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Bapakku maca koran saben ésuk.
+      tokens: [{surface: Bapakku, lexemes: [{lexeme: bapak, surface: Bapak, base: true}, {lexeme: ku, surface: ku}]}, {surface: maca, lexemes: [{lexeme: av}, {lexeme: maca, base: true}]}, {surface: koran,
+          lexeme: koran}, {surface: saben, lexeme: saben}, {surface: ésuk, lexeme: esuk}]
+      reverse: Bapakku maca koran saben ésuk.
+  translations:
+    en: My (father|dad) reads the (newspaper|paper) every morning.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.72
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦩꦲꦺꦴꦱ꧀\u200bꦏꦺꦴꦫꦤ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦤ꧀ꦗꦶꦁ꧉"
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦩꦲꦺꦴꦱ꧀, lexemes: [{lexeme: av}, {lexeme: maos, base: true}], readings: {
+            pujl: maos}}, {surface: ꦏꦺꦴꦫꦤ꧀, lexeme: koran, readings: {pujl: koran}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦲꦺꦤ꧀ꦗꦶꦁ, lexeme: enjing, readings: {pujl: énjing}}]
+      reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦩꦲꦺꦴꦱ꧀\u200bꦏꦺꦴꦫꦤ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦲꦺꦤ꧀ꦗꦶꦁ꧉"
+    jv-Latn/pujl:
+      text: Bapak kula maos koran saben énjing.
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: maos, lexemes: [{lexeme: av}, {lexeme: maos, base: true}]}, {surface: koran, lexeme: koran}, {surface: saben, lexeme: saben},
+        {surface: énjing, lexeme: enjing}]
+      reverse: Bapak kula maos koran saben énjing.
+  translations:
+    en: My (father|dad) reads the (newspaper|paper) every morning.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.73
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦶꦧꦸ\u200bꦤꦸꦭꦶꦱ꧀\u200bꦭꦪꦁ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧉"
+      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦤꦸꦭꦶꦱ꧀, lexemes: [{lexeme: av}, {lexeme: nulis, base: true}], readings: {pujl: nulis}}, {surface: ꦭꦪꦁ, lexeme: layang, readings: {
+            pujl: layang}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦢꦶꦤ, lexeme: dina, readings: {pujl: dina}}]
+      reverse: "ꦲꦶꦧꦸ\u200bꦤꦸꦭꦶꦱ꧀\u200bꦭꦪꦁ\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧉"
+    jv-Latn/pujl:
+      text: Ibu nulis layang saben dina.
+      tokens: [{surface: Ibu, lexeme: ibu}, {surface: nulis, lexemes: [{lexeme: av}, {lexeme: nulis, base: true}]}, {surface: layang, lexeme: layang}, {surface: saben, lexeme: saben}, {surface: dina, lexeme: dina}]
+      reverse: Ibu nulis layang saben dina.
+  translations:
+    en: (Mother|Mum|Mom) writes a letter every day.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.74
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦶꦧꦸ\u200bꦚꦼꦫꦠ꧀\u200bꦱꦼꦫꦠ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧀ꦠꦼꦤ꧀꧈"
+      tokens: [{surface: ꦲꦶꦧꦸ, lexeme: ibu, readings: {pujl: ibu}}, {surface: ꦚꦼꦫꦠ꧀, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}], readings: {pujl: nyerat}}, {surface: ꦱꦼꦫꦠ꧀, lexeme: serat, readings: {
+            pujl: serat}}, {surface: ꦱꦧꦼꦤ꧀, lexeme: saben, readings: {pujl: saben}}, {surface: ꦢꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: dinten, readings: {pujl: dinten}}]
+      reverse: "ꦲꦶꦧꦸ\u200bꦚꦼꦫꦠ꧀\u200bꦱꦼꦫꦠ꧀\u200bꦱꦧꦼꦤ꧀\u200bꦢꦶꦤ꧀ꦠꦼꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Ibu nyerat serat saben dinten.
+      tokens: [{surface: Ibu, lexeme: ibu}, {surface: nyerat, lexemes: [{lexeme: av}, {lexeme: nyerat, base: true}]}, {surface: serat, lexeme: serat}, {surface: saben, lexeme: saben}, {surface: dinten,
+          lexeme: dinten}]
+      reverse: Ibu nyerat serat saben dinten.
+  translations:
+    en: (Mother|Mum|Mom) writes a letter every day.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.75
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦢꦸꦫꦸꦁ\u200bꦩꦕ\u200bꦭꦪꦁꦔꦺ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦢꦸꦫꦸꦁ, lexeme: durung, readings: {pujl: durung}}, {surface: ꦩꦕ, lexemes: [{lexeme: av}, {lexeme: maca, base: true}], readings: {
+            pujl: maca}}, {surface: ꦭꦪꦁꦔꦺ, lexemes: [{lexeme: layang, base: true}, {lexeme: e}], readings: {pujl: layangé}}]
+      reverse: "ꦲꦏꦸ\u200bꦢꦸꦫꦸꦁ\u200bꦩꦕ\u200bꦭꦪꦁꦔꦺ꧉"
+    jv-Latn/pujl:
+      text: Aku durung maca layangé.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: durung, lexeme: durung}, {surface: maca, lexemes: [{lexeme: av}, {lexeme: maca, base: true}]}, {surface: layangé, lexemes: [{lexeme: layang, base: true},
+            {lexeme: e}]}]
+      reverse: Aku durung maca layangé.
+  translations:
+    en: I (haven't|have not) read the letter yet.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.76
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦢꦺꦫꦺꦁ\u200bꦩꦲꦺꦴꦱ꧀\u200bꦱꦼꦫꦠ꧀ꦠꦶꦥꦸꦤ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦢꦺꦫꦺꦁ, lexeme: dereng, readings: {pujl: dèrèng}}, {surface: ꦩꦲꦺꦴꦱ꧀, lexemes: [{lexeme: av}, {lexeme: maos, base: true}], readings: {
+            pujl: maos}}, {surface: ꦱꦼꦫꦠ꧀ꦠꦶꦥꦸꦤ꧀, lexemes: [{lexeme: serat, base: true}, {lexeme: ipun}], readings: {pujl: seratipun}}]
+      reverse: "ꦏꦸꦭ\u200bꦢꦺꦫꦺꦁ\u200bꦩꦲꦺꦴꦱ꧀\u200bꦱꦼꦫꦠ꧀ꦠꦶꦥꦸꦤ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula dèrèng maos seratipun.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: dèrèng, lexeme: dereng}, {surface: maos, lexemes: [{lexeme: av}, {lexeme: maos, base: true}]}, {surface: seratipun, lexemes: [{lexeme: serat, base: true},
+            {lexeme: ipun}]}]
+      reverse: Kula dèrèng maos seratipun.
+  translations:
+    en: I (haven't|have not) read the letter yet.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.77
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦮꦶꦱ꧀\u200bꦲꦢꦸꦱ꧀꧈"
+      tokens: [{surface: ꦲꦥ, lexeme: apa.q, readings: {pujl: apa}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus,
+          readings: {pujl: adus}}]
+      reverse: "ꦲꦥ\u200bꦏꦺꦴꦮꦺ\u200bꦮꦶꦱ꧀\u200bꦲꦢꦸꦱ꧀꧈\nꦏꦺꦴꦮꦺ\u200bꦮꦶꦱ꧀\u200bꦲꦢꦸꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Apa kowé wis adus?
+      tokens: [{surface: Apa, lexeme: apa.q}, {surface: kowé, lexeme: kowe}, {surface: wis, lexeme: wis}, {surface: adus, lexeme: adus}]
+      reverse: |-
+        Apa kowé wis adus?
+        Kowé wis adus?
+  translations:
+    en: Have you (had a bath|bathed|taken a bath|had your bath)(| yet)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.78
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦲꦢꦸꦱ꧀꧈"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦱꦩ꧀ꦥꦺꦪꦤ꧀, lexeme: sampeyan, readings: {pujl: sampéyan}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}},
+        {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦲꦢꦸꦱ꧀꧈\nꦱꦩ꧀ꦥꦺꦪꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦲꦢꦸꦱ꧀꧈"
+    jv-Latn/pujl:
+      text: Punapa sampéyan sampun adus?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: sampéyan, lexeme: sampeyan}, {surface: sampun, lexeme: sampun}, {surface: adus, lexeme: adus}]
+      reverse: |-
+        Punapa sampéyan sampun adus?
+        Sampéyan sampun adus?
+  translations:
+    en: Have you (had a bath|bathed|taken a bath|had your bath)(| yet)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.79
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦱꦶꦫꦩ꧀꧈"
+      tokens: [{surface: ꦥꦸꦤꦥ, lexeme: punapa.q, readings: {pujl: punapa}}, {surface: ꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀, lexeme: panjenengan, readings: {pujl: panjenengan}}, {surface: ꦱꦩ꧀ꦥꦸꦤ꧀, lexeme: sampun, readings: {pujl: sampun}},
+        {surface: ꦱꦶꦫꦩ꧀, lexeme: siram, readings: {pujl: siram}}]
+      reverse: "ꦥꦸꦤꦥ\u200bꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦱꦶꦫꦩ꧀꧈\nꦥꦤ꧀ꦗꦼꦤꦼꦔꦤ꧀\u200bꦱꦩ꧀ꦥꦸꦤ꧀\u200bꦱꦶꦫꦩ꧀꧈"
+    jv-Latn/pujl:
+      text: Punapa panjenengan sampun siram?
+      tokens: [{surface: Punapa, lexeme: punapa.q}, {surface: panjenengan, lexeme: panjenengan}, {surface: sampun, lexeme: sampun}, {surface: siram, lexeme: siram}]
+      reverse: |-
+        Punapa panjenengan sampun siram?
+        Panjenengan sampun siram?
+  translations:
+    en: Have you (had a bath|bathed|taken a bath|had your bath)(| yet)?
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.80
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦲꦶꦏꦶ\u200bꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ꧉"
+      tokens: [{surface: ꦱꦲꦶꦏꦶ, lexeme: saiki, readings: {pujl: saiki}}, {surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}]
+      reverse: "ꦱꦲꦶꦏꦶ\u200bꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ꧉\nꦲꦏꦸ\u200bꦱꦲꦶꦏꦶ\u200bꦱꦶꦤꦲꦸ꧉\nꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ\u200bꦱꦲꦶꦏꦶ꧉"
+    jv-Latn/pujl:
+      text: Saiki aku sinau.
+      tokens: [{surface: Saiki, lexeme: saiki}, {surface: aku, lexeme: aku}, {surface: sinau, lexeme: sinau}]
+      reverse: |-
+        Saiki aku sinau.
+        Aku saiki sinau.
+        Aku sinau saiki.
+  translations:
+    en: (Now I('m| am) studying|I('m| am) studying now).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.81
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦱꦥꦸꦤꦶꦏ\u200bꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ꧉"
+      tokens: [{surface: ꦱꦥꦸꦤꦶꦏ, lexeme: sapunika, readings: {pujl: sapunika}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}]
+      reverse: "ꦱꦥꦸꦤꦶꦏ\u200bꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ꧉\nꦏꦸꦭ\u200bꦱꦥꦸꦤꦶꦏ\u200bꦱꦶꦤꦲꦸ꧉\nꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ\u200bꦱꦥꦸꦤꦶꦏ꧉"
+    jv-Latn/pujl:
+      text: Sapunika kula sinau.
+      tokens: [{surface: Sapunika, lexeme: sapunika}, {surface: kula, lexeme: kula}, {surface: sinau, lexeme: sinau}]
+      reverse: |-
+        Sapunika kula sinau.
+        Kula sapunika sinau.
+        Kula sinau sapunika.
+  translations:
+    en: (Now I('m| am) studying|I('m| am) studying now).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.82
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ\u200bꦗꦩ꧀\u200bꦭꦶꦩ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦭꦶꦩ, lexeme: lima,
+          readings: {pujl: lima}}]
+      reverse: "ꦲꦏꦸ\u200bꦱꦶꦤꦲꦸ\u200bꦗꦩ꧀\u200bꦭꦶꦩ꧉"
+    jv-Latn/pujl:
+      text: Aku sinau jam lima.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: sinau, lexeme: sinau}, {surface: jam, lexeme: jam}, {surface: lima, lexeme: lima}]
+      reverse: Aku sinau jam lima.
+  translations:
+    en: I (study|'m studying|am studying) at five(| o'clock).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.83
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ\u200bꦗꦩ꧀\u200bꦒꦁꦱꦭ꧀꧈"
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}, {surface: ꦗꦩ꧀, lexeme: jam, readings: {pujl: jam}}, {surface: ꦒꦁꦱꦭ꧀, lexeme: gangsal,
+          readings: {pujl: gangsal}}]
+      reverse: "ꦏꦸꦭ\u200bꦱꦶꦤꦲꦸ\u200bꦗꦩ꧀\u200bꦒꦁꦱꦭ꧀꧈"
+    jv-Latn/pujl:
+      text: Kula sinau jam gangsal.
+      tokens: [{surface: Kula, lexeme: kula}, {surface: sinau, lexeme: sinau}, {surface: jam, lexeme: jam}, {surface: gangsal, lexeme: gangsal}]
+      reverse: Kula sinau jam gangsal.
+  translations:
+    en: I (study|'m studying|am studying) at five(| o'clock).
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.84
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦤ\u200bꦧꦺꦴꦕꦃ\u200bꦥꦥꦠ꧀\u200bꦲꦶꦁ\u200bꦏꦩꦂ꧉"
+      tokens: [{surface: ꦲꦤ, lexeme: ana, readings: {pujl: ana}}, {surface: ꦧꦺꦴꦕꦃ, lexeme: bocah, readings: {pujl: bocah}}, {surface: ꦥꦥꦠ꧀, lexeme: papat, readings: {pujl: papat}}, {surface: ꦲꦶꦁ, lexeme: ing,
+          readings: {pujl: ing}}, {surface: ꦏꦩꦂ, lexeme: kamar, readings: {pujl: kamar}}]
+      reverse: "ꦲꦤ\u200bꦧꦺꦴꦕꦃ\u200bꦥꦥꦠ꧀\u200bꦲꦶꦁ\u200bꦏꦩꦂ꧉"
+    jv-Latn/pujl:
+      text: Ana bocah papat ing kamar.
+      tokens: [{surface: Ana, lexeme: ana}, {surface: bocah, lexeme: bocah}, {surface: papat, lexeme: papat}, {surface: ing, lexeme: ing}, {surface: kamar, lexeme: kamar}]
+      reverse: Ana bocah papat ing kamar.
+  translations:
+    en: There are four (children|kids) in the room.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.85
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦭꦫꦺ\u200bꦱꦼꦏꦮꦤ꧀\u200bꦲꦶꦁ\u200bꦏꦩꦂ꧉"
+      tokens: [{surface: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀, lexeme: wonten, readings: {pujl: wonten}}, {surface: ꦭꦫꦺ, lexeme: lare, readings: {pujl: laré}}, {surface: ꦱꦼꦏꦮꦤ꧀, lexeme: sekawan, readings: {pujl: sekawan}}, {surface: ꦲꦶꦁ,
+          lexeme: ing, readings: {pujl: ing}}, {surface: ꦏꦩꦂ, lexeme: kamar, readings: {pujl: kamar}}]
+      reverse: "ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦭꦫꦺ\u200bꦱꦼꦏꦮꦤ꧀\u200bꦲꦶꦁ\u200bꦏꦩꦂ꧉"
+    jv-Latn/pujl:
+      text: Wonten laré sekawan ing kamar.
+      tokens: [{surface: Wonten, lexeme: wonten}, {surface: laré, lexeme: lare}, {surface: sekawan, lexeme: sekawan}, {surface: ing, lexeme: ing}, {surface: kamar, lexeme: kamar}]
+      reverse: Wonten laré sekawan ing kamar.
+  translations:
+    en: There are four (children|kids) in the room.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.86
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦸꦫꦶꦢ꧀ꦢꦺ\u200bꦩꦕ\u200bꦧꦸꦏꦸ꧉"
+      tokens: [{surface: ꦩꦸꦫꦶꦢ꧀ꦢꦺ, lexemes: [{lexeme: murid, base: true}, {lexeme: e}], readings: {pujl: muridé}}, {surface: ꦩꦕ, lexemes: [{lexeme: av}, {lexeme: maca, base: true}], readings: {pujl: maca}},
+        {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}]
+      reverse: "ꦩꦸꦫꦶꦢ꧀ꦢꦺ\u200bꦩꦕ\u200bꦧꦸꦏꦸ꧉"
+    jv-Latn/pujl:
+      text: Muridé maca buku.
+      tokens: [{surface: Muridé, lexemes: [{lexeme: murid, base: true}, {lexeme: e}]}, {surface: maca, lexemes: [{lexeme: av}, {lexeme: maca, base: true}]}, {surface: buku, lexeme: buku}]
+      reverse: Muridé maca buku.
+  translations:
+    en: The (pupil|student) (is reading|reads) a book.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u05.87
+  node: jv.u05.already
+  gate: true
+  tags:
+  - {register: krama-lugu}
+  - {register: krama-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦩꦸꦫꦶꦢ꧀ꦢꦶꦥꦸꦤ꧀\u200bꦩꦲꦺꦴꦱ꧀\u200bꦧꦸꦏꦸ꧉"
+      tokens: [{surface: ꦩꦸꦫꦶꦢ꧀ꦢꦶꦥꦸꦤ꧀, lexemes: [{lexeme: murid, base: true}, {lexeme: ipun}], readings: {pujl: muridipun}}, {surface: ꦩꦲꦺꦴꦱ꧀, lexemes: [{lexeme: av}, {lexeme: maos, base: true}], readings: {
+            pujl: maos}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}]
+      reverse: "ꦩꦸꦫꦶꦢ꧀ꦢꦶꦥꦸꦤ꧀\u200bꦩꦲꦺꦴꦱ꧀\u200bꦧꦸꦏꦸ꧉"
+    jv-Latn/pujl:
+      text: Muridipun maos buku.
+      tokens: [{surface: Muridipun, lexemes: [{lexeme: murid, base: true}, {lexeme: ipun}]}, {surface: maos, lexemes: [{lexeme: av}, {lexeme: maos, base: true}]}, {surface: buku, lexeme: buku}]
+      reverse: Muridipun maos buku.
+  translations:
+    en: The (pupil|student) (is reading|reads) a book.
+  provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+stories:
+- id: jv.story.u05
+  node: jv.u05.story
+  title:
+    en: Budi's morning
+  provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+  characters:
+  - id: tutik
+    name:
+      jv-Java/simplified: ꦠꦸꦠꦶꦏ꧀
+      jv-Latn/pujl: Tutik
+  - id: budi
+    name:
+      jv-Java/simplified: ꦧꦸꦢꦶ
+      jv-Latn/pujl: Budi
+  steps:
+  - line:
+      speaker: tutik
+      register: ngoko-lugu
+      forms:
+        jv-Java/simplified:
+          text: "ꦧꦸꦢꦶ꧈ ꦏꦺꦴꦮꦺ\u200bꦮꦶꦱ꧀\u200bꦠꦔꦶ꧉"
+          tokens: [{surface: ꦧꦸꦢꦶ, lexeme: budi, readings: {pujl: Budi}}, {surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦠꦔꦶ, lexeme: tangi,
+              readings: {pujl: tangi}}]
+        jv-Latn/pujl:
+          text: Budi, kowé wis tangi?
+          tokens: [{surface: Budi, lexeme: budi}, {surface: kowé, lexeme: kowe}, {surface: wis, lexeme: wis}, {surface: tangi, lexeme: tangi}]
+      translations:
+        en: Budi, are you up yet?
+  - line:
+      speaker: budi
+      register: krama-alus
+      forms:
+        jv-Java/simplified:
+          text: "ꦱꦩ꧀ꦥꦸꦤ꧀\u200c\u200bꦧꦸ꧉"
+          tokens: [{surface: "ꦱꦩ꧀ꦥꦸꦤ꧀\u200c", lexeme: sampun, readings: {pujl: sampun}}, {surface: ꦧꦸ, lexeme: bu, readings: {pujl: Bu}}]
+        jv-Latn/pujl:
+          text: Sampun, Bu.
+          tokens: [{surface: Sampun, lexeme: sampun}, {surface: Bu, lexeme: bu}]
+      translations:
+        en: Yes, Mum.
+  - line:
+      speaker: tutik
+      register: ngoko-lugu
+      forms:
+        jv-Java/simplified:
+          text: "ꦏꦺꦴꦮꦺ\u200bꦮꦶꦱ꧀\u200bꦲꦢꦸꦱ꧀꧈"
+          tokens: [{surface: ꦏꦺꦴꦮꦺ, lexeme: kowe, readings: {pujl: kowé}}, {surface: ꦮꦶꦱ꧀, lexeme: wis, readings: {pujl: wis}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}]
+        jv-Latn/pujl:
+          text: Kowé wis adus?
+          tokens: [{surface: Kowé, lexeme: kowe}, {surface: wis, lexeme: wis}, {surface: adus, lexeme: adus}]
+      translations:
+        en: Have you had your bath?
+  - line:
+      speaker: budi
+      register: krama-alus
+      forms:
+        jv-Java/simplified:
+          text: ꦢꦺꦫꦺꦁ꧈ ꦧꦸ꧉
+          tokens: [{surface: ꦢꦺꦫꦺꦁ, lexeme: dereng, readings: {pujl: dèrèng}}, {surface: ꦧꦸ, lexeme: bu, readings: {pujl: Bu}}]
+        jv-Latn/pujl:
+          text: Dèrèng, Bu.
+          tokens: [{surface: Dèrèng, lexeme: dereng}, {surface: Bu, lexeme: bu}]
+      translations:
+        en: Not yet, Mum.
+  - choose:
+      prompt:
+        en: Has Budi had his bath?
+      options:
+      - en: not yet
+      - en: 'yes'
+      - en: he is having it now
+      answer: 0
+  - line:
+      speaker: tutik
+      register: ngoko-lugu
+      forms:
+        jv-Java/simplified:
+          text: "ꦲꦢꦸꦱ꧀\u200bꦱꦲꦶꦏꦶ꧉"
+          tokens: [{surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}, {surface: ꦱꦲꦶꦏꦶ, lexeme: saiki, readings: {pujl: saiki}}]
+        jv-Latn/pujl:
+          text: Adus saiki!
+          tokens: [{surface: Adus, lexeme: adus}, {surface: saiki, lexeme: saiki}]
+      translations:
+        en: Have your bath now!
+  - line:
+      speaker: budi
+      register: krama-alus
+      forms:
+        jv-Java/simplified:
+          text: ꦲꦶꦁꦒꦶꦃ꧈ ꦧꦸ꧉
+          tokens: [{surface: ꦲꦶꦁꦒꦶꦃ, lexeme: inggih, readings: {pujl: inggih}}, {surface: ꦧꦸ, lexeme: bu, readings: {pujl: Bu}}]
+        jv-Latn/pujl:
+          text: Inggih, Bu.
+          tokens: [{surface: Inggih, lexeme: inggih}, {surface: Bu, lexeme: bu}]
+      translations:
+        en: Yes, Mum.
+  - choose:
+      prompt:
+        en: What level does Budi speak to his mother in?
+      options:
+      - en: krama alus
+      - en: ngoko
+      - en: ngoko alus
+      answer: 0

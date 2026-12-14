@@ -413,6 +413,40 @@ describe("tap-for-gloss on story lines", () => {
     expect(homographs).toBeGreaterThanOrEqual(5);
   });
 
+  it.each([
+    // Apa, the question's apa (never apa "what"), at the start of a question.
+    ["jv", "jv-Latn/pujl", 40],
+    // Sie, she or they at the start of a sentence (never Sie, the polite you); hoaß, I am called (never hot).
+    ["bar", "bar-Latn/moser", 15],
+    // אֶת, the object's et (never אַתְּ at, you), אֶל el, to (never אַל al, don't), read without their points.
+    ["hbo", "hbo-Hebr/tiberian", 50],
+    // son, they are (never the music); Como, I eat (never como, like).
+    ["es", "es-Latn/standard", 40],
+    // si, you are (never the reflexive si).
+    ["sk", "sk-Latn/standard", 10],
+  ])("%s %s: a word glosses the lexeme it names, though an entry of another is spelled as it is", (id, orthography, least) => {
+    const course = loadCourse(id, orthography);
+    const glossary = courseGlossary(course, orthography);
+    const lexemes = lexemesById(course);
+    let other = 0;
+    for (const s of allSentences(course)) {
+      const text = s.forms[orthography]?.text;
+      if (text === undefined) continue;
+      const glosses = glossLine(course, glossary, text);
+      for (const [i, token] of text.tokens.entries()) {
+        const sense = baseIdOf(token);
+        if (token.kind !== "lexical" || sense === undefined || lexemeIdsOf(token).length > 1) continue;
+        // A word of a phrase glosses its own entry where it has one (wordMeanings' rule).
+        if (lexemes.get(sense)?.madeOf !== undefined && (lexemes.get(sense)?.forms?.[orthography] ?? []).length === 0) continue;
+        const whole = glossAt(course, glossary, glosses, text, i).filter((h) => h.span === "whole");
+        if (whole.length === 0) continue;
+        expect(whole.map((h) => h.id), `${s.id} ${token.surface}`).toEqual([sense]);
+        if (glosses.some((g) => g.tokenStart === i && g.tokenEnd === i + 1 && !g.partial && g.id !== sense)) other += 1;
+      }
+    }
+    expect(other).toBeGreaterThanOrEqual(least);
+  });
+
   it("falls back to the token's own lexeme when no entry reaches it", () => {
     const course = loadCourse("fa");
     const glossary = courseGlossary(course);

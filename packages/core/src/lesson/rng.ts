@@ -31,3 +31,10 @@ export const seededRng = (seed: number): Rng => {
   };
   return { next, int, shuffle };
 };
+
+/** A string's 32-bit FNV-1a hash: a choice seeded by an id (a sentence's situation) stays the same everywhere. */
+export const fnv1a = (s: string): number => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
+  return h;
+};

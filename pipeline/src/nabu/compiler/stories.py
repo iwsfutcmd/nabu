@@ -48,6 +48,8 @@ class LineForm:
     tokens: list[dict[str, Any]]
     doc: Doc
     at: Path
+    register: str | None = None
+    """The speech level the line is said in (ADR 0175), where it says one."""
 
 
 @dataclass
@@ -284,7 +286,8 @@ class _Compiler:
             if tagged is None:
                 return None
             forms[orth] = tagged
-            out.lines.append(LineForm(orth, tagged["tokens"], doc, (*at, "forms", orth)))
+            said = None if line.register_ is None else str(line.register_)
+            out.lines.append(LineForm(orth, tagged["tokens"], doc, (*at, "forms", orth), said))
             self.attest(orth, self.unit, line_item(story.id, step), tagged)
             # Voices read a line as written (ADR 0053): its audio item is "<story>#<step>".
             if any("_written" in t for t in tagged["tokens"]):

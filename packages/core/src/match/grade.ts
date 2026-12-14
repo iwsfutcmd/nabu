@@ -16,6 +16,7 @@ import type { SoundComparison } from "../project/sound.ts";
 import { err, ok, type Result } from "../result.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { compareUnits, contrastOf, COST, type Comparison, type MatchKind, type WordForm } from "./compare.ts";
+import { cutIntoWords } from "./cut.ts";
 import { joinSplits, type CompiledJoin, type JoinSplit } from "./join.ts";
 
 export type Verdict =
@@ -71,7 +72,7 @@ export type AlignOp =
       readonly labels?: readonly MissLabel[];
       /** Written onto the next unit's `actual`, with no space: a joining word typed onto its word (lshay for el shay). */
       readonly joined?: boolean;
-      /** Where it is another form of the expected word, the lexemes that differ (ADR 0159). */
+      /** Where it is another form of the expected word, or its word of another register, the lexemes that differ (ADR 0159, 0175). */
       readonly lexemes?: LexemeSwap;
     }
   | { readonly op: "substitute"; readonly expected: string; readonly actual: string; readonly note?: string; readonly labels?: readonly MissLabel[]; readonly lexemes?: LexemeSwap }
@@ -150,6 +151,13 @@ export interface GradeOptions {
   readonly readings?: ReadonlyMap<string, readonly string[]>;
   /** The scheme such a profile's sound is read in, compiled; by default the scheme its id names. */
   readonly scheme?: ReadingProjection;
+  /**
+   * The concept each lexeme stands for, where its lexicon links it to others (ADR 0145): lexemes of one
+   * concept differ only in where they are said (Javanese mangan, nedha, dhahar). A typed word that is
+   * another lexeme of an expected lexeme's concept is the right meaning in another register (scope,
+   * ADR 0175), never another word.
+   */
+  readonly concepts?: ReadonlyMap<string, string>;
 }
 
 /** A lexeme a spelling writes, and the form key of the token (or lemma) that writes it so. */
@@ -430,8 +438,8 @@ interface Miss {
   readonly homophone?: boolean;
 }
 
-/** Whose form a typed word is, beside the expected one. */
-type Relation = "same" | "grammatical" | "lexical" | "none";
+/** Whose form a typed word is, beside the expected one: scope, another lexeme of the same concept (ADR 0175). */
+type Relation = "same" | "grammatical" | "lexical" | "scope" | "none";
 
 /** Levenshtein distance over letters (comparison keys, never shown). */
 const letterDistance = (a: readonly string[], b: readonly string[]): number => {
@@ -474,7 +482,8 @@ const letterDistance = (a: readonly string[], b: readonly string[]): number => {
 export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOptions = {}): Grade => {
   const { profile } = set;
   const normalized = profile.normalize(answer);
-  const units = profile.units(normalized);
+  // Words a script runs together (ADR 0174): cut into the words of the closest accepted answer.
+  const units = profile.unitKind === "word" ? cutIntoWords(set.lattice, normalized, profile.typo?.model === "keyboard" ? profile.typo : undefined).units : profile.units(normalized);
 
   // Set from the closest path, once it is found (below).
   let verdict: Verdict = "CORRECT";
@@ -532,15 +541,42 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     if (typed.length === 0) return "none";
     const own = formsOf(expected);
     const shared = new Set(own.filter((e) => typed.some((t) => t.lexeme === e.lexeme)).map((e) => e.lexeme));
-    if (shared.size === 0) return "lexical";
+    if (shared.size === 0) {
+      // Another lexeme of an expected lexeme's concept: the right meaning, said in another register.
+      const concepts = options.concepts;
+      if (concepts === undefined) return "lexical";
+      const meant = new Set(own.flatMap((e) => concepts.get(e.lexeme) ?? []));
+      return typed.some((t) => meant.has(concepts.get(t.lexeme) ?? "")) ? "scope" : "lexical";
+    }
     // Another spelling of the same lexeme in the same form (a scribe's variant) is never another word:
     // the two write the same forms of their lexemes, the same morphemes written. Where one is also a
     // form the other is not (خانوادهٔ, the noun with its ezafe, beside خانواده), it is another form.
     const same = (a: LexemeForm, b: LexemeForm): boolean => a.form === b.form && (a.unwritten ?? "") === (b.unwritten ?? "");
     const covers = (xs: readonly LexemeForm[], ys: readonly LexemeForm[]): boolean => xs.filter((x) => shared.has(x.lexeme)).every((x) => ys.some((y) => same(x, y)));
-    return covers(own, typed) && covers(typed, own) ? "same" : "grammatical";
+    if (!covers(own, typed) || !covers(typed, own)) return "grammatical";
+    // The same form made with a lexeme of another register in place of one of the answer's (ADR 0175:
+    // kopiné, ngoko -é, for kopinipun, krama -ipun): the right form, said in another register.
+    return own.some((x) => typed.some((y) => same(x, y) && counterparts(x.merged ?? [], y.merged ?? []))) ? "scope" : "same";
   };
-  const formLabel = (r: Relation): readonly MissLabel[] => (r === "grammatical" ? ["grammatical"] : r === "lexical" ? ["lexical"] : []);
+  /**
+   * Whether two lists of merged lexemes differ, and only by counterparts (ADR 0145: lexemes of one
+   * concept): each lexeme one has that the other lacks shares its concept with one the other has.
+   */
+  const counterparts = (xs: readonly string[], ys: readonly string[]): boolean => {
+    const concepts = options.concepts;
+    if (concepts === undefined) return false;
+    const onlyX = xs.filter((x) => !ys.includes(x));
+    const onlyY = ys.filter((y) => !xs.includes(y));
+    const matched = (these: readonly string[], those: readonly string[]): boolean =>
+      these.every((l) => {
+        const concept = concepts.get(l);
+        return concept !== undefined && those.some((o) => concepts.get(o) === concept);
+      });
+    return onlyX.length > 0 && onlyY.length > 0 && matched(onlyX, onlyY) && matched(onlyY, onlyX);
+  };
+  const formLabel = (r: Relation): readonly MissLabel[] => (r === "grammatical" ? ["grammatical"] : r === "lexical" ? ["lexical"] : r === "scope" ? ["scope"] : []);
+  /** Whether a relation makes the typed word another word than the expected one, or another form of it. */
+  const another = (r: Relation): boolean => r === "lexical" || r === "grammatical" || r === "scope";
   /**
    * Whether a typed word no token writes is, by the forms the course stands its words in (`forms`: an
    * accept set's words take their sentence's nearest word's), another form of the expected word's part
@@ -603,6 +639,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
   /** Whether a typed word is an attempt at the expected one: the sound question is asked of it only then. */
   const attempt = (expected: string, actual: string, r: Relation, c: SoundComparison | undefined): boolean => {
     if (c?.sounds === true || r === "grammatical" || r === "same") return true;
+    if (r === "scope") return false;
     const e = graphemes(profile.fold(expected));
     const a = graphemes(profile.fold(actual));
     return letterDistance(e, a) <= Math.max(e.length, a.length) / 2;
@@ -626,7 +663,8 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
   };
   const done = (shown: AlignOp, miss?: Miss): void => {
     const at = alignment.length;
-    const swap = miss?.labels.includes("grammatical") === true && (shown.op === "match" || shown.op === "substitute") ? swapOf(shown.expected, shown.actual) : undefined;
+    // Another form, or a word of another register, read back as the lexemes that differ: credit misses those alone.
+    const swap = (miss?.labels.includes("grammatical") === true || miss?.labels.includes("scope") === true) && (shown.op === "match" || shown.op === "substitute") ? swapOf(shown.expected, shown.actual) : undefined;
     const labelled = miss === undefined ? shown : { ...shown, labels: byWorst(miss.labels), ...(swap !== undefined && { lexemes: swap }) };
     alignment.push(raised === undefined || labelled.op === "insert" || labelled.op === "delete" ? labelled : { ...labelled, note: raised });
     if (miss === undefined) return;
@@ -640,20 +678,20 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
 
     // 1. The policies.
     if (c.kind === "exact" || c.kind === "case" || c.kind === "fold") {
-      let another: Relation | undefined;
+      let otherWord: Relation | undefined;
       for (const f of c.folds) {
         // Marks a profile notes but that tell words apart (grc, ADR 0087): left out or added, they can spell another word.
         if (f.kind === "marks" && profile.marks?.distinguishes === true) {
           const r = relation(expected, actual);
-          if (r === "lexical" || r === "grammatical") {
-            another = r;
+          if (another(r)) {
+            otherWord = r;
             note(profile.marks.wordNote ?? f.note ?? f.id);
             continue;
           }
         }
         applyPolicy(f.policy, f.kind === "marks" ? "CORRECT_MARKS" : f.kind === "variant" ? "CORRECT_VARIANT" : verdict, f.note ?? f.id);
       }
-      done(show(op), another === undefined ? undefined : { labels: formLabel(another), explained: true });
+      done(show(op), otherWord === undefined ? undefined : { labels: formLabel(otherWord), explained: true });
       return;
     }
     if (c.kind === "homophone") {
@@ -674,7 +712,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     // Where the course says nothing of the typed word's lexemes, its forms may: another form is never a variant.
     const r: Relation = known === "none" && sound?.free === true && pinnedElsewhere(expected, actual) ? "grammatical" : known;
     // 1. A free correspondence: the same word, spelled as no norm forbids.
-    if (sound?.free === true && r !== "lexical" && r !== "grammatical" && !(c.kind === "mismatch" && c.required === true)) {
+    if (sound?.free === true && !another(r) && !(c.kind === "mismatch" && c.required === true)) {
       for (const f of c.folds) applyPolicy(f.policy, f.kind === "marks" ? "CORRECT_MARKS" : f.kind === "variant" ? "CORRECT_VARIANT" : verdict, f.note ?? f.id);
       raise("CORRECT_VARIANT");
       note(sound.differs.find((d) => d.note !== undefined)?.note ?? "spelling-variant");
@@ -694,7 +732,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
         done(show(op), { labels: [...bySound(sound), ...formLabel(r)], explained: true });
         return;
       }
-      const form: readonly MissLabel[] = r === "lexical" || r === "grammatical" ? formLabel(r) : contrast !== undefined ? ["grammatical"] : [];
+      const form: readonly MissLabel[] = another(r) ? formLabel(r) : contrast !== undefined ? ["grammatical"] : [];
       if (form.length === 0) raise("CORRECT_WITH_TYPO");
       done(show(op), { labels: ["slip", ...form], explained: true });
       return;
@@ -723,8 +761,8 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     // The same lexeme in the same form, spelled as the course spells it elsewhere: its spelling is the miss.
     if (labels.length === 0) labels.push(r === "same" ? "orthographic" : "lexical");
     // (regularised, the right lexeme and form built by rule where a part is listed, would be asked
-    // here, of the forms a lexicon ships with blocking off: none ships yet. scope needs ADR 0147's
-    // prompt tags: it is never produced.)
+    // here, of the forms a lexicon ships with blocking off: none ships yet. scope is asked above, of
+    // the lexemes' concepts: the prompt names the register, ADR 0175.)
     // Required marks explain a miss where they make another word of the course (bardi for bärdi), as
     // before ADR 0148; the same sounds explain it whatever the marks (tambien, ke for qué).
     // And where the profile states its sounds, marks that alone differ are the statement's to judge

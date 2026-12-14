@@ -188,6 +188,13 @@ export type BundleCell = string;
  */
 export type UnitPhase = "vocabulary";
 /**
+ * How a unit's prompts into the target name the speech level the answer is in (ADR 0175, the owner's answer 2): `level`, its name (the default); `situation`, a situation that calls for it, from the course's `situations`; `mixed`, either, by the sentence.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "RegisterPrompt".
+ */
+export type RegisterPrompt = "level" | "mixed" | "situation";
+/**
  * What a path node may introduce: a lexeme, a feature value, a rule, or a letter of a script track (ADR 0149: a grapheme stays the track's).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -896,6 +903,10 @@ export type UnicodeSetPattern11 = string;
  */
 export type UnicodeSetPattern12 = string;
 /**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern13 = string;
+/**
  * Key of a feedback note in the MF2 catalogs (feedback.note.<id>).
  */
 export type NoteId5 = string;
@@ -909,11 +920,11 @@ export type SoundSource = SoundFromSpelling | SoundFromReading;
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern13 = string;
+export type UnicodeSetPattern14 = string;
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern14 = string;
+export type UnicodeSetPattern15 = string;
 /**
  * A reading or annotation scheme, such as jyutping, pinyin, furigana or ipa.
  */
@@ -921,7 +932,7 @@ export type SchemeId4 = string & { readonly __brand: "SchemeId" };
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern15 = string;
+export type UnicodeSetPattern16 = string;
 /**
  * Key of a feedback note in the MF2 catalogs (feedback.note.<id>).
  */
@@ -1041,6 +1052,7 @@ export interface NabuSchemaIndex {
   readonly ConceptId: ConceptId;
   readonly RegisterId: RegisterId;
   readonly Marks: Marks;
+  readonly MarksOnly: MarksOnly;
   readonly Unmarked: Unmarked;
   readonly MergeOn: MergeOn;
   readonly UdRelation: UdRelation;
@@ -1050,6 +1062,8 @@ export interface NabuSchemaIndex {
   readonly Provenance: Provenance;
   readonly TrackNames: TrackNames;
   readonly TrackKind: TrackKind;
+  readonly RegisterPrompt: RegisterPrompt;
+  readonly Situation: Situation;
   readonly UnitPhase: UnitPhase;
   readonly Slug: Slug;
   readonly Spdx: Spdx;
@@ -1893,9 +1907,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 15;
+  readonly formatVersion: 19;
   /**
    * sha256 of the manifest without this field.
    */
@@ -1915,6 +1929,12 @@ export interface BundleManifest {
    * @minItems 1
    */
   readonly registers?: readonly RegisterId[];
+  /**
+   * Situations that call for each register the course teaches, where it names them (ADR 0175).
+   *
+   * @minItems 1
+   */
+  readonly situations?: readonly Situation[];
   readonly names?: CourseNames;
   /**
    * The facets the course practises, where it names them (course source `facets`, ADR 0071); absent: all of them.
@@ -1975,6 +1995,16 @@ export interface BundleManifest {
    * A release build (ADR 0073): only content a reviewer signed off. Absent in the demo's full builds, which keep drafts.
    */
   readonly release?: boolean;
+}
+/**
+ * A situation a learner may speak in and the register it calls for (ADR 0175): its name is the UI catalog's `player.situation.<id>`.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Situation".
+ */
+export interface Situation {
+  readonly id: RegisterId;
+  readonly register: RegisterId;
 }
 /**
  * What the app calls the course and its orthographies, as the course source names them (ADR 0109). Also in the bundles' index.json, for a list of courses.
@@ -2190,6 +2220,10 @@ export interface BundleLexeme {
    */
   readonly chooses?: readonly string[];
   /**
+   * The concept it stands for (ADR 0145), where its lexicon links it to lexemes that differ from it only in where they are said (Javanese mangan, nedha, dhahar: eat in three speech levels). A typed word that is another lexeme of its concept is the right meaning in another register (the scope label, ADR 0175), never another word.
+   */
+  readonly concept?: string;
+  /**
    * Its parts beyond itself (ADR 0146: every part no rule gives): a lexical feature no default gives (lexeme:mano|Gender), a listed form or stem, a class, a leftover of an orthography. A lexeme with none is learned once itself is.
    *
    * @minItems 1
@@ -2241,6 +2275,20 @@ export interface BundleLexeme {
   readonly regularised?: {
     readonly [k: string]: {
       readonly [k: string]: BundleParadigmForm;
+    };
+  };
+  /**
+   * Where lexemes said in no register in common, which never make a word (ADR 0175), would merge with it to make a cell: per cell, those lexemes and the form they make, per orthography. What a learner mixing registers builds (jv ulamé, krama ulam with ngoko -é, for ulamipun): the grader knows it as this lexeme's form in that cell, made with those lexemes; nothing shows it. Absent: none.
+   */
+  readonly mixed?: {
+    readonly [k: string]: {
+      /**
+       * @minItems 1
+       */
+      readonly merged: readonly LexemeId[];
+      readonly forms: {
+        readonly [k: string]: BundleParadigmForm;
+      };
     };
   };
   /**
@@ -2355,6 +2403,7 @@ export interface BundleUnit {
    */
   readonly track?: string;
   readonly phase?: UnitPhase;
+  readonly registerPrompt?: RegisterPrompt;
   readonly title?: {
     readonly [k: string]: TaggedText;
   };
@@ -2663,6 +2712,12 @@ export interface BundleComposed {
     };
   };
   readonly parts: readonly PartId[];
+  /**
+   * The speech levels it is said in (ADR 0175), where the course teaches several and it is not right in all: the levels every word of it is said in. Its sentence's own may differ (an honour swap moves kowé lunga, ngoko lugu, to panjenengan tindak, the alus levels). Who speaks and who is spoken to are its sentence's.
+   *
+   * @minItems 1
+   */
+  readonly tags?: readonly BundleTag[];
   readonly provenance: Provenance;
   readonly license: string;
 }
@@ -2755,6 +2810,18 @@ export interface Marks {
   readonly [k: string]: string;
 }
 /**
+ * Of `marks`, by feature (the word's own), the only values its head marks (honorific agreement): the head takes such a value where the word has it and gives it up where the word has another; nothing where the word has none. A head whose base stores the feature takes it by its base, put for its counterpart of the same `concept` (ADR 0145, 0175) that stores the value (or, given up, one that stores none of these values, the word's own value first); a head with no such counterpart is left as written. jv: a verb or adjective takes its krama inggil beside an honoured subject (Polite=Elev: panjenengan tindak, dhèwèké lunga) and gives it up beside another (ADR 0174, the owner's answer 6).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "MarksOnly".
+ */
+export interface MarksOnly {
+  /**
+   * @minItems 1
+   */
+  readonly [k: string]: readonly string[];
+}
+/**
  * What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -2823,6 +2890,7 @@ export interface MergeOn {
      */
     readonly brings?: readonly string[];
     readonly marks?: Marks;
+    readonly marksOnly?: MarksOnly;
     readonly drop?: true;
     readonly unmarked?: Unmarked;
     readonly stored?: boolean;
@@ -2845,6 +2913,7 @@ export interface MergeOn {
    */
   readonly brings?: readonly string[];
   readonly marks?: Marks;
+  readonly marksOnly?: MarksOnly;
   /**
    * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants.
    */
@@ -3063,6 +3132,12 @@ export interface CourseSource {
    * @minItems 1
    */
   readonly registers?: readonly RegisterId[];
+  /**
+   * Situations that call for each register the course teaches (ADR 0175), which a unit's prompts may name in place of the register (`registerPrompt`).
+   *
+   * @minItems 1
+   */
+  readonly situations?: readonly Situation[];
 }
 /**
  * What the app calls the course and its orthographies, in the support language at least (ADR 0109; lint course.names).
@@ -3117,6 +3192,7 @@ export interface UnitSource {
   };
   readonly cefr?: Cefr;
   readonly phase?: UnitPhase;
+  readonly registerPrompt?: RegisterPrompt;
   /**
    * @minItems 1
    */
@@ -3363,6 +3439,10 @@ export interface StoryLineSource {
    */
   readonly speaker?: string;
   /**
+   * A register a language declares (ADR 0145: the second axis of a scope): formal, colloquial, krama.
+   */
+  readonly register?: string;
+  /**
    * The line in every orthography of the course, tokenized like a sentence's forms.
    */
   readonly forms: {
@@ -3545,13 +3625,14 @@ export interface AudioVoice {
   /**
    * A provider of nabu.audio.providers.
    */
-  readonly provider: "espeak-ng" | "piper" | "elevenlabs" | "cartesia" | "omnivoice" | "navoiy" | "voxcpm";
+  readonly provider:
+    "espeak-ng" | "piper" | "elevenlabs" | "cartesia" | "omnivoice" | "navoiy" | "voxcpm" | "mms";
   /**
-   * The provider's voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice's file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, or for OmniVoice, Navoiy and VoxCPM2 a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones.
+   * The provider's voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice's file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, for OmniVoice, Navoiy and VoxCPM2 a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones, or for MMS-TTS (one voice a checkpoint) its language code ("jav").
    */
   readonly voice: string;
   /**
-   * Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia "sonic-3.6-2026-08-27"; ElevenLabs "eleven_v4"). OmniVoice, Navoiy, VoxCPM2, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit ("openbmb/VoxCPM2@…", "MahtaFetrat/Mana-Persian-Piper@ad9dd851…", "oddadmix/lahgtna-omnivoice-v2@55c38a61…", "aisha-org/navoiy-tts@9445f41e…"). It is the clips' recorded version.
+   * Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia "sonic-3.6-2026-08-27"; ElevenLabs "eleven_v4"). OmniVoice, Navoiy, VoxCPM2, MMS-TTS, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit ("openbmb/VoxCPM2@…", "MahtaFetrat/Mana-Persian-Piper@ad9dd851…", "oddadmix/lahgtna-omnivoice-v2@55c38a61…", "aisha-org/navoiy-tts@9445f41e…"). It is the clips' recorded version.
    */
   readonly model?: string;
   /**
@@ -3993,6 +4074,10 @@ export interface Allomorph {
    */
   readonly prefix?: string;
   /**
+   * true: a reduplication (jv's dwilingga): the word as made inside this lexeme is written again on its side, `form` (a hyphen) between the copy and the word (mlaku, mloka-mlaku: the copy's vowels changed by rewrites that read the hyphen). Needs `form`.
+   */
+  readonly copy?: true;
+  /**
    * true: where its conditions hold the lexeme has no form, and the word cannot be made (a defective paradigm: a plural-only noun's singular, an adjective with no comparative). No `form`, `prefix` or `free`.
    */
   readonly none?: true;
@@ -4123,6 +4208,17 @@ export interface LanguageDeclaration {
    * @minItems 1
    */
   readonly registers?: readonly RegisterId[];
+  /**
+   * Where a lexeme is said, read off its own feature values (ADR 0175): for a lexical feature, the registers each value is said in. A lexeme with one of the values is said in those registers alone, unless it states its own `scope`; one with none of them is said in every register. Javanese: Polite=Infm (ngoko) in ngoko-lugu and ngoko-alus, Polite=Form (krama) in krama-lugu and krama-alus, Polite=Elev and Polite=Humb (krama inggil, krama andhap) in the alus registers. A sentence tagged with a register writes no lexeme said outside it (`register.scope`).
+   */
+  readonly scopes?: {
+    readonly [k: string]: {
+      /**
+       * @minItems 1
+       */
+      readonly [k: string]: readonly RegisterId[];
+    };
+  };
   /**
    * For each category, the inflectional features every member must choose a value of (ADR 0145: what makes a head a value head). Spanish NOUN: [Number]; apc VERB: [Aspect, Person, Gender, Number].
    */
@@ -4927,6 +5023,7 @@ export interface ExerciseRef {
     | "whole-parts"
     | "transform"
     | "compose-gloss"
+    | "level-change"
     | "gate-produce"
     | "gate-understand";
   /**
@@ -6286,6 +6383,10 @@ export interface Segmentation {
    * Runtime comparison unit. Never word segmentation (§6.5).
    */
   readonly runtime: "grapheme";
+  /**
+   * An invisible mark the course's source text puts between words where the orthography writes none (ADR 0174: Javanese aksara, U+200B between words). The source is the orthography with its words marked: the compiler checks that each mark stands between two tokens of letters and that every two such tokens have one, and leaves the marks out of what it compiles, since a mark between words breaks how the script joins them (a pasangan across words). The profile's normalization either removes it, the answers then compared grapheme by grapheme (§6.5), or makes it a space (ADR 0174): words are then the units compared, as an accept set marks them, and an answer typed without marks is cut into the words of the alternative it is closest to, grapheme by grapheme (never by a dictionary).
+   */
+  readonly wordMark?: "\u200b";
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -6494,7 +6595,10 @@ export interface MatchPolicy {
   readonly typo?: {
     readonly model: "keyboard" | "marks" | "ime-homophone";
     readonly layout?: KeyboardRef;
-    readonly unit?: "graphemes" | "letters";
+    /**
+     * What a slip's distance is counted in: the profile's letters (its letter list, else grapheme clusters), as graphemes and letters both are, or code points (an abugida typed sign by sign: aksara Jawa, where a grapheme cluster can hold a syllable of three letters and its vowel, and a pangkon or a vowel sign is a key of its own; ADR 0174).
+     */
+    readonly unit?: "graphemes" | "letters" | "code-points";
     readonly maxRatio?: number;
     /**
      * Tokens shorter than this many units get no typo tolerance (default 3).
@@ -6800,6 +6904,7 @@ export interface Fonts {
 export interface ScriptTrack {
   readonly reading: SchemeId3;
   readonly marks?: UnicodeSetPattern10;
+  readonly subjoins?: UnicodeSetPattern11;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -6912,13 +7017,13 @@ export interface CorrespondenceContext {
    * At the start or the end of the word.
    */
   readonly at?: "start" | "end";
-  readonly before?: UnicodeSetPattern11;
-  readonly after?: UnicodeSetPattern12;
+  readonly before?: UnicodeSetPattern12;
+  readonly after?: UnicodeSetPattern13;
 }
 export interface SoundFromSpelling {
   readonly from: "spelling";
-  readonly ignores?: UnicodeSetPattern13;
-  readonly splits?: UnicodeSetPattern14;
+  readonly ignores?: UnicodeSetPattern14;
+  readonly splits?: UnicodeSetPattern15;
 }
 export interface SoundFromReading {
   readonly from: "reading";
@@ -6952,7 +7057,7 @@ export interface Stress {
    */
   readonly default: readonly {
     readonly when?: {
-      readonly ends: UnicodeSetPattern15;
+      readonly ends: UnicodeSetPattern16;
     };
     readonly on: "last" | "penult";
   }[];

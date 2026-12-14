@@ -323,7 +323,17 @@ def _allowed_invisibles(profile: OrthographyProfile) -> set[str]:
     allowed: set[str] = set()
     if profile.match is not None and profile.match.zwnj is not None:
         allowed.add(tx.ZWNJ)
+    mark = word_mark(profile)
+    if mark is not None:
+        allowed.add(mark)
     return allowed
+
+
+def word_mark(profile: OrthographyProfile) -> str | None:
+    """The invisible mark the source puts between words where the orthography writes none
+    (ADR 0174), if any."""
+    mark = profile.segmentation.wordMark
+    return None if mark is None else str(getattr(mark, "value", mark))
 
 
 # ------------------------------------------------------------ stage 2 & 3
@@ -395,10 +405,16 @@ def _hygiene(
                     f"{tok['surface']!r} mixes {' '.join(foreign)} into {script.code} text",
                     loc,
                 )
+    # An invisible the profile allows (a word mark, a ZWNJ) is the source's to keep, even where
+    # normalization removes it so that answers compare without it (ADR 0174).
+    kept = _allowed_invisibles(profile)
     folds = [
         k
         for k in _letter_maps(profile)
-        if k in text and unicodedata.category(k[0])[0] != "P" and not tx.is_variation_selector(k)
+        if k in text
+        and unicodedata.category(k[0])[0] != "P"
+        and not tx.is_variation_selector(k)
+        and k not in kept
     ]
     if folds:
         shown = " ".join(f"U+{ord(k):04X}" if len(k) == 1 else repr(k) for k in folds)
@@ -498,6 +514,11 @@ def compile_form(
             analyzer.segment if analyzer is not None and _unit_kind(profile) == "grapheme" else None
         )
         toks = tx.auto_tokens(text, segment, script)
+    mark = word_mark(profile)
+    if mark is not None:
+        toks, problems = tx.drop_word_marks(toks, mark, authored=bool(form.tokens))
+        for problem in problems:
+            diags.report("text.word-mark", problem, doc.loc(*at, "text"))
 
     # kinds and default tile groups
     explicit = [t["tileGroup"] for t in toks if "tileGroup" in t]
@@ -559,7 +580,10 @@ def compile_form(
         **tagged,
         "tokens": [{k: v for k, v in t.items() if not k.startswith("_")} for t in toks],
     }
-    ok, issues = ctx.cli.try_result("check-tagged-text", text=public)
+    mark = word_mark(profile)
+    ok, issues = ctx.cli.try_result(
+        "check-tagged-text", text=public, **({} if mark is None else {"wordMark": mark})
+    )
     if ok:
         for issue in sorted(set(cast(list[str], issues))):
             lint = {
@@ -949,6 +973,18 @@ def compile_course(
     _tracks(ctx, course, doc, units, taught)
     sentence_parts = _curriculum(ctx, course, units, compiled_forms, taught)
     stories = compile_stories(ctx, course, units, compiled_forms, taught)
+    _register_scopes(ctx, course, units, compiled_forms, stories.lines)
+    if not course.situations:
+        for unit in units:
+            if (
+                unit.source.registerPrompt is not None
+                and str(unit.source.registerPrompt) != "level"
+            ):
+                ctx.diags.report(
+                    "course.situation",
+                    f"unit {unit.source.id} names situations, and the course has none",
+                    unit.doc.loc("registerPrompt"),
+                )
     scenarios = compile_scenarios(ctx, course, units)
     consistency.report(ctx.observed, diags, course)
     # ---- stage 6: grading
@@ -2283,6 +2319,91 @@ def _curriculum(
     return out
 
 
+def said_in(lang: lx.Language, ident: str) -> set[str] | None:
+    """The registers a lexeme is said in (ADR 0175), or None where it is said in every one: its own
+    `scope`, else what the language's `scopes` give for its feature values (jv nedha, Polite=Form:
+    the krama registers), else everywhere."""
+    entry = lang.get(ident)
+    if entry is None:
+        return None
+    if entry.scope is not None and entry.scope.registers:
+        return {str(r) for r in entry.scope.registers}
+    scopes = lang.declared.scopes or {}
+    values = lang.lexical(entry)
+    out: set[str] | None = None
+    for feature, by_value in scopes.items():
+        value = values.get(str(feature))
+        if value is None or value not in by_value:
+            continue
+        registers = {str(r) for r in by_value[value]}
+        out = registers if out is None else out & registers
+    return out
+
+
+def _register_scopes(
+    ctx: Ctx,
+    course: CourseSource,
+    units: list[Unit],
+    forms: dict[tuple[int, int], dict[str, dict[str, Any]]],
+    story_lines: list[LineForm],
+) -> None:
+    """Where a language says where its words are said (`scopes`, ADR 0175), no word of a sentence
+    or a story line is said outside a register it is in (`register.scope`): aku in a krama sentence,
+    nedha in a ngoko one. A sentence is in the registers its tags name and a line in its
+    `register`; one that names none, in every register the course teaches."""
+    lang = ctx.lang
+    if not lang.declared.scopes:
+        return
+    taught = [str(r) for r in course.registers or []]
+    cache: dict[str, set[str] | None] = {}
+
+    def check(
+        item: str, orth: str, tokens: list[dict[str, Any]], registers: list[str], loc: Loc
+    ) -> None:
+        reported: set[str] = set()
+        for t in tokens:
+            for ident in tk.ids_of(t):
+                if ident not in cache:
+                    cache[ident] = said_in(lang, ident)
+                said = cache[ident]
+                if said is None or ident in reported:
+                    continue
+                outside = [r for r in registers if r not in said]
+                if not outside:
+                    continue
+                reported.add(ident)
+                ctx.diags.report(
+                    "register.scope",
+                    f"{item} ({orth}): {t['surface']!r} writes {ident}, said in "
+                    f"{', '.join(sorted(said))}, never in {', '.join(outside)}",
+                    loc,
+                )
+
+    for ui, unit in enumerate(units):
+        for si, s in enumerate(unit.source.sentences):
+            tagged = [
+                str(r)
+                for tag in s.tags or []
+                if (r := getattr(tag, "register_", None) or getattr(tag, "register", None))
+                is not None
+            ]
+            registers = tagged or taught
+            if not registers:
+                continue
+            for orth, form in forms.get((ui, si), {}).items():
+                check(
+                    s.id,
+                    orth,
+                    form["tokens"],
+                    registers,
+                    unit.doc.loc("sentences", si, "forms", orth),
+                )
+    for line in story_lines:
+        registers = [line.register] if line.register is not None else taught
+        if registers:
+            check("a story line", line.orthography, line.tokens, registers, line.doc.loc(*line.at))
+
+
 def _used(
     units: list[Unit],
     forms: dict[tuple[int, int], dict[str, dict[str, Any]]],
@@ -2406,6 +2527,15 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
             f"the course teaches {course.variety}, which {lang.code} does not declare",
             doc.loc("variety"),
         )
+    taught = {str(r) for r in course.registers or []}
+    for situation in course.situations or []:
+        if str(situation.register_) not in taught:
+            diags.report(
+                "course.situation",
+                f"the situation {situation.id} calls for {situation.register_}, which the course "
+                "does not teach",
+                doc.loc("situations"),
+            )
     for register in course.registers or []:
         if str(register) not in (declared.registers or []):
             diags.report(
@@ -2687,6 +2817,7 @@ def _glossary(
                 )
         if not entries:
             continue
+        marker = word_mark(ctx.profiles[orth])
         glossary = [{"id": ident, "text": surface} for ident, surface, _u, _l in entries]
         hits = [0] * len(entries)
         shadowed: set[str] = set()
@@ -2749,8 +2880,19 @@ def _glossary(
                 for g in tiles
                 for u in cast(list[str], cli.result("fold-units", profile=orth, text=tiles[g]))
             ]
-            text = "".join(t["surface"] for t in tokens)
-            units_ = cast(list[str], cli.result("fold-units", profile=orth, text=text))
+            if marker is None:
+                text = "".join(t["surface"] for t in tokens)
+                units_ = cast(list[str], cli.result("fold-units", profile=orth, text=text))
+            else:
+                # Words run together (ADR 0174): a boundary between words is a unit's, as the
+                # source's word mark makes it, though the shaped text may join the two letters.
+                units_ = [
+                    u
+                    for t in tokens
+                    for u in cast(
+                        list[str], cli.result("fold-units", profile=orth, text=t["surface"])
+                    )
+                ]
             if tile_units != units_:
                 diags.report(
                     "glossary.tile-split",
@@ -2979,6 +3121,8 @@ def _bundle_unit(
         out["track"] = unit.track
     if src.phase is not None:
         out["phase"] = str(src.phase)
+    if src.registerPrompt is not None and str(src.registerPrompt) != "level":
+        out["registerPrompt"] = str(src.registerPrompt)
     if graphemes:
         out["graphemes"] = graphemes
     if src.cefr is not None:
@@ -3066,6 +3210,10 @@ def _bundle_lexicon(
             k["feats"] = feats
         if entry.chooses:
             k["chooses"] = list(entry.chooses)
+        # What links it to the lexemes said elsewhere for the same meaning (ADR 0145): a typed
+        # counterpart is the right meaning in another register (the scope label, ADR 0175).
+        if entry.concept is not None:
+            k["concept"] = str(entry.concept)
         own = lang.parts(entry)
         if own:
             k["parts"] = own

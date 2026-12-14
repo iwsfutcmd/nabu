@@ -1045,3 +1045,64 @@ read it yet. Check first:
     compound tenses but the present progressive (करत होतो, केले आहे), the habitual past, -आवे (should), the passive,
     causatives, relative clauses (जो … तो), the honorific plural beyond kinship words.
 12. **No audio.** No voice reads the course; there are no listening cards (ADR 0169, question 4).
+
+## jv (Javanese)
+
+Twelve units, A1 to early A2, for adult English speakers, in every speech level, in aksara Jawa (Simplified) and PUJL
+Latin, with a closed-first track and an aksara alphabet track ([ADR 0174](../docs/adr/0174-javanese.md),
+[ADR 0175](../docs/adr/0175-speech-levels.md); the brief is [jv/README.md](jv/README.md)). Every sentence, story
+and lexeme is an LLM draft, each word's level checked against Robson & Wibisono's *Javanese-English Dictionary*
+(2002) and the voices against Wedhawati et al. (2001). No one who speaks Javanese has read it yet. Check first:
+
+1. **Each sentence's speech levels.** A sentence is written once by its meaning and spelled in each level; its
+   `register` tags are the levels it is right in (542 krama lugu and alus, 492 ngoko lugu and alus, 194 ngoko lugu
+   alone, 136 krama lugu alone, 123 krama alus alone, 119 ngoko alus alone, 14 ngoko alus and krama alus, 2 ngoko lugu
+   and krama lugu, 15 in all four; the gate sentences beside them). A line that honours no one
+   was taken to be the same in ngoko alus as in ngoko lugu and in krama alus as in krama lugu, unless it names an
+   elder (bapak, ibu, simbah, pak, bu): check that rule, and every sentence tagged with one level only. The Data page
+   (debug mode, `#/jv/jv-Latn.pujl/data`) finds a sentence by its tag (`register=krama-alus`).
+2. **Each word's level and its counterparts** (lexicons/jv/lexemes.yaml: `Polite` and `concept`): ngoko, krama,
+   krama inggil and krama andhap, and which words share a concept (mangan, nedha, dhahar; turu, tilem, saré; lunga,
+   késah, tindak; teka, dhateng, rawuh). A word given no level is said in all four: check those that should have one.
+   A word typed in another level than the prompt asks is marked "right meaning, another way of speaking" (the scope
+   label) and is wrong unless the judge accepts it. So is a word made with an affix of another level (kopiné for
+   kopinipun), and a form said in no level, which the merge never makes (ulamé, dipunwaca: the bundle lexeme's
+   `mixed`): check that the affixes' levels (`scope`) and counterparts (`concept`) are right.
+3. **Krama inggil and krama andhap in the alus levels**: of an honoured person only (Bapak tindak, Simbah dhahar,
+   panjenengan for "you"), never of oneself; krama andhap (matur, sowan, nyuwun) only of one's own act toward someone
+   honoured. Krama inggil said of the speaker's own child or of oneself is the commonest learner error: make sure no
+   sentence teaches it.
+4. **The voices** (unit 8, cf10; docs/rules/jv.md): the nasal prefix by the stem's first sound (maca, nulis, nyuwun,
+   ngirim, mbukak, njupuk, nggawa, ngombé); the verbs whose active is bare (tuku, masak, tumbas, dhahar) and those that
+   take no voice (lunga, turu, adus); di- and dipun-, dak- and kok- and the order around them (bukuné dakwaca). Check
+   each verb's class, and didol beside adol.
+5. **The aksara** (Simplified, KAJ 2021, as the owner's transliterator writes it): the doubled consonant before a suffix
+   (ꦠꦱ꧀ꦱꦺ tasé), ha before a word's first vowel and before an initial nasal and stop (ꦲꦩ꧀ꦧꦺꦴꦠꦼꦤ꧀ mboten), names
+   written as any word, no murda. A reader of aksara should check that the text shapes as expected in Noto Sans
+   Javanese (the pasangan across words, the ZWNJ where KAJ keeps a third tier from a stack), and that a word tapped
+   alone, which shows its pangkon, reads naturally. A typed aksara answer is cut into the words of the accepted answer
+   it is closest to (ADR 0174): type a few answers run together, with a slip, a word of another level or a word left
+   out, and check that feedback marks the right word.
+6. **The Latin** (PUJL): é and è as a dictionary writes them, required in an answer (the owner's answer to ADR 0174,
+   question 2: check that no accept set needs an unaccented word), a final a never o (sega, lunga: sego is the right sound with the wrong letter), doubled words with a hyphen.
+7. **Accept sets.** A time word first, after the subject or last; a yes-or-no question with or without its apa
+   (punapa); ana (wonten) before ing optional; kana (ngrika) and kaé taken for an English "there" and "that" beside
+   kono (ngriku) and kuwi. Javanese drops a subject the context gives and orders a sentence more
+   freely than the sets allow: a natural sentence missing is a learner marked wrong.
+8. **The stories' levels**: Budi speaks krama alus to his mother, his teacher and his grandfather and is answered in
+   ngoko or krama lugu; he speaks krama lugu to strangers (Pak Rudi, Pak Heri) and ngoko to Sari. Check that each
+   line's level fits who speaks to whom, and the questions about the levels.
+9. **The alphabet track** (units/abc.yaml): the carakan's order (ha na ca ra ka …) over four lessons with suku, wulu,
+   taling and pangkon among them, then the other sandhangan, then cakra, keret, pa cerek and nga lelet, then the 22
+   pasangan over four lessons, by where a word writes them; the words chosen to show each sign and pasangan, and each
+   pasangan's note (where it stands: beside the letter for ha, sa, pa and pa cerek, under it for the rest, as the
+   course's font draws them). The last lesson's pasangan (nga, nya, ya, tha, pa cerek's, nga lelet's) are written only
+   where two words meet, so its words are review. Pengkal is not taught: the course writes no word with it.
+10. **Left out** for a later pass (docs/rules/jv.md, docs/rules/jv-closed.md): the suffixes -i, -aké, -an and -a; ka-
+    and -in-; krama madya; dialects (ADR 0174, question 4); Tradisional (question 1).
+11. **No audio.** No voice reads the course; there are no listening or speaking cards (ADR 0174, question 3).
+12. **The gate sentences** (817, ADR 0173; jv/README.md, "Gate sentences"): sentences no lesson shows, which a learner
+    is asked once the words in them are learned. Each should be something a speaker would say, in the level it is
+    tagged with. Check first the actives of the verbs the lessons write only in the passive (Budi methik kembang, Sari
+    njaluk teh, Ibu nggoreng gedhang), the numbers standing after their noun (Anaké Bu Wulan telu: Mrs Wulan has
+    three children) and the questions with an object last (Kowé nggoreng apa?).

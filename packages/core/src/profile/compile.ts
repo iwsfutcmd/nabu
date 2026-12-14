@@ -23,7 +23,19 @@ export interface ProfileData {
   readonly keyboards: Readonly<Record<string, KeyboardLayout>>;
 }
 
-export type UnitKind = "token" | "grapheme";
+/**
+ * What answers are compared in (§6.5): tokens, the words between spaces; grapheme clusters, where a
+ * script writes no spaces (Han); or words a script runs together, which its course's texts and accept
+ * sets mark (`segmentation.wordMark` made a space by normalization, ADR 0174: aksara Jawa): an answer
+ * typed without marks is cut into the words of the alternative it is closest to (grade).
+ */
+export type UnitKind = "token" | "grapheme" | "word";
+
+/**
+ * What joins an answer's units when it is shown again (feedback's diff, the closest wording): a space
+ * only between tokens; nothing where the script writes no space between its words (Han, aksara Jawa).
+ */
+export const unitJoiner = (kind: UnitKind | undefined): string => (kind === "grapheme" || kind === "word" ? "" : " ");
 
 interface Policied {
   readonly policy: Policy;
@@ -40,7 +52,10 @@ export interface CompiledProfile {
   readonly lang: string;
   readonly source: OrthographyProfile;
   readonly normalize: StepFn;
-  /** Tokens (split at spaces) when spaces survive normalization, else grapheme clusters (§6.5). */
+  /**
+   * Tokens (split at spaces) when spaces survive normalization, else grapheme clusters (§6.5); words
+   * (split at spaces, as tokens are) where the profile marks words a script runs together.
+   */
   readonly unitKind: UnitKind;
   readonly units: (normalized: string) => readonly string[];
   /** Locale-aware case fold; identity for caseless orthographies. */
@@ -83,9 +98,16 @@ export interface CompiledProfile {
     readonly maxRatio: number;
     readonly minLength: number;
     readonly adjacent: (a: string, b: string) => boolean;
+    /** What a slip's distance is counted in (`typo.unit`): the profile's letters, or code points. */
+    readonly letters: (text: string) => readonly string[];
+    /**
+     * What contrasts are spelled and found in: grapheme clusters, or code points where slips are
+     * counted in them (an affix of aksara Jawa can end inside a cluster: dak- in ꦢꦏ꧀ꦥꦔꦤ꧀, ADR 0174).
+     */
+    readonly pieces: (text: string) => readonly string[];
     /** A unit as contrasts compare it: case-folded, equivalences applied, marks stripped. */
     readonly key: StepFn;
-    /** Sets of meaningful endings (erratum 46): each member's spellings, keyed, as graphemes. */
+    /** Sets of meaningful endings (erratum 46): each member's spellings, keyed, as `pieces`. */
     readonly contrasts: readonly CompiledContrast[];
   };
   readonly apostrophe?: Policied;
@@ -102,7 +124,7 @@ export interface CompiledProfile {
 export interface CompiledContrast {
   readonly id: string;
   readonly note?: string | undefined;
-  /** Each member's spellings, keyed, as graphemes; an empty spelling is no affix. */
+  /** Each member's spellings, keyed, as the profile's `typo.pieces`; an empty spelling is no affix. */
   readonly members: readonly (readonly (readonly string[])[])[];
   /** Endings (stacking like suffixes) or prefixes. */
   readonly at: "end" | "start";
@@ -289,18 +311,22 @@ export const compileProfile = (profile: OrthographyProfile, data: ProfileData): 
     const kbdId = match.typo.layout === undefined ? undefined : asciiLowercase(match.typo.layout.replace(/^cldr-kbd:/u, ""));
     const layout = kbdId === undefined ? undefined : data.keyboards[kbdId];
     if (kbdId !== undefined && layout === undefined) errors.push({ code: "unknown-keyboard", keyboard: kbdId });
+    const codePoints = match.typo.unit === "code-points";
+    const pieces = codePoints ? (t: string): readonly string[] => Array.from(t) : (t: string): readonly string[] => graphemes(t);
     typo = {
       model: match.typo.model,
       maxRatio: match.typo.maxRatio ?? DEFAULT_MAX_RATIO,
       minLength: match.typo.minLength ?? DEFAULT_MIN_LENGTH,
       adjacent: keyboardAdjacency(layout),
+      letters: codePoints ? pieces : letters,
+      pieces,
       key,
       contrasts: (match.typo.contrasts ?? []).map((c) => ({
         id: c.id,
         note: c.note,
-        members: c.members.map((m) => (typeof m === "string" ? [m] : m).map((spelling) => graphemes(key(normalize(spelling))))),
+        members: c.members.map((m) => (typeof m === "string" ? [m] : m).map((spelling) => pieces(key(normalize(spelling))))),
         at: c.at ?? "end",
-        after: (c.after ?? []).map((spelling) => graphemes(key(normalize(spelling)))),
+        after: (c.after ?? []).map((spelling) => pieces(key(normalize(spelling)))),
         inflected: c.inflected === true,
         forms: c.forms,
       })),
@@ -325,7 +351,7 @@ export const compileProfile = (profile: OrthographyProfile, data: ProfileData): 
     lang: profile.lang,
     source: profile,
     normalize,
-    unitKind: graphemeUnits ? "grapheme" : "token",
+    unitKind: graphemeUnits ? "grapheme" : profile.segmentation?.wordMark !== undefined ? "word" : "token",
     units: graphemeUnits ? (t) => graphemes(t) : (t) => t.split(" ").filter((u) => u !== ""),
     fold,
     letters,

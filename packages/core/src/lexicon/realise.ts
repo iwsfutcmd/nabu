@@ -134,7 +134,12 @@ export type RealiseError =
       readonly rel?: string;
     }
   /** Two lexemes of a token bring the same feature (ADR 0158: no value is brought twice). */
-  | { readonly kind: "twice"; readonly feature: string; readonly lexemes: readonly string[] };
+  | { readonly kind: "twice"; readonly feature: string; readonly lexemes: readonly string[] }
+  /**
+   * Lexemes said in no register in common (ADR 0175): a word is said where every lexeme it is made of is, so these make
+   * none (jv ulam, krama, with the ngoko -ku). `lexemes`: those said in some registers only.
+   */
+  | { readonly kind: "scope"; readonly lexemes: readonly string[] };
 
 export interface RealiseOptions {
   /** false: ignore listed forms and stated classes, keep pinned ones (ADR 0145: the regularised form). */
@@ -185,6 +190,13 @@ export interface RealiseOptions {
    * writes is checked as it is.
    */
   readonly strict?: boolean;
+  /**
+   * true: the forms a learner mixing speech levels builds (ADR 0175), which the merge never makes: a cell made only of
+   * lexemes said in no register in common (`mergeFor`: jv griya, krama, with the ngoko -é), a token whose lexemes may
+   * be said in none. A cell no such merge gives is `no-rule`, as is every cell of a language that does not merge.
+   * What grading knows of a word said in no level (a bundle lexeme's `mixed`); nothing shows it.
+   */
+  readonly unsaid?: boolean;
 }
 
 /** A lexeme as one piece of a realised token (`Realisation.morphs`). */
@@ -235,6 +247,8 @@ export interface CompiledLanguage {
   readonly patterns: ReadonlyMap<string, Pattern>;
   /** Each composite lexeme (ADR 0170: a tuple of lexemes merged), with what its parts give and what its entry stores beside them. */
   readonly composites: ReadonlyMap<string, Composite>;
+  /** Where each lexeme said in some registers only is said (ADR 0175, `saidInOf`); one said in every register is not in it. */
+  readonly saidIn: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
 /** A field of a lexeme its parts may give (ADR 0170). */
@@ -365,6 +379,32 @@ const ownOf = (declared: LanguageDeclaration, lexeme: Lexeme): UdFeatures => {
       if (best === undefined || length > best.length) best = { value, length };
     }
     if (best !== undefined) out[feature] = best.value;
+  }
+  return out;
+};
+
+/**
+ * Where each lexeme is said, where that is not everywhere (ADR 0175): the registers of its own `scope`, else those the
+ * language's `scopes` give its own values (of several features, the registers all of them give). A lexeme said in
+ * every register the language declares is left out, and so is every lexeme of a language that declares none.
+ */
+const saidInOf = (declared: LanguageDeclaration, lexemes: Iterable<Lexeme>, own: ReadonlyMap<string, UdFeatures>): ReadonlyMap<string, ReadonlySet<string>> => {
+  const out = new Map<string, ReadonlySet<string>>();
+  const scopes = Object.entries(declared.scopes ?? {});
+  const everywhere = (said: ReadonlySet<string>): boolean => (declared.registers ?? []).every((r) => said.has(r));
+  for (const lexeme of lexemes) {
+    const stated = lexeme.scope?.registers;
+    let said: ReadonlySet<string> | undefined = stated !== undefined && stated.length > 0 ? new Set(stated) : undefined;
+    if (said === undefined) {
+      const values = own.get(lexeme.id) ?? {};
+      for (const [feature, byValue] of scopes) {
+        const value = values[feature];
+        const registers = value === undefined ? undefined : byValue[value];
+        if (registers === undefined) continue;
+        said = new Set(said === undefined ? registers : registers.filter((r) => said?.has(r) === true));
+      }
+    }
+    if (said !== undefined && !everywhere(said)) out.set(lexeme.id, said);
   }
   return out;
 };
@@ -526,6 +566,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
       conditionPatterns(`${lexeme.id} allomorph`, a.base);
       // A circumfix's part before the base is of a lexeme after it; an allomorph that is no form has no part of one.
       if (a.prefix !== undefined && lexeme.on?.at === "before") errors.push(`${lexeme.id}: an allomorph's prefix is a circumfix's, of a lexeme after its base`);
+      if (a.copy === true && (a.form === undefined || a.prefix !== undefined)) errors.push(`${lexeme.id}: a copy's allomorph has a form (what stands between the copy and the word) and no prefix`);
       if (a.none === true && (a.form !== undefined || a.prefix !== undefined || a.free === true)) errors.push(`${lexeme.id}: an allomorph that is none has no form, prefix or free variant`);
     }
     for (const f of lexeme.forms ?? []) conditionPatterns(`${lexeme.id} form`, f.before);
@@ -533,7 +574,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
   for (const d of declared.defaults ?? []) conditionPatterns(`default ${d.id}`, d.when);
 
   if (errors.length > 0) return err(errors);
-  const raw: CompiledLanguage = { declared, notation, lexemes, rootClasses, stems, rules, own: new Map(), phonology, patterns, composites: new Map(), ...(prosody !== undefined && { prosody }), ...(stress !== undefined && { stress }) };
+  const raw: CompiledLanguage = { declared, notation, lexemes, rootClasses, stems, rules, own: new Map(), phonology, patterns, composites: new Map(), saidIn: new Map(), ...(prosody !== undefined && { prosody }), ...(stress !== undefined && { stress }) };
   // Composites are derived once, here (ADR 0170): nothing after this step knows a lexeme's form or part of speech
   // came from its parts.
   const composites = composeAll(raw);
@@ -541,7 +582,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
   for (const [id, lexeme] of lexemes) resolved.set(id, resolvedLexeme(lexeme, composites.get(id)));
   const own = new Map<string, UdFeatures>();
   for (const lexeme of resolved.values()) own.set(lexeme.id, ownOf(declared, lexeme));
-  return ok({ ...raw, lexemes: resolved, own, composites });
+  return ok({ ...raw, lexemes: resolved, own, composites, saidIn: saidInOf(declared, resolved.values(), own) });
 };
 
 /** A lexeme with what its parts give filled in where its entry stores none (ADR 0170). */
@@ -1085,7 +1126,7 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
   // A word of its own that also merges (ADR 0166: a clitic with a part of speech, es lo) is a base here too.
   if (base !== undefined && (base.on === undefined || base.pos !== undefined)) {
     const found = mergeFor(lang, lexeme, cell, options);
-    if (found === undefined && options.strict === true && Object.keys(cell).length > 0) return err({ kind: "no-rule", cell });
+    if (found === undefined && (options.unsaid === true || (options.strict === true && Object.keys(cell).length > 0))) return err({ kind: "no-rule", cell });
     const written: readonly WrittenLexeme[] =
       found === undefined
         ? [{ lexeme, feats: cell, base: true }]
@@ -1101,6 +1142,8 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
     }
     return got;
   }
+  // Speech levels keep lexemes apart only as they merge (ADR 0175): no word outside the merge is said in none.
+  if (options.unsaid === true) return err({ kind: "no-rule", cell });
   const built = build(lang, lexeme, cell, options);
   if (!built.ok) return built;
   if (built.value.whole) return ok(realisation(built.value, built.value.units, built.value.steps));
@@ -1118,6 +1161,12 @@ interface TokenBase {
   readonly blocking?: boolean;
   /** The token's base lexeme, on whichever side the lexeme stands: what an allomorph's `base` reads (its lexical form). */
   readonly of?: Lexeme;
+  /**
+   * The token's base where it follows this lexeme (a prefix's): what a `before` condition's `pos`, `class` and `own`
+   * read, as an `after` condition reads the base a suffix follows (jv's nasal prefix, nothing before a verb whose
+   * active is bare: tuku, never nuku). Its class is passed over with blocking off, as `lexeme`'s is.
+   */
+  readonly ahead?: Lexeme;
   /** The contexts the token stands in (`RealiseOptions.context`): what an allomorph's `context` reads. */
   readonly contexts?: readonly string[];
 }
@@ -1134,7 +1183,8 @@ interface NextWord {
  * `ends`, `starts`; with `nextWord`, of the next word as written (`nextText`) at the token's end. Of the word beside it (`word`: for `before`, the next word's base lexeme, where
  * nothing follows in the token): `pos`, `class`, `own`. Of the token's base (`base`): `feats`, its cell's
  * values (a suffix's series by its noun's number: hbo -ay, -êḵā); and, given its lexeme (for `after`,
- * of a lexeme that follows the base), `pos`, `class` (a preposition's suffixes) and `own`, the values
+ * of a lexeme that follows the base; for `before`, of one that precedes it, jv's nasal prefix before a
+ * verb whose active is bare), `pos`, `class` (a preposition's suffixes) and `own`, the values
  * it has of itself (a Slovak noun's ending by its gender and animacy, which an agreeing word's cell has
  * too, brought by its lexemes). `context` never.
  */
@@ -1171,13 +1221,14 @@ const contextHolds = (lang: CompiledLanguage, c: Condition, beside: readonly Uni
  * Whether an allomorph's conditions hold where it would stand: `after` of what it follows
  * (`preceding`), `before` of what it stands before (`following`, or the next word, `next`, where
  * nothing follows in the token); both of the token's base (`base`: its cell, and its lexeme given
- * only where this lexeme follows it, for `after`); `base` of the base lexeme's own lexical form
+ * only where this lexeme follows it, for `after`, or where it precedes it, `ahead`, for `before`); `base` of the base lexeme's own lexical form
  * (`formHolds`), on either side; `context` of the token (hbo הִנֵּ- in pause, הִנְ- elsewhere: JM § 102k).
  */
 const allomorphHolds = (lang: CompiledLanguage, a: Allomorph, preceding: readonly Unit[], following: readonly Unit[], next?: NextWord, base?: TokenBase): boolean =>
   (a.context === undefined || (base?.contexts ?? []).includes(a.context)) &&
   (a.after === undefined || contextHolds(lang, a.after, preceding, undefined, base)) &&
-  (a.before === undefined || contextHolds(lang, a.before, following, following.length === 0 ? next : undefined, base === undefined ? undefined : { cell: base.cell, ...(base.lexemes !== undefined && { lexemes: base.lexemes }) })) &&
+  (a.before === undefined ||
+    contextHolds(lang, a.before, following, following.length === 0 ? next : undefined, base === undefined ? undefined : { cell: base.cell, ...(base.lexemes !== undefined && { lexemes: base.lexemes }), ...(base.ahead !== undefined && { lexeme: base.ahead, ...(base.blocking !== undefined && { blocking: base.blocking }) }) })) &&
   (a.base === undefined || (base?.of !== undefined && formHolds(lang, a.base, base.of)));
 
 /** Whether an allomorph states a condition (`after`, `before`, `base`, `context`): else it is the one used elsewhere. */
@@ -1232,13 +1283,17 @@ export const allomorphAtom = (lexeme: Lexeme, a: Allomorph): string => {
 
 /**
  * A language's atoms as its rules state them (ADR 0172 §1): each lexeme's allomorphs where it has more than one to
- * choose among (`allomorphAtom`), each realisation exponent with a branch and each rewrite or accent (`rule|branch`,
- * or the rule alone). A stem template's branch, chosen inside a rule, is named only where a realisation takes it.
+ * choose among (`allomorphAtom`; its `none` ones, gaps no word writes, named apart too), each realisation exponent
+ * with a branch and each rewrite or accent (`rule|branch`, or the rule alone). A stem template's branch, chosen inside
+ * a rule, is named only where a realisation takes it.
  */
-export const atomInventory = (lang: CompiledLanguage): { readonly allomorphs: readonly { readonly lexeme: string; readonly atoms: readonly string[] }[]; readonly rules: readonly string[] } => {
+export const atomInventory = (lang: CompiledLanguage): { readonly allomorphs: readonly { readonly lexeme: string; readonly atoms: readonly string[]; readonly gaps?: readonly string[] }[]; readonly rules: readonly string[] } => {
   const allomorphs = [...lang.lexemes.values()].flatMap((l) => {
     const all = choosable(l);
-    return all.length > 1 ? [{ lexeme: l.id, atoms: all.map((a) => allomorphAtom(l, a)) }] : [];
+    if (all.length <= 1) return [];
+    // A `none` allomorph is a gap (the lexeme does not merge there: jv's voices before lunga): no word writes it.
+    const gaps = all.filter((a) => a.none === true).map((a) => allomorphAtom(l, a));
+    return [{ lexeme: l.id, atoms: all.map((a) => allomorphAtom(l, a)), ...(gaps.length > 0 ? { gaps } : {}) }];
   });
   const named = (id: string, branch: string | undefined): string => (branch === undefined ? id : `${id}|${branch}`);
   const rules = new Set<string>();
@@ -1557,9 +1612,19 @@ interface Assessed {
  * two lexemes, or by a lexeme and the base of itself), then each lexeme's `on` read off the finished word (`verdictOf`)
  * and no own value of the base written outside it (`writtenOutside`), the first refusal an error. `lexemes`: the
  * word's lexemes but its base, as written (what they bring is read in that order); `checked`: the order their `on`s are
- * read in, so that of two that exclude each other the error names the one written outside.
+ * read in, so that of two that exclude each other the error names the one written outside. Last, the word is said where
+ * every lexeme it is made of is said (ADR 0175): lexemes said in no register in common are `scope`, unless `unsaid`
+ * asks for such words (`RealiseOptions.unsaid`).
  */
-const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexemes: readonly Lexeme[], checked: readonly Lexeme[] = lexemes, blocking = true): Result<Assessed, RealiseError> => {
+const assess = (
+  lang: CompiledLanguage,
+  base: Lexeme,
+  chosen: UdFeatures,
+  lexemes: readonly Lexeme[],
+  checked: readonly Lexeme[] = lexemes,
+  blocking = true,
+  unsaid = false,
+): Result<Assessed, RealiseError> => {
   const brought: Record<string, string> = {};
   const by: Record<string, string> = {};
   for (const lexeme of lexemes) {
@@ -1588,7 +1653,22 @@ const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexeme
       for (const f of verdict.features) if (!missing.includes(f)) missing.push(f);
     }
   }
+  // A word is said where every lexeme it is made of is said (ADR 0175): lexemes said in no register in common make none,
+  // but where the forms a learner mixing registers builds are asked for (`RealiseOptions.unsaid`).
+  const scoped = saidInNone(lang, [base, ...lexemes]);
+  if (scoped !== undefined && !unsaid) return err({ kind: "scope", lexemes: scoped });
   return ok({ cell, brought, required, missing, waiting });
+};
+
+/**
+ * Where a word's lexemes are said in no register in common (ADR 0175): those of them said in some registers only, which
+ * share none. Undefined where the word is said in some register (each lexeme said everywhere, or one alone scoped).
+ */
+const saidInNone = (lang: CompiledLanguage, lexemes: readonly Lexeme[]): readonly string[] | undefined => {
+  const scoped = lexemes.filter((l) => lang.saidIn.has(l.id));
+  const [first, ...rest] = scoped.map((l) => lang.saidIn.get(l.id) ?? new Set<string>());
+  if (first === undefined || rest.length === 0 || [...first].some((r) => rest.every((said) => said.has(r)))) return undefined;
+  return scoped.map((l) => l.id);
 };
 
 /**
@@ -1743,19 +1823,22 @@ export const mergeable = (lang: CompiledLanguage, base: string, feats: UdFeature
  * citation and a token's chosen values are realised so in a language that merges lexemes. Undefined
  * where no set gives the cell. `open` names features the cell leaves open: a lexeme bringing a value the cell asks for
  * may bring a value of one of them too, where the cell has none (a head marking what its subject brings: chg sizlär's
- * -siz, which also says Polite=Form, beside -lär).
+ * -siz, which also says Polite=Form, beside -lär). `unsaid`: the first set whose lexemes are said in no register in
+ * common, which the merge otherwise refuses (ADR 0175: what a learner mixing registers builds), and none where the base
+ * alone gives the cell.
  */
 export const mergeFor = (
   lang: CompiledLanguage,
   base: string,
   cell: UdFeatures,
-  options: Pick<RealiseOptions, "blocking"> & { readonly open?: readonly string[] } = {},
+  options: Pick<RealiseOptions, "blocking" | "unsaid"> & { readonly open?: readonly string[] } = {},
 ): { readonly before: readonly string[]; readonly after: readonly string[] } | undefined => {
   const baseLexeme = lang.lexemes.get(lexemeId(base));
   if (baseLexeme === undefined) return undefined;
   const own = lang.own.get(baseLexeme.id) ?? baseLexeme.feats ?? {};
   const wanted = Object.fromEntries(Object.entries(cell).filter(([f, v]) => own[f] !== v)) as Record<string, string>;
-  if (Object.keys(wanted).length === 0) return { before: [], after: [] };
+  const unsaid = options.unsaid === true;
+  if (Object.keys(wanted).length === 0) return unsaid ? undefined : { before: [], after: [] };
   const open = new Set((options.open ?? []).filter((f) => cell[f] === undefined && own[f] === undefined));
   const fits = (f: string, v: string): boolean => wanted[f] === v || (wanted[f] === undefined && open.has(f));
   const affixes = [...lang.lexemes.values()]
@@ -1764,8 +1847,8 @@ export const mergeFor = (
   const search = (left: readonly string[], chosen: readonly Lexeme[]): readonly Lexeme[] | undefined => {
     const feature = left[0];
     if (feature === undefined) {
-      const word = assess(lang, baseLexeme, {}, chosen, chosen, options.blocking !== false);
-      return word.ok && !word.value.waiting ? chosen : undefined;
+      const word = assess(lang, baseLexeme, {}, chosen, chosen, options.blocking !== false, unsaid);
+      return word.ok && !word.value.waiting && (!unsaid || saidInNone(lang, [baseLexeme, ...chosen]) !== undefined) ? chosen : undefined;
     }
     for (const affix of affixes) {
       const brings = Object.keys(affix.realises ?? {});
@@ -1871,6 +1954,7 @@ const mergeOf = (
   written: readonly WrittenLexeme[],
   baseAt: number,
   blocking = true,
+  unsaid = false,
 ): Result<{ readonly cell: UdFeatures; readonly merged?: Merged; readonly missing?: readonly string[] }, RealiseError> => {
   const base = written[baseAt] as WrittenLexeme;
   const baseLexeme = lang.lexemes.get(lexemeId(base.lexeme));
@@ -1901,7 +1985,7 @@ const mergeOf = (
     const lexeme = lang.lexemes.get(lexemeId(w.lexeme));
     return lexeme === undefined ? [] : [lexeme];
   });
-  const word = assess(lang, baseLexeme, base.feats ?? {}, others, outermost, blocking);
+  const word = assess(lang, baseLexeme, base.feats ?? {}, others, outermost, blocking, unsaid);
   if (!word.ok) return word;
   const { cell, brought, required, missing } = word.value;
   return ok({ cell, merged: { brought, required, ...(selects !== undefined && { selects }) }, ...(missing.length > 0 && { missing }) });
@@ -1962,7 +2046,7 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
       return units;
     };
   }
-  const merging = mergeOf(lang, written, baseAt, options.blocking !== false);
+  const merging = mergeOf(lang, written, baseAt, options.blocking !== false, options.unsaid === true);
   if (!merging.ok) return merging;
   const built = build(lang, base.lexeme, merging.value.cell, options, following, undefined, merging.value.merged);
   if (!built.ok) return built;
@@ -2090,9 +2174,11 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
       }
       for (let k = baseAt - 1; k >= 0; k--) {
         if (fixed.has(k) || own[k] !== undefined || coveredAt(k)) continue;
-        const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) });
+        // A prefix's `before` reads the base it stands before (`ahead`).
+        const of: TokenBase = { cell, lexemes: present, of: baseLexeme, ahead: baseLexeme, blocking: options.blocking ?? true, ...(options.context !== undefined && { contexts: options.context }) };
+        const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, of);
         if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
-        picked[k] = chosenAllomorph(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) });
+        picked[k] = chosenAllomorph(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, of);
         pieces[k] = unitsOf(f);
       }
     }
@@ -2103,13 +2189,16 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   const forms = settled.value.pieces;
   // Joined: the base and what follows it, each circumfix's part before the base as its lexeme merges, then each
   // lexeme before it, nearest first; then the rewrites.
-  const assemble = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): readonly Unit[] => {
+  // A reduplication's piece (`copy`): the word made inside it, then its form (the hyphen) before it, or after it.
+  const copied = (picked: readonly (Allomorph | undefined)[], k: number, piece: readonly Unit[], inner: readonly Unit[]): readonly Unit[] =>
+    picked[k]?.copy !== true ? piece : k < baseAt ? [...inner, ...piece] : [...piece, ...inner];
+  const assemble = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[], picked: readonly (Allomorph | undefined)[]): readonly Unit[] => {
     let units = pieces[baseAt] as readonly Unit[];
     for (let k = baseAt + 1; k < written.length; k++) {
-      units = join(lang, units, pieces[k] as readonly Unit[], "suffix", clitic(k));
+      units = join(lang, units, copied(picked, k, pieces[k] as readonly Unit[], units), "suffix", clitic(k));
       if ((around[k]?.length ?? 0) > 0) units = join(lang, around[k] as readonly Unit[], units, "prefix", clitic(k));
     }
-    for (let k = baseAt - 1; k >= 0; k--) units = join(lang, pieces[k] as readonly Unit[], units, "prefix", clitic(k));
+    for (let k = baseAt - 1; k >= 0; k--) units = join(lang, copied(picked, k, pieces[k] as readonly Unit[], units), units, "prefix", clitic(k));
     return units;
   };
   // A whole form from blocking is final where nothing is joined to it: no rule runs over it, as over a lexeme alone. In
@@ -2117,13 +2206,13 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   // covers: hbo's אֱכֹל, akhal with inf), and nothing is joined either.
   const alone = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): boolean =>
     written.length === 1 || (lang.declared.requires !== undefined && pieces.every((p, k) => k === baseAt || p.length === 0) && around.every((a) => a.length === 0));
-  const finish = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
-    const units = assemble(pieces, around);
+  const finish = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[], picked: readonly (Allomorph | undefined)[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
+    const units = assemble(pieces, around, picked);
     if (built.value.whole && alone(pieces, around)) return { units, steps: built.value.steps };
     const rewritten = rewrite(lang, units, built.value.lexeme, cell, options.blocking ?? true, options.context, present);
     return { units: rewritten.units, steps: [...built.value.steps, ...ownSteps, ...rewritten.steps] };
   };
-  const chosen = finish(forms, settled.value.around);
+  const chosen = finish(forms, settled.value.around, settled.value.picked);
   const morphs = written.length > 1 ? morphsOf(written, forms, settled.value.around, baseAt, textOf(chosen.units)) : undefined;
   // The allomorph each place chose, where its lexeme had more than one to choose among (ADR 0172's atoms).
   const allomorphs = settled.value.picked.flatMap((a, k) => (a !== undefined && choosable(lexemes[k] as Lexeme).length > 1 ? [allomorphAtom(lexemes[k] as Lexeme, a)] : []));
@@ -2149,7 +2238,10 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
     const following = k < baseAt ? joinedIn(forms, k + 1, written.length) : a.units;
     const nextWord = k >= baseAt ? a.next : undefined;
     // The token's base, as `choose` gives it to each place.
-    const of: TokenBase = k > baseAt ? { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) } : { cell, lexemes: present, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) };
+    const of: TokenBase =
+      k > baseAt
+        ? { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true, of: baseLexeme, ...(options.context !== undefined && { contexts: options.context }) }
+        : { cell, lexemes: present, of: baseLexeme, ...(k < baseAt && { ahead: baseLexeme, blocking: options.blocking ?? true }), ...(options.context !== undefined && { contexts: options.context }) };
     return freeOf(lang, lexemes[k] as Lexeme, preceding, following, nextWord, of)
       .map(unitsOf)
       .filter((u) => textOf(u) !== textOf(f));
@@ -2175,7 +2267,7 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
       fixed,
     );
     if (!around.ok) continue;
-    const variant = finish(around.value.pieces, around.value.around);
+    const variant = finish(around.value.pieces, around.value.around, around.value.picked);
     const form = textOf(variant.units);
     if (seen.has(form)) continue;
     seen.add(form);

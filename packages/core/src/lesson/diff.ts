@@ -2,7 +2,9 @@
  * The learner's answer as a TaggedText with the units that differ from the
  * closest accepted answer marked (gameplan §11.6). Units are whole tokens in
  * spaced scripts and grapheme clusters in Han, so a highlight never splits a
- * cursive or conjunct-forming run (§6.8).
+ * cursive or conjunct-forming run (§6.8); in a script that runs its words
+ * together (aksara Jawa, ADR 0174) they are its words, joined by nothing, and a
+ * highlight splits a conjunct only where a word ends inside it, as <T> does.
  *
  * What differs (P3, ADR 0121): a unit left out (a gap where it goes), added, replaced or
  * mistyped, or matched only through a fold that raised a note: a missing accent (cancion), a

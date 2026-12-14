@@ -94,6 +94,13 @@ _LINTS = [
         "declare (lexicons/<lang>/language.yaml).",
     ),
     Lint(
+        "course.situation",
+        "error",
+        1,
+        "A situation (course.yaml `situations`, ADR 0175) calls for a register the course does not "
+        "teach, or a unit's `registerPrompt` names situations where the course has none.",
+    ),
+    Lint(
         "lexicon.part",
         "error",
         1,
@@ -174,6 +181,14 @@ _LINTS = [
         "error",
         2,
         "A word mixes scripts (UTS #39 confusables, e.g. Latin a in Cyrillic).",
+    ),
+    Lint(
+        "text.word-mark",
+        "error",
+        2,
+        "In an orthography that marks words in its source (a profile's `segmentation.wordMark`, "
+        "ADR 0174: U+200B between Javanese words), a mark that does not stand alone between two "
+        "words, or two words that meet with no mark between them.",
     ),
     Lint(
         "text.non-canonical",
@@ -345,6 +360,15 @@ _LINTS = [
         "In a language that merges lexemes, a node introduces a feature value: what is learned is"
         " lexemes (ADR 0159), and values only say what merges with what. Introduce the lexeme that"
         " brings it.",
+    ),
+    Lint(
+        "register.scope",
+        "error",
+        3,
+        "Where a language says where its words are said (`scopes`, ADR 0175), a sentence or story "
+        "line writes a lexeme said outside a register it is in: aku in a krama sentence, nedha in "
+        "a ngoko one. A sentence is in the registers its tags name, a line in its `register`; "
+        "untagged, in every register the course teaches.",
     ),
     Lint(
         "token.chosen-value",

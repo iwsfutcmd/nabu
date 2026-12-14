@@ -9,7 +9,8 @@
  * lexemes merged with the base to make it (the lexicon's `merges` for the category, a lexeme's own
  * where they differ), so a typed word in that form is read back as lexemes.
  *
- * Read here and only here: what grading knows of a course's words (`paradigmForms`), the forms a
+ * Read here and only here: what grading knows of a course's words (`paradigmWords`: the paradigms' forms,
+ * and in a language of speech levels those said in none, a lexeme's `mixed`, ADR 0175), the forms a
  * word is shown with after its lemma (`principalParts`), and the Data page's table (`paradigmRows`).
  * Nothing on the device realises or spells: the forms are the compiler's, checked there.
  *
@@ -83,6 +84,20 @@ export const formsOfLexeme = (lexicon: Pick<BundleLexicon, "cells" | "merges">, 
   return cells.flatMap((cell, k) => {
     const form = formOf(row[k]);
     return form === undefined ? [] : [{ lexeme: lexeme.id, pos, cell, feats: cellFeats(cell), ...form, merged: mergedIn(lexicon, lexeme, cell) }];
+  });
+};
+
+/**
+ * A lexeme's forms said in no speech level (its `mixed`, ADR 0175) in one orthography, cell by cell: each made of
+ * lexemes said in no level in common, which the merge never makes (jv griyané, krama griya with ngoko -é). What a
+ * learner mixing levels builds: grading knows them (`paradigmWords`); nothing shows them.
+ */
+export const mixedOfLexeme = (lexeme: BundleLexeme, orthography: string): readonly ParadigmForm[] => {
+  const pos = lexeme.pos;
+  if (pos === undefined || lexeme.mixed === undefined) return [];
+  return Object.entries(lexeme.mixed).flatMap(([cell, made]) => {
+    const form = formOf(made.forms[orthography]);
+    return form === undefined ? [] : [{ lexeme: lexeme.id, pos, cell, feats: cellFeats(cell), ...form, merged: made.merged }];
   });
 };
 
@@ -167,11 +182,14 @@ export interface ParadigmWord {
  * rules-design.md, section 6: "a grader that knows every form the rules give"): each form that is one
  * unit as the profile keys it (`keys`), as a token that writes it in that cell would be known. A typed
  * word that is an unwritten form of the answer's own lexeme is then another form of it (grammatical),
- * one of another lexeme's is another word (lexical), as for a form some token writes.
+ * one of another lexeme's is another word (lexical), as for a form some token writes. So is each form
+ * said in no speech level (`mixedOfLexeme`, ADR 0175), known with the lexemes it is made of: the answer's
+ * own form made with an affix of another level is then the right word in another level (scope).
  */
 export const paradigmWords = (lexicon: Pick<BundleLexicon, "cells" | "lexemes" | "merges">, orthography: string, keys: (text: string) => readonly string[]): readonly ParadigmWord[] => {
   const own = new Map(lexicon.lexemes.map((l) => [l.id, l.feats] as const));
-  return paradigmForms(lexicon, orthography).flatMap((f) => {
+  const mixed = lexicon.lexemes.flatMap((lexeme) => mixedOfLexeme(lexeme, orthography));
+  return [...paradigmForms(lexicon, orthography), ...mixed].flatMap((f) => {
     const ks = keys(f.spelling);
     if (ks.length !== 1) return [];
     return [{ key: ks[0] as string, lexeme: f.lexeme, form: { pos: f.pos, feats: { ...(own.get(f.lexeme) ?? {}), ...f.feats } }, written: { lexeme: f.lexeme, form: lexemeFormKey(f.lexeme, f.feats), ...(f.merged.length > 0 && { merged: f.merged }) }, merged: f.merged }];

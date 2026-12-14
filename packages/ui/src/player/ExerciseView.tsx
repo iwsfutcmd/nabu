@@ -10,6 +10,7 @@ import {
   ChooseTranslationView,
   CompleteTranslationView,
   ComposeGlossView,
+  LevelChangeView,
   GapFillView,
   GateView,
   ListenChoiceView,
@@ -69,6 +70,7 @@ export const INSTRUCTIONS: Readonly<Record<Exercise["template"], MessageId>> = {
   "whole-parts": "player.instruction.whole-parts",
   transform: "player.instruction.transform",
   "compose-gloss": "player.instruction.compose-gloss",
+  "level-change": "player.instruction.level-change",
   // A gate (ADR 0173) never says what it tests: the plain instruction of its direction.
   "gate-produce": "exercise.instruction.write-in",
   "gate-understand": "player.instruction.translate-into-support",
@@ -142,6 +144,8 @@ export const ExerciseView = (props: ViewProps & ViewExtras): JSX.Element => {
       return <TransformView {...props} ex={ex} />;
     case "compose-gloss":
       return <ComposeGlossView {...props} ex={ex} />;
+    case "level-change":
+      return <LevelChangeView {...props} ex={ex} />;
     case "speak.tier-0":
       return <SpeakView {...props} ex={ex} />;
     case "speak":

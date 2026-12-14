@@ -1,6 +1,6 @@
 /**
- * While the judge may still accept an answer, its feedback holds back lexical, grammatical and order
- * (ADR 0148): for a typed card the server judges, graded WRONG, until the judge answers no.
+ * While the judge may still accept an answer, its feedback holds back lexical, grammatical, scope and
+ * order (ADR 0148, 0175): for a typed card the server judges, graded WRONG, until the judge answers no.
  */
 import type { AnswerSubmitted } from "@nabu/schema";
 import { describe, expect, it } from "vitest";

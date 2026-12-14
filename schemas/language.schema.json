@@ -24,6 +24,23 @@
       "uniqueItems": true,
       "items": { "$ref": "common.schema.json#/$defs/RegisterId" }
     },
+    "scopes": {
+      "description": "Where a lexeme is said, read off its own feature values (ADR 0175): for a lexical feature, the registers each value is said in. A lexeme with one of the values is said in those registers alone, unless it states its own `scope`; one with none of them is said in every register. Javanese: Polite=Infm (ngoko) in ngoko-lugu and ngoko-alus, Polite=Form (krama) in krama-lugu and krama-alus, Polite=Elev and Polite=Humb (krama inggil, krama andhap) in the alus registers. A sentence tagged with a register writes no lexeme said outside it (`register.scope`).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": { "type": "string", "pattern": "^[A-Z0-9][A-Za-z0-9]*$" },
+        "additionalProperties": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/RegisterId" }
+        }
+      }
+    },
     "dimensions": {
       "description": "For each category, the inflectional features every member must choose a value of (ADR 0145: what makes a head a value head). Spanish NOUN: [Number]; apc VERB: [Aspect, Person, Gender, Number].",
       "type": "object",

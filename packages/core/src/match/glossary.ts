@@ -77,23 +77,37 @@ export const compileGlossary = (profile: CompiledProfile, entries: readonly Glos
   return { profile: profile.id, entries: compiled, exact: index(compiled, "exact"), folded: index(compiled, "folded") };
 };
 
-const longest = (glossary: CompiledGlossary, units: readonly string[], at: number, key: GlossPass): number | undefined => {
+/**
+ * Whether a run of units [at, at + length) keeps to the words, where `words` (the units at which each word starts, and
+ * the end) are given: it lies inside one word, or covers whole words. A run that takes the end of one word and the start
+ * of the next crosses a boundary the text's source marks (ADR 0174: aksara Jawa runs its words together).
+ */
+const keepsToWords = (words: ReadonlySet<number> | undefined, at: number, length: number): boolean => {
+  if (words === undefined) return true;
+  for (let k = at + 1; k < at + length; k += 1) if (words.has(k)) return words.has(at) && words.has(at + length);
+  return true;
+};
+
+const longest = (glossary: CompiledGlossary, units: readonly string[], at: number, key: GlossPass, words?: ReadonlySet<number>): number | undefined => {
   const first = units[at];
   if (first === undefined) return undefined;
   for (const i of glossary[key].get(first) ?? []) {
     const want = glossary.entries[i]?.[key] ?? [];
-    if (want.every((u, k) => units[at + k] === u)) return i;
+    if (want.every((u, k) => units[at + k] === u) && keepsToWords(words, at, want.length)) return i;
   }
   return undefined;
 };
 
-/** Longest-match segmentation of a unit sequence: the matches, left to right; unmatched units are skipped. */
-export const matchUnits = (glossary: CompiledGlossary, exact: readonly string[], folded: readonly string[]): readonly GlossMatch[] => {
+/**
+ * Longest-match segmentation of a unit sequence: the matches, left to right; unmatched units are skipped. Given
+ * `words` (where each word starts, in a script whose source marks its words), a match keeps to them.
+ */
+export const matchUnits = (glossary: CompiledGlossary, exact: readonly string[], folded: readonly string[], words?: ReadonlySet<number>): readonly GlossMatch[] => {
   const out: GlossMatch[] = [];
   let at = 0;
   while (at < exact.length) {
-    const e = longest(glossary, exact, at, "exact");
-    const f = longest(glossary, folded, at, "folded");
+    const e = longest(glossary, exact, at, "exact", words);
+    const f = longest(glossary, folded, at, "folded", words);
     const eLen = e === undefined ? 0 : (glossary.entries[e]?.exact.length ?? 0);
     const fLen = f === undefined ? 0 : (glossary.entries[f]?.folded.length ?? 0);
     if (eLen === 0 && fLen === 0) {
@@ -127,7 +141,9 @@ export const glossTokens = (glossary: CompiledGlossary, profile: CompiledProfile
     for (let k = 0; k < u.exact.length; k += 1) owner.push(t);
   }
   firstUnit.push(exact.length);
-  return matchUnits(glossary, exact, folded).map((m) => {
+  // Where the source marks words (a profile's `segmentation.wordMark`, ADR 0174), a match keeps to them.
+  const words = profile.source.segmentation?.wordMark === undefined ? undefined : new Set(firstUnit);
+  return matchUnits(glossary, exact, folded, words).map((m) => {
     const tokenStart = owner[m.start] ?? 0;
     const tokenEnd = (owner[m.end - 1] ?? tokenStart) + 1;
     const partial = m.start !== firstUnit[tokenStart] || m.end !== firstUnit[tokenEnd];
