@@ -111,13 +111,15 @@ merge does not join yet. Each row is a course sentence, its subject found by the
 
 A composed sentence may also put another lexeme in a noun's place (core `putsAt`, ADR 0171 amendment): one of the same
 part of speech, the same values of its own and another meaning, its merged lexemes kept, and the one merge makes the
-word again (the allomorphs follow the new stem). A lexeme of another part of speech, or the word's own, is passed over.
+word again (the allomorphs follow the new stem). A lexeme of another part of speech, or the word's own, is passed over,
+and so is a word of a phrase (ADR 0170: a light verb's noun, a set ezafe phrase's words), whose meaning is the phrase's.
 Each row is a course sentence, the noun at the place named, and the lexemes offered.
 
 | sentence | offered | the puts |
 |---|---|---|
 | s.cf05.1: an object with -ni | `kitab`, `at.name`, `kat`, `pichaq` | <bdi lang="chg" dir="rtl">من کتابنی اچامن</bdi> män kitābni ačamän<br><bdi lang="chg" dir="rtl">من آتنی اچامن</bdi> män atni ačamän |
 | s.09.9: a possessed object | `pichaq`, `at.name` | <bdi lang="chg" dir="rtl">اول اوز پچاقینی اوقودی</bdi> ul öz pičaqini oqudi<br><bdi lang="chg" dir="rtl">اول اوز آتینی اوقودی</bdi> ul öz atini oqudi |
+| s.14.22: a word of a phrase (šukr qïl-, a light verb): none | `kitab`, `namaz` | none |
 
 ## Left out, left unmarked
 

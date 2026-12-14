@@ -12,7 +12,7 @@ nodes:
 - {id: chg.u17.right-and-left, kind: lesson, introduces: ['lexeme:on.right', 'lexeme:yan', 'lexeme:sol', 'lexeme:pahlawan', 'lexeme:shah', 'lexeme:ziwar']}
 - {id: chg.u17.where-from, kind: lesson, introduces: ['lexeme:ne', 'lexeme:bukhara', 'lexeme:yarlik', 'lexeme:bukharalik', 'lexeme:samarqandlik']}
 - {id: chg.u17.since-we-came, kind: lesson, introduces: ['lexeme:gali']}
-- {id: chg.u17.we-shall, kind: lesson, introduces: ['lexeme:sayr', 'lexeme:alam', 'lexeme:ruy', 'lexeme:gay', 'lexeme:maqsud', 'lexeme:mudda']}
+- {id: chg.u17.we-shall, kind: lesson, introduces: ['lexeme:sayr', 'lexeme:alam', 'lexeme:gay', 'lexeme:maqsud', 'lexeme:mudda', 'lexeme:sayr-qil', 'lexeme:ruy-alam']}
 - {id: chg.u17.your-answer, kind: lesson, introduces: ['lexeme:jawab', 'lexeme:alqissa']}
 - {id: chg.u17.story, kind: story}
 sentences:
@@ -220,7 +220,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سیر قیلدی.
-      tokens: [{surface: سیر, lexemes: [{lexeme: sayr, base: true}, {lexeme: nom}], readings: {schluessel: sayr}}, {surface: قیلدی, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
+      tokens: [{surface: سیر, lexemes: [{lexeme: sayr-qil, base: true}, {lexeme: nom}], readings: {schluessel: sayr}}, {surface: قیلدی, lexemes: [{lexeme: sayr-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
       reverse: سیر (قیلدی|قلدی)
   translations:
     en: (He|She) (travelled|traveled|went travelling).
@@ -238,7 +238,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: روی عالم.
-      tokens: [{surface: روی, lexemes: [{lexeme: ruy, surface: روی, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: rūy-i}}, {surface: عالم, lexemes: [{lexeme: alam, base: true}, {lexeme: nom}], readings: {schluessel: ʿālam}}]
+      tokens: [{surface: روی, lexemes: [{lexeme: ruy-alam, surface: روی, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: rūy-i}}, {surface: عالم, lexemes: [{lexeme: ruy-alam, base: true}, {lexeme: nom}], readings: {schluessel: ʿālam}}]
       reverse: روی عالم
   translations:
     en: The face of the world.
@@ -256,7 +256,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: روی عالمنی سیر قیلیب یورکایمیز.
-      tokens: [{surface: روی, lexemes: [{lexeme: ruy, surface: روی, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: rūy-i}}, {surface: عالمنی, lexemes: [{lexeme: alam, surface: عالم, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: ʿālamni}}, {surface: سیر, lexemes: [{lexeme: sayr, base: true}, {lexeme: nom}], readings: {schluessel: sayr}}, {surface: قیلیب, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: qilip}}, {surface: یورکایمیز, lexemes: [{lexeme: yur, surface: یور, base: true}, {lexeme: gay, surface: کای}, {lexeme: p1p, surface: میز}], readings: {schluessel: yürgäymiz}}]
+      tokens: [{surface: روی, lexemes: [{lexeme: ruy-alam, surface: روی, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: rūy-i}}, {surface: عالمنی, lexemes: [{lexeme: ruy-alam, surface: عالم, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: ʿālamni}}, {surface: سیر, lexemes: [{lexeme: sayr-qil, base: true}, {lexeme: nom}], readings: {schluessel: sayr}}, {surface: قیلیب, lexemes: [{lexeme: sayr-qil, surface: قیل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: qilip}}, {surface: یورکایمیز, lexemes: [{lexeme: yur, surface: یور, base: true}, {lexeme: gay, surface: کای}, {lexeme: p1p, surface: میز}], readings: {schluessel: yürgäymiz}}]
       reverse: روی عالمنی سیر (قیلیب|قلیب) یورکایمیز
   translations:
     en: We (shall|will) travel (about|around|) the (face of the world|world).
@@ -550,7 +550,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "اما مقصود مدعّایمز بو کم، روی عالم\u200cنی سیر قلیب یورکای\u200cمز."
-          tokens: [{surface: اما, lexeme: amma, readings: {schluessel: ammā}}, {surface: مقصود, lexemes: [{lexeme: maqsud, base: true}, {lexeme: nom}], readings: {schluessel: maqṣūd}}, {surface: مدعّایمز, lexemes: [{lexeme: mudda, surface: مدعّا, base: true}, {lexeme: poss1p, surface: یمز}, {lexeme: nom}], readings: {schluessel: mudaʿʿāymiz}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: روی, lexemes: [{lexeme: ruy, surface: روی, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: rūy-i}}, {surface: "عالم\u200cنی", lexemes: [{lexeme: alam, surface: "عالم\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: ʿālam·ni}}, {surface: سیر, lexemes: [{lexeme: sayr, base: true}, {lexeme: nom}], readings: {schluessel: sayr}}, {surface: قلیب, lexemes: [{lexeme: qil, surface: قل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: qilip}}, {surface: "یورکای\u200cمز", lexemes: [{lexeme: yur, surface: یور, base: true}, {lexeme: gay, surface: "کای\u200c"}, {lexeme: p1p, surface: مز}], readings: {schluessel: yürgäy·miz}}]
+          tokens: [{surface: اما, lexeme: amma, readings: {schluessel: ammā}}, {surface: مقصود, lexemes: [{lexeme: maqsud, base: true}, {lexeme: nom}], readings: {schluessel: maqṣūd}}, {surface: مدعّایمز, lexemes: [{lexeme: mudda, surface: مدعّا, base: true}, {lexeme: poss1p, surface: یمز}, {lexeme: nom}], readings: {schluessel: mudaʿʿāymiz}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: روی, lexemes: [{lexeme: ruy-alam, surface: روی, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: rūy-i}}, {surface: "عالم\u200cنی", lexemes: [{lexeme: ruy-alam, surface: "عالم\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: ʿālam·ni}}, {surface: سیر, lexemes: [{lexeme: sayr-qil, base: true}, {lexeme: nom}], readings: {schluessel: sayr}}, {surface: قلیب, lexemes: [{lexeme: sayr-qil, surface: قل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: qilip}}, {surface: "یورکای\u200cمز", lexemes: [{lexeme: yur, surface: یور, base: true}, {lexeme: gay, surface: "کای\u200c"}, {lexeme: p1p, surface: مز}], readings: {schluessel: yürgäy·miz}}]
       translations:
         en: 'But our aim and purpose is this: we shall travel the face of the world.'
   - line:

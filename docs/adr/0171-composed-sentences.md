@@ -86,6 +86,14 @@ and made again by the merge on the new stem.
   no course should list verbs yet; nouns can still make an ungrammatical line where a construction's noun is fixed (a
   light verb's noun: riwāyat qil- "tell" given another noun: siŋil qildilar) or where a clitic's `on` admits a host it should not (the
   ezafe on a Turkic noun: aṭ-i kahf). Both are the rules' to state, never the composer's to special-case: REVIEW.
+  The same day (the owner: "ezafe constructions may have to be seen as atomic, as they're likely frozen in chg … Same
+  with light verb construction"): a light verb (šukr qïl-) and a set ezafe phrase (dargāh-i ḥaqq) are phrase lexemes
+  (ADR 0170), so their words are the phrase's and never swapped, and `putsAt` puts no phrase in; a phrase may list an
+  affix beside a word (the ezafe after the first word's nominative), which joins it (core `phraseWords`), so the case
+  goes to the last word; a token of a phrase is realised as its word in a phrase (`realisePhrase`), so a sentence with
+  one is composed. A bound lexeme whose hosts the rules cannot yet tell apart is listed in `lexicalSwaps.attested`
+  (chg: the ezafe): a word carrying it takes only a lexeme the course writes with it. The productive ezafe (ḥażrat-i +
+  a name) stays free (docs/rules/chg.md).
 - The composer now also leaves out a sentence that says what a gate sentence says (ADR 0173 `gate.seen`, the same
   comparison: `nabu.compiler.gates.gate_texts`, `says`); with nouns swapped, some would.
 - The transformation card marks the word to change at a place the composed sentence changed, where its lexeme

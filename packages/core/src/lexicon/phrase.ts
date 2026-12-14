@@ -119,6 +119,19 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
   const hosts = new Map<number, Result<Host | undefined, PhraseError>>();
   const done = new Map<number, Result<PhraseRealisedWord, PhraseError>>();
   const busy = new Set<string>();
+  // A word of a phrase lexeme (ADR 0170: šukr qïl-, two words naming šukr-qïl-) is realised as that word of it: its
+  // place among the words before it that name the same phrase, side by side (`RealiseOptions.word`).
+  const phraseWordOf = (word: PhraseWord): number | undefined => {
+    const id = baseOf(word)?.lexeme;
+    if (id === undefined || lang.composites.get(lexemeId(id))?.phrase === undefined) return undefined;
+    let k = 0;
+    for (let at = words.indexOf(word) - 1; at >= 0 && baseOf(words[at] as PhraseWord)?.lexeme === id; at--) k++;
+    return k;
+  };
+  const optionsOf = (word: PhraseWord): RealiseOptions => {
+    const k = phraseWordOf(word);
+    return k === undefined ? options : { ...options, word: k };
+  };
 
   const baseLexemeOf = (word: PhraseWord): Result<Lexeme, PhraseError> => {
     const base = baseOf(word);
@@ -232,7 +245,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
   const written = (word: PhraseWord): UdFeatures => {
     const known = writtenValues.get(word.n);
     if (known !== undefined) return known;
-    const r = realiseToken(lang, word.lexemes, options);
+    const r = realiseToken(lang, word.lexemes, optionsOf(word));
     const values = r.ok ? (r.value.feats ?? {}) : {};
     writtenValues.set(word.n, values);
     return values;
@@ -342,7 +355,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     const removed = word.lexemes.filter(bringsTarget);
     let marking = removed.length > 0;
     if (!marking && targets.size > 0) {
-      const bare = realiseToken(lang, word.lexemes, options);
+      const bare = realiseToken(lang, word.lexemes, optionsOf(word));
       marking = bare.ok && (bare.value.missing ?? []).some((f) => targets.has(f));
     }
     const kept = marking ? word.lexemes.filter((w) => !removed.includes(w)) : word.lexemes;
@@ -364,7 +377,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     const at = words.indexOf(word);
     const next = words[at + 1];
     const nextBase = next === undefined ? undefined : baseOf(next);
-    const realiseOptions = { ...options, ...(nextBase !== undefined && { next: lexemeId(nextBase.lexeme) }) };
+    const realiseOptions = { ...optionsOf(word), ...(nextBase !== undefined && { next: lexemeId(nextBase.lexeme) }) };
     const missingValues = agrees.filter((d) => given[d.feature] === undefined);
     if (missingValues.length === 0 && !marking) {
       const realised = realiseToken(lang, word.lexemes, realiseOptions);
@@ -621,8 +634,9 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
  * none beside a noun with none; never a classifier for a noun, NounType=Clf) and another meaning (a lexeme with the
  * base's glosses is the same sentence: `phraseVariants` takes it). The word keeps its other lexemes (its case, its
  * owner's person, its plural), and the one merge makes the word and the phrase again; a lexeme the merge refuses there
- * is left out. Which lexemes to try is the caller's (what the sentence's place has taught). In the order given. The
- * words are a phrase whole, with their relations.
+ * is left out. A phrase's word (ADR 0170: chg šukr qïl-, a light verb; dargāh-i ḥaqq) takes none, and no phrase is put
+ * in: its meaning is the phrase's, not its word's. Which lexemes to try is the caller's (what the sentence's place has
+ * taught). In the order given. The words are a phrase whole, with their relations.
  */
 export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, lexemes: readonly string[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
   const made = realisePhrase(lang, words, options);
@@ -630,13 +644,16 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
   const word = words.find((w) => w.n === n);
   const base = word === undefined ? undefined : baseOf(word);
   const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
-  if (word === undefined || base === undefined || entry === undefined || entry.pos === undefined) return ok([]);
+  // A word of a phrase (ADR 0170: a light verb's noun, an ezafe idiom) is the phrase's, never a word of its own: it is
+  // not replaced, and no phrase is put in a word's place.
+  const phrase = (id: string): boolean => lang.composites.get(id)?.phrase !== undefined;
+  if (word === undefined || base === undefined || entry === undefined || entry.pos === undefined || phrase(entry.id)) return ok([]);
   const ownOf = (l: Lexeme): string => JSON.stringify(Object.entries(lang.own.get(l.id) ?? l.feats ?? {}).sort());
   const glossOf = (l: Lexeme): string => JSON.stringify(Object.entries((l.gloss as Readonly<Record<string, unknown>> | undefined) ?? {}).sort());
   const out: PhraseSwap[] = [];
   for (const id of [...new Set(lexemes.map(lexemeId))]) {
     const other = lang.lexemes.get(id);
-    if (other === undefined || id === entry.id || other.pos !== entry.pos || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
+    if (other === undefined || id === entry.id || phrase(id) || other.pos !== entry.pos || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
     const put = { ...base, lexeme: id };
     const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
     const r = realisePhrase(lang, swapped, options);

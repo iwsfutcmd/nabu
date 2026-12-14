@@ -1523,8 +1523,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - A course may also list parts of speech whose words get another lexeme (`lexicalSwaps: {pos, each}`, ADR 0171
   amendment, Proposed; chg: NOUN, 1): Python picks the candidates (`nabu.compose.candidates`: taught at the place, open
   class, no zero, in a hashed order), core decides (`putsAt`, core-cli `phrase-puts`: same pos, same own values, another
-  gloss, the merge accepts it). Never list verbs until the rules state valency; a light verb's noun or an ezafe on the
-  wrong host is the rules' to fix (REVIEW). The composer drops a sentence that says what a gate says (`gate_texts`).
+  gloss, the merge accepts it; never a phrase's word, never a phrase put in). Never list verbs until the rules state
+  valency. A light verb (šukr qïl-) and a set ezafe phrase (dargāh-i ḥaqq) are phrase lexemes (ADR 0170): a phrase may
+  list an affix beside a word (`[dargah, nom, ezafe, haqq]`), which joins it (core `phraseWords`); the productive
+  ezafe stays free. A bound lexeme whose hosts the rules cannot tell apart yet is `lexicalSwaps.attested` (chg: the
+  ezafe): a word with it takes only a lexeme the course writes with it. The composer drops a sentence that says what a
+  gate says (`gate_texts`).
   A transformation is part-typed as a built word is (planner `PART_TYPED`): it never takes a sentence's typing slot.
 
 ## Losses and labels notes (see docs/adr/0148, 0153)

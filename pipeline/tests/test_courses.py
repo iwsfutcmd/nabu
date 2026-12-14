@@ -85,7 +85,7 @@ EXPECTED_WARNINGS = {
         ("reading.inconsistent-pending", "شهرغه"),
         ("reading.inconsistent-pending", "تیزیغه"),
         # ḥaqqgä (s.18.30): Schluessel reads the dative after qq voiced; the rules give ḥaqqkä.
-        ("form.reading", "lexeme:haqq+lexeme:dat chg-Latn/schluessel"),
+        ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
 }
 TOOLS = {

@@ -10,7 +10,7 @@ title:
 cefr: A2
 nodes:
 - {id: chg.u08.out-and-in, kind: lesson, introduces: ['lexeme:chiq', 'lexeme:kir', 'lexeme:ikkawlan']}
-- {id: chg.u08.the-journey, kind: lesson, introduces: ['lexeme:safar', 'lexeme:azm', 'lexeme:nachcha', 'lexeme:keyin']}
+- {id: chg.u08.the-journey, kind: lesson, introduces: ['lexeme:safar', 'lexeme:nachcha', 'lexeme:keyin', 'lexeme:azm-qil']}
 - {id: chg.u08.at-dawn, kind: lesson, introduces: ['lexeme:tang', 'lexeme:at.shoot', 'lexeme:yaru', 'lexeme:arta', 'lexeme:pcp']}
 - {id: chg.u08.lets-go, kind: lesson, introduces: ['lexeme:let', 'lexeme:kanara', 'lexeme:qon', 'lexeme:qop']}
 - {id: chg.u08.story, kind: story}
@@ -96,7 +96,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سفرغه عزم قیلدیم.
-      tokens: [{surface: سفرغه, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: safargä}}, {surface: عزم, lexemes: [{lexeme: azm, base: true}, {lexeme: nom}], readings: {schluessel: ʿazm}}, {surface: قیلدیم, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: qildim}}]
+      tokens: [{surface: سفرغه, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: safargä}}, {surface: عزم, lexemes: [{lexeme: azm-qil, base: true}, {lexeme: nom}], readings: {schluessel: ʿazm}}, {surface: قیلدیم, lexemes: [{lexeme: azm-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: qildim}}]
       reverse: '[من] (سفرغه|سفرکه|سفرقه|سفرغا) عزم (قیلدیم|قلدیم)'
   translations:
     en: I set out on a journey.
@@ -132,7 +132,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سفرغه عزم قیلدیلار.
-      tokens: [{surface: سفرغه, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: safargä}}, {surface: عزم, lexemes: [{lexeme: azm, base: true}, {lexeme: nom}], readings: {schluessel: ʿazm}}, {surface: قیلدیلار, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}]
+      tokens: [{surface: سفرغه, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: safargä}}, {surface: عزم, lexemes: [{lexeme: azm-qil, base: true}, {lexeme: nom}], readings: {schluessel: ʿazm}}, {surface: قیلدیلار, lexemes: [{lexeme: azm-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}]
       reverse: |-
         (سفرغه|سفرکه|سفرقه|سفرغا) عزم (قیلدیلار|قلدیلار)
         (سفرغه|سفرکه|سفرقه|سفرغا) عزم (قیلدی|قلدی)
@@ -818,7 +818,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "سفرکا عزم قلدی\u200cلار."
-          tokens: [{surface: سفرکا, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: dat, surface: کا}], readings: {schluessel: safargä}}, {surface: عزم, lexemes: [{lexeme: azm, base: true}, {lexeme: nom}], readings: {schluessel: ʿazm}}, {surface: "قلدی\u200cلار", lexemes: [{lexeme: qil, surface: قل, base: true}, {lexeme: past, surface: "دی\u200c"}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildi·lar}}]
+          tokens: [{surface: سفرکا, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: dat, surface: کا}], readings: {schluessel: safargä}}, {surface: عزم, lexemes: [{lexeme: azm-qil, base: true}, {lexeme: nom}], readings: {schluessel: ʿazm}}, {surface: "قلدی\u200cلار", lexemes: [{lexeme: azm-qil, surface: قل, base: true}, {lexeme: past, surface: "دی\u200c"}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildi·lar}}]
       translations:
         en: They set out on a journey.
   - line:

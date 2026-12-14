@@ -715,15 +715,15 @@ def check_tokens(
 
 
 def phrase_words(entry: Any, lang: Language) -> int:
-    """A lexeme's words: a form's, split at spaces, or a phrase's parts (ADR 0170: free words with
-    no head, as core's composites find them)."""
+    """A lexeme's words: a form's, split at spaces, or a phrase's (ADR 0170: free words with no
+    head, the affixes it lists joined to them, as core's composites find them)."""
     if entry is None:
         return 1
     form = getattr(entry, "form", None)
     if isinstance(form, str):
         return len(form.split(" "))
-    parts = lang.composites.get(str(entry.id), {}).get("phrase")
-    return len(parts) if parts else 1
+    words = lang.composites.get(str(entry.id), {}).get("words")
+    return len(words) if words else 1
 
 
 def _base_id(site: Site) -> str | None:

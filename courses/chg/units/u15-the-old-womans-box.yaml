@@ -11,7 +11,7 @@ title:
 cefr: B1
 nodes:
 - {id: chg.u15.the-flood, kind: lesson, introduces: ['lexeme:tufan', 'lexeme:halak', 'lexeme:amma', 'lexeme:yaqa', 'lexeme:tiz', 'lexeme:yat']}
-- {id: chg.u15.the-old-woman, kind: lesson, introduces: ['lexeme:mama', 'lexeme:yigla', 'lexeme:ay.voc', 'lexeme:hal', 'lexeme:bayan', 'lexeme:ke']}
+- {id: chg.u15.the-old-woman, kind: lesson, introduces: ['lexeme:mama', 'lexeme:yigla', 'lexeme:ay.voc', 'lexeme:hal', 'lexeme:ke', 'lexeme:bayan-qil']}
 - {id: chg.u15.come-here, kind: lesson, introduces: ['lexeme:imp', 'lexeme:sanduq', 'lexeme:ettur', 'lexeme:yaghachchi']}
 - {id: chg.u15.would-you, kind: lesson, introduces: ['lexeme:saqla', 'lexeme:bar.give', 'lexeme:amanat', 'lexeme:shu', 'lexeme:itimad']}
 - {id: chg.u15.story, kind: story}
@@ -140,7 +140,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: حالینی بیان قیلدی.
-      tokens: [{surface: حالینی, lexemes: [{lexeme: hal, surface: حال, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: ḥālini}}, {surface: بیان, lexemes: [{lexeme: bayan, base: true}, {lexeme: nom}], readings: {schluessel: bayān}}, {surface: قیلدی, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
+      tokens: [{surface: حالینی, lexemes: [{lexeme: hal, surface: حال, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: ḥālini}}, {surface: بیان, lexemes: [{lexeme: bayan-qil, base: true}, {lexeme: nom}], readings: {schluessel: bayān}}, {surface: قیلدی, lexemes: [{lexeme: bayan-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
       reverse: حالینی بیان (قیلدی|قلدی)
   translations:
     en: (He|She) (explained|told|described) (his|her) situation.
@@ -149,7 +149,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بو یکیت بیر ماماغه حالینی بیان قیلدی.
-      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یکیت, lexemes: [{lexeme: yigit, base: true}, {lexeme: nom}], readings: {schluessel: yigit}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: ماماغه, lexemes: [{lexeme: mama, surface: ماما, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: mamaǧa}}, {surface: حالینی, lexemes: [{lexeme: hal, surface: حال, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: ḥālini}}, {surface: بیان, lexemes: [{lexeme: bayan, base: true}, {lexeme: nom}], readings: {schluessel: bayān}}, {surface: قیلدی, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یکیت, lexemes: [{lexeme: yigit, base: true}, {lexeme: nom}], readings: {schluessel: yigit}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: ماماغه, lexemes: [{lexeme: mama, surface: ماما, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: mamaǧa}}, {surface: حالینی, lexemes: [{lexeme: hal, surface: حال, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: ḥālini}}, {surface: بیان, lexemes: [{lexeme: bayan-qil, base: true}, {lexeme: nom}], readings: {schluessel: bayān}}, {surface: قیلدی, lexemes: [{lexeme: bayan-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
       reverse: بو (یکیت|ییکیت) (بیر|بر) (ماماغه|ماماکه|ماماقه|ماماغا) حالینی بیان (قیلدی|قلدی)
   translations:
     en: This young man (explained|told|described) his situation to an old woman.
@@ -820,7 +820,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: … بو یکیت باریب، بیر ماماغه حالینی بیان قیلدی.
-          tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یکیت, lexemes: [{lexeme: yigit, base: true}, {lexeme: nom}], readings: {schluessel: yigit}}, {surface: باریب, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: barip}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: ماماغه, lexemes: [{lexeme: mama, surface: ماما, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: mamaǧa}}, {surface: حالینی, lexemes: [{lexeme: hal, surface: حال, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: ḥālini}}, {surface: بیان, lexemes: [{lexeme: bayan, base: true}, {lexeme: nom}], readings: {schluessel: bayān}}, {surface: قیلدی, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
+          tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یکیت, lexemes: [{lexeme: yigit, base: true}, {lexeme: nom}], readings: {schluessel: yigit}}, {surface: باریب, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: barip}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: ماماغه, lexemes: [{lexeme: mama, surface: ماما, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: mamaǧa}}, {surface: حالینی, lexemes: [{lexeme: hal, surface: حال, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: ḥālini}}, {surface: بیان, lexemes: [{lexeme: bayan-qil, base: true}, {lexeme: nom}], readings: {schluessel: bayān}}, {surface: قیلدی, lexemes: [{lexeme: bayan-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
       translations:
         en: … This young man went and told an old woman about his situation.
   - line:

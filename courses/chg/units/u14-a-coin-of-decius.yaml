@@ -12,7 +12,7 @@ nodes:
 - {id: chg.u14.food-and-coins, kind: lesson, introduces: ['lexeme:taam', 'lexeme:diram', 'lexeme:chiqar', 'lexeme:biz-zarura', 'lexeme:kanj', 'lexeme:aor.ptcp']}
 - {id: chg.u14.as-soon-as, kind: lesson, introduces: ['lexeme:gac']}
 - {id: chg.u14.another-king, kind: lesson, introduces: ['lexeme:ozga', 'lexeme:khalq', 'lexeme:hayran', 'lexeme:faqir', 'lexeme:mutahayyir', 'lexeme:qash.presence', 'lexeme:elt', 'lexeme:majara', 'lexeme:songra']}
-- {id: chg.u14.back-to-sleep, kind: lesson, introduces: ['lexeme:oyqu', 'lexeme:shukr', 'lexeme:sajdat', 'lexeme:umr']}
+- {id: chg.u14.back-to-sleep, kind: lesson, introduces: ['lexeme:oyqu', 'lexeme:umr', 'lexeme:shukr-qil', 'lexeme:sajdat-shukr']}
 - {id: chg.u14.the-shrine, kind: lesson, introduces: ['lexeme:ishik', 'lexeme:gunbad', 'lexeme:yasa', 'lexeme:madfun', 'lexeme:khalayiq', 'lexeme:azim', 'lexeme:mabad']}
 - {id: chg.u14.story, kind: story}
 sentences:
@@ -218,7 +218,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: شکر قیلدی.
-      tokens: [{surface: شکر, lexemes: [{lexeme: shukr, base: true}, {lexeme: nom}], readings: {schluessel: šukr}}, {surface: قیلدی, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
+      tokens: [{surface: شکر, lexemes: [{lexeme: shukr-qil, base: true}, {lexeme: nom}], readings: {schluessel: šukr}}, {surface: قیلدی, lexemes: [{lexeme: shukr-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: qildi}}]
       reverse: شکر (قیلدی|قلدی)
   translations:
     en: (He|She) gave thanks.
@@ -227,7 +227,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تنکری تعالیغه سجدات شکر قیلدیلار.
-      tokens: [{surface: تنکری, lexemes: [{lexeme: tangri, base: true}, {lexeme: nom}], readings: {schluessel: Täŋri}}, {surface: تعالیغه, lexemes: [{lexeme: taala, surface: تعالی, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: taʿālàǧa}}, {surface: سجدات, lexemes: [{lexeme: sajdat, surface: سجدات, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: sajdāt-i}}, {surface: شکر, lexemes: [{lexeme: shukr, base: true}, {lexeme: nom}], readings: {schluessel: šukr}}, {surface: قیلدیلار, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}]
+      tokens: [{surface: تنکری, lexemes: [{lexeme: tangri, base: true}, {lexeme: nom}], readings: {schluessel: Täŋri}}, {surface: تعالیغه, lexemes: [{lexeme: taala, surface: تعالی, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: taʿālàǧa}}, {surface: سجدات, lexemes: [{lexeme: sajdat-shukr, surface: سجدات, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: sajdāt-i}}, {surface: شکر, lexemes: [{lexeme: sajdat-shukr, base: true}, {lexeme: nom}], readings: {schluessel: šukr}}, {surface: قیلدیلار, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}]
       reverse: |-
         (تنکری|تانکری) (تعالیغه|تعالیکه|تعالیقه|تعالیغا) سجدات شکر (قیلدیلار|قلدیلار)
         (تنکری|تانکری) (تعالیغه|تعالیکه|تعالیقه|تعالیغا) سجدات شکر (قیلدی|قلدی)
@@ -719,7 +719,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: الار طعام ییب، تنکری تعالیغا سجدات شکر قیلیب، ینه اویقوغا بارمیشلار.
-          tokens: [{surface: الار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: alar}}, {surface: طعام, lexemes: [{lexeme: taam, base: true}, {lexeme: nom}], readings: {schluessel: ṭaʿām}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: تنکری, lexemes: [{lexeme: tangri, base: true}, {lexeme: nom}], readings: {schluessel: Täŋri}}, {surface: تعالیغا, lexemes: [{lexeme: taala, surface: تعالی, base: true}, {lexeme: dat, surface: غا}], readings: {schluessel: taʿālàǧa}}, {surface: سجدات, lexemes: [{lexeme: sajdat, surface: سجدات, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: sajdāt-i}}, {surface: شکر, lexemes: [{lexeme: shukr, base: true}, {lexeme: nom}], readings: {schluessel: šukr}}, {surface: قیلیب, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: qilip}}, {surface: ینه, lexeme: yana, readings: {schluessel: yänä}}, {surface: اویقوغا, lexemes: [{lexeme: oyqu, surface: اویقو, base: true}, {lexeme: dat, surface: غا}], readings: {schluessel: oyquǧa}}, {surface: بارمیشلار, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: barmišlar}}]
+          tokens: [{surface: الار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: alar}}, {surface: طعام, lexemes: [{lexeme: taam, base: true}, {lexeme: nom}], readings: {schluessel: ṭaʿām}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: تنکری, lexemes: [{lexeme: tangri, base: true}, {lexeme: nom}], readings: {schluessel: Täŋri}}, {surface: تعالیغا, lexemes: [{lexeme: taala, surface: تعالی, base: true}, {lexeme: dat, surface: غا}], readings: {schluessel: taʿālàǧa}}, {surface: سجدات, lexemes: [{lexeme: sajdat-shukr, surface: سجدات, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: sajdāt-i}}, {surface: شکر, lexemes: [{lexeme: sajdat-shukr, base: true}, {lexeme: nom}], readings: {schluessel: šukr}}, {surface: قیلیب, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: qilip}}, {surface: ینه, lexeme: yana, readings: {schluessel: yänä}}, {surface: اویقوغا, lexemes: [{lexeme: oyqu, surface: اویقو, base: true}, {lexeme: dat, surface: غا}], readings: {schluessel: oyquǧa}}, {surface: بارمیشلار, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: barmišlar}}]
       translations:
         en: They ate, bowed down in thanks to God the Exalted, and went back to sleep.
   - line:

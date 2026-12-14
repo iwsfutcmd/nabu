@@ -62,7 +62,8 @@
       "additionalProperties": false,
       "properties": {
         "pos": { "description": "The parts of speech swapped (UD tags).", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/PartOfSpeech" } },
-        "each": { "description": "How many lexemes a word takes in turn, at most (default 1).", "type": "integer", "minimum": 1 }
+        "each": { "description": "How many lexemes a word takes in turn, at most (default 1).", "type": "integer", "minimum": 1 },
+        "attested": { "description": "Bound lexemes whose hosts the rules cannot yet tell apart (chg's ezafe, which a Persian or Arabic noun takes and a Turkic one does not): a word carrying one takes only a lexeme the course writes with it. Until the lexicon says what tells them apart.", "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^lexeme:" } }
       }
     },
     "iPlusOne": {
