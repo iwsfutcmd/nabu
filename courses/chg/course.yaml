@@ -81,6 +81,10 @@ facets:
 wordParts: true
 # Sentences composed by the rules (ADR 0171): a subject swapped, its verb or predicate made again.
 composed: true
+# Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each.
+lexicalSwaps:
+  pos: [NOUN]
+  each: 1
 units:
 - units/abc.yaml
 - units/u01-a-small-country.yaml

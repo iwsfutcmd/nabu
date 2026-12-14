@@ -1,6 +1,6 @@
 # 0171. Sentences composed by the rules, and two cards that ask them
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-14); the amendment of 2026-12-14 (another lexeme in a noun's place) is Proposed
 - Date: 2026-12-08
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
@@ -17,7 +17,7 @@ predicate, the head marking its person) can make the others: swap the subject, a
 again. `nabu compose` (nabu/compose.py, core `swapsAt` and `phraseVariants`) has listed those sentences since
 2026-12-07, with what each needs untaught at its sentence's place.
 
-## Decision (proposed)
+## Decision
 
 **1. The compiler composes sentences and ships them in the bundle (format 13).**
 
@@ -64,5 +64,34 @@ corrected three authored sentences: kätämusän and külämusiz (cf04) are kät
   whole (its lexemes folded into its base, as apc's are), so its Leipzig line stands whole.
 - The planner chooses the cards as it chooses any sentence template (prior and novelty); nothing in the planner
   knows they are composed. A course that switches composition on changes its lessons and its golden files.
-- Not built: composed English (glosses stand in), marking absurd sentences, swaps other than a subject's, a card that
-  asks a word breaking an `on` condition, review of composed sentences in the review workspace.
+- Not built: composed English (glosses stand in), marking absurd sentences, swaps of words other than a subject or a
+  listed part of speech (the amendment below), a card that asks a word breaking an `on` condition, review of composed
+  sentences in the review workspace.
+
+## Amendment: another lexeme in a noun's place (2026-12-14, Proposed)
+
+The owner asked to keep going after accepting the ADR (2026-12-14); the next swap is lexical, not grammatical. A course
+may list parts of speech whose words the composer also gives another lexeme (`lexicalSwaps: {pos, each}` in
+course.yaml; chg lists `NOUN`, one each): män pičaqni ačamän "I open the knife" becomes män inini ačamän, the -ni kept
+and made again by the merge on the new stem.
+
+- Core decides what may stand there (`putsAt`, core-cli `phrase-puts`; conformance/realise-chg-phrases.json
+  `phrase-puts/…`): a lexeme of the same part of speech, the same values of its own (a noun's stored gender, a pronoun's
+  person), another gloss, which the one merge accepts with the word's merged lexemes kept. Nothing in Python realises.
+- The pipeline chooses which lexemes a word tries (`nabu.compose.candidates`): those of the part of speech the
+  sentence's place has taught, never closed-class, a zero or the word's own, in an order fixed by a hash of the
+  sentence, the word and the lexeme (the same in every build and orthography, no lexeme favoured everywhere); it asks
+  core about four times `each` and keeps the first `each` core accepts.
+- Meaning is not checked: an absurd sentence is welcome (the owner, 2026-12-07). Valency is not stated in the rules, so
+  no course should list verbs yet; nouns can still make an ungrammatical line where a construction's noun is fixed (a
+  light verb's noun: riwāyat qil- "tell" given another noun: siŋil qildilar) or where a clitic's `on` admits a host it should not (the
+  ezafe on a Turkic noun: aṭ-i kahf). Both are the rules' to state, never the composer's to special-case: REVIEW.
+- The composer now also leaves out a sentence that says what a gate sentence says (ADR 0173 `gate.seen`, the same
+  comparison: `nabu.compiler.gates.gate_texts`, `says`); with nouns swapped, some would.
+- The transformation card marks the word to change at a place the composed sentence changed, where its lexeme
+  stands more than once.
+- A transformation types only what its change makes and is given the rest, as a word built from its parts is (ADR
+  0152): the planner treats both alike (`PART_TYPED`). Neither takes a sentence's typing slot; both wait while a
+  sentence could still take one, and they share one slot of their own a session. With nouns swapped, nearly every
+  sentence had a transformation bringing in a new noun. Transformations then took the typing slots (a simulated month
+  of chg: 45 of them, no typed translation, no gate card). With the change: 9, and five gates.

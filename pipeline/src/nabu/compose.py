@@ -2,11 +2,14 @@
 sentences"; the owner's rulings of 2026-12-07 and 2026-12-08).
 
 A composed sentence is a course sentence with one word put in another's place, its head made again
-by the one merge across words: a subject swapped (män kättim → ular kättilär). Core does it all
-(core-cli `find-heads` for the relations, `phrase-swaps` for each lexeme that can stand in the
-word's place and the phrase the merge then makes, `spell` for each word that changed); this module
-puts the spelled words back into the sentence's text and says what a learner would need to have
-been taught at the sentence's place. Its accept set is the sentence and its variants (core-cli
+by the one merge across words: a subject swapped (män kättim → ular kättilär), or, where the
+course lists its part of speech (`lexicalSwaps`), a word's lexeme put for another of another
+meaning (man kitābni oqudum → man atni oqudum). Core does it all (core-cli `find-heads` for the
+relations, `phrase-swaps` for each lexeme that can stand in a dependent's place, `phrase-puts`
+for each lexeme tried in a word's, and the phrase the merge then makes, `spell` for each word that
+changed); this module picks which lexemes a word tries (`candidates`), puts the spelled words
+back into the sentence's text and says what a learner would need to have been taught at the
+sentence's place. Its accept set is the sentence and its variants (core-cli
 `phrase-variants`: the subject left out, an ending left unmarked, by language.yaml's `drop` and
 `unmarked`), which the compiler also asks of every authored sentence's `reverse`
 (`grading.variant-missing`). Nothing here realises, spells or matches. A composed sentence is
@@ -15,6 +18,7 @@ grammatical by the rules; whether it is sensible is not asked (absurd ones are w
 
 from __future__ import annotations
 
+import hashlib
 import unicodedata
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping, Sequence
@@ -28,7 +32,7 @@ from nabu.corecli import CoreCli
 from nabu.forms import Site, TokenReport, language_args
 from nabu.heads import FormHeads, find, word_of
 from nabu.schema import OrthographyProfile
-from nabu.schema.models import BundleLexicon, BundleUnit
+from nabu.schema.models import BundleLexicon, BundleUnit, LexicalSwaps
 from nabu.schemes import schemes
 
 
@@ -260,6 +264,25 @@ def variants(
     return out
 
 
+def candidates(
+    item: str, n: int, base: str, pos: str, lexicon: BundleLexicon, known: Collection[str]
+) -> list[str]:
+    """The lexemes word `n` of sentence `item` tries in its base's place (a lexical swap): those of
+    `pos` its sentence's place has taught (`known`), neither closed-class nor zero nor the base,
+    in an order fixed by the sentence, the word and the lexeme (a hash: the same in every build and
+    orthography, and no lexeme favoured everywhere). Core decides which of them the word takes."""
+    out = [
+        str(x.id)
+        for x in lexicon.lexemes
+        if str(x.pos) == pos
+        and str(x.id) != base
+        and str(x.id) in known
+        and not x.closed
+        and not x.zero
+    ]
+    return sorted(out, key=lambda x: hashlib.sha256(f"{item}|{n}|{x}".encode()).hexdigest())
+
+
 def compose(
     report: TokenReport,
     units: Sequence[BundleUnit],
@@ -268,9 +291,11 @@ def compose(
     profiles: Mapping[str, OrthographyProfile],
     cli: CoreCli,
     forms: Sequence[FormHeads] | None = None,
+    lexical: LexicalSwaps | None = None,
 ) -> list[Composed]:
     """Every sentence of the course in `orth` with each found dependent swapped (`find-heads`,
-    then `phrase-swaps`), spelled. Story lines are left as they are."""
+    then `phrase-swaps`), and each word of a part of speech `lexical` lists given other lexemes
+    (`phrase-puts`, at most `lexical.each` a word), spelled. Story lines are left as they are."""
     heads = list(find(report, orth, cli) if forms is None else forms)
     texts = _texts(units, orth)
     written = {"".join(t for _, t in tokens): sid for sid, tokens in texts.items()}
@@ -289,26 +314,55 @@ def compose(
             course.setdefault(lexeme_key(site.merged or site.written), Counter())[
                 (site.surface, readings)
             ] += 1
+    pos_of = {str(x.id): str(x.pos) for x in lexicon.lexemes if x.pos is not None}
+    swap_pos: set[str] = {str(p) for p in lexical.pos} if lexical is not None else set()
+    each = (lexical.each or 1) if lexical is not None else 0
+    # Tried per word: enough that `each` survive what the merge refuses.
+    tried = 4 * each
     asks: list[tuple[FormHeads, int, dict[str, Any]]] = []
     for f in heads:
-        if f.error is not None or not f.found or f.item not in texts:
+        if f.error is not None or f.item not in texts:
             continue
         words = phrase_words(f)
         for r in f.found:
             ask = {"op": "phrase-swaps", **source, "words": words, "n": r.n, "spellings": False}
             asks.append((f, r.n, ask))
+        if not swap_pos:
+            continue
+        _node, known = taught.get(f.item, ("", set()))
+        for w in words:
+            n = int(w["n"])
+            base = next((str(x["lexeme"]) for x in w["lexemes"] if x.get("base")), None)
+            if base is None and len(w["lexemes"]) == 1:
+                base = str(w["lexemes"][0]["lexeme"])
+            pos = None if base is None else pos_of.get(base)
+            if base is None or pos not in swap_pos:
+                continue
+            assert pos is not None
+            tries = candidates(f.item, n, base, pos, lexicon, known)[:tried]
+            if tries:
+                ask = {
+                    "op": "phrase-puts",
+                    **source,
+                    "words": words,
+                    "n": n,
+                    "lexemes": tries,
+                    "spellings": False,
+                }
+                asks.append((f, n, ask))
     swapped = cli.batch([a for _, _, a in asks])
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
     pending: list[tuple[FormHeads, int, str, str, list[dict[str, Any]], list[dict[str, Any]]]] = []
     spells: list[dict[str, Any]] = []
-    for (f, n, _), result in zip(asks, swapped, strict=True):
+    for (f, n, ask), result in zip(asks, swapped, strict=True):
         if not result["ok"]:
             continue
         base = next(
             (str(w["lexeme"]) for w in word_of(n, f.sites[n - 1])["lexemes"] if w.get("base")),
             str(word_of(n, f.sites[n - 1])["lexemes"][0]["lexeme"]),
         )
-        for swap in result["value"]:
+        found = result["value"] if ask["op"] != "phrase-puts" else result["value"][:each]
+        for swap in found:
             changed = [w for w in swap["words"] if w["n"] == n or w["added"] or w["removed"]]
             pending.append((f, n, base, str(swap["lexeme"]), changed, swap["words"]))
             for w in changed:

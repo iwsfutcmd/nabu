@@ -253,6 +253,14 @@ question word has no -mu). -mu takes the place of a predicate's -dur (S 4.2, p. 
 names `lexeme:q`, so a composed sentence about a third person writes mullāmu, never mullā·durmu. A verb's -dur
 (`p3.dur`) keeps it (ḫwāhlaydurmu, S 5.2.3).
 
+Since 2026-12-14 a noun may also be given another lexeme (course.yaml `lexicalSwaps: {pos: [NOUN], each: 1}`, the ADR
+0171 amendment, Proposed): män pičaqni ačamän becomes män inini ačamän, the -ni made again by the merge on the new stem.
+Core takes a noun of the same values of its own and another gloss (`putsAt`; docs/rules/chg-phrases.md, "A noun put in
+another's place"), tried among the nouns taught at the sentence's place in a hashed order. Meaning is not checked. Two
+kinds of line come out ungrammatical, and both are the rules' to state (REVIEW): a light verb's noun given another
+(riwāyat qil- "tell" becomes siŋil qil-), and the ezafe on a Turkic noun put for a Persian or Arabic one (aṣḥāb-i kahf
+becomes aṭ-i kahf): the ezafe's `on` does not yet say which words take it.
+
 ## Accept sets by rule (2026-12-08)
 
 Step 3 of recombination. What the subject rules leave open is data in language.yaml (`drop`, `unmarked` on a part of

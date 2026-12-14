@@ -107,6 +107,18 @@ merge does not join yet. Each row is a course sentence, its subject found by the
 | s.cf01.2: a predicate's copula | <bdi lang="chg" dir="rtl">بیز اینیمیز</bdi> biz inimiz<br><bdi lang="chg" dir="rtl">بیزلار اینیمیز</bdi> bizlär inimiz<br><bdi lang="chg" dir="rtl">سن اینیسن</bdi> sän inisän<br><bdi lang="chg" dir="rtl">سیز اینیسیز</bdi> siz inisiz<br><bdi lang="chg" dir="rtl">سیزلار اینیسیزلار</bdi> sizlär inisizlär<br><bdi lang="chg" dir="rtl">اول اینی‌دور</bdi> ul ini·dur<br><bdi lang="chg" dir="rtl">اولار اینی‌دورلار</bdi> ular ini·durlar |
 | s.09.9: a reflexive: no swap | none |
 
+## A noun put in another's place
+
+A composed sentence may also put another lexeme in a noun's place (core `putsAt`, ADR 0171 amendment): one of the same
+part of speech, the same values of its own and another meaning, its merged lexemes kept, and the one merge makes the
+word again (the allomorphs follow the new stem). A lexeme of another part of speech, or the word's own, is passed over.
+Each row is a course sentence, the noun at the place named, and the lexemes offered.
+
+| sentence | offered | the puts |
+|---|---|---|
+| s.cf05.1: an object with -ni | `kitab`, `at.name`, `kat`, `pichaq` | <bdi lang="chg" dir="rtl">من کتابنی اچامن</bdi> män kitābni ačamän<br><bdi lang="chg" dir="rtl">من آتنی اچامن</bdi> män atni ačamän |
+| s.09.9: a possessed object | `pichaq`, `at.name` | <bdi lang="chg" dir="rtl">اول اوز پچاقینی اوقودی</bdi> ul öz pičaqini oqudi<br><bdi lang="chg" dir="rtl">اول اوز آتینی اوقودی</bdi> ul öz atini oqudi |
+
 ## Left out, left unmarked
 
 What the prompt does not decide, the learner may choose (ADR 0085): the subject rules say what a sentence may leave out

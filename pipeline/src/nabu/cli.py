@@ -642,7 +642,8 @@ def compose_command(
     course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
 ) -> None:
     """Sentences composed from the course's own (recombination, step 2): each sentence whose
-    subject the merge finds (`nabu heads`) with every lexeme that may stand in its place, its head
+    subject the merge finds (`nabu heads`) with every lexeme that may stand in its place, and each
+    word of a part of speech the course lists (`lexicalSwaps`) with the lexemes it takes, its head
     made again by the merge across words and each changed word spelled by core. Each is listed with
     the lexemes it needs that the course has not taught at the sentence's place. In the course's
     first orthography; story lines are left as they are. Nothing is written."""
@@ -660,7 +661,15 @@ def compose_command(
             typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
         orth = compiled.orthographies[0]
-        made = compose(compiled.tokens, compiled.units, compiled.lexicon, orth, profiles, cli)
+        made = compose(
+            compiled.tokens,
+            compiled.units,
+            compiled.lexicon,
+            orth,
+            profiles,
+            cli,
+            lexical=compiled.course.lexicalSwaps,
+        )
     for line in format_report(made):
         typer.echo(line)
 

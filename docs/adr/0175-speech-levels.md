@@ -1,6 +1,6 @@
 # 0175. Speech levels: Javanese's four, every sentence in the levels it is said in, and the prompt that names them
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-14: "accept both")
 - Date: 2026-12-13
 - Builds on: [ADR 0145](0145-lexical-model.md) (concepts and scopes: "all Javanese register is at the concept
   level"), [ADR 0147](0147-underspecification.md) (a tag names what the answer must say and the prompt leaves

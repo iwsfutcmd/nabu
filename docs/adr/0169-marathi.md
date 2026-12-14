@@ -96,8 +96,10 @@ spellings are Claude's knowledge of the standard language, checked against the g
    correspondences: a typed word with the other one is an orthographic miss, and the word's spelling a leftover. The
    vowel signs are read as units of their own for it (`sound.splits`, a new optional key of the sound statement:
    Unicode clusters a sign with its consonant). श and ष are not stated until someone who knows is sure.
-2. The transcription: ISO 15919 as said (no unspoken schwa, ṁ for the anusvara) or letter by letter (mulagā)? Or a
-   popular romanization learners meet on signs and in chat (mulga, karto)?
+2. The transcription: answered (the owner, 2026-12-13: "I agree on 15919 as said"). ISO 15919 as the word is said,
+   as built (no unspoken schwa, ṁ for the anusvara: mulgā, karto), not letter by letter (mulagā) nor a popular
+   romanization (mulga). Its i/ī and u/ū follow the spelling (pāṇī, gurū), length
+   specified though it is not contrastive (question 1; the owner, 2026-12-13: "with length specified").
 3. -ला on a person who is the object (मी राहुलला पाहिले) and the compound tenses (करत होतो, केले आहे) are not taught
    yet: which first?
 4. A voice: answered (the owner, 2026-12-03): OmniVoice's designed voices, above.

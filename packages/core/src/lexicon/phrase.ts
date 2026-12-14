@@ -615,6 +615,36 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
   return ok(out);
 };
 
+/**
+ * The phrases made by putting each of `lexemes` in word `n`'s place (ADR 0171 amendment: a lexical swap, man kitābni
+ * oqudum → man atni oqudum): another lexeme of the base's part of speech with the same values of its own (a noun with
+ * none beside a noun with none; never a classifier for a noun, NounType=Clf) and another meaning (a lexeme with the
+ * base's glosses is the same sentence: `phraseVariants` takes it). The word keeps its other lexemes (its case, its
+ * owner's person, its plural), and the one merge makes the word and the phrase again; a lexeme the merge refuses there
+ * is left out. Which lexemes to try is the caller's (what the sentence's place has taught). In the order given. The
+ * words are a phrase whole, with their relations.
+ */
+export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, lexemes: readonly string[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
+  const made = realisePhrase(lang, words, options);
+  if (!made.ok) return made;
+  const word = words.find((w) => w.n === n);
+  const base = word === undefined ? undefined : baseOf(word);
+  const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
+  if (word === undefined || base === undefined || entry === undefined || entry.pos === undefined) return ok([]);
+  const ownOf = (l: Lexeme): string => JSON.stringify(Object.entries(lang.own.get(l.id) ?? l.feats ?? {}).sort());
+  const glossOf = (l: Lexeme): string => JSON.stringify(Object.entries((l.gloss as Readonly<Record<string, unknown>> | undefined) ?? {}).sort());
+  const out: PhraseSwap[] = [];
+  for (const id of [...new Set(lexemes.map(lexemeId))]) {
+    const other = lang.lexemes.get(id);
+    if (other === undefined || id === entry.id || other.pos !== entry.pos || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
+    const put = { ...base, lexeme: id };
+    const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
+    const r = realisePhrase(lang, swapped, options);
+    if (r.ok) out.push({ lexeme: id, words: r.value });
+  }
+  return ok(out);
+};
+
 /** A phrase as its host's rules also let it be said: words left out (`drop`), values left unmarked (`unmarked`), or a word put for another of the same grammar and meaning. */
 export interface PhraseVariant {
   /** The words that stand, in the phrase's order, as the merge makes them. */

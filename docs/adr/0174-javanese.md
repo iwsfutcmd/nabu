@@ -1,6 +1,6 @@
 # 0174. Javanese: aksara Jawa (Simplified) and PUJL Latin, words marked in the source and never shown
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-14: "accept both")
 - Date: 2026-12-13
 - The owner asked for "a new Javanese course, built from the ground up" with a closed-first track and the main one,
   built for ADRs 0171, 0172 and 0173, every speech level, aksara Jawa and Latin, and a script track that teaches

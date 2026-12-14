@@ -5,7 +5,8 @@ from __future__ import annotations
 
 import yaml
 
-from nabu.compose import Composed, add_to_reverse, compose, respell
+from nabu.compiler.gates import gate_texts, says
+from nabu.compose import Composed, add_to_reverse, candidates, compose, respell
 
 from .conftest import CoreCli, compiled_course
 
@@ -106,3 +107,35 @@ def test_composed_sentences_ship_in_their_units(core_cli: CoreCli) -> None:
     assert not any(
         c.from_ == "s.04.1" and str(c.swap.lexeme) == "lexeme:bizlar" for c in composed.values()
     )
+
+
+def test_a_noun_given_another_lexeme_ships(core_cli: CoreCli) -> None:
+    # chg lists nouns (course.yaml `lexicalSwaps`): män pičaqni ačamän (s.cf05.1) puts ini for
+    # pičaq, its -ni kept and made again by the merge; only that word changed.
+    _diags, compiled = compiled_course(core_cli, "chg")
+    assert compiled is not None
+    composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
+    ini = composed["s.cf05.1.c2-ini"]
+    assert (str(ini.swap.replaced), str(ini.swap.lexeme)) == ("lexeme:pichaq", "lexeme:ini")
+    form = ini.forms["chg-Arab/standard"]
+    assert "".join(t.surface for t in form.text.tokens) == "من اینینی اچامن."
+    assert form.changed == [2]
+    # No composed sentence says what a gate sentence says (`gate.seen`).
+    gated = gate_texts(compiled.units)
+    assert gated
+    for c in composed.values():
+        for f in c.forms.values():
+            said = says(f.model_dump(mode="json", by_alias=True, exclude_none=True)["text"])
+            assert said not in gated, c.id
+
+
+def test_candidates_are_taught_open_and_in_a_fixed_order(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "chg")
+    assert compiled is not None
+    nouns = {str(x.id) for x in compiled.lexicon.lexemes if str(x.pos) == "NOUN"}
+    known = sorted(nouns)[:40]
+    got = candidates("s.x", 2, known[0], "NOUN", compiled.lexicon, known)
+    assert known[0] not in got and set(got) <= set(known[1:])
+    assert got == candidates("s.x", 2, known[0], "NOUN", compiled.lexicon, list(reversed(known)))
+    # Another sentence or word tries them in another order.
+    assert got != candidates("s.y", 2, known[0], "NOUN", compiled.lexicon, known)
