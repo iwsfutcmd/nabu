@@ -55,3 +55,10 @@ layout: { vertical: none }
 spell:
   from: lexical
   rules: []
+# What the speech service scores (ADR 0116). REVIEW: per-language choices, to revisit with recorded learners.
+# Nothing yet: Whisper's Javanese is too weak to grade a learner by (it failed the course's own clips, ADR 0174), and
+# eSpeak NG has no Javanese. Its Indonesian reads PUJL's letters near enough to time the clips' words by forced
+# alignment (`nabu audio align`), never to score a learner's phones: it says a where Javanese says [ɔ].
+speech:
+  tiers: []
+  phones: { voice: id }

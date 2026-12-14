@@ -984,7 +984,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - courses/jv is Javanese as Yogyakarta and Surakarta speak it (jv-Java-ID) for English speakers, A1 to early A2, in
   every speech level; the brief is courses/jv/README.md, the rules docs/rules/jv.md and jv-closed.md. Facts from
   Wedhawati et al. (2001), Robson & Wibisono (2002: every word's level), Robson (1992), Horne (1961), the PUJL (2011)
-  and KAJ (2021); notes and the generator in `nabu/notes/jv/`. Every sentence is an LLM's draft (REVIEW). No audio yet.
+  and KAJ (2021); notes and the generator in `nabu/notes/jv/`. Every sentence is an LLM's draft (REVIEW).
+- The voice (ADR 0174, answer 3; the owner, 2026-12-14, over OmniVoice, which said an open final a as [a]): MMS-TTS's
+  Javanese (provider `mms`, a pinned facebook/mms-tts-<iso> checkpoint, CC-BY-NC-4.0), one voice, reading the Latin
+  with é and è given as e (`mms_text`). `nabu audio generate ../courses/jv` (speech group; CPU is enough), then
+  `nabu audio align` (eSpeak NG's Indonesian phones: jv-Latn/pujl's `speech.phones`; eSpeak has no Javanese). No
+  round trip (Whisper's Javanese cannot judge it); every clip awaits a listener in the audio check.
 - Two orthographies, every sentence pinned in both: jv-Java/simplified (first), aksara Jawa as KAJ's Simplified and
   the owner's transliterator (transliterasi-jawa) write it, in Noto Sans Javanese, each token's PUJL pinned as word
   ruby (scheme `pujl`); and jv-Latn/pujl. The aksara source writes U+200B between words (`segmentation.wordMark`): the

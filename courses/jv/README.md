@@ -148,6 +148,10 @@ sentence, as a lesson's; `llm:claude@jv-gates-v1`, status draft).
 
 ## Audio
 
-None yet: the course's `facets` leave out listening and speaking until a voice is cast (ADR 0174, question 3).
-MMS-TTS's Javanese (`facebook/mms-tts-jav`) is a model of the language; OmniVoice could clone a Javanese speaker.
-Clips would be made on a GPU (Kaggle, or Modal), from the Latin, as `nabu audio generate ../courses/jv`.
+One voice, MMS-TTS's Javanese (`facebook/mms-tts-jav`, pinned; CC-BY-NC-4.0), chosen by the owner after two rounds
+of blind listening (ADR 0174, answer 3): only it said an open final a as [ɔ]. It reads the Latin; its vocabulary has
+no é or è, so it is given e, and which e it says is its own guess. It reads every line, a woman's too (ADR 0078).
+After changing a sentence: `cd pipeline && uv run nabu audio generate ../courses/jv` (the speech group; a few
+minutes on a CPU), `uv run nabu audio align ../courses/jv` (word timings, by eSpeak NG's Indonesian phones), then
+`pnpm bundles`. No round trip: Whisper's Javanese is too weak to judge a clip. Every clip awaits a listener in the
+audio check (`#/jv/jv-Latn.pujl/audio`, debug mode).

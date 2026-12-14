@@ -197,8 +197,8 @@ def _strings(data: object) -> set[str]:
 def unit_assets(unit: BundleUnit, compiled: Compiled) -> list[str]:
     """The media a unit's items use (Phase 10 per-unit downloads): the pictures of the lexemes it
     names, and the bundled clips of every item id it names (its sentences, drills and story
-    lines, and the lexemes its nodes and tokens name). An item another unit also uses is
-    included in each, so a downloaded unit never misses a clip."""
+    lines, the lexemes its nodes and tokens name and those they are made of). An item another
+    unit also uses is included in each, so a downloaded unit never misses a clip."""
     # Story lines are items by position ("<story>#<step>"), a string the unit itself never holds;
     # neither does it hold the key of a form one of its tokens writes.
     items = list(iter_items(Content([unit])))
@@ -216,9 +216,20 @@ def unit_assets(unit: BundleUnit, compiled: Compiled) -> list[str]:
         for lexeme in compiled.lexicon.lexemes
         if lexeme.image is not None and str(lexeme.id) in named and lexeme.image in compiled.images
     }
+    # The gloss dialog lists what a word's lexemes are made of (ADR 0163): the clip of a part no
+    # unit names itself (jv's nuwun of matur nuwun) comes with each unit naming a lexeme it is
+    # part of. Not its picture: the dialog shows none.
+    parts = {str(x.id): [str(m) for m in x.madeOf or []] for x in compiled.lexicon.lexemes}
+    voiced = set(named)
+    todo = list(named & parts.keys())
+    while todo:
+        for part in parts.get(todo.pop(), []):
+            if part not in voiced:
+                voiced.add(part)
+                todo.append(part)
     clips = {
         clip.path
-        for item in sorted(named & compiled.audio_items.keys())
+        for item in sorted(voiced & compiled.audio_items.keys())
         for clip in compiled.audio_items[item].values()
         if clip.path in compiled.audio_files
     }

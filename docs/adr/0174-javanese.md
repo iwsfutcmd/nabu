@@ -12,7 +12,8 @@
   twelve stories), an alphabet track of ten lessons (33 letters and signs, then the 22 pasangan); 448 lexemes. The
   suffixes (u13, u14, cf12) were added the same day, at the owner's word ("You should model the suffixes. That's
   important"). Every
-  sentence, story line and lexeme is an LLM's draft awaiting a reviewer who speaks Javanese. No audio yet (below). The
+  sentence, story line and lexeme is an LLM's draft awaiting a reviewer who speaks Javanese. Audio: MMS-TTS (below,
+  answer 3; 2026-12-14). The
   speech levels are [ADR 0175](0175-speech-levels.md).
 
 ## Context
@@ -184,7 +185,8 @@ speakers, in two orthographies, aksara first.**
   alone; core's templates read the letters it lists, unchanged.
 - <T> renders a token as its own run where it must (ruby, a tap, a mark): there a word's last pangkon cannot take the
   next word's first letter as its pasangan, and the word shows its pangkon. Plain text keeps the joins.
-- No clips: the course's `facets` leave out listening and speaking until a voice is cast (question 3).
+- No clips at first: the course's `facets` left out listening and speaking until a voice was cast (question 3; MMS
+  since 2026-12-14).
 - A Javanese a word-finally, and before such an a, is said [ɔ]: the Latin's one correspondence states the first and
   leaves the second for a reviewer (a correspondence reads the next letter, not the next syllable).
 
@@ -219,8 +221,24 @@ speakers, in two orthographies, aksara first.**
    jv) cloning a woman and a man of OpenSLR 41 (Javanese, CC BY-SA 4.0). Whisper's round trip (as jw: its Javanese is
    weak) gives a mean CER of 0.23 for MMS, 0.15 and 0.13 for OmniVoice's woman and man; but Whisper writes the [ɔ] of
    an open final a as o (Dino, Puniko, kulo), which MMS says and the CER counts against it, while OmniVoice is
-   heard as Dina, Punika (an Indonesian-like [a]?). The ear decides: the course stays without clips until the
-   owner has listened and chosen.
+   heard as Dina, Punika (an Indonesian-like [a]?). The ear decides.
+
+   The owner listened blind (2026-12-14, the bench as an artifact: each sentence's three clips in random order,
+   right, passable or wrong, and whether a final a was [ɔ]): MMS 9 right, 2 passable, 1 wrong, the [ɔ] heard in all
+   five sentences that have one; OmniVoice's woman 8, 1, 3 (2 of 5), its man 5, 1, 6 (0 of 5). Every OmniVoice
+   clip judged wrong was a sentence whose open final a it said [a]. A second round (the library's
+   `nabu/notes/jv/voice-bench/round-2`) gave OmniVoice six more OpenSLR 41 speakers and the text respelled with -o
+   where Javanese says [ɔ] (apa as opo, the reference's transcript too): Whisper then heard o, as written, from every
+   speaker, and a from the same speakers given the spelling as it is. The spelling did it, not the speaker; the
+   owner: "that's just not reliable. I think we'll need MMS."
+
+   Built (2026-12-14): provider `mms` (nabu.audio.providers `MmsProvider`: a pinned facebook/mms-tts-<iso>
+   checkpoint, seeded, 0.15 s of silence before the speech, without which the first sound is clipped); one voice
+   reads every line (ADR 0078), the Latin, its é and è given as e (`mms_text`: a letter its vocabulary lacks is read
+   without its marks). Clips are CC-BY-NC-4.0, made without the round trip (`--no-check`: Whisper's Javanese cannot
+   judge them) and timed by forced alignment over eSpeak NG's Indonesian (jv-Latn/pujl's `speech.phones`: eSpeak NG
+   has no Javanese). Its quality is `good` (a model of the language, ADR 0091); every clip waits for a listener in
+   the audio check. The course's `facets` are all of them now.
 4. Dialects: "no, just standard, Central Javanese". No regional forms are accepted.
 5. The level card: "yes, that's a great idea". Built (template `level-change`, core `makeLevelChange`): a sentence
    of a node is shown in its levels with what it means, and the learner types the same line where it is right in

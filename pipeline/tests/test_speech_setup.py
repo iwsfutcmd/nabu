@@ -29,7 +29,8 @@ def test_each_orthography_says_what_it_is_scored_on() -> None:
     """The tiers the API offered from its own table before (fa, yue, uz, apc), and Spanish's
     words, which nothing offered: Whisper writes Spanish, and Slovak (ADR 0155). South
     Tyrolean is scored on nothing: Whisper writes Standard German, never the dialect (ADR
-    0156)."""
+    0156), and Javanese too: Whisper's is too weak (ADR 0174), its profile names only the phones
+    that time its clips."""
     tiers = {k: p.speech.tiers for k, p in profiles().items() if p.speech is not None}
     assert tiers == {
         "fa-Arab/standard": [1, 2],
@@ -41,6 +42,7 @@ def test_each_orthography_says_what_it_is_scored_on() -> None:
         "es-Latn/standard": [1],
         "sk-Latn/standard": [1],
         "bar-Latn/moser": [],
+        "jv-Latn/pujl": [],
     }
 
 
@@ -81,6 +83,8 @@ def test_expected_phones_come_from_the_profile_or_the_language() -> None:
     ps = profiles()
     assert espeak_voice_of(ps["apc-Arab/standard"], has) == "ar"
     assert espeak_voice_of(ps["fa-Arab/standard"], has) == "fa"
+    # eSpeak NG has no Javanese: the profile names its Indonesian, which reads PUJL's letters
+    assert espeak_voice_of(ps["jv-Latn/pujl"], has) == "id"
     yue = ps["yue-Hant-HK/standard"]
     assert yue.speech is not None and yue.speech.phones is not None
     assert yue.speech.phones.reading == "jyutping"

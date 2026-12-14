@@ -73,11 +73,20 @@ provenance:
   author: llm:claude@jv-draft-v1
   status: draft
 iPlusOne: 2
-facets:
-- recognize
-- produce
-- read-script
-- write-script
+# Audio (ADR 0174, answer 3): MMS-TTS's Javanese, chosen by the owner over OmniVoice cloning OpenSLR 41 speakers (two
+# rounds of blind listening, 2026-12-14: only MMS said an open-final a as [ɔ]). One voice reads every line, a woman's
+# too (ADR 0078). It reads the Latin; its vocabulary has no é or è, so it is given e (nabu.audio.providers
+# `mms_text`): which e it says is its own guess. The round trip is not run (`--no-check`): Whisper's Javanese is too
+# weak to judge it. REVIEW: every clip waits for a listener in the audio check (#/jv/jv-Latn.pujl/audio).
+audio:
+  voices:
+  - id: mms
+    provider: mms
+    voice: jav
+    model: facebook/mms-tts-jav@20b9afe52479f931f08bbdd9b737c4d9cd0bf764
+    orthography: jv-Latn/pujl
+    reading: text
+    license: CC-BY-NC-4.0
 wordParts: true
 # Sentences composed by the rules (ADR 0171, ADR 0174's answer 6): a subject pronoun swapped for another of its person,
 # its verb or adjective honouring it by its krama inggil or not (language.yaml `phrase`): kowé lunga becomes
