@@ -1992,6 +1992,157 @@ const mergeOf = (
 };
 
 /**
+ * A word of its own in a token and the bound lexemes merged onto it (`ontoWordsOf`), as a word to merge: each lexeme on
+ * the side of the word its `on.at` names, whatever its place in the token (merging is order-free), the word its base.
+ */
+const wordOnto = (lang: CompiledLanguage, given: readonly WrittenLexeme[], w: number, theirs: readonly number[]): { readonly word: readonly WrittenLexeme[]; readonly at: number } => {
+  const before = theirs.filter((k) => lang.lexemes.get(lexemeId((given[k] as WrittenLexeme).lexeme))?.on?.at === "before");
+  const after = theirs.filter((k) => !before.includes(k));
+  return { word: [...before.map((k) => given[k] as WrittenLexeme), { ...(given[w] as WrittenLexeme), base: true }, ...after.map((k) => given[k] as WrittenLexeme)], at: before.length };
+};
+
+/**
+ * In a language that merges lexemes, a token of several words (a base and words of their own written onto it: bar
+ * afn, af with the article's n; geat's, the verb with the clitic 's; mr राहुलची, the genitive -ची on its owner): a
+ * bound lexeme (an `on` and no part of speech of its own) may merge onto a word of its own in the token whose part of
+ * speech its `on` (or an `on.or`) names, in place of the base's word: af + der + ms + acc, the gender and the case
+ * the article's; rahul + obl.sg + ca + f + dir.sg, the second case -चा's. Order-free, as merging is (ADR 0158): every
+ * way of sharing such lexemes among the base's word and those words is merged (`mergeOf`, each word as a base with its
+ * lexemes), and the way taken is the one where every word merges, then the one that leaves the fewest values missing,
+ * then the one that moves the fewest lexemes off the base's word (chg's cop.pl beside the copula -dur stays the
+ * predicate's), then the one whose lexemes stand nearest their word on the side their `on.at` names (a tie the
+ * lexicon does not settle). Each moved lexeme's place, to its word's; none where the base's word takes them all.
+ */
+const ontoWordsOf = (lang: CompiledLanguage, given: readonly WrittenLexeme[], baseAt: number, options: RealiseOptions = {}): ReadonlyMap<number, number> => {
+  const lexemeAt = (k: number): Lexeme | undefined => lang.lexemes.get(lexemeId((given[k] as WrittenLexeme).lexeme));
+  const words = given.flatMap((_, k) => (k !== baseAt && lexemeAt(k)?.pos !== undefined ? [k] : []));
+  if (words.length === 0) return new Map();
+  // Each bound lexeme with the words of their own it may merge onto.
+  const hostsOf = new Map<number, readonly number[]>();
+  for (let k = 0; k < given.length; k++) {
+    const lexeme = k === baseAt ? undefined : lexemeAt(k);
+    if (lexeme?.on === undefined || lexeme.pos !== undefined) continue;
+    const conditions = [lexeme.on, ...(lexeme.on.or ?? [])];
+    const hosts = words.filter((j) => {
+      const pos = lexemeAt(j)?.pos;
+      return pos !== undefined && conditions.some((c) => c.pos?.includes(pos) === true);
+    });
+    if (hosts.length > 0) hostsOf.set(k, hosts);
+  }
+  if (hostsOf.size === 0 || hostsOf.size > 6) return new Map();
+  const movable = [...hostsOf.keys()];
+  const blocking = options.blocking !== false;
+  const unsaid = options.unsaid === true;
+  const baseWord = (moved: ReadonlySet<number>) => {
+    const places = given.flatMap((_, k) => (moved.has(k) ? [] : [k]));
+    return mergeOf(lang, places.map((k) => given[k] as WrittenLexeme), places.indexOf(baseAt), blocking, unsaid);
+  };
+  /** How far a lexeme stands from its word, on the side its `on.at` names (a lexeme on the other side, farther). */
+  const distance = (k: number, w: number): number => {
+    const side = lexemeAt(k)?.on?.at === "before" ? w - k : k - w;
+    return side > 0 ? side : given.length - side;
+  };
+  let best: { readonly onto: ReadonlyMap<number, number>; readonly score: readonly number[] } | undefined;
+  const choose = (i: number, onto: Map<number, number>): void => {
+    if (i < movable.length) {
+      const k = movable[i] as number;
+      choose(i + 1, onto);
+      for (const w of hostsOf.get(k) ?? []) {
+        onto.set(k, w);
+        choose(i + 1, onto);
+        onto.delete(k);
+      }
+      return;
+    }
+    if (onto.size === 0) return;
+    const base = baseWord(new Set(onto.keys()));
+    if (!base.ok) return;
+    let missing = base.value.missing?.length ?? 0;
+    for (const w of new Set(onto.values())) {
+      const { word, at } = wordOnto(lang, given, w, [...onto].flatMap(([k, h]) => (h === w ? [k] : [])));
+      const merged = mergeOf(lang, word, at, blocking, unsaid);
+      if (!merged.ok) return;
+      missing += merged.value.missing?.length ?? 0;
+    }
+    const score = [missing, onto.size, [...onto].reduce((sum, [k, w]) => sum + distance(k, w), 0)];
+    const j = best === undefined ? -1 : score.findIndex((x, n) => x !== best?.score[n]);
+    if (best === undefined || (j >= 0 && (score[j] as number) < (best.score[j] as number))) best = { onto: new Map(onto), score };
+  };
+  choose(0, new Map());
+  if (best === undefined) return new Map();
+  // Moving nothing beats every way that moves something and leaves as much missing or more.
+  const whole = baseWord(new Set());
+  if (whole.ok && (whole.value.missing?.length ?? 0) <= (best.score[0] as number)) return new Map();
+  return best.onto;
+};
+
+/**
+ * Where each lexeme of a token merges (`ontoWordsOf`): for each place, the place of the word of its own it merges onto,
+ * or undefined where it is the base's (or a word itself). What the compiler folds a token by (core-cli `token-hosts`).
+ */
+export const tokenHosts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], options: RealiseOptions = {}): readonly (number | undefined)[] => {
+  const baseAt = given.findIndex((w) => w.base === true);
+  const onto = lang.declared.requires === undefined || given.length < 3 || baseAt < 0 ? new Map<number, number>() : ontoWordsOf(lang, given, baseAt, options);
+  return given.map((_, k) => onto.get(k));
+};
+
+/**
+ * A token whose words of their own take bound lexemes (`ontoWordsOf`): each such word merged with its lexemes as a base
+ * is (`mergeOf`: what it requires, what it is refused), standing in the values they bring, then the token realised with
+ * those lexemes in their word; they write nothing apart from it (the word is realised in its cell: ची is -चा's form for
+ * a feminine owned thing). A word of its own that merges onto nothing (no `on`: bar's 's) stands outside the lexemes
+ * the base's word takes on its side, as it is written. Its `morphs` list them unwritten beside their word, its
+ * `missing` what any word lacks.
+ */
+const ontoWords = (lang: CompiledLanguage, given: readonly WrittenLexeme[], onto: ReadonlyMap<number, number>, options: RealiseOptions): Result<Realisation, RealiseError> => {
+  const words = new Map<number, WrittenLexeme>();
+  const missing: string[] = [];
+  const theirs = (w: number): number[] => [...onto].flatMap(([k, h]) => (h === w ? [k] : []));
+  for (const w of new Set(onto.values())) {
+    const { word, at } = wordOnto(lang, given, w, theirs(w));
+    const merging = mergeOf(lang, word, at, options.blocking !== false, options.unsaid === true);
+    if (!merging.ok) return merging;
+    missing.push(...(merging.value.missing ?? []));
+    const own = given[w] as WrittenLexeme;
+    words.set(w, { lexeme: own.lexeme, feats: { ...(own.feats ?? {}), ...(merging.value.merged?.brought ?? {}) } });
+  }
+  const baseAt = given.findIndex((g) => g.base === true);
+  const kept = given.flatMap((_, k) => (onto.has(k) ? [] : [k]));
+  const unmerging = (k: number): boolean => words.has(k) && lang.lexemes.get(lexemeId((given[k] as WrittenLexeme).lexeme))?.on === undefined;
+  const side = (places: readonly number[], outer: "start" | "end"): number[] => {
+    const inner = places.filter((k) => !unmerging(k));
+    const outside = places.filter(unmerging);
+    return outer === "start" ? [...outside, ...inner] : [...inner, ...outside];
+  };
+  const order = [...side(kept.filter((k) => k < baseAt), "start"), baseAt, ...side(kept.filter((k) => k > baseAt), "end")];
+  const made = realiseToken(
+    lang,
+    order.map((k) => words.get(k) ?? (given[k] as WrittenLexeme)),
+    options,
+  );
+  if (!made.ok) return made;
+  let morphs = made.value.morphs;
+  if (morphs !== undefined) {
+    const spliced: Morph[] = [];
+    const placed = new Set<number>();
+    const before = (k: number): boolean => lang.lexemes.get(lexemeId((given[k] as WrittenLexeme).lexeme))?.on?.at === "before";
+    const unwritten = (places: readonly number[]): Morph[] => places.map((k) => ({ lexeme: lexemeId((given[k] as WrittenLexeme).lexeme), written: false }));
+    for (const m of morphs) {
+      const w = [...words.keys()].find((k) => !placed.has(k) && lexemeId((given[k] as WrittenLexeme).lexeme) === m.lexeme);
+      if (w === undefined) {
+        spliced.push(m);
+        continue;
+      }
+      placed.add(w);
+      spliced.push(...unwritten(theirs(w).filter(before)), m, ...unwritten(theirs(w).filter((k) => !before(k))));
+    }
+    morphs = spliced;
+  }
+  const lacking = [...new Set([...(made.value.missing ?? []), ...missing])];
+  return ok({ ...made.value, ...(morphs !== undefined && { morphs }), ...(lacking.length > 0 && { missing: lacking }) });
+};
+
+/**
  * A token realised: its base lexeme in its cell, the token's other lexemes in their allomorphs, each
  * joined at a boundary, then the rewrite rules over the whole. Allomorphs are chosen twice over, so
  * each sees the others' choices: the lexemes after the base by what they follow and what stands after
@@ -2015,6 +2166,10 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   const phrase = lang.lexemes.get(lexemeId((given[baseAt] as WrittenLexeme).lexeme));
   const parts = phrase === undefined ? undefined : lang.composites.get(phrase.id)?.phrase;
   if (phrase !== undefined && parts !== undefined) return phraseOfParts(lang, given, baseAt, phrase, parts, options);
+  if (lang.declared.requires !== undefined && given.length > 2) {
+    const onto = ontoWordsOf(lang, given, baseAt, options);
+    if (onto.size > 0) return ontoWords(lang, given, onto, options);
+  }
   const written = lang.declared.requires === undefined ? given : inMergeOrder(lang, given, baseAt);
   const base = written[baseAt] as WrittenLexeme;
   // What follows the base in the token, each lexeme in its own form, for a form of the base with

@@ -124,7 +124,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos hattn Sie gearn?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: hattn, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: hattn, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}]
       reverse: Wos hattn Sie gearn
   translations:
     en: What would you like?
@@ -183,7 +183,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos tatsch du gearn essn?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: tatsch, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: tatsch, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
       reverse: Wos tatsch du gearn essn
   translations:
     en: What would you like to eat?
@@ -205,7 +205,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des tat mir gfolln.
-      tokens: [{surface: Des, lexeme: des}, {surface: tat, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: gfolln, lexemes: [{lexeme: gfolln, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: tat, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: gfolln, lexemes: [{lexeme: gfolln, base: true}, {lexeme: inf}]}]
       reverse: Des tat mir gfolln
   translations:
     en: |-
@@ -319,7 +319,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Wos mochn mir do?
-          tokens: [{surface: Wos, lexeme: wos}, {surface: mochn, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: do, lexeme: do}]
+          tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: mochn, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: do, lexeme: do}]
       translations:
         en: What do we do there?
   - line:
@@ -335,7 +335,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß enk! Wos wellts es?
-          tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexemes: [{lexeme: griaß-enk, base: true}, {lexeme: acc}]}, {surface: Wos, lexeme: wos}, {surface: wellts, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}]
+          tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexemes: [{lexeme: griaß-enk, base: true}, {lexeme: acc}]}, {surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: wellts, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}]
       translations:
         en: Hello, everyone! What would you like?
   - line:
@@ -384,7 +384,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Mir a! Des isch a schians Fescht.
-          tokens: [{surface: Mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexeme: a.auch}, {surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: schians, lexemes: [{lexeme: schian, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexeme: a.auch}, {surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: schians, lexemes: [{lexeme: schian, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Me too! This is a lovely party.
   - line:

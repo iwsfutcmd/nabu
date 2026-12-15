@@ -287,6 +287,17 @@ _LINTS = [
         "to look at (docs/rules/chg.md); never a rule bent to fit one token.",
     ),
     Lint(
+        "form.incomplete",
+        "error",
+        3,
+        "In a language that merges lexemes (its `requires`), a token leaves a requirement unmet: a "
+        "feature its base's category, its own entry or one of its lexemes requires that no lexeme "
+        "of it brings, or a value a lexeme's `on` waits for (ADR 0158: core's `missing`). A token "
+        "of one lexeme is held to it as any other (es hora, a noun, with no number); a phrase's "
+        "token, one word of it, is not asked. List the lexemes that bring it, or, for a word "
+        "that never inflects, give its entry `requires: []`.",
+    ),
+    Lint(
         "form.pinned-differs",
         "error",
         3,
@@ -374,10 +385,12 @@ _LINTS = [
         "token.chosen-value",
         "error",
         3,
-        "In a language that merges lexemes, a token's base chooses a value that a bound lexeme of"
-        " the language brings onto its part of speech: list that lexeme in the token instead"
-        " (ADR 0158). Values its entry chooses or has of itself, another lexeme of the token"
-        " brings, a pronoun's, a demonstrative's and a phrase lexeme's are not asked about.",
+        "In a language that merges lexemes, a lexeme of a token (its base, or a word of its own"
+        " written onto it: bar's clitic 's, mr's genitive -चा) chooses a value that a bound lexeme"
+        " of the language brings onto its part of speech: list that lexeme in the token instead"
+        " (ADR 0158), after the word it merges onto. A pronoun is asked like any word (the owner,"
+        " 2026-12-08). Values its entry chooses or has of itself, a lexeme merged onto the same"
+        " word brings, a demonstrative's and a phrase lexeme's are not asked about.",
     ),
     Lint(
         "curriculum.introduced-late",

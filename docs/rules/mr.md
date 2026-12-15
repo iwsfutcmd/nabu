@@ -63,7 +63,10 @@ order the rules read them, each with its condition.
 - **The postpositions** -ला, -त, -ने, -चा, -वर, -मध्ये, -साठी, -कडे, -तून, -पासून, -पर्यंत, -बरोबर, -जवळ, -समोर,
   -मागे, -खाली are clitics (`clitic: true`) on the oblique (`on: {has: {Case: Obl}}`), written joined: words of
   their own (ADP) that bring no value (ADR 0166). -ला is -ना and -ने -नी after the plural's -आं. -चा agrees with
-  the noun it qualifies: its token chooses that gender, number and case, and its forms are listed (-ची, -चे, -च्या).
+  the noun it qualifies, and its forms are listed (-ची, -चे, -च्या). Since 2026-12-15 (issue #17) the agreement is
+  merged, never chosen: the token lists a gender zero and `dir.sg` or `dir.pl` after -चा (गणपतीची: गणपती + obl.sg +
+  चा + f + dir.sg), or `obl` before a postposition (त्याच्याकडे); the zeros merge onto -चा, a word of its own in the
+  token (core's `tokenHosts`), and -चा requires a case. The gender zeros and `obl` name ADP among their hosts (REVIEW).
 - **A token lists its postposition with its own surface**, and its base with the letters before it (घरात: घरा + त,
   the oblique's `obl.sg` merged into the base with none), as apc lists its suffix pronouns (بيت + ك). A
   postposition so written stays a lexeme of the token, never folded into its base: a form question tells तिला from

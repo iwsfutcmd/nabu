@@ -308,7 +308,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto es?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: |-
         (Cuánto es|Cuánto cuesta|Cuánto le debo|Cuánto te debo)
         ¿Cuánto vale?
@@ -364,7 +364,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto es un cafecito?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 4}, {lexeme: sg}]}]
       reverse: (Cuánto es|Cuánto cuesta|Cuánto vale) un (cafecito|café cubano)
   translations:
     en: |-

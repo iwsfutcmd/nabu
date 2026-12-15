@@ -11,7 +11,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, findHeads, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, swapsAt, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, findHeads, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
@@ -137,20 +137,24 @@ const phraseWords = (a: Args): PhraseWord[] => {
   return words;
 };
 
+/** A token's lexemes (`lexemes`: [{ lexeme, feats?, base? }]), as realise-token and token-hosts take them. */
+const writtenOf = (a: Args): WrittenLexeme[] => {
+  const written = a["lexemes"];
+  if (!Array.isArray(written)) throw new Error('"lexemes" must be an array of { lexeme, feats?, base? }');
+  return written.map((w: unknown) => {
+    const o = (typeof w === "object" && w !== null ? w : {}) as Record<string, unknown>;
+    if (typeof o["lexeme"] !== "string") throw new Error("each written lexeme names its lexeme");
+    return { lexeme: o["lexeme"], ...(o["feats"] !== undefined && { feats: feats(o["feats"], "feats") }), ...(o["base"] === true && { base: true }) };
+  });
+};
+
 export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   /** A lexeme in a cell: its lexical form, status and the rules (with branches) taken (`blocking: false`: the regularised form; `spellings: false`: forms that pin spellings only passed over; `pinned: false`: every pinned form passed over). */
   realise: (a) => realise(languageOf(a), lexemeArg(a), feats(a["cell"] ?? {}, "cell"), options(a)),
   /** A token's lexemes (`lexemes`: [{ lexeme, feats?, base? }]) realised and joined (`word`: the word of a phrase lexeme's form the token writes; `next`: the base lexeme of the word after it; `nextText`: that word as written; `context`: the token's contexts, pause or bound; `variant`: which free variant of the base's cell). */
-  "realise-token": (a) => {
-    const written = a["lexemes"];
-    if (!Array.isArray(written)) throw new Error('"lexemes" must be an array of { lexeme, feats?, base? }');
-    const list: WrittenLexeme[] = written.map((w: unknown) => {
-      const o = (typeof w === "object" && w !== null ? w : {}) as Record<string, unknown>;
-      if (typeof o["lexeme"] !== "string") throw new Error("each written lexeme names its lexeme");
-      return { lexeme: o["lexeme"], ...(o["feats"] !== undefined && { feats: feats(o["feats"], "feats") }), ...(o["base"] === true && { base: true }) };
-    });
-    return realiseToken(languageOf(a), list, options(a));
-  },
+  "realise-token": (a) => realiseToken(languageOf(a), writtenOf(a), options(a)),
+  /** Where each of a token's lexemes (`lexemes`, as realise-token's) merges: the place of the word of its own it merges onto (bar afn's ms and acc, onto the article), or null where it is the base's or a word itself. */
+  "token-hosts": (a) => tokenHosts(languageOf(a), writtenOf(a), options(a)).map((w) => w ?? null),
   /** A phrase (`words`: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]): each word merged onto its head's phrase by its part of speech's `on` (the language's `phrase`), then its lexemes (`mergeFor`) and form (`blocking: false`: regularised). */
   "realise-phrase": (a) => realisePhrase(languageOf(a), phraseWords(a), a["blocking"] === false ? { blocking: false } : {}),
   /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled. `spellings: false` as realise-token's. */

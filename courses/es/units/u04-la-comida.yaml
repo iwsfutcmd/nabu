@@ -103,7 +103,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gusta mucho el congrí.
-      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         [A mí] me gusta mucho el congrí
         El congrí me gusta mucho.
@@ -167,7 +167,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, me gustan mucho.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Sí [a mí] me gustan mucho
   translations:
     en: |-
@@ -441,7 +441,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Maduros? ¡Me gustan mucho los maduros!
-          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true, n: 6}, {lexeme: pl}]}]
+          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true, n: 6}, {lexeme: pl}]}]
       translations:
         en: Maduros? I really like maduros!
   - choose:
@@ -532,7 +532,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, por favor. ¡Me gusta mucho el café cubano!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 8}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 8}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Yes, please. I really like Cuban coffee!
   - line:

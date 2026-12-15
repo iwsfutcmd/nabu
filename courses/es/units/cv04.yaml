@@ -73,7 +73,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Hay una farmacia cerca?
-      tokens: [{surface: Hay, lexeme: hay}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]},
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]},
         {surface: cerca, lexeme: cerca}]
       reverse: Hay una farmacia cerca
   translations:
@@ -135,7 +135,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿A qué hora pasa la guagua?
-      tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexeme: hora}, {surface: pasa, lexemes: [{lexeme: pasar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la,
+      tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: pasa, lexemes: [{lexeme: pasar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: A qué hora pasa la guagua
   translations:
@@ -307,7 +307,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenas tardes, señora. ¿Hay una farmacia cerca?
-          tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Hay, lexeme: hay},
+          tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]},
             {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}, {surface: cerca, lexeme: cerca}]
       translations:
         en: Good afternoon, ma'am. Is there a pharmacy nearby?

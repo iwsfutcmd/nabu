@@ -301,7 +301,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Učím sa po slovensky.
-      tokens: [{surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
+      tokens: [{surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       reverse: (Učím sa|Ja sa učím) po slovensky
   translations:
     en: |-
@@ -323,7 +323,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Marta sa učí po slovensky.
-      tokens: [{surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexeme: sa}, {surface: učí, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
+      tokens: [{surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: učí, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       reverse: Marta sa učí po slovensky
   translations:
     en: Marta (is learning|is studying|learns|studies) Slovak.
@@ -422,7 +422,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Marta. Volám sa Tereza. Odkiaľ si?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: Volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: Odkiaľ, lexeme: odkiaľ}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: Volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: Odkiaľ, lexeme: odkiaľ}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: Hi, Marta. My name is Tereza. Where are you from?
   - line:
@@ -521,7 +521,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja sa učím po slovensky.
-          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: sa, lexeme: sa}, {surface: učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       translations:
         en: I'm learning Slovak.
   - choose:

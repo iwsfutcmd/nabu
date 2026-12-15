@@ -313,7 +313,8 @@ lexemes:
   pos: ADP
   'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
   gloss: {en: 'of, ''s (-चा): agrees with the thing owned (-चा, -ची, -चे, -च्या)'}
-  notes: {en: 'राहुलचा भाऊ, राहुलची बहीण, राहुलचे घर, राहुलच्या घरात. Its token chooses the gender, number and case of the noun it qualifies. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  notes: {en: 'राहुलचा भाऊ, राहुलची बहीण, राहुलचे घर, राहुलच्या घरात. It agrees with the noun it qualifies as an adjective does: its token lists the gender and the case and number it takes (ची: f + dir.sg), or obl before a postposition (त्याच्याकडे). Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  requires: [Case]
   clitic: true
   form: cā
   spelled: {mr-Deva/standard: []}  # never written alone
@@ -406,7 +407,7 @@ lexemes:
   - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
 - id: lexeme:dir.pl
   realises: {Case: Nom, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}
+  'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET, ADP], needs: [Gender]}]}
   gloss: {en: 'the direct case, several: the plural''s ending'}
   notes: {en: 'घोडे, शाळा, खुर्च्या, घरे, केळी, बहिणी; a masculine in a consonant stays as it is (देव, मित्र). मोठे घोडे, मोठ्या शाळा, मोठी घरे. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
   allomorphs:
@@ -431,7 +432,7 @@ lexemes:
   - {form: ''}
 - id: lexeme:dir.sg
   realises: {Case: Nom, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}
+  'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET, ADP], needs: [Gender]}]}
   gloss: {en: 'the direct case, one: the lemma''s own ending'}
   notes: {en: 'घोडा, शाळा, घर; मोठा, मोठी, मोठे. The subject''s form, and the object''s where it takes no -ला. Deshpande & Salpekar (1991). REVIEW.'}
   allomorphs:
@@ -509,7 +510,7 @@ lexemes:
   form: ekat_ra
 - id: lexeme:f
   realises: {Gender: Fem}
-  'on': {at: after, pos: [ADJ, DET, VERB, AUX]}
+  'on': {at: after, pos: [ADJ, DET, VERB, AUX, ADP]}  # ADP: the genitive -चा, which agrees like an adjective (REVIEW)
   gloss: {en: feminine (agreeing)}
   notes: {en: 'मोठी शाळा; ती गेली, मी जाते (a woman speaking). Deshpande & Salpekar (1991). REVIEW.'}
   allomorphs:
@@ -979,7 +980,7 @@ lexemes:
   form: lok
 - id: lexeme:m
   realises: {Gender: Masc}
-  'on': {at: after, pos: [ADJ, DET, VERB, AUX]}
+  'on': {at: after, pos: [ADJ, DET, VERB, AUX, ADP]}  # ADP: the genitive -चा, which agrees like an adjective (REVIEW)
   gloss: {en: masculine (agreeing)}
   notes: {en: 'मोठा घोडा; तो गेला, मी जातो (a man speaking). Deshpande & Salpekar (1991). REVIEW.'}
   allomorphs:
@@ -1129,7 +1130,7 @@ lexemes:
   form: muṁbaī
 - id: lexeme:n
   realises: {Gender: Neut}
-  'on': {at: after, pos: [ADJ, DET, VERB, AUX]}
+  'on': {at: after, pos: [ADJ, DET, VERB, AUX, ADP]}  # ADP: the genitive -चा, which agrees like an adjective (REVIEW)
   gloss: {en: neuter (agreeing)}
   notes: {en: 'मोठे घर; ते पडले, मूल रडते. Deshpande & Salpekar (1991). REVIEW.'}
   allomorphs:
@@ -1223,7 +1224,7 @@ lexemes:
   form: nigh
 - id: lexeme:obl
   realises: {Case: Obl}
-  'on': {at: after, pos: [PRON]}
+  'on': {at: after, pos: [PRON, ADP]}  # ADP: the genitive -चा before a postposition (त्याच्याकडे), which agrees with nothing there (REVIEW)
   gloss: {en: 'the oblique: the form before a postposition (a pronoun''s case)'}
   notes: {en: 'A pronoun''s number is its own (मी, आम्ही), so its case is a lexeme of its own, never the nouns'' case and number in one ending. The pronoun''s own forms say it: मला, तुला, आम्हाला: म-, तु-, आम्हा- (Deshpande & Salpekar 1991; Dhongade & Wali 2009). REVIEW.'}
   allomorphs:

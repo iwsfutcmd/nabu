@@ -237,7 +237,10 @@ run over the merged word, as before. Every line is REVIEW.
   an adjective and a determiner a gender and a number. A tense or mood requires a number, and the present, the preterite
   and the future a person too (the imperfect, the conditional and the subjunctives leave it out where I and he or she
   are said alike: era, sería, que sea, si fuera, as the course always did). A name, a pronoun and a numeral require
-  nothing.
+  nothing; cada never changes (`requires: []`). Since issue #17 (2026-12-15) every lexeme of a token is held to what its
+  word requires (`form.incomplete`): hora lists `sg`, los and les are lo and le + `pl`, mucho and cuánto standing as
+  adverbs list `masc` + `sg` as the course's other such tokens do (REVIEW: an adverb lexeme of their own would need
+  nothing), and a bare hay lists `inf` as its other 48 tokens do.
 - **Verbs**: a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`, `imp`), then the
   person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves the person out), whose allomorphs are what the
   old rules wrote for that person in that tense: a strong past's first (class strong: tuv-e, quis-iera), then by the

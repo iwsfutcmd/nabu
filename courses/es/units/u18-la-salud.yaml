@@ -21,7 +21,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy me duele mucho la cabeza.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cabeza, lexemes: [{lexeme: cabeza, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cabeza, lexemes: [{lexeme: cabeza, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         Hoy me duele mucho la cabeza
         Me duele mucho la cabeza hoy
@@ -89,7 +89,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Papi ha comido mucho y ahora le duele el estómago.
-      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comido, lexemes: [{lexeme: comer, base: true}, {lexeme: part}]}, {surface: mucho, lexeme: mucho}, {surface: y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: estómago, lexemes: [{lexeme: estómago, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comido, lexemes: [{lexeme: comer, base: true}, {lexeme: part}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: estómago, lexemes: [{lexeme: estómago, base: true, n: 10}, {lexeme: sg}]}]
       reverse: (Papi|Papá|Mi papá|Mi papi) (ha comido|comió) mucho y ahora le duele el estómago
   translations:
     en: |-
@@ -124,7 +124,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A abuelo le duelen las rodillas y no puede caminar mucho.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: duelen, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: rodillas, lexemes: [{lexeme: rodilla, base: true, n: 6}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: caminar, lexemes: [{lexeme: caminar, base: true}, {lexeme: inf}]}, {surface: mucho, lexeme: mucho}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: duelen, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: rodillas, lexemes: [{lexeme: rodilla, base: true, n: 6}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: caminar, lexemes: [{lexeme: caminar, base: true}, {lexeme: inf}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         (A abuelo|A mi abuelo|Al abuelo) le duelen las rodillas y no puede caminar mucho
         A abuelo le duelen las rodillas y él no puede caminar mucho

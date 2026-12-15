@@ -125,6 +125,62 @@ def _base(written: Sequence[Mapping[str, Any]]) -> Mapping[str, Any] | None:
     return written[0] if len(written) == 1 else next((w for w in written if w.get("base")), None)
 
 
+def merged_hosts(
+    lang: Language, written: Sequence[Mapping[str, Any]], cli: CoreCli
+) -> dict[int, int]:
+    """In a token of several words (a base and words of their own written onto it: bar afn, af
+    with the article's n; mr राहुलची, the genitive -ची on its owner), the bound lexemes that merge
+    onto a word of its own rather than the base, each place to its word's, as @nabu/core's
+    `realiseToken` merges them (core-cli `token-hosts`: one the base's word cannot take, onto the
+    word of its own it is written beside). Asked only of a token that could have one: a base, a
+    word of its own beside it and a bound lexeme (an `on`, no part of speech)."""
+    if len(written) < 3 or not merging(lang):
+        return {}
+    entries = [lang.get(_lexeme_id(w.get("lexeme"))) for w in written]
+    base = [k for k, w in enumerate(written) if w.get("base")]
+    words = [
+        k for k, e in enumerate(entries) if e is not None and e.pos is not None and k not in base
+    ]
+    bound = [
+        k for k, e in enumerate(entries) if e is not None and e.on is not None and e.pos is None
+    ]
+    if len(base) != 1 or not words or not bound:
+        return {}
+    lexemes = [
+        {
+            "lexeme": _lexeme_id(w.get("lexeme")),
+            **({"base": True} if w.get("base") else {}),
+            **({"feats": dict(_feats(w.get("feats")))} if w.get("feats") else {}),
+        }
+        for w in written
+    ]
+    # Keyed by the language object (kept, so its id is never another's) and the token.
+    _LANGS[id(lang)] = lang
+    key = (id(lang), json.dumps(lexemes, sort_keys=True, ensure_ascii=False))
+    found = _HOSTS.get(key)
+    if found is None:
+        request = {
+            "op": "token-hosts",
+            **language_args(lang),
+            "lexemes": lexemes,
+            "spellings": False,
+        }
+        answer = cast(list[Any], cli.batch([request])[0])
+        found = {k: int(h) for k, h in enumerate(answer) if h is not None}
+        _HOSTS[key] = found
+    return dict(found)
+
+
+#: `merged_hosts`' answers, by language and token, and the languages asked about.
+_HOSTS: dict[tuple[int, str], dict[int, int]] = {}
+_LANGS: dict[int, Language] = {}
+
+
+def _plain(value: Any) -> str:
+    """A schema value (an enum or a root model) as its string."""
+    return str(getattr(value, "value", getattr(value, "root", value)))
+
+
 def _lexeme_id(ident: object) -> str:
     text = str(ident)
     return text if text.startswith("lexeme:") else f"lexeme:{text}"
@@ -172,6 +228,36 @@ def stress_marks(lang: Language) -> set[str]:
     return {str(m) for m in (stress.get("mark"), stress.get("unstressed")) if m}
 
 
+def _ask_silent(
+    lang: Language,
+    values: Mapping[str, list[str]],
+    ident: str,
+    cell: Feats,
+    merged: Sequence[Mapping[str, Any]],
+    cells: dict[tuple[str, str], Feats],
+    asked: dict[tuple[str, str, str], list[str]],
+) -> None:
+    """For `silent_zeros`: each zero merged onto a word (`ident` in `cell`), with the cells its
+    other values give, each to be realised."""
+    key = cell_key(cell)
+    cells.setdefault((ident, key), cell)
+    for w in merged:
+        zero = _lexeme_id(w.get("lexeme"))
+        entry = lang.get(zero)
+        if entry is None or w.get("base") or not is_zero(entry) or (ident, zero, key) in asked:
+            continue
+        others: list[str] = []
+        for name, value in dict(entry.realises or {}).items():
+            if str(name) not in cell:
+                continue
+            for other in values.get(str(name), []):
+                if other != str(value):
+                    changed = {**cell, str(name): other}
+                    cells.setdefault((ident, cell_key(changed)), changed)
+                    others.append(cell_key(changed))
+        asked[(ident, zero, key)] = others
+
+
 def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tuple[str, str, str]]:
     """The zero lexemes the course's tokens merge that no learner can hear (ADR 0159: a zero is
     learned by contrast), as (base, zero, cell key) for a base in that cell: where the base, with
@@ -191,25 +277,28 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
         base = _base(site.written)
         if base is None or not site.merged:
             continue
-        ident = _lexeme_id(base.get("lexeme"))
-        cell = zero_cell(site.written)
-        key = cell_key(cell)
-        cells.setdefault((ident, key), cell)
-        for w in site.merged:
-            zero = _lexeme_id(w.get("lexeme"))
-            entry = lang.get(zero)
-            if entry is None or w.get("base") or not is_zero(entry) or (ident, zero, key) in asked:
-                continue
-            others: list[str] = []
-            for name, value in dict(entry.realises or {}).items():
-                if str(name) not in cell:
-                    continue
-                for other in values.get(str(name), []):
-                    if other != str(value):
-                        changed = {**cell, str(name): other}
-                        cells.setdefault((ident, cell_key(changed)), changed)
-                        others.append(cell_key(changed))
-            asked[(ident, zero, key)] = others
+        # Each word the token's lexemes merge onto (`merged_hosts`), with its cell and its lexemes.
+        hosts = merged_hosts(lang, site.merged, cli)
+        words: list[tuple[str, Feats, Sequence[Mapping[str, Any]]]] = [
+            (
+                _lexeme_id(base.get("lexeme")),
+                zero_cell(site.written),
+                [w for k, w in enumerate(site.merged) if k not in hosts],
+            )
+        ]
+        for at in sorted(set(hosts.values())):
+            theirs = [site.merged[k] for k, h in hosts.items() if h == at]
+            word: Feats = dict(_feats(site.merged[at].get("feats")))
+            for w in theirs:
+                entry = lang.get(_lexeme_id(w.get("lexeme")))
+                word.update(
+                    {str(f): _plain(v) for f, v in dict(entry.realises or {}).items()}
+                    if entry
+                    else {}
+                )
+            words.append((_lexeme_id(site.merged[at].get("lexeme")), word, theirs))
+        for ident, cell, theirs in words:
+            _ask_silent(lang, values, ident, cell, theirs, cells, asked)
     by_base: dict[str, list[str]] = {}
     for ident, key in cells:
         by_base.setdefault(ident, []).append(key)

@@ -94,7 +94,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuesta?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Cuánto (cuesta|es|vale)
   translations:
     en: |-
@@ -106,7 +106,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuesta el pomo?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Cuánto (cuesta|vale) (el (pomo|frasco)|la botella)
         ¿Cuánto es el pomo?
@@ -198,7 +198,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuesta ese pulóver?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Cuánto (cuesta|vale) (ese pulóver|esa camiseta|esa playera)
         ¿Cuánto es ese pulóver?
@@ -373,7 +373,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuestan los mangos?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuestan, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true, n: 4}, {lexeme: pl}]}]
+      tokens: [{surface: Cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuestan, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true, n: 4}, {lexeme: pl}]}]
       reverse: (Cuánto (cuestan|valen)|A cómo están|A cuánto están) los mangos
   translations:
     en: |-
@@ -473,7 +473,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Hola, mi vida. ¿Cuánto cuestan los mangos?
-          tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}, {surface: Cuánto, lexeme: cuánto}, {surface: cuestan, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true, n: 7}, {lexeme: pl}]}]
+          tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}, {surface: Cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuestan, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true, n: 7}, {lexeme: pl}]}]
       translations:
         en: Hi, dear. How much are the mangoes?
   - line:

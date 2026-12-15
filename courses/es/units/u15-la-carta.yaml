@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Querida tía: ¿cómo estás? Te extraño mucho.'
-      tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho}]
+      tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Querida tía (cómo estás [tú]|cómo tú estás|qué tal) [yo] te extraño mucho
         Querida tía (cómo estás [tú]|cómo tú estás|qué tal) [yo] te echo mucho de menos
@@ -66,7 +66,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Aquí en Miami te extrañamos mucho.
-      tokens: [{surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}, {surface: te, lexeme: te}, {surface: extrañamos, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho}]
+      tokens: [{surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}, {surface: te, lexeme: te}, {surface: extrañamos, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Aquí en Miami [nosotros|nosotras] te extrañamos mucho
         [Nosotros|Nosotras] te extrañamos mucho aquí en Miami
@@ -374,7 +374,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yunior dice que llueve mucho en La Habana.
-      tokens: [{surface: Yunior, lexeme: yunior}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}]
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}]
       reverse: Yunior dice que (llueve mucho en La Habana|en La Habana llueve mucho|está lloviendo mucho en La Habana)
   translations:
     en: Yunior says [that] (it's raining|it is raining|it rains) (a lot|hard) in Havana.
@@ -517,7 +517,7 @@ stories:
       forms:
         es-Latn/standard:
           text: 'Querida tía: te extraño mucho. Aquí en Miami estamos bien.'
-          tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho}, {surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Miami, lexeme: miami, n: 8}, {surface: estamos, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bien, lexeme: bien}]
+          tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Miami, lexeme: miami, n: 8}, {surface: estamos, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bien, lexeme: bien}]
       translations:
         en: Dear Aunt, I miss you so much. Here in Miami we're fine.
   - line:
@@ -626,7 +626,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo también te extraño mucho.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: I miss you a lot too.
   - line:

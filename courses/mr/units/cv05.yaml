@@ -172,7 +172,7 @@ sentences:
     mr-Deva/standard:
       text: हे किती रुपयांचे आहे?
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: किती, lexeme: kiti, readings: {marathi-transcription: kitī}}, {
-          surface: रुपयांचे, lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चे, feats: {Case: Nom, Gender: Neut, Number: Sing}}], readings: {marathi-transcription: rupayāṁce}},
+          surface: रुपयांचे, lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: rupayāṁce}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हे किती रुपयांचे आहे?
   translations:
@@ -184,7 +184,7 @@ sentences:
     mr-Deva/standard:
       text: हे वीस रुपयांचे आहे.
       tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: वीस, lexeme: vis, readings: {marathi-transcription: vīs}}, {surface: रुपयांचे,
-          lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चे, feats: {Case: Nom, Gender: Neut, Number: Sing}}], readings: {marathi-transcription: rupayāṁce}},
+          lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: rupayāṁce}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हे वीस रुपयांचे आहे.
   translations:
@@ -427,7 +427,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याच्याकडे गाडी आहे.
-      tokens: [{surface: त्याच्याकडे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या, feats: {Case: Obl}}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tyācyākaḍe}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: आहे, lexemes: [{lexeme: as,
+      tokens: [{surface: त्याच्याकडे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या}, {lexeme: obl}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tyācyākaḍe}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: त्याच्याकडे गाडी आहे.
   translations:
@@ -438,7 +438,7 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिच्याकडे दहा पुस्तके आहेत.
-      tokens: [{surface: तिच्याकडे, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या, feats: {Case: Obl}}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: ticyākaḍe}}, {surface: दहा, lexeme: daha, readings: {marathi-transcription: dahā}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}],
+      tokens: [{surface: तिच्याकडे, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या}, {lexeme: obl}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: ticyākaḍe}}, {surface: दहा, lexeme: daha, readings: {marathi-transcription: dahā}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}],
           readings: {marathi-transcription: pustake}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
       reverse: तिच्याकडे दहा पुस्तके आहेत.
   translations:
@@ -548,8 +548,7 @@ stories:
         mr-Deva/standard:
           text: नमस्कार. आंबे किती रुपयांचे आहेत?
           tokens: [{surface: नमस्कार, lexeme: namaskar, readings: {marathi-transcription: namaskār}}, {surface: आंबे, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: āṁbe}},
-            {surface: किती, lexeme: kiti, readings: {marathi-transcription: kitī}}, {surface: रुपयांचे, lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चे,
-                  feats: {Case: Nom, Gender: Masc, Number: Plur}}], readings: {marathi-transcription: rupayāṁce}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {
+            {surface: किती, lexeme: kiti, readings: {marathi-transcription: kitī}}, {surface: रुपयांचे, lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चे}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: rupayāṁce}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {
                 marathi-transcription: āhet}}]
       translations:
         en: Hello. How much are the mangoes?
@@ -559,8 +558,7 @@ stories:
         mr-Deva/standard:
           text: एक आंबा वीस रुपयांचा आहे.
           tokens: [{surface: एक, lexeme: ek, readings: {marathi-transcription: ek}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {
-              surface: वीस, lexeme: vis, readings: {marathi-transcription: vīs}}, {surface: रुपयांचा, lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चा,
-                  feats: {Case: Nom, Gender: Masc, Number: Sing}}], readings: {marathi-transcription: rupayāṁcā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+              surface: वीस, lexeme: vis, readings: {marathi-transcription: vīs}}, {surface: रुपयांचा, lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चा}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: rupayāṁcā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
                 marathi-transcription: āhe}}]
       translations:
         en: One mango is twenty rupees.

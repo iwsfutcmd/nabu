@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿A qué hora tú te levantas?
-      tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexeme: hora}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse,
+      tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse,
               base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         A qué hora tú te levantas
@@ -141,7 +141,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué hora es?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: hora, lexeme: hora}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Qué hora es
   translations:
     en: What time is it?
@@ -283,7 +283,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿A qué hora tú te levantas el lunes?
-          tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexeme: hora}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse,
+          tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse,
                   base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true},
                 {lexeme: sg}]}]
       translations:

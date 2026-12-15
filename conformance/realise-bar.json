@@ -2767,12 +2767,13 @@
       "base": true
      },
      {
-      "lexeme": "lexeme:der",
-      "feats": {
-       "Case": "Dat",
-       "Gender": "Masc",
-       "Number": "Sing"
-      }
+      "lexeme": "lexeme:der"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:dat"
      }
     ]
    },
@@ -2782,6 +2783,24 @@
      "form": "af+n",
      "status": "given",
      "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:af",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:der",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ms",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:dat",
+       "written": false
+      }
+     ],
      "feats": {}
     }
    },
@@ -2799,12 +2818,13 @@
       "base": true
      },
      {
-      "lexeme": "lexeme:der",
-      "feats": {
-       "Case": "Dat",
-       "Gender": "Masc",
-       "Number": "Sing"
-      }
+      "lexeme": "lexeme:der"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:dat"
      }
     ]
    },
@@ -2814,6 +2834,24 @@
      "form": "mit+n",
      "status": "given",
      "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:mit",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:der",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ms",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:dat",
+       "written": false
+      }
+     ],
      "feats": {}
     }
    },
@@ -2837,10 +2875,10 @@
       "lexeme": "lexeme:3sg"
      },
      {
-      "lexeme": "lexeme:es.it",
-      "feats": {
-       "Case": "Nom"
-      }
+      "lexeme": "lexeme:es.it"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -2850,6 +2888,31 @@
      "form": "gea+t+'s",
      "status": "given",
      "steps": [],
+     "allomorphs": [
+      "lexeme:3sg|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:gian",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pres",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:es.it",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:nom",
+       "written": false
+      }
+     ],
      "feats": {
       "Mood": "Ind",
       "Tense": "Pres",
@@ -2880,10 +2943,10 @@
       "lexeme": "lexeme:3sg"
      },
      {
-      "lexeme": "lexeme:es.it",
-      "feats": {
-       "Case": "Nom"
-      }
+      "lexeme": "lexeme:es.it"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -2899,6 +2962,31 @@
       {
        "rule": "rule:bar-third-fusion",
        "branch": "b"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:3sg|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:gebm",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pres",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:es.it",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:nom",
+       "written": false
       }
      ],
      "feats": {
@@ -2931,10 +3019,10 @@
       "lexeme": "lexeme:3sg"
      },
      {
-      "lexeme": "lexeme:es.it",
-      "feats": {
-       "Case": "Nom"
-      }
+      "lexeme": "lexeme:es.it"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -2947,6 +3035,31 @@
       {
        "rule": "rule:bar-epenthesis",
        "branch": "nasal"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:3sg|else"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:regnen",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pres",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:es.it",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:nom",
+       "written": false
       }
      ],
      "feats": {
@@ -3269,6 +3382,91 @@
     }
    },
    "note": "koane (Moser: koane Taschn [Pfoat]): -e after koan and the possessives in the plural. REVIEW."
+  },
+  {
+   "id": "realise/bar/token/afn-incomplete",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:af",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:der"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     }
+    ]
+   },
+   "note": "afn with no case: ms merges onto the article it follows, which still lacks its case (ADR 0158: `missing`).",
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "af+n",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:af",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:der",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ms",
+       "written": false
+      }
+     ],
+     "feats": {},
+     "missing": [
+      "Case"
+     ]
+    }
+   }
+  },
+  {
+   "id": "realise/bar/token/geats-refused",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gian",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     },
+     {
+      "lexeme": "lexeme:es.it"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     }
+    ]
+   },
+   "note": "ms after the clitic 's: no host for it there (ms merges onto an adjective or a determiner), so it is the verb's, which refuses it.",
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "twice",
+     "feature": "Number",
+     "lexemes": [
+      "lexeme:3sg",
+      "lexeme:ms"
+     ]
+    }
+   }
   }
  ]
 }

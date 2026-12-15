@@ -21,6 +21,7 @@ import type { LanguageDeclaration, Lexicon, OrthographyProfile, TaggedText, Toke
 import { compileLanguage, compileSpeller, mergeable, mergeFor, mergeOrder, realiseToken, spell, spelledAs, spellingKey, type CompiledLanguage, type RealiseError, type Speller, type WrittenLexeme } from "../lexicon/index.ts";
 import type { CourseView } from "./course.ts";
 import { courseTags, lexiconData, type LexemeRow, type LexiconSource, type Tags } from "./lexicon-data.ts";
+import { lexemesOf } from "./lexemes.ts";
 import { cellFeats } from "./paradigms.ts";
 
 /** A lexeme to explore: the Data page's row, and the features a cell of it may set. */
@@ -398,6 +399,19 @@ export const requestOfToken = (token: Token, next: string | undefined): ExploreR
   };
 };
 
+/**
+ * A token's request where its base's values come from lexemes no cell of the base's part of speech gives (`mergeFor`
+ * finds none): the lexemes the bundle lists as merged into it (`merged`), each where it merges. A phrase's word (buenos
+ * días: buenos is bueno + masc + pl, though the phrase is an interjection) is realised so.
+ */
+const withMerged = (explorer: RulesExplorer, expanded: ExploreRequest, asked: ExploreRequest, token: Token): ExploreRequest => {
+  if (expanded !== asked || Object.keys(asked.feats).length === 0) return expanded;
+  const merged = lexemesOf(token).find((l) => l.lexeme === asked.base)?.merged;
+  if (merged === undefined || merged.length === 0) return expanded;
+  const request = { ...asked, feats: {}, after: [...merged.map((lexeme) => ({ lexeme })), ...asked.after] };
+  return { ...request, ...arrange(explorer, request) };
+};
+
 const ways = new WeakMap<RulesExplorer, Map<string, readonly ExplorerWay[]>>();
 
 /**
@@ -420,7 +434,7 @@ export const waysOf = (explorer: RulesExplorer, base: string): readonly Explorer
     for (const { token, next } of tokensOf(text)) {
       const asked = requestOfToken(token, next);
       if (asked === undefined || asked.base !== base) continue;
-      const request = expandMerged(explorer, asked);
+      const request = withMerged(explorer, expandMerged(explorer, asked), asked, token);
       // The next word is kept with the first way only: where it chooses an allomorph, the surface differs anyway.
       const side = (list: readonly Attached[]): readonly string[] => list.map((a) => `${a.lexeme}|${cellKey(a.feats ?? {})}`);
       const key = JSON.stringify([orthography, token.surface, side(request.before), side(request.after), cellKey(request.feats)]);

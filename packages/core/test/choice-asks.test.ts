@@ -212,7 +212,9 @@ describe("agreement is the token's form (ADR 0132 amendments, 0146)", () => {
         const g = genderOf(course, t);
         if (g !== undefined) genders.set(lexeme, (genders.get(lexeme) ?? new Set()).add(g));
         const own = lexemesOf(t).find((l) => l.lexeme === lexeme)?.feats?.["Gender"];
-        if (own !== undefined && nouns.get(lexeme)?.feats?.["Gender"] !== undefined) chosenOverStored.add(lexeme);
+        // A phrase's agreeing word lists the gender it agrees in (caja china: china is chino + fem + sg, ADR 0170).
+        const phrase = Object.values(nouns.get(lexeme)?.forms ?? {}).some((fs) => fs.some((f) => f.tokens.filter((x) => x.kind === "lexical").length > 1));
+        if (own !== undefined && !phrase && nouns.get(lexeme)?.feats?.["Gender"] !== undefined) chosenOverStored.add(lexeme);
       }
       const mixed = [...genders].filter(([, gs]) => gs.size > 1).map(([lexeme]) => lexeme);
       const expected = both.map((name) => `lexeme:${name}`).sort();

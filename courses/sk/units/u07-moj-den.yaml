@@ -29,7 +29,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Umývam sa.
-      tokens: [{surface: Umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}]
+      tokens: [{surface: Umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
       reverse: (Umývam sa|Ja sa umývam)
   translations:
     en: |-
@@ -41,7 +41,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Potom sa obliekam.
-      tokens: [{surface: Potom, lexeme: potom}, {surface: sa, lexeme: sa}, {surface: obliekam, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Potom, lexeme: potom}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: obliekam, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Potom sa obliekam
   translations:
     en: |-
@@ -63,7 +63,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko sa umýva a oblieka.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexeme: sa}, {surface: umýva, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: oblieka, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: umýva, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: oblieka, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Samko sa umýva a oblieka
   translations:
     en: Samko (washes|is washing) and (gets|is getting) dressed.
@@ -265,7 +265,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vraciam sa domov.
-      tokens: [{surface: Vraciam, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: domov, lexeme: domov}]
+      tokens: [{surface: Vraciam, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: domov, lexeme: domov}]
       reverse: |-
         (Vraciam sa|Ja sa vraciam) domov
         Domov sa vraciam
@@ -278,7 +278,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ponáhľam sa!
-      tokens: [{surface: Ponáhľam, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}]
+      tokens: [{surface: Ponáhľam, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
       reverse: (Ponáhľam sa|Ja sa ponáhľam)
   translations:
     en: (I'm|I am) in a hurry!
@@ -310,7 +310,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Umývam sa, obliekam sa a raňajkujem.
-          tokens: [{surface: Umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: obliekam, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: a, lexeme: a}, {surface: raňajkujem, lexemes: [{lexeme: raňajkovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          tokens: [{surface: Umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: obliekam, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: a, lexeme: a}, {surface: raňajkujem, lexemes: [{lexeme: raňajkovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: I wash, get dressed and have breakfast.
   - line:
@@ -351,7 +351,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, ponáhľam sa! A ty ideš do školy?
-          tokens: [{surface: Áno, lexeme: áno}, {surface: ponáhľam, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: ponáhľam, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: Yes, I'm in a hurry! And you're going to school?
   - line:

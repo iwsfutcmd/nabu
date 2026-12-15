@@ -377,7 +377,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hay un libro aquí.
-      tokens: [{surface: Hay, lexeme: hay}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: aquí,
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: aquí,
           lexeme: aquí}]
       reverse: |-
         Hay un libro aquí
@@ -394,7 +394,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué hay allá?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: hay, lexeme: hay}, {surface: allá, lexeme: allá}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: allá, lexeme: allá}]
       reverse: Qué hay allá
   translations:
     en: |-
@@ -409,7 +409,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hay agua.
-      tokens: [{surface: Hay, lexeme: hay}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: Hay agua
   translations:
     en: |-
@@ -423,7 +423,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Hay café?
-      tokens: [{surface: Hay, lexeme: hay}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: Hay café
   translations:
     en: |-
@@ -437,7 +437,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No hay agua.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: hay, lexeme: hay}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: No hay agua
   translations:
     en: |-
@@ -452,7 +452,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hay una casa allá.
-      tokens: [{surface: Hay, lexeme: hay}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: allá,
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: allá,
           lexeme: allá}]
       reverse: |-
         Hay una casa allá

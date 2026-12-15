@@ -42,7 +42,15 @@ from nabu.drills.rbnf import icu_version, spellout, transform
 from nabu.heads import find as find_heads
 from nabu.items import Content
 from nabu.lexicon import LEXEME
-from nabu.paradigms import Refused, cell_key, is_zero, paradigms, silent_zeros, zero_cell
+from nabu.paradigms import (
+    Refused,
+    cell_key,
+    is_zero,
+    merged_hosts,
+    paradigms,
+    silent_zeros,
+    zero_cell,
+)
 from nabu.paths import I18N_GENERATED, PROFILES
 from nabu.projections import leftovers, unaccounted
 from nabu.schema.models import (
@@ -475,21 +483,15 @@ def compile_form(
                     doc.loc(*at, "tokens"),
                 )
             parts = tk.written(t)
-            merged = _merged_into_base(ctx, t, parts)
-            if merged:
-                base_at = next(
-                    (k for k, p in enumerate(parts) if p.get("base")),
-                    0 if len(parts) == 1 else None,
-                )
-                if base_at is not None:
-                    base = parts[base_at]
-                    cell = cell_key(zero_cell([base]))
-                    silent = [m for m in merged if (str(base["lexeme"]), m, cell) in ctx.silent]
-                    parts[base_at] = {
-                        **base,
-                        "merged": merged,
-                        **({"silent": silent} if silent else {}),
-                    }
+            for place, merged in _merged_into(ctx, t, parts).items():
+                word = parts[place]
+                cell = cell_key(zero_cell([word]))
+                silent = [m for m in merged if (str(word["lexeme"]), m, cell) in ctx.silent]
+                parts[place] = {
+                    **word,
+                    "merged": merged,
+                    **({"silent": silent} if silent else {}),
+                }
             if parts:
                 d["lexemes"] = parts
             if t.readings:
@@ -1262,27 +1264,40 @@ def _morphs(ctx: Ctx, orth: str, tokens: list[SourceToken], toks: list[dict[str,
             d["morphs"] = morphs
 
 
-def _merged_into_base(ctx: Ctx, t: SourceToken, parts: list[dict[str, Any]]) -> list[str]:
-    """The lexemes a folded token merged into its base (`_fold_merged`), zero ones included, in
-    the order it wrote them: what the bundle lists on the base (`merged`, ADR 0159). None where
-    the token merged none."""
+def _merged_into(ctx: Ctx, t: SourceToken, parts: list[dict[str, Any]]) -> dict[int, list[str]]:
+    """The lexemes a folded token merged into each of its words (`_fold_merged`), zero ones
+    included, in the order it wrote them, by the place of the word in `parts`: what the bundle
+    lists on it (`merged`, ADR 0159). Its base takes those no word of its own takes
+    (`merged_hosts`: bar afn's case and gender are the article's). Empty where the token merged
+    none."""
     wrote = ctx.merged.get(id(t))
     if not wrote:
-        return []
-    left = [str(p["lexeme"]) for p in parts]
-    out: list[str] = []
-    for w in wrote:
-        ident = str(w["lexeme"])
-        if ident in left:
-            left.remove(ident)
-        else:
-            out.append(ident)
+        return {}
+    hosts = merged_hosts(ctx.lang, wrote, ctx.cli)
+    base_at = next(
+        (k for k, p in enumerate(parts) if p.get("base")), 0 if len(parts) == 1 else None
+    )
+    # Each place written to the place it keeps in `parts`; a merged one has none.
+    kept: dict[int, int] = {}
+    j = 0
+    for i, w in enumerate(wrote):
+        if j < len(parts) and str(parts[j]["lexeme"]) == str(w["lexeme"]):
+            kept[i] = j
+            j += 1
+    out: dict[int, list[str]] = {}
+    for i, w in enumerate(wrote):
+        if i in kept:
+            continue
+        host = kept.get(hosts[i]) if i in hosts else base_at
+        if host is not None:
+            out.setdefault(host, []).append(str(w["lexeme"]))
     return out
 
 
 def fold_token(ctx: Ctx, t: SourceToken) -> SourceToken | None:
     """A token's folded shape (`_fold_merged`), its lexemes kept in `ctx.merged`; None where it
-    merges none."""
+    merges none. A lexeme merged onto a word of its own the token writes (`merged_hosts`: bar
+    afn's ms and acc, onto the article's n) has its values folded into that word, not the base."""
     parts = t.lexemes or []
     merged = [
         p
@@ -1295,10 +1310,27 @@ def fold_token(ctx: Ctx, t: SourceToken) -> SourceToken | None:
     base = next((p for p in parts if p.base), None)
     if not merged or base is None:
         return None
-    feats: dict[str, Any] = dict(base.feats or {})
-    for p in merged:
+    hosts = merged_hosts(
+        ctx.lang,
+        [
+            {
+                "lexeme": f"{LEXEME}{p.lexeme}",
+                **({"base": True} if p.base else {}),
+                **({"feats": {k: str(v) for k, v in p.feats.items()}} if p.feats else {}),
+            }
+            for p in parts
+        ],
+        ctx.cli,
+    )
+    folded_feats: dict[int, dict[str, Any]] = {}
+    for k, p in enumerate(parts):
+        if p not in merged:
+            continue
+        host = hosts.get(k, parts.index(base))
         entry = ctx.lang.get(f"{LEXEME}{p.lexeme}")
-        feats.update(dict(entry.realises or {}) if entry is not None else {})
+        into = folded_feats.setdefault(host, dict(parts[host].feats or {}))
+        into.update(dict(entry.realises or {}) if entry is not None else {})
+    feats = folded_feats.get(parts.index(base), dict(base.feats or {}))
     rest = [p for p in parts if p not in merged]
     if len(rest) == 1 and base.surface is None:
         folded = t.model_copy(
@@ -1312,8 +1344,17 @@ def fold_token(ctx: Ctx, t: SourceToken) -> SourceToken | None:
             }
         )
     else:
-        new_base = base.model_copy(update={"feats": feats or None})
-        folded = t.model_copy(update={"lexemes": [new_base if p is base else p for p in rest]})
+        folded = t.model_copy(
+            update={
+                "lexemes": [
+                    p.model_copy(update={"feats": folded_feats[k] or None})
+                    if k in folded_feats
+                    else p
+                    for k, p in enumerate(parts)
+                    if p not in merged
+                ]
+            }
+        )
     ctx.merged[id(folded)] = [
         {
             "lexeme": f"{LEXEME}{p.lexeme}",
@@ -1493,6 +1534,14 @@ def _is_phrase(ctx: Ctx, lexeme: str) -> bool:
     return entry is not None and isinstance(entry.form, str) and " " in entry.form
 
 
+def _phrase_lexeme(ctx: Ctx, lexeme: str) -> bool:
+    """Whether a lexeme is a phrase: a form with a space, or a tuple of free words (ADR 0170,
+    amended 2026-12-11: es tener que, sk dobrý deň). Its tokens are its words, and what any of
+    them chooses or lists is the phrase's."""
+    entry = ctx.lang.get(lexeme)
+    return _is_phrase(ctx, lexeme) or lexical_forms.phrase_words(entry, ctx.lang) > 1
+
+
 def _base_of(written: list[dict[str, Any]]) -> str | None:
     """A token's base lexeme: its only one, or the one marked `base`."""
     if len(written) == 1:
@@ -1506,13 +1555,15 @@ def _plain(value: Any) -> str:
 
 
 def _chosen_values(ctx: Ctx, sites: list[lexical_forms.Site]) -> None:
-    """In a language that merges lexemes (ADR 0158), a value chosen on a token's base that a bound
-    lexeme of the language brings onto that part of speech is a value no lexeme of the token
-    brings (`token.chosen-value`): left over from before the language merged (apc's خريف with
-    Number=Sing where its Arabizi merges sg). Values the base's entry `chooses`, has of itself, or
-    another lexeme of the token brings (the dual's base) are not asked about, nor a demonstrative's
-    or a phrase lexeme's. A pronoun is asked like any word: its case is merged (the owner,
-    2026-12-08)."""
+    """In a language that merges lexemes (ADR 0158), a value chosen on a lexeme of a token that a
+    bound lexeme of the language brings onto that lexeme's part of speech is a value no lexeme of
+    the token brings (`token.chosen-value`): left over from before the language merged (apc's خريف
+    with Number=Sing where its Arabizi merges sg; bar geat's with the clitic 's in Case=Nom, which
+    merges nom as es does standing alone). Every lexeme of the token is asked, its base and each
+    word of its own written onto it. Values the lexeme's entry `chooses` or has of itself, or that a
+    lexeme merged onto the same word brings (the dual's base; `merged_hosts` says which word each
+    merges onto), are not asked about, nor a demonstrative's or a phrase lexeme's. A pronoun is
+    asked like any word: its case is merged (the owner, 2026-12-08)."""
     if ctx.lang.declared.requires is None:
         return
     bringers: dict[str, set[tuple[str, str]]] = {}
@@ -1527,45 +1578,51 @@ def _chosen_values(ctx: Ctx, sites: list[lexical_forms.Site]) -> None:
     seen: set[tuple[str, int, str, str]] = set()
     for site in sites:
         parts = site.merged or site.written
-        base = parts[0] if len(parts) == 1 else next((w for w in parts if w.get("base")), None)
-        if base is None or not base.get("feats"):
-            continue
-        entry = ctx.lang.get(str(base["lexeme"]))
-        if entry is None or entry.pos is None:
-            continue
-        pos = _plain(entry.pos)
-        # Demonstratives still choose their values (apc hayde, hbo זֹאת, a DET: REVIEW), and a phrase
-        # lexeme's tokens hold the phrase's (apc kell sene, es tener que). A pronoun merges its case
-        # like any word (the owner, 2026-12-08); a value it has of its own but its tokens set (es
-        # nosotros, sk on's gender) is in its entry's `chooses`.
-        demonstrative = _plain(dict(entry.feats or {}).get("PronType", "")) == "Dem"
-        if demonstrative or _is_phrase(ctx, str(base["lexeme"])):
-            continue
-        own = {str(f) for f in dict(entry.feats or {})}
-        chooses = {str(f) for f in (entry.chooses or [])}
-        brought: set[str] = set()
-        for w in parts:
-            if w is base:
+        base_at = (
+            0 if len(parts) == 1 else next((k for k, w in enumerate(parts) if w.get("base")), None)
+        )
+        onto = merged_hosts(ctx.lang, parts, ctx.cli)
+        for at, word in enumerate(parts):
+            if not word.get("feats"):
                 continue
-            other = ctx.lang.get(str(w["lexeme"]))
-            if other is not None and other.realises:
-                brought.update(str(f) for f in dict(other.realises))
-        for f, v in dict(base["feats"]).items():
-            if f in own or f in chooses or f in brought:
+            entry = ctx.lang.get(str(word["lexeme"]))
+            if entry is None or entry.pos is None:
                 continue
-            if (f, _plain(v)) not in bringers.get(pos, set()) | bringers.get("*", set()):
+            pos = _plain(entry.pos)
+            # Demonstratives still choose their values (apc hayde, hbo זֹאת, a DET: REVIEW), and a
+            # phrase lexeme's tokens hold the phrase's (apc kell sene, es tener que). A pronoun
+            # merges its case like any word (the owner, 2026-12-08); a value it has of its own but
+            # its tokens set (es nosotros, sk on's gender) is in its entry's `chooses`.
+            demonstrative = _plain(dict(entry.feats or {}).get("PronType", "")) == "Dem"
+            if demonstrative or _phrase_lexeme(ctx, str(word["lexeme"])):
                 continue
-            key = (site.file, site.line, str(base["lexeme"]), f)
-            if key in seen:
-                continue
-            seen.add(key)
-            ctx.diags.report(
-                "token.chosen-value",
-                f"{site.item} ({site.orth}): {site.surface!r} chooses {f}={_plain(v)} on "
-                f"{base['lexeme']}; in {ctx.lang.code}, which merges lexemes, list the lexeme that "
-                "brings it",
-                Loc(site.file, site.line),
-            )
+            own = {str(f) for f in dict(entry.feats or {})}
+            chooses = {str(f) for f in (entry.chooses or [])}
+            # What the lexemes merged onto this word bring: onto the base, those no word of its own
+            # takes; onto a word of its own, those `merged_hosts` gives it.
+            brought: set[str] = set()
+            for k, w in enumerate(parts):
+                if k == at or onto.get(k, base_at) != at:
+                    continue
+                other = ctx.lang.get(str(w["lexeme"]))
+                if other is not None and other.realises:
+                    brought.update(str(f) for f in dict(other.realises))
+            for f, v in dict(word["feats"]).items():
+                if f in own or f in chooses or f in brought:
+                    continue
+                if (f, _plain(v)) not in bringers.get(pos, set()) | bringers.get("*", set()):
+                    continue
+                key = (site.file, site.line, str(word["lexeme"]), f)
+                if key in seen:
+                    continue
+                seen.add(key)
+                ctx.diags.report(
+                    "token.chosen-value",
+                    f"{site.item} ({site.orth}): {site.surface!r} chooses {f}={_plain(v)} on "
+                    f"{word['lexeme']}; in {ctx.lang.code}, which merges lexemes, list the lexeme "
+                    "that brings it",
+                    Loc(site.file, site.line),
+                )
 
 
 def _token_forms(
@@ -1600,6 +1657,27 @@ def _token_forms(
             "form.unaccounted",
             f"'{site.key} {wheres}': {site.item} writes {site.surface!r}; the rules give "
             f"{form or 'nothing'}: {gave}",
+            Loc(site.file, site.line),
+        )
+    # A token the rules give a form, whatever the number of its lexemes, that leaves a
+    # requirement unmet (ADR 0158): incomplete, no word to write (hora with no number). A phrase's
+    # token is one word of it, and what its tokens list is the phrase's: not asked.
+    incomplete: set[tuple[str, int, str]] = set()
+    for c in report.checks:
+        if c.verdict == "unaccounted" or not c.missing:
+            continue
+        site = c.site
+        base = _base_of(site.merged or site.written)
+        if base is not None and _phrase_lexeme(ctx, base):
+            continue
+        key = (site.file, site.line, site.key)
+        if key in incomplete:
+            continue
+        incomplete.add(key)
+        ctx.diags.report(
+            "form.incomplete",
+            f"'{site.key}': {site.item} ({site.orth}) writes {site.surface!r}, which still lacks "
+            f"{', '.join(c.missing)}: list the lexemes that bring it",
             Loc(site.file, site.line),
         )
     # A token the rules give a form, in an orthography showing a scheme whose readings are spelled

@@ -57,7 +57,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Potom sa umývam a raňajkujem.
-      tokens: [{surface: Potom, lexeme: potom}, {surface: sa, lexeme: sa}, {surface: umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: raňajkujem,
+      tokens: [{surface: Potom, lexeme: potom}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: raňajkujem,
           lexemes: [{lexeme: raňajkovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Potom sa umývam a raňajkujem
   translations:
@@ -202,7 +202,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Musím sa ponáhľať.
-      tokens: [{surface: Musím, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: ponáhľať, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Musím, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: ponáhľať, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: inf}]}]
       reverse: Musím sa ponáhľať
   translations:
     en: |-
@@ -220,7 +220,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kedy sa vraciaš?
-      tokens: [{surface: Kedy, lexeme: kedy}, {surface: sa, lexeme: sa}, {surface: vraciaš, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Kedy, lexeme: kedy}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: vraciaš, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Kedy sa vraciaš
   translations:
     en: |-
@@ -234,7 +234,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vraciam sa večer.
-      tokens: [{surface: Vraciam, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: večer, lexeme: večer}]
+      tokens: [{surface: Vraciam, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: večer, lexeme: večer}]
       reverse: Vraciam sa večer
   translations:
     en: |-
@@ -304,7 +304,7 @@ stories:
         sk-Latn/standard:
           text: Do práce. Musím sa ponáhľať.
           tokens: [{surface: Do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}, {surface: Musím, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]},
-            {surface: sa, lexeme: sa}, {surface: ponáhľať, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: inf}]}]
+            {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: ponáhľať, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: inf}]}]
       translations:
         en: To work. I have to hurry.
   - line:
@@ -337,7 +337,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A kedy sa vraciaš?
-          tokens: [{surface: A, lexeme: a}, {surface: kedy, lexeme: kedy}, {surface: sa, lexeme: sa}, {surface: vraciaš, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: kedy, lexeme: kedy}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: vraciaš, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: And when do you come back?
   - line:
