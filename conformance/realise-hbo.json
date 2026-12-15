@@ -7613,16 +7613,20 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "יִ+רְאֶ֫ה",
+          "form": "יִ+רְאֶה",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-maqaf",
+              "branch": "proclitic"
             }
           ]
         }
       },
-      "note": "s.07.39: the course writes יִרְאֶה."
+      "note": "s.07.39: the course writes יִרְאֶה־, bound by a maqaf: it gives up its stress (rule:hbo-maqaf, branch proclitic; JM § 13a)."
     },
     {
       "id": "realise/hbo/yiqtol/2fs/s.13.23",
@@ -8835,7 +8839,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֶ֫ת",
+          "form": "אֶת",
           "status": "given",
           "steps": [
             {
@@ -8844,11 +8848,15 @@
             {
               "rule": "rule:hbo-maqaf",
               "branch": "tsere"
+            },
+            {
+              "rule": "rule:hbo-maqaf",
+              "branch": "proclitic"
             }
           ]
         }
       },
-      "note": "s.01.23: the course writes אֶת."
+      "note": "s.01.23: the course writes אֶת־: the tsere that loses the stress is segol, then the stress goes (JM § 13c, § 29c)."
     },
     {
       "id": "realise/hbo/maqaf/holem/s.08.38",
@@ -8875,7 +8883,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "כָ֫ל",
+          "form": "כָל",
           "status": "given",
           "steps": [
             {
@@ -8888,11 +8896,85 @@
             {
               "rule": "rule:hbo-maqaf",
               "branch": "holem"
+            },
+            {
+              "rule": "rule:hbo-maqaf",
+              "branch": "proclitic"
             }
           ]
         }
       },
-      "note": "s.08.38: the course writes כָּל."
+      "note": "s.08.38: the course writes כָּל־: the holem that loses the stress is qamets qatan, then the stress goes (JM § 13c, § 29c)."
+    },
+    {
+      "id": "realise/hbo/maqaf/proclitic",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hayah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "bound"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יְ+הִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-maqaf",
+              "branch": "proclitic"
+            }
+          ]
+        }
+      },
+      "note": "וַיְהִי־אוֹר wayhî-ʾôr (Gn 1:3): bound by a maqaf, the word gives up its stress to the next (rule:hbo-maqaf, branch proclitic, `accent: none`; JM § 13a, p. 53), as the reading's final hyphen says. REVIEW."
+    },
+    {
+      "id": "realise/hbo/maqaf/free",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:al",
+            "base": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עַ֫ל",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "עַל ʿal, not bound: it keeps its stress (beside realise/hbo/maqaf/proclitic)."
     },
     {
       "id": "realise/hbo/qatal/1cp/constructed",
@@ -10550,10 +10632,110 @@
         "value": {
           "form": "עָלָ֫+יו",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
         }
       },
-      "note": "עָלָיו ʿālāw: עַל's stem before a suffix, an allomorph (its pretonic qamets: JM § 103m; REVIEW)."
+      "note": "עָלָיו ʿālāw: עַל's patah, open and pretonic before the suffix, is qamets (rule:hbo-pretonic, branch lengthening; JM § 30d, p. 93; § 103m; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/pretonic/1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:al",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עָלַ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "עָלַי ʿālay (*ʿalay): the short a in the open syllable before the stress is qamets (rule:hbo-pretonic, branch lengthening; JM § 30d, p. 93). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pretonic/propretonic",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:al",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עֲלֵ+יהֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "עֲלֵיהֶם ʿălêhem: two syllables before the stress the short a is lost, hataf patah under the guttural (rule:hbo-reduction, branch propretonic; JM § 30e, p. 93). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pretonic/closed",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ahar",
+            "base": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אַחַ֫ר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "אַחַר ʾaḥar: no suffix moved the stress, so nothing is lengthened (its first syllable closed by the ח's old doubling)."
     },
     {
       "id": "realise/hbo/prep/plural-series-pause",
@@ -12879,17 +13061,180 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+יֹּ֫+אמֶר",
+          "form": "וַ+יֹּ+אמַ֫ר",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "alef-verb"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "a"
             }
           ]
         }
       },
-      "note": "וַיֹּאמֶר: אָמַר (class pause-a) is left alone; its pausal וַיֹּאמַר is not written yet (JM § 73d). REVIEW."
+      "note": "וַיֹּאמַר wayyōmar, in major pause: a I-alef wayyiqtol is stressed on its last syllable, its vowel ē, but אָמַר's (class pause-a) is a (rule:hbo-pause, branches alef-verb and a; JM § 73d, p. 175). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/alef-verb-amar-yiqtol",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:amar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יֹ+אמַ֫ר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "alef-verb"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "a"
+            }
+          ]
+        }
+      },
+      "note": "יֹאמַר yōmar in pause: אָמַר's pausal vowel is a, never lengthened (JM § 73d, p. 175). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/alef-verb-yiqtol",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:akhal",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יֹ+אכֵ֫ל",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "alef-verb"
+            }
+          ]
+        }
+      },
+      "note": "יֹאכֵל yōḵēl in pause: a I-alef imperfect's stressed vowel in major pause is ē (JM § 73d, p. 175: beside the contextual יֹאכַל). REVIEW."
+    },
+    {
+      "id": "realise/hbo/stress/carried",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:elohim",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֱלֹהַ֫יִ+ך",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            }
+          ]
+        }
+      },
+      "note": "אֱלֹהַיִךְ ʾĕlōháyiḵ (Ru 1:16): the suffix's stressed vowel, which the rewrite moves onto the noun, takes its stress with it (a rewrite's stress goes with the vowel it copies), so the pretonic rule leaves the patah alone."
+    },
+    {
+      "id": "realise/hbo/adjective/doubling",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:chai",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "חַיָּ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "חַיָּה ḥayyâ: חַי (*ḥayy, class doubling) doubles its yod before an ending (JM § 98d), and a doubled letter closes the syllable before it: no pretonic lengthening. REVIEW."
     },
     {
       "id": "realise/hbo/pause/impf-v",
@@ -13875,7 +14220,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "לֶ֫כ",
+          "form": "לֶכ",
           "status": "given",
           "steps": [
             {
@@ -13884,11 +14229,15 @@
             {
               "rule": "rule:hbo-maqaf",
               "branch": "tsere"
+            },
+            {
+              "rule": "rule:hbo-maqaf",
+              "branch": "proclitic"
             }
           ]
         }
       },
-      "note": "לֶךְ־ leḵ- (Gn 12:1): before a maqaf its tsere is segol (rule:hbo-maqaf, branch tsere). REVIEW."
+      "note": "לֶךְ־ leḵ- (Gn 12:1): before a maqaf its tsere is segol and it gives up its stress (rule:hbo-maqaf, branches tsere and proclitic). REVIEW."
     },
     {
       "id": "realise/hbo/impv-long/halakh",

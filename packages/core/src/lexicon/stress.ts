@@ -122,3 +122,19 @@ export const retractStress = (units: readonly Unit[], s: CompiledStress): { read
   });
   return { units: out, changed: true };
 };
+
+/**
+ * The stress taken off (a rewrite's `accent: none`, after the rules that read it): every stress and unstressed mark
+ * goes, and the word stands with no stress of its own, said with the next word as a proclitic (hbo's word bound by a
+ * maqaf: JM § 13a). Unchanged where nothing carried either mark.
+ */
+export const removeStress = (units: readonly Unit[], s: CompiledStress): { readonly units: readonly Unit[]; readonly changed: boolean } => {
+  const drop = (m: string): boolean => m === s.mark || m === s.unstressed;
+  if (!units.some((u) => u.kind === "letter" && u.marks.some(drop))) return { units, changed: false };
+  return { units: units.map((u): Unit => (u.kind === "letter" && u.marks.some(drop) ? { kind: "letter", base: u.base, marks: u.marks.filter((m) => !drop(m)) } : u)), changed: true };
+};
+
+/** The accent rules the notation's `stress` serves (a rewrite's `accent`), each with what it does to a form. */
+export type StressMode = "stress" | "retract" | "none";
+export const STRESS_RULES: Readonly<Record<StressMode, (units: readonly Unit[], s: CompiledStress) => { readonly units: readonly Unit[]; readonly changed: boolean }>> = { stress: placeStress, retract: retractStress, none: removeStress };
+export const isStressMode = (mode: string): mode is StressMode => Object.hasOwn(STRESS_RULES, mode);

@@ -7,6 +7,7 @@ file:line.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import unicodedata
@@ -1356,11 +1357,14 @@ def _token_sites(ctx: Ctx, units: list[Unit]) -> list[lexical_forms.Site]:
         # an allomorph chosen by the next word reads (es "Bueno, primo": no buen before the comma).
         aligned, problem = tx.align(form.text, [{"surface": t.surface} for t, _ in tokens])
         spaced: list[bool] = []
+        # What stands between each token and the next, as the text writes it (a maqaf binds them).
+        between: list[str] = []
         if problem is None:
             authored = [k for k, a in enumerate(aligned) if "kind" not in a]
             for n, k in enumerate(authored):
                 end = authored[n + 1] if n + 1 < len(authored) else len(aligned)
                 spaced.append(all(a.get("kind") == "space" for a in aligned[k + 1 : end]))
+                between.append("".join(str(a.get("surface", "")) for a in aligned[k + 1 : end]))
         for i, (t, written) in enumerate(tokens):
             if not written:
                 continue
@@ -1376,12 +1380,11 @@ def _token_sites(ctx: Ctx, units: list[Unit]) -> list[lexical_forms.Site]:
                 else None
             )
             marked = _marked_of(ctx, orth, t.surface, t.vocalized)
-            # Its contexts: its own (pause, nesiga), and bound where a pinned reading binds it to
-            # the next word (the scheme's `bound` mark: a maqaf).
-            context = tuple(
-                ([t.context] if t.context else [])
-                + (["bound"] if _bound_by_reading(t.readings) else [])
-            )
+            # Its contexts: its own (pause, nesiga), and bound where the text binds it to the next
+            # word (a scheme's `bound` character: a maqaf), which its pinned reading's mark must say
+            # too (`reading.bound`); by the reading where the text cannot be aligned.
+            bound = _bound_by_text(orth, between[i]) if between else _bound_by_reading(t.readings)
+            context = tuple(([t.context] if t.context else []) + (["bound"] if bound else []))
             parts = tk.written(t)
             base = parts[0] if len(parts) == 1 else next((p for p in parts if p.get("base")), None)
             # Its readings in a scheme whose `latin` orthography spells forms (chg's Schluessel).
@@ -1473,6 +1476,23 @@ def _spelled_latin(ctx: Ctx, scheme: str) -> str | None:
     latin = None if s is None or s.latin is None else str(s.latin)
     profile = None if latin is None else ctx.profiles.get(latin)
     return latin if profile is not None and profile.spell is not None else None
+
+
+def _bound_by_text(orth: str, between: str) -> bool:
+    """Whether the text binds a token to the next word: what stands between them holds the
+    binding character of a scheme read over its orthography (`bound.before`: tiberian's maqaf)."""
+    return any(c in between for c in _binders(orth))
+
+
+@functools.cache
+def _binders(orth: str) -> frozenset[str]:
+    """The characters that bind a word to the next in an orthography: its schemes'
+    `bound.before`."""
+    return frozenset(
+        str(s.bound.before)
+        for s in schemes().values()
+        if s.bound is not None and s.of is not None and _plain(s.of) == orth
+    )
 
 
 def _bound_by_reading(readings: Mapping[str, str] | None) -> bool:
