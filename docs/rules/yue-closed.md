@@ -105,7 +105,7 @@ The open words the closed phase needs (the compiler's `track.open-lexeme` list):
 | PART | 呀 | 呀 | aa3 | sentence-final particle: softens a statement or a question (aa3) | cf01 | yue.cf01.also |
 | PART | 呀.q | 呀 | aa4 | sentence-final particle: turns a statement into a question that expects yes (aa4) | cf01 | yue.cf01.not |
 | PART | 啲 | 啲 | di1 | some; a little; after an adjective: a bit more (平啲 cheaper) | cf02 | yue.cf02.these |
-| PART | 嘅 | 嘅 | ge3 | possessive particle ('s, of) | cf03 | yue.cf03.whose |
+| PART | 嘅 | 嘅 | ge3 | linker: 's, of, that, the ... one (joins what describes a noun to the noun) | cf03 | yue.cf03.whose |
 | PART | 第 | 第 | dai6 | before a number: -th (第一 first, 第二 second) (M&Y 21, p. 444) | cf05 | yue.cf05.age |
 | PART | 住.asp | 住 | zyu6 | after a verb: continuing state (wearing, holding, keeping) (M&Y 11.2.3, p. 231) | cf08 | yue.cf08.holding |
 | PART | 吓 | 吓 | haa5 | after a verb: a little, for a while (try, have a go) (M&Y 11.2.7, p. 239) | cf08 | yue.cf08.holding |
