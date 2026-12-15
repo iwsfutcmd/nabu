@@ -11,6 +11,13 @@ import { allLexemes, allSentences, lessonNodes, onTrack } from "../src/lesson/in
 import { loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
 
+/**
+ * Every learner's month, or those `describeMonths` runs on every push. CI runs the full set nightly
+ * (NABU_FULL_SIMULATION=1, .github/workflows/ci.yml); run it yourself before re-tuning CALIBRATION_WEIGHT
+ * or the pace.
+ */
+export const FULL_SIMULATION = process.env["NABU_FULL_SIMULATION"] === "1";
+
 /** A month of sessions takes a few seconds; more on a busy CI runner. */
 export const SIMULATION_TIMEOUT_MS = 300_000;
 
@@ -39,13 +46,16 @@ const month = (course: string, orthography: string | undefined, seed: number, ab
  * Learners from weak (θ* = 1.0) to strong (θ* = 2.0), on every course and
  * orthography. With ten units a month is mostly new lessons, two a day: the
  * planner presents every new lexeme and feature value first, then keeps success near the target with
- * easier or harder templates and review fillers (CALIBRATION_WEIGHT).
+ * easier or harder templates and review fillers (CALIBRATION_WEIGHT). `runs` are checked on every push;
+ * `nightly` (another, stronger learner of a course `runs` has: far from either bound) only in the full
+ * simulation.
  */
-export const describeMonths = (runs: readonly MonthRun[]): void => {
+export const describeMonths = (runs: readonly MonthRun[], nightly: readonly MonthRun[] = []): void => {
   describe("planner: 30 simulated days", () => {
-    for (const [course, orthography, seed, ability, track] of runs) {
+    for (const run of [...runs, ...nightly]) {
+      const [course, orthography, seed, ability, track] = run;
       const on = track === undefined ? {} : { track };
-      it(`${course} ${orthography ?? ""}${track === undefined ? "" : ` on ${track}`} (seed ${seed}, ability ${ability}) stays within ±5pp of 85%`, () => {
+      it.runIf(FULL_SIMULATION || runs.includes(run))(`${course} ${orthography ?? ""}${track === undefined ? "" : ` on ${track}`} (seed ${seed}, ability ${ability}) stays within ±5pp of 85%`, () => {
         // Which parts each lesson session presented: every new part an exercise can carry must appear.
         const presented = new Map<string, Set<string>>();
         const log: LearnerEvent[] = [];

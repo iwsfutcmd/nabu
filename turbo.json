@@ -130,6 +130,10 @@
       ]
     },
     "@nabu/core#test": {
+      "env": [
+        "NABU_FULL_SIMULATION",
+        "NABU_GATE_DAYS"
+      ],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/web/public/bundles/**",

@@ -95,7 +95,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Lessons: pure @nabu/core/lesson (templates, the candidates sessions choose among, step); every session is
   @nabu/core/learner `plan`'s, and there is no other builder (ADR 0125). Test lessons on what plan() plans
   (test/planned.ts walks a fixture course), never on a builder of the tests' own; the card gallery and `sampleExercise`
-  show the planner's candidates (`lessonCandidates`). Distractors come from the item's own unit or an earlier one
+  show the planner's candidates (`lessonCandidates`). The walks' checks are planned-suite.ts, spread over
+  planned*.test.ts (`GROUPS`) so Vitest and CI's core shards run them side by side: a new course joins a group. Distractors come from the item's own unit or an earlier one
   (ADR 0050), so adding a unit never changes earlier lessons. The player shell and views are @nabu/ui/player; views
   render state and dispatch PlayerEvents, never grade or advance themselves.
 - After changing courses/, lexicons/ or profiles/, run `pnpm bundles`: the web app, Storybook and tests read the
@@ -150,7 +151,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - A lesson's review (ADR 0097): earlier lessons' sentences picked by need (`reviewSentences`), at most a quarter of
   its cards, marked `review: true` (the player labels them). Never pick review in course order.
 - The planner is pure: (request, state, bundle, now, seed) → plan. Re-tune CALIBRATION_WEIGHT only against
-  test/simulation*.test.ts (every course within ±5pp of 85%, no lesson dropping a new part); golden files:
+  test/simulation*.test.ts with NABU_FULL_SIMULATION=1 (every learner; CI runs one a course per push, all nightly;
+  every course within ±5pp of 85%, no lesson dropping a new part); golden files:
   UPDATE_GOLDEN=1 after a deliberate change. Every new part of a lesson is presented in it (a hard constraint, ADR 0050).
 - Card keys: "part|skill", and "part|skill|orthography" for read-script/write-script (§6.3).
 - The web app stamps events (apps/web/src/clock.ts, session.ts) and keeps them in IndexedDB (store.ts).

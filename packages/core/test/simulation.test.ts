@@ -9,17 +9,21 @@ import { describe, expect, it } from "vitest";
 import type { LearnerEvent } from "@nabu/schema";
 import { learnedWords, replay, wordCounts } from "../src/learner/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
-import { describeMonths, SIMULATION_TIMEOUT_MS } from "./simulation-months.ts";
+import { describeMonths, FULL_SIMULATION, SIMULATION_TIMEOUT_MS } from "./simulation-months.ts";
 import { simulate } from "./simulator.ts";
 
-describeMonths([
-  // Cuban Spanish (ADR 0076): thirty units; a month covers the first ten or so.
-  ["es", undefined, 12, 1.0],
-  ["es", undefined, 13, 2.0],
-  // Biblical Hebrew (ADR 0082): Tiberian-pointed text, every word with a pinned reading.
-  ["hbo", undefined, 14, 1.0],
-  ["hbo", undefined, 15, 2.0],
-]);
+describeMonths(
+  [
+    // Cuban Spanish (ADR 0076): thirty units; a month covers the first ten or so.
+    ["es", undefined, 12, 1.0],
+    // Biblical Hebrew (ADR 0082): Tiberian-pointed text, every word with a pinned reading.
+    ["hbo", undefined, 14, 1.0],
+  ],
+  [
+    ["es", undefined, 13, 2.0],
+    ["hbo", undefined, 15, 2.0],
+  ],
+);
 
 /**
  * Adaptive pacing (ADR 0105): learners who follow Continue, at their pace, against the same learners
@@ -34,7 +38,8 @@ describe("pacing: 30 simulated days following Continue", () => {
     const words = learnedWords(loadCourse(course), replay(log), END);
     return { rate: r.correct / r.firstTries, lessons: r.lessons, ...wordCounts(words) };
   };
-  for (const course of ["es", "hbo"]) {
+  // Spanish on every push, Biblical Hebrew too in the full simulation.
+  for (const course of FULL_SIMULATION ? ["es", "hbo"] : ["es"]) {
     it(`${course}: a weak, slow learner stays near the target and knows more words`, () => {
       const path = run(course, 0.5, 0.6, "path");
       const paced = run(course, 0.5, 0.6, "continue");
@@ -71,7 +76,9 @@ describe("pacing: 30 simulated days following Continue", () => {
  * (its "Thank you" sentences came back lesson after lesson).
  */
 describe("review in lessons: 30 simulated days", () => {
-  for (const [course, orthography] of [["apc", "apc-Arab/standard"], ["es", undefined], ["fa", undefined]] as const) {
+  // apc (which once failed it) on every push, es and fa too in the full simulation.
+  const courses = [["apc", "apc-Arab/standard"], ["es", undefined], ["fa", undefined]] as const;
+  for (const [course, orthography] of FULL_SIMULATION ? courses : courses.slice(0, 1)) {
     it(`${course}: no earlier unit dominates a lesson's review`, () => {
       const view = loadCourse(course, orthography);
       const unitOf = new Map(view.units.flatMap((u, i) => u.sentences.map((s) => [s.id, i] as const)));
