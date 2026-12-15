@@ -1215,6 +1215,15 @@ def _one_picture_two_meanings(c: Course) -> None:
         }
 
 
+def _picture_of_another_course(c: Course) -> None:
+    # The sun of every other course that uses the folder's sun.svg stands for a student here.
+    entry(c, "lexeme:talaba")["image"] = {
+        "file": "../../../../courses/images/sun.svg",
+        "license": "CC0-1.0",
+        "provenance": dict(DRAFT),
+    }
+
+
 def _no_license(c: Course) -> None:
     del c["license"]
 
@@ -1420,6 +1429,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "image.meanings": (
         "hello and student share a picture: neither gloss is a sense of the other, no concept.",
         m(_one_picture_two_meanings),
+    ),
+    "image.meanings-across": (
+        "student is given sun.svg, which the other courses' lexemes use for the sun.",
+        m(_picture_of_another_course),
     ),
     "course.names": (
         "The course names an orthography it does not teach.",
