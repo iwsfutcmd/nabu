@@ -78,11 +78,13 @@ export const makeGate = (
   test: BundleGateTest,
   direction: GateAsk["direction"],
   hint?: GateProduce["hint"],
+  also: readonly BundleGateTest[] = [],
 ): GateProduce | GateUnderstand | undefined => {
   const form = sentence.forms[course.orthography];
   const translation = sentence.translations[course.supportKey];
   if (form === undefined || translation === undefined) return undefined;
-  const gate: GateAsk = { target: test.target, direction, ...(test.host !== undefined && { host: test.host }) };
+  const others = also.filter((t) => t.target !== test.target).map((t) => ({ target: t.target, ...(t.host !== undefined && { host: t.host }), ...(direction === "production" && { tested: testedTokens(sentence, t, form.text) }) }));
+  const gate: GateAsk = { target: test.target, direction, ...(test.host !== undefined && { host: test.host }), ...(others.length > 0 && { also: others }) };
   if (direction === "understanding")
     return {
       template: "gate-understand",

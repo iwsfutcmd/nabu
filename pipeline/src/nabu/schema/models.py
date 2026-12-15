@@ -2258,6 +2258,9 @@ class LexicalClass(BaseModel):
     ] = None
 
 
+type AlsoItem = Annotated[str, Field(min_length=1)]
+
+
 class Gate(BaseModel):
     """
     A gate card's (ADR 0173): what it tested, in which direction, on which word where its gate needs a new host. The sentence is `item`, one of its unit's `gates`.
@@ -2276,6 +2279,12 @@ class Gate(BaseModel):
     ]
     direction: Literal["production", "understanding"]
     host: LexemeId | None = None
+    also: Annotated[
+        list[AlsoItem] | None,
+        Field(
+            description="The sentence's other tests a pass counts for too (#101): each target ready, its other parts as its test needs, the sentence new for it, as the plan found them. Absent where there are none."
+        ),
+    ] = None
 
 
 class ExerciseRef(BaseModel):
@@ -2409,9 +2418,15 @@ class Input(BaseModel):
     ] = None
 
 
+type AlsoUnwrittenItem = Annotated[str, Field(min_length=1)]
+
+
+type AlsoMissedItem = Annotated[str, Field(min_length=1)]
+
+
 class Gate1(BaseModel):
     """
-    A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it. On an answer accepted, present only with `unwritten` (tested false, others empty).
+    A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it. On an answer accepted, present only with `unwritten` or `alsoUnwritten` (tested false, others empty).
     """
 
     model_config = ConfigDict(
@@ -2424,6 +2439,18 @@ class Gate1(BaseModel):
         Literal[True] | None,
         Field(
             description="A production gate's answer that, aligned against the accepted line nearest it, does not write the target on its tested words (ADR 0173, Rulings of 2026-12-15: a line of the accept set that leaves the tested word out, a pronoun dropped; or a miss with another form or nothing there). It is no evidence of the target: accepted, it is neither a pass nor a miss of it; a claim or the judge accepting it credits nothing of it. Absent where the answer writes it, or where that cannot be told."
+        ),
+    ] = None
+    alsoUnwritten: Annotated[
+        list[AlsoUnwrittenItem] | None,
+        Field(
+            description="Of the exercise's `gate.also`, the targets a production gate's answer does not write on their words (as `unwritten` for its own target): no pass counts for them, accepted or not. Absent where it writes them all."
+        ),
+    ] = None
+    alsoMissed: Annotated[
+        list[AlsoMissedItem] | None,
+        Field(
+            description="Of the exercise's `gate.also`, the targets an answer not accepted missed on their words (as `tested` for its own target): each waits as after a miss of it. Absent where it missed none."
         ),
     ] = None
 
@@ -2458,7 +2485,7 @@ class Outcome(BaseModel):
     gate: Annotated[
         Gate1 | None,
         Field(
-            description="A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it. On an answer accepted, present only with `unwritten` (tested false, others empty)."
+            description="A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it. On an answer accepted, present only with `unwritten` or `alsoUnwritten` (tested false, others empty)."
         ),
     ] = None
     correspondences: Annotated[
@@ -3249,6 +3276,64 @@ type ExemplarsExtraItem = Annotated[str, Field(min_length=1)]
 
 
 type Letter1 = Annotated[str, Field(min_length=1)]
+
+
+class PunctuationWriting(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    marks: Annotated[
+        str,
+        Field(
+            description="The spec's marks this entry writes, each one character (`.?!`).",
+            min_length=1,
+        ),
+    ]
+    after: Annotated[
+        str | None,
+        Field(
+            description="Only after a word that ends in one of these characters (a join written after it left out).",
+            min_length=1,
+        ),
+    ] = None
+    write: Annotated[
+        str,
+        Field(
+            description="What the orthography writes for the mark: empty where it writes nothing (the word before pauses of itself)."
+        ),
+    ]
+    join: Annotated[
+        str | None,
+        Field(
+            description="Where the mark is written as nothing and a word follows: what is written at the end of the word before it.",
+            min_length=1,
+        ),
+    ] = None
+
+
+class WordJoin(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    before: Annotated[
+        str,
+        Field(
+            description="A regular expression the word before must match (searched: anchor it with $).",
+            min_length=1,
+        ),
+    ]
+    after: Annotated[
+        str,
+        Field(
+            description="A regular expression the next word must match (searched: anchor it with ^).",
+            min_length=1,
+        ),
+    ]
+    insert: Annotated[
+        str, Field(description="What is written at the end of the word before.", min_length=1)
+    ]
 
 
 type Policy = Annotated[
@@ -6616,6 +6701,29 @@ class MessageCatalog(BaseModel):
     messages: dict[MessageKey, CatalogMessage]
 
 
+class Writing(BaseModel):
+    """
+    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the profile's `wordMark`, else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    punctuation: Annotated[
+        list[PunctuationWriting] | None,
+        Field(
+            description="What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself."
+        ),
+    ] = None
+    joins: Annotated[
+        list[WordJoin] | None,
+        Field(
+            description="What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches."
+        ),
+    ] = None
+
+
 class FoldWidth(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -8748,6 +8856,7 @@ class OrthographyProfile(BaseModel):
     sound: SoundSource | None = None
     stress: Stress | None = None
     spell: Spell | None = None
+    writing: Writing | None = None
 
 
 class BundleStory(BaseModel):

@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { LearnerEvent } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
-import { gateMissOf } from "../src/learner/credit.ts";
+import { gateAlsoOf, gateMissOf } from "../src/learner/credit.ts";
 import { gateIndex, learnedOf, openGates, readyOf, replay, type LearnerState } from "../src/learner/index.ts";
 import { createGrader, gateSentences, gradeExercise, isCorrect, makeGate, onTrack, solutionOf, promptOf, type CourseView, type GateProduce } from "../src/lesson/index.ts";
 import { graphemes, surfaceOf } from "../src/text/index.ts";
@@ -97,6 +97,28 @@ describe.each(POOLS)("gate cards on $label's pool", ({ view: course }) => {
     const nothing = gateMissOf(card, gradeExercise(card, { tag: "text", text: `${nonsense(first)} ${nonsense(first)}${nonsense(first)}` }, grader), course.profiles);
     expect(nothing?.tested).toBe(true);
   });
+
+  it("say of a pass's other targets which the answer writes, and place a miss on theirs (#101)", () => {
+    const placed = pool.flatMap(({ sentence }) => {
+      const tests = sentence.tests ?? [];
+      return tests.flatMap((test) => {
+        const card = makeGate(course, sentence, test, "production", undefined, tests);
+        if (card?.template !== "gate-produce") return [];
+        const other = card.gate.also?.find((a) => (a.tested?.length ?? 0) === 1 && a.tested?.[0] !== undefined && !card.tested.includes(a.tested[0]));
+        return other === undefined ? [] : [{ card, other }];
+      });
+    });
+    expect(placed.length).toBeGreaterThan(0);
+    const { card, other } = placed[0] as (typeof placed)[number];
+    expect(card.gate.also?.map((a) => a.target)).not.toContain(card.gate.target);
+    const right = gradeExercise(card, { tag: "text", text: surfaceOf(card.canonical) }, grader);
+    expect(gateAlsoOf(card, right, course.profiles)).toEqual({ unwritten: [], missed: [] });
+    const wrongAt = other.tested?.[0] as number;
+    const typed = card.canonical.tokens.map((t, i) => (i === wrongAt ? nonsense(t.surface) : t.surface)).join("");
+    const miss = gateAlsoOf(card, gradeExercise(card, { tag: "text", text: typed }, grader), course.profiles);
+    expect(miss.missed).toContain(other.target);
+    expect(gateMissOf(card, gradeExercise(card, { tag: "text", text: typed }, grader), course.profiles)?.tested).toBe(false);
+  });
 });
 
 describe.each(POOLS)("a learner of $label who follows the app", ({ id, orthography, track, label, view: course }) => {
@@ -131,5 +153,16 @@ describe.each(POOLS)("a learner of $label who follows the app", ({ id, orthograp
     expect(missed?.shown).toBeDefined();
     expect(missed?.answered).toBeUndefined();
     expect(replay([understood("CORRECT")]).gateSentences[any.exercise.item]?.answered).toBeDefined();
+    // One pass counts for every target the plan found open on the sentence, each where the answer writes it (#101).
+    const withAlso = (kind: string, gate: object): LearnerEvent => ({ ...any, exercise: { ...any.exercise, gate: { ...any.exercise.gate!, also: ["x:one", "x:two"] } }, outcome: { ...any.outcome, kind, gate } } as LearnerEvent);
+    const direction = any.exercise.gate.direction;
+    const passed = replay([withAlso("CORRECT", { tested: false, others: [], alsoUnwritten: ["x:two"] })]).gates;
+    expect(passed["x:one"]?.[direction]).toHaveLength(1);
+    expect(passed["x:two"]).toBeUndefined();
+    expect(passed[any.exercise.gate.target]?.[direction]).toHaveLength(1);
+    const missedAlso = replay([withAlso("WRONG", { tested: false, others: [], alsoMissed: ["x:two"] })]).gates;
+    expect(missedAlso["x:two"]?.missed).toBeDefined();
+    expect(missedAlso["x:one"]).toBeUndefined();
+    expect(missedAlso[any.exercise.gate.target]).toBeUndefined();
   });
 });

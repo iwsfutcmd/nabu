@@ -1,0 +1,924 @@
+"""The gate pool's builder (ADR 0173, issue #33): gate sentences written from spec lines of lexemes,
+for any course. Each word goes through core (core-cli `realise-token`, `spell` into every
+orthography of the course and into each ruby layer's answer orthography, `token-morphs`); a word
+the course already writes with the same lexemes is copied as the course writes it (its readings and
+pieces with it). Each sentence is placed on its track at the unit where a lesson has used every
+lexeme it writes and written every allomorph and rule branch it takes, on that unit's last lesson
+(or, `at="node"`, on the node where the last of them was first used), `gate: true`, with the
+author's provenance (status draft). `nabu gates build` writes them, compiles the course and takes
+out again what the compiler refuses (`gate.new-part`, `gate.seen`, any error at the sentence),
+then adds the variants the language's phrase rules give (`nabu variants`). `nabu gates unwrite`
+takes an author's gate sentences out.
+
+A spec file (UTF-8 text) holds header lines and sentence lines:
+
+    # a comment (a whole line, or after " #")
+    track: closed-first        # the track of the lines after it (default: main)
+    unit: cv03                 # their unit (default: the first where all they need is taught)
+    author: llm:...@gates-v1   # their provenance (or the command's --author)
+    words | English | tags
+    + words                    # another wording the sentence's reverse takes
+
+A word is its lexemes joined by `+`, the base first, each `id` or `id@Feat=Val,Feat=Val` (values
+the token chooses there). Punctuation (`. , ; : ? ! ¿ ¡` and quotes or brackets) stands apart or
+at a word's start or end, as the spec's marks: each orthography writes them by its profile's
+`writing` (none given: the mark itself). With no closing mark the sentence ends with `?` or `!`
+where its English does, else `.`. Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
+`register=<id>` (one entry each).
+
+How a sentence is written (`assemble`): words joined by the profile's `wordMark` or a space, a
+written mark followed by a space, a word joined to the next by the profile's `writing.joins`, the
+first word (and each after `. ? !`) capitalised where the profile states a case locale (ICU's
+upper case in that locale; a word the course writes in the right case is copied as written). The
+reverse set is the text and each other wording, final punctuation left off, as the composer
+writes one.
+"""
+
+from __future__ import annotations
+
+import copy
+import re
+import unicodedata
+from collections import Counter
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, cast
+
+import yaml
+
+from nabu import yamlio
+from nabu.compose import lexeme_key
+from nabu.forms import language_args
+from nabu.lexicon import LEXEME
+from nabu.paradigms import is_zero
+from nabu.schemes import schemes
+from nabu.yamlio import Flow, FlowList
+
+if TYPE_CHECKING:
+    from nabu.atoms import Report
+    from nabu.compiler.build import Compiled
+    from nabu.corecli import CoreCli
+    from nabu.lexicon import Language
+    from nabu.schema.models import OrthographyProfile
+
+MAIN = "main"
+#: Opening and closing marks a spec may write (beside quotes and brackets, by category).
+SPEC_MARKS = frozenset(".,;:?!¿¡…")
+#: Marks after which the next word opens a sentence.
+STOPS = frozenset(".?!")
+PERSONS = ("speaker", "addressee", "address")
+#: The ids `- id: s.<unit>.<n>` the unit files give their sentences.
+_ID = re.compile(r"^- id: (s\.[^.\s]+)\.(\d+)$", re.M)
+
+
+class SpecError(ValueError):
+    pass
+
+
+def is_mark(c: str) -> bool:
+    return c in SPEC_MARKS or unicodedata.category(c) in ("Ps", "Pe", "Pi", "Pf")
+
+
+# --------------------------------------------------------------------------- the spec
+
+
+@dataclass
+class Word:
+    lexemes: list[dict[str, Any]]
+    #: The spec's marks before and after it.
+    opening: str = ""
+    closing: str = ""
+
+
+@dataclass
+class SpecLine:
+    line: int
+    words: list[Word]
+    english: str
+    tags: list[dict[str, Any]]
+    track: str
+    unit: str | None
+    author: str | None
+    #: Other wordings the reverse set takes.
+    others: list[list[Word]] = field(default_factory=lambda: [])
+
+
+def parse_lexemes(word: str) -> list[dict[str, Any]]:
+    """`base+affix@Feat=Val,...` as core-cli's lexemes, the first the base."""
+    out: list[dict[str, Any]] = []
+    for i, piece in enumerate(word.split("+")):
+        ident, _, values = piece.partition("@")
+        if not ident:
+            raise SpecError(f"an empty lexeme in {word!r}")
+        d: dict[str, Any] = {"lexeme": LEXEME + ident}
+        if i == 0:
+            d["base"] = True
+        if values:
+            pairs = [v.split("=", 1) for v in values.split(",")]
+            if any(len(p) != 2 or not p[0] or not p[1] for p in pairs):
+                raise SpecError(f"values in {word!r} are not Feat=Val,...")
+            d["feats"] = dict(cast(list[tuple[str, str]], [tuple(p) for p in pairs]))
+        out.append(d)
+    return out
+
+
+def parse_words(text: str) -> list[Word]:
+    """A line's words, each with the marks before and after it."""
+    words: list[Word] = []
+    pending = ""
+    for piece in text.split():
+        start = 0
+        while start < len(piece) and is_mark(piece[start]):
+            start += 1
+        end = len(piece)
+        while end > start and is_mark(piece[end - 1]):
+            end -= 1
+        core, before, after = piece[start:end], piece[:start], piece[end:]
+        if not core:
+            # Marks alone: closing the word before (opening the next where none stands before).
+            if words and not pending:
+                words[-1].closing += piece
+            else:
+                pending += piece
+            continue
+        words.append(Word(parse_lexemes(core), opening=pending + before, closing=after))
+        pending = ""
+    if pending:
+        if not words:
+            raise SpecError("no words")
+        words[-1].closing += pending
+    if not words:
+        raise SpecError("no words")
+    return words
+
+
+def parse_tags(text: str) -> list[dict[str, Any]]:
+    persons: dict[str, str] = {}
+    out: list[dict[str, Any]] = []
+    for item in text.split():
+        key, sep, value = item.partition("=")
+        if not sep or not value:
+            raise SpecError(f"a tag is key=value: {item!r}")
+        if key in PERSONS:
+            persons[key] = value
+        elif key == "register":
+            out.append({"register": value})
+        else:
+            raise SpecError(f"unknown tag {key!r} (speaker, addressee, address, register)")
+    return ([{"persons": persons}] if persons else []) + out
+
+
+def parse_spec(text: str) -> list[SpecLine]:
+    """Every sentence of a spec file (SpecError, with its line, for one it cannot read)."""
+    out: list[SpecLine] = []
+    track, unit, author = MAIN, None, None
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if line.startswith("#"):
+            continue
+        line = line.split(" #", 1)[0].strip()
+        if not line:
+            continue
+        try:
+            header = re.fullmatch(r"(track|unit|author):\s*(\S*)", line)
+            if header:
+                key, value = header.group(1), header.group(2) or None
+                if key == "track":
+                    track = value or MAIN
+                elif key == "unit":
+                    unit = value if value != "-" else None
+                else:
+                    author = value
+                continue
+            if line.startswith("+ "):
+                if not out:
+                    raise SpecError("another wording before any sentence")
+                out[-1].others.append(parse_words(line[2:]))
+                continue
+            bits = line.split(" | ")
+            if len(bits) < 2:
+                raise SpecError("a sentence is `words | English` or `words | English | tags`")
+            tagged = len(bits) > 2 and all("=" in x for x in bits[-1].split())
+            words = parse_words(bits[0])
+            english = " | ".join(bits[1:-1] if tagged else bits[1:]).strip()
+            if not english:
+                raise SpecError("no English")
+            if not words[-1].closing:
+                words[-1].closing = english[-1] if english[-1] in "?!" else "."
+            tags = parse_tags(bits[-1]) if tagged else []
+            out.append(SpecLine(n, words, english, tags, track, unit, author))
+        except SpecError as e:
+            raise SpecError(f"line {n}: {e}") from None
+    return out
+
+
+# --------------------------------------------------------------------------- writing a sentence
+
+
+def _upper_first(word: str, locale: str) -> str:
+    """`word` with its first letter in upper case, as ICU writes it in `locale`."""
+    import icu  # pyright: ignore[reportMissingTypeStubs]
+
+    if not word:
+        return word
+    first = str(icu.UnicodeString(word[0]).toUpper(icu.Locale(locale)))  # pyright: ignore
+    return first + word[1:]
+
+
+def case_locale(profile: OrthographyProfile) -> str | None:
+    """The locale the orthography's case is in, where it has case."""
+    case = profile.match.case if profile.match is not None else None
+    return None if case is None or isinstance(case, str) else str(case.locale)
+
+
+def word_mark(profile: OrthographyProfile) -> str:
+    mark = profile.segmentation.wordMark
+    return " " if mark is None else str(getattr(mark, "value", mark))
+
+
+def write_mark(profile: OrthographyProfile, mark: str, before: str) -> tuple[str, str | None]:
+    """What the orthography writes for one of the spec's marks after the word `before`, and what
+    it writes at that word's end where the mark is written as nothing."""
+    writing = profile.writing
+    for rule in writing.punctuation or [] if writing is not None else []:
+        if mark in rule.marks and (rule.after is None or before[-1:] in rule.after):
+            return rule.write, rule.join
+    return mark, None
+
+
+def joined(profile: OrthographyProfile, before: str, after: str) -> str | None:
+    writing = profile.writing
+    for join in writing.joins or [] if writing is not None else []:
+        if re.search(join.before, before) and re.search(join.after, after):
+            return join.insert
+    return None
+
+
+def trailing_joins(profile: OrthographyProfile) -> str:
+    """The characters `writing` may put at a word's end (taken off a word copied from the
+    course, whose next word was another)."""
+    writing = profile.writing
+    if writing is None:
+        return ""
+    return "".join(
+        [r.join for r in writing.punctuation or [] if r.join]
+        + [j.insert for j in writing.joins or []]
+    )
+
+
+@dataclass
+class Written:
+    text: str
+    #: Each word's surface as written there (a join at its end), and whether it was capitalised.
+    surfaces: list[str]
+    capitalised: list[bool]
+    #: What was written at each word's end (a join).
+    tails: list[str]
+
+
+def assemble(
+    profile: OrthographyProfile, words: Sequence[Word], surfaces: Sequence[str]
+) -> Written:
+    """A sentence in `profile`'s orthography from its words' surfaces and the spec's marks."""
+    locale = case_locale(profile)
+    out: list[str] = []
+    caps: list[bool] = []
+    tails: list[str] = []
+    openings: list[str] = []
+    closings: list[str] = []
+    opens = True
+    for i, (w, s) in enumerate(zip(words, surfaces, strict=True)):
+        before = out[-1] if out else ""
+        if opens and locale is not None:
+            up = _upper_first(s, locale)
+            caps.append(up != s)
+            s = up
+        else:
+            caps.append(False)
+        openings.append("".join(write_mark(profile, m, before)[0] for m in w.opening))
+        closing = ""
+        join: str | None = None
+        for m in w.closing:
+            written, j = write_mark(profile, m, s)
+            closing += written
+            if not written and j is not None:
+                join = j
+        closings.append(closing)
+        tail = ""
+        if i + 1 < len(surfaces):
+            if w.closing and not closing:
+                tail = join or ""
+            elif not w.closing and not words[i + 1].opening:
+                tail = joined(profile, s, surfaces[i + 1]) or ""
+        tails.append(tail)
+        out.append(s + tail)
+        opens = any(m in STOPS for m in w.closing)
+    mark = word_mark(profile)
+    text = ""
+    for i, s in enumerate(out):
+        if i:
+            text += " " if closings[i - 1] or openings[i] else mark
+        text += openings[i] + s + closings[i]
+    return Written(text, out, caps, tails)
+
+
+def unpunctuated(text: str) -> str:
+    """A text with its final punctuation left off, as reverse sets write it."""
+    while text and (
+        unicodedata.category(text[-1]).startswith("P") or text[-1].isspace() or text[-1] == "\u200b"
+    ):
+        text = text[:-1]
+    return text
+
+
+# --------------------------------------------------------------------------- words through core
+
+
+@dataclass
+class Token:
+    """One word of a sentence, per orthography."""
+
+    #: Orthography → the token as a unit file writes it (before its sentence's case and joins).
+    by_orth: dict[str, dict[str, Any]]
+    atoms: list[str]
+    lexemes: list[str]
+    #: Orthography → whether the token was copied from the course.
+    copied: dict[str, bool]
+
+
+@dataclass
+class Course:
+    """What the builder reads of a course."""
+
+    path: Path
+    #: Unit id → its file; unit id → its track.
+    files: dict[str, Path]
+    tracks: dict[str, str]
+    orthographies: list[str]
+    support: str
+    #: (orthography, lexeme key) → the course's tokens for those lexemes, in course order.
+    known: dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]]
+    #: Orthographies whose reverse sets keep a sentence's final mark, as most of the course's do.
+    keeps_marks: set[str] = field(default_factory=lambda: set())
+
+
+def unit_files(path: Path) -> list[tuple[str, Path]]:
+    """Each unit file course.yaml lists, with its track, in the course's order."""
+    doc = cast(dict[str, Any], yaml.safe_load((path / "course.yaml").read_text(encoding="utf-8")))
+    listed = [(MAIN, path / str(u)) for u in cast(list[Any], doc.get("units") or [])]
+    for t in cast(list[dict[str, Any]], doc.get("tracks") or []):
+        listed += [(str(t["id"]), path / str(u)) for u in cast(list[Any], t.get("units") or [])]
+    return listed
+
+
+def read_course(
+    path: Path, compiled: Compiled, profiles: Mapping[str, OrthographyProfile]
+) -> Course:
+    files: dict[str, Path] = {}
+    tracks: dict[str, str] = {}
+    known: dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]] = {}
+    marks: dict[str, Counter[bool]] = {}
+    orths = list(compiled.orthographies)
+    for track, f in unit_files(path):
+        unit = cast(dict[str, Any], yaml.safe_load(f.read_text(encoding="utf-8")))
+        files[str(unit["id"])] = f
+        tracks[str(unit["id"])] = track
+        for s in cast(list[dict[str, Any]], unit.get("sentences") or []):
+            for orth in orths:
+                forms = cast(dict[str, Any], s.get("forms") or {})
+                form = cast(dict[str, Any] | None, forms.get(orth))
+                text = str((form or {}).get("text") or "")
+                reverse = str((form or {}).get("reverse") or "").split("\n", 1)[0]
+                if text and unicodedata.category(text[-1]).startswith("P") and reverse:
+                    marks.setdefault(orth, Counter())[reverse.endswith(text[-1])] += 1
+                for t in cast(list[dict[str, Any]], (form or {}).get("tokens") or []):
+                    written = t.get("lexemes") or (
+                        [{"lexeme": t["lexeme"], "feats": t.get("feats")}]
+                        if t.get("lexeme")
+                        else []
+                    )
+                    if not written:
+                        continue
+                    key = lexeme_key(
+                        [
+                            {
+                                "lexeme": LEXEME + str(x["lexeme"]).removeprefix(LEXEME),
+                                "feats": x.get("feats"),
+                            }
+                            for x in written
+                        ]
+                    )
+                    known.setdefault((orth, key), []).append(t)
+    support = profiles[compiled.support[0]].lang.split("-")[0] if compiled.support else "en"
+    keeps = {o for o, c in marks.items() if c[True] > c[False]}
+    return Course(path, files, tracks, orths, support, known, keeps)
+
+
+class Words:
+    """Each word of a spec through core, per orthography."""
+
+    def __init__(
+        self,
+        cli: CoreCli,
+        lang: Language,
+        profiles: Mapping[str, OrthographyProfile],
+        course: Course,
+    ) -> None:
+        self.cli = cli
+        self.lang = lang
+        self.profiles = profiles
+        self.course = course
+        self.args = language_args(lang)
+        declared = lang.declared.notation
+        self.notation: dict[str, Any] = (
+            {"sets": {}}
+            if declared is None
+            else declared.model_dump(mode="json", by_alias=True, exclude_none=True)
+        )
+        #: Words of their own that merge (a part of speech and `on`: the ezafe), written '' where
+        #: they write nothing, as the lessons write them.
+        self.words = {
+            str(e.id) for e in lang.lexicon.lexemes if e.pos is not None and e.on is not None
+        }
+        every = schemes()
+        #: Orthography → its ruby layers' ids, each with the orthography its reading is spelled in.
+        self.layers: dict[str, list[tuple[str, str]]] = {}
+        for orth in course.orthographies:
+            out: list[tuple[str, str]] = []
+            for layer in self.profiles[orth].annotations or []:
+                sid = getattr(layer, "scheme", None)
+                kind = str(
+                    getattr(getattr(layer, "kind", None), "value", getattr(layer, "kind", ""))
+                )
+                scheme = every.get(str(sid)) if sid is not None else None
+                if kind == "reading" and scheme is not None and scheme.answer is not None:
+                    out.append((str(layer.id), str(scheme.answer)))
+            self.layers[orth] = out
+        self._spelled: dict[tuple[str, str], str] = {}
+
+    def spell(self, profile: str, form: str) -> str:
+        key = (profile, form)
+        if key not in self._spelled:
+            self._spelled[key] = str(
+                self.cli.result("spell", profile=profile, notation=self.notation, form=form)[
+                    "spelling"
+                ]
+            )
+        return self._spelled[key]
+
+    def _pieces(
+        self, orth: str, lx: list[dict[str, Any]], form: str, spelled: str, r: Mapping[str, Any]
+    ) -> tuple[list[dict[str, Any]], list[str | None]]:
+        """The lexemes in the order the word writes them, each with its piece of `spelled`
+        (core `token-morphs`; where core cannot part it, by the spelling of each prefix of the
+        form), or none where the word is not parted."""
+        surfaces: list[str | None] = [None] * len(lx)
+        if len(lx) < 2:
+            return lx, surfaces
+        morphs = cast(
+            list[dict[str, Any]],
+            self.cli.result(
+                "token-morphs",
+                **self.args,
+                lexemes=lx,
+                spellings=False,
+                profile=orth,
+                notation=self.notation,
+                surface=spelled,
+            )
+            or [],
+        )
+        order = [str(x["lexeme"]) for x in lx]
+        if morphs and "".join(str(m["text"]) for m in morphs) == spelled:
+            mo = list(dict.fromkeys(str(m["lexeme"]) for m in morphs))
+            if sorted(mo) == sorted(order):
+                lx = sorted(lx, key=lambda x: mo.index(str(x["lexeme"])))
+                texts = {
+                    i: "".join(str(m["text"]) for m in morphs if str(m["lexeme"]) == i) for i in mo
+                }
+                pieces: list[str | None] = [texts[str(x["lexeme"])] or None for x in lx]
+                if sum(p is not None for p in pieces) > 1:
+                    surfaces = pieces
+            return lx, surfaces
+        # Core cannot part it: part by the spelling of each prefix of the form.
+        if "morphs" in r:
+            written = [
+                str(m["lexeme"]) for m in cast(list[dict[str, Any]], r["morphs"]) if m["written"]
+            ]
+        else:
+            written = [
+                str(x["lexeme"])
+                for x in lx
+                if not ((e := self.lang.get(str(x["lexeme"]))) is not None and is_zero(e))
+            ]
+        bits = form.split("+")
+        if len(bits) > len(written) == 2:
+            bits = [bits[0], "+".join(bits[1:])]
+        if len(bits) != len(written):
+            return lx, surfaces
+        cuts = [0]
+        for k in range(1, len(bits)):
+            prefix = self.spell(orth, "+".join(bits[:k]))
+            p = prefix
+            while p and not spelled.startswith(p):
+                p = p[:-1]
+            if len(p) < len(prefix) - 1 or len(p) <= cuts[-1]:
+                return lx, surfaces
+            cuts.append(len(p))
+        cuts.append(len(spelled))
+        texts = {written[i]: spelled[cuts[i] : cuts[i + 1]] for i in range(len(written))}
+        lx = sorted(lx, key=lambda x: written.index(x["lexeme"]) if x["lexeme"] in written else 99)
+        return lx, [texts.get(str(x["lexeme"])) or None for x in lx]
+
+    def word(self, w: Word) -> tuple[Token | None, list[str]]:
+        """The word's token in every orthography and the atoms it takes, or what is wrong."""
+        lx = copy.deepcopy(w.lexemes)
+        ok, r = self.cli.try_result("realise-token", **self.args, lexemes=lx, spellings=False)
+        if not ok:
+            return None, [f"{_name(w)}: {r}"]
+        r = cast(dict[str, Any], r)
+        if "value" in r and r.get("ok"):
+            r = cast(dict[str, Any], r["value"])
+        problems: list[str] = []
+        if (
+            r.get("status") not in ("given", "pinned", "listed")
+            or r.get("missing")
+            or r.get("attach")
+            or r.get("twice")
+        ):
+            detail = {k: r.get(k) for k in ("status", "missing", "attach", "twice") if r.get(k)}
+            problems.append(f"{_name(w)}: core does not complete it {detail}")
+        atoms = [str(a) for a in cast(list[Any], r.get("allomorphs") or [])] + [
+            f"{s['rule']}|{s['branch']}" if s.get("branch") else str(s["rule"])
+            for s in cast(list[dict[str, Any]], r.get("steps") or [])
+        ]
+        if "form" not in r:
+            return None, problems or [f"{_name(w)}: no form"]
+        form = str(r["form"])
+        key = lexeme_key(lx)
+        by_orth: dict[str, dict[str, Any]] = {}
+        copied: dict[str, bool] = {}
+        for orth in self.course.orthographies:
+            spelled = self.spell(orth, form)
+            known = self.course.known.get((orth, key))
+            if known:
+                # As the course writes it, in the case core spells it (a sentence's first word is
+                # capitalised by the sentence) and without a join its next word gave it there.
+                same = [
+                    t
+                    for t in known
+                    if (str(t["surface"])[:1] != str(t["surface"])[:1].lower())
+                    == (spelled[:1] != spelled[:1].lower())
+                ]
+                if same:
+                    t = copy.deepcopy(same[0])
+                    _strip(t, trailing_joins(self.profiles[orth]))
+                    by_orth[orth], copied[orth] = t, True
+                    continue
+            ordered, surfaces = self._pieces(orth, lx, form, spelled, r)
+            readings = {lid: self.spell(answer, form) for lid, answer in self.layers[orth]}
+            t: dict[str, Any] = {"surface": spelled}
+            if len(ordered) == 1:
+                t["lexeme"] = str(ordered[0]["lexeme"]).removeprefix(LEXEME)
+                if ordered[0].get("feats"):
+                    t["feats"] = ordered[0]["feats"]
+            else:
+                parts: list[dict[str, Any]] = []
+                for x, p in zip(ordered, surfaces, strict=True):
+                    ident = str(x["lexeme"]).removeprefix(LEXEME)
+                    part: dict[str, Any] = {"lexeme": ident}
+                    if p:
+                        part["surface"] = p
+                    elif ident in self.words and not x.get("base"):
+                        part["surface"] = ""
+                    if x.get("base"):
+                        part["base"] = True
+                    if x.get("feats"):
+                        part["feats"] = x["feats"]
+                    parts.append(part)
+                t["lexemes"] = parts
+            if readings:
+                t["readings"] = readings
+            by_orth[orth], copied[orth] = t, False
+        return Token(by_orth, atoms, [str(x["lexeme"]) for x in lx], copied), problems
+
+
+def _name(w: Word) -> str:
+    return "+".join(str(x["lexeme"]).removeprefix(LEXEME) for x in w.lexemes)
+
+
+def _strip(token: dict[str, Any], chars: str) -> None:
+    """A copied token without a join its next word gave it (at its surface's end and its last
+    piece's)."""
+    if not chars:
+        return
+    token["surface"] = str(token["surface"]).rstrip(chars)
+    pieces = [p for p in cast(list[dict[str, Any]], token.get("lexemes") or []) if p.get("surface")]
+    if pieces:
+        pieces[-1]["surface"] = str(pieces[-1]["surface"]).rstrip(chars)
+
+
+def _cased_token(
+    token: dict[str, Any], surface: str, capitalised: bool, tail: str, locale: str | None
+) -> dict[str, Any]:
+    """The token as its sentence writes it: its surface (a capital, a join at its end), its first
+    piece capitalised with it and its last piece ending with the join."""
+    t = copy.deepcopy(token)
+    t["surface"] = surface
+    pieces = [p for p in cast(list[dict[str, Any]], t.get("lexemes") or []) if p.get("surface")]
+    if pieces:
+        if capitalised and locale is not None:
+            pieces[0]["surface"] = _upper_first(str(pieces[0]["surface"]), locale)
+        if tail:
+            pieces[-1]["surface"] = str(pieces[-1]["surface"]) + tail
+    return t
+
+
+def flow(x: Any) -> Any:
+    if isinstance(x, dict):
+        return Flow({k: flow(v) for k, v in cast(dict[str, Any], x).items()})
+    if isinstance(x, list):
+        return FlowList(flow(v) for v in cast(list[Any], x))
+    return x
+
+
+# --------------------------------------------------------------------------- where it goes
+
+
+Place = tuple[int, int]
+
+
+@dataclass
+class Placing:
+    """Where things are first used on each track: (unit order, node index), unit, node."""
+
+    first: dict[str, dict[str, tuple[Place, str, str]]]
+    atoms: dict[str, dict[str, tuple[Place, str, str]]]
+    every_atom: set[str]
+    #: Unit id → (its order on its track, its last lesson's index and id).
+    last: dict[str, tuple[int, int, str]]
+
+
+def placing(compiled: Compiled, report: Report) -> Placing:
+    first: dict[str, dict[str, tuple[Place, str, str]]] = {}
+    where: dict[str, tuple[str, Place, str, str]] = {}
+    order: dict[str, int] = {}
+    last: dict[str, tuple[int, int, str]] = {}
+    for u in compiled.units:
+        track = str(u.track) if u.track else MAIN
+        n = order.get(track, 0)
+        nodes = [str(x.id) for x in u.nodes]
+        lessons = [
+            i for i, x in enumerate(u.nodes) if str(getattr(x.kind, "value", x.kind)) == "lesson"
+        ]
+        if lessons:
+            last[str(u.id)] = (n, lessons[-1], nodes[lessons[-1]])
+        for s in u.sentences:
+            pos = (n, nodes.index(str(s.node)))
+            where[str(s.id)] = (track, pos, str(u.id), str(s.node))
+            for p in s.parts:
+                had = first.setdefault(track, {}).get(str(p))
+                if had is None or pos < had[0]:
+                    first[track][str(p)] = (pos, str(u.id), str(s.node))
+        order[track] = n + 1
+    atoms: dict[str, dict[str, tuple[Place, str, str]]] = {}
+    for kind in ("allomorph", "rule"):
+        for atom, by_track in report.atoms.get(kind, {}).items():
+            for track, h in by_track.items():
+                ps = [where[s] for ss in h.written.values() for s in ss if s in where]
+                if ps:
+                    b = min(ps, key=lambda w: w[1])
+                    atoms.setdefault(track, {})[atom] = (b[1], b[2], b[3])
+    every = {a for t in atoms.values() for a in t}
+    return Placing(first, atoms, every, last)
+
+
+# --------------------------------------------------------------------------- the build
+
+
+@dataclass
+class Built:
+    spec: SpecLine
+    id: str
+    unit: str
+    sentence: dict[str, Any]
+    #: Each orthography's text.
+    texts: dict[str, str]
+    #: What a reader should know of it (an ending no lesson writes before it).
+    warnings: list[str] = field(default_factory=lambda: [])
+
+
+@dataclass
+class Result:
+    built: list[Built]
+    #: (spec line, what is wrong) for each line not built.
+    refused: list[tuple[SpecLine, list[str]]]
+
+
+def build(
+    specs: Iterable[SpecLine],
+    course: Course,
+    words: Words,
+    place: Placing,
+    lang: Language,
+    author: str | None,
+    at: str = "unit",
+    only: set[str] | None = None,
+) -> Result:
+    """Every spec line as a gate sentence of its unit (nothing written); with `only`, those
+    that go in these units alone (the others are passed over)."""
+    built: list[Built] = []
+    refused: list[tuple[SpecLine, list[str]]] = []
+    nexts: dict[str, list[Any]] = {}
+    for spec in specs:
+        problems: list[str] = []
+        who = spec.author or author
+        if who is None:
+            problems.append("no author (a spec's `author:` or --author)")
+        tokens: list[Token] = []
+        for w in spec.words:
+            t, p = words.word(w)
+            problems += p
+            if t is not None:
+                tokens.append(t)
+        others: list[list[Token]] = []
+        for wording in spec.others:
+            ts: list[Token] = []
+            for w in wording:
+                t, p = words.word(w)
+                problems += p
+                if t is not None:
+                    ts.append(t)
+            others.append(ts)
+        if problems:
+            refused.append((spec, problems))
+            continue
+        # Placing: where its track's lessons have used every lexeme and written every atom.
+        track = spec.track
+        if spec.unit is not None:
+            if spec.unit not in course.files:
+                refused.append((spec, [f"no unit {spec.unit}"]))
+                continue
+            track = course.tracks[spec.unit]
+        f = place.first.get(track, {})
+        fa = place.atoms.get(track, {})
+        needs = {x for t in tokens for x in t.lexemes}
+        took = [a for t in tokens for a in t.atoms]
+        lexemes = [f[x] for x in needs if x in f]
+        atoms = [(fa[a], a) for a in took if a in fa]
+        untaught = sorted(
+            x for x in needs if x not in f and not ((e := lang.get(x)) is not None and is_zero(e))
+        )
+        unwritten = sorted({a for a in took if a in place.every_atom and a not in fa})
+        warnings: list[str] = []
+        if spec.unit is None:
+            # Placed by what it needs: its lexemes, and the allomorphs and branches it takes.
+            untaught += unwritten
+        elif unwritten:
+            warnings.append(f"no lesson of the track writes {', '.join(unwritten)}")
+        if untaught:
+            refused.append((spec, [f"untaught on the track {track}: {', '.join(untaught)}"]))
+            continue
+        if spec.unit is None:
+            if not lexemes and not atoms:
+                refused.append((spec, ["nothing places it"]))
+                continue
+            best = max([*lexemes, *(p for p, _ in atoms)])
+            unit = best[1]
+        else:
+            # In the unit the spec names: its lexemes used by then (`gate.new-part`); an atom a
+            # later lesson first writes is said, not refused.
+            mine = place.last.get(spec.unit)
+            if mine is None:
+                refused.append((spec, [f"{spec.unit} has no lesson"]))
+                continue
+            here = (mine[0], mine[1])
+            best = max(lexemes) if lexemes else (here, spec.unit, mine[2])
+            if best[0] > here:
+                refused.append(
+                    (spec, [f"needs what {best[1]} ({best[2]}) teaches, after {spec.unit}"])
+                )
+                continue
+            late = sorted({a for p, a in atoms if p[0] > here})
+            if late:
+                warnings.append(f"a later lesson first writes {', '.join(late)}")
+            unit = spec.unit
+        if unit not in place.last:
+            refused.append((spec, [f"{unit} has no lesson"]))
+            continue
+        if only is not None and unit not in only:
+            continue
+        node = best[2] if at == "node" and spec.unit is None else place.last[unit][2]
+        path = course.files[unit]
+        if path.name not in nexts:
+            ids = _ID.findall(path.read_text(encoding="utf-8"))
+            if not ids:
+                refused.append((spec, [f"{path.name} has no sentence to number after"]))
+                continue
+            nexts[path.name] = [ids[-1][0], max(int(n) for _, n in ids)]
+        nexts[path.name][1] += 1
+        sid = f"{nexts[path.name][0]}.{nexts[path.name][1]}"
+        forms: dict[str, Any] = {}
+        texts: dict[str, str] = {}
+        for orth in course.orthographies:
+            profile = words.profiles[orth]
+            written = assemble(
+                profile, spec.words, [str(t.by_orth[orth]["surface"]) for t in tokens]
+            )
+            locale = case_locale(profile)
+            toks = FlowList(
+                flow(_cased_token(t.by_orth[orth], s, c, tail, locale))
+                for t, s, c, tail in zip(
+                    tokens, written.surfaces, written.capitalised, written.tails, strict=True
+                )
+            )
+            keep = orth in course.keeps_marks
+            reverse = [written.text if keep else unpunctuated(written.text)]
+            for wording, ts in zip(spec.others, others, strict=True):
+                alt = assemble(profile, wording, [str(t.by_orth[orth]["surface"]) for t in ts])
+                line = alt.text if keep else unpunctuated(alt.text)
+                if line not in reverse:
+                    reverse.append(line)
+            forms[orth] = {"text": written.text, "tokens": toks, "reverse": "\n".join(reverse)}
+            texts[orth] = written.text
+        sentence: dict[str, Any] = {"id": sid, "node": node, "gate": True}
+        if spec.tags:
+            sentence["tags"] = copy.deepcopy(spec.tags)
+        sentence |= {
+            "forms": forms,
+            "translations": {course.support: spec.english},
+            "provenance": {"author": who, "status": "draft"},
+        }
+        built.append(Built(spec, sid, unit, sentence, texts, warnings))
+    return Result(built, refused)
+
+
+def _styled(sentence: dict[str, Any], unit: str) -> dict[str, Any]:
+    """A sentence with its tags and provenance on one line each where most provenances of its
+    unit file are, else as blocks."""
+    out = dict(sentence)
+    inline = len(re.findall(r"^  provenance: \{", unit, re.M))
+    if inline > len(re.findall(r"^  provenance:$", unit, re.M)):
+        out["provenance"] = flow(out["provenance"])
+        if "tags" in out:
+            out["tags"] = [flow(t) for t in cast(list[dict[str, Any]], out["tags"])]
+    return out
+
+
+def write(course: Course, built: Sequence[Built]) -> dict[Path, list[str]]:
+    """Each built sentence into its unit's file (after its sentences, before its stories or
+    scenarios), in spec order; the ids written, by file."""
+    by_file: dict[Path, list[Built]] = {}
+    for b in built:
+        by_file.setdefault(course.files[b.unit], []).append(b)
+    out: dict[Path, list[str]] = {}
+    for f, bs in by_file.items():
+        text = f.read_text(encoding="utf-8")
+        add = yamlio.dump([_styled(b.sentence, text) for b in bs])
+        m = re.search(r"^(stories|scenarios):", text, re.M)
+        text = text[: m.start()] + add + text[m.start() :] if m else text.rstrip("\n") + "\n" + add
+        f.write_text(text, encoding="utf-8")
+        out[f] = [b.id for b in bs]
+    return out
+
+
+def unwrite(
+    files: Iterable[Path], keep: Callable[[Mapping[str, Any]], bool]
+) -> dict[Path, list[str]]:
+    """Take out of each unit file the gate sentences `keep(sentence)` says no to; the ids taken
+    out, by file. The rest of each file is left as it is."""
+    out: dict[Path, list[str]] = {}
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        doc = cast(dict[str, Any], yaml.safe_load(text))
+        drop = {
+            str(s["id"])
+            for s in cast(list[dict[str, Any]], doc.get("sentences") or [])
+            if s.get("gate") and not keep(s)
+        }
+        if not drop:
+            continue
+        lines: list[str] = []
+        skipping = False
+        for line in text.split("\n"):
+            m = re.match(r"^- id: (\S+)$", line)
+            if m:
+                skipping = m.group(1) in drop
+            elif line and not line.startswith((" ", "-")):
+                skipping = False
+            if not skipping:
+                lines.append(line)
+        f.write_text("\n".join(lines), encoding="utf-8")
+        out[f] = sorted(drop)
+    return out
+
+
+def by_author(author: str, ids: set[str] | None = None) -> Callable[[Mapping[str, Any]], bool]:
+    """`unwrite`'s test: keep what another author wrote (and, given ids, every other sentence)."""
+
+    def keep(s: Mapping[str, Any]) -> bool:
+        mine = cast(Mapping[str, Any], s.get("provenance") or {}).get("author") == author
+        return not mine or (ids is not None and str(s["id"]) not in ids)
+
+    return keep

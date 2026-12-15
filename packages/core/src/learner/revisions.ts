@@ -61,7 +61,11 @@ const keepingGate =
   (answer: AnswerSubmitted): AnswerSubmitted["outcome"] => {
     const outcome = revise(answer);
     const gate = answer.outcome.gate;
-    return gate?.unwritten === true && outcome.kind.startsWith("CORRECT") ? { ...outcome, gate: { tested: false, others: [], unwritten: true } } : outcome;
+    if (gate === undefined || !outcome.kind.startsWith("CORRECT")) return outcome;
+    // The other targets a pass counts for (#101) count only where the answer wrote them: neither left out nor missed.
+    const alsoUnwritten = [...new Set([...(gate.alsoUnwritten ?? []), ...(gate.alsoMissed ?? [])])];
+    if (gate.unwritten !== true && alsoUnwritten.length === 0) return outcome;
+    return { ...outcome, gate: { tested: false, others: [], ...(gate.unwritten === true && { unwritten: true as const }), ...(alsoUnwritten.length > 0 && { alsoUnwritten }) } };
   };
 
 const revisionOf = (e: OutcomeRevised | AnswerReported): Revision => ({

@@ -95,7 +95,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Lessons: pure @nabu/core/lesson (templates, the candidates sessions choose among, step); every session is
   @nabu/core/learner `plan`'s, and there is no other builder (ADR 0125). Test lessons on what plan() plans
   (test/planned.ts walks a fixture course), never on a builder of the tests' own; the card gallery and `sampleExercise`
-  show the planner's candidates (`lessonCandidates`). Distractors come from the item's own unit or an earlier one
+  show the planner's candidates (`lessonCandidates`). The walks' checks are planned-suite.ts, spread over
+  planned*.test.ts (`GROUPS`) so Vitest and CI's core shards run them side by side: a new course joins a group. Distractors come from the item's own unit or an earlier one
   (ADR 0050), so adding a unit never changes earlier lessons. The player shell and views are @nabu/ui/player; views
   render state and dispatch PlayerEvents, never grade or advance themselves.
 - After changing courses/, lexicons/ or profiles/, run `pnpm bundles`: the web app, Storybook and tests read the
@@ -150,7 +151,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - A lesson's review (ADR 0097): earlier lessons' sentences picked by need (`reviewSentences`), at most a quarter of
   its cards, marked `review: true` (the player labels them). Never pick review in course order.
 - The planner is pure: (request, state, bundle, now, seed) → plan. Re-tune CALIBRATION_WEIGHT only against
-  test/simulation*.test.ts (every course within ±5pp of 85%, no lesson dropping a new part); golden files:
+  test/simulation*.test.ts with NABU_FULL_SIMULATION=1 (every learner; CI runs one a course per push, all nightly;
+  every course within ±5pp of 85%, no lesson dropping a new part); golden files:
   UPDATE_GOLDEN=1 after a deliberate change. Every new part of a lesson is presented in it (a hard constraint, ADR 0050).
 - Card keys: "part|skill", and "part|skill|orthography" for read-script/write-script (§6.3).
 - The web app stamps events (apps/web/src/clock.ts, session.ts) and keeps them in IndexedDB (store.ts).
@@ -1048,6 +1050,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   derived words is theirs: nabu.gates gates it on no word of its own.
 - Gate sentences (ADR 0173) from the start: 526 on the main track, 567 on the closed-first, the generator's
   specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
+  New ones come from `nabu gates build` (Gate notes): one spec line a level, its lexemes named, `register=` tags.
   The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s
   branches). A voice's `none` before a no-voice verb is a gap (core `atomInventory`'s `gaps`): never gated. A bound
   lexeme writes through its `allomorphs` (ku, mu: one each), or it is taken for a zero.
@@ -1497,17 +1500,25 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - `cd pipeline && uv run nabu gates ../courses/<id>` measures what a track's pool must hold (rule atoms and bound
   lexemes on new hosts, closed-class lexemes; open-class ones wait for the composer). Report only.
   A rule whose every host is one lexeme or closed-class lexemes (chg's fleeting n) is those lexemes' own, gated anywhere.
-- chg's pool (gate: true in every unit; `llm:` drafts, REVIEW) is written by its builder in the reference library
-  (`nabu/notes/chg/gates`: `build.py` over one spec line a sentence, each word through core's realiser and speller,
-  placed where its lexemes and atoms are taught; `unwrite.py` takes them out to write them again), then
-  `nabu variants ../courses/chg --write`. Edit the specs and rerun, or edit the YAML (then say so in the library).
+- One builder for every course (issue #33): `cd pipeline && uv run nabu gates build ../courses/<id> <specs> [--write]`
+  (nabu/gate_builder.py; its docstring has the spec format: a word is its lexemes joined by `+`, values as
+  `id@Feat=Val`, marks and tags), each word realised and spelled by core in every orthography (a word the course writes
+  with the same lexemes copied as written), on the last lesson of the unit where its track has taught all it needs
+  (`--at node`: the node, as chg's are), `gate: true`; with --write it compiles the course, takes out what the
+  compiler refuses and adds the phrase rules' variants. Marks and joins between words are the profile's `writing`
+  (REVIEW). `nabu gates unwrite <course> --author <who> [--unit …]` takes an author's out. Specs stay in the library.
+- chg's pool (gate: true in every unit; `llm:` drafts, REVIEW) was written from its specs in the reference library
+  (`nabu/notes/chg/gates/specs`; `nabu gates build --at node` rebuilds them); edit the specs and rebuild, or edit
+  the YAML (then say so in the library).
 - Core (ADR 0173 step 3): @nabu/core/lesson `gateSentences`, `makeGate` (templates `gate-produce`, `gate-understand`:
   no solution, no prompt after, never retried in a session, never a mistake to practise); @nabu/core/learner
   `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections: never stored). The fold keeps
   `supplied` (first tries right, typed or built, never hinted: `supplies`), `gates` (passes per direction, the last
   miss), `gateSentences` (tried, shown) and `suspended` (parts a gate's miss put back until `GATE.reconfirm` cards
   supply them); events carry `exercise.gate` and a miss's `outcome.gate` (`gateMissOf`: tested, others), so the fold
-  reads no bundle. Settings: `GATE` (learner/gate-settings.ts, imported by the fold: never from pacing.ts, which reads
+  reads no bundle. One pass counts for every open target its sentence tests, each where the answer writes it (#101:
+  `OpenGate.also`, the card's `gate.also`, the event's `exercise.gate.also`, `outcome.gate.alsoUnwritten` and
+  `alsoMissed` from core `gateAlsoOf`). Settings: `GATE` (learner/gate-settings.ts, imported by the fold: never from pacing.ts, which reads
   state.ts at load) and `PACE[band].gateRetry`. `plan`'s `gates` option is on in the web app and the e2e solver and
   in the simulation (`simulate(..., { gates: true })`), which test/gate.test.ts runs for every course and track whose
   bundle ships gates (#32: until its first gate in CI, `NABU_GATE_DAYS` for a full run). A missed understanding gate's sentence may come back for

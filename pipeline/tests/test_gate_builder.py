@@ -1,0 +1,165 @@
+"""The gate pool's builder (issue #33, nabu.gate_builder): spec lines of lexemes made into gate
+sentences through core, placed where their track has taught everything they need, refused where
+the compiler would refuse them, and taken out again by author."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, cast
+
+import pytest
+import yaml
+from typer.testing import CliRunner
+
+from nabu.cli import app
+from nabu.compiler import load_profiles
+from nabu.gate_builder import SpecError, Word, assemble, parse_lexemes, parse_spec, unpunctuated
+
+from .conftest import CoreCli, trimmed_copy
+
+PROFILES = load_profiles()
+ZWNJ, ZWSP = "\u200c", "\u200b"
+PANGKON, LINGSA, LUNGSI = "꧀", "꧈", "꧉"
+
+
+def test_a_spec_names_lexemes_marks_and_tags() -> None:
+    [first, second] = parse_spec(
+        "# a comment\n"
+        "author: llm:test@gates-v1\n"
+        "track: closed-first\n"
+        "man+nom nan+nom ye+pres+p1s | I eat bread.   # trailing comment\n"
+        "unit: u05\n"
+        "ja@Case=Dat,Number=Sing, kim? | To me, who? | addressee=sg register=krama-alus\n"
+        "+ kim?\n"
+    )
+    assert first.track == "closed-first" and first.unit is None
+    assert first.author == "llm:test@gates-v1"
+    assert [len(w.lexemes) for w in first.words] == [2, 2, 3]
+    assert first.words[0].lexemes[0] == {"lexeme": "lexeme:man", "base": True}
+    # No closing mark: the English's (a full stop).
+    assert first.words[-1].closing == "."
+    assert second.unit == "u05"
+    assert second.words[0].lexemes == [
+        {"lexeme": "lexeme:ja", "base": True, "feats": {"Case": "Dat", "Number": "Sing"}}
+    ]
+    assert [w.closing for w in second.words] == [",", "?"]
+    assert second.tags == [{"persons": {"addressee": "sg"}}, {"register": "krama-alus"}]
+    assert [[w.lexemes[0]["lexeme"] for w in ws] for ws in second.others] == [["lexeme:kim"]]
+    # English that holds " | " itself keeps it when the last part is not tags.
+    [line] = parse_spec("a | x | y\n")
+    assert line.english == "x | y" and line.tags == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["a b\n", "a | \n", "+ a\n", "a@Case | x\n", "a | x | speaker=f colour=red\n", "a++b | x\n"],
+)
+def test_a_spec_line_it_cannot_read_is_an_error(text: str) -> None:
+    with pytest.raises(SpecError, match="line 1"):
+        parse_spec(text)
+
+
+def test_lexeme_ids_keep_their_dots() -> None:
+    assert [x["lexeme"] for x in parse_lexemes("qoy.put+pres+p3.dur")] == [
+        "lexeme:qoy.put",
+        "lexeme:pres",
+        "lexeme:p3.dur",
+    ]
+
+
+def _words(*closings: str) -> list[Word]:
+    return [Word([{"lexeme": "lexeme:x"}], closing=c) for c in closings]
+
+
+def test_an_orthography_writes_a_spec_s_marks_by_its_profile() -> None:
+    chg = PROFILES["chg-Arab/standard"]
+    assert assemble(chg, _words("", "?"), ["سیز", "کیم"]).text == "سیز کیم؟"
+    assert assemble(chg, _words(",", "."), ["بار", "یوق"]).text == "بار، یوق."
+    # A mark the profile does not name is written as itself; no case, no capital.
+    assert assemble(chg, _words("!"), ["کل"]).text == "کل!"
+
+
+def test_latin_capitalises_the_first_word_in_its_locale() -> None:
+    latn = PROFILES["jv-Latn/pujl"]
+    written = assemble(latn, _words(",", "", "?"), ["ora", "aku", "solo"])
+    assert written.text == "Ora, aku solo?"
+    assert written.capitalised == [True, False, False]
+    # And the word after a full stop.
+    assert assemble(latn, _words(".", "."), ["iya", "aku"]).text == "Iya. Aku."
+
+
+def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
+    java = PROFILES["jv-Java/simplified"]
+    # A comma after a vowel: pada lingsa, then a space; a question at the end: pada lungsi.
+    assert (
+        assemble(java, _words(",", "", "?"), ["ꦲꦺꦴꦫ", "ꦲꦏꦸ", "ꦱꦺꦴꦭꦺꦴ"]).text
+        == f"ꦲꦺꦴꦫ{LINGSA} ꦲꦏꦸ{ZWSP}ꦱꦺꦴꦭꦺꦴ{LUNGSI}"
+    )
+    # After a pangkon a comma is left out and a ZWNJ ends the word; a question is pada lingsa.
+    mboten = f"ꦲꦩ{PANGKON}ꦧꦺꦴꦠꦼꦤ{PANGKON}"
+    written = assemble(java, _words(",", "?"), [mboten, f"ꦮꦸꦭꦤ{PANGKON}"])
+    assert written.text == f"{mboten}{ZWNJ}{ZWSP}ꦮꦸꦭꦤ{PANGKON}{LINGSA}"
+    assert written.tails == [ZWNJ, ""]
+    # A dead consonant before a word whose first letter carries a pasangan of its own.
+    benik, klambi = f"ꦧꦼꦤꦶꦏ{PANGKON}", f"ꦏ{PANGKON}ꦭꦩ{PANGKON}ꦧꦶ"
+    assert (
+        assemble(java, _words("", "."), [benik, klambi]).text
+        == f"{benik}{ZWNJ}{ZWSP}{klambi}{LUNGSI}"
+    )
+    assert unpunctuated(f"ꦲꦏꦸ{LUNGSI}") == "ꦲꦏꦸ"
+
+
+SPEC = """\
+author: llm:test@gate-builder
+# kept: nothing a lesson says, every word taught in u01
+bu su+nom issiq+dur . | This water is (hot|warm).
+# refused by the compiler: a lesson of u01 says it (gate.seen)
+chay+nom issiq+dur . | The tea is hot.
+# refused before writing: no lesson of the track uses kitab
+bu kitab+nom issiq+dur . | This book is hot.
+"""
+
+
+def _sentences(path: Path) -> list[dict[str, Any]]:
+    doc = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+    return cast(list[dict[str, Any]], doc["sentences"])
+
+
+def test_build_writes_refuses_and_unwrites(core_cli: CoreCli, tmp_path: Path) -> None:
+    course = trimmed_copy(
+        "chg", tmp_path, ["units/u01-a-small-country.yaml"], audio=False, cli=core_cli
+    )
+    unit = course / "units" / "u01-a-small-country.yaml"
+    runner = CliRunner()
+    # Its own gate sentences out first: what stays is the lessons.
+    authors = {str(s["provenance"]["author"]) for s in _sentences(unit) if s.get("gate")}
+    for author in authors:
+        out = runner.invoke(app, ["gates", "unwrite", str(course), "--author", author])
+        assert out.exit_code == 0, out.output
+    lessons = unit.read_text(encoding="utf-8")
+    assert not any(s.get("gate") for s in _sentences(unit))
+    spec = tmp_path / "spec.txt"
+    spec.write_text(SPEC, encoding="utf-8")
+    # Printed, nothing written.
+    out = runner.invoke(app, ["gates", "build", str(course), str(spec)])
+    assert out.exit_code == 1, out.output
+    assert "kitab" in out.output and unit.read_text(encoding="utf-8") == lessons
+    out = runner.invoke(app, ["gates", "build", str(course), str(spec), "--write"])
+    assert out.exit_code == 1, out.output
+    assert "taken out" in out.output and "gate.seen" in out.output
+    [gate] = [s for s in _sentences(unit) if s.get("gate")]
+    nodes = cast(dict[str, Any], yaml.safe_load(lessons))["nodes"]
+    assert gate["node"] == [n["id"] for n in nodes if n.get("kind") == "lesson"][-1]
+    assert gate["provenance"] == {"author": "llm:test@gate-builder", "status": "draft"}
+    form = gate["forms"]["chg-Arab/standard"]
+    assert form["text"] == f"بو سو ایسیق{ZWNJ}دور."
+    assert form["reverse"].split("\n")[0] == f"بو سو ایسیق{ZWNJ}دور"
+    assert [t.get("readings", {}).get("schluessel") for t in form["tokens"]] == [
+        "bu",
+        "su",
+        "issiq·dur",
+    ]
+    # The course compiles with it.
+    out = runner.invoke(app, ["gates", "unwrite", str(course), "--author", "llm:test@gate-builder"])
+    assert out.exit_code == 0, out.output
+    assert unit.read_text(encoding="utf-8") == lessons

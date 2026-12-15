@@ -15,6 +15,12 @@ lang: chg-Arab
 # No CLDR locale for Chaghatay. CLDR's Persian has every letter, mark and punctuation mark the texts use.
 exemplars: cldr:fa
 segmentation: { content: hand-pinned, runtime: grapheme }
+# How a sentence is written from its words (`nabu gates build`): Persian punctuation. REVIEW.
+writing:
+  punctuation:
+    - { marks: "?", write: "\u061F" }
+    - { marks: ",", write: "\u060C" }
+    - { marks: ";", write: "\u061B" }
 normalize:
   - nfc
   - fold-compat: arabic-presentation-forms         # U+FB50–U+FDFF, U+FE70–U+FEFF → base letters

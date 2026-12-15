@@ -142,6 +142,8 @@ def _shipped(profile: OrthographyProfile) -> dict[str, Any]:
     spells a lexical form)."""
     data = profile.model_dump(mode="json", by_alias=True, exclude_none=True)
     data.pop("spell", None)
+    # How the pipeline writes new sentences (`nabu gates build`): no device reads it.
+    data.pop("writing", None)
     for layer in data.get("annotations", []):
         layer.pop("spell", None)
     return data

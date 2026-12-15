@@ -500,6 +500,19 @@ export interface GateAsk {
   readonly direction: "production" | "understanding";
   /** The word it stands on, where its gate needs a word never seen with it. */
   readonly host?: LexemeId | undefined;
+  /**
+   * The sentence's other tests a pass also counts for (#101): each target ready, its other parts as its test
+   * needs, the sentence new for it. A production gate's lists the words each stands on, as `tested` does.
+   */
+  readonly also?: readonly GateAlso[] | undefined;
+}
+
+/** Another target a gate's sentence tests, which a pass counts for too (#101). */
+export interface GateAlso {
+  readonly target: string;
+  readonly host?: LexemeId | undefined;
+  /** The words of the production gate's `canonical` it stands on; none for understanding. */
+  readonly tested?: readonly number[] | undefined;
 }
 
 /**
