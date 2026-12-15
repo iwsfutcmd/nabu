@@ -37,6 +37,8 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, ADR 0171: what a
+#: release keeps).
 #: 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a
 #: line's `license`: issue #16).
 #: 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a
@@ -57,11 +59,12 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 21
+FORMAT_VERSION = 22
 
 
 def _composes(compiled: Compiled) -> bool:
-    """Whether some unit has a composed sentence (ADR 0171): a release build keeps none."""
+    """Whether some unit has a composed sentence (ADR 0171): a release build keeps those of its
+    kept sentences, a lexical swap only once the course's sample of them is signed off."""
     return any(unit.composed for unit in compiled.units)
 
 

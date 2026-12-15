@@ -23,7 +23,7 @@ import unicodedata
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any, cast
+from typing import Any, Literal, cast
 
 import yaml
 
@@ -34,6 +34,9 @@ from nabu.heads import FormHeads, find, word_of
 from nabu.schema import OrthographyProfile
 from nabu.schema.models import BundleLexicon, BundleUnit, LexicalSwaps
 from nabu.schemes import schemes
+
+#: The kinds of swap (the bundle's `swap.kind`).
+type SwapKind = Literal["grammatical", "lexical"]
 
 
 @dataclass(frozen=True)
@@ -70,6 +73,10 @@ class Composed:
     differs: list[tuple[str, list[str]]] = field(default_factory=lambda: [])
     #: Its other texts by the subject rules (`phrase-variants`): with the text, its accept set.
     variants: list[str] = field(default_factory=lambda: [])
+    #: Which swap it is (ADR 0171, Rulings of 2026-12-15): `grammatical`, a word swapped for one
+    #: its head merges with (`phrase-swaps`: a subject); `lexical`, another lexeme of another
+    #: meaning in a word's place (`phrase-puts`, `lexicalSwaps`). A release keeps them apart.
+    kind: SwapKind = "grammatical"
 
 
 def _taught(units: Sequence[BundleUnit]) -> dict[str, tuple[str, set[str]]]:
@@ -382,7 +389,9 @@ def compose(
                 asks.append((f, n, ask))
     swapped = cli.batch([a for _, _, a in asks])
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
-    pending: list[tuple[FormHeads, int, str, str, list[dict[str, Any]], list[dict[str, Any]]]] = []
+    pending: list[
+        tuple[FormHeads, int, str, str, list[dict[str, Any]], list[dict[str, Any]], SwapKind]
+    ] = []
     spells: list[dict[str, Any]] = []
     for (f, n, ask), result in zip(asks, swapped, strict=True):
         if not result["ok"]:
@@ -391,10 +400,11 @@ def compose(
             (str(w["lexeme"]) for w in word_of(n, f.sites[n - 1])["lexemes"] if w.get("base")),
             str(word_of(n, f.sites[n - 1])["lexemes"][0]["lexeme"]),
         )
-        found = result["value"] if ask["op"] != "phrase-puts" else result["value"][:each]
+        kind: SwapKind = "lexical" if ask["op"] == "phrase-puts" else "grammatical"
+        found = result["value"] if kind == "grammatical" else result["value"][:each]
         for swap in found:
             changed = [w for w in swap["words"] if w["n"] == n or w["added"] or w["removed"]]
-            pending.append((f, n, base, str(swap["lexeme"]), changed, swap["words"]))
+            pending.append((f, n, base, str(swap["lexeme"]), changed, swap["words"], kind))
             for w in changed:
                 for profile in [orth, *latin]:
                     spells.append(
@@ -408,7 +418,7 @@ def compose(
     spelled = iter(cli.batch(spells))
     out: list[Composed] = []
     phrases: list[tuple[str, list[str], list[dict[str, Any]]]] = []
-    for f, n, base, lexeme, changed, whole in pending:
+    for f, n, base, lexeme, changed, whole, kind in pending:
         tokens: list[ComposedToken] = []
         differs: list[tuple[str, list[str]]] = []
         for w in changed:
@@ -464,6 +474,7 @@ def compose(
                 untaught,
                 written.get(text),
                 differs,
+                kind=kind,
             )
         )
     writes = {k: surface for k, c in course.items() for (surface, _), _n in [c.most_common(1)[0]]}

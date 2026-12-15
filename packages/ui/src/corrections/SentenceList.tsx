@@ -11,7 +11,7 @@
  */
 import { correctablesByUnit, correctionKey, correctionStatus, signedOff, type Correctable, type CorrectionStatus, type SignOffKind, type UnitCorrectables } from "@nabu/core/corrections";
 import type { CourseView } from "@nabu/core/lesson";
-import type { SchemeId, SentenceReported, TaggedText } from "@nabu/schema";
+import type { SchemeId, SentenceReported, SignOff, TaggedText } from "@nabu/schema";
 import { useId, useMemo, type JSX, type ReactNode } from "react";
 import { Button, ToggleButton } from "react-aria-components";
 import { useTranslator } from "../context.tsx";
@@ -20,7 +20,8 @@ import { T } from "../T.tsx";
 import styles from "./Corrections.module.css";
 
 /** How a signed-off item is known on the device: "sentence:<id>" or "story:<id>". */
-export const signOffKey = (kind: SignOffKind, item: string): string => `${kind}:${item}`;
+/** A sign-off's key, of any kind a sign-offs file may hold (a composed sentence's too, ADR 0171). */
+export const signOffKey = (kind: SignOff["kind"], item: string): string => `${kind}:${item}`;
 
 /** A reviewer's controls (ADR 0072): what this device signed off, and how to sign off more. */
 export interface ReviewControls {

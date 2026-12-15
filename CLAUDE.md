@@ -1177,7 +1177,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 21 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 22 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1541,9 +1541,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text; in a
   course with speech levels, its `tags` are the levels every word of it is said in (none shared: not shipped; format 19),
   which `transform` and `compose-gloss` name. Its
-  provenance is `generated:compose@1`, draft: release builds keep a subject swap with its source sentence, unread (the
-  owner, 2026-12-08), and a noun swap only once a read sample of the course's noun swaps is signed off (2026-12-15, not
-  built).
+  provenance is `generated:compose@1`, draft. Its swap says its kind (`swap.kind`, format 22): release builds keep a
+  `grammatical` one (a subject) with its source sentence, unread (the owner, 2026-12-08), and a `lexical` one only
+  while the course's read sample holds (2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply`
+  from sign-offs of kind `composed` (`nabu review sample` prints some to read; core `composedSignoffText`, its twin
+  nabu/review `composed_text`), signs off a lexical swap and names nothing the build no longer composes as read.
 - Two sentence templates read them from the source sentence (core `composedFrom`): `transform` (the sentence, its
   meaning and the word to change marked, what it is now about by `distinctGloss`; typed; asks only the changed
   tokens' lexemes) and `compose-gloss` (the composed sentence's words by their Leipzig glosses, `sentenceGloss`,

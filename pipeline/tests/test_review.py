@@ -17,9 +17,20 @@ from typer.testing import CliRunner
 
 from nabu.cli import app
 from nabu.corecli import CoreCli
-from nabu.review import fingerprint, provenance_text, sentence_text, shown_of, story_text
+from nabu.review import (
+    COMPOSED_REVIEW,
+    apply,
+    composed_text,
+    fingerprint,
+    load_composed_review,
+    provenance_text,
+    sample_of,
+    sentence_text,
+    shown_of,
+    story_text,
+)
 from nabu.review.cli import _reviewer_of  # pyright: ignore[reportPrivateUsage]
-from nabu.schema.models import BundleSentence, BundleTag1, BundleUnit
+from nabu.schema.models import BundleComposed, BundleSentence, BundleTag1, BundleUnit, SignOffs
 
 from .conftest import compiled_course
 
@@ -284,3 +295,84 @@ def test_the_admin_export_applies_each_reviewers_file(
     intro = (course / "units" / "intro.yaml").read_text(encoding="utf-8")
     assert "reviewedBy: 'human:mei', reviewedAt: '2026-11-06'" in intro
     assert "reviewedBy: 'human:wing', reviewedAt: '2026-11-05'" in intro
+
+
+def _chg_composed(kind: str) -> BundleComposed:
+    """chg's first composed sentence of a swap of `kind` in its committed bundle."""
+    return next(c for u in _bundle_units("chg") for c in u.composed or [] if c.swap.kind == kind)
+
+
+def test_chgs_bundle_marks_both_kinds_of_swap() -> None:
+    # ADR 0171: a subject swap is grammatical; chg's `lexicalSwaps` (NOUN) makes lexical ones.
+    kinds = {c.swap.kind for u in _bundle_units("chg") for c in u.composed or []}
+    assert kinds == {"grammatical", "lexical"}
+
+
+#: chg's s.01.3 with another noun in its first noun's place, a lexical swap (both sides pin it).
+CHG_LEXICAL = (
+    "composed@Ts.01.3.c1-tuz@N"
+    "from@Ts.01.3@N"
+    "swap@Tlexical@Tlexeme:nan@Tlexeme:tuz@N"
+    "form@Tchg-Arab/standard@T\u062a\u0648\u0632 \u0648 \u0686\u0627\u06cc."
+)
+
+
+def test_a_composed_sentences_text_is_pinned() -> None:
+    # As packages/core/test/signoff.test.ts: its source, its swap and its forms, no translation.
+    [pinned] = [
+        c for u in _bundle_units("chg") for c in u.composed or [] if c.id == "s.01.3.c1-tuz"
+    ]
+    assert composed_text(pinned) == CHG_LEXICAL.replace("@T", "\t").replace("@N", "\n")
+    c = _chg_composed("lexical")
+    lines = composed_text(c).split("\n")
+    assert lines[:3] == [
+        f"composed\t{c.id}",
+        f"from\t{c.from_}",
+        f"swap\tlexical\t{c.swap.replaced}\t{c.swap.lexeme}",
+    ]
+    assert [line.split("\t")[1] for line in lines[3:]] == sorted(c.forms)
+    assert shown_of(_bundle_units("chg"))[("composed", c.id)] == fingerprint(composed_text(c))
+
+
+def test_apply_records_a_composed_sentence_in_the_courses_sample(tmp_path: Path) -> None:
+    """A composed sentence has no source to edit: its sign-off is an entry of the course's
+    composed-review.yaml, which a release reads (ADR 0171, Rulings of 2026-12-15)."""
+    units = _bundle_units("chg")
+    lexical, grammatical = _chg_composed("lexical"), _chg_composed("grammatical")
+
+    def signoffs(*entries: tuple[str, str]) -> SignOffs:
+        return SignOffs.model_validate(
+            {
+                "course": "chg",
+                "signoffs": [
+                    {"item": item, "kind": "composed", "shown": shown, "at": "2026-12-15T10:00:00Z"}
+                    for item, shown in entries
+                ],
+            }
+        )
+
+    shown = fingerprint(composed_text(lexical))
+    out = apply(
+        signoffs((lexical.id, shown), (grammatical.id, fingerprint("not what it says"))),
+        tmp_path,
+        [],
+        units,
+        "llm:x@y",
+        "human:ben",
+    )
+    assert out.signed == [lexical.id]
+    assert [s.item for s in out.skipped] == [grammatical.id]
+    [(path, text)] = out.files.items()
+    assert path == tmp_path / COMPOSED_REVIEW
+    path.write_text(text, encoding="utf-8")
+    review = load_composed_review(tmp_path)
+    assert review is not None
+    assert [(e.item, e.shown, e.reviewedBy, e.reviewedAt) for e in review.signoffs] == [
+        (lexical.id, shown, "human:ben", "2026-12-15")
+    ]
+    # It is the sample a release asks for: one lexical swap, still composed as it was read.
+    sample = sample_of(review, units)
+    assert sample.holds and sample.lexical == [lexical.id]
+    # Again: nothing more to do.
+    again = apply(signoffs((lexical.id, shown)), tmp_path, [], units, "llm:x@y", "human:ben")
+    assert again.already == [lexical.id] and not again.files

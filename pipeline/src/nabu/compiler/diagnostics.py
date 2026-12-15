@@ -28,8 +28,8 @@ _LINTS = [
         "parse.schema",
         "error",
         1,
-        "A course, a unit or its language's lexicon does not match its schema, or the lexicon "
-        "is not there.",
+        "A course, a unit, its composed-review.yaml or its language's lexicon does not match "
+        "its schema, or the lexicon is not there.",
     ),
     Lint(
         "parse.duplicate-id",

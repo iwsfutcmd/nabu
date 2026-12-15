@@ -6,8 +6,10 @@ every part of it is taught at the sentence's place and it says nothing a gate se
 0173's `gate.seen`). No translation: its words' glosses stand in (the owner, 2026-12-07). Its
 accept set is its text and its variants by the phrase rules.
 
-Only a course that switches it on (`composed: true`) composes; a release build keeps none until a
-person has read them (`release`)."""
+Only a course that switches it on (`composed: true`) composes. Each says which kind of swap it is
+(`swap.kind`): a release build keeps a grammatical one (a subject) with its reviewed source
+sentence, unread, and a lexical one only once the course's sample of them has been read and signed
+off (compiler/release.py; the owner, 2026-12-15)."""
 
 from __future__ import annotations
 
@@ -161,12 +163,12 @@ def compose_into(
     }
     # What the gate pool says: a composed sentence saying it would show a gate (`gate.seen`).
     gated = gate_texts(compiled.units)
-    # A swap is one in every orthography: the same sentence, word and lexeme.
-    by_swap: dict[tuple[str, int, str], dict[str, Composed]] = {}
+    # A swap is one in every orthography: the same sentence, word, lexeme and kind.
+    by_swap: dict[tuple[str, int, str, str], dict[str, Composed]] = {}
     for orth, composed in found.items():
         for c in composed:
             if c.authored is None and not c.untaught:
-                by_swap.setdefault((c.item, c.n, c.lexeme), {})[orth] = c
+                by_swap.setdefault((c.item, c.n, c.lexeme, c.kind), {})[orth] = c
     where = {
         str(s.id): (ui, si)
         for ui, unit in enumerate(units)
@@ -185,7 +187,7 @@ def compose_into(
     texts: set[tuple[str, ...]] = set()
     out: dict[int, list[dict[str, Any]]] = {}
     pending: list[tuple[int, dict[str, Any]]] = []
-    for (item, _n, lexeme), forms in by_swap.items():
+    for (item, _n, lexeme, kind), forms in by_swap.items():
         if set(forms) != set(orthographies) or item not in where:
             continue
         seen = tuple(forms[o].text for o in orthographies)
@@ -273,7 +275,7 @@ def compose_into(
                     "id": f"{item}.c{first.n}-{short}",
                     "from": item,
                     "node": str(s.node),
-                    "swap": {"replaced": first.replaced, "lexeme": lexeme},
+                    "swap": {"replaced": first.replaced, "lexeme": lexeme, "kind": kind},
                     "forms": built,
                     "parts": parts,
                     **({"tags": [{"register": r} for r in levels]} if levels else {}),
