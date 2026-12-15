@@ -25,7 +25,8 @@ a way that needs no reviewer accounts: judge in the app, download a file, apply 
 
 **What was seen is pinned.** Each sign-off carries `shown`, the sha256 of `signoffText`
 (@nabu/core/corrections): every orthography's form and every translation, as compiled (vowel
-marks and all), one tab-separated line each. A story's text is its lines, in order; its questions
+marks and all), one tab-separated line each, and a sentence's prompt tags (ADR 0147: persons,
+register, situation, variety; in a canonical order, added 2026-12-15, issue #8). A story's text is its lines, in order; its questions
 are not content to sign off. `pipeline/src/nabu/review` builds the same text from its own compile
 of the course, and the tests pin one sentence's text on both sides.
 
