@@ -9239,6 +9239,47 @@
         }
       },
       "note": "la standing alone: lo with its gender and number lexemes, a word of its own; its slot is read only where it joins a verb."
+    },
+    {
+      "id": "realise/es/fin-de-semana/word-0",
+      "note": "el fin de semana (issue #120): the phrase is masculine, stored (its two nouns leave its own word unsaid); no default reads its -a.",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:fin-de-semana",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ],
+        "word": 0
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "fin",
+          "status": "given",
+          "steps": [],
+          "morphs": [
+            {
+              "lexeme": "lexeme:fin-de-semana",
+              "written": true
+            },
+            {
+              "lexeme": "lexeme:sg",
+              "written": false
+            }
+          ],
+          "feats": {
+            "Gender": "Masc",
+            "Number": "Sing"
+          }
+        }
+      }
     }
   ]
 }

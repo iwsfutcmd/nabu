@@ -313,6 +313,15 @@ nom.sg) ships a paradigm that does not agree (veľký noci, veľký nocou; šted
 forms of the word; and Veľká alone, as dobrý deň's tokens are, is veľký. Once the phrase passes its words' gender and
 animacy on, both become [veľký, noc] and [štedrý, večer.noun] (new lexemes: noc, Fem, class kost; štedrý).
 
+Done (issue #120, 2026-12-15): a word of a phrase now takes, beside what its category requires of the cell, the
+phrase's own values for every feature some bound lexeme brings onto its part of speech (core `agreement`, read off the
+lexicon's `on`: masc, fem, neut, anim and inan onto an adjective), and a phrase's own values are its one word of its
+part of speech's (core `composeAll`), never a default read off its spelling (Veľká noc was masculine by its -c). So
+veľká-noc is [veľký, noc] and štedrý-večer [štedrý, večer.noun], with no form; their tokens list their case (Veľká:
+veľká-noc + nom.sg, its feminine noc's). New lexemes noc (Fem, stored: its -c would give masculine; class kost,
+Mistrík p. 39) and štedrý (REVIEW). Both ship a paradigm that agrees (veľkou nocou, štedrého večera). The reflexives'
+stored Aspect is the verb's, derived now (`lexeme.derivable`): taken out, and no longer a part of the phrase.
+
 ## Sources
 
 Mistrík, *A Grammar of Contemporary Slovak* (1988), printed pages:

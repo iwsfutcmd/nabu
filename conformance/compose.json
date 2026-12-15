@@ -1555,6 +1555,248 @@
         ]
       },
       "note": "A verb merges one Form's vowels: two sets give no form (a field nothing gives)."
+    },
+    {
+      "id": "compose/phrase-own-values",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@issue-120",
+            "status": "draft"
+          },
+          "dimensions": {
+            "NOUN": [
+              "Gender"
+            ]
+          },
+          "features": {
+            "Gender": [
+              "Masc",
+              "Fem"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyzč]"
+            }
+          },
+          "lexical": {
+            "NOUN": [
+              "Gender"
+            ]
+          },
+          "defaults": [
+            {
+              "id": "gender-a",
+              "when": {
+                "pos": "NOUN",
+                "ends": "a"
+              },
+              "gives": {
+                "Gender": "Fem"
+              }
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@issue-120",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:bik",
+              "pos": "ADJ",
+              "form": "bik",
+              "gloss": {
+                "en": "big"
+              }
+            },
+            {
+              "id": "lexeme:bik-nox",
+              "pos": "NOUN",
+              "lexemes": [
+                "lexeme:bik",
+                "lexeme:nox"
+              ],
+              "spelled": {
+                "zz-Latn/standard": [
+                  "bik nox"
+                ]
+              },
+              "gloss": {
+                "en": "feast"
+              }
+            },
+            {
+              "id": "lexeme:fin",
+              "pos": "NOUN",
+              "feats": {
+                "Gender": "Masc"
+              },
+              "form": "fin",
+              "gloss": {
+                "en": "end"
+              }
+            },
+            {
+              "id": "lexeme:fin-semana",
+              "pos": "NOUN",
+              "lexemes": [
+                "lexeme:fin",
+                "lexeme:semana"
+              ],
+              "spelled": {
+                "zz-Latn/standard": [
+                  "fin semana"
+                ]
+              },
+              "gloss": {
+                "en": "weekend"
+              }
+            },
+            {
+              "id": "lexeme:nox",
+              "pos": "NOUN",
+              "feats": {
+                "Gender": "Fem"
+              },
+              "form": "nox",
+              "gloss": {
+                "en": "night"
+              }
+            },
+            {
+              "id": "lexeme:semana",
+              "pos": "NOUN",
+              "form": "semana",
+              "gloss": {
+                "en": "week"
+              }
+            }
+          ]
+        }
+      },
+      "note": "A phrase's own values (issue #120) are those of its one word of its part of speech (bik nox is nox's feminine); a phrase with two such words (fin semana) gets none, and no default reads its spelling's -a: its entry stores the value where nothing derives it.",
+      "expected": {
+        "lexemes": [
+          {
+            "id": "lexeme:bik",
+            "pos": "ADJ",
+            "form": "bik",
+            "gloss": {
+              "en": "big"
+            }
+          },
+          {
+            "id": "lexeme:bik-nox",
+            "pos": "NOUN",
+            "lexemes": [
+              "lexeme:bik",
+              "lexeme:nox"
+            ],
+            "spelled": {
+              "zz-Latn/standard": [
+                "bik nox"
+              ]
+            },
+            "gloss": {
+              "en": "feast"
+            },
+            "feats": {
+              "Gender": "Fem"
+            }
+          },
+          {
+            "id": "lexeme:fin",
+            "pos": "NOUN",
+            "feats": {
+              "Gender": "Masc"
+            },
+            "form": "fin",
+            "gloss": {
+              "en": "end"
+            }
+          },
+          {
+            "id": "lexeme:fin-semana",
+            "pos": "NOUN",
+            "lexemes": [
+              "lexeme:fin",
+              "lexeme:semana"
+            ],
+            "spelled": {
+              "zz-Latn/standard": [
+                "fin semana"
+              ]
+            },
+            "gloss": {
+              "en": "weekend"
+            }
+          },
+          {
+            "id": "lexeme:nox",
+            "pos": "NOUN",
+            "feats": {
+              "Gender": "Fem"
+            },
+            "form": "nox",
+            "gloss": {
+              "en": "night"
+            }
+          },
+          {
+            "id": "lexeme:semana",
+            "pos": "NOUN",
+            "form": "semana",
+            "gloss": {
+              "en": "week"
+            }
+          }
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:bik-nox",
+            "phrase": [
+              "lexeme:bik",
+              "lexeme:nox"
+            ],
+            "words": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            "feats": {
+              "Gender": "Fem"
+            },
+            "findings": []
+          },
+          {
+            "lexeme": "lexeme:fin-semana",
+            "phrase": [
+              "lexeme:fin",
+              "lexeme:semana"
+            ],
+            "words": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            "findings": []
+          }
+        ]
+      }
     }
   ]
 }

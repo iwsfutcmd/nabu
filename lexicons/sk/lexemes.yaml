@@ -550,7 +550,6 @@ lexemes:
   form: d+a+ť
 - id: lexeme:dať-si
   pos: VERB
-  feats: {Aspect: Perf}
   gloss: {en: 'to have (food, a drink); to treat oneself to'}
   notes: {en: 'Dám si kávu: I''ll have a coffee. Čo si dáte? What will you have? Si stands second.'}
   lexemes: [lexeme:dať, lexeme:si.refl]  # a phrase (ADR 0170): dať with the reflexive si
@@ -1552,7 +1551,6 @@ lexemes:
   form: m+a+ť
 - id: lexeme:mať-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: 'to be (doing): ako sa máš? how are you?'}
   notes: {en: 'Ako sa máš? How are you? Mám sa dobre: I''m fine. Sa stands second: Ako sa máte?'}
   lexemes: [lexeme:mať, lexeme:sa]  # a phrase (ADR 0170): mať with the reflexive sa
@@ -1771,6 +1769,12 @@ lexemes:
   notes: {en: 'With a negated verb: nič nerobím, I''m not doing anything (two negatives, one meaning).'}
   form: nič
   citation: {Case: Nom}
+- id: lexeme:noc
+  pos: NOUN
+  feats: {Gender: Fem}  # by its -c a default would give masculine
+  classes: [kost]  # REVIEW: Mistrík p. 39
+  gloss: {en: night}
+  form: noc
 - id: lexeme:nom
   realises: {Case: Nom}
   'on': {at: after, pos: [PRON]}
@@ -1908,7 +1912,6 @@ lexemes:
   form: obliek+a+ť
 - id: lexeme:obliekať-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: to get dressed}
   lexemes: [lexeme:obliekať, lexeme:sa]  # a phrase (ADR 0170): obliekať with the reflexive sa
   spelled: {sk-Latn/standard: [obliekať sa]}
@@ -2028,7 +2031,6 @@ lexemes:
   form: opytov+a+ť
 - id: lexeme:opytovať-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: to ask}
   notes: {en: 'With the genitive: opytujem sa Lucky, I ask Lucka. In speech, more often pýtať sa.'}
   lexemes: [lexeme:opytovať, lexeme:sa]  # a phrase (ADR 0170): opytovať with the reflexive sa
@@ -2186,7 +2188,6 @@ lexemes:
   form: ponáhľ+a+ť
 - id: lexeme:ponáhľať-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: 'to hurry, to be in a hurry'}
   lexemes: [lexeme:ponáhľať, lexeme:sa]  # a phrase (ADR 0170): ponáhľať with the reflexive sa
   spelled: {sk-Latn/standard: [ponáhľať sa]}
@@ -2370,7 +2371,6 @@ lexemes:
   form: pros+i+ť
 - id: lexeme:prosiť-si
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: 'to ask for (for oneself); prosím si …: I''d like …'}
   notes: {en: 'In a shop: Prosím si kilo jabĺk: a kilo of apples, please.'}
   lexemes: [lexeme:prosiť, lexeme:si.refl]  # a phrase (ADR 0170): prosiť with the reflexive si
@@ -2442,7 +2442,6 @@ lexemes:
   form: páč+i+ť
 - id: lexeme:páčiť-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: 'to please; páči sa mi: I like it'}
   notes: {en: 'Páči sa mi Žilina: I like Žilina (Žilina pleases me): what is liked is the subject, who likes it the dative.'}
   lexemes: [lexeme:páčiť, lexeme:sa]  # a phrase (ADR 0170): páčiť with the reflexive sa
@@ -2577,7 +2576,6 @@ lexemes:
   form: sadn+ú+ť
 - id: lexeme:sadnúť-si
   pos: VERB
-  feats: {Aspect: Perf}
   gloss: {en: to sit down}
   lexemes: [lexeme:sadnúť, lexeme:si.refl]  # a phrase (ADR 0170): sadnúť with the reflexive si
   spelled: {sk-Latn/standard: [sadnúť si]}
@@ -2950,7 +2948,6 @@ lexemes:
   form: umýv+a+ť
 - id: lexeme:umývať-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: to wash (oneself)}
   lexemes: [lexeme:umývať, lexeme:sa]  # a phrase (ADR 0170): umývať with the reflexive sa
   spelled: {sk-Latn/standard: [umývať sa]}
@@ -3003,7 +3000,6 @@ lexemes:
   form: uč+i+ť
 - id: lexeme:učiť-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: to learn; to study}
   notes: {en: 'Učím sa po slovensky: I''m learning Slovak. Učiť without sa is to teach.'}
   lexemes: [lexeme:učiť, lexeme:sa]  # a phrase (ADR 0170): učiť with the reflexive sa
@@ -3089,10 +3085,10 @@ lexemes:
   - {feats: {Degree: Sup}, form: najviac, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:veľká-noc
   pos: NOUN
-  requires: []  # REVIEW: the course writes the phrase as it is
   gloss: {en: Easter}
   notes: {en: 'Veľkonočný pondelok, Easter Monday: boys splash girls with water.'}
-  form: Veľká noc
+  lexemes: [lexeme:veľký, lexeme:noc]  # a phrase (ADR 0170): veľký agreeing with noc (Veľká noc, na Veľkú noc)
+  spelled: {sk-Latn/standard: [Veľká noc]}
 - id: lexeme:veľký
   pos: ADJ
   gloss: {en: 'big, large'}
@@ -3157,7 +3153,6 @@ lexemes:
   form: vol+a+ť
 - id: lexeme:volať-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: 'to be called; volám sa …: my name is …'}
   notes: {en: 'Volám sa Lucka: my name is Lucka (I am called Lucka). Sa goes second in the sentence: Ako sa voláš?'}
   lexemes: [lexeme:volať, lexeme:sa]  # a phrase (ADR 0170): volať with the reflexive sa
@@ -3175,7 +3170,6 @@ lexemes:
   form: vrac+a+ť
 - id: lexeme:vracať-sa
   pos: VERB
-  feats: {Aspect: Imp}
   gloss: {en: 'to come back, to return'}
   lexemes: [lexeme:vracať, lexeme:sa]  # a phrase (ADR 0170): vracať with the reflexive sa
   spelled: {sk-Latn/standard: [vracať sa]}
@@ -3486,7 +3480,6 @@ lexemes:
   form: ľahn+ú+ť
 - id: lexeme:ľahnúť-si
   pos: VERB
-  feats: {Aspect: Perf}
   gloss: {en: to lie down}
   lexemes: [lexeme:ľahnúť, lexeme:si.refl]  # a phrase (ADR 0170): ľahnúť with the reflexive si
   spelled: {sk-Latn/standard: [ľahnúť si]}
@@ -3510,12 +3503,17 @@ lexemes:
   feats: {Animacy: Inan}
   gloss: {en: 'stadium, (ice) rink'}
   form: štadión
+- id: lexeme:štedrý
+  pos: ADJ
+  gloss: {en: generous}
+  notes: {en: 'Štedrý večer: Christmas Eve.'}
+  form: štedr+ý
 - id: lexeme:štedrý-večer
   pos: NOUN
-  requires: []  # REVIEW: the course writes the phrase as it is
   gloss: {en: Christmas Eve}
   notes: {en: 'The evening of 24 December, when Slovak families eat their Christmas dinner and open presents.'}
-  form: Štedrý večer
+  lexemes: [lexeme:štedrý, lexeme:večer.noun]  # a phrase (ADR 0170): štedrý agreeing with večer
+  spelled: {sk-Latn/standard: [Štedrý večer]}
 - id: lexeme:študent
   pos: NOUN
   feats: {Animacy: Anim, Gender: Masc}
