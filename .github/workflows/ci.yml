@@ -36,7 +36,9 @@ jobs:
       - name: ICU headers for PyICU (CLDR RBNF drills and transforms; Ubuntu 24.04 ships ICU 74), eSpeak NG and ffmpeg (audio tests)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libicu-dev pkg-config espeak-ng ffmpeg
       - run: pnpm install --frozen-lockfile
-      - name: What ships carries no copyleft code (pnpm license-check)
+      - name: Derived fonts build as the font manifest pins them, byte for byte (pnpm fonts; ADR 0151)
+        run: pnpm fonts
+      - name: What ships carries no copyleft code (pnpm license-check; the speech image's Python packages and the fonts too)
         run: pnpm license-check
       - name: UI catalogs pass the catalog check (MF2, placeholders, CLDR plurals, invisibles; ADR 0070)
         run: pnpm check:catalogs
@@ -57,6 +59,30 @@ jobs:
           pnpm bundles
           git diff --exit-code -- apps/web/public/bundles
           test -z "$(git status --porcelain -- apps/web/public/bundles)"
+
+  # The derived fonts (ADR 0151), for the jobs that build the UI in the Playwright image, which has no
+  # Python: they download them, and the packages' font step finds them built (their sha256 pinned).
+  fonts:
+    name: Derived fonts (pnpm fonts)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: pnpm (version from package.json#packageManager)
+        run: corepack enable && pnpm --version
+      - name: uv
+        run: pipx install uv==0.11.32 && uv --version
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm fonts
+      - uses: actions/upload-artifact@v5
+        with:
+          name: fonts
+          path: packages/ui/src/fonts/built
+          if-no-files-found: error
+          retention-days: 1
 
   unit:
     name: Unit tests (Vitest, every package but the pipeline)
@@ -143,6 +169,7 @@ jobs:
 
   visual:
     name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 4)
+    needs: fonts
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -160,6 +187,10 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v5
+        with:
+          name: fonts
+          path: packages/ui/src/fonts/built
       - run: pnpm --filter @nabu/ui build-storybook
       # About 1,100 screenshots: a quarter on each runner.
       - run: pnpm --filter @nabu/ui test:visual --shard=${{ matrix.shard }}/4
@@ -175,6 +206,7 @@ jobs:
 
   e2e:
     name: Lesson e2e (Playwright, shard ${{ matrix.shard }} of 2)${{ matrix.shard == 1 && ' and grading performance' || '' }}
+    needs: fonts
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -188,6 +220,10 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v5
+        with:
+          name: fonts
+          path: packages/ui/src/fonts/built
       - name: Grading p95 under 5 ms with 4x CPU throttling (Phase 1 acceptance)
         if: matrix.shard == 1
         run: pnpm test:perf

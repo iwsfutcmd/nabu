@@ -21,12 +21,13 @@
   },
   "scripts": {
     "codegen": "node scripts/css-module-types.ts",
+    "fonts": "node scripts/fonts.ts",
     "typecheck": "node scripts/css-module-types.ts --check && tsc -p tsconfig.json",
     "lint": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\" \".storybook/**/*.css\"",
     "test": "vitest run",
-    "storybook": "storybook dev -p 6006 --no-open",
-    "build-storybook": "storybook build --quiet -o storybook-static",
+    "storybook": "node scripts/fonts.ts --optional && storybook dev -p 6006 --no-open",
+    "build-storybook": "node scripts/fonts.ts && storybook build --quiet -o storybook-static",
     "test:visual": "playwright test",
     "test:visual:update": "pnpm build-storybook && node tests/visual/docker.mjs --update-snapshots",
     "test:visual:docker": "pnpm build-storybook && node tests/visual/docker.mjs"

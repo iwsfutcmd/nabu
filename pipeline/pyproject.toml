@@ -54,6 +54,12 @@ omnivoice = [
   "torch>=2.9",
   "torchaudio>=2.9",
 ]
+# Derived fonts (ADR 0151, `nabu fonts build`): pinned exactly, since a font's output is pinned by its
+# sha256 (packages/ui/src/fonts/manifest.json). Bumping either may change the bytes: re-pin there.
+fonts = [
+  "brotli==1.2.1",
+  "fonttools==4.69.1",
+]
 # Learner-event analytics (§9.3 shadow mode, §14.4): DuckDB over exported JSONL logs.
 analytics = [
   "duckdb>=1.4",
@@ -82,7 +88,7 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
 ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.uv]
-default-groups = ["dev", "analyzers", "analytics"]
+default-groups = ["dev", "analyzers", "analytics", "fonts"]
 
 # PyTorch from its CPU-only index: the default wheels pull in gigabytes of CUDA libraries.
 [tool.uv.sources]

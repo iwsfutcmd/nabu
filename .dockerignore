@@ -14,3 +14,7 @@ apps/mobile/android
 apps/mobile/ios
 courses/*/audio
 packages/ui/storybook-static
+# The derived fonts (ADR 0151): an image builds them from the font manifest's pinned sources, never
+# from what a host has built or cached.
+packages/ui/src/fonts/built
+.cache

@@ -22,6 +22,22 @@
         "src/**/*.module.d.css.ts"
       ]
     },
+    "fonts": {
+      "inputs": [
+        "src/fonts/manifest.json",
+        "scripts/fonts.ts",
+        "$TURBO_ROOT$/pipeline/src/nabu/fonts.py",
+        "$TURBO_ROOT$/pipeline/uv.lock"
+      ],
+      "outputs": [
+        "src/fonts/built/**"
+      ],
+      "passThroughEnv": [
+        "NABU_FONTS_CACHE",
+        "SSL_CERT_FILE",
+        "UV_*"
+      ]
+    },
     "typecheck": {},
     "lint": {},
     "lint:css": {},
@@ -38,13 +54,17 @@
     },
     "build": {
       "dependsOn": [
-        "^build"
+        "^build",
+        "^fonts"
       ],
       "outputs": [
         "dist/**"
       ]
     },
     "build-storybook": {
+      "dependsOn": [
+        "fonts"
+      ],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/profiles/**",
