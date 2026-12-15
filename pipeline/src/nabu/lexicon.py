@@ -175,6 +175,12 @@ class Language:
                 return str(spellings[0])
         return ""
 
+    @staticmethod
+    def is_phrase(entry: Lexeme) -> bool:
+        """Whether an entry is a phrase (ADR 0170): a composite with no form, its own values its
+        word's, as core's composites give them."""
+        return entry.lexemes is not None and entry.form is None
+
     def own_features(self, entry: Lexeme) -> list[str]:
         """The features an entry's category has of itself in this language (a noun's gender)."""
         if entry.pos is None:
@@ -189,6 +195,10 @@ class Language:
         language gives for a feature its category has of itself and it does not store."""
         out: dict[str, str] = {str(k): str(v) for k, v in (entry.feats or {}).items()}
         pos = None if entry.pos is None else str(entry.pos)
+        if self.is_phrase(entry):
+            # A phrase has its word's values (core's composites), never a default read off
+            # its spelling (es fin de semana is not feminine by its -a).
+            return dict(sorted(out.items()))
         for feature in self.own_features(entry):
             if feature in out or feature in (entry.chooses or []):
                 continue
@@ -206,7 +216,7 @@ class Language:
         out: list[tuple[tuple[str | int, ...], str]] = []
         pos = None if entry.pos is None else str(entry.pos)
         stored = {str(k): str(v) for k, v in (entry.feats or {}).items()}
-        for feature in self.own_features(entry):
+        for feature in [] if self.is_phrase(entry) else self.own_features(entry):
             if feature not in stored:
                 continue
             d = default_for(self.declared.defaults or [], pos, self.shown(entry), feature)
@@ -252,10 +262,14 @@ class Language:
 
     def parts(self, entry: Lexeme) -> list[str]:
         """An entry's parts beyond itself (ADR 0146: every part no rule gives): a lexical feature
-        of its category that it stores, since no default gives it."""
+        of its category that it stores, since no default gives it, nor its parts (ADR 0170: palma
+        real's gender is palma's, learned with that word)."""
         stored = entry.feats or {}
+        derived: dict[str, Any] = self.composites.get(str(entry.id), {}).get("feats") or {}
         return [
-            f"{entry.id}|{feature}" for feature in self.own_features(entry) if feature in stored
+            f"{entry.id}|{feature}"
+            for feature in self.own_features(entry)
+            if feature in stored and feature not in derived
         ]
 
     def is_closed(self, entry: Lexeme) -> bool:

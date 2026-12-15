@@ -3467,6 +3467,84 @@
      ]
     }
    }
+  },
+  {
+   "id": "realise/bar/phrase/vergelts-gott",
+   "note": "s.u10.25 Vergelts Gott (issue #120): the token lists es.it, a word of the phrase [vergeltn, es.it, gott], so it is written fused onto the word before it (vergelt's), the case its own; Gott stands alone.",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:vergelts-gott",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:es.it"
+     },
+     {
+      "lexeme": "lexeme:acc"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "vergelt+'s Gott",
+     "status": "given",
+     "steps": [],
+     "feats": {}
+    }
+   }
+  },
+  {
+   "id": "realise/bar/phrase/vergelts-word-0",
+   "note": "The token Vergelts as the compiler checks it: word 0 with the token's es.it and acc.",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:vergelts-gott",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:es.it"
+     },
+     {
+      "lexeme": "lexeme:acc"
+     }
+    ],
+    "word": 0
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "vergelt+'s",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:vergelts-gott",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:es.it",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:acc",
+       "written": false
+      }
+     ],
+     "missing": [
+      "VerbForm"
+     ],
+     "feats": {}
+    }
+   }
   }
  ]
 }

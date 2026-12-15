@@ -1840,6 +1840,7 @@ lexemes:
   form: fin
 - id: lexeme:fin-de-semana
   pos: NOUN
+  feats: {Gender: Masc}  # its first noun's: its two nouns leave its word of its part of speech unsaid, so nothing derives it
   gloss: {en: weekend}
   notes: {en: 'Three words, one idea: el fin de semana. In Miami some say el weekend.'}
   lexemes: [lexeme:fin, lexeme:de, lexeme:semana]  # a phrase (ADR 0170): fin, de and semana
@@ -1879,6 +1880,7 @@ lexemes:
   form: fruta
 - id: lexeme:fruta-bomba
   pos: NOUN
+  feats: {Gender: Fem}  # its first noun's: its two nouns leave its word of its part of speech unsaid, so nothing derives it
   gloss: {en: papaya (Cuban)}
   notes: {en: 'In Cuba papaya is a vulgar slang word, so the fruit is called fruta bomba. Everywhere else it is papaya.'}
   lexemes: [lexeme:fruta, lexeme:bomba]  # a phrase (ADR 0170): fruta and bomba
@@ -3083,6 +3085,7 @@ lexemes:
   form: olla
 - id: lexeme:olla-de-presión
   pos: NOUN
+  feats: {Gender: Fem}  # its first noun's: its two nouns leave its word of its part of speech unsaid, so nothing derives it
   gloss: {en: pressure cooker}
   notes: {en: 'Every Cuban kitchen has one, for frijoles, carne and yuca, and every family has a story of one that blew. Una olla alone is a pot.'}
   lexemes: [lexeme:olla, lexeme:de, lexeme:presión]  # a phrase (ADR 0170): olla, de and presión
@@ -3142,7 +3145,6 @@ lexemes:
   form: palma
 - id: lexeme:palma-real
   pos: NOUN
-  feats: {Gender: Fem}
   gloss: {en: royal palm (Cuba's national tree)}
   notes: {en: 'Tall, straight and grey-trunked, it stands on Cuba''s coat of arms. Every part of it has a use: its leaves (el guano) thatch the bohío, its trunk gives boards (tablas de palma) for the walls, its leaf sheaths (las yaguas) wrap tobacco, and its fruit (el palmiche) feeds the pigs. Plural palmas reales.'}
   lexemes: [lexeme:palma, lexeme:real]  # a phrase (ADR 0170): palma, and real agreeing with it (palmas reales)
@@ -3288,7 +3290,6 @@ lexemes:
   form: Pepe
 - id: lexeme:pequeña-habana
   pos: PROPN
-  feats: {Gender: Fem}  # as its Pequeña and Habana: la Pequeña Habana
   gloss: {en: Little Havana (a Miami neighbourhood)}
   notes: {en: 'Around Calle Ocho, west of downtown Miami: the heart of the Cuban exile from the 1960s on. Pequeña with ñ. Older Cubans also call it la Sagüesera, from southwest.'}
   lexemes: [lexeme:pequeño, lexeme:habana]  # a phrase (ADR 0170): pequeño agreeing with Habana

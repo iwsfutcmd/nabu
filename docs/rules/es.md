@@ -344,6 +344,16 @@ words agree in, since a name has no default and each of its tokens takes the phr
 city is said in both genders; stored, the phrase's feminine on nuevo also keeps the rules explorer from writing
 Nueva), and Buena Vista Social Club is a name of two nouns in two genders: both are written in two (choice-asks).
 
+## A phrase's own values (2026-12-15, issue #120)
+
+A phrase's own values (a noun's gender) are its one word of its part of speech's, derived (core `composeAll`), never a
+default read off its spelling: the bundle had fin de semana feminine by semana's -a. palma real, la Pequeña Habana and
+caja china take their gender from palma, habana and caja (palma-real's and pequeña-habana's stored Gender taken out:
+`lexeme.derivable`). A phrase with two words of its part of speech (fin de semana, fruta bomba, olla de presión) has no
+one word to take them from, so it stores its gender, its first noun's (REVIEW: a phrase's head is not yet data). A
+value its word gives is no part of the phrase (`Language.parts`): palma real and la Pequeña Habana lose theirs; a
+stored one is (fin de semana, fruta bomba and olla de presión gain theirs, always given).
+
 ## Sources
 
 The standard paradigms and spelling rules of the RAE and ASALE (Nueva gramática de la lengua española, 2009;

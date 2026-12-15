@@ -260,6 +260,13 @@ two of the phrase's words could take the 's (vergelt's, Gott's), and a token can
 writes, nor write two of them. Once one can, it is that tuple, with a new verb vergeltn (to repay) standing as its
 stem, its form unsaid, as griaß does.
 
+Done (issue #120, 2026-12-15): a word of a phrase that a token lists itself is written fused onto its neighbour in
+the phrase, as an affix joins its host (`phraseWords`: the word before it, or the one after where it merges before its
+host), and that neighbour is the word the token writes. So vergelts-gott is [vergeltn, es.it, gott], its token
+Vergelts `[vergelts-gott (surface Vergelt), es.it (surface s), acc]` (vergelt's, the apostrophe left out), Gott the
+phrase's last word; realised whole it is vergelt's Gott. New verb vergeltn (to repay), its form unsaid as griaß's (REVIEW:
+Claude's; Moser gives the phrase).
+
 ## Sources
 
 Moser, *Wörterbuch der Südtiroler Mundarten* (2015), by headword and appendix (Buchstaben und Lauten; Fachausdrücke:

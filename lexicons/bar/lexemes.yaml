@@ -1491,10 +1491,16 @@ lexemes:
   gloss: {en: from; of}
   notes: {en: 'Va is von. Va Bozn: from Bozen.'}
   form: va
+- id: lexeme:vergeltn
+  pos: VERB
+  gloss: {en: to repay}
+  notes: {en: 'Vergelts Gott: may God repay it, thank you.'}
+  form: vergelt  # REVIEW: Claude's; Moser gives the phrase, not the verb
 - id: lexeme:vergelts-gott
   pos: INTJ
   gloss: {en: thank you (old-fashioned; in the country)}
-  form: vergelts Gott
+  lexemes: [lexeme:vergeltn, lexeme:es.it, lexeme:gott]  # a phrase (ADR 0170): vergeltn with 's written onto it (vergelt's, its apostrophe left out), and Gott; the verb stands as its stem, its form unsaid
+  spelled: {bar-Latn/moser: [vergelts Gott]}
 - id: lexeme:verheiratet
   pos: ADJ
   gloss: {en: married}

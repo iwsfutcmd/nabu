@@ -368,7 +368,9 @@ const bare = (text: string, locale: string): string =>
 const ownOf = (declared: LanguageDeclaration, lexeme: Lexeme): UdFeatures => {
   const out: Record<string, string> = { ...(lexeme.feats ?? {}) };
   const pos = lexeme.pos;
-  if (pos === undefined) return out;
+  // A phrase (a composite with no form) has the values of its word of its part of speech (`composeAll`), never a
+  // default read off its spelling (es fin de semana is not feminine by its -a).
+  if (pos === undefined || (lexeme.lexemes !== undefined && lexeme.form === undefined)) return out;
   const shown = typeof lexeme.form === "string" ? lexeme.form.replace(/[+=#]/gu, "") : (Object.values(lexeme.spelled ?? {}).find((s) => s.length > 0)?.[0] ?? "");
   const locale = declared.id;
   for (const feature of declared.lexical?.[pos] ?? []) {
@@ -658,7 +660,17 @@ const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
     const free = all.filter((e) => !affix(e));
     if (ownHeads.length === 0 && vowelIds.length === 0 && free.length > 1 && l.form === undefined && all.every((b) => b !== undefined)) {
       if (l.pos === undefined) findings.push({ kind: "underivable", field: "pos", why: "a phrase states its part of speech" });
-      const made: Composite = { lexeme: l.id, phrase: ids, words: phraseWords(all), findings };
+      // Its own values (a noun's gender) are those of its one free part of its part of speech (es fin de semana is
+      // fin's masculine, sk Veľká noc noc's feminine), never a default read off the whole phrase's spelling.
+      const ofPos = free.filter((e) => e !== undefined && e.pos === l.pos);
+      const lexical = l.pos === undefined ? [] : (lang.declared.lexical?.[l.pos] ?? []);
+      const headOwn = ofPos.length === 1 && ofPos[0] !== undefined ? ownOf(lang.declared, ofPos[0]) : {};
+      const feats = Object.fromEntries(lexical.flatMap((f) => (headOwn[f] === undefined ? [] : [[f, headOwn[f]]])));
+      for (const [k, v] of Object.entries(feats)) {
+        const stored = l.feats?.[k];
+        if (stored !== undefined) findings.push(stored === v ? { kind: "derivable", field: "feats", feature: k } : { kind: "override", field: "feats", feature: k, stored, derived: v });
+      }
+      const made: Composite = { lexeme: l.id, phrase: ids, words: phraseWords(all), ...(Object.keys(feats).length > 0 && { feats }), findings };
       resolving.delete(l.id);
       out.set(l.id, made);
       return made;
@@ -1480,7 +1492,7 @@ const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], 
     const part = parts[freeOf(g)];
     const lexeme = entryOf(freeOf(g));
     if (part === undefined || lexeme === undefined) return err({ kind: "form", lexeme: phrase.id });
-    const own = phrase.feats === undefined ? {} : Object.fromEntries(baseRequires(lang, lexeme).flatMap((f) => (phrase.feats?.[f] === undefined || lexeme.feats?.[f] !== undefined ? [] : [[f, phrase.feats[f]]])));
+    const own = agreement(lang, lexeme, phrase.feats, phrase.feats);
     const listed = new Set(given.map((w) => lexemeId(w.lexeme)));
     const joined = affixesOf(g).flatMap((a) => (listed.has(lexemeId(a)) ? [] : [{ lexeme: a }]));
     const got = realiseToken(lang, [...given.map((w, i) => (i === baseAt ? { ...w, lexeme: part, ...(Object.keys(own).length > 0 && { feats: { ...own, ...w.feats } }) } : w)), ...joined], { ...rest, ...(variant !== undefined && { variant }) });
@@ -1488,12 +1500,23 @@ const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], 
     return ok({ ...got.value, morphs: got.value.morphs.map((m) => (m.lexeme === part ? { ...m, lexeme: phrase.id } : m)) });
   };
   if (word !== undefined) return wordOf(word);
+  const onToken = new Set(given.flatMap((w, i) => (i === baseAt ? [] : [lexemeId(w.lexeme)])));
+  // A word of the phrase the token lists itself is written fused onto its neighbour in the phrase (bar vergelt's: the
+  // 's of [vergeltn, es.it, gott] onto vergelt), as an affix joins its host (`phraseWords`): the word after it where it
+  // merges before its host, else the one before. Its neighbour is the word the token writes; the rest stand alone.
+  const fusedOnto = new Map<number, number>();
+  groups.forEach((_, g) => {
+    if (!onToken.has(lexemeId(parts[freeOf(g)] ?? ""))) return;
+    const before = entryOf(freeOf(g))?.on?.at === "before";
+    const host = before ? (g + 1 < groups.length ? g + 1 : g - 1) : g > 0 ? g - 1 : g + 1;
+    if (host >= 0 && host < groups.length) fusedOnto.set(g, host);
+  });
+  const fusing = [...new Set(fusedOnto.values())];
   // The words that take the cell's lexemes (every free word, where the cell brings none), and of them the inflecting one.
   const merged = given.length > 1;
-  const takers = groups.map((_, g) => g).filter((g) => !bound(g) && (!merged || wordOf(g).ok));
+  const takers = fusing.length === 1 ? fusing : groups.map((_, g) => g).filter((g) => !bound(g) && !fusedOnto.has(g) && (!merged || wordOf(g).ok));
   const ofPos = takers.filter((g) => entryOf(freeOf(g))?.pos === phrase.pos);
   // The token lists an affix the phrase joins to one word (dargāh-i's ezafe): that word is the one it writes.
-  const onToken = new Set(given.map((w) => lexemeId(w.lexeme)));
   const claimed = takers.filter((g) => affixesOf(g).some((a) => onToken.has(lexemeId(a))));
   const at = claimed.length === 1 ? claimed[0] : takers.length === 1 ? takers[0] : ofPos.length === 1 ? ofPos[0] : undefined;
   if (at === undefined) return err({ kind: "form", lexeme: phrase.id });
@@ -1502,6 +1525,7 @@ const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], 
   const inflecting = first.value;
   const words: Realisation[] = [];
   for (let g = 0; g < groups.length; g++) {
+    if (fusedOnto.has(g)) continue;
     const part = parts[freeOf(g)] as string;
     const lexeme = entryOf(freeOf(g)) as Lexeme;
     const affixes = affixesOf(g);
@@ -1514,22 +1538,60 @@ const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], 
         : affixes.length > 0
           ? realiseToken(lang, [{ lexeme: part, base: true }, ...affixes.map((a) => ({ lexeme: a }))], rest)
           : takers.includes(g)
-            ? realise(lang, part, { ...citationOf(lexeme), ...Object.fromEntries(baseRequires(lang, lexeme).flatMap((f) => (inflecting.feats?.[f] === undefined ? [] : [[f, inflecting.feats[f]]]))) }, rest)
+            ? realise(lang, part, { ...citationOf(lexeme), ...agreement(lang, lexeme, inflecting.feats, phrase.feats) }, rest)
             : realise(lang, part, citationOf(lexeme), rest);
     if (!got.ok) return got;
     words.push(got.value);
   }
   const status = words.reduce<Realisation["status"]>((s, w) => (STATUS_RANK[w.status] > STATUS_RANK[s] ? w.status : s), "given");
   const listed = words.find((w) => w.listed !== undefined)?.listed;
+  // The phrase is complete as its own category says (a formula, which requires nothing, is: vergelt's Gott, its verb
+  // a stem with its form unsaid), never as its words' categories would.
+  const required = new Set(baseRequires(lang, phrase));
+  const missing = (inflecting.missing ?? []).filter((f) => required.has(f));
   return ok({
     form: words.map((w) => w.form).join(" "),
     status,
     steps: words.flatMap((w) => w.steps),
     ...(listed !== undefined && { listed }),
-    ...(inflecting.missing !== undefined && { missing: inflecting.missing }),
+    ...(missing.length > 0 && { missing }),
     ...(inflecting.inflected !== undefined && { inflected: inflecting.inflected }),
     ...(inflecting.feats !== undefined && { feats: inflecting.feats }),
   });
+};
+
+/**
+ * What a word of a phrase takes from the word it agrees with (ADR 0170; issue #120): of `cell` (the inflecting word's
+ * values), those its category requires (an es adjective's gender and number); of `own` (the phrase's own values, its
+ * word of its part of speech's: noc's feminine), those some bound lexeme of its language brings onto its part of speech
+ * (a Slovak adjective's gender and a masculine's animacy, brought by masc, fem, neut, anim, inan before its case). Never
+ * a value of its own (one it stores or a default gives it). From the lexicon's `on`, never a list.
+ */
+const agreement = (lang: CompiledLanguage, word: Lexeme, cell: UdFeatures | undefined, own: UdFeatures | undefined): UdFeatures => {
+  const its = lang.own.get(word.id) ?? word.feats ?? {};
+  const out: Record<string, string> = {};
+  for (const f of word.pos === undefined ? [] : (broughtOnto(lang).get(word.pos) ?? [])) if (own?.[f] !== undefined) out[f] = own[f];
+  for (const f of baseRequires(lang, word)) if (cell?.[f] !== undefined) out[f] = cell[f];
+  for (const f of Object.keys(out)) if (its[f] !== undefined) delete out[f];
+  return out;
+};
+
+/** Per part of speech, the features some bound lexeme brings onto a word of it (its `on`, or one of its `or`). */
+const BROUGHT = new WeakMap<CompiledLanguage, ReadonlyMap<string, ReadonlySet<string>>>();
+const broughtOnto = (lang: CompiledLanguage): ReadonlyMap<string, ReadonlySet<string>> => {
+  const known = BROUGHT.get(lang);
+  if (known !== undefined) return known;
+  const out = new Map<string, Set<string>>();
+  for (const l of lang.lexemes.values()) {
+    if (l.on === undefined || l.realises === undefined) continue;
+    for (const pos of [l.on.pos, ...(l.on.or ?? []).map((o) => o.pos)].flatMap((p) => p ?? [])) {
+      const set = out.get(pos) ?? new Set<string>();
+      for (const f of Object.keys(l.realises)) set.add(f);
+      out.set(pos, set);
+    }
+  }
+  BROUGHT.set(lang, out);
+  return out;
 };
 
 /** Of the parts of a token of equals, the status of the whole: pinned where one is (rule debt), else listed where one is. */

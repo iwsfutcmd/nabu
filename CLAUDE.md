@@ -1467,8 +1467,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   ListedParts is gone): `Composite.phrase`, its part of speech stored. No lexeme says word or phrase: bound parts join,
   free parts stand as words, spaces are the orthography's. Its tokens name their word; in a cell the cell's lexemes go
   to the part they merge onto (else the one of the phrase's part of speech; one merged onto its neighbour never), another
-  part that takes them agrees (core `phraseOfParts`). Two parts of its part of speech that take them: no cell (apc 3mol
-  ma3rouf). A compound written as one word (fa دانشجو) stores its form until a compounding head exists.
+  part that takes them agrees (core `phraseOfParts`): what its category requires of the cell, and the phrase's own
+  values for each feature a bound lexeme brings onto its part of speech (`agreement`: sk Veľká noc's feminine, by fem's
+  `on`). Two parts of its part of speech that take them: no cell (apc 3mol ma3rouf). A phrase's own values are its one
+  word of its part of speech's (`composeAll`), never a default read off its spelling; with two such words it stores
+  them (es fin de semana). A word of the phrase a token lists itself is written fused onto its neighbour, as an affix
+  joins its host (bar Vergelts: [vergelts-gott, es.it, acc], vergelt's of [vergeltn, es.it, gott]). A compound written as one word (fa دانشجو) stores its form until a compounding head exists.
 - Core derives composites once, in `compileLanguage` (`CompiledLanguage.composites`); core-cli `composites` answers
   the lexicon so resolved, and `load_language` takes the derived fields from it: never derive in Python. Scripts and
   explorers read `lang.lexemes` (resolved), never the file's entries, for a part of speech or a form.
