@@ -320,7 +320,10 @@ as the reserve pool is big enough we should be OK."
   some accept-set line lacking its word (an overcount).
 - **How the pool finishes every target** (Open, below): one pass counts for every target its sentence tests that is
   ready and whose own other parts stand as its test needs, the sentence new for each; then the simulation, and spares
-  written only for the targets it still shows stuck (the owner's answer C). Not built yet.
+  written only for the targets it still shows stuck (the owner's answer C). The first part is built (2026-12-15, issue
+  #101: §2): with one simulated learner, chg's main track learns 146 of 204 targets by day 300 (117 before) and jv's
+  100 of 195 (81 before). The targets still stuck are listed per course and track in docs/parity/gate-spares.md, for
+  the gate builder (#33) to write spares for those alone.
 - **Releases keep gates reviewed only**, as §7 says (issue #34, question 5): a release has no gate until its pool is
   read.
 
@@ -344,6 +347,7 @@ as the reserve pool is big enough we should be OK."
 - `PACE.gateRetry`'s numbers.
 - Step 3's narrow readings (above): "supplied" for 0172's "established", no new pair asked, an understanding miss as
   both, `GATE.perSession` 2.
-- How the pool lets every target be learned. Reuse is built (step 4) and is not enough (132 of 206). Left: spares
+- How the pool lets every target be learned. Reuse is built (step 4) and is not enough (132 of 206); a pass counting
+  for every open target is built (#101) and is not enough either (docs/parity/gate-spares.md). Left: spares
   (about double the pool, step 4's numbers), or a pass counting for every ready target its sentence tests, not one
   (fewer sentences used up; a change to §2 and §6), or both.
