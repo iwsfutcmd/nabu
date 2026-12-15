@@ -49,7 +49,7 @@ import {
   type ToneScore,
   type ToneSystem,
 } from "@nabu/core/speech";
-import { surfaceOf, textOfSurface, wordIndexes } from "@nabu/core/text";
+import { surfaceOf, textOfSurface, wordAt, wordIndexes } from "@nabu/core/text";
 import {
   directionOf,
   orthographyName,
@@ -1839,8 +1839,8 @@ export const LevelChangeView = (props: Props<LevelChange>): JSX.Element => {
 };
 
 /** One word's glosses, as the Leipzig line writes them: a piece's glosses joined by ".", pieces by - (= a clitic). */
-const GlossedWordView = ({ word }: { readonly word: ComposeGloss["glosses"][number] }): JSX.Element => (
-  <li className={styles.glossedWord}>
+const GlossLine = ({ word, dir }: { readonly word: ComposeGloss["glosses"][number]; readonly dir: "ltr" | "rtl" }): JSX.Element => (
+  <span className={styles.glossLine} dir={dir}>
     {word.pieces.map((piece, k) => (
       <Fragment key={k}>
         {k > 0 && (
@@ -1856,16 +1856,35 @@ const GlossedWordView = ({ word }: { readonly word: ComposeGloss["glosses"][numb
         ))}
       </Fragment>
     ))}
-  </li>
+  </span>
 );
 
 /**
+ * The direction the glosses are written in: their support language's, from the first meaning (a word of labels
+ * alone is Leipzig's abbreviations, written left to right).
+ */
+const glossDirection = (glosses: ComposeGloss["glosses"]): "ltr" | "rtl" => {
+  for (const word of glosses) {
+    for (const piece of word.pieces) {
+      for (const g of piece.gloss) if (!("label" in g)) return directionOf(g.meaning.lang);
+    }
+  }
+  return "ltr";
+};
+
+/**
  * A composed sentence asked by its glosses (glosses stand in for a translation, ADR 0171): its words in its own
- * order and direction, each by its lexemes' meanings and labels; the learner types the sentence. No clip.
+ * order and direction, as interlinear slots: a box a word, in the sentence's direction, with that word's glosses
+ * under it in theirs. The boxes say where the sentence starts and how many words it has, which the glosses alone
+ * cannot when their direction differs from the sentence's (Latin glosses under Arabic). Once answered, each box
+ * shows its word. The learner types the sentence. No clip.
  */
 export const ComposeGlossView = (props: Props<ComposeGloss>): JSX.Element => {
   const { ex } = props;
   const t = useTranslator();
+  const dir = glossDirection(ex.glosses);
+  const at = wordIndexes(ex.canonical);
+  const answered = props.outcome !== undefined;
   return (
     <div className={styles.body}>
       <ol
@@ -1875,11 +1894,19 @@ export const ComposeGlossView = (props: Props<ComposeGloss>): JSX.Element => {
         id={partId(props.ids, "prompt")}
         data-compose-gloss=""
       >
-        {ex.glosses.map((word, k) => (
-          <GlossedWordView key={k} word={word} />
-        ))}
+        {ex.glosses.map((word, k) => {
+          const shown = answered ? wordAt(ex.canonical, at[k] ?? -1) : undefined;
+          return (
+            <li key={k} className={styles.glossedWord}>
+              <span className={styles.glossSlot} data-gloss-slot={shown === undefined ? "" : "filled"} aria-hidden={shown === undefined || undefined}>
+                {shown !== undefined && <T text={shown} />}
+              </span>
+              <GlossLine word={word} dir={dir} />
+            </li>
+          );
+        })}
       </ol>
-      <PersonsNote persons={undefined} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.canonical} />
+      <PersonsNote persons={undefined} registers={ex.registers} situation={ex.situation} answered={answered} prompt={ex.canonical} />
       <TypedAnswer
         props={props}
         label={t.format("exercise.answer.input-label", { language: props.language })}

@@ -46,6 +46,9 @@ again. `nabu compose` (nabu/compose.py, core `swapsAt` and `phraseVariants`) has
   line's pieces: a meaning, a bound lexeme's label, joined by - or = for a clitic, ADR 0164), standing in for a
   translation the course cannot write. The learner types the sentence; it is credited word by word as a typed
   translation is.
+  Interlinear slots (issue 114): each word is a column, an empty box in the sentence's order and direction over
+  that word's glosses in theirs, so the boxes say where the sentence starts and how many words it has, which a row
+  of Latin glosses under an Arabic-script sentence could not. Once answered, each box shows its word.
 - Both are production (`facet: produce`), typed, graded by the composed sentence's accept set. Neither has a clip
   (a composed sentence has none; the source's would give nothing away but would say another sentence).
   `courseExclusions` rules both out where the course has not switched composition on (`composedExclusions`).
