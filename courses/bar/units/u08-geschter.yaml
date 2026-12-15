@@ -29,7 +29,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos hosch du geschter gmocht?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: geschter, lexeme: geschter}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: geschter, lexeme: geschter}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}]
       reverse: Wos hosch du geschter gmocht
   translations:
     en: What did you do yesterday?
@@ -81,7 +81,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Na, i hon nou nix gessn.
-      tokens: [{surface: Na, lexeme: na}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nou, lexeme: nou}, {surface: nix, lexeme: nix}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
+      tokens: [{surface: Na, lexeme: na}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nou, lexeme: nou}, {surface: nix, lexemes: [{lexeme: nix, base: true}, {lexeme: acc}]}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
       reverse: Na i hon nou nix gessn
   translations:
     en: No, I haven't eaten anything yet.
@@ -117,7 +117,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, i bin mitn Zug gfohrn.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mitn, lexemes: [{lexeme: mit, surface: mit, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Zug, lexemes: [{lexeme: zug, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gfohrn, lexemes: [{lexeme: fohrn, base: true}, {lexeme: ptcp}]}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mitn, lexemes: [{lexeme: mit, surface: mit, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Zug, lexemes: [{lexeme: zug, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gfohrn, lexemes: [{lexeme: fohrn, base: true}, {lexeme: ptcp}]}]
       reverse: Jo i bin mitn Zug gfohrn
   translations:
     en: |-
@@ -284,7 +284,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos hot er gsogt?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: gsogt, lexemes: [{lexeme: sogn, base: true}, {lexeme: ptcp}]}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: gsogt, lexemes: [{lexeme: sogn, base: true}, {lexeme: ptcp}]}]
       reverse: Wos hot er gsogt
   translations:
     en: |-
@@ -295,7 +295,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sie hot nix gsogt.
-      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nix, lexeme: nix}, {surface: gsogt, lexemes: [{lexeme: sogn, base: true}, {lexeme: ptcp}]}]
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nix, lexemes: [{lexeme: nix, base: true}, {lexeme: acc}]}, {surface: gsogt, lexemes: [{lexeme: sogn, base: true}, {lexeme: ptcp}]}]
       reverse: Sie hot nix gsogt
   translations:
     en: |-
@@ -405,7 +405,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Schian! I bin afn Ritten gfohrn.
-          tokens: [{surface: Schian, lexeme: schian}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Acc, Gender: Masc, Number: Sing}}]}, {surface: Ritten, lexemes: [{lexeme: ritten, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gfohrn, lexemes: [{lexeme: fohrn, base: true}, {lexeme: ptcp}]}]
+          tokens: [{surface: Schian, lexeme: schian}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: acc}]}, {surface: Ritten, lexemes: [{lexeme: ritten, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gfohrn, lexemes: [{lexeme: fohrn, base: true}, {lexeme: ptcp}]}]
       translations:
         en: Lovely! I went up to the Ritten.
   - line:
@@ -430,7 +430,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Und wos hosch du gmocht?
-          tokens: [{surface: Und, lexeme: und}, {surface: wos, lexeme: wos}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}]
+          tokens: [{surface: Und, lexeme: und}, {surface: wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}]
       translations:
         en: And what did you do?
   - line:
@@ -454,7 +454,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Und iatz? Geat's dir guat?
-          tokens: [{surface: Und, lexeme: und}, {surface: iatz, lexeme: iatz}, {surface: Geat's, lexemes: [{lexeme: gian, surface: Geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: guat, lexeme: guat}]
+          tokens: [{surface: Und, lexeme: und}, {surface: iatz, lexeme: iatz}, {surface: Geat's, lexemes: [{lexeme: gian, surface: Geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: guat, lexeme: guat}]
       translations:
         en: And now? Are you all right?
   - line:
@@ -462,7 +462,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Jo, iatz geat's mir guat.
-          tokens: [{surface: Jo, lexeme: jo}, {surface: iatz, lexeme: iatz}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: guat, lexeme: guat}]
+          tokens: [{surface: Jo, lexeme: jo}, {surface: iatz, lexeme: iatz}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: guat, lexeme: guat}]
       translations:
         en: Yes, I'm fine now.
   - line:

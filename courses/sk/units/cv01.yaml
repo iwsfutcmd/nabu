@@ -46,7 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ahoj, ako sa máš?
-      tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: máš, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: máš, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Ahoj ako sa máš
   translations:
     en: |-
@@ -60,7 +60,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám sa dobre, ďakujem.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: dobre, lexeme: dobre}, {surface: ďakujem, lexemes: [{lexeme: ďakovať,
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: dobre, lexeme: dobre}, {surface: ďakujem, lexemes: [{lexeme: ďakovať,
               base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Mám sa dobre ďakujem
   translations:
@@ -79,7 +79,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ako sa voláš?
-      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: voláš, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: voláš, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Ako sa voláš
   translations:
     en: |-
@@ -93,7 +93,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Volám sa Lucka.
-      tokens: [{surface: Volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       reverse: Volám sa Lucka
   translations:
     en: |-
@@ -242,7 +242,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Učím sa slovenčinu.
-      tokens: [{surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: slovenčinu, lexemes: [{lexeme: slovenčina, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: slovenčinu, lexemes: [{lexeme: slovenčina, base: true}, {lexeme: acc.sg}]}]
       reverse: Učím sa slovenčinu
   translations:
     en: |-
@@ -304,7 +304,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj! Ako sa voláš?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: voláš, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: voláš, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: Hi! What's your name?
   - line:
@@ -312,7 +312,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, volám sa Liam.
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: Liam, lexemes: [{lexeme: liam,
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: Liam, lexemes: [{lexeme: liam,
                   base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Hi, my name is Liam.
@@ -355,7 +355,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Trochu. Učím sa.
-          tokens: [{surface: Trochu, lexeme: trochu}, {surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}]
+          tokens: [{surface: Trochu, lexeme: trochu}, {surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
       translations:
         en: A little. I'm learning.
   - choose:

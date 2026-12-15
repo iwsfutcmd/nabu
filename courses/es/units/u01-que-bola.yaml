@@ -30,7 +30,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Buenos días!
-      tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}]
+      tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}]
       reverse: (Buenos días|Buen día|Buenas)
   translations:
     en: |-
@@ -41,7 +41,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Buenas tardes!
-      tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}]
+      tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}]
       reverse: (Buenas tardes|Buenas)
   translations:
     en: |-
@@ -93,7 +93,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hola, buenos días.
-      tokens: [{surface: Hola, lexeme: hola}, {surface: buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}]
+      tokens: [{surface: Hola, lexeme: hola}, {surface: buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}]
       reverse: Hola (buenos días|buen día|buenas)
   translations:
     en: (Hello|Hi), good morning.
@@ -651,7 +651,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenas tardes, señora. Mucho gusto.
-          tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Mucho, lexeme: mucho-gusto}, {surface: gusto, lexeme: mucho-gusto}]
+          tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Mucho, lexeme: mucho-gusto}, {surface: gusto, lexeme: mucho-gusto}]
       translations:
         en: Good afternoon, ma'am. Nice to meet you.
   - line:

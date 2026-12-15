@@ -151,8 +151,9 @@ choices).
 
 - **What a word requires** (language.yaml `requires`): a verb or an auxiliary a form (VerbForm); a tense or a mood
   then a person (`pres`, `past`, `sub` require Person and Number); a noun, a name or an article a number and a case.
-  An adjective and a pronoun require nothing: a predicative adjective is its lemma (the course's tokens of one choose
-  nothing), and a pronoun that never changes is its own (wos, nix).
+  An adjective requires nothing: a predicative adjective is its lemma (the course's tokens of one choose nothing). A
+  pronoun required nothing too (a pronoun that never changes is its own: wos, nix) until issue #17: it requires its
+  case now (below).
 - **Verbs**: `pres` ∅ (the present), `past` ∅ (sein's wor, class `past`), `sub` ∅ (hatt, tat, class `subjunctive`),
   each a zero with no form after a verb of another class, so no other verb gets a past or a subjunctive of its own (as
   the rules' classes kept it); then the person: `1sg` ∅, `2sg` -sch, `3sg` -t (∅ after a past or a subjunctive, the old
@@ -181,7 +182,11 @@ choices).
   (packages/core/test/merge-order-bar.test.ts).
 - **Still choosing values** (REVIEW): what a fused token writes onto its base, a word of its own with no `on`: the
   clitic 's (es.it, Case=Nom: geat's, gip's, isch's, regnet's, schneibt's; 23 tokens) and the article's n (der:
-  afn, mitn, with its case, gender and number; 16). A token has one base, and they are not it.
+  afn, mitn, with its case, gender and number; 16). A token has one base, and they are not it. Since 2026-12-15
+  (issue #17) they merge too: a bound lexeme the base's word cannot take merges onto the word of its own it is written
+  beside (core `realiseToken`, `tokenHosts`), so geat's lists `es.it` + `nom` and afn `der` + `ms` + `dat`|`acc`. A
+  pronoun requires its case (`PRON: [Case]`): des, wer, eppes take `nom`, wos and nix `acc` (every
+  one the course writes is an object; 61 tokens, REVIEW).
 - **What ships**: the units are byte-identical; the lexicon changed. NOUN lost its accusative and dative singular
   cells and PROPN all its cells: a cell that only zeros stand in says nothing (core's strict paradigm, as apc's), and
   a bar noun's case is a zero (the paradigm is its number now: Kind, Kinder). DET gained the dative feminine and the
@@ -207,7 +212,7 @@ choices).
 5. `ms`, `fs`, `ns`: an adjective's and an article's gender and number as one lexeme each, the case a zero after it;
    the alternative is a portmanteau per case (an article's an is ms + acc there).
 6. olle's class `plural-det`, and its regularised masculine singular.
-7. The clitic 's and the article's n in fused tokens still choose their values.
+7. The clitic 's and the article's n in fused tokens merge their values onto themselves, within the token (#17).
 
 ## Irregulars to a minimum (2026-12-08)
 
@@ -229,6 +234,19 @@ in), hobm (hon, ho-, hatt), the pronouns' cases (mi, mir, di, dir, ins, Eana, si
 muaß, will), gian's and versteahn's participles (gongen, verstondn), bringen's brocht, tian's tat and geton, sechn's
 siach, Bua's Buabm, a's ar, koan's feminine koane (Moser: koa Folge: for the owner) and törggelen's infinitive.
 Since the pronouns merged their case (2026-12-08), sie's accusative is the case lexeme's, not listed: 376 tokens.
+
+## Phrases as tuples (2026-12-15, issue #18)
+
+ADR 0170's amendment: eight of the nine phrases that stored a whole form are tuples of their words' lexemes, each with
+its spelling stored beside it: a bissl [a, bissl], griaß di [griaßen, du], griaß enk [griaßen, es], griaß Gott
+[griaßen, gott], pfiat di [pfiat, du], pfiat enk [pfiat, es], guate Nocht [guat, nocht], guatn Morgn [guat,
+morgn.noun]. New lexemes (REVIEW): bissl (PRON, PronType=Ind, as German UD tags ein bisschen's), griaßen, gott,
+morgn.noun (morgn stays the adverb, tomorrow), and pfiat, a frozen command (behüte) that never inflects (`requires:
+[]`): Moser writes pfíati as one word and lists no verb pfiatn. griaß stands as its stem, its form unsaid (an
+imperative, by Moser's gríaßt enk, or the old optative: left to the owner). es (2pl) lists enk as its accusative and
+dative (Moser: enk), so di and enk are du and es + acc, and es's nominative is now heard (s.u03.15 Hobts es Kinder?
+lists nom as a part). guate and guatn list fs or ms + acc. Left whole: vergelts Gott, whose verb and 's are one
+token written without the apostrophe the clitic's allomorph has (its tuple would be [vergeltn, es.it, gott]).
 
 ## Sources
 

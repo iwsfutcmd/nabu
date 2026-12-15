@@ -125,7 +125,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En primer lugar, me gustaría agradecerles a todos que estén aquí.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: primer, lexemes: [{lexeme: primero, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: lugar, lexemes: [{lexeme: lugar, base: true, n: 3}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: gustaría, lexemes: [{lexeme: gustar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: agradecerles, lexemes: [{lexeme: agradecer, surface: agradecer, base: true}, {lexeme: inf}, {lexeme: le, surface: les, feats: {Number: Plur}}]}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: que, lexeme: que}, {surface: estén, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 3pl}]}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: primer, lexemes: [{lexeme: primero, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: lugar, lexemes: [{lexeme: lugar, base: true, n: 3}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: gustaría, lexemes: [{lexeme: gustar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: agradecerles, lexemes: [{lexeme: agradecer, surface: agradecer, base: true}, {lexeme: inf}, {lexeme: le, surface: les}, {lexeme: pl}]}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: que, lexeme: que}, {surface: estén, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 3pl}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         (En primer lugar|Primero|Antes que nada) (me gustaría|quisiera) (agradecerles a todos que estén aquí|darles las gracias a todos por estar aquí)
         En primer lugar, me gustaría agradecerles a todos por estar aquí
@@ -196,7 +196,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A pesar de que trabajaba mucho, siempre cocinaba para todos.
-      tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: que, lexeme: que}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho}, {surface: siempre, lexeme: siempre}, {surface: cocinaba, lexemes: [{lexeme: cocinar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: para, lexeme: para}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: que, lexeme: que}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: cocinaba, lexemes: [{lexeme: cocinar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: para, lexeme: para}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         (A pesar de que|Aunque) [ella] trabajaba mucho siempre cocinaba para todos
         Siempre cocinaba para todos, a pesar de que trabajaba mucho
@@ -207,7 +207,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo y abuela lucharon mucho por esta familia.
-      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: lucharon, lexemes: [{lexeme: luchar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: lucharon, lexemes: [{lexeme: luchar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 8}, {lexeme: sg}]}]
       reverse: (Abuelo y abuela|Los abuelos|Mis abuelos) lucharon mucho por esta familia
   translations:
     en: (Grandpa and Grandma|Grandfather and Grandmother|My grandparents|The grandparents) (fought|struggled|worked) (hard|so hard|a lot) for this family.

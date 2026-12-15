@@ -62,7 +62,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Buenos días!
-      tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}]
+      tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}]
       reverse: Buenos días
   translations:
     en: Good morning!
@@ -153,7 +153,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Buenas tardes!
-      tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}]
+      tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}]
       reverse: Buenas tardes
   translations:
     en: Good afternoon!
@@ -169,7 +169,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Buenas tardes, doña Ofelia!
-      tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
+      tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
       reverse: Buenas tardes doña Ofelia
   translations:
     en: Good afternoon, Doña Ofelia!

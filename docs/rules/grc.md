@@ -227,7 +227,7 @@ REVIEW (drafted, as everything here: the owner has not signed off the rules).
   byte for byte what they were.
 - **What a word requires** (language.yaml `requires`): a verb or εἰμί its form (VerbForm), and a finite one, which its
   tense lexeme brings, a person and number; a noun, a name or a pronoun a case and number; an adjective or a
-  determiner a gender too, which a zero brings. τί requires nothing: the course writes it in one form.
+  determiner a gender too, which a zero brings. τί is ti with its own neuter gender, merging `dir.sg` (issue #17, 2026-12-15; REVIEW): it chose its case and number before.
 - **The stems** (`realisation`, ten rules that add nothing): a verb cited in -ομαι or -ω in a finite or infinitive cell,
   a contracted adjective's -οῦς, a nominal's -ος, -η/-ᾱ, -ᾰ, -ης/-ᾱς/-ής, -ον taken off; the third declension's
   nominative is its lemma and its other stems are listed (nothing taken off). They are the old rules' strips, one where

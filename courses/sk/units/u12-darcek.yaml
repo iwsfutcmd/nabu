@@ -17,7 +17,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Páči sa mi Žilina.
-      tokens: [{surface: Páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
       reverse: (Páči sa mi Žilina|Žilina sa mi páči)
   translations:
     en: I like Žilina.
@@ -26,7 +26,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ako sa ti páči Bratislava?
-      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}]
       reverse: Ako sa (ti|vám) páči Bratislava
   translations:
     en: |-
@@ -37,7 +37,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucke sa páči Dominik.
-      tokens: [{surface: Lucke, lexemes: [{lexeme: lucka, base: true}, {lexeme: dat.sg}]}, {surface: sa, lexeme: sa}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Lucke, lexemes: [{lexeme: lucka, base: true}, {lexeme: dat.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
       reverse: (Lucke sa páči Dominik|Dominik sa páči Lucke)
   translations:
     en: Lucka likes Dominik.
@@ -46,7 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Páči sa nám tu.
-      tokens: [{surface: Páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: nám, lexemes: [{lexeme: my, base: true}, {lexeme: dat}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: Páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: nám, lexemes: [{lexeme: my, base: true}, {lexeme: dat}]}, {surface: tu, lexeme: tu}]
       reverse: (Páči sa nám tu|Tu sa nám páči)
   translations:
     en: We like it here.
@@ -55,7 +55,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nepáči sa mi to.
-      tokens: [{surface: Nepáči, lexemes: [{lexeme: neg}, {lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Nepáči, lexemes: [{lexeme: neg}, {lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: (Nepáči sa mi to|To sa mi nepáči)
   translations:
     en: I (don't|do not) like (it|that).
@@ -64,7 +64,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samkovi sa páči auto.
-      tokens: [{surface: Samkovi, lexemes: [{lexeme: samko, base: true}, {lexeme: dat.sg}]}, {surface: sa, lexeme: sa}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Samkovi, lexemes: [{lexeme: samko, base: true}, {lexeme: dat.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
       reverse: (Samkovi sa páči auto|Auto sa páči Samkovi)
   translations:
     en: Samko likes the car.
@@ -265,7 +265,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem! Kvety sa mi veľmi páčia.
-          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Kvety, lexemes: [{lexeme: kvet, base: true}, {lexeme: nom.pl}]}, {surface: sa, lexeme: sa}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: veľmi, lexeme: veľmi}, {surface: páčia, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Kvety, lexemes: [{lexeme: kvet, base: true}, {lexeme: nom.pl}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: veľmi, lexeme: veľmi}, {surface: páčia, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       translations:
         en: Thank you! I like the flowers very much.
   - line:

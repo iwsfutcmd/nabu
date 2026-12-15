@@ -446,6 +446,10 @@ class TokenCheck:
     #: The allomorph each place of the token chose where its lexeme had several (core's
     #: `Realisation.allomorphs`, ADR 0172's atoms beside the rewrites' `steps`).
     allomorphs: tuple[str, ...] = ()
+    #: In a language that merges lexemes, the features the token still lacks (core's
+    #: `Realisation.missing`: its base's category and its lexemes require them, no lexeme of it
+    #: brings them): an incomplete token (`form.incomplete`).
+    missing: tuple[str, ...] = ()
 
     @property
     def missed(self) -> list[Spelling]:
@@ -607,6 +611,7 @@ def check_tokens(
                 status,
                 list(value["steps"]),
                 allomorphs=tuple(str(a) for a in cast(list[Any], value.get("allomorphs") or [])),
+                missing=tuple(str(f) for f in cast(list[Any], value.get("missing") or [])),
             )
             alternatives = cast(list[dict[str, Any]], value.get("alternatives") or [])
             variants[(n, j)] = [(str(a["form"]), list(a["steps"])) for a in alternatives]

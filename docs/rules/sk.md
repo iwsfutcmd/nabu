@@ -216,9 +216,10 @@ Every line is REVIEW (the owner was asleep; these are the session's choices).
 
 - **What a word requires** (language.yaml `requires`): a noun, a name, an adjective or a determiner a case and a
   number; a verb or an auxiliary a form (VerbForm); a tense then a person (`pres`, `fut`); an agreeing word's
-  masculine an animacy. A pronoun and a numeral require nothing (a pronoun merges its case alone, `nom` … `ins`, its
-  number its own, stored or chosen: on, ona, ono; the owner, 2026-12-08; most numerals never change); `by` requires its mood; jej (her), Veľká noc and Štedrý večer require nothing (the course writes them as they
-  are).
+  masculine an animacy. A pronoun requires its case (issue #17, 2026-12-15: it merges its case alone, `nom` … `ins`,
+  its number its own, stored or chosen: on, ona, ono; the owner, 2026-12-08), so the reflexive sa lists `acc` and si
+  `dat` (66 tokens); a numeral requires nothing (most never change); `by` requires its mood; jej, ich and jeho (her,
+  their, his), Veľká noc and Štedrý večer require nothing (the course writes them as they are).
 - **A case and a number are one ending** (fusional: Mistrík's tables), twelve lexemes `nom.sg` … `ins.pl`, each with its
   allomorphs by declension: a passive participle's and an adjective's by gender and animacy (hard, soft, short, the
   comparative's soft endings), a surname's (Tajovský, Tóthová), a noun's by its own gender and animacy, its lemma's
@@ -285,8 +286,22 @@ Every line is REVIEW (the owner was asleep; these are the session's choices).
 5. žena's and ulica's nominative -a, and with it haluška and korčuľa.
 6. The pronouns still choosing (above): since 2026-12-08 they merge their case (`nom` … `ins`), the owner's ruling.
 7. `poď`'s class `imperative-only`; `by`'s `requires: [Mood]` and the -l form's need for an aspect (by has none);
-   Veľká noc, Štedrý večer and jej never inflecting (`requires: []`).
+   Veľká noc, Štedrý večer, jej, ich and jeho never inflecting (`requires: []`); sa as accusative and si as dative
+   (#17).
 8. The new regularised forms (Tatra, Vianoca, peniazy, poďol).
+
+## Phrases as tuples (2026-12-15, issue #18)
+
+ADR 0170's amendment (a phrase is a tuple of free words with no stored form): the 21 phrases that stored a whole form
+are tuples of their words' lexemes, each with the spelling the form gave stored beside it (nothing derives a phrase's
+spelling). The reflexives are the verb and `sa` or `si.refl` (mať sa: [mať, sa]; dať si: [dať, si.refl]); dobrý deň,
+dobrý večer, dobré ráno are dobrý and the noun (ráno.noun, večer.noun: the adverbs ráno and večer stay the adverbs);
+po slovensky and the other four are po and the adverb. New lexemes, for words the lexicon lacked: obliekať, umývať,
+učiť, vracať (the verbs without sa), sadnúť, ľahnúť (without si), opytovať, ponáhľať, páčiť (said only with sa: their
+glosses say so), anglicky, maďarsky, nemecky, poľsky, slovensky, ráno.noun, večer.noun (all REVIEW). The one token
+that writes dobré lists neut + nom.sg (dobrý alone gives dobrý). The reflexives now ship a paradigm (the verb's,
+with its sa or si: mám sa, máme sa), as es tener que does; "For the owner" item 4 is answered for them. Left whole, as names:
+veľká-noc (Easter) and štedrý-večer (Christmas Eve).
 
 ## Sources
 

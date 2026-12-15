@@ -82,8 +82,9 @@ innkeeper and strangers.
 - **Fused forms** are one token writing two lexemes: geat's, gip's, isch's, regnet's (a verb and its 's); afn (af + the
   article), mitn (mit + the article), the article written as its n.
 - **Persons:** gender is marked only where German marks it (er, sie; der, di), so few sentences need tags: those
-  addressed to one woman or man politely (Frau Pichler, Herr Gruber), to several people (es, enk), and those where the
-  speaker names herself or himself.
+  addressed politely (Sie, Eana, Griaß Gott, Pfiat enk to Frau Pichler or Herr Gruber: `{addressee: sg, address:
+  polite}`, ADR 0147 amendment, never `register`), to several people (es, enk), and those where the speaker names
+  herself or himself.
 
 ## Syllabus
 

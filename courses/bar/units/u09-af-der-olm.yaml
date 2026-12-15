@@ -36,7 +36,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Heint regnet's.
-      tokens: [{surface: Heint, lexeme: heint}, {surface: regnet's, lexemes: [{lexeme: regnen, surface: regnet, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}]
+      tokens: [{surface: Heint, lexeme: heint}, {surface: regnet's, lexemes: [{lexeme: regnen, surface: regnet, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}]
       reverse: (Heint regnet's|Heint regnet es|Es regnet heint)
   translations:
     en: |-
@@ -47,7 +47,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Af der Olm schneibt's.
-      tokens: [{surface: Af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Olm, lexemes: [{lexeme: olm, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: schneibt's, lexemes: [{lexeme: schneibm, surface: schneibt, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}]
+      tokens: [{surface: Af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Olm, lexemes: [{lexeme: olm, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: schneibt's, lexemes: [{lexeme: schneibm, surface: schneibt, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}]
       reverse: (Af der Olm schneibt's|Af der Olm schneibt es|Es schneibt af der Olm)
   translations:
     en: (It's snowing|It snows) on the (Alm|mountain pasture).
@@ -74,7 +74,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Gip's morgn Schnee?
-      tokens: [{surface: Gip's, lexemes: [{lexeme: gebm, surface: Gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: morgn, lexeme: morgn}, {surface: Schnee, lexemes: [{lexeme: schnee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Gip's, lexemes: [{lexeme: gebm, surface: Gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}, {surface: morgn, lexeme: morgn}, {surface: Schnee, lexemes: [{lexeme: schnee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Gip's morgn Schnee
   translations:
     en: |-
@@ -162,7 +162,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: In der Hittn gip's Knedl.
-      tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: Knedl, lexemes: [{lexeme: knedl, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}, {surface: Knedl, lexemes: [{lexeme: knedl, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       reverse: In der Hittn gip's Knedl
   translations:
     en: |-
@@ -202,7 +202,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des isch a gacher Weg.
-      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: gacher, lexemes: [{lexeme: gach, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: gacher, lexemes: [{lexeme: gach, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a gacher Weg
   translations:
     en: (That's|This is) a steep path.
@@ -285,7 +285,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Isch des weit?
-          tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexeme: des}, {surface: weit, lexeme: weit}]
+          tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: weit, lexeme: weit}]
       translations:
         en: Is it far?
   - line:
@@ -310,7 +310,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: I bin miad. Gip's af der Olm a Hittn?
-          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: miad, lexeme: miad}, {surface: Gip's, lexemes: [{lexeme: gebm, surface: Gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Olm, lexemes: [{lexeme: olm, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: miad, lexeme: miad}, {surface: Gip's, lexemes: [{lexeme: gebm, surface: Gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}, {surface: af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Olm, lexemes: [{lexeme: olm, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       translations:
         en: I'm tired. Is there a hut on the Alm?
   - line:
@@ -318,7 +318,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Jo, in der Hittn gip's Knedl und Kaffee.
-          tokens: [{surface: Jo, lexeme: jo}, {surface: in, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: Knedl, lexemes: [{lexeme: knedl, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+          tokens: [{surface: Jo, lexeme: jo}, {surface: in, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}, {surface: Knedl, lexemes: [{lexeme: knedl, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       translations:
         en: Yes, in the hut they have dumplings and coffee.
   - choose:

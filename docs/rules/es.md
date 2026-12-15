@@ -237,7 +237,10 @@ run over the merged word, as before. Every line is REVIEW.
   an adjective and a determiner a gender and a number. A tense or mood requires a number, and the present, the preterite
   and the future a person too (the imperfect, the conditional and the subjunctives leave it out where I and he or she
   are said alike: era, sería, que sea, si fuera, as the course always did). A name, a pronoun and a numeral require
-  nothing.
+  nothing; cada never changes (`requires: []`). Since issue #17 (2026-12-15) every lexeme of a token is held to what its
+  word requires (`form.incomplete`): hora lists `sg`, los and les are lo and le + `pl`, mucho and cuánto standing as
+  adverbs list `masc` + `sg` as the course's other such tokens do (REVIEW: an adverb lexeme of their own would need
+  nothing), and a bare hay lists `inf` as its other 48 tokens do.
 - **Verbs**: a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`, `imp`), then the
   person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves the person out), whose allomorphs are what the
   old rules wrote for that person in that tense: a strong past's first (class strong: tuv-e, quis-iera), then by the
@@ -298,6 +301,20 @@ run over the merged word, as before. Every line is REVIEW.
   abiertos), estar's, haber's and ser's present, este's and ese's neuter, and the feminine of 22 adjectives that do
   not change (amable, azul: their feminine is a zero beside the -a it writes elsewhere). ella has no plural cell
   (ellas was its plural by rule; no token writes it so).
+
+## Phrases as tuples (2026-12-15, issue #18)
+
+ADR 0170's amendment: the fifteen phrases that still stored a whole form and are no names are tuples of their words'
+lexemes, each with its spelling stored beside it (as tener que and palma real). New lexemes, for words the lexicon
+lacked (REVIEW): pesar, tarde.noun (tarde stays the adverb, though its gloss and the course's por la tarde use it as the
+noun: for the owner), caja, chino, fruta, bomba, gusto, naranja, agrio, olla, fin, embargo, tanto, bolá (a particle
+said only in qué bolá, as Wiktionary has it), bendecir (decir's classes, its preterite stem bendij: REVIEW) and lo.art,
+the neuter article (lo que, por lo tanto), which never agrees (`requires: []`): the clitic lo is another lexeme, and
+el has no neuter. Tokens of the words that inflect list their lexemes: Buenos (masc + pl), días (pl), Buenas (fem +
+pl), tardes (pl), china and agria (fem + sg), bendiga (subj + 3sg); caja china and naranja agria now ship a paradigm.
+bolá, lo.art and tanto are closed-class words said only in their phrases: the closed-first track's `except`. Left
+whole, as names: benny-moré, bodeguita-del-medio, buena-vista, calle-ocho, cayo-hueso, celia-cruz, compay-segundo,
+edad-de-oro, nueva-york, pequeña-habana, pinar-del-río (PROPN) and ropa-vieja (a dish).
 
 ## Sources
 

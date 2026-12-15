@@ -195,7 +195,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gusta mucho la yuca con mojo.
-      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Me gusta mucho la yuca con mojo
         Me encanta la yuca con mojo
@@ -209,7 +209,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El mojo se hace con ajo y naranja agria.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 2}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: naranja, lexeme: naranja-agria}, {surface: agria, lexeme: naranja-agria}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 2}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: naranja, lexeme: naranja-agria}, {surface: agria, lexemes: [{lexeme: naranja-agria, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: El mojo se hace con ajo y naranja agria
   translations:
     en: |-
@@ -232,7 +232,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pica el ajo y échalo en la naranja agria.
-      tokens: [{surface: Pica, lexemes: [{lexeme: picar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 3}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: échalo, lexemes: [{lexeme: echar, surface: écha, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: lo, surface: lo}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: naranja, lexeme: naranja-agria, n: 9}, {surface: agria, lexeme: naranja-agria}]
+      tokens: [{surface: Pica, lexemes: [{lexeme: picar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 3}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: échalo, lexemes: [{lexeme: echar, surface: écha, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: lo, surface: lo}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: naranja, lexeme: naranja-agria, n: 9}, {surface: agria, lexemes: [{lexeme: naranja-agria, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Pica el ajo y échalo en la naranja agria
         Pica el ajo y ponlo en la naranja agria.
@@ -441,7 +441,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Haz los frijoles hoy y cómelos mañana.
-      tokens: [{surface: Haz, lexemes: [{lexeme: hacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 3}, {lexeme: pl}]}, {surface: hoy, lexeme: hoy}, {surface: y, lexeme: y}, {surface: cómelos, lexemes: [{lexeme: comer, surface: cóme, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: lo, surface: los, feats: {Number: Plur}}]}, {surface: mañana, lexeme: mañana}]
+      tokens: [{surface: Haz, lexemes: [{lexeme: hacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 3}, {lexeme: pl}]}, {surface: hoy, lexeme: hoy}, {surface: y, lexeme: y}, {surface: cómelos, lexemes: [{lexeme: comer, surface: cóme, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: lo, surface: los}, {lexeme: pl}]}, {surface: mañana, lexeme: mañana}]
       reverse: Haz los frijoles hoy y cómelos mañana
   translations:
     en: (Make|Cook) the beans today and eat them tomorrow.

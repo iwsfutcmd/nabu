@@ -206,7 +206,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dám si kávu.
-      tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
       reverse: (Dám si|Ja si dám) kávu
   translations:
     en: I'll have (a|some) coffee.
@@ -215,7 +215,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo si dáš?
-      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexeme: si.refl}, {surface: dáš, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dáš, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Čo si (dáš|dáte)
   translations:
     en: |-
@@ -227,7 +227,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dám si halušky a pivo.
-      tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}, {surface: a, lexeme: a}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}, {surface: a, lexeme: a}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
       reverse: (Dám si|Ja si dám) halušky a pivo
   translations:
     en: I'll have [the] halušky and a beer.
@@ -443,7 +443,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem. Čo si dáš, Lucka?
-          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexeme: si.refl}, {surface: dáš, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dáš, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Thank you. What will you have, Lucka?
   - line:
@@ -451,7 +451,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dám si kapustnicu. A ty?
-          tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: kapustnicu, lexemes: [{lexeme: kapustnica, base: true}, {lexeme: acc.sg}]}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}]
+          tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: kapustnicu, lexemes: [{lexeme: kapustnica, base: true}, {lexeme: acc.sg}]}, {surface: A, lexeme: a}, {surface: ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}]
       translations:
         en: I'll have the sauerkraut soup. And you?
   - line:
@@ -459,7 +459,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja si dám bryndzové halušky.
-          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: si, lexeme: si.refl}, {surface: dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bryndzové, lexemes: [{lexeme: bryndzový, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bryndzové, lexemes: [{lexeme: bryndzový, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: I'll have bryndzové halušky.
   - choose:
@@ -475,7 +475,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A čo si dáte piť?
-          tokens: [{surface: A, lexeme: a}, {surface: čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexeme: si.refl}, {surface: dáte, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dáte, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}]
       translations:
         en: And what will you have to drink?
   - line:

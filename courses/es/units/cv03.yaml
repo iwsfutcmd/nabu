@@ -181,7 +181,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Hay mangos?
-      tokens: [{surface: Hay, lexeme: hay}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}]
       reverse: Hay mangos
   translations:
     en: |-
@@ -195,7 +195,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No, pero hay fruta bomba.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: pero, lexeme: pero}, {surface: hay, lexeme: hay}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: pero, lexeme: pero}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}]
       reverse: No pero hay fruta bomba
   translations:
     en: |-
@@ -320,7 +320,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Qué hay hoy, abuela?
-          tokens: [{surface: Qué, lexeme: qué}, {surface: hay, lexeme: hay}, {surface: hoy, lexeme: hoy}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Qué, lexeme: qué}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: hoy, lexeme: hoy}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: What is there today, Grandma?
   - line:
@@ -328,7 +328,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Hay congrí, pollo y tostones.
-          tokens: [{surface: Hay, lexeme: hay}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}, {surface: y,
+          tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}, {surface: y,
               lexeme: y}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}]
       translations:
         en: There's congrí, chicken and tostones.

@@ -167,7 +167,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía Marisol no escribe mucho, manda audios.
-      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: 'no', lexeme: 'no'}, {surface: escribe, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: manda, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: audios, lexemes: [{lexeme: audio, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: 'no', lexeme: 'no'}, {surface: escribe, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: manda, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: audios, lexemes: [{lexeme: audio, base: true}, {lexeme: pl}]}]
       reverse: |-
         (Tía|La tía|Mi tía) Marisol no escribe mucho [ella] manda audios
         Tía Marisol no escribe mucho, manda mensajes de voz.
@@ -326,7 +326,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuesta llamar a Cuba?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: llamar, lexemes: [{lexeme: llamar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
+      tokens: [{surface: Cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: llamar, lexemes: [{lexeme: llamar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
       reverse: Cuánto cuesta llamar a Cuba
   translations:
     en: How much (does it cost|is it) to call Cuba?
@@ -604,7 +604,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Asere, gracias! Aquí un teléfono cuesta mucho.
-          tokens: [{surface: Asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}, {surface: gracias, lexeme: gracias}, {surface: Aquí, lexeme: aquí}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}]
+          tokens: [{surface: Asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}, {surface: gracias, lexeme: gracias}, {surface: Aquí, lexeme: aquí}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Man, thanks! A phone costs a lot here.
   - line:

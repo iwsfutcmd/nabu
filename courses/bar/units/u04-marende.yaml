@@ -63,7 +63,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos trinksch du?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
       reverse: Wos trinksch du
   translations:
     en: |-
@@ -89,7 +89,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos essts es?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: essts, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: essts, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}]
       reverse: (Wos essts es|Wos essts)
   translations:
     en: |-
@@ -182,7 +182,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des isch Schittlbrot.
-      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Schittlbrot, lexemes: [{lexeme: schittlbrot, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Schittlbrot, lexemes: [{lexeme: schittlbrot, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch Schittlbrot
   translations:
     en: (That's|This is) (Schüttelbrot|crispbread).
@@ -343,7 +343,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos willsch du?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: willsch, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: willsch, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
       reverse: Wos willsch du
   translations:
     en: |-
@@ -376,7 +376,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Isch nou eppes do?
-      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nou, lexeme: nou}, {surface: eppes, lexeme: eppes}, {surface: do, lexeme: do}]
+      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nou, lexeme: nou}, {surface: eppes, lexemes: [{lexeme: eppes, base: true}, {lexeme: nom}]}, {surface: do, lexeme: do}]
       reverse: Isch nou eppes do
   translations:
     en: |-
@@ -387,7 +387,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des isch fein!
-      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fein, lexeme: fein}]
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fein, lexeme: fein}]
       reverse: Des isch fein
   translations:
     en: (That's|This is) (tasty|delicious)!
@@ -486,7 +486,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß enk! Hobts es Hunger?
-          tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexeme: griaß-enk}, {surface: Hobts, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: Hunger, lexemes: [{lexeme: hunger, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+          tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexemes: [{lexeme: griaß-enk, base: true}, {lexeme: acc}]}, {surface: Hobts, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: Hunger, lexemes: [{lexeme: hunger, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       translations:
         en: Hello, you two! Are you hungry?
   - line:
@@ -510,7 +510,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Danke! Des isch fein!
-          tokens: [{surface: Danke, lexeme: danke}, {surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fein, lexeme: fein}]
+          tokens: [{surface: Danke, lexeme: danke}, {surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fein, lexeme: fein}]
       translations:
         en: Thank you! This is delicious!
   - line:
@@ -519,7 +519,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Wos trinksch du, Giulia?
-          tokens: [{surface: Wos, lexeme: wos}, {surface: trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: What will you drink, Giulia?
   - line:
@@ -559,7 +559,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Servus! Isch nou eppes do?
-          tokens: [{surface: Servus, lexeme: servus}, {surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nou, lexeme: nou}, {surface: eppes, lexeme: eppes}, {surface: do, lexeme: do}]
+          tokens: [{surface: Servus, lexeme: servus}, {surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nou, lexeme: nou}, {surface: eppes, lexemes: [{lexeme: eppes, base: true}, {lexeme: nom}]}, {surface: do, lexeme: do}]
       translations:
         en: Hi! Is there anything left?
   - line:

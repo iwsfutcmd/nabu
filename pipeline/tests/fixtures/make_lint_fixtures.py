@@ -1100,6 +1100,16 @@ def _apc_chosen_value(c: Course) -> None:
     token["feats"] = {"Aspect": "Perf", "Number": "Sing", "Person": "1"}
 
 
+def _apc_incomplete(c: Course) -> None:
+    """shereb's past 1sg where the verb requires a mood too, which no lexeme of the token brings
+    (ADR 0158: an incomplete token)."""
+    _apc_shereb(c, "shrebt")
+    language = c["own"]["language"]
+    language["features"]["Mood"] = ["Ind"]
+    language["dimensions"]["VERB"].append("Mood")
+    language["requires"] = {"VERB": ["Number", "Mood"]}
+
+
 def _apc_rule_debt(c: Course) -> None:
     """shereb's past 1sg written shrobt and pinned with that form: rule debt."""
     form = "\u0634\u0652\u0631\u064f\u0628\u0652+\u062a"
@@ -1785,6 +1795,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "form.unaccounted": (
         "shereb's past 1sg written shrabt, where apc's rules give shrebt.",
         m(_apc_unaccounted, APC),
+    ),
+    "form.incomplete": (
+        "shereb's past 1sg, where the verb requires a mood no lexeme of the token brings.",
+        m(_apc_incomplete, APC),
     ),
     "token.chosen-value": (
         "shereb's past 1sg chosen as values on the verb, where apc merges perf-1sg.",

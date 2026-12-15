@@ -164,7 +164,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wiaviel Uhr isch's?
-      tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: Uhr, lexemes: [{lexeme: uhr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch's, lexemes: [{lexeme: sein, surface: isch, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}]
+      tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: Uhr, lexemes: [{lexeme: uhr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch's, lexemes: [{lexeme: sein, surface: isch, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}]
       reverse: (Wiaviel Uhr isch's|Wiaviel Uhr isch es)
   translations:
     en: |-
@@ -322,7 +322,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos mochsch du?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: mochsch, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: mochsch, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
       reverse: Wos mochsch du
   translations:
     en: |-
@@ -364,7 +364,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos mochn mir heint?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: mochn, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: heint, lexeme: heint}]
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: mochn, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: heint, lexeme: heint}]
       reverse: Wos mochn mir heint
   translations:
     en: |-
@@ -375,7 +375,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir mochn nix.
-      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: mochn, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nix, lexeme: nix}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: mochn, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nix, lexemes: [{lexeme: nix, base: true}, {lexeme: acc}]}]
       reverse: Mir mochn nix
   translations:
     en: |-
@@ -432,7 +432,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Guatn Morgn, Lena! Wia geat's?
-          tokens: [{surface: Guatn, lexeme: guatn-morgn}, {surface: Morgn, lexeme: guatn-morgn}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}]
+          tokens: [{surface: Guatn, lexemes: [{lexeme: guatn-morgn, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Morgn, lexeme: guatn-morgn}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}]
       translations:
         en: Good morning, Lena! How are you?
   - line:
@@ -457,7 +457,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Wiaviel Uhr isch's iatz?
-          tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: Uhr, lexemes: [{lexeme: uhr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch's, lexemes: [{lexeme: sein, surface: isch, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: iatz, lexeme: iatz}]
+          tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: Uhr, lexemes: [{lexeme: uhr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch's, lexemes: [{lexeme: sein, surface: isch, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s'}, {lexeme: nom}]}, {surface: iatz, lexeme: iatz}]
       translations:
         en: What time is it now?
   - line:
@@ -489,7 +489,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Wos mochsch du heint af der Nocht?
-          tokens: [{surface: Wos, lexeme: wos}, {surface: mochsch, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: heint, lexeme: heint}, {surface: af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+          tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: mochsch, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: heint, lexeme: heint}, {surface: af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       translations:
         en: What are you doing this evening?
   - line:
@@ -497,7 +497,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Nix. I bin dahoam.
-          tokens: [{surface: Nix, lexeme: nix}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dahoam, lexeme: dahoam}]
+          tokens: [{surface: Nix, lexemes: [{lexeme: nix, base: true}, {lexeme: acc}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dahoam, lexeme: dahoam}]
       translations:
         en: Nothing. I'm at home.
   - line:
