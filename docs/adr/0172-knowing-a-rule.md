@@ -278,7 +278,7 @@ comes first (question 8).
   never stored. Slovak's instrumental -ou is one atom, not eleven; *jar* (the course's one *kosť* noun) is no longer
   an atom's only possible host. A pattern (*žena*, *ulica*; -ar, -er) is a name shown to the learner, never a unit of
   memory. Sound-chosen courses (chg, uz, jv) are unchanged. Not built yet (the atoms report, the gate analysis).
-- Within it, the explainer's leans (REVIEW until the owner says otherwise): merged only within one gender (sk genitive
+- Within it (the owner, 2026-12-15: the explainer's leans, as proposed): merged only within one gender (sk genitive
   -a on *brata* and *mesta* stay two); lesson coverage for a class-chosen atom is two member words of a pattern with
   every cell on one word (amending ruling 3 for these atoms); every course switched at once; apc's teens restated as
   one alternation (question (b), otherwise answered by ADR 0173 §5).
