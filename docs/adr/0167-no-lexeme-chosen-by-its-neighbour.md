@@ -5,8 +5,9 @@
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (morphology is merging lexemes; the citation form is a
   named merge) and [0159](0159-learning-merged-lexemes.md) (lexemes only, each by contrast; a zero credited only
   beside an audible competitor). Amends, once accepted: docs/rules/es.md, arb.md and hbo.md (what each language's
-  affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`);
-  the other languages' decisions are recorded in §8 and not built.
+  affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`)
+  and chg (2026-12-03: its fleeting vowel, n and y, no dative or genitive chosen by the word before, its plural
+  person endings split; §8, "chg built"); the decisions for es, arb, hbo and uz are recorded in §8 and not built.
 - The owner, 2026-12-01, on es *tengo*: "why is tengo tener + PRES + 1sg? seems like it could easily also be
   tener + PRES.1sg … wouldn't a learner effectively have to learn PRES.1sg, IMPF.1sg, etc. individually anyway?"
   Then: "1sg and 3sg should stay as always-0. we don't want to override person/number, we want to underspecify

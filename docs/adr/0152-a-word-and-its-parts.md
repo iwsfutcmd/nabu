@@ -8,7 +8,8 @@
   and [0101](0101-skill-targets.md) (what a word is known by; typing slots),
   [0050](0050-ten-unit-courses.md) (options from the unit or earlier),
   [0125](0125-one-lesson-builder.md) (every session is the planner's)
-- Relates to: [0146](0146-what-is-learned.md) (accepted 2026-11-20, not yet built), whose building cards
+- Relates to: [0146](0146-what-is-learned.md) (accepted 2026-11-20; built but for a rule's branches as parts
+  and the typed building card that may ask a form the course never writes, ADR 0172), whose building cards
   these are a first version of, on today's data. Nothing here waits for ADRs 0145–0151.
 
 ## Context

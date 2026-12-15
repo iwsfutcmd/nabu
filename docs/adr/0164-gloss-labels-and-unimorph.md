@@ -2,6 +2,9 @@
 
 - Status: Accepted (2026-12-01, the owner: "OK that seems reasonable"). The line replaces the gloss dialog's parts
   list rather than sitting beside it (ADR 0157's note: the dialog is too busy).
+- Built since: the table (lexicons/gloss-labels.yaml, schemas/gloss-labels.schema.json), a language's `glossLabels`
+  and a lexeme's `label`, core `glossLabel`, the bundle lexeme's `label` (format 12), a `gloss.abbr.*` message per
+  abbreviation, and the Leipzig line in the gloss dialog (core `leipzigLine`). Not built: the UniMorph check.
 - Date: 2026-12-01
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) and [0159](0159-learning-merged-lexemes.md) (step 4's
   Leipzig line, which waits for this table); keeps the tagging decision of 2026-11-21 (docs/migration-design.md,
@@ -112,7 +115,7 @@ UniMorph has nothing for yue, lzh or tok, none of which inflects.
 
 ## Consequences
 
-- Nothing is built yet: no line is shown, no label is in a bundle and the check does not exist.
+- Nothing was built when this was written (what is built now: the header).
 - When built:
   - The lexicon schema gains a lexeme's `label`, language.yaml gains `glossLabels`, the bundle format is raised, and
     the en catalog gains one message per label.

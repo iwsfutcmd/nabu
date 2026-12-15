@@ -7,7 +7,8 @@
   whatever, just go wild" (2026-11-23). Claude's answers are folded in ("Decided", at the end).
 - Built 2026-11-23: ten units, A1 to early A2 (374 sentences, 269 lexemes, nine scenarios), drafts awaiting a
   native reviewer. Where the build departs from the first draft: the dark a is written o, not å (the voice
-  test below); the `scope` label is not built (Standard German answers are plain wrong for now); ten units,
+  test below); the `scope` label is unused here (built since for ADR 0175's speech levels, it needs
+  scopes and concepts bar's lexicon does not state: Standard German answers are plain wrong for now); ten units,
   not twenty.
 
 ## Context

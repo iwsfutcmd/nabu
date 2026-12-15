@@ -93,5 +93,5 @@ The device is already a complete node ([ADR 0037](0037-local-first-app.md)). The
   practice. Projection tables can be added later without changing the API.
 - Signing out keeps the local log. If a different user then signs in on the same device, events
   still in the outbox go to them. Per-account outboxes come with multi-profile devices.
-- Not yet built: rate limiting, account deletion and export endpoints (§14.4), and email
-  verification.
+- Not built when this was written: rate limiting, account deletion and export endpoints (§14.4), and
+  email verification. Rate limits, export and deletion were built since (ADR 0067); email verification is not.

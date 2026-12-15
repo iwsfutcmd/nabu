@@ -6,7 +6,8 @@
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
   is welcome, marked (later); audio is never a blocker; both card kinds are wanted; one merge across words; chg is
   pro-drop.
-- Built 2026-12-08 for chg alone (`composed: true`); every composed sentence is a draft no person has read.
+- Built 2026-12-08 for chg (`composed: true`), and since for jv ([ADR 0174](0174-javanese.md), answer 6); every
+  composed sentence is a draft no person has read. The amendment's `lexicalSwaps` is built (chg: `NOUN`, one each).
 
 ## Context
 

@@ -4,8 +4,10 @@
 - Date: 2026-11-06
 - Amends: [0023](0023-grading-engine.md)
 - Resolves: gameplan errata 46
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0145](0145-lexical-model.md)
-  (contrast sets), [0148](0148-projections-and-misses.md) (the lexicon does what contrast sets do)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) (contrast sets),
+  [0148](0148-projections-and-misses.md) (the lexicon does what contrast sets do): built
+  2026-11-22 (ADR 0153): another form of the answer's lexeme or another lexeme's form, as the lexicon and its
+  paradigms know it, stops a slip, decided by lexeme; the profiles' contrast sets stay beside it
 
 ## Context
 

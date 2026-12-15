@@ -2,8 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0146](0146-what-is-learned.md)
-  (what a lesson presents)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20): [0146](0146-what-is-learned.md) (what a lesson presents: every
+  new part; built with the lexical model, 2026-11-21, its parts lexemes since ADR 0159)
 
 ## Context
 

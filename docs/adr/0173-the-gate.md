@@ -1,6 +1,10 @@
 # 0173. The gate: learned only by producing a sentence never seen
 
-- Status: Proposed (nothing here is built)
+- Status: Proposed
+- Built (§9, steps 1 to 4, 2026-12-10 to 2026-12-13): `nabu gates`; gate sentences compiled and analysed (bundle
+  formats 14 and 15, `gate.missing`, `gate.circular`); core's standings and gate cards; the gate card and its
+  feedback in the web app, which plans with gates. Pools: chg's and jv's; uz has none. The simulation does not
+  yet reach every target learned (Open).
 - Date: 2026-12-10
 - Builds on [0172](0172-knowing-a-rule.md) (atoms; shown on a new pair; established on two hosts; a lexeme's full
   knowledge derived), [0100](0100-known-words.md) (known: a first try right on a later local date),

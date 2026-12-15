@@ -5,8 +5,8 @@
 - The owner asked for "a full Marathi course. Two tracks, as is now standard", making do with the library and
   Claude's own knowledge.
 - Built 2026-12-03: ten units on the main track (A1 to early A2), a closed-first track of nineteen (cf01-cf11,
-  cv01-cv08), an alphabet track of eight lessons; 1,018 sentences and story lines, 273 lexemes, every one an LLM's
-  draft awaiting a reviewer who speaks Marathi. Voices cast 2026-12-03 (below); clips to be made on Kaggle.
+  cv01-cv08), an alphabet track of eight lessons; 1,018 sentences and story lines, 273 lexemes, every one an LLM's draft
+  awaiting a reviewer who speaks Marathi. Voices cast 2026-12-03 (below); clips made since on a GPU (courses/mr/audio).
 
 ## Context
 
