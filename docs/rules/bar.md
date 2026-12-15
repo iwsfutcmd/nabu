@@ -253,6 +253,13 @@ dative (Moser: enk), so di and enk are du and es + acc, and es's nominative is n
 lists nom as a part). guate and guatn list fs or ms + acc. Left whole: vergelts Gott, whose verb and 's are one
 token written without the apostrophe the clitic's allomorph has (its tuple would be [vergeltn, es.it, gott]).
 
+Issue #107 (the owner: names that can be tuples should be) leaves it whole for now, for a reason of the engine. As
+[vergeltn, es.it, gott], its token Vergelts listing es.it (surface s) and acc as geat's does, the token check passes
+(word 0 is vergelt's, and the profile reads the apostrophe as punctuation), but the token realised whole is no form:
+two of the phrase's words could take the 's (vergelt's, Gott's), and a token cannot say which word of its phrase it
+writes, nor write two of them. Once one can, it is that tuple, with a new verb vergeltn (to repay) standing as its
+stem, its form unsaid, as griaß does.
+
 ## Sources
 
 Moser, *Wörterbuch der Südtiroler Mundarten* (2015), by headword and appendix (Buchstaben und Lauten; Fachausdrücke:

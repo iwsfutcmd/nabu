@@ -322,9 +322,27 @@ said only in qué bolá, as Wiktionary has it), bendecir (decir's classes, its p
 the neuter article (lo que, por lo tanto), which never agrees (`requires: []`): the clitic lo is another lexeme, and
 el has no neuter. Tokens of the words that inflect list their lexemes: Buenos (masc + pl), días (pl), Buenas (fem +
 pl), tardes (pl), china and agria (fem + sg), bendiga (subj + 3sg); caja china and naranja agria now ship a paradigm.
-bolá, lo.art and tanto are closed-class words said only in their phrases: the closed-first track's `except`. Left
-whole, as names: benny-moré, bodeguita-del-medio, buena-vista, calle-ocho, cayo-hueso, celia-cruz, compay-segundo,
-edad-de-oro, nueva-york, pequeña-habana, pinar-del-río (PROPN) and ropa-vieja (a dish).
+bolá, lo.art and tanto are closed-class words said only in their phrases: the closed-first track's `except`. The
+names left whole then are tuples too since issue #107 (below).
+
+## Names as tuples (2026-12-15, issue #107)
+
+The owner, on the names left whole: "if those multi-word lexemes *can* consist of a tuple of lexemes, they should.
+this allows them to inflect in parts". So the twelve are tuples of their words' lexemes, their spelling stored as the
+other phrases': benny-moré [benny, moré], bodeguita-del-medio [bodeguita, del, medio.noun], buena-vista [bueno, vista,
+social, club], calle-ocho [calle, ocho], cayo-hueso [cayo, hueso], celia-cruz [celia, cruz], compay-segundo [compay,
+segundo], edad-de-oro [edad, de, oro], nueva-york [nuevo, york], pequeña-habana [pequeño, habana], pinar-del-río
+[pinar, del, río] and ropa-vieja [ropa, viejo]. del is the course's del (de + el written as one word, one token), not
+de and el. New lexemes (REVIEW): the name parts benny (Masc), moré, celia (Fem), cruz and york (PROPN); bodeguita,
+medio.noun (the middle: medio stays the adjective, half), vista, club (Masc), cayo, hueso, compay (Masc: eastern
+Cuba's compadre), edad, oro, pinar (Masc) as nouns; social, segundo (NumType=Ord, as primero) and pequeño as
+adjectives. Their tokens list what their words bring, as buenas tardes' do: a noun its number (Calle + sg), an
+adjective its gender and number by its agreement (Buena, Nueva, Pequeña: fem + sg; Social, agreeing with Club, and
+Segundo: masc + sg; vieja: fem + sg); a name, a numeral and del nothing. ropa vieja now ships a paradigm (ropas
+viejas), as caja china does; the names (PROPN) have no cells. la Pequeña Habana stores its gender, the feminine its
+words agree in, since a name has no default and each of its tokens takes the phrase's. Nueva York stores none (the
+city is said in both genders; stored, the phrase's feminine on nuevo also keeps the rules explorer from writing
+Nueva), and Buena Vista Social Club is a name of two nouns in two genders: both are written in two (choice-asks).
 
 ## Sources
 
