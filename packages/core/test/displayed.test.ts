@@ -51,7 +51,7 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   // ¿Tú eres de Cuba? with "tú" left out: the word comes with the answer.
   ["es", undefined, "complete-translation:s.u01.24", [SER_2S, "lexeme:de", "lexeme:cuba"], ["lexeme:tú"]],
   // Typed into Spanish: nothing before the answer, the sentence with it (¡Buenas tardes!).
-  ["es", undefined, "translate-type.l1-l2:s.u01.3", [], ["lexeme:buenas-tardes"]],
+  ["es", undefined, "translate-type.l1-l2:s.u01.3", [], ["lexeme:buenas-tardes|form:Gender=Fem;Number=Plur"]],
   // نه، ممنون. without its marks: the vocalized option is the word, the others no form of it.
   ["fa", undefined, "vocalize:s.5", ["lexeme:na", "lexeme:mamnun"], []],
   // Typed into Persian: the sentence only once answered.
@@ -113,7 +113,7 @@ describe("what a card displays (ADR 0146)", () => {
       meta,
       session,
     );
-    expect(answered?.type === "answer_submitted" ? answered.displayed : undefined).toEqual([{ lexeme: "lexeme:buenas-tardes" }]);
+    expect(answered?.type === "answer_submitted" ? answered.displayed : undefined).toEqual([{ lexeme: "lexeme:buenas-tardes", feats: { Gender: "Fem", Number: "Plur" } }]);
   });
 });
 
@@ -169,9 +169,15 @@ describe("a story records the lines read (ADR 0146)", () => {
       expect(e?.type, `${l.line}`).toBe("story_line_read");
       if (e?.type !== "story_line_read" || line === undefined) continue;
       expect(e.story).toBe(script.id);
-      // The line's own words, each lexeme of each token in its form.
-      const own = new Set(line.text.tokens.flatMap((t) => (t.kind === "lexical" ? (t.lexemes ?? []).map((k) => lexemeFormKey(k.lexeme, k.feats)) : [])));
-      expect(new Set(keys(e.displayed).filter((k) => own.has(k)))).toEqual(own);
+      // The line's own words, each lexeme of each token in its form: a pair displayed for it carries
+      // the token's values (a phrase's words give one pair, with the values of all of them).
+      for (const t of line.text.tokens)
+        if (t.kind === "lexical")
+          for (const k of t.lexemes ?? [])
+            expect(
+              e.displayed.some((d) => d.lexeme === k.lexeme && Object.entries(k.feats ?? {}).every(([f, v]) => d.feats?.[f] === v)),
+              `${l.line} ${lexemeFormKey(k.lexeme, k.feats)}`,
+            ).toBe(true);
     }
     // A line comes after the session's start and before its end.
     expect(events[0]?.type).toBe("session_started");

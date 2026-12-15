@@ -6,7 +6,8 @@
  * solution, and what an answered card reveals, as a listening card's sentence).
  *
  * A token gives one pair for each lexeme it writes (a stem, a clitic, an affix, a lexeme the script
- * does not write), each with the feature values chosen on it there: what `formKey` keys. A word shown
+ * does not write), each with the feature values chosen on it there: what `formKey` keys (a phrase
+ * lexeme's words together give one pair). A word shown
  * as the lexicon spells it (a word card's lemma, a part on a parts card) is the lexeme without
  * `feats`: the bundle carries no citation cell to say which form that is. Not displayed: text in
  * the support language or in another orthography, a reading (ruby, an option that is a reading), a
@@ -142,6 +143,30 @@ const lexemeOfText = (course: CourseView, t: TaggedText): LexemeId | undefined =
 const pair = (lexeme: LexemeId, feats: Readonly<Record<string, string>> | undefined): DisplayedLexeme =>
   feats === undefined || Object.keys(feats).length === 0 ? { lexeme } : { lexeme, feats: { ...feats } };
 
+/**
+ * A text's pairs, in order. A phrase lexeme written over several tokens (buenas tardes) is one pair:
+ * each token is a word of it, and the values any of its words chooses are the phrase's, so the words
+ * next to each other (spaces between) that write it give their values together.
+ */
+const textPairs = (text: TaggedText): DisplayedLexeme[] => {
+  const out: { lexeme: LexemeId; feats: Record<string, string> }[] = [];
+  let previous = new Map<LexemeId, { lexeme: LexemeId; feats: Record<string, string> }>();
+  for (const token of text.tokens) {
+    if (token.kind === "space") continue;
+    const current = new Map<LexemeId, { lexeme: LexemeId; feats: Record<string, string> }>();
+    if (token.kind === "lexical")
+      for (const l of lexemesOf(token)) {
+        const open = previous.get(l.lexeme);
+        const entry = open ?? { lexeme: l.lexeme, feats: {} };
+        for (const [feature, value] of Object.entries(l.feats ?? {})) entry.feats[feature] ??= value;
+        if (open === undefined) out.push(entry);
+        current.set(l.lexeme, entry);
+      }
+    previous = current;
+  }
+  return out.map((e) => pair(e.lexeme, e.feats));
+};
+
 /** The pairs things shown give, in order, each once (by `lexemeFormKey`), leaving out those already in `seen`. */
 const pairsOf = (course: CourseView, shown: readonly Shown[], seen: Set<string> = new Set()): DisplayedLexeme[] => {
   const out: DisplayedLexeme[] = [];
@@ -156,9 +181,7 @@ const pairsOf = (course: CourseView, shown: readonly Shown[], seen: Set<string> 
     else if ("lexiconText" in s) {
       const id = s.lexiconText.orthography === course.orthography ? lexemeOfText(course, s.lexiconText) : undefined;
       if (id !== undefined) add(pair(id, undefined));
-    } else if (s.text.orthography === course.orthography) {
-      for (const token of s.text.tokens) if (token.kind === "lexical") for (const l of lexemesOf(token)) add(pair(l.lexeme, l.feats));
-    }
+    } else if (s.text.orthography === course.orthography) for (const p of textPairs(s.text)) add(p);
   }
   return out;
 };
