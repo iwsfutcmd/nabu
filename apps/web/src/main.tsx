@@ -21,6 +21,7 @@ import { NabuUiProvider, UiRoot } from "@nabu/ui";
 import type { DemoTarget, WritingMode } from "@nabu/ui/demo";
 import "@nabu/ui/fonts.css";
 import "@nabu/ui/tokens.css";
+import "./page.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";

@@ -10,7 +10,7 @@
  */
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type BinaryLike, type ScryptOptions } from "node:crypto";
 import { graphemeCount } from "@nabu/core/text";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, lte } from "drizzle-orm";
 import { uuidv7 } from "./ids.ts";
 import type { Db } from "./db/index.ts";
 import { authSessions, users } from "./db/schema.ts";
@@ -83,6 +83,13 @@ const tokenHash = (token: string): string => createHash("sha256").update(token).
 /** A password the user can actually type again, of reasonable length. */
 const passwordOk = (password: string): boolean =>
   graphemeCount(password.normalize("NFC")) >= MIN_PASSWORD && Buffer.byteLength(password, "utf8") <= MAX_PASSWORD_BYTES;
+
+/**
+ * Deletes the sessions that have expired (the jobs runner, jobs.ts): `userOf` already refuses
+ * them, so they are only rows a leaked table would show. Returns how many went.
+ */
+export const sweepSessions = async (db: Db, now: Date): Promise<number> =>
+  (await db.delete(authSessions).where(lte(authSessions.expiresAt, now)).returning({ tokenHash: authSessions.tokenHash })).length;
 
 export const createAccounts = (db: Db, now: () => Date = () => new Date()): Accounts => {
   const startSession = async (user: Account): Promise<SignedIn> => {

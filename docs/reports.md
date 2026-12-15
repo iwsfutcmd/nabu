@@ -58,7 +58,9 @@ service-account file into a chat, an issue or a commit: they go only into the se
    Cloud Firestore API and that website.
 
    The next Pages deploy then writes `reports.json` beside the demo, and the app starts sending
-   reports.
+   reports. A self-hosted instance serves its own `reports.json` beside the app; its
+   Content-Security-Policy (deploy/Caddyfile) lets the app reach `https://firestore.googleapis.com`
+   and nothing else outside its own origin.
 3. **The filing job's service account.**
    - In **Google Cloud console → IAM & Admin → Service accounts**, create one (e.g.
      `nabu-report-filer`) with the role **Cloud Datastore User**.

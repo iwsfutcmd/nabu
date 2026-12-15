@@ -1614,7 +1614,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   When Kaggle's queue stalls, Modal: pipeline/modal/audio.sh start|wait|status|clips|stop <course> calls the app's
   control API (one bearer token, the environment's network secret for its host; the app deploys on a push to main).
 - Self-hosting: deploy/compose.yaml (deploy/README.md). The images keep the workspace layout (Node runs TS source, never
-  from node_modules); `VITE_NABU_API=/` means this origin. CI runs deploy/smoke.sh against it. Locally, build with
+  from node_modules); `VITE_NABU_API=/` means this origin. CI runs deploy/smoke.sh against it.
+  Caddy sends a Content-Security-Policy (deploy/Caddyfile, issue #24): no inline script or style and no eval in the app
+  (index.html loads public/theme.js; Ajv's validators are compiled at build time, vite-event-schema.ts; react-aria's
+  pressable rule is public/react-aria-pressable.css). The e2e suite runs under the same policy (tests/e2e/csp.ts reads it
+  from the Caddyfile). The API bounds every body (app.ts `BODY_LIMIT`, `EVENTS_BODY_LIMIT`: 413 before reading). Locally, build with
   `--network host`, the proxy build args and `--secret id=ca,src=/root/.ccr/ca-bundle.crt`.
 - GitHub Pages (pages.yml) publishes Storybook and the web demo on every push to main, under a landing page written
   from the demo's bundles and the UI catalog (apps/web/landing.ts, `landing.*` messages): never hand-edit it; a new

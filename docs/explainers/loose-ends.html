@@ -79,7 +79,7 @@ nav.scroll a:hover{color:var(--teal)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px;color:var(--mute)}
 .meta .id{font-weight:700;color:var(--c)}
 .meta .sz{border:1px solid var(--rule);border-radius:999px;padding:0 8px}
-.meta a.issue{font-weight:600;color:var(--sa);text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:0 8px}
+.meta a.issue{font-weight:600;color:var(--c,var(--sa));text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:0 8px}
 .meta a.issue:hover,.meta a.issue:focus-visible{text-decoration:underline}
 .meta .was{color:var(--mute);font-size:12.5px}
 .meta .own{border:1.5px dashed var(--hot);color:var(--hot);border-radius:999px;padding:0 8px}
@@ -720,7 +720,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="pictures">
 <div>
-<div class="meta"><span class="id">3.1</span><span class="was">was A4</span><span class="sz">S each</span><code>courses/images/README.md</code><code>CLAUDE.md</code> Phase 3 notes</div>
+<div class="meta"><span class="id">3.1</span><span class="was">was A4</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/15">issue #15</a><span class="sz">S each</span><code>courses/images/README.md</code><code>CLAUDE.md</code> Phase 3 notes</div>
 <h3>Shared pictures mean different things in different courses</h3>
 <p>The pictures in <code>courses/images</code> are shared by every course. CLAUDE.md's rule, "never reuse a picture for another meaning", is there to stop confusion inside a course, and inside a course it holds but for the four cases in 1.4. Across courses it doesn't: the sun means "sun" in six courses, "day" in grc and mr, and "light" in hbo. No learner meets both meanings, but the shared folder no longer says what a picture shows, and the next author can't tell which file to use.</p>
 <div class="do"><b>Do</b><ul>
@@ -743,7 +743,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="provenance">
 <div>
-<div class="meta"><span class="id">3.2</span><span class="was">was A5</span><span class="sz">M</span><code>schemas/common.schema.json</code> Provenance<code>pipeline/src/nabu/compiler</code><span class="own">one point for you</span></div>
+<div class="meta"><span class="id">3.2</span><span class="was">was A5</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/16">issue #16</a><span class="sz">M</span><code>schemas/common.schema.json</code> Provenance<code>pipeline/src/nabu/compiler</code><span class="own">one point for you</span></div>
 <h3>Public-domain passages ship as an LLM's text under CC BY-SA</h3>
 <p>Every content item must carry true provenance and an SPDX licence; that is a non-negotiable. The provenance schema allows only three kinds of author: <code>human:</code>, <code>llm:</code> and <code>generated:</code>. It has no source and no licence field. So the authentic passages a unit reads compile with the course's LLM author and the course's licence. That covers the Westminster Leningrad Codex, Perseus, the Analects, Babur and Navai, Dobšinský and Martí.</p>
 <p>Lexicon images already carry <code>source</code> and <code>license</code>, so the pattern exists.</p>
@@ -769,7 +769,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="pronouns">
 <div>
-<div class="meta"><span class="id">3.3</span><span class="was">was D7</span><span class="sz">M</span><code>pipeline/src/nabu/compiler/build.py:1508</code> <code>_chosen_values</code><code>lexicons/*/language.yaml</code> <code>requires</code></div>
+<div class="meta"><span class="id">3.3</span><span class="was">was D7</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/17">issue #17</a><span class="sz">M</span><code>pipeline/src/nabu/compiler/build.py:1508</code> <code>_chosen_values</code><code>lexicons/*/language.yaml</code> <code>requires</code></div>
 <h3>Tokens that still choose a value a lexeme should bring</h3>
 <p>Your 12-08 ruling (a pronoun merges its case like any word) is done in sk, grc, mr, bar, uz and chg, and es merges what you designed on 12-09. What is left slipped past the lint, which looks only at a token's base: a value chosen on another lexeme of a fused token is never flagged.</p>
 <div class="do"><b>Do</b><ul>
@@ -790,7 +790,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="tuples">
 <div>
-<div class="meta"><span class="id">3.4</span><span class="was">was D10</span><span class="sz">S–M</span><code>lexicons/{sk,bar,es}/lexemes.yaml</code><span>ruling: ADR 0170 amendment, 12-11</span></div>
+<div class="meta"><span class="id">3.4</span><span class="was">was D10</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/18">issue #18</a><span class="sz">S–M</span><code>lexicons/{sk,bar,es}/lexemes.yaml</code><span>ruling: ADR 0170 amendment, 12-11</span></div>
 <h3>Phrases still stored as whole forms in sk, bar and es</h3>
 <p>You ruled on 12-11 that a phrase is a tuple of free words with no stored form (<code>lexemes: [tener, que]</code>). apc, fa, chg, jv and some of es were converted. sk still stores 23 phrases whole (14 of them reflexive verbs such as <span lang="sk">mať sa</span>), bar 9, and es 25 more.</p>
 <div class="do"><b>Do</b><ul>
@@ -812,7 +812,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="polite-you">
 <div>
-<div class="meta"><span class="id">3.5</span><span class="was">split from C4</span><span class="sz">S</span><code>courses/{bar,sk}/units</code><span>ruling: ADR 0147 amendment</span></div>
+<div class="meta"><span class="id">3.5</span><span class="was">split from C4</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/19">issue #19</a><span class="sz">S</span><code>courses/{bar,sk}/units</code><span>ruling: ADR 0147 amendment</span></div>
 <h3>bar and sk still tag a polite "you" as a register</h3>
 <p>ADR 0147's amendment moved a familiar or polite "you" from <code>register</code>, which is style, to the addressee's <code>address</code>. fa, uz and es were re-tagged. bar (10 sentences) and sk (4) still say <code>{register: formal}</code>, and bar has no <code>address</code> tag at all. The AI judge is told the wrong thing about them.</p>
 <div class="do"><b>Do</b><ul>
@@ -829,7 +829,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="hbo-rules">
 <div>
-<div class="meta"><span class="id">3.6</span><span class="was">was D2</span><span class="sz">S–M</span><code>docs/rules/hbo.md:336, 564–566</code></div>
+<div class="meta"><span class="id">3.6</span><span class="was">was D2</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/20">issue #20</a><span class="sz">S–M</span><code>docs/rules/hbo.md:336, 564–566</code></div>
 <h3>Three Tiberian rules are not yet written</h3>
 <p>Your stress ruling (computed by rule, overridden by a cantillation mark) is built. Three rules it enables are still stated as open: the stress lost before a maqaf, pretonic lengthening, and the pausal form of <span lang="hbo" dir="rtl" class="he">אָמַר</span>'s wayyiqtol.</p>
 <div class="do"><b>Do</b><ul>
@@ -845,7 +845,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="uz-icu">
 <div>
-<div class="meta"><span class="id">3.7</span><span class="was">split from D8</span><span class="sz">S</span><code>pipeline/src/nabu/compiler</code> <code>enrich.transliteration-mismatch</code><code>docs/sources-of-truth.md:588</code></div>
+<div class="meta"><span class="id">3.7</span><span class="was">split from D8</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/21">issue #21</a><span class="sz">S</span><code>pipeline/src/nabu/compiler</code> <code>enrich.transliteration-mismatch</code><code>docs/sources-of-truth.md:588</code></div>
 <h3>uz reports 288 false alarms on every build</h3>
 <p>The compiler checks uz's Cyrillic against ICU's Latin-to-Cyrillic transform and reports each difference. All 288 are ICU's: its uz transform writes э where the course writes е, and ёʻ for йў. <code>docs/sources-of-truth.md</code> says uz "holds at 0" and the lint should become an error. A real slip would be lost among them.</p>
 <div class="do"><b>Do</b><ul>
@@ -861,7 +861,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="hygiene">
 <div>
-<div class="meta"><span class="id">3.8</span><span class="was">was E3</span><span class="sz">S each</span><span>five places</span></div>
+<div class="meta"><span class="id">3.8</span><span class="was">was E3</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/22">issue #22</a><span class="sz">S each</span><span>five places</span></div>
 <h3>Tests that pass when they shouldn't</h3>
 <div class="do"><ul>
 <li><b>A missing golden is written, not failed.</b> <code>packages/core/test/learner.test.ts:253</code> writes the file when it is absent. A deleted golden passes silently in CI.</li>
@@ -880,7 +880,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="licenses">
 <div>
-<div class="meta"><span class="id">3.9</span><span class="was">was E4</span><span class="sz">S</span><code>packages/lint/scripts/licenses.ts</code></div>
+<div class="meta"><span class="id">3.9</span><span class="was">was E4</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/23">issue #23</a><span class="sz">S</span><code>packages/lint/scripts/licenses.ts</code></div>
 <h3>The licence check skips the speech image and the fonts</h3>
 <p><code>pnpm license-check</code> covers the production dependencies of the web app, the API and the mobile shell. It does not cover the optional speech image's Python packages, as next-steps.md already noted, or the shipped fonts. ADR 0151 wants OFL fonts checked.</p>
 <div class="do"><ul><li>Read the speech image's <code>uv</code> lock and the fonts' licences into the same allow-list check.</li></ul></div>
@@ -891,7 +891,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="hardening">
 <div>
-<div class="meta"><span class="id">3.10</span><span class="was">split from F4</span><span class="sz">S</span><code>apps/api/src/app.ts</code><code>deploy/Caddyfile</code></div>
+<div class="meta"><span class="id">3.10</span><span class="was">split from F4</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/24">issue #24</a><span class="sz">S</span><code>apps/api/src/app.ts</code><code>deploy/Caddyfile</code></div>
 <h3>The API has no body limit, no CSP and no sweep of old sessions</h3>
 <p>Raised in the 11-24 review and still open. None is a fault today, and each is what a public instance needs.</p>
 <div class="do"><ul>
@@ -906,7 +906,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="fonts">
 <div>
-<div class="meta"><span class="id">3.11</span><span class="was">was C3, less ADR 0150</span><span class="sz">M</span><code>docs/adr/0151-fonts-build-step.md</code><code>packages/ui/src/fonts</code></div>
+<div class="meta"><span class="id">3.11</span><span class="was">was C3, less ADR 0150</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/25">issue #25</a><span class="sz">M</span><code>docs/adr/0151-fonts-build-step.md</code><code>packages/ui/src/fonts</code></div>
 <h3>Fonts are committed, not built (ADR 0151)</h3>
 <p>ADR 0151 says fonts are built rather than committed: a manifest, a turbo <code>fonts</code> task, an OFL licence check, and the build in the web Dockerfile and CI. None of it exists. The sitelen pona subset is a committed <code>.woff2</code>, which the ADR says goes once the task builds the same file. ADR 0150's pattern slots (4.11) need the task.</p>
 <div class="do"><b>Do</b><ul>
@@ -921,7 +921,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="adr-status">
 <div>
-<div class="meta"><span class="id">3.12</span><span class="was">was H1</span><span class="sz">S</span><code>docs/adr/README.md</code><code>docs/adr/*.md</code> line 3–9</div>
+<div class="meta"><span class="id">3.12</span><span class="was">was H1</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/26">issue #26</a><span class="sz">S</span><code>docs/adr/README.md</code><code>docs/adr/*.md</code> line 3–9</div>
 <h3>About thirty ADR status lines, and six index rows, are wrong</h3>
 <div class="do"><ul>
 <li><b>The index shows six accepted ADRs as Proposed:</b> 0165, 0168, 0170, 0171, 0174 and 0175. Its 0170 row describes <code>base</code> and <code>pattern</code>, which your tuple ruling replaced. Its 0171 row says release builds drop composed sentences; they keep them.</li>
@@ -937,7 +937,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="claude-md">
 <div>
-<div class="meta"><span class="id">3.13</span><span class="was">was H2</span><span class="sz">S</span><code>CLAUDE.md</code></div>
+<div class="meta"><span class="id">3.13</span><span class="was">was H2</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/27">issue #27</a><span class="sz">S</span><code>CLAUDE.md</code></div>
 <h3>CLAUDE.md contradicts the code in five places</h3>
 <div class="do"><ul>
 <li>Line 589: "es-Latn/standard: a missing accent is CORRECT_MARKS". Since ADR 0148, es marks are <code>required</code>.</li>
@@ -953,7 +953,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="code-words">
 <div>
-<div class="meta"><span class="id">3.14</span><span class="was">was H3</span><span class="sz">S</span><span>comments, exports</span></div>
+<div class="meta"><span class="id">3.14</span><span class="was">was H3</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/28">issue #28</a><span class="sz">S</span><span>comments, exports</span></div>
 <h3>Old words in live code, and dead exports</h3>
 <div class="do"><ul>
 <li><b>"KC" in eight live comments and one variable</b> (<code>lesson/exercise.ts:728</code>, <code>speech/score.ts:59</code>, <code>speech/tone.ts:191</code>, <code>lesson/search.ts:17</code>, <code>AudioCheck.tsx:29</code>, <code>word-corrections.spec.ts:4</code>, <code>simulator.ts:24</code>, <code>audio/course.py:433</code> <code>kc_written</code>). There are no KCs any more.</li>
@@ -968,7 +968,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="explainers">
 <div>
-<div class="meta"><span class="id">3.15</span><span class="was">was H4</span><span class="sz">M</span><code>docs/next-steps.md</code><code>docs/explainers/architecture.html</code></div>
+<div class="meta"><span class="id">3.15</span><span class="was">was H4</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/29">issue #29</a><span class="sz">M</span><code>docs/next-steps.md</code><code>docs/explainers/architecture.html</code></div>
 <h3>The roadmap is from November and the explainers are a week old</h3>
 <p><code>next-steps.md</code> is dated 11-04. It speaks of "four fixture courses" and of ADRs 0013–0048 as Proposed. The architecture explainer and its companion are as of 12-09: they predate jv, ADRs 0174–0176, the gate's UI and bundle format 19.</p>
 <div class="do"><ul>
@@ -1252,7 +1252,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 const G=[
  ['Group 1 · Bugs','Filed as GitHub issues #4–#14.','--sa',[['optional','1.1 Optional words credited',0],['regularised','1.2 Over-regular forms as a miss',0],['parts-credit','1.3 Whole-parts credited whole',0],['pictures-course','1.4 One picture, two meanings',0],['signoff','1.5 Sign-off ignores tags',0],['yue-ge','1.6 嘅 glossed "\'s"',0],['reminders','1.7 One push stops reminders',0],['export','1.8 Export misses push_log',0],['compose','1.9 Compose lacks settings',0],['timeouts','1.10 No timeouts',0],['katakana','1.11 Schema allows what throws',0]]],
  ['Group 2 · Coverage','Bring the rest up to the best course.','--sc',[['stories','2.1 Stories that never ask a word',0],['visual','2.2 Visual matrix: 4 of 15',0],['e2e','2.3 Tests that skip courses',0],['catalogs','2.4 Draft catalogs at 46%',0],['uz-restate','2.5 uz alternations once',0],['uz-gates','2.6 uz gate pool',0],['two-hosts','2.7 Two words per atom',1],['clitics','2.8 Clitic slots: apc, hbo',0],['grc-marks','2.9 Mark buttons: grc, fa',0],['switches','2.10 Reading checks, speech, layout',0],['mr-gloss','2.11 Gloss pieces in abugidas',0],['alphabet-tracks','2.12 Alphabet tracks: fa, hbo, apc, uz',0],['closed-tracks','2.13 Tracks and roleplays',0],['neighbour','2.14 ADR 0167: es, uz, hbo',1],['audio-chores','2.15 Voices pinned, timed, made',0]]],
- ['Group 3 · Tech debt','Cleanup; nothing learners see today.','--sd',[['pictures','3.1 Pictures across courses',0],['provenance','3.2 Passages mislabelled',1],['pronouns','3.3 Values still chosen',0],['tuples','3.4 Phrases stored whole',0],['polite-you','3.5 Polite you as register',0],['hbo-rules','3.6 hbo forms the rules should give',0],['uz-icu',"3.7 uz's 288 false alarms",0],['hygiene','3.8 Tests that pass wrongly',0],['licenses','3.9 Licence check gaps',0],['hardening','3.10 Body limit, CSP, sessions',0],['fonts','3.11 Fonts built, not committed',0],['adr-status','3.12 ADR status lines',0],['claude-md','3.13 CLAUDE.md drift',0],['code-words','3.14 Old words, dead code',0],['explainers','3.15 Roadmap and explainers',0]]],
+ ['Group 3 · Tech debt','Filed as GitHub issues #15–#29.','--sd',[['pictures','3.1 Pictures across courses',0],['provenance','3.2 Passages mislabelled',1],['pronouns','3.3 Values still chosen',0],['tuples','3.4 Phrases stored whole',0],['polite-you','3.5 Polite you as register',0],['hbo-rules','3.6 hbo forms the rules should give',0],['uz-icu',"3.7 uz's 288 false alarms",0],['hygiene','3.8 Tests that pass wrongly',0],['licenses','3.9 Licence check gaps',0],['hardening','3.10 Body limit, CSP, sessions',0],['fonts','3.11 Fonts built, not committed',0],['adr-status','3.12 ADR status lines',0],['claude-md','3.13 CLAUDE.md drift',0],['code-words','3.14 Old words, dead code',0],['explainers','3.15 Roadmap and explainers',0]]],
  ['Group 4 · Features','New behaviour.','--sb',[['rule-lints','4.1 The rule.* lints',0],['gate-ends','4.2 Gate loose ends',0],['pool','4.3 Pool runs out',1],['convert','4.4 Convert nodes, watched letters',0],['merge-cards','4.5 Cards 0159 owes',0],['accept-lint','4.6 Accept-set lint, which use',0],['notes','4.7 Lexicon notes',1],['jv-morph','4.8 jv formations',0],['read-first','4.9 Read first, then write',0],['unimorph','4.10 UniMorph check',0],['pattern-slots','4.11 Pattern slots',1],['email','4.12 Email verification',0],['a11y','4.13 Access, offline',0]]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

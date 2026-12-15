@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # A running instance, end to end through Caddy (deploy/compose.yaml): the app is served over
-# HTTPS, the API gets the settings compose passes it, and a learner signs up, uploads events,
-# syncs them back, exports the account and deletes it (gameplan §14.4–14.5).
+# HTTPS under its Content-Security-Policy, the API gets the settings compose passes it, and a learner
+# signs up, uploads events (a 10 MB one is refused), syncs them back, exports the account and deletes
+# it (gameplan §14.4–14.5).
 #
 #   deploy/smoke.sh [https://localhost]
 #
@@ -9,7 +10,9 @@
 set -euo pipefail
 BASE="${1:-https://localhost}"
 CURL=(curl --silent --show-error --fail-with-body)
-[[ "$BASE" == https://localhost* ]] && CURL+=(--insecure)
+# For answers that are meant to be errors.
+ANY=(curl --silent --show-error)
+[[ "$BASE" == https://localhost* ]] && CURL+=(--insecure) && ANY+=(--insecure)
 json() { python3 -c "import json,sys; print(json.load(sys.stdin)$1)"; }
 step() { echo "== $*"; }
 
@@ -19,6 +22,10 @@ for _ in $(seq 1 60); do "${CURL[@]}" "$BASE/healthz" >/dev/null 2>&1 && break; 
 "${CURL[@]}" "$BASE/" | grep -qi '<!doctype html>'
 "${CURL[@]}" "$BASE/bundles/index.json" | json "['courses'][0]['id']" >/dev/null
 "${CURL[@]}" -o /dev/null -w '%{http_code}\n' "$BASE/some/deep/link" | grep -q 200
+
+step "the app is served under its Content-Security-Policy, with its theme script a file of its own"
+"${CURL[@]}" -D - -o /dev/null "$BASE/" | grep -qi "^content-security-policy: default-src 'self'; script-src 'self'"
+"${CURL[@]}" "$BASE/theme.js" | grep -q "nabu.theme"
 
 step "the API gets the settings compose passes it (NABU_GAME, set or empty)"
 # Only where this machine runs the instance: a remote one is checked through HTTPS alone.
@@ -47,6 +54,12 @@ EOF
 UPLOAD=$("${CURL[@]}" "${AUTH[@]}" -H 'Content-Type: application/json' --data @/tmp/nabu-smoke-events.json "$BASE/v1/events")
 echo "$UPLOAD" | json "['accepted']" | grep -qx 1
 "${CURL[@]}" "${AUTH[@]}" "$BASE/v1/events?since=0" | json "['events'][0]['id']" | grep -qx "$EVENT"
+
+step "refuses a 10 MB upload with 413, before reading it"
+python3 -c "import sys; sys.stdout.write('{\"events\":[{\"pad\":\"' + 'x' * 10_000_000 + '\"}]}')" > /tmp/nabu-smoke-large.json
+STATUS=$("${ANY[@]}" "${AUTH[@]}" -H 'Content-Type: application/json' --data-binary @/tmp/nabu-smoke-large.json -o /dev/null -w '%{http_code}' "$BASE/v1/events" || true)
+rm -f /tmp/nabu-smoke-large.json
+[[ "$STATUS" == 413 ]]
 
 step "exports the account"
 "${CURL[@]}" "${AUTH[@]}" "$BASE/v1/export" | json "['user']['email']" | grep -qx "$EMAIL"

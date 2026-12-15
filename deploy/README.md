@@ -33,7 +33,12 @@ deploy/smoke.sh https://your.domain     # optional: checks the instance end to e
 - **The database:** migrations run when the API starts. Postgres keeps its data in the
   `postgres` volume.
 - **Abuse limits** are on (ADR 0067). Caddy passes the client's address; `NABU_RATE_LIMITS=off`
-  turns them off.
+  turns them off. Request bodies are bounded too: an upload of events over about 4 MB, or any other
+  request over 1 MB (a recording to score, 4 MB), is refused with 413 before it is read.
+- **Content-Security-Policy:** Caddy sends one (`Caddyfile`): the app loads only its own files, the
+  API on its origin and the reports intake (`firestore.googleapis.com`). If you serve the API from
+  another origin, or file reports elsewhere, add it to `connect-src`. The e2e suite runs under this
+  policy, so a change to it is tested there.
 - **Minors:** if the instance may serve them, set `NABU_MIN_AGE` (ADR 0069). Sign-up then asks the
   person's age, neutrally, and keeps nothing of it. Which age is right depends on where you serve.
 

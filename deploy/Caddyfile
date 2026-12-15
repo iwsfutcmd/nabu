@@ -8,6 +8,13 @@
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
+		# What the app loads (issue #24): its own files only, no inline script or style (index.html
+		# loads public/theme.js; Ajv's validators are compiled at build time, vite-event-schema.ts, so
+		# no 'unsafe-eval'); fonts the build inlines as data: (fonts-han.css); a recording played back
+		# as blob: media; the API on this origin, and the reports intake (Firestore, docs/reports.md).
+		# The e2e suite runs under this policy (apps/web/tests/e2e/csp.ts reads it from here): keep it
+		# on one line, and a change here passes there before it ships.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://firestore.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 	}
 
 	# The API (apps/api). The app reaches it on this origin (VITE_NABU_API=/). Caddy sends the

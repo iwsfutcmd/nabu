@@ -10,7 +10,7 @@
  *
  * Appearance: match the browser (the default: light or dark as the browser or device is set), or
  * light or dark whatever it is set to. A chosen theme is data-theme on <html> (tokens.css);
- * index.html sets it before the first paint, so a dark page never flashes light.
+ * index.html sets it before the first paint (public/theme.js), so a dark page never flashes light.
  *
  * Sound: on, or off (nothing plays by itself in lessons and stories). The player's header has the
  * same switch.
@@ -86,7 +86,7 @@ export type Theme = (typeof THEMES)[number];
 
 const THEME_LABEL = { system: "preferences.theme.system", light: "preferences.theme.light", dark: "preferences.theme.dark" } as const satisfies Readonly<Record<Theme, string>>;
 
-/** Read before the first paint by index.html too: keep the two in step. */
+/** Read before the first paint by public/theme.js too: keep the two in step. */
 export const THEME_KEY = "nabu.theme";
 let themeFallback: Theme = "system";
 
