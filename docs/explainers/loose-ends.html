@@ -132,14 +132,14 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <div>
 <h1>Fifty-four loose ends, in four groups</h1>
 <p class="lede">The code is in good shape: all fifteen courses compile with no errors and CI is green. The loose ends fall into the four groups you set: eleven plain bugs, now filed as GitHub issues #4 to #14; fifteen places where some courses lag the best one; fifteen pieces of tech debt; and thirteen features.</p>
-<p class="asof">Checked against main <code>33309e6e</code> on 2026-12-14, grouped on 2026-12-15. Native review, unheard clips and REVIEW sign-offs are left out. Seven items need a yes from you first; they are listed under the board.</p>
+<p class="asof">Checked against main <code>33309e6e</code> on 2026-12-14, grouped on 2026-12-15. Native review, unheard clips and REVIEW sign-offs are left out. Six items need a yes from you first; they are listed under the board.</p>
 </div>
 <div class="figs">
 <div class="fig-n red"><b>11</b><span>bugs, filed as issues #4–#14</span></div>
 <div class="fig-n"><b>15</b><span>places a course lags the best one</span></div>
 <div class="fig-n"><b>15</b><span>pieces of tech debt</span></div>
 <div class="fig-n"><b>13</b><span>features</span></div>
-<div class="fig-n"><b>7</b><span>need your answer first</span></div>
+<div class="fig-n"><b>6</b><span>need your answer first</span></div>
 <div class="fig-n"><b>0</b><span>compile errors in fifteen courses</span></div>
 </div>
 </div>
@@ -153,7 +153,6 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <h3 style="margin-block-start:28px">What needs you first</h3>
 <ul class="calls">
-<li><a href="#yue-ge">1.6</a> Whether yue's possessive 嘅 and its attributive 嘅 are one lexeme or two. Matthews &amp; Yip treat them as one linking particle; the proposal follows them.</li>
 <li><a href="#two-hosts">2.7</a> ADR 0172's question (a): is a class-conditioned ending one atom per class? Until then only sound-conditioned atoms get their second word.</li>
 <li><a href="#neighbour">2.14</a> Accepting ADR 0167, with its three rulings (apc's weak verbs, -en/-in before a possessive, the uz and chg pronoun stems).</li>
 <li><a href="#provenance">3.2</a> Which SPDX identifier a public-domain passage carries (there is none for "public domain"; <code>LicenseRef-PublicDomain</code> is the usual workaround).</li>
@@ -302,7 +301,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="yue-ge">
 <div>
-<div class="meta"><span class="id">1.6</span><span class="was">was D3</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/9">issue #9</a><span class="sz">S</span><code>lexicons/yue/lexemes.yaml:460</code><code>docs/lexemes.md:195</code><span class="own">confirm one lexeme</span></div>
+<div class="meta"><span class="id">1.6</span><span class="was">was D3</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/9">issue #9</a><span class="sz">S</span><code>lexicons/yue/lexemes.yaml:460</code><code>docs/lexemes.md:195</code></div>
 <h3>Cantonese 嘅 is one lexeme glossed "'s", and a third of its uses aren't possessive</h3>
 <p>The lexicon has one <code lang="yue">lexeme:嘅</code>, glossed "possessive particle ('s, of)" with <code>Poss=Yes</code>. About a third of its roughly fifty tokens are attributive (凍嘅, 白色嘅) or close a relative clause (你食飯嘅時候 "when you eat"). A learner who taps 嘅 in 凍嘅 "a cold one" is told it means "'s". docs/lexemes.md left one question open: is the possessive linker the same morpheme as the attributive one?</p>
 <p><b>What Matthews &amp; Yip say</b> (<i>Cantonese: A Comprehensive Grammar</i>, 2nd ed., 2011):</p>
@@ -316,7 +315,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <div class="do"><b>Do</b><ul>
 <li>Keep one lexeme and gloss it as the linker (for instance "linker: 's, of; the one that is …"), never "'s" alone. Review its <code>Poss=Yes</code>, which then says too much, and give it the Leipzig label LK.</li>
 <li>Add the sentence-final particle as a lexeme of its own when a sentence first needs it; the course writes none yet.</li>
-<li>Your call: confirm one lexeme. If you still want two, the split follows the modifier: possessive after a noun or pronoun, attributive elsewhere.</li>
+<li>You confirmed one lexeme on 2026-12-15. Keep the id <code>lexeme:嘅</code>, and mark the question in docs/lexemes.md settled.</li>
 </ul></div>
 <p class="done"><b>Done when</b> tapping 嘅 in 凍嘅 no longer says "'s".</p>
 </div>
@@ -1251,7 +1250,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <script>
 {
 const G=[
- ['Group 1 · Bugs','Filed as GitHub issues #4–#14.','--sa',[['optional','1.1 Optional words credited',0],['regularised','1.2 Over-regular forms as a miss',0],['parts-credit','1.3 Whole-parts credited whole',0],['pictures-course','1.4 One picture, two meanings',0],['signoff','1.5 Sign-off ignores tags',0],['yue-ge','1.6 嘅 glossed "\'s"',1],['reminders','1.7 One push stops reminders',0],['export','1.8 Export misses push_log',0],['compose','1.9 Compose lacks settings',0],['timeouts','1.10 No timeouts',0],['katakana','1.11 Schema allows what throws',0]]],
+ ['Group 1 · Bugs','Filed as GitHub issues #4–#14.','--sa',[['optional','1.1 Optional words credited',0],['regularised','1.2 Over-regular forms as a miss',0],['parts-credit','1.3 Whole-parts credited whole',0],['pictures-course','1.4 One picture, two meanings',0],['signoff','1.5 Sign-off ignores tags',0],['yue-ge','1.6 嘅 glossed "\'s"',0],['reminders','1.7 One push stops reminders',0],['export','1.8 Export misses push_log',0],['compose','1.9 Compose lacks settings',0],['timeouts','1.10 No timeouts',0],['katakana','1.11 Schema allows what throws',0]]],
  ['Group 2 · Coverage','Bring the rest up to the best course.','--sc',[['stories','2.1 Stories that never ask a word',0],['visual','2.2 Visual matrix: 4 of 15',0],['e2e','2.3 Tests that skip courses',0],['catalogs','2.4 Draft catalogs at 46%',0],['uz-restate','2.5 uz alternations once',0],['uz-gates','2.6 uz gate pool',0],['two-hosts','2.7 Two words per atom',1],['clitics','2.8 Clitic slots: apc, hbo',0],['grc-marks','2.9 Mark buttons: grc, fa',0],['switches','2.10 Reading checks, speech, layout',0],['mr-gloss','2.11 Gloss pieces in abugidas',0],['alphabet-tracks','2.12 Alphabet tracks: fa, hbo, apc, uz',0],['closed-tracks','2.13 Tracks and roleplays',0],['neighbour','2.14 ADR 0167: es, uz, hbo',1],['audio-chores','2.15 Voices pinned, timed, made',0]]],
  ['Group 3 · Tech debt','Cleanup; nothing learners see today.','--sd',[['pictures','3.1 Pictures across courses',0],['provenance','3.2 Passages mislabelled',1],['pronouns','3.3 Values still chosen',0],['tuples','3.4 Phrases stored whole',0],['polite-you','3.5 Polite you as register',0],['hbo-rules','3.6 hbo forms the rules should give',0],['uz-icu',"3.7 uz's 288 false alarms",0],['hygiene','3.8 Tests that pass wrongly',0],['licenses','3.9 Licence check gaps',0],['hardening','3.10 Body limit, CSP, sessions',0],['fonts','3.11 Fonts built, not committed',0],['adr-status','3.12 ADR status lines',0],['claude-md','3.13 CLAUDE.md drift',0],['code-words','3.14 Old words, dead code',0],['explainers','3.15 Roadmap and explainers',0]]],
  ['Group 4 · Features','New behaviour.','--sb',[['rule-lints','4.1 The rule.* lints',0],['gate-ends','4.2 Gate loose ends',0],['pool','4.3 Pool runs out',1],['convert','4.4 Convert nodes, watched letters',0],['merge-cards','4.5 Cards 0159 owes',0],['accept-lint','4.6 Accept-set lint, which use',0],['notes','4.7 Lexicon notes',1],['jv-morph','4.8 jv formations',0],['read-first','4.9 Read first, then write',0],['unimorph','4.10 UniMorph check',0],['pattern-slots','4.11 Pattern slots',1],['email','4.12 Email verification',0],['a11y','4.13 Access, offline',0]]]
