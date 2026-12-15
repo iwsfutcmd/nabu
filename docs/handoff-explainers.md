@@ -7,8 +7,8 @@ the morphology work they describe is docs/handoff-provisional.md.
 
 | Page | File | Artifact | As of |
 |---|---|---|---|
-| **How Nabu Works**: the whole system, graded station by station (§1 Shape … §18 What next) | docs/explainers/architecture.html (about 190 KB, 1,460 lines) | slug `e54d2948-0c90-4fb5-987e-19ee354e1b68`, https://claude.ai/artifact/VKH3sr5mdThwQdL7QVsoP5 | main `41b2df5b`, 2026-12-03 |
-| **How each word is accounted for**: what the token check finds per course (§1 the check, §2 the table, §3 examples, §4 apc/es/hbo taken apart, §5 how to read the counts) | docs/explainers/rules-and-stored-forms.html (about 42 KB) | slug `6e8d42e4-3cdd-43e5-8555-0006dd6011b9`, https://claude.ai/artifact/EenLUt7wy85obpZiep381W | main `41b2df5b`, 2026-12-03; es redone after the article change |
+| **How Nabu Works**: the whole system, graded station by station (§1 Shape … §18 What next) | docs/explainers/architecture.html (about 225 KB, 1,500 lines) | slug `e54d2948-0c90-4fb5-987e-19ee354e1b68`, https://claude.ai/artifact/VKH3sr5mdThwQdL7QVsoP5 | `0fca2c58`, 2026-12-15 (issue #29) |
+| **How each word is accounted for**: what the token check finds per course (§1 the check, §2 the table, §3 examples, §4 apc/es/hbo taken apart, §5 how to read the counts) | docs/explainers/rules-and-stored-forms.html (about 62 KB) | slug `6e8d42e4-3cdd-43e5-8555-0006dd6011b9`, https://claude.ai/artifact/EenLUt7wy85obpZiep381W | `0fca2c58`, 2026-12-15 (issue #29), all fifteen courses |
 
 Both pages are self-contained HTML, edited in place. No generator survives for them: edit the HTML directly. Each has
 an "as of" line near the top (`<p class="asof">`, with the date and the commit), which must be updated with every
@@ -56,15 +56,13 @@ words appear only in `<code>`, as what the term is in the data.
 Tokens count once per orthography: apc, uz, mnc and tok count every word twice. Say so in the table note, as the page
 does now.
 
-## What has changed since the 12-03 counts
+## What has changed since the 12-15 counts
 
-Recount at least these:
+The 12-15 edition counted all fifteen courses at `0fca2c58`: 101,323 tokens, 56,840 simple, 40,465 regular, 4,018
+irregular (505 forms), 0 provisional, 0 unaccounted. Recount from there:
 
-- **es:** the article regularised, el agua / un alma by allomorph. es is now simple 5,573, regular 6,567, irregular
-  875 (101 forms) and provisional 36. These numbers are already in both pages; check they still hold.
-- **uz:** provisional 1 → 0 (hammasi, c90261c5). **Not yet reflected in either page.** The companion's table and its
-  totals and the architecture §4 table need it.
-- Anything in `git log 41b2df5b..origin/main -- lexicons courses` (other chats also push to main).
+- Anything in `git log 0fca2c58..origin/main -- lexicons courses` (other chats also push to main).
+- uz grew from 4,834 to 5,008 tokens between the 12-09 and 12-15 counts; the pages give the number without a cause.
 
 ## How to edit and check
 
