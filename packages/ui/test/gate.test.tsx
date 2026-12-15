@@ -87,3 +87,37 @@ describe("gate names", () => {
     expect([...kinds].sort()).toEqual(expect.arrayContaining(["label", "reading", "text", "word", "writing"]));
   });
 });
+
+describe("an ending as it sounds (ADR 0172: form=)", () => {
+  const passedOn = (view: typeof course, target: string): string => {
+    const g = createGrader(view);
+    for (const { sentence } of gateSentences(view))
+      for (const test of sentence.tests ?? []) {
+        if (test.target !== target) continue;
+        const ex = makeGate(view, sentence, test, "production");
+        if (ex?.template !== "gate-produce" || ex.tested.length === 0) continue;
+        const [presenting] = start("lesson", [ex]);
+        const [answering] = step(presenting, { tag: "ready" });
+        const [checking] = step(step(answering, { tag: "input", draft: { tag: "text", text: surfaceOf(ex.canonical) } })[0], { tag: "submit" });
+        if (checking.tag !== "checking") continue;
+        const state = step(checking, { tag: "graded", outcome: gradeExercise(ex, checking.response, g) })[0];
+        return render(<LessonPlayer course={view} lessonId="lesson" exercises={[ex]} grader={g} imageUrl={(p) => p} language="x" initialState={state} />);
+      }
+    throw new Error(`no gate on ${target}`);
+  };
+
+  it("names chg's ending as the sentence writes it, in its script, never form=", () => {
+    const html = passedOn(course, "lexeme:poss1s|form=Ŭm");
+    expect(html).toContain('data-gate-feedback="passed"');
+    expect(textOf(html)).toMatch(/written -/u);
+    expect(html).toContain('lang="chg-Arab"');
+    expect(textOf(html)).not.toMatch(/form=|Gender=/u);
+  });
+
+  it("names jv's empty krama passive as no ending", () => {
+    const jv = loadCourse("jv", "jv-Latn/pujl");
+    const html = passedOn(jv, "lexeme:pass.kr|form=");
+    expect(textOf(html)).toContain("with no ending");
+    expect(textOf(html)).not.toMatch(/form=/u);
+  });
+});

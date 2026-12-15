@@ -15,7 +15,7 @@ import { useTranslator } from "../context.tsx";
 import { fetchCourse, type LoadedCourse } from "./load.ts";
 import { LessonPlayer } from "./LessonPlayer.tsx";
 
-type Screen = "produce" | "produce-hint" | "understand" | "passed" | "missed" | "claimed" | "right";
+type Screen = "produce" | "produce-hint" | "understand" | "passed" | "passed-ending" | "missed" | "claimed" | "right";
 
 /**
  * The first production gate one of whose accept-set lines leaves out what it tests (a pronoun dropped), with
@@ -59,8 +59,10 @@ const gateFor = (course: CourseView, screen: Screen): GateProduce | GateUndersta
         if (card !== undefined) return card;
         continue;
       }
+      // An ending as it sounds (ADR 0172: `form=`), on a word the sentence writes it on.
+      if (screen === "passed-ending" && !test.target.includes("|form=")) continue;
       const card = makeGate(course, sentence, test, "production");
-      if (card !== undefined) return card;
+      if (card !== undefined && (screen !== "passed-ending" || (card.template === "gate-produce" && card.tested.length > 0))) return card;
     }
   return undefined;
 };
@@ -68,7 +70,7 @@ const gateFor = (course: CourseView, screen: Screen): GateProduce | GateUndersta
 /** What a screen typed: nothing yet, the sentence itself (passed), a line without what it tests (right), or a word short of it (missed, claimed). */
 const draftFor = (screen: Screen, ex: Exercise, line?: string): Draft | undefined => {
   if (ex.template !== "gate-produce") return undefined;
-  if (screen === "passed") return { tag: "text", text: surfaceOf(ex.canonical) };
+  if (screen === "passed" || screen === "passed-ending") return { tag: "text", text: surfaceOf(ex.canonical) };
   if (screen === "right") return line === undefined ? undefined : { tag: "text", text: line };
   if (screen === "missed" || screen === "claimed") {
     const words = surfaceOf(ex.canonical).split(" ");
@@ -137,6 +139,8 @@ export const ProduceHint: Story = story("produce-hint");
 export const Understand: Story = story("understand");
 /** Passed: what it tested, and where that applies; never the answer. */
 export const Passed: Story = story("passed");
+/** Passed on an ending as it sounds: the ending as the sentence writes it, in the script it was asked in. */
+export const PassedEnding: Story = story("passed-ending");
 /** Missed: what it tested, and that it comes back with another sentence; never the answer. */
 export const Missed: Story = story("missed");
 /** Missed, then claimed right ("My answer should have been accepted", which the app's report button offers): passed where the answer writes what it tests, else right. */

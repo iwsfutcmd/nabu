@@ -41,6 +41,7 @@ const NO_VERTICAL: ReadonlySet<string> = new Set([
   "player-gate--claimed",
   "player-gate--missed",
   "player-gate--passed",
+  "player-gate--passed-ending",
   "player-gate--produce",
   "player-gate--produce-hint",
   "player-gate--right-without-target",
