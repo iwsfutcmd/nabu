@@ -593,7 +593,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   number's lexeme (casa + `sg`); every agreeing adjective, determiner and numeral lists a gender and a number by its
   agreement in the line (mi casa: mi + `fem` + `sg`), never by its ending alone; a new sentence's tokens need them.
   Pronouns store theirs (ella's gender and number and ustedes', nos', ellos' number are their own); lo and le standing
-  alone list theirs (la: lo + `fem` + `sg`; les: le + `pl`), beside a verb they choose them (buscarlos).
+  alone list theirs (la: lo + `fem` + `sg`; les: le + `pl`), and beside a verb too (buscarlos: buscar + `inf` + lo +
+  `pl`, the `pl` merging onto lo: a token's word that cannot take a lexeme leaves it to another, core `tokenHosts`).
 - es-Latn/standard: accents are required marks (ADR 0148): a missing one is WRONG_WORD, never CORRECT_MARKS; one that
   spells another word of the course is lexical too (`marks.distinguishes`, the grader's lexicon). ñ is a letter, not a mark.
 - A finished placement seeds what the placed nodes introduce (ADR 0111): `seeded` on the event (`placedParts`), a card
@@ -981,7 +982,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   gender zero first (`m`, `f`, `n`), a verb its form (`prs`, `pst`, `fut`, `inf`, `ipfv`, `cvb`, `sup`, `imp.sg`,
   `imp.pl`) and, if finite, its person (`1sg` … `3pl`); a postposition (-ला, -त, -ने, -चा …) is a clitic word on the
   oblique (ADR 0166), listed with its own surface and its base with the letters before it (घरात: घरा + त), so it
-  stays a lexeme of the token. A pronoun merges its case (`dir`, `obl`; the owner, 2026-12-08). Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
+  stays a lexeme of the token; the genitive -चा takes its agreement from zeros merged onto it (`m` + `dir.sg`, `obl`
+  before a postposition). A pronoun merges its case (`dir`, `obl`; the owner, 2026-12-08). Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
 - The verb says a speaker's and a listener's gender (मी जातो, जाते): such sentences are tagged and drafted for both,
   तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
   take no -ने.
@@ -1304,8 +1306,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   citation. `on.or` names further hosts (apc -e: an adjective or a noun, a verb only as its participle); a base's
   `requires: []` is a word that never inflects. Demonstratives, phrase interjections and the dual's base still choose
   values; a pronoun's gender and number are its own, stored (enti, ento; REVIEW). A new apc sentence's tokens list lexemes, never `feats` on a verb, adjective or noun.
-  The compiler's `token.chosen-value` (error) catches a base that chooses a value some bound lexeme brings onto its part
-  of speech, in every merging language; demonstratives (`PronType=Dem`) and phrase lexemes are let through, and a pronoun
+  The compiler's `token.chosen-value` (error) catches a lexeme of a token that chooses a value some bound lexeme brings
+  onto its part of speech, and `form.incomplete` (error) a token whose words still lack what they require (phrases aside), in every merging language; demonstratives (`PronType=Dem`) and phrase lexemes are let through, and a pronoun
   merges its case like any word (the owner, 2026-12-08: its own values stored or in `chooses`).
 - uz merges (2026-11-28, docs/rules/uz.md): as chg, its suffixes say what they merge onto (stem + plural + possessive +
   case; a verb's negative, one tense or mood, then its person), a noun, name or pronoun requires a case, a verb a form,
@@ -1333,8 +1335,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   after a past and in the modals); the command is `imp.sg`/`imp.pl`; `ptcp` is a circumfix (g- … -t, an allomorph's
   `prefix`). A noun takes `sg`/`pl` (by class), then a case zero (`nom`, `acc`, `dat`: the noun marks none); an
   adjective or article its gender and number (`ms`, `fs`, `ns`; an article's `pl`), then the case; a pronoun the case.
-  Leit's singular and olle's (class `plural-det`) are `none`. The clitic 's and the article's n in fused tokens (geat's,
-  afn) still choose their values. A new bar token lists its lexemes, never `feats` on its base.
+  Leit's singular and olle's (class `plural-det`) are `none`. The clitic 's in a fused token (geat's) is `es.it` + `nom`,
+  the article's n (afn, mitn) `der` + `ms` + the case; PRON requires a case (wos, nix `acc`). A new bar token lists its lexemes, never `feats` on its base.
 - sk merges (2026-11-29, docs/rules/sk.md): its 38 realisation rules are affixes' allomorphs, written from them in the
   rules' order, each with its rule's condition (`own` is read by an allomorph now). A case and number is one ending
   (`nom.sg` … `ins.pl`) by declension, or by an agreeing word's gender (`masc`, `fem`, `neut`) and a masculine's
