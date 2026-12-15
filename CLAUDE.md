@@ -95,7 +95,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Lessons: pure @nabu/core/lesson (templates, the candidates sessions choose among, step); every session is
   @nabu/core/learner `plan`'s, and there is no other builder (ADR 0125). Test lessons on what plan() plans
   (test/planned.ts walks a fixture course), never on a builder of the tests' own; the card gallery and `sampleExercise`
-  show the planner's candidates (`lessonCandidates`). Distractors come from the item's own unit or an earlier one
+  show the planner's candidates (`lessonCandidates`). The walks' checks are planned-suite.ts, spread over
+  planned*.test.ts (`GROUPS`) so Vitest and CI's core shards run them side by side: a new course joins a group. Distractors come from the item's own unit or an earlier one
   (ADR 0050), so adding a unit never changes earlier lessons. The player shell and views are @nabu/ui/player; views
   render state and dispatch PlayerEvents, never grade or advance themselves.
 - After changing courses/, lexicons/ or profiles/, run `pnpm bundles`: the web app, Storybook and tests read the
@@ -150,7 +151,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - A lesson's review (ADR 0097): earlier lessons' sentences picked by need (`reviewSentences`), at most a quarter of
   its cards, marked `review: true` (the player labels them). Never pick review in course order.
 - The planner is pure: (request, state, bundle, now, seed) → plan. Re-tune CALIBRATION_WEIGHT only against
-  test/simulation*.test.ts (every course within ±5pp of 85%, no lesson dropping a new part); golden files:
+  test/simulation*.test.ts with NABU_FULL_SIMULATION=1 (every learner; CI runs one a course per push, all nightly;
+  every course within ±5pp of 85%, no lesson dropping a new part); golden files:
   UPDATE_GOLDEN=1 after a deliberate change. Every new part of a lesson is presented in it (a hard constraint, ADR 0050).
 - Card keys: "part|skill", and "part|skill|orthography" for read-script/write-script (§6.3).
 - The web app stamps events (apps/web/src/clock.ts, session.ts) and keeps them in IndexedDB (store.ts).
@@ -794,34 +796,29 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   each token's pieces, spellings and vowel marks, over one spec a unit; then `nabu readings`); docs/rules/fa-closed.md lists
   every closed lexeme with Yousef's page and the unit that teaches it. Edit the units directly, or the spec and run
   the generator over every spec in order (introductions are counted across them).
-- apc's closed-first track: units/cf01-cf13 and cv01-cv08, by its generator (`nabu/notes/apc/closed`: `gen.py`, both
-  orthographies from one line of lexemes, Arabizi's proclitics apart; `run.sh` regenerates every spec from main's
-  vocalization.yaml); docs/rules/apc-closed.md lists every closed lexeme with Kline's page. Its tokens pin their own
+- The closed-first tracks of apc, chg, uz, hbo, sk, yue and lzh were first written by generators never kept in the
+  reference library (#121, 2026-12-15): their YAML is the source; edit it directly (as es's and mr's, below).
+- apc's closed-first track: units/cf01-cf13 and cv01-cv08, both orthographies from one line of lexemes, Arabizi's
+  proclitics apart; docs/rules/apc-closed.md lists every closed lexeme with Kline's page. Its tokens pin their own
   vowel marks for a word the main track writes, so no main-track clip goes stale.
-- chg's closed-first track: units/cf01-cf11 and cv01-cv08, by its generator (`nabu/notes/chg/closed`: `gen.py`, a
-  token's Arabic and its Schluessel reading from one form; a vocabulary unit names its passage, `story_from`, copied
-  as its story); docs/rules/chg-closed.md lists every closed lexeme with Schluessel's page.
-- uz's closed-first track: units/cf01-cf11 and cv01-cv08, by its generator (`nabu/notes/uz/closed`: `gen.py`, both
-  scripts from one line of lexemes, a missing case taken as `nom`; `run.sh` regenerates every spec and builds);
+- chg's closed-first track: units/cf01-cf11 and cv01-cv08, a vocabulary unit's story copied from a main-track
+  passage; docs/rules/chg-closed.md lists every closed lexeme with Schluessel's page.
+- uz's closed-first track: units/cf01-cf11 and cv01-cv08, both scripts from one line of lexemes;
   docs/rules/uz-closed.md lists every closed lexeme with Hancock-Parmer's and Sjoberg's pages. A token of a verb and
   -moq alone is its lemma (the citation cell its lexemes bring), which `lexeme.inflected-form` passes over.
-- hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01), by its generator
-  (`nabu/notes/hbo/closed`: `gen.py`, pointed text and letters from one line of lexemes, `!` for a pausal free form,
-  `-` for maqaf; readings the main track's for the same word, else nabu.audio.pointing's with its `READINGS`
-  corrections); docs/rules/hbo-closed.md lists every closed lexeme and the forms the rules do not give yet.
-- sk's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/sk/closed`: `gen.py`, tokens
-  listing lexemes with no surfaces, a pronoun's case as `ja@Dat,Sing`, `!` for its short form, `s=so` for a spelled
-  variant); docs/rules/sk-closed.md lists every closed lexeme with Mistrík's pages.
+- hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
+  main track's for the same word, else nabu.audio.pointing's, corrected where the rules err (REVIEW);
+  docs/rules/hbo-closed.md lists every closed lexeme and the forms the rules do not give yet.
+- sk's closed-first track: units/cf01-cf12 and cv01-cv08; docs/rules/sk-closed.md lists every closed lexeme with
+  Mistrík's pages.
 - es's closed-first track: units/cf01-cf13 and cv01-cv08, first written by a generator never kept in the library
   (`nabu/notes/es/closed` holds only a note): the YAML is the source (#106, #107, 2026-12-15); edit it directly.
   docs/rules/es-closed.md lists every closed lexeme (no grammar in the library: uncited). 2pl (vosotros) is `except`.
-- yue's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/yue/closed`: `gen.py` writes
-  the characters and each token's Jyutping, then `nabu jyutping`; its own lexemes' readings from lex-yue-closed.yaml,
-  since `nabu jyutping` rewrites a form no token writes yet from PyCantonese); docs/rules/yue-closed.md lists every
-  closed lexeme with M&Y's pages.
-- lzh's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a public-domain passage as its story), by its generator
-  (`nabu/notes/lzh/closed/track`: `gen.py` pins each token's three readings from the course's tokens or its lex-*.yaml,
-  `check.py` checks a spec, `wire.py` writes the track, lexemes and `closed`); docs/rules/lzh-closed.md lists every closed
+- yue's closed-first track: units/cf01-cf12 and cv01-cv08; after an edit run `nabu jyutping` as for every yue unit, and
+  check a lexeme no token wrote before (it takes that form's reading from PyCantonese); docs/rules/yue-closed.md lists
+  every closed lexeme with M&Y's pages.
+- lzh's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a public-domain passage as its story), each token
+  pinning its three readings as the course's tokens of the same lexeme do; docs/rules/lzh-closed.md lists every closed
   lexeme with Pulleyblank's sections. tok has no closed-first track: its whole lexicon is closed.
 - mnc's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's story), written with the main track
   by the course's generator (`nabu/notes/mnc/generator`: `gen.py` over one spec a unit, `cvspecs.py` writes the cv specs
@@ -1053,6 +1050,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   derived words is theirs: nabu.gates gates it on no word of its own.
 - Gate sentences (ADR 0173) from the start: 526 on the main track, 567 on the closed-first, the generator's
   specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
+  New ones come from `nabu gates build` (Gate notes): one spec line a level, its lexemes named, `register=` tags.
   The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s
   branches). A voice's `none` before a no-voice verb is a gap (core `atomInventory`'s `gaps`): never gated. A bound
   lexeme writes through its `allomorphs` (ku, mu: one each), or it is taken for a zero.
@@ -1506,19 +1504,28 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - `cd pipeline && uv run nabu gates ../courses/<id>` measures what a track's pool must hold (rule atoms and bound
   lexemes on new hosts, closed-class lexemes; open-class ones wait for the composer). Report only.
   A rule whose every host is one lexeme or closed-class lexemes (chg's fleeting n) is those lexemes' own, gated anywhere.
-- chg's pool (gate: true in every unit; `llm:` drafts, REVIEW) is written by its builder in the reference library
-  (`nabu/notes/chg/gates`: `build.py` over one spec line a sentence, each word through core's realiser and speller,
-  placed where its lexemes and atoms are taught; `unwrite.py` takes them out to write them again), then
-  `nabu variants ../courses/chg --write`. Edit the specs and rerun, or edit the YAML (then say so in the library).
+- One builder for every course (issue #33): `cd pipeline && uv run nabu gates build ../courses/<id> <specs> [--write]`
+  (nabu/gate_builder.py; its docstring has the spec format: a word is its lexemes joined by `+`, values as
+  `id@Feat=Val`, marks and tags), each word realised and spelled by core in every orthography (a word the course writes
+  with the same lexemes copied as written), on the last lesson of the unit where its track has taught all it needs
+  (`--at node`: the node, as chg's are), `gate: true`; with --write it compiles the course, takes out what the
+  compiler refuses and adds the phrase rules' variants. Marks and joins between words are the profile's `writing`
+  (REVIEW). `nabu gates unwrite <course> --author <who> [--unit …]` takes an author's out. Specs stay in the library.
+- chg's pool (gate: true in every unit; `llm:` drafts, REVIEW) was written from its specs in the reference library
+  (`nabu/notes/chg/gates/specs`; `nabu gates build --at node` rebuilds them); edit the specs and rebuild, or edit
+  the YAML (then say so in the library).
 - Core (ADR 0173 step 3): @nabu/core/lesson `gateSentences`, `makeGate` (templates `gate-produce`, `gate-understand`:
   no solution, no prompt after, never retried in a session, never a mistake to practise); @nabu/core/learner
   `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections: never stored). The fold keeps
   `supplied` (first tries right, typed or built, never hinted: `supplies`), `gates` (passes per direction, the last
   miss), `gateSentences` (tried, shown) and `suspended` (parts a gate's miss put back until `GATE.reconfirm` cards
   supply them); events carry `exercise.gate` and a miss's `outcome.gate` (`gateMissOf`: tested, others), so the fold
-  reads no bundle. Settings: `GATE` (learner/gate-settings.ts, imported by the fold: never from pacing.ts, which reads
+  reads no bundle. One pass counts for every open target its sentence tests, each where the answer writes it (#101:
+  `OpenGate.also`, the card's `gate.also`, the event's `exercise.gate.also`, `outcome.gate.alsoUnwritten` and
+  `alsoMissed` from core `gateAlsoOf`). Settings: `GATE` (learner/gate-settings.ts, imported by the fold: never from pacing.ts, which reads
   state.ts at load) and `PACE[band].gateRetry`. `plan`'s `gates` option is on in the web app and the e2e solver and
-  in the simulation (`simulate(..., { gates: true })`). A missed understanding gate's sentence may come back for
+  in the simulation (`simulate(..., { gates: true })`), which test/gate.test.ts runs for every course and track whose
+  bundle ships gates (#32: until its first gate in CI, `NABU_GATE_DAYS` for a full run). A missed understanding gate's sentence may come back for
   understanding (its meaning never shown: the fold's `answered`, only a passed gate uses a sentence up), never for
   production once shown (REVIEW).
 - The UI (step 4): `GateView` (player/Views.tsx: the prompt, the field, the hint on a retry; no clip, no taps, no new

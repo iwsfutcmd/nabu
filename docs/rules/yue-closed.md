@@ -21,11 +21,11 @@
 
 `courses/yue/course.yaml` `tracks: [closed-first]`: twelve units of its own (`courses/yue/units/cf01.yaml` …
 `cf12.yaml`), 55 lessons and 391 sentences (many of them a word or a phrase alone, since a sentence may bring in only
-one new word), no stories. Written by the track's generator (reference library: `nabu/notes/yue/closed`, `gen.py` and
-one spec per unit), which writes the characters and each token's Jyutping from its lexemes' forms; `nabu jyutping`
-then writes the Jyutping orthography, as for every yue unit (ADR 0126). A token of several lexemes joins them with `+`
-(我+pl 我哋, 呢+個 呢個, 禮拜+一 禮拜一), the base marked `*` where it is not the first, and `lexeme=chars` writes part
-of a lexeme (得閒=得+唔+得閒* 得唔得閒); a name is `chars:jyut-ping`.
+one new word), no stories. First written by a generator never kept in the reference library: the units are the source
+(#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit) wrote the characters and each
+token's Jyutping from its lexemes' forms; `nabu jyutping` then writes the Jyutping orthography, as for every yue unit
+(ADR 0126). A token of several lexemes joins them with `+` (我+pl 我哋, 呢+個 呢個, 禮拜+一 禮拜一), the base marked `*` where it is
+not the first, and `lexeme=chars` writes part of a lexeme (得閒=得+唔+得閒* 得唔得閒); a name is `chars:jyut-ping`.
 
 | Unit | What it teaches |
 |---|---|

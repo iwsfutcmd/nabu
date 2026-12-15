@@ -307,6 +307,28 @@ export const gateWrites = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap
 };
 
 /**
+ * What a gate's answer says of the other targets a pass counts for (`gate.also`, #101), as `gateWrites` and
+ * `gateMissOf` say of its own: right, those it does not write on their words (no pass counts for them); not
+ * accepted, those it missed on their words (each waits as after a miss). A miss the alignment cannot place,
+ * or any miss of an understanding gate, misses them all; where a target's words cannot be told, an answer
+ * accepted writes it.
+ */
+export const gateAlsoOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<string, CompiledProfile>): { readonly unwritten: readonly string[]; readonly missed: readonly string[] } => {
+  if ((ex.template !== "gate-produce" && ex.template !== "gate-understand") || ex.gate.also === undefined) return { unwritten: [], missed: [] };
+  const also = ex.gate.also;
+  const right = isCorrect(outcome.verdict);
+  const all = also.map((a) => a.target);
+  if (ex.template === "gate-understand") return right ? { unwritten: [], missed: [] } : { unwritten: [], missed: all };
+  const profile = profiles.get(ex.orthography);
+  if (profile === undefined || outcome.alignment === undefined || (!right && !outcome.alignment.some((op) => op.op === "match"))) return right ? { unwritten: [], missed: [] } : { unwritten: [], missed: all };
+  const statuses = wordStatuses(ex.canonical, outcome.alignment, profile, outcome.omitted);
+  const on = (a: (typeof also)[number]): typeof statuses => statuses.filter((w) => a.tested?.includes(w.index) === true);
+  if (right) return { unwritten: also.filter((a) => (a.tested?.length ?? 0) > 0 && !on(a).every((w) => w.status === "right")).map((a) => a.target), missed: [] };
+  if (!statuses.some((w) => w.status !== "right" && w.status !== "absent")) return { unwritten: [], missed: all };
+  return { unwritten: [], missed: also.filter((a) => (a.tested?.length ?? 0) === 0 || on(a).some((w) => w.status !== "right" && w.status !== "absent")).map((a) => a.target) };
+};
+
+/**
  * Whether the course practises a skill (ADR 0071: its `facets`): a word's spelling leftover is
  * credited by write-script (ADR 0148), which a course that does not write (lzh) never asks.
  */

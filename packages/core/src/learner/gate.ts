@@ -192,6 +192,11 @@ export interface OpenGate {
   readonly sentence: BundleSentence;
   readonly test: BundleGateTest;
   readonly direction: Direction;
+  /**
+   * The sentence's other tests a pass counts for too (#101, the owner's answer to #34's question 4): each
+   * target open as `test`'s is (ready, not learned or passed in that direction, not waiting) on this sentence.
+   */
+  readonly also: readonly BundleGateTest[];
 }
 
 export interface GateOptions {
@@ -254,6 +259,7 @@ export const openGates = (course: CourseView, state: LearnerState, options: Gate
   const matched = matching(index, state, shownOn);
   const needed = new Set([...matched.values()].flatMap((ids) => [...ids]));
   const out: OpenGate[] = [];
+  const opens = (target: string, direction: Direction): boolean => !learnedOf(state, target) && isReady(target) && !waiting(course, state, target, options.today, band) && !passedToday(target, direction);
   for (const target of index.targets.keys()) {
     if (learnedOf(state, target) || !isReady(target) || waiting(course, state, target, options.today, band)) continue;
     for (const direction of ["production", "understanding"] as const) {
@@ -263,7 +269,8 @@ export const openGates = (course: CourseView, state: LearnerState, options: Gate
       const rank = (id: string): number => (mine?.has(id) === true ? 0 : needed.has(id) ? 2 : 1) * 2 + (state.gateSentences[id]?.tried === undefined ? 0 : 1);
       const chosen = candidates.reduce<(typeof candidates)[number] | undefined>((best, c) => (best === undefined || rank(c.g.sentence.id) < rank(best.g.sentence.id) ? c : best), undefined);
       if (chosen !== undefined) {
-        out.push({ sentence: chosen.g.sentence, test: chosen.test, direction });
+        const also = (chosen.g.sentence.tests ?? []).filter((t) => t.target !== target && opens(t.target, direction) && usable(chosen.g, t, direction));
+        out.push({ sentence: chosen.g.sentence, test: chosen.test, direction, also });
         break;
       }
     }
@@ -288,7 +295,7 @@ export const gateCards = (course: CourseView, state: LearnerState, options: Gate
   for (const gate of openGates(course, state, options)) {
     if (out.length >= GATE.perSession) break;
     const like = hintFor(course, state, gate, options.facetsOff);
-    const card = makeGate(course, gate.sentence, gate.test, gate.direction, like === undefined ? undefined : gateHint(course, gate.sentence, gate.test, like));
+    const card = makeGate(course, gate.sentence, gate.test, gate.direction, like === undefined ? undefined : gateHint(course, gate.sentence, gate.test, like), gate.also);
     if (card !== undefined && !out.some((c) => c.item === card.item)) out.push(card);
   }
   return out;

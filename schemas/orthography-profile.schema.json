@@ -92,9 +92,51 @@
     },
     "sound": { "$ref": "#/$defs/SoundSource" },
     "stress": { "$ref": "#/$defs/Stress" },
-    "spell": { "$ref": "#/$defs/Spell" }
+    "spell": { "$ref": "#/$defs/Spell" },
+    "writing": { "$ref": "#/$defs/Writing" }
   },
   "$defs": {
+    "Writing": {
+      "title": "Writing",
+      "description": "How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the profile's `wordMark`, else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "punctuation": {
+          "description": "What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/PunctuationWriting" }
+        },
+        "joins": {
+          "description": "What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/WordJoin" }
+        }
+      }
+    },
+    "PunctuationWriting": {
+      "title": "PunctuationWriting",
+      "type": "object",
+      "required": ["marks", "write"],
+      "additionalProperties": false,
+      "properties": {
+        "marks": { "description": "The spec's marks this entry writes, each one character (`.?!`).", "type": "string", "minLength": 1 },
+        "after": { "description": "Only after a word that ends in one of these characters (a join written after it left out).", "type": "string", "minLength": 1 },
+        "write": { "description": "What the orthography writes for the mark: empty where it writes nothing (the word before pauses of itself).", "type": "string" },
+        "join": { "description": "Where the mark is written as nothing and a word follows: what is written at the end of the word before it.", "type": "string", "minLength": 1 }
+      }
+    },
+    "WordJoin": {
+      "title": "WordJoin",
+      "type": "object",
+      "required": ["before", "after", "insert"],
+      "additionalProperties": false,
+      "properties": {
+        "before": { "description": "A regular expression the word before must match (searched: anchor it with $).", "type": "string", "minLength": 1 },
+        "after": { "description": "A regular expression the next word must match (searched: anchor it with ^).", "type": "string", "minLength": 1 },
+        "insert": { "description": "What is written at the end of the word before.", "type": "string", "minLength": 1 }
+      }
+    },
     "Policy": {
       "title": "Policy",
       "description": "What the grader does when an answer differs from the accept set only in this respect.",

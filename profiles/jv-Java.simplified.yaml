@@ -31,6 +31,18 @@ lang: jv-Java
 # uses are listed here, and the audit checks against them.
 exemplarsExtra: ["ꦲ", "ꦤ", "ꦕ", "ꦫ", "ꦏ", "ꦢ", "ꦠ", "ꦱ", "ꦮ", "ꦭ", "ꦥ", "ꦝ", "ꦗ", "ꦪ", "ꦚ", "ꦩ", "ꦒ", "ꦧ", "ꦛ", "ꦔ", "ꦄ", "ꦆ", "ꦈ", "ꦌ", "ꦎ", "ꦉ", "ꦊ", "ꦶ", "ꦸ", "ꦺ", "ꦼ", "ꦴ", "ꦁ", "ꦂ", "ꦃ", "ꦿ", "ꦽ", "ꦾ", "꧀", "꦳", "꧈", "꧉", "꧇", "꧐", "꧑", "꧒", "꧓", "꧔", "꧕", "꧖", "꧗", "꧘", "꧙"]
 segmentation: { content: hand-pinned, runtime: grapheme, wordMark: "\u200B" }
+# How a sentence is written from its words (`nabu gates build`; the comments above): a comma after a pangkon is left
+# out and a ZWNJ ends the word before it; a full stop, a question or an exclamation after one is pada lingsa, pada
+# lungsi elsewhere; a ZWNJ keeps a third tier from the stack before a word whose first letter carries a pasangan of its
+# own (no ha, sa or pa beside the line, no cakra or pengkal under it). REVIEW.
+writing:
+  punctuation:
+    - { marks: ",", after: "\uA9C0", write: "", join: "\u200C" }
+    - { marks: ",", write: "\uA9C8" }
+    - { marks: ".?!", after: "\uA9C0", write: "\uA9C8" }
+    - { marks: ".?!", write: "\uA9C9" }
+  joins:
+    - { before: "\uA9C0$", after: "^[\uA98F-\uA9A4\uA9A6-\uA9B0]\uA9C0[\uA98F-\uA9A4\uA9A6-\uA9A9\uA9AC-\uA9B0]", insert: "\u200C" }
 normalize:
   - nfc
   # The ZWNJ that keeps a third tier from a stack: an answer typed without it is the same answer. REVIEW.

@@ -6,7 +6,8 @@
 - Built (§9, steps 1 to 4, 2026-12-10 to 2026-12-13): `nabu gates`; gate sentences compiled and analysed (bundle
   formats 14 and 15, `gate.missing`, `gate.circular`); core's standings and gate cards; the gate card and its
   feedback in the web app, which plans with gates. Pools: chg's and jv's; uz has none. The simulation does not
-  yet reach every target learned (Open).
+  yet reach every target learned (Open). Gate records under chg's and jv's target names from before ADR 0172's atoms
+  by sound (#102) are not upgraded (issue #124): no learner's log held a gate then, so no upgrade step is kept.
 - Date: 2026-12-10
 - Builds on [0172](0172-knowing-a-rule.md) (atoms; shown on a new pair; established on two hosts; a lexeme's full
   knowledge derived), [0100](0100-known-words.md) (known: a first try right on a later local date),
@@ -63,6 +64,14 @@ teaches is (§5). Memory and scheduling go on as before under all three: learned
 - **Understanding**: a separate gate card, another sentence never seen, shown in the target language, the learner
   types its meaning, graded against its translations. Every atom, a lexeme's or a rule's, needs both: it is learned
   when both its gates are passed (`GATE.passes` times each).
+- **One pass counts for every target the sentence tests that is open** (the owner's answer C to #34's question 4;
+  built 2026-12-15, issue #101): the card is planned for one target, and the plan lists the sentence's other tests
+  whose targets are open in the same direction as that one is (ready, not learned or passed there, not waiting, the
+  sentence new for each, its other parts as its own test needs: §6, read per test). A pass counts for each the answer
+  writes on its own words (the card's `gate.also`, each with its `tested` words; the event's `exercise.gate.also`, the
+  outcome's `gate.alsoUnwritten`); a miss is placed on each by the alignment (`gate.alsoMissed`: each missed waits as
+  after a miss of it; one the alignment cannot place, or an understanding miss, misses them all). A claim or the
+  judge's accept credits none the answer left out or missed. Nothing says which targets a card counted for.
 - **It stands out** (the owner, 2026-12-10: "maybe a different color or something"): a gate card has its own
   colour (new tokens in both themes, their text pairings AA in tokens.test.ts; Themes notes) and, since colour
   alone tells no one who cannot see it, its own heading and an accessible name ("Test", a message in the catalogs).
@@ -150,7 +159,9 @@ course teaches is (0172 §3, its derivation unchanged).
 
 The owner, 2026-12-10: ideally learned, optionally ready "if we've gone circular".
 
-- Every part of the sentence but the tested atom must be learned, and not suspended (§3).
+- Every part of the sentence but the tested atom must be learned, and not suspended (§3). A pass that counts for
+  several targets (§2) holds each to this on its own: each of the others is learned or, in a cycle, ready as that
+  target's own test lets it stand.
 - **Circular** is when waiting can never meet that: each gate sentence for an atom contains a part whose every gate
   sentence contains the atom (or a longer cycle). Whether a cycle exists depends on the course's gate sentences
   alone, never on the learner, so the compiler works it out per course: each gate sentence ships with the parts
@@ -273,6 +284,12 @@ as the reserve pool is big enough we should be OK."
    - A free word's atoms are "the word X" with their condition, not "the forms of X".
    - A spelling or reading atom is named as its rule (writing an orthography, reading by a scheme): their conditions
      are letter classes the data does not name yet.
+   - An ending as it sounds (ADR 0172: `form=ou;Gender=Fem`) is named by the ending as the gate sentence writes it on
+     a tested word (its token's `morphs`, in the orthography the gate asked in: "written -وم", "written -ou, in the
+     feminine"), "with no ending" where its form is empty (jv `pass.kr`, mr `obl.sg`), and its gender by the
+     language's own label for each value (`labelOf`; several joined as "masculine or neuter"). An ending no tested
+     word parts out (mr's oblique) is left out, and so is a gender with a value the
+     language labels nowhere on its own (sk's masculine; grc labels no gender alone): never an id (issue #124, REVIEW).
    - Stored names: language.yaml `rules[].name` and `branches` for the rewrites, `conditionNames` for condition
      values (chg's drafted). The lint refusing target-script text in a name is not built.
    - Pool reuse, the owner's open question answered by its own principle (§4, REVIEW): a sentence is used up for
@@ -310,7 +327,10 @@ as the reserve pool is big enough we should be OK."
   some accept-set line lacking its word (an overcount).
 - **How the pool finishes every target** (Open, below): one pass counts for every target its sentence tests that is
   ready and whose own other parts stand as its test needs, the sentence new for each; then the simulation, and spares
-  written only for the targets it still shows stuck (the owner's answer C). Not built yet.
+  written only for the targets it still shows stuck (the owner's answer C). The first part is built (2026-12-15, issue
+  #101: §2): with one simulated learner, chg's main track learns 146 of 204 targets by day 300 (117 before) and jv's
+  100 of 195 (81 before). The targets still stuck are listed per course and track in docs/parity/gate-spares.md, for
+  the gate builder (#33) to write spares for those alone.
 - **Releases keep gates reviewed only**, as §7 says (issue #34, question 5): a release has no gate until its pool is
   read.
 
@@ -334,6 +354,7 @@ as the reserve pool is big enough we should be OK."
 - `PACE.gateRetry`'s numbers.
 - Step 3's narrow readings (above): "supplied" for 0172's "established", no new pair asked, an understanding miss as
   both, `GATE.perSession` 2.
-- How the pool lets every target be learned. Reuse is built (step 4) and is not enough (132 of 206). Left: spares
+- How the pool lets every target be learned. Reuse is built (step 4) and is not enough (132 of 206); a pass counting
+  for every open target is built (#101) and is not enough either (docs/parity/gate-spares.md). Left: spares
   (about double the pool, step 4's numbers), or a pass counting for every ready target its sentence tests, not one
   (fewer sentences used up; a change to §2 and §6), or both.

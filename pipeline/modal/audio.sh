@@ -19,7 +19,8 @@ course=${2:-}
 if [ "$cmd" != runs ]; then
   [[ "$course" =~ ^[a-z][a-z0-9-]*$ ]] || { echo "bad course id: $course" >&2; exit 2; }
 fi
-call() { curl -fsS --retry 3 --retry-all-errors --max-time 300 "$@"; }
+# -L: Modal answers a request that runs past 150 s with a 303 to the same result (a large `clips`).
+call() { curl -fsSL --retry 3 --retry-all-errors --max-time 590 "$@"; }
 
 case $cmd in
   start)

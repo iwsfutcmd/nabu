@@ -113,5 +113,5 @@ export { choiceWords, type ChoiceWords, type WordTest } from "./choice.ts";
 export { makeLetterPairs, makeLetterRead, makeWordRead, makeWordWrite, SCRIPT_TEMPLATES, scriptCandidates, scriptNodes, type ScriptNode } from "./script.ts";
 export { distinctGloss, labelParts, leipzigLine, sentenceGloss, type LabelPart, type LeipzigCell, type LeipzigLine, type LeipzigPiece } from "./gloss-line.ts";
 export { gateHint, gateSentences, makeGate, targetLexeme, testedTokens, type GateSentence } from "./gate.ts";
-export { gateNames, type GateCondition, type GateName, type GateNames } from "./gate-names.ts";
+export { gateNames, type GateCondition, type GateName, type GateNames, type GateText } from "./gate-names.ts";
 export { counterparts, scopeOf, whereSaid, type Counterpart, type Scope, type WhereSaid } from "./where-said.ts";
