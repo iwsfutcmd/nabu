@@ -182,9 +182,10 @@ Rudo).
     som list*); one where it does (*I was writing a letter*: imperfective only).
   - English: *a* and *the* wherever the Slovak says neither; *this* and *that* both for *ten*,
     *tá*, *to* where the English would use either.
-  - `persons: {speaker: m|f, addressee: m|f|pl}` wherever the Slovak marks it and the English does not,
-    with the accept set kept to the forms that fit. `register: formal` for polite *vy* to one person,
-    with the addressee's gender (*Boli ste unavená?*).
+  - `persons: {speaker: m|f, addressee: m|f|sg|pl}` wherever the Slovak marks it and the English does not,
+    with the accept set kept to the forms that fit. Polite *vy* to one person is the addressee's
+    `address: polite` (ADR 0147 amendment), never `register`, with the addressee's gender where the
+    Slovak marks it (*Boli ste unavená?*), else `sg`.
 - **Stories:** one a unit on its last node, 10–16 lines with the cast, two or three `choose`
   questions, one or two `ask: arrange`, one or two `ask: complete` (ADR 0132: a wrong word makes the
   line false or absurd, a wrong form makes it ungrammatical, never another line it takes). Lines use
