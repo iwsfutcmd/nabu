@@ -43,7 +43,10 @@ sound: { from: spelling }
 correspondences: []
 input:
   extraKeys: ["\u02BB", "\u02BC"]
-transliterate: { to: uz-Cyrl/standard, via: cldr-transform }       # powers script-convert exercises
+# The Cyrillic is this text spelled by uz-Cyrl/standard's own `spell` (this orthography writes the notation as
+# it is), checked by the compiler (`enrich.transliteration-mismatch`, an error). Not ICU's uz_Latn-uz_Cyrl: it
+# writes э for е after a consonant (Мэн) and ёʻ for йў (Ёʻқ), 288 differences that were ICU's, not the course's.
+transliterate: { to: uz-Cyrl/standard, via: spell }
 # How a lexical form is written (docs/rules-design.md, section 3; docs/rules/uz.md): uz's notation is this
 # orthography's letters (lexicons/uz/language.yaml), so a form is written as it is, its boundaries dropped.
 spell: { from: lexical, rules: [] }

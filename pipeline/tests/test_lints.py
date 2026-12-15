@@ -15,7 +15,7 @@ from .conftest import FIXTURES, REQUIRE_TOOLS, CoreCli
 
 PROFILES = load_profiles()
 ANALYZERS = analyzers_by_tool()
-NEEDS = {"enrich.reading-mismatch": "pycantonese", "enrich.transliteration-mismatch": "icu"}
+NEEDS = {"enrich.reading-mismatch": "pycantonese"}
 
 
 def _available(tool: str) -> bool:
