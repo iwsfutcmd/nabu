@@ -13,6 +13,7 @@ declare const styles: {
   readonly formsOf: string;
   readonly formsTable: string;
   readonly glossAlso: string;
+  readonly glossDebug: string;
   readonly glossEntry: string;
   readonly glossHint: string;
   readonly glossList: string;

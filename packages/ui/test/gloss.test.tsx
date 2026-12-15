@@ -144,3 +144,26 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     expect(bien).not.toContain("data-gloss-counterparts");
   });
 });
+
+describe("a tapped word's dialog in debug mode (issue #115)", () => {
+  const apc = loadCourse("apc", "apc-Arab/standard");
+  const tap = tapOf(apc, "lexeme:shereb");
+  const Linked = (): JSX.Element => (
+    <GlossContent course={apc} tap={tap} glosses={useGlosses(apc, tap)} ruby={false} marks="show" onClose={() => undefined} entryLink={(id) => `#/data/${id}`} />
+  );
+
+  it("shows each entry's lexeme id, left to right, with a button that copies a link to it", () => {
+    const html = render(<Linked />);
+    const ids = [...html.matchAll(/data-gloss-id="([^"]*)"/gu)].map((m) => m[1]);
+    expect(ids).toContain("lexeme:shereb");
+    expect([...html.matchAll(/data-gloss-debug="([^"]*)"/gu)].map((m) => m[1])).toEqual(ids);
+    expect(html).toMatch(/<code[^>]*dir="ltr"[^>]*>(<[^>]+>)*lexeme:shereb</u);
+    expect([...html.matchAll(/data-action="copy-entry-link"/gu)]).toHaveLength(ids.length);
+  });
+
+  it("shows nothing of the kind outside debug mode", () => {
+    const html = render(<Content course={apc} tap={tap} />);
+    expect(html).not.toContain("data-gloss-debug");
+    expect(html).not.toContain("copy-entry-link");
+  });
+});

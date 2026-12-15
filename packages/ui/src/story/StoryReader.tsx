@@ -36,6 +36,8 @@ import { useStoryPlayer } from "./useStoryPlayer.ts";
 
 export interface StoryReaderProps {
   readonly course: CourseView;
+  /** Debug mode: a link to a lexeme's entry on the course's Data page (the app's), shown under each glossary entry. */
+  readonly glossLink?: ((id: string) => string) | undefined;
   readonly script: StoryScript;
   readonly grader: Grader;
   /** Maps a bundle path to a URL. */
@@ -291,7 +293,7 @@ const ReaderView = (props: StoryReaderProps & { readonly profile: OrthographyPro
   const glossPanel = (
     <>
       <GlossHint />
-      <GlossDialog course={course} tap={tapped} glosses={glosses} ruby={toggles.glossRuby} marks={marks} also={also} onClose={() => setSelected(undefined)} />
+      <GlossDialog course={course} tap={tapped} glosses={glosses} ruby={toggles.glossRuby} marks={marks} also={also} onClose={() => setSelected(undefined)} entryLink={props.glossLink} />
     </>
   );
 

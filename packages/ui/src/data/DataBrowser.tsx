@@ -44,7 +44,7 @@ import {
 } from "@nabu/core/lesson";
 import { textOfSurface } from "@nabu/core/text";
 import type { AliasTable, SchemeId, TaggedText } from "@nabu/schema";
-import { useCallback, useEffect, useId, useMemo, useState, type JSX, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type JSX, type ReactNode } from "react";
 import { Button, Disclosure, DisclosurePanel, Input, Label, Radio, RadioGroup, SearchField } from "react-aria-components";
 import { useTranslator } from "../context.tsx";
 import { ExpandIcon } from "../icons.tsx";
@@ -407,6 +407,15 @@ export const DataBrowser = ({ course, reading, view: opensOn, query: opensWith =
   const [pages, setPages] = useState(() => {
     const at = opensOpen === undefined ? -1 : lexemesInOrder(course).findIndex((l) => l.id === opensOpen);
     return at < 0 ? 1 : Math.floor(at / PAGE) + 1;
+  });
+  // A lexeme linked to (a glossary entry's link, issue #115) is brought into view once, as soon as its entry is listed.
+  const arrived = useRef(opensOpen === undefined);
+  useEffect(() => {
+    if (arrived.current || opensOpen === undefined || lexicon === undefined) return;
+    const entry = document.querySelector(`[data-lexeme="${CSS.escape(opensOpen)}"]`);
+    if (entry === null) return;
+    arrived.current = true;
+    (entry.closest("[data-data-row]") ?? entry).scrollIntoView({ block: "start" });
   });
   const ruby = useMemo(() => defaultRuby(course.profiles.get(course.orthography)?.source, reading), [course, reading]);
   const matcher = useMemo(() => dataMatcher(course, query), [course, query]);
