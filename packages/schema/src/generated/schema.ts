@@ -5150,6 +5150,10 @@ export interface ExerciseRef {
     readonly target: string;
     readonly direction: "production" | "understanding";
     readonly host?: LexemeId;
+    /**
+     * The sentence's other tests a pass counts for too (#101): each target ready, its other parts as its test needs, the sentence new for it, as the plan found them. Absent where there are none.
+     */
+    readonly also?: readonly string[];
   };
   readonly asks?: Question;
   readonly reading?: SchemeId1;
@@ -5258,7 +5262,7 @@ export interface AnswerSubmitted {
      */
     readonly labels: readonly MissLabel[];
     /**
-     * A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it. On an answer accepted, present only with `unwritten` (tested false, others empty).
+     * A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it. On an answer accepted, present only with `unwritten` or `alsoUnwritten` (tested false, others empty).
      */
     readonly gate?: {
       readonly tested: boolean;
@@ -5267,6 +5271,14 @@ export interface AnswerSubmitted {
        * A production gate's answer that, aligned against the accepted line nearest it, does not write the target on its tested words (ADR 0173, Rulings of 2026-12-15: a line of the accept set that leaves the tested word out, a pronoun dropped; or a miss with another form or nothing there). It is no evidence of the target: accepted, it is neither a pass nor a miss of it; a claim or the judge accepting it credits nothing of it. Absent where the answer writes it, or where that cannot be told.
        */
       readonly unwritten?: true;
+      /**
+       * Of the exercise's `gate.also`, the targets a production gate's answer does not write on their words (as `unwritten` for its own target): no pass counts for them, accepted or not. Absent where it writes them all.
+       */
+      readonly alsoUnwritten?: readonly string[];
+      /**
+       * Of the exercise's `gate.also`, the targets an answer not accepted missed on their words (as `tested` for its own target): each waits as after a miss of it. Absent where it missed none.
+       */
+      readonly alsoMissed?: readonly string[];
     };
     /**
      * The ids of the correspondences an orthographic miss was against (`<orthography>:<id>`, ADR 0148).

@@ -320,10 +320,12 @@ interface Draft {
   seen: Record<LexemeId, Record<FormKey, string>>;
   track: string;
   supplied: Record<string, { first: string; last: string; at: string }>;
-  gates: Record<string, { production: string[]; understanding: string[]; missed?: { date: string; at: string } }>;
+  gates: Record<string, GateRecordDraft>;
   gateSentences: Record<string, { tried?: string; shown?: string; answered?: string }>;
   suspended: Record<string, number>;
 }
+
+type GateRecordDraft = { production: string[]; understanding: string[]; missed?: { date: string; at: string } };
 
 const draftOf = (s: LearnerState): Draft => structuredClone(s) as Draft;
 
@@ -490,20 +492,27 @@ const gatedAnswer = (d: Draft, e: AnswerSubmitted, correct: boolean): void => {
   sentence.tried = e.localDate;
   if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
   if (correct) sentence.answered ??= e.localDate;
-  // An answer accepted that does not write the target (a line that leaves it out, ADR 0173's rulings of
-  // 2026-12-15) is neither a pass nor a miss of it: its sentence is used up, nothing else changes.
-  if (correct && e.outcome.gate?.unwritten === true) return;
-  const record = (d.gates[gate.target] ??= { production: [], understanding: [] });
-  if (correct) {
-    const dates = record[gate.direction];
+  // One pass counts for every target the plan found open on the sentence (#101), each only where the answer
+  // writes it: an answer accepted that does not write one (a line that leaves it out, ADR 0173's rulings of
+  // 2026-12-15) is neither a pass nor a miss of it. A miss is placed on each by the alignment.
+  const outcome = e.outcome.gate;
+  const recordOf = (target: string): GateRecordDraft => (d.gates[target] ??= { production: [], understanding: [] });
+  const pass = (target: string): void => {
+    const dates = recordOf(target)[gate.direction];
     const last = dates[dates.length - 1];
     if (last === undefined || e.localDate > last) dates.push(e.localDate);
+  };
+  if (correct) {
+    const unwritten = new Set(outcome?.alsoUnwritten ?? []);
+    for (const target of gate.also ?? []) if (!unwritten.has(target)) pass(target);
+    if (outcome?.unwritten !== true) pass(gate.target);
     return;
   }
-  const miss = e.outcome.gate;
+  const miss = (target: string): void => void (recordOf(target).missed = { date: e.localDate, at: e.clientTime });
   // A miss the log does not place (none logged) counts as both, with nothing named to bump.
-  if (miss === undefined || miss.tested) record.missed = { date: e.localDate, at: e.clientTime };
-  for (const part of miss?.others ?? []) d.suspended[part] = 0;
+  if (outcome === undefined || outcome.tested) miss(gate.target);
+  for (const target of outcome === undefined ? (gate.also ?? []) : (outcome.alsoMissed ?? [])) miss(target);
+  for (const part of outcome?.others ?? []) d.suspended[part] = 0;
 };
 
 const skipped = (d: Draft, e: ExerciseSkipped): void => {
@@ -515,7 +524,7 @@ const skipped = (d: Draft, e: ExerciseSkipped): void => {
     const sentence = (d.gateSentences[e.exercise.item] ??= {});
     sentence.tried = e.localDate;
     if (gate.direction === "understanding") sentence.shown ??= e.localDate;
-    (d.gates[gate.target] ??= { production: [], understanding: [] }).missed = { date: e.localDate, at: e.clientTime };
+    for (const target of [gate.target, ...(gate.also ?? [])]) (d.gates[target] ??= { production: [], understanding: [] }).missed = { date: e.localDate, at: e.clientTime };
     return;
   }
   if (e.attempt === 1) d.recent = [...d.recent, false].slice(-RECENT_WINDOW);
