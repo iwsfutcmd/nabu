@@ -15,7 +15,7 @@ from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import regex
 import yaml
@@ -69,6 +69,11 @@ from nabu.schema.models import (
     VocalizationSource,
 )
 from nabu.schemes import plugins, schemes
+
+if TYPE_CHECKING:
+    from nabu.atoms import Report
+    from nabu.gates import Needs
+    from nabu.heads import FormHeads
 
 #: What counts towards a sentence's new material (i+1): lexemes, the feature values a node
 #: introduces and rules. A script track's letters do not.
@@ -138,6 +143,14 @@ class Compiled:
     variants_missing: dict[tuple[str, str], tuple[Loc, list[str]]] = field(
         default_factory=lambda: {}
     )
+    #: The course's language, and what the compiler worked out on the way, kept for `nabu parity`
+    #: (issue #31) so it computes nothing twice: the atoms report and what each track's gate pool
+    #: must hold, where the course has gate sentences (nabu.compiler.gates), and the heads found
+    #: in its first orthography, where its language states `phrase` (`_variant_accepts`).
+    lang: lx.Language | None = None
+    atoms: Report | None = None
+    gate_needs: Needs | None = None
+    heads: list[FormHeads] | None = None
 
     @property
     def content(self) -> Content:
@@ -999,7 +1012,10 @@ def compile_course(
     _glossary(ctx, course, units, compiled_forms, stories.lines, used)
     # ---- stage 9: packaging lints
     compiled = Compiled(
-        course=course, orthographies=list(course.orthographies), support=list(course.support)
+        course=course,
+        orthographies=list(course.orthographies),
+        support=list(course.support),
+        lang=ctx.lang,
     )
     _packaging(ctx, course, units, compiled)
     image_paths = _images(ctx, course, used, compiled)
@@ -2899,11 +2915,10 @@ def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
                     loc = unit.doc.loc("sentences", si, "forms", orth, "reverse")
                     where[(str(s.id), orth)] = (form.reverse, loc)
     for orth in sorted({c.site.orth for c in report.checks}):
-        found = [
-            f
-            for f in find_heads(report, orth, ctx.cli)
-            if f.error is None and f.found and (f.item, orth) in where
-        ]
+        heads = find_heads(report, orth, ctx.cli)
+        if orth == compiled.orthographies[0]:
+            compiled.heads = heads
+        found = [f for f in heads if f.error is None and f.found and (f.item, orth) in where]
         texts = {
             str(s.id): s.forms[orth].text
             for unit in units
