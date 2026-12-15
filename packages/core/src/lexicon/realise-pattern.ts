@@ -410,8 +410,11 @@ export const checkRewrite = (rw: CompiledRewrite): readonly string[] => {
   return errors;
 };
 
-/** The units `to` writes for one match. */
-const written = (rw: CompiledRewrite, to: Pattern, units: readonly Unit[], captures: Captures, notation: CompiledNotation): readonly Unit[] => {
+/**
+ * The units `to` writes for one match. `vowels`, where given, is filled with the place in `units` each letter written
+ * took its set of marks from (a vowel copied onto it: `{ANYV}`), by its place in what is written.
+ */
+const written = (rw: CompiledRewrite, to: Pattern, units: readonly Unit[], captures: Captures, notation: CompiledNotation, vowels?: Map<number, number>): readonly Unit[] => {
   // The n-th capture of each ref, and of each set of marks.
   const refs = new Map<string, (number | null)[]>();
   const markRefs = new Map<string, (number | null)[]>();
@@ -444,6 +447,7 @@ const written = (rw: CompiledRewrite, to: Pattern, units: readonly Unit[], captu
     else if (item.marks.kind === "unvoiced") marks = marks.filter((m) => !notation.vowelSlot.has(m));
     else if (item.marks.kind === "set") {
       const from = take(markRefs, item.marks.ref);
+      if (from !== null) vowels?.set(out.length, from);
       const unit = from === null ? undefined : units[from];
       const theirs = unit !== undefined && unit.kind === "letter" ? unit.marks : [];
       marks = withVowel(notation, marks, theirs);
@@ -454,10 +458,12 @@ const written = (rw: CompiledRewrite, to: Pattern, units: readonly Unit[], captu
 };
 
 /**
- * What a rewrite writes in place of `matched`, with each stress mark where it stood: on the letter at the same place
- * among the letters (the last, where fewer are written). A rewrite that writes no letter takes the mark with it.
+ * What a rewrite writes in place of `matched`, with each stress mark where it stood: on the letter that took the
+ * marked letter's vowel where the rewrite copies it onto another (`vowels`, by place in `out`, the place in the form
+ * the vowel came from: the stress is the vowel's), else on the letter at the same place among the letters (the last,
+ * where fewer are written). A rewrite that writes no letter takes the mark with it.
  */
-const keepStress = (notation: CompiledNotation, matched: readonly Unit[], out: readonly Unit[], to: Pattern): readonly Unit[] => {
+const keepStress = (notation: CompiledNotation, matched: readonly Unit[], out: readonly Unit[], to: Pattern, start = 0, vowels: ReadonlyMap<number, number> = new Map()): readonly Unit[] => {
   if (notation.prosodic.size === 0) return out;
   // A mark the rewrite writes itself stays where it writes it (hbo's helping vowel, unstressed); the others move.
   const named = (p: string): boolean => to.some((item) => item.kind === "letter" && item.marks.kind === "exact" && item.marks.marks.includes(p));
@@ -468,7 +474,9 @@ const keepStress = (notation: CompiledNotation, matched: readonly Unit[], out: r
   const places = kept.flatMap((u, k) => (u.kind === "letter" ? [k] : []));
   for (const p of moved) {
     const at = letters.findIndex((u) => u.kind === "letter" && u.marks.includes(p));
-    const k = at < 0 ? undefined : places[Math.min(at, places.length - 1)];
+    const from = matched.findIndex((u) => u.kind === "letter" && u.marks.includes(p));
+    const carried = [...vowels].find(([, source]) => source === start + from)?.[0];
+    const k = at < 0 ? undefined : (carried ?? places[Math.min(at, places.length - 1)]);
     if (k === undefined) continue;
     kept = kept.map((v, j) => (j === k && v.kind === "letter" ? letter(v.base, [...v.marks, p]) : v));
   }
@@ -502,7 +510,11 @@ export const applyRewrite = (rw: CompiledRewrite, units: readonly Unit[], notati
       continue;
     }
     matched = true;
-    if (rw.to !== undefined) out.push(...(rw.unstress === true ? unstressed(notation, written(rw, rw.to, units, found.captures, notation)) : keepStress(notation, units.slice(i, found.end), written(rw, rw.to, units, found.captures, notation), rw.to)));
+    if (rw.to !== undefined) {
+      const vowels = new Map<number, number>();
+      const made = written(rw, rw.to, units, found.captures, notation, vowels);
+      out.push(...(rw.unstress === true ? unstressed(notation, made) : keepStress(notation, units.slice(i, found.end), made, rw.to, i, vowels)));
+    }
     else {
       const map = rw.map ?? {};
       for (let k = i; k < found.end; k++) {

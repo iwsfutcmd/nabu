@@ -34,7 +34,7 @@ import {
   type Unit,
 } from "./realise-pattern.ts";
 import { accentuate, compileProsody, type AccentMode, type CompiledProsody } from "./accent.ts";
-import { compileStress, placeStress, retractStress, syllablesBeforeStress, type CompiledStress } from "./stress.ts";
+import { compileStress, isStressMode, STRESS_RULES, syllablesBeforeStress, type CompiledStress, type StressMode } from "./stress.ts";
 
 type Condition = RealisationRule["when"];
 
@@ -238,7 +238,7 @@ export interface CompiledLanguage {
   /** Each lexeme's own values (`Condition.own`): what its entry stores, else what a default gives. */
   readonly own: ReadonlyMap<string, UdFeatures>;
   /** The rewrite rules, in order, each with the condition on the token's base it holds of (`when`); an accent rule has `accent` in place of `rewrite`. */
-  readonly phonology: readonly { readonly rewrite?: CompiledRewrite; readonly accent?: { readonly id: RuleId; readonly branch: string | undefined; readonly mode: AccentMode | "stress" | "retract" }; readonly when: Condition | undefined }[];
+  readonly phonology: readonly { readonly rewrite?: CompiledRewrite; readonly accent?: { readonly id: RuleId; readonly branch: string | undefined; readonly mode: AccentMode | StressMode }; readonly when: Condition | undefined }[];
   /** The notation's prosody, where it declares one (accent rules read it). */
   readonly prosody?: CompiledProsody;
   /** The notation's stress, where it declares one (the stress rule reads it). */
@@ -533,13 +533,13 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     ruleIds.add(r.source.id);
   }
 
-  const phonology: { rewrite?: CompiledRewrite; accent?: { id: RuleId; branch: string | undefined; mode: AccentMode | "stress" | "retract" }; when: Condition | undefined }[] = [];
+  const phonology: { rewrite?: CompiledRewrite; accent?: { id: RuleId; branch: string | undefined; mode: AccentMode | StressMode }; when: Condition | undefined }[] = [];
   (declared.phonology ?? []).forEach((rw, n) => {
     const where = `phonology[${n}] ${rw.id}${rw.branch === undefined ? "" : `|${rw.branch}`}`;
     if (rw.accent !== undefined) {
       // An accent rule: it reads the notation's prosody, and has no pattern of its own.
       if (rw.find !== undefined || rw.to !== undefined || rw.map !== undefined || rw.before !== undefined || rw.after !== undefined || rw.at !== undefined) errors.push(`${where}: an accent rule has no find, to, map, before, after or at`);
-      if (rw.accent === "stress" || rw.accent === "retract" ? declared.notation?.stress === undefined : declared.notation?.prosody === undefined) errors.push(`${where}: ${rw.accent === "stress" || rw.accent === "retract" ? "a stress rule needs the notation's stress" : "an accent rule needs the notation's prosody"}`);
+      if (isStressMode(rw.accent) ? declared.notation?.stress === undefined : declared.notation?.prosody === undefined) errors.push(`${where}: ${isStressMode(rw.accent) ? "a stress rule needs the notation's stress" : "an accent rule needs the notation's prosody"}`);
       conditionPatterns(where, rw.when);
       phonology.push({ accent: { id: rw.id, branch: rw.branch, mode: rw.accent }, when: rw.when });
       return;
@@ -1082,7 +1082,7 @@ const rewrite = (lang: CompiledLanguage, units: readonly Unit[], base: Lexeme, c
   for (const { rewrite: rw, accent, when } of lang.phonology) {
     if (when !== undefined && !conditionHolds(lang, when, base, cell, blocking, context, present)) continue;
     if (accent !== undefined) {
-      const placed = accent.mode === "stress" || accent.mode === "retract" ? (lang.stress === undefined ? undefined : (accent.mode === "stress" ? placeStress : retractStress)(current, lang.stress)) : lang.prosody === undefined ? undefined : accentuate(current, accent.mode, lang.prosody);
+      const placed = isStressMode(accent.mode) ? (lang.stress === undefined ? undefined : STRESS_RULES[accent.mode](current, lang.stress)) : lang.prosody === undefined ? undefined : accentuate(current, accent.mode, lang.prosody);
       if (placed === undefined) continue;
       if (placed.changed) steps.push(accent.branch === undefined ? { rule: accent.id } : { rule: accent.id, branch: accent.branch });
       current = placed.units;

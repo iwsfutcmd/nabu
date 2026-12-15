@@ -76,8 +76,6 @@ lexemes:
   gloss: {en: 'on, upon; over; about, concerning'}
   classes: [plural-series]
   form: עַל
-  allomorphs:  # its stems before a suffix
-  - {form: עָל, before: {startsIn: ".*"}}  # its stem before the suffixes, the qamets pretonic (עָלַי, עָלָיו, עֲלֵיהֶם: JM § 103m)
 - id: lexeme:al.neg
   pos: PART
   feats: {Polarity: Neg}
@@ -330,6 +328,7 @@ lexemes:
   form: "בֹ\u05ABקֶר"
 - id: lexeme:chai
   pos: ADJ
+  classes: [doubling]  # *ḥayy: its yod doubled before an ending (חַיָּה, חַיִּים). REVIEW
   gloss: {en: 'living, alive; (חַי יְהוָה) as the LORD lives'}
   form: חַי
 - id: lexeme:coh

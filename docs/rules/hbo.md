@@ -119,9 +119,10 @@
 
 ## Context: pause, nesiga, bound
 
-- A token's `context` (pause 3, nesiga 1) and **bound** (270 tokens: its pinned reading ends with the tiberian
-  scheme's bound mark, a maqaf follows) reach the realiser (engine change E4): `rule:hbo-maqaf` shortens a last
-  syllable's tsere and holem in a bound word (אֶת־, אֶל־, לֶךְ־, כָּל־: JM § 13).
+- A token's `context` (pause 3, nesiga 1) and **bound** (270 tokens: a maqaf follows it in the text since 2026-12-15,
+  its pinned reading's final hyphen checked against it; before, read off the reading) reach the realiser (engine change
+  E4): `rule:hbo-maqaf` shortens a last syllable's tsere and holem in a bound word (אֶת־, אֶל־, לֶךְ־, כָּל־: JM § 13) and
+  takes its stress off (below, "Maqaf, pretonic lengthening and the pausal וַיֹּאמַר").
 - Pausal forms written otherwise are labelled `context: pause` too since 2026-12-04 (below, "Pause and nesiga"),
   and the rules give them.
 
@@ -333,7 +334,8 @@ in one word (core's `morphs`) would keep it silent there, but that test changes 
 cv02's drafted גָּדוֹלִים (s.cv02.6) was a mistake the rule caught: Biblical Hebrew reduces it (הַגְּדֹלִים, Gen
 1:16). The line now reads גְּדוֹלִים gəḏôlîm; its clip is stale until hbo's audio is generated again.
 
-Not done: the pretonic lengthening and the noun classes beyond these.
+Not done: the noun classes beyond these. The pretonic lengthening is written since 2026-12-15 (below, "Maqaf, pretonic
+lengthening and the pausal וַיֹּאמַר").
 
 ## Pause and nesiga (2026-12-04)
 
@@ -369,7 +371,8 @@ Two classes, each a lexical feature the rules read (JM § 103; all REVIEW):
   suffix after the class: -ay, -êḵā, -ayiḵ, -āw, -êhā, -ênû, -êḵem, -êhem (אֵלַי, אֵלֶיךָ, אֵלָיו, אֲלֵיהֶם). The heavy
   suffixes take the stress and the stem's vowel two before it reduces, a guttural's tsere to hataf patah too
   (`rule:hbo-reduction` on the class). Pause lengthens -ay and -ayiḵ (אֵלָ֫י, אַחֲרָ֫יִךְ). עַל and אַחַר keep a listed
-  stem before any suffix (עָל, the pretonic qamets the rules do not write yet; אַחֲר, as אַחֲרֵי).
+  stem before any suffix (אַחֲר, as אַחֲרֵי); עַל's qamets before a suffix is the pretonic lengthening's since 2026-12-15
+  (עָלַי; its stem עָל- is gone).
 - **geminate-prep** (עִם, with light-prep): its last letter doubled before a suffix (`rule:hbo-geminate|suffix`: עִמִּי,
   עִמְּךָ, עִמּוֹ, עִמָּהֶם), the light prepositions' series on it.
 - The rest are listed, each with its section: הִנֵּה's הִנְנִי, הִנֵּנִי, הִנֶּנִּי (§ 102k), מִן's מִמֶּנִּי, מִמֶּנּוּ (§ 103d),
@@ -533,7 +536,7 @@ Tokens by a pinned form: 121 before, 76 after (all verbs); none unaccounted.
     (שָׁמָ֫רוּ, תִּגְנֹ֫בוּ, תִּירָ֫אוּ; a stressed a then lengthened by the pause rule): `perf-v` and `impf-v` with
     `context: pause`. תִירָאוּ's listed pausal form is gone; s.10.25's verb, last before sof pasuq, is labelled pause.
   - `rule:hbo-pause|alef-verb`: a I-alef wayyiqtol in pause is stressed on its last syllable, its vowel ē (וָאֹכֵל
-    beside וָאֹ֫כֶל), but אָמַר's (class `pause-a`: וַיֹּאמַר, not yet written).
+    beside וָאֹ֫כֶל), but אָמַר's (class `pause-a`: וַיֹּאמַר, written since 2026-12-15, below).
 
 Tokens by a pinned form: 76 before, 32 after (all verbs); none unaccounted.
 
@@ -563,15 +566,52 @@ those by a free variant). What took the last 32:
 
 Still to do: the lengthened imperative's -â could be a lexeme of its own rather than a listed form (a question for
 the owner); 19 free variants in the lexicon are still `pinned` (אֲכָל, גְזֹרוּ, הֵמָּה, הִוא and others) and should
-be listed or given; the maqaf's stress loss, the pretonic lengthening and אָמַר's pausal וַיֹּאמַר are not written.
+be listed or given. The maqaf's stress loss, the pretonic lengthening and אָמַר's pausal וַיֹּאמַר are written since
+2026-12-15 (below).
+
+## Maqaf, pretonic lengthening and the pausal וַיֹּאמַר (2026-12-15)
+
+Issue #20: the three rules the stress ruling enabled, each a rewrite read off the computed stress. Every token agrees
+with the rules as before (`nabu forms`: 3,537 given, 57 listed, none unaccounted); checked against the pinned readings'
+acute, 2,289 tokens agree and 25 do not (2,286 and 28 before: the three fixed are below; what remains are the listed
+forms that mark no stress and the `-hem` of שְׁנֵיהֶם), and every one of the 277 bound tokens is now unstressed, as its
+reading's final hyphen says (all 277 were stressed before). Vectors `realise/hbo/maqaf/*`, `pretonic/*`,
+`pause/alef-verb-*`, `stress/carried`, `adjective/doubling`. Every rule REVIEW.
+
+- **The maqaf.** A word bound to the next by a maqaf gives up its stress and is said with the next, a proclitic (JM §
+  13a, p. 53). The context `bound` is now the text's: the compiler reads it off what stands between a token and the
+  next (a scheme's `bound.before` over its orthography: tiberian's maqaf, `_bound_by_text`), and `reading.bound`
+  checks the reading's hyphen against it; before, the context was copied from the reading. `rule:hbo-maqaf` reads the
+  stress: the stressed vowel of a closed last syllable is shortened as a vowel that loses its stress is (`beforeStress:
+  0`; tsere segol, holem qamets qatan: JM § 13c, p. 54; § 29c, p. 90), then the branch `proclitic` takes the stress off,
+  a new accent rule `accent: none` (schemas/language: every stress and unstressed mark taken off; core
+  `removeStress`). Nothing a spelling shows changes: the stress was never spelled.
+- **Pretonic lengthening.** A short a in the open syllable before the stress is qamets where a suffix has moved the
+  stress onto the syllable after it (`rule:hbo-pretonic|lengthening`: `beforeStress: 1`, before an undoubled letter
+  with a full vowel and a boundary; the notation's new set `FULLND`), and two syllables before the stress it is lost
+  (`rule:hbo-reduction|propretonic` for the plural series, its patah too): עָלַי, עָלָיו, עָלֶיהָ, עָלֵינוּ, עֲלֵיהֶם
+  (JM § 30d-e, p. 93). עַל's stored stem עָל- went. Forms whose stress never moves store their qamets as before
+  (דָּבָר); a letter doubled closes the syllable (עַמִּי, כַּדָּהּ, גְּמַלִּים: no lengthening). It holds of no word
+  but by its shape, so it reached one paradigm: חַי's feminine and plurals, which had lost their doubled yod (חַיָה)
+  and would now have been lengthened (חָיָה), are right now that חַי states the class `doubling` (*ḥayy: חַיָּה,
+  חַיִּים, חַיּוֹת; JM § 98d).
+- **A stress goes with its vowel.** A rewrite that copies a vowel onto another letter (`{ANYV}`) now takes the stress
+  mark that vowel carried with it (core `keepStress`); before, the mark stayed at its place among the letters. The
+  plural suffix's rewrite put the stress of אֱלֹהַ֫יִךְ on its yod, and the pretonic rule then lengthened the patah:
+  now the stress is ʾĕlōháyiḵ's (three tokens' computed stress now agrees with their reading). Only hbo's notation
+  states stress, so no other course is touched.
+- **The pausal וַיֹּאמַר.** In major pause a I-alef imperfect, the wayyiqtol's too, is stressed on its last syllable,
+  its vowel ē (`rule:hbo-pause|alef-verb`, now for the imperfect's patah as for the wayyiqtol's segol: יֹאכֵל beside
+  יֹאכַל); אָמַר's (class `pause-a`) is a, written after the pausal lengthening so it stays patah
+  (`rule:hbo-pause|a`: יֹאמַר, וַיֹּאמַ֫ר beside וַיֹּ֫אמֶר; JM § 73d, p. 175). No course token stands there yet.
 
 ## Sources
 
-Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),
-§ 21c (p. 78), § 24 (p. 82), § 32 (p. 96, pause), § 35e-f (p. 102), § 37c (pp. 106-107), § 38 (p. 108), § 40a n. 3 (p. 113), § 41
+Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (pp. 53-54), § 18i (p. 69), § 19c (p. 76),
+§ 21c (p. 78), § 24 (p. 82), § 29c (p. 90), § 30d-e (p. 93), § 32 (p. 96, pause), § 35e-f (p. 102), § 37c (pp. 106-107), § 38 (p. 108), § 40a n. 3 (p. 113), § 41
 (p. 115), § 42 (p. 120), § 43 (p. 123), § 44 (p. 124), § 47 (p. 128), § 48 (p. 130), § 49 (p. 133), § 50 (p. 136),
 § 51 (p. 138), § 52 (p. 140; § 52c p. 142), § 53 (p. 145), § 54 (p. 148), § 59a (p. 156), § 61 (p. 158), § 68-70
-(pp. 167-170), § 72 (p. 172), § 73 (p. 174), § 75 (p. 177; § 75g p. 180), § 78 (p. 185), § 79 (p. 188), § 80
+(pp. 167-170), § 72 (p. 172), § 73 (p. 174; § 73d p. 175), § 75 (p. 177; § 75g p. 180), § 78 (p. 185), § 79 (p. 188), § 80
 (p. 195; § 80h p. 198), § 89 (p. 244), § 92 (p. 253), § 94 (p. 262; § 94h n. 4), § 96-97 (pp. 269, 285; § 96Ab, § 96A segolates), § 98 (pp. 292-294), § 99 (p. 295), § 100b-c (p. 296), § 102l-o
 (p. 303), § 103 (p. 309), § 104c-d (p. 319); paradigms P1 (pp. 618-619), P2 (pp. 620-621), P16. Khan, *The Tiberian
 Pronunciation Tradition of Biblical Hebrew* (2020), vol. I, I.2.8, for the shewa. The library's notes in
@@ -635,7 +675,7 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
     `virtual-doubling` (its patah reduces as a qamets two syllables before the stress: אֲחֵרִים). עִבְרִי: class
     `gentilic`, fs -iyyâ (עִבְרִיָּה); a gentilic's plural (-îm or -iyyîm) is not stated.
   - The particles' stems before a suffix are allomorphs, as מִן's מֵ- and מִ- were: אֹת- per suffix and אֶתְ- before
-    -ḵem (JM § 103k), עָל-, אַחֲר-, כָמוֹ-, קְרָאתָ-, אַיֶּ- (before -ḵâ), מִמֶּ- and מִמֶּנִּ- (before -nû, -nî; JM §
+    -ḵem (JM § 103k), עָל- (gone 2026-12-15: the pretonic lengthening gives it), אַחֲר-, כָמוֹ-, קְרָאתָ-, אַיֶּ- (before -ḵâ), מִמֶּ- and מִמֶּנִּ- (before -nû, -nî; JM §
     103d), אֵינֶ- (before -nû). Those whose suffix shape follows the stem are chosen by the suffix lexeme (`with`), which
     means every lexeme listed, so one line a suffix.
   - After a verb's ending -û the suffixes are -hû and -nî (JM § 61: תְּמִיתוּהוּ, יְנַחֲמוּנִי; the Codex writes the û

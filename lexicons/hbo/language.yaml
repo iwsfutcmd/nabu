@@ -175,7 +175,8 @@ notation:
     NY: "[א-טך-ת]"
     # A letter's marks: each point with or without a dagesh and a shin or sin dot (a pattern matches marks
     # exactly). FULL a full vowel, SHORT a short one (hiriq, segol, patah, qibbuts: a shewa after it is silent),
-    # ANYV any point, SHVND a shewa on a letter that is not doubled.
+    # ANYV any point, SHVND a shewa on a letter that is not doubled, FULLND a full vowel on a letter that is not doubled
+    # (it opens the syllable before it).
     SHV: "[{\u05B0} {\u05B0\u05BC} {\u05B0\u05C1} {\u05B0\u05C2} {\u05B0\u05BC\u05C1} {\u05B0\u05BC\u05C2}]"
     HSE: "[{\u05B1} {\u05B1\u05BC} {\u05B1\u05C1} {\u05B1\u05C2} {\u05B1\u05BC\u05C1} {\u05B1\u05BC\u05C2}]"
     HPA: "[{\u05B2} {\u05B2\u05BC} {\u05B2\u05C1} {\u05B2\u05C2} {\u05B2\u05BC\u05C1} {\u05B2\u05BC\u05C2}]"
@@ -196,6 +197,7 @@ notation:
     HOL: "[{\u05B9} {\u05B9\u05BC} {\u05B9\u05C1} {\u05B9\u05C2} {\u05B9\u05BC\u05C1} {\u05B9\u05BC\u05C2}]"
     QIB: "[{\u05BB} {\u05BB\u05BC} {\u05BB\u05C1} {\u05BB\u05C2} {\u05BB\u05BC\u05C1} {\u05BB\u05BC\u05C2}]"
     FULL: "[{\u05B4} {\u05B4\u05BC} {\u05B4\u05C1} {\u05B4\u05C2} {\u05B4\u05BC\u05C1} {\u05B4\u05BC\u05C2} {\u05B5} {\u05B5\u05BC} {\u05B5\u05C1} {\u05B5\u05C2} {\u05B5\u05BC\u05C1} {\u05B5\u05BC\u05C2} {\u05B6} {\u05B6\u05BC} {\u05B6\u05C1} {\u05B6\u05C2} {\u05B6\u05BC\u05C1} {\u05B6\u05BC\u05C2} {\u05B7} {\u05B7\u05BC} {\u05B7\u05C1} {\u05B7\u05C2} {\u05B7\u05BC\u05C1} {\u05B7\u05BC\u05C2} {\u05B8} {\u05B8\u05BC} {\u05B8\u05C1} {\u05B8\u05C2} {\u05B8\u05BC\u05C1} {\u05B8\u05BC\u05C2} {\u05B9} {\u05B9\u05BC} {\u05B9\u05C1} {\u05B9\u05C2} {\u05B9\u05BC\u05C1} {\u05B9\u05BC\u05C2} {\u05BB} {\u05BB\u05BC} {\u05BB\u05C1} {\u05BB\u05C2} {\u05BB\u05BC\u05C1} {\u05BB\u05BC\u05C2}]"
+    FULLND: "[{\u05B4} {\u05B4\u05C1} {\u05B4\u05C2} {\u05B5} {\u05B5\u05C1} {\u05B5\u05C2} {\u05B6} {\u05B6\u05C1} {\u05B6\u05C2} {\u05B7} {\u05B7\u05C1} {\u05B7\u05C2} {\u05B8} {\u05B8\u05C1} {\u05B8\u05C2} {\u05B9} {\u05B9\u05C1} {\u05B9\u05C2} {\u05BB} {\u05BB\u05C1} {\u05BB\u05C2}]"
     SHORT: "[{\u05B4} {\u05B4\u05BC} {\u05B4\u05C1} {\u05B4\u05C2} {\u05B4\u05BC\u05C1} {\u05B4\u05BC\u05C2} {\u05B6} {\u05B6\u05BC} {\u05B6\u05C1} {\u05B6\u05C2} {\u05B6\u05BC\u05C1} {\u05B6\u05BC\u05C2} {\u05B7} {\u05B7\u05BC} {\u05B7\u05C1} {\u05B7\u05C2} {\u05B7\u05BC\u05C1} {\u05B7\u05BC\u05C2} {\u05BB} {\u05BB\u05BC} {\u05BB\u05C1} {\u05BB\u05C2} {\u05BB\u05BC\u05C1} {\u05BB\u05BC\u05C2}]"
     ANYV: "[{\u05B0} {\u05B0\u05BC} {\u05B0\u05C1} {\u05B0\u05C2} {\u05B0\u05BC\u05C1} {\u05B0\u05BC\u05C2} {\u05B1} {\u05B1\u05BC} {\u05B1\u05C1} {\u05B1\u05C2} {\u05B1\u05BC\u05C1} {\u05B1\u05BC\u05C2} {\u05B2} {\u05B2\u05BC} {\u05B2\u05C1} {\u05B2\u05C2} {\u05B2\u05BC\u05C1} {\u05B2\u05BC\u05C2} {\u05B3} {\u05B3\u05BC} {\u05B3\u05C1} {\u05B3\u05C2} {\u05B3\u05BC\u05C1} {\u05B3\u05BC\u05C2} {\u05B4} {\u05B4\u05BC} {\u05B4\u05C1} {\u05B4\u05C2} {\u05B4\u05BC\u05C1} {\u05B4\u05BC\u05C2} {\u05B5} {\u05B5\u05BC} {\u05B5\u05C1} {\u05B5\u05C2} {\u05B5\u05BC\u05C1} {\u05B5\u05BC\u05C2} {\u05B6} {\u05B6\u05BC} {\u05B6\u05C1} {\u05B6\u05C2} {\u05B6\u05BC\u05C1} {\u05B6\u05BC\u05C2} {\u05B7} {\u05B7\u05BC} {\u05B7\u05C1} {\u05B7\u05C2} {\u05B7\u05BC\u05C1} {\u05B7\u05BC\u05C2} {\u05B8} {\u05B8\u05BC} {\u05B8\u05C1} {\u05B8\u05C2} {\u05B8\u05BC\u05C1} {\u05B8\u05BC\u05C2} {\u05B9} {\u05B9\u05BC} {\u05B9\u05C1} {\u05B9\u05C2} {\u05B9\u05BC\u05C1} {\u05B9\u05BC\u05C2} {\u05BB} {\u05BB\u05BC} {\u05BB\u05C1} {\u05BB\u05C2} {\u05BB\u05BC\u05C1} {\u05BB\u05BC\u05C2}]"
     SHVND: "[{\u05B0} {\u05B0\u05C1} {\u05B0\u05C2}]"
@@ -221,7 +223,7 @@ classes:
 - {id: pause-keeps, pos: NOUN, notes: {en: 'REVIEW: a segolate whose segol stays in pause (מֶ֫לֶךְ: JM § 32c; the Codex has מֶלֶךְ in pause 29 times, מָלֶךְ never): stated per noun.'}}
 - {id: plural-only, pos: NOUN, notes: {en: 'REVIEW: a noun whose form is already plural (מַיִם, שָׁמַיִם, פָּנִים, רַחֲמִים, אֱלֹהִים): its plural writes nothing more, as bar''s plural-only.'}}
 - {id: diphthong, pos: NOUN, notes: {en: 'REVIEW: a noun of a middle yod or waw (בַּיִת, תָּוֶךְ, גַּיְא): its diphthong contracted to ê, ô in the construct (בֵּית, תּוֹךְ, גֵּיא: JM § 96Af, Ag): stated per noun.'}}
-- {id: doubling, pos: NOUN, notes: {en: 'REVIEW: a noun of a root whose last two radicals are alike (עַם < עמם): its last letter doubled before an ending (עַמִּי, אִמּוֹ, כַּדָּהּ), a guttural or resh lengthening the vowel before it (הָרִים: JM § 98d): stated per noun.'}}
+- {id: doubling, pos: NOUN, notes: {en: 'REVIEW: a noun of a root whose last two radicals are alike (עַם < עמם): its last letter doubled before an ending (עַמִּי, אִמּוֹ, כַּדָּהּ), a guttural or resh lengthening the vowel before it (הָרִים: JM § 98d): stated per noun, and per adjective (חַי, חַיָּה, חַיִּים).'}}
 - {id: segolate, pos: NOUN, notes: {en: 'REVIEW: a noun stressed on its first of two short vowels, segol or patah (מֶ֫לֶךְ, נַ֫עַל, the feminine''s -eṯ: מוֹלֶ֫דֶת): its stem is CaCC before an ending (מַלְכִּי, רַגְלַיִם, מוֹלַדְתְּךָ) and CəCāC in the plural (מְלָכִים: JM §§ 88C, 96A): stated per noun.'}}
 - {id: segolate-i, pos: NOUN, notes: {en: 'REVIEW: a segolate whose first vowel is tsere (שֵׁ֫בֶט, יְבֵ֫מֶת): its stem is CiCC before an ending (שִׁבְטְךָ, יְבִמְתֵּךְ: JM § 96Ab): stated per noun.'}}
 - {id: short-tsere, pos: NOUN, notes: {en: 'REVIEW: a monosyllable whose tsere was a short i (בֵּן < *bin-, שֵׁם < *šim-): before an ending a shewa (בְּנִי, בְּנוֹ, שְׁמִי), and before a shewa hireq closing the syllable (בִּנְךָ, שִׁמְךָ: JM § 96Ab): stated per noun.'}}
@@ -656,9 +658,11 @@ phonology:
 # A begadkefat after the silent shewa a segolate's stem leaves has its dagesh lene (עַבְדְּךָ, מוֹלַדְתְּךָ, יְבִמְתֵּךְ: JM § 19).
 - {id: 'rule:hbo-dagesh-lene', when: {pos: NOUN, class: segolate}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
 - {id: 'rule:hbo-dagesh-lene', when: {pos: NOUN, class: segolate-i}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
-# In major pause a I-alef verb's wayyiqtol is stressed on its last syllable, its vowel ē (וָאֹכֵל beside וָאֹ֫כֶל), but
-# אָמַר's (class pause-a: וַיֹּאמַר, not yet written): JM § 73d. The stress mark moves there before the stress rule. REVIEW.
-- {id: 'rule:hbo-pause', branch: alef-verb, when: {context: pause, pos: VERB, notClass: pause-a}, find: "{L}{SEG}{L}", at: end, after: ["{L}{HOL}+", "{L}{HOL}+א"], to: "{L}\u05B5\u05AB{L}"}
+# In major pause a I-alef verb's imperfect, the wayyiqtol's too, is stressed on its last syllable, its vowel ē (וָאֹכֵל
+# beside וָאֹ֫כֶל): JM § 73d, p. 175. The stress mark moves there before the stress rule; אָמַר's ē is a after it
+# (`rule:hbo-pause|a`). REVIEW.
+- {id: 'rule:hbo-pause', branch: alef-verb, when: {context: pause, pos: VERB}, find: "{L}{SEG}{L}", at: end, after: ["{L}{HOL}+", "{L}{HOL}+א"], to: "{L}\u05B5\u05AB{L}"}
+- {id: 'rule:hbo-pause', branch: alef-verb, when: {context: pause, pos: VERB}, find: "{L}{PAT}{L}", at: end, after: ["{L}{HOL}+", "{L}{HOL}+א"], to: "{L}\u05B5\u05AB{L}"}
 # A hithpael's last ē is a in intermediate pause (`context: pause-minor`: zaqef; וַיִּתְיַצַּב, 1 Sm 3:10) and ā in major
 # pause (JM § 53c, p. 146). REVIEW.
 - {id: 'rule:hbo-pause', branch: hithpael, when: {context: pause-minor, pos: VERB}, find: "{L}{TSE}{L}", at: end, after: ["ת{SHV}{L}{PAT}"], to: "{L}\u05B7{L}"}
@@ -675,10 +679,18 @@ phonology:
 - {id: 'rule:hbo-pause', branch: retract, accent: retract, when: {context: pause, class: pause-retract}}
 - {id: 'rule:hbo-pause', branch: lengthening, when: {context: pause}, beforeStress: 0, find: "{L}{PAT}", to: "{L}\u05B8"}
 - {id: 'rule:hbo-pause', branch: segolate, when: {context: pause, notClass: pause-keeps}, beforeStress: 0, find: "{L}{SEG}", before: ["{L}{SEG}", "{L}{PAT}"], to: "{L}\u05B8"}
+# The pausal ē of a I-alef imperfect is a, never lengthened, in the verbs of class pause-a (אָמַר: יֹאמַר, וַיֹּאמַ֫ר
+# beside וַיֹּ֫אמֶר: JM § 73d, p. 175), after the pausal lengthening. REVIEW.
+- {id: 'rule:hbo-pause', branch: a, when: {context: pause, pos: VERB, class: pause-a}, beforeStress: 0, find: "{L}{TSE}{L}", at: end, after: ["{L}{HOL}+", "{L}{HOL}+א"], to: "{L}\u05B7{L}"}
 # Before a shewa, a short tsere's shewa is hireq closing the syllable (בִּנְךָ; in pause שְׁמֶ֫ךָ, which the pause rule gave).
 - {id: 'rule:hbo-short-tsere', branch: closed, when: {pos: NOUN, class: short-tsere}, find: "{L}{SHV}{L}{SHV}+", to: "{L}\u05B4{L}\u05B0+"}
 # The article before a qamets the pause made reads it as it reads any other (הֶחָי, 1 Kgs 3:22).
 - {id: 'rule:hbo-article', branch: he, when: {context: pause}, find: "ה\u05B7+", after: ["#", "#{L}*+"], before: ["ח{QAM}"], to: "ה\u05B6+"}
+# Pretonic lengthening (JM § 30d-e, p. 93): a short a in the open syllable before the stress is long, qamets (*ʿalay,
+# עָלַי; *dabar, דָּבָר), and two syllables before it is lost (§ 30e: עֲלֵיהֶם, below). A form stores the qamets of a word
+# whose stress never moves (דָּבָר); a stem stored with its short vowel (עַל, the plural series' prepositions, whose
+# stress a suffix moves) takes it here, never a stored stem before its suffixes. REVIEW.
+- {id: 'rule:hbo-pretonic', branch: lengthening, beforeStress: 1, find: "{L}{PAT}", before: ".{FULLND}+", to: "{L}\u05B8"}
 # Vowel reduction, read off the stress (JM §§ 29-30; Lambdin § 34): in a noun or adjective, a qamets or tsere two
 # syllables before the stress, in an open syllable, reduces to shewa (a guttural's to hataf patah): דָּבָר, דְּבָרִים;
 # גָּדוֹל, גְּדוֹלִים. Never a prefix's (no boundary is crossed). REVIEW.
@@ -705,6 +717,8 @@ phonology:
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{G}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{G}{PAT}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}  # עֲלֵיהֶם (JM § 30e)
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{NGU}{PAT}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
 # A hataf at a word's start before the shewa reduction leaves is its full vowel, the shewa silent (אַדְמָתִי: JM § 22; REVIEW).
 - {id: 'rule:hbo-reduction', branch: hataf, when: {pos: NOUN}, find: "{G}{HPA}{L}{SHV}", after: ["#", "#{L}*+"], to: "{G}\u05B7{L}\u05B0"}
 - {id: 'rule:hbo-reduction', branch: hataf, when: {pos: VERB}, find: "{G}{HPA}{L}{SHV}", after: ["#{L}*+", "#{L}*+{L}*+"], to: "{G}\u05B7{L}\u05B0"}  # a verb's prefix before it: וַיַּהַרְגֵהוּ, תַּעַזְבֵנִי (JM § 22b, 68)
@@ -721,7 +735,10 @@ phonology:
 - {id: 'rule:hbo-conjunction', branch: shureq, find: "ו\u05B0+", before: ["{LAB}*", "{L}{SHV}"], to: "ו\u05BC+"}
 - {id: 'rule:hbo-preposition', branch: shewa, find: "{BKL}\u05B0+", before: "{L}{SHV}", to: "{BKL}\u05B4+"}
 - {id: 'rule:hbo-preposition', branch: shewa, find: "{BKL}\u05B0\u05BC+", before: "{L}{SHV}", to: "{BKL}\u05B4\u05BC+"}  # doubled after מִ: מִלִּפְנֵי
-# Bound to the next word by a maqaf, after the construct's shape: a last syllable's tsere is segol, a holem qamets
-# qatan (JM § 13; אֶת־, אֶל־, לֶךְ־, כָּל־).
-- {id: 'rule:hbo-maqaf', branch: tsere, when: {context: bound}, find: "{L}{TSE}{CLOSE}", at: end, to: "{L}\u05B6{CLOSE}"}
-- {id: 'rule:hbo-maqaf', branch: holem, when: {context: bound}, find: "{L}{HOL}{CLOSE}", at: end, to: "{L}\u05B8{CLOSE}"}  # כָּל־ (qamets qatan)
+# Bound to the next word by a maqaf (the text's: `context: bound`), after the construct's shape, a word gives up its
+# stress to the next and is said with it, a proclitic (JM § 13a, p. 53). The vowel that loses the stress, in a closed
+# last syllable, is shortened: a tsere segol, a holem qamets qatan (JM § 13c, p. 54; § 29c, p. 90: אֶת־, אֶל־, לֶךְ־,
+# כָּל־); then the stress goes (`accent: none`), as the reading's final hyphen says (wayhî-ʾôr). REVIEW.
+- {id: 'rule:hbo-maqaf', branch: tsere, when: {context: bound}, beforeStress: 0, find: "{L}{TSE}{CLOSE}", at: end, to: "{L}\u05B6{CLOSE}"}
+- {id: 'rule:hbo-maqaf', branch: holem, when: {context: bound}, beforeStress: 0, find: "{L}{HOL}{CLOSE}", at: end, to: "{L}\u05B8{CLOSE}"}  # כָּל־ (qamets qatan)
+- {id: 'rule:hbo-maqaf', branch: proclitic, accent: none, when: {context: bound}}
