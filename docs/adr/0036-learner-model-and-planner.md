@@ -91,3 +91,10 @@ seed give the same plan.
 - Global item difficulties, per-user FSRS parameters, "weak facet" targets and runtime adaptation
   (updating p̂ during a session) are later work.
 - Projections can change freely: they are recomputed from the log. Event schema changes cannot.
+
+## Note, 2026-12-15: the calibration weight
+
+The greedy score's pull toward the target, 14 × |the session's mean p̂ − target| above, is `CALIBRATION_WEIGHT` in
+packages/core/src/learner/planner.ts, re-tuned on test/simulation*.test.ts as courses changed. It is 90 now: since uz
+speaks with Navoiy (ADR 0059) its lessons carry more listening, and its weakest Latin-script learner sets the weight
+(the constant's comment gives the runs). The decision stands; the number above is a record of its date.

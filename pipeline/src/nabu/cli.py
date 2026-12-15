@@ -1,4 +1,7 @@
-"""The `nabu` command line. Phase 0 ships only `validate`; `build` arrives in Phase 2."""
+"""The `nabu` command line: `build` compiles courses into bundles and `lints` lists the compiler's
+checks; the other commands write or check what courses are made of (readings, forms, gates, composed
+sentences, audio, corrections, sign-offs, references, speech scoring). `uv run nabu --help` lists
+them all."""
 
 from __future__ import annotations
 
