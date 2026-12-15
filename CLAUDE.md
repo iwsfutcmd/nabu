@@ -1472,7 +1472,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Lints: `lexeme.derivable` (a stored field equal to the derived one: take it out), `lexeme.override` (info, the review
   list), `lexeme.head-takes`, `lexeme.underivable`. Vectors: conformance/compose.json.
 
-## Gate notes (see docs/adr/0173, Proposed)
+## Gate notes (see docs/adr/0173, accepted 2026-12-15)
+- An accepted answer is no evidence of what it leaves out (the owner, 2026-12-15): a gate credits a target only where
+  the answer writes it on its tested words (`testedTokens`), never because some accept-set line (pro-drop, a copula
+  left out) matched. Not built yet; nor is the claim button on gate feedback, or one pass counting for every ready
+  target it tests (spares only where the simulation still sticks).
 - A gate sentence (`gate: true` on a unit's sentence) is the reserve pool a learner finishes learning by: it compiles
   as any sentence but ships in its unit's `gates` (bundle format 14; format 15 adds each sentence's `atoms`), never in `sentences` or a node's, and no story
   option comes from one. It teaches nothing (`gate.new-part`: every part a lesson of its track uses by its node) and
@@ -1516,7 +1520,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text; in a
   course with speech levels, its `tags` are the levels every word of it is said in (none shared: not shipped; format 19),
   which `transform` and `compose-gloss` name. Its
-  provenance is `generated:compose@1`, draft: release builds keep it with its source sentence, unread (the owner, 2026-12-08).
+  provenance is `generated:compose@1`, draft: release builds keep a subject swap with its source sentence, unread (the
+  owner, 2026-12-08), and a noun swap only once a read sample of the course's noun swaps is signed off (2026-12-15, not
+  built).
 - Two sentence templates read them from the source sentence (core `composedFrom`): `transform` (the sentence, its
   meaning and the word to change marked, what it is now about by `distinctGloss`; typed; asks only the changed
   tokens' lexemes) and `compose-gloss` (the composed sentence's words by their Leipzig glosses, `sentenceGloss`,
@@ -1631,7 +1637,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - ADRs 0013–0143 are Accepted (2026-11-18, the owner), and 0145–0151 (2026-11-20: the lexical model; the older ADRs
   they amend say so in their headers), and 0144, 0152 and 0153 (2026-11-22: the owner's answers to that day's open
   questions; 0144 is not built). 0160 and 0162 were accepted on 2026-11-29; 0154–0157 and 0163 on 2026-12-01 (0157 with a note: the dialog is too busy, a
-  better way to show its data is wanted). 0164 on 2026-12-01 too, and 0170 (recorded 2026-12-12); 0165 and 0168 on 2026-12-13; 0171 on 2026-12-14 (not its amendment of that day), and 0174 and 0175 the same day. A new ADR is Proposed until the owner accepts it.
+  better way to show its data is wanted). 0164 on 2026-12-01 too, and 0170 (recorded 2026-12-12); 0165 and 0168 on 2026-12-13; 0171 on 2026-12-14, and 0174 and 0175 the same day; 0173 and 0171's amendment on 2026-12-15 (issue #34; 0172 is still
+  Proposed, its question (a) answered). A new ADR is Proposed until the owner accepts it.
   docs/gameplan-errata.md lists where the gameplan was wrong.
 - The lexical model follows docs/migration-design.md, which the owner approved on 2026-11-20 with three changes: the
   lexicon is flat (lexicons/<lang>/lexemes.yaml; units point at it, it is never arranged by unit), old events may be

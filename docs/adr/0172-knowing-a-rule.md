@@ -271,6 +271,18 @@ comes first (question 8).
 7. **The pilot is chg** (§8).
 8. **Restate first** (§8, step 2).
 
+## Ruling of 2026-12-15 (the owner, issue #34, question 1; the report's question (a))
+
+- **A class-chosen ending is one atom per ending as it sounds** (docs/explainers/issue-34-decisions.html, option C):
+  the allomorphs of one lexeme with the same form are one atom, the union of their conditions its range, derived and
+  never stored. Slovak's instrumental -ou is one atom, not eleven; *jar* (the course's one *kosť* noun) is no longer
+  an atom's only possible host. A pattern (*žena*, *ulica*; -ar, -er) is a name shown to the learner, never a unit of
+  memory. Sound-chosen courses (chg, uz, jv) are unchanged. Not built yet (the atoms report, the gate analysis).
+- Within it, the explainer's leans (REVIEW until the owner says otherwise): merged only within one gender (sk genitive
+  -a on *brata* and *mesta* stay two); lesson coverage for a class-chosen atom is two member words of a pattern with
+  every cell on one word (amending ruling 3 for these atoms); every course switched at once; apc's teens restated as
+  one alternation (question (b), otherwise answered by ADR 0173 §5).
+
 ## Consequences
 
 - What a learner is told they know changes: a regular form typed from memory credits its lexemes; the rule waits

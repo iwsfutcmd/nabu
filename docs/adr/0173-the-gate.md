@@ -1,5 +1,8 @@
 # 0173. The gate: learned only by producing a sentence never seen
 
+- Status: Accepted (the owner, 2026-12-15, issue #34: with the build's readings 2-8 of docs/explainers/issue-34-decisions.html
+  as built, a claim button on gate feedback, and a pass credited only where the answer writes what is tested: Rulings
+  of 2026-12-15, below)
 - Status: Proposed
 - Built (§9, steps 1 to 4, 2026-12-10 to 2026-12-13): `nabu gates`; gate sentences compiled and analysed (bundle
   formats 14 and 15, `gate.missing`, `gate.circular`); core's standings and gate cards; the gate card and its
@@ -285,6 +288,29 @@ as the reserve pool is big enough we should be OK."
    uses a sentence up for every target it tests, and the pool was matched one sentence a slot with none to spare.
    Matched two a slot (one spare), the main track's pool is 389 sentences short and the closed-first's 446 (lexemes
    171 and 226, reading 72 and 74, spelling 112 on each, rules 34 on each): about double the pool.
+
+## Rulings of 2026-12-15 (the owner, issue #34)
+
+- **Accepted**, with the narrow readings of step 3 and step 4 as built (ready read as supplied on two words with no new
+  pair asked; an understanding miss as both; `GATE.passes` 1, `GATE.reconfirm` 1, `GATE.perSession` 2, `PACE.gateRetry`
+  3/2/1; names by gloss label, spelling and reading by their rule; "Checkpoint"; a missed understanding sentence may
+  return for understanding; the new-site rule for spelling and reading atoms as a working rule).
+- **A claim button on gate feedback**, as §2 says (the build had none). Not built yet.
+- **An accepted answer is not evidence of what it leaves out** (the owner: "while the learner may be submitting an
+  accepted answer, it may not be a sign they actually learned the atom"). A gate's accept set is the sentence's, with
+  every variant ADR 0085 and the phrase rules allow, and some lines leave the tested word out: s.cv07.20 *biz
+  šahardä·miz* tests `lexeme:biz` and takes *šahardä·miz* (pro-drop), and tests the copula `-miz` and takes *biz
+  šahardä* (the copula left out beside its pronoun). So (REVIEW, not built): a pass, or a claim accepted by the judge
+  or a report, credits a target only where the learner's answer, aligned against the line it matched, writes the
+  target on its tested words (`testedTokens`); an answer accepted that does not is neither a pass nor a miss of that
+  target (nothing bumped, no delay), and the gate comes back on another sentence. The learner is told it was right,
+  never that it missed something. A string check over chg's and jv's pools finds about one lexeme test in eight with
+  some accept-set line lacking its word (an overcount).
+- **How the pool finishes every target** (Open, below): one pass counts for every target its sentence tests that is
+  ready and whose own other parts stand as its test needs, the sentence new for each; then the simulation, and spares
+  written only for the targets it still shows stuck (the owner's answer C). Not built yet.
+- **Releases keep gates reviewed only**, as §7 says (issue #34, question 5): a release has no gate until its pool is
+  read.
 
 ## Consequences
 

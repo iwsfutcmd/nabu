@@ -1,6 +1,7 @@
 # 0171. Sentences composed by the rules, and two cards that ask them
 
-- Status: Accepted (the owner, 2026-12-14); the amendment of 2026-12-14 (another lexeme in a noun's place) is Proposed
+- Status: Accepted (the owner, 2026-12-14); its amendment of 2026-12-14 (another lexeme in a noun's place) accepted for
+  every course on 2026-12-15 (issue #34; Rulings of 2026-12-15, at the end)
 - Date: 2026-12-08
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
@@ -104,3 +105,18 @@ and made again by the merge on the new stem.
   sentence could still take one, and they share one slot of their own a session. With nouns swapped, nearly every
   sentence had a transformation bringing in a new noun. Transformations then took the typing slots (a simulated month
   of chg: 45 of them, no typed translation, no gate card). With the change: 9, and five gates.
+
+## Rulings of 2026-12-15 (the owner, issue #34, questions 3 and 5)
+
+- **Noun swaps for every course** (answer A): a course switches `lexicalSwaps` on as part of its composed stage, after
+  its phrase statement (without one nothing composes: es, sk and yue gave 0 sentences in a trial), once a sample of its
+  swaps has been read and what they show cannot be made is stated in its rules (yue: which classifier a noun takes,
+  before 一隻貓 can become 一本書 and never 一隻書). Nouns only, one each, as chg; verbs wait for valency.
+- **Releases, by kind** (answer C, replacing the ruling of 2026-12-08 for noun swaps): a composed sentence whose swap is
+  grammatical (a subject, its head made again) ships with its reviewed source sentence, unread; one whose swap is
+  lexical ships only once a read sample of that course's noun swaps has been signed off. Not built yet (`release`
+  keeps every composed sentence with its source; the docstrings of compiler/composed.py and package.py, which say it
+  keeps none, are wrong either way).
+- Two composer faults the explainer found: a noun swap that gives a word the noun the sentence already has (*ini ini
+  tilädi* from *ini pičaq tilädi*), and a subject swap onto the object's person where a reflexive must stand (*sän sän
+  učun käläsän* from *män sän učun kälämän*: *özüŋ učun*). Rules data, never a special case in the composer.
