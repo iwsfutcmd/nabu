@@ -149,17 +149,22 @@ export const PYTHON_LISTED: Readonly<Record<string, { readonly license: string; 
 };
 
 /**
- * Copyleft the speech image carries today, found when this check first read it (issue #23). Passed
- * with a warning, by name and by the license its metadata gives, until the owner decides (move the
- * package out of the image, or accept it there): a new copyleft package, or another license on one of
- * these, still fails.
+ * Copyleft the owner has accepted in the speech image, by name and by the license its metadata gives:
+ * another license on one of these still fails.
  */
-export const PYTHON_PENDING: Readonly<Record<string, { readonly license: string; readonly why: string }>> = {
+export const PYTHON_ACCEPTED: Readonly<Record<string, { readonly license: string; readonly why: string }>> = {
   tqdm: {
     license: "MPL-2.0 AND MIT",
-    why: "progress bars, pulled in by faster-whisper, huggingface-hub and transformers; MPL-2.0 is copyleft per file, unmodified here",
+    why: "progress bars, pulled in by faster-whisper, huggingface-hub and transformers; MPL-2.0 is copyleft per file, and it ships unmodified (accepted by the owner, issue #109, 2026-12-15)",
   },
 };
+
+/**
+ * Copyleft found in the speech image that awaits the owner's decision (move the package out of the
+ * image, or accept it there): passed with a warning, by name and by the license its metadata gives. A
+ * new copyleft package, or another license on one of these, still fails.
+ */
+export const PYTHON_PENDING: Readonly<Record<string, { readonly license: string; readonly why: string }>> = {};
 
 /** License fields that are not SPDX but say exactly one license. */
 const PYTHON_SPELLINGS: Readonly<Record<string, string>> = {
@@ -249,7 +254,7 @@ export interface PythonVerdict {
 }
 
 /** What of the Python packages may not ship, and what passes only as pending. */
-export const refusedPython = (packages: readonly { readonly name: string; readonly version: string; readonly metadata: PythonMetadata }[], listed = PYTHON_LISTED, pending = PYTHON_PENDING): PythonVerdict => {
+export const refusedPython = (packages: readonly { readonly name: string; readonly version: string; readonly metadata: PythonMetadata }[], listed = PYTHON_LISTED, pending = PYTHON_PENDING, accepted = PYTHON_ACCEPTED): PythonVerdict => {
   const out: Shipped[] = [];
   const held: (Shipped & { why: string })[] = [];
   for (const p of packages) {
@@ -259,6 +264,7 @@ export const refusedPython = (packages: readonly { readonly name: string; readon
       continue;
     }
     if (mayShip(found.license)) continue;
+    if (accepted[normalizeName(p.name)]?.license === found.license) continue;
     const waiting = pending[normalizeName(p.name)];
     if (waiting !== undefined && waiting.license === found.license) held.push({ name: p.name, version: p.version, license: found.license, why: waiting.why });
     else out.push({ name: p.name, version: p.version, license: found.license });
