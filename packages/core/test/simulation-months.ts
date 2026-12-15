@@ -18,7 +18,7 @@ export const SIMULATION_TIMEOUT_MS = 300_000;
 export type MonthRun = readonly [string, string | undefined, number, number, string?];
 
 /** Two more learners of the same ability (their seeds, from the run's own), where one learner's luck would decide a check. */
-const MORE_LEARNERS = [100, 200];
+const MORE_LEARNERS = [100, 200, 300, 400];
 
 /** A learner's month on the path, with its log. */
 const month = (course: string, orthography: string | undefined, seed: number, ability: number, track?: string): { readonly r: ReturnType<typeof simulate>; readonly log: LearnerEvent[] } => {
@@ -61,15 +61,18 @@ export const describeMonths = (runs: readonly MonthRun[]): void => {
         // A weak learner's success sits near 80%, and one learner's month swings about 1.5 points with
         // the luck of the difficulties the simulator draws for each part by its id: a change of ids
         // draws them all again (the lexical model's did: this run's Uzbek learner went from 80.6% to
-        // 79.3%, five such learners from 83.0% to 82.4%). So a weak learner's checks are three
-        // learners', as the pacing check's rate is; a stronger one's is far from either bound.
+        // 79.3%, five such learners from 83.0% to 82.4%). So a weak learner's checks are five
+        // learners'; a stronger one's is far from either bound. Three were too few: hbo's
+        // closed-first learners at seeds 43 and 143 drew 79.0% and 77.8%, and a change of pictures
+        // (issues #7, #15) moved the three's mean from 80.1% to 79.97% (seven learners: 82.4% both
+        // times; 2026-12-15).
         const others = ability <= 1 ? MORE_LEARNERS.map((d) => month(course, orthography, seed + d, ability, track)) : [];
         const rates = [rate, ...others.map((o) => o.r.correct / o.r.firstTries)];
         expect(Math.abs(rates.reduce((a, x) => a + x, 0) / rates.length - 0.85)).toBeLessThanOrEqual(0.05);
         // Words get typed (ADR 0101): every learner is asked to produce, and some word shows it can be
         // written. The success rate alone hid a month with no typing at all (the review's L5, L12).
         // A word shows it on a later day than it was met (D2): a weak learner who types eight sentences
-        // in the month may get right only words met that day, so it is asked of the three together.
+        // in the month may get right only words met that day, so it is asked of the five together.
         const typed = (r.templates["translate-type.l1-l2"] ?? 0) + (r.templates["complete-translation"] ?? 0);
         expect(typed).toBeGreaterThanOrEqual(5);
         const written = [log, ...others.map((o) => o.log)].map(
