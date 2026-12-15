@@ -250,7 +250,9 @@ const playLesson = (state: LearnerState, node: string, now: string, misses: numb
 const golden = <T>(name: string, value: T): void => {
   const path = join(GOLDEN, name);
   const text = `${JSON.stringify(value, null, 2)}\n`;
-  if (process.env["UPDATE_GOLDEN"] === "1" || !existsSync(path)) writeFileSync(path, text);
+  if (process.env["UPDATE_GOLDEN"] === "1") writeFileSync(path, text);
+  // A missing golden fails: written here, a deleted one would pass unnoticed.
+  else if (!existsSync(path)) throw new Error(`no golden file ${name}: write it with UPDATE_GOLDEN=1 and review it`);
   expect(text).toBe(readFileSync(path, "utf8"));
 };
 

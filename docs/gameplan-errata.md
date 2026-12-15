@@ -60,7 +60,8 @@ ADR is linked. The gameplan text itself is left as written.
 19. **§6.3 uz-Latn `transliterate: … via: cldr-transform` "powers script-convert exercises":** ICU's
     `uz_Latn-uz_Cyrl` writes *Men* as Мэн (not Мен) and *Yoʻq* as Ёʻқ (not Йўқ). It can check pinned
     Cyrillic (`enrich.transliteration-mismatch`, info) but cannot generate it; every Cyrillic form is
-    pinned ([ADR 0027](adr/0027-course-source-format.md)).
+    pinned ([ADR 0027](adr/0027-course-source-format.md)). Since 2026-12-15 the check is uz-Cyrl's own
+    `spell` of the Latin (`via: spell`), and the lint an error.
 20. **Phase 1's `hans-only` table (OpenCC STCharacters)** treated OpenCC's orthodox Traditional as the
     only Traditional, flagging HK standard characters (群 床 峰, and 晒 saai3) as Simplified. It now
     subtracts HK/TW variants and CLDR `yue_Hant` exemplars ([ADR 0032](adr/0032-exemplar-gaps.md)).

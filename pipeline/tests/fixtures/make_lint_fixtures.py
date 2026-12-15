@@ -1201,7 +1201,7 @@ def _translit(c: Course) -> None:
         "tokens": [{"surface": "Oʻzbek", "lexeme": "salom"}],
         "reverse": "Oʻzbek",
     }
-    s["forms"]["uz-Cyrl/standard"] = {"text": "Ўзбек!", "reverse": "Ўзбек"}
+    s["forms"]["uz-Cyrl/standard"] = {"text": "Ўзбэк!", "reverse": "Ўзбэк"}
     entry(c, "lexeme:salom")["spelled"] = {"uz-Latn/standard": ["oʻzbek"]}
 
 
@@ -1542,7 +1542,7 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         ),
     ),
     "enrich.transliteration-mismatch": (
-        "ICU's uz_Latn-uz_Cyrl gives Ўзбэк; the pinned form is Ўзбек.",
+        "uz-Cyrl's spelling of Oʻzbek is Ўзбек (е after a consonant); the pinned form is Ўзбэк.",
         m(_translit),
     ),
     "vocalization.mismatch": (

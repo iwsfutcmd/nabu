@@ -321,10 +321,12 @@ _LINTS = [
     ),
     Lint(
         "enrich.transliteration-mismatch",
-        "info",
+        "error",
         3,
-        "A pinned form differs from the CLDR transform (tok: the sitelen pona spelling) of the "
-        "default orthography.",
+        "A pinned form differs from what the profile's `transliterate` makes of the other "
+        "orthography's text: the target's own `spell` statement (uz-Cyrl from uz-Latn), a CLDR "
+        "transform, the Jyutping its characters' readings give (yue) or the sitelen pona "
+        "spelling (tok).",
     ),
     # 4 · drills
     Lint(

@@ -1807,6 +1807,9 @@ def _transliteration(ctx: Ctx, unit: Unit, si: int, s: SentenceSource) -> None:
                 ctx, unit.doc.loc("sentences", si, "forms", tl.to, "text"), form, s.forms[tl.to]
             )
             continue
+        if tl is not None and tl.via == "spell" and tl.to in s.forms:
+            _spelled(ctx, unit.doc.loc("sentences", si, "forms", tl.to, "text"), form, tl.to, s)
+            continue
         if tl is None or tl.via != "cldr-transform" or tl.to not in s.forms:
             continue
         target = ctx.profiles[tl.to]
@@ -1816,9 +1819,25 @@ def _transliteration(ctx: Ctx, unit: Unit, si: int, s: SentenceSource) -> None:
         if converted is not None and converted.casefold() != pinned.casefold():
             ctx.diags.report(
                 "enrich.transliteration-mismatch",
-                f"{tid} gives {converted!r}; pinned {pinned!r} wins",
+                f"{tid} gives {converted!r}; pinned {pinned!r}",
                 unit.doc.loc("sentences", si, "forms", tl.to, "text"),
             )
+
+
+def _spelled(ctx: Ctx, loc: Loc, source: SentenceForm, to: str, s: SentenceSource) -> None:
+    """A pinned form against the other orthography's text spelled by its own `spell` statement
+    (`transliterate: {via: spell}`): where an orthography writes the language's notation as it is
+    (uz-Latn), its text is a lexical form, and the target's statement writes it (uz-Cyrl). Core
+    spells (core-cli `spell`); the pinned form is the spelling, never one of its free
+    alternatives."""
+    spelled = str(ctx.cli.result("spell", profile=to, form=source.text)["spelling"])
+    pinned = s.forms[to].text
+    if spelled != pinned:
+        ctx.diags.report(
+            "enrich.transliteration-mismatch",
+            f"{to}'s spelling gives {spelled!r}; pinned {pinned!r}",
+            loc,
+        )
 
 
 def _jyutping(ctx: Ctx, loc: Loc, hant: SentenceForm, pinned: SentenceForm) -> None:
@@ -1864,7 +1883,7 @@ def _sitelen_pona(ctx: Ctx, loc: Loc, latin: SentenceForm, pinned: SentenceForm)
         ctx.diags.report(
             "enrich.transliteration-mismatch",
             f"sitelen pona gives {converted.encode('unicode_escape').decode('ascii')}; "
-            f"pinned {pinned.text.encode('unicode_escape').decode('ascii')} wins",
+            f"pinned {pinned.text.encode('unicode_escape').decode('ascii')}",
             loc,
         )
 

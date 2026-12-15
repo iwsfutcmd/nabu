@@ -334,7 +334,9 @@ store: [attic]                      # or keep both and check them against each o
 - **Derive** every layer not in `store` and write it into the bundle as today.
 - **Check** every stored layer that could be derived. Disagreement is an error unless the token pins
   an exception. Each course does part of this its own way today:
-  - uz Cyrillic and tok sitelen pona: `enrich.transliteration-mismatch` (an info);
+  - uz Cyrillic and tok sitelen pona: `enrich.transliteration-mismatch` (an info; an error since
+    2026-12-15, uz's Cyrillic checked against uz-Cyrl's own `spell` of the Latin, `via: spell`, in place
+    of ICU's transform, whose 288 differences were ICU's: э for е, ёʻ for йў);
   - fa and apc vocalizations: `vocalization.mismatch` (an error);
   - grc: a pytest (`test_attic_greek_pins_every_vowel_length`);
   - yue: PyCantonese, `enrich.reading-mismatch` (a warning, 186 of them).
@@ -585,7 +587,7 @@ A learner told where to look can look there.
 1. **`nabu truth <course>`** (§4.5). Small: the measurement in this document as a command and a CI
    summary. Everything else is easier to argue with numbers on hand.
 2. **Make the existing checks one mechanism** (§4.2): grc's pytest, fa/apc's `vocalization.mismatch`, uz/tok's
-   transliteration lint and yue's PyCantonese warnings. Raise uz's to an error (it holds at 0). Small, and it
+   transliteration lint and yue's PyCantonese warnings. Raise uz's to an error (it holds at 0; done 2026-12-15). Small, and it
    catches drift before any restructuring.
 3. **The residual check and lifting context into annotation** (§4.4):
    - an ezafe lexeme for fa and chg (fa's is `lexeme:ezafe`, ADR 0136);

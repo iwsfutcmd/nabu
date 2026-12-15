@@ -155,9 +155,10 @@ def test_course_builds_clean(core_cli: CoreCli, course: str) -> None:
     diags, compiled = build(core_cli, course)
     assert diags.errors == []
     warnings = {(d.lint, surface(d.message)) for d in diags.items if d.severity == "warning"}
-    assert warnings <= EXPECTED_WARNINGS.get(course, set()), [
-        d.format() for d in diags.items if d.severity == "warning"
-    ]
+    expected = EXPECTED_WARNINGS.get(course, set())
+    assert warnings <= expected, [d.format() for d in diags.items if d.severity == "warning"]
+    # An expected warning that no longer fires is stale: take it out.
+    assert not expected - warnings, sorted(expected - warnings)
     taught = [s for s in sentences(compiled) if not s["id"].startswith("drill.")]
     words = lexemes(compiled)
     assert len(taught) >= 20 and len(words) >= 20, (len(taught), len(words))

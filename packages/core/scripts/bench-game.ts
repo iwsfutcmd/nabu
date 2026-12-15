@@ -11,8 +11,9 @@
 import { writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 import { parseArgs } from "node:util";
-import type { LearnerEvent, OrthographyId } from "@nabu/schema";
+import type { AnswerReported, AnswerSubmitted, LearnerEvent, OrthographyId, SessionCompleted, SessionStarted } from "@nabu/schema";
 import { countable, DEFAULT_GAME, localDateOf, replayGame, type GameInput } from "../src/game/index.ts";
+import { skillOf } from "../src/lesson/index.ts";
 
 const { values } = parseArgs({ options: { runs: { type: "string", default: "30" }, days: { type: "string", default: "365" }, dump: { type: "string" } } });
 const RUNS = Number(values.runs);
@@ -39,6 +40,7 @@ const START = Date.parse("2025-11-12T00:00:00Z");
 /** Where the learner is on day `d`: home, two weeks in New York, a week in Tokyo. */
 const zoneOn = (d: number): string => (d >= 120 && d < 134 ? "America/New_York" : d >= 260 && d < 267 ? "Asia/Tokyo" : "Europe/Berlin");
 
+const PART = "lexeme:salam";
 const TEMPLATES = ["choose-translation", "translate-tap.l2-l1", "listen-tap", "gap-fill", "translate-type.l1-l2"] as const;
 
 const year = (): { readonly events: LearnerEvent[]; readonly received: Map<string, string> } => {
@@ -55,32 +57,40 @@ const year = (): { readonly events: LearnerEvent[]; readonly received: Map<strin
       // A wall-clock hour between 7:00 and 22:00, roughly; the zone's offset moves it in UTC.
       const at = START + d * DAY + (6 + s * 5 + random() * 4) * 3_600_000;
       const session = uuid();
-      const mode = random() < 0.7 ? "lesson" : random() < 0.6 ? "review" : random() < 0.5 ? "story" : "mistakes";
+      const mode: SessionStarted["mode"] = random() < 0.7 ? "lesson" : random() < 0.6 ? "review" : random() < 0.5 ? "story" : "mistakes";
       const answers = 12 + Math.floor(random() * 9);
       let t = at;
+      // Schema 2 (the lexical model): what the fold, the game and the server read; typed, never cast.
       const base = () => {
         const clientTime = new Date(t).toISOString();
         t += 4_000 + Math.floor(random() * 20_000);
-        return { id: uuid(), schema: 1 as const, device: "d", course: "fa", orthography: "fa-Arab/standard" as OrthographyId, support: "en", bundle: "b", session, clientTime, localDate: localDateOf(clientTime, tz) ?? "", tz };
+        return { id: uuid(), schema: 2 as const, device: "d", course: "fa", orthography: "fa-Arab/standard" as OrthographyId, support: "en", bundle: "b", session, clientTime, localDate: localDateOf(clientTime, tz) ?? "", tz };
       };
-      const logged: LearnerEvent[] = [{ ...base(), type: "session_started", mode, seed: 1, exercises: answers, planner: "t" } as unknown as LearnerEvent];
+      const started: SessionStarted = { ...base(), type: "session_started", mode, seed: 1, exercises: answers, planner: "t" };
+      const logged: LearnerEvent[] = [started];
       let right = 0;
       for (let i = 0; i < answers; i += 1) {
         const ok = random() < 0.85;
         if (ok) right += 1;
-        const answer = {
+        const template = TEMPLATES[i % TEMPLATES.length] as (typeof TEMPLATES)[number];
+        const exercise = { id: `x${i}`, template, item: `s.${i}`, parts: [PART] };
+        const answer: AnswerSubmitted = {
           ...base(),
           type: "answer_submitted",
-          exercise: { id: `x${i}`, template: TEMPLATES[i % TEMPLATES.length], item: `s.${i}`, kcs: ["sense:salam"] },
+          exercise,
           attempt: 1,
           input: { method: "choice", latencyMs: 1500 + Math.floor(random() * 6000) },
-          outcome: { kind: ok ? "CORRECT" : "WRONG", notes: [], kcs: [{ kc: "sense:salam", status: ok ? "right" : "wrong" }] },
-        } as unknown as LearnerEvent;
+          outcome: { kind: ok ? "CORRECT" : "WRONG", notes: [], labels: [], parts: [{ part: PART, skill: skillOf(template, PART), status: ok ? "right" : "wrong" }] },
+        };
         logged.push(answer);
         // Once in a while the learner says a wrong answer should have been accepted.
-        if (!ok && random() < 0.1) logged.push({ ...base(), type: "answer_reported", answer: answer.id, exercise: (answer as { exercise: unknown }).exercise, text: "x", claim: "accept" } as unknown as LearnerEvent);
+        if (!ok && random() < 0.1) {
+          const report: AnswerReported = { ...base(), type: "answer_reported", answer: answer.id, exercise, text: "x", claim: "accept" };
+          logged.push(report);
+        }
       }
-      logged.push({ ...base(), type: "session_completed", mode, summary: { completed: true, exercises: answers, correctFirstTry: right, retries: 0, skipped: 0 } } as unknown as LearnerEvent);
+      const completed: SessionCompleted = { ...base(), type: "session_completed", mode, summary: { completed: true, exercises: answers, correctFirstTry: right, retries: 0, skipped: 0 } };
+      logged.push(completed);
       for (const e of logged) {
         const happened = Date.parse(e.clientTime);
         received.set(e.id, new Date(happened < offlineUntil ? offlineUntil : happened + 2_000).toISOString());

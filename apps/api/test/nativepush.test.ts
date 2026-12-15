@@ -143,7 +143,7 @@ describe("native reminders on the server", () => {
     const s = randomUUID();
     const base = (offset: number) => {
       const t = new Date(at(iso) + offset * 1000).toISOString();
-      return { id: randomUUID(), schema: 1 as const, device: "phone", course: "fa", orthography: "fa-Arab/standard" as OrthographyId, support: "en", bundle: "0".repeat(64), session: s, clientTime: t, localDate: t.slice(0, 10), tz: "UTC" };
+      return { id: randomUUID(), schema: 2 as const, device: "phone", course: "fa", orthography: "fa-Arab/standard" as OrthographyId, support: "en", bundle: "0".repeat(64), session: s, clientTime: t, localDate: t.slice(0, 10), tz: "UTC" };
     };
     return [
       { ...base(0), type: "session_started", mode: "lesson", node: "fa.greetings", seed: 1, exercises: 1, planner: "t" },
@@ -156,7 +156,10 @@ describe("native reminders on the server", () => {
     const token = ((await (await app.request("/v1/auth/sign-up", request("POST", { email: "phone@example.org", password: "correct horse battery" }))).json()) as { token: string }).token;
     expect(await (await app.request("/v1/push/native", request("GET", undefined, token))).json()).toEqual({ platforms: ["android", "ios"] });
     await app.request("/v1/profile", request("PUT", { username: "mobile", uiLocale: "ar-XB" }, token));
-    expect((await app.request("/v1/events", request("POST", { events: session("2026-07-01T19:00:00Z") }, token))).status).toBe(200);
+    const uploaded = await app.request("/v1/events", request("POST", { events: session("2026-07-01T19:00:00Z") }, token));
+    expect(uploaded.status).toBe(200);
+    // Every event recorded: the finished lesson the reminder reads is really there.
+    expect(((await uploaded.json()) as { accepted: number; rejected: unknown[] })).toMatchObject({ accepted: 2, rejected: [] });
 
     const android = "dXk3:APA91bH-0123456789abcdef";
     const ios = "0f".repeat(32);
