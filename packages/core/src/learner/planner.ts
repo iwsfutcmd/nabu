@@ -172,6 +172,13 @@ const SKILL_SHARES: readonly { readonly facet: Facet; readonly share: number }[]
   { facet: "listen", share: 0.15 },
 ];
 const SKILL_EASY = 0.65;
+/**
+ * Words that must show a skill before its cards come in only where a session can afford them (ADR 0101
+ * amendment, issue #119): until then each session takes one, the gentlest the calibration finds. One
+ * word shown can be luck (a weak hbo learner typed one sentence in a month); three are the model's
+ * evidence. Tuned against the simulation (REVIEW on real logs).
+ */
+const SKILL_START = 3;
 /** The skills that are shown by typing: a lexeme produced, a feature value chosen (ADR 0146). */
 const PRODUCED: ReadonlySet<Skill> = new Set<Skill>(["produce", "choose"]);
 
@@ -525,13 +532,20 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     facetOf(c.ex.template) === facet && keysOf(c).some((k) => needs.has(k) && !covered.has(k));
   const shows = (c: Candidate, facet: Facet): boolean => !PART_TYPED.has(c.ex.template) && lacks(c, facet);
   const builds = (c: Candidate): boolean => PART_TYPED.has(c.ex.template) && lacks(c, "produce");
+  // Whether SKILL_START words have shown this skill (the fold's `shown`): until they have, the skill's
+  // first card a session need not be affordable (below).
+  const started = (facet: Facet): boolean =>
+    Object.keys(state.shown).filter((k) => {
+      const { skill } = parseCardKey(k);
+      return facet === "produce" ? PRODUCED.has(skill) : skill === facet;
+    }).length >= SKILL_START;
   // How many a session: a share for a skill this learner does well, one for a skill they find hard.
   const quotas = SKILL_SHARES.flatMap(({ facet, share }) => {
     const ps = candidates.filter((c) => shows(c, facet)).map((c) => c.p);
     const words = [...needs].filter((k) => (facet === "produce" ? PRODUCED.has(parseCardKey(k).skill) : parseCardKey(k).skill === facet)).length;
     if (ps.length === 0 || words === 0) return [];
     const easy = ps.reduce((a, b) => a + b, 0) / ps.length >= SKILL_EASY;
-    return [{ facet, quota: easy ? Math.min(words, Math.max(1, Math.round(size * share))) : 1, picked: 0 }];
+    return [{ facet, quota: easy ? Math.min(words, Math.max(1, Math.round(size * share))) : 1, picked: 0, first: !started(facet) }];
   });
   const quota = quotas.reduce((a, q) => a + q.quota, 0);
   const sameOf = (template: TemplateId): number => chosen.filter((x) => x.ex.template === template).length;
@@ -576,6 +590,12 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // chosen, the gentlest such card, and the easiest of the rest for the places left (self-rated
   // speaking aside).
   const affordable = (facet: Facet, remaining: readonly Candidate[]): boolean => affordableOf((c) => shows(c, facet), remaining);
+  // A skill the learner has yet to start (SKILL_START) takes its slot whether or not the session can
+  // afford it (ADR 0101 amendment, issue #119): its cards' predictions start from the templates' priors
+  // and only the learner's answers move them, so a weak learner whose sessions never afford the
+  // gentlest card would never be asked it at all (hbo, with no listening slot: no typed sentence in a
+  // month). One card a session, while one can be taken.
+  const takeable = (facet: Facet, remaining: readonly Candidate[]): boolean => remaining.some((c) => allowed(c) && !selfRated(c) && shows(c, facet));
   const affordableOf = (wanted: (c: Candidate) => boolean, remaining: readonly Candidate[]): boolean => {
     const open = remaining.filter((c) => allowed(c) && !selfRated(c));
     const gentlest = open.filter(wanted).sort((a, b) => b.p - a.p)[0];
@@ -616,7 +636,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     const shown = quotas.reduce((a, q) => a + q.picked, 0);
     const slot = !mustPresent && shown < quota && chosen.length >= Math.floor(((shown + 1) * size) / (quota + 1));
     const owed = slot
-      ? quotas.filter((q) => q.picked < q.quota && affordable(q.facet, remaining)).sort((a, b) => a.picked / a.quota - b.picked / b.quota)[0]
+      ? quotas.filter((q) => q.picked < q.quota && (affordable(q.facet, remaining) || (q.first && q.picked === 0 && takeable(q.facet, remaining)))).sort((a, b) => a.picked / a.quota - b.picked / b.quota)[0]
       : undefined;
     // The built word's own slot: once the sentences' slots are settled (filled, or none left to fill).
     const building = !mustPresent && owed === undefined && built < buildSlots && !builtWordsWait && affordableOf(builds, remaining);
