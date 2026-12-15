@@ -162,6 +162,37 @@ describe("credit follows the labels (ADR 0146, 0148)", () => {
   });
 });
 
+describe("a word the accepted answer leaves out is never credited (issue #4)", () => {
+  // Yo hablo español, pero escribo sin tildes: '[Yo] hablo español pero [yo] escribo sin (tildes|acentos)'.
+  const ex = typed(es, "s.u11.32");
+  const produce = (text: string) => {
+    const o = answer(ex, text);
+    const credits = creditOf(ex, o, es.profiles, lexemesById(es));
+    return { verdict: o.verdict, status: (part: string) => credits.find((c) => c.part === part && c.skill === "produce")?.status };
+  };
+
+  it("typed, it is credited", () => {
+    const { verdict, status } = produce("Yo hablo español pero escribo sin tildes");
+    expect(verdict).toBe("CORRECT");
+    expect(status("lexeme:yo")).toBe("right");
+  });
+
+  it("left out of an answer accepted, it is neither right nor wrong", () => {
+    const { verdict, status } = produce("Hablo español pero escribo sin tildes");
+    expect(verdict).toBe("CORRECT_ALT");
+    expect(status("lexeme:yo")).toBe("given");
+    expect(status("lexeme:hablar")).toBe("right");
+  });
+
+  it("left out of an answer wrong elsewhere, it is neither right nor wrong", () => {
+    const { verdict, status } = produce("Hablo francés pero escribo sin tildes");
+    expect(verdict).toBe("WRONG");
+    expect(status("lexeme:yo")).toBe("given");
+    expect(status("lexeme:español")).toBe("wrong");
+    expect(status("lexeme:hablar")).toBe("right");
+  });
+});
+
 describe("a sound read off a scheme's pinned readings (sound: from reading)", () => {
   // A made-up orthography and scheme: k written k or c (fixed), a written or not (fixed), i written i or y (free).
   const scheme = compileReadingProjection({

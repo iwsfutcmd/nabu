@@ -2601,7 +2601,7 @@ const graded = (grader: Grader, ex: { readonly orthography: string; readonly acc
   // The accepted wording nearest the shown text: the shown text itself, which every set holds.
   const onShown = g.matched === grader.grade(ex.orthography, ex.accept, surfaceOf(solution)).matched;
   const verdict = g.verdict === "CORRECT_ALT" && onShown ? "CORRECT" : g.verdict === "CORRECT" && !onShown ? "CORRECT_ALT" : g.verdict;
-  return { verdict, notes: g.notes, solution, alignment: g.alignment, closestIsSolution: onShown, labels: g.labels, correspondences: g.correspondences };
+  return { verdict, notes: g.notes, solution, alignment: g.alignment, closestIsSolution: onShown, ...(g.omitted.length > 0 && { omitted: g.omitted }), labels: g.labels, correspondences: g.correspondences };
 };
 
 const mismatch = (ex: Exercise, response: Response): never => {

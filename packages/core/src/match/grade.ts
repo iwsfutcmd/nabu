@@ -85,6 +85,11 @@ export interface Grade {
   readonly notes: readonly string[];
   /** The closest accepted answer, normalized. */
   readonly matched: string;
+  /**
+   * The units of the optional parts (`[x]`) the closest accepted answer leaves out: words the learner
+   * was free not to type ([Yo] hablo, answered hablo: "Yo"), which credit neither credits nor debits.
+   */
+  readonly omitted: readonly string[];
   readonly canonical: boolean;
   readonly cost: number;
   readonly alignment: readonly AlignOp[];
@@ -846,6 +851,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     verdict,
     notes,
     matched: alt.normalized,
+    omitted: alt.omitted,
     canonical: final.canonical,
     cost: Math.round(cost * 1000) / 1000,
     alignment,

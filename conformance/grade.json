@@ -9369,6 +9369,87 @@
         "verdict": "CORRECT"
       },
       "note": "accents typed as combining marks are the same letters (NFC)."
+    },
+    {
+      "id": "grade/omitted/optional-left-out",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "[Yo] hablo español pero [yo] escribo sin (tildes|acentos)",
+        "answer": "Hablo español pero escribo sin tildes"
+      },
+      "expected": {
+        "verdict": "CORRECT_ALT",
+        "canonical": false,
+        "omitted": [
+          "Yo",
+          "yo"
+        ]
+      },
+      "note": "issue #4: the units of the optional parts the closest accepted answer leaves out, words the learner was free not to type: credit neither credits nor debits them."
+    },
+    {
+      "id": "grade/omitted/optional-typed",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "[Yo] hablo español pero [yo] escribo sin (tildes|acentos)",
+        "answer": "Yo hablo español pero escribo sin tildes"
+      },
+      "expected": {
+        "verdict": "CORRECT_ALT",
+        "omitted": [
+          "yo"
+        ]
+      },
+      "note": "an optional part typed is not omitted; the second one, left out, is."
+    },
+    {
+      "id": "grade/omitted/wrong-elsewhere",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "[Yo] hablo español pero [yo] escribo sin (tildes|acentos)",
+        "answer": "Hablo francés pero escribo sin tildes"
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "omitted": [
+          "Yo",
+          "yo"
+        ]
+      },
+      "note": "a wrong answer is lined up with an accepted one all the same, and what that one leaves out is reported."
+    },
+    {
+      "id": "grade/omitted/alternation",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "Escribo sin (tildes|acentos)",
+        "answer": "Escribo sin acentos"
+      },
+      "expected": {
+        "verdict": "CORRECT_ALT",
+        "omitted": []
+      },
+      "note": "another branch of an alternation leaves nothing out: only an optional part ([x]) is omitted."
+    },
+    {
+      "id": "grade/omitted/nested",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "(Tú sabes|Sabes [tú]) dónde vive",
+        "answer": "Sabes dónde vive"
+      },
+      "expected": {
+        "verdict": "CORRECT_ALT",
+        "omitted": [
+          "tú"
+        ]
+      },
+      "note": "an optional part inside a branch: its words, as the branch writes them."
     }
   ]
 }

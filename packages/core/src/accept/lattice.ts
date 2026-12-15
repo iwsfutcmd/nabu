@@ -36,6 +36,8 @@ export interface LatticeAlternative {
   readonly weight: number;
   readonly canonical: boolean;
   readonly flags: readonly PathFlag[];
+  /** The units of the optional parts (`[x]`) it leaves out: words the learner was free not to type. */
+  readonly omitted: readonly string[];
 }
 
 export interface LatticeWarning {
@@ -90,6 +92,17 @@ export const compileLattice = (set: AcceptSet, profile: CompiledProfile): Lattic
     return undefined;
   };
 
+  // The units of an optional part, each part once however many alternatives leave it out.
+  const omittedUnits = new Map<string, readonly string[]>();
+  const unitsOf = (text: string): readonly string[] => {
+    let units = omittedUnits.get(text);
+    if (units === undefined) {
+      units = profile.units(profile.normalize(text));
+      omittedUnits.set(text, units);
+    }
+    return units;
+  };
+
   for (const alt of set.alternatives) {
     const normalized = profile.normalize(alt.text);
     const variants =
@@ -107,7 +120,8 @@ export const compileLattice = (set: AcceptSet, profile: CompiledProfile): Lattic
         }
         continue;
       }
-      alternatives.push({ source: alt.text, normalized, units, weight: alt.weight, canonical: alt.canonical, flags });
+      const omitted = [...new Set(alt.omitted.flatMap(unitsOf))];
+      alternatives.push({ source: alt.text, normalized, units, weight: alt.weight, canonical: alt.canonical, flags, omitted });
     }
   }
   return { nodes, alternatives, warnings };
