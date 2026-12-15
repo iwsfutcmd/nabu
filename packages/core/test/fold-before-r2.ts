@@ -222,6 +222,7 @@ const gated = (d: Draft, e: AnswerSubmitted, correct: boolean, hinted: boolean):
   sentence.tried = e.localDate;
   if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
   if (correct) sentence.answered ??= e.localDate;
+  if (correct && e.outcome.gate?.unwritten === true) return;
   const record = (d.gates[gate.target] ??= { production: [], understanding: [] });
   if (correct) {
     const dates = record[gate.direction];

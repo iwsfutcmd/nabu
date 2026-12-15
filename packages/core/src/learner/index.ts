@@ -1,4 +1,4 @@
-export { askedParts, creditedParts, creditOf, facetOf, gateMissOf, type GateMiss, ratingOf, readingOf, type Rating } from "./credit.ts";
+export { askedParts, creditedParts, creditOf, facetOf, gateMissOf, gateWrites, type GateMiss, ratingOf, readingOf, type Rating } from "./credit.ts";
 export { initialPerformance, PERFORMANCE_MODEL, predict, TEMPLATE_PRIORS, update, type Performance, type PredictionInput } from "./performance.ts";
 export { attemptOf, exerciseRefOf, learnerEventOf, placedParts, progressResetOf, type EventMeta, type SessionMeta } from "./events.ts";
 export { dueFacets, plan, plannable, PLANNER, practicableMistakes, predictExercise, type PlanOptions, type SessionPlan, type SessionRequest } from "./planner.ts";

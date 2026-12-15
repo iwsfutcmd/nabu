@@ -453,12 +453,15 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
 
       <div className={styles.feedbackSlot} role="status" aria-live="polite" data-live-region="">
         {/* The solution shows its marks unless the learner hid them (a vocalize card's always: they are its answer). */}
-        {active.tag === "feedback" && gate && <GateFeedback ex={ex} outcome={active.outcome} course={course} />}
+        {active.tag === "feedback" && gate && <GateFeedback ex={ex} outcome={active.outcome} course={course} revised={active.revised} />}
         {active.tag === "feedback" && !gate && <Feedback ex={ex} outcome={active.outcome} response={active.response} course={course} ruby={ruby} marks={ex.template === "vocalize" || ex.template === "vocalize-build" || marks !== "hide" ? "show" : "hide"} glossing={glossing} held={props.judging?.(ex, active.outcome) === true} />}
       </div>
       {active.tag === "feedback" && !gate && <NewWordsAnswered course={course} template={ex.template} lexemes={fresh} ruby={ruby} marks={marks} />}
-      {/* A gate shows no answer to report or claim (REVIEW). */}
-      {active.tag === "feedback" && !gate && props.feedbackExtra?.(ex, active.outcome, active.response, (verdict) => dispatch({ tag: "revise", exercise: ex.id, verdict }))}
+      {/*
+        Claims and reports. A gate's (ADR 0173 §2) can be claimed right and nothing else: the caller offers no
+        correction or explanation there, which would show the sentence.
+      */}
+      {active.tag === "feedback" && props.feedbackExtra?.(ex, active.outcome, active.response, (verdict) => dispatch({ tag: "revise", exercise: ex.id, verdict }))}
 
       {/*
         Putting off listening or speaking is its own, quieter action, apart from Skip (P13): a listening

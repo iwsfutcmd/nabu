@@ -263,8 +263,8 @@ as the reserve pool is big enough we should be OK."
    The UI built 2026-12-13: the web app and the e2e solver plan with gates. A gate card (`GateView`) shows a
    Checkpoint tag, the meaning or the sentence and the field, and on a retry the hint; no clip, no tappable words, no
    new words. Its feedback (`GateFeedback`) says passed or not and what it tested, never the answer, on a colour of
-   its own (neither a mistake's nor a right answer's); a gate has no report or claim button (REVIEW: a learner who
-   thinks a gate graded wrongly has nowhere to say so). Names (§3a) come from core `gateNames`, worded by the
+   its own (neither a mistake's nor a right answer's); a gate had no report or claim button then (added 2026-12-15:
+   Rulings, below). Names (§3a) come from core `gateNames`, worded by the
    catalogs: "the dative ending", "the third person possessive ending: after a vowel", "the word من: before the
    dative", "the stems of ul, bu, män and sän: before an ending with n", "writing Arabic script", "reading in
    Transliteration (Schluessel)". Where this reads §3a narrowly (REVIEW):
@@ -294,12 +294,15 @@ as the reserve pool is big enough we should be OK."
   pair asked; an understanding miss as both; `GATE.passes` 1, `GATE.reconfirm` 1, `GATE.perSession` 2, `PACE.gateRetry`
   3/2/1; names by gloss label, spelling and reading by their rule; "Checkpoint"; a missed understanding sentence may
   return for understanding; the new-site rule for spelling and reading atoms as a working rule).
-- **A claim button on gate feedback**, as §2 says (the build had none). Not built yet.
+- **A claim button on gate feedback**, as §2 says (the build had none). Built 2026-12-15 (issue #100): the report
+  button beside a gate's feedback offers "My answer should have been accepted" and nothing else (no correction, no
+  explanation, no claim that a right answer was wrong).
 - **An accepted answer is not evidence of what it leaves out** (the owner: "while the learner may be submitting an
   accepted answer, it may not be a sign they actually learned the atom"). A gate's accept set is the sentence's, with
   every variant ADR 0085 and the phrase rules allow, and some lines leave the tested word out: s.cv07.20 *biz
   šahardä·miz* tests `lexeme:biz` and takes *šahardä·miz* (pro-drop), and tests the copula `-miz` and takes *biz
-  šahardä* (the copula left out beside its pronoun). So (REVIEW, not built): a pass, or a claim accepted by the judge
+  šahardä* (the copula left out beside its pronoun). So (REVIEW; built 2026-12-15, issue #100: core `gateWrites`, the
+  answer's `outcome.gate.unwritten`, which a claim or the judge's accept keeps): a pass, or a claim accepted by the judge
   or a report, credits a target only where the learner's answer, aligned against the line it matched, writes the
   target on its tested words (`testedTokens`); an answer accepted that does not is neither a pass nor a miss of that
   target (nothing bumped, no delay), and the gate comes back on another sentence. The learner is told it was right,
