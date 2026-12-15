@@ -3,7 +3,6 @@
 - Status: Accepted (the owner, 2026-12-15, issue #34: with the build's readings 2-8 of docs/explainers/issue-34-decisions.html
   as built, a claim button on gate feedback, and a pass credited only where the answer writes what is tested: Rulings
   of 2026-12-15, below)
-- Status: Proposed
 - Built (§9, steps 1 to 4, 2026-12-10 to 2026-12-13): `nabu gates`; gate sentences compiled and analysed (bundle
   formats 14 and 15, `gate.missing`, `gate.circular`); core's standings and gate cards; the gate card and its
   feedback in the web app, which plans with gates. Pools: chg's and jv's; uz has none. The simulation does not
