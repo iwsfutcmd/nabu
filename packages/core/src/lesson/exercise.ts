@@ -730,6 +730,11 @@ export interface Outcome {
    * score, the perfect bonus or the gate, and the feedback is neutral.
    */
   readonly selfRated?: true | undefined;
+  /**
+   * For a whole-parts answer (ADR 0152): the options picked, in the order they were picked. Credit
+   * reads each asked part off them: right where its tile was picked, whatever else was.
+   */
+  readonly picked?: readonly number[] | undefined;
   /** Speech: tokens of the prompt said wrong (their KCs are debited, the others credited). */
   readonly offTokens?: readonly number[] | undefined;
 }

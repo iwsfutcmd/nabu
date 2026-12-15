@@ -251,7 +251,9 @@ what stands for each (CLAUDE.md, "Word parts notes"):
 "Not in this ADR" stands, with what each item waits for now:
 - **a form the course never writes** waits for rules in a lexicon, which the owner chose as the next piece
   of work (2026-11-22);
-- **credit per part** is still not built: `creditOf` does not see which parts were picked;
+- **credit per part** is built for `whole-parts` (2026-12-15, issue #6): the outcome carries the options picked
+  (`Outcome.picked`) and `creditOf` credits each asked part by whether a tile of it was picked; a distractor
+  picked counts against nothing the word has;
 - **how two words join** can be a rule now (`rule:`, ADR 0145); no card asks one yet;
 - **patterns and radicals** are in docs/lexical-forms, and wait for rules too.
 

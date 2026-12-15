@@ -2735,7 +2735,7 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
       // Every part, and no other: in whatever order they were picked.
       const picked = new Set(response.order);
       const right = picked.size === ex.solution.length && ex.solution.every((i) => picked.has(i));
-      return { verdict: right ? "CORRECT" : "WRONG", notes: [] };
+      return { verdict: right ? "CORRECT" : "WRONG", notes: [], picked: [...response.order] };
     }
     case "speak.tier-0":
       if (response.tag !== "self-rating") return mismatch(ex, response);

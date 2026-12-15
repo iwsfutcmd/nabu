@@ -183,7 +183,11 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
   const asked = askedParts(ex);
   if (asked !== undefined) {
     const set = new Set(asked);
-    return unique([...asked, ...ex.parts]).map((part) => credit(part, set.has(part) ? (right ? "right" : "wrong") : "given"));
+    // A word taken apart (ADR 0152) is credited part by part, by the tiles picked: an asked part is right
+    // where a tile of it was picked, wrong where none was; a distractor picked counts against nothing the word has.
+    const picked = ex.template === "whole-parts" && outcome.picked !== undefined ? new Set(outcome.picked.flatMap((i) => ex.options[i]?.parts ?? [])) : undefined;
+    const statusOf = (part: PartId): "right" | "wrong" => (picked === undefined ? (right ? "right" : "wrong") : right || picked.has(part) ? "right" : "wrong");
+    return unique([...asked, ...ex.parts]).map((part) => credit(part, set.has(part) ? statusOf(part) : "given"));
   }
   // Typed answers are credited word by word.
   if ((ex.template === "translate-type.l1-l2" || ex.template === "listen-type" || ex.template === "compose-gloss" || ex.template === "gate-produce") && outcome.alignment !== undefined) {
