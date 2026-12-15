@@ -62,7 +62,9 @@ const keys = on("NABU_PUSH") ? () => (vapid ??= vapidKeys(db, process.env["NABU_
 
 const env = process.env;
 const count = (name: string, fallback: number): number => {
-  const n = Number(env[name] ?? fallback);
+  const raw = env[name];
+  if (raw === undefined || raw.trim() === "") return fallback; // never Number(""), which is 0
+  const n = Number(raw);
   return Number.isSafeInteger(n) && n >= 0 ? n : fallback;
 };
 const dir = (value: string | undefined, fallback: URL): URL => (value === undefined || value === "" ? fallback : pathToFileURL(value.endsWith("/") ? value : `${value}/`));

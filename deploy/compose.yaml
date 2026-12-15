@@ -38,16 +38,42 @@ services:
       DATABASE_URL: postgres://nabu:${POSTGRES_PASSWORD}@postgres:5432/nabu
       # Requests reach the API through Caddy only, which sets X-Forwarded-For.
       NABU_TRUST_PROXY: "1"
+      # Every setting the API reads (apps/api/src/main.ts lists them; deploy/.env.example says what each
+      # does), empty unless deploy/.env sets it. A path names a file inside the container: mount it there
+      # (deploy/README.md). apps/api/test/compose.test.ts checks none is missing.
+      # Abuse limits and the age gate.
       NABU_RATE_LIMITS: ${NABU_RATE_LIMITS:-}
+      NABU_RATE_LIMIT_SIGN_UP: ${NABU_RATE_LIMIT_SIGN_UP:-}
+      NABU_RATE_LIMIT_SIGN_IN: ${NABU_RATE_LIMIT_SIGN_IN:-}
+      NABU_RATE_LIMIT_EVENTS: ${NABU_RATE_LIMIT_EVENTS:-}
       NABU_MIN_AGE: ${NABU_MIN_AGE:-}
+      # The game's rules (a game.json path) and leagues.
+      NABU_GAME: ${NABU_GAME:-}
       NABU_LEAGUES: ${NABU_LEAGUES:-}
+      # Practice reminders: Web Push, the Android app (a service-account JSON path), the iOS app (a .p8 path).
       NABU_PUSH: ${NABU_PUSH:-}
       NABU_VAPID_SUBJECT: ${NABU_VAPID_SUBJECT:-}
+      NABU_VAPID_PRIVATE_JWK: ${NABU_VAPID_PRIVATE_JWK:-}
+      NABU_FCM_SERVICE_ACCOUNT: ${NABU_FCM_SERVICE_ACCOUNT:-}
+      NABU_APNS_KEY: ${NABU_APNS_KEY:-}
+      NABU_APNS_KEY_ID: ${NABU_APNS_KEY_ID:-}
+      NABU_APNS_TEAM_ID: ${NABU_APNS_TEAM_ID:-}
+      NABU_APNS_TOPIC: ${NABU_APNS_TOPIC:-}
+      NABU_APNS_SANDBOX: ${NABU_APNS_SANDBOX:-}
+      # The review queue.
       NABU_ADMIN_TOKEN: ${NABU_ADMIN_TOKEN:-}
+      # The AI features: the model, its budgets and kill switch, the judge's gates, the bundles it reads.
       NABU_LLM: ${NABU_LLM:-}
       NABU_LLM_MODEL: ${NABU_LLM_MODEL:-}
       NABU_LLM_URL: ${NABU_LLM_URL:-}
       NABU_LLM_KEY: ${NABU_LLM_KEY:-}
+      NABU_LLM_TIMEOUT_MS: ${NABU_LLM_TIMEOUT_MS:-}
+      NABU_AI_KILL: ${NABU_AI_KILL:-}
+      NABU_AI_BUDGET_USER: ${NABU_AI_BUDGET_USER:-}
+      NABU_AI_BUDGET_INSTANCE: ${NABU_AI_BUDGET_INSTANCE:-}
+      NABU_GATES: ${NABU_GATES:-}
+      NABU_BUNDLES: ${NABU_BUNDLES:-}
+      # Speech scoring, tiers 1-2.
       NABU_SPEECH_URL: ${NABU_SPEECH_URL:-}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A running instance, end to end through Caddy (deploy/compose.yaml): the app is served over
-# HTTPS, and a learner signs up, uploads events, syncs them back, exports the account and
-# deletes it (gameplan §14.4–14.5).
+# HTTPS, the API gets the settings compose passes it, and a learner signs up, uploads events,
+# syncs them back, exports the account and deletes it (gameplan §14.4–14.5).
 #
 #   deploy/smoke.sh [https://localhost]
 #
@@ -19,6 +19,17 @@ for _ in $(seq 1 60); do "${CURL[@]}" "$BASE/healthz" >/dev/null 2>&1 && break; 
 "${CURL[@]}" "$BASE/" | grep -qi '<!doctype html>'
 "${CURL[@]}" "$BASE/bundles/index.json" | json "['courses'][0]['id']" >/dev/null
 "${CURL[@]}" -o /dev/null -w '%{http_code}\n' "$BASE/some/deep/link" | grep -q 200
+
+step "the API gets the settings compose passes it (NABU_GAME, set or empty)"
+# Only where this machine runs the instance: a remote one is checked through HTTPS alone.
+COMPOSE=(docker compose -f "$(dirname "$0")/compose.yaml")
+if command -v docker >/dev/null 2>&1 && "${COMPOSE[@]}" ps --status running --services 2>/dev/null | grep -qx api; then
+  # Defined in the container, and the caller's value where the caller sets one.
+  "${COMPOSE[@]}" exec -T api node -e 'const [set, want] = process.argv.slice(1); process.exit("NABU_GAME" in process.env && (set !== "1" || process.env.NABU_GAME === want) ? 0 : 1)' \
+    "${NABU_GAME+1}" "${NABU_GAME:-}"
+else
+  echo "   skipped: no running compose project here"
+fi
 
 step "a learner signs up"
 EMAIL="smoke-$(date +%s)-$RANDOM@example.com"

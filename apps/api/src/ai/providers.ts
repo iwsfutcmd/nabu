@@ -177,8 +177,10 @@ export const providerFromEnv = (env: Readonly<Record<string, string | undefined>
   if (name !== "ollama" && name !== "openai" && name !== "anthropic") return undefined;
   const model = env["NABU_LLM_MODEL"];
   if (model === undefined || model === "") throw new Error("NABU_LLM is set but NABU_LLM_MODEL is not: name the model to use");
-  const key = env["NABU_LLM_KEY"] ?? (name === "openai" ? env["OPENAI_API_KEY"] : name === "anthropic" ? env["ANTHROPIC_API_KEY"] : undefined);
+  // An empty setting is an unset one (deploy/compose.yaml passes every setting, set or not).
+  const set = (value: string | undefined): string | undefined => (value === undefined || value.trim() === "" ? undefined : value);
+  const key = set(env["NABU_LLM_KEY"]) ?? (name === "openai" ? env["OPENAI_API_KEY"] : name === "anthropic" ? env["ANTHROPIC_API_KEY"] : undefined);
   if (name === "anthropic" && (key === undefined || key === "")) throw new Error("NABU_LLM=anthropic needs ANTHROPIC_API_KEY (or NABU_LLM_KEY) in the environment");
-  const timeout = Number(env["NABU_LLM_TIMEOUT_MS"] ?? 20_000);
-  return createProvider({ name, model, url: env["NABU_LLM_URL"], key, timeoutMs: Number.isFinite(timeout) && timeout > 0 ? timeout : 20_000 }, transport);
+  const timeout = Number(set(env["NABU_LLM_TIMEOUT_MS"]) ?? 20_000);
+  return createProvider({ name, model, url: set(env["NABU_LLM_URL"]), key, timeoutMs: Number.isFinite(timeout) && timeout > 0 ? timeout : 20_000 }, transport);
 };
