@@ -26,7 +26,7 @@ type Kind = "word" | "sentence" | "line" | "other";
 type Status = "pass" | "review" | "fail" | "none";
 
 interface Row {
-  /** The item's audio id: a sentence id, a KC id, or "<story>#<step>". */
+  /** The item's audio id: a sentence id, a lexeme's or a letter's id, or "<story>#<step>". */
   readonly key: string;
   readonly kind: Kind;
   /** Index of the unit it belongs to (the course's order); -1 when the course no longer has it. */

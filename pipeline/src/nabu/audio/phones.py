@@ -246,15 +246,3 @@ def recognize(pcm: bytes, sample_rate: int) -> list[str]:
             out.append(inverse[i])
         previous = i
     return [p for p in out if not p.startswith("<")]
-
-
-def phone_error_rate(heard: list[str], expected: list[str]) -> float:
-    """Levenshtein distance over phones, divided by the expected length (tones ignored)."""
-    a = [_TONE.sub("", p) for p in heard]
-    b = [_TONE.sub("", p) for p in expected]
-    row = list(range(len(b) + 1))
-    for i, x in enumerate(a, start=1):
-        prev, row[0] = row[0], i
-        for j, y in enumerate(b, start=1):
-            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
-    return row[len(b)] / max(1, len(b))

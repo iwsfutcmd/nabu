@@ -21,7 +21,7 @@ interface Truth {
   readonly learning: number;
   readonly template: Readonly<Record<TemplateId, number>>;
   readonly part: Map<string, number>;
-  /** Memory per (KC, facet): stability in days and last practice. */
+  /** Memory per (part, skill): stability in days and last practice. */
   readonly memory: Map<string, { s: number; last: number }>;
 }
 

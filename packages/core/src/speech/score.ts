@@ -56,7 +56,7 @@ export interface SpeechResult {
 export interface SpeechOutcome {
   readonly verdict: Verdict;
   readonly notes: readonly string[];
-  /** Tokens of the prompt said wrong: their KCs are debited, the rest credited (§8.5). */
+  /** Tokens of the prompt said wrong: their lexemes are debited, the rest credited (§8.5). */
   readonly offTokens: readonly number[];
 }
 

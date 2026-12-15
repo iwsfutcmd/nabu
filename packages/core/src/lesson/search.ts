@@ -14,7 +14,7 @@ export interface Searched {
   readonly target?: readonly TaggedText[];
   /** Text in the support language (a gloss, a translation): compared case-folded in its own language. */
   readonly support?: readonly TaggedText[];
-  /** Ids (a KC's, a sentence's): compared as written, whatever the case. */
+  /** Ids (a lexeme's, a sentence's): compared as written, whatever the case. */
   readonly ids?: readonly string[];
 }
 

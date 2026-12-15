@@ -188,7 +188,7 @@ export const classify = (contour: readonly [number, number, number], system: Ton
 };
 
 export interface ExpectedSyllable {
-  /** Token of the text the syllable belongs to (for per-KC credit). */
+  /** Token of the text the syllable belongs to (for credit per lexeme). */
   readonly token: number;
   readonly syllable: string;
   readonly tone: string;

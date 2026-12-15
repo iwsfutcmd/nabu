@@ -40,7 +40,7 @@ describe("pacing: 30 simulated days following Continue", () => {
       const paced = run(course, 0.5, 0.6, "continue");
       // Success on three seeds, averaged, above where Continue starts consolidating (PACE_STRUGGLING in
       // learner/pacing.ts, 78%). A weak learner's success sits near 79% and one seed swings about 1.5
-      // points: a content change (ADR 0132's Spanish agreement forms reshuffled every KC's simulated
+      // points: a content change (ADR 0132's Spanish agreement forms reshuffled every part's simulated
       // difficulty; es merging lexemes moved its seeds 31-33 from 80.0, 78.5, 79.1 to 80.4, 79.1, 77.0,
       // and seeds 34-35 give es 80.0, 77.7, hbo 78.9, 78.0) must not tip the check by one seed's luck,
       // so the line is PACE_STRUGGLING itself, not a point above it.

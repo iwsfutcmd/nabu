@@ -20,7 +20,7 @@ export default createRule<[], "tokens" | "tokenText">({
     docs: { description: "Render TaggedText only through <T>.", requiresTypeChecking: true },
     schema: [],
     messages: {
-      tokens: "Don't take TaggedText apart in UI code. Render it with <T>, or split it with a helper from @nabu/core/text (tileGroups…).",
+      tokens: "Don't take TaggedText apart in UI code. Render it with <T>; make word-bank and story-arrange tiles with tilesOf (@nabu/core/lesson), and group a text by its words for display with tileGroups (@nabu/core/text).",
       tokenText: "Don't render a token's `{{field}}` by hand; render the TaggedText with <T>.",
     },
   },
