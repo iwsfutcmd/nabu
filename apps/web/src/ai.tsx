@@ -247,8 +247,12 @@ const failure = (e: unknown): "ai.explain.failed" | "ai.unavailable" | "ai.budge
  * judge's accept says a language model decided (M10); the session keeps it and any explanation,
  * which its end shows again.
  */
-export const AnswerHelp = ({ answer, ex, response, status, account, store, record, correcting, revise, help }: AnswerHelpProps): JSX.Element | null => {
+export const AnswerHelp = ({ answer, ex, response, status, account, store, record, correcting: correctingAll, revise, help }: AnswerHelpProps): JSX.Element | null => {
   const t = useTranslator();
+  // A gate (ADR 0173 §2) can be claimed right and nothing else: a correction or an explanation would show its
+  // sentence, and a right answer is never claimed wrong there (no lenient grade is a pass it would undo).
+  const gate = ex.template === "gate-produce" || ex.template === "gate-understand";
+  const correcting = gate ? undefined : correctingAll;
   // The session's revise and keep as they are now: the judge may answer once the feedback has gone (ADR 0113, M10).
   const revising = useRef(revise);
   revising.current = revise;
@@ -263,8 +267,8 @@ export const AnswerHelp = ({ answer, ex, response, status, account, store, recor
   const right = answer !== undefined && answer.outcome.kind.startsWith("CORRECT");
   // A wrong answer can be claimed right; a right one wrong only after a lenient grade; a spoken answer only right.
   const claim: Claim | undefined =
-    answer === undefined || text === "" || !reportable(ex.template) ? undefined : right ? (spoken === undefined && LENIENT.has(answer.outcome.kind) ? "reject" : undefined) : "accept";
-  const canExplain = explainable(answer, text, status);
+    answer === undefined || text === "" || !reportable(ex.template) ? undefined : right ? (spoken === undefined && !gate && LENIENT.has(answer.outcome.kind) ? "reject" : undefined) : "accept";
+  const canExplain = !gate && explainable(answer, text, status);
 
   useEffect(() => {
     if (answer === undefined || account === undefined || !status.judge || !judgeable(answer)) return;

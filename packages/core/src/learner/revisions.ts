@@ -9,7 +9,8 @@
  *   counts the answer right, "this should have been wrong" (claim `reject`) counts it wrong. The
  *   report still goes to review for the course; for the learner, it counts at once.
  *
- * When an answer has several, the latest (device time, then id) wins.
+ * When an answer has several, the latest (device time, then id) wins. A gate's answer accepted so credits its
+ * target only where the answer writes it (`keepingGate`).
  */
 import type { AnswerReported, AnswerSubmitted, LearnerEvent, OutcomeRevised } from "@nabu/schema";
 import { asksOf } from "../lesson/templates.ts";
@@ -51,12 +52,24 @@ const claimed = (claim: "accept" | "reject") => (answer: AnswerSubmitted): Answe
   parts: answer.outcome.parts.map((k) => (asksOf(answer.exercise.template, k.part) ? { ...k, status: claim === "accept" ? "right" : "wrong" } : k)),
 });
 
+/**
+ * A revision accepting a gate's answer keeps what the answer showed of the gate's target (ADR 0173, Rulings of
+ * 2026-12-15): an answer that does not write it (`unwritten`) credits nothing of it, accepted or not.
+ */
+const keepingGate =
+  (revise: (answer: AnswerSubmitted) => AnswerSubmitted["outcome"]) =>
+  (answer: AnswerSubmitted): AnswerSubmitted["outcome"] => {
+    const outcome = revise(answer);
+    const gate = answer.outcome.gate;
+    return gate?.unwritten === true && outcome.kind.startsWith("CORRECT") ? { ...outcome, gate: { tested: false, others: [], unwritten: true } } : outcome;
+  };
+
 const revisionOf = (e: OutcomeRevised | AnswerReported): Revision => ({
   id: e.id,
   clientTime: e.clientTime,
   course: e.course,
   orthography: e.orthography,
-  outcome: e.type === "outcome_revised" ? () => e.outcome : claimed(e.claim ?? "accept"),
+  outcome: keepingGate(e.type === "outcome_revised" ? () => e.outcome : claimed(e.claim ?? "accept")),
 });
 
 /** The revision that applies to each answer id. */

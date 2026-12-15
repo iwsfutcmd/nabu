@@ -202,10 +202,14 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
       const script = new Map<PartId, "right" | "wrong">();
       const leftover = (part: PartId): boolean => (lexemes?.get(part)?.leftovers?.spelling as readonly string[] | undefined)?.includes(ex.orthography) === true;
       // The lexemes of the words the accepted answer leaves out: never typed, so neither right nor wrong,
-      // unless a word it has carries them too.
+      // unless a word it has carries them too. A gate's answer accepted on a line that does not write a word of
+      // the sentence (chg's pronoun dropped, the copula left out: 0173's rulings of 2026-12-15) is no evidence of
+      // it either. Elsewhere such a word stays right: a line may spell it otherwise (apc l for el).
       const absent = new Set<PartId>();
       const typed = new Set<PartId>();
-      for (const { token, status, swap } of wordStatuses(ex.canonical, outcome.alignment, profile, outcome.omitted)) {
+      const unwritten = right && ex.template === "gate-produce";
+      for (const { token, status: was, swap } of wordStatuses(ex.canonical, outcome.alignment, profile, outcome.omitted)) {
+        const status = unwritten && was === "wrong" ? "absent" : was;
         // The word's lexemes, those merged into its base too (ADR 0159).
         const ids = partIdsOf(token);
         const base = baseIdOf(token);
@@ -281,6 +285,25 @@ export const gateMissOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap
   const testedMissed = missed.some((w) => tested.has(w.index));
   const others = unique(missed.filter((w) => !tested.has(w.index)).flatMap((w) => partIdsOf(w.token))).filter((p) => !own.has(p) && ex.parts.includes(p));
   return { tested: testedMissed, others };
+};
+
+/**
+ * Whether a production gate's answer writes what the gate tests (ADR 0173, Rulings of 2026-12-15): aligned
+ * against the accepted line nearest it, every word the test stands on (`tested`) right. An accepted line may
+ * leave the tested word out (chg s.cv07.20 biz šahardä·miz takes šahardä·miz, its pronoun dropped, and biz
+ * šahardä, its copula left out beside its pronoun): an answer on such a line is right, and no evidence of the
+ * target; nor is a miss that wrote another form or nothing where the target stands. Undefined where it cannot
+ * be told: an understanding gate (typed in the support language, which writes nothing of the target), no
+ * alignment, no profile, or a target on no word the card could find; that counts as written, as before.
+ */
+export const gateWrites = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<string, CompiledProfile>): boolean | undefined => {
+  if (ex.template !== "gate-produce" || ex.tested.length === 0 || outcome.alignment === undefined) return undefined;
+  const profile = profiles.get(ex.orthography);
+  if (profile === undefined) return undefined;
+  const tested = new Set(ex.tested);
+  return wordStatuses(ex.canonical, outcome.alignment, profile, outcome.omitted)
+    .filter((w) => tested.has(w.index))
+    .every((w) => w.status === "right");
 };
 
 /**

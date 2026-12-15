@@ -3,7 +3,8 @@
  * understood, with no help, and feedback that shows no answer. Only Chaghatay has a gate pool, so the
  * stories show it whatever the toolbar's target: right to left, in Nastaliq, under every UI locale.
  */
-import { createGrader, gateHint, gateSentences, gradeExercise, makeGate, start, step, type CourseView, type Draft, type Exercise, type GateProduce, type GateUnderstand, type Grader, type PlayerState } from "@nabu/core/lesson";
+import { gateWrites } from "@nabu/core/learner";
+import { createGrader, gateHint, gateSentences, gradeExercise, isCorrect, makeGate, start, step, type CourseView, type Draft, type Exercise, type GateProduce, type GateUnderstand, type Grader, type PlayerState } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
 import { courseName } from "@nabu/i18n";
 import type { LexemeId } from "@nabu/schema";
@@ -14,7 +15,25 @@ import { useTranslator } from "../context.tsx";
 import { fetchCourse, type LoadedCourse } from "./load.ts";
 import { LessonPlayer } from "./LessonPlayer.tsx";
 
-type Screen = "produce" | "produce-hint" | "understand" | "passed" | "missed";
+type Screen = "produce" | "produce-hint" | "understand" | "passed" | "missed" | "claimed" | "right";
+
+/**
+ * The first production gate one of whose accept-set lines leaves out what it tests (a pronoun dropped), with
+ * that line: right, and no pass (ADR 0173, Rulings of 2026-12-15).
+ */
+const unwrittenLine = (course: CourseView, grader: Grader): { readonly ex: GateProduce; readonly line: string } | undefined => {
+  for (const { sentence } of gateSentences(course))
+    for (const test of sentence.tests ?? []) {
+      const ex = makeGate(course, sentence, test, "production");
+      if (ex?.template !== "gate-produce") continue;
+      for (const line of ex.accept.split("\n")) {
+        if (/[()[\]|]/u.test(line)) continue;
+        const outcome = gradeExercise(ex, { tag: "text", text: line }, grader);
+        if (isCorrect(outcome.verdict) && gateWrites(ex, outcome, course.profiles) === false) return { ex, line };
+      }
+    }
+  return undefined;
+};
 
 /**
  * The first production gate on a test with a host and a second host of the same target (for the hint), or
@@ -46,34 +65,41 @@ const gateFor = (course: CourseView, screen: Screen): GateProduce | GateUndersta
   return undefined;
 };
 
-/** What a screen typed: nothing yet, the sentence itself (passed), or a word short of it (missed). */
-const draftFor = (screen: Screen, ex: Exercise): Draft | undefined => {
+/** What a screen typed: nothing yet, the sentence itself (passed), a line without what it tests (right), or a word short of it (missed, claimed). */
+const draftFor = (screen: Screen, ex: Exercise, line?: string): Draft | undefined => {
   if (ex.template !== "gate-produce") return undefined;
   if (screen === "passed") return { tag: "text", text: surfaceOf(ex.canonical) };
-  if (screen === "missed") {
+  if (screen === "right") return line === undefined ? undefined : { tag: "text", text: line };
+  if (screen === "missed" || screen === "claimed") {
     const words = surfaceOf(ex.canonical).split(" ");
     return { tag: "text", text: words.slice(0, Math.max(1, words.length - 1)).join(" ") };
   }
   return undefined;
 };
 
-const stateFor = (screen: Screen, ex: Exercise, grader: Grader): PlayerState => {
+const stateFor = (screen: Screen, ex: Exercise, grader: Grader, line?: string): PlayerState => {
   const [presenting] = start("story", [ex]);
   const [answering] = step(presenting, { tag: "ready" });
-  const draft = draftFor(screen, ex);
+  const draft = draftFor(screen, ex, line);
   if (draft === undefined) return answering;
   const [drafted] = step(answering, { tag: "input", draft });
   const [checking] = step(drafted, { tag: "submit" });
   if (checking.tag !== "checking") return drafted;
-  return step(checking, { tag: "graded", outcome: gradeExercise(ex, checking.response, grader) })[0];
+  const [feedback] = step(checking, { tag: "graded", outcome: gradeExercise(ex, checking.response, grader) });
+  // The learner said their answer should have been accepted (ADR 0052): it counts as right at once.
+  return screen === "claimed" ? step(feedback, { tag: "revise", exercise: ex.id, verdict: "CORRECT" })[0] : feedback;
 };
 
 const Card = ({ loaded, screen }: { loaded: LoadedCourse; screen: Screen }): JSX.Element => {
   const t = useTranslator();
   const { course, imageUrl } = loaded;
   const grader = useMemo(() => createGrader(course), [course]);
-  const ex = useMemo(() => gateFor(course, screen === "passed" || screen === "missed" ? "produce" : screen), [course, screen]);
-  const initialState = useMemo(() => (ex === undefined ? undefined : stateFor(screen, ex, grader)), [screen, ex, grader]);
+  const unwritten = useMemo(() => (screen === "right" ? unwrittenLine(course, grader) : undefined), [course, screen, grader]);
+  const ex = useMemo(
+    () => (screen === "right" ? unwritten?.ex : gateFor(course, screen === "passed" || screen === "missed" || screen === "claimed" ? "produce" : screen)),
+    [course, screen, unwritten],
+  );
+  const initialState = useMemo(() => (ex === undefined ? undefined : stateFor(screen, ex, grader, unwritten?.line)), [screen, ex, grader, unwritten]);
   if (ex === undefined || initialState === undefined) return <p data-no-gate="">{t.format("debug.cards.none")}</p>;
   return (
     <LessonPlayer
@@ -113,3 +139,7 @@ export const Understand: Story = story("understand");
 export const Passed: Story = story("passed");
 /** Missed: what it tested, and that it comes back with another sentence; never the answer. */
 export const Missed: Story = story("missed");
+/** Missed, then claimed right ("My answer should have been accepted", which the app's report button offers): passed where the answer writes what it tests, else right. */
+export const Claimed: Story = story("claimed");
+/** Right on a line that leaves out what it tests (a pronoun dropped): right, and no more; never the answer. */
+export const RightWithoutTarget: Story = story("right");

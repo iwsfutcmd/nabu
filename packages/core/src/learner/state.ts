@@ -490,6 +490,9 @@ const gatedAnswer = (d: Draft, e: AnswerSubmitted, correct: boolean): void => {
   sentence.tried = e.localDate;
   if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
   if (correct) sentence.answered ??= e.localDate;
+  // An answer accepted that does not write the target (a line that leaves it out, ADR 0173's rulings of
+  // 2026-12-15) is neither a pass nor a miss of it: its sentence is used up, nothing else changes.
+  if (correct && e.outcome.gate?.unwritten === true) return;
   const record = (d.gates[gate.target] ??= { production: [], understanding: [] });
   if (correct) {
     const dates = record[gate.direction];

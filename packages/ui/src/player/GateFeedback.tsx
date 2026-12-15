@@ -3,8 +3,12 @@
  * miss of what it tests names the rule; a miss elsewhere says the rule held and the other words come back to
  * practise; a pass names the atom (the rule and where it acts). Names come from core `gateNames`, worded here
  * through the catalogs: a bound lexeme by its gloss label's abbreviations (`gloss.abbr.*`), a word as itself.
+ * An answer accepted that does not write what the gate tests (an accept-set line that leaves the tested word
+ * out: core `gateWrites`) is no pass (ADR 0173, Rulings of 2026-12-15): it says the answer was right, and
+ * nothing else. A claim the learner made (the session's `revised`) counts as the grade would have.
  */
-import { gateMissOf } from "@nabu/core/learner";
+import type { Verdict } from "@nabu/core";
+import { gateMissOf, gateWrites } from "@nabu/core/learner";
 import { gateNames, isCorrect, labelParts, type CourseView, type GateCondition, type GateName, type GateProduce, type GateUnderstand, type Outcome } from "@nabu/core/lesson";
 import { orthographyName } from "@nabu/i18n";
 import { Fragment, type JSX, type ReactNode } from "react";
@@ -72,23 +76,29 @@ export interface GateFeedbackProps {
   readonly ex: GateProduce | GateUnderstand;
   readonly outcome: Outcome;
   readonly course: CourseView;
+  /** What the learner's claim, or the judge, made of the answer while the feedback shows (ADR 0113). */
+  readonly revised?: Verdict | undefined;
 }
 
-export const GateFeedback = ({ ex, outcome, course }: GateFeedbackProps): JSX.Element => {
+export const GateFeedback = ({ ex, outcome, course, revised }: GateFeedbackProps): JSX.Element => {
   const t = useTranslator();
   const names = gateNames(course, ex.gate.target);
   const rule = <NameOf name={names.rule} course={course} />;
-  const passed = isCorrect(outcome.verdict);
-  const miss = gateMissOf(ex, outcome, course.profiles);
+  const right = isCorrect(revised ?? outcome.verdict);
+  const claimed = right && !isCorrect(outcome.verdict);
+  // Right, but on a line that leaves out what the gate tests: right, and no more (never "missed").
+  const passed = right && gateWrites(ex, outcome, course.profiles) !== false;
+  const miss = right ? undefined : gateMissOf(ex, outcome, course.profiles);
+  const state = passed ? "passed" : right ? "right" : miss?.tested === false ? "missed-other" : "missed";
   return (
-    <div className={styles.gateFeedback} data-gate-feedback={passed ? "passed" : miss?.tested === false ? "missed-other" : "missed"} data-gate-target={ex.gate.target}>
+    <div className={styles.gateFeedback} data-gate-feedback={state} data-gate-target={ex.gate.target} data-gate-claimed={claimed ? "" : undefined}>
       <p className={styles.feedbackHeadline}>
-        {passed && (
+        {right && (
           <span className={styles.correctIcon}>
             <CorrectIcon />
           </span>
         )}
-        <span>{t.format(passed ? "player.gate.passed" : "player.gate.missed")}</span>
+        <span>{t.format(passed ? "player.gate.passed" : right ? "player.gate.right" : "player.gate.missed")}</span>
       </p>
       {passed ? (
         <p>
@@ -98,7 +108,7 @@ export const GateFeedback = ({ ex, outcome, course }: GateFeedbackProps): JSX.El
             <WithSlots id="player.gate.passed-atom" slots={{ rule, where: <ListOf type="conjunction" items={names.conditions.map((c, k) => <ConditionOf key={k} condition={c} course={course} />)} /> }} />
           )}
         </p>
-      ) : (
+      ) : right ? null : (
         <>
           <p>{miss?.tested === false ? <WithSlots id="player.gate.missed-other" slots={{ rule }} /> : <WithSlots id="player.gate.missed-tested" slots={{ rule }} />}</p>
           <p className={styles.gateAbout}>{t.format("player.gate.comes-back")}</p>

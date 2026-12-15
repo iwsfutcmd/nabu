@@ -2384,7 +2384,7 @@ class Input(BaseModel):
 
 class Gate1(BaseModel):
     """
-    A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it.
+    A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it. On an answer accepted, present only with `unwritten` (tested false, others empty).
     """
 
     model_config = ConfigDict(
@@ -2393,6 +2393,12 @@ class Gate1(BaseModel):
     )
     tested: bool
     others: list[PartId]
+    unwritten: Annotated[
+        Literal[True] | None,
+        Field(
+            description="A production gate's answer that, aligned against the accepted line nearest it, does not write the target on its tested words (ADR 0173, Rulings of 2026-12-15: a line of the accept set that leaves the tested word out, a pronoun dropped; or a miss with another form or nothing there). It is no evidence of the target: accepted, it is neither a pass nor a miss of it; a claim or the judge accepting it credits nothing of it. Absent where the answer writes it, or where that cannot be told."
+        ),
+    ] = None
 
 
 type Correspondence = Annotated[str, Field(min_length=1)]
@@ -2425,7 +2431,7 @@ class Outcome(BaseModel):
     gate: Annotated[
         Gate1 | None,
         Field(
-            description="A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it."
+            description="A gate card's answer not accepted (ADR 0173 §3): whether the tested target was what went wrong, and the other parts that did (bumped and held until re-confirmed). A miss the alignment cannot place is both, every other part of the sentence with it. On an answer accepted, present only with `unwritten` (tested false, others empty)."
         ),
     ] = None
     correspondences: Annotated[

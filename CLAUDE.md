@@ -1479,7 +1479,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 ## Gate notes (see docs/adr/0173, accepted 2026-12-15)
 - An accepted answer is no evidence of what it leaves out (the owner, 2026-12-15): a gate credits a target only where
   the answer writes it on its tested words (`testedTokens`), never because some accept-set line (pro-drop, a copula
-  left out) matched. Not built yet; nor is the claim button on gate feedback, or one pass counting for every ready
+  left out) matched. Core `gateWrites` reads the grade's alignment (every tested word right); the answer event's
+  `outcome.gate.unwritten` says it did not, so the fold reads no bundle: right, the gate is neither passed nor missed
+  (its sentence used up, nothing bumped, no delay) and the feedback says only "That's right"; a claim (the report
+  button, which a gate offers with nothing else) or the judge accepting it keeps `unwritten` (`withRevisions`), so it
+  credits the target only where the claimed text writes it. An understanding gate is never `unwritten`. A typed word
+  an accepted line leaves out is credited as given, never right. Not built yet: one pass counting for every ready
   target it tests (spares only where the simulation still sticks).
 - A gate sentence (`gate: true` on a unit's sentence) is the reserve pool a learner finishes learning by: it compiles
   as any sentence but ships in its unit's `gates` (bundle format 14; format 15 adds each sentence's `atoms`), never in `sentences` or a node's, and no story

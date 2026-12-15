@@ -11,7 +11,7 @@ import { displayedBefore, displayedIn, displayedWith } from "../lesson/displayed
 import type { Exercise, Outcome } from "../lesson/exercise.ts";
 import type { LessonEvent } from "../lesson/player.ts";
 import { TEMPLATES } from "../lesson/templates.ts";
-import { creditOf, gateMissOf, practised, readingOf } from "./credit.ts";
+import { creditOf, gateMissOf, gateWrites, practised, readingOf } from "./credit.ts";
 
 export { practised };
 
@@ -88,10 +88,17 @@ export const exerciseRefOf = (ex: Exercise): ExerciseRef => {
   };
 };
 
-/** A missed gate's outcome (ADR 0173 §3): whether what it tests was missed, and the other parts to bump. */
-const gateOutcome = (ex: Exercise, graded: Outcome, course: CourseView): { readonly gate?: { tested: boolean; others: PartId[] } } => {
+/**
+ * A gate's outcome (ADR 0173 §3, Rulings of 2026-12-15): a miss says whether what it tests was missed and
+ * the other parts to bump; either says, where the answer does not write the target on its tested words
+ * (`unwritten`), that it is no evidence of the target: right, it is neither a pass nor a miss of it, and a
+ * claim or the judge accepting a miss credits nothing of it either.
+ */
+const gateOutcome = (ex: Exercise, graded: Outcome, course: CourseView): { readonly gate?: { tested: boolean; others: PartId[]; unwritten?: true } } => {
+  const unwritten = gateWrites(ex, graded, course.profiles) === false ? { unwritten: true as const } : {};
   const miss = gateMissOf(ex, graded, course.profiles);
-  return miss === undefined ? {} : { gate: { tested: miss.tested, others: [...miss.others] } };
+  if (miss !== undefined) return { gate: { tested: miss.tested, others: [...miss.others], ...unwritten } };
+  return "unwritten" in unwritten ? { gate: { tested: false, others: [], ...unwritten } } : {};
 };
 
 /**
