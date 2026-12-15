@@ -9450,6 +9450,333 @@
         ]
       },
       "note": "an optional part inside a branch: its words, as the branch writes them."
+    },
+    {
+      "id": "grade/regularised/own-cell",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "Ya lo has hecho",
+        "answer": "Ya lo has hacido",
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Tense=Past;VerbForm=Part",
+              "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin",
+              "Mood=Ind;Number=Sing;Person=3;Tense=Pres;VerbForm=Fin"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:part"
+              ],
+              [
+                "lexeme:imp",
+                "lexeme:2sg"
+              ],
+              [
+                "lexeme:pres",
+                "lexeme:3sg"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:hacer",
+              "pos": "VERB",
+              "paradigm": {
+                "es-Latn/standard": [
+                  "hecho",
+                  "haz",
+                  "hace"
+                ]
+              },
+              "regularised": {
+                "es-Latn/standard": {
+                  "Tense=Past;VerbForm=Part": "hacido",
+                  "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin": "hace"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "labels": [
+          "regularised"
+        ],
+        "alignment": [
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "match"
+          },
+          {
+            "op": "substitute",
+            "expected": "hecho",
+            "actual": "hacido",
+            "labels": [
+              "regularised"
+            ]
+          }
+        ]
+      },
+      "note": "issue #5, ADR 0145: hacido is hacer's participle built by the regular rule where hacer has a form of its own (hecho), as the bundle's `regularised` lists it: regularised, never another sound, and explained (no form of the language, nothing for the judge to accept)."
+    },
+    {
+      "id": "grade/regularised/real-form-wins",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "Ya lo has hecho",
+        "answer": "Ya lo has hace",
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Tense=Past;VerbForm=Part",
+              "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin",
+              "Mood=Ind;Number=Sing;Person=3;Tense=Pres;VerbForm=Fin"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:part"
+              ],
+              [
+                "lexeme:imp",
+                "lexeme:2sg"
+              ],
+              [
+                "lexeme:pres",
+                "lexeme:3sg"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:hacer",
+              "pos": "VERB",
+              "paradigm": {
+                "es-Latn/standard": [
+                  "hecho",
+                  "haz",
+                  "hace"
+                ]
+              },
+              "regularised": {
+                "es-Latn/standard": {
+                  "Tense=Past;VerbForm=Part": "hacido",
+                  "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin": "hace"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "grammatical",
+          "phonemic"
+        ]
+      },
+      "note": "A spelling that is a regularised form (the command built regularly) and a real form of the same lexeme (hace, he does) is the real form: another form, as before."
+    },
+    {
+      "id": "grade/regularised/unshipped",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "Ya lo has hecho",
+        "answer": "Ya lo has hacido",
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Tense=Past;VerbForm=Part",
+              "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin",
+              "Mood=Ind;Number=Sing;Person=3;Tense=Pres;VerbForm=Fin"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:part"
+              ],
+              [
+                "lexeme:imp",
+                "lexeme:2sg"
+              ],
+              [
+                "lexeme:pres",
+                "lexeme:3sg"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:hacer",
+              "pos": "VERB",
+              "paradigm": {
+                "es-Latn/standard": [
+                  "hecho",
+                  "haz",
+                  "hace"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "Without the regularised forms, hacido is no word grading knows: graded by its sound, as before."
+    },
+    {
+      "id": "grade/regularised/another-lexeme",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "Ya lo has hecho",
+        "answer": "Ya lo has decido",
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Tense=Past;VerbForm=Part",
+              "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin",
+              "Mood=Ind;Number=Sing;Person=3;Tense=Pres;VerbForm=Fin"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:part"
+              ],
+              [
+                "lexeme:imp",
+                "lexeme:2sg"
+              ],
+              [
+                "lexeme:pres",
+                "lexeme:3sg"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:hacer",
+              "pos": "VERB",
+              "paradigm": {
+                "es-Latn/standard": [
+                  "hecho",
+                  "haz",
+                  "hace"
+                ]
+              },
+              "regularised": {
+                "es-Latn/standard": {
+                  "Tense=Past;VerbForm=Part": "hacido",
+                  "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin": "hace"
+                }
+              }
+            },
+            {
+              "id": "lexeme:decir",
+              "pos": "VERB",
+              "paradigm": {
+                "es-Latn/standard": [
+                  "dicho",
+                  "di",
+                  "dice"
+                ]
+              },
+              "regularised": {
+                "es-Latn/standard": {
+                  "Tense=Past;VerbForm=Part": "decido",
+                  "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin": "dece"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "phonemic"
+        ]
+      },
+      "note": "Another lexeme's regularised form is not the answer's lexeme built by rule: graded as a word grading does not know, as before."
+    },
+    {
+      "id": "grade/regularised/another-cell",
+      "op": "grade",
+      "args": {
+        "profile": "es-Latn/standard",
+        "accept": "Haz la tarea",
+        "answer": "Hacido la tarea",
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Tense=Past;VerbForm=Part",
+              "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin",
+              "Mood=Ind;Number=Sing;Person=3;Tense=Pres;VerbForm=Fin"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:part"
+              ],
+              [
+                "lexeme:imp",
+                "lexeme:2sg"
+              ],
+              [
+                "lexeme:pres",
+                "lexeme:3sg"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:hacer",
+              "pos": "VERB",
+              "paradigm": {
+                "es-Latn/standard": [
+                  "hecho",
+                  "haz",
+                  "hace"
+                ]
+              },
+              "regularised": {
+                "es-Latn/standard": {
+                  "Tense=Past;VerbForm=Part": "hacido",
+                  "Mood=Imp;Number=Sing;Person=2;VerbForm=Fin": "hace"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG",
+        "labels": [
+          "grammatical",
+          "regularised"
+        ]
+      },
+      "note": "The answer's lexeme built by the regular rule in another cell than the answer's (the participle hacido for the command haz): another form, and regularised."
     }
   ]
 }

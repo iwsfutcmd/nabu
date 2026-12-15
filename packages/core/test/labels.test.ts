@@ -15,6 +15,7 @@ import { compileAcceptSet, grade, lexiconKey, MISS_LABELS, type GradeOptions } f
 import { compileProfile, type CompiledProfile } from "../src/profile/compile.ts";
 import { compareByReading } from "../src/project/by-reading.ts";
 import { compileReadingProjection } from "../src/project/reading.ts";
+import { surfaceOf } from "../src/text/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const es = loadCourse("es");
@@ -45,9 +46,12 @@ describe("the order of grading, on the es course's own lexemes", () => {
   it("decides whose form by lexeme: esta is another lexeme of the course, está another form of estar's", () => {
     const words = spellingsIn(es, "es-Latn/standard");
     const profile = profileOf(es, "es-Latn/standard");
-    const lexemes = (w: string): readonly string[] => [...new Set((words.lexemes.get(lexiconKey(profile, w)) ?? []).map((f) => f.lexeme))];
+    const formsOf = (w: string) => words.lexemes.get(lexiconKey(profile, w)) ?? [];
+    // A word's own forms; a regularised one (estar built by the regular rule, ADR 0145) is known apart.
+    const lexemes = (w: string): readonly string[] => [...new Set(formsOf(w).filter((f) => f.regularised !== true).map((f) => f.lexeme))];
     expect(lexemes("está")).toContain("lexeme:estar");
     expect(lexemes("esta")).not.toContain("lexeme:estar");
+    expect(formsOf("esta").some((f) => f.lexeme === "lexeme:estar" && f.regularised === true)).toBe(true);
     expect(graded("Mami está aquí.", "Mami esta aquí")).toMatchObject({ verdict: "WRONG_WORD", labels: ["lexical", "phonemic"], notes: ["accent-word"] });
     expect(graded("Mami está aquí.", "Mami están aquí")).toMatchObject({ verdict: "WRONG", labels: ["grammatical", "phonemic"] });
   });
@@ -190,6 +194,32 @@ describe("a word the accepted answer leaves out is never credited (issue #4)", (
     expect(status("lexeme:yo")).toBe("given");
     expect(status("lexeme:español")).toBe("wrong");
     expect(status("lexeme:hablar")).toBe("right");
+  });
+});
+
+describe("a form built by the regular rule where the lexeme has its own (issue #5, ADR 0145)", () => {
+  it("is regularised, never another sound: decido for dicho, hacido for hecho", () => {
+    expect(esGrader.grade("es-Latn/standard", "Ya te he dicho que no", "Ya te he decido que no")).toMatchObject({ verdict: "WRONG_WORD", labels: ["regularised"] });
+    expect(esGrader.grade("es-Latn/standard", "¿Qué tú has hecho hoy?", "¿Qué tú has hacido hoy?")).toMatchObject({ verdict: "WRONG_WORD", labels: ["regularised"] });
+  });
+
+  it("a word that is a real form of some lexeme stays that: esta for está is another word, never estar built regularly", () => {
+    expect(lexemesById(es).get("lexeme:estar")?.regularised?.["es-Latn/standard"]).toBeDefined();
+    expect(esGrader.grade("es-Latn/standard", "Mami está aquí.", "Mami esta aquí")).toMatchObject({ labels: ["lexical", "phonemic"] });
+  });
+
+  it("credits the lexeme shown and the form missed", () => {
+    const s = allSentences(es).find((x) => surfaceOf(x.forms["es-Latn/standard"]?.text ?? { tokens: [] } as never).startsWith("¿Qué tú has hecho hoy?"));
+    const ex = s === undefined ? undefined : makeTranslateType({ course: es, rng: seededRng(1), introduced: [] }, s);
+    if (ex === undefined) throw new Error("es has ¿Qué tú has hecho hoy?");
+    const o = answer(ex, "¿Qué tú has hacido hoy?");
+    expect(o.labels).toEqual(["regularised"]);
+    const hecho = ex.canonical.tokens.find((t) => t.surface === "hecho");
+    const base = baseOf(hecho!)?.lexeme as string;
+    const credits = creditOf(ex, o, es.profiles, lexemesById(es));
+    const status = (part: string) => credits.find((c) => c.part === part && c.skill === "produce")?.status;
+    expect(status(base)).toBe("right");
+    for (const id of baseOf(hecho!)?.merged ?? []) if (ex.parts.includes(id)) expect(status(id), id).toBe("wrong");
   });
 });
 

@@ -1882,6 +1882,10 @@
       "message": "That would be the regular form; this one is its own.",
       "description": "Feedback, under the headline (ADR 0148): the learner built a form by the regular rule, but this word has an irregular form of its own (like 'goed' for 'went')."
     },
+    "feedback.label.regularised-pair": {
+      "message": "That would be the regular form; this word has its own: {$expected}, not {$answer}.",
+      "description": "Feedback, in place of feedback.label.regularised when the words are known (ADR 0148, issue #5): the learner built the word by the regular rule, but it has an irregular form of its own (like 'goed' for 'went'). {$expected} is the word's own form, which the right answer has, {$answer} the regular form the learner typed in its place; both are shown in the language being learned."
+    },
     "feedback.label.scope": {
       "message": "Right meaning, another way of speaking.",
       "description": "Feedback, under the headline (ADR 0148): the answer means the right thing but in another register or variety than the prompt asks for (a formal word for an informal one)."

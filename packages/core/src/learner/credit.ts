@@ -83,7 +83,8 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
 /**
  * What a typed answer shows of one word of the canonical answer, from its units' labels (ADR 0148):
  * `right` (matched, or a slip alone); `spelling` (orthographic alone: the right sound, the wrong
- * letter); `form` (grammatical without lexical: the right lexeme in another form); `scope` (another
+ * letter); `form` (grammatical or regularised without lexical: the right lexeme in another form, or in
+ * its form built by the regular rule where it has one of its own, ADR 0145); `scope` (another
  * register's word or form, read back as the lexemes that differ: ADR 0175); `absent` (an optional
  * word the accepted answer the alignment lines up with leaves out, [Yo] hablo answered hablo: the
  * learner had no reason to type it); else `wrong`.
@@ -141,7 +142,7 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
         ? "right"
         : labels.size > 0 && only(["orthographic"])
           ? "spelling"
-          : labels.has("grammatical") && !labels.has("lexical")
+          : (labels.has("grammatical") || labels.has("regularised")) && !labels.has("lexical")
             ? "form"
             : labels.has("scope") && !labels.has("lexical") && swap !== undefined
               ? "scope"
@@ -217,7 +218,8 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
           // character too: yue's is a leftover where the course has another character read alike).
           if (status === "spelling" && base !== undefined && leftover(base)) script.set(base, "wrong");
         } else if (status === "form" && base !== undefined) {
-          // The right lexeme in another form: the form's values, and what else the token writes, missed;
+          // The right lexeme in another form (or its form built by the regular rule: hacido for hecho, the form
+          // missed): the form's values, and what else the token writes, missed;
           // where the word is read back as lexemes (ADR 0159), only those the answer put another in place
           // of, and the values they bring that the typed ones do not (the stem and a prefix got right stay right).
           mark(base, "right");

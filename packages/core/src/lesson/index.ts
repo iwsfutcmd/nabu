@@ -105,7 +105,7 @@ export { doneOf, firstTriesOf, resume, type Done } from "./resume.ts";
 export { fnv1a, seededRng, type Rng } from "./rng.ts";
 export { promptLevel, type PromptLevel } from "./situations.ts";
 export { formCellAt, lexemeForms, type LexemeFormRow, type LexemeForms } from "./forms.ts";
-export { cellFeats, formsOfLexeme, lexemesOfToken, mergedIn, mixedOfLexeme, paradigmForms, paradigmRows, paradigmWords, principalParts, type ParadigmForm, type ParadigmRow, type ParadigmWord } from "./paradigms.ts";
+export { cellFeats, formsOfLexeme, lexemesOfToken, mergedIn, mixedOfLexeme, paradigmForms, paradigmRows, paradigmWords, principalParts, regularisedOfLexeme, type ParadigmForm, type ParadigmRow, type ParadigmWord } from "./paradigms.ts";
 export { answerReadingHidden, answerTextOf, asksOf, cardGloss, chosenWordOf, formsOf, gradeExercise, LEXEME_LISTENING, LISTENING, madeOf, makeListenSpeak, mergedParts, makePartsWhole, makeSpeakScored, makeToneIdentify, makeComposeGloss, makeLevelChange, levelCounterparts, makeTransform, makeWholeParts, promptOf, rubySchemeOf, skillOf, skills, SPEAKING, solutionOf, TEMPLATES, type MakeContext, type TemplateInfo, type TokenParts } from "./templates.ts";
 export { chosenTraditionKey, profileTraditions, readingTradition, readingTraditions, traditionKey } from "./traditions.ts";
 export { courseHomophones, homophoneScheme, homophoneTable, otherSpellings, type Homophones } from "./spellings.ts";

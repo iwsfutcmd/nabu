@@ -235,7 +235,7 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       typeof written === "object" && written !== null && !Array.isArray(written)
         ? new Map(Object.entries(written).map(([w, keys]): [string, LexemeForm[]] => [lexiconKey(set.profile, w), (Array.isArray(keys) ? keys : []).flatMap(lexemeForms)]))
         : undefined;
-    // A lexicon's paradigms (docs/rules-design.md, stage 4: { cells, lexemes: [{ id, pos, feats?, paradigm }] },
+    // A lexicon's paradigms (docs/rules-design.md, stage 4: { cells, lexemes: [{ id, pos, feats?, paradigm, regularised? }] },
     // as a bundle ships them): each form known in the profile's orthography as a token in its cell
     // would be, through the function grading on the device uses (`paradigmWords`).
     const paradigm = a["paradigm"];
@@ -244,9 +244,11 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       const stood = new Map([...(forms ?? new Map<string, readonly WordForm[]>())].map(([k, fs]) => [k, [...fs]]));
       const known = new Map([...(lexemes ?? new Map<string, readonly LexemeForm[]>())].map(([k, fs]) => [k, [...fs]]));
       for (const p of paradigmWords(paradigm as Pick<BundleLexicon, "cells" | "lexemes">, set.profile.id, (t) => set.profile.units(set.profile.normalize(t)).map((u) => lexiconKey(set.profile, u)))) {
+        known.set(p.key, [...(known.get(p.key) ?? []), p.written]);
+        // A regularised form (ADR 0145) is no word of the language: known only as whose form it would be, as on the device.
+        if (p.regularised === true) continue;
         words.add(p.key);
         stood.set(p.key, [...(stood.get(p.key) ?? []), p.form]);
-        known.set(p.key, [...(known.get(p.key) ?? []), p.written]);
       }
       lexicon = words;
       forms = stood;

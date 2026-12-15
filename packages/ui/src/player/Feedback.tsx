@@ -194,7 +194,7 @@ const HEADLINES: Readonly<Record<Verdict, MessageId>> = {
  * The labels whose line waits while the judge may still accept the answer (ADR 0148): a learner is
  * not told "another word" and then "right".
  */
-const HELD: ReadonlySet<MissLabel> = new Set<MissLabel>(["lexical", "grammatical", "scope", "order"]);
+const HELD: ReadonlySet<MissLabel> = new Set<MissLabel>(["lexical", "grammatical", "regularised", "scope", "order"]);
 
 /** One line of the feedback for a label of the miss (ADR 0148): the pairs of words it is about, expected then typed. */
 export interface LabelLine {
@@ -215,7 +215,7 @@ export interface LabelLine {
  *   or another word sounds otherwise as a matter of course (Azizman and Aziz, está and esta), so its
  *   pair is left out of the phonemic line, held or not, and the line goes where no pair is left.
  *   The right sound in another word's spelling is worth saying (caza for casa), and so is a slip;
- * - `held`: while the judge may still accept the answer, lexical, grammatical, scope and order wait.
+ * - `held`: while the judge may still accept the answer, lexical, grammatical, regularised, scope and order wait.
  */
 export const labelLines = (outcome: Outcome, shownNote: (note: string) => boolean, held: boolean): readonly LabelLine[] => {
   if (isCorrect(outcome.verdict)) return [];
