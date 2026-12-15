@@ -81,11 +81,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: في شي تاني غير هيدا؟
-      tokens: [{surface: في, lexeme: fi}, {surface: شي, lexeme: shi}, {surface: تاني, lexeme: tene}, {surface: غير, lexeme: ghayr}, {surface: هيدا, lexeme: hayda}]
+      tokens: [{surface: في, lexeme: fi}, {surface: شي, lexeme: shi}, {surface: تاني, lexemes: [{lexeme: tene, base: true}, {lexeme: ms}]}, {surface: غير, lexeme: ghayr}, {surface: هيدا, lexeme: hayda}]
       reverse: في شي تاني غير هيدا
     apc-Latn/arabizi:
       text: fi shi tene ghayr hayda?
-      tokens: [{surface: fi, lexeme: fi}, {surface: shi, lexeme: shi}, {surface: tene, lexeme: tene}, {surface: ghayr, lexeme: ghayr}, {surface: hayda, lexeme: hayda}]
+      tokens: [{surface: fi, lexeme: fi}, {surface: shi, lexeme: shi}, {surface: tene, lexemes: [{lexeme: tene, base: true}, {lexeme: ms}]}, {surface: ghayr, lexeme: ghayr}, {surface: hayda, lexeme: hayda}]
       reverse: fi shi tene ghayr hayda
   translations:
     en: |-
@@ -275,11 +275,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شو حلو هالبيت!
-      tokens: [{surface: شو, lexeme: shu}, {surface: حلو, lexeme: 7elo}, {surface: هالبيت, lexemes: [{lexeme: hal, surface: هال, n: 3, head: 4, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: شو, lexeme: shu}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}, {surface: هالبيت, lexemes: [{lexeme: hal, surface: هال, n: 3, head: 4, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 4}, {lexeme: sg}]}]
       reverse: شو حلو هالبيت
     apc-Latn/arabizi:
       text: shu 7elo hal bet!
-      tokens: [{surface: shu, lexeme: shu}, {surface: 7elo, lexeme: 7elo}, {surface: hal, lexeme: hal, n: 3, head: 4, rel: det}, {surface: bet, lexemes: [{lexeme: bet, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: shu, lexeme: shu}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}, {surface: hal, lexeme: hal, n: 3, head: 4, rel: det}, {surface: bet, lexemes: [{lexeme: bet, base: true, n: 4}, {lexeme: sg}]}]
       reverse: shu 7elo hal bet
   translations:
     en: |-
@@ -306,12 +306,12 @@ sentences:
     apc-Arab/standard:
       text: البيت قديشه كبير!
       tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 2}, {lexeme: sg}]}, {surface: قديشه, lexemes: [{lexeme: 2addesh,
-              surface: قديش, base: true}, {lexeme: poss-3ms, surface: ه}]}, {surface: كبير, lexeme: kbir}]
+              surface: قديش, base: true}, {lexeme: poss-3ms, surface: ه}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}]
       reverse: البيت قديشه كبير
     apc-Latn/arabizi:
       text: el bet 2addesho kbir!
       tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bet, lexemes: [{lexeme: bet, base: true, n: 2}, {lexeme: sg}]}, {surface: 2addesho, lexemes: [{lexeme: 2addesh, surface: 2addesh, base: true},
-            {lexeme: poss-3ms, surface: o}]}, {surface: kbir, lexeme: kbir}]
+            {lexeme: poss-3ms, surface: o}]}, {surface: kbir, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}]
       reverse: el bet 2addesho kbir
   translations:
     en: |-

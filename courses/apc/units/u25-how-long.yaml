@@ -36,12 +36,12 @@ sentences:
     apc-Arab/standard:
       text: صارلها سنتين عم تدرس عربي.
       tokens: [{surface: صارلها, lexemes: [{lexeme: sar, surface: صار, base: true}, {lexeme: perf-3ms}, {lexeme: la-3fs, surface: لها}]}, {surface: سنتين, lexemes: [
-            {lexeme: sene, surface: سنت, base: true, feats: {Number: Sing}}, {lexeme: dual, surface: ين}]}, {surface: عم, lexeme: 3am}, {surface: تدرس, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: daras, base: true}]}, {surface: عربي, lexeme: 3arabe}]
+            {lexeme: sene, surface: سنت, base: true, feats: {Number: Sing}}, {lexeme: dual, surface: ين}]}, {surface: عم, lexeme: 3am}, {surface: تدرس, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: daras, base: true}]}, {surface: عربي, lexemes: [{lexeme: 3arabe, base: true}, {lexeme: sg}]}]
       reverse: صارلها سنتين عم تدرس عربي
     apc-Latn/arabizi:
       text: sarla sinten 3am tedros 3arabe.
       tokens: [{surface: sarla, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-3fs, surface: la}]}, {surface: sinten, lexemes: [
-            {lexeme: sene, surface: sint, base: true, feats: {Number: Sing}}, {lexeme: dual, surface: en}]}, {surface: 3am, lexeme: 3am}, {surface: tedros, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: daras, base: true}]}, {surface: 3arabe, lexeme: 3arabe}]
+            {lexeme: sene, surface: sint, base: true, feats: {Number: Sing}}, {lexeme: dual, surface: en}]}, {surface: 3am, lexeme: 3am}, {surface: tedros, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: daras, base: true}]}, {surface: 3arabe, lexemes: [{lexeme: 3arabe, base: true}, {lexeme: sg}]}]
       reverse: sarla sinten 3am tedros 3arabe
   translations:
     en: She('s| has) been studying Arabic (for|) two years.
@@ -305,11 +305,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شي مرّة زرت بيروت؟
-      tokens: [{surface: شي, lexeme: shi}, {surface: مرّة, lexeme: marra}, {surface: زرت, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-2ms}]}, {surface: بيروت, lexeme: beirut}]
+      tokens: [{surface: شي, lexeme: shi}, {surface: مرّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: زرت, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-2ms}]}, {surface: بيروت, lexeme: beirut}]
       reverse: شي مرّة زرت بيروت
     apc-Latn/arabizi:
       text: shi marra zert Beirut?
-      tokens: [{surface: shi, lexeme: shi}, {surface: marra, lexeme: marra}, {surface: zert, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-2ms}]}, {surface: Beirut, lexeme: beirut}]
+      tokens: [{surface: shi, lexeme: shi}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: zert, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-2ms}]}, {surface: Beirut, lexeme: beirut}]
       reverse: shi marra zert Beirut
   translations:
     en: Have you ever (been to|visited) Beirut?
@@ -320,11 +320,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: ولا مرّة زرت بيروت.
-      tokens: [{surface: ولا, lexeme: wala}, {surface: مرّة, lexeme: marra}, {surface: زرت, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-1sg}]}, {surface: بيروت, lexeme: beirut}]
+      tokens: [{surface: ولا, lexeme: wala}, {surface: مرّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: زرت, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-1sg}]}, {surface: بيروت, lexeme: beirut}]
       reverse: ولا مرّة زرت بيروت
     apc-Latn/arabizi:
       text: wala marra zert Beirut.
-      tokens: [{surface: wala, lexeme: wala}, {surface: marra, lexeme: marra}, {surface: zert, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-1sg}]}, {surface: Beirut, lexeme: beirut}]
+      tokens: [{surface: wala, lexeme: wala}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: zert, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-1sg}]}, {surface: Beirut, lexeme: beirut}]
       reverse: wala marra zert Beirut
   translations:
     en: I('ve| have) never (been to|visited) Beirut.
@@ -351,11 +351,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شي مرّة أكلتي كبة؟
-      tokens: [{surface: شي, lexeme: shi}, {surface: مرّة, lexeme: marra}, {surface: أكلتي, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2fs}]}, {surface: كبة, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: شي, lexeme: shi}, {surface: مرّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: أكلتي, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2fs}]}, {surface: كبة, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}]
       reverse: شي مرّة أكلتي كبة
     apc-Latn/arabizi:
       text: shi marra akalti kebbe?
-      tokens: [{surface: shi, lexeme: shi}, {surface: marra, lexeme: marra}, {surface: akalti, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2fs}]}, {surface: kebbe, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: shi, lexeme: shi}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: akalti, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2fs}]}, {surface: kebbe, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}]
       reverse: shi marra akalti kebbe
   translations:
     en: Have you ever (eaten|had) kibbeh?
@@ -366,11 +366,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: ولا مرّة أكلت كبة.
-      tokens: [{surface: ولا, lexeme: wala}, {surface: مرّة, lexeme: marra}, {surface: أكلت, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: كبة, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: ولا, lexeme: wala}, {surface: مرّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: أكلت, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: كبة, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}]
       reverse: ولا مرّة أكلت كبة
     apc-Latn/arabizi:
       text: wala marra akalt kebbe.
-      tokens: [{surface: wala, lexeme: wala}, {surface: marra, lexeme: marra}, {surface: akalt, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: kebbe, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: wala, lexeme: wala}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: akalt, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: kebbe, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}]
       reverse: wala marra akalt kebbe
   translations:
     en: I('ve| have) never (eaten|had) kibbeh.
@@ -518,11 +518,11 @@ stories:
       forms:
         apc-Arab/standard:
           text: مَعْليش. شي مَرَّة أَكَلْتي بْهَالمَطْعَم؟
-          tokens: [{surface: مَعْليش, lexeme: ma3lesh}, {surface: شي, lexeme: shi}, {surface: مَرَّة, lexeme: marra}, {surface: أَكَلْتي, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2fs}]},
+          tokens: [{surface: مَعْليش, lexeme: ma3lesh}, {surface: شي, lexeme: shi}, {surface: مَرَّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: أَكَلْتي, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2fs}]},
             {surface: بْهَالمَطْعَم, lexemes: [{lexeme: b, surface: بْ, n: 5, head: 7, rel: case}, {lexeme: hal, surface: هَال, n: 6, head: 7, rel: det}, {lexeme: mat3am, surface: مَطْعَم, base: true, n: 7}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: ma3lesh. shi marra akalti b hal mat3am?
-          tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: shi, lexeme: shi}, {surface: marra, lexeme: marra}, {surface: akalti, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2fs}]},
+          tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: shi, lexeme: shi}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: akalti, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2fs}]},
             {surface: b, lexeme: b, n: 5, head: 7, rel: case}, {surface: hal, lexeme: hal, n: 6, head: 7, rel: det}, {surface: mat3am, lexemes: [{lexeme: mat3am, base: true, n: 7}, {lexeme: sg}]}]
       translations:
         en: Never mind. Have you ever eaten at this restaurant?
@@ -531,10 +531,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: لأ، وَلا مَرَّة. وإِنْتَ؟
-          tokens: [{surface: لأ, lexeme: la2}, {surface: وَلا, lexeme: wala}, {surface: مَرَّة, lexeme: marra}, {surface: وإِنْتَ, lexemes: [{lexeme: w, surface: و}, {lexeme: enta, surface: إِنْتَ, base: true}]}]
+          tokens: [{surface: لأ, lexeme: la2}, {surface: وَلا, lexeme: wala}, {surface: مَرَّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: وإِنْتَ, lexemes: [{lexeme: w, surface: و}, {lexeme: enta, surface: إِنْتَ, base: true}]}]
         apc-Latn/arabizi:
           text: la2, wala marra. w enta?
-          tokens: [{surface: la2, lexeme: la2}, {surface: wala, lexeme: wala}, {surface: marra, lexeme: marra}, {surface: w, lexeme: w}, {surface: enta, lexeme: enta}]
+          tokens: [{surface: la2, lexeme: la2}, {surface: wala, lexeme: wala}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: enta, lexeme: enta}]
       translations:
         en: No, never. And you?
   - line:
@@ -543,12 +543,12 @@ stories:
         apc-Arab/standard:
           text: أَكَلِت هون مَرّْتين. الأَكِل كْتير طَيِّب.
           tokens: [{surface: أَكَلِت, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: هون, lexeme: hon}, {surface: مَرّْتين, lexemes: [{lexeme: marra, surface: مَرّْت, base: true,
-                  feats: {Number: Sing}}, {lexeme: dual, surface: ين}]}, {surface: الأَكِل, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: akl, surface: أَكِل, base: true, n: 6}, {lexeme: sg}]}, {surface: كْتير, lexeme: ktir}, {surface: طَيِّب, lexeme: tayyeb}]
+                  feats: {Number: Sing}}, {lexeme: dual, surface: ين}]}, {surface: الأَكِل, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: akl, surface: أَكِل, base: true, n: 6}, {lexeme: sg}]}, {surface: كْتير, lexeme: ktir}, {surface: طَيِّب, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: ms}]}]
         apc-Latn/arabizi:
           text: akalt hon marrten. el akl ktir tayyeb.
           tokens: [{surface: akalt, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: hon, lexeme: hon}, {surface: marrten, lexemes: [{lexeme: marra, surface: marrt, base: true,
                   feats: {Number: Sing}}, {lexeme: dual, surface: en}]}, {surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: akl, lexemes: [{lexeme: akl, base: true, n: 6}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir},
-            {surface: tayyeb, lexeme: tayyeb}]
+            {surface: tayyeb, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: ms}]}]
       translations:
         en: I've eaten here twice. The food is very good.
   - choose:

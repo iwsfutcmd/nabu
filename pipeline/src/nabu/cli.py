@@ -1,4 +1,7 @@
-"""The `nabu` command line. Phase 0 ships only `validate`; `build` arrives in Phase 2."""
+"""The `nabu` command line: `build` compiles courses into bundles and `lints` lists the compiler's
+checks; the other commands write or check what courses are made of (readings, forms, gates, composed
+sentences, audio, corrections, sign-offs, references, speech scoring). `uv run nabu --help` lists
+them all."""
 
 from __future__ import annotations
 
@@ -715,6 +718,60 @@ def variants_command(
     count = sum(len(t) for _, t in compiled.variants_missing.values())
     verb = "added" if write else "missing"
     typer.echo(f"{count} variants {verb} in {len(compiled.variants_missing)} sentences")
+
+
+@app.command("parity")
+def parity_command(
+    courses: Annotated[
+        list[Path] | None,
+        typer.Argument(
+            exists=True,
+            help="Course directories, or a directory of courses; default: every course.",
+        ),
+    ] = None,
+    write: Annotated[
+        bool,
+        typer.Option(
+            "--write",
+            help="Write the reports into the record (docs/parity/record.json), replacing"
+            " those courses'.",
+        ),
+    ] = False,
+) -> None:
+    """Each course against chg's level (issue #31, epic #30): its stages R (rules ready for
+    gates), P (the phrase merge), C (composed sentences), G (gate pools) and T (tracks), with
+    their numbers, read off the compiler's own work (nabu.parity). With --write the record,
+    docs/parity/record.json, takes them: the test (tests/test_parity.py) fails while a course's
+    report differs from it. Each course compiles; all fifteen take some minutes."""
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.corecli import CoreCli
+    from nabu.parity import RECORD, format_report, parity, read_record, write_record
+
+    paths = _course_paths(courses or [REPO / "courses"])
+    profiles = load_profiles()
+    analyzers = analyzers_by_tool()
+    reports: dict[str, Any] = {}
+    failed = False
+    with CoreCli() as cli:
+        for course in paths:
+            diags, compiled = compile_course(course, cli, profiles, analyzers, audio=False)
+            if compiled is None:
+                for d in diags.sorted():
+                    typer.echo(d.format(), err=True)
+                typer.echo(f"✗ {course} does not compile", err=True)
+                failed = True
+                continue
+            reports[compiled.course.id] = parity(compiled, diags, cli)
+            for line in format_report(compiled.course.id, reports[compiled.course.id]):
+                typer.echo(line)
+    if write:
+        if failed:
+            typer.echo("✗ the record is left as it is: a course does not compile", err=True)
+        else:
+            write_record({**read_record(), **reports})
+            typer.echo(f"✓ {RECORD.relative_to(REPO)}: {', '.join(sorted(reports))}")
+    raise typer.Exit(code=1 if failed else 0)
 
 
 @app.command("calibration")

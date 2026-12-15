@@ -17,7 +17,11 @@ class CoreCliError(RuntimeError):
 
 
 #: The longest core-cli may take over one request (a batch included) before the compiler gives up
-#: on it: far beyond any request's time, far short of a CI job's.
+#: on it: far beyond any request's time, far short of a CI job's. Measured 2026-12-15 (issue #111),
+#: every course built with --check on 4 cores: the slowest answer was chg's batch of 732 `paradigm`
+#: requests, 26.7 s (52.8 s for its batch of 2,939 `phrase-variants` and `realise-phrase` with the
+#: API's tests running beside it); then chg's other paradigm, phrase-puts and find-heads batches
+#: (6-13 s), es's paradigm batch 4.7 s, and no single request over 1.7 s. 600 s is over 10x that.
 ANSWER_TIMEOUT = 600.0
 
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nabu.invalid/schemas/v0/bundle.schema.json",
   "title": "BundleManifest",
-  "description": "A compiled course bundle (docs/migration-design.md, deliverable 3), format version 3: it has lexemes, feature values and rules where a bundle of format 1 had KCs, its tokens list the lexemes they write, and the compiler writes it from a language's lexicon and a course's sources.",
+  "description": "A compiled course bundle (docs/migration-design.md, deliverable 3), of the format its `formatVersion` names (that field lists what each format added): it has lexemes, feature values and rules where a bundle of format 1 had KCs, its tokens list the lexemes they write, and the compiler writes it from a language's lexicon and a course's sources.",
   "type": "object",
   "required": ["formatVersion", "id", "course", "target", "orthographies", "support", "lexicon", "versions", "files", "credits", "units", "licenses", "provenance"],
   "additionalProperties": false,

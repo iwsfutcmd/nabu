@@ -81,13 +81,13 @@ sentences:
     apc-Arab/standard:
       text: البنت يلي عم تلعب هي بنت خيي.
       tokens: [{surface: البنت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bent, surface: بنت, base: true, n: 2}, {lexeme: sg}]}, {surface: يلي, lexeme: yalli}, {surface: عم,
-          lexeme: 3am}, {surface: تلعب, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: le3eb, base: true}]}, {surface: هي, lexeme: hiyye}, {surface: بنت, lexeme: bent}, {surface: خيي,
-          lexemes: [{lexeme: khayy, surface: خي, base: true}, {lexeme: poss-1sg, surface: ي}]}]
+          lexeme: 3am}, {surface: تلعب, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: le3eb, base: true}]}, {surface: هي, lexeme: hiyye}, {surface: بنت, lexemes: [{lexeme: bent, base: true}, {lexeme: sg}]}, {surface: خيي,
+          lexemes: [{lexeme: khayy, surface: خي, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}]
       reverse: البنت يلي عم تلعب هي بنت خيي
     apc-Latn/arabizi:
       text: el bent yalli 3am tel3ab hiyye bent khayyi.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bent, lexemes: [{lexeme: bent, base: true, n: 2}, {lexeme: sg}]}, {surface: yalli, lexeme: yalli}, {surface: 3am, lexeme: 3am}, {surface: tel3ab, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: le3eb, base: true}]}, {surface: hiyye, lexeme: hiyye}, {surface: bent, lexeme: bent}, {surface: khayyi, lexemes: [{lexeme: khayy,
-              surface: khayy, base: true}, {lexeme: poss-1sg, surface: i}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bent, lexemes: [{lexeme: bent, base: true, n: 2}, {lexeme: sg}]}, {surface: yalli, lexeme: yalli}, {surface: 3am, lexeme: 3am}, {surface: tel3ab, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: le3eb, base: true}]}, {surface: hiyye, lexeme: hiyye}, {surface: bent, lexemes: [{lexeme: bent, base: true}, {lexeme: sg}]}, {surface: khayyi, lexemes: [{lexeme: khayy,
+              surface: khayy, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}]
       reverse: el bent yalli 3am tel3ab hiyye bent khayyi
   translations:
     en: |-
@@ -180,11 +180,11 @@ sentences:
     apc-Arab/standard:
       text: الأكل يلي طبخته إمي طيّب كتير.
       tokens: [{surface: الأكل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: akl, surface: أكل, base: true, n: 2}, {lexeme: sg}]}, {surface: يلي, lexeme: yalli}, {surface: طبخته, lexemes: [{lexeme: tabakh, surface: طبخت, base: true}, {lexeme: perf-3fs}, {lexeme: obj-3ms, surface: ه}]}, {surface: إمي, lexemes: [{lexeme: emm, surface: إم,
-              base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: طيّب, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: ms}]}, {surface: كتير, lexeme: ktir}]
+              base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: طيّب, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: ms}]}, {surface: كتير, lexeme: ktir}]
       reverse: الأكل يلي طبخته إمي طيّب كتير
     apc-Latn/arabizi:
       text: el akl yalli tabkheto emmi tayyeb ktir.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: akl, lexemes: [{lexeme: akl, base: true, n: 2}, {lexeme: sg}]}, {surface: yalli, lexeme: yalli}, {surface: tabkheto, lexemes: [{lexeme: tabakh, surface: tabkhet, base: true}, {lexeme: perf-3fs}, {lexeme: obj-3ms, surface: o}]}, {surface: emmi, lexemes: [{lexeme: emm, surface: emm, base: true},
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: akl, lexemes: [{lexeme: akl, base: true, n: 2}, {lexeme: sg}]}, {surface: yalli, lexeme: yalli}, {surface: tabkheto, lexemes: [{lexeme: tabakh, surface: tabkhet, base: true}, {lexeme: perf-3fs}, {lexeme: obj-3ms, surface: o}]}, {surface: emmi, lexemes: [{lexeme: emm, surface: emm, base: true}, {lexeme: sg},
             {lexeme: poss-1sg, surface: i}]}, {surface: tayyeb, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: ms}]}, {surface: ktir, lexeme: ktir}]
       reverse: el akl yalli tabkheto emmi tayyeb ktir
   translations:
@@ -227,11 +227,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هيدا بيت جدّو.
-      tokens: [{surface: هيدا, lexeme: hayda}, {surface: بيت, lexeme: bet}, {surface: جدّو, lexeme: jeddo}]
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: بيت, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: جدّو, lexemes: [{lexeme: jeddo, base: true}, {lexeme: sg}]}]
       reverse: هيدا بيت جدّو
     apc-Latn/arabizi:
       text: hayda bet jeddo.
-      tokens: [{surface: hayda, lexeme: hayda}, {surface: bet, lexeme: bet}, {surface: jeddo, lexeme: jeddo}]
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: jeddo, lexemes: [{lexeme: jeddo, base: true}, {lexeme: sg}]}]
       reverse: hayda bet jeddo
   translations:
     en: (This is|This's|That's|That is) (grandpa's|grandad's|grandfather's|my grandpa's|my grandfather's) house.
@@ -240,11 +240,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شو اسم المعلم؟
-      tokens: [{surface: شو, lexeme: shu}, {surface: اسم, lexeme: esm}, {surface: المعلم, lexemes: [{lexeme: el, surface: ال, n: 3, head: 4, rel: det}, {lexeme: m3allem, surface: معلم, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: شو, lexeme: shu}, {surface: اسم, lexemes: [{lexeme: esm, base: true}, {lexeme: sg}]}, {surface: المعلم, lexemes: [{lexeme: el, surface: ال, n: 3, head: 4, rel: det}, {lexeme: m3allem, surface: معلم, base: true, n: 4}, {lexeme: sg}]}]
       reverse: شو اسم المعلم
     apc-Latn/arabizi:
       text: shu esm el m3allem?
-      tokens: [{surface: shu, lexeme: shu}, {surface: esm, lexeme: esm}, {surface: el, lexeme: el, n: 3, head: 4, rel: det}, {surface: m3allem, lexemes: [{lexeme: m3allem, base: true, n: 4}, {lexeme: ms}]}]
+      tokens: [{surface: shu, lexeme: shu}, {surface: esm, lexemes: [{lexeme: esm, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el, n: 3, head: 4, rel: det}, {surface: m3allem, lexemes: [{lexeme: m3allem, base: true, n: 4}, {lexeme: ms}]}]
       reverse: shu esm el m3allem
   translations:
     en: |-
@@ -255,11 +255,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: كتاب مايا عالطاولة.
-      tokens: [{surface: كتاب, lexeme: ktab}, {surface: مايا, lexeme: maya}, {surface: عالطاولة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: tawle, surface: طاولة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: كتاب, lexemes: [{lexeme: ktab, base: true}, {lexeme: sg}]}, {surface: مايا, lexeme: maya}, {surface: عالطاولة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: tawle, surface: طاولة, base: true, n: 5}, {lexeme: sg}]}]
       reverse: كتاب مايا عالطاولة
     apc-Latn/arabizi:
       text: ktab Maya 3al tawle.
-      tokens: [{surface: ktab, lexeme: ktab}, {surface: Maya, lexeme: maya}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, n: 3, head: 5, rel: case, base: true}, {lexeme: el, surface: l, n: 4, head: 5,
+      tokens: [{surface: ktab, lexemes: [{lexeme: ktab, base: true}, {lexeme: sg}]}, {surface: Maya, lexeme: maya}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, n: 3, head: 5, rel: case, base: true}, {lexeme: el, surface: l, n: 4, head: 5,
               rel: det}]}, {surface: tawle, lexemes: [{lexeme: tawle, base: true, n: 5}, {lexeme: sg}]}]
       reverse: ktab Maya 3al tawle
   translations:
@@ -269,12 +269,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: بيت خيي ببيروت.
-      tokens: [{surface: بيت, lexeme: bet}, {surface: خيي, lexemes: [{lexeme: khayy, surface: خي, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب, n: 4,
+      tokens: [{surface: بيت, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: خيي, lexemes: [{lexeme: khayy, surface: خي, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب, n: 4,
               head: 5, rel: case}, {lexeme: beirut, surface: بيروت, base: true, n: 5}]}]
       reverse: بيت خيي ببيروت
     apc-Latn/arabizi:
       text: bet khayyi b Beirut.
-      tokens: [{surface: bet, lexeme: bet}, {surface: khayyi, lexemes: [{lexeme: khayy, surface: khayy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: b, lexeme: b, n: 4, head: 5, rel: case},
+      tokens: [{surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: khayyi, lexemes: [{lexeme: khayy, surface: khayy, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: b, lexeme: b, n: 4, head: 5, rel: case},
         {surface: Beirut, lexeme: beirut, n: 5}]
       reverse: bet khayyi b Beirut
   translations:
@@ -297,11 +297,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إبن الجيران مهندس.
-      tokens: [{surface: إبن, lexeme: ebn}, {surface: الجيران, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: jiren, surface: جيران, base: true, n: 3}, {lexeme: pl.noun}]}, {surface: مهندس, lexemes: [{lexeme: mhandes, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: إبن, lexemes: [{lexeme: ebn, base: true}, {lexeme: sg}]}, {surface: الجيران, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: jiren, surface: جيران, base: true, n: 3}, {lexeme: pl.noun}]}, {surface: مهندس, lexemes: [{lexeme: mhandes, base: true}, {lexeme: ms}]}]
       reverse: إبن الجيران مهندس
     apc-Latn/arabizi:
       text: ebn el jiren mhandes.
-      tokens: [{surface: ebn, lexeme: ebn}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: jiren, lexemes: [{lexeme: jiren, base: true, n: 3}, {lexeme: pl.noun}]}, {surface: mhandes, lexemes: [{lexeme: mhandes, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: ebn, lexemes: [{lexeme: ebn, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: jiren, lexemes: [{lexeme: jiren, base: true, n: 3}, {lexeme: pl.noun}]}, {surface: mhandes, lexemes: [{lexeme: mhandes, base: true}, {lexeme: ms}]}]
       reverse: ebn el jiren mhandes
   translations:
     en: The (neighbours'|neighbors') son is an engineer.
@@ -312,11 +312,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شو اسم بيكن؟
-      tokens: [{surface: شو, lexeme: shu}, {surface: اسم, lexeme: esm}, {surface: بيكن, lexemes: [{lexeme: bayy, surface: بي, base: true}, {lexeme: poss-2pl, surface: كن}]}]
+      tokens: [{surface: شو, lexeme: shu}, {surface: اسم, lexemes: [{lexeme: esm, base: true}, {lexeme: sg}]}, {surface: بيكن, lexemes: [{lexeme: bayy, surface: بي, base: true}, {lexeme: sg}, {lexeme: poss-2pl, surface: كن}]}]
       reverse: شو اسم بيكن
     apc-Latn/arabizi:
       text: shu esm bayykon?
-      tokens: [{surface: shu, lexeme: shu}, {surface: esm, lexeme: esm}, {surface: bayykon, lexemes: [{lexeme: bayy, surface: bayy, base: true}, {lexeme: poss-2pl, surface: kon}]}]
+      tokens: [{surface: shu, lexeme: shu}, {surface: esm, lexemes: [{lexeme: esm, base: true}, {lexeme: sg}]}, {surface: bayykon, lexemes: [{lexeme: bayy, surface: bayy, base: true}, {lexeme: sg}, {lexeme: poss-2pl, surface: kon}]}]
       reverse: shu esm bayykon
   translations:
     en: What('s| is) your (father's|dad's) name?
@@ -387,11 +387,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أنا وإختي ساكنين بنفس البناية.
-      tokens: [{surface: أنا, lexeme: ana}, {surface: وإختي, lexemes: [{lexeme: w, surface: و}, {lexeme: ekht, surface: إخت, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: ساكنين, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: بنفس, lexemes: [{lexeme: b, surface: ب, n: 6, head: 7, rel: case}, {lexeme: nafs, surface: نفس, base: true, n: 7}]}, {surface: البناية, lexemes: [ {lexeme: el, surface: ال, n: 8, head: 9, rel: det}, {lexeme: bineye, surface: بناية, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: أنا, lexeme: ana}, {surface: وإختي, lexemes: [{lexeme: w, surface: و}, {lexeme: ekht, surface: إخت, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: ساكنين, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: بنفس, lexemes: [{lexeme: b, surface: ب, n: 6, head: 7, rel: case}, {lexeme: nafs, surface: نفس, base: true, n: 7}]}, {surface: البناية, lexemes: [ {lexeme: el, surface: ال, n: 8, head: 9, rel: det}, {lexeme: bineye, surface: بناية, base: true, n: 9}, {lexeme: sg}]}]
       reverse: '[أنا] وإختي ساكنين بنفس البناية'
     apc-Latn/arabizi:
       text: ana w ekhti seknin b nafs el bineye.
-      tokens: [{surface: ana, lexeme: ana}, {surface: w, lexeme: w}, {surface: ekhti, lexemes: [{lexeme: ekht, surface: ekht, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: seknin, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: b, lexeme: b, n: 6, head: 7, rel: case}, {surface: nafs, lexeme: nafs, n: 7}, {surface: el, lexeme: el, n: 8, head: 9, rel: det}, {surface: bineye, lexemes: [{lexeme: bineye, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: ana, lexeme: ana}, {surface: w, lexeme: w}, {surface: ekhti, lexemes: [{lexeme: ekht, surface: ekht, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: seknin, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: b, lexeme: b, n: 6, head: 7, rel: case}, {surface: nafs, lexeme: nafs, n: 7}, {surface: el, lexeme: el, n: 8, head: 9, rel: det}, {surface: bineye, lexemes: [{lexeme: bineye, base: true, n: 9}, {lexeme: sg}]}]
       reverse: '[ana] w ekhti seknin b nafs el bineye'
   translations:
     en: |-
@@ -402,12 +402,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: كلّ يوم نفس الشي!
-      tokens: [{surface: كلّ, lexeme: kell}, {surface: يوم, lexeme: yom}, {surface: نفس, lexeme: nafs}, {surface: الشي, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: shi, surface: شي,
+      tokens: [{surface: كلّ, lexeme: kell}, {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: نفس, lexeme: nafs}, {surface: الشي, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: shi, surface: شي,
               base: true, n: 5}]}]
       reverse: كلّ يوم نفس الشي
     apc-Latn/arabizi:
       text: kell yom nafs el shi!
-      tokens: [{surface: kell, lexeme: kell}, {surface: yom, lexeme: yom}, {surface: nafs, lexeme: nafs}, {surface: el, lexeme: el, n: 4, head: 5, rel: det}, {surface: shi, lexeme: shi, n: 5}]
+      tokens: [{surface: kell, lexeme: kell}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: nafs, lexeme: nafs}, {surface: el, lexeme: el, n: 4, head: 5, rel: det}, {surface: shi, lexeme: shi, n: 5}]
       reverse: kell yom nafs el shi
   translations:
     en: |-
@@ -474,10 +474,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: هِيّ مَرْتُه. هِيّ بْتِشْتِغِل بِالمَدْرَسِة.
-          tokens: [{surface: هِيّ, lexeme: hiyye}, {surface: مَرْتُه, lexemes: [{lexeme: mara, surface: مَرْتُ, base: true}, {lexeme: poss-3ms, surface: ه}]}, {surface: هِيّ, lexeme: hiyye}, {surface: بْتِشْتِغِل, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: eshteghel, base: true}]}, {surface: بِالمَدْرَسِة, lexemes: [{lexeme: b, surface: بِ, n: 6, head: 8, rel: case}, {lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: madrase, surface: مَدْرَسِة, base: true, n: 8}, {lexeme: sg}]}]
+          tokens: [{surface: هِيّ, lexeme: hiyye}, {surface: مَرْتُه, lexemes: [{lexeme: mara, surface: مَرْتُ, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}]}, {surface: هِيّ, lexeme: hiyye}, {surface: بْتِشْتِغِل, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: eshteghel, base: true}]}, {surface: بِالمَدْرَسِة, lexemes: [{lexeme: b, surface: بِ, n: 6, head: 8, rel: case}, {lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: madrase, surface: مَدْرَسِة, base: true, n: 8}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: hiyye marto. hiyye bteshteghel bel madrase.
-          tokens: [{surface: hiyye, lexeme: hiyye}, {surface: marto, lexemes: [{lexeme: mara, surface: mart, base: true}, {lexeme: poss-3ms, surface: o}]}, {surface: hiyye, lexeme: hiyye}, {surface: bteshteghel, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: eshteghel, base: true}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, n: 6, head: 8, rel: case, base: true}, {lexeme: el,
+          tokens: [{surface: hiyye, lexeme: hiyye}, {surface: marto, lexemes: [{lexeme: mara, surface: mart, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: o}]}, {surface: hiyye, lexeme: hiyye}, {surface: bteshteghel, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: eshteghel, base: true}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, n: 6, head: 8, rel: case, base: true}, {lexeme: el,
                   surface: el, n: 7, head: 8, rel: det}]}, {surface: madrase, lexemes: [{lexeme: madrase, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: She's his wife. She works at the school.
@@ -499,11 +499,11 @@ stories:
       forms:
         apc-Arab/standard:
           text: بِنْتي بْهَيدي المَدْرَسِة!
-          tokens: [{surface: بِنْتي, lexemes: [{lexeme: bent, surface: بِنْت, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: بْهَيدي, lexemes: [{lexeme: b, surface: بْ, n: 3, head: 4, rel: case},
+          tokens: [{surface: بِنْتي, lexemes: [{lexeme: bent, surface: بِنْت, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: بْهَيدي, lexemes: [{lexeme: b, surface: بْ, n: 3, head: 4, rel: case},
                 {lexeme: hayde, surface: هَيدي, base: true, n: 4}]}, {surface: المَدْرَسِة, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: madrase, surface: مَدْرَسِة, base: true, n: 6}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: benti b hayde el madrase!
-          tokens: [{surface: benti, lexemes: [{lexeme: bent, surface: bent, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: b, lexeme: b, n: 3, head: 4, rel: case}, {surface: hayde, lexeme: hayde,
+          tokens: [{surface: benti, lexemes: [{lexeme: bent, surface: bent, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: b, lexeme: b, n: 3, head: 4, rel: case}, {surface: hayde, lexeme: hayde,
               n: 4}, {surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: madrase, lexemes: [{lexeme: madrase, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: My daughter's at that school!

@@ -94,3 +94,14 @@ Clips are copied content-addressed into the bundle (role `audio`), with `audio/i
   `nabu audio generate`; the gate does the rest.
 - `speech` is an optional dependency group (CPU PyTorch, transformers, faster-whisper, Piper):
   heavy, and only `nabu audio` needs it.
+
+## Note, 2026-12-15: the voices the courses use
+
+The decision stands (one provider interface, committed clips, the round trip), but what it says of Piper and MMS-TTS
+is a record of 2026-11-03. Four fixture courses now speak with Piper: fa (Mana-Persian-Piper, MIT, trained on CC0
+data; ADR 0065), hbo (Arabic `ar_JO-kareem-medium` given Tiberian IPA, MIT; ADR 0089), grc (Greek
+`el_GR-rapunzelina-low` given Attic IPA, CC-BY-NC-SA-4.0, rated bad, so no clip ships; ADR 0087, 0091) and sk
+(`sk_SK-lili-medium`, CC-BY-4.0; ADR 0155). jv speaks with MMS-TTS's Javanese after all (ADR 0174, the owner's choice
+of 2026-12-14), its clips CC-BY-NC-4.0, the model's licence. The other providers came later: OmniVoice (apc, es, bar,
+mr; ADR 0058), Navoiy (uz; ADR 0059), VoxCPM2 (yue; ADR 0094) and the hosted ones (ADR 0042); eSpeak NG reads tok
+alone. The voices of each course are its course.yaml's `audio.voices`.

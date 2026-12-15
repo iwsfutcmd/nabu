@@ -15,6 +15,7 @@ import { connect } from "node:http2";
 import { createPrivateKey, sign, type KeyObject } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type { Notification } from "./reminders.ts";
+import { PUSH_TIMEOUT_MS } from "./webpush.ts";
 
 export type Platform = "android" | "ios";
 export const PLATFORMS: readonly Platform[] = ["android", "ios"];
@@ -119,44 +120,65 @@ export const apnsSender = (config: ApnsConfig, http: Http, now: () => number = D
   };
 };
 
-/** POST over HTTP/1.1 (FCM). */
-export const fetchHttp: Http = async (request) => {
-  const res = await fetch(request.url, { method: "POST", headers: request.headers, body: request.body });
-  return { status: res.status, body: await res.text() };
-};
+/**
+ * POST over HTTP/1.1 (FCM), given up on after `timeoutMs` as Web Push is (`PUSH_TIMEOUT_MS`): the
+ * deadline covers the answer's body too, and a send past it throws, which a reminder pass counts as
+ * failed.
+ */
+export const fetchHttp =
+  (timeoutMs = PUSH_TIMEOUT_MS): Http =>
+  async (request) => {
+    const res = await fetch(request.url, { method: "POST", headers: request.headers, body: request.body, signal: AbortSignal.timeout(timeoutMs) });
+    return { status: res.status, body: await res.text() };
+  };
 
-/** POST over HTTP/2, which APNs requires. */
-export const http2: Http = (request) =>
-  new Promise((resolve, reject) => {
-    const url = new URL(request.url);
-    const client = connect(url.origin);
-    client.on("error", reject);
-    const stream = client.request({ ":method": "POST", ":path": `${url.pathname}${url.search}`, ...request.headers });
-    let status = 0;
-    let body = "";
-    stream.setEncoding("utf8");
-    stream.on("response", (headers) => {
-      status = Number(headers[":status"] ?? 0);
+/**
+ * POST over HTTP/2, which APNs requires, given up on after `timeoutMs` (`PUSH_TIMEOUT_MS`): past it
+ * the session is destroyed (its socket closed, the stream with it) and the send throws.
+ */
+export const http2 =
+  (timeoutMs = PUSH_TIMEOUT_MS): Http =>
+  (request) =>
+    new Promise((resolve, reject) => {
+      const url = new URL(request.url);
+      const client = connect(url.origin);
+      const deadline = AbortSignal.timeout(timeoutMs);
+      let settled = false;
+      const fail = (e: unknown): void => {
+        if (settled) return;
+        settled = true;
+        client.destroy();
+        reject(e instanceof Error ? e : new Error(String(e)));
+      };
+      const onDeadline = (): void => fail(deadline.reason);
+      deadline.addEventListener("abort", onDeadline, { once: true });
+      client.on("error", fail);
+      const stream = client.request({ ":method": "POST", ":path": `${url.pathname}${url.search}`, ...request.headers });
+      let status = 0;
+      let body = "";
+      stream.setEncoding("utf8");
+      stream.on("response", (headers) => {
+        status = Number(headers[":status"] ?? 0);
+      });
+      stream.on("data", (chunk: string) => {
+        body += chunk;
+      });
+      stream.on("end", () => {
+        if (settled) return;
+        settled = true;
+        deadline.removeEventListener("abort", onDeadline);
+        client.close();
+        resolve({ status, body });
+      });
+      stream.on("error", fail);
+      stream.end(request.body);
     });
-    stream.on("data", (chunk: string) => {
-      body += chunk;
-    });
-    stream.on("end", () => {
-      client.close();
-      resolve({ status, body });
-    });
-    stream.on("error", (e: Error) => {
-      client.close();
-      reject(e);
-    });
-    stream.end(request.body);
-  });
 
 /** The senders this instance has credentials for (none: native reminders are off). */
 export const nativeSendersFromEnv = (env: Readonly<Record<string, string | undefined>>): NativeSenders => {
   const out: { android?: NativeSend; ios?: NativeSend } = {};
   const fcm = env["NABU_FCM_SERVICE_ACCOUNT"];
-  if (fcm !== undefined && fcm !== "") out.android = fcmSender(JSON.parse(readFileSync(fcm, "utf8")) as ServiceAccount, fetchHttp);
+  if (fcm !== undefined && fcm !== "") out.android = fcmSender(JSON.parse(readFileSync(fcm, "utf8")) as ServiceAccount, fetchHttp());
   const apns = env["NABU_APNS_KEY"];
   if (apns !== undefined && apns !== "") {
     const need = (name: string): string => {
@@ -164,7 +186,7 @@ export const nativeSendersFromEnv = (env: Readonly<Record<string, string | undef
       if (value === undefined || value === "") throw new Error(`NABU_APNS_KEY needs ${name}`);
       return value;
     };
-    out.ios = apnsSender({ key: readFileSync(apns, "utf8"), keyId: need("NABU_APNS_KEY_ID"), teamId: need("NABU_APNS_TEAM_ID"), topic: need("NABU_APNS_TOPIC"), sandbox: env["NABU_APNS_SANDBOX"] === "1" }, http2);
+    out.ios = apnsSender({ key: readFileSync(apns, "utf8"), keyId: need("NABU_APNS_KEY_ID"), teamId: need("NABU_APNS_TEAM_ID"), topic: need("NABU_APNS_TOPIC"), sandbox: env["NABU_APNS_SANDBOX"] === "1" }, http2());
   }
   return out;
 };

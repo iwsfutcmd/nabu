@@ -67,3 +67,12 @@ Phase 2 acceptance adds that i+1 violations are reported with file and line.
 - Severity is per lint, not per course.
 - Analyzer disagreements (`enrich.reading-mismatch`) stay visible as warnings. The yue fixture
   expects exactly its two known ones (`tests/test_courses.py`).
+
+## Note, 2026-12-15: the catalogue has grown
+
+The decision stands; the catalogue above is as it was on 2026-11-03. The registry now has 106 lints (75 errors, 25
+warnings, 6 info) in 24 families, in its order: `parse.*`, `lexicon.*`, `course.*`, `lexeme.*`, `text.*`, `enrich.*`,
+`reading.*`, `projection.*`, `form.*`, `drills.*`, `curriculum.*`, `register.*`, `token.*`, `gate.*`, `track.*`,
+`grading.*`, `story.*`, `scenario.*`, `vocalization.*`, `glossary.*`, `script.*`, `package.*`, `image.*` and
+`audio.*`. `curriculum.unused-kc` went with the KCs (ADR 0145); `curriculum.unused` says the same of lexemes, feature
+values and rules. `uv run nabu lints` lists them all; the count here is a record of its date.

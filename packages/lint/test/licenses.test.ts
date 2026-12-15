@@ -119,6 +119,12 @@ describe("the speech image's Python packages", () => {
     });
     expect(refusedPython([{ name: "piper", version: "2.0.0", metadata: { license: "AGPL-3.0-only" } }], undefined, pending).refused).toEqual([{ name: "piper", version: "2.0.0", license: "AGPL-3.0-only" }]);
   });
+
+  it("passes an accepted package silently, only under the license it was accepted with", () => {
+    const accepted = { tqdm: { license: "MPL-2.0 AND MIT", why: "accepted" } };
+    expect(refusedPython([{ name: "tqdm", version: "4.67.1", metadata: { license_expression: "MPL-2.0 AND MIT" } }], undefined, {}, accepted)).toEqual({ refused: [], pending: [] });
+    expect(refusedPython([{ name: "tqdm", version: "5.0.0", metadata: { license_expression: "GPL-3.0-only" } }], undefined, {}, accepted).refused).toEqual([{ name: "tqdm", version: "5.0.0", license: "GPL-3.0-only" }]);
+  });
 });
 
 describe("the shipped fonts", () => {
