@@ -40,18 +40,18 @@ const SER_1S = "lexeme:ser|form:Mood=Ind;Number=Sing;Person=1;Tense=Pres;VerbFor
 /** Named cards, one per family, each with what it displays before its answer and what the answer adds. */
 const NAMED: readonly (readonly [string, string | undefined, string, readonly string[], readonly string[]])[] = [
   // Word cards: the words as the lexicon spells them, the wrong ones too; the glosses are English.
-  ["es", undefined, "match-pairs:lexeme:buenas-tardes+lexeme:gracias+lexeme:sí+lexeme:no+lexeme:buenos-días", ["lexeme:buenas-tardes", "lexeme:gracias", "lexeme:sí", "lexeme:no", "lexeme:buenos-días"], []],
-  ["es", undefined, "select-image:lexeme:hola", ["lexeme:buenos-días", "lexeme:hola", "lexeme:bien"], []],
-  // Yo soy Daniel. with its gap, and the options (sí, hola, adiós).
-  ["es", undefined, "gap-fill:s.u01.22", ["lexeme:yo", SER_1S, "lexeme:daniel", "lexeme:sí", "lexeme:hola", "lexeme:adiós"], []],
-  // A spelling card: only the right spelling is a form of the word (No, gracias).
-  ["es", undefined, "spelling-choice:s.u01.6:gracias", ["lexeme:no", "lexeme:gracias"], []],
-  // ¿Tú eres de Cuba?, and the parts offered as the lexicon spells them.
-  ["es", undefined, "whole-parts:s.u01.24", ["lexeme:tú", SER_2S, "lexeme:de", "lexeme:cuba", "lexeme:ser", "lexeme:estar"], []],
-  // No, gracias. with "no" left out: the word comes with the answer.
-  ["es", undefined, "complete-translation:s.u01.6", ["lexeme:gracias"], ["lexeme:no"]],
-  // Dictation: nothing before the answer, the sentence with it (No, gracias.).
-  ["es", undefined, "listen-type:s.u01.6", [], ["lexeme:no", "lexeme:gracias"]],
+  ["es", undefined, "match-pairs:lexeme:buenos-días+lexeme:buenas-tardes+lexeme:adiós+lexeme:no+lexeme:sí", ["lexeme:buenos-días", "lexeme:buenas-tardes", "lexeme:adiós", "lexeme:no", "lexeme:sí"], []],
+  ["es", undefined, "select-image:lexeme:hola", ["lexeme:buenos-días", "lexeme:bien", "lexeme:hola"], []],
+  // Yo soy Daniel. with its gap, and the options (sí, gracias, hola).
+  ["es", undefined, "gap-fill:s.u01.22", ["lexeme:yo", SER_1S, "lexeme:daniel", "lexeme:sí", "lexeme:gracias", "lexeme:hola"], []],
+  // A spelling card: only the right spelling is a form of the word (Muy bien.).
+  ["es", undefined, "spelling-choice:s.u01.12:bien", ["lexeme:muy", "lexeme:bien"], []],
+  // Hola, yo soy Daniel., and the parts offered as the lexicon spells them.
+  ["es", undefined, "whole-parts:s.u01.22", ["lexeme:hola", "lexeme:yo", SER_1S, "lexeme:daniel", "lexeme:ser", "lexeme:estar"], []],
+  // ¿Tú eres de Cuba? with "tú" left out: the word comes with the answer.
+  ["es", undefined, "complete-translation:s.u01.24", [SER_2S, "lexeme:de", "lexeme:cuba"], ["lexeme:tú"]],
+  // Typed into Spanish: nothing before the answer, the sentence with it (¡Buenas tardes!).
+  ["es", undefined, "translate-type.l1-l2:s.u01.3", [], ["lexeme:buenas-tardes"]],
   // نه، ممنون. without its marks: the vocalized option is the word, the others no form of it.
   ["fa", undefined, "vocalize:s.5", ["lexeme:na", "lexeme:mamnun"], []],
   // Typed into Persian: the sentence only once answered.
@@ -101,7 +101,7 @@ describe("what a card displays (ADR 0146)", () => {
 
   it("logs it on the presentation and the answer, an empty list where a card shows nothing", () => {
     const { course, card } = of("es", undefined);
-    const ex = card("listen-type:s.u01.6");
+    const ex = card("translate-type.l1-l2:s.u01.3");
     const meta = { id: "00000000-0000-7000-8000-000000000001", clientTime: "2026-01-01T09:00:00.000Z", localDate: "2026-01-01", tz: "UTC", device: "d", session: "00000000-0000-7000-8000-000000000002", bundle: "0".repeat(64) };
     const session = { mode: "lesson" as const, node: "es.u01.hola", seed: 1, planner: "test" };
     const presented = learnerEventOf({ type: "exercise_presented", exercise: { id: ex.id, template: ex.template, item: ex.item }, ex }, course, meta, session);
@@ -113,7 +113,7 @@ describe("what a card displays (ADR 0146)", () => {
       meta,
       session,
     );
-    expect(answered?.type === "answer_submitted" ? answered.displayed : undefined).toEqual([{ lexeme: "lexeme:no" }, { lexeme: "lexeme:gracias" }]);
+    expect(answered?.type === "answer_submitted" ? answered.displayed : undefined).toEqual([{ lexeme: "lexeme:buenas-tardes" }]);
   });
 });
 

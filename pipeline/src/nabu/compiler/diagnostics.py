@@ -652,7 +652,14 @@ _LINTS = [
         9,
         "Two lexemes of the course share a picture and mean different things: a picture shows "
         "one meaning, so they must share a `concept`, or one's gloss be a sense of the other's "
-        "(its gloss split on `;`).",
+        "(its gloss split on `;` and `,`).",
+    ),
+    Lint(
+        "image.meanings-across",
+        "warning",
+        9,
+        "A picture of the shared folder stands for more than one meaning across the courses that "
+        "use it: no user's gloss is a sense of every other user's (courses/images/README.md).",
     ),
     # 9 · audio (committed clips, audio/index.yaml)
     Lint("audio.schema", "error", 9, "audio/index.yaml does not match schemas/audio-index."),

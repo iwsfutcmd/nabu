@@ -25,6 +25,7 @@ from nabu import lexicon as lx
 from nabu import sitelen_pona
 from nabu.analyzers import Analyzer, analyzers_by_tool
 from nabu.compiler import consistency
+from nabu.compiler import pictures as pics
 from nabu.compiler import text as tx
 from nabu.compiler import tokens as tk
 from nabu.compiler.audio import ShippedClip, check_audio
@@ -49,7 +50,6 @@ from nabu.schema.models import (
     BundleLexicon,
     BundleUnit,
     CourseSource,
-    Lexeme,
     LogographsStep,
     OrthographyProfile,
     Persons,
@@ -1645,7 +1645,7 @@ def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) 
     """The pictures of the course's lexemes → content-addressed bundle paths; licenses and
     provenance join the summary. A picture's file is relative to its lexicon's own file."""
     out: dict[str, str] = {}
-    sharing: dict[str, list[tuple[Lexeme, str]]] = {}
+    sharing: dict[str, list[tuple[pics.Pictured, str]]] = {}
     lexicon_dir = ctx.lang.folder
     for entry in ctx.lang.lexicon.lexemes:
         image = entry.image
@@ -1664,49 +1664,41 @@ def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) 
         rel = f"images/{path.stem}.{digest[:16]}{path.suffix}"
         compiled.images[rel] = (data, image.license, image.source)
         out[str(entry.id)] = rel
-        sharing.setdefault(rel, []).append((entry, image.file))
+        user = pics.pictured(entry.model_dump(include={"id", "gloss", "concept"}), ctx.lang.code)
+        sharing.setdefault(rel, []).append((user, image.file))
         p = image.provenance
         count(compiled, Counted(rel, image.license, p.status, p.author))
     languages = [ctx.profiles[s].lang.split("-")[0] for s in course.support if s in ctx.profiles]
     for entries in sharing.values():
         for i, (later, file) in enumerate(entries):
             for earlier, _ in entries[:i]:
-                if not _one_meaning(earlier, later, languages):
+                if not pics.one_meaning(earlier, later, languages):
                     ctx.diags.report(
                         "image.meanings",
                         f"{later.id} and {earlier.id} share the picture {file}, and neither "
                         "one's gloss is a sense of the other's, nor do they share a concept",
-                        ctx.lang.loc(str(later.id), "image", "file"),
+                        ctx.lang.loc(later.id, "image", "file"),
                     )
+    # Across courses: the folder's other lexicons (this course's own language is the lexicon
+    # just read) and this course's lexemes must agree on one meaning per picture.
+    folder = pics.folder_users()
+    for entries in sharing.values():
+        first, file = entries[0]
+        path = (lexicon_dir / file).resolve()
+        others = [u for u in folder.get(path, []) if u.language != first.language]
+        users = [e for e, _ in entries] + others
+        if others and pics.meaning(users, languages) is None:
+            listed = "; ".join(
+                f"{u.language} {u.id.removeprefix(LEXEME)} "
+                f"({next((u.gloss[g] for g in languages if g in u.gloss), '')})"
+                for u in users
+            )
+            ctx.diags.report(
+                "image.meanings-across",
+                f"{file} shows no one meaning for all who use it: {listed}",
+                ctx.lang.loc(first.id, "image", "file"),
+            )
     return out
-
-
-def _one_meaning(a: Lexeme, b: Lexeme, languages: list[str]) -> bool:
-    """Whether two lexemes may share a picture (it shows what each means): they share a
-    `concept`, or in a support language one's whole gloss is one of the other's senses (its
-    gloss split on `;`). A sense's closing parenthesis says how or where it is said, not what it
-    means (sun (Persian), name (honouring)), so senses are compared without it."""
-    if a.concept is not None and a.concept == b.concept:
-        return True
-    for language in languages:
-        ga, gb = (dict(x.gloss or {}).get(language) for x in (a, b))
-        if ga is None or gb is None:
-            continue
-        if _sense(gb) in _senses(ga) or _sense(ga) in _senses(gb):
-            return True
-    return False
-
-
-_QUALIFIER = regex.compile(r"\s*(\((?:[^()]|(?1))*\))\s*$")
-
-
-def _sense(gloss: str) -> str:
-    """A gloss or one of its senses without the parenthesis that closes it."""
-    return _QUALIFIER.sub("", gloss.strip()) or gloss.strip()
-
-
-def _senses(gloss: str) -> set[str]:
-    return {_sense(part) for part in gloss.split(";")}
 
 
 # ------------------------------------------------------------ stage 1 extras

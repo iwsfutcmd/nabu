@@ -109,7 +109,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   A word-bank distractor is never a word some accepted answer writes (`acceptedWordsOf`, ADR 0085: fa تو beside شما …
   دارید, whose داری is not offered); checked lazily as distractors are picked, so planning keeps its speed.
 - A lexeme's picture shows what it means: courses/images/README.md lists every file with the lexemes that use it and
-  their glosses. Never reuse a picture for another meaning (waves.svg is water; wave.svg is a hand saying hello).
+  their glosses. Never reuse a picture for another meaning, in any course (waves.svg is the sea; wave.svg is a hand saying
+  hello): `image.meanings` (an error, within a course) and `image.meanings-across` (a warning, across courses) check it.
 - A gap-fill asks one thing (ADR 0132, `asks`): which lexeme (options share the answer's form signature, `formSignature`
   in lesson/lexemes.ts, its lexeme's own features included, and its lexeme's UD `pos`; none the accept set takes in the
   gap, none whose gloss shares a meaning) or which form (the answer's own lexeme in other attested forms; the answer must
