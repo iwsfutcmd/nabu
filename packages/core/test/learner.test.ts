@@ -613,6 +613,17 @@ describe("placement (§9.5, ADR 0077)", () => {
     expect(pathOf(fa, state).filter((n) => n.status === "available").map((n) => n.node)).toEqual([fourth[2]?.node.id]);
   });
 
+  it("asks other sentences when taken again with another seed, not the same ones to learn", () => {
+    const items = (seed: number): ReadonlySet<string> => {
+      const p = plan(fa, emptyLearnerState(), { mode: "placement" }, { now, seed }).placement as NonNullable<typeof test.placement>;
+      return new Set(p.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)].map((e) => e.item)));
+    };
+    const first = items(4);
+    const again = items(5);
+    const shared = [...again].filter((i) => first.has(i)).length;
+    expect(shared / again.size).toBeLessThan(0.5);
+  });
+
   it("asks production typed where the course says (placement: {production: typed})", () => {
     const typed = plan({ ...fa, placement: { production: "typed" } }, emptyLearnerState(), { mode: "placement" }, { now, seed: 4 }).placement;
     const produced = (typed?.test.blocks ?? []).flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)]).filter((e) => TEMPLATES[e.template].facet === "produce");

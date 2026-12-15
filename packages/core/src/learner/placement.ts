@@ -11,7 +11,8 @@
  * - **Inside the first unit not passed**, one production probe per lesson node, in order, until
  *   one is missed: the learner also places out of the nodes before it.
  *
- * Each question is asked once. Production is checked with word tiles by default; a course whose
+ * Each question is asked once. Which of a node's good probes is asked follows the seed, so a test taken
+ * again asks other sentences where the course has them. Production is checked with word tiles by default; a course whose
  * learners most need spelling checked (heritage speakers) asks for it typed
  * (`placement: {production: typed}`).
  */
@@ -45,9 +46,21 @@ export const placementTest = (course: CourseView, seed: number, exclude: Readonl
   const rng = seededRng(seed);
   const produce = course.placement?.production === "typed" ? PRODUCE_TYPED : PRODUCE_TILES;
   const used = new Set<string>();
-  // The sentences that use most of what a node introduces probe it best.
-  const ranked = ({ unit, node }: LessonNode): readonly BundleSentence[] =>
-    [...sentencesOf(course, unit, node)].sort((a, b) => node.introduces.filter((k) => b.parts.includes(k)).length - node.introduces.filter((k) => a.parts.includes(k)).length);
+  // The sentences that use most of what a node introduces probe it best. Those using at least half
+  // as much as the best come first, in the seed's order: a learner who takes the test again is asked
+  // other sentences where the node has them, never the same ones to learn by heart.
+  const rankings = new Map<string, readonly BundleSentence[]>();
+  const ranked = ({ unit, node }: LessonNode): readonly BundleSentence[] => {
+    const known = rankings.get(node.id);
+    if (known !== undefined) return known;
+    const score = (s: BundleSentence): number => node.introduces.filter((k) => s.parts.includes(k)).length;
+    const sorted = [...sentencesOf(course, unit, node)].sort((a, b) => score(b) - score(a));
+    const best = sorted[0] === undefined ? 0 : score(sorted[0]);
+    const good = sorted.filter((s) => 2 * score(s) >= best);
+    const order = [...rng.shuffle(good), ...sorted.slice(good.length)];
+    rankings.set(node.id, order);
+    return order;
+  };
   const probe = (n: LessonNode, templates: readonly TemplateId[], fresh: boolean): Exercise | undefined => {
     const ctx: MakeContext = { course, rng, introduced: [] };
     const sentences = ranked(n);
