@@ -10,7 +10,10 @@ ENV CI=1
 WORKDIR /srv/nabu
 RUN corepack enable
 # The build's font step (ADR 0151) runs the pipeline's pinned fontTools through uv, which fetches a
-# Python of its own (the image has none).
+# Python of its own (the image has none). That Python verifies the font's download against the system
+# CA store, which the slim image lacks (Node carries its own): ca-certificates gives it one.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:0.11.32 /uv /usr/local/bin/uv
 ENV UV_LINK_MODE=copy UV_PYTHON_INSTALL_DIR=/opt/uv-python
 COPY . .
