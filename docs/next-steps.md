@@ -10,7 +10,7 @@
 
 - **Courses.** Fifteen courses: fa, yue, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc, mr and jv. Their
   bundles hold 14,170 sentences, 1,984 gate sentences (chg 891, jv 1,093), 326 stories and 124 roleplay scenarios,
-  in 470 unit files; chg and jv also ship 2,445 sentences the rules compose (chg 2,431, jv 14). Every course but
+  in 470 unit files; chg and jv also ship 2,435 sentences the rules compose (chg 2,421, jv 14). Every course but
   bar, grc and tok has a closed-first track beside its main one. Modern Standard Arabic (`arb`) has a lexicon and
   rules but no course.
 - **Review.** No sentence, story or scenario has been reviewed by a person. Every one is an LLM draft
