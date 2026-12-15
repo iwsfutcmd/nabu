@@ -561,7 +561,9 @@ export interface PhraseSwap {
  * for it (chg: man for ular as a subject, both PronType=Prs; never kim, an interrogative): the word keeps its other
  * lexemes, and the one merge across words makes the head mark the new values (kättim for män, kättilär for ular).
  * Only a word that depends on a head marking something for it, in a phrase with no reflexive (UD Reflex=Yes, whose
- * antecedent the merge does not join yet); a lexeme the merge refuses there is left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
+ * antecedent the merge does not join yet); never a first or second person of the person and number of a personal
+ * pronoun that is no head's dependent there (an object: it would need a reflexive) where the base was not one already; a lexeme the merge refuses there is
+ * left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
  */
 export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
   const made = realisePhrase(lang, words, options);
@@ -607,9 +609,32 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
       const sides = new Set([e, ...counterpartsOf(lang, e)].map((l) => { const v = valueOf(l, to); return v !== undefined && only.includes(v); }));
       return sides.size > 1;
     });
+  // Binding (issue #104): a first or second person (UD Person 1, 2: the speaker, the one spoken to) names one referent,
+  // so a subject of the same person and number as a personal pronoun that is no head's dependent in the phrase (an
+  // object, a postposition's complement: chg män sän učun kälämän) would be that pronoun's antecedent, which needs a
+  // reflexive (özüŋ učun) the merge does not make. Such a lexeme is not put in. A third person names anyone (ular ular
+  // bilä kätädurlar: they left with them). The phrase stands for the clause: a pronoun some head marks (a subject) is in
+  // its own; one no head marks in another clause is counted too (män mundä, ammā män anda·män is not made: a loss, not
+  // a wrong sentence, until language.yaml states binding and clauses).
+  const deictic = (l: Lexeme): string | undefined => {
+    const feats = lang.own.get(l.id) ?? l.feats ?? {};
+    return feats["PronType"] === "Prs" && (feats["Person"] === "1" || feats["Person"] === "2") ? `${feats["Person"]}|${feats["Number"] ?? ""}` : undefined;
+  };
+  const bound = new Set(
+    words.filter((w) => w.n !== n && w.head === undefined && w.rel === undefined).flatMap((w) => {
+      const b = baseOf(w);
+      const e = b === undefined ? undefined : lang.lexemes.get(lexemeId(b.lexeme));
+      const d = e === undefined ? undefined : deictic(e);
+      return d === undefined ? [] : [d];
+    }),
+  );
   const out: PhraseSwap[] = [];
   for (const [id, other] of [...lang.lexemes].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (id === lexemeId(base.lexeme) || other.pos !== entry.pos || own(other.feats, false) !== rest || own(other.feats, true) === values) continue;
+    // Only a swap that makes the coreference: one the sentence has already (jv kula … rencang kula, my friend) is its
+    // author's, kept with a subject of the same person and number (kula → aku).
+    const referent = deictic(other);
+    if (referent !== undefined && bound.has(referent) && referent !== deictic(entry)) continue;
     const crosses = honour.filter((h) => {
       const was = valueOf(entry, h.from);
       const now = valueOf(other, h.from);
@@ -634,7 +659,7 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
  * none beside a noun with none; never a classifier for a noun, NounType=Clf) and another meaning (a lexeme with the
  * base's glosses is the same sentence: `phraseVariants` takes it). The word keeps its other lexemes (its case, its
  * owner's person, its plural), and the one merge makes the word and the phrase again; a lexeme the merge refuses there
- * is left out. A phrase's word (ADR 0170: chg šukr qïl-, a light verb; dargāh-i ḥaqq) takes none, and no phrase is put
+ * is left out, and so is a lexeme another word of the phrase writes (the sentence would repeat itself). A phrase's word (ADR 0170: chg šukr qïl-, a light verb; dargāh-i ḥaqq) takes none, and no phrase is put
  * in: its meaning is the phrase's, not its word's. Which lexemes to try is the caller's (what the sentence's place has
  * taught). In the order given. The words are a phrase whole, with their relations.
  */
@@ -650,10 +675,13 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
   if (word === undefined || base === undefined || entry === undefined || entry.pos === undefined || phrase(entry.id)) return ok([]);
   const ownOf = (l: Lexeme): string => JSON.stringify(Object.entries(lang.own.get(l.id) ?? l.feats ?? {}).sort());
   const glossOf = (l: Lexeme): string => JSON.stringify(Object.entries((l.gloss as Readonly<Record<string, unknown>> | undefined) ?? {}).sort());
+  // A lexeme another word of the phrase writes is not put in (issue #104: ini pičaq tilädi → ini ini tilädi, the brother
+  // asked for the brother): the sentence would say the same thing of itself twice.
+  const elsewhere = new Set(words.filter((w) => w.n !== n).flatMap((w) => w.lexemes.map((l) => lexemeId(l.lexeme))));
   const out: PhraseSwap[] = [];
   for (const id of [...new Set(lexemes.map(lexemeId))]) {
     const other = lang.lexemes.get(id);
-    if (other === undefined || id === entry.id || phrase(id) || other.pos !== entry.pos || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
+    if (other === undefined || id === entry.id || elsewhere.has(id) || phrase(id) || other.pos !== entry.pos || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
     const put = { ...base, lexeme: id };
     const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
     const r = realisePhrase(lang, swapped, options);

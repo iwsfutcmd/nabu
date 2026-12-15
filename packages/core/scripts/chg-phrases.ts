@@ -177,7 +177,10 @@ out += `
 A composed sentence (recombination, docs/rules/chg.md) puts in a subject's place each lexeme that differs from it only in
 what a head marks for it (core \`swapsAt\`; chg's personal pronouns, never kim or öz), and the one merge makes the head
 again. A phrase with a reflexive (UD Reflex=Yes: öz) is not swapped: the reflexive agrees with its antecedent, which the
-merge does not join yet. Each row is a course sentence, its subject found by the merge.
+merge does not join yet. Nor is a first or second person put in where a personal pronoun no head marks (an object, a
+postposition's complement) has its person and number: the subject would be its antecedent, which needs a reflexive
+(män sän učun kälämän never becomes sän sän učun, which would mean özüŋ učun). Each row is a course sentence, its
+subject found by the merge.
 
 | sentence | the swaps |
 |---|---|
@@ -187,6 +190,9 @@ const SWAPS = [
   ["s.cf05.1", "*man,nom>3:nsubj *pichaq,acc *ach,pres,p1s", "the Present-Future, an object between"],
   ["s.cf01.2", "*man,nom>2:nsubj *ini,nom,cop.1s", "a predicate's copula"],
   ["s.09.9", "*ul,nom>4:nsubj *oz,nom *kitab,poss3,acc *oqu,past,p3", "a reflexive: no swap"],
+  ["s.cf06.7", "*man,nom>4:nsubj *san,nom ucun *kal,pres,p1s", "a postposition's pronoun: never sän (its antecedent, a reflexive's place)"],
+  ["s.cf05.19", "*ular,nom>3:nsubj *biz,dat *kal,pres,p3.dur,p3pl", "an object pronoun: never biz or bizlär"],
+  ["apart", "*ul,nom>4:nsubj *alma,nom *san,dat *bar.give,past,p3", "an object pronoun not beside its subject: never sän"],
 ] as const;
 for (const [id, spec, why] of SWAPS) {
   const words = parsePhrase(spec);
@@ -202,7 +208,8 @@ out += `
 
 A composed sentence may also put another lexeme in a noun's place (core \`putsAt\`, ADR 0171 amendment): one of the same
 part of speech, the same values of its own and another meaning, its merged lexemes kept, and the one merge makes the
-word again (the allomorphs follow the new stem). A lexeme of another part of speech, or the word's own, is passed over,
+word again (the allomorphs follow the new stem). A lexeme of another part of speech, the word's own, or one another
+word of the sentence writes (ini pičaq tilädi never becomes ini ini tilädi) is passed over,
 and so is a word of a phrase (ADR 0170: a light verb's noun, a set ezafe phrase's words), whose meaning is the phrase's.
 Each row is a course sentence, the noun at the place named, and the lexemes offered.
 
@@ -213,6 +220,7 @@ const PUTS = [
   ["s.cf05.1", "*man,nom>3:nsubj *pichaq,acc *ach,pres,p1s", 2, ["lexeme:kitab", "lexeme:at.name", "lexeme:kat", "lexeme:pichaq"], "an object with -ni"],
   ["s.09.9", "*ul,nom>4:nsubj *oz,nom *kitab,poss3,acc *oqu,past,p3", 3, ["lexeme:pichaq", "lexeme:at.name"], "a possessed object"],
   ["s.14.22", "*shukr-qil,nom *shukr-qil,past,p3", 1, ["lexeme:kitab", "lexeme:namaz"], "a word of a phrase (šukr qïl-, a light verb): none"],
+  ["s.cf08.18", "*ini,nom>3:nsubj *pichaq,nom *tila,past,p3", 2, ["lexeme:ini", "lexeme:alma"], "a noun the sentence writes already: never ini"],
 ] as const;
 for (const [id, spec, n, offered, why] of PUTS) {
   const words = parsePhrase(spec);

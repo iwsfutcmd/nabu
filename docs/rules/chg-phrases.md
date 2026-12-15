@@ -98,7 +98,10 @@ bring what a head marks (a predicate with its copula) heads its clause. Each row
 A composed sentence (recombination, docs/rules/chg.md) puts in a subject's place each lexeme that differs from it only in
 what a head marks for it (core `swapsAt`; chg's personal pronouns, never kim or öz), and the one merge makes the head
 again. A phrase with a reflexive (UD Reflex=Yes: öz) is not swapped: the reflexive agrees with its antecedent, which the
-merge does not join yet. Each row is a course sentence, its subject found by the merge.
+merge does not join yet. Nor is a first or second person put in where a personal pronoun no head marks (an object, a
+postposition's complement) has its person and number: the subject would be its antecedent, which needs a reflexive
+(män sän učun kälämän never becomes sän sän učun, which would mean özüŋ učun). Each row is a course sentence, its
+subject found by the merge.
 
 | sentence | the swaps |
 |---|---|
@@ -106,12 +109,16 @@ merge does not join yet. Each row is a course sentence, its subject found by the
 | s.cf05.1: the Present-Future, an object between | <bdi lang="chg" dir="rtl">بیز پچاقنی اچامیز</bdi> biz pičaqni ačamiz<br><bdi lang="chg" dir="rtl">بیزلار پچاقنی اچامیز</bdi> bizlär pičaqni ačamiz<br><bdi lang="chg" dir="rtl">سن پچاقنی اچاسن</bdi> sän pičaqni ačasän<br><bdi lang="chg" dir="rtl">سیز پچاقنی اچاسیز</bdi> siz pičaqni ačasiz<br><bdi lang="chg" dir="rtl">سیزلار پچاقنی اچاسیزلار</bdi> sizlär pičaqni ačasizlär<br><bdi lang="chg" dir="rtl">اول پچاقنی اچادور</bdi> ul pičaqni ačadur<br><bdi lang="chg" dir="rtl">اولار پچاقنی اچادورلار</bdi> ular pičaqni ačadurlar |
 | s.cf01.2: a predicate's copula | <bdi lang="chg" dir="rtl">بیز اینیمیز</bdi> biz inimiz<br><bdi lang="chg" dir="rtl">بیزلار اینیمیز</bdi> bizlär inimiz<br><bdi lang="chg" dir="rtl">سن اینیسن</bdi> sän inisän<br><bdi lang="chg" dir="rtl">سیز اینیسیز</bdi> siz inisiz<br><bdi lang="chg" dir="rtl">سیزلار اینیسیزلار</bdi> sizlär inisizlär<br><bdi lang="chg" dir="rtl">اول اینی‌دور</bdi> ul ini·dur<br><bdi lang="chg" dir="rtl">اولار اینی‌دورلار</bdi> ular ini·durlar |
 | s.09.9: a reflexive: no swap | none |
+| s.cf06.7: a postposition's pronoun: never sän (its antecedent, a reflexive's place) | <bdi lang="chg" dir="rtl">بیز سن اوچون کلامیز</bdi> biz sän učun kälämiz<br><bdi lang="chg" dir="rtl">بیزلار سن اوچون کلامیز</bdi> bizlär sän učun kälämiz<br><bdi lang="chg" dir="rtl">سیز سن اوچون کلاسیز</bdi> siz sän učun käläsiz<br><bdi lang="chg" dir="rtl">سیزلار سن اوچون کلاسیزلار</bdi> sizlär sän učun käläsizlär<br><bdi lang="chg" dir="rtl">اول سن اوچون کلادور</bdi> ul sän učun kälädur<br><bdi lang="chg" dir="rtl">اولار سن اوچون کلادورلار</bdi> ular sän učun kälädurlar |
+| s.cf05.19: an object pronoun: never biz or bizlär | <bdi lang="chg" dir="rtl">من بیزغه کلامن</bdi> män bizgä kälämän<br><bdi lang="chg" dir="rtl">سن بیزغه کلاسن</bdi> sän bizgä käläsän<br><bdi lang="chg" dir="rtl">سیز بیزغه کلاسیز</bdi> siz bizgä käläsiz<br><bdi lang="chg" dir="rtl">سیزلار بیزغه کلاسیزلار</bdi> sizlär bizgä käläsizlär<br><bdi lang="chg" dir="rtl">اول بیزغه کلادور</bdi> ul bizgä kälädur |
+| apart: an object pronoun not beside its subject: never sän | <bdi lang="chg" dir="rtl">بیز المه سنکا بیردوق</bdi> biz alma saŋa bärduq<br><bdi lang="chg" dir="rtl">بیزلار المه سنکا بیردوق</bdi> bizlär alma saŋa bärduq<br><bdi lang="chg" dir="rtl">من المه سنکا بیردیم</bdi> män alma saŋa bärdim<br><bdi lang="chg" dir="rtl">سیز المه سنکا بیردینکیز</bdi> siz alma saŋa bärdiŋiz<br><bdi lang="chg" dir="rtl">سیزلار المه سنکا بیردینکلار</bdi> sizlär alma saŋa bärdiŋlar<br><bdi lang="chg" dir="rtl">اولار المه سنکا بیردیلار</bdi> ular alma saŋa bärdilär |
 
 ## A noun put in another's place
 
 A composed sentence may also put another lexeme in a noun's place (core `putsAt`, ADR 0171 amendment): one of the same
 part of speech, the same values of its own and another meaning, its merged lexemes kept, and the one merge makes the
-word again (the allomorphs follow the new stem). A lexeme of another part of speech, or the word's own, is passed over,
+word again (the allomorphs follow the new stem). A lexeme of another part of speech, the word's own, or one another
+word of the sentence writes (ini pičaq tilädi never becomes ini ini tilädi) is passed over,
 and so is a word of a phrase (ADR 0170: a light verb's noun, a set ezafe phrase's words), whose meaning is the phrase's.
 Each row is a course sentence, the noun at the place named, and the lexemes offered.
 
@@ -120,6 +127,7 @@ Each row is a course sentence, the noun at the place named, and the lexemes offe
 | s.cf05.1: an object with -ni | `kitab`, `at.name`, `kat`, `pichaq` | <bdi lang="chg" dir="rtl">من کتابنی اچامن</bdi> män kitābni ačamän<br><bdi lang="chg" dir="rtl">من آتنی اچامن</bdi> män atni ačamän |
 | s.09.9: a possessed object | `pichaq`, `at.name` | <bdi lang="chg" dir="rtl">اول اوز پچاقینی اوقودی</bdi> ul öz pičaqini oqudi<br><bdi lang="chg" dir="rtl">اول اوز آتینی اوقودی</bdi> ul öz atini oqudi |
 | s.14.22: a word of a phrase (šukr qïl-, a light verb): none | `kitab`, `namaz` | none |
+| s.cf08.18: a noun the sentence writes already: never ini | `ini`, `alma` | <bdi lang="chg" dir="rtl">اینی المه تیلادی</bdi> ini alma tilädi |
 
 ## Left out, left unmarked
 

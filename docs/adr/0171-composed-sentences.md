@@ -123,3 +123,11 @@ and made again by the merge on the new stem.
 - Two composer faults the explainer found: a noun swap that gives a word the noun the sentence already has (*ini ini
   tilädi* from *ini pičaq tilädi*), and a subject swap onto the object's person where a reflexive must stand (*sän sän
   učun käläsän* from *män sän učun kälämän*: *özüŋ učun*). Rules data, never a special case in the composer.
+  Fixed (issue #104) in core's general mechanism: `putsAt` puts in no lexeme another word of the phrase writes, and
+  `swapsAt` puts in no first or second person (UD Person 1, 2) of the person and number of a personal pronoun no head
+  marks in the phrase (an object, a postposition's complement) unless the base had them already; a third person names
+  anyone (*ular ular bilä kätädurlar* stays). The phrase stands for the clause: until language.yaml states binding and
+  clauses, a pronoun of another clause that no head marks also counts (one chg sentence lost, *män mundä, ammā män
+  anda·män*). In chg's `nabu compose`, 31 noun swaps that repeated a noun took another noun, and 9 subject swaps were
+  dropped (8 bindings, every one beside its subject: the course has none apart, which a vector pins; and the one
+  across clauses); jv unchanged (conformance/realise-chg-phrases.json).
