@@ -155,10 +155,6 @@ export const PYTHON_LISTED: Readonly<Record<string, { readonly license: string; 
  * these, still fails.
  */
 export const PYTHON_PENDING: Readonly<Record<string, { readonly license: string; readonly why: string }>> = {
-  "piper-tts": {
-    license: "GPL-3.0-or-later",
-    why: "Piper, the TTS of `nabu audio generate`: the speech service never imports it, but the speech group, which the image installs, lists it",
-  },
   tqdm: {
     license: "MPL-2.0 AND MIT",
     why: "progress bars, pulled in by faster-whisper, huggingface-hub and transformers; MPL-2.0 is copyleft per file, unmodified here",

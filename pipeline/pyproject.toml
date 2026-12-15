@@ -34,18 +34,23 @@ dev = [
   "pytest-xdist>=3.8",
   "ruff>=0.17",
 ]
-# Speech (§10): neural TTS (Piper), the phoneme model for forced alignment and round-trip QA.
-# Heavy (CPU PyTorch, model downloads); only `nabu audio` needs it. CI compiles committed audio
-# without it. espeak-ng itself is a system package (apt install espeak-ng).
+# Speech (§10): the recognizer of the speech service and the round trip, the phoneme model for forced
+# alignment, MMS voices. Heavy (CPU PyTorch, model downloads); the speech image installs it, and
+# `nabu audio` needs it. CI compiles committed audio without it. espeak-ng itself is a system package
+# (apt install espeak-ng).
 speech = [
   "faster-whisper>=1.2",
   "numpy>=2.2",
-  # Splits a Piper graph at its duration node (carrier voices, ADR 0065).
-  "onnx>=1.17",
-  "piper-tts>=1.3",
   "soundfile>=0.13",
   "torch>=2.9",
   "transformers>=4.57",
+]
+# Piper (fa, hbo, sk, grc voices): `nabu audio generate` alone, never the speech service, so it is a group
+# of its own and out of the speech image (piper-tts is GPL-3.0-or-later; issue #23, the owner 2026-12-15).
+tts = [
+  # Splits a Piper graph at its duration node (carrier voices, ADR 0065).
+  "onnx>=1.17",
+  "piper-tts>=1.3",
 ]
 # OmniVoice (ADR 0058): runs the Lahgtna checkpoint, the apc course's Lebanese voice. It pulls
 # PyTorch and Gradio, so CI leaves it out: committed audio needs no model.

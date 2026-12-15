@@ -11,7 +11,7 @@ about 30 s a clip on a cloud container's CPU, about 11 s on a T4. To run it, fro
     uvx --with six kaggle kernels output iwsfutcmd/nabu-audio-gpu -p out
 
 The run clones the public repo and installs what `nabu audio generate` needs: Node 22 for the
-compiler's core-cli, uv and the pipeline with the omnivoice and speech groups. It swaps the pinned
+compiler's core-cli, uv and the pipeline with the omnivoice, speech and tts groups. It swaps the pinned
 CPU PyTorch for a CUDA build (this run only), makes every clip main lacks (generation resumes), and
 leaves <course>-audio.tar (courses/<course>/audio: index.yaml, clips/, voices/) and the logs in
 /kaggle/working. Whatever happens, the audio made so far is packed: the index is saved after every
@@ -94,7 +94,7 @@ try:
     )
     # The pipeline, then CUDA PyTorch in place of the pinned CPU build.
     sh("pip install -q uv")
-    sh(f"cd {REPO}/pipeline && uv sync --group omnivoice --group speech > {W}/uv.log 2>&1")
+    sh(f"cd {REPO}/pipeline && uv sync --group omnivoice --group speech --group tts > {W}/uv.log 2>&1")
     py = f"{REPO}/pipeline/.venv/bin/python"
     # The lock's torch has CUDA builds only for CUDA 13.2, newer than Kaggle's drivers; omnivoice
     # needs torch >= 2.9, so the newest pair built for CUDA 12.6 stands in for this run.

@@ -18,7 +18,7 @@ drives a run itself with pipeline/modal/audio.sh:
 the Modal secret `nabu-audio-api`). Nothing else goes through GitHub.
 
 `start` spawns `generate`, which clones main, installs what `nabu audio generate` needs (Node 22,
-pnpm, uv, the pipeline with the omnivoice and speech groups, CUDA PyTorch in place of the pinned CPU
+pnpm, uv, the pipeline with the omnivoice, speech and tts groups, CUDA PyTorch in place of the pinned CPU
 build) and makes every clip main lacks. Every 5 minutes, and at the end, it copies the course's
 audio to the volume `nabu-audio` (<course>/audio) with <course>/status.json and
 <course>/generate.log, so a run cut short resumes from there (`fresh` starts from main's audio
@@ -129,7 +129,7 @@ def generate(course: str, check: bool = True, fresh: bool = False) -> dict:
             # Resume: what an earlier run made (generation keeps a clip only if its sha256 matches).
             sh(f"mkdir -p {audio} && cp -r {out}/audio/. {audio}/")
         sh(f"cd {REPO} && pnpm install --frozen-lockfile --filter '@nabu/core-cli...'")
-        sh(f"cd {REPO}/pipeline && uv sync --group omnivoice --group speech")
+        sh(f"cd {REPO}/pipeline && uv sync --group omnivoice --group speech --group tts")
         py = f"{REPO}/pipeline/.venv/bin/python"
         # As on Kaggle: the lock's torch is CPU-only here; the newest pair built for CUDA 12.6.
         sh(

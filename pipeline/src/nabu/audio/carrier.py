@@ -135,7 +135,7 @@ def bounds(p: Plan, hop: int) -> tuple[int, int]:
 def split(model: bytes) -> tuple[bytes, bytes]:
     """Two edits of a Piper (VITS) graph at its duration node: one that also returns the frames
     per phoneme id ("durations"), one that takes them as an input instead. The decoder is not
-    touched. Needs the `onnx` package (speech group)."""
+    touched. Needs the `onnx` package (tts group)."""
     from nabu.audio.phones import optional
 
     onnx: Any = optional("onnx")

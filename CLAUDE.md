@@ -302,7 +302,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the card and are reused (`useClipElements`); never `new Audio()` at play time (choppy starts, Firefox on Android).
   A clip plays once it can play through (`canplaythrough`, else after `READY_WAIT_MS`), never while still loading, and
   the feedback tones' AudioContext is suspended once they are over (sound.ts): both made clips stutter over Bluetooth.
-- fa's voice (ADR 0065): Mana-Persian-Piper (Piper, pinned `model`, MIT). Its `carrier` says items of at most
+- fa's voice (ADR 0065): Mana-Persian-Piper (Piper, pinned `model`, MIT; the uv `tts` group). Its `carrier` says items of at most
   `maxWords` words inside "حالا این کلمه را تکرار کن، …" with durations set from the carrier (the graph split at
   /Ceil, nabu/audio/carrier.py) and cuts them out exactly; lone words otherwise collapse. Piper is seeded.
   A longer item's sentence the duration predictor collapses (`carrier.collapses`) is carried too; that route is in
@@ -642,7 +642,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   nabu/audio/tiberian.py turns into phonemes. The voice is Piper's Arabic `ar_JO-kareem-medium` (ADR 0089), given
   IPA (`tiberian.piper`, the scheme's plug-in in nabu/schemes.py): Khan's vowels and stress, Arabic-bent
   consonants (vav [w], alveolar [r], ṭ ṣ as the voice's t̪ s̪, [jj], no aspiration). After a reading changes,
-  `nabu audio generate ../courses/hbo` (speech group; minutes; MIT), `nabu audio align ../courses/hbo` (word
+  `nabu audio generate ../courses/hbo` (speech and tts groups; minutes; MIT), `nabu audio align ../courses/hbo` (word
   timings), then `pnpm bundles`. It is read, not heard: its `facets` leave out listen and its voice is iffy (ADR 0091:
   no listening exercises; clips still play once a card is answered).
 - Text is written pointed (WLC pointing, no accents, no meteg); `reverse` unpointed. The profile's marks set is
@@ -722,7 +722,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - courses/grc is Attic, never Modern Greek: no voice may read its text. Every word token pins `readings: {attic: …}`,
   its spelling with each α, ι, υ outside a diphthong marked long (ᾱ) or short (ᾰ) unless a circumflex or subscript
   settles it; `cd pipeline && uv run nabu attic <reading>` checks one. After a change, `nabu audio generate ../courses/grc`
-  (needs piper-tts in the pipeline venv). The voice is Piper's Greek rapunzelina given IPA (`attic.piper`), a stopgap
+  (needs the tts group: `uv sync --group tts`). The voice is Piper's Greek rapunzelina given IPA (`attic.piper`), a stopgap
   rated bad (ADR 0091): its clips (CC-BY-NC-SA-4.0) are heard only in the audio check, never shipped.
 - Grave = acute (silent); missing marks are CORRECT_MARKS unless they spell another course word. Write graves and
   enclitic accents as editions do, in every accept-set alternative too. A lexeme's spellings are lemmas (a grave-only
@@ -1647,7 +1647,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   - `pnpm i`
   - `sudo apt-get install -y libicu-dev pkg-config` (skip `sudo` when root)
   - `sudo apt-get install -y espeak-ng ffmpeg` (audio)
-  - `cd pipeline && uv sync --all-groups` (the speech group pulls CPU PyTorch; add `--no-group speech` to skip it)
+  - `cd pipeline && uv sync --all-groups` (the speech group pulls CPU PyTorch; add `--no-group speech` to skip it; tts is Piper, GPL, never in the speech image)
 - For `pnpm test:visual:docker` in a container, start the Docker daemon first:
   `(dockerd > /tmp/dockerd.log 2>&1 &)`
 - Agents: shell heredocs can turn a typed `\uXXXX` into the literal character. Build escapes in code (chr(92)),

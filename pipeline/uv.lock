@@ -1555,12 +1555,14 @@ omnivoice = [
 speech = [
     { name = "faster-whisper" },
     { name = "numpy" },
-    { name = "onnx" },
-    { name = "piper-tts" },
     { name = "soundfile" },
     { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
     { name = "transformers" },
+]
+tts = [
+    { name = "onnx" },
+    { name = "piper-tts" },
 ]
 
 [package.metadata]
@@ -1599,11 +1601,13 @@ omnivoice = [
 speech = [
     { name = "faster-whisper", specifier = ">=1.2" },
     { name = "numpy", specifier = ">=2.2" },
-    { name = "onnx", specifier = ">=1.17" },
-    { name = "piper-tts", specifier = ">=1.3" },
     { name = "soundfile", specifier = ">=0.13" },
     { name = "torch", specifier = ">=2.9", index = "https://download.pytorch.org/whl/cpu" },
     { name = "transformers", specifier = ">=4.57" },
+]
+tts = [
+    { name = "onnx", specifier = ">=1.17" },
+    { name = "piper-tts", specifier = ">=1.3" },
 ]
 
 [[package]]

@@ -42,8 +42,8 @@ jobs:
         run: pnpm license-check
       - name: UI catalogs pass the catalog check (MF2, placeholders, CLDR plurals, invisibles; ADR 0070)
         run: pnpm check:catalogs
-      - name: uv sync (all groups but speech and omnivoice; committed audio needs no speech model)
-        run: uv sync --frozen --all-groups --no-group speech --no-group omnivoice
+      - name: uv sync (all groups but speech, tts and omnivoice; committed audio needs no speech model)
+        run: uv sync --frozen --all-groups --no-group speech --no-group tts --no-group omnivoice
         working-directory: pipeline
       - name: Generated code is up to date (schemas → TS + Pydantic, CSS module types)
         run: pnpm codegen:check
@@ -116,8 +116,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libicu-dev pkg-config espeak-ng ffmpeg
       # The compiler calls @nabu/core through core-cli, which runs on the workspace's Node packages.
       - run: pnpm install --frozen-lockfile
-      - name: uv sync (all groups but speech and omnivoice; committed audio needs no speech model)
-        run: uv sync --frozen --all-groups --no-group speech --no-group omnivoice
+      - name: uv sync (all groups but speech, tts and omnivoice; committed audio needs no speech model)
+        run: uv sync --frozen --all-groups --no-group speech --no-group tts --no-group omnivoice
         working-directory: pipeline
       - name: pytest (pytest-xdist, a worker per core)
         run: pnpm --filter @nabu/pipeline test

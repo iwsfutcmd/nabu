@@ -73,8 +73,8 @@ These cannot be done in code. Each one gates something below.
     - a license check that fails on copyleft code in what ships (§17) (done: `pnpm license-check` over the production
       dependencies of the web app, the API and the mobile shell and the workspace packages they use, the optional
       speech image's Python packages (the uv lock's speech group, licenses from their metadata) and the shipped fonts
-      (OFL-1.1 allowed for fonts alone); piper-tts (GPL-3.0-or-later) and tqdm (MPL-2.0) in the speech image pass as
-      pending, awaiting the owner);
+      (OFL-1.1 allowed for fonts alone); piper-tts (GPL-3.0-or-later) moved to a `tts` group of its own, out of
+      the image (the owner, 2026-12-15); tqdm (MPL-2.0 AND MIT, unmodified) passes as pending);
     - Renovate for dependency updates (config done: `.github/renovate.json5`; it takes effect once the Renovate app is
       installed on the repository).
 - **Acceptance:**
