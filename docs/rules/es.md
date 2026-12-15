@@ -299,6 +299,20 @@ run over the merged word, as before. Every line is REVIEW.
   not change (amable, azul: their feminine is a zero beside the -a it writes elsewhere). ella has no plural cell
   (ellas was its plural by rule; no token writes it so).
 
+## Phrases as tuples (2026-12-15, issue #18)
+
+ADR 0170's amendment: the fifteen phrases that still stored a whole form and are no names are tuples of their words'
+lexemes, each with its spelling stored beside it (as tener que and palma real). New lexemes, for words the lexicon
+lacked (REVIEW): pesar, tarde.noun (tarde stays the adverb, though its gloss and the course's por la tarde use it as the
+noun: for the owner), caja, chino, fruta, bomba, gusto, naranja, agrio, olla, fin, embargo, tanto, bolá (a particle
+said only in qué bolá, as Wiktionary has it), bendecir (decir's classes, its preterite stem bendij: REVIEW) and lo.art,
+the neuter article (lo que, por lo tanto), which never agrees (`requires: []`): the clitic lo is another lexeme, and
+el has no neuter. Tokens of the words that inflect list their lexemes: Buenos (masc + pl), días (pl), Buenas (fem +
+pl), tardes (pl), china and agria (fem + sg), bendiga (subj + 3sg); caja china and naranja agria now ship a paradigm.
+bolá, lo.art and tanto are closed-class words said only in their phrases: the closed-first track's `except`. Left
+whole, as names: benny-moré, bodeguita-del-medio, buena-vista, calle-ocho, cayo-hueso, celia-cruz, compay-segundo,
+edad-de-oro, nueva-york, pequeña-habana, pinar-del-río (PROPN) and ropa-vieja (a dish).
+
 ## Sources
 
 The standard paradigms and spelling rules of the RAE and ASALE (Nueva gramática de la lengua española, 2009;

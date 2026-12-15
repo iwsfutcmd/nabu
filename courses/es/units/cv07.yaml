@@ -306,7 +306,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenos días. ¿Cómo se siente usted?
-          tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: siente, lexemes: [{lexeme: sentirse,
+          tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: siente, lexemes: [{lexeme: sentirse,
                   base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
       translations:
         en: Good morning. How are you feeling?

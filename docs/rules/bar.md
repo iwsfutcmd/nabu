@@ -230,6 +230,19 @@ muaß, will), gian's and versteahn's participles (gongen, verstondn), bringen's 
 siach, Bua's Buabm, a's ar, koan's feminine koane (Moser: koa Folge: for the owner) and törggelen's infinitive.
 Since the pronouns merged their case (2026-12-08), sie's accusative is the case lexeme's, not listed: 376 tokens.
 
+## Phrases as tuples (2026-12-15, issue #18)
+
+ADR 0170's amendment: eight of the nine phrases that stored a whole form are tuples of their words' lexemes, each with
+its spelling stored beside it: a bissl [a, bissl], griaß di [griaßen, du], griaß enk [griaßen, es], griaß Gott
+[griaßen, gott], pfiat di [pfiat, du], pfiat enk [pfiat, es], guate Nocht [guat, nocht], guatn Morgn [guat,
+morgn.noun]. New lexemes (REVIEW): bissl (PRON, PronType=Ind, as German UD tags ein bisschen's), griaßen, gott,
+morgn.noun (morgn stays the adverb, tomorrow), and pfiat, a frozen command (behüte) that never inflects (`requires:
+[]`): Moser writes pfíati as one word and lists no verb pfiatn. griaß stands as its stem, its form unsaid (an
+imperative, by Moser's gríaßt enk, or the old optative: left to the owner). es (2pl) lists enk as its accusative and
+dative (Moser: enk), so di and enk are du and es + acc, and es's nominative is now heard (s.u03.15 Hobts es Kinder?
+lists nom as a part). guate and guatn list fs or ms + acc. Left whole: vergelts Gott, whose verb and 's are one
+token written without the apostrophe the clitic's allomorph has (its tuple would be [vergeltn, es.it, gott]).
+
 ## Sources
 
 Moser, *Wörterbuch der Südtiroler Mundarten* (2015), by headword and appendix (Buchstaben und Lauten; Fachausdrücke:

@@ -261,6 +261,11 @@ lexemes:
   pos: PROPN
   gloss: {en: England}
   form: Anglick+o
+- id: lexeme:anglicky
+  pos: ADV
+  gloss: {en: (in) English}
+  notes: {en: 'Hovorím anglicky, or po anglicky: I speak English.'}
+  form: anglicky
 - id: lexeme:angličan
   pos: NOUN
   feats: {Animacy: Anim}
@@ -549,7 +554,8 @@ lexemes:
   feats: {Aspect: Perf}
   gloss: {en: 'to have (food, a drink); to treat oneself to'}
   notes: {en: 'Dám si kávu: I''ll have a coffee. Čo si dáte? What will you have? Si stands second.'}
-  form: d+a+ť si
+  lexemes: [lexeme:dať, lexeme:si.refl]  # a phrase (ADR 0170): dať with the reflexive si
+  spelled: {sk-Latn/standard: [dať si]}
 - id: lexeme:december
   pos: NOUN
   feats: {Animacy: Inan}
@@ -622,7 +628,8 @@ lexemes:
 - id: lexeme:dobré-ráno
   pos: INTJ
   gloss: {en: good morning}
-  form: dobré ráno
+  lexemes: [lexeme:dobrý, lexeme:ráno.noun]  # a phrase (ADR 0170): dobrý agreeing with ráno (dobré: neuter nominative)
+  spelled: {sk-Latn/standard: [dobré ráno]}
   image: {file: ../../courses/images/sunrise.svg, license: CC0-1.0, provenance: {author: 'llm:claude@sk-course-v1', status: draft}, source: Drawn for Nabu (courses/images)}
 - id: lexeme:dobrý
   pos: ADJ
@@ -635,11 +642,13 @@ lexemes:
   pos: INTJ
   gloss: {en: hello; good day}
   notes: {en: 'The polite greeting from mid-morning to the evening, to anyone you say vy to.'}
-  form: dobrý deň
+  lexemes: [lexeme:dobrý, lexeme:deň]  # a phrase (ADR 0170): dobrý agreeing with deň
+  spelled: {sk-Latn/standard: [dobrý deň]}
 - id: lexeme:dobrý-večer
   pos: INTJ
   gloss: {en: good evening}
-  form: dobrý večer
+  lexemes: [lexeme:dobrý, lexeme:večer.noun]  # a phrase (ADR 0170): dobrý agreeing with večer
+  spelled: {sk-Latn/standard: [dobrý večer]}
 - id: lexeme:dobšinský
   pos: PROPN
   feats: {Animacy: Anim, Gender: Masc}
@@ -1526,6 +1535,10 @@ lexemes:
   feats: {Animacy: Anim}
   gloss: {en: Hungarian (a man)}
   form: Maďar
+- id: lexeme:maďarsky
+  pos: ADV
+  gloss: {en: (in) Hungarian}
+  form: maďarsky
 - id: lexeme:maľovať
   pos: VERB
   feats: {Aspect: Imp}
@@ -1542,7 +1555,8 @@ lexemes:
   feats: {Aspect: Imp}
   gloss: {en: 'to be (doing): ako sa máš? how are you?'}
   notes: {en: 'Ako sa máš? How are you? Mám sa dobre: I''m fine. Sa stands second: Ako sa máte?'}
-  form: m+a+ť sa
+  lexemes: [lexeme:mať, lexeme:sa]  # a phrase (ADR 0170): mať with the reflexive sa
+  spelled: {sk-Latn/standard: [mať sa]}
 - id: lexeme:med
   pos: NOUN
   feats: {Animacy: Inan}
@@ -1687,6 +1701,10 @@ lexemes:
   notes: {en: 'Ne- is written together with the verb: nemám, nerozumiem, nerobil som. Byť takes nie apart in the present: nie som, nie je; but nebol som, nebudem.'}
   allomorphs:
   - {form: ne}  # REVIEW: Mistrík p. 106 (what was the rewrite rule:sk-negative)
+- id: lexeme:nemecky
+  pos: ADV
+  gloss: {en: (in) German}
+  form: nemecky
 - id: lexeme:nemocnica
   pos: NOUN
   gloss: {en: hospital}
@@ -1882,11 +1900,18 @@ lexemes:
   feats: {Animacy: Inan}
   gloss: {en: lunch}
   form: obed
+- id: lexeme:obliekať
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: to dress (someone)}
+  notes: {en: 'Obliekať sa: to get dressed.'}
+  form: obliek+a+ť
 - id: lexeme:obliekať-sa
   pos: VERB
   feats: {Aspect: Imp}
   gloss: {en: to get dressed}
-  form: obliek+a+ť sa
+  lexemes: [lexeme:obliekať, lexeme:sa]  # a phrase (ADR 0170): obliekať with the reflexive sa
+  spelled: {sk-Latn/standard: [obliekať sa]}
 - id: lexeme:oblátka
   pos: NOUN
   gloss: {en: (Christmas) wafer}
@@ -1995,12 +2020,19 @@ lexemes:
   - {feats: {Case: Acc, Gender: Neut, Number: Sing}, form: ne, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Loc, Gender: Neut, Number: Sing}, form: ňom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Ins, Gender: Neut, Number: Sing}, form: ním, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+- id: lexeme:opytovať
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: '(with sa) to ask: opytovať sa'}
+  notes: {en: 'Said only with sa: opytovať sa.'}
+  form: opytov+a+ť
 - id: lexeme:opytovať-sa
   pos: VERB
   feats: {Aspect: Imp}
   gloss: {en: to ask}
   notes: {en: 'With the genitive: opytujem sa Lucky, I ask Lucka. In speech, more often pýtať sa.'}
-  form: opytov+a+ť sa
+  lexemes: [lexeme:opytovať, lexeme:sa]  # a phrase (ADR 0170): opytovať with the reflexive sa
+  spelled: {sk-Latn/standard: [opytovať sa]}
 - id: lexeme:osem
   pos: NUM
   feats: {NumType: Card}
@@ -2093,24 +2125,29 @@ lexemes:
 - id: lexeme:po-anglicky
   pos: ADV
   gloss: {en: (in) English}
-  form: po anglicky
+  lexemes: [lexeme:po, lexeme:anglicky]  # a phrase (ADR 0170): po with the adverb
+  spelled: {sk-Latn/standard: [po anglicky]}
 - id: lexeme:po-maďarsky
   pos: ADV
   gloss: {en: (in) Hungarian}
-  form: po maďarsky
+  lexemes: [lexeme:po, lexeme:maďarsky]  # a phrase (ADR 0170): po with the adverb
+  spelled: {sk-Latn/standard: [po maďarsky]}
 - id: lexeme:po-nemecky
   pos: ADV
   gloss: {en: (in) German}
-  form: po nemecky
+  lexemes: [lexeme:po, lexeme:nemecky]  # a phrase (ADR 0170): po with the adverb
+  spelled: {sk-Latn/standard: [po nemecky]}
 - id: lexeme:po-poľsky
   pos: ADV
   gloss: {en: (in) Polish}
-  form: po poľsky
+  lexemes: [lexeme:po, lexeme:poľsky]  # a phrase (ADR 0170): po with the adverb
+  spelled: {sk-Latn/standard: [po poľsky]}
 - id: lexeme:po-slovensky
   pos: ADV
   gloss: {en: (in) Slovak}
   notes: {en: 'Hovorím po slovensky: I speak Slovak. The language itself is slovenčina.'}
-  form: po slovensky
+  lexemes: [lexeme:po, lexeme:slovensky]  # a phrase (ADR 0170): po with the adverb
+  spelled: {sk-Latn/standard: [po slovensky]}
 - id: lexeme:pod
   pos: ADP
   gloss: {en: 'under, below'}
@@ -2141,11 +2178,18 @@ lexemes:
   classes: [fleeting]
   gloss: {en: Monday}
   form: pondelok
+- id: lexeme:ponáhľať
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: '(with sa) to hurry: ponáhľať sa'}
+  notes: {en: 'Said only with sa: ponáhľať sa.'}
+  form: ponáhľ+a+ť
 - id: lexeme:ponáhľať-sa
   pos: VERB
   feats: {Aspect: Imp}
   gloss: {en: 'to hurry, to be in a hurry'}
-  form: ponáhľ+a+ť sa
+  lexemes: [lexeme:ponáhľať, lexeme:sa]  # a phrase (ADR 0170): ponáhľať with the reflexive sa
+  spelled: {sk-Latn/standard: [ponáhľať sa]}
 - id: lexeme:poprad
   pos: PROPN
   feats: {Animacy: Inan}
@@ -2230,6 +2274,10 @@ lexemes:
   pos: PROPN
   gloss: {en: Poland}
   form: Poľsk+o
+- id: lexeme:poľsky
+  pos: ADV
+  gloss: {en: (in) Polish}
+  form: poľsky
 - id: lexeme:pracovať
   pos: VERB
   feats: {Aspect: Imp}
@@ -2325,7 +2373,8 @@ lexemes:
   feats: {Aspect: Imp}
   gloss: {en: 'to ask for (for oneself); prosím si …: I''d like …'}
   notes: {en: 'In a shop: Prosím si kilo jabĺk: a kilo of apples, please.'}
-  form: pros+i+ť si
+  lexemes: [lexeme:prosiť, lexeme:si.refl]  # a phrase (ADR 0170): prosiť with the reflexive si
+  spelled: {sk-Latn/standard: [prosiť si]}
 - id: lexeme:prvý
   pos: ADJ
   classes: [no-degree]
@@ -2385,12 +2434,19 @@ lexemes:
   gloss: {en: Mr; sir; gentleman}
   notes: {en: 'Pán Baláž: Mr Baláž. Before a name or a title, as a polite address.'}
   form: pán
+- id: lexeme:páčiť
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: '(with sa) to please: páčiť sa'}
+  notes: {en: 'Said only with sa: páčiť sa.'}
+  form: páč+i+ť
 - id: lexeme:páčiť-sa
   pos: VERB
   feats: {Aspect: Imp}
   gloss: {en: 'to please; páči sa mi: I like it'}
   notes: {en: 'Páči sa mi Žilina: I like Žilina (Žilina pleases me): what is liked is the subject, who likes it the dative.'}
-  form: páč+i+ť sa
+  lexemes: [lexeme:páčiť, lexeme:sa]  # a phrase (ADR 0170): páčiť with the reflexive sa
+  spelled: {sk-Latn/standard: [páčiť sa]}
 - id: lexeme:päť
   pos: NUM
   feats: {NumType: Card}
@@ -2496,6 +2552,11 @@ lexemes:
   gloss: {en: in the morning}
   notes: {en: 'Also a noun, morning: dobré ráno.'}
   form: ráno
+- id: lexeme:ráno.noun
+  pos: NOUN
+  gloss: {en: morning}
+  notes: {en: 'Dobré ráno: good morning. Ráno alone, in the morning, is an adverb.'}
+  form: ráno
 - id: lexeme:s
   pos: ADP
   gloss: {en: with}
@@ -2508,11 +2569,18 @@ lexemes:
   gloss: {en: oneself (the reflexive clitic of a verb)}
   notes: {en: 'Part of verbs such as volať sa and mať sa. It stands second in its clause, never first.'}
   form: sa
+- id: lexeme:sadnúť
+  pos: VERB
+  feats: {Aspect: Perf}
+  gloss: {en: '(with si) to sit down: sadnúť si'}
+  notes: {en: 'Sadnúť si: to sit down.'}
+  form: sadn+ú+ť
 - id: lexeme:sadnúť-si
   pos: VERB
   feats: {Aspect: Perf}
   gloss: {en: to sit down}
-  form: sadn+ú+ť si
+  lexemes: [lexeme:sadnúť, lexeme:si.refl]  # a phrase (ADR 0170): sadnúť with the reflexive si
+  spelled: {sk-Latn/standard: [sadnúť si]}
 - id: lexeme:samko
   pos: PROPN
   feats: {Animacy: Anim, Gender: Masc}
@@ -2594,6 +2662,10 @@ lexemes:
   pos: PROPN
   gloss: {en: Slovakia}
   form: Slovensk+o
+- id: lexeme:slovensky
+  pos: ADV
+  gloss: {en: (in) Slovak}
+  form: slovensky
 - id: lexeme:slovenčina
   pos: NOUN
   gloss: {en: Slovak (the language)}
@@ -2870,11 +2942,18 @@ lexemes:
   pos: NOUN
   gloss: {en: street}
   form: ulic+a
+- id: lexeme:umývať
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: to wash (something)}
+  notes: {en: 'Umývať sa: to wash (oneself).'}
+  form: umýv+a+ť
 - id: lexeme:umývať-sa
   pos: VERB
   feats: {Aspect: Imp}
   gloss: {en: to wash (oneself)}
-  form: umýv+a+ť sa
+  lexemes: [lexeme:umývať, lexeme:sa]  # a phrase (ADR 0170): umývať with the reflexive sa
+  spelled: {sk-Latn/standard: [umývať sa]}
 - id: lexeme:unavený
   pos: ADJ
   classes: [ejsi]
@@ -2916,12 +2995,19 @@ lexemes:
   pos: NOUN
   gloss: {en: teacher (a woman)}
   form: učiteľk+a
+- id: lexeme:učiť
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: to teach}
+  notes: {en: 'Učiť sa: to learn.'}
+  form: uč+i+ť
 - id: lexeme:učiť-sa
   pos: VERB
   feats: {Aspect: Imp}
   gloss: {en: to learn; to study}
   notes: {en: 'Učím sa po slovensky: I''m learning Slovak. Učiť without sa is to teach.'}
-  form: uč+i+ť sa
+  lexemes: [lexeme:učiť, lexeme:sa]  # a phrase (ADR 0170): učiť with the reflexive sa
+  spelled: {sk-Latn/standard: [učiť sa]}
 - id: lexeme:už
   pos: ADV
   gloss: {en: already; (not) any more}
@@ -2971,6 +3057,12 @@ lexemes:
   pos: ADV
   gloss: {en: in the evening}
   notes: {en: 'Also a noun, evening: dobrý večer.'}
+  form: večer
+- id: lexeme:večer.noun
+  pos: NOUN
+  feats: {Animacy: Inan}
+  gloss: {en: evening}
+  notes: {en: 'Dobrý večer: good evening. Večer alone, in the evening, is an adverb.'}
   form: večer
 - id: lexeme:večera
   pos: NOUN
@@ -3068,17 +3160,25 @@ lexemes:
   feats: {Aspect: Imp}
   gloss: {en: 'to be called; volám sa …: my name is …'}
   notes: {en: 'Volám sa Lucka: my name is Lucka (I am called Lucka). Sa goes second in the sentence: Ako sa voláš?'}
-  form: vol+a+ť sa
+  lexemes: [lexeme:volať, lexeme:sa]  # a phrase (ADR 0170): volať with the reflexive sa
+  spelled: {sk-Latn/standard: [volať sa]}
 - id: lexeme:voziť
   pos: VERB
   feats: {Aspect: Imp}
   gloss: {en: 'to drive, to carry (someone, by vehicle, regularly)'}
   form: voz+i+ť
+- id: lexeme:vracať
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: 'to give back, to return (something)'}
+  notes: {en: 'Vracať sa: to come back.'}
+  form: vrac+a+ť
 - id: lexeme:vracať-sa
   pos: VERB
   feats: {Aspect: Imp}
   gloss: {en: 'to come back, to return'}
-  form: vrac+a+ť sa
+  lexemes: [lexeme:vracať, lexeme:sa]  # a phrase (ADR 0170): vracať with the reflexive sa
+  spelled: {sk-Latn/standard: [vracať sa]}
 - id: lexeme:vstávať
   pos: VERB
   feats: {Aspect: Imp}
@@ -3378,11 +3478,18 @@ lexemes:
   forms:
   - {feats: {Degree: Cmp}, form: ďalej, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Degree: Sup}, form: najďalej, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+- id: lexeme:ľahnúť
+  pos: VERB
+  feats: {Aspect: Perf}
+  gloss: {en: '(with si) to lie down: ľahnúť si'}
+  notes: {en: 'Ľahnúť si: to lie down.'}
+  form: ľahn+ú+ť
 - id: lexeme:ľahnúť-si
   pos: VERB
   feats: {Aspect: Perf}
   gloss: {en: to lie down}
-  form: ľahn+ú+ť si
+  lexemes: [lexeme:ľahnúť, lexeme:si.refl]  # a phrase (ADR 0170): ľahnúť with the reflexive si
+  spelled: {sk-Latn/standard: [ľahnúť si]}
 - id: lexeme:šesť
   pos: NUM
   feats: {NumType: Card}

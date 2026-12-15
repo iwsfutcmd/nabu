@@ -24,7 +24,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Buenos días, señor. ¿Cómo está usted?
-      tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
+      tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
       reverse: (Buenos días|Buen día|Buenas) señor (cómo está [usted]|cómo usted está)
   translations:
     en: Good morning, sir. How (are you|are you doing)?
@@ -107,7 +107,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Dios te bendiga, mi'jo!
-      tokens: [{surface: Dios, lexeme: dios-te-bendiga}, {surface: te, lexeme: dios-te-bendiga}, {surface: bendiga, lexeme: dios-te-bendiga}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Dios, lexeme: dios-te-bendiga}, {surface: te, lexeme: dios-te-bendiga}, {surface: bendiga, lexemes: [{lexeme: dios-te-bendiga, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Que] Dios te bendiga (mi''jo|mi hijo|mijito)'
   translations:
     en: God bless you, (son|my son|sweetheart|honey|dear|my boy|kid)!
@@ -410,7 +410,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Consultorio, buenos días. ¿En qué le puedo ayudar?
-      tokens: [{surface: Consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: le, lexeme: le}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: le, lexeme: le}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
       reverse: '[Consultorio] (buenos días|buen día|buenas) (en qué le puedo ayudar|en qué puedo ayudarle|en qué lo puedo ayudar|en qué la puedo ayudar)'
   translations:
     en: |-
@@ -421,7 +421,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Buenos días, quisiera hacer una cita para mi abuelo.
-      tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: quisiera, lexemes: [{lexeme: querer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cita, lexemes: [{lexeme: cita, base: true, n: 6}, {lexeme: sg}]}, {surface: para, lexeme: para, n: 7, head: 9, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: quisiera, lexemes: [{lexeme: querer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cita, lexemes: [{lexeme: cita, base: true, n: 6}, {lexeme: sg}]}, {surface: para, lexeme: para, n: 7, head: 9, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         (Buenos días|Buen día|Buenas) (quisiera|me gustaría) (hacer|pedir|sacar) una cita para (mi abuelo|el abuelo)
         Buenos días, yo quisiera hacer una cita para mi abuelo
@@ -498,7 +498,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Dios te bendiga, mi'jo. Y con doña Ofelia, tú le hablas de usted.
-          tokens: [{surface: Dios, lexeme: dios-te-bendiga}, {surface: te, lexeme: dios-te-bendiga}, {surface: bendiga, lexeme: dios-te-bendiga}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: doña, lexemes: [{lexeme: don, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: tú, lexeme: tú}, {surface: le, lexeme: le}, {surface: hablas, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: usted, lexeme: usted, n: 13}]
+          tokens: [{surface: Dios, lexeme: dios-te-bendiga}, {surface: te, lexeme: dios-te-bendiga}, {surface: bendiga, lexemes: [{lexeme: dios-te-bendiga, base: true}, {lexeme: subj}, {lexeme: 3sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: doña, lexemes: [{lexeme: don, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: tú, lexeme: tú}, {surface: le, lexeme: le}, {surface: hablas, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: usted, lexeme: usted, n: 13}]
       translations:
         en: God bless you, son. And with Doña Ofelia, you use usted.
   - line:
@@ -586,7 +586,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Consultorio, buenos días. ¿En qué le puedo ayudar?
-          tokens: [{surface: Consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: le, lexeme: le}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
+          tokens: [{surface: Consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: le, lexeme: le}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
       translations:
         en: Doctor's office, good morning. How can I help you?
   - line:
@@ -599,7 +599,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenos días. Quisiera hacer una cita para doña Ofelia.
-          tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: Quisiera, lexemes: [{lexeme: querer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cita, lexemes: [{lexeme: cita, base: true, n: 6}, {lexeme: sg}]}, {surface: para, lexeme: para, n: 7, head: 8, rel: case}, {surface: doña, lexemes: [{lexeme: don, base: true, n: 8}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
+          tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: Quisiera, lexemes: [{lexeme: querer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cita, lexemes: [{lexeme: cita, base: true, n: 6}, {lexeme: sg}]}, {surface: para, lexeme: para, n: 7, head: 8, rel: case}, {surface: doña, lexemes: [{lexeme: don, base: true, n: 8}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
       translations:
         en: Good morning. I'd like to make an appointment for Doña Ofelia.
   - line:
@@ -623,7 +623,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, mi'jo. ¡Dios te bendiga!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Dios, lexeme: dios-te-bendiga}, {surface: te, lexeme: dios-te-bendiga}, {surface: bendiga, lexeme: dios-te-bendiga}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Dios, lexeme: dios-te-bendiga}, {surface: te, lexeme: dios-te-bendiga}, {surface: bendiga, lexemes: [{lexeme: dios-te-bendiga, base: true}, {lexeme: subj}, {lexeme: 3sg}]}]
       translations:
         en: Yes, son. God bless you!
   - choose:

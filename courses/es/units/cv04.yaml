@@ -307,7 +307,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenas tardes, señora. ¿Hay una farmacia cerca?
-          tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Hay, lexeme: hay},
+          tokens: [{surface: Buenas, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: tardes, lexemes: [{lexeme: buenas-tardes, base: true}, {lexeme: pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Hay, lexeme: hay},
             {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}, {surface: cerca, lexeme: cerca}]
       translations:
         en: Good afternoon, ma'am. Is there a pharmacy nearby?

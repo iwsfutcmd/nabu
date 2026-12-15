@@ -288,6 +288,19 @@ Every line is REVIEW (the owner was asleep; these are the session's choices).
    Veľká noc, Štedrý večer and jej never inflecting (`requires: []`).
 8. The new regularised forms (Tatra, Vianoca, peniazy, poďol).
 
+## Phrases as tuples (2026-12-15, issue #18)
+
+ADR 0170's amendment (a phrase is a tuple of free words with no stored form): the 21 phrases that stored a whole form
+are tuples of their words' lexemes, each with the spelling the form gave stored beside it (nothing derives a phrase's
+spelling). The reflexives are the verb and `sa` or `si.refl` (mať sa: [mať, sa]; dať si: [dať, si.refl]); dobrý deň,
+dobrý večer, dobré ráno are dobrý and the noun (ráno.noun, večer.noun: the adverbs ráno and večer stay the adverbs);
+po slovensky and the other four are po and the adverb. New lexemes, for words the lexicon lacked: obliekať, umývať,
+učiť, vracať (the verbs without sa), sadnúť, ľahnúť (without si), opytovať, ponáhľať, páčiť (said only with sa: their
+glosses say so), anglicky, maďarsky, nemecky, poľsky, slovensky, ráno.noun, večer.noun (all REVIEW). The one token
+that writes dobré lists neut + nom.sg (dobrý alone gives dobrý). The reflexives now ship a paradigm (the verb's,
+with its sa or si: mám sa, máme sa), as es tener que does; "For the owner" item 4 is answered for them. Left whole, as names:
+veľká-noc (Easter) and štedrý-večer (Christmas Eve).
+
 ## Sources
 
 Mistrík, *A Grammar of Contemporary Slovak* (1988), printed pages:

@@ -69,7 +69,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Buenos días, señora. ¿Qué le duele?
-      tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Qué, lexeme: qué}, {surface: le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Qué, lexeme: qué}, {surface: le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: (Buenos días|Buen día|Buenas) señora (qué le duele|dónde le duele)
   translations:
     en: Good morning, (ma'am|madam). (What hurts|Where does it hurt|What's hurting|What is hurting)?
@@ -196,7 +196,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Buenos días, doctora. Vengo con mi abuelo.
-      tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: con, lexeme: con, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: con, lexeme: con, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 7}, {lexeme: sg}]}]
       reverse: (Buenos días|Buen día|Buenas) doctora [yo] (vengo|estoy aquí|vine) con mi abuelo
   translations:
     en: Good morning, Doctor. (I'm here|I am here|I've come|I came) with my (grandfather|grandpa).
@@ -516,7 +516,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenos días. ¿Cómo se siente usted?
-          tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: siente, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
+          tokens: [{surface: Buenos, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: buenos-días, base: true}, {lexeme: pl}]}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: siente, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
       translations:
         en: Good morning. How are you feeling?
   - line:

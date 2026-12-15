@@ -19,7 +19,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Griaß di!
-      tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}]
+      tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}]
       reverse: (Griaß di|Servus|Ciao)
   translations:
     en: |-
@@ -32,7 +32,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Griaß enk!
-      tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexeme: griaß-enk}]
+      tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexemes: [{lexeme: griaß-enk, base: true}, {lexeme: acc}]}]
       reverse: (Griaß enk|Servus|Ciao)
   translations:
     en: |-
@@ -56,7 +56,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Pfiat di!
-      tokens: [{surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexeme: pfiat-di}]
+      tokens: [{surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexemes: [{lexeme: pfiat-di, base: true}, {lexeme: acc}]}]
       reverse: (Pfiat di|Servus|Ciao)
   translations:
     en: |-
@@ -70,7 +70,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Pfiat enk!
-      tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexeme: pfiat-enk}]
+      tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexemes: [{lexeme: pfiat-enk, base: true}, {lexeme: acc}]}]
       reverse: (Pfiat enk|Servus|Ciao)
   translations:
     en: |-
@@ -92,7 +92,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Servus, Lena! Griaß di!
-      tokens: [{surface: Servus, lexeme: servus}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}]
+      tokens: [{surface: Servus, lexeme: servus}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}]
       reverse: (Servus|Ciao) Lena (Griaß di|Servus)
   translations:
     en: Hi, Lena! Hello!
@@ -150,7 +150,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Guatn Morgn!
-      tokens: [{surface: Guatn, lexeme: guatn-morgn}, {surface: Morgn, lexeme: guatn-morgn}]
+      tokens: [{surface: Guatn, lexemes: [{lexeme: guatn-morgn, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Morgn, lexeme: guatn-morgn}]
       reverse: Guatn Morgn
   translations:
     en: |-
@@ -161,7 +161,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Guate Nocht!
-      tokens: [{surface: Guate, lexeme: guate-nocht}, {surface: Nocht, lexeme: guate-nocht}]
+      tokens: [{surface: Guate, lexemes: [{lexeme: guate-nocht, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Nocht, lexeme: guate-nocht}]
       reverse: Guate Nocht
   translations:
     en: |-
@@ -250,7 +250,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Griaß di, i hoaß Lena.
-      tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: (Griaß di|Servus|Ciao) i hoaß Lena
   translations:
     en: |-
@@ -507,7 +507,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Pfiat enk, Frau Pichler!
-      tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexeme: pfiat-enk}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexemes: [{lexeme: pfiat-enk, base: true}, {lexeme: acc}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Pfiat enk Frau Pichler
   translations:
     en: Goodbye, Mrs Pichler!
@@ -570,7 +570,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß di! I hoaß Lena.
-          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hi! My name is Lena.
   - line:
@@ -640,7 +640,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß di, Giulia! I bin di Frau Pichler.
-          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hello, Giulia! I'm Mrs Pichler.
   - line:
@@ -648,7 +648,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Pfiat enk, Frau Pichler!
-          tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexeme: pfiat-enk}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexemes: [{lexeme: pfiat-enk, base: true}, {lexeme: acc}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Goodbye, Mrs Pichler!
   - line:
@@ -656,7 +656,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Pfiat di, Lena! Pfiat di, Giulia!
-          tokens: [{surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexeme: pfiat-di}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexeme: pfiat-di}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexemes: [{lexeme: pfiat-di, base: true}, {lexeme: acc}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexemes: [{lexeme: pfiat-di, base: true}, {lexeme: acc}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Bye, Lena! Bye, Giulia!
   - choose:

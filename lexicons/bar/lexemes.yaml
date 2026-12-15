@@ -60,7 +60,8 @@ lexemes:
 - id: lexeme:a-bissl
   pos: ADV
   gloss: {en: 'a little, a bit'}
-  form: a bissl
+  lexemes: [lexeme:a, lexeme:bissl]  # a phrase (ADR 0170): the article a and bissl
+  spelled: {bar-Latn/moser: [a bissl]}
 - id: lexeme:a.auch
   pos: ADV
   gloss: {en: 'also, too; even'}
@@ -117,6 +118,11 @@ lexemes:
   pos: ADJ
   gloss: {en: cheap}
   form: billig
+- id: lexeme:bissl
+  pos: PRON
+  feats: {PronType: Ind}
+  gloss: {en: 'bit: a bissl, a little'}
+  form: bissl
 - id: lexeme:bitte
   pos: INTJ
   gloss: {en: please; you're welcome}
@@ -295,6 +301,9 @@ lexemes:
   gloss: {en: you (several people)}
   notes: {en: 'Es and enk are the dialect''s ihr and euch, an old dual. The verb ends in -ts: es seids, es hobts.'}
   form: es
+  forms:
+  - {feats: {Case: Acc}, form: enk, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: enk (dative and accusative of es)
+  - {feats: {Case: Dat}, form: enk, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: enk
 - id: lexeme:es.it
   pos: PRON
   feats: {Gender: Neut, Number: Sing, Person: '3', PronType: Prs}
@@ -476,6 +485,12 @@ lexemes:
   feats: {Gender: Neut}
   gloss: {en: inn}
   form: Goschthaus
+- id: lexeme:gott
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: God}
+  notes: {en: 'In griaß Gott (hello) and vergelts Gott (thank you).'}
+  form: Gott
 - id: lexeme:gradaus
   pos: ADV
   gloss: {en: straight on}
@@ -484,18 +499,26 @@ lexemes:
   pos: INTJ
   gloss: {en: hello (to one person you say du to)}
   notes: {en: 'The everyday greeting, at any time of day: griaß di to one person, griaß enk to several, griaß Gott to someone you say Sie to. In town servus and ciao are as common.'}
-  form: griaß di
+  lexemes: [lexeme:griaßen, lexeme:du]  # a phrase (ADR 0170): griaßen and du in the accusative (di); the verb stands as its stem, its form unsaid
+  spelled: {bar-Latn/moser: [griaß di]}
   image: {file: ../../courses/images/wave.svg, license: CC0-1.0, provenance: {author: 'llm:claude@bar-course-v1', status: draft}, source: Drawn for Nabu (courses/images)}
 - id: lexeme:griaß-enk
   pos: INTJ
   gloss: {en: hello (to several people)}
   notes: {en: 'Enk is the dialect''s ''you'' (several people), as in Bavarian and Austrian dialects.'}
-  form: griaß enk
+  lexemes: [lexeme:griaßen, lexeme:es]  # a phrase (ADR 0170): griaßen and es in the accusative (enk); the verb stands as its stem, its form unsaid
+  spelled: {bar-Latn/moser: [griaß enk]}
 - id: lexeme:griaß-gott
   pos: INTJ
   gloss: {en: hello (polite)}
   notes: {en: 'To someone you say Sie to, and to anyone in the country.'}
-  form: griaß Gott
+  lexemes: [lexeme:griaßen, lexeme:gott]  # a phrase (ADR 0170): griaßen and Gott; the verb stands as its stem, its form unsaid
+  spelled: {bar-Latn/moser: [griaß Gott]}
+- id: lexeme:griaßen
+  pos: VERB
+  gloss: {en: to greet}
+  notes: {en: 'Griaß di, griaß enk, griaß Gott: hello. Moser also has gríaßt enk, the command to several people.'}
+  form: griaß
 - id: lexeme:groaß
   pos: ADJ
   gloss: {en: 'big, tall'}
@@ -520,11 +543,13 @@ lexemes:
 - id: lexeme:guate-nocht
   pos: INTJ
   gloss: {en: good night}
-  form: guate Nocht
+  lexemes: [lexeme:guat, lexeme:nocht]  # a phrase (ADR 0170): guat agreeing with Nocht (guate: feminine accusative)
+  spelled: {bar-Latn/moser: [guate Nocht]}
 - id: lexeme:guatn-morgn
   pos: INTJ
   gloss: {en: good morning}
-  form: guatn Morgn
+  lexemes: [lexeme:guat, lexeme:morgn.noun]  # a phrase (ADR 0170): guat agreeing with Morgn (guatn: masculine accusative)
+  spelled: {bar-Latn/moser: [guatn Morgn]}
   image: {file: ../../courses/images/sunrise.svg, license: CC0-1.0, provenance: {author: 'llm:claude@bar-course-v1', status: draft}, source: Drawn for Nabu (courses/images)}
 - id: lexeme:hannes
   pos: PROPN
@@ -929,6 +954,12 @@ lexemes:
   pos: ADV
   gloss: {en: tomorrow}
   form: morgn
+- id: lexeme:morgn.noun
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: morning}
+  notes: {en: 'Guatn Morgn: good morning. Morgn alone is tomorrow.'}
+  form: Morgn
 - id: lexeme:morkt
   pos: NOUN
   feats: {Gender: Masc}
@@ -1090,15 +1121,23 @@ lexemes:
   notes: {en: 'Sein is the one verb with a past of its own: i wor, du worsch, mir worn. Every other verb says the past with hobm or sein and its participle.'}
   allomorphs:
   - {form: '', after: {class: past}}  # REVIEW: sein alone (Moser: war [Tschach, zivil], which the course writes wor); its stem is listed
+- id: lexeme:pfiat
+  pos: VERB
+  requires: []  # REVIEW: a frozen command (behüte), said only in pfiat di, pfiat enk; Moser writes pfíati as one word
+  gloss: {en: '(God) keep (you): pfiat di, pfiat enk'}
+  notes: {en: 'From behüte (dich Gott), may God keep you. Said only in pfiat di and pfiat enk.'}
+  form: pfiat
 - id: lexeme:pfiat-di
   pos: INTJ
   gloss: {en: goodbye (to one person)}
   notes: {en: 'From behüte dich (God keep you). To several people, or politely: pfiat enk.'}
-  form: pfiat di
+  lexemes: [lexeme:pfiat, lexeme:du]  # a phrase (ADR 0170): pfiat and du in the accusative (di)
+  spelled: {bar-Latn/moser: [pfiat di]}
 - id: lexeme:pfiat-enk
   pos: INTJ
   gloss: {en: goodbye (to several people; politely)}
-  form: pfiat enk
+  lexemes: [lexeme:pfiat, lexeme:es]  # a phrase (ADR 0170): pfiat and es in the accusative (enk)
+  spelled: {bar-Latn/moser: [pfiat enk]}
 - id: lexeme:pfinztig
   pos: NOUN
   feats: {Gender: Masc}

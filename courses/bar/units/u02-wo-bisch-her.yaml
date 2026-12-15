@@ -450,7 +450,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß di, Giulia! I bin Luis.
-          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hello, Giulia! I'm Luis.
   - line:
@@ -528,7 +528,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Guat! Pfiat enk!
-          tokens: [{surface: Guat, lexeme: guat}, {surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexeme: pfiat-enk}]
+          tokens: [{surface: Guat, lexeme: guat}, {surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexemes: [{lexeme: pfiat-enk, base: true}, {lexeme: acc}]}]
       translations:
         en: Good! Bye, you two!
   - choose:

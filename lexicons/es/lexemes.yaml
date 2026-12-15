@@ -155,7 +155,8 @@ lexemes:
   pos: ADP
   gloss: {en: 'despite; in spite of (a pesar de que: even though)'}
   notes: {en: 'A pesar de + a noun or an infinitive: a pesar del calor, a pesar de trabajar tanto. A pesar de que + a verb: a pesar de que trabajaba mucho. Keep the de before que.'}
-  form: a pesar de
+  lexemes: [lexeme:a, lexeme:pesar, lexeme:de]  # a phrase (ADR 0170): a, pesar and de
+  spelled: {es-Latn/standard: [a pesar de]}
 - id: lexeme:abrazo
   pos: NOUN
   gloss: {en: hug; embrace}
@@ -215,6 +216,10 @@ lexemes:
   gloss: {en: to thank; to be grateful for}
   notes: {en: 'Le agradezco su ayuda: I thank you for your help (in careful Spanish, no por before what you are grateful for). Les agradezco que estén aquí, with the subjunctive. Agradezco has zc, like conozco. Everyday: darle las gracias a alguien.'}
   form: agradecer
+- id: lexeme:agrio
+  pos: ADJ
+  gloss: {en: sour}
+  form: agrio
 - id: lexeme:agromercado
   pos: NOUN
   gloss: {en: farmers' market (Cuba)}
@@ -555,6 +560,15 @@ lexemes:
   gloss: {en: to drink}
   notes: {en: 'With two b''s. Cubans mostly say tomar (tomar café); beber is the more written word. Bebé, with an accent, is a baby.'}
   form: beber
+- id: lexeme:bendecir
+  pos: VERB
+  classes: [e-i, go, strong]  # REVIEW: as decir in the present, the subjunctive and the preterite; its future (bendeciré) and its command (bendice) are regular
+  gloss: {en: to bless}
+  notes: {en: 'Dios te bendiga: God bless you (bendiga, the subjunctive).'}
+  form: bendecir
+  forms:
+  - {feats: {Mood: Ind, Tense: Past}, stem: bendij, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
+  - {feats: {Mood: Sub, Tense: Imp}, stem: bendij, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:bendición
   pos: NOUN
   gloss: {en: blessing}
@@ -620,6 +634,15 @@ lexemes:
   gloss: {en: bolero (a slow love song)}
   notes: {en: 'With b. The Cuban bolero was born in Santiago de Cuba in the 1880s; the Spanish bolero is another thing, a dance. The music grandparents danced to, cheek to cheek.'}
   form: bolero
+- id: lexeme:bolá
+  pos: PART
+  gloss: {en: '(only in ¿qué bolá?: what''s up?)'}
+  notes: {en: 'Wiktionary lists it as a particle said only in qué bolá.'}
+  form: bolá
+- id: lexeme:bomba
+  pos: NOUN
+  gloss: {en: bomb; pump}
+  form: bomba
 - id: lexeme:bombo
   pos: NOUN
   gloss: {en: 'bass drum; el bombo: the US visa lottery (Cuban)'}
@@ -655,7 +678,8 @@ lexemes:
   pos: INTJ
   gloss: {en: good afternoon; good evening (before dark)}
   notes: {en: 'After dark: buenas noches.'}
-  form: buenas tardes
+  lexemes: [lexeme:bueno, lexeme:tarde.noun]  # a phrase (ADR 0170): bueno agreeing with tardes (buenas tardes)
+  spelled: {es-Latn/standard: [buenas tardes]}
 - id: lexeme:bueno
   pos: ADJ
   gloss: {en: good}
@@ -668,7 +692,8 @@ lexemes:
   gloss: {en: good morning}
   notes: {en: Cubans often shorten every greeting of the day to ¡Buenas!}
   image: {file: ../../courses/images/sunrise.svg, license: CC0-1.0, provenance: {author: 'llm:claude@6e8439dc1c29', status: draft}, source: Drawn for Nabu (courses/images)}
-  form: buenos días
+  lexemes: [lexeme:bueno, lexeme:día]  # a phrase (ADR 0170): bueno agreeing with días (buenos días)
+  spelled: {es-Latn/standard: [buenos días]}
 - id: lexeme:buscar
   pos: VERB
   gloss: {en: to look for; to pick up (someone)}
@@ -719,11 +744,16 @@ lexemes:
   notes: {en: 'Cuban coffee is espresso brewed with sugar: a cafecito is one shot; a colada is a larger cup, poured out to share in thimble-sized cups.'}
   image: {file: ../../courses/images/coffee.svg, license: CC0-1.0, provenance: {author: 'llm:claude@0b7ee10fe47d', status: draft}, source: Drawn for Nabu (courses/images)}
   form: café
+- id: lexeme:caja
+  pos: NOUN
+  gloss: {en: box}
+  form: caja
 - id: lexeme:caja-china
   pos: NOUN
   gloss: {en: caja china (a box for roasting a whole pig)}
   notes: {en: 'A wooden box lined with metal, with the coals on the lid. Miami made it popular; in Cuba the pig is roasted on a spit (en púa) or in a pit dug in the yard.'}
-  form: caja china
+  lexemes: [lexeme:caja, lexeme:chino]  # a phrase (ADR 0170): caja, and chino agreeing with it (caja china)
+  spelled: {es-Latn/standard: [caja china]}
 - id: lexeme:cake
   pos: NOUN
   feats: {Gender: Masc}
@@ -877,6 +907,10 @@ lexemes:
   gloss: {en: beer}
   notes: {en: 'Written with v and z: cer-VE-za. Una cerveza bien fría: an ice-cold beer (bien: very).'}
   form: cerveza
+- id: lexeme:chino
+  pos: ADJ
+  gloss: {en: Chinese}
+  form: chino
 - id: lexeme:chiquito
   pos: ADJ
   gloss: {en: small; little}
@@ -1375,7 +1409,8 @@ lexemes:
   pos: INTJ
   gloss: {en: God bless you}
   notes: {en: 'The answer to ¡Bendición! To someone you call usted: Dios lo bendiga (a man), Dios la bendiga (a woman). Bendiga is the subjunctive of bendecir (unit 21).'}
-  form: Dios te bendiga
+  lexemes: [lexeme:dios, lexeme:te, lexeme:bendecir]  # a phrase (ADR 0170): Dios, te and bendecir in the subjunctive (bendiga)
+  spelled: {es-Latn/standard: [Dios te bendiga]}
 - id: lexeme:disco
   pos: NOUN
   gloss: {en: record; album; disc}
@@ -1519,6 +1554,11 @@ lexemes:
   gloss: {en: they}
   notes: {en: Ellas if they are all women.}
   form: ellos
+- id: lexeme:embargo
+  pos: NOUN
+  gloss: {en: embargo}
+  notes: {en: 'Sin embargo: however.'}
+  form: embargo
 - id: lexeme:empinar
   pos: VERB
   gloss: {en: to fly (a kite) (Cuban); to raise; to tip up}
@@ -1740,11 +1780,18 @@ lexemes:
   gloss: {en: party; celebration}
   notes: {en: 'Dar una fiesta: to throw a party. A big one is un fiestón. Las fiestas: the holidays.'}
   form: fiesta
+- id: lexeme:fin
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: end}
+  notes: {en: 'El fin de semana: the weekend. Por fin: at last.'}
+  form: fin
 - id: lexeme:fin-de-semana
   pos: NOUN
   gloss: {en: weekend}
   notes: {en: 'Three words, one idea: el fin de semana. In Miami some say el weekend.'}
-  form: fin de semana
+  lexemes: [lexeme:fin, lexeme:de, lexeme:semana]  # a phrase (ADR 0170): fin, de and semana
+  spelled: {es-Latn/standard: [fin de semana]}
 - id: lexeme:flor
   pos: NOUN
   feats: {Gender: Fem}
@@ -1774,11 +1821,16 @@ lexemes:
   gloss: {en: bean}
   notes: {en: 'Frijoles in Cuba, Mexico and Central America; habichuelas in Puerto Rico and the Dominican Republic, caraotas in Venezuela, porotos in the Southern Cone, judías or alubias in Spain.'}
   form: frijol
+- id: lexeme:fruta
+  pos: NOUN
+  gloss: {en: fruit}
+  form: fruta
 - id: lexeme:fruta-bomba
   pos: NOUN
   gloss: {en: papaya (Cuban)}
   notes: {en: 'In Cuba papaya is a vulgar slang word, so the fruit is called fruta bomba. Everywhere else it is papaya.'}
-  form: fruta bomba
+  lexemes: [lexeme:fruta, lexeme:bomba]  # a phrase (ADR 0170): fruta and bomba
+  spelled: {es-Latn/standard: [fruta bomba]}
 - id: lexeme:fuerte
   pos: ADJ
   gloss: {en: strong}
@@ -1882,6 +1934,11 @@ lexemes:
   gloss: {en: 'to like (me gusta: I like)'}
   notes: {en: 'Me gusta el café: literally, coffee pleases me. With something plural the verb is plural too: me gustan los tostones, not me gusta los tostones. Te gusta: you like.'}
   form: gustar
+- id: lexeme:gusto
+  pos: NOUN
+  gloss: {en: pleasure; taste}
+  notes: {en: 'Mucho gusto: nice to meet you. El gusto es mío: the pleasure is mine.'}
+  form: gusto
 - id: lexeme:habana
   pos: PROPN
   feats: {Gender: Fem}
@@ -2340,7 +2397,15 @@ lexemes:
   feats: {PronType: Rel}
   gloss: {en: 'what; the thing that (lo que quiero: what I want)'}
   notes: {en: 'English what in a statement is lo que, with no accent: eso es lo que quiero, lo que pasa es que… Qué, with an accent, asks: ¿Qué quieres? A common heritage slip is que alone, from English: eso es que quiero. Say eso es lo que quiero.'}
-  form: lo que
+  lexemes: [lexeme:lo.art, lexeme:que]  # a phrase (ADR 0170): the neuter article lo and que
+  spelled: {es-Latn/standard: [lo que]}
+- id: lexeme:lo.art
+  pos: DET
+  feats: {Gender: Neut}
+  requires: []  # the neuter article never agrees: lo que, lo bueno, por lo tanto
+  gloss: {en: 'the (neuter: lo que, what; lo bueno, the good thing)'}
+  notes: {en: 'Not the pronoun lo (him, it): the article before an adjective or que, with no noun: lo mejor, lo que quiero.'}
+  form: lo
 - id: lexeme:lotería
   pos: NOUN
   gloss: {en: lottery}
@@ -2689,7 +2754,8 @@ lexemes:
 - id: lexeme:mucho-gusto
   pos: INTJ
   gloss: {en: nice to meet you}
-  form: mucho gusto
+  lexemes: [lexeme:mucho, lexeme:gusto]  # a phrase (ADR 0170): mucho agreeing with gusto
+  spelled: {es-Latn/standard: [mucho gusto]}
 - id: lexeme:mudarse
   pos: VERB
   gloss: {en: to move (house)}
@@ -2760,11 +2826,16 @@ lexemes:
   gloss: {en: nobody; no one; (not) anyone}
   notes: {en: 'After the verb, no goes before it too: no viene nadie; before it, no is not needed: nadie viene.'}
   form: nadie
+- id: lexeme:naranja
+  pos: NOUN
+  gloss: {en: orange}
+  form: naranja
 - id: lexeme:naranja-agria
   pos: NOUN
   gloss: {en: sour orange; bitter orange}
   notes: {en: 'The Seville orange: too sour to eat, the juice of mojo. When there is none, Cubans in the US mix orange juice with lime. Agrio: sour.'}
-  form: naranja agria
+  lexemes: [lexeme:naranja, lexeme:agrio]  # a phrase (ADR 0170): naranja, and agrio agreeing with it (naranja agria)
+  spelled: {es-Latn/standard: [naranja agria]}
 - id: lexeme:navidad
   pos: PROPN
   feats: {Gender: Fem}
@@ -2934,11 +3005,16 @@ lexemes:
   gloss: {en: wave (in the sea)}
   notes: {en: ¡Hola! (hello) has an h; la ola (the wave) has none. In winter the waves (las olas) of the Malecón in Havana leap the sea wall.}
   form: ola
+- id: lexeme:olla
+  pos: NOUN
+  gloss: {en: pot}
+  form: olla
 - id: lexeme:olla-de-presión
   pos: NOUN
   gloss: {en: pressure cooker}
   notes: {en: 'Every Cuban kitchen has one, for frijoles, carne and yuca, and every family has a story of one that blew. Una olla alone is a pot.'}
-  form: olla de presión
+  lexemes: [lexeme:olla, lexeme:de, lexeme:presión]  # a phrase (ADR 0170): olla, de and presión
+  spelled: {es-Latn/standard: [olla de presión]}
 - id: lexeme:olvidar
   pos: VERB
   gloss: {en: to forget}
@@ -3160,6 +3236,11 @@ lexemes:
   gloss: {en: but}
   notes: {en: 'One r. Perro, with a rolled double r, is a dog.'}
   form: pero
+- id: lexeme:pesar
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: 'sorrow, regret (a pesar de: despite)'}
+  form: pesar
 - id: lexeme:pescar
   pos: VERB
   gloss: {en: to fish; to catch (a fish)}
@@ -3283,12 +3364,14 @@ lexemes:
 - id: lexeme:por-favor
   pos: INTJ
   gloss: {en: please}
-  form: por favor
+  lexemes: [lexeme:por, lexeme:favor]  # a phrase (ADR 0170): por and favor
+  spelled: {es-Latn/standard: [por favor]}
 - id: lexeme:por-lo-tanto
   pos: ADV
   gloss: {en: therefore; so}
   notes: {en: 'Introduces what follows from what you just said. More formal than por eso or así que, which everyday Cuban Spanish prefers; right for a speech or a letter.'}
-  form: por lo tanto
+  lexemes: [lexeme:por, lexeme:lo.art, lexeme:tanto]  # a phrase (ADR 0170): por, the neuter article lo and tanto
+  spelled: {es-Latn/standard: [por lo tanto]}
 - id: lexeme:porque
   pos: SCONJ
   gloss: {en: because}
@@ -3475,7 +3558,8 @@ lexemes:
   pos: INTJ
   gloss: {en: 'what''s up? (Cuban)'}
   notes: {en: 'The Cuban greeting among friends and family; also written ¿qué volá? Not for elders you don''t know.'}
-  form: qué bolá
+  lexemes: [lexeme:qué, lexeme:bolá]  # a phrase (ADR 0170): qué and bolá
+  spelled: {es-Latn/standard: [qué bolá]}
 - id: lexeme:raíz
   pos: NOUN
   feats: {Gender: Fem}
@@ -3842,7 +3926,8 @@ lexemes:
   pos: ADV
   gloss: {en: however; nevertheless}
   notes: {en: 'For a speech or for writing, after a full stop or a semicolon and followed by a comma: llegó sin nada; sin embargo, nos dio todo. In conversation Cubans more often say pero, or aun así.'}
-  form: sin embargo
+  lexemes: [lexeme:sin, lexeme:embargo]  # a phrase (ADR 0170): sin and embargo
+  spelled: {es-Latn/standard: [sin embargo]}
 - id: lexeme:sincero
   pos: ADJ
   gloss: {en: sincere; honest}
@@ -3964,10 +4049,22 @@ lexemes:
   gloss: {en: as; so}
   notes: {en: 'Tan… como: as… as (tan bien como Lili). With a noun, tanto… como: tanta música como tú. ¡Tan lindo!: so sweet!'}
   form: tan
+- id: lexeme:tanto
+  pos: DET
+  feats: {PronType: Ind}
+  gloss: {en: so much; so many}
+  notes: {en: 'Por lo tanto: therefore.'}
+  form: tanto
 - id: lexeme:tarde
   pos: ADV
   gloss: {en: afternoon; evening; late}
   notes: {en: 'La tarde lasts until dark: por la tarde, in the afternoon. Tarde alone means late: me levanto tarde.'}
+  form: tarde
+- id: lexeme:tarde.noun
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: afternoon; evening (before dark)}
+  notes: {en: 'La tarde: buenas tardes, por la tarde. Tarde alone, late, is an adverb.'}
   form: tarde
 - id: lexeme:te
   pos: PRON
