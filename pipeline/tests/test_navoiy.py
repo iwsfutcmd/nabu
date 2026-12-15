@@ -41,7 +41,7 @@ from nabu.audio.providers import (
 from nabu.compiler import compile_course
 from nabu.schema.models import AudioVoice, Provenance
 
-from .conftest import ROOT, CoreCli
+from .conftest import REQUIRE_TOOLS, ROOT, CoreCli
 from .units import part_of
 
 REVISION = "9445f41ee5f38bd3a34eb16b0279dc05f9997fc2"
@@ -122,7 +122,7 @@ def test_only_known_checkpoints_load() -> None:
         providers.load_navoiy("someone/else", REVISION)
 
 
-@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+@pytest.mark.skipif(shutil.which("ffmpeg") is None and not REQUIRE_TOOLS, reason="needs ffmpeg")
 def test_casting_clones_the_pinned_prompt_recording(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
@@ -173,7 +173,8 @@ class Span:
 
 
 @pytest.mark.skipif(
-    shutil.which("ffmpeg") is None or not espeak.available(), reason="needs ffmpeg and eSpeak NG"
+    (shutil.which("ffmpeg") is None or not espeak.available()) and not REQUIRE_TOOLS,
+    reason="needs ffmpeg and eSpeak NG",
 )
 def test_clips_without_timings_get_them_by_forced_alignment(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, core_cli: CoreCli

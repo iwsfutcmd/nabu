@@ -44,7 +44,7 @@ from nabu.compiler import compile_course
 from nabu.compiler.build import Compiled
 from nabu.schema.models import AudioVoice, BundleUnit, Provenance
 
-from .conftest import ROOT, CoreCli, compiled_course, trimmed_copy
+from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, compiled_course, trimmed_copy
 from .units import part_of
 
 REVISION = "55c38a613e316499829eef60b006edc6da9499e2"
@@ -210,7 +210,7 @@ def test_a_vowel_marks_voice_reads_the_marks_and_is_checked_against_the_letters(
     assert FATHA not in plain["s.home.15"].input
 
 
-@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+@pytest.mark.skipif(shutil.which("ffmpeg") is None and not REQUIRE_TOOLS, reason="needs ffmpeg")
 def test_a_new_reference_makes_the_clips_cloned_from_the_old_one_stale(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, apc: Compiled, core_cli: CoreCli
 ) -> None:
@@ -255,7 +255,7 @@ def test_a_new_reference_makes_the_clips_cloned_from_the_old_one_stale(
     assert "earlier reference voice" in stale[0].message
 
 
-@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+@pytest.mark.skipif(shutil.which("ffmpeg") is None and not REQUIRE_TOOLS, reason="needs ffmpeg")
 def test_a_real_speakers_recording_can_be_the_reference(tmp_path: Path) -> None:
     """ADR 0076: a recorded reference (a Cuban speaker for es) keeps its license, speaker and
     source, is marked as not synthetic, and is normalized like an ingested recording."""
@@ -371,7 +371,7 @@ def test_a_clip_the_model_says_nothing_for_is_tried_again_with_the_next_seeds() 
     assert nothing.pcm == b""
 
 
-@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+@pytest.mark.skipif(shutil.which("ffmpeg") is None and not REQUIRE_TOOLS, reason="needs ffmpeg")
 def test_an_item_the_voice_says_nothing_for_gets_no_clip(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, apc: Compiled
 ) -> None:
@@ -389,7 +389,7 @@ def test_an_item_the_voice_says_nothing_for_gets_no_clip(
     assert read_index(audio_dir(course)).clips == []
 
 
-@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+@pytest.mark.skipif(shutil.which("ffmpeg") is None and not REQUIRE_TOOLS, reason="needs ffmpeg")
 def test_a_rejected_clip_is_made_again_as_its_next_take(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, apc: Compiled
 ) -> None:

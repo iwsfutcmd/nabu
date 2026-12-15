@@ -7,6 +7,8 @@ import pytest
 
 from nabu.audio import espeak, tiberian
 
+from .conftest import REQUIRE_TOOLS
+
 
 @pytest.mark.parametrize(
     ("reading", "ipa"),
@@ -124,7 +126,9 @@ def test_a_letter_outside_the_scheme_is_refused() -> None:
         tiberian.ipa("chalom")  # c, f, v: not letters of the scheme (ḵ, p̄, w)
 
 
-@pytest.mark.skipif(not espeak.available(), reason="needs espeak-ng (apt install espeak-ng)")
+@pytest.mark.skipif(
+    not espeak.available() and not REQUIRE_TOOLS, reason="needs espeak-ng (apt install espeak-ng)"
+)
 def test_every_phoneme_is_one_the_voice_knows() -> None:
     """eSpeak NG drops an unknown mnemonic without a word: each one the scheme can produce must
     come out as sound, and a word gets a word event of its own."""

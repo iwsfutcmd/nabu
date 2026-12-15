@@ -42,7 +42,7 @@ from nabu.audio.punctuation import closed
 from nabu.items import Content, iter_items
 from nabu.schema.models import AudioVoice, TokenModel
 
-from .conftest import ROOT, CoreCli, compiled_course
+from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, compiled_course
 
 #: A slower rate: providers still take one (their own slow settings), though `generate` asks
 #: only for normal speed now (ADR 0062).
@@ -328,7 +328,7 @@ def test_onsets_skip_what_the_provider_normalized() -> None:
 # --- Bookkeeping: a failure midway keeps what was made ---------------------------------------
 
 
-@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+@pytest.mark.skipif(shutil.which("ffmpeg") is None and not REQUIRE_TOOLS, reason="needs ffmpeg")
 def test_a_provider_failing_midway_keeps_the_clips_already_made(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, yue_units: Content
 ) -> None:

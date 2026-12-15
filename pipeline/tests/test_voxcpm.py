@@ -31,6 +31,8 @@ from nabu.audio.providers import (
 )
 from nabu.schema.models import AudioVoice
 
+from .conftest import REQUIRE_TOOLS
+
 REVISION = "7936080b41163874f38610f46f438e2c0757f9fd"
 RATE = 48_000
 
@@ -216,7 +218,7 @@ def test_cast_goes_by_what_the_provider_declares() -> None:
     assert caster_of(espeak) is None
 
 
-@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+@pytest.mark.skipif(shutil.which("ffmpeg") is None and not REQUIRE_TOOLS, reason="needs ffmpeg")
 def test_a_designed_anchor_is_kept_at_its_own_rate_with_how_it_was_made(tmp_path: Path) -> None:
     import wave
 
