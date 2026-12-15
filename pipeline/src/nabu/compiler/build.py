@@ -49,6 +49,7 @@ from nabu.schema.models import (
     BundleLexicon,
     BundleUnit,
     CourseSource,
+    Lexeme,
     LogographsStep,
     OrthographyProfile,
     Persons,
@@ -998,7 +999,7 @@ def compile_course(
         course=course, orthographies=list(course.orthographies), support=list(course.support)
     )
     _packaging(ctx, course, units, compiled)
-    image_paths = _images(ctx, used, compiled)
+    image_paths = _images(ctx, course, used, compiled)
     if diags.errors:
         return diags, None
     # From here on the course is the bundle's typed units and lexicon: a key mistyped or a shape
@@ -1640,10 +1641,11 @@ def _token_forms(
     return sites
 
 
-def _images(ctx: Ctx, used: set[str], compiled: Compiled) -> dict[str, str]:
+def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) -> dict[str, str]:
     """The pictures of the course's lexemes → content-addressed bundle paths; licenses and
     provenance join the summary. A picture's file is relative to its lexicon's own file."""
     out: dict[str, str] = {}
+    sharing: dict[str, list[tuple[Lexeme, str]]] = {}
     lexicon_dir = ctx.lang.folder
     for entry in ctx.lang.lexicon.lexemes:
         image = entry.image
@@ -1662,9 +1664,49 @@ def _images(ctx: Ctx, used: set[str], compiled: Compiled) -> dict[str, str]:
         rel = f"images/{path.stem}.{digest[:16]}{path.suffix}"
         compiled.images[rel] = (data, image.license, image.source)
         out[str(entry.id)] = rel
+        sharing.setdefault(rel, []).append((entry, image.file))
         p = image.provenance
         count(compiled, Counted(rel, image.license, p.status, p.author))
+    languages = [ctx.profiles[s].lang.split("-")[0] for s in course.support if s in ctx.profiles]
+    for entries in sharing.values():
+        for i, (later, file) in enumerate(entries):
+            for earlier, _ in entries[:i]:
+                if not _one_meaning(earlier, later, languages):
+                    ctx.diags.report(
+                        "image.meanings",
+                        f"{later.id} and {earlier.id} share the picture {file}, and neither "
+                        "one's gloss is a sense of the other's, nor do they share a concept",
+                        ctx.lang.loc(str(later.id), "image", "file"),
+                    )
     return out
+
+
+def _one_meaning(a: Lexeme, b: Lexeme, languages: list[str]) -> bool:
+    """Whether two lexemes may share a picture (it shows what each means): they share a
+    `concept`, or in a support language one's whole gloss is one of the other's senses (its
+    gloss split on `;`). A sense's closing parenthesis says how or where it is said, not what it
+    means (sun (Persian), name (honouring)), so senses are compared without it."""
+    if a.concept is not None and a.concept == b.concept:
+        return True
+    for language in languages:
+        ga, gb = (dict(x.gloss or {}).get(language) for x in (a, b))
+        if ga is None or gb is None:
+            continue
+        if _sense(gb) in _senses(ga) or _sense(ga) in _senses(gb):
+            return True
+    return False
+
+
+_QUALIFIER = regex.compile(r"\s*(\((?:[^()]|(?1))*\))\s*$")
+
+
+def _sense(gloss: str) -> str:
+    """A gloss or one of its senses without the parenthesis that closes it."""
+    return _QUALIFIER.sub("", gloss.strip()) or gloss.strip()
+
+
+def _senses(gloss: str) -> set[str]:
+    return {_sense(part) for part in gloss.split(";")}
 
 
 # ------------------------------------------------------------ stage 1 extras
