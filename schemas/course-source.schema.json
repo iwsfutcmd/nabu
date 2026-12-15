@@ -500,7 +500,11 @@
           "items": { "$ref": "#/$defs/StoryStep" }
         },
         "provenance": { "$ref": "common.schema.json#/$defs/Provenance" },
-        "license": { "$ref": "common.schema.json#/$defs/Spdx" }
+        "license": {
+          "description": "The license of the story's lines. A story quoted from a text (its `source`, issue #16; a `text:` author in its provenance) states the license of what it took, never the course's (`story.source-license`); what the course adds to it (translations, questions) is the course's.",
+          "$ref": "common.schema.json#/$defs/Spdx"
+        },
+        "source": { "$ref": "common.schema.json#/$defs/TextSource" }
       }
     },
     "StoryStep": {
@@ -542,6 +546,11 @@
           "type": "object",
           "minProperties": 1,
           "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "source": { "$ref": "common.schema.json#/$defs/TextSource" },
+        "license": {
+          "description": "A line of an otherwise authored story quoted from a text (es: Martí's verses read aloud) states that text as its `source` and what it took under this license (`story.source-license`); a story quoted whole states them once, on the story.",
+          "$ref": "common.schema.json#/$defs/Spdx"
         },
         "ask": {
           "description": "Ask before showing the line. complete: choose what is missing at `gap`; arrange: build the line from its tiles, given its translation.",

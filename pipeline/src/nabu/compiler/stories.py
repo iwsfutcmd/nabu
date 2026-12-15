@@ -241,6 +241,14 @@ class _Compiler:
             elif step.choose is not None:
                 steps.append({"choose": self.choose(story, step.choose, doc, (*at, "choose"))})
         provenance = story.provenance or self.course.provenance
+        if story.source is not None and story.license is None:
+            self.report(
+                "story.source-license",
+                f"{story.id} is quoted from {story.source.work} and states no license: a quoted "
+                "text's license is its own, never the course's",
+                doc,
+                (*base, "source"),
+            )
         bundle: dict[str, Any] = {
             "id": story.id,
             "node": story.node,
@@ -252,6 +260,8 @@ class _Compiler:
         }
         if provenance is not None:
             bundle["provenance"] = provenance.model_dump(exclude_none=True)
+        if story.source is not None:
+            bundle["source"] = story.source.model_dump(exclude_none=True)
         return bundle
 
     def line(
@@ -339,6 +349,19 @@ class _Compiler:
         }
         if line.speaker is not None:
             bundle["speaker"] = line.speaker
+        # A line quoted from a text in an authored story (issue #16) carries its own source and
+        # license; one with no license would ship under the course's.
+        if line.source is not None:
+            bundle["source"] = line.source.model_dump(exclude_none=True)
+            if line.license is None:
+                self.report(
+                    "story.source-license",
+                    f"{story.id}: a line quoted from {line.source.work} states no license",
+                    doc,
+                    (*at, "source"),
+                )
+        if line.license is not None:
+            bundle["license"] = line.license
         self.question(story, line, forms, doc, at, bundle, line_item(story.id, step))
         return bundle
 

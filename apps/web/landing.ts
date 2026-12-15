@@ -12,6 +12,10 @@
  * - It uses the demo's stylesheet (the design tokens, light and dark, and the web fonts the samples
  *   need) and the theme chosen in the app, which keeps it on the same origin (`nabu.theme`).
  *
+ * - The texts the stories quote (issue #16) are credited course by course: each work with the passages read
+ *   from it, the edition they were taken from, its licence and a link to it, from the bundles' `source` and
+ *   `license` (a story's, or a quoted line's).
+ *
  * - When the Android preview is published (ci.yml's android-preview release), a link downloads it,
  *   with its size.
  *
@@ -24,9 +28,10 @@ import { parseArgs } from "node:util";
 import { draftCount } from "@nabu/core/corrections";
 import { pathNodes } from "@nabu/core/learner";
 import { lessonNodes, readCourse, type CourseView } from "@nabu/core/lesson";
+import { allStories } from "@nabu/core/story";
 import { surfaceOf } from "@nabu/core/text";
 import { courseName, DEFAULT_UI_LOCALE, directionOf, fontStackFor, loadTranslator, orthographyName, uiFontStack, type MessageId, type Translator } from "@nabu/i18n";
-import type { CourseNames, Fonts, TaggedText } from "@nabu/schema";
+import type { CourseNames, Fonts, TaggedText, TextSource } from "@nabu/schema";
 import { coursesWithAudio } from "./audio-check.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -68,7 +73,40 @@ export interface LandingCourse {
   readonly total: number;
   /** Each orthography, with a sample sentence in it and its profile's fonts. */
   readonly scripts: readonly { readonly orthography: string; readonly sample: TaggedText | undefined; readonly fonts: Fonts | undefined }[];
+  /** The texts its stories quote (issue #16), in course order. */
+  readonly texts: readonly QuotedText[];
 }
+
+/** A text a course's stories quote: a work from one edition under one licence, and the passages read from it. */
+export interface QuotedText {
+  readonly work: string;
+  readonly edition: string | undefined;
+  readonly url: string | undefined;
+  readonly license: string;
+  readonly passages: readonly string[];
+}
+
+/**
+ * The texts a course's stories quote, from each story's `source` and each quoted line's: one entry per work,
+ * edition, licence and link, its passages in the order the course reads them.
+ */
+export const quotedTexts = (course: CourseView): readonly QuotedText[] => {
+  const texts = new Map<string, { readonly text: Omit<QuotedText, "passages">; readonly passages: string[] }>();
+  const add = (source: TextSource, license: string): void => {
+    const key = JSON.stringify([source.work, source.edition, source.url, license]);
+    const entry = texts.get(key) ?? { text: { work: source.work, edition: source.edition, url: source.url, license }, passages: [] };
+    texts.set(key, entry);
+    if (source.passage !== undefined && !entry.passages.includes(source.passage)) entry.passages.push(source.passage);
+  };
+  for (const story of allStories(course)) {
+    if (story.source !== undefined) add(story.source, story.license);
+    for (const step of story.steps) {
+      const line = step.line;
+      if (line?.source !== undefined && line.license !== undefined) add(line.source, line.license);
+    }
+  }
+  return [...texts.values()].map(({ text, passages }) => ({ ...text, passages }));
+};
 
 const slug = (orthography: string): string => orthography.replace("/", ".");
 
@@ -116,6 +154,7 @@ export const landingCourses = (bundles: string): readonly LandingCourse[] => {
       drafts,
       total,
       scripts: views.map((view) => ({ orthography: view.orthography, sample: sampleSentence(view), fonts: view.profiles.get(view.orthography)?.source.fonts })),
+      texts: quotedTexts(first),
     };
   });
 };
@@ -154,6 +193,26 @@ const courseCard = (t: Translator, demo: string, course: LandingCourse): string 
   ].join("");
 };
 
+/** An SPDX licence as the page names it: public domain in words, any other by its identifier. */
+const licenseName = (t: Translator, license: string): string => (license === "LicenseRef-PublicDomain" ? t.format("landing.texts.public-domain") : license);
+
+/** A course's quoted texts: each work with its passages, the edition, the licence and a link to the edition. */
+const courseTexts = (t: Translator, course: LandingCourse): string => {
+  const list = new Intl.ListFormat(t.locale, { type: "unit" });
+  const items = course.texts.map((text) =>
+    [
+      `<li data-text-license="${escape(text.license)}">`,
+      `<cite>${escape(text.work)}</cite>`,
+      text.passages.length > 0 ? `<span>${escape(t.format("landing.texts.passages", { passages: list.format(text.passages) }))}</span>` : "",
+      text.edition === undefined ? "" : `<span>${escape(t.format("landing.texts.edition", { edition: text.edition }))}</span>`,
+      `<span>${escape(t.format("landing.texts.license", { license: licenseName(t, text.license) }))}</span>`,
+      text.url === undefined ? "" : `<a href="${escape(text.url)}">${escape(t.format("landing.texts.link"))}</a>`,
+      "</li>",
+    ].join(""),
+  );
+  return `<li data-texts="${escape(course.id)}"><h3>${escape(courseName(t, course))}</h3><ul class="quoted">${items.join("")}</ul></li>`;
+};
+
 const FEATURES = [
   "landing.feature.lessons",
   "landing.feature.stories",
@@ -188,6 +247,12 @@ h2 { margin-block: calc(var(--nabu-space-5) * 2) var(--nabu-space-3); }
 .drafts { margin-block: auto 0; color: var(--nabu-color-muted); font-size: 0.875rem; }
 .features, .links { margin: 0; padding-inline-start: var(--nabu-space-5); }
 .features li, .links li { margin-block: var(--nabu-space-2); }
+.texts { display: flex; flex-direction: column; gap: var(--nabu-space-4); margin: 0; padding: 0; list-style: none; }
+.texts h3 { margin-block: 0 var(--nabu-space-2); font-size: 1.125rem; }
+.quoted { margin: 0; padding-inline-start: var(--nabu-space-5); }
+.quoted li { margin-block: var(--nabu-space-2); }
+.quoted li > * { display: block; }
+.quoted span { color: var(--nabu-color-muted); font-size: 0.875rem; }
 `;
 };
 
@@ -249,7 +314,19 @@ ${options.android === undefined ? "" : `<p class="note" data-android-note="">${e
 <h2 id="features">${escape(t.format("landing.features.title"))}</h2>
 <ul class="features">${FEATURES.map((key) => `<li>${escape(t.format(key))}</li>`).join("")}</ul>
 </section>
-<section aria-labelledby="contribute">
+${
+    courses.some((c) => c.texts.length > 0)
+      ? `<section aria-labelledby="texts">
+<h2 id="texts">${escape(t.format("landing.texts.title"))}</h2>
+<p class="note">${escape(t.format("landing.texts.note"))}</p>
+<ul class="texts">${courses
+          .filter((c) => c.texts.length > 0)
+          .map((c) => courseTexts(t, c))
+          .join("")}</ul>
+</section>
+`
+      : ""
+  }<section aria-labelledby="contribute">
 <h2 id="contribute">${escape(t.format("landing.contribute.title"))}</h2>
 <ul class="links">
 <li><a href="${escape(`${repository}/blob/main/courses/REVIEW.md`)}">${escape(t.format("landing.contribute.review"))}</a></li>
