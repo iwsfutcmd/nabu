@@ -371,6 +371,25 @@ describe("tap-for-gloss on story lines", () => {
     expect(surfaceOf(name?.form as TaggedText)).toBe(surfaceOf(allLexemes(course).find((l) => l.id === "lexeme:esm")?.forms?.[course.orthography]?.[0] as TaggedText));
   });
 
+  it("Cantonese 嘅 is glossed as the linker it is, never as a possessive (issue #9)", () => {
+    // 凍嘅，唔該。 "A cold one, please": 嘅 links a description to a noun left out; it is no "'s" there.
+    const course = loadCourse("yue");
+    const glossary = courseGlossary(course);
+    const text = allSentences(course)
+      .map((s) => s.forms[course.orthography]?.text)
+      .find((t) => t !== undefined && surfaceOf(t) === "凍嘅，唔該。");
+    if (text === undefined) throw new Error("no 凍嘅，唔該。");
+    const at = text.tokens.findIndex((t) => t.surface === "嘅");
+    const hits = glossAt(course, glossary, glossLine(course, glossary, text), text, at);
+    expect(hits.map((h) => h.id)).toEqual(["lexeme:嘅"]);
+    const meaning = surfaceOf(hits[0]?.meaning as TaggedText);
+    expect(meaning).toMatch(/^linker\b/u);
+    expect(meaning).not.toMatch(/possessive/u);
+    const entry = allLexemes(course).find((l) => l.id === "lexeme:嘅");
+    expect(entry?.label).toBe("LK");
+    expect(entry?.feats?.["Poss"]).toBeUndefined();
+  });
+
   it("a stem written otherwise than its dictionary form names it (ADR 0061)", () => {
     const course = loadCourse("uz", "uz-Latn/standard");
     const glossary = courseGlossary(course);

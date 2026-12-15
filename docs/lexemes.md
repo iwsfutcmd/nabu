@@ -193,11 +193,14 @@ Condition (1973): rules produce the regular cases, and a listed form takes prece
   - Keep together: transparent extensions (*boshliq* "head" → "chief").
   - Never split because a support language needs two words.
   - Decided: yue 嘅 is several morphemes.
-    - The linker ge3: possessive and attributive, its head left out by rule (我嘅書, 我嘅, 凍嘅).
+    - The linker ge3: possessive, attributive and relative, its head left out by rule (我嘅書, 我嘅, 凍嘅).
     - The sentence-final particles: assertive ge3, and ge2 (surprise).
-    - Open: are possessive and attributive one linker or two? Today's yue KC `sense:嘅` is glossed
-      possessive ('s, of; `Poss=Yes`), but 5 of its 10 tokens are attributive with no head (凍嘅 "a cold
-      one", 白色嘅 "a white one").
+    - Settled (the owner, 2026-12-15; issue #9): possessive, attributive and relative 嘅 are one linker,
+      after Matthews & Yip (2011, §9.1.2, pp. 179–180), who call it the linking particle (LP) and say it is the
+      same particle in all three. `lexeme:嘅` is glossed as a linker ("'s, of, that, the ... one"), never "'s"
+      alone, with the gloss label LK and no `Poss=Yes` (once glossed possessive, though a third of its tokens
+      are attributive, 凍嘅 "a cold one", or relative, 你食飯嘅時候 "when you eat"). The sentence-final ge3
+      becomes a lexeme of its own when a sentence first needs one.
 - **Grammatical morphemes are identified by UD features** (`Case=Abl`), language-neutral; learner glosses stay
   per support language.
 - **Inherent vs contextual features (Booij 1996)** matter to the grader:
