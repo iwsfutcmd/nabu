@@ -20,7 +20,11 @@ export const sentencesOf = (
     .flatMap((id) => unit.sentences.find((s) => s.id === id) ?? [])
     .filter((s) => s.forms[course.orthography] !== undefined);
 
-/** Nodes a lesson can be built from, in path order (script-convert and other node kinds come later). */
+/**
+ * Lesson and practice nodes with sentences in the orthography being learned, in path order: the nodes
+ * a sentence lesson is built from. A story node is read (`pathNodes`), a script node makes its own
+ * lessons (`scriptNodes`), and the other kinds make none.
+ */
 export const lessonNodes = (course: CourseView): readonly LessonNode[] =>
   course.units.flatMap((unit) =>
     unit.nodes

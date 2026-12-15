@@ -430,9 +430,9 @@ def _word_card(
 ) -> Item | None:
     """What the voice reads for a lexeme: its spelling as its card shows it, from the reading the
     compiler pinned on the form (ADR 0117). None where the voice needs a reading it lacks."""
-    kc_written = written.get((item.id, voice.orthography))
+    lexeme_written = written.get((item.id, voice.orthography))
     marked = "".join(t.surface for t in tokens)
-    surface = "".join(kc_written) if kc_written is not None else marked
+    surface = "".join(lexeme_written) if lexeme_written is not None else marked
     readings = None if scheme is None else form_readings(tokens, scheme)
     if scheme is not None and readings is None:
         return None

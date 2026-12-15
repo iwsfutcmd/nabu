@@ -19,7 +19,9 @@ It flags strings that contain a letter in:
 
 UI code only, type-aware. Language data reaches the DOM only through `<T>`. It reports reading
 `TaggedText.tokens`, or a token's `surface`/`ruby`/`readings`/`variants`/`ipa`/`morphs`, outside
-`packages/ui/src/T.tsx`. Use `<T>`, or `tileGroups()` from `@nabu/core/text`.
+`packages/ui/src/T.tsx`. Use `<T>`. Word-bank and story-arrange tiles come from `tilesOf()` in
+`@nabu/core/lesson` (never `tileGroups()`, which keeps a capital that gives the answer away);
+`tileGroups()` from `@nabu/core/text` groups a text by its words for display.
 
 ## nabu/no-code-unit-text-ops
 

@@ -69,9 +69,6 @@ export type ExploredPhrase =
     }
   | { readonly ok: false; readonly error: ExploredPhraseError };
 
-/** The defaults: blocking on. */
-export const PHRASE_DEFAULTS: Pick<PhraseRequest, "blocking"> = { blocking: true };
-
 /** Whether the language says how its words merge across words (language.yaml `phrase`). */
 export const phraseDeclared = (explorer: RulesExplorer): boolean => Object.keys(explorer.compiled?.declared.phrase ?? {}).length > 0;
 

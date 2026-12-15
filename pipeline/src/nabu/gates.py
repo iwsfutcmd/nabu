@@ -1,4 +1,6 @@
-"""The gate (ADR 0173, step 1: measure, report only): what each track's reserve pool must hold.
+"""The gate (ADR 0173): what each track's reserve pool must hold (`measure`, step 1: `nabu gates`
+reports it), and what each gate sentence of a pool tests (`analyse`, step 2: the compiler ships it
+as the sentence's `tests` and lints the pool, nabu.compiler.gates).
 
 The gate is how a learner finishes learning an atom, a rule's or a lexeme's: a sentence they
 have never seen, produced from its meaning and, separately, another understood. A pass shows
