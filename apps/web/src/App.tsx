@@ -216,6 +216,15 @@ const cardLinkFor =
     `${window.location.origin}${window.location.pathname}?debug=1${href({ tag: "card", course: course.id, orthography: course.orthography, code: await encodeCard(ex) })}`;
 
 /**
+ * Debug mode: a link that opens a lexeme of `course` on its Data page (the Lexicon view, that entry open), with debug
+ * mode on wherever it is opened: what a glossary entry links to (issue #115).
+ */
+const glossLinkFor =
+  (course: CourseView) =>
+  (id: string): string =>
+    `${window.location.origin}${window.location.pathname}?debug=1${href({ tag: "data", course: course.id, orthography: course.orthography, view: "lexicon", entry: id })}`;
+
+/**
  * The route in the URL hash, which a running session holds (navigation.ts, S3), and which visit to it this is
  * (`routeVisit`): a session is keyed by both, so leaving one for its own route (another review after a review)
  * opens a fresh session.
@@ -1469,6 +1478,7 @@ const SessionBody = ({ loaded, request, state, device, record, store, account, a
         summary={placement ? () => <PlacementResult course={course} state={state} before={before} placed={placed} /> : undefined}
         debug={DEBUG}
         cardLink={DEBUG ? cardLinkFor(course) : undefined}
+        glossLink={DEBUG ? glossLinkFor(course) : undefined}
         reading={storedReading(course.orthography)}
         onReadingChange={(scheme) => storeReading(course.orthography, scheme)}
         display={storedDisplay(course.id, course.orthography)}
@@ -1568,6 +1578,7 @@ const StoryBody = ({ loaded, node, state, device, record, corrections, store, ac
       <ScreenHeading>{t.format("app.path.story")}</ScreenHeading>
       <StoryReader
         course={course}
+        glossLink={DEBUG ? glossLinkFor(course) : undefined}
         script={setup.script}
         grader={grader}
         imageUrl={imageUrl}
@@ -1954,7 +1965,7 @@ export const App = (): JSX.Element => {
     const { course } = loaded.value;
     return (
       <CourseUiProvider course={course}>
-        <CardsPage loaded={loaded.value} language={courseName(t, course)} back={href({ tag: "course", course: course.id, orthography: course.orthography })} cardLink={cardLinkFor(course)} />
+        <CardsPage loaded={loaded.value} language={courseName(t, course)} back={href({ tag: "course", course: course.id, orthography: course.orthography })} cardLink={cardLinkFor(course)} glossLink={glossLinkFor(course)} />
       </CourseUiProvider>
     );
   }
@@ -1962,7 +1973,7 @@ export const App = (): JSX.Element => {
     const { course } = loaded.value;
     return (
       <CourseUiProvider course={course}>
-        <CardPage loaded={loaded.value} language={courseName(t, course)} code={route.code} back={href({ tag: "course", course: course.id, orthography: course.orthography })} cardLink={cardLinkFor(course)} />
+        <CardPage loaded={loaded.value} language={courseName(t, course)} code={route.code} back={href({ tag: "course", course: course.id, orthography: course.orthography })} cardLink={cardLinkFor(course)} glossLink={glossLinkFor(course)} />
       </CourseUiProvider>
     );
   }

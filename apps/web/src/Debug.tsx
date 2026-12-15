@@ -39,10 +39,12 @@ interface CardsProps {
   readonly back: string;
   /** A link that opens a card again, exactly (card-link.ts). */
   readonly cardLink: (ex: Exercise) => Promise<string>;
+  /** A link that opens a lexeme on the course's Data page (App.tsx), under each glossary entry. */
+  readonly glossLink: (id: string) => string;
 }
 
 /** One card of every kind; each can be tried alone, or all in a row. */
-export const CardsPage = ({ loaded, language, back, cardLink }: CardsProps): JSX.Element => {
+export const CardsPage = ({ loaded, language, back, cardLink, glossLink }: CardsProps): JSX.Element => {
   const t = useTranslator();
   const { course, imageUrl } = loaded;
   const gallery = useMemo(() => cardGallery(course, 7), [course]);
@@ -68,6 +70,7 @@ export const CardsPage = ({ loaded, language, back, cardLink }: CardsProps): JSX
           xpEarned={0}
           debug
           cardLink={cardLink}
+          glossLink={glossLink}
           onExit={() => setPlaying(null)}
         />
       </main>
@@ -110,7 +113,7 @@ export const CardsPage = ({ loaded, language, back, cardLink }: CardsProps): JSX
  * One exact card from a link (debug mode): the card the link carries (card-link.ts), played as the gallery
  * plays one, nothing recorded. A link cut short, or made by another format, says so.
  */
-export const CardPage = ({ loaded, language, back, cardLink, code }: CardsProps & { readonly code: string }): JSX.Element => {
+export const CardPage = ({ loaded, language, back, cardLink, glossLink, code }: CardsProps & { readonly code: string }): JSX.Element => {
   const t = useTranslator();
   const { course, imageUrl } = loaded;
   const grader = useMemo(() => createGrader(course), [course]);
@@ -157,6 +160,7 @@ export const CardPage = ({ loaded, language, back, cardLink, code }: CardsProps 
         xpEarned={0}
         debug
         cardLink={cardLink}
+        glossLink={glossLink}
         onExit={() => leave(back)}
       />
     </main>
