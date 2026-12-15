@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nabu.invalid/schemas/v0/composed-review.schema.json",
+  "title": "ComposedReview",
+  "description": "A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.",
+  "type": "object",
+  "required": ["course", "signoffs"],
+  "additionalProperties": false,
+  "properties": {
+    "course": { "description": "The course id.", "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "signoffs": { "type": "array", "items": { "$ref": "#/$defs/ComposedSignOff" } }
+  },
+  "$defs": {
+    "ComposedSignOff": {
+      "title": "ComposedSignOff",
+      "description": "One composed sentence a reviewer read and found right, as it was shown.",
+      "type": "object",
+      "required": ["item", "shown", "reviewedBy", "reviewedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "item": { "description": "The composed sentence's id (`<source>.c<n>-<lexeme>`).", "type": "string", "minLength": 1 },
+        "shown": { "description": "sha256 of what the reviewer saw (composedSignoffText in @nabu/core/corrections). It holds only while the build composes the same.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "reviewedBy": { "description": "Who read it, as provenance names a person.", "type": "string", "pattern": "^human:[^\\s@]+$" },
+        "reviewedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      }
+    }
+  }
+}

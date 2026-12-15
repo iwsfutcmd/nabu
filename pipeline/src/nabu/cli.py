@@ -186,6 +186,13 @@ def build(
                     kept = ", ".join(f"{v} {k}" for k, v in sorted(report.kept.items()))
                     dropped = ", ".join(f"{v} {k}" for k, v in sorted(report.dropped.items()) if v)
                     typer.echo(f"  release: kept {kept}; left out {dropped or 'nothing'}")
+                    if report.stale:
+                        typer.echo(
+                            "  release: no lexical swap, since composed-review.yaml names "
+                            f"{len(report.stale)} composed sentences not composed as they were "
+                            f"read: {', '.join(report.stale)}",
+                            err=True,
+                        )
                 manifest = write_bundle(
                     compiled, profiles, analyzers, out / compiled.course.id, release=release
                 )

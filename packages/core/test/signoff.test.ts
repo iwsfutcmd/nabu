@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { BundleTag } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
-import { draftCount, sentenceSignoffText, signedOff, storySignoffText } from "../src/corrections/index.ts";
+import { composedSignoffText, draftCount, sentenceSignoffText, signedOff, storySignoffText } from "../src/corrections/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 /** apc's s.1 as the app shows it: pinned here and in pipeline/tests/test_review.py (the Python twin). */
@@ -9,6 +9,9 @@ const APC_S1 = ["sentence\ts.1", "form\tapc-Arab/standard\t\u0645\u064E\u0631\u0
 
 /** apc's s.6, a question to a man: its persons tag is part of what it says (ADR 0147). Pinned on both sides too. */
 const APC_S6 = ["sentence\ts.6", "form\tapc-Arab/standard\t\u0643\u064A\u0641\u064E\u0643\u061F", "form\tapc-Latn/arabizi\tkifak?", "translation\ten\tHow are you?", "tag\tpersons\taddressee\tm"].join("\n");
+
+/** chg's s.01.3 with another noun in its first noun's place, a lexical swap (ADR 0171): pinned in test_review.py too. */
+const CHG_LEXICAL = ["composed\ts.01.3.c1-tuz", "from\ts.01.3", "swap\tlexical\tlexeme:nan\tlexeme:tuz", "form\tchg-Arab/standard\t\u062A\u0648\u0632 \u0648 \u0686\u0627\u06CC."].join("\n");
 
 const sha256 = (t: string): string => createHash("sha256").update(t, "utf8").digest("hex");
 
@@ -87,5 +90,16 @@ describe("sign-off text (ADR 0072)", () => {
       stories: (u.stories ?? []).map((s) => ({ ...s, provenance: { author: "llm:x@y", status: "published" as const } })),
     }));
     expect(draftCount(signed)).toEqual({ drafts: 0, total: sentences.length + lines });
+  });
+
+  it("pins a composed sentence: its source, its swap and its forms (no translation: ADR 0171)", () => {
+    const chg = loadCourse("chg", "chg-Arab/standard");
+    const composed = chg.units.flatMap((u) => u.composed ?? []);
+    const c = composed.find((x) => x.id === "s.01.3.c1-tuz");
+    expect(c && composedSignoffText(c)).toBe(CHG_LEXICAL);
+    // Its kind is part of what was read: a release keeps the two kinds apart.
+    if (c === undefined) throw new Error("chg composes s.01.3.c1-tuz");
+    expect(composedSignoffText({ ...c, swap: { ...c.swap, kind: "grammatical" } })).not.toBe(CHG_LEXICAL);
+    expect(new Set(composed.map((x) => sha256(composedSignoffText(x)))).size).toBe(composed.length);
   });
 });

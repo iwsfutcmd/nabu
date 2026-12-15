@@ -72,6 +72,7 @@ describe("fixture courses in /courses", () => {
   const course = ajv.getSchema(ID("course-source.schema.json"))!;
   const unit = ajv.getSchema(`${ID("course-source.schema.json")}#/$defs/UnitSource`)!;
   const aliases = ajv.getSchema(ID("aliases.schema.json"))!;
+  const review = ajv.getSchema(ID("composed-review.schema.json"))!;
   const courses = readdirSync(COURSES_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory() && readdirSync(join(COURSES_DIR, d.name)).includes("course.yaml"))
     .map((d) => d.name)
@@ -96,6 +97,15 @@ describe("fixture courses in /courses", () => {
       expect(aliases.errors ?? []).toEqual([]);
       expect(ok).toBe(true);
     });
+    if (readdirSync(dir).includes("composed-review.yaml")) {
+      it(`${name}/composed-review.yaml is a valid sample of composed sentences read (ADR 0171)`, () => {
+        const data = load(join(dir, "composed-review.yaml")) as { readonly course?: unknown };
+        const ok = review(data);
+        expect(review.errors ?? []).toEqual([]);
+        expect(ok).toBe(true);
+        expect(data.course).toBe(name);
+      });
+    }
   }
 });
 
@@ -147,6 +157,7 @@ const EXAMPLES: readonly (readonly [string, string])[] = [
   ["language", ID("language.schema.json")],
   ["lexicon", ID("lexicon.schema.json")],
   ["aliases", ID("aliases.schema.json")],
+  ["composed-review", ID("composed-review.schema.json")],
   ["gloss-labels", ID("gloss-labels.schema.json")],
   ["course", ID("course-source.schema.json")],
   ["unit", `${ID("course-source.schema.json")}#/$defs/UnitSource`],

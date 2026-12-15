@@ -117,9 +117,13 @@ and made again by the merge on the new stem.
   before 一隻貓 can become 一本書 and never 一隻書). Nouns only, one each, as chg; verbs wait for valency.
 - **Releases, by kind** (answer C, replacing the ruling of 2026-12-08 for noun swaps): a composed sentence whose swap is
   grammatical (a subject, its head made again) ships with its reviewed source sentence, unread; one whose swap is
-  lexical ships only once a read sample of that course's noun swaps has been signed off. Not built yet (`release`
-  keeps every composed sentence with its source; the docstrings of compiler/composed.py and package.py, which say it
-  keeps none, are wrong either way).
+  lexical ships only once a read sample of that course's noun swaps has been signed off. Built (issue #103, bundle
+  format 22): a composed sentence's `swap.kind` is `grammatical` (core `swapsAt`) or `lexical` (`putsAt`); the sample
+  is courses/<id>/composed-review.yaml (schemas/composed-review.schema.json), which `nabu review apply` writes from
+  sign-offs of kind `composed` (each pins the sha256 of core `composedSignoffText`: id, source, swap, forms, levels;
+  `nabu review sample` prints a spread of lexical swaps to read and writes their sign-offs). `release` keeps a
+  course's lexical swaps while the sample signs off at least one lexical swap and every sentence it names is still
+  composed as it was read; how large a sample must be is not ruled (one is enough, for now).
 - Two composer faults the explainer found: a noun swap that gives a word the noun the sentence already has (*ini ini
   tilädi* from *ini pičaq tilädi*), and a subject swap onto the object's person where a reflexive must stand (*sän sän
   učun käläsän* from *män sän učun kälämän*: *özüŋ učun*). Rules data, never a special case in the composer.

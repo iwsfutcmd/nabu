@@ -11,7 +11,12 @@ reviewed or published (generated drills are reviewed by construction), and then:
   are the profile's. It keeps the lexemes its reviewed sentences or stories use; with none, it
   teaches its letters alone. Tracks go along with reviewed content: with nothing reviewed there
   is no release.
-- **Composed sentences** (ADR 0171): each goes with the sentence it was made from, unread.
+- **Composed sentences** (ADR 0171, the owner's rulings of 2026-12-15): by the kind of their swap.
+  A grammatical one (a subject swapped, its head made again) goes with the sentence it was made
+  from, unread. A lexical one (`lexicalSwaps`: another lexeme in a word's place) goes with it only
+  while the course's read sample holds (courses/<id>/composed-review.yaml, which `nabu review
+  apply` writes: it signs off at least one lexical swap, and every sentence it names is still
+  composed as it was read); else none does.
 - **Units:** a unit with no node left goes.
 - **The lexicon:** the lexemes the kept units name (a node's, a token's, an alphabet's).
 - **Media:** only the clips of what is kept (sentences, story lines, kept lexemes), and the
@@ -30,6 +35,7 @@ from nabu.compiler.counts import add_count
 from nabu.items import Content, iter_items
 from nabu.lexicon import LEXEME
 from nabu.provenance import signed_off
+from nabu.review import sample_of
 from nabu.schema.models import BundleNode, BundleUnit, Provenance
 
 
@@ -37,6 +43,9 @@ from nabu.schema.models import BundleNode, BundleUnit, Provenance
 class ReleaseReport:
     kept: dict[str, int] = field(default_factory=lambda: {})
     dropped: dict[str, int] = field(default_factory=lambda: {})
+    #: Entries of the course's read sample of composed sentences that the build no longer composes
+    #: as they were read: while there are any, no lexical swap ships.
+    stale: list[str] = field(default_factory=lambda: [])
 
 
 def _reviewed(provenance: Provenance | None) -> bool:
@@ -111,6 +120,9 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
     """The compiled course with only reviewed content; the original is left as it was. With
     nothing reviewed, it has no units."""
     report = ReleaseReport()
+    # A lexical swap ships only once a read sample of the course's has been signed off.
+    sample = sample_of(compiled.composed_review, compiled.units)
+    report.stale = sample.stale
     parts: list[tuple[BundleUnit, list[BundleNode]]] = []
     for unit in compiled.units:
         kept = [s for s in unit.sentences if _reviewed(s.provenance)]
@@ -131,12 +143,23 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
         if unit.gates is not None:
             update["gates"] = gates or None
         if unit.composed is not None:
-            # A composed sentence goes with the sentence it was made from, read by a person or not
-            # (ADR 0171: the owner, 2026-12-08, "we're still very alpha").
+            # A composed sentence goes with the sentence it was made from: a grammatical swap read
+            # by a person or not (ADR 0171: the owner, 2026-12-08, "we're still very alpha"), a
+            # lexical one once the course's sample of them is signed off (2026-12-15).
             ids = {s.id for s in kept}
-            composed = [c for c in unit.composed if c.from_ in ids]
-            _count(report.kept, "composed", len(composed))
-            _count(report.dropped, "composed", len(unit.composed) - len(composed))
+            for kind in ("grammatical", "lexical"):
+                of_kind = [c for c in unit.composed if c.swap.kind == kind]
+                if kind == "lexical" and not sample.holds:
+                    kept_of_kind = 0
+                else:
+                    kept_of_kind = sum(1 for c in of_kind if c.from_ in ids)
+                _count(report.kept, f"composed ({kind})", kept_of_kind)
+                _count(report.dropped, f"composed ({kind})", len(of_kind) - kept_of_kind)
+            composed = [
+                c
+                for c in unit.composed
+                if c.from_ in ids and (c.swap.kind == "grammatical" or sample.holds)
+            ]
             update["composed"] = composed or None
         parts.append((unit.model_copy(update=update), nodes))
     # Script tracks go along with reviewed content: alone, they make no release.

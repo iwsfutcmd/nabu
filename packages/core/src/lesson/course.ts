@@ -94,7 +94,9 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 21, format 20 with the text a quoted story or
+ * The bundle format this build reads (the manifest's `formatVersion`): 22, format 21 with which kind of swap a
+ * composed sentence is (ADR 0171: its swap's `kind`, grammatical or lexical, which a release keeps apart). 21 was
+ * format 20 with the text a quoted story or
  * line comes from (issue #16: a story's and a line's `source`, a line's own `license`; the landing page credits them).
  * 20 was format 19 with where words are said (ADR
  * 0177: the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`; the gloss dialog names a word's place).
@@ -123,7 +125,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 21;
+export const BUNDLE_FORMAT = 22;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }

@@ -95,6 +95,57 @@ def apply_command(
             )
 
 
+@app.command("sample")
+def sample_command(
+    course: Annotated[
+        Path, typer.Argument(exists=True, file_okay=False, help="The course directory.")
+    ],
+    out: Annotated[
+        Path, typer.Option("--out", dir_okay=False, help="Where to write the sign-offs to apply.")
+    ],
+    count: Annotated[int, typer.Option(min=1, help="How many lexical swaps to read.")] = 20,
+) -> None:
+    """Print a sample of the course's lexical swaps (ADR 0171) to read, and write their
+    sign-offs: give the file to `nabu review apply` once every sentence printed reads right."""
+    import hashlib
+    from datetime import UTC, datetime
+
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.corecli import CoreCli
+    from nabu.review import composed_text, fingerprint
+
+    with CoreCli() as cli:
+        diags, compiled = compile_course(course, cli, load_profiles(), analyzers_by_tool())
+    if compiled is None:
+        for d in diags.sorted():
+            typer.echo(d.format(), err=True)
+        raise typer.Exit(code=1)
+    lexical = [c for u in compiled.units for c in u.composed or [] if c.swap.kind == "lexical"]
+    if not lexical:
+        typer.echo(f"✗ {compiled.course.id} composes no lexical swap", err=True)
+        raise typer.Exit(code=1)
+    # A fixed spread over the course, not its first units: by a hash of each id.
+    lexical.sort(key=lambda c: hashlib.sha256(c.id.encode("utf-8")).hexdigest())
+    chosen = sorted(lexical[:count], key=lambda c: c.id)
+    at = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+    for c in chosen:
+        typer.echo(composed_text(c))
+        typer.echo("")
+    data = {
+        "course": compiled.course.id,
+        "signoffs": [
+            {"item": c.id, "kind": "composed", "shown": fingerprint(composed_text(c)), "at": at}
+            for c in chosen
+        ],
+    }
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    typer.echo(
+        f"✓ {len(chosen)} of {len(lexical)} lexical swaps → {out}: read each; take out any that "
+        "is wrong (and say why in the rules), then `nabu review apply`"
+    )
+
+
 def _reviewer_of(in_file: str | None, given: str | None) -> str | None:
     """Who signed off: the file's reviewer, or --reviewer; never two different people."""
     if given is not None and (not given.startswith("human:") or len(given) <= len("human:")):
