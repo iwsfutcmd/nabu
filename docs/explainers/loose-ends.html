@@ -79,6 +79,8 @@ nav.scroll a:hover{color:var(--teal)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px;color:var(--mute)}
 .meta .id{font-weight:700;color:var(--c)}
 .meta .sz{border:1px solid var(--rule);border-radius:999px;padding:0 8px}
+.meta a.issue{font-weight:600;color:var(--sa);text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:0 8px}
+.meta a.issue:hover,.meta a.issue:focus-visible{text-decoration:underline}
 .meta .was{color:var(--mute);font-size:12.5px}
 .meta .own{border:1.5px dashed var(--hot);color:var(--hot);border-radius:999px;padding:0 8px}
 .ex{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;align-self:start}
@@ -129,15 +131,15 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <div class="wrap hero-grid">
 <div>
 <h1>Fifty-four loose ends, in four groups</h1>
-<p class="lede">The code is in good shape: all fifteen courses compile with no errors and CI is green. The loose ends fall into the four groups you set: eleven plain bugs, to file as issues; fifteen places where some courses lag the best one; fifteen pieces of tech debt; and thirteen features.</p>
-<p class="asof">Checked against main <code>33309e6e</code> on 2026-12-14, grouped on 2026-12-15. Native review, unheard clips and REVIEW sign-offs are left out. Eight items need a yes from you first; they are listed under the board.</p>
+<p class="lede">The code is in good shape: all fifteen courses compile with no errors and CI is green. The loose ends fall into the four groups you set: eleven plain bugs, now filed as GitHub issues #4 to #14; fifteen places where some courses lag the best one; fifteen pieces of tech debt; and thirteen features.</p>
+<p class="asof">Checked against main <code>33309e6e</code> on 2026-12-14, grouped on 2026-12-15. Native review, unheard clips and REVIEW sign-offs are left out. Seven items need a yes from you first; they are listed under the board.</p>
 </div>
 <div class="figs">
-<div class="fig-n red"><b>11</b><span>bugs, to file as issues</span></div>
+<div class="fig-n red"><b>11</b><span>bugs, filed as issues #4–#14</span></div>
 <div class="fig-n"><b>15</b><span>places a course lags the best one</span></div>
 <div class="fig-n"><b>15</b><span>pieces of tech debt</span></div>
 <div class="fig-n"><b>13</b><span>features</span></div>
-<div class="fig-n"><b>8</b><span>need your answer first</span></div>
+<div class="fig-n"><b>7</b><span>need your answer first</span></div>
 <div class="fig-n"><b>0</b><span>compile errors in fifteen courses</span></div>
 </div>
 </div>
@@ -151,8 +153,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <h3 style="margin-block-start:28px">What needs you first</h3>
 <ul class="calls">
-<li><a href="#regularised">1.2</a> What a suppletive verb's over-regular form is: probably none (<i lang="es">ir</i> has no <i lang="es">*o</i>), so the miss never fires for it.</li>
-<li><a href="#yue-ge">1.6</a> Whether yue's possessive 嘅 and its attributive 嘅 are one linker or two.</li>
+<li><a href="#yue-ge">1.6</a> Whether yue's possessive 嘅 and its attributive 嘅 are one lexeme or two. Matthews &amp; Yip treat them as one linking particle; the proposal follows them.</li>
 <li><a href="#two-hosts">2.7</a> ADR 0172's question (a): is a class-conditioned ending one atom per class? Until then only sound-conditioned atoms get their second word.</li>
 <li><a href="#neighbour">2.14</a> Accepting ADR 0167, with its three rulings (apc's weak verbs, -en/-in before a possessive, the uz and chg pronoun stems).</li>
 <li><a href="#provenance">3.2</a> Which SPDX identifier a public-domain passage carries (there is none for "public domain"; <code>LicenseRef-PublicDomain</code> is the usual workaround).</li>
@@ -170,11 +171,11 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <section class="stream band" id="g1" style="--c:var(--sa)">
 <div class="wrap">
 <header><span class="k">Group 1 · Bugs</span><h2>Bugs: wrong against rules the code or the docs already state</h2>
-<p class="mute">Each is to be filed as a GitHub issue. 1.1 and 1.2 were reproduced on the committed bundles; the rest are read off the code and data.</p></header>
+<p class="mute">Each is filed as a GitHub issue, linked on its card; the issue is where the work is tracked. 1.1 and 1.2 were reproduced on the committed bundles; the rest are read off the code and data.</p></header>
 
 <article class="item" id="optional">
 <div>
-<div class="meta"><span class="id">1.1</span><span class="was">was A1</span><span class="sz">S</span><code>packages/core/src/learner/credit.ts:96–135</code></div>
+<div class="meta"><span class="id">1.1</span><span class="was">was A1</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/4">issue #4</a><span class="sz">S</span><code>packages/core/src/learner/credit.ts:96–135</code></div>
 <h3>A word the accept set makes optional is still credited, and debited</h3>
 <p><code>wordStatuses</code> walks the canonical sentence, not the answer the learner matched. A word in square brackets in the accept set, which the learner may leave out, is never found in the alignment when they do. Then two things go wrong. If the rest is right, the word they never typed is credited <code>produce: right</code>. If the rest is wrong, it is debited <code>produce: wrong</code>, and the planner schedules practice for a word they had no reason to type.</p>
 <p>This is the "credit debits optional words" fault from the 11-24 review. It has been open since.</p>
@@ -198,7 +199,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="regularised">
 <div>
-<div class="meta"><span class="id">1.2</span><span class="was">was A2</span><span class="sz">S–M</span><code>packages/core/src/match/grade.ts:763</code><code>lesson/paradigms.ts:189</code><span class="own">one point for you</span></div>
+<div class="meta"><span class="id">1.2</span><span class="was">was A2</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/5">issue #5</a><span class="sz">S–M</span><code>packages/core/src/match/grade.ts:763</code><code>lesson/paradigms.ts:189</code></div>
 <h3>Over-regular forms need their own miss: "the regular form, where this word has its own"</h3>
 <p>That miss class exists in name only. The grader defines the label <code>regularised</code>, and the catalog has its feedback ("That would be the regular form; this one is its own."), but nothing produces it. The grader's comment says no regularised forms ship ("none ships yet"). They ship now: every bundle lexeme whose regular form differs from its own carries it.</p>
 <p>So a heritage speaker who writes <i lang="es">decido</i> for <i lang="es">dicho</i> is told they wrote another sound. That is the most misleading feedback the course can give for the most natural mistake.</p>
@@ -206,7 +207,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <li>Feed each lexeme's <code>regularised</code> spellings into <code>paradigmWords</code>, the way <code>mixed</code> already feeds the <code>scope</code> label (ADR 0175). Then label a typed word equal to one as <code>regularised</code>, worst after <code>grammatical</code>.</li>
 <li>Make it a class all the way through: its label, a feedback line that names the word's own form (<i lang="es">dicho</i>), and its credit, the right lexeme in the wrong form: the lexeme is shown, the form is missed.</li>
 <li>Add vectors to <code>conformance/grade.json</code> that pass in both harnesses.</li>
-<li>Your point: a suppletive cell (<i lang="es">ir</i>, <i lang="es">ser</i>, <i lang="grc">ὁράω</i>/<i lang="grc">εἶδον</i>) probably has no regularised form. Check <code>docs/rules/grc.md:200</code> for the odd Greek ones.</li>
+<li>Your answer (2026-12-15): this is a help, telling the learner <em>why</em> an answer is wrong, not essential. Where a cell has no regular form to build (a suppletive one: <i lang="es">ir</i>, <i lang="es">ser</i>, <i lang="grc">ὁράω</i>/<i lang="grc">εἶδον</i>), there is nothing to label; add nothing for it.</li>
 </ul></div>
 <p class="done"><b>Done when</b> the two answers below grade with <code>labels: ["regularised"]</code>, and feedback says the right word was built the regular way.</p>
 </div>
@@ -233,7 +234,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="parts-credit">
 <div>
-<div class="meta"><span class="id">1.3</span><span class="was">split from C5</span><span class="sz">S</span><code>packages/core/src/learner/credit.ts:74</code><code>docs/adr/0152</code>:251</div>
+<div class="meta"><span class="id">1.3</span><span class="was">split from C5</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/6">issue #6</a><span class="sz">S</span><code>packages/core/src/learner/credit.ts:74</code><code>docs/adr/0152</code>:251</div>
 <h3>A whole-parts answer is credited as a whole: one wrong tile debits every part</h3>
 <p>A <code>whole-parts</code> card shows a word in its sentence and asks for its parts, picked among others in any order. ADR 0152 credits each part the card asks. As built, <code>askedParts</code> takes the parts from the card's solution and the outcome from the answer as a whole. So one wrong tile marks every part of the word wrong, and the parts the learner got right are scheduled for practice they don't need.</p>
 <p>This is the same kind of fault as 1.1: credit lands on parts by the answer's verdict, not by what the learner did with each part.</p>
@@ -257,7 +258,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="pictures-course">
 <div>
-<div class="meta"><span class="id">1.4</span><span class="was">split from A4</span><span class="sz">S</span><code>courses/images/README.md</code><code>lexicons/{jv,hbo,chg}/lexemes.yaml</code> <code>image:</code></div>
+<div class="meta"><span class="id">1.4</span><span class="was">split from A4</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/7">issue #7</a><span class="sz">S</span><code>courses/images/README.md</code><code>lexicons/{jv,hbo,chg}/lexemes.yaml</code> <code>image:</code></div>
 <h3>Four pictures stand for two meanings inside one course</h3>
 <p>CLAUDE.md says a lexeme's picture shows what it means, and never to reuse a picture for another meaning. Inside one course, a reuse is a learner-facing ambiguity: a picture card can put both words up, and the same picture names both. Four pictures do this today.</p>
 <div class="do"><b>Do</b><ul>
@@ -280,7 +281,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="signoff">
 <div>
-<div class="meta"><span class="id">1.5</span><span class="was">split from C4</span><span class="sz">S–M</span><code>packages/core/src/corrections/signoff.ts:32–39</code><code>pipeline/src/nabu/review</code></div>
+<div class="meta"><span class="id">1.5</span><span class="was">split from C4</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/8">issue #8</a><span class="sz">S–M</span><code>packages/core/src/corrections/signoff.ts:32–39</code><code>pipeline/src/nabu/review</code></div>
 <h3>A sign-off survives a change of its sentence's tags</h3>
 <p>ADR 0147 made tags part of what a sentence says: who speaks, to whom, in which register or level. Prompts show them, and accept sets are held to them. But the signed-off hash covers forms and translations only. A reviewer approves a line as said to a man. Someone later re-tags it as said to a woman. The sign-off still matches, and the line stays "reviewed" though its meaning changed. A release build would ship it.</p>
 <div class="do"><b>Do</b><ul>
@@ -301,24 +302,41 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="yue-ge">
 <div>
-<div class="meta"><span class="id">1.6</span><span class="was">was D3</span><span class="sz">S</span><code>lexicons/yue/lexemes.yaml:460</code><code>docs/lexemes.md:195</code><span class="own">one question</span></div>
-<h3>Cantonese 嘅 is one lexeme glossed "'s", and half its uses aren't possessive</h3>
-<p>It was decided (docs/lexemes.md) that 嘅 is several morphemes: the linker <i>ge3</i>, and the sentence-final <i>ge3</i> of assertion and <i>ge2</i> of surprise. The lexicon still has one <code lang="yue">lexeme:嘅</code>, glossed "possessive particle ('s, of)" with <code>Poss=Yes</code>. Half its tokens are attributive with no head: a learner tapping 嘅 in 凍嘅 "a cold one" is told it means "'s".</p>
+<div class="meta"><span class="id">1.6</span><span class="was">was D3</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/9">issue #9</a><span class="sz">S</span><code>lexicons/yue/lexemes.yaml:460</code><code>docs/lexemes.md:195</code><span class="own">confirm one lexeme</span></div>
+<h3>Cantonese 嘅 is one lexeme glossed "'s", and a third of its uses aren't possessive</h3>
+<p>The lexicon has one <code lang="yue">lexeme:嘅</code>, glossed "possessive particle ('s, of)" with <code>Poss=Yes</code>. About a third of its roughly fifty tokens are attributive (凍嘅, 白色嘅) or close a relative clause (你食飯嘅時候 "when you eat"). A learner who taps 嘅 in 凍嘅 "a cold one" is told it means "'s". docs/lexemes.md left one question open: is the possessive linker the same morpheme as the attributive one?</p>
+<p><b>What Matthews &amp; Yip say</b> (<i>Cantonese: A Comprehensive Grammar</i>, 2nd ed., 2011):</p>
+<ul>
+<li>It is one <em>linking particle</em>, glossed LP. It stands between any modifier and its noun: a possessor (§6.3.1), an adjective (§9.1.2) or a relative clause (§15.2).</li>
+<li>In §9.1.2 they say in so many words that it is the same particle in all three.</li>
+<li>Its noun may be left out (我嘅 "mine").</li>
+<li>Only the sentence-final <i>ge3</i> of assertion is glossed apart, as a sentence particle (§18.3.2). Even that one they suggest can be read as 係…嘅 with its 係 left out. <i>ge2</i> is another particle.</li>
+</ul>
+<p>The repo's own splitting test points the same way. It splits only when knowing one sense wouldn't let a learner use the other, and "never because a support language needs two words". English needs "'s" for one use and "the one that is" for another; Cantonese doesn't.</p>
 <div class="do"><b>Do</b><ul>
-<li>Your question first: is the possessive linker the same as the attributive one? If two, split them, glosses and <code>Poss</code> apart; if one, gloss it as a linker ("of; the one that is"), never "'s" alone. Re-point each token and keep <code>aliases.yaml</code> in step.</li>
-<li>Add the sentence-final particles as lexemes of their own when a sentence first needs one; the course writes none yet.</li>
+<li>Keep one lexeme and gloss it as the linker (for instance "linker: 's, of; the one that is …"), never "'s" alone. Review its <code>Poss=Yes</code>, which then says too much, and give it the Leipzig label LK.</li>
+<li>Add the sentence-final particle as a lexeme of its own when a sentence first needs it; the course writes none yet.</li>
+<li>Your call: confirm one lexeme. If you still want two, the split follows the modifier: possessive after a noun or pronoun, attributive elsewhere.</li>
 </ul></div>
 <p class="done"><b>Done when</b> tapping 嘅 in 凍嘅 no longer says "'s".</p>
 </div>
-<div class="ex"><b>Example</b>
-<p><span class="say zh" lang="yue">呢本書係我<b>嘅</b>。</span><span lang="yue-Latn">ni1 bun2 syu1 hai6 ngo5 ge3</span> "This book is mine": possessive, its head left out.</p>
+<div class="ex"><b>Example: one particle, three modifiers</b>
+<p><span class="say zh" lang="yue">呢本書係我<b>嘅</b>。</span><span lang="yue-Latn">ni1 bun2 syu1 hai6 ngo5 ge3</span> "This book is mine": possessive, its noun left out.</p>
 <p><span class="say zh" lang="yue">凍<b>嘅</b>，唔該。</span><span lang="yue-Latn">dung3 ge3, m4 goi1</span> "A cold one, please": attributive, and glossed "'s" today.</p>
+<p><span class="say zh" lang="yue">你食飯<b>嘅</b>時候</span><span lang="yue-Latn">nei5 sik6 faan6 ge3 si4 hau6</span> "when you eat": closing a relative clause.</p>
+<table>
+<tr><th>Before 嘅</th><th>Tokens</th></tr>
+<tr><td>a pronoun</td><td>30</td></tr>
+<tr><td>a noun</td><td>10</td></tr>
+<tr><td>an adjective or 啲</td><td>8</td></tr>
+<tr><td>a verb</td><td>2</td></tr>
+</table>
 </div>
 </article>
 
 <article class="item" id="reminders">
 <div>
-<div class="meta"><span class="id">1.7</span><span class="was">was F1</span><span class="sz">S</span><code>apps/api/src/reminders.ts:248–258</code></div>
+<div class="meta"><span class="id">1.7</span><span class="was">was F1</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/10">issue #10</a><span class="sz">S</span><code>apps/api/src/reminders.ts:245–256</code></div>
 <h3>One push that fails stops the reminders for everyone after it</h3>
 <p><code>sendReminders</code> loops over learners. For each, it first claims the day in <code>push_log</code> (so a reminder is never sent twice), then calls Web Push. The native sends have a <code>.catch</code>; the Web Push send has none. One endpoint that throws (DNS, a reset, a TLS error) aborts the whole pass. That learner's day is already claimed, so they lose today's reminder, and everyone after them in the loop gets none.</p>
 <div class="do"><ul>
@@ -334,7 +352,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="export">
 <div>
-<div class="meta"><span class="id">1.8</span><span class="was">was F3</span><span class="sz">S</span><code>apps/api/src/privacy.ts</code></div>
+<div class="meta"><span class="id">1.8</span><span class="was">was F3</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/11">issue #11</a><span class="sz">S</span><code>apps/api/src/privacy.ts</code></div>
 <h3>The account export leaves out the push history the server keeps</h3>
 <p>The rule is that a new table naming a learner must be in both export and delete. <code>push_log</code> is deleted with the account (by cascade) but not exported. The export gives counts of push registrations, while the server keeps a dated record of every reminder it sent and which template it used.</p>
 <div class="do"><ul><li>Add <code>push_log</code> rows (local date, template, sent at) to <code>GET /v1/export</code>. Then add a test that walks <code>db/schema.ts</code> and fails on any table with a <code>user_id</code> that neither export nor delete names.</li></ul></div>
@@ -345,7 +363,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="compose">
 <div>
-<div class="meta"><span class="id">1.9</span><span class="was">was F2</span><span class="sz">S</span><code>deploy/compose.yaml:37–52</code><code>deploy/README.md</code></div>
+<div class="meta"><span class="id">1.9</span><span class="was">was F2</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/12">issue #12</a><span class="sz">S</span><code>deploy/compose.yaml:37–52</code><code>deploy/README.md</code></div>
 <h3>A self-hosted instance can't set half the API's settings</h3>
 <p>The compose file passes a fixed list of environment variables to the API. About fifteen that the API reads aren't on it. An instance deployed by the README can't set its game rules, its AI budgets or kill switch, its push credentials or per-limit rate limits, however its <code>.env</code> is written.</p>
 <div class="do"><ul><li>Add each to the <code>api</code> service with an empty default, and document it in <code>deploy/README.md</code> and <code>.env.example</code>. Have <code>deploy/smoke.sh</code> check that one passes through, for example <code>NABU_GAME</code>.</li></ul></div>
@@ -358,7 +376,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="timeouts">
 <div>
-<div class="meta"><span class="id">1.10</span><span class="was">split from F4</span><span class="sz">S</span><code>pipeline/src/nabu/jsonlines.py:40</code><code>apps/web/src/http.ts:15</code></div>
+<div class="meta"><span class="id">1.10</span><span class="was">split from F4</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/13">issue #13</a><span class="sz">S</span><code>pipeline/src/nabu/jsonlines.py:40</code><code>apps/web/src/http.ts:15</code></div>
 <h3>The compiler can hang and sync can stall: nothing has a timeout</h3>
 <div class="do"><ul>
 <li><b>The compiler.</b> <code>JsonLines.ask</code> blocks on <code>readline()</code> forever if core-cli stops answering; the timeout applies only on close. Every compile, <code>pnpm bundles</code> and the course tests go through it.</li>
@@ -378,7 +396,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <article class="item" id="katakana">
 <div>
-<div class="meta"><span class="id">1.11</span><span class="was">split from H3</span><span class="sz">S</span><code>schemas/orthography-profile.schema.json:235</code><code>packages/core/src/normalize/steps.ts:62</code></div>
+<div class="meta"><span class="id">1.11</span><span class="was">split from H3</span><a class="issue" href="https://github.com/iwsfutcmd/nabu/issues/14">issue #14</a><span class="sz">S</span><code>schemas/orthography-profile.schema.json:235</code><code>packages/core/src/normalize/steps.ts:62</code></div>
 <h3>A profile the schema accepts can throw: <code>foldWidth.katakana: half</code></h3>
 <p>The profile schema lets <code>foldWidth.katakana</code> be <code>half</code> or <code>full</code>. Core throws on <code>half</code> ("fold-width katakana: half is not supported"). No profile sets it today, so nothing breaks yet; the first that did would pass validation and then fail when its grader is built.</p>
 <div class="do"><b>Do</b><ul>
@@ -1233,7 +1251,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <script>
 {
 const G=[
- ['Group 1 · Bugs','To file as GitHub issues.','--sa',[['optional','1.1 Optional words credited',0],['regularised','1.2 Over-regular forms as a miss',1],['parts-credit','1.3 Whole-parts credited whole',0],['pictures-course','1.4 One picture, two meanings',0],['signoff','1.5 Sign-off ignores tags',0],['yue-ge','1.6 嘅 glossed "\'s"',1],['reminders','1.7 One push stops reminders',0],['export','1.8 Export misses push_log',0],['compose','1.9 Compose lacks settings',0],['timeouts','1.10 No timeouts',0],['katakana','1.11 Schema allows what throws',0]]],
+ ['Group 1 · Bugs','Filed as GitHub issues #4–#14.','--sa',[['optional','1.1 Optional words credited',0],['regularised','1.2 Over-regular forms as a miss',0],['parts-credit','1.3 Whole-parts credited whole',0],['pictures-course','1.4 One picture, two meanings',0],['signoff','1.5 Sign-off ignores tags',0],['yue-ge','1.6 嘅 glossed "\'s"',1],['reminders','1.7 One push stops reminders',0],['export','1.8 Export misses push_log',0],['compose','1.9 Compose lacks settings',0],['timeouts','1.10 No timeouts',0],['katakana','1.11 Schema allows what throws',0]]],
  ['Group 2 · Coverage','Bring the rest up to the best course.','--sc',[['stories','2.1 Stories that never ask a word',0],['visual','2.2 Visual matrix: 4 of 15',0],['e2e','2.3 Tests that skip courses',0],['catalogs','2.4 Draft catalogs at 46%',0],['uz-restate','2.5 uz alternations once',0],['uz-gates','2.6 uz gate pool',0],['two-hosts','2.7 Two words per atom',1],['clitics','2.8 Clitic slots: apc, hbo',0],['grc-marks','2.9 Mark buttons: grc, fa',0],['switches','2.10 Reading checks, speech, layout',0],['mr-gloss','2.11 Gloss pieces in abugidas',0],['alphabet-tracks','2.12 Alphabet tracks: fa, hbo, apc, uz',0],['closed-tracks','2.13 Tracks and roleplays',0],['neighbour','2.14 ADR 0167: es, uz, hbo',1],['audio-chores','2.15 Voices pinned, timed, made',0]]],
  ['Group 3 · Tech debt','Cleanup; nothing learners see today.','--sd',[['pictures','3.1 Pictures across courses',0],['provenance','3.2 Passages mislabelled',1],['pronouns','3.3 Values still chosen',0],['tuples','3.4 Phrases stored whole',0],['polite-you','3.5 Polite you as register',0],['hbo-rules','3.6 hbo forms the rules should give',0],['uz-icu',"3.7 uz's 288 false alarms",0],['hygiene','3.8 Tests that pass wrongly',0],['licenses','3.9 Licence check gaps',0],['hardening','3.10 Body limit, CSP, sessions',0],['fonts','3.11 Fonts built, not committed',0],['adr-status','3.12 ADR status lines',0],['claude-md','3.13 CLAUDE.md drift',0],['code-words','3.14 Old words, dead code',0],['explainers','3.15 Roadmap and explainers',0]]],
  ['Group 4 · Features','New behaviour.','--sb',[['rule-lints','4.1 The rule.* lints',0],['gate-ends','4.2 Gate loose ends',0],['pool','4.3 Pool runs out',1],['convert','4.4 Convert nodes, watched letters',0],['merge-cards','4.5 Cards 0159 owes',0],['accept-lint','4.6 Accept-set lint, which use',0],['notes','4.7 Lexicon notes',1],['jv-morph','4.8 jv formations',0],['read-first','4.9 Read first, then write',0],['unimorph','4.10 UniMorph check',0],['pattern-slots','4.11 Pattern slots',1],['email','4.12 Email verification',0],['a11y','4.13 Access, offline',0]]]
