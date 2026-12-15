@@ -128,6 +128,8 @@ export interface LessonPlayerProps {
   readonly debug?: boolean | undefined;
   /** Debug mode: a link that opens the card on screen again, exactly (the app's; it carries the card). */
   readonly cardLink?: ((ex: Exercise) => Promise<string>) | undefined;
+  /** Debug mode: a link to a lexeme's entry on the course's Data page (the app's), shown under each glossary entry. */
+  readonly glossLink?: ((id: string) => string) | undefined;
   /** What kind of session this is, for what quitting it says (P8): a lesson (default), practice or the placement test. */
   readonly mode?: SessionKind | undefined;
   /**
@@ -449,7 +451,7 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
       />
 
       {/* What a tapped word means and its forms (P1, ADR 0157): a dialog while a word is tapped. */}
-      <GlossDialog course={course} tap={tapped} glosses={glosses} ruby={toggles.glossRuby} marks={marks} also={also} onClose={() => setTap(undefined)} />
+      <GlossDialog course={course} tap={tapped} glosses={glosses} ruby={toggles.glossRuby} marks={marks} also={also} onClose={() => setTap(undefined)} entryLink={props.glossLink} />
 
       <div className={styles.feedbackSlot} role="status" aria-live="polite" data-live-region="">
         {/* The solution shows its marks unless the learner hid them (a vocalize card's always: they are its answer). */}

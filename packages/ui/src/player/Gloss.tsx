@@ -13,7 +13,7 @@ import { courseGlossary, glossAt, glossLine, type Gloss } from "@nabu/core/story
 import { wordAt } from "@nabu/core/text";
 import { directionOf } from "@nabu/i18n";
 import type { SchemeId, TaggedText } from "@nabu/schema";
-import { useId, useMemo, type JSX, type ReactNode } from "react";
+import { useId, useMemo, useState, type JSX, type ReactNode } from "react";
 import { Button, Dialog, Heading, Modal } from "react-aria-components";
 import { useTranslator } from "../context.tsx";
 import { Headword } from "../Headword.tsx";
@@ -313,7 +313,54 @@ export interface GlossContentProps {
   readonly also?: readonly OtherReading[] | undefined;
   /** Closing it (its button, Escape, a press outside): the word is no longer tapped. */
   readonly onClose: () => void;
+  /**
+   * Debug mode: a link to a lexeme's entry on the course's Data page (the app's), given a lexeme id. Each entry
+   * then shows its id and a button that copies the link, as a card does (DebugCard).
+   */
+  readonly entryLink?: ((id: string) => string) | undefined;
 }
+
+type Copy = { readonly tag: "idle" } | { readonly tag: "copied" } | { readonly tag: "shown"; readonly url: string };
+
+/**
+ * Debug mode: an entry's lexeme id and a button that copies a link to it on the Data page (issue #115). A copy goes
+ * to the clipboard; where the clipboard is shut, the link shows in a field to copy.
+ */
+const EntryLink = ({ id, link }: { readonly id: string; readonly link: (id: string) => string }): JSX.Element => {
+  const t = useTranslator();
+  const [copy, setCopy] = useState<Copy>({ tag: "idle" });
+  const copyLink = async (): Promise<void> => {
+    const url = link(id);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopy({ tag: "copied" });
+    } catch {
+      setCopy({ tag: "shown", url });
+    }
+  };
+  return (
+    <span className={`${playerStyles.muted} ${playerStyles.debugCard} ${styles.glossDebug}`} data-gloss-debug={id}>
+      {/* An id is code: left to right, whatever the chrome's direction. */}
+      <code className={playerStyles.debugId} dir="ltr">
+        <span className={playerStyles.debugIdPart}>{id}</span>
+      </code>
+      <button type="button" className={playerStyles.textButton} onClick={() => void copyLink()} data-action="copy-entry-link">
+        {t.format(copy.tag === "copied" ? "debug.gloss.copied" : "debug.gloss.copy")}
+      </button>
+      {copy.tag === "shown" && (
+        <input
+          className={playerStyles.debugLink}
+          readOnly
+          dir="ltr"
+          value={copy.url}
+          aria-label={t.format("debug.gloss.link")}
+          onFocus={(e) => e.currentTarget.select()}
+          data-entry-link=""
+        />
+      )}
+    </span>
+  );
+};
 
 /**
  * What the dialog says of a tapped word, in the chrome's lang and dir (the dialog is portalled out
@@ -323,7 +370,7 @@ export interface GlossContentProps {
  * entries are made of (ADR 0163), the words said elsewhere for each entry's meaning (ADR 0177), the entries' forms, and
  * the spelling's other readings.
  */
-export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onClose }: GlossContentProps): JSX.Element => {
+export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onClose, entryLink }: GlossContentProps): JSX.Element => {
   const t = useTranslator();
   const chrome = useChrome();
   const word = wordOf(tap);
@@ -356,7 +403,13 @@ export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onC
           <GlossList>
             {glosses.map((g, i) => {
               const at = g.span === "phrase" ? undefined : where.get(g.id);
-              return <GlossEntry key={i} gloss={g} ruby={ruby} marks={marks} note={showsWhere(at) ? <WhereNote where={at.where} /> : undefined} />;
+              const note = (
+                <>
+                  {showsWhere(at) && <WhereNote where={at.where} />}
+                  {entryLink !== undefined && <EntryLink id={g.id} link={entryLink} />}
+                </>
+              );
+              return <GlossEntry key={i} gloss={g} ruby={ruby} marks={marks} note={note} />;
             })}
           </GlossList>
           {line !== undefined && tap !== undefined && <WordLine line={line} lang={tap.text.lang} ruby={ruby} marks={marks} />}
