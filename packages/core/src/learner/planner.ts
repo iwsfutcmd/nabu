@@ -115,7 +115,7 @@ interface Candidate {
  * carry more listening exercises, which are hard for a weak learner. The weakest uz-Latn learner
  * still sets the weight (79.6% at 70, 81.5% at 80, 82.0% at 90; every other run 83.7–86.6%).
  */
-const CALIBRATION_WEIGHT = 90;
+const CALIBRATION_WEIGHT = 100;
 
 /** Variety (§9.4): no template more than three times a session, and at most two speaking turns. */
 const MAX_PER_TEMPLATE_DEFAULT = 3;
