@@ -16,9 +16,18 @@ class CoreCliError(RuntimeError):
     pass
 
 
+#: The longest core-cli may take over one request (a batch included) before the compiler gives up
+#: on it: far beyond any request's time, far short of a CI job's.
+ANSWER_TIMEOUT = 600.0
+
+
 class CoreCli(JsonLinesProcess):
-    def __init__(self) -> None:
-        super().__init__(["node", str(CORE_CLI)], timeout=10)
+    def __init__(
+        self, command: list[str] | None = None, answer_timeout: float = ANSWER_TIMEOUT
+    ) -> None:
+        super().__init__(
+            command or ["node", str(CORE_CLI)], timeout=10, answer_timeout=answer_timeout
+        )
         self.next_id = 0
 
     def call(self, request: dict[str, Any]) -> dict[str, Any]:
