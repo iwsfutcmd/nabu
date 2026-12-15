@@ -186,8 +186,9 @@ taught); the two plurals' feature value is Number=Plur (the label, "command, ust
 
 ## What the course disagrees with, and questions for the owner
 
-- **hay** is annotated `{VerbForm: Inf}` (33 tokens) where UD has haber's present, 3sg; its other tenses (había,
-  habrá) are listed forms of hay. A lexeme of its own, or haber's impersonal cells?
+- **hay** is a lexeme of its own (haber's impersonal), cited in the present's third person singular, its tokens `pres`
+  + `3sg` since issue #106 (it was annotated `{VerbForm: Inf}`); its other tenses (había, habrá) are listed forms of
+  hay. Whether it should be haber's impersonal cells instead stays open.
 - **el alma, el ave**: annotated Fem since 2026-12-03 (the article, above), as UD has them.
 - **agro, tele** (above): clippings as free spellings, or lexemes, or listed forms?
 - **freír's participle** is the regular freído; frito (the commoner) is not listed. **ajíes** (-es after a stressed
@@ -234,13 +235,22 @@ verbs, or for all three, are one row on the lemma's ending (`endsIn: '[eií]r'`,
 run over the merged word, as before. Every line is REVIEW.
 
 - **What a word requires** (language.yaml `requires`): a verb or an auxiliary its form (VerbForm); a noun its number;
-  an adjective and a determiner a gender and a number. A tense or mood requires a number, and the present, the preterite
-  and the future a person too (the imperfect, the conditional and the subjunctives leave it out where I and he or she
-  are said alike: era, sería, que sea, si fuera, as the course always did). A name, a pronoun and a numeral require
-  nothing; cada never changes (`requires: []`). Since issue #17 (2026-12-15) every lexeme of a token is held to what its
-  word requires (`form.incomplete`): hora lists `sg`, los and les are lo and le + `pl`, mucho and cuánto standing as
-  adverbs list `masc` + `sg` as the course's other such tokens do (REVIEW: an adverb lexeme of their own would need
-  nothing), and a bare hay lists `inf` as its other 48 tokens do.
+  an adjective and a determiner a gender and a number. A tense or mood requires a number, and the present, the
+  preterite and the future a person too (the imperfect, the conditional and the subjunctives leave it out where I and
+  he or she are said alike: era, sería, que sea, si fuera, as the course always did). A name, a pronoun and a numeral
+  require nothing; cada never changes (`requires: []`: it has neither a feminine nor a plural). Since issue #17
+  (2026-12-15) every lexeme of a token is held to what its word requires (`form.incomplete`): hora lists `sg`, los and
+  les are lo and le + `pl`. Issue #106 (2026-12-15) settled the rest by the grammar as Claude knows it (the RAE's NGLE,
+  2009, not checked against a page: no Spanish grammar is in the library): mucho and cuánto with a verb or asking an
+  amount (trabajo mucho, me gusta mucho, ¿cuánto cuesta?, ¿cuánto es?) are adverbs, which agree with nothing, so they
+  are lexemes of their own, `mucho.adv` and `cuánto.adv` (ADV, closed class), requiring nothing (55 tokens: 40 and 15);
+  the determiners keep their agreement where a noun is there or understood (mucho calor, cuánto comino, ¡no eches
+  mucho! of comino, por mucho madrugar of the infinitive, a masculine noun). hay is haber's impersonal present, third
+  person singular, never an infinitive (its infinitive is haber: va a haber), so its present tokens list `pres` + `3sg`
+  as habrá lists `fut` + `3sg` (50 tokens), and the lexeme is cited in that cell (`citation`); `inf` is introduced
+  where the course first writes an infinitive (es.u04.cafecito). A phrase is asked as a whole: a compound noun's number
+  on its head (olla de presión, fin de semana, fruta bomba, ropa vieja + `sg`, 17 tokens: ollas de presión, fines de
+  semana), a formula of a category that requires nothing (por favor, mucho gusto, sin embargo) not at all.
 - **Verbs**: a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`, `imp`), then the
   person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves the person out), whose allomorphs are what the
   old rules wrote for that person in that tense: a strong past's first (class strong: tuv-e, quis-iera), then by the

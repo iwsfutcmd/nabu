@@ -7,9 +7,9 @@ title:
 cefr: A1
 nodes:
 - {id: es.u04.arroz-con-pollo, kind: lesson, introduces: ['lexeme:comer', 'lexeme:arroz', 'lexeme:con', 'lexeme:pollo', 'lexeme:frijol', 'lexeme:negro', 'lexeme:congrí']}
-- {id: es.u04.me-gusta, kind: lesson, introduces: ['lexeme:gustar', 'lexeme:mucho', 'lexeme:plátano', 'lexeme:maduro', 'lexeme:tostón']}
+- {id: es.u04.me-gusta, kind: lesson, introduces: ['lexeme:gustar', 'lexeme:mucho.adv', 'lexeme:plátano', 'lexeme:maduro', 'lexeme:tostón']}
 - {id: es.u04.que-tu-quieres, kind: lesson, introduces: ['lexeme:querer', 'lexeme:agua', 'lexeme:por-favor', 'lexeme:rico', 'lexeme:fruta-bomba']}
-- {id: es.u04.cafecito, kind: lesson, introduces: ['lexeme:cafecito', 'lexeme:tomar', 'lexeme:leche', 'lexeme:colada']}
+- {id: es.u04.cafecito, kind: lesson, introduces: ['lexeme:cafecito', 'lexeme:tomar', 'lexeme:leche', 'lexeme:colada', 'lexeme:inf', 'lexeme:mucho']}
 - {id: es.u04.tengo-hambre, kind: lesson, introduces: ['lexeme:hambre', 'lexeme:cerveza']}
 - {id: es.u04.story, kind: story}
 sentences:
@@ -103,7 +103,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gusta mucho el congrí.
-      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         [A mí] me gusta mucho el congrí
         El congrí me gusta mucho.
@@ -167,7 +167,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, me gustan mucho.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: Sí [a mí] me gustan mucho
   translations:
     en: |-
@@ -241,7 +241,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero fruta bomba, por favor.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: '[Yo] quiero (fruta bomba|papaya) por favor'
   translations:
     en: |-
@@ -252,7 +252,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La fruta bomba está rica.
-      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: fruta, lexeme: fruta-bomba, n: 2}, {surface: bomba, lexeme: fruta-bomba}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true, n: 2}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: La (fruta bomba|papaya) está (rica|buena|sabrosa|deliciosa)
   translations:
     en: |-
@@ -441,7 +441,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Maduros? ¡Me gustan mucho los maduros!
-          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true, n: 6}, {lexeme: pl}]}]
+          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho.adv}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true, n: 6}, {lexeme: pl}]}]
       translations:
         en: Maduros? I really like maduros!
   - choose:
@@ -466,7 +466,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, yo quiero fruta bomba.
-          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}]
       translations:
         en: Grandma, I want papaya.
   - line:
@@ -474,7 +474,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Fruta bomba? Sí, mi vida. ¡Está muy rica!
-          tokens: [{surface: Fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}, {surface: Sí, lexeme: sí}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}, {surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+          tokens: [{surface: Fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}, {surface: Sí, lexeme: sí}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}, {surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: Papaya? Yes, darling. It's really good!
   - line:
@@ -532,7 +532,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, por favor. ¡Me gusta mucho el café cubano!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 8}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 8}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Yes, please. I really like Cuban coffee!
   - line:

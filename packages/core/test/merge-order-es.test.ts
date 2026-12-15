@@ -44,8 +44,10 @@ it("puts every es token's lexemes, picked in any order, back as the token writes
   const wrong: string[] = [];
   for (const [key, written] of tokens) {
     // A phrase (tener que) is realised a word at a time, as the token check realises it: its word that takes the lexemes.
-    // A phrase is a tuple of words (ADR 0170, amended 2026-12-11): its words are its composite's.
-    const words = es.value.composites.get((written.find((l) => l.base === true) as WrittenLexeme).lexeme)?.words?.length ?? 1;
+    // A phrase is a tuple of words (ADR 0170, amended 2026-12-11): its words are its composite's, or its form's (ropa vieja).
+    const id = (written.find((l) => l.base === true) as WrittenLexeme).lexeme;
+    const form = es.value.lexemes.get(id)?.form;
+    const words = es.value.composites.get(id)?.words?.length ?? (typeof form === "string" ? form.split(" ").length : 1);
     const tried = [...Array(words).keys()].map((k) => realiseToken(es.value, written, { spellings: false, word: k }));
     const complete = tried.findIndex((r) => r.ok && r.value.missing === undefined);
     const word = words === 1 ? undefined : complete >= 0 ? complete : tried.findIndex((r) => r.ok);

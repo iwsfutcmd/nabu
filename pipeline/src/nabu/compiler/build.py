@@ -1563,6 +1563,24 @@ def _phrase_lexeme(ctx: Ctx, lexeme: str) -> bool:
     return _is_phrase(ctx, lexeme) or lexical_forms.phrase_words(entry, ctx.lang) > 1
 
 
+def _phrase_requires(ctx: Ctx, lexeme: str) -> set[str]:
+    """What a phrase lexeme's words must bring between them: its own `requires`, else its part of
+    speech's in language.yaml. A phrase of a category that requires nothing is a formula whose
+    words never change (es por favor, an interjection; sk dobrý deň)."""
+    entry = ctx.lang.get(lexeme)
+    if entry is None:
+        return set()
+    if entry.requires is not None:
+        return {_plain(f) for f in entry.requires}
+    if entry.pos is None:
+        return set()
+    pos = _plain(entry.pos)
+    for category, features in (ctx.lang.declared.requires or {}).items():
+        if _plain(category) == pos:
+            return {_plain(f) for f in features}
+    return set()
+
+
 def _base_of(written: list[dict[str, Any]]) -> str | None:
     """A token's base lexeme: its only one, or the one marked `base`."""
     if len(written) == 1:
@@ -1682,15 +1700,29 @@ def _token_forms(
         )
     # A token the rules give a form, whatever the number of its lexemes, that leaves a
     # requirement unmet (ADR 0158): incomplete, no word to write (hora with no number). A phrase's
-    # token is one word of it, and what its tokens list is the phrase's: not asked.
+    # token is one word of it, and what its tokens list is the phrase's: the phrase is asked as a
+    # whole, a value missing only where none of its words in the sentence brings it (tener que:
+    # tener's person; ollas de presión: the compound's number). A phrase of a category
+    # that requires nothing (por favor, mucho gusto, sin embargo, dobrý deň, griaß di) is a
+    # formula whose words never change: not asked.
     incomplete: set[tuple[str, int, str]] = set()
+    phrases: dict[tuple[str, int, str, str, str], list[tuple[Any, set[str]]]] = {}
     for c in report.checks:
-        if c.verdict == "unaccounted" or not c.missing:
+        if c.verdict == "unaccounted":
+            continue
+        base = _base_of(c.site.merged or c.site.written)
+        if base is not None and _phrase_lexeme(ctx, base):
+            if required := _phrase_requires(ctx, base):
+                occurrence = (c.site.file, c.site.line, c.site.item, c.site.orth, base)
+                written = c.site.merged or c.site.written
+                # A word that lists lexemes beside the phrase's brings what it does not lack.
+                missing: set[str] = {str(f) for f in c.missing}
+                brings: set[str] = required - missing if len(written) > 1 else set()
+                phrases.setdefault(occurrence, []).append((c, required - brings))
+            continue
+        if not c.missing:
             continue
         site = c.site
-        base = _base_of(site.merged or site.written)
-        if base is not None and _phrase_lexeme(ctx, base):
-            continue
         key = (site.file, site.line, site.key)
         if key in incomplete:
             continue
@@ -1700,6 +1732,19 @@ def _token_forms(
             f"'{site.key}': {site.item} ({site.orth}) writes {site.surface!r}, which still lacks "
             f"{', '.join(c.missing)}: list the lexemes that bring it",
             Loc(site.file, site.line),
+        )
+    for (file, line, item, orth, phrase), words in phrases.items():
+        lacking: set[str] = words[0][1].intersection(*(lacks for _, lacks in words[1:]))
+        if not lacking or (file, line, phrase) in incomplete:
+            continue
+        incomplete.add((file, line, phrase))
+        surface = " ".join(c.site.surface for c, _ in words)
+        ctx.diags.report(
+            "form.incomplete",
+            f"'{phrase}': {item} ({orth}) writes {surface!r}, a phrase none of whose words brings "
+            f"{', '.join(sorted(lacking))}: list the lexemes that bring it on the word they merge "
+            "onto",
+            Loc(file, line),
         )
     # A token the rules give a form, in an orthography showing a scheme whose readings are spelled
     # from forms: its reading pinned (`nabu readings` writes them).

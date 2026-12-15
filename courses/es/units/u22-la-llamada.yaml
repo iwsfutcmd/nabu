@@ -145,7 +145,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Se fue la corriente, y con este calor no hay ventilador.
-      tokens: [{surface: Se, lexeme: se}, {surface: fue, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: este, lexemes: [{lexeme: este, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Se, lexeme: se}, {surface: fue, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: corriente, lexemes: [{lexeme: corriente, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: este, lexemes: [{lexeme: este, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: Se fue (la corriente|la luz) y con este calor no hay ventilador
   translations:
     en: The power went (out|off), and (in|with) this heat (there's|there is) no fan.
@@ -234,7 +234,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A Abuela le alegra mucho que la llames.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 2}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: alegra, lexemes: [{lexeme: alegrar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: llames, lexemes: [{lexeme: llamar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 2}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: alegra, lexemes: [{lexeme: alegrar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: que, lexeme: que}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: llames, lexemes: [{lexeme: llamar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}]
       reverse: |-
         A (Abuela|la abuela|mi abuela) le alegra mucho que la llames
         Abuela se alegra mucho de que la llames
@@ -575,7 +575,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ahora sí te vemos. Mi'ja, siento mucho que no puedas venir a la Nochebuena.
-          tokens: [{surface: Ahora, lexeme: ahora}, {surface: sí, lexeme: sí}, {surface: te, lexeme: te}, {surface: vemos, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Mi'ja, lexemes: [{lexeme: mijo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: puedas, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: venir, lexemes: [{lexeme: venir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 12, head: 14, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Nochebuena, lexeme: nochebuena, n: 14}]
+          tokens: [{surface: Ahora, lexeme: ahora}, {surface: sí, lexeme: sí}, {surface: te, lexeme: te}, {surface: vemos, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Mi'ja, lexemes: [{lexeme: mijo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: puedas, lexemes: [{lexeme: poder, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: venir, lexemes: [{lexeme: venir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 12, head: 14, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Nochebuena, lexeme: nochebuena, n: 14}]
       translations:
         en: Now we can see you. Honey, I'm so sorry you can't come for Christmas Eve.
   - line:
@@ -583,7 +583,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo también, mami. Los extraño mucho a todos.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       translations:
         en: So am I, Mom. I miss you all so much.
   - line:

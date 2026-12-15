@@ -722,7 +722,7 @@ lexemes:
   form: Cachita
 - id: lexeme:cada
   pos: DET
-  requires: []  # it never changes (REVIEW)
+  requires: []  # it never changes: no feminine, no plural (REVIEW: right as Claude knows the grammar, issue #106; no Spanish grammar in the library to cite)
   feats: {PronType: Tot}
   gloss: {en: each; every}
   notes: {en: 'It never changes: cada día, cada semana, cada uno (each one).'}
@@ -1250,8 +1250,14 @@ lexemes:
   pos: DET
   feats: {PronType: Int}
   gloss: {en: how much; how many}
-  notes: {en: 'With its accent in questions. It agrees with its noun: ¿cuánta agua?, ¿cuántos tostones? ¿Cuánto es?: how much is it?'}
+  notes: {en: 'With its accent in questions. It agrees with its noun: ¿cuánta agua?, ¿cuántos tostones? Asking an amount it is the adverb, which never changes: ¿Cuánto es?'}
   form: cuánto
+- id: lexeme:cuánto.adv
+  pos: ADV
+  gloss: {en: how much}
+  notes: {en: 'Asking an amount, it never changes: ¿Cuánto cuesta?, ¿Cuánto es?, ¿Cuánto le debo? Before a noun it is another word, which agrees: ¿cuántos años?, ¿cuánta agua?'}
+  form: cuánto
+
 - id: lexeme:cómo
   pos: ADV
   feats: {PronType: Int}
@@ -2003,6 +2009,7 @@ lexemes:
   form: hasta
 - id: lexeme:hay
   pos: VERB
+  citation: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}  # haber's impersonal present, never an infinitive (its infinitive is haber: va a haber)
   gloss: {en: there is; there are}
   notes: {en: 'One form for both: hay un ventilador, hay dos cuartos. It sounds like ay (oh!), and close to ahí (there): three spellings to keep apart.'}
   form: hay
@@ -2749,13 +2756,19 @@ lexemes:
   pos: DET
   feats: {PronType: Ind}
   gloss: {en: a lot; much; many}
-  notes: {en: 'It agrees with its noun: mucho café, mucha hambre, muchos frijoles. After a verb it stays mucho: me gusta mucho.'}
+  notes: {en: 'It agrees with its noun: mucho café, mucha hambre, muchos frijoles. After a verb it is the adverb, which never changes: me gusta mucho.'}
   form: mucho
 - id: lexeme:mucho-gusto
   pos: INTJ
   gloss: {en: nice to meet you}
   lexemes: [lexeme:mucho, lexeme:gusto]  # a phrase (ADR 0170): mucho agreeing with gusto
   spelled: {es-Latn/standard: [mucho gusto]}
+- id: lexeme:mucho.adv
+  pos: ADV
+  gloss: {en: a lot; much; very much}
+  notes: {en: 'With a verb it never changes: trabajo mucho, me gusta mucho, te extraño mucho. Before a noun it is another word, which agrees: mucha hambre, muchos besos.'}
+  form: mucho
+
 - id: lexeme:mudarse
   pos: VERB
   gloss: {en: to move (house)}

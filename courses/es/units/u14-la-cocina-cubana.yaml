@@ -195,7 +195,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gusta mucho la yuca con mojo.
-      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Me gusta mucho la yuca con mojo
         Me encanta la yuca con mojo
@@ -294,7 +294,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Coman, coman! Hay mucha ropa vieja.
-      tokens: [{surface: Coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexeme: ropa-vieja}, {surface: vieja, lexeme: ropa-vieja}]
+      tokens: [{surface: Coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa-vieja, base: true}, {lexeme: sg}]}, {surface: vieja, lexeme: ropa-vieja}]
       reverse: Coman [coman] hay mucha ropa vieja
   translations:
     en: |-
@@ -324,7 +324,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Doña Ofelia, coma un poco de ropa vieja.
-      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: coma, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: ropa, lexeme: ropa-vieja, n: 7}, {surface: vieja, lexeme: ropa-vieja}]
+      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: coma, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: ropa, lexemes: [{lexeme: ropa-vieja, base: true, n: 7}, {lexeme: sg}]}, {surface: vieja, lexeme: ropa-vieja}]
       reverse: |-
         Doña Ofelia (coma|pruebe|sírvase) un (poco|poquito) de ropa vieja
         Coma un poco de ropa vieja, doña Ofelia.
@@ -349,7 +349,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La ropa vieja se cocina en la olla de presión.
-      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexeme: ropa-vieja, n: 2}, {surface: vieja, lexeme: ropa-vieja}, {surface: se, lexeme: se.impersonal}, {surface: cocina, lexemes: [{lexeme: cocinar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 8}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa-vieja, base: true, n: 2}, {lexeme: sg}]}, {surface: vieja, lexeme: ropa-vieja}, {surface: se, lexeme: se.impersonal}, {surface: cocina, lexemes: [{lexeme: cocinar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 8}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
       reverse: La ropa vieja se (cocina|hace|prepara) en la olla de presión
   translations:
     en: |-
@@ -400,7 +400,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pon los frijoles negros en la olla de presión.
-      tokens: [{surface: Pon, lexemes: [{lexeme: poner, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 3}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 7}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
+      tokens: [{surface: Pon, lexemes: [{lexeme: poner, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 3}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
       reverse: (Pon|Echa) los frijoles negros en la olla de presión
   translations:
     en: Put the black beans (in|into) the pressure cooker.
@@ -411,7 +411,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No abras la olla de presión ahora, mi vida.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: abras, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 4}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: abras, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 9}, {lexeme: sg}]}]
       reverse: No abras la olla de presión ahora [mi (vida|amor|cielo)]
   translations:
     en: |-
@@ -425,7 +425,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Doña Ofelia, no abra la olla de presión, por favor.
-      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: 'no', lexeme: 'no'}, {surface: abra, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 6}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: 'no', lexeme: 'no'}, {surface: abra, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 6}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: |-
         Doña Ofelia no abra la olla de presión por favor
         Doña Ofelia por favor no abra la olla de presión
@@ -493,7 +493,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ven a la cocina, mi'jo. Primero, pon los frijoles en la olla de presión.
-          tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true, n: 4}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pon, lexemes: [{lexeme: poner, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 9}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 12}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
+          tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true, n: 4}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pon, lexemes: [{lexeme: poner, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 9}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 12}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
       translations:
         en: Come to the kitchen, honey. First, put the beans in the pressure cooker.
   - line:
@@ -556,7 +556,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, ¿puedo abrir la olla de presión ahora?
-          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: abrir, lexemes: [{lexeme: abrir, base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 5}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: abrir, lexemes: [{lexeme: abrir, base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}]
       translations:
         en: Grandma, can I open the pressure cooker now?
   - line:
@@ -641,6 +641,6 @@ stories:
       forms:
         es-Latn/standard:
           text: Ven, mi'jo. ¡Pero no abras la olla de presión!
-          tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: abras, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 7}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
+          tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: abras, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexemes: [{lexeme: olla-de-presión, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
       translations:
         en: Come, kiddo. But don't open the pressure cooker!

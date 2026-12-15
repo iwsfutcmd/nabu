@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Querida tía: ¿cómo estás? Te extraño mucho.'
-      tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Querida tía (cómo estás [tú]|cómo tú estás|qué tal) [yo] te extraño mucho
         Querida tía (cómo estás [tú]|cómo tú estás|qué tal) [yo] te echo mucho de menos
@@ -66,7 +66,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Aquí en Miami te extrañamos mucho.
-      tokens: [{surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}, {surface: te, lexeme: te}, {surface: extrañamos, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}, {surface: te, lexeme: te}, {surface: extrañamos, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         Aquí en Miami [nosotros|nosotras] te extrañamos mucho
         [Nosotros|Nosotras] te extrañamos mucho aquí en Miami
@@ -113,7 +113,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el paquete hay café, jabón y medicinas.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 3}, {lexeme: sg}]}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: jabón, lexemes: [{lexeme: jabón, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: medicinas, lexemes: [{lexeme: medicina, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 3}, {lexeme: sg}]}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: jabón, lexemes: [{lexeme: jabón, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: medicinas, lexemes: [{lexeme: medicina, base: true}, {lexeme: pl}]}]
       reverse: |-
         En el paquete hay café jabón y (medicinas|medicamentos|medicina)
         Hay café jabón y (medicinas|medicamentos|medicina) en el paquete
@@ -192,7 +192,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Ay, Daniel! ¿Qué hay ahí, en el paquete?
-      tokens: [{surface: Ay, lexeme: ay}, {surface: Daniel, lexeme: daniel}, {surface: Qué, lexeme: qué}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: ahí, lexeme: ahí}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Ay, lexeme: ay}, {surface: Daniel, lexeme: daniel}, {surface: Qué, lexeme: qué}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ahí, lexeme: ahí}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Ay Daniel qué hay (ahí|allí|ahí adentro|ahí dentro) en el paquete
   translations:
     en: |-
@@ -230,7 +230,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hola, Yunior. ¿Hoy hay olas en la playa?
-      tokens: [{surface: Hola, lexeme: hola}, {surface: Yunior, lexeme: yunior}, {surface: Hoy, lexeme: hoy}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: olas, lexemes: [{lexeme: ola, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Hola, lexeme: hola}, {surface: Yunior, lexeme: yunior}, {surface: Hoy, lexeme: hoy}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: olas, lexemes: [{lexeme: ola, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Hola Yunior (hoy hay olas en la playa|hay olas en la playa hoy|hay olas hoy en la playa)
   translations:
     en: (Hi|Hello), Yunior. Are there [any] waves (at|on) the beach today?
@@ -374,7 +374,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yunior dice que llueve mucho en La Habana.
-      tokens: [{surface: Yunior, lexeme: yunior}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}]
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}]
       reverse: Yunior dice que (llueve mucho en La Habana|en La Habana llueve mucho|está lloviendo mucho en La Habana)
   translations:
     en: Yunior says [that] (it's raining|it is raining|it rains) (a lot|hard) in Havana.
@@ -383,7 +383,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yunior dice que hay mucha gente en la cola.
-      tokens: [{surface: Yunior, lexeme: yunior}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: gente, lexemes: [{lexeme: gente, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cola, lexemes: [{lexeme: cola, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: gente, lexemes: [{lexeme: gente, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cola, lexemes: [{lexeme: cola, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         Yunior dice que (hay mucha gente en la cola|en la cola hay mucha gente)
         Yunior dice que hay mucha gente en la fila.
@@ -517,7 +517,7 @@ stories:
       forms:
         es-Latn/standard:
           text: 'Querida tía: te extraño mucho. Aquí en Miami estamos bien.'
-          tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Miami, lexeme: miami, n: 8}, {surface: estamos, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bien, lexeme: bien}]
+          tokens: [{surface: Querida, lexemes: [{lexeme: querido, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Miami, lexeme: miami, n: 8}, {surface: estamos, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bien, lexeme: bien}]
       translations:
         en: Dear Aunt, I miss you so much. Here in Miami we're fine.
   - line:
@@ -541,7 +541,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Esa no lleva hache. Hay y ahí sí llevan hache.
-          tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: lleva, lexemes: [{lexeme: llevar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hache, lexemes: [{lexeme: hache, base: true}, {lexeme: sg}]}, {surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: y, lexeme: y}, {surface: ahí, lexeme: ahí}, {surface: sí, lexeme: sí}, {surface: llevan, lexemes: [{lexeme: llevar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hache, lexemes: [{lexeme: hache, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: lleva, lexemes: [{lexeme: llevar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hache, lexemes: [{lexeme: hache, base: true}, {lexeme: sg}]}, {surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: y, lexeme: y}, {surface: ahí, lexeme: ahí}, {surface: sí, lexeme: sí}, {surface: llevan, lexemes: [{lexeme: llevar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hache, lexemes: [{lexeme: hache, base: true}, {lexeme: sg}]}]
       translations:
         en: That one has no h. Hay and ahí do have an h.
   - choose:
@@ -626,7 +626,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo también te extraño mucho.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
       translations:
         en: I miss you a lot too.
   - line:
