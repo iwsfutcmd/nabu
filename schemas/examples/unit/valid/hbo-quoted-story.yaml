@@ -1,0 +1,35 @@
+# A story quoted from a text (issue #16): its source, the license of what it took (a public-domain
+# text is LicenseRef-PublicDomain) and a text: author; a line of an authored story may be quoted
+# with a source and license of its own.
+id: u01-let-there-be-light
+title: {en: "Let there be light"}
+nodes:
+  - {id: hbo.u01.light, kind: lesson, introduces: ['lexeme:אור']}
+  - {id: hbo.u01.story, kind: story}
+sentences: []
+stories:
+  - id: hbo.story.let-there-be-light
+    node: hbo.u01.story
+    title: {en: "Let there be light (Genesis 1:3–5)"}
+    provenance: {author: 'text:wlc', status: draft}
+    license: LicenseRef-PublicDomain
+    source:
+      work: Genesis
+      edition: Westminster Leningrad Codex 4.20, without its accents
+      passage: Genesis 1:3–5
+      url: https://tanach.us/Server.txt?Genesis1:3-5
+    steps:
+      - line:
+          forms:
+            hbo-Hebr/tiberian:
+              text: יְהִי אוֹר
+              tokens: [{surface: אוֹר, lexeme: אור}]
+          translations: {en: "Let there be light,"}
+      - line:
+          source: {work: "Psalms", passage: "Psalm 27:1"}
+          license: LicenseRef-PublicDomain
+          forms:
+            hbo-Hebr/tiberian:
+              text: אוֹרִי
+              tokens: [{surface: אוֹרִי, lexeme: אור}]
+          translations: {en: "my light"}

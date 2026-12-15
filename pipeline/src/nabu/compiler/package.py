@@ -37,6 +37,8 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a
+#: line's `license`: issue #16).
 #: 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a
 #: lexeme's `scope`: ADR 0177, the gloss dialog).
 #: 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175).
@@ -55,7 +57,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 20
+FORMAT_VERSION = 21
 
 
 def _composes(compiled: Compiled) -> bool:
@@ -90,6 +92,17 @@ class Credits:
         if self.texts.setdefault(ident, text) != text:
             raise ValueError(f"two credits share the id {ident}: {self.texts[ident]!r}, {text!r}")
         return ident
+
+
+def unit_license(unit: BundleUnit, default: str | None) -> str:
+    """A unit file's license: the course's, and with it every other license an item of the unit
+    states (a quoted story's or line's, issue #16), as one SPDX expression joined by AND."""
+    first = default or "NOASSERTION"
+    items = [*unit.sentences, *(unit.gates or []), *(unit.composed or []), *(unit.stories or [])]
+    found = {item.license or first for item in [*items, *(unit.scenarios or [])]}
+    for story in unit.stories or []:
+        found |= {s.line.license for s in story.steps if s.line is not None and s.line.license}
+    return " AND ".join([first, *sorted(found - {first})])
 
 
 def names_of(course: CourseSource) -> dict[str, Any]:
@@ -276,7 +289,8 @@ def write_bundle(
 
     units: list[dict[str, Any]] = []
     for unit in compiled.units:
-        rel = put("unit", unit.id, canonical(unit_json(unit)), course.license or "NOASSERTION")
+        license_ = unit_license(unit, course.license)
+        rel = put("unit", unit.id, canonical(unit_json(unit)), license_)
         units.append(
             {"id": unit.id, "file": rel, "assets": unit_assets(unit, compiled)}
             | ({"track": unit.track} if unit.track is not None else {})

@@ -171,8 +171,9 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
     images = {lexeme.image for lexeme in lexemes if lexeme.image}
     audio_items = {k: v for k, v in compiled.audio_items.items() if k in items}
     files = {clip.path for item in audio_items.values() for clip in item.values()}
-    # The summary counts sentences and clips by item id, images by their bundle path.
-    items |= {s.id for u in units for s in u.gates or []}
+    # The summary counts sentences, stories, quoted lines and clips by item id, images by their
+    # bundle path.
+    items |= {s.id for u in units for s in [*(u.gates or []), *(u.stories or [])]}
     counted = [c for c in compiled.counted if c.item in items or c.item in images]
     licenses: dict[str, int] = {}
     provenance: dict[str, int] = {}

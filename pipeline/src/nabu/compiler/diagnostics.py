@@ -517,6 +517,13 @@ _LINTS = [
     ),
     Lint("story.speaker", "error", 1, "A line's speaker is not one of the story's characters."),
     Lint(
+        "story.source-license",
+        "error",
+        1,
+        "A story, or a line of one, names the text it is quoted from (`source`) but no license "
+        "(issue #16): it would ship under the course's license, which is not the text's.",
+    ),
+    Lint(
         "story.ahead",
         "warning",
         5,

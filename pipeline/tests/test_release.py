@@ -145,24 +145,25 @@ def test_a_release_holds_only_what_was_signed_off(
     assert clips == {c["path"] for item in items.values() for c in item.values()}
     images = {f["path"] for f in manifest["files"] if f["role"] == "image"}
     assert images == {e["image"] for e in lexemes if e.get("image")}
-    # The summary counts what ships: the two sentences, each clip, each image.
-    shipped = 2 + sum(len(item) for item in items.values()) + len(images)
+    # The summary counts what ships: the two sentences, the story, each clip, each image.
+    shipped = 2 + 1 + sum(len(item) for item in items.values()) + len(images)
     assert sum(manifest["licenses"].values()) == shipped
     statuses = {k: v for k, v in manifest["provenance"].items() if k.startswith("status.")}
-    assert sum(statuses.values()) == shipped and statuses["status.reviewed"] >= 2
+    assert sum(statuses.values()) == shipped and statuses["status.reviewed"] >= 3
 
     # The full build still has everything, and says nothing of a release.
     code, output, full, full_units = _build(course, tmp_path / "full")
     assert code == 0, output
     assert "release" not in full
     assert len(full_units) == len(compiled.units)
-    # Signing off two sentences moved two counts from draft to reviewed, and nothing else.
+    # Signing off two sentences and a story moved three counts from draft to reviewed, and
+    # nothing else.
     before = committed["provenance"]
     assert full["licenses"] == committed["licenses"]
     assert full["provenance"] == {
         **before,
-        "status.draft": before["status.draft"] - 2,
-        "status.reviewed": before.get("status.reviewed", 0) + 2,
+        "status.draft": before["status.draft"] - 3,
+        "status.reviewed": before.get("status.reviewed", 0) + 3,
     }
 
 

@@ -1318,6 +1318,14 @@ def _story_stranger(c: Course) -> None:
     story(c)["steps"][0]["line"]["speaker"] = "maryam"
 
 
+def _story_source_unlicensed(c: Course) -> None:
+    """A story quoted from a text that states no license (issue #16): the course's would stand
+    for the text's."""
+    with_story(c)
+    story(c)["provenance"] = {"author": "text:fixture", "status": "draft"}
+    story(c)["source"] = {"work": "A public-domain primer", "passage": "lesson 1"}
+
+
 def _story_ahead(c: Course) -> None:
     with_story(c)
     unit(c)["nodes"][0]["introduces"].remove("lexeme:talaba")
@@ -1804,6 +1812,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "story.node": ("The story is placed on a lesson node.", m(_story_on_lesson)),
     "story.missing-form": ("A story line has no English translation.", m(_story_untranslated)),
     "story.speaker": ("A line spoken by a character the story does not have.", m(_story_stranger)),
+    "story.source-license": (
+        "A story quoted from a text that names its source but no license.",
+        m(_story_source_unlicensed),
+    ),
     "story.ahead": ("The story uses talaba, which a later node introduces.", m(_story_ahead)),
     "story.question": ("A question whose answer is option 5 of 2.", m(_story_bad_answer)),
     "story.distractor-form": (

@@ -40,7 +40,7 @@ from nabu.compose import variants as phrase_variants
 from nabu.corecli import CoreCli
 from nabu.drills.rbnf import icu_version, spellout, transform
 from nabu.heads import find as find_heads
-from nabu.items import Content
+from nabu.items import Content, line_item
 from nabu.lexicon import LEXEME
 from nabu.paradigms import Refused, cell_key, is_zero, paradigms, silent_zeros, zero_cell
 from nabu.paths import I18N_GENERATED, PROFILES
@@ -3023,6 +3023,23 @@ def _packaging(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
                     loc,
                 )
             count(compiled, Counted(s.id, license_, provenance.status, provenance.author))
+        # A story counts under its own license (a quoted one's is its text's, issue #16), and a
+        # line quoted from a text in an authored story under its own.
+        for story in unit.source.stories or []:
+            story_provenance = story.provenance or course.provenance
+            count(
+                compiled,
+                Counted(
+                    story.id,
+                    story.license or course.license,
+                    None if story_provenance is None else story_provenance.status,
+                    None if story_provenance is None else story_provenance.author,
+                ),
+            )
+            for step, st in enumerate(story.steps):
+                if st.line is not None and st.line.license is not None:
+                    item = line_item(story.id, step)
+                    count(compiled, Counted(item, st.line.license, None, None))
 
 
 def _bundle_unit(

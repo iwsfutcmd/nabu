@@ -1,6 +1,6 @@
 """The manifest's license and provenance summary (§7.1): what it counts, one entry each (a source
-sentence, a lexeme's image, a clip), so a release build (compiler/release.py) counts only what
-ships."""
+sentence, a story, a line quoted from a text, a lexeme's image, a clip), so a release build
+(compiler/release.py) counts only what ships."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 class Counted:
     """One thing the summary counts."""
 
-    item: str  # a sentence id, an image's bundle path, an audio item id
+    item: str  # a sentence's or story's id, an image's bundle path, an audio or line item id
     license: str | None
     status: str | None
     author: str | None

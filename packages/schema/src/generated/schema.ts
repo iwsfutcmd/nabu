@@ -415,13 +415,21 @@ export type PromptTag =
  */
 export type Slug1 = string;
 /**
+ * An SPDX license expression.
+ */
+export type Spdx2 = string;
+/**
+ * An SPDX license expression.
+ */
+export type Spdx3 = string;
+/**
  * The path node a learner completes before the scenario opens.
  */
 export type Slug2 = string;
 /**
  * An SPDX license expression.
  */
-export type Spdx2 = string;
+export type Spdx4 = string;
 /**
  * A word's part of speech: a Universal Dependencies UPOS tag (ADR 0132). A word question offers only words of the answer's part of speech.
  */
@@ -1067,6 +1075,7 @@ export interface NabuSchemaIndex {
   readonly UnitPhase: UnitPhase;
   readonly Slug: Slug;
   readonly Spdx: Spdx;
+  readonly TextSource: TextSource;
   readonly ImageAsset: ImageAsset;
   readonly Corrections: Corrections;
   readonly TokenReading: TokenReading;
@@ -1715,7 +1724,7 @@ export interface AudioClip {
   readonly rejected?: AudioRejection;
 }
 /**
- * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>.
+ * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>; a text quoted from a book or a manuscript (an authentic passage, issue #16) is text:<slug>, the slug naming the text or edition it is quoted from (text:wlc), whose `source` says which (TextSource). The status is the course's: whether a reviewer has checked the quotation and what the course adds to it.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Provenance".
@@ -1907,9 +1916,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 20;
+  readonly formatVersion: 21;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2035,7 +2044,7 @@ export interface CourseNames {
   };
 }
 /**
- * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>.
+ * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>; a text quoted from a book or a manuscript (an authentic passage, issue #16) is text:<slug>, the slug naming the text or edition it is quoted from (text:wlc), whose `source` says which (TextSource). The status is the course's: whether a reviewer has checked the quotation and what the course adds to it.
  */
 export interface Provenance1 {
   readonly author: string;
@@ -2629,7 +2638,11 @@ export interface BundleStory {
    */
   readonly parts: readonly PartId[];
   readonly provenance?: Provenance;
+  /**
+   * Its lines' license: a quoted story's is its source's (issue #16).
+   */
   readonly license: string;
+  readonly source?: TextSource;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -2653,6 +2666,11 @@ export interface BundleStoryStep {
  */
 export interface BundleStoryLine {
   readonly speaker?: string;
+  readonly source?: TextSource;
+  /**
+   * A quoted line's license, its source's.
+   */
+  readonly license?: string;
   /**
    * Per orthography.
    */
@@ -2678,6 +2696,30 @@ export interface BundleStoryLine {
   readonly options?: readonly {
     readonly [k: string]: TaggedText;
   }[];
+}
+/**
+ * Where a quoted text comes from (an authentic passage, issue #16), for attribution: the work, the edition or transcription the course's text was taken from, the passage, and where it can be read. Stated beside the `license` of what was taken (the owner, 2026-12-15: a public-domain text is LicenseRef-PublicDomain, CC0-1.0 only where the edition itself says so; an edition under a licence of its own carries that licence). Attribution text in the support language, as an image's `source` is.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "TextSource".
+ */
+export interface TextSource {
+  /**
+   * The work quoted, with its author where it has one: Genesis; Plato, Crito; Pavol Dobšinský, Prostonárodnie slovenské povesti.
+   */
+  readonly work: string;
+  /**
+   * The edition, manuscript or digital text the course's text was taken from: Westminster Leningrad Codex 4.20; Burnet (Oxford, 1903), as the Perseus Digital Library has it.
+   */
+  readonly edition?: string;
+  /**
+   * The passage within the work: Genesis 1:3–5; 43a; folio 2r–2v.
+   */
+  readonly passage?: string;
+  /**
+   * Where the edition can be read.
+   */
+  readonly url?: string;
 }
 /**
  * A roleplay scenario card (Phase 8, §13.4); its texts per support language.
@@ -3204,7 +3246,7 @@ export interface CourseNames2 {
   };
 }
 /**
- * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>.
+ * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>; a text quoted from a book or a manuscript (an authentic passage, issue #16) is text:<slug>, the slug naming the text or edition it is quoted from (text:wlc), whose `source` says which (TextSource). The status is the course's: whether a reviewer has checked the quotation and what the course adds to it.
  */
 export interface Provenance2 {
   readonly author: string;
@@ -3436,7 +3478,8 @@ export interface StorySource {
    */
   readonly steps: readonly StoryStep[];
   readonly provenance?: Provenance;
-  readonly license?: Spdx;
+  readonly license?: Spdx3;
+  readonly source?: TextSource;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -3490,6 +3533,8 @@ export interface StoryLineSource {
   readonly translations: {
     readonly [k: string]: string;
   };
+  readonly source?: TextSource;
+  readonly license?: Spdx2;
   /**
    * Ask before showing the line. complete: choose what is missing at `gap`; arrange: build the line from its tiles, given its translation.
    */
@@ -3704,7 +3749,7 @@ export interface AudioVoice {
    * What the voice reads: "text" (the orthography's form) or a reading scheme pinned on tokens ("jyutping").
    */
   readonly reading: string;
-  readonly license: Spdx2;
+  readonly license: Spdx4;
 }
 /**
  * Piper: an item of at most `maxWords` words (word cards, mostly) is said at the end of this sentence and cut out at its first frame, its phonemes given at least the frames the carrier's phonemes get (ADR 0065). Some Piper models garble a lone word: their durations collapse and their reading of a short input is off, while sentences are fine. VoxCPM2: an item without closing punctuation (a word card) is said after this text, with the script's full stop, and cut out by forced alignment (ADR 0094); `maxWords` is not used.
@@ -3794,7 +3839,7 @@ export interface Lexicon {
   readonly lexemes: readonly Lexeme[];
 }
 /**
- * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>.
+ * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>; a text quoted from a book or a manuscript (an authentic passage, issue #16) is text:<slug>, the slug naming the text or edition it is quoted from (text:wlc), whose `source` says which (TextSource). The status is the course's: whether a reviewer has checked the quotation and what the course adds to it.
  */
 export interface Provenance3 {
   readonly author: string;
@@ -4033,7 +4078,7 @@ export interface LexemeForm {
   };
 }
 /**
- * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>.
+ * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>; a text quoted from a book or a manuscript (an authentic passage, issue #16) is text:<slug>, the slug naming the text or edition it is quoted from (text:wlc), whose `source` says which (TextSource). The status is the course's: whether a reviewer has checked the quotation and what the course adds to it.
  */
 export interface Provenance4 {
   readonly author: string;
@@ -6331,7 +6376,7 @@ export interface MessageCatalog {
   };
 }
 /**
- * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>.
+ * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>; a text quoted from a book or a manuscript (an authentic passage, issue #16) is text:<slug>, the slug naming the text or edition it is quoted from (text:wlc), whose `source` says which (TextSource). The status is the course's: whether a reviewer has checked the quotation and what the course adds to it.
  */
 export interface Provenance5 {
   readonly author: string;
@@ -7235,7 +7280,7 @@ export interface SchemeNames {
   readonly provenance?: Provenance6;
 }
 /**
- * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>.
+ * Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>; a text quoted from a book or a manuscript (an authentic passage, issue #16) is text:<slug>, the slug naming the text or edition it is quoted from (text:wlc), whose `source` says which (TextSource). The status is the course's: whether a reviewer has checked the quotation and what the course adds to it.
  */
 export interface Provenance6 {
   readonly author: string;

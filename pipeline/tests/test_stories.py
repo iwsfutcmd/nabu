@@ -101,6 +101,43 @@ def test_a_clean_story_compiles_without_diagnostics(core_cli: CoreCli, tmp_path:
     assert story["characters"][0]["name"][UZ]["tokens"][0]["surface"] == "Aziz"
 
 
+def test_a_quoted_story_ships_its_source_and_its_own_license(core_cli: CoreCli) -> None:
+    """Issue #16: hbo's Genesis is the Codex's, in the public domain, not the course's LLM draft
+    under its license; the summary counts it so."""
+    diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None, [d.format() for d in diags.items]
+    stories = [s for u in compiled.units for s in u.stories or []]
+    [genesis] = [s for s in stories if s.id == "hbo.story.let-there-be-light"]
+    story = genesis.model_dump(mode="json", exclude_none=True)
+    assert story["license"] == "LicenseRef-PublicDomain"
+    assert story["provenance"]["author"] == "text:wlc"
+    assert story["source"]["passage"] == "Genesis 1:3–5"
+    assert "Westminster Leningrad Codex" in story["source"]["edition"]
+    assert compiled.licenses["LicenseRef-PublicDomain"] >= 20
+    assert compiled.provenance["author.text"] >= 20
+
+
+def test_a_quoted_line_keeps_its_source_and_license(core_cli: CoreCli, tmp_path: Path) -> None:
+    source = {"work": "A public-domain primer", "passage": "lesson 1"}
+
+    def quote(c: dict[str, Any]) -> None:
+        line = c["units"][0]["stories"][0]["steps"][0]["line"]
+        line["source"] = source
+        line["license"] = "LicenseRef-PublicDomain"
+
+    diags, compiled = _compile_story(core_cli, tmp_path, quote)
+    assert compiled is not None and [d.format() for d in diags.items] == []
+    line = unit_json(compiled.units[0])["stories"][0]["steps"][0]["line"]
+    assert line["source"] == source and line["license"] == "LicenseRef-PublicDomain"
+    assert compiled.licenses["LicenseRef-PublicDomain"] == 1
+
+    def unlicensed(c: dict[str, Any]) -> None:
+        c["units"][0]["stories"][0]["steps"][0]["line"]["source"] = source
+
+    diags, _ = _compile_story(core_cli, tmp_path, unlicensed)
+    assert [d.lint for d in diags.items] == ["story.source-license"]
+
+
 def test_a_lexeme_question_shows_each_distractor_in_the_gaps_form(
     core_cli: CoreCli, tmp_path: Path
 ) -> None:
