@@ -222,14 +222,18 @@ const gated = (d: Draft, e: AnswerSubmitted, correct: boolean, hinted: boolean):
   sentence.tried = e.localDate;
   if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
   if (correct) sentence.answered ??= e.localDate;
-  if (correct && e.outcome.gate?.unwritten === true) return;
-  const record = (d.gates[gate.target] ??= { production: [], understanding: [] });
+  const record = (target: string): Draft["gates"][string] => (d.gates[target] ??= { production: [], understanding: [] });
   if (correct) {
-    const dates = record[gate.direction];
-    if (dates.length === 0 || e.localDate > (dates[dates.length - 1] as string)) dates.push(e.localDate);
+    const skip = new Set(e.outcome.gate?.alsoUnwritten ?? []);
+    const passed = [...(gate.also ?? []).filter((t) => !skip.has(t)), ...(e.outcome.gate?.unwritten === true ? [] : [gate.target])];
+    for (const target of passed) {
+      const dates = record(target)[gate.direction];
+      if (dates.length === 0 || e.localDate > (dates[dates.length - 1] as string)) dates.push(e.localDate);
+    }
     return;
   }
-  if (e.outcome.gate === undefined || e.outcome.gate.tested) record.missed = { date: e.localDate, at: e.clientTime };
+  if (e.outcome.gate === undefined || e.outcome.gate.tested) record(gate.target).missed = { date: e.localDate, at: e.clientTime };
+  for (const target of e.outcome.gate === undefined ? (gate.also ?? []) : (e.outcome.gate.alsoMissed ?? [])) record(target).missed = { date: e.localDate, at: e.clientTime };
   for (const part of e.outcome.gate?.others ?? []) d.suspended[part] = 0;
 };
 
@@ -240,7 +244,7 @@ const skipped = (d: Draft, e: ExerciseSkipped): void => {
     const sentence = (d.gateSentences[e.exercise.item] ??= {});
     sentence.tried = e.localDate;
     if (e.exercise.gate.direction === "understanding") sentence.shown ??= e.localDate;
-    (d.gates[e.exercise.gate.target] ??= { production: [], understanding: [] }).missed = { date: e.localDate, at: e.clientTime };
+    for (const target of [e.exercise.gate.target, ...(e.exercise.gate.also ?? [])]) (d.gates[target] ??= { production: [], understanding: [] }).missed = { date: e.localDate, at: e.clientTime };
     return;
   }
   if (e.attempt === 1) d.recent = [...d.recent, false].slice(-RECENT_WINDOW);

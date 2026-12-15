@@ -11,7 +11,7 @@ import { displayedBefore, displayedIn, displayedWith } from "../lesson/displayed
 import type { Exercise, Outcome } from "../lesson/exercise.ts";
 import type { LessonEvent } from "../lesson/player.ts";
 import { TEMPLATES } from "../lesson/templates.ts";
-import { creditOf, gateMissOf, gateWrites, practised, readingOf } from "./credit.ts";
+import { creditOf, gateAlsoOf, gateMissOf, gateWrites, practised, readingOf } from "./credit.ts";
 
 export { practised };
 
@@ -84,7 +84,9 @@ export const exerciseRefOf = (ex: Exercise): ExerciseRef => {
     ...(reading === undefined ? {} : { reading }),
     ...(ex.template === "transform" || ex.template === "compose-gloss" ? { composed: ex.composed } : {}),
     // A gate says what it tested (ADR 0173): the fold reads its standings from the log alone.
-    ...(ex.template === "gate-produce" || ex.template === "gate-understand" ? { gate: { target: ex.gate.target, direction: ex.gate.direction, ...(ex.gate.host !== undefined && { host: ex.gate.host }) } } : {}),
+    ...(ex.template === "gate-produce" || ex.template === "gate-understand"
+      ? { gate: { target: ex.gate.target, direction: ex.gate.direction, ...(ex.gate.host !== undefined && { host: ex.gate.host }), ...(ex.gate.also !== undefined && ex.gate.also.length > 0 && { also: ex.gate.also.map((a) => a.target) }) } }
+      : {}),
   };
 };
 
@@ -94,11 +96,16 @@ export const exerciseRefOf = (ex: Exercise): ExerciseRef => {
  * (`unwritten`), that it is no evidence of the target: right, it is neither a pass nor a miss of it, and a
  * claim or the judge accepting a miss credits nothing of it either.
  */
-const gateOutcome = (ex: Exercise, graded: Outcome, course: CourseView): { readonly gate?: { tested: boolean; others: PartId[]; unwritten?: true } } => {
-  const unwritten = gateWrites(ex, graded, course.profiles) === false ? { unwritten: true as const } : {};
+const gateOutcome = (ex: Exercise, graded: Outcome, course: CourseView): { readonly gate?: { tested: boolean; others: PartId[]; unwritten?: true; alsoUnwritten?: string[]; alsoMissed?: string[] } } => {
+  const also = gateAlsoOf(ex, graded, course.profiles);
+  const extra = {
+    ...(gateWrites(ex, graded, course.profiles) === false && { unwritten: true as const }),
+    ...(also.unwritten.length > 0 && { alsoUnwritten: [...also.unwritten] }),
+    ...(also.missed.length > 0 && { alsoMissed: [...also.missed] }),
+  };
   const miss = gateMissOf(ex, graded, course.profiles);
-  if (miss !== undefined) return { gate: { tested: miss.tested, others: [...miss.others], ...unwritten } };
-  return "unwritten" in unwritten ? { gate: { tested: false, others: [], ...unwritten } } : {};
+  if (miss !== undefined) return { gate: { tested: miss.tested, others: [...miss.others], ...extra } };
+  return Object.keys(extra).length > 0 ? { gate: { tested: false, others: [], ...extra } } : {};
 };
 
 /**
