@@ -233,7 +233,11 @@
               "$ref": "#/$defs/Width"
             },
             "katakana": {
-              "$ref": "#/$defs/Width"
+              "description": "Half-width katakana folded to full width; folding to half width is not supported.",
+              "type": "string",
+              "enum": [
+                "full"
+              ]
             }
           }
         }

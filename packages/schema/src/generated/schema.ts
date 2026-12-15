@@ -6403,7 +6403,10 @@ export interface FoldWidthStep {
   readonly "fold-width": {
     readonly ascii?: Width;
     readonly punctuation?: Width;
-    readonly katakana?: Width;
+    /**
+     * Half-width katakana folded to full width; folding to half width is not supported.
+     */
+    readonly katakana?: "full";
   };
 }
 /**

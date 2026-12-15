@@ -3,7 +3,7 @@
  * function compiled from one profile step. The same pipeline runs over accept
  * sets at compile time (through core-cli) and over learner answers at runtime.
  */
-import type { NormalizeStep } from "@nabu/schema";
+import type { FoldWidthStep, NormalizeStep } from "@nabu/schema";
 import { graphemes } from "../text/graphemes.ts";
 
 export type StepFn = (text: string) => string;
@@ -50,7 +50,7 @@ const FULLWIDTH_PUNCT = /[！-／：-＠［-｀｛-～]/gu;
 const HALFWIDTH_CJK_PUNCT = /[｡-､]/gu;
 const HALFWIDTH_KATAKANA = /[･-ﾟ]+/gu;
 
-const foldWidth = (opts: { ascii?: "half" | "full"; punctuation?: "half" | "full"; katakana?: "half" | "full" }): StepFn => {
+const foldWidth = (opts: FoldWidthStep["fold-width"]): StepFn => {
   const fns: StepFn[] = [];
   if (opts.ascii === "half") fns.push((t) => t.replace(FULLWIDTH_ALNUM, (c) => shift(c, -0xfee0)).replace(/\u3000/gu, " "));
   if (opts.ascii === "full") fns.push((t) => t.replace(/[0-9A-Za-z]/gu, (c) => shift(c, 0xfee0)));
@@ -59,7 +59,6 @@ const foldWidth = (opts: { ascii?: "half" | "full"; punctuation?: "half" | "full
   }
   if (opts.punctuation === "half") fns.push((t) => t.replace(FULLWIDTH_PUNCT, (c) => shift(c, -0xfee0)));
   if (opts.katakana === "full") fns.push((t) => t.replace(HALFWIDTH_KATAKANA, (run) => run.normalize("NFKC")));
-  if (opts.katakana === "half") throw new Error("fold-width katakana: half is not supported");
   return (text) => fns.reduce((t, f) => f(t), text);
 };
 

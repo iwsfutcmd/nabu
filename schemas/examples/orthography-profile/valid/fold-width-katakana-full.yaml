@@ -1,0 +1,6 @@
+# Half-width katakana folded to full width, the one katakana fold core has. Not a real profile.
+id: ja-Kana/standard
+lang: ja-Kana
+segmentation: { content: whitespace, runtime: grapheme }
+normalize: [nfc, { fold-width: { katakana: full } }]
+correspondences: []
