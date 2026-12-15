@@ -83,18 +83,29 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
 /**
  * What a typed answer shows of one word of the canonical answer, from its units' labels (ADR 0148):
  * `right` (matched, or a slip alone); `spelling` (orthographic alone: the right sound, the wrong
- * letter); `form` (grammatical without lexical: the right lexeme in another form); `scope` (another
- * register's word or form, read back as the lexemes that differ: ADR 0175); else `wrong`.
+ * letter); `form` (grammatical or regularised without lexical: the right lexeme in another form, or in
+ * its form built by the regular rule where it has one of its own, ADR 0145); `scope` (another
+ * register's word or form, read back as the lexemes that differ: ADR 0175); `absent` (an optional
+ * word the accepted answer the alignment lines up with leaves out, [Yo] hablo answered hablo: the
+ * learner had no reason to type it); else `wrong`.
  */
-type WordStatus = "right" | "spelling" | "form" | "scope" | "wrong";
+type WordStatus = "right" | "spelling" | "form" | "scope" | "absent" | "wrong";
 
 /**
  * Per word of a typed answer, its status, the units of the word each lined up with in the alignment.
- * Units are compared without vowel marks: the displayed words carry the marks a course's
- * vocalization adds (ADR 0053), while the accept sets they are matched against may not.
+ * Units are compared without case or vowel marks: the displayed words carry the marks a course's
+ * vocalization adds (ADR 0053), while the accept sets they are matched against may not, and an
+ * accepted answer that leaves out the sentence's first word starts with its second in lower case.
+ * Every unit of the accepted answer lined up with has its op (matched, substituted or left out by the
+ * learner), so a word none of whose units has one is a word that answer does not have: absent where
+ * it is an optional part that answer leaves out (`omitted`, the grade's), else wrong.
  */
-const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile): readonly { readonly token: Token; readonly index: number; readonly status: WordStatus; readonly swap?: LexemeSwap }[] => {
-  const key = (unit: string): string => profile.marks?.strip(unit) ?? unit;
+const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile, omitted: readonly string[] = []): readonly { readonly token: Token; readonly index: number; readonly status: WordStatus; readonly swap?: LexemeSwap }[] => {
+  const key = (unit: string): string => {
+    const folded = profile.fold(unit);
+    return profile.marks?.strip(folded) ?? folded;
+  };
+  const optional = new Set(omitted.map(key));
   const byUnit = new Map<string, AlignOp[]>();
   for (const op of alignment) {
     if (op.op === "insert") continue;
@@ -109,6 +120,11 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
     let found = units.length > 0;
     let matched = true;
     let swap: LexemeSwap | undefined;
+    // An optional word the accepted answer leaves out: none of its units there, each one it left out.
+    if (found && units.every((u) => (byUnit.get(u)?.length ?? 0) === 0 && optional.has(u))) {
+      out.push({ token, index, status: "absent" });
+      continue;
+    }
     for (const u of units) {
       const op = byUnit.get(u)?.shift();
       if (op === undefined) {
@@ -126,7 +142,7 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
         ? "right"
         : labels.size > 0 && only(["orthographic"])
           ? "spelling"
-          : labels.has("grammatical") && !labels.has("lexical")
+          : (labels.has("grammatical") || labels.has("regularised")) && !labels.has("lexical")
             ? "form"
             : labels.has("scope") && !labels.has("lexical") && swap !== undefined
               ? "scope"
@@ -168,7 +184,11 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
   const asked = askedParts(ex);
   if (asked !== undefined) {
     const set = new Set(asked);
-    return unique([...asked, ...ex.parts]).map((part) => credit(part, set.has(part) ? (right ? "right" : "wrong") : "given"));
+    // A word taken apart (ADR 0152) is credited part by part, by the tiles picked: an asked part is right
+    // where a tile of it was picked, wrong where none was; a distractor picked counts against nothing the word has.
+    const picked = ex.template === "whole-parts" && outcome.picked !== undefined ? new Set(outcome.picked.flatMap((i) => ex.options[i]?.parts ?? [])) : undefined;
+    const statusOf = (part: PartId): "right" | "wrong" => (picked === undefined ? (right ? "right" : "wrong") : right || picked.has(part) ? "right" : "wrong");
+    return unique([...asked, ...ex.parts]).map((part) => credit(part, set.has(part) ? statusOf(part) : "given"));
   }
   // Typed answers are credited word by word.
   if ((ex.template === "translate-type.l1-l2" || ex.template === "listen-type" || ex.template === "compose-gloss" || ex.template === "gate-produce") && outcome.alignment !== undefined) {
@@ -181,10 +201,16 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
       };
       const script = new Map<PartId, "right" | "wrong">();
       const leftover = (part: PartId): boolean => (lexemes?.get(part)?.leftovers?.spelling as readonly string[] | undefined)?.includes(ex.orthography) === true;
-      for (const { token, status, swap } of wordStatuses(ex.canonical, outcome.alignment, profile)) {
+      // The lexemes of the words the accepted answer leaves out: never typed, so neither right nor wrong,
+      // unless a word it has carries them too.
+      const absent = new Set<PartId>();
+      const typed = new Set<PartId>();
+      for (const { token, status, swap } of wordStatuses(ex.canonical, outcome.alignment, profile, outcome.omitted)) {
         // The word's lexemes, those merged into its base too (ADR 0159).
         const ids = partIdsOf(token);
         const base = baseIdOf(token);
+        for (const id of ids) (status === "absent" ? absent : typed).add(id);
+        if (status === "absent") continue;
         if (status === "right" || status === "spelling") {
           for (const id of ids) mark(id, "right");
           if (status === "right") for (const id of ids) if (leftover(id) && script.get(id) !== "wrong") script.set(id, "right");
@@ -192,7 +218,8 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
           // character too: yue's is a leftover where the course has another character read alike).
           if (status === "spelling" && base !== undefined && leftover(base)) script.set(base, "wrong");
         } else if (status === "form" && base !== undefined) {
-          // The right lexeme in another form: the form's values, and what else the token writes, missed;
+          // The right lexeme in another form (or its form built by the regular rule: hacido for hecho, the form
+          // missed): the form's values, and what else the token writes, missed;
           // where the word is read back as lexemes (ADR 0159), only those the answer put another in place
           // of, and the values they bring that the typed ones do not (the stem and a prefix got right stay right).
           mark(base, "right");
@@ -212,7 +239,7 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
       // miss was only a slip or a spelling.
       const labels = outcome.labels ?? [];
       const rest: "right" | "wrong" = right || (labels.length > 0 && labels.every((l) => l === "slip" || l === "orthographic")) ? "right" : "wrong";
-      const credits = ex.parts.map((part) => credit(part, right ? "right" : (words.get(part) ?? rest)));
+      const credits = ex.parts.map((part) => credit(part, absent.has(part) && !typed.has(part) ? "given" : right ? "right" : (words.get(part) ?? rest)));
       const scripted = [...script].map(([part, status]): PartCredit => ({ part, skill: "write-script", status }));
       return [...credits, ...scripted];
     }
@@ -247,9 +274,9 @@ export const gateMissOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap
   if (ex.template === "gate-understand") return both;
   const profile = profiles.get(ex.orthography);
   if (profile === undefined || outcome.alignment === undefined || ex.tested.length === 0 || !outcome.alignment.some((op) => op.op === "match")) return both;
-  const statuses = wordStatuses(ex.canonical, outcome.alignment, profile);
+  const statuses = wordStatuses(ex.canonical, outcome.alignment, profile, outcome.omitted);
   const tested = new Set(ex.tested);
-  const missed = statuses.filter((w) => w.status !== "right");
+  const missed = statuses.filter((w) => w.status !== "right" && w.status !== "absent");
   if (missed.length === 0) return both;
   const testedMissed = missed.some((w) => tested.has(w.index));
   const others = unique(missed.filter((w) => !tested.has(w.index)).flatMap((w) => partIdsOf(w.token))).filter((p) => !own.has(p) && ex.parts.includes(p));

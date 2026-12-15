@@ -203,3 +203,22 @@ describe("another form told as the pieces that differ (ADR 0159)", () => {
     expect(line).toMatch(/-na: we.*in place of.*-t: I/su);
   });
 });
+
+describe("a form built by the regular rule where the word has its own (issue #5)", () => {
+  it("says the word was built the regular way, naming its own form and the one typed", () => {
+    const ex = typedCard((_, text) => text.startsWith("Ya te he dicho que no"));
+    const { html, outcome } = feedbackOf(ex, "Ya te he decido que no, Lili");
+    expect(outcome.labels).toEqual(["regularised"]);
+    const lines = linesOf(html);
+    expect(lines.map((l) => l.label)).toEqual(["regularised"]);
+    expect(lines[0]?.text).toBe("That would be the regular form; this word has its own: dicho, not decido.");
+    // No form of the language: never "a different word", and never the judge's.
+    expect(headlineOf(html)).toBe("Not quite.");
+  });
+
+  it("waits, like another form, while the judge may still accept the answer", () => {
+    const outcome = { verdict: "WRONG", notes: [], labels: ["grammatical", "regularised"], alignment: [{ op: "substitute", expected: "haz", actual: "hacido", labels: ["grammatical", "regularised"] }] } as const satisfies Outcome;
+    expect(labelLines(outcome, () => false, true)).toEqual([]);
+    expect(labelLines(outcome, () => false, false).map((l) => l.label)).toEqual(["grammatical", "regularised"]);
+  });
+});

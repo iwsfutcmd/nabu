@@ -2579,7 +2579,7 @@ const graded = (grader: Grader, ex: { readonly orthography: string; readonly acc
   // The accepted wording nearest the shown text: the shown text itself, which every set holds.
   const onShown = g.matched === grader.grade(ex.orthography, ex.accept, surfaceOf(solution)).matched;
   const verdict = g.verdict === "CORRECT_ALT" && onShown ? "CORRECT" : g.verdict === "CORRECT" && !onShown ? "CORRECT_ALT" : g.verdict;
-  return { verdict, notes: g.notes, solution, alignment: g.alignment, closestIsSolution: onShown, labels: g.labels, correspondences: g.correspondences };
+  return { verdict, notes: g.notes, solution, alignment: g.alignment, closestIsSolution: onShown, ...(g.omitted.length > 0 && { omitted: g.omitted }), labels: g.labels, correspondences: g.correspondences };
 };
 
 const mismatch = (ex: Exercise, response: Response): never => {
@@ -2713,7 +2713,7 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
       // Every part, and no other: in whatever order they were picked.
       const picked = new Set(response.order);
       const right = picked.size === ex.solution.length && ex.solution.every((i) => picked.has(i));
-      return { verdict: right ? "CORRECT" : "WRONG", notes: [] };
+      return { verdict: right ? "CORRECT" : "WRONG", notes: [], picked: [...response.order] };
     }
     case "speak.tier-0":
       if (response.tag !== "self-rating") return mismatch(ex, response);

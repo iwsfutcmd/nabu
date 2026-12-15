@@ -46,6 +46,11 @@ export interface ParadigmForm {
    * token writes them, the base left out: empty where the language does not merge.
    */
   readonly merged: readonly LexemeId[];
+  /**
+   * A form the rules give with blocking off where the lexeme has a form of its own (ADR 0145: the
+   * regularised form, hacido for hecho): what a learner over-regularising builds. Grading knows it; nothing shows it.
+   */
+  readonly regularised?: true;
 }
 
 /** The lexemes merged with a lexeme to make one of its cells (ADR 0159): its own, else its category's; none where the language does not merge. */
@@ -98,6 +103,22 @@ export const mixedOfLexeme = (lexeme: BundleLexeme, orthography: string): readon
   return Object.entries(lexeme.mixed).flatMap(([cell, made]) => {
     const form = formOf(made.forms[orthography]);
     return form === undefined ? [] : [{ lexeme: lexeme.id, pos, cell, feats: cellFeats(cell), ...form, merged: made.merged }];
+  });
+};
+
+/**
+ * A lexeme's regularised forms (its `regularised`, ADR 0145) in one orthography, cell by cell: the forms the
+ * rules give with blocking off where they differ from its own (hacido, decido). What a learner who builds a
+ * form by the regular rule types: grading knows them (`paradigmWords`); nothing shows them.
+ */
+export const regularisedOfLexeme = (lexicon: Pick<BundleLexicon, "cells" | "merges">, lexeme: BundleLexeme, orthography: string): readonly ParadigmForm[] => {
+  const pos = lexeme.pos;
+  const row = lexeme.regularised?.[orthography];
+  // A lexicon that lists no cells for its category adds nothing, as its paradigms add nothing.
+  if (pos === undefined || row === undefined || lexicon.cells?.[pos] === undefined) return [];
+  return Object.entries(row).flatMap(([cell, entry]) => {
+    const form = formOf(entry);
+    return form === undefined ? [] : [{ lexeme: lexeme.id, pos, cell, feats: cellFeats(cell), ...form, merged: mergedIn(lexicon, lexeme, cell), regularised: true as const }];
   });
 };
 
@@ -175,6 +196,8 @@ export interface ParadigmWord {
   readonly written: LexemeForm;
   /** The lexemes merged with its lexeme to make the form (ADR 0159), as `ParadigmForm.merged`. */
   readonly merged: readonly LexemeId[];
+  /** A regularised form (`ParadigmForm.regularised`): not a form of the language. */
+  readonly regularised?: true;
 }
 
 /**
@@ -184,14 +207,18 @@ export interface ParadigmWord {
  * word that is an unwritten form of the answer's own lexeme is then another form of it (grammatical),
  * one of another lexeme's is another word (lexical), as for a form some token writes. So is each form
  * said in no speech level (`mixedOfLexeme`, ADR 0175), known with the lexemes it is made of: the answer's
- * own form made with an affix of another level is then the right word in another level (scope).
+ * own form made with an affix of another level is then the right word in another level (scope). And so is
+ * each regularised form (`regularisedOfLexeme`, ADR 0145), marked so: the answer's own lexeme built by the
+ * regular rule where it has a form of its own is then regularised, never another sound.
  */
 export const paradigmWords = (lexicon: Pick<BundleLexicon, "cells" | "lexemes" | "merges">, orthography: string, keys: (text: string) => readonly string[]): readonly ParadigmWord[] => {
   const own = new Map(lexicon.lexemes.map((l) => [l.id, l.feats] as const));
   const mixed = lexicon.lexemes.flatMap((lexeme) => mixedOfLexeme(lexeme, orthography));
-  return [...paradigmForms(lexicon, orthography), ...mixed].flatMap((f) => {
+  const regularised = lexicon.lexemes.flatMap((lexeme) => regularisedOfLexeme(lexicon, lexeme, orthography));
+  return [...paradigmForms(lexicon, orthography), ...mixed, ...regularised].flatMap((f) => {
     const ks = keys(f.spelling);
     if (ks.length !== 1) return [];
-    return [{ key: ks[0] as string, lexeme: f.lexeme, form: { pos: f.pos, feats: { ...(own.get(f.lexeme) ?? {}), ...f.feats } }, written: { lexeme: f.lexeme, form: lexemeFormKey(f.lexeme, f.feats), ...(f.merged.length > 0 && { merged: f.merged }) }, merged: f.merged }];
+    const written: LexemeForm = { lexeme: f.lexeme, form: lexemeFormKey(f.lexeme, f.feats), ...(f.merged.length > 0 && { merged: f.merged }), ...(f.regularised === true && { regularised: true as const }) };
+    return [{ key: ks[0] as string, lexeme: f.lexeme, form: { pos: f.pos, feats: { ...(own.get(f.lexeme) ?? {}), ...f.feats } }, written, merged: f.merged, ...(f.regularised === true && { regularised: true as const }) }];
   });
 };

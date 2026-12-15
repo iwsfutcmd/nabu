@@ -12,6 +12,11 @@ export interface AcceptAlternative {
   readonly weight: number;
   readonly line: number;
   readonly canonical: boolean;
+  /**
+   * The optional parts (`[x]`) this alternative leaves out, each as every way it could have been
+   * written ([Yo] hablo: "Yo"): the words a learner was free not to type.
+   */
+  readonly omitted: readonly string[];
 }
 
 export interface AcceptSet {
@@ -78,14 +83,28 @@ const countSeq = (seq: Seq): number =>
  */
 export const literalAccept = (text: string): string => text.replace(/[()[\]|\\@#]/gu, (c) => `\\${c}`);
 
+interface Expansion {
+  readonly text: string;
+  /** The optional parts left out on the way, each as every way it could have been written. */
+  readonly omitted: readonly string[];
+}
+
 /** Expands in canonical order: first branches and included optionals come first. */
-const expandSeq = (seq: Seq): string[] =>
-  seq.reduce<string[]>(
+const expandSeq = (seq: Seq): Expansion[] =>
+  seq.reduce<Expansion[]>(
     (prefixes, node) => {
-      const tails = node.t === "lit" ? [node.s] : node.t === "alt" ? node.options.flatMap(expandSeq) : [...expandSeq(node.seq), ""];
-      return prefixes.flatMap((p) => tails.map((t) => p + t));
+      const tails: readonly Expansion[] =
+        node.t === "lit"
+          ? [{ text: node.s, omitted: [] }]
+          : node.t === "alt"
+            ? node.options.flatMap(expandSeq)
+            : (() => {
+                const inner = expandSeq(node.seq);
+                return [...inner, { text: "", omitted: [...new Set(inner.map((x) => x.text))] }];
+              })();
+      return prefixes.flatMap((p) => tails.map((t) => ({ text: p.text + t.text, omitted: [...p.omitted, ...t.omitted] })));
     },
-    [""],
+    [{ text: "", omitted: [] }],
   );
 
 const WEIGHT = /\s@(\d+(?:\.\d+)?)\s*$/u;
@@ -121,12 +140,12 @@ export const parseAcceptSet = (
       return;
     }
     if (count > warnPaths) warnings.push({ code: "many-paths", line, paths: count });
-    for (const text of expandSeq(seq)) {
+    for (const { text, omitted } of expandSeq(seq)) {
       if (text.trim() === "") {
         errors.push({ code: "empty", line, message: "an alternative expands to the empty string" });
         continue;
       }
-      alternatives.push({ text, weight, line, canonical: alternatives.length === 0 });
+      alternatives.push({ text, weight, line, canonical: alternatives.length === 0, omitted });
     }
   });
   if (alternatives.length === 0 && errors.length === 0) errors.push({ code: "empty", line: 0, message: "no alternatives" });

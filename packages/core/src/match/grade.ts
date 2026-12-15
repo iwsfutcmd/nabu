@@ -85,6 +85,11 @@ export interface Grade {
   readonly notes: readonly string[];
   /** The closest accepted answer, normalized. */
   readonly matched: string;
+  /**
+   * The units of the optional parts (`[x]`) the closest accepted answer leaves out: words the learner
+   * was free not to type ([Yo] hablo, answered hablo: "Yo"), which credit neither credits nor debits.
+   */
+  readonly omitted: readonly string[];
   readonly canonical: boolean;
   readonly cost: number;
   readonly alignment: readonly AlignOp[];
@@ -176,6 +181,11 @@ export interface LexemeForm {
    * one word spelled two ways only where they write the same lexemes.
    */
   readonly unwritten?: string;
+  /**
+   * A form the rules give the lexeme with blocking off where it has a form of its own (ADR 0145: hacido
+   * for hecho), no form of the language: a typed word that is one of the expected lexeme's is regularised.
+   */
+  readonly regularised?: true;
 }
 
 /**
@@ -439,7 +449,7 @@ interface Miss {
 }
 
 /** Whose form a typed word is, beside the expected one: scope, another lexeme of the same concept (ADR 0175). */
-type Relation = "same" | "grammatical" | "lexical" | "scope" | "none";
+type Relation = "same" | "grammatical" | "lexical" | "scope" | "regularised" | "regularised-other" | "none";
 
 /** Levenshtein distance over letters (comparison keys, never shown). */
 const letterDistance = (a: readonly string[], b: readonly string[]): number => {
@@ -466,7 +476,10 @@ const letterDistance = (a: readonly string[], b: readonly string[]): number => {
  *    decides where the course does not know the typed word).
  * 3. What a slip does not explain: is the sound right (orthographic, else phonemic: asked only of an
  *    attempt at the word), and whose form is it (grammatical, lexical). A word left out or added is
- *    lexical, and an unexplained word that is no attempt and no form of the course is lexical too.
+ *    lexical, and an unexplained word that is no attempt and no form of the course is lexical too. The
+ *    expected lexeme's form built by the regular rule where it has one of its own (a regularised form
+ *    the lexicon ships, ADR 0145: hacido for hecho) is regularised, never another sound; in another
+ *    cell than the expected one, grammatical and regularised.
  * 4. A homophone character (yue): orthographic, PARTIAL as before.
  * 5. An answer whose words are an accepted answer's in another order: order, and nothing else.
  * A joining word (the profile's `joins`: Arabizi's article) and the word after it are aligned with one
@@ -474,7 +487,7 @@ const letterDistance = (a: readonly string[], b: readonly string[]): number => {
  * (CORRECT_VARIANT, its note), and the word after it is graded by 1 to 3 as any other.
  * The verdict is a view of the labels: none, the policies' verdict; a slip alone, CORRECT_WITH_TYPO;
  * else not accepted: PARTIAL where every miss is a homophone character, WRONG_WORD where a slip, the
- * same sounds or marks that make another word explain every miss, else WRONG (what the judge is
+ * same sounds, marks that make another word or a regularised form explain every miss, else WRONG (what the judge is
  * asked about, as before). Marks that alone differ are explained too where the profile states its
  * sounds (pinguino for pingüino says another sound: WRONG_WORD); where it states none, a required
  * mark that makes no other word stays WRONG (kisi for kiši, as before).
@@ -537,9 +550,19 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     return !typed.some((t) => own.some((e) => e.lexeme === t.lexeme));
   };
   const relation = (expected: string, actual: string): Relation => {
-    const typed = formsOf(actual);
-    if (typed.length === 0) return "none";
-    const own = formsOf(expected);
+    const known = formsOf(actual);
+    if (known.length === 0) return "none";
+    const own = formsOf(expected).filter((e) => e.regularised !== true);
+    // A regularised form (ADR 0145) is no form of the language: a word that is a form of some lexeme is that
+    // (esta, this, for está, never estar built regularly). Only a word that is none is read as the expected
+    // lexeme built by the regular rule where it has a form of its own (hacido for hecho): regularised in the
+    // expected word's own cell, in another cell another form built so.
+    const typed = known.filter((t) => t.regularised !== true);
+    if (typed.length === 0) {
+      const built = known.filter((t) => own.some((e) => e.lexeme === t.lexeme));
+      if (built.length === 0) return "none";
+      return built.some((t) => own.some((e) => e.lexeme === t.lexeme && e.form === t.form)) ? "regularised" : "regularised-other";
+    }
     const shared = new Set(own.filter((e) => typed.some((t) => t.lexeme === e.lexeme)).map((e) => e.lexeme));
     if (shared.size === 0) {
       // Another lexeme of an expected lexeme's concept: the right meaning, said in another register.
@@ -574,9 +597,12 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
       });
     return onlyX.length > 0 && onlyY.length > 0 && matched(onlyX, onlyY) && matched(onlyY, onlyX);
   };
-  const formLabel = (r: Relation): readonly MissLabel[] => (r === "grammatical" ? ["grammatical"] : r === "lexical" ? ["lexical"] : r === "scope" ? ["scope"] : []);
+  const formLabel = (r: Relation): readonly MissLabel[] =>
+    r === "grammatical" ? ["grammatical"] : r === "lexical" ? ["lexical"] : r === "scope" ? ["scope"] : r === "regularised" ? ["regularised"] : r === "regularised-other" ? ["grammatical", "regularised"] : [];
+  /** Whether a relation makes the typed word a form of the expected word's lexeme, a real one or one built by rule. */
+  const isForm = (r: Relation): boolean => r === "grammatical" || r === "regularised" || r === "regularised-other";
   /** Whether a relation makes the typed word another word than the expected one, or another form of it. */
-  const another = (r: Relation): boolean => r === "lexical" || r === "grammatical" || r === "scope";
+  const another = (r: Relation): boolean => r === "lexical" || r === "grammatical" || r === "scope" || r === "regularised" || r === "regularised-other";
   /**
    * Whether a typed word no token writes is, by the forms the course stands its words in (`forms`: an
    * accept set's words take their sentence's nearest word's), another form of the expected word's part
@@ -603,7 +629,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     const stood = options.forms?.get(keyOf(word));
     return stood === undefined || stood.length === 0 || stood.some((f) => f.pos === undefined || !join.notBefore.has(f.pos));
   };
-  const { ops, cost, final, compare } = align(set, units, blocked, (expected, actual) => relation(expected, actual) === "grammatical", opens);
+  const { ops, cost, final, compare } = align(set, units, blocked, (expected, actual) => isForm(relation(expected, actual)), opens);
   const alt = set.lattice.alternatives[final.alternative] as LatticeAlternative;
   verdict = final.canonical ? "CORRECT" : "CORRECT_ALT";
 
@@ -639,7 +665,8 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
   /** Whether a typed word is an attempt at the expected one: the sound question is asked of it only then. */
   const attempt = (expected: string, actual: string, r: Relation, c: SoundComparison | undefined): boolean => {
     if (c?.sounds === true || r === "grammatical" || r === "same") return true;
-    if (r === "scope") return false;
+    // A form built by the regular rule says what the rule says: its sound is not the question.
+    if (r === "scope" || r === "regularised" || r === "regularised-other") return false;
     const e = graphemes(profile.fold(expected));
     const a = graphemes(profile.fold(actual));
     return letterDistance(e, a) <= Math.max(e.length, a.length) / 2;
@@ -653,7 +680,12 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
   // (cómo and como, W4), and its labels.
   const alignment: AlignOp[] = [];
   /** What a word is made of (ADR 0159): each lexeme its forms write, and each merged into them. */
-  const madeOf = (unit: string): ReadonlySet<string> => new Set(formsOf(unit).flatMap((f) => [f.lexeme, ...(f.merged ?? [])]));
+  const madeOf = (unit: string): ReadonlySet<string> => {
+    // A word's own forms, where it has any: a regularised form spelled alike is not what it is made of.
+    const all = formsOf(unit);
+    const real = all.filter((f) => f.regularised !== true);
+    return new Set((real.length > 0 ? real : all).flatMap((f) => [f.lexeme, ...(f.merged ?? [])]));
+  };
   /** Another form of the expected word read back as lexemes: those that differ, where any does. */
   const swapOf = (expected: string, actual: string): LexemeSwap | undefined => {
     const own = madeOf(expected);
@@ -760,15 +792,17 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     labels.push(...formLabel(r));
     // The same lexeme in the same form, spelled as the course spells it elsewhere: its spelling is the miss.
     if (labels.length === 0) labels.push(r === "same" ? "orthographic" : "lexical");
-    // (regularised, the right lexeme and form built by rule where a part is listed, would be asked
-    // here, of the forms a lexicon ships with blocking off: none ships yet. scope is asked above, of
-    // the lexemes' concepts: the prompt names the register, ADR 0175.)
+    // (regularised, the right lexeme and form built by rule where the lexeme has a form of its own, is
+    // asked in `relation`, of the forms the lexicon ships with blocking off, as scope is, of the lexemes'
+    // concepts: the prompt names the register, ADR 0175.)
     // Required marks explain a miss where they make another word of the course (bardi for bärdi), as
     // before ADR 0148; the same sounds explain it whatever the marks (tambien, ke for qué).
     // And where the profile states its sounds, marks that alone differ are the statement's to judge
     // (pinguino says another sound): a mark that carries sound is never a question of meaning, so
     // never the judge's, who would excuse it.
-    const explained = sound?.sounds === true || r === "same" || markWord || (c.marksOnly === true && sound !== undefined);
+    // A form built by the regular rule (regularised alone) is explained too: it is no form of the language, so
+    // there is nothing for the judge to accept.
+    const explained = sound?.sounds === true || r === "same" || r === "regularised" || markWord || (c.marksOnly === true && sound !== undefined);
     done(show(op), { labels, explained });
   };
   for (const op of ops) {
@@ -846,6 +880,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     verdict,
     notes,
     matched: alt.normalized,
+    omitted: alt.omitted,
     canonical: final.canonical,
     cost: Math.round(cost * 1000) / 1000,
     alignment,

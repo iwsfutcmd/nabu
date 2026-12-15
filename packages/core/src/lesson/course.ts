@@ -682,7 +682,12 @@ const buildSpellings = (course: CourseView, orthography: string): Spellings => {
   const lexemeForms = new Map<string, Map<string, LexemeForm>>();
   const write = (k: string, these: readonly LexemeForm[]): void => {
     const all = lexemeForms.get(k) ?? new Map<string, LexemeForm>();
-    for (const f of these) all.set(`${f.lexeme}\u0000${f.form}\u0000${f.unwritten ?? ""}`, f);
+    for (const f of these) {
+      const key = `${f.lexeme}\u0000${f.form}\u0000${f.unwritten ?? ""}`;
+      // A regularised form the course writes all the same (a variant it accepts) is the course's form.
+      if (f.regularised === true && all.has(key)) continue;
+      all.set(key, f);
+    }
     lexemeForms.set(k, all);
   };
   const scheme = profile.projection?.from === "reading" ? profile.projection.scheme : undefined;
@@ -713,6 +718,11 @@ const buildSpellings = (course: CourseView, orthography: string): Spellings => {
   // Every form the lexicon's paradigms list (docs/rules-design.md, stage 4), each known as a token
   // that writes it in its cell would be: a word of the course, standing in that form, its lexeme's.
   for (const p of paradigmWords(course.lexicon, orthography, keys)) {
+    // A regularised form (ADR 0145) is no word of the language: known only as whose form it would be.
+    if (p.regularised === true) {
+      write(p.key, [p.written]);
+      continue;
+    }
     words.add(p.key);
     pin(p.key, [p.form]);
     if (inflecting.has(p.lexeme)) inflected.add(p.key);

@@ -714,6 +714,11 @@ export interface Outcome {
    * wording than the solution (我嘅書喺邊度呀 for 我嘅書呢), which the alignment then lines up with.
    */
   readonly closestIsSolution?: boolean | undefined;
+  /**
+   * For typed and tiled answers: the units of the optional parts (`[x]`) the closest accepted answer
+   * leaves out, words the learner was free not to type (`Grade.omitted`).
+   */
+  readonly omitted?: readonly string[] | undefined;
   /** For answers graded through an accept set: what the miss is (ADR 0148), worst first; none for an answer accepted as it is. */
   readonly labels?: readonly MissLabel[] | undefined;
   /** The fixed correspondences an orthographic miss differed by (`<orthography id>:<id>`). */
@@ -725,6 +730,11 @@ export interface Outcome {
    * score, the perfect bonus or the gate, and the feedback is neutral.
    */
   readonly selfRated?: true | undefined;
+  /**
+   * For a whole-parts answer (ADR 0152): the options picked, in the order they were picked. Credit
+   * reads each asked part off them: right where its tile was picked, whatever else was.
+   */
+  readonly picked?: readonly number[] | undefined;
   /** Speech: tokens of the prompt said wrong (their lexemes are debited, the others credited). */
   readonly offTokens?: readonly number[] | undefined;
 }

@@ -382,3 +382,54 @@ describe("a word and its parts in a learner's sessions", () => {
       }
     });
 });
+
+describe("a word taken apart is credited part by part, by the tiles picked (issue #6)", () => {
+  const es = loadCourse("es");
+  const grader = createGrader(es);
+  const card = (id: string): WholeParts => {
+    const s = allSentences(es).find((x) => x.id === id);
+    const ex = s === undefined ? undefined : makeWholeParts({ course: es, rng: seededRng(1), introduced: [] }, s);
+    if (ex === undefined) throw new Error(`${id} has no whole-parts card`);
+    return ex;
+  };
+  const pick = (ex: WholeParts, ids: readonly string[]) => {
+    const order = ids.map((id) => ex.options.findIndex((o) => o.id === id));
+    expect(order).not.toContain(-1);
+    const outcome = gradeExercise(ex, { tag: "tiles", order }, grader);
+    const credits = creditOf(ex, outcome, es.profiles, lexemesById(es));
+    return { verdict: outcome.verdict, status: (part: string) => credits.find((c) => c.part === part)?.status };
+  };
+
+  it("debits only the part whose tile was not picked: cubanas taken as cubano + masc + pl", () => {
+    // Las cubanas: cubano, its gender fem and its number pl, among others.
+    const ex = card("s.u02.37");
+    expect(ex.prompt.tokens[ex.word]?.surface).toBe("cubanas");
+    expect(askedParts(ex)).toEqual(["lexeme:fem", "lexeme:pl"]);
+    const { verdict, status } = pick(ex, ["lexeme:cubano", "lexeme:masc", "lexeme:pl"]);
+    expect(verdict).toBe("WRONG");
+    expect(status("lexeme:fem")).toBe("wrong");
+    expect(status("lexeme:pl")).toBe("right");
+    // The word itself is shown on the card: given, whatever was picked.
+    expect(status("lexeme:cubano")).toBe("given");
+    // A distractor picked counts against nothing the word has.
+    expect(status("lexeme:masc")).toBe(undefined);
+  });
+
+  it("hablo: the person picked beside another verb is right; another person in its place is wrong", () => {
+    // hablo is hablar + pres + 1sg; the present is a zero, heard nowhere, so 1sg is the one tile asked.
+    const ex = card("s.u11.27");
+    expect(ex.prompt.tokens[ex.word]?.surface).toBe("hablo");
+    expect(askedParts(ex)).toEqual(["lexeme:1sg"]);
+    expect(pick(ex, ["lexeme:hacer", "lexeme:1sg"])).toMatchObject({ verdict: "WRONG" });
+    expect(pick(ex, ["lexeme:hacer", "lexeme:1sg"]).status("lexeme:1sg")).toBe("right");
+    expect(pick(ex, ["lexeme:hablar", "lexeme:3sg"]).status("lexeme:1sg")).toBe("wrong");
+    expect(pick(ex, ["lexeme:hablar", "lexeme:1sg"])).toMatchObject({ verdict: "CORRECT" });
+    expect(pick(ex, ["lexeme:hablar", "lexeme:1sg"]).status("lexeme:1sg")).toBe("right");
+  });
+
+  it("without the picks (an answer credited whole), every asked part follows the verdict", () => {
+    const ex = card("s.u02.37");
+    const credits = creditOf(ex, { verdict: "WRONG", notes: [] }, es.profiles);
+    for (const part of askedParts(ex) ?? []) expect(credits.find((c) => c.part === part)?.status).toBe("wrong");
+  });
+});
