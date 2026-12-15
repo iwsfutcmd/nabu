@@ -104,3 +104,44 @@ def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
         # and the commands made with them are gated on verbs the lessons never wrote with them.
         suffixed = {"rule:jv-suffix-vowel|u", "rule:jv-imperative|caus", "rule:jv-imperative|loc"}
         assert suffixed <= gated and not suffixed & set(t.own)
+
+
+def test_a_class_chosen_atom_is_covered_per_pattern() -> None:
+    """ADR 0172's ruling of 2026-12-15: an ending chosen by class (sk's instrumental -ou, one atom
+    for every feminine pattern) is covered in lessons where a word writes it and the lessons write
+    that word's pattern, in any cell, on two words; an atom chosen by sound needs two words."""
+    from nabu.atoms import Hosts, Report
+
+    ou, ka = "lexeme:ins.sg|form=ou;Gender=Fem", "lexeme:dat|after.endsIn=k"
+    zena = "after.endsIn=+[ay];after.own.Gender=Fem"
+    kost = "after.class=kost;after.own.Gender=Fem"
+
+    def hosts(*words: str) -> dict[str, Hosts]:
+        h = Hosts()
+        for w in words:
+            h.written[w].add("s.1")
+        return {MAIN: h}
+
+    r = Report(
+        "zz",
+        [MAIN],
+        {"allomorph": {ou: hosts("lexeme:skola"), ka: hosts("lexeme:park")}},
+        {},
+        [],
+        [],
+        {MAIN: {"lexeme:ins.sg", "lexeme:dat"}},
+        class_chosen={ou},
+        atom_patterns={(MAIN, ou): {zena}},
+        pattern_words={
+            (MAIN, zena): {"lexeme:skola", "lexeme:kniha"},
+            (MAIN, kost): {"lexeme:jar"},
+        },
+    )
+    # školou written once, and škola, kniha (gen.sg školy, knihy) of the žena pattern: covered.
+    assert r.status("allomorph", ou, MAIN) == "ok"
+    # Taken only in the kost pattern, whose one word is jar: short, as before.
+    r.atom_patterns[(MAIN, ou)] = {kost}
+    assert r.status("allomorph", ou, MAIN) != "ok"
+    # Chosen by sound, one word is one word.
+    r.pattern_words[(MAIN, "after.endsIn=k")] = {"lexeme:park", "lexeme:tushlik"}
+    assert r.status("allomorph", ka, MAIN) != "ok"

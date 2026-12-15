@@ -57,6 +57,11 @@ export interface Realisation {
    * order. Absent where no place chose.
    */
   readonly allomorphs?: readonly string[];
+  /**
+   * For each of `allomorphs` chosen by class (`allomorphPattern`), the pattern its allomorph stands for (sk's žena
+   * pattern): lesson coverage for such an atom counts per pattern (ADR 0172, the ruling of 2026-12-15).
+   */
+  readonly patterns?: readonly { readonly atom: string; readonly pattern: string }[];
   /** The listed part it used (lexeme:tener|stem:tuv), where blocking took a listed form or stem. */
   readonly listed?: PartId;
   /**
@@ -1271,31 +1276,115 @@ const conditionText = (side: string, value: unknown): readonly string[] => {
   return entries.flatMap(([k, v]) => conditionText(`${side}.${k}`, v));
 };
 
+/** An allomorph's conditions as stated (`after.endsIn=k`, keys in order, sides in order), `else` where it states none. */
+const statedConditions = (a: Allomorph): string => {
+  const stated = [...conditionText("after", a.after), ...conditionText("before", a.before), ...conditionText("base", a.base), ...conditionText("context", a.context)];
+  return stated.length === 0 ? "else" : stated.join(";");
+};
+
 /**
- * An allomorph's name as an atom of a rule (ADR 0172 §1, ruled 2026-12-09: derived, never stored): its lexeme and its
- * conditions as stated (`lexeme:dat|after.endsIn=k`), `else` for the one used where no condition holds. Two that state
- * the same conditions (one never chosen) are told apart by their forms.
+ * The gender an allomorph's conditions state of its word (UD's Gender, of the base's own values or the word's: `own`,
+ * `feats`, on either side), its values sorted; undefined where none states one. Allomorphs of one form are one atom only
+ * within one gender (ADR 0172, the ruling of 2026-12-15: sk's genitive -a on brata and on mesta stay two).
+ */
+const statedGender = (a: Allomorph): string | undefined => {
+  const values = new Set<string>();
+  for (const side of [a.after, a.before]) {
+    if (side === undefined) continue;
+    for (const where of [side.own, side.feats] as readonly (UdFeatures | undefined)[]) {
+      const g = where?.["Gender"];
+      if (g !== undefined) for (const v of String(g).split(",")) values.add(v.trim());
+    }
+  }
+  return values.size === 0 ? undefined : [...values].sort().join(",");
+};
+
+/** What an allomorph sounds as (its form, a circumfix's part before the base with it, a reduplication's copy), and its gender. */
+const soundKey = (a: Allomorph): string => JSON.stringify([a.prefix ?? "", a.form ?? "", a.copy === true, statedGender(a) ?? ""]);
+
+/**
+ * Whether an allomorph is chosen by its word's class (ADR 0172, the ruling of 2026-12-15): its conditions name an
+ * inflection class (`class`), the base's own values (`own`), its part of speech (`pos`) or the base lexeme's own form
+ * (`base`: es -ar, -er), rather than the sounds beside it alone.
+ */
+const classChosen = (a: Allomorph): boolean =>
+  a.base !== undefined || [a.after, a.before].some((side) => side !== undefined && (side.class !== undefined || side.own !== undefined || side.pos !== undefined));
+
+/** The allomorphs of a lexeme that sound alike (`soundKey`) with the one given, itself included; a `none` one stands alone. */
+const soundsAlike = (lexeme: Lexeme, a: Allomorph): readonly Allomorph[] =>
+  a.none === true ? [a] : choosable(lexeme).filter((b) => b.none !== true && soundKey(b) === soundKey(a));
+
+/**
+ * An allomorph's name as an atom of a rule (ADR 0172 §1, ruled 2026-12-09 and 2026-12-15: derived, never stored). A
+ * lexeme's allomorphs with the same form (`soundKey`: and the same prefix, within one stated gender) are one atom,
+ * the ending as it sounds, whose range is the union of their conditions: named by its form (`lexeme:ins.sg|form=ou;
+ * Gender=Fem`). One with a form of its own is named by its conditions as stated (`lexeme:dat|after.endsIn=k`), `else`
+ * for the one used where no condition holds; two that state the same conditions (one never chosen) are told apart by
+ * their forms. A `none` allomorph (a gap) is always named by its conditions.
  */
 export const allomorphAtom = (lexeme: Lexeme, a: Allomorph): string => {
-  const stated = [...conditionText("after", a.after), ...conditionText("before", a.before), ...conditionText("base", a.base), ...conditionText("context", a.context)];
-  const name = stated.length === 0 ? "else" : stated.join(";");
-  const same = choosable(lexeme).filter((b) => b !== a && [...conditionText("after", b.after), ...conditionText("before", b.before), ...conditionText("base", b.base), ...conditionText("context", b.context)].join(";") === stated.join(";"));
+  const alike = soundsAlike(lexeme, a);
+  if (alike.length > 1) {
+    const gender = statedGender(a);
+    const form = `${a.prefix === undefined ? "" : `${a.prefix}…`}${a.form ?? ""}${a.copy === true ? "~" : ""}`;
+    return `${lexeme.id}|form=${form}${gender === undefined ? "" : `;Gender=${gender}`}`;
+  }
+  const name = statedConditions(a);
+  const same = choosable(lexeme).filter((b) => b !== a && statedConditions(b) === name);
   return `${lexeme.id}|${name}${same.length > 0 ? `#${a.none === true ? "none" : (a.form ?? "")}` : ""}`;
 };
 
 /**
- * A language's atoms as its rules state them (ADR 0172 §1): each lexeme's allomorphs where it has more than one to
- * choose among (`allomorphAtom`; its `none` ones, gaps no word writes, named apart too), each realisation exponent
- * with a branch and each rewrite or accent (`rule|branch`, or the rule alone). A stem template's branch, chosen inside
- * a rule, is named only where a realisation takes it.
+ * The pattern an allomorph stands for, where its atom is chosen by class (`classChosen`, any of the atom's allomorphs):
+ * its conditions as stated with the word's own cell left out (`feats`), so one inflection class reads alike in every
+ * cell (sk's žena pattern: `after.endsIn=+[ay];after.own.Gender=Fem`). Lesson coverage for such an atom counts per
+ * pattern (ADR 0172, the ruling of 2026-12-15): two words of a pattern, and the atom's cell written on one.
+ * Undefined for an atom chosen by sound, and for a gap.
  */
-export const atomInventory = (lang: CompiledLanguage): { readonly allomorphs: readonly { readonly lexeme: string; readonly atoms: readonly string[]; readonly gaps?: readonly string[] }[]; readonly rules: readonly string[] } => {
+export const allomorphPattern = (lexeme: Lexeme, a: Allomorph): string | undefined => {
+  if (a.none === true || !soundsAlike(lexeme, a).some(classChosen)) return undefined;
+  const drop = (c: typeof a.after): typeof a.after => {
+    if (c === undefined) return undefined;
+    const { feats: _feats, ...rest } = c;
+    return Object.keys(rest).length === 0 ? undefined : rest;
+  };
+  return statedConditions({ ...a, after: drop(a.after), before: drop(a.before) } as Allomorph);
+};
+
+/**
+ * A language's atoms as its rules state them (ADR 0172 §1): each lexeme's allomorphs where it has more than one to
+ * choose among (`allomorphAtom`, one atom an ending as it sounds; its `none` ones, gaps no word writes, named apart
+ * too), with each atom's allomorphs' conditions as stated (`ranges`: its range is their union) and, for an atom chosen
+ * by class, the patterns they stand for (`patterns`, `allomorphPattern`); each realisation exponent with a branch and
+ * each rewrite or accent (`rule|branch`, or the rule alone). A stem template's branch, chosen inside a rule, is named
+ * only where a realisation takes it.
+ */
+export const atomInventory = (
+  lang: CompiledLanguage,
+): {
+  readonly allomorphs: readonly {
+    readonly lexeme: string;
+    readonly atoms: readonly string[];
+    readonly ranges: Readonly<Record<string, readonly string[]>>;
+    readonly patterns?: Readonly<Record<string, readonly string[]>>;
+    readonly gaps?: readonly string[];
+  }[];
+  readonly rules: readonly string[];
+} => {
   const allomorphs = [...lang.lexemes.values()].flatMap((l) => {
     const all = choosable(l);
     if (all.length <= 1) return [];
     // A `none` allomorph is a gap (the lexeme does not merge there: jv's voices before lunga): no word writes it.
     const gaps = all.filter((a) => a.none === true).map((a) => allomorphAtom(l, a));
-    return [{ lexeme: l.id, atoms: all.map((a) => allomorphAtom(l, a)), ...(gaps.length > 0 ? { gaps } : {}) }];
+    const ranges: Record<string, string[]> = {};
+    const patterns: Record<string, string[]> = {};
+    for (const a of all) {
+      const atom = allomorphAtom(l, a);
+      (ranges[atom] ??= []).push(statedConditions(a));
+      const pattern = allomorphPattern(l, a);
+      if (pattern !== undefined && !(patterns[atom] ??= []).includes(pattern)) patterns[atom].push(pattern);
+    }
+    return [{ lexeme: l.id, atoms: Object.keys(ranges), ranges, ...(Object.keys(patterns).length > 0 ? { patterns } : {}), ...(gaps.length > 0 ? { gaps } : {}) }];
   });
   const named = (id: string, branch: string | undefined): string => (branch === undefined ? id : `${id}|${branch}`);
   const rules = new Set<string>();
@@ -2373,9 +2462,16 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   const morphs = written.length > 1 ? morphsOf(written, forms, settled.value.around, baseAt, textOf(chosen.units)) : undefined;
   // The allomorph each place chose, where its lexeme had more than one to choose among (ADR 0172's atoms).
   const allomorphs = settled.value.picked.flatMap((a, k) => (a !== undefined && choosable(lexemes[k] as Lexeme).length > 1 ? [allomorphAtom(lexemes[k] as Lexeme, a)] : []));
+  // And the pattern each stands for, where its atom is chosen by class (lesson coverage counts per pattern).
+  const patterns = settled.value.picked.flatMap((a, k) => {
+    if (a === undefined || choosable(lexemes[k] as Lexeme).length <= 1) return [];
+    const pattern = allomorphPattern(lexemes[k] as Lexeme, a);
+    return pattern === undefined ? [] : [{ atom: allomorphAtom(lexemes[k] as Lexeme, a), pattern }];
+  });
   const made: Realisation = {
     ...realisation(built.value, chosen.units, chosen.steps),
     ...(allomorphs.length > 0 && { allomorphs }),
+    ...(patterns.length > 0 && { patterns }),
     ...(morphs !== undefined && { morphs }),
     ...(merging.value.missing !== undefined && { missing: merging.value.missing }),
     ...(lang.declared.requires !== undefined && { feats: cell }),

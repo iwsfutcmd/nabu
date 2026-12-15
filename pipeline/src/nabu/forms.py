@@ -446,6 +446,9 @@ class TokenCheck:
     #: The allomorph each place of the token chose where its lexeme had several (core's
     #: `Realisation.allomorphs`, ADR 0172's atoms beside the rewrites' `steps`).
     allomorphs: tuple[str, ...] = ()
+    #: For each of those chosen by the word's class, the pattern its allomorph stands for (core's
+    #: `Realisation.patterns`, ADR 0172's ruling of 2026-12-15: lesson coverage counts per pattern).
+    patterns: tuple[tuple[str, str], ...] = ()
     #: In a language that merges lexemes, the features the token still lacks (core's
     #: `Realisation.missing`: its base's category and its lexemes require them, no lexeme of it
     #: brings them): an incomplete token (`form.incomplete`).
@@ -611,6 +614,10 @@ def check_tokens(
                 status,
                 list(value["steps"]),
                 allomorphs=tuple(str(a) for a in cast(list[Any], value.get("allomorphs") or [])),
+                patterns=tuple(
+                    (str(p["atom"]), str(p["pattern"]))
+                    for p in cast(list[dict[str, Any]], value.get("patterns") or [])
+                ),
                 missing=tuple(str(f) for f in cast(list[Any], value.get("missing") or [])),
             )
             alternatives = cast(list[dict[str, Any]], value.get("alternatives") or [])

@@ -1,7 +1,9 @@
 """What is taught (ADR 0172, step 1: measure, report only): each course's atoms and their hosts.
 
-An atom is one allomorph of a bound lexeme that has several to choose among (core
-`allomorphAtom`: `lexeme:dat|after.endsIn=k`, `else` for the one used where no condition holds),
+An atom is one allomorph of a bound lexeme that has several to choose among, the allomorphs of
+one form (within one stated gender) being one atom, the ending as it sounds (core
+`allomorphAtom`: `lexeme:dat|after.endsIn=k`, `else` for the one used where no condition holds,
+`lexeme:ins.sg|form=ou;Gender=Fem` for several of one form),
 one branch of a realisation or rewrite rule (`rule:uz-vowel-drop`, `rule|branch`), or one rule of
 an orthography's `spell` statement where another rule of it would take the same text
 (`spell:<profile>|find=…`). Core names them all and says which a token took (`realise-token`'s
@@ -10,7 +12,9 @@ an orthography's `spell` statement where another rule of it would take the same 
 Per track (the main track, then each other track): for each atom, the hosts written (the base
 lexemes of the lesson sentences' tokens that take it), the hosts in stories (counted apart: a story
 is read, not asked), and the askable hosts (lexemes the track introduces whose paradigm, over the
-bundle's cells, takes the atom in a cell whose merged lexemes the track also introduces). Then the
+bundle's cells, takes the atom in a cell whose merged lexemes the track also introduces). An atom
+chosen by the word's class (core `allomorphPattern`) is covered in lessons per pattern (ADR 0172's
+ruling of 2026-12-15): written on one word whose pattern the track's lessons write on two. Then the
 repeated alternations: bound lexemes whose allomorphs are chosen by the same conditions (uz's
 -im/-m, -ing/-ng, …: one alternation stated three or more times). Nothing here realises or spells:
 core-cli does, and this reads its answers.
@@ -93,6 +97,21 @@ class Report:
     #: Allomorph atoms that are gaps (`none`: the lexeme does not merge there, jv's voices before
     #: lunga): no word writes one, so none needs words or a gate.
     gaps: set[str] = field(default_factory=lambda: set())
+    #: Allomorph atoms chosen by the word's class (core's `patterns`): covered per pattern.
+    class_chosen: set[str] = field(default_factory=lambda: set())
+    #: (track, atom) → the patterns its lesson words took it in; (track, pattern) → the lesson
+    #: words (base lexemes) that took any allomorph of that pattern, in any cell.
+    atom_patterns: dict[tuple[str, str], set[str]] = field(default_factory=lambda: {})
+    pattern_words: dict[tuple[str, str], set[str]] = field(default_factory=lambda: {})
+
+    def by_pattern(self, atom: str, track: str) -> bool:
+        """Whether a class-chosen atom is covered per pattern on the track (ADR 0172's ruling of
+        2026-12-15): its cell written on a lesson word whose pattern the lessons write on two
+        words."""
+        return atom in self.class_chosen and any(
+            len(self.pattern_words.get((track, p), set())) >= 2
+            for p in self.atom_patterns.get((track, atom), set())
+        )
 
     def reachable(self, kind: str, atom: str, track: str) -> bool:
         """Whether the track can teach the atom at all: an allomorph's lexeme is one it
@@ -105,13 +124,16 @@ class Report:
     def status(self, kind: str, atom: str, track: str) -> str:
         """What the track lacks for the atom (ADR 0172 §1a: two words a track): `-` not the
         track's, `no-word` no word it introduces could host it, `one-word` one could,
-        `sentences` it has the words and writes fewer than two of them, `ok`; `story-only` where
+        `sentences` it has the words and writes fewer than two of them, `ok` (or, chosen by class,
+        written on one word of a pattern the lessons write on two); `story-only` where
         only a story writes it and no word could be asked it; `gap` an allomorph no word writes."""
         if not self.reachable(kind, atom, track):
             return "-"
         if kind == "allomorph" and atom in self.gaps:
             return "gap"
         h = self.atoms[kind][atom].get(track) or Hosts()
+        if kind == "allomorph" and h.written and self.by_pattern(atom, track):
+            return "ok"
         candidates = set(h.written) | h.askable
         if not candidates:
             return "story-only" if h.stories else "no-word"
@@ -152,10 +174,6 @@ def _introduced(units: Iterable[BundleUnit]) -> dict[str, set[str]]:
                 if ident.startswith("lexeme:"):
                     out[track].add(ident)
     return out
-
-
-def _conditions(atom: str) -> str:
-    return atom.split("|", 1)[1].split("#", 1)[0]
 
 
 def _texts(
@@ -309,6 +327,8 @@ def report(
     seen_forms: dict[tuple[str, str], set[str]] = defaultdict(set)
     seen_counts: dict[tuple[str, str, str], int] = {}
     by_item: dict[str, set[tuple[str, str]]] = {}
+    atom_patterns: dict[tuple[str, str], set[str]] = defaultdict(set)
+    pattern_words: dict[tuple[str, str], set[str]] = defaultdict(set)
     for check in tokens.checks:
         site = check.site
         item = site.item.split("#", 1)[0]
@@ -322,6 +342,10 @@ def report(
         taken: list[tuple[str, str]] = [("allomorph", a) for a in check.allomorphs]
         taken += [("rule", step_id(s)) for s in check.steps]
         taken += [("spell", a) for s in check.spellings for a in s.atoms]
+        if kind == "lesson":
+            for atom, pattern in check.patterns:
+                atom_patterns[(track, atom)].add(pattern)
+                pattern_words[(track, pattern)].add(host)
         if check.form is not None:
             seen_forms[(track, host)].add(check.form)
         for s in check.spellings:
@@ -577,7 +601,8 @@ def report(
     # Repeated alternations: lexemes whose allomorphs are chosen by the same conditions.
     by_conditions: dict[tuple[str, ...], list[str]] = defaultdict(list)
     for e in cast(list[Any], inventory["allomorphs"]):
-        key = tuple(sorted(_conditions(str(a)) for a in e["atoms"]))
+        ranges = cast(dict[str, list[str]], e.get("ranges") or {})
+        key = tuple(sorted(str(c) for cs in ranges.values() for c in cs))
         by_conditions[key].append(str(e["lexeme"]))
     alternations = [
         Alternation(k, sorted(v)) for k, v in sorted(by_conditions.items()) if len(v) >= 3
@@ -608,6 +633,13 @@ def report(
             for e in cast(list[dict[str, Any]], inventory["allomorphs"])
             for a in cast(list[Any], e.get("gaps") or [])
         },
+        class_chosen={
+            str(a)
+            for e in cast(list[dict[str, Any]], inventory["allomorphs"])
+            for a in cast(dict[str, Any], e.get("patterns") or {})
+        },
+        atom_patterns=dict(atom_patterns),
+        pattern_words=dict(pattern_words),
     )
 
 

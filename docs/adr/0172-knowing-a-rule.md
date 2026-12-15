@@ -277,11 +277,26 @@ comes first (question 8).
   the allomorphs of one lexeme with the same form are one atom, the union of their conditions its range, derived and
   never stored. Slovak's instrumental -ou is one atom, not eleven; *jar* (the course's one *kosť* noun) is no longer
   an atom's only possible host. A pattern (*žena*, *ulica*; -ar, -er) is a name shown to the learner, never a unit of
-  memory. Sound-chosen courses (chg, uz, jv) are unchanged. Not built yet (the atoms report, the gate analysis).
+  memory. Sound-chosen courses (chg, uz, jv) are unchanged.
 - Within it (the owner, 2026-12-15: the explainer's leans, as proposed): merged only within one gender (sk genitive
   -a on *brata* and *mesta* stay two); lesson coverage for a class-chosen atom is two member words of a pattern with
   every cell on one word (amending ruling 3 for these atoms); every course switched at once; apc's teens restated as
   one alternation (question (b), otherwise answered by ADR 0173 §5).
+- Built (2026-12-15, issue #102), every course at once: core `allomorphAtom` names the allomorphs of one lexeme with
+  one form (and one circumfix prefix) and one stated Gender (of `own` or `feats`, on either side; none stated is a
+  gender of its own) as one atom, `lexeme:ins.sg|form=ou;Gender=Fem`; an allomorph whose form no other shares keeps
+  its name by its conditions (`lexeme:dat|after.endsIn=k`), and a gap (`none`) stands alone. `atomInventory` gives
+  each atom's `ranges` (its allomorphs' conditions: the union is its range) and, for an atom chosen by class (an
+  allomorph of it names `class`, `own`, `pos` or the base's own form), its `patterns` (`allomorphPattern`: the
+  conditions with the cell's `feats` left out, so a class reads alike in every cell); `realise-token` reports the
+  pattern each such atom was taken in (`patterns`). `nabu atoms` counts such an atom covered in lessons where a word
+  writes it and the track's lessons write its pattern (in any cell) on two words; `nabu gates` and the compiler's
+  gate analysis read the new names unchanged (a gate still tests every distinct ending on a new host). Sound-chosen
+  courses change only where one lexeme states one ending twice: chg's -lar after -ŋ and -ŋiz, its -Ŭm's two
+  conditions; jv's voice prefixes and -nen before -i, -aké, -aken and elsewhere. No event is rewritten: a gate
+  record under a name that is gone no longer counts (gates shipped days before). apc's teens are not restated (see
+  #102: the rewrite statement cannot read the next word, and a shared -ta3sh(ar) lexeme is a call on the teens'
+  segmentation for the owner); grouping already makes each teen's two allomorphs one atom.
 
 ## Consequences
 

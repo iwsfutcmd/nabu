@@ -1495,6 +1495,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   ships its `tests` (target, kind, the new host, the parts that may stand at ready in a cycle); `gate.missing`
   (warning: a matching, a sentence serving one gate, since a pass shows it) and `gate.circular` (info) say what the
   pool lacks. A part no gate tests stands at ready.
+- An atom is an ending as it sounds (ADR 0172, ruling of 2026-12-15): core `allomorphAtom` names a lexeme's allomorphs
+  of one form within one stated Gender as one (`lexeme:ins.sg|form=ou;Gender=Fem`; one whose form is its own keeps
+  its conditions' name), `atomInventory` gives each atom's `ranges` and, chosen by class, its `patterns`
+  (`allomorphPattern`; realise-token's `patterns`), which `nabu atoms` counts lesson coverage by. Never group in Python.
 - `cd pipeline && uv run nabu gates ../courses/<id>` measures what a track's pool must hold (rule atoms and bound
   lexemes on new hosts, closed-class lexemes; open-class ones wait for the composer). Report only.
   A rule whose every host is one lexeme or closed-class lexemes (chg's fleeting n) is those lexemes' own, gated anywhere.
