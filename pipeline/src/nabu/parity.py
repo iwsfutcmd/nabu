@@ -6,7 +6,8 @@ where it stands on each stage:
 - **R** rules ready for gates: the rewrites (language.yaml `phonology`) with no branch, the rule
   ids (rewrites' and realisation rules') that `rules[]` does not name for learners, and per track
   the atoms the track writes on fewer than two lesson words (nabu.atoms `Report.status`), the
-  class-chosen allomorphs apart (an allomorph whose condition names a `class`: issue #102).
+  class-chosen allomorphs apart (core's `patterns`: an atom whose allomorphs name a class, the
+  base's own values, its part of speech or its form; issue #102).
 - **P** the phrase merge: whether language.yaml states `phrase` and which of its mechanisms
   (`agrees`, `as`, `marks`, …), the words `nabu heads` leaves unsettled or fails on, the
   conformance vectors of the phrase ops for the language, and `grading.variant-missing`.
@@ -96,14 +97,6 @@ def _mechanisms(phrase: Mapping[str, Any]) -> list[str]:
     return sorted(found)
 
 
-def _class_chosen(kind: str, atom: str) -> bool:
-    """An allomorph chosen by its host's class (`base.class=…`, `before.class=…`), not by sound."""
-    if kind != "allomorph" or "|" not in atom:
-        return False
-    conditions = atom.split("|", 1)[1].split("#", 1)[0]
-    return any(c.split("=", 1)[0].split(".")[-1] == "class" for c in conditions.split(";"))
-
-
 def parity(compiled: Compiled, diags: Diagnostics, cli: CoreCli) -> dict[str, Any]:
     """The course's report, stage by stage (the module's docstring)."""
     course = compiled.course
@@ -133,7 +126,8 @@ def parity(compiled: Compiled, diags: Diagnostics, cli: CoreCli) -> dict[str, An
             for kind, by_atom in atoms.atoms.items():
                 for atom in by_atom:
                     if atoms.status(kind, atom, track) in SHORT:
-                        counts["classChosen" if _class_chosen(kind, atom) else "short"] += 1
+                        chosen = kind == "allomorph" and atom in atoms.class_chosen
+                        counts["classChosen" if chosen else "short"] += 1
             short[track] = counts
     r = {
         "rewrites": len(rewrites),
