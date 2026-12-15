@@ -395,7 +395,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El mejor disco de abuelo es Buena Vista Social Club.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: disco, lexemes: [{lexeme: disco, base: true, n: 3}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 5}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Buena, lexeme: buena-vista}, {surface: Vista, lexeme: buena-vista}, {surface: Social, lexeme: buena-vista}, {surface: Club, lexeme: buena-vista}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: disco, lexemes: [{lexeme: disco, base: true, n: 3}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 5}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Buena, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Vista, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: sg}]}, {surface: Social, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Club, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: sg}]}]
       reverse: |-
         El mejor disco (de|del) abuelo es [el] Buena Vista Social Club
         El mejor disco de mi abuelo es Buena Vista Social Club
@@ -406,7 +406,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el Buena Vista Social Club, Compay Segundo es el más viejo.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Buena, lexeme: buena-vista, n: 3}, {surface: Vista, lexeme: buena-vista}, {surface: Social, lexeme: buena-vista}, {surface: Club, lexeme: buena-vista}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Buena, lexemes: [{lexeme: buena-vista, base: true, n: 3}, {lexeme: fem}, {lexeme: sg}]}, {surface: Vista, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: sg}]}, {surface: Social, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Club, lexemes: [{lexeme: buena-vista, base: true}, {lexeme: sg}]}, {surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         En el Buena Vista Social Club Compay Segundo (es|era|fue) el (más viejo|mayor)
         Compay Segundo (es|era|fue) el (más viejo|mayor) del Buena Vista Social Club
@@ -574,7 +574,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Después, en el disco canta Compay Segundo.
-          tokens: [{surface: Después, lexeme: después}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: disco, lexemes: [{lexeme: disco, base: true, n: 4}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}]
+          tokens: [{surface: Después, lexeme: después}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: disco, lexemes: [{lexeme: disco, base: true, n: 4}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Later, Compay Segundo sings on the record.
   - line:
@@ -582,7 +582,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Compay Segundo canta muy bien. ¡Y yo canto como él!
-          tokens: [{surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like}, {surface: él, lexeme: él}]
+          tokens: [{surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like}, {surface: él, lexeme: él}]
       translations:
         en: Compay Segundo sings really well. And I sing like him!
   - line:
@@ -595,7 +595,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Ay, Pepe! Tú cantas peor que Compay Segundo.
-          tokens: [{surface: Ay, lexeme: ay}, {surface: Pepe, lexeme: pepe}, {surface: Tú, lexeme: tú}, {surface: cantas, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}]
+          tokens: [{surface: Ay, lexeme: ay}, {surface: Pepe, lexeme: pepe}, {surface: Tú, lexeme: tú}, {surface: cantas, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Oh, Pepe! You sing worse than Compay Segundo.
   - line:

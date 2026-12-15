@@ -326,7 +326,7 @@ describe("lexiconData", () => {
     const started = performance.now();
     const data = lexiconData(course, source);
     const took = performance.now() - started;
-    expect(data.lexemes).toHaveLength(777);
+    expect(data.lexemes).toHaveLength(795);
     expect(took).toBeLessThan(2000);
   });
 });

@@ -303,6 +303,14 @@ that writes dobré lists neut + nom.sg (dobrý alone gives dobrý). The reflexiv
 with its sa or si: mám sa, máme sa), as es tener que does; "For the owner" item 4 is answered for them. Left whole, as names:
 veľká-noc (Easter) and štedrý-večer (Christmas Eve).
 
+Issue #107 (the owner: names that can be tuples should be) leaves these two whole for now, for a reason of the engine:
+in a phrase's cell core gives an agreeing word the inflecting word's values only for what its category `requires`
+(an es adjective's gender and number), and a Slovak adjective requires its case and number alone, its gender (and a
+masculine's animacy) brought by lexemes before the ending. So [veľký, noc] with its tokens inflected (Veľká: fem +
+nom.sg) ships a paradigm that does not agree (veľký noci, veľký nocou; štedrý večeru), which grading would take as
+forms of the word; and Veľká alone, as dobrý deň's tokens are, is veľký. Once the phrase passes its words' gender and
+animacy on, both become [veľký, noc] and [štedrý, večer.noun] (new lexemes: noc, Fem, class kost; štedrý).
+
 ## Sources
 
 Mistrík, *A Grammar of Contemporary Slovak* (1988), printed pages:

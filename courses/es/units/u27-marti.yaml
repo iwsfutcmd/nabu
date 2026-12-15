@@ -99,7 +99,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí vivió muchos años en Nueva York.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: vivió, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 6}, {surface: York, lexeme: nueva-york}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: vivió, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: Nueva, lexemes: [{lexeme: nueva-york, base: true, n: 6}, {lexeme: fem}, {lexeme: sg}]}, {surface: York, lexeme: nueva-york}]
       reverse: |-
         Martí vivió muchos años en Nueva York
         Martí vivió en Nueva York muchos años
@@ -121,7 +121,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí escribió los Versos sencillos en Nueva York.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: Versos, lexemes: [{lexeme: verso, base: true, n: 4}, {lexeme: pl}]}, {surface: sencillos, lexemes: [{lexeme: sencillo, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 7}, {surface: York, lexeme: nueva-york}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: Versos, lexemes: [{lexeme: verso, base: true, n: 4}, {lexeme: pl}]}, {surface: sencillos, lexemes: [{lexeme: sencillo, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Nueva, lexemes: [{lexeme: nueva-york, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: York, lexeme: nueva-york}]
       reverse: Martí escribió [los] Versos sencillos en Nueva York
   translations:
     en: Martí wrote (the Versos sencillos|Versos sencillos|the Simple Verses|Simple Verses) in New York.
@@ -146,7 +146,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La Edad de Oro es el libro de Martí para los niños.
-      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Edad, lexeme: edad-de-oro, n: 2}, {surface: de, lexeme: edad-de-oro}, {surface: Oro, lexeme: edad-de-oro}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Martí, lexeme: martí, n: 9}, {surface: para, lexeme: para, n: 10, head: 12, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true, n: 11, head: 12, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true, n: 12}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Edad, lexemes: [{lexeme: edad-de-oro, base: true, n: 2}, {lexeme: sg}]}, {surface: de, lexeme: edad-de-oro}, {surface: Oro, lexemes: [{lexeme: edad-de-oro, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Martí, lexeme: martí, n: 9}, {surface: para, lexeme: para, n: 10, head: 12, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true, n: 11, head: 12, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true, n: 12}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: La Edad de Oro es el libro de Martí para [los] niños
   translations:
     en: |-
@@ -535,7 +535,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, mi'jo. Martí los escribió en Nueva York, lejos de su patria.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Martí, lexeme: martí}, {surface: los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 7}, {surface: York, lexeme: nueva-york}, {surface: lejos, lexeme: lejos}, {surface: de, lexeme: de, n: 10, head: 12, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: patria, lexemes: [{lexeme: patria, base: true, n: 12}, {lexeme: sg}]}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Martí, lexeme: martí}, {surface: los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Nueva, lexemes: [{lexeme: nueva-york, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: York, lexeme: nueva-york}, {surface: lejos, lexeme: lejos}, {surface: de, lexeme: de, n: 10, head: 12, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: patria, lexemes: [{lexeme: patria, base: true, n: 12}, {lexeme: sg}]}]
       translations:
         en: Yes, son. Martí wrote them in New York, far from his homeland.
   - choose:

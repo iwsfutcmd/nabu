@@ -574,11 +574,17 @@ lexemes:
   gloss: {en: blessing}
   notes: {en: '¡La bendición! or ¡Bendición, abuela!: what Cuban children say to grandparents, parents and godparents when they arrive and when they leave, and many grown men still do. The answer is ¡Dios te bendiga!'}
   form: bendición
+- id: lexeme:benny
+  pos: PROPN
+  feats: {Gender: Masc}
+  gloss: {en: Benny (a name)}
+  form: Benny
 - id: lexeme:benny-moré
   pos: PROPN
   gloss: {en: Benny Moré (a singer)}
   notes: {en: 'Bartolomé Maximiliano Moré (1919–1963), el Bárbaro del Ritmo, from Santa Isabel de las Lajas, in Cienfuegos province: son, mambo and boleros with his Banda Gigante. Moré with an accent.'}
-  form: Benny Moré
+  lexemes: [lexeme:benny, lexeme:moré]  # a phrase (ADR 0170): Benny and Moré
+  spelled: {es-Latn/standard: [Benny Moré]}
 - id: lexeme:beso
   pos: NOUN
   gloss: {en: kiss}
@@ -619,11 +625,17 @@ lexemes:
   gloss: {en: corner store; bodega}
   notes: {en: The little grocery on the corner. In Cuba la bodega is also the state store where families get their rations with la libreta. In Spain a bodega is a wine cellar.}
   form: bodega
+- id: lexeme:bodeguita
+  pos: NOUN
+  gloss: {en: little corner store}
+  notes: {en: 'A little bodega: -ita makes it small.'}
+  form: bodeguita
 - id: lexeme:bodeguita-del-medio
   pos: PROPN
   gloss: {en: La Bodeguita del Medio (a bar in Old Havana)}
   notes: {en: 'A small bar and restaurant on Calle Empedrado, near the cathedral, opened in 1942; its walls are covered with visitors'' names. A bodeguita is a little bodega, and del medio because it stood in the middle of the block. A line attributed to Hemingway: Mi mojito en La Bodeguita, mi daiquirí en El Floridita.'}
-  form: Bodeguita del Medio
+  lexemes: [lexeme:bodeguita, lexeme:del, lexeme:medio.noun]  # a phrase (ADR 0170): bodeguita, del and medio (the noun)
+  spelled: {es-Latn/standard: [Bodeguita del Medio]}
 - id: lexeme:bohío
   pos: NOUN
   gloss: {en: thatched hut (rural Cuba)}
@@ -673,7 +685,8 @@ lexemes:
   pos: PROPN
   gloss: {en: Buena Vista Social Club (a band and album)}
   notes: {en: 'Named after a 1940s members'' club in Marianao, Havana. In 1996 old masters of son and bolero recorded an album under the name; with Wim Wenders''s film (1999) it took Cuban music around the world.'}
-  form: Buena Vista Social Club
+  lexemes: [lexeme:bueno, lexeme:vista, lexeme:social, lexeme:club]  # a phrase (ADR 0170): bueno agreeing with vista, social with club
+  spelled: {es-Latn/standard: [Buena Vista Social Club]}
 - id: lexeme:buenas-tardes
   pos: INTJ
   gloss: {en: good afternoon; good evening (before dark)}
@@ -771,7 +784,8 @@ lexemes:
   pos: PROPN
   gloss: {en: 'Calle Ocho (SW 8th Street, Little Havana)'}
   notes: {en: 'Southwest 8th Street, the heart of La Pequeña Habana (Little Havana) in Miami: its cafés, Domino Park (Parque Máximo Gómez) and the Calle Ocho festival.'}
-  form: Calle Ocho
+  lexemes: [lexeme:calle, lexeme:ocho]  # a phrase (ADR 0170): calle and ocho
+  spelled: {es-Latn/standard: [Calle Ocho]}
 - id: lexeme:calor
   pos: NOUN
   gloss: {en: 'heat; tener calor: to be hot'}
@@ -861,11 +875,16 @@ lexemes:
   gloss: {en: cathedral}
   notes: {en: 'Havana''s cathedral, finished in 1777, has a baroque front of coral stone in which you can still see fossil shells. Ca-te-dral ends in l and is stressed on the last syllable, so it needs no accent.'}
   form: catedral
+- id: lexeme:cayo
+  pos: NOUN
+  gloss: {en: key (a small low island)}
+  form: cayo
 - id: lexeme:cayo-hueso
   pos: PROPN
   gloss: {en: Key West}
   notes: {en: 'Bone Key: English Key West comes from the Spanish name. Most Mariel boats landed there.'}
-  form: Cayo Hueso
+  lexemes: [lexeme:cayo, lexeme:hueso]  # a phrase (ADR 0170): cayo and hueso
+  spelled: {es-Latn/standard: [Cayo Hueso]}
 - id: lexeme:caña
   pos: NOUN
   gloss: {en: 'cane; caña de azúcar: sugar cane'}
@@ -881,11 +900,17 @@ lexemes:
   gloss: {en: to celebrate}
   notes: {en: 'Celebrar la Nochebuena, celebrar un cumpleaños. Festejar says the same.'}
   form: celebrar
+- id: lexeme:celia
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: Celia (a name)}
+  form: Celia
 - id: lexeme:celia-cruz
   pos: PROPN
   gloss: {en: Celia Cruz (a singer)}
   notes: {en: 'The Queen of Salsa (1925–2003), born in Havana. She left Cuba in 1960 and never went back; when she died, Miami said goodbye to her at the Freedom Tower.'}
-  form: Celia Cruz
+  lexemes: [lexeme:celia, lexeme:cruz]  # a phrase (ADR 0170): Celia and Cruz
+  spelled: {es-Latn/standard: [Celia Cruz]}
 - id: lexeme:central
   pos: NOUN
   feats: {Gender: Masc}
@@ -963,6 +988,11 @@ lexemes:
   gloss: {en: customer; client}
   notes: {en: 'Ends in -e for a man or a woman: el cliente, la cliente (also la clienta). Ojalá que haya clientes: haya is the subjunctive of hay; haiga is heard at home, but write haya.'}
   form: cliente
+- id: lexeme:club
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: club}
+  form: club
 - id: lexeme:cobrar
   pos: VERB
   gloss: {en: to charge (money); to get paid}
@@ -1031,11 +1061,17 @@ lexemes:
   gloss: {en: like; as}
   notes: {en: 'No accent when it compares: como tu abuela, like your grandmother; escribo como hablo. With one it asks: ¿cómo?, no sé cómo. Como is also I eat (comer).'}
   form: como
+- id: lexeme:compay
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: 'buddy; compadre (eastern Cuba)'}
+  form: compay
 - id: lexeme:compay-segundo
   pos: PROPN
   gloss: {en: Compay Segundo (a musician)}
   notes: {en: 'Francisco Repilado (1907–2003), from Santiago de Cuba, who wrote Chan Chan. Compay is compadre in the speech of eastern Cuba; Segundo because he sang the second voice.'}
-  form: Compay Segundo
+  lexemes: [lexeme:compay, lexeme:segundo]  # a phrase (ADR 0170): compay, and segundo agreeing with it
+  spelled: {es-Latn/standard: [Compay Segundo]}
 - id: lexeme:comprar
   pos: VERB
   gloss: {en: to buy}
@@ -1161,6 +1197,10 @@ lexemes:
   gloss: {en: cruel}
   notes: {en: 'The same for a man or a woman; plural crueles. El cruel: the cruel one. In the second half of the rose poem, Martí grows the white rose for the cruel one too: neither thistles nor nettles.'}
   form: cruel
+- id: lexeme:cruz
+  pos: PROPN
+  gloss: {en: Cruz (a surname)}
+  form: Cruz
 - id: lexeme:cual
   pos: PRON
   feats: {PronType: Rel}
@@ -1526,11 +1566,16 @@ lexemes:
   gloss: {en: to put in; to add; to throw}
   notes: {en: 'No h: echar, echa, eché (hecho, with an h, is from hacer). Échale sal: put some salt in it; adding le brings a written accent. Echar is what Cubans say for adding to a pot.'}
   form: echar
+- id: lexeme:edad
+  pos: NOUN
+  gloss: {en: age}
+  form: edad
 - id: lexeme:edad-de-oro
   pos: PROPN
   gloss: {en: 'La Edad de Oro (The Golden Age), Martí''s magazine for children'}
   notes: {en: 'A monthly magazine for the children of America that Martí wrote almost alone in New York in 1889: four issues of stories, poems and articles (Los zapaticos de rosa, Tres héroes). Gathered into a book, it is still what Cuban children read first of Martí.'}
-  form: Edad de Oro
+  lexemes: [lexeme:edad, lexeme:de, lexeme:oro]  # a phrase (ADR 0170): edad, de and oro
+  spelled: {es-Latn/standard: [Edad de Oro]}
 - id: lexeme:edificio
   pos: NOUN
   gloss: {en: building}
@@ -2074,6 +2119,10 @@ lexemes:
   gloss: {en: today}
   notes: {en: With an h that is never said.}
   form: hoy
+- id: lexeme:hueso
+  pos: NOUN
+  gloss: {en: bone}
+  form: hueso
 - id: lexeme:héroe
   pos: NOUN
   feats: {Gender: Masc}
@@ -2614,6 +2663,11 @@ lexemes:
   gloss: {en: 'half; y media: half past'}
   notes: {en: 'Son las dos y media: it''s half past two. It agrees with its noun: media hora, half an hour.'}
   form: medio
+- id: lexeme:medio.noun
+  pos: NOUN
+  gloss: {en: middle}
+  notes: {en: 'En el medio: in the middle. Medio before a noun (media hora: half an hour) is the adjective.'}
+  form: medio
 - id: lexeme:mejor
   pos: ADJ
   classes: [comparative]
@@ -2739,6 +2793,10 @@ lexemes:
   gloss: {en: El Morro (the castle at the mouth of Havana's bay)}
   notes: {en: 'El Castillo de los Tres Reyes del Morro, built by the Spanish from 1589 to guard the harbour; its lighthouse is a symbol of the city. Across the bay, at La Cabaña, a cannon is still fired every night at nine: el cañonazo de las nueve. Santiago de Cuba has a Morro too.'}
   form: Morro
+- id: lexeme:moré
+  pos: PROPN
+  gloss: {en: Moré (a surname)}
+  form: Moré
 - id: lexeme:muchacho
   pos: NOUN
   chooses: [Gender]
@@ -2954,7 +3012,8 @@ lexemes:
   pos: PROPN
   gloss: {en: New York}
   notes: {en: 'Two words, both with capitals. Martí lived there from 1880 to 1895, with a stay in Venezuela: he wrote for newspapers all over Latin America and organized the Cuban exiles of New York, Tampa and Key West for the war. A New Yorker is un neoyorquino.'}
-  form: Nueva York
+  lexemes: [lexeme:nuevo, lexeme:york]  # a phrase (ADR 0170): nuevo in the feminine and York
+  spelled: {es-Latn/standard: [Nueva York]}
 - id: lexeme:nueve
   pos: NUM
   feats: {NumType: Card}
@@ -3025,6 +3084,10 @@ lexemes:
   gloss: {en: proud}
   notes: {en: 'Orgullosa for a woman. Orgulloso de: proud of (estoy orgullosa de ti). El orgullo: pride. With one r and ll: or-gu-llo-so.'}
   form: orgulloso
+- id: lexeme:oro
+  pos: NOUN
+  gloss: {en: gold}
+  form: oro
 - id: lexeme:otro
   pos: DET
   feats: {PronType: Ind}
@@ -3212,9 +3275,15 @@ lexemes:
   form: Pepe
 - id: lexeme:pequeña-habana
   pos: PROPN
+  feats: {Gender: Fem}  # as its Pequeña and Habana: la Pequeña Habana
   gloss: {en: Little Havana (a Miami neighbourhood)}
   notes: {en: 'Around Calle Ocho, west of downtown Miami: the heart of the Cuban exile from the 1960s on. Pequeña with ñ. Older Cubans also call it la Sagüesera, from southwest.'}
-  form: Pequeña Habana
+  lexemes: [lexeme:pequeño, lexeme:habana]  # a phrase (ADR 0170): pequeño agreeing with Habana
+  spelled: {es-Latn/standard: [Pequeña Habana]}
+- id: lexeme:pequeño
+  pos: ADJ
+  gloss: {en: small; little}
+  form: pequeño
 - id: lexeme:perder
   pos: VERB
   classes: [e-ie]
@@ -3261,11 +3330,17 @@ lexemes:
   gloss: {en: to chop; to dice; to cut up}
   notes: {en: 'In the Cuban kitchen picar is to chop: pica la cebolla. Pique, no piques: c becomes qu before e. Also to sting or to itch; spicy is picante (in Mexico, pica means it''s hot).'}
   form: picar
+- id: lexeme:pinar
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: pine wood; pine grove}
+  form: pinar
 - id: lexeme:pinar-del-río
   pos: PROPN
   gloss: {en: Pinar del Río (Cuba's westernmost province)}
   notes: {en: 'Un pinar is a pine wood: the town was named for a pine grove by a river. Its Vuelta Abajo district grows the tobacco of the most famous Cuban cigars. Someone from there is pinareño, pinareña.'}
-  form: Pinar del Río
+  lexemes: [lexeme:pinar, lexeme:del, lexeme:río]  # a phrase (ADR 0170): pinar, del and río
+  spelled: {es-Latn/standard: [Pinar del Río]}
 - id: lexeme:pl
   realises: {Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN, NUM, PRON], outside: [Gender], or: [{pos: [ADJ, DET], needs: [Gender]}, {pos: [VERB, AUX], has: {VerbForm: Part}, needs: [Gender]}]}
@@ -3668,7 +3743,8 @@ lexemes:
   pos: NOUN
   gloss: {en: ropa vieja (shredded beef stew)}
   notes: {en: 'Literally old clothes: beef cooked until it shreds like rags, then stewed in sofrito with tomato. With white rice, black beans and maduros, the Cuban plate.'}
-  form: ropa vieja
+  lexemes: [lexeme:ropa, lexeme:viejo]  # a phrase (ADR 0170): ropa, and viejo agreeing with it (ropa vieja)
+  spelled: {es-Latn/standard: [ropa vieja]}
 - id: lexeme:rosa
   pos: NOUN
   gloss: {en: rose; pink}
@@ -3752,6 +3828,11 @@ lexemes:
   gloss: {en: to dry}
   notes: {en: 'The leaves dry for weeks, hung on poles in the casa de tabaco, a tall barn thatched with palm whose doors are opened and shut to let the air in. Before e, c becomes qu: sequé.'}
   form: secar
+- id: lexeme:segundo
+  pos: ADJ
+  feats: {NumType: Ord}
+  gloss: {en: second}
+  form: segundo
 - id: lexeme:seis
   pos: NUM
   feats: {NumType: Card}
@@ -3943,6 +4024,10 @@ lexemes:
   gloss: {en: on; about}
   notes: {en: 'Sobre la mesa: on the table; hablar sobre Cuba: to talk about Cuba.'}
   form: sobre
+- id: lexeme:social
+  pos: ADJ
+  gloss: {en: social}
+  form: social
 - id: lexeme:sofrito
   pos: NOUN
   gloss: {en: 'sofrito: onion, garlic and pepper fried slowly'}
@@ -4466,6 +4551,10 @@ lexemes:
   gloss: {en: to visit}
   notes: {en: 'With a before a person (visitar a tía Marisol), but not before a place (visitar Matanzas).'}
   form: visitar
+- id: lexeme:vista
+  pos: NOUN
+  gloss: {en: view}
+  form: vista
 - id: lexeme:vivir
   pos: VERB
   gloss: {en: to live}
@@ -4528,6 +4617,10 @@ lexemes:
   forms:
   - {feats: {PrepCase: Pre}, form: mí, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
   - {feats: {Case: Com}, form: conmigo, status: listed, statement: {author: 'llm:claude@es-pronouns', status: draft}}
+- id: lexeme:york
+  pos: PROPN
+  gloss: {en: York (in Nueva York)}
+  form: York
 - id: lexeme:yuca
   pos: NOUN
   gloss: {en: cassava; yuca}
