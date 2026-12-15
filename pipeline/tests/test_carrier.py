@@ -278,7 +278,7 @@ def test_a_short_item_is_counted_in_words_not_spaces(monkeypatch: pytest.MonkeyP
     assert tts.item_settings(Request("銀行", v.voice, kind="word", words=1)) == {}
 
 
-# --- Live (NABU_SPEECH=1 and the speech and tts groups: downloads the Mana-Persian-Piper voice) -------
+# --- Live (NABU_SPEECH=1 and the speech and tts groups: downloads the Mana-Persian-Piper voice) ---
 
 MANA = "MahtaFetrat/Mana-Persian-Piper@ad9dd8518bedf517bd7cbc9f63b8e5c844bf5bc0"
 
