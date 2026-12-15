@@ -449,13 +449,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إمتى عيد ميلادك؟
-      tokens: [{surface: إمتى, lexeme: emta}, {surface: عيد, lexeme: 3id-milad}, {surface: ميلادك, lexemes: [{lexeme: 3id-milad, surface: ميلاد, base: true}, {lexeme: poss-2ms, surface: ك}]}]
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: عيد, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: ميلادك, lexemes: [{lexeme: 3id-milad, surface: ميلاد, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}]
       reverse: |-
         إمتى عيد ميلادك
         عيد ميلادك إمتى
     apc-Latn/arabizi:
       text: emta 3id miladak?
-      tokens: [{surface: emta, lexeme: emta}, {surface: 3id, lexeme: 3id-milad}, {surface: miladak, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: poss-2ms, surface: ak}]}]
+      tokens: [{surface: emta, lexeme: emta}, {surface: 3id, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: miladak, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}]
       reverse: |-
         (emta|emtah|imta) (3id|3eed|eid) (miladak|miledak|meeladak)
         3id miladak emta
@@ -466,11 +466,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: عيد ميلادي بنيسان.
-      tokens: [{surface: عيد, lexeme: 3id-milad}, {surface: ميلادي, lexemes: [{lexeme: 3id-milad, surface: ميلاد, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: بنيسان, lexemes: [{lexeme: b, surface: ب, n: 4, head: 5, rel: case}, {lexeme: nisan, surface: نيسان, base: true, n: 5}]}]
+      tokens: [{surface: عيد, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: ميلادي, lexemes: [{lexeme: 3id-milad, surface: ميلاد, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: بنيسان, lexemes: [{lexeme: b, surface: ب, n: 4, head: 5, rel: case}, {lexeme: nisan, surface: نيسان, base: true, n: 5}]}]
       reverse: عيد ميلادي بنيسان
     apc-Latn/arabizi:
       text: 3id miladi b nisan.
-      tokens: [{surface: 3id, lexeme: 3id-milad}, {surface: miladi, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: b, lexeme: b, n: 4, head: 5, rel: case}, {surface: nisan, lexeme: nisan, n: 5}]
+      tokens: [{surface: 3id, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: miladi, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: b, lexeme: b, n: 4, head: 5, rel: case}, {surface: nisan, lexeme: nisan, n: 5}]
       reverse: (3id|3eed|eid) (miladi|miledi|meeladi|milade) (b|bi) (nisan|neesan|nissan)
   translations:
     en: My birthday('s| is) in April.
@@ -481,13 +481,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إمتى عيد ميلادك؟
-      tokens: [{surface: إمتى, lexeme: emta}, {surface: عيد, lexeme: 3id-milad}, {surface: ميلادك, lexemes: [{lexeme: 3id-milad, surface: ميلاد, base: true}, {lexeme: poss-2fs, surface: ك}], vocalized: ميلادِك}]
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: عيد, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: ميلادك, lexemes: [{lexeme: 3id-milad, surface: ميلاد, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ك}], vocalized: ميلادِك}]
       reverse: |-
         إمتى عيد ميلادك
         عيد ميلادك إمتى
     apc-Latn/arabizi:
       text: emta 3id miladik?
-      tokens: [{surface: emta, lexeme: emta}, {surface: 3id, lexeme: 3id-milad}, {surface: miladik, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: poss-2fs, surface: ik}]}]
+      tokens: [{surface: emta, lexeme: emta}, {surface: 3id, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: miladik, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ik}]}]
       reverse: |-
         (emta|emtah|imta) (3id|3eed|eid) (miladik|miledik|meeladik|miladek)
         3id miladik emta
@@ -500,13 +500,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إمتى عيد ميلادكن؟
-      tokens: [{surface: إمتى, lexeme: emta}, {surface: عيد, lexeme: 3id-milad}, {surface: ميلادكن, lexemes: [{lexeme: 3id-milad, surface: ميلاد, base: true}, {lexeme: poss-2pl, surface: كن}]}]
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: عيد, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: ميلادكن, lexemes: [{lexeme: 3id-milad, surface: ميلاد, base: true}, {lexeme: sg}, {lexeme: poss-2pl, surface: كن}]}]
       reverse: |-
         إمتى عيد ميلادكن
         عيد ميلادكن إمتى
     apc-Latn/arabizi:
       text: emta 3id miladkon?
-      tokens: [{surface: emta, lexeme: emta}, {surface: 3id, lexeme: 3id-milad}, {surface: miladkon, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: poss-2pl, surface: kon}]}]
+      tokens: [{surface: emta, lexeme: emta}, {surface: 3id, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: miladkon, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: sg}, {lexeme: poss-2pl, surface: kon}]}]
       reverse: |-
         (emta|emtah|imta) (3id|3eed|eid) (miladkon|miledkon|miladkun)
         3id miladkon emta
@@ -672,10 +672,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: مايا، إِمْتى عيد ميلادِك؟
-          tokens: [{surface: مايا, lexeme: maya}, {surface: إِمْتى, lexeme: emta}, {surface: عيد, lexeme: 3id-milad}, {surface: ميلادِك, lexemes: [{lexeme: 3id-milad, surface: ميلادِ, base: true}, {lexeme: poss-2fs, surface: ك}]}]
+          tokens: [{surface: مايا, lexeme: maya}, {surface: إِمْتى, lexeme: emta}, {surface: عيد, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: ميلادِك, lexemes: [{lexeme: 3id-milad, surface: ميلادِ, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ك}]}]
         apc-Latn/arabizi:
           text: Maya, emta 3id miladik?
-          tokens: [{surface: Maya, lexeme: maya}, {surface: emta, lexeme: emta}, {surface: 3id, lexeme: 3id-milad}, {surface: miladik, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: poss-2fs, surface: ik}]}]
+          tokens: [{surface: Maya, lexeme: maya}, {surface: emta, lexeme: emta}, {surface: 3id, lexemes: [{lexeme: 3id-milad, base: true}, {lexeme: sg}]}, {surface: miladik, lexemes: [{lexeme: 3id-milad, surface: milad, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ik}]}]
       translations:
         en: Maya, when's your birthday?
   - line:

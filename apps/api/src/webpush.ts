@@ -96,7 +96,7 @@ export interface Subscription {
 
 export type Fetch = (url: string, init: { method: string; headers: Record<string, string>; body: Uint8Array; signal: AbortSignal }) => Promise<{ status: number }>;
 
-/** How long a push service has to answer: past it the send is abandoned (it throws), so one silent endpoint never holds up a pass. */
+/** How long a push service has to answer (Web Push here, FCM and APNs in nativepush.ts): past it the send is abandoned (it throws), so one silent endpoint never holds up a pass. */
 export const PUSH_TIMEOUT_MS = 10_000;
 
 /**

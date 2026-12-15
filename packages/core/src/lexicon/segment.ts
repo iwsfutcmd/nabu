@@ -22,6 +22,18 @@ const bare = (cluster: string): string => caseFold(cluster.normalize("NFD").repl
  */
 export const segmentSpelling = (speller: Speller, form: string, surface: string): readonly string[] | undefined => {
   const pieces = form.split(/[+=]/u).filter((p) => p !== "");
+  // Each run of pieces from the start as the form writes it, its boundaries kept: an orthography may spell a letter
+  // only before a boundary (chg's ه and ZWNJ after a final -a: qaṣaba+si, never qaṣabasi).
+  const runOf = (k: number): string => {
+    let seen = 0;
+    let end = 0;
+    for (const m of form.matchAll(/[^+=]+/gu)) {
+      seen++;
+      end = (m.index ?? 0) + m[0].length;
+      if (seen === k) break;
+    }
+    return form.slice(0, end);
+  };
   const written = graphemes(surface.normalize("NFC"));
   if (pieces.length <= 1) return pieces.length === 1 ? [surface.normalize("NFC")] : undefined;
   const keys = written.map(bare);
@@ -45,7 +57,7 @@ export const segmentSpelling = (speller: Speller, form: string, surface: string)
   const cuts: number[] = [];
   let from = 0;
   for (let k = 1; k < pieces.length; k++) {
-    const runs = spellingsOf(pieces.slice(0, k).join(""));
+    const runs = spellingsOf(runOf(k));
     let cut: number | undefined;
     // A piece that a free spelling of the run writes as a mark alone (Hebrew's -û written defectively, the qibbuts on
     // the letter before it: תְּמִיתֻהוּ) writes no letters of its own here: it ends where the run before it ended.
@@ -61,7 +73,7 @@ export const segmentSpelling = (speller: Speller, form: string, surface: string)
     }
     if (cut === undefined) {
       if (wholes === undefined) {
-        const all = spellingsOf(pieces.join(""));
+        const all = spellingsOf(form);
         const same = all.filter((w) => w.join("\u0000") === writtenLetters);
         wholes = same.length > 0 ? same : all;
       }

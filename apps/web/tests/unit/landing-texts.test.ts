@@ -29,9 +29,9 @@ describe("the texts the stories quote", () => {
     expect(courses.get("fa")?.texts).toEqual([]);
   });
 
-  it("a digital text under a licence of its own keeps it (grc: Perseus, CC BY-SA)", () => {
+  it("an ancient text read from a digital edition is public domain (grc: Perseus; the owner, issue #110)", () => {
     const licenses = new Set(courses.get("grc")?.texts.map((x) => x.license));
-    expect([...licenses]).toEqual(["CC-BY-SA-4.0"]);
+    expect([...licenses]).toEqual(["LicenseRef-PublicDomain"]);
   });
 
   it("the page lists them course by course, public domain in words", async () => {

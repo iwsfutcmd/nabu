@@ -113,6 +113,10 @@ describe("segmentSpelling (ADR 0164)", () => {
     expect(segmentSpelling(speller("es", "es-Latn.standard"), "habl+aba", "hablaba")).toEqual(["habl", "aba"]);
   });
 
+  it("spells each run of pieces with its boundaries (chg's ه and ZWNJ after a final -a only before one)", () => {
+    expect(segmentSpelling(speller("chg", "chg-Arab.standard"), "qaṣaba+si+ni", "قصبه\u200cسینی")).toEqual(["قصبه\u200c", "سی", "نی"]);
+  });
+
   it("compares letters without their marks, and cuts at a character's edge (a shadda stays on its letter)", () => {
     expect(segmentSpelling(speller("apc", "apc-Arab.standard"), "بَدِّ+ي", "بدّي")).toEqual(["بدّ", "ي"]);
   });

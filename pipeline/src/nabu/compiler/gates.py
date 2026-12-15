@@ -37,6 +37,7 @@ def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
     )
     facets = [str(getattr(f, "value", f)) for f in course.facets] if course.facets else None
     needs = measure(r, compiled.lexicon, facets)
+    compiled.atoms, compiled.gate_needs = r, needs
     found = analyse(r, needs, compiled.tokens, compiled.units, ctx.cli, schemes)
     where: dict[str, Loc] = {}
     first: dict[str, Loc] = {}

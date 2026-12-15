@@ -153,6 +153,8 @@ def compose_into(
             orth,
             ctx.profiles,
             ctx.cli,
+            # The heads `_variant_accepts` found in the first orthography, not found again.
+            forms=compiled.heads if orth == compiled.orthographies[0] else None,
             lexical=course.lexicalSwaps,
         )
         for orth in orthographies

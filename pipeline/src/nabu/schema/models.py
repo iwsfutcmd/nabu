@@ -7141,7 +7141,7 @@ class AudioIndex(BaseModel):
 
 class BundleManifest(BaseModel):
     """
-    A compiled course bundle (docs/migration-design.md, deliverable 3), format version 3: it has lexemes, feature values and rules where a bundle of format 1 had KCs, its tokens list the lexemes they write, and the compiler writes it from a language's lexicon and a course's sources.
+    A compiled course bundle (docs/migration-design.md, deliverable 3), of the format its `formatVersion` names (that field lists what each format added): it has lexemes, feature values and rules where a bundle of format 1 had KCs, its tokens list the lexemes they write, and the compiler writes it from a language's lexicon and a course's sources.
     """
 
     model_config = ConfigDict(

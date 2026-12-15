@@ -84,12 +84,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: العسل كتير طيّب.
-      tokens: [{surface: العسل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: 3asal, surface: عسل, base: true, n: 2}, {lexeme: sg}]}, {surface: كتير, lexeme: ktir}, {surface: طيّب,
-          lexeme: tayyeb}]
+      tokens: [{surface: العسل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: 3asal, surface: عسل, base: true, n: 2}, {lexeme: sg}]}, {surface: كتير, lexeme: ktir}, {surface: طيّب, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: ms}]}]
       reverse: العسل كتير طيّب
     apc-Latn/arabizi:
       text: el 3asal ktir tayyeb.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: 3asal, lexemes: [{lexeme: 3asal, base: true, n: 2}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}, {surface: tayyeb, lexeme: tayyeb}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: 3asal, lexemes: [{lexeme: 3asal, base: true, n: 2}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}, {surface: tayyeb, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: ms}]}]
       reverse: el 3asal ktir tayyeb
   translations:
     en: |-
@@ -117,13 +116,12 @@ sentences:
     apc-Arab/standard:
       text: البيت يلي عالجبل كتير كبير.
       tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 2}, {lexeme: sg}]}, {surface: يلي, lexeme: yalli}, {surface: عالجبل, lexemes: [{lexeme: 3a, surface: ع, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 6}, {lexeme: sg}]}, {surface: كتير,
-          lexeme: ktir}, {surface: كبير, lexeme: kbir}]
+          lexeme: ktir}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}]
       reverse: البيت يلي عالجبل كتير كبير
     apc-Latn/arabizi:
       text: el bet yalli 3al jabal ktir kbir.
       tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bet, lexemes: [{lexeme: bet, base: true, n: 2}, {lexeme: sg}]}, {surface: yalli, lexeme: yalli}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a,
-              n: 4, head: 6, rel: case, base: true}, {lexeme: el, surface: l, n: 5, head: 6, rel: det}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 6}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}, {surface: kbir,
-          lexeme: kbir}]
+              n: 4, head: 6, rel: case, base: true}, {lexeme: el, surface: l, n: 5, head: 6, rel: det}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 6}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}, {surface: kbir, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}]
       reverse: el bet yalli 3al jabal ktir kbir
   translations:
     en: |-
@@ -168,11 +166,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شي مرّة طلعتوا عالجبل بالشتي؟
-      tokens: [{surface: شي, lexeme: shi}, {surface: مرّة, lexeme: marra}, {surface: طلعتوا, lexemes: [{lexeme: tele3, base: true}, {lexeme: perf-2pl}]}, {surface: عالجبل, lexemes: [{lexeme: 3a, surface: ع, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 6}, {lexeme: sg}]}, {surface: بالشتي, lexemes: [{lexeme: b, surface: ب, n: 7, head: 9, rel: case}, {lexeme: el, surface: ال, n: 8, head: 9, rel: det}, {lexeme: shiti, surface: شتي, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: شي, lexeme: shi}, {surface: مرّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: طلعتوا, lexemes: [{lexeme: tele3, base: true}, {lexeme: perf-2pl}]}, {surface: عالجبل, lexemes: [{lexeme: 3a, surface: ع, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 6}, {lexeme: sg}]}, {surface: بالشتي, lexemes: [{lexeme: b, surface: ب, n: 7, head: 9, rel: case}, {lexeme: el, surface: ال, n: 8, head: 9, rel: det}, {lexeme: shiti, surface: شتي, base: true, n: 9}, {lexeme: sg}]}]
       reverse: شي مرّة طلعتوا عالجبل بالشتي
     apc-Latn/arabizi:
       text: shi marra tle3to 3al jabal bel sheti?
-      tokens: [{surface: shi, lexeme: shi}, {surface: marra, lexeme: marra}, {surface: tle3to, lexemes: [{lexeme: tele3, base: true}, {lexeme: perf-2pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a,
+      tokens: [{surface: shi, lexeme: shi}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: tle3to, lexemes: [{lexeme: tele3, base: true}, {lexeme: perf-2pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a,
               n: 4, head: 6, rel: case, base: true}, {lexeme: el, surface: l, n: 5, head: 6, rel: det}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 6}, {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b,
               surface: b, n: 7, head: 9, rel: case, base: true}, {lexeme: el, surface: el, n: 8, head: 9, rel: det}]}, {surface: sheti, lexemes: [{lexeme: shiti, base: true, n: 9}, {lexeme: sg}]}]
       reverse: shi marra tle3to 3al jabal bel sheti
