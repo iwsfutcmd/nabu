@@ -213,7 +213,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   sentence missed as a whole leaves its words alone. Gap-fill is recognition; production is typing (D4).
 - A new word is presented only by a card credited to it (`creditedParts`), never as a pronunciation card's context.
 - Sessions aim at the skills words lack (ADR 0101): `NEED_GAIN`, typing and listening slots that only come in where the
-  session can still reach its target, `focus` blanks. Callers pass `today`, the learner's local date (web
+  session can still reach its target (but one a session until `SKILL_START` words have shown the skill: issue #119),
+  `focus` blanks. Callers pass `today`, the learner's local date (web
   `localDate(now)`; the e2e solver UTC, as its browser). Tune against the simulation, which checks typing too.
 - The simulator logs credits as the player does: test/learner-fixtures `creditsOf` calls `creditOf` itself
   (`rightCredits` for a right answer), so the two cannot drift.
