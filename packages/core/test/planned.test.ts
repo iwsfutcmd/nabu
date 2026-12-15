@@ -190,6 +190,21 @@ describe.each(COURSES)("what plan() plans: %s %s", (id, orthography) => {
         const lexemes = (value as { readonly lexemes?: unknown }).lexemes;
         if (typeof (value as { readonly surface?: unknown }).surface === "string" && Array.isArray(lexemes))
           for (const l of lexemes as readonly { readonly lexeme: string; readonly feats?: Readonly<Record<string, string>> }[]) forms.add(lexemeFormKey(l.lexeme, l.feats));
+        // A phrase lexeme written over several tokens (buenas tardes) is in the form its words give together.
+        const tokens = (value as { readonly tokens?: unknown }).tokens;
+        if (Array.isArray(tokens)) {
+          let open = new Map<string, Record<string, string>>();
+          for (const t of tokens as readonly { readonly kind?: string; readonly lexemes?: readonly { readonly lexeme: string; readonly feats?: Readonly<Record<string, string>> }[] }[]) {
+            if (t.kind === "space") continue;
+            const next = new Map<string, Record<string, string>>();
+            for (const l of t.lexemes ?? []) {
+              const merged = { ...(l.feats ?? {}), ...(open.get(l.lexeme) ?? {}) };
+              next.set(l.lexeme, merged);
+              forms.add(lexemeFormKey(l.lexeme, merged));
+            }
+            open = next;
+          }
+        }
         for (const v of Object.values(value)) visit(v);
       }
     };
