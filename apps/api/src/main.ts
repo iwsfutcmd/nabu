@@ -111,15 +111,17 @@ const app = createApp({
 });
 
 /** The periodic jobs: league rollover and reminders. */
-const runJobs = async (now: number): Promise<{ rolled: readonly string[]; sent: number }> => {
+const runJobs = async (now: number): Promise<{ rolled: readonly string[]; sent: number; failed: number }> => {
   const rolled = leagues === undefined ? [] : await rollover(db, now, leagues, game);
   let sent = 0;
+  let failed = 0;
   if (keys !== undefined || Object.keys(native).length > 0) {
     const v = keys === undefined ? undefined : await keys();
     const send = v === undefined ? undefined : (sub: Subscription, payload: Notification) => sendPush(sub, payload, v, now, (url, init) => fetch(url, init));
-    sent = (await sendReminders(db, now, { send, native, game })).sent;
+    ({ sent, failed } = await sendReminders(db, now, { send, native, game }));
+    if (failed > 0) console.error("reminders", { sent, failed });
   }
-  return { rolled, sent };
+  return { rolled, sent, failed };
 };
 
 if (on("NABU_TEST_HOOKS")) {
