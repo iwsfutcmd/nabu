@@ -1205,6 +1205,16 @@ def _translit(c: Course) -> None:
     entry(c, "lexeme:salom")["spelled"] = {"uz-Latn/standard": ["oʻzbek"]}
 
 
+def _one_picture_two_meanings(c: Course) -> None:
+    # The fixture's folder is pipeline/tests/fixtures/lints: the picture is the repo's own.
+    for ident in ("lexeme:salom", "lexeme:talaba"):
+        entry(c, ident)["image"] = {
+            "file": "../../../../courses/images/wave.svg",
+            "license": "CC0-1.0",
+            "provenance": dict(DRAFT),
+        }
+
+
 def _no_license(c: Course) -> None:
     del c["license"]
 
@@ -1398,6 +1408,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
                 },
             )
         ),
+    ),
+    "image.meanings": (
+        "hello and student share a picture: neither gloss is a sense of the other, no concept.",
+        m(_one_picture_two_meanings),
     ),
     "course.names": (
         "The course names an orthography it does not teach.",

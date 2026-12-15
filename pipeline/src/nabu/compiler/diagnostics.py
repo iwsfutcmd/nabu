@@ -646,6 +646,14 @@ _LINTS = [
         "A content item has no SPDX license (and the course gives none).",
     ),
     Lint("package.provenance", "error", 9, "A content item has no provenance."),
+    Lint(
+        "image.meanings",
+        "error",
+        9,
+        "Two lexemes of the course share a picture and mean different things: a picture shows "
+        "one meaning, so they must share a `concept`, or one's gloss be a sense of the other's "
+        "(its gloss split on `;`).",
+    ),
     # 9 · audio (committed clips, audio/index.yaml)
     Lint("audio.schema", "error", 9, "audio/index.yaml does not match schemas/audio-index."),
     Lint(

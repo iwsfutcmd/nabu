@@ -6,6 +6,12 @@ lexeme in `lexicons/<lang>/lexemes.yaml` (its `file` relative to the lexicon:
 Simple SVGs drawn for Nabu by an LLM (`llm:` provenance, status draft), released under CC0-1.0.
 No text inside any image: the word under the picture is language data and comes from the course.
 
+A picture shows one meaning. Two lexemes of one course share a picture only where they share a
+`concept` (jv ꦧꦚꦸ and ꦠꦺꦴꦪ) or one's English gloss, split on `;`, has the other's as a sense (chg کون
+"day; sun" beside آفتاب "sun (Persian)": a closing parenthesis says how a word is said, not what
+it means); the compiler's `image.meanings` stops the build otherwise. Where a second meaning cannot
+be drawn, the lexeme has no picture.
+
 | File | Shows | Used for (each lexeme's first spelling and gloss) |
 |---|---|---|
 | book.svg | A closed book | apc كتاب (book); bar Buach (book); chg کتاب (book); fa کتاب (book); jv ꦧꦸꦏꦸ (book); mnc ᠪᡳᡨᡥᡝ (book; letter; writing); mr पुस्तक (book); sk kniha (book); tok lipu (book); uz kitob (book); yue 書 (book) |
@@ -18,16 +24,17 @@ No text inside any image: the word under the picture is language data and comes 
 | sunrise.svg | The sun rising | apc صبح (morning); bar guatn Morgn (good morning); es buenos días (good morning); fa صبح (morning); grc ὄρθρος (dawn); hbo בֹּקֶר (morning); jv ꦲꦺꦤ꧀ꦗꦶꦁ (morning); jv ꦲꦺꦱꦸꦏ꧀ (morning); lzh 日 (sun); mr सकाळी (in the morning); sk dobré ráno (good morning); uz ertalab (in the morning); yue 早晨 (good morning) |
 | smile.svg | A smiling face | apc منيح (good); es bien (well); fa خوب (good); hbo טוֹב (good); jv ꦲꦥꦶꦏ꧀ (good, nice, pretty); jv ꦱꦲꦺ (good, nice, pretty); lzh 樂 (joyful); mr चांगला (good); sk dobre (well, fine, OK); tok pona (good); uz yaxshi (good); yue 開心 (happy) |
 | name-tag.svg | A name badge | apc اسم (name); es llamarse (to be called); fa اسم (name); hbo שֵׁם (name); jv ꦲꦱ꧀ꦩ (name (honouring)); jv ꦗꦼꦤꦼꦁ (name); jv ꦤꦩꦶ (name); mr नाव (name); tok nimi (name); yue 名 (name) |
-| sun.svg | The sun | bar Sunn (sun); chg آفتاب (sun); chg کون (day); grc ἡμέρα (day); hbo אוֹר (light); jv ꦢꦶꦤ (day); jv ꦢꦶꦤ꧀ꦠꦼꦤ꧀ (day); jv ꦱꦽꦔꦺꦔꦺ (sun); mnc ᡧᡠᠨ (sun); mr दिवस (day); sk slnko (sun); tok suno (sun) |
+| sun.svg | The sun | bar Sunn (sun); chg آفتاب (sun); chg کون (day); grc ἡμέρα (day); hbo אוֹר (light); jv ꦱꦽꦔꦺꦔꦺ (sun); mnc ᡧᡠᠨ (sun); mr दिवस (day); sk slnko (sun); tok suno (sun) |
 | moon.svg | A crescent moon and stars at night | chg آی (month); grc νύξ (night); hbo לַיְלָה (night); jv ꦧꦼꦔꦶ (night); jv ꦢꦭꦸ (night); mnc ᠪᡳᠶᠠ (moon; month); sk mesiac (month, moon); tok mun (moon) |
 | star.svg | A star | hbo שָׁמַיִם (heaven); jv ꦭꦶꦤ꧀ꦠꦁ (star); mnc ᡠᠰᡳᡥᠠ (star) |
-| water.svg | A drop of water | bar Wosser (water); chg سو (water); hbo מַיִם (water); hbo שָׁתָה (to drink); jv ꦧꦚꦸ (water); jv ꦠꦺꦴꦪ (water); mnc ᠮᡠᡴᡝ (water); mr पाणी (water); sk voda (water); tok telo (water) |
-| waves.svg | Water with waves, a crest curling over | chg دریا (river); chg کول (lake); grc θάλαττα (the sea); hbo יָם (sea); mnc ᠣᠮᠣ (lake, pond); mr समुद्र (sea) |
-| fire.svg | A fire on logs | hbo אֵשׁ (fire); jv ꦧꦼꦤ꧀ꦠꦺꦂ (hot); jv ꦒꦼꦤꦶ (fire); jv ꦭꦠꦸ (fire); jv ꦥꦤꦱ꧀ (hot); mnc ᡨᡠᠸᠠ (fire); tok seli (hot) |
+| water.svg | A drop of water | bar Wosser (water); chg سو (water); hbo מַיִם (water); jv ꦧꦚꦸ (water); jv ꦠꦺꦴꦪ (water); mnc ᠮᡠᡴᡝ (water); mr पाणी (water); sk voda (water); tok telo (water) |
+| waves.svg | Water with waves, a crest curling over | chg دریا (river); grc θάλαττα (the sea); hbo יָם (sea); mnc ᠣᠮᠣ (lake, pond); mr समुद्र (sea) |
+| fire.svg | A fire on logs | hbo אֵשׁ (fire); jv ꦒꦼꦤꦶ (fire); jv ꦭꦠꦸ (fire); mnc ᡨᡠᠸᠠ (fire); tok seli (hot) |
+| thermometer.svg | A thermometer reading high, heat rising beside it | jv ꦧꦼꦤ꧀ꦠꦺꦂ (hot); jv ꦥꦤꦱ꧀ (hot) |
 | tree.svg | A fruit tree | chg باغ (garden); hbo גַּן (garden); jv ꦮꦶꦠ꧀ (tree); mnc ᠮᠣᠣ (tree; wood); mr बाग (garden, park); sk záhrada (garden); tok kasi (plant) |
 | mountain.svg | A mountain | bar Berg (mountain); chg تاغ (mountain); grc ὄρος (mountain); hbo הַר (mountain); jv ꦒꦸꦤꦸꦁ (mountain); jv ꦉꦢꦶ (mountain); mnc ᠠᠯᡳᠨ (mountain); sk hora (mountain, (in the plural) the mountains); tok nena (hill) |
 | sheep.svg | A sheep | chg قوی (sheep); hbo שֶׂה (lamb); mnc ᡥᠣᠨᡳᠨ (sheep); tok soweli (animal) |
-| house.svg | A house | bar Haus (house); chg اوی (house); grc οἰκία (house); grc οἰκίδιον (a little house); hbo בַּיִת (house); jv ꦢꦊꦩ꧀ (house, home (honouring)); jv ꦒꦿꦶꦪ (house, home); jv ꦲꦺꦴꦩꦃ (house, home); mnc ᠪᠣᠣ (house, home; family); mr घर (house, home); sk dom (house, home); tok tomo (house) |
+| house.svg | A house | bar Haus (house); chg اوی (house); grc οἰκία (house); hbo בַּיִת (house); jv ꦢꦊꦩ꧀ (house, home (honouring)); jv ꦒꦿꦶꦪ (house, home); jv ꦲꦺꦴꦩꦃ (house, home); mnc ᠪᠣᠣ (house, home; family); mr घर (house, home); sk dom (house, home); tok tomo (house) |
 | bread.svg | A loaf of bread | bar Brot (bread); chg نان (bread); hbo אָכַל (to eat); jv ꦫꦺꦴꦠꦶ (bread); mnc ᡝᡶᡝᠨ (bread, cake (of steamed dough)); sk chlieb (bread); tok moku (eat) |
 | hand.svg | An open hand | hbo יָד (hand); jv ꦲꦱ꧀ꦠ (hand, arm (honouring)); jv ꦠꦔꦤ꧀ (hand, arm); mnc ᡤᠠᠯᠠ (hand, arm); tok luka (hand) |
 | sword.svg | A sword | hbo חֶרֶב (sword); tok utala (fight) |
