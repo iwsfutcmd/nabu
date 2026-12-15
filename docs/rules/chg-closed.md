@@ -20,10 +20,10 @@
 ## The track
 
 `courses/chg/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/chg/units/cf01.yaml` …
-`cf11.yaml`), 52 lessons and 278 sentences, no stories. Written by the track's generator (reference library:
-`nabu/notes/chg/closed`, `gen.py` and one spec per unit), which asks @nabu/core for every token's lexical form, its
-Arabic (each suffix's letters cut from the word as it spells) and its Schluessel reading, the main track's reading
-where it writes the same word (kel- for the rules' käl-).
+`cf11.yaml`), 52 lessons and 278 sentences, no stories. First written by a generator never kept in the reference
+library: the units are the source (#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit)
+asked @nabu/core for every token's lexical form, its Arabic (each suffix's letters cut from the word as it spells) and
+its Schluessel reading, the main track's reading where it writes the same word (kel- for the rules' käl-).
 
 | Unit | What it teaches | Schluessel |
 |---|---|---|

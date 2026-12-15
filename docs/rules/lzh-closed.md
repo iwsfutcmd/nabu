@@ -4,8 +4,9 @@
 - Sources: Pulleyblank, *Outline of Classical Chinese Grammar* (1995), cited by section and printed page; readings from
   Baxter & Sagart's *Old Chinese Reconstruction* (2015 list) by the row whose gloss matches the sense, Kroll's
   *Student's Dictionary of Classical and Medieval Chinese* (2017) where they lack it, literary Jyutping checked against
-  the Middle Chinese tone (as `nabu/notes/lzh/readings.md` does for the main track). Notes in the reference library
-  (`nabu/notes/lzh/closed`: the inventory, Pulleyblank's OCR). Facts only; no example of Pulleyblank's is copied.
+  the Middle Chinese tone (as `nabu/notes/lzh/readings.md` does for the main track). The track's own notes (the
+  inventory, Pulleyblank's OCR) were never kept in the reference library. Facts only; no example of Pulleyblank's is
+  copied.
 - Every sentence is drafted by an LLM and awaits a reviewer; the passages are public-domain texts as the received
   editions give them, to be checked against a printed edition.
 
@@ -24,10 +25,11 @@
 ## The track
 
 `courses/lzh/course.yaml` `tracks: [closed-first]`: eleven closed units (`courses/lzh/units/cf01.yaml` … `cf11.yaml`),
-53 lessons and 423 sentences (many short, since a sentence may bring in only one new word), no stories. Written by the
-track's generator (reference library: `nabu/notes/lzh/closed/track`: `gen.py`, one spec a unit, each token pinning its
-lexeme's Pinyin, Jyutping and Baxter; `check.py` checks a spec before a build; `wire.py` writes the track, the new
-lexemes and `closed`).
+53 lessons and 423 sentences (many short, since a sentence may bring in only one new word), no stories. First written by
+a generator never kept in the reference library: the units are the source (#121, 2026-12-15), edited directly. Its
+generator (`gen.py`, one spec a unit, each token pinning its lexeme's Pinyin, Jyutping and Baxter; `check.py` checked a
+spec before a build; `wire.py` wrote the track, the new lexemes and `closed`) is lost; pin a new token's three readings
+by hand, from the course's tokens of the same lexeme.
 
 | Unit | What it teaches |
 |---|---|
@@ -73,8 +75,9 @@ Zongyuan's 江雪. None is a passage the main track reads.
 
 ## The inventory
 
-Every closed lexeme with the unit and lesson of the track that introduces it (made by `inventory.py` in the
-generator's folder; the Pulleyblank column is filled for the lexemes the track added, whose notes cite him).
+Every closed lexeme with the unit and lesson of the track that introduces it (first made by the lost generator's
+`inventory.py`, kept by hand since; the Pulleyblank column is filled for the lexemes the track added, whose notes cite
+him).
 
 | Class | Lexeme | Written | Pinyin / Jyutping / Baxter | Gloss | Pulleyblank | Unit | Lesson |
 |---|---|---|---|---|---|---|---|

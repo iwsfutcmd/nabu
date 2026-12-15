@@ -18,11 +18,12 @@
 
 ## The track
 
-`courses/uz/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/uz/units/cf01.yaml` …
-`cf11.yaml`), 45 lessons and 233 sentences, no stories. Both orthographies (Latin and Cyrillic) are written from
-one line of lexemes by the track's generator (reference library: `nabu/notes/uz/closed`, `gen.py` and one spec per
-unit), which asks @nabu/core for every token's lexical form and cuts each suffix's letters from the word as each
-script spells it; a noun, name or pronoun with no case lexeme takes the nominative's zero.
+`courses/uz/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/uz/units/cf01.yaml` … `cf11.yaml`),
+45 lessons and 233 sentences, no stories. First written by a generator never kept in the reference library: the units
+are the source (#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit) wrote both
+orthographies (Latin and Cyrillic) from one line of lexemes and asked @nabu/core for every token's lexical form and cut
+each suffix's letters from the word as each script spells it; a noun, name or pronoun with no case lexeme took the
+nominative's zero.
 
 | Unit | What it teaches | Pages |
 |---|---|---|

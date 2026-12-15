@@ -794,34 +794,29 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   each token's pieces, spellings and vowel marks, over one spec a unit; then `nabu readings`); docs/rules/fa-closed.md lists
   every closed lexeme with Yousef's page and the unit that teaches it. Edit the units directly, or the spec and run
   the generator over every spec in order (introductions are counted across them).
-- apc's closed-first track: units/cf01-cf13 and cv01-cv08, by its generator (`nabu/notes/apc/closed`: `gen.py`, both
-  orthographies from one line of lexemes, Arabizi's proclitics apart; `run.sh` regenerates every spec from main's
-  vocalization.yaml); docs/rules/apc-closed.md lists every closed lexeme with Kline's page. Its tokens pin their own
+- The closed-first tracks of apc, chg, uz, hbo, sk, yue and lzh were first written by generators never kept in the
+  reference library (#121, 2026-12-15): their YAML is the source; edit it directly (as es's and mr's, below).
+- apc's closed-first track: units/cf01-cf13 and cv01-cv08, both orthographies from one line of lexemes, Arabizi's
+  proclitics apart; docs/rules/apc-closed.md lists every closed lexeme with Kline's page. Its tokens pin their own
   vowel marks for a word the main track writes, so no main-track clip goes stale.
-- chg's closed-first track: units/cf01-cf11 and cv01-cv08, by its generator (`nabu/notes/chg/closed`: `gen.py`, a
-  token's Arabic and its Schluessel reading from one form; a vocabulary unit names its passage, `story_from`, copied
-  as its story); docs/rules/chg-closed.md lists every closed lexeme with Schluessel's page.
-- uz's closed-first track: units/cf01-cf11 and cv01-cv08, by its generator (`nabu/notes/uz/closed`: `gen.py`, both
-  scripts from one line of lexemes, a missing case taken as `nom`; `run.sh` regenerates every spec and builds);
+- chg's closed-first track: units/cf01-cf11 and cv01-cv08, a vocabulary unit's story copied from a main-track
+  passage; docs/rules/chg-closed.md lists every closed lexeme with Schluessel's page.
+- uz's closed-first track: units/cf01-cf11 and cv01-cv08, both scripts from one line of lexemes;
   docs/rules/uz-closed.md lists every closed lexeme with Hancock-Parmer's and Sjoberg's pages. A token of a verb and
   -moq alone is its lemma (the citation cell its lexemes bring), which `lexeme.inflected-form` passes over.
-- hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01), by its generator
-  (`nabu/notes/hbo/closed`: `gen.py`, pointed text and letters from one line of lexemes, `!` for a pausal free form,
-  `-` for maqaf; readings the main track's for the same word, else nabu.audio.pointing's with its `READINGS`
-  corrections); docs/rules/hbo-closed.md lists every closed lexeme and the forms the rules do not give yet.
-- sk's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/sk/closed`: `gen.py`, tokens
-  listing lexemes with no surfaces, a pronoun's case as `ja@Dat,Sing`, `!` for its short form, `s=so` for a spelled
-  variant); docs/rules/sk-closed.md lists every closed lexeme with Mistrík's pages.
+- hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
+  main track's for the same word, else nabu.audio.pointing's, corrected where the rules err (REVIEW);
+  docs/rules/hbo-closed.md lists every closed lexeme and the forms the rules do not give yet.
+- sk's closed-first track: units/cf01-cf12 and cv01-cv08; docs/rules/sk-closed.md lists every closed lexeme with
+  Mistrík's pages.
 - es's closed-first track: units/cf01-cf13 and cv01-cv08, first written by a generator never kept in the library
   (`nabu/notes/es/closed` holds only a note): the YAML is the source (#106, #107, 2026-12-15); edit it directly.
   docs/rules/es-closed.md lists every closed lexeme (no grammar in the library: uncited). 2pl (vosotros) is `except`.
-- yue's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/yue/closed`: `gen.py` writes
-  the characters and each token's Jyutping, then `nabu jyutping`; its own lexemes' readings from lex-yue-closed.yaml,
-  since `nabu jyutping` rewrites a form no token writes yet from PyCantonese); docs/rules/yue-closed.md lists every
-  closed lexeme with M&Y's pages.
-- lzh's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a public-domain passage as its story), by its generator
-  (`nabu/notes/lzh/closed/track`: `gen.py` pins each token's three readings from the course's tokens or its lex-*.yaml,
-  `check.py` checks a spec, `wire.py` writes the track, lexemes and `closed`); docs/rules/lzh-closed.md lists every closed
+- yue's closed-first track: units/cf01-cf12 and cv01-cv08; after an edit run `nabu jyutping` as for every yue unit, and
+  check a lexeme no token wrote before (it takes that form's reading from PyCantonese); docs/rules/yue-closed.md lists
+  every closed lexeme with M&Y's pages.
+- lzh's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a public-domain passage as its story), each token
+  pinning its three readings as the course's tokens of the same lexeme do; docs/rules/lzh-closed.md lists every closed
   lexeme with Pulleyblank's sections. tok has no closed-first track: its whole lexicon is closed.
 - mnc's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's story), written with the main track
   by the course's generator (`nabu/notes/mnc/generator`: `gen.py` over one spec a unit, `cvspecs.py` writes the cv specs
