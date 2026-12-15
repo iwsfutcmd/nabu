@@ -3,8 +3,9 @@
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
 - Updated by [ADR 0052](0052-learner-claims.md): a learner's report also revises their own answer.
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this:
-  [0148](0148-projections-and-misses.md) (the judge sees a set of labels, not `WRONG`)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (a miss becomes a set of
+  labels; built 2026-11-22, ADR 0153: `WRONG` is read off the labels, the judge is still asked about `WRONG` alone, and
+  the labels it could overturn are held until it answers)
 
 ## Context
 

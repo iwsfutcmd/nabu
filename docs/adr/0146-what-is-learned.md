@@ -9,7 +9,7 @@
   building card may ask a regular form the course never writes); the learner-event schema (what a card
   displayed)
 - Builds on: [ADR 0145](0145-lexical-model.md) (the lexical model). Compatible with [ADR
-  0144](0144-read-first-then-write.md) (Proposed), whose "word" is a lexeme here.
+  0144](0144-read-first-then-write.md) (accepted 2026-11-22, not built), whose "word" is a lexeme here.
 
 ## Context
 

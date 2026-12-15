@@ -3,8 +3,8 @@
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-17
 - Amended: 2026-11-22 (a spelling card may have two options; the note at the end)
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this:
-  [0148](0148-projections-and-misses.md) (`soundAlike` becomes the profile's stated correspondences)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (`soundAlike` becomes the
+  profile's stated correspondences; built 2026-11-22, ADR 0153: `soundAlike` is gone)
 
 ## Context
 

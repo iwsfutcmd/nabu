@@ -4,8 +4,11 @@
 - Date: 2026-11-17
 - Amends: [0117](0117-pinned-readings-on-kc-forms.md) (where readings come from), [0087](0087-attic-greek.md)
   (grc's spelling check)
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0145](0145-lexical-model.md)
-  (a reading is a projection of a lexical form)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) (a reading is a projection of a lexical
+  form): built where a scheme's Latin orthography spells the reading from the form (chg's Schluessel, fa's and mr's
+  transcriptions, mnc's Möllendorff, jv's PUJL: still pinned on each token, and checked against the form,
+  `form.reading`) and for yue's Jyutping orthography, spelled from forms that pair each character with its Jyutping; not
+  built for hbo's Tiberian, grc's Attic, lzh's three layers or tok's lasina, still pinned by hand
 
 ## Context
 

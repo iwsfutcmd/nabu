@@ -2,8 +2,10 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this: [0145](0145-lexical-model.md)
-  (a word's marks are a projection of its lexical form)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20): [0145](0145-lexical-model.md) (a word's marks are a
+  projection of its lexical form): built as a check: a vocalized layer's `spell` writes each token's marks from its
+  lexical form and the compiler checks them against the vocalization (`form.unaccounted`); the vocalization files
+  still give the marks a bundle ships
 
 ## Context
 

@@ -5,9 +5,9 @@
 - Amends: [ADR 0148](0148-projections-and-misses.md) (the shape of the statement, which it left to the build;
   its "Done in one go" point 3; how a verdict is read off the labels; when the sound question is asked),
   [ADR 0146](0146-what-is-learned.md) (a spelling or reading leftover is no part id of its own)
-- Builds on: [ADR 0145](0145-lexical-model.md), [ADR 0147](0147-underspecification.md) (not built: the label scope waits
-  for it), [ADR 0149](0149-script-first.md) (not built: a correspondence that keeps coming back reopens
-  nothing yet)
+- Builds on: [ADR 0145](0145-lexical-model.md), [ADR 0147](0147-underspecification.md) (not built; the label scope it
+  waited for came instead with ADR 0175's speech levels, in jv alone), [ADR 0149](0149-script-first.md) (not built: a
+  correspondence that keeps coming back reopens nothing yet)
 
 ## Context
 
