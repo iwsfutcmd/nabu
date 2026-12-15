@@ -1179,6 +1179,9 @@ export interface NabuSchemaIndex {
   readonly MessageKey: MessageKey;
   readonly CatalogMessage: CatalogMessage;
   readonly OrthographyProfile: OrthographyProfile;
+  readonly Writing: Writing;
+  readonly PunctuationWriting: PunctuationWriting;
+  readonly WordJoin: WordJoin;
   readonly Policy: Policy;
   readonly UnicodeSetPattern: UnicodeSetPattern;
   readonly Segmentation: Segmentation;
@@ -6491,6 +6494,7 @@ export interface OrthographyProfile {
   readonly sound?: SoundSource;
   readonly stress?: Stress;
   readonly spell?: Spell1;
+  readonly writing?: Writing;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -7227,6 +7231,62 @@ export interface Spell1 {
    * None where the orthography writes the form as it is (its boundaries dropped).
    */
   readonly rules: readonly SpellRule[];
+}
+/**
+ * How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the profile's `wordMark`, else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Writing".
+ */
+export interface Writing {
+  /**
+   * What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself.
+   */
+  readonly punctuation?: readonly PunctuationWriting[];
+  /**
+   * What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches.
+   */
+  readonly joins?: readonly WordJoin[];
+}
+/**
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "PunctuationWriting".
+ */
+export interface PunctuationWriting {
+  /**
+   * The spec's marks this entry writes, each one character (`.?!`).
+   */
+  readonly marks: string;
+  /**
+   * Only after a word that ends in one of these characters (a join written after it left out).
+   */
+  readonly after?: string;
+  /**
+   * What the orthography writes for the mark: empty where it writes nothing (the word before pauses of itself).
+   */
+  readonly write: string;
+  /**
+   * Where the mark is written as nothing and a word follows: what is written at the end of the word before it.
+   */
+  readonly join?: string;
+}
+/**
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "WordJoin".
+ */
+export interface WordJoin {
+  /**
+   * A regular expression the word before must match (searched: anchor it with $).
+   */
+  readonly before: string;
+  /**
+   * A regular expression the next word must match (searched: anchor it with ^).
+   */
+  readonly after: string;
+  /**
+   * What is written at the end of the word before.
+   */
+  readonly insert: string;
 }
 /**
  * A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).
