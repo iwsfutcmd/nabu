@@ -1009,8 +1009,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   aksara is graded word by word (ADR 0174, `unitKind: "word"`): what the learner typed, run together or spaced, is cut
   into the closest accepted answer's words (core `cutIntoWords`), never by a dictionary; a slip is counted in code
   points (`typo.unit: code-points`). Show an answer again with `unitJoiner` (no spaces). Never write aksara by hand:
-  the generator spells it through core and checks it against the transliterator. The swara are Simplified's too (the
-  owner, 2026-12-14): a loan's or a name's vowel with no consonant before it is marked ˆ in its lexical form (as the
+  the generator spells it through core and checks it against the transliterator, which is only a check: the course's
+  aksara are its own (2026-12-15). A suffix's n written twice after a vowel (-ni after a prefix, -nana but after dak-
+  or kok-) is `rule:jv-suffix-pasangan`, ː in the form, which jv-Java writes as a second na and jv-Latn leaves out;
+  -kaké's k after a vowel is written twice by jv-Java's `spell`. The swara are Simplified's too (the owner, 2026-12-14):
+  a loan's or a name's vowel with no consonant before it is marked ˆ in its lexical form (as the
   owner's transforms read it: ˆInggris ꦆꦁꦒꦿꦶꦱ꧀), which jv-Latn leaves out; a Javanese word keeps ha.
 - Speech levels (ADR 0175): the four are language.yaml's `registers` (ngoko-lugu, ngoko-alus, krama-lugu,
   krama-alus); a lexeme's `Polite` (Infm, Form, Elev, Humb) says where it is said (`scopes`), a bound lexeme's

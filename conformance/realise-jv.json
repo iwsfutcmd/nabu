@@ -2620,7 +2620,7 @@
      "inflected": true
     }
    },
-   "note": "u13: Aku nukokaké adhiku buku. tuku + -aké, merged by the rules: the nasal even on a verb whose active is bare; u becomes o before -kaké's k (rule jv-suffix-vowel|u; Horne 1961, § 13)."
+   "note": "u13: Aku nukokaké adhiku buku. tuku + -aké, merged by the rules: the nasal even on a verb whose active is bare; u becomes o before -kaké's k (rule jv-suffix-vowel|u; Horne 1961, § 13). -kaké after a vowel: its k twice. KAJ 2021, pp. 54-55 writes a k there with ha (ꦏ꧀ꦲ); the course writes it twice, the owner's choice (December 2026), as transliterasi-jawa does."
   },
   {
    "id": "realise/jv/derived/ake/di",
@@ -2857,7 +2857,7 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "nunggo+ni",
+     "form": "nunggo+nːi",
      "status": "given",
      "steps": [
       {
@@ -2867,6 +2867,10 @@
       {
        "rule": "rule:jv-nasal",
        "branch": "t"
+      },
+      {
+       "rule": "rule:jv-suffix-pasangan",
+       "branch": "i"
       }
      ],
      "allomorphs": [
@@ -2880,7 +2884,7 @@
      "inflected": true
     }
    },
-   "note": "u13: Aku nunggoni kowé ing pasar. tunggu + -i: -ni after a vowel, u becomes o before it."
+   "note": "u13: Aku nunggoni kowé ing pasar. tunggu + -i: -ni after a vowel, u becomes o before it; with a prefix the aksara write its n twice (rule jv-suffix-pasangan|i; KAJ 2021, p. 46)."
   },
   {
    "id": "realise/jv/derived/i/after-consonant",
@@ -3094,9 +3098,14 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "dak+kandha+ni",
+     "form": "dak+kandha+nːi",
      "status": "given",
-     "steps": [],
+     "steps": [
+      {
+       "rule": "rule:jv-suffix-pasangan",
+       "branch": "i"
+      }
+     ],
      "allomorphs": [
       "lexeme:dak|before.with=lexeme:i",
       "lexeme:i|after.endsIn={V}"
@@ -3123,7 +3132,7 @@
      "inflected": true
     }
    },
-   "note": "u15 (a gate): Ibu dakkandhani."
+   "note": "u15 (a gate): Ibu dakkandhani. -ni after a prefix: its n twice (rule jv-suffix-pasangan|i; KAJ 2021, p. 46)."
   },
   {
    "id": "realise/jv/derived/ake/kok",
@@ -3412,7 +3421,7 @@
      "inflected": true
     }
    },
-   "note": "u15 (a gate): Tas sampéyan kula bektakaken. Krama's passive after the doer's word: the bare verb (Horne 1961, § 10)."
+   "note": "u15 (a gate): Tas sampéyan kula bektakaken. Krama's passive after the doer's word: the bare verb (Horne 1961, § 10). -kaken after a vowel: its k twice. KAJ 2021, pp. 54-55 writes a k there with ha (ꦏ꧀ꦲ); the course writes it twice, the owner's choice (December 2026), as transliterasi-jawa does."
   },
   {
    "id": "realise/jv/derived/i/after-h",
@@ -3472,12 +3481,16 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "mirsa+ni",
+     "form": "mirsa+nːi",
      "status": "given",
      "steps": [
       {
        "rule": "rule:jv-nasal",
        "branch": "p"
+      },
+      {
+       "rule": "rule:jv-suffix-pasangan",
+       "branch": "i"
       }
      ],
      "allomorphs": [
@@ -3500,7 +3513,183 @@
      "inflected": true
     }
    },
-   "note": "pirsa + -i, krama inggil's see (u13's lexicon; not in a sentence yet)."
+   "note": "pirsa + -i, krama inggil's see, a word of its own (ADR 0170): with the active's nasal its n is written twice too (rule jv-suffix-pasangan|i)."
+  },
+  {
+   "id": "realise/jv/derived/i/krama-inggil-di",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:mirsani",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "di+pirsa+nːi",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-suffix-pasangan",
+       "branch": "i"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:di|else"
+     ],
+     "feats": {
+      "Polite": "Elev",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u15: the passive of the word of its own takes di- before its stem, and -ni after it is written twice as after any prefix (rule jv-suffix-pasangan|i)."
+  },
+  {
+   "id": "realise/jv/derived/i/av-a",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:kandha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:i"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ngandha+nːi",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "k"
+      },
+      {
+       "rule": "rule:jv-suffix-pasangan",
+       "branch": "i"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|before.with=lexeme:i",
+      "lexeme:i|after.endsIn={V}"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u13: ngandhani. The active's nasal is a prefix: -ni written twice (rule jv-suffix-pasangan|i; KAJ 2021, p. 46: nyukani, nglakoni)."
+  },
+  {
+   "id": "realise/jv/derived/i/di-a",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:di"
+     },
+     {
+      "lexeme": "lexeme:teka",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:i"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "di+teka+nːi",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-suffix-pasangan",
+       "branch": "i"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:di|before.with=lexeme:i",
+      "lexeme:i|after.endsIn={V}"
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:di",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:teka",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:i",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u15 (a gate): Budi ditekani kancaku. di- and -ni (KAJ 2021, p. 46: ditampani)."
+  },
+  {
+   "id": "realise/jv/derived/i/no-prefix",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pass.kr"
+     },
+     {
+      "lexeme": "lexeme:mirsani",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "pirsa+ni",
+     "status": "given",
+     "steps": [],
+     "allomorphs": [
+      "lexeme:pass.kr|else"
+     ],
+     "feats": {
+      "Polite": "Elev",
+      "Voice": "Pass"
+     }
+    }
+   },
+   "note": "Krama's passive by a person writes no prefix (kula pirsani): -ni once (KAJ 2021, p. 46 asks a prefix for the second na). Not in a sentence yet."
   },
   {
    "id": "realise/jv/derived/an/after-consonant",
@@ -3922,7 +4111,7 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "tunggo+nana",
+     "form": "tunggo+nːana",
      "status": "given",
      "steps": [
       {
@@ -3932,6 +4121,10 @@
       {
        "rule": "rule:jv-suffix-vowel",
        "branch": "u"
+      },
+      {
+       "rule": "rule:jv-suffix-pasangan",
+       "branch": "ana"
       }
      ],
      "allomorphs": [
@@ -3946,7 +4139,147 @@
      "inflected": true
     }
    },
-   "note": "u14: Bocahé tunggonana! A verb in -ni commands in -nana (rule jv-imperative|loc-v)."
+   "note": "u14: Bocahé tunggonana! A verb in -ni commands in -nana (rule jv-imperative|loc-v), its n written twice (rule jv-suffix-pasangan|ana; KAJ 2021, pp. 52-53: tambanana)."
+  },
+  {
+   "id": "realise/jv/imp/passive-i-a",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:teka",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:i"
+     },
+     {
+      "lexeme": "lexeme:imp.pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "teka+nːana",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-imperative",
+       "branch": "loc-v"
+      },
+      {
+       "rule": "rule:jv-suffix-pasangan",
+       "branch": "ana"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:i|after.endsIn={V}",
+      "lexeme:imp.pass|after.with=lexeme:i"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Mood": "Imp",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cv13: tekanana. -nana after a vowel: its n twice (rule jv-suffix-pasangan|ana)."
+  },
+  {
+   "id": "realise/jv/imp/passive-i-closed",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:takon",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:i"
+     },
+     {
+      "lexeme": "lexeme:imp.pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "takon+ana",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-imperative",
+       "branch": "loc"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:i|else",
+      "lexeme:imp.pass|after.with=lexeme:i"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Mood": "Imp",
+      "Voice": "Pass"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u15 (a gate): -ana after a consonant: the root's last consonant twice, as before any suffix that begins with a vowel."
+  },
+  {
+   "id": "realise/jv/irr/loc-dak",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dak"
+     },
+     {
+      "lexeme": "lexeme:teka",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:i"
+     },
+     {
+      "lexeme": "lexeme:irr"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dak+teka+nana",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-imperative",
+       "branch": "loc-v"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:dak|before.with=lexeme:i",
+      "lexeme:i|after.endsIn={V}"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass",
+      "Person": "1",
+      "Mood": "Irr"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-nana with dak- or kok- is written once (KAJ 2021, pp. 68-69: dakcritanana, kotampanana; rule jv-suffix-pasangan, notWith). Not in a sentence yet."
   },
   {
    "id": "realise/jv/imp/passive-i-consonant",

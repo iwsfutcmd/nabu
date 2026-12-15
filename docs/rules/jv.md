@@ -38,12 +38,15 @@ ng one sound each; e alone the pepet (sega), é and è the two mid vowels. `+` j
 cited in the active voice is stored as its base (`form: pangan`) with `citation: {Voice: Act}`: its lemma is what the
 nasal prefix makes of it (mangan). language.yaml's `notation` names the vowels V `[aeéèiou]` and the consonants C.
 
-- **jv-Latn/pujl** writes the form as it is, its boundaries dropped (`spell` with no rules). Its `sound` states one
+- **jv-Latn/pujl** writes the form as it is, its boundaries dropped, and the ˆ and ː that only aksara write with them. Its `sound` states one
   correspondence (a and o at a word's end both say [ɔ], `fixed`: sega, never sego) and its marks policy requires
   the accents of é and è (the owner, 2026-12-13; as es, ADR 0148): one left out, added or traded is another vowel.
-- **jv-Java/simplified** (`spell`, 26 rules): a capital is lower-cased (the script has none); a doubled word's
+- **jv-Java/simplified** (`spell`, 30 rules): a capital is lower-cased (the script has none); a doubled word's
   halves are each spelled and written together; the root's last consonant is written twice before a suffix that begins
-  with a vowel (KAJ pp. 39-51: omahé ꦲꦺꦴꦩꦃꦲꦺ, tulisan ꦠꦸꦭꦶꦱ꧀ꦱꦤ꧀; ng twice as nga, never ga); -a after a vowel is ha; a
+  with a vowel (KAJ pp. 39-51: omahé ꦲꦺꦴꦩꦃꦲꦺ, tulisan ꦠꦸꦭꦶꦱ꧀ꦱꦤ꧀; ng twice as nga, never ga); the n a form marks ː is
+  written twice (rule:jv-suffix-pasangan, below: ngandhani ꦔꦤ꧀ꦝꦤ꧀ꦤꦶ, tekanana ꦠꦼꦏꦤ꧀ꦤꦤ), and so is the k of -kaké and
+  -kaken after a vowel (macakaké ꦩꦕꦏ꧀ꦏꦏꦺ: the owner's choice, December 2026, as transliterasi-jawa writes it; KAJ
+  mostly writes ꦏ꧀ꦲ there, pp. 54-55); -a after a vowel is ha; a
   vowel that begins a word is ha (aku ꦲꦏꦸ), and so is a nasal before a stop there (ndadi ꦲꦤ꧀ꦢꦢꦶ); vowels in a row are
   joined by ha after a and the pepet, ya after i é è, wa after u o (kaé ꦏꦲꦺ, keombé ꦏꦼꦲꦺꦴꦩ꧀ꦧꦺ); each consonant is its letter (f, v and z with cecak telu);
   re is keret after a consonant and pa cerek elsewhere, le la with pepet after one and nga lelet elsewhere; h, r and ng
@@ -119,6 +122,15 @@ the rules read them, each with its condition.
   is its own command (lunga!). On a derived verb `rule:jv-imperative` rewrites the suffixes together: -i + -a or -en is
   -ana, -ni + it -nana (kirimana, tunggonana); -aké + it -na, -kaké + it -kna (tulisna, tukokna, wacakna). In aksara,
   -a after u is wa (tukua ꦠꦸꦏꦸꦮ, as the transliterator writes it) and after a ha.
+- **The n of a suffix written twice** (`rule:jv-suffix-pasangan`, 2026-12-15): Simplified aksara write the n of -i
+  after a vowel twice in a word with a prefix (KAJ 2021, p. 46: the active's nasal, di-, dak-, kok-, dipun-, ka-, ke-,
+  -in-; nunggoni ꦤꦸꦁꦒꦺꦴꦤ꧀ꦤꦶ, ditekani ꦢꦶꦠꦼꦏꦤ꧀ꦤꦶ, mirsani ꦩꦶꦂꦱꦤ꧀ꦤꦶ), and the n of -nana in every word but one with
+  dak- or kok- (pp. 52-53, 68-69: tunggonana ꦠꦸꦁꦒꦺꦴꦤ꧀ꦤꦤ; dakcritanana, a condition's `notWith`). A word-level
+  rewrite marks the n with ː (U+02D0), which jv-Latn/pujl leaves out: Latin, the sound and the clips are unchanged.
+  It is a rewrite, not an allomorph of `i`, so that a word of its own (mirsani, nyukani: ADR 0170) takes it from the
+  prefix of the token it stands in. Krama's passive by a person writes no prefix (kula pirsani ꦥꦶꦂꦱꦤꦶ). -né, -nipun
+  and -nen after a vowel are written once (regané, tatanen: p. 46). The course's aksara are its own: transliterasi-jawa
+  is a check the generator runs, never their source. REVIEW.
 - No other rule: Javanese marks no person, number, tense or gender on a word; aspect and tense are words (wis, lagi,
   arep; sampun, saweg, badhé), and so are plural and number (akèh, kathah; a doubled noun).
 

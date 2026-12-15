@@ -2095,6 +2095,13 @@ class Condition(BaseModel):
             min_length=1,
         ),
     ] = None
+    notWith: Annotated[
+        list[LexemeId] | None,
+        Field(
+            description="Of an allomorph or a rewrite: the token writes none of these lexemes (jv's -nana is written with pasangan na but after dak- and kok-: KAJ 2021, pp. 52-53).",
+            min_length=1,
+        ),
+    ] = None
     own: Annotated[
         UdFeatures | None,
         Field(

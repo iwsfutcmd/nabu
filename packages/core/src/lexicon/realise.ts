@@ -734,6 +734,7 @@ const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
 const conditionHolds = (lang: CompiledLanguage, when: Condition | undefined, lexeme: Lexeme, cell: UdFeatures, blocking: boolean, context: readonly string[] = [], present?: ReadonlySet<string>): boolean => {
   if (when === undefined) return true;
   if (when.with !== undefined && (present === undefined || !when.with.every((id) => present.has(lexemeId(id))))) return false;
+  if (when.notWith !== undefined && present !== undefined && when.notWith.some((id) => present.has(lexemeId(id)))) return false;
   if (when.context !== undefined && !context.includes(when.context)) return false;
   if (when.pos !== undefined && lexeme.pos !== when.pos) return false;
   if (when.feats !== undefined && !hasValues(cell, when.feats)) return false;
@@ -1214,6 +1215,7 @@ const contextHolds = (lang: CompiledLanguage, c: Condition, beside: readonly Uni
   if (c.own !== undefined && (subject === undefined || !hasValues(lang.own.get(subject.id) ?? subject.feats ?? {}, c.own))) return false;
   if (c.feats !== undefined && (base === undefined || !hasValues(base.cell, c.feats))) return false;
   if (c.with !== undefined && (base?.lexemes === undefined || !c.with.every((id) => base.lexemes?.has(lexemeId(id)) === true))) return false;
+  if (c.notWith !== undefined && base?.lexemes !== undefined && c.notWith.some((id) => base.lexemes?.has(lexemeId(id)) === true)) return false;
   return c.context === undefined;
 };
 

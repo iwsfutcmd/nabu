@@ -101,6 +101,11 @@ spell:
     - { find: "ngg", before: "\\+(an|ané|é|è|e|i|a|aké|aken|ipun|ana|en)(\\+|=|$)", to: "ngng" }
     # -a after a: ha (bisaa ꦧꦶꦱꦲ); after another vowel it is ya or wa, as vowels in a row are (tukua ꦠꦸꦏꦸꦮ).
     - { find: "\\+a", after: "a", before: "(\\+|=|$)", to: "ha" }
+    # The n of -ni and -nana twice where the form marks it (ː: rule:jv-suffix-pasangan; KAJ pp. 46, 52-53: ngandhani
+    # ꦔꦤ꧀ꦝꦤ꧀ꦤꦶ, tekanana ꦠꦼꦏꦤ꧀ꦤꦤ), and the k of -kaké and -kaken after a vowel (the owner's choice, December 2026, as
+    # transliterasi-jawa writes it: KAJ mostly writes ꦏ꧀ꦲ, once ꦏ꧀ꦏ, nglintokaken; macakaké ꦩꦕꦏ꧀ꦏꦏꦺ).
+    - { find: "n\u02D0", to: "nn" }
+    - { find: "\\+k", after: "{V}", before: "ak(é|en)(\\+|=|$)", to: "+kk" }
     - { find: "[\\+=]", to: "" }
     # A swara where the form asks for one (ˆ: a loan's or a name's vowel with no consonant before it).
     - { find: "ˆ[aeéèiou]", map: { "ˆa": ꦄ, "ˆe": ꦄꦼ, "ˆé": ꦌ, "ˆè": ꦌ, "ˆi": ꦆ, "ˆo": ꦎ, "ˆu": ꦈ } }

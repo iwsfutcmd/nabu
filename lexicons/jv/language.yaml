@@ -120,6 +120,10 @@ rules:
   name: {en: 'a command after -i or -aké'}
   branches: {loc: {en: '-ana after -i (tulisana)'}, loc-v: {en: '-nana after -ni (balènana)'}, caus: {en: '-na after -aké (tulisna)'}, caus-v: {en: '-kna after -kaké (tukokna, gawèkna)'}}
   notes: {en: 'A command''s -a or -en on a verb in -i is -ana, on one in -aké -na (Horne § 19.3, 19.4). REVIEW.'}
+- id: 'rule:jv-suffix-pasangan'
+  name: {en: 'the n of -ni and -nana written twice in aksara'}
+  branches: {i: {en: 'pasangan na in -ni after a prefix (nunggoni, ditekani)'}, ana: {en: 'pasangan na in -nana, but after dak- or kok- (tekanana, dakcritanana)'}}
+  notes: {en: 'Simplified aksara write the n of -i after a vowel twice in a word with a prefix (ꦔꦤ꧀ꦝꦤ꧀ꦤꦶ ngandhani, ꦢꦶꦠꦼꦏꦤ꧀ꦤꦶ ditekani), and the n of -nana in every word but one with dak- or kok- (ꦠꦼꦏꦤ꧀ꦤꦤ tekanana): KAJ 2021, pp. 46, 52-53. The form marks it with ː (U+02D0), which jv-Java/simplified writes as a second na and jv-Latn/pujl leaves out: Latin and the sound are unchanged. -né, -nipun and -nen after a vowel are written once (regané, tatanen: p. 46). REVIEW.'}
 - id: 'rule:jv-infix'
   name: {en: '-in- after the first consonant'}
   branches: {h: {en: 'after dh or th (dhinahar)'}, c: {en: 'after the first consonant (tinulis, ginawé)'}}
@@ -158,3 +162,12 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:jv-nasal', branch: d, find: 'N', before: ['+d', '+j'], to: 'n'}
 - {id: 'rule:jv-nasal', branch: g, find: 'N', before: ['+g', '+{V}', '+l', '+r'], to: 'ng'}
 - {id: 'rule:jv-nasal', branch: m, find: 'N', before: ['+m', '+n'], to: ''}
+- {id: 'rule:jv-suffix-pasangan', branch: i, find: '+ni', before: '#', to: "+n\u02D0i", when: {with: ['lexeme:av']}}
+- {id: 'rule:jv-suffix-pasangan', branch: i, find: '+ni', before: '#', to: "+n\u02D0i", when: {with: ['lexeme:di']}}
+- {id: 'rule:jv-suffix-pasangan', branch: i, find: '+ni', before: '#', to: "+n\u02D0i", when: {with: ['lexeme:dak']}}
+- {id: 'rule:jv-suffix-pasangan', branch: i, find: '+ni', before: '#', to: "+n\u02D0i", when: {with: ['lexeme:kok']}}
+- {id: 'rule:jv-suffix-pasangan', branch: i, find: '+ni', before: '#', to: "+n\u02D0i", when: {with: ['lexeme:dipun']}}
+- {id: 'rule:jv-suffix-pasangan', branch: i, find: '+ni', before: '#', to: "+n\u02D0i", when: {with: ['lexeme:ka']}}
+- {id: 'rule:jv-suffix-pasangan', branch: i, find: '+ni', before: '#', to: "+n\u02D0i", when: {with: ['lexeme:ke']}}
+- {id: 'rule:jv-suffix-pasangan', branch: i, find: '+ni', before: '#', to: "+n\u02D0i", when: {with: ['lexeme:in']}}
+- {id: 'rule:jv-suffix-pasangan', branch: ana, find: '+nana', before: '#', to: "+n\u02D0ana", when: {notWith: ['lexeme:dak', 'lexeme:kok']}}

@@ -55,11 +55,13 @@ input:
   extraKeys: ["é", "è"]
 layout: { vertical: none }
 # A lexical form is written in PUJL's letters (lexicons/jv/language.yaml): this orthography writes it as it is, its
-# boundaries dropped, and the ˆ that asks aksara for a swara (Inggris, maaf) with them.
+# boundaries dropped, and the ˆ that asks aksara for a swara (Inggris, maaf) and the ː that asks for a pasangan with them.
 spell:
   from: lexical
   rules:
     - { find: "ˆ", to: "" }
+    # ː: aksara write the consonant before it twice (lexicons/jv/language.yaml, rule:jv-suffix-pasangan); Latin once.
+    - { find: "\u02D0", to: "" }
 # What the speech service scores (ADR 0116). REVIEW: per-language choices, to revisit with recorded learners.
 # Nothing yet: Whisper's Javanese is too weak to grade a learner by (it failed the course's own clips, ADR 0174), and
 # eSpeak NG has no Javanese. Its Indonesian reads PUJL's letters near enough to time the clips' words by forced

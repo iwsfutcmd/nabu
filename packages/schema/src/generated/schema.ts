@@ -4139,6 +4139,12 @@ export interface Condition {
    * @minItems 1
    */
   readonly with?: readonly LexemeId[];
+  /**
+   * Of an allomorph or a rewrite: the token writes none of these lexemes (jv's -nana is written with pasangan na but after dak- and kok-: KAJ 2021, pp. 52-53).
+   *
+   * @minItems 1
+   */
+  readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures10;
   readonly context?: Slug5;
 }
@@ -4220,6 +4226,12 @@ export interface Condition1 {
    * @minItems 1
    */
   readonly with?: readonly LexemeId[];
+  /**
+   * Of an allomorph or a rewrite: the token writes none of these lexemes (jv's -nana is written with pasangan na but after dak- and kok-: KAJ 2021, pp. 52-53).
+   *
+   * @minItems 1
+   */
+  readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures10;
   readonly context?: Slug5;
 }
@@ -4257,6 +4269,12 @@ export interface Condition2 {
    * @minItems 1
    */
   readonly with?: readonly LexemeId[];
+  /**
+   * Of an allomorph or a rewrite: the token writes none of these lexemes (jv's -nana is written with pasangan na but after dak- and kok-: KAJ 2021, pp. 52-53).
+   *
+   * @minItems 1
+   */
+  readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures10;
   readonly context?: Slug5;
 }
@@ -4827,6 +4845,12 @@ export interface Condition3 {
    * @minItems 1
    */
   readonly with?: readonly LexemeId[];
+  /**
+   * Of an allomorph or a rewrite: the token writes none of these lexemes (jv's -nana is written with pasangan na but after dak- and kok-: KAJ 2021, pp. 52-53).
+   *
+   * @minItems 1
+   */
+  readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures10;
   readonly context?: Slug5;
 }
