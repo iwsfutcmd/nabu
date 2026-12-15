@@ -44,7 +44,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - cd pipeline && uv run nabu build ../courses/<id>   # write the bundle to dist/<id>; `uv run nabu lints` lists lints
 - pnpm bundles                     # rebuild apps/web/public/bundles (committed; CI fails if stale)
 - pnpm test:e2e                    # lesson per course by keyboard and touch, IME composition, axe
-- pnpm license-check               # what ships (web, API, mobile) has only allowed licenses (packages/lint/src/licenses.ts)
+- pnpm license-check               # what ships (web, API, mobile, the speech image's Python, fonts) has only allowed licenses
+- pnpm fonts                        # build derived fonts from packages/ui/src/fonts/manifest.json (ADR 0151; never committed)
 - pnpm check:catalogs              # every UI catalog in packages/i18n/messages passes the catalog check (ADR 0070)
 
 ## Phase 0–1 notes (see docs/adr/0013–0026)
@@ -713,7 +714,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   only: `fade: by-facet`, ADR 0131's amendment of 2026-11-23); Latin tokens pin it too: it is what the voices say,
   as eSpeak NG phonemes (nabu/audio/toki_pona.py). After a sentence changes, `nabu audio generate ../courses/tok`.
   The voice is iffy (ADR 0091): no listening exercises, clips only where the text is shown.
-- The font (sitelen seli kiwen juniko, OFL) is in packages/ui/src/fonts; its README says how it was subset.
+- The font (sitelen seli kiwen juniko, OFL) is built, never committed: packages/ui/src/fonts/manifest.json pins its
+  upstream and subset, `pnpm fonts` writes it (ADR 0151).
 - Toki Pona marks no person: no `persons` tags. English accept sets give I/we, she/he/they/it and the tenses.
 - Toki Pona accept sets (ADR 0085; kinds in ADR 0086): mi or mi mute li for we, ona (mute) li for they, jan mije or
   mije, mama or mama meli/mije, X ala X or anu seme, tenpo pini/kama la or none, kule + colour, ali for ale.
@@ -1170,7 +1172,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 20 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 21 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1553,7 +1555,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `EXPECTED_WARNINGS`) and writes each bundle lexeme's `leftovers`. Never a list of sound-alike letters or open vowels
   in code, and never the matching in Python.
 - A grade carries `labels` (worst first: lexical, grammatical, regularised, scope, order, phonemic, orthographic,
-  slip; regularised is defined and never produced yet; scope is a typed word of the same concept said in another
+  slip; regularised is a form the regular rule builds where the word has its own, the bundle lexeme's `regularised`; scope is a typed word of the same concept said in another
   level, jv nedha for dhahar, ADR 0175) and `correspondences`; each pair of its alignment carries its own. The order
   (match/grade.ts): the profile's policies and free correspondences; then the slip, unless the two say the same by a
   fixed correspondence or the typed word is another form of the word or another lexeme's (`Spellings.lexemes`: decided
