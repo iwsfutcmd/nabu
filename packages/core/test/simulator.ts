@@ -108,6 +108,8 @@ export interface Result {
   readonly predicted: number;
   readonly templates: Readonly<Record<string, number>>;
   readonly byMode: Readonly<Record<string, { n: number; ok: number; p: number }>>;
+  /** The days the learner kept at it: `days`, or fewer where `until` held first. */
+  readonly days: number;
 }
 
 export interface SimulationOptions {
@@ -135,6 +137,8 @@ export interface SimulationOptions {
    * every later draw (each part's difficulty, each answer) is the same as without it.
    */
   readonly spread?: number;
+  /** Stops at the end of the first day after which this holds of the learner's state: a check that needs only a start. */
+  readonly until?: (state: LearnerState) => boolean;
 }
 
 /** How far learners of one nominal ability differ in their true ability (θ = ability + ABILITY_SD · z). */
@@ -169,7 +173,9 @@ export const simulate = (
   const byMode: Record<string, { n: number; ok: number; p: number }> = {};
   const start = Date.parse("2026-01-01T00:00:00Z");
   const hours = options.hours ?? [9, 19];
-  for (let day = 0; day < (options.days ?? 30); day++) {
+  let day = 0;
+  for (; day < (options.days ?? 30); day++) {
+    if (day > 0 && options.until?.(state) === true) break;
     for (const [slot, hour] of hours.entries()) {
       let clock = start + day * DAY + hour * 3_600_000;
       const iso = (): string => new Date(clock).toISOString();
@@ -223,5 +229,5 @@ export const simulate = (
       apply(events.completed(request.mode, request.mode === "lesson" ? request.node : undefined, { exercises: p.exercises.length, correctFirstTry: firstRight, retries }));
     }
   }
-  return { firstTries, correct, sessions, lessons, predicted, templates, byMode };
+  return { firstTries, correct, sessions, lessons, predicted, templates, byMode, days: day };
 };
