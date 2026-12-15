@@ -218,8 +218,10 @@ Every line is REVIEW (the owner was asleep; these are the session's choices).
   number; a verb or an auxiliary a form (VerbForm); a tense then a person (`pres`, `fut`); an agreeing word's
   masculine an animacy. A pronoun requires its case (issue #17, 2026-12-15: it merges its case alone, `nom` … `ins`,
   its number its own, stored or chosen: on, ona, ono; the owner, 2026-12-08), so the reflexive sa lists `acc` and si
-  `dat` (66 tokens); a numeral requires nothing (most never change); `by` requires its mood; jej, ich and jeho (her,
-  their, his), Veľká noc and Štedrý večer require nothing (the course writes them as they are).
+  `dat` (66 tokens: Mistrík p. 56 gives sa as the reflexive's short genitive and accusative, si its short dative; issue
+  #106 confirmed it); a numeral requires nothing (most never change); `by` requires its mood; jej, ich and jeho (her,
+  their, his: the third person's possessive shows no gender or case concordance, Mistrík p. 57), Veľká noc and Štedrý
+  večer require nothing (the course writes them as they are).
 - **A case and a number are one ending** (fusional: Mistrík's tables), twelve lexemes `nom.sg` … `ins.pl`, each with its
   allomorphs by declension: a passive participle's and an adjective's by gender and animacy (hard, soft, short, the
   comparative's soft endings), a surname's (Tajovský, Tóthová), a noun's by its own gender and animacy, its lemma's
@@ -287,7 +289,7 @@ Every line is REVIEW (the owner was asleep; these are the session's choices).
 6. The pronouns still choosing (above): since 2026-12-08 they merge their case (`nom` … `ins`), the owner's ruling.
 7. `poď`'s class `imperative-only`; `by`'s `requires: [Mood]` and the -l form's need for an aspect (by has none);
    Veľká noc, Štedrý večer, jej, ich and jeho never inflecting (`requires: []`); sa as accusative and si as dative
-   (#17).
+   (#17; jej, ich, jeho, sa and si confirmed against Mistrík pp. 56-57 in #106).
 8. The new regularised forms (Tatra, Vianoca, peniazy, poďol).
 
 ## Phrases as tuples (2026-12-15, issue #18)

@@ -66,7 +66,10 @@ order the rules read them, each with its condition.
   the noun it qualifies, and its forms are listed (-ची, -चे, -च्या). Since 2026-12-15 (issue #17) the agreement is
   merged, never chosen: the token lists a gender zero and `dir.sg` or `dir.pl` after -चा (गणपतीची: गणपती + obl.sg +
   चा + f + dir.sg), or `obl` before a postposition (त्याच्याकडे); the zeros merge onto -चा, a word of its own in the
-  token (core's `tokenHosts`), and -चा requires a case. The gender zeros and `obl` name ADP among their hosts (REVIEW).
+  token (core's `tokenHosts`), and -चा requires a case. The gender zeros and `obl` name ADP among their hosts: Dhongade &
+  Wali (2009) gloss -c- as a bound adposition that declines, taking the gender and number of the possessed noun (p. 114),
+  and oblique before a postposition (p. 44) or before another possessive's oblique (p. 115); confirmed in issue #106
+  (the course's own: गणपतीची पूजा, अमितचा भाऊ, त्याच्याकडे).
 - **A token lists its postposition with its own surface**, and its base with the letters before it (घरात: घरा + त,
   the oblique's `obl.sg` merged into the base with none), as apc lists its suffix pronouns (بيت + ك). A
   postposition so written stays a lexeme of the token, never folded into its base: a form question tells तिला from

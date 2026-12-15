@@ -185,8 +185,12 @@ choices).
   afn, mitn, with its case, gender and number; 16). A token has one base, and they are not it. Since 2026-12-15
   (issue #17) they merge too: a bound lexeme the base's word cannot take merges onto the word of its own it is written
   beside (core `realiseToken`, `tokenHosts`), so geat's lists `es.it` + `nom` and afn `der` + `ms` + `dat`|`acc`. A
-  pronoun requires its case (`PRON: [Case]`): des, wer, eppes take `nom`, wos and nix `acc` (every
-  one the course writes is an object; 61 tokens, REVIEW).
+  pronoun requires its case (`PRON: [Case]`): des, wer, eppes take `nom`, wos and nix `acc` (61 tokens).
+  Issue #106 checked each token's clause: des, wer and eppes are every time the subject or the predicate of isch,
+  bin, koschtet or tat … gfolln (nominative); wos and nix are every time the object (Wos trinksch du?, Sie hot nix
+  gsogt), Nix answering Wos mochsch du? as its object (accusative). The forms say nothing of it: Bavarian keeps the
+  nominative, the dative and the accusative, and the neuter's nominative and accusative are one form (Weiß 1998,
+  pp. 46-47), so the case is the clause's, as a noun's is.
 - **What ships**: the units are byte-identical; the lexicon changed. NOUN lost its accusative and dative singular
   cells and PROPN all its cells: a cell that only zeros stand in says nothing (core's strict paradigm, as apc's), and
   a bar noun's case is a zero (the paradigm is its number now: Kind, Kinder). DET gained the dative feminine and the
@@ -213,6 +217,7 @@ choices).
    the alternative is a portmanteau per case (an article's an is ms + acc there).
 6. olle's class `plural-det`, and its regularised masculine singular.
 7. The clitic 's and the article's n in fused tokens merge their values onto themselves, within the token (#17).
+   The cases of des, wer, eppes (nom), wos and nix (acc) were checked clause by clause in #106 (Weiß pp. 46-47).
 
 ## Irregulars to a minimum (2026-12-08)
 
