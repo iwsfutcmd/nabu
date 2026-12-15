@@ -6,7 +6,8 @@
 - Built (§9, steps 1 to 4, 2026-12-10 to 2026-12-13): `nabu gates`; gate sentences compiled and analysed (bundle
   formats 14 and 15, `gate.missing`, `gate.circular`); core's standings and gate cards; the gate card and its
   feedback in the web app, which plans with gates. Pools: chg's and jv's; uz has none. The simulation does not
-  yet reach every target learned (Open).
+  yet reach every target learned (Open). Gate records under chg's and jv's target names from before ADR 0172's atoms
+  by sound (#102) are not upgraded (issue #124): no learner's log held a gate then, so no upgrade step is kept.
 - Date: 2026-12-10
 - Builds on [0172](0172-knowing-a-rule.md) (atoms; shown on a new pair; established on two hosts; a lexeme's full
   knowledge derived), [0100](0100-known-words.md) (known: a first try right on a later local date),
@@ -273,6 +274,12 @@ as the reserve pool is big enough we should be OK."
    - A free word's atoms are "the word X" with their condition, not "the forms of X".
    - A spelling or reading atom is named as its rule (writing an orthography, reading by a scheme): their conditions
      are letter classes the data does not name yet.
+   - An ending as it sounds (ADR 0172: `form=ou;Gender=Fem`) is named by the ending as the gate sentence writes it on
+     a tested word (its token's `morphs`, in the orthography the gate asked in: "written -وم", "written -ou, in the
+     feminine"), "with no ending" where its form is empty (jv `pass.kr`, mr `obl.sg`), and its gender by the
+     language's own label for each value (`labelOf`; several joined as "masculine or neuter"). An ending no tested
+     word parts out (mr's oblique) is left out, and so is a gender with a value the
+     language labels nowhere on its own (sk's masculine; grc labels no gender alone): never an id (issue #124, REVIEW).
    - Stored names: language.yaml `rules[].name` and `branches` for the rewrites, `conditionNames` for condition
      values (chg's drafted). The lint refusing target-script text in a name is not built.
    - Pool reuse, the owner's open question answered by its own principle (§4, REVIEW): a sentence is used up for

@@ -12,11 +12,16 @@
  * - A condition is read off the target's id (`after.endsIn=…`, `before.startsIn=…`, `after.with=lexeme:…`,
  *   `else`) where the language names its value; a rewrite's branch by its stored name. A condition with no
  *   name is left out: the atom is then named as its rule (REVIEW: spelling and reading atoms are, for now).
+ * - An ending as it sounds (`form=ou;Gender=Fem`, ADR 0172: `allomorphAtom`) is the ending as the course writes it
+ *   on the gate sentence's tested word (the token's `morphs`, in the orthography the gate asked in: never spelled
+ *   here), "no ending" where its form is empty, and the gender it is stated within by the language's own label for
+ *   each value (`labelOf`). An ending no tested word parts out, or a gender value no label names, is left out.
  */
-import type { LexemeId, SchemeId, TaggedText } from "@nabu/schema";
+import type { LexemeId, SchemeId, TaggedText, Token } from "@nabu/schema";
 import { readingScheme } from "../profile/schemes.ts";
 import { readingTraditions } from "./traditions.ts";
-import { lexemesById, type CourseView } from "./course.ts";
+import { labelOf, lexemesById, type CourseView } from "./course.ts";
+import { lexemesOf } from "./lexemes.ts";
 
 /** A rule's name, or what a condition names, before the catalogs word it. */
 export type GateName =
@@ -37,7 +42,13 @@ export type GateName =
 export type GateCondition =
   | { readonly kind: "after" | "before"; readonly what: GateName }
   | { readonly kind: "elsewhere" }
-  | { readonly kind: "branch"; readonly text: TaggedText };
+  | { readonly kind: "branch"; readonly text: TaggedText }
+  /**
+   * An ending as it sounds (`form=`): `ending` as the gate sentence writes it (-ou, ng-), `none` where its form is
+   * empty, absent where no tested word parts it out; `gender`, the labels of the gender values it is stated within
+   * (feminine; masculine or neuter), empty where it states none or a value has no label.
+   */
+  | { readonly kind: "form"; readonly ending?: TaggedText | "none"; readonly gender: readonly TaggedText[] };
 
 export interface GateNames {
   /** What a miss of the tested atom names. */
@@ -70,12 +81,75 @@ const conditionOf = (course: CourseView, part: string): GateCondition | undefine
   return text === undefined ? undefined : { kind: side, what: { kind: "text", text } };
 };
 
-/** What a gate on a target names: its rule, and where the atom acts (§3a). */
-export const gateNames = (course: CourseView, target: string): GateNames => {
+/** The gate sentence's text in the course's orthography, and the words its test stands on (a production gate's `tested`). */
+export interface GateText {
+  readonly text: TaggedText;
+  /** The tested words' token indexes; absent: every word writing the lexeme (on `host`, where given). */
+  readonly tokens?: readonly number[] | undefined;
+  readonly host?: LexemeId | undefined;
+}
+
+/** Whether a token gives evidence of a lexeme: writes it, or has it merged into its base. */
+const writes = (token: Token, id: LexemeId): boolean => lexemesOf(token).some((l) => l.lexeme === id || (l.merged ?? []).includes(id));
+
+/**
+ * A bound lexeme's ending as the gate sentence writes it on a tested word: the pieces its `morphs` give the lexeme
+ * there, marked as Leipzig marks an affix (-ou after its base, ng- before it, =ku a clitic; a circumfix's two pieces
+ * around …). Undefined where no tested word parts it out (the compiler could not part the word).
+ */
+const endingIn = (course: CourseView, id: LexemeId, where: GateText): TaggedText | undefined => {
+  const { text } = where;
+  const indexes = where.tokens ?? text.tokens.map((_, i) => i);
+  const before = lexemesById(course).get(id)?.at === "before";
+  for (const i of indexes) {
+    const token = text.tokens[i];
+    if (token?.morphs === undefined || (where.host !== undefined && !writes(token, where.host))) continue;
+    const pieces = token.morphs.filter((m) => m.lexeme === id && m.text !== "");
+    const first = pieces[0];
+    if (first === undefined) continue;
+    const sign = first.clitic === true ? "=" : "-";
+    const piece = (surface: string): Token => ({ kind: "lexical", surface });
+    const mark: Token = { kind: "punct", surface: sign };
+    const last = pieces.at(-1) ?? first;
+    const tokens: Token[] =
+      pieces.length > 1 ? [piece(first.text), mark, { kind: "punct", surface: "\u2026" }, mark, piece(last.text)] : before ? [piece(first.text), mark] : [mark, piece(first.text)];
+    return { lang: text.lang, orthography: text.orthography, tokens };
+  }
+  return undefined;
+};
+
+/** The labels of the gender values an atom is stated within (Fem; Masc,Neut), by the language's own labels; none where one has no label. */
+const genderOf = (course: CourseView, value: string): readonly TaggedText[] => {
+  const whole = labelOf(course, { Gender: value })?.gloss[course.supportKey];
+  if (whole !== undefined) return [whole];
+  const each = value.split(",").map((v) => labelOf(course, { Gender: v })?.gloss[course.supportKey]);
+  return each.every((g): g is TaggedText => g !== undefined) ? each : [];
+};
+
+/** An ending as it sounds (`form=ou;Gender=Fem`), named by what the gate sentence writes and the gender it is stated within. */
+const formOf = (course: CourseView, id: LexemeId, rest: string, where: GateText | undefined): GateCondition | undefined => {
+  const parts = rest.split(";");
+  const form = (parts[0] as string).slice("form=".length);
+  const gender = parts.find((p) => p.startsWith("Gender="))?.slice("Gender=".length);
+  const ending = form === "" ? "none" : where === undefined ? undefined : endingIn(course, id, where);
+  const genders = gender === undefined ? [] : genderOf(course, gender);
+  if (ending === undefined && genders.length === 0) return undefined;
+  return { kind: "form", ...(ending !== undefined && { ending }), gender: genders };
+};
+
+/**
+ * What a gate on a target names: its rule, and where the atom acts (§3a). `where`, the gate sentence's text: an
+ * ending as it sounds is named as it writes it.
+ */
+export const gateNames = (course: CourseView, target: string, where?: GateText): GateNames => {
   const bar = target.indexOf("|");
   const head = bar < 0 ? target : target.slice(0, bar);
   const rest = bar < 0 ? undefined : target.slice(bar + 1);
   if (head.startsWith("lexeme:")) {
+    if (rest?.startsWith("form=") === true) {
+      const form = formOf(course, head, rest, where);
+      return { rule: lexemeName(course, head), conditions: form === undefined ? [] : [form] };
+    }
     const conditions = rest === undefined ? [] : rest.split(";").flatMap((p) => conditionOf(course, p) ?? []);
     return { rule: lexemeName(course, head), conditions };
   }

@@ -23,7 +23,7 @@ import type { SchemeId } from "@nabu/schema";
 type Translator = ReturnType<typeof useTranslator>;
 
 /** Nodes joined as a list in the UI's locale ("a, b and c"), each node where its placeholder stands. */
-const ListOf = ({ items, type }: { readonly items: readonly ReactNode[]; readonly type: "conjunction" | "unit" }): JSX.Element => {
+const ListOf = ({ items, type }: { readonly items: readonly ReactNode[]; readonly type: "conjunction" | "disjunction" | "unit" }): JSX.Element => {
   const t = useTranslator();
   const marks = items.map((_, i) => `\uE000${i}\uE000`);
   const parts = new Intl.ListFormat(t.formattingLocale, { type, style: type === "unit" ? "narrow" : "long" }).formatToParts(marks);
@@ -69,7 +69,20 @@ const ConditionOf = ({ condition, course }: { readonly condition: GateCondition;
       return <>{t.format("player.gate.where.elsewhere")}</>;
     case "branch":
       return <T text={condition.text} />;
+    case "form":
+      return <FormOf condition={condition} />;
   }
+};
+
+/** An ending as it sounds: as the sentence writes it (or no ending), in the gender it is stated within. */
+const FormOf = ({ condition }: { readonly condition: Extract<GateCondition, { kind: "form" }> }): JSX.Element => {
+  const t = useTranslator();
+  const { ending, gender } = condition;
+  const genders = gender.length === 0 ? undefined : <ListOf type="disjunction" items={gender.map((g, k) => <T key={k} text={g} />)} />;
+  if (ending === undefined) return <WithSlots id="player.gate.where.gender" slots={{ gender: genders }} />;
+  if (ending === "none") return genders === undefined ? <>{t.format("player.gate.where.no-ending")}</> : <WithSlots id="player.gate.where.no-ending-gender" slots={{ gender: genders }} />;
+  const written = <T text={ending} />;
+  return genders === undefined ? <WithSlots id="player.gate.where.ending" slots={{ ending: written }} /> : <WithSlots id="player.gate.where.ending-gender" slots={{ ending: written, gender: genders }} />;
 };
 
 export interface GateFeedbackProps {
@@ -82,7 +95,8 @@ export interface GateFeedbackProps {
 
 export const GateFeedback = ({ ex, outcome, course, revised }: GateFeedbackProps): JSX.Element => {
   const t = useTranslator();
-  const names = gateNames(course, ex.gate.target);
+  // The ending a gate tested is named as its sentence writes it (production: the tested words; understanding: the prompt's on the host).
+  const names = gateNames(course, ex.gate.target, ex.template === "gate-produce" ? { text: ex.canonical, tokens: ex.tested } : { text: ex.prompt, host: ex.gate.host });
   const rule = <NameOf name={names.rule} course={course} />;
   const right = isCorrect(revised ?? outcome.verdict);
   const claimed = right && !isCorrect(outcome.verdict);
