@@ -227,7 +227,11 @@ REVIEW (drafted, as everything here: the owner has not signed off the rules).
   byte for byte what they were.
 - **What a word requires** (language.yaml `requires`): a verb or εἰμί its form (VerbForm), and a finite one, which its
   tense lexeme brings, a person and number; a noun, a name or a pronoun a case and number; an adjective or a
-  determiner a gender too, which a zero brings. τί is ti with its own neuter gender, merging `dir.sg` (issue #17, 2026-12-15; REVIEW): it chose its case and number before.
+  determiner a gender too, which a zero brings. τί is τίς's neuter, `tis` + `neut` + `dir.sg` (its listed form τῐ́), as
+  the indefinite τι is `tis.indef` + `neut` + `dir.sg`: CGCG 7.24 (p. 97) gives τίς, τί as one pronoun of two endings,
+  τί its neuter nominative and accusative, and 38.11 (p. 478) τί; for why? as well (issue #106, 2026-12-15; issue #17
+  had made it a lexeme `ti` with a neuter gender of its own, and before that it chose its case and number). The
+  alphabet track's first node lost τί (τίς, with σ, is the second's).
 - **The stems** (`realisation`, ten rules that add nothing): a verb cited in -ομαι or -ω in a finite or infinitive cell,
   a contracted adjective's -οῦς, a nominal's -ος, -η/-ᾱ, -ᾰ, -ης/-ᾱς/-ής, -ον taken off; the third declension's
   nominative is its lemma and its other stems are listed (nothing taken off). They are the old rules' strips, one where

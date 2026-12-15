@@ -33,10 +33,10 @@ bare:
   VERB: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing, VerbForm: Fin}
 # What a word must have before it is written (ADR 0158): a verb its form (VerbForm), and a finite one, whose tense
 # lexeme brings it (pres, impf, aor, fut …), its person and number; a noun, a name or a pronoun its case and number;
-# an adjective and a determiner their gender too, which a zero brings (masc, fem, neut). τί, which the course writes
-# in one form, requires nothing. Every token lists the lexemes that bring its values (docs/rules/grc.md), but the
-# personal pronouns' (ἐγώ, σύ, ἡμεῖς, ὑμεῖς), which still choose their case and number: they have no gender, a case
-# merges onto a pronoun only after one, and no ending gives their forms (each is the lemma or listed). REVIEW.
+# an adjective and a determiner their gender too, which a zero brings (masc, fem, neut). τί is τίς's neuter (CGCG
+# 7.24: one pronoun of two endings), so its tokens are τίς + neut + dir.sg, as the indefinite τι is. Every token lists
+# the lexemes that bring its values (docs/rules/grc.md); the personal pronouns (ἐγώ, σύ, ἡμεῖς, ὑμεῖς) merge their
+# case alone, their number their own (the owner, 2026-12-08). REVIEW.
 requires:
   VERB: [VerbForm]
   AUX: [VerbForm]
