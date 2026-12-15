@@ -13,7 +13,7 @@ import { createAccounts } from "../src/accounts.ts";
 import { createApp, type App } from "../src/app.ts";
 import type { Database } from "../src/db/index.ts";
 import { testDatabase } from "./database.ts";
-import { answerReports, authSessions, correctionVotes, events, leagueOptOuts, llmUsage, reminderSettings, reportVotes, sentenceCorrections, users } from "../src/db/schema.ts";
+import { answerReports, authSessions, correctionVotes, events, leagueOptOuts, llmUsage, pushLog, reminderSettings, reportVotes, sentenceCorrections, users } from "../src/db/schema.ts";
 import { DEFAULT_LIMITS, limitsFromEnv } from "../src/limits.ts";
 import { deleteAccount } from "../src/privacy.ts";
 
@@ -79,12 +79,29 @@ describe("export", () => {
     expect(data.events.map((e) => e.id)).toEqual(log.map((e) => e.id));
     expect(data.courses).toEqual([expect.objectContaining({ course: "fa", events: log.length })]);
     expect(data.game).toBeDefined();
-    expect(data.reminders).toEqual({ web: 0, android: 0, ios: 0, time: null });
+    expect(data.reminders).toEqual({ web: 0, android: 0, ios: 0, time: null, sent: [] });
     expect(data.reports).toEqual([]);
     // The reminder time the learner chose (ADR 0103) is theirs too.
     expect((await app.request("/v1/push/reminder", json({ time: "21:15" }, token, "PUT"))).status).toBe(200);
     const again = (await (await app.request("/v1/export", auth(token))).json()) as { reminders: unknown };
-    expect(again.reminders).toEqual({ web: 0, android: 0, ios: 0, time: "21:15" });
+    expect(again.reminders).toEqual({ web: 0, android: 0, ios: 0, time: "21:15", sent: [] });
+  });
+
+  it("holds the reminders the server sent and the sign-ins it keeps, never their tokens", async () => {
+    const { token, id } = await signUp(app, "sent-export@example.com");
+    const sentAt = new Date("2026-03-02T19:00:00Z");
+    await database.db.insert(pushLog).values([
+      { userId: id, localDate: "2026-03-02", template: "streak", sentAt },
+      { userId: id, localDate: "2026-03-01", template: "gentle", sentAt: new Date("2026-03-01T19:00:00Z") },
+    ]);
+    const data = (await (await app.request("/v1/export", auth(token))).json()) as { reminders: { sent: unknown[] }; sessions: Record<string, unknown>[] };
+    expect(data.reminders.sent).toEqual([
+      { localDate: "2026-03-01", template: "gentle", sentAt: "2026-03-01T19:00:00.000Z" },
+      { localDate: "2026-03-02", template: "streak", sentAt: sentAt.toISOString() },
+    ]);
+    expect(data.sessions).toHaveLength(1);
+    expect(Object.keys(data.sessions[0] ?? {}).sort()).toEqual(["createdAt", "expiresAt"]);
+    expect(JSON.stringify(data)).not.toContain(token);
   });
 
   it("holds the learner's league weeks, and their no to leagues (ADR 0122)", async () => {

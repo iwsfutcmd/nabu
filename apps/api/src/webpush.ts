@@ -94,10 +94,16 @@ export interface Subscription {
   readonly auth: string;
 }
 
-export type Fetch = (url: string, init: { method: string; headers: Record<string, string>; body: Uint8Array }) => Promise<{ status: number }>;
+export type Fetch = (url: string, init: { method: string; headers: Record<string, string>; body: Uint8Array; signal: AbortSignal }) => Promise<{ status: number }>;
 
-/** Encrypts and posts one message; returns the push service's status (201 is delivered, 404/410 gone). */
-export const sendPush = async (sub: Subscription, payload: unknown, vapid: Vapid, now: number, fetchImpl: Fetch): Promise<number> => {
+/** How long a push service has to answer: past it the send is abandoned (it throws), so one silent endpoint never holds up a pass. */
+export const PUSH_TIMEOUT_MS = 10_000;
+
+/**
+ * Encrypts and posts one message; returns the push service's status (201 is delivered, 404/410 gone).
+ * Throws when the post does: no connection, or no answer within `timeoutMs`.
+ */
+export const sendPush = async (sub: Subscription, payload: unknown, vapid: Vapid, now: number, fetchImpl: Fetch, timeoutMs = PUSH_TIMEOUT_MS): Promise<number> => {
   const body = encrypt({ plaintext: Buffer.from(JSON.stringify(payload), "utf8"), uaPublic: fromBase64url(sub.p256dh), authSecret: fromBase64url(sub.auth) });
   const res = await fetchImpl(sub.endpoint, {
     method: "POST",
@@ -109,6 +115,7 @@ export const sendPush = async (sub: Subscription, payload: unknown, vapid: Vapid
       Authorization: vapidAuthorization(sub.endpoint, vapid, now),
     },
     body,
+    signal: AbortSignal.timeout(timeoutMs),
   });
   return res.status;
 };

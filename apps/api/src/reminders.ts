@@ -222,17 +222,27 @@ export interface Channels {
   readonly game: GameConfig;
 }
 
+/** What a pass did: learners reminded (at least one delivery went), learners looked at, and deliveries that failed. */
+export interface ReminderPass {
+  readonly sent: number;
+  readonly decisions: number;
+  readonly failed: number;
+}
+
 /**
  * One pass over every learner who can be reminded: by Web Push (`send`, when this instance has
  * VAPID keys) and on the Android and iOS apps (`native`, the platforms it has credentials for).
- * Returns how many learners were reminded.
+ * A delivery that throws, or that the push service refuses, is counted as failed and the pass goes
+ * on: one bad endpoint never costs the learners after it their reminder. The day stays claimed, so
+ * a failed reminder is not sent again (the service may have taken it before failing).
  */
-export const sendReminders = async (db: Db, now: number, { send, native = {}, game }: Channels): Promise<{ readonly sent: number; readonly decisions: number }> => {
+export const sendReminders = async (db: Db, now: number, { send, native = {}, game }: Channels): Promise<ReminderPass> => {
   const subs = send === undefined ? [] : await db.select().from(pushSubscriptions);
   const platforms = (Object.keys(native) as Platform[]).filter((p) => native[p] !== undefined);
   const tokens = platforms.length === 0 ? [] : await db.select().from(nativePushTokens).where(inArray(nativePushTokens.platform, platforms));
   const users = [...new Set([...subs.map((s) => s.userId), ...tokens.map((t) => t.userId)])];
   let sent = 0;
+  let failed = 0;
   for (const user of users) {
     const log = (await db.select({ payload: events.payload }).from(events).where(and(eq(events.userId, user), eq(events.schema, SCHEMA)))).map((r) => r.payload as LearnerEvent);
     const history = (
@@ -250,10 +260,14 @@ export const sendReminders = async (db: Db, now: number, { send, native = {}, ga
       .onConflictDoNothing()
       .returning({ userId: pushLog.userId });
     if (claimed.length === 0) continue;
+    let delivered = false;
     const gone: string[] = [];
     for (const s of subs.filter((x) => x.userId === user)) {
-      const status = await send?.({ endpoint: s.endpoint, p256dh: s.p256dh, auth: s.auth }, payload);
+      if (send === undefined) break;
+      const status = await send({ endpoint: s.endpoint, p256dh: s.p256dh, auth: s.auth }, payload).catch(() => undefined);
       if (status === 404 || status === 410) gone.push(s.endpoint);
+      else if (status !== undefined && status >= 200 && status < 300) delivered = true;
+      else failed += 1;
     }
     if (gone.length > 0) await db.delete(pushSubscriptions).where(and(eq(pushSubscriptions.userId, user), inArray(pushSubscriptions.endpoint, gone)));
     const dead: string[] = [];
@@ -262,9 +276,11 @@ export const sendReminders = async (db: Db, now: number, { send, native = {}, ga
       if (deliver === undefined) continue;
       const delivery = await deliver(t.token, payload).catch(() => "failed" as const);
       if (delivery === "gone") dead.push(t.token);
+      else if (delivery === "sent") delivered = true;
+      else failed += 1;
     }
     if (dead.length > 0) await db.delete(nativePushTokens).where(and(eq(nativePushTokens.userId, user), inArray(nativePushTokens.token, dead)));
-    sent += 1;
+    if (delivered) sent += 1;
   }
-  return { sent, decisions: users.length };
+  return { sent, decisions: users.length, failed };
 };

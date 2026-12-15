@@ -11,6 +11,7 @@ import type { LearnerEvent, OrthographyId } from "@nabu/schema";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CheckAnswer, CheckOrder } from "../../src/check.ts";
 import { openStore, type EventStore } from "../../src/store.ts";
+import { REQUEST_TIMEOUT_MS } from "../../src/http.ts";
 import { createSync } from "../../src/sync.ts";
 
 const SERVER = "https://nabu.invalid";
@@ -130,6 +131,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const deviceWith = async (events: readonly LearnerEvent[]): Promise<EventStore> => {
@@ -309,6 +311,40 @@ describe("no network is not a server that does not answer (ADR 0123)", () => {
     await sync.syncNow();
     expect(sync.get()).toMatchObject({ phase: "unreachable", pending: 1 });
     expect(sync.get().account?.user.email).toBe("a@example.org");
+  });
+
+  /**
+   * A server that takes every request and never answers. Each request's deadline is
+   * AbortSignal.timeout, which runs on a timer of its own: here it is one the fake clock moves.
+   */
+  const timeouts: number[] = [];
+  const silent = (): void => {
+    timeouts.length = 0;
+    vi.spyOn(AbortSignal, "timeout").mockImplementation((ms) => {
+      timeouts.push(ms);
+      const controller = new AbortController();
+      setTimeout(() => controller.abort(new DOMException("The operation was aborted due to timeout", "TimeoutError")), ms);
+      return controller.signal;
+    });
+    vi.stubGlobal("fetch", (_: string, init: RequestInit = {}) => new Promise<Response>((_resolve, reject) => init.signal?.addEventListener("abort", () => reject(init.signal?.reason as Error))));
+  };
+
+  it("a server that never answers is unreachable once the request's deadline passes", async () => {
+    server();
+    const store = await deviceWith([event(1, "2026-11-11T09:00:00.000Z")]);
+    const sync = await createSync(store, SERVER, options);
+    await sync.signUp("a@example.org", "a long password");
+    await store.append([event(2, "2026-11-12T11:00:00.000Z")]);
+    online(true);
+    silent();
+    const pass = sync.syncNow();
+    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+    await pass;
+    expect(sync.get()).toMatchObject({ phase: "unreachable", error: "unreachable", pending: 1 });
+    expect(timeouts).toContain(REQUEST_TIMEOUT_MS);
+    const signingIn = sync.signIn("a@example.org", "a long password");
+    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+    expect(await signingIn).toBe("unreachable");
   });
 });
 

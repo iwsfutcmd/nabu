@@ -6525,7 +6525,12 @@ class FoldWidth(BaseModel):
     )
     ascii: Width | None = None
     punctuation: Width | None = None
-    katakana: Width | None = None
+    katakana: Annotated[
+        Literal["full"] | None,
+        Field(
+            description="Half-width katakana folded to full width; folding to half width is not supported."
+        ),
+    ] = None
 
 
 class FoldWidthStep(BaseModel):

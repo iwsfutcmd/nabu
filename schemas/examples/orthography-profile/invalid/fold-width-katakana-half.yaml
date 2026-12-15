@@ -1,0 +1,6 @@
+# Katakana fold only to full width: core has no half-width fold. Not a real profile.
+id: ja-Kana/standard
+lang: ja-Kana
+segmentation: { content: whitespace, runtime: grapheme }
+normalize: [nfc, { fold-width: { katakana: half } }]
+correspondences: []
