@@ -383,10 +383,35 @@
   border-radius: var(--nabu-radius-tile);
 }
 
+/* A word's column: its slot (the sentence's word, once answered) over its glosses (ADR 0171, interlinear). */
 .glossedWord {
   display: flex;
+  flex-direction: column;
+  gap: var(--nabu-space-1);
+  align-items: stretch;
+}
+
+.glossSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.25em;
+  min-inline-size: 3em;
+  padding-inline: var(--nabu-space-2);
+  border: 2px dashed var(--nabu-color-tile-border);
+  border-radius: var(--nabu-radius-tile);
+}
+
+.glossSlot[data-gloss-slot="filled"] {
+  border-style: solid;
+}
+
+.glossLine {
+  display: flex;
   align-items: baseline;
+  justify-content: center;
   white-space: nowrap;
+  unicode-bidi: isolate;
 }
 
 .glossJoin {

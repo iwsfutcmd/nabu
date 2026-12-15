@@ -42,6 +42,8 @@ declare const styles: {
   readonly gateFeedback: string;
   readonly gateTag: string;
   readonly glossJoin: string;
+  readonly glossLine: string;
+  readonly glossSlot: string;
   readonly glossedWord: string;
   readonly glossedWords: string;
   readonly header: string;
