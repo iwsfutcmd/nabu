@@ -1019,6 +1019,33 @@ class ImageAsset(BaseModel):
     ] = None
 
 
+class ComposedSignOff(BaseModel):
+    """
+    One composed sentence a reviewer read and found right, as it was shown.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    item: Annotated[
+        str,
+        Field(description="The composed sentence's id (`<source>.c<n>-<lexeme>`).", min_length=1),
+    ]
+    shown: Annotated[
+        str,
+        Field(
+            description="sha256 of what the reviewer saw (composedSignoffText in @nabu/core/corrections). It holds only while the build composes the same.",
+            pattern="^[0-9a-f]{64}$",
+        ),
+    ]
+    reviewedBy: Annotated[
+        str,
+        Field(description="Who read it, as provenance names a person.", pattern="^human:[^\\s@]+$"),
+    ]
+    reviewedAt: Annotated[str, Field(pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")]
+
+
 class Corrections(BaseModel):
     """
     Corrections to course content (ADR 0051): a learner marks a sentence or a story line as incorrect and says what it should be. The app records a sentence_reported event; the server queues it for review; `nabu corrections apply` writes reviewed corrections into the course source.
@@ -4276,11 +4303,11 @@ class SignOff(BaseModel):
     item: Annotated[
         str,
         Field(
-            description="A sentence id, or a story id (a story is signed off whole: its provenance is the story's).",
+            description="A sentence id, a story id (a story is signed off whole: its provenance is the story's), or a composed sentence's id (ADR 0171: recorded in the course's composed-review.yaml, since no source file holds it).",
             min_length=1,
         ),
     ]
-    kind: Literal["sentence", "story"]
+    kind: Literal["sentence", "story", "composed"]
     shown: Annotated[
         str,
         Field(
@@ -4805,6 +4832,12 @@ class Swap(BaseModel):
         extra="forbid",
         frozen=True,
     )
+    kind: Annotated[
+        Literal["grammatical", "lexical"],
+        Field(
+            description="Which swap it is (ADR 0171, Rulings of 2026-12-15): grammatical, a word swapped for one its head merges with and the head made again (a subject: core `swapsAt`); lexical, a word given another lexeme of another meaning (`lexicalSwaps`: core `putsAt`). A release keeps a grammatical one with its reviewed source sentence, a lexical one only once the course's sample of them is signed off."
+        ),
+    ]
     replaced: Annotated[LexemeId, Field(description="The lexeme the sentence's word had.")]
     lexeme: Annotated[LexemeId, Field(description="The lexeme put in its place.")]
 
@@ -5082,6 +5115,19 @@ class MergeOn(BaseModel):
             description="Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error."
         ),
     ] = None
+
+
+class ComposedReview(BaseModel):
+    """
+    A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    course: Annotated[str, Field(description="The course id.", pattern="^[a-z][a-z0-9-]*$")]
+    signoffs: list[ComposedSignOff]
 
 
 class SourceToken(BaseModel):
@@ -7148,7 +7194,7 @@ type ReportSubmission = Annotated[
 
 class SignOffs(BaseModel):
     """
-    A reviewer's sign-offs on a course's content (ADR 0072): written by the web app's sentence list, applied to the course source by `nabu review apply`. A signed-off sentence or story becomes reviewed, with the reviewer's provenance.
+    A reviewer's sign-offs on a course's content (ADR 0072): written by the web app's sentence list, applied to the course source by `nabu review apply`. A signed-off sentence or story becomes reviewed, with the reviewer's provenance; a signed-off composed sentence is recorded in the course's composed-review.yaml.
     """
 
     model_config = ConfigDict(
@@ -7263,9 +7309,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[21],
+        Literal[22],
         Field(
-            description="21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -8679,7 +8725,7 @@ class BundleLexicon(BaseModel):
 
 class BundleComposed(BaseModel):
     """
-    A sentence composed by the course's rules (ADR 0171): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
+    A sentence composed by the course's rules (ADR 0171): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with (a grammatical swap) or for another lexeme of another meaning (a lexical one: `lexicalSwaps`), the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
     """
 
     model_config = ConfigDict(
@@ -9059,6 +9105,7 @@ type NabuSchemaBundle = Annotated[
     | AudioIndex
     | AudioVerdicts
     | BundleManifest
+    | ComposedReview
     | Corrections
     | CourseSource
     | DataTable

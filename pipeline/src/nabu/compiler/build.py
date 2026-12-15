@@ -58,6 +58,7 @@ from nabu.projections import leftovers, unaccounted
 from nabu.schema.models import (
     BundleLexicon,
     BundleUnit,
+    ComposedReview,
     CourseSource,
     LogographsStep,
     OrthographyProfile,
@@ -151,6 +152,9 @@ class Compiled:
     atoms: Report | None = None
     gate_needs: Needs | None = None
     heads: list[FormHeads] | None = None
+    #: The read sample of its composed sentences (courses/<id>/composed-review.yaml), where it has
+    #: one: a release keeps its lexical swaps only while the sample holds (compiler/release.py).
+    composed_review: ComposedReview | None = None
 
     @property
     def content(self) -> Content:
@@ -1108,6 +1112,19 @@ def compile_course(
     aliases = course_file.parent / "aliases.yaml"
     if aliases.is_file():
         compiled.aliases = yaml.safe_load(aliases.read_text(encoding="utf-8"))
+    # The read sample of its composed sentences (ADR 0171), which a release asks of a lexical swap.
+    from nabu.review import COMPOSED_REVIEW, load_composed_review
+
+    try:
+        compiled.composed_review = load_composed_review(course_file.parent)
+    except ValidationError as error:
+        for e in error.errors():
+            where = ".".join(str(p) for p in e["loc"])
+            diags.report(
+                "parse.schema",
+                f"{COMPOSED_REVIEW}: {where}: {e['msg']}",
+                Loc(display(course_file.parent / COMPOSED_REVIEW), 1),
+            )
     if audio:
         check_audio(ctx, course, course_file, display, compiled)
     if diags.errors and not mending:

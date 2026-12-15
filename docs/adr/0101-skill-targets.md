@@ -4,6 +4,7 @@
 - Date: 2026-11-12
 - Amends: gameplan §9.4 (the planner), [0097](0097-review-in-lessons.md) (what review brings back),
   [0099](0099-self-rated-speaking.md)
+- Amended: 2026-12-15, a skill's first cards (issue #119; Proposed)
 
 ## Context
 
@@ -71,3 +72,35 @@ shows it can be written.
   card.
 - **Adaptive pacing (L2) should build on this.** When a learner's skill cards stay unaffordable, new
   material should slow until their sessions run near the target, so typing and hearing can come in.
+
+## Amendment: a skill's first cards (2026-12-15, issue #119; Proposed)
+
+**Context.** A skill card comes in only where the session can afford it. For a learner who has never
+typed, the gentlest typing card predicts about 0.25–0.3: the templates' priors, which only the
+learner's own answers move. In a ten-card lesson with one skill slot (hbo, whose voice is iffy and has
+no listening slot, ADR 0091), such a card is never affordable, so the learner never types and the
+prediction never moves. Learners of ability exactly 1.0 on hbo's closed-first track typed 0, 2 and 30
+sentences in a month (seeds 43, 143, 243); on fa, apc and sk closed-first such learners type 26–45.
+
+**Decision.** Until `SKILL_START` (3) words have shown a skill (the fold's `shown`, ADR 0100), the
+skill's slot takes its first card a session whether or not the session can afford it, while a card
+for it can be taken at all; the calibration still picks the gentlest. One word shown can be luck (a
+weak learner typed one sentence and stopped); three give the model the learner's own evidence. After
+that the slot is affordable or empty, as before. Listening is treated the same way.
+
+Tried and set aside: the slot moved earlier while the skill is untried (success up, but typing no
+higher and a learner still typing 4 in a month), the bar waived only until the first card is tried
+(the learner who misses it is stuck again), and the bar waived until one word has shown it (best
+success, +0.15 pp, but the weakest hbo learners typed 1–4).
+
+**Consequences.** Four learners of each of 19 weak runs (θ 1.0, spread 0, seeds 43–343):
+
+| | mean success | sentences typed | learners typing < 10 |
+| --- | --- | --- | --- |
+| before | 82.14% | 2,432 | 7 |
+| after | 82.15% | 2,648 | 2 |
+
+hbo closed-first at θ 1.0 types 10, 20, 30, 9 (before 0, 2, 30, 16); its run's own learner (θ 0.86)
+18 (before 8; with the bar waived until one word has shown it, 4). The largest fall in a run's success is fa's main
+track, 82.33% to 81.49%; jv's main track rises (80.31% to 80.96%) and still types least (9–29).
+`SKILL_START` is REVIEW: tune it on real logs, never on the simulator's model of typing.

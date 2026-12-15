@@ -15,9 +15,19 @@ from typer.testing import CliRunner
 
 from nabu import yamlio
 from nabu.cli import app
-from nabu.compiler.release import release
+from nabu.compiler.build import Compiled
+from nabu.compiler.release import ReleaseReport, release
 from nabu.corecli import CoreCli
-from nabu.schema.models import BundleComposed, BundleScenario, BundleUnit, Provenance
+from nabu.review import composed_text, fingerprint
+from nabu.schema.models import (
+    BundleComposed,
+    BundleScenario,
+    BundleUnit,
+    ComposedReview,
+    ComposedSignOff,
+    Provenance,
+    Swap,
+)
 
 from .conftest import FIXTURES, compiled_course
 from .test_courses import build
@@ -207,27 +217,101 @@ def test_a_scenario_stays_while_the_node_it_follows_does(core_cli: CoreCli) -> N
     assert len(units[1].scenarios or []) == 4
 
 
-def test_a_composed_sentence_goes_with_its_sentence_unread(core_cli: CoreCli) -> None:
-    """ADR 0171 (the owner, 2026-12-08): a release teaches the composed sentences of the
-    sentences it keeps, though no person has read them."""
-    _diags, compiled = compiled_course(core_cli, "apc")
-    assert compiled is not None
+def _composed(id_: str, source: str, kind: str) -> BundleComposed:
+    """A composed sentence of `source`, of a swap of `kind` (only what a release reads)."""
+    return BundleComposed.model_construct(
+        id=id_,
+        from_=source,
+        swap=Swap(kind=cast(Any, kind), replaced="lexeme:a", lexeme="lexeme:b"),
+        forms={},
+        tags=None,
+        provenance=Provenance(author="generated:compose@1", status="draft"),
+    )
+
+
+def _with_composed(
+    compiled: Compiled, kinds: tuple[str, ...]
+) -> tuple[Compiled, list[BundleComposed]]:
+    """apc compiled, its first sentence reviewed, and for each kind a composed sentence of it and
+    one of its second sentence, a draft."""
     first, *rest = compiled.units
     reviewed = Provenance(author="human:ben", status="reviewed")
-    draft = Provenance(author="generated:compose@1", status="draft")
     kept, dropped = first.sentences[0], first.sentences[1]
     signed = kept.model_copy(update={"provenance": reviewed})
     composed = [
-        BundleComposed.model_construct(id=f"{s.id}.c1-x", from_=s.id, provenance=draft)
-        for s in (kept, dropped)
+        _composed(f"{s.id}.c1-{kind}", s.id, kind) for kind in kinds for s in (kept, dropped)
     ]
     unit = first.model_copy(
         update={"sentences": [signed, *first.sentences[1:]], "composed": composed}
     )
-    out, report = release(replace(compiled, units=[unit, *rest]))
-    assert [c.id for u in out.units for c in u.composed or []] == [f"{kept.id}.c1-x"]
-    assert report.kept["composed"] == 1
-    assert report.dropped["composed"] == 1
+    return replace(compiled, units=[unit, *rest]), composed
+
+
+def _review(*entries: tuple[BundleComposed, str]) -> ComposedReview:
+    return ComposedReview(
+        course="apc",
+        signoffs=[
+            ComposedSignOff(item=c.id, shown=shown, reviewedBy="human:ben", reviewedAt="2026-12-15")
+            for c, shown in entries
+        ],
+    )
+
+
+def test_a_grammatical_swap_goes_with_its_sentence_unread(core_cli: CoreCli) -> None:
+    """ADR 0171 (the owner, 2026-12-08, kept on 2026-12-15): a release teaches the grammatical
+    swaps of the sentences it keeps, though no person has read them."""
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None
+    with_composed, _ = _with_composed(compiled, ("grammatical",))
+    out, report = release(with_composed)
+    kept = with_composed.units[0].sentences[0].id
+    assert [c.id for u in out.units for c in u.composed or []] == [f"{kept}.c1-grammatical"]
+    assert report.kept["composed (grammatical)"] == 1
+    assert report.dropped["composed (grammatical)"] == 1
+
+
+def test_a_lexical_swap_waits_for_a_signed_off_sample(core_cli: CoreCli) -> None:
+    """ADR 0171 (the owner, 2026-12-15, answer C): a lexical swap ships only once a read sample of
+    the course's lexical swaps has been signed off, and only while the sample still says what was
+    read; a grammatical swap ships either way."""
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None
+    with_composed, composed = _with_composed(compiled, ("grammatical", "lexical"))
+    kept = with_composed.units[0].sentences[0].id
+    grammatical = [f"{kept}.c1-grammatical"]
+    both = [*grammatical, f"{kept}.c1-lexical"]
+
+    def shipped(review: ComposedReview | None) -> tuple[list[str], ReleaseReport]:
+        out, report = release(replace(with_composed, composed_review=review))
+        return [c.id for u in out.units for c in u.composed or []], report
+
+    # No sample: no lexical swap.
+    ids, report = shipped(None)
+    assert ids == grammatical
+    assert report.dropped["composed (lexical)"] == 2
+    # A sample of one lexical swap, read as the build composes it: every lexical swap of a kept
+    # sentence ships, the one read and the ones not.
+    lexical = composed[3]
+    assert lexical.swap.kind == "lexical"
+    ids, report = shipped(_review((lexical, fingerprint(composed_text(lexical)))))
+    assert ids == both
+    assert report.kept["composed (lexical)"] == 1 and not report.stale
+    # A sample of grammatical swaps alone is no sample of lexical ones.
+    gram = composed[0]
+    assert shipped(_review((gram, fingerprint(composed_text(gram)))))[0] == grammatical
+    # A sample that names a sentence the build no longer composes as it was read, or no longer
+    # composes at all, holds no more: read it again.
+    ids, report = shipped(
+        _review((lexical, fingerprint(composed_text(lexical))), (gram, fingerprint("other")))
+    )
+    assert ids == grammatical and report.stale == [gram.id]
+    ids, report = shipped(
+        _review(
+            (lexical, fingerprint(composed_text(lexical))),
+            (_composed("s.gone.c1-x", "s.gone", "lexical"), "0" * 64),
+        )
+    )
+    assert ids == grammatical and report.stale == ["s.gone.c1-x"]
 
 
 def _review_every_third(course: Path) -> None:

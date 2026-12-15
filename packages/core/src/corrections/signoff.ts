@@ -15,15 +15,28 @@
  *   tag situation <support> <text>
  *   tag variety <tag>
  *
+ * A composed sentence (ADR 0171) has no translation: its words' glosses stand in. What a reviewer reads of one is its
+ * id, its source sentence, its swap (kind, the lexeme replaced, the lexeme put in), its forms and its speech levels:
+ *
+ *   composed <id>
+ *   from <sentence id>
+ *   swap <grammatical|lexical> <replaced> <lexeme>
+ *   form <orthography> <text>
+ *   tag register <id>
+ *
+ * `nabu review apply` records its sign-off in the course's composed-review.yaml, the read sample a release asks of
+ * the course's lexical swaps.
+ *
  * Fields are separated by tabs, lines by "\n"; orthographies and supports in code-point order.
  * Tags come in that order of kinds, each kind's lines in code-point order (their order in the
  * source says nothing); an untagged sentence has none, so its text is as it was before tags
  * counted. Story lines carry no tags.
  * pipeline/src/nabu/review keeps the Python twin: change both, with the test that pins them.
  */
-import type { BundleSentence, BundleStory, BundleTag, BundleUnit, Persons, Provenance, TaggedText } from "@nabu/schema";
+import type { BundleComposed, BundleSentence, BundleStory, BundleTag, BundleUnit, Persons, Provenance, TaggedText } from "@nabu/schema";
 import { surfaceOf } from "../text/tagged-text.ts";
 
+/** What the app's sentence list and review workspace sign off (a composed sentence is signed off through `nabu review apply` alone, for now). */
 export type SignOffKind = "sentence" | "story";
 
 const byKey = <T>(record: Readonly<Record<string, T>>): [string, T][] => Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
@@ -82,6 +95,16 @@ export const sentenceSignoffText = (s: BundleSentence): string =>
 /** What a reviewer saw of a story: every line, in order (its questions are not content to sign off). */
 export const storySignoffText = (story: BundleStory): string =>
   [`story\t${story.id}`, ...story.steps.flatMap((step, i) => (step.line === undefined ? [] : [`line\t${String(i)}`, ...block(step.line.forms, step.line.translations)]))].join("\n");
+
+/** What a reviewer saw of a composed sentence (ADR 0171): its source, its swap, its forms and its speech levels. */
+export const composedSignoffText = (c: BundleComposed): string =>
+  [
+    `composed\t${c.id}`,
+    `from\t${c.from}`,
+    `swap\t${c.swap.kind}\t${c.swap.replaced}\t${c.swap.lexeme}`,
+    ...block(Object.fromEntries(Object.entries(c.forms).map(([o, f]) => [o, f.text])), {}),
+    ...tagLines(c.tags ?? []),
+  ].join("\n");
 
 /** Whether an item's provenance says a reviewer has signed it off already. */
 export const signedOff = (provenance: Provenance | undefined): boolean => provenance?.status === "reviewed" || provenance?.status === "published";

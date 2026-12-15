@@ -11,9 +11,14 @@ provenance to reviewed, with the reviewer and the date, keeping its author:
   with a `provenance:` gets its value replaced; one without gets a line after its `id:`, with the
   author it inherited from the course.
 
-`sentence_text` and `story_text` are the twins of @nabu/core/corrections `sentenceSignoffText` and
-`storySignoffText`: change both, with the tests that pin them (tests/test_review.py and
-packages/core/test/signoff.test.ts).
+A composed sentence (ADR 0171) has no source to edit: its sign-off is recorded in the course's
+composed-review.yaml (schemas/composed-review.schema.json), one entry a sentence with what was
+shown, who read it and when. That file is the read sample of the course's composed sentences a
+release build asks of a lexical swap (`sample_holds`, compiler/release.py).
+
+`sentence_text`, `story_text` and `composed_text` are the twins of @nabu/core/corrections
+`sentenceSignoffText`, `storySignoffText` and `composedSignoffText`: change both, with the tests
+that pin them (tests/test_review.py and packages/core/test/signoff.test.ts).
 """
 
 from __future__ import annotations
@@ -31,6 +36,7 @@ import yaml
 from nabu.corrections import Edit, flow_scalar
 from nabu.provenance import signed_off
 from nabu.schema.models import (
+    BundleComposed,
     BundleSentence,
     BundleStory,
     BundleTag,
@@ -39,6 +45,8 @@ from nabu.schema.models import (
     BundleTag3,
     BundleTag4,
     BundleUnit,
+    ComposedReview,
+    ComposedSignOff,
     SignOffs,
     TaggedText,
 )
@@ -101,6 +109,23 @@ def story_text(story: Story) -> str:
     return "\n".join(out)
 
 
+def composed_text(composed: BundleComposed) -> str:
+    """What a reviewer saw of a composed sentence: its id, the sentence it was made from, its swap
+    (kind, the lexeme replaced, the lexeme put in), its forms and its speech levels. It has no
+    translation (its words' glosses stand in, and they are the lexicon's)."""
+    swap = composed.swap
+    forms = {o: f.text for o, f in composed.forms.items()}
+    return "\n".join(
+        [
+            f"composed\t{composed.id}",
+            f"from\t{composed.from_}",
+            f"swap\t{swap.kind}\t{swap.replaced}\t{swap.lexeme}",
+            *_block(forms, {}),
+            *_tag_lines(composed.tags or []),
+        ]
+    )
+
+
 def fingerprint(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -113,7 +138,53 @@ def shown_of(units: Sequence[Unit]) -> dict[tuple[str, str], str]:
             out[("sentence", s.id)] = fingerprint(sentence_text(s))
         for story in unit.stories or []:
             out[("story", story.id)] = fingerprint(story_text(story))
+        for c in unit.composed or []:
+            out[("composed", c.id)] = fingerprint(composed_text(c))
     return out
+
+
+#: The course's read sample of composed sentences, beside its course.yaml.
+COMPOSED_REVIEW = "composed-review.yaml"
+
+
+def load_composed_review(course_dir: Path) -> ComposedReview | None:
+    """The course's composed-review.yaml, where it has one."""
+    path = course_dir / COMPOSED_REVIEW
+    if not path.is_file():
+        return None
+    return ComposedReview.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+@dataclass(frozen=True)
+class Sample:
+    """What a course's read sample of composed sentences says of a build: the lexical swaps it
+    signs off that the build still composes as they were read, and the entries it no longer does
+    (gone, or changed since)."""
+
+    lexical: list[str]
+    stale: list[str]
+
+    @property
+    def holds(self) -> bool:
+        """Whether the course's lexical swaps may ship (ADR 0171, Rulings of 2026-12-15): the
+        sample signs off at least one, and nothing it names has changed since it was read."""
+        return bool(self.lexical) and not self.stale
+
+
+def sample_of(review: ComposedReview | None, units: Sequence[Unit]) -> Sample:
+    """The read sample `review` against the composed sentences of `units`."""
+    if review is None:
+        return Sample([], [])
+    composed = {c.id: c for u in units for c in u.composed or []}
+    lexical: list[str] = []
+    stale: list[str] = []
+    for entry in review.signoffs:
+        c = composed.get(entry.item)
+        if c is None or fingerprint(composed_text(c)) != entry.shown:
+            stale.append(entry.item)
+        elif c.swap.kind == "lexical":
+            lexical.append(entry.item)
+    return Sample(lexical, stale)
 
 
 # ------------------------------------------------------------------------------------- applying
@@ -200,8 +271,13 @@ def apply(
     course_author: str,
     reviewer: str,
 ) -> Outcome:
-    """Sign off every item whose source still compiles to what the reviewer saw."""
+    """Sign off every item whose source still compiles to what the reviewer saw; a composed
+    sentence into the course's composed-review.yaml, replacing an earlier entry for it."""
     shown = shown_of(compiled_units)
+    review = load_composed_review(course_dir)
+    entries: dict[str, ComposedSignOff] = {e.item: e for e in review.signoffs} if review else {}
+    course_id = review.course if review is not None else signoffs.course
+    composed_changed = False
     reviewed = {
         ("sentence", s.id)
         for u in compiled_units
@@ -225,11 +301,18 @@ def apply(
         if shown[key] != s.shown:
             out.skipped.append(Skipped(s.item, "changed since it was signed off: read it again"))
             continue
-        if key in reviewed:
+        if key in reviewed or (s.kind == "composed" and _current(entries.get(s.item), s.shown)):
             out.already.append(s.item)
             continue
         # The day it was signed off, in UTC (the schema's pattern requires an offset or Z).
         day = datetime.fromisoformat(s.at).astimezone(UTC).date().isoformat()
+        if s.kind == "composed":
+            entries[s.item] = ComposedSignOff(
+                item=s.item, shown=s.shown, reviewedBy=reviewer, reviewedAt=day
+            )
+            composed_changed = True
+            out.signed.append(s.item)
+            continue
         for f in units:
             node = _find(roots[f], s.kind, s.item)
             if node is None:
@@ -252,4 +335,28 @@ def apply(
         for e in sorted(es, key=lambda e: e.start, reverse=True):
             text = text[: e.start] + e.text + text[e.end :]
         out.files[f] = text
+    if composed_changed:
+        out.files[course_dir / COMPOSED_REVIEW] = composed_review_text(
+            ComposedReview(course=course_id, signoffs=[entries[k] for k in sorted(entries)])
+        )
     return out
+
+
+def _current(entry: ComposedSignOff | None, shown: str) -> bool:
+    return entry is not None and entry.shown == shown
+
+
+def composed_review_text(review: ComposedReview) -> str:
+    """composed-review.yaml's text: a header, then one line an entry, by id."""
+    from nabu import yamlio
+
+    data = {
+        "course": review.course,
+        "signoffs": [yamlio.Flow(e.model_dump(mode="json")) for e in review.signoffs],
+    }
+    return (
+        "# Composed sentences a reviewer read (ADR 0171): written by `nabu review apply`,\n"
+        "# never by hand. A release keeps the course's lexical swaps while every entry is\n"
+        "# still composed as it was read and one of them is a lexical swap\n"
+        "# (schemas/composed-review.schema.json).\n" + yamlio.dump(data)
+    )
