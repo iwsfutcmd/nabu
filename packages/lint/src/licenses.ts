@@ -6,8 +6,10 @@
  * - the Python packages of the optional speech image (deploy/speech.Dockerfile): the pipeline's
  *   dependencies and its `speech` group, as the uv lock resolves them, each license read from the
  *   package's metadata (PyPI's JSON for that version), else from `PYTHON_LISTED` below;
- * - the fonts that ship (ADR 0151): every font file under packages/ui/src/fonts, by the license text
- *   beside it, and font packages (`@fontsource/*`: fonts and CSS, no code), by their metadata.
+ * - the fonts that ship (ADR 0151): every font of the font manifest (packages/ui/src/fonts/manifest.json)
+ *   by the license it declares, every font file under packages/ui/src/fonts (the built ones included)
+ *   by the license text beside it, and font packages (`@fontsource/*`: fonts and CSS, no code) by their
+ *   metadata.
  *
  * An SPDX expression passes when it can be satisfied with allowed licenses alone: one side of an
  * OR, both sides of an AND. Anything else fails, an unknown or missing license included, so a new
@@ -290,14 +292,21 @@ export interface ShippedFont {
   /** The license file beside it and its text, if there is one. */
   readonly licenseFile?: string;
   readonly licenseText?: string;
+  /** The license the font manifest declares for it, if it is a built font. */
+  readonly declared?: string;
 }
 
-/** Fonts that may not ship: no license text beside them, or one that is not a font license allowed. */
+/** The font manifest's fonts whose declared license (an SPDX expression) is not a font license allowed. */
+export const refusedManifest = (fonts: readonly { readonly id: string; readonly license: { readonly spdx?: string } }[]): Shipped[] =>
+  fonts.filter((f) => !mayShip(f.license.spdx, FONT_ALLOWED)).map((f) => ({ name: f.id, version: "", license: f.license.spdx ?? "none declared" }));
+
+/** Fonts that may not ship: no license text beside them, one that is not a font license allowed, or not the one the manifest declares. */
 export const refusedFonts = (fonts: readonly ShippedFont[]): Shipped[] =>
   fonts
     .flatMap((f) => {
       if (f.licenseText === undefined) return [{ name: f.path, version: "", license: "no license file beside it" }];
       const license = licenseOfText(f.licenseText);
-      return license !== undefined && mayShip(license, FONT_ALLOWED) ? [] : [{ name: f.path, version: "", license: license ?? `unrecognized (${f.licenseFile ?? "its license file"})` }];
+      if (license === undefined || !mayShip(license, FONT_ALLOWED)) return [{ name: f.path, version: "", license: license ?? `unrecognized (${f.licenseFile ?? "its license file"})` }];
+      return f.declared === undefined || f.declared === license ? [] : [{ name: f.path, version: "", license: `${license} beside it, ${f.declared} in the font manifest` }];
     })
     .sort(byName);

@@ -6,13 +6,15 @@
  * - the optional speech image's Python packages: the pipeline's dependencies and its speech group, as
  *   the uv lock resolves them (`uv export`), each license from the package's metadata on PyPI (cached
  *   in node_modules/.cache/nabu-license-check);
- * - the fonts that ship: font files under packages/ui/src/fonts, by the license text beside each.
+ * - the fonts that ship: the font manifest's (packages/ui/src/fonts/manifest.json) by the license each
+ *   declares, and every font file under packages/ui/src/fonts, built ones included, by the license text
+ *   beside it (and, for a built one, as the manifest declares).
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { exportedPackages, FONT_FILE, holdsOnlyFonts, LICENSE_FILES, type Listed, type PythonMetadata, refused, refusedFonts, refusedPython, type Shipped, type ShippedFont } from "../src/licenses.ts";
+import { exportedPackages, FONT_FILE, holdsOnlyFonts, LICENSE_FILES, type Listed, type PythonMetadata, refused, refusedFonts, refusedManifest, refusedPython, type Shipped, type ShippedFont } from "../src/licenses.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const CACHE = join(ROOT, "node_modules/.cache/nabu-license-check");
@@ -76,13 +78,21 @@ report(
   verdict.pending.length > 0 ? ` but ${verdict.pending.length} pending` : "",
 );
 
-// --- Fonts: every font file that ships carries its license text beside it.
+// --- Fonts: the manifest's declare an allowed license; every font file that ships carries its license text beside it.
 const FONTS = join(ROOT, "packages/ui/src/fonts");
+const manifest = (JSON.parse(readFileSync(join(FONTS, "manifest.json"), "utf8")) as { fonts: { id: string; license: { spdx?: string }; output: { file: string } }[] }).fonts;
+report("fonts in the font manifest", manifest.length, refusedManifest(manifest), "A derived font must be under OFL-1.1 or a permissive license (packages/lint/src/licenses.ts).", "");
+const declared = new Map(manifest.map((f) => [join(FONTS, "built", f.output.file), f.license.spdx]));
 const fonts: ShippedFont[] = (existsSync(FONTS) ? filesUnder(FONTS) : [])
   .filter((f) => FONT_FILE.test(f) && statSync(f).isFile())
   .map((f) => {
     const licenseFile = LICENSE_FILES.map((name) => join(dirname(f), name)).find((l) => existsSync(l));
-    return { path: relative(ROOT, f), ...(licenseFile === undefined ? {} : { licenseFile: relative(ROOT, licenseFile), licenseText: readFileSync(licenseFile, "utf8") }) };
+    const spdx = declared.get(f);
+    return {
+      path: relative(ROOT, f),
+      ...(licenseFile === undefined ? {} : { licenseFile: relative(ROOT, licenseFile), licenseText: readFileSync(licenseFile, "utf8") }),
+      ...(spdx === undefined ? {} : { declared: spdx }),
+    };
   });
 report("font files", fonts.length, refusedFonts(fonts), "Put the font's license text beside it (OFL.txt): OFL-1.1 or a permissive license.", "");
 

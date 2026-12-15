@@ -12,6 +12,7 @@ import yaml
 from pydantic import BaseModel, ValidationError
 
 from nabu import __version__
+from nabu.paths import REPO
 from nabu.schema import OrthographyProfile, TaggedText
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -760,6 +761,41 @@ def tables(
 
     for path in generate(out):
         typer.echo(f"wrote {path}")
+
+
+fonts_app = typer.Typer(
+    no_args_is_help=True, help="Derived fonts (ADR 0151): built from the font manifest."
+)
+app.add_typer(fonts_app, name="fonts")
+
+
+@fonts_app.command("build")
+def fonts_build(
+    force: Annotated[
+        bool, typer.Option(help="Build every font, even one already up to date.")
+    ] = False,
+) -> None:
+    """Build packages/ui/src/fonts/built from the font manifest, checking every sha256."""
+    from nabu.fonts import FontError, build, load_manifest
+
+    try:
+        for b in build(load_manifest(), force=force):
+            typer.echo(f"{'kept' if b.kept else 'wrote'} {b.path.relative_to(REPO)}")
+    except FontError as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(1) from e
+
+
+@fonts_app.command("check")
+def fonts_check() -> None:
+    """Fail unless every font in the manifest is built and matches its sha256 (no network)."""
+    from nabu.fonts import load_manifest, up_to_date
+
+    stale = [f.id for f in load_manifest() if not up_to_date(f)]
+    if stale:
+        typer.echo(f"not built or stale: {', '.join(stale)} (run `pnpm fonts`)", err=True)
+        raise typer.Exit(1)
+    typer.echo("every font is built")
 
 
 @app.command()

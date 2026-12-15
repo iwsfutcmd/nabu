@@ -6,8 +6,8 @@
   "license": "MIT OR Apache-2.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node ../../packages/ui/scripts/fonts.ts --optional && vite",
+    "build": "node ../../packages/ui/scripts/fonts.ts && vite build",
     "preview": "vite preview",
     "codegen": "node ../../packages/ui/scripts/css-module-types.ts --root src",
     "typecheck": "node ../../packages/ui/scripts/css-module-types.ts --root src --check && tsc -p tsconfig.json && tsc -p sw/tsconfig.json",

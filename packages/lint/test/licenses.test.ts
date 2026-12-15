@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { exportedPackages, holdsOnlyFonts, licenseOfText, mayShip, parseSpdx, pythonLicense, refused, refusedFonts, refusedPython } from "../src/licenses.ts";
+import { exportedPackages, holdsOnlyFonts, licenseOfText, mayShip, parseSpdx, pythonLicense, refused, refusedFonts, refusedManifest, refusedPython } from "../src/licenses.ts";
 
 const OFL = readFileSync(new URL("../fixtures/licenses/OFL.txt", import.meta.url), "utf8");
 
@@ -141,6 +141,17 @@ describe("the shipped fonts", () => {
       { name: "fonts/b/b.woff2", version: "", license: "no license file beside it" },
       { name: "fonts/c/c.ttf", version: "", license: "GPL" },
       { name: "fonts/d/d.otf", version: "", license: "unrecognized (fonts/d/LICENSE)" },
+    ]);
+  });
+
+  it("holds the font manifest to font licenses, and a built font to the license it declares", () => {
+    expect(refusedManifest([{ id: "ofl", license: { spdx: "OFL-1.1" } }, { id: "apache", license: { spdx: "Apache-2.0" } }])).toEqual([]);
+    expect(refusedManifest([{ id: "gpl", license: { spdx: "GPL-3.0-or-later" } }, { id: "none", license: {} }])).toEqual([
+      { name: "gpl", version: "", license: "GPL-3.0-or-later" },
+      { name: "none", version: "", license: "none declared" },
+    ]);
+    expect(refusedFonts([{ path: "built/a.woff2", licenseFile: "built/OFL.txt", licenseText: OFL, declared: "Apache-2.0" }])).toEqual([
+      { name: "built/a.woff2", version: "", license: "OFL-1.1 beside it, Apache-2.0 in the font manifest" },
     ]);
   });
 });
