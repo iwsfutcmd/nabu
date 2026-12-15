@@ -1,31 +1,69 @@
 /**
- * The gate (ADR 0173) on chg's pool: its cards show nothing of their answer, a miss is placed on what the
- * gate tests or on the rest, the fold keeps the standings, and a learner who follows the app gets gates.
+ * The gate (ADR 0173) on every course whose bundle ships gate sentences (#32): its cards show nothing of their
+ * answer, a miss is placed on what the gate tests or on the rest, the fold keeps the standings, and a learner who
+ * follows the app gets gates. A course joins by shipping gates: no list here. Each track with a pool is
+ * simulated until its learner has tried a gate (at most `HORIZON` days); NABU_GATE_DAYS runs every track that
+ * many days, for the standings at a given day (`NABU_GATE_DAYS=300 pnpm --filter @nabu/core exec vitest run test/gate.test.ts`).
  */
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import type { LearnerEvent } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { gateMissOf } from "../src/learner/credit.ts";
-import { gateIndex, learnedOf, openGates, readyOf, replay } from "../src/learner/index.ts";
-import { createGrader, gateSentences, gradeExercise, isCorrect, makeGate, solutionOf, promptOf, type GateProduce } from "../src/lesson/index.ts";
-import { surfaceOf } from "../src/text/index.ts";
+import { gateIndex, learnedOf, openGates, readyOf, replay, type LearnerState } from "../src/learner/index.ts";
+import { createGrader, gateSentences, gradeExercise, isCorrect, makeGate, onTrack, solutionOf, promptOf, type CourseView, type GateProduce } from "../src/lesson/index.ts";
+import { graphemes, surfaceOf } from "../src/text/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
 
-const chg = loadCourse("chg", "chg-Arab/standard");
-const grader = createGrader(chg);
-const pool = gateSentences(chg);
-const productions = pool.flatMap(({ sentence }) =>
-  (sentence.tests ?? []).flatMap((test) => {
-    const card = makeGate(chg, sentence, test, "production");
-    return card?.template === "gate-produce" ? [card] : [];
-  }),
-);
+const ROOT = resolve(import.meta.dirname, "../../..");
+const index = JSON.parse(readFileSync(join(ROOT, "apps/web/public/bundles/index.json"), "utf8")) as { courses: readonly { id: string; orthographies: readonly string[] }[] };
 
-describe("gate cards on chg's pool", () => {
+/** Every (course, track) whose bundle ships gate sentences, in the course's first orthography. */
+const POOLS = index.courses.flatMap(({ id, orthographies }) => {
+  const orthography = orthographies[0] as string;
+  const course = loadCourse(id, orthography);
+  const tracks = [undefined, ...(course.tracks ?? []).map((t) => t.id)];
+  return tracks.flatMap((track) => {
+    const view = track === undefined ? course : onTrack(course, track);
+    return gateSentences(view).length === 0 ? [] : [{ id, orthography, track, label: `${id}${track === undefined ? "" : `/${track}`}`, view }];
+  });
+});
+
+describe("gate pools", () => {
+  it("include chg and jv (a course joins by shipping gates)", () => {
+    const ids = new Set(POOLS.map((p) => p.id));
+    expect(ids.has("chg")).toBe(true);
+    expect(ids.has("jv")).toBe(true);
+  });
+});
+
+/** The longest a learner may take to be offered gates: jv's first came on day 55 (main) and 80 (closed-first), chg's within 45 (2026-12-15). */
+const HORIZON = 120;
+const FULL = process.env.NABU_GATE_DAYS === undefined ? undefined : Number(process.env.NABU_GATE_DAYS);
+/** A gate tried, which the checks below need: the early stop of a CI run. */
+const gatesTried = (state: LearnerState): boolean => Object.values(state.gateSentences).some((r) => r.tried !== undefined);
+
+/** A word of the text's own script that no course writes: its first letter four times over. */
+const nonsense = (surface: string): string => (graphemes(surface)[0] ?? "x").repeat(4);
+
+const productionsOf = (course: CourseView): readonly GateProduce[] =>
+  gateSentences(course).flatMap(({ sentence }) =>
+    (sentence.tests ?? []).flatMap((test) => {
+      const card = makeGate(course, sentence, test, "production");
+      return card?.template === "gate-produce" ? [card] : [];
+    }),
+  );
+
+describe.each(POOLS)("gate cards on $label's pool", ({ view: course }) => {
+  const grader = createGrader(course);
+  const pool = gateSentences(course);
+  const productions = productionsOf(course);
+
   it("are made for every test, in both directions where the sentence can be produced", () => {
-    expect(pool.length).toBeGreaterThan(400);
-    expect(productions.length).toBeGreaterThan(400);
-    for (const { sentence } of pool) for (const test of sentence.tests ?? []) expect(makeGate(chg, sentence, test, "understanding"), sentence.id).toBeDefined();
+    expect(pool.length).toBeGreaterThan(0);
+    expect(productions.length).toBeGreaterThan(0);
+    for (const { sentence } of pool) for (const test of sentence.tests ?? []) expect(makeGate(course, sentence, test, "understanding"), sentence.id).toBeDefined();
   });
 
   it("find the words a production gate tests", () => {
@@ -46,32 +84,33 @@ describe("gate cards on chg's pool", () => {
   it("place a miss on the tested word, or on the rest", () => {
     const card = productions.find((c) => c.tested.length === 1 && c.canonical.tokens.filter((t) => t.kind === "lexical").length >= 2) as GateProduce;
     const words = card.canonical.tokens.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === "lexical");
-    const typed = (wrong: number): string => card.canonical.tokens.map((t, i) => (i === wrong ? "قققق" : t.surface)).join("");
+    const typed = (wrong: number): string => card.canonical.tokens.map((t, i) => (i === wrong ? nonsense(t.surface) : t.surface)).join("");
     const testedWord = card.tested[0] as number;
     const other = (words.find(({ i }) => i !== testedWord) as { i: number }).i;
-    const atTested = gateMissOf(card, gradeExercise(card, { tag: "text", text: typed(testedWord) }, grader), chg.profiles);
+    const atTested = gateMissOf(card, gradeExercise(card, { tag: "text", text: typed(testedWord) }, grader), course.profiles);
     expect(atTested?.tested).toBe(true);
     expect(atTested?.others).toEqual([]);
-    const elsewhere = gateMissOf(card, gradeExercise(card, { tag: "text", text: typed(other) }, grader), chg.profiles);
+    const elsewhere = gateMissOf(card, gradeExercise(card, { tag: "text", text: typed(other) }, grader), course.profiles);
     expect(elsewhere?.tested).toBe(false);
     expect(elsewhere?.others.length).toBeGreaterThan(0);
-    const nothing = gateMissOf(card, gradeExercise(card, { tag: "text", text: "قققق ببببب" }, grader), chg.profiles);
+    const first = (words[0] as { t: { surface: string } }).t.surface;
+    const nothing = gateMissOf(card, gradeExercise(card, { tag: "text", text: `${nonsense(first)} ${nonsense(first)}${nonsense(first)}` }, grader), course.profiles);
     expect(nothing?.tested).toBe(true);
   });
 });
 
-describe("a learner who follows the app", () => {
+describe.each(POOLS)("a learner of $label who follows the app", ({ id, orthography, track, label, view: course }) => {
   it("is offered gates, passes some and keeps the standings in the fold", () => {
     const log: LearnerEvent[] = [];
-    const r = simulate("chg", "chg-Arab/standard", 41, 1.3, (e) => log.push(e), { days: Number(process.env.NABU_GATE_DAYS ?? 30), gates: true });
+    const r = simulate(id, orthography, 41, 1.3, (e) => log.push(e), { days: FULL ?? HORIZON, gates: true, ...(FULL === undefined && { until: gatesTried }), ...(track === undefined ? {} : { track }) });
     const state = replay(log);
-    const index = gateIndex(chg);
+    const index = gateIndex(course);
     const targets = [...index.targets.keys()];
     const learned = targets.filter((t) => learnedOf(state, t));
-    const ready = targets.filter((t) => readyOf(chg, state, t));
+    const ready = targets.filter((t) => readyOf(course, state, t));
     const today = (log.at(-1)?.localDate ?? "2026-01-31");
     console.log(
-      `chg gates: ${targets.length} targets, ${ready.length} ready, ${learned.length} learned; gate cards ${r.templates["gate-produce"] ?? 0} produce, ${r.templates["gate-understand"] ?? 0} understand; open now ${openGates(chg, state, { today }).length}; suspended ${Object.keys(state.suspended).length}`,
+      `${label} gates after ${r.days} days: ${targets.length} targets, ${ready.length} ready, ${learned.length} learned; gate cards ${r.templates["gate-produce"] ?? 0} produce, ${r.templates["gate-understand"] ?? 0} understand; open now ${openGates(course, state, { today }).length}; suspended ${Object.keys(state.suspended).length}`,
     );
     expect((r.templates["gate-produce"] ?? 0) + (r.templates["gate-understand"] ?? 0)).toBeGreaterThan(0);
     expect(Object.keys(state.gates).length).toBeGreaterThan(0);

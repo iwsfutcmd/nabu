@@ -1509,7 +1509,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   supply them); events carry `exercise.gate` and a miss's `outcome.gate` (`gateMissOf`: tested, others), so the fold
   reads no bundle. Settings: `GATE` (learner/gate-settings.ts, imported by the fold: never from pacing.ts, which reads
   state.ts at load) and `PACE[band].gateRetry`. `plan`'s `gates` option is on in the web app and the e2e solver and
-  in the simulation (`simulate(..., { gates: true })`). A missed understanding gate's sentence may come back for
+  in the simulation (`simulate(..., { gates: true })`), which test/gate.test.ts runs for every course and track whose
+  bundle ships gates (#32: until its first gate in CI, `NABU_GATE_DAYS` for a full run). A missed understanding gate's sentence may come back for
   understanding (its meaning never shown: the fold's `answered`, only a passed gate uses a sentence up), never for
   production once shown (REVIEW).
 - The UI (step 4): `GateView` (player/Views.tsx: the prompt, the field, the hint on a retry; no clip, no taps, no new
