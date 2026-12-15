@@ -20,10 +20,10 @@
 ## The track
 
 `courses/apc/course.yaml` `tracks: [closed-first]`: thirteen units of its own (`courses/apc/units/cf01.yaml` …
-`cf13.yaml`), 65 lessons and 354 sentences, no stories. Written by the track's generator (reference library:
-`nabu/notes/apc/closed`, `gen.py` and one spec per unit), which asks @nabu/core for every token's lexical form and
-its spellings in both orthographies: the Arabic script as one word with its proclitics, Arabizi with them apart
-(el, w, b, la, hal, 3a; 3al and bel joined), as the main track writes them.
+`cf13.yaml`), 65 lessons and 354 sentences, no stories. First written by a generator never kept in the reference
+library: the units are the source (#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit)
+asked @nabu/core for every token's lexical form and its spellings in both orthographies: the Arabic script as one word
+with its proclitics, Arabizi with them apart (el, w, b, la, hal, 3a; 3al and bel joined), as the main track writes them.
 
 | Unit | What it teaches | Kline |
 |---|---|---|

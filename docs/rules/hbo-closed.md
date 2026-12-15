@@ -23,11 +23,11 @@
 ## The track
 
 `courses/hbo/course.yaml` `tracks: [closed-first]`: eleven units of its own (`courses/hbo/units/cf01.yaml` …
-`cf11.yaml`), 49 lessons and 246 sentences, no stories. Written by the track's generator (reference library:
-`nabu/notes/hbo/closed`, `gen.py` and one spec per unit), which asks @nabu/core for every token's lexical form, spells
-it pointed (the text) and in letters (the accept set), and cuts each written lexeme's piece from the pointed word; the
-article after בְּ, לְ, כְּ is not listed, as the main track writes it. A sentence ends with sof pasuq, as the main
-track's do.
+`cf11.yaml`), 49 lessons and 246 sentences, no stories. First written by a generator never kept in the reference
+library: the units are the source (#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit)
+asked @nabu/core for every token's lexical form, spells it pointed (the text) and in letters (the accept set), and cuts
+each written lexeme's piece from the pointed word; the article after בְּ, לְ, כְּ is not listed, as the main track
+writes it. A sentence ends with sof pasuq, as the main track's do.
 
 | Unit | What it teaches | JM |
 |---|---|---|
@@ -55,8 +55,8 @@ verb), שָׁמַע, הָלַךְ, יָשַׁב, בּוֹא, אָמַר, נָת�
 ## Readings
 
 Each token's Tiberian reading is the main track's where it writes the same word with the same lexemes (so
-`consistentReadings` holds), else nabu.audio.pointing's from the pointed word, stress by rule. The generator
-corrects what the rules get wrong (`READINGS` in gen.py, each REVIEW): the heavy suffixes -tem, -ḵem, -ten take the
+`consistentReadings` holds), else nabu.audio.pointing's from the pointed word, stress by rule. The lost generator
+corrected what the rules get wrong (its `READINGS`, each REVIEW; a new token needs the same by hand): the heavy suffixes -tem, -ḵem, -ten take the
 stress (ʾattém, rəʾîṯém, qôləḵém); a perfect's -tî, -tā after a quiescent alef is stressed before it (bā́ʾṯî,
 māṣā́ʾṯî); the weqatal moves the stress to -tā, -tî (wəšāmartā́); the qal perfect's qamets before a vocal shewa is
 long (šāmərâ: the morphology code passed); לָמָּה lā́mmâ, הָהָרָה hāhā́râ. A sentence's last word is in pause: the

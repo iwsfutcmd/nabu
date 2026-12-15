@@ -19,13 +19,13 @@
 
 ## The track
 
-`courses/sk/course.yaml` `tracks: [closed-first]`: twelve units of its own (`courses/sk/units/cf01.yaml` …
-`cf12.yaml`), 55 lessons and 277 sentences, no stories. Written by the track's generator (reference library:
-`nabu/notes/sk/closed`, `gen.py` and one spec per unit), which asks @nabu/core for every token's lexical form and its
-spelling. Its tokens list their lexemes with no surfaces, as the main track's do; a pronoun chose its case and
-number (`ja@Dat,Sing`; since 2026-12-08 its case is a merged lexeme, `dat`, and the units were converted: the
-generator is STALE there), `!` takes its short form (mi beside mne), `s=so` a spelled variant the lexicon lists without
-a form, and the next word is passed so a preposition can take its form.
+`courses/sk/course.yaml` `tracks: [closed-first]`: twelve units of its own (`courses/sk/units/cf01.yaml` … `cf12.yaml`),
+55 lessons and 277 sentences, no stories. First written by a generator never kept in the reference library: the units
+are the source (#121, 2026-12-15), edited directly. Its generator (`gen.py` and one spec per unit) asked @nabu/core for
+every token's lexical form and its spelling. Its tokens list their lexemes with no surfaces, as the main track's do; a
+pronoun chose its case and number (`ja@Dat,Sing`; since 2026-12-08 its case is a merged lexeme, `dat`, and the units
+were converted: the generator is STALE there), `!` takes its short form (mi beside mne), `s=so` a spelled variant the
+lexicon lists without a form, and the next word is passed so a preposition can take its form.
 
 | Unit | What it teaches | Mistrík pp. |
 |---|---|---|
