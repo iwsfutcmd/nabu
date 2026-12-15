@@ -45,11 +45,10 @@ import { createApp } from "./app.ts";
 import { minAgeFromEnv } from "./age.ts";
 import { limitsFromEnv } from "./limits.ts";
 import { openDatabase } from "./db/index.ts";
-import { rollover } from "./leagues.ts";
+import { createJobs } from "./jobs.ts";
 import { nativeSendersFromEnv } from "./nativepush.ts";
-import { sendReminders, type Notification } from "./reminders.ts";
 import { createAliases, upgradeStored } from "./upgrade.ts";
-import { sendPush, vapidKeys, type Subscription, type Vapid } from "./webpush.ts";
+import { vapidKeys, type Vapid } from "./webpush.ts";
 
 const port = Number(process.env["PORT"] ?? 8787);
 const on = (name: string): boolean => process.env[name] === "1";
@@ -112,19 +111,8 @@ const app = createApp({
   clientOf: (c) => (on("NABU_TRUST_PROXY") ? c.req.header("x-forwarded-for")?.split(",")[0]?.trim() : getConnInfo(c).remote.address) || undefined,
 });
 
-/** The periodic jobs: league rollover and reminders. */
-const runJobs = async (now: number): Promise<{ rolled: readonly string[]; sent: number; failed: number }> => {
-  const rolled = leagues === undefined ? [] : await rollover(db, now, leagues, game);
-  let sent = 0;
-  let failed = 0;
-  if (keys !== undefined || Object.keys(native).length > 0) {
-    const v = keys === undefined ? undefined : await keys();
-    const send = v === undefined ? undefined : (sub: Subscription, payload: Notification) => sendPush(sub, payload, v, now, (url, init) => fetch(url, init));
-    ({ sent, failed } = await sendReminders(db, now, { send, native, game }));
-    if (failed > 0) console.error("reminders", { sent, failed });
-  }
-  return { rolled, sent, failed };
-};
+/** The periodic jobs (jobs.ts): the sweep of expired sessions, league rollover and reminders. */
+const runJobs = createJobs({ db, game, leagues, vapid: keys, native });
 
 if (on("NABU_TEST_HOOKS")) {
   // A push service stand-in and a way to run the jobs at a chosen time, for end-to-end tests.
@@ -135,7 +123,8 @@ if (on("NABU_TEST_HOOKS")) {
   });
   app.get("/test/push/:id", (c) => c.json({ messages: (received.get(c.req.param("id")) ?? []).map((b) => Buffer.from(b).toString("base64url")) }));
   app.post("/test/jobs", async (c) => c.json(await runJobs(Number(c.req.query("now") ?? Date.now()))));
-} else if (leagues !== undefined || keys !== undefined) {
+} else {
+  // Always: expired sessions are swept whether or not leagues and reminders are on.
   const tick = (): void => void runJobs(Date.now()).catch((e: unknown) => console.error("jobs", e));
   setInterval(tick, 5 * 60_000).unref();
 }

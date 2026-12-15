@@ -2,9 +2,11 @@
  * Phase 3 and 4 acceptance (gameplan §16): one lesson per fixture course, by
  * keyboard and by touch; the IME composition test; axe on every screen; the
  * local-first loop and sync. Runs against the production build served by
- * `vite preview`, and the API on PGlite in memory.
+ * `vite preview`, under the deployment's Content-Security-Policy (tests/e2e/csp.ts), and the API on
+ * PGlite in memory.
  */
 import { defineConfig } from "@playwright/test";
+import { deploymentCsp, withConnect } from "./tests/e2e/csp.ts";
 import { API_PORT, WEB_PORT as PORT } from "./tests/e2e/ports.ts";
 
 export default defineConfig({
@@ -33,6 +35,8 @@ export default defineConfig({
   webServer: [
     {
       command: `pnpm build && pnpm exec vite preview --port ${PORT} --strictPort --host 127.0.0.1`,
+      // vite.config.ts sends it with every file `vite preview` serves.
+      env: { NABU_CSP: withConnect(deploymentCsp(), [`http://127.0.0.1:${API_PORT}`]) },
       url: `http://127.0.0.1:${PORT}/bundles/index.json`,
       reuseExistingServer: !process.env["CI"],
       timeout: 120_000,

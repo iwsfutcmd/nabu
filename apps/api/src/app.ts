@@ -44,11 +44,13 @@
  * any origin may call it (CORS *) without exposing a session to CSRF.
  *
  * Abuse limits (limits.ts): sign-up by client address, sign-in by address and by account, uploads
- * by user. Over a limit: 429 with Retry-After.
+ * by user. Over a limit: 429 with Retry-After. A body longer than its route reads (BODY_LIMIT,
+ * EVENTS_BODY_LIMIT, SPEECH_BODY_LIMIT) is refused with 413 before it is read.
  */
 import { DEFAULT_UI_LOCALE, directionOf, negotiateLocale, PSEUDO_LOCALES, UI_LOCALES } from "@nabu/i18n";
 import { timingSafeEqual } from "node:crypto";
-import { Hono, type Context } from "hono";
+import { Hono, type Context, type MiddlewareHandler } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import { DEFAULT_GAME, type GameConfig, type LeagueConfig } from "@nabu/core/game";
 import type { CorrectionStatus, EvalGate, ReportStatus } from "@nabu/schema";
@@ -58,7 +60,7 @@ import type { Courses } from "./ai/courses.ts";
 import type { Gateway } from "./ai/gateway.ts";
 import { aiRoutes } from "./ai/routes.ts";
 import type { Transport } from "./ai/providers.ts";
-import { speechRoutes } from "./speech.ts";
+import { SPEECH_BODY_LIMIT, speechRoutes } from "./speech.ts";
 import type { Db } from "./db/index.ts";
 import { nativePushTokens, pushSubscriptions } from "./db/schema.ts";
 import { PLATFORMS, validToken, type NativeSenders, type Platform } from "./nativepush.ts";
@@ -102,6 +104,22 @@ export interface AppDeps {
   /** Where the server notes what operators should see (default: one JSON line each on stderr). Never learner text. */
   readonly log?: ((entry: Readonly<Record<string, unknown>>) => void) | undefined;
 }
+
+/**
+ * The largest body a route reads, in bytes, unless it says otherwise below: a sign-in, a report, a
+ * roleplay's turns (at most 200) are a few kilobytes.
+ */
+export const BODY_LIMIT = 1024 * 1024;
+/**
+ * The largest upload POST /v1/events reads: MAX_BATCH events (the app sends BATCH, 200, at a time:
+ * apps/web/src/outbox.ts) of 8 KiB each. The largest event a simulated month of every fixture course
+ * logs is 2.3 kB (an answer with what it displayed); a placement's `seeded` can be tens of kilobytes,
+ * once. test/body-limit.test.ts checks a full batch of the largest lesson events fits twice over.
+ */
+export const EVENTS_BODY_LIMIT = MAX_BATCH * 8 * 1024;
+
+/** Refuses a body over `max` bytes with 413, before reading it (by Content-Length), or as soon as it passes `max`. */
+const limitBody = (max: number): MiddlewareHandler<Env> => bodyLimit({ maxSize: max, onError: (c) => c.json({ error: "too-large", max }, 413) });
 
 const stderrLog = (entry: Readonly<Record<string, unknown>>): void => console.warn(JSON.stringify(entry));
 
@@ -160,6 +178,10 @@ const validSubscription = (b: Record<string, unknown>): { endpoint: string; p256
 export const createApp = ({ db, accounts, leagues, vapid, now = Date.now, ai, adminToken, speech, game = DEFAULT_GAME, native = {}, limits = {}, clientOf = () => undefined, minAge, log = stderrLog }: AppDeps) => {
   const app = new Hono<Env>();
   app.use("/v1/*", cors({ origin: "*", allowHeaders: ["Authorization", "Content-Type"], allowMethods: ["GET", "POST", "PUT", "DELETE"], exposeHeaders: ["Retry-After"], maxAge: 600 }));
+  // Every route, after CORS (so a browser can read the 413) and before anything reads a body.
+  const bodies = { events: limitBody(EVENTS_BODY_LIMIT), speech: limitBody(SPEECH_BODY_LIMIT), other: limitBody(BODY_LIMIT) };
+  const limitBodies: MiddlewareHandler<Env> = (c, next) => (c.req.path === "/v1/events" ? bodies.events : c.req.path === "/v1/speech/score" ? bodies.speech : bodies.other)(c, next);
+  app.use("*", limitBodies);
   const limiter = (l: Limits[keyof Limits]): ((key: string) => ReturnType<ReturnType<typeof createLimiter>>) => (l === undefined ? () => ({ ok: true }) : createLimiter(l, now));
   const signUps = limiter(limits.signUp);
   const signIns = limiter(limits.signIn);

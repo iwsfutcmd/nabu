@@ -12,19 +12,11 @@
     <!-- The app's icon (public/icons, drawn by apps/mobile/scripts/icons.ts); vite-manifest.ts links the manifest. -->
     <link rel="icon" href="/icons/nabu.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <script>
-      // The theme chosen on this device (Preferences.tsx, THEME_KEY), before the first paint.
-      try {
-        var theme = localStorage.getItem("nabu.theme");
-        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-      } catch (e) {}
-    </script>
-    <style>
-      body {
-        margin: 0;
-        background-color: var(--nabu-color-page);
-      }
-    </style>
+    <!-- The theme chosen on this device, before the first paint (public/theme.js). No inline script or
+         style: the deployment's Content-Security-Policy allows only the app's own files (deploy/Caddyfile). -->
+    <script src="/theme.js"></script>
+    <!-- react-aria's pressable rule, which it would otherwise write as an inline style (public/react-aria-pressable.css). -->
+    <link id="react-aria-pressable-style" rel="stylesheet" href="/react-aria-pressable.css" />
   </head>
   <body>
     <div id="root"></div>

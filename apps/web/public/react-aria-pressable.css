@@ -1,0 +1,12 @@
+/*
+ * react-aria's rule for the elements it makes pressable (usePress), as it would write it. It writes it
+ * as an inline <style id="react-aria-pressable-style"> unless an element with that id is in the page,
+ * and the deployment's Content-Security-Policy refuses inline styles (deploy/Caddyfile: style-src
+ * 'self'): index.html links this file under that id instead. Keep it in step on a react-aria upgrade
+ * (tests/e2e/csp.spec.ts fails on an inline style it is refused).
+ */
+@layer {
+  [data-react-aria-pressable] {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+}

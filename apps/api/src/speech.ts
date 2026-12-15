@@ -42,6 +42,13 @@ const languageOf = (course: CourseView): string => new Intl.Locale(profileOf(cou
 
 export const SPEECH_BUDGET = 200;
 const MAX_SECONDS = 30;
+const MAX_RATE = 48000;
+/**
+ * The largest body /v1/speech/score reads (app.ts refuses a longer one with 413 before reading it):
+ * the longest recording `pcmOf` takes, 16-bit at the highest rate, in base64, and room for the rest.
+ * The app sends 16 kHz, a third of it.
+ */
+export const SPEECH_BODY_LIMIT = Math.ceil((MAX_SECONDS * MAX_RATE * 2) / 3) * 4 + 64 * 1024;
 
 export interface SpeechDeps {
   readonly db: Db;
@@ -71,7 +78,7 @@ const graderOf = (course: CourseView): Grader => {
 
 /** Base64 of 16-bit mono PCM, decoded and bounded; undefined when it is not that. */
 const pcmOf = (audio: unknown, rate: unknown): Buffer | undefined => {
-  if (typeof audio !== "string" || typeof rate !== "number" || !Number.isInteger(rate) || rate < 8000 || rate > 48000) return undefined;
+  if (typeof audio !== "string" || typeof rate !== "number" || !Number.isInteger(rate) || rate < 8000 || rate > MAX_RATE) return undefined;
   const pcm = Buffer.from(audio, "base64");
   return pcm.length === 0 || pcm.length % 2 !== 0 || pcm.length > MAX_SECONDS * rate * 2 ? undefined : pcm;
 };

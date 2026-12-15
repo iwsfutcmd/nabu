@@ -6,20 +6,33 @@
  * Imported only when a file is restored: Ajv stays out of the app's first load.
  */
 import type { LearnerEvent, LearnerEventV1 } from "@nabu/schema";
-import { Ajv2020 } from "ajv/dist/2020.js";
+import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import common from "../../../schemas/common.schema.json" with { type: "json" };
 import correction from "../../../schemas/correction.schema.json" with { type: "json" };
 import learnerEvent from "../../../schemas/learner-event.schema.json" with { type: "json" };
 import learnerEventBefore from "../../../schemas/learner-event.v1.schema.json" with { type: "json" };
 
-const ajv = new Ajv2020({ strict: true, allErrors: false });
-// Annotation read by json-schema-to-typescript; meaningless to validators.
-ajv.addKeyword({ keyword: "tsType", schemaType: "string" });
-ajv.addSchema(common);
-ajv.addSchema(correction);
-// The old shape shares the new one's definitions (ids, a session's summary), so the new goes in first.
-const validate = ajv.compile<LearnerEvent>(learnerEvent);
-const validateBefore = ajv.compile<LearnerEventV1>(learnerEventBefore);
+/**
+ * The validator's setup: both schemas and what they refer to. The app ships Ajv's standalone code
+ * of it (vite-event-schema.ts): compiling here builds functions from strings, which the deployment's
+ * Content-Security-Policy refuses (deploy/Caddyfile). Tests and Node compile it here.
+ */
+export const eventSchemas = (options: { readonly code?: { readonly source: boolean; readonly esm: boolean } } = {}): { readonly ajv: Ajv2020; readonly ids: { readonly validEvent: string; readonly validOldEvent: string } } => {
+  const ajv = new Ajv2020({ strict: true, allErrors: false, ...options });
+  // Annotation read by json-schema-to-typescript; meaningless to validators.
+  ajv.addKeyword({ keyword: "tsType", schemaType: "string" });
+  ajv.addSchema(common);
+  ajv.addSchema(correction);
+  // The old shape shares the new one's definitions (ids, a session's summary), so the new goes in first.
+  ajv.addSchema(learnerEvent);
+  ajv.addSchema(learnerEventBefore);
+  return { ajv, ids: { validEvent: learnerEvent.$id, validOldEvent: learnerEventBefore.$id } };
+};
+
+const { ajv, ids } = eventSchemas();
+const validate = ajv.getSchema(ids.validEvent) as ValidateFunction<LearnerEvent> | undefined;
+const validateBefore = ajv.getSchema(ids.validOldEvent) as ValidateFunction<LearnerEventV1> | undefined;
+if (validate === undefined || validateBefore === undefined) throw new Error("event-schema: the learner event schemas did not compile");
 
 /** Whether a value is a valid learner event. */
 export const validEvent = (value: unknown): value is LearnerEvent => validate(value);

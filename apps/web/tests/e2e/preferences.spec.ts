@@ -122,11 +122,11 @@ test("the theme matches the browser until the learner chooses light or dark, and
   expect(await pageColour(page)).toBe(PAGE.dark);
   await expect(page.locator('meta[name=theme-color][data-theme-for="light"]')).toHaveAttribute("media", "(prefers-color-scheme: light)");
 
-  // From the first paint: index.html applies a chosen theme before any of the app's code runs.
+  // From the first paint: index.html applies a chosen theme (public/theme.js) before any of the app's code runs.
   const context = await browser.newContext({ colorScheme: "light", serviceWorkers: "block" });
   const fresh = await context.newPage();
   await fresh.addInitScript(() => localStorage.setItem("nabu.theme", "dark"));
-  await fresh.route(/\.(js|mjs|ts|tsx)(\?.*)?$/u, (route) => route.abort());
+  await fresh.route(/\.(js|mjs|ts|tsx)(\?.*)?$/u, (route) => (new URL(route.request().url()).pathname === "/theme.js" ? route.continue() : route.abort()));
   await fresh.goto("/");
   await expect(fresh.locator("html")).toHaveAttribute("data-theme", "dark");
   await context.close();

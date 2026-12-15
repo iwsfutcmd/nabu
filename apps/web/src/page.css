@@ -1,0 +1,9 @@
+/*
+ * The page itself, before and around the app's root: what index.html's inline <style> was. A file of
+ * its own (linked in the head by the build, so it applies from the first paint), since the deployment's
+ * Content-Security-Policy refuses inline styles (deploy/Caddyfile: style-src 'self').
+ */
+body {
+  margin: 0;
+  background-color: var(--nabu-color-page);
+}
