@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero que estudies mucho, como tu hermana.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: estudies, lexemes: [{lexeme: estudiar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: como, lexeme: como.like}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: estudies, lexemes: [{lexeme: estudiar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: como, lexeme: como.like}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] quiero que estudies mucho como tu hermana'
   translations:
     en: I want you to study (hard|a lot), (like|just like) your sister.
@@ -175,7 +175,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero que sea una muchacha seria y que te quiera mucho.
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: sea, lexemes: [{lexeme: ser, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: muchacha, lexemes: [{lexeme: muchacho, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: seria, lexemes: [{lexeme: serio, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: que, lexeme: que}, {surface: te, lexeme: te}, {surface: quiera, lexemes: [{lexeme: querer, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: sea, lexemes: [{lexeme: ser, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: muchacha, lexemes: [{lexeme: muchacho, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: seria, lexemes: [{lexeme: serio, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: que, lexeme: que}, {surface: te, lexeme: te}, {surface: quiera, lexemes: [{lexeme: querer, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: '[Yo] quiero que sea una muchacha seria y que te quiera mucho'
   translations:
     en: |-
@@ -441,7 +441,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuídate mucho y pórtate bien, mi'jo.
-      tokens: [{surface: Cuídate, lexemes: [{lexeme: cuidarse, surface: Cuída, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: te, surface: te}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: pórtate, lexemes: [{lexeme: portarse, surface: pórta, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: te, surface: te}]}, {surface: bien, lexeme: bien}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Cuídate, lexemes: [{lexeme: cuidarse, surface: Cuída, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: te, surface: te}]}, {surface: mucho, lexeme: mucho.adv}, {surface: y, lexeme: y}, {surface: pórtate, lexemes: [{lexeme: portarse, surface: pórta, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: te, surface: te}]}, {surface: bien, lexeme: bien}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Cuídate mucho y pórtate bien (mi'jo|mi hijo|mijito)
   translations:
     en: Take [good] care [of yourself] and behave [yourself], (son|honey|sweetie|sweetheart|dear|mijo).
@@ -640,6 +640,6 @@ stories:
       forms:
         es-Latn/standard:
           text: Cuídate mucho, mi amor, y pórtate bien.
-          tokens: [{surface: Cuídate, lexemes: [{lexeme: cuidarse, surface: Cuída, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: te, surface: te}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: amor, lexemes: [{lexeme: amor, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: pórtate, lexemes: [{lexeme: portarse, surface: pórta, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: te, surface: te}]}, {surface: bien, lexeme: bien}]
+          tokens: [{surface: Cuídate, lexemes: [{lexeme: cuidarse, surface: Cuída, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: te, surface: te}]}, {surface: mucho, lexeme: mucho.adv}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: amor, lexemes: [{lexeme: amor, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: pórtate, lexemes: [{lexeme: portarse, surface: pórta, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: te, surface: te}]}, {surface: bien, lexeme: bien}]
       translations:
         en: Take good care of yourself, my love, and behave.

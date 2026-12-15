@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el campo todos trabajaban mucho.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 3}, {lexeme: sg}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: trabajaban, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 3}, {lexeme: sg}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: trabajaban, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
         En el campo todos trabajaban mucho
         Todos trabajaban mucho en el campo
@@ -134,7 +134,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela Cachita era muy penosa y no bailaba mucho.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: penosa, lexemes: [{lexeme: penoso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: 'no', lexeme: 'no'}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: penosa, lexemes: [{lexeme: penoso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: 'no', lexeme: 'no'}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: (Abuela Cachita|La abuela Cachita|Mi abuela Cachita) era muy (penosa|tímida) y no bailaba mucho
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) Cachita was (very|really|so) shy and (didn't|did not|wouldn't|would not) dance (much|a lot).
@@ -482,7 +482,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y tú bailabas mucho, abuela?
-          tokens: [{surface: Y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: bailabas, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: bailabas, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: mucho, lexeme: mucho.adv}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: And did you dance a lot, Grandma?
   - line:

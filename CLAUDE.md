@@ -1310,7 +1310,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `requires: []` is a word that never inflects. Demonstratives, phrase interjections and the dual's base still choose
   values; a pronoun's gender and number are its own, stored (enti, ento; REVIEW). A new apc sentence's tokens list lexemes, never `feats` on a verb, adjective or noun.
   The compiler's `token.chosen-value` (error) catches a lexeme of a token that chooses a value some bound lexeme brings
-  onto its part of speech, and `form.incomplete` (error) a token whose words still lack what they require (phrases aside), in every merging language; demonstratives (`PronType=Dem`) and phrase lexemes are let through, and a pronoun
+  onto its part of speech, and `form.incomplete` (error) a token whose words still lack what they require (a phrase as a whole: one of its words brings what its category requires; a phrase whose
+  category requires nothing, a formula such as por favor, is not checked; #106), in every merging language; demonstratives (`PronType=Dem`) and phrase lexemes are let through, and a pronoun
   merges its case like any word (the owner, 2026-12-08: its own values stored or in `chooses`).
 - uz merges (2026-11-28, docs/rules/uz.md): as chg, its suffixes say what they merge onto (stem + plural + possessive +
   case; a verb's negative, one tense or mood, then its person), a noun, name or pronoun requires a case, a verb a form,

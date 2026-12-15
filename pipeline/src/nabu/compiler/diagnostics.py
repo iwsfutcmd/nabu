@@ -293,9 +293,11 @@ _LINTS = [
         "In a language that merges lexemes (its `requires`), a token leaves a requirement unmet: a "
         "feature its base's category, its own entry or one of its lexemes requires that no lexeme "
         "of it brings, or a value a lexeme's `on` waits for (ADR 0158: core's `missing`). A token "
-        "of one lexeme is held to it as any other (es hora, a noun, with no number); a phrase's "
-        "token, one word of it, is not asked. List the lexemes that bring it, or, for a word "
-        "that never inflects, give its entry `requires: []`.",
+        "of one lexeme is held to it as any other (es hora, a noun, with no number). A phrase is "
+        "asked as a whole: what its category requires, brought by any of its words (tener que: "
+        "tener's person; olla de presión: the number on olla); a phrase of a category that "
+        "requires nothing is a formula and not asked (por favor). List the lexemes that bring "
+        "it, or, for a word that never inflects, give its entry `requires: []`.",
     ),
     Lint(
         "form.pinned-differs",

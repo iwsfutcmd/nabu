@@ -1616,16 +1616,14 @@ lexemes:
   forms:
   - {feats: {Case: Dat, Number: Plur}, form: θῠγᾰτρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Voc, Number: Sing}, form: θῠ́γᾰτερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-- id: lexeme:ti
-  pos: PRON
-  feats: {Gender: Neut, PronType: Int}  # τίς's neuter, a lexeme of its own for its sense: its gender its own, its case and number dir.sg's (REVIEW)
-  gloss: {en: 'what? why?'}
-  form: τῐ́
 - id: lexeme:tis
   pos: PRON
   feats: {PronType: Int}
-  gloss: {en: 'who? which?'}
+  gloss: {en: 'who? what? which?; τί: why?'}
+  notes: {en: 'τί is its neuter, what?, and why? as well (CGCG 7.24, 38.11).'}
   form: τῐ́ς
+  forms:
+  - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ́, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}  # CGCG 7.24: the neuter nominative and accusative, as the indefinite's τι
 - id: lexeme:tis.indef
   pos: PRON
   feats: {PronType: Ind}

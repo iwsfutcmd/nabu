@@ -930,7 +930,7 @@ lexemes:
   form: iba
 - id: lexeme:ich.poss
   pos: DET
-  requires: []  # REVIEW: their (possessive) never changes, as jej
+  requires: []  # their (possessive) never changes, as jej: the third person's possessive shows no gender or case concordance (Mistrík 1988, p. 57)
   feats: {Poss: 'Yes', PronType: Prs}
   gloss: {en: their; theirs}
   notes: {en: 'It never changes: ich byt, ich izba.'}
@@ -1138,14 +1138,14 @@ lexemes:
   form: jedáln+y
 - id: lexeme:jeho.poss
   pos: DET
-  requires: []  # REVIEW: his (possessive) never changes, as jej
+  requires: []  # his (possessive) never changes, as jej: the third person's possessive shows no gender or case concordance (Mistrík 1988, p. 57)
   feats: {Poss: 'Yes', PronType: Prs}
   gloss: {en: his; its}
   notes: {en: 'It never changes: jeho byt, jeho izba, jeho okno.'}
   form: jeho
 - id: lexeme:jej.poss
   pos: DET
-  requires: []  # REVIEW: her (possessive) never changes
+  requires: []  # her (possessive) never changes: the third person's possessive shows no gender or case concordance (Mistrík 1988, p. 57)
   feats: {Poss: 'Yes', PronType: Prs}
   gloss: {en: her; hers}
   notes: {en: 'It never changes: jej byt, jej izba.'}
@@ -2565,7 +2565,7 @@ lexemes:
   spelled: {sk-Latn/standard: [s, so]}
 - id: lexeme:sa
   pos: PRON
-  feats: {PronType: Prs, Reflex: 'Yes'}
+  feats: {PronType: Prs, Reflex: 'Yes'}  # its tokens merge `acc`: sa is the reflexive's short accusative (and genitive), si its dative (Mistrík 1988, p. 56)
   gloss: {en: oneself (the reflexive clitic of a verb)}
   notes: {en: 'Part of verbs such as volať sa and mať sa. It stands second in its clause, never first.'}
   form: sa
@@ -2627,7 +2627,7 @@ lexemes:
   form: sever
 - id: lexeme:si.refl
   pos: PRON
-  feats: {PronType: Prs, Reflex: 'Yes'}
+  feats: {PronType: Prs, Reflex: 'Yes'}  # its tokens merge `dat`: the reflexive's short dative (Mistrík 1988, p. 56)
   gloss: {en: '(for) oneself (the reflexive clitic, dative)'}
   notes: {en: 'Part of verbs such as dať si, sadnúť si. Like sa, it stands second in its clause.'}
   form: si

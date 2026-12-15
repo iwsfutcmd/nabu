@@ -255,25 +255,25 @@ lexemes:
   - {form: sa, spelled: {uz-Latn/standard: [sa], uz-Cyrl/standard: [са]}}
 - id: lexeme:cop-1pl
   realises: {Number: Plur, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Aspect: Prog}}, {pos: [VERB, AUX], has: {Mood: Des}}, {pos: [NOUN, PROPN, PRON, ADJ, NUM, ADV], complete: true}, {pos: [AUX], has: {Polarity: Neg}, complete: true}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Aspect: Prog}}, {pos: [VERB, AUX], has: {Mood: Des}}, {pos: [NOUN, PROPN, PRON, ADJ, NUM, ADV], complete: true}, {pos: [AUX], lacks: [VerbForm], complete: true}]}
   gloss: {en: '-miz: we are (suffix on the predicate)'}
   allomorphs:
   - {form: miz, spelled: {uz-Latn/standard: [miz], uz-Cyrl/standard: [миз]}}
 - id: lexeme:cop-1sg
   realises: {Number: Sing, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Aspect: Prog}}, {pos: [VERB, AUX], has: {Mood: Des}}, {pos: [NOUN, PROPN, PRON, ADJ, NUM, ADV], complete: true}, {pos: [AUX], has: {Polarity: Neg}, complete: true}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Aspect: Prog}}, {pos: [VERB, AUX], has: {Mood: Des}}, {pos: [NOUN, PROPN, PRON, ADJ, NUM, ADV], complete: true}, {pos: [AUX], lacks: [VerbForm], complete: true}]}
   gloss: {en: '-man: I am (suffix on the predicate)'}
   allomorphs:
   - {form: man, spelled: {uz-Latn/standard: [man], uz-Cyrl/standard: [ман]}}
 - id: lexeme:cop-2
   realises: {Person: '2', Polite: Form}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Aspect: Prog}}, {pos: [VERB, AUX], has: {Mood: Des}}, {pos: [NOUN, PROPN, PRON, ADJ, NUM, ADV], complete: true}, {pos: [AUX], has: {Polarity: Neg}, complete: true}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Aspect: Prog}}, {pos: [VERB, AUX], has: {Mood: Des}}, {pos: [NOUN, PROPN, PRON, ADJ, NUM, ADV], complete: true}, {pos: [AUX], lacks: [VerbForm], complete: true}]}
   gloss: {en: '-siz: you are (polite; suffix on the predicate)'}
   allomorphs:
   - {form: siz, spelled: {uz-Latn/standard: [siz], uz-Cyrl/standard: [сиз]}}
 - id: lexeme:cop-2sg
   realises: {Number: Sing, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Aspect: Prog}}, {pos: [VERB, AUX], has: {Mood: Des}}, {pos: [NOUN, PROPN, PRON, ADJ, NUM, ADV], complete: true}, {pos: [AUX], has: {Polarity: Neg}, complete: true}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Aspect: Prog}}, {pos: [VERB, AUX], has: {Mood: Des}}, {pos: [NOUN, PROPN, PRON, ADJ, NUM, ADV], complete: true}, {pos: [AUX], lacks: [VerbForm], complete: true}]}
   gloss: {en: '-san: you are (to one person, familiar)'}
   notes: {en: 'HP 17; Sjoberg 97. REVIEW (closed-first track).'}
   allomorphs:
@@ -351,7 +351,7 @@ lexemes:
   - {form: e, before: {startsIn: "."}, spelled: {uz-Latn/standard: [e], uz-Cyrl/standard: [э]}}  # the stem e- before its ending (HP p. 50: edim)
 - id: lexeme:ekan
   pos: AUX
-  requires: []  # REVIEW: the course writes it bare (u band ekan), as emas; ekanman would need a person ending
+  requires: []  # as emas: bare, its third person (u band ekan); the predicate's person endings merge onto it (ekanmiz, ekansiz: Sjoberg pp. 121-122, set 1)
   gloss: {en: 'it turns out; (so) it is'}
   notes: {en: 'Sjoberg 121-122. REVIEW (closed-first track).'}
   form: "ekan"
@@ -363,7 +363,7 @@ lexemes:
 - id: lexeme:emas
   pos: AUX
   feats: {Polarity: Neg}
-  requires: []
+  requires: []  # bare, its third person; the predicate's person endings merge onto it (emasman: Sjoberg p. 122)
   gloss: {en: not (with nouns and adjectives)}
   notes: {en: 'Men talaba emasman: I am not a student. The person suffix goes on emas.'}
   form: "emas"
