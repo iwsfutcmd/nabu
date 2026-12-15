@@ -107,8 +107,11 @@ nothing writes are zero lexemes, so every base has all its cells. Every line is 
 are the session's choices).
 
 - **What a word requires** (language.yaml `requires`): a noun, a name or a pronoun a case; a verb or an auxiliary a
-  form (VerbForm: a finite tense or mood, or the infinitive); a finite tense a person. emas never inflects
-  (`requires: []`). A noun, a name or a pronoun is cited in the nominative, a verb in the infinitive (`citation`).
+  form (VerbForm: a finite tense or mood, or the infinitive); a finite tense a person. emas and ekan require
+  nothing (`requires: []`): bare, each is its third person (u band ekan), and the predicate's person endings merge onto
+  either (emasman, ekanmiz, ekansiz: Sjoberg pp. 121-122, e- with -kan takes the set-1 endings), as onto a noun
+  predicate (issue #106, 2026-12-15: the endings' `on` takes an auxiliary that is no verb form, `lacks: [VerbForm]`,
+  where it named emas's negative). A noun, a name or a pronoun is cited in the nominative, a verb in the infinitive (`citation`).
 - **The zeros**: `nom`, the nominative (Sjoberg p. 84); `p3`, the past's third person (keldi, edi: HP p. 48);
   `imp.sg`, the bare stem as the imperative to one (ich!, HP p. 47: the course's two bare verb tokens). A bare noun is
   unmarked for number: -lar is the plural, as in chg.
