@@ -1,7 +1,7 @@
 /**
  * A wrong word can be reported (ADR 0057): under a match-the-pairs exercise's feedback, "One of
  * these is wrong" asks which word, then opens the correction form for that word: its form in
- * every orthography and its meaning. The correction is a sentence_reported event naming the KC.
+ * every orthography and its meaning. The correction is a sentence_reported event naming the lexeme.
  */
 import { expect, test } from "@playwright/test";
 import { answer, loadCourse, logOf, planned, seriousAxeViolations, sessionUrl } from "./solver.ts";

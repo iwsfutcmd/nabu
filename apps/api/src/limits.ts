@@ -49,6 +49,9 @@ export const createLimiter = (limit: Limit, now: () => number = Date.now): ((key
   };
 };
 
+/** Each limit's name in its setting, NABU_RATE_LIMIT_<NAME>. */
+export const RATE_LIMIT_NAMES = { signUp: "SIGN_UP", signIn: "SIGN_IN", events: "EVENTS" } as const;
+
 /** Limits from the environment: NABU_RATE_LIMITS=off turns them off; NABU_RATE_LIMIT_<NAME>=<max>/<seconds> sets one. */
 export const limitsFromEnv = (env: Readonly<Record<string, string | undefined>>): Limits => {
   if (env["NABU_RATE_LIMITS"] === "off") return {};
@@ -59,5 +62,5 @@ export const limitsFromEnv = (env: Readonly<Record<string, string | undefined>>)
     if (m === null) throw new Error(`NABU_RATE_LIMIT_${name} is <max>/<seconds>, not ${JSON.stringify(raw)}`);
     return { max: Number(m[1]), windowMs: Number(m[2]) * 1000 };
   };
-  return { signUp: one("SIGN_UP", DEFAULT_LIMITS.signUp), signIn: one("SIGN_IN", DEFAULT_LIMITS.signIn), events: one("EVENTS", DEFAULT_LIMITS.events) };
+  return { signUp: one(RATE_LIMIT_NAMES.signUp, DEFAULT_LIMITS.signUp), signIn: one(RATE_LIMIT_NAMES.signIn, DEFAULT_LIMITS.signIn), events: one(RATE_LIMIT_NAMES.events, DEFAULT_LIMITS.events) };
 };

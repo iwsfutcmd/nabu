@@ -13,7 +13,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - NFC at every boundary. NFKC only through a named orthography-profile step.
 - No toLowerCase()/toUpperCase() on language data without a locale. Prefer the profile's case folding.
 - packages/core is pure: no I/O, no Date.now(), no Math.random(). Inject the clock and a seeded RNG.
-- Direction comes from the script subtag (Intl.Locale#maximize plus generated script metadata), never from a language name.
+- Direction comes from the script subtag (our own CLDR-built maximize plus generated script metadata; Intl.Locale#maximize
+  only cross-checks, ADR 0017), never from a language name.
 - During IME composition: never submit, never normalize, never reset the input value.
 - Every new normalization or matching behavior needs vectors in conformance/ that pass in BOTH the TS and Python harnesses.
 - Every content item and asset needs provenance and an SPDX license.
@@ -261,7 +262,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   one up by spelling. A change to the order can make clips stale: `test_readings.py` checks every course's, grc's too.
 - Readings are fixed by their words (ADR 0135): tokens annotated alike (spelling, the lexemes they write with the
   feature values chosen on each, `context`, bound or not) read alike in every scheme and vocalization. With
-  `consistentReadings: true` (course.yaml; on in apc, es, fa, grc, hbo, lzh, tok, uz) a form read two ways is an error,
+  `consistentReadings: true` (course.yaml; on in apc, es, fa, grc, hbo, jv, lzh, mnc, mr, tok, uz) a form read two ways is an error,
   elsewhere a warning: annotate what tells them apart (another lexeme, a feature value, a lexeme the script does not
   write, a `context` such as hbo's `pause`/`nesiga`), or mark a free variant `readingVariant`; never
   change a reading to hide it. A token pinning no reading takes its form's, so pin a form once.
@@ -591,8 +592,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   agreement in the line (mi casa: mi + `fem` + `sg`), never by its ending alone; a new sentence's tokens need them.
   Pronouns store theirs (ella's gender and number and ustedes', nos', ellos' number are their own); lo and le standing
   alone list theirs (la: lo + `fem` + `sg`; les: le + `pl`), beside a verb they choose them (buscarlos).
-- es-Latn/standard: a missing accent is CORRECT_MARKS; one that spells another word of the course is WRONG_WORD
-  (`marks.distinguishes`, the grader's lexicon). ñ is a letter, not a mark.
+- es-Latn/standard: accents are required marks (ADR 0148): a missing one is WRONG_WORD, never CORRECT_MARKS; one that
+  spells another word of the course is lexical too (`marks.distinguishes`, the grader's lexicon). ñ is a letter, not a mark.
 - A finished placement seeds what the placed nodes introduce (ADR 0111): `seeded` on the event (`placedParts`), a card
   each in the fold (recognize; read-off for a feature value). Placement is adaptive (ADR 0077: a block per unit,
   gallop then bisect, then node steps); `placement: {production: typed}` makes its production typed. The test is
@@ -1051,7 +1052,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 ## Word parts notes (see docs/adr/0152)
 - Two cards ask a word by its parts: `parts-whole` (the sentence with the word left out, its own word and its forms
   given; typed) and `whole-parts` (the word marked in its sentence, its parts picked among others in any order). A
-  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, jv, mnc, mr, sk, uz; yue has one form,
+  course switches them on with `wordParts: true` (course.yaml; on in apc, bar, chg, es, fa, grc, hbo, jv, mnc, mr, sk, uz; yue has one form,
   nothing to tell it from); elsewhere `courseExclusions` leaves them out.
 - A part is the word's own lexeme (its first spelling), another lexeme its token writes (a clitic, an article; an
   ending or suffixed pronoun no orthography spells, `bound`, is named by its gloss) or its form (`formPart`: the
@@ -1231,7 +1232,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `stem` accounts for a token), then `spell` per orthography, the marked layer against the vocalization. An
   uninflected word stands in its citation cell (its own `citation` or its category's), given by its form with no
   rule. A miss is `form.unaccounted`, an error: never fix one by bending a rule. `form.pinned-differs` (error),
-  `form.redundant` (warning) and `form.rule-debt` (info: apc 25 pinned forms) exist. `nabu forms` prints the report,
+  `form.redundant` (warning) and `form.rule-debt` (info: no course pins a form now) exist. `nabu forms` prints the report,
   `--paradigm <lexeme>` a lexeme's cells, and `nabu forms prune ../lexicons/<lang>` removes pinned copies the rules
   give: never by hand.
 - Clitics (the article, b-, w-, hal) are lexemes with forms, realised from the lexemes each token lists, per

@@ -725,7 +725,7 @@ export interface Outcome {
    * score, the perfect bonus or the gate, and the feedback is neutral.
    */
   readonly selfRated?: true | undefined;
-  /** Speech: tokens of the prompt said wrong (their KCs are debited, the others credited). */
+  /** Speech: tokens of the prompt said wrong (their lexemes are debited, the others credited). */
   readonly offTokens?: readonly number[] | undefined;
 }
 

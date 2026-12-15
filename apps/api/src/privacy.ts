@@ -2,16 +2,18 @@
  * A learner's data on the server (gameplan §14.4): all of it as one export, and deleting it.
  *
  * Most of it hangs off the user row and goes with it (sessions, events, profile, leagues and a "no"
- * to them, push, the reminder time).
+ * to them, push, the reminder time, the reminders sent). test/privacy-tables.test.ts checks that every
+ * table naming a learner is read by the export and goes with the account.
  * What a learner filed for review (reports, corrections, explanation ratings, AI usage) carries
  * only a salted hash of their id, the subject (ADR 0045), so it is found through that.
  */
 import type { GameConfig, GameState } from "@nabu/core/game";
 import type { LearnerEvent, LearnerEventV1 } from "@nabu/schema";
-import { and, count, eq, inArray } from "drizzle-orm";
+import { and, asc, count, eq, inArray } from "drizzle-orm";
 import type { Db } from "./db/index.ts";
 import {
   answerReports,
+  authSessions,
   correctionVotes,
   events,
   explanationRatings,
@@ -20,6 +22,7 @@ import {
   leagueResults,
   llmUsage,
   nativePushTokens,
+  pushLog,
   pushSubscriptions,
   reportVotes,
   sentenceCorrections,
@@ -33,6 +36,8 @@ import { reviewerExport } from "./review.ts";
 export interface AccountExport {
   readonly exportedAt: string;
   readonly user: { readonly id: string; readonly email: string; readonly createdAt: string };
+  /** The sign-ins the server holds, by when each began and ends (the tokens themselves are left out). */
+  readonly sessions: readonly { readonly createdAt: string; readonly expiresAt: string }[];
   readonly profile: Awaited<ReturnType<typeof getProfile>>;
   /** The whole log, in the order the server received it: every event it holds, one of the old shape that it could not rewrite too. */
   readonly events: readonly (LearnerEvent | LearnerEventV1)[];
@@ -42,10 +47,17 @@ export interface AccountExport {
   /** League weeks joined and how they ended, and when the learner said no to leagues (null: they take part, ADR 0122). */
   readonly leagues: { readonly memberships: readonly Record<string, unknown>[]; readonly results: readonly Record<string, unknown>[]; readonly optedOut: string | null };
   /**
-   * Reminder registrations by platform (the endpoints and tokens themselves are left out), and the
-   * time chosen for them ("HH:MM"; null: automatic, ADR 0103).
+   * Reminder registrations by platform (the endpoints and tokens themselves are left out), the
+   * time chosen for them ("HH:MM"; null: automatic, ADR 0103), and every reminder the server sent:
+   * the learner's local date, the message it chose and when it went.
    */
-  readonly reminders: { readonly web: number; readonly android: number; readonly ios: number; readonly time: string | null };
+  readonly reminders: {
+    readonly web: number;
+    readonly android: number;
+    readonly ios: number;
+    readonly time: string | null;
+    readonly sent: readonly { readonly localDate: string; readonly template: string; readonly sentAt: string }[];
+  };
   /** What the learner filed for review, found through their subject; empty without AI features. */
   readonly reports: readonly Record<string, unknown>[];
   readonly corrections: readonly Record<string, unknown>[];
@@ -66,6 +78,8 @@ export const exportOf = async (db: Db, user: string, subject: string | undefined
   const native = await db.select({ platform: nativePushTokens.platform, n: count() }).from(nativePushTokens).where(eq(nativePushTokens.userId, user)).groupBy(nativePushTokens.platform);
   const nativeOf = (platform: string): number => Number(native.find((r) => r.platform === platform)?.n ?? 0);
   const minute = await chosenMinute(db, user);
+  const sent = await db.select({ localDate: pushLog.localDate, template: pushLog.template, sentAt: pushLog.sentAt }).from(pushLog).where(eq(pushLog.userId, user)).orderBy(asc(pushLog.localDate));
+  const sessions = await db.select({ createdAt: authSessions.createdAt, expiresAt: authSessions.expiresAt }).from(authSessions).where(eq(authSessions.userId, user)).orderBy(asc(authSessions.createdAt));
   const [optOut] = await db.select({ at: leagueOptOuts.optedOutAt }).from(leagueOptOuts).where(eq(leagueOptOuts.userId, user));
   const filed =
     subject === undefined
@@ -87,6 +101,7 @@ export const exportOf = async (db: Db, user: string, subject: string | undefined
   return {
     exportedAt: now.toISOString(),
     user: { id: account.id, email: account.email, createdAt: account.createdAt.toISOString() },
+    sessions: sessions.map((r) => ({ createdAt: r.createdAt.toISOString(), expiresAt: r.expiresAt.toISOString() })),
     profile: await getProfile(db, user),
     events: log,
     courses,
@@ -96,7 +111,13 @@ export const exportOf = async (db: Db, user: string, subject: string | undefined
       results: await db.select().from(leagueResults).where(eq(leagueResults.userId, user)),
       optedOut: optOut === undefined ? null : optOut.at.toISOString(),
     },
-    reminders: { web: Number(web?.n ?? 0), android: nativeOf("android"), ios: nativeOf("ios"), time: minute === undefined ? null : timeOf(minute) },
+    reminders: {
+      web: Number(web?.n ?? 0),
+      android: nativeOf("android"),
+      ios: nativeOf("ios"),
+      time: minute === undefined ? null : timeOf(minute),
+      sent: sent.map((r) => ({ localDate: r.localDate, template: r.template, sentAt: r.sentAt.toISOString() })),
+    },
     ...filed,
     review: await reviewerExport(db, user),
   };
@@ -104,7 +125,7 @@ export const exportOf = async (db: Db, user: string, subject: string | undefined
 
 /**
  * Deletes an account and everything it holds. The user row takes its sessions, events, profile,
- * league rows (a "no" to leagues too), push registrations, reminder time, reviewer role and unapplied sign-offs with it. Through the subject: the learner's votes on reports
+ * league rows (a "no" to leagues too), push registrations, reminder time, reminders sent, reviewer role and unapplied sign-offs with it. Through the subject: the learner's votes on reports
  * and corrections go, and so does a pending report or correction no one else backs (it holds
  * their words); one a reviewer already decided stays, no longer linked to anyone. Their
  * explanation ratings and AI usage go too. A league's standings are computed from its members,

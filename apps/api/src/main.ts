@@ -62,7 +62,9 @@ const keys = on("NABU_PUSH") ? () => (vapid ??= vapidKeys(db, process.env["NABU_
 
 const env = process.env;
 const count = (name: string, fallback: number): number => {
-  const n = Number(env[name] ?? fallback);
+  const raw = env[name];
+  if (raw === undefined || raw.trim() === "") return fallback; // never Number(""), which is 0
+  const n = Number(raw);
   return Number.isSafeInteger(n) && n >= 0 ? n : fallback;
 };
 const dir = (value: string | undefined, fallback: URL): URL => (value === undefined || value === "" ? fallback : pathToFileURL(value.endsWith("/") ? value : `${value}/`));
@@ -111,15 +113,17 @@ const app = createApp({
 });
 
 /** The periodic jobs: league rollover and reminders. */
-const runJobs = async (now: number): Promise<{ rolled: readonly string[]; sent: number }> => {
+const runJobs = async (now: number): Promise<{ rolled: readonly string[]; sent: number; failed: number }> => {
   const rolled = leagues === undefined ? [] : await rollover(db, now, leagues, game);
   let sent = 0;
+  let failed = 0;
   if (keys !== undefined || Object.keys(native).length > 0) {
     const v = keys === undefined ? undefined : await keys();
     const send = v === undefined ? undefined : (sub: Subscription, payload: Notification) => sendPush(sub, payload, v, now, (url, init) => fetch(url, init));
-    sent = (await sendReminders(db, now, { send, native, game })).sent;
+    ({ sent, failed } = await sendReminders(db, now, { send, native, game }));
+    if (failed > 0) console.error("reminders", { sent, failed });
   }
-  return { rolled, sent };
+  return { rolled, sent, failed };
 };
 
 if (on("NABU_TEST_HOOKS")) {

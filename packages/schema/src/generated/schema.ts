@@ -6439,7 +6439,10 @@ export interface FoldWidthStep {
   readonly "fold-width": {
     readonly ascii?: Width;
     readonly punctuation?: Width;
-    readonly katakana?: Width;
+    /**
+     * Half-width katakana folded to full width; folding to half width is not supported.
+     */
+    readonly katakana?: "full";
   };
 }
 /**
@@ -7373,7 +7376,7 @@ export interface SignOff {
   readonly item: string;
   readonly kind: "sentence" | "story";
   /**
-   * sha256 of what the reviewer saw (signoffText in @nabu/core/corrections: every form and translation, as compiled). A sign-off applies only while the source still compiles to it.
+   * sha256 of what the reviewer saw (signoffText in @nabu/core/corrections: every form and translation, as compiled, and a sentence's prompt tags). A sign-off applies only while the source still compiles to it.
    */
   readonly shown: string;
   /**

@@ -4149,7 +4149,7 @@ class SignOff(BaseModel):
     shown: Annotated[
         str,
         Field(
-            description="sha256 of what the reviewer saw (signoffText in @nabu/core/corrections: every form and translation, as compiled). A sign-off applies only while the source still compiles to it.",
+            description="sha256 of what the reviewer saw (signoffText in @nabu/core/corrections: every form and translation, as compiled, and a sentence's prompt tags). A sign-off applies only while the source still compiles to it.",
             pattern="^[0-9a-f]{64}$",
         ),
     ]
@@ -6525,7 +6525,12 @@ class FoldWidth(BaseModel):
     )
     ascii: Width | None = None
     punctuation: Width | None = None
-    katakana: Width | None = None
+    katakana: Annotated[
+        Literal["full"] | None,
+        Field(
+            description="Half-width katakana folded to full width; folding to half width is not supported."
+        ),
+    ] = None
 
 
 class FoldWidthStep(BaseModel):

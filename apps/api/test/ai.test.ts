@@ -75,6 +75,14 @@ describe("provider adapters", () => {
     expect(() => providerFromEnv({ NABU_LLM: "ollama" }, t)).toThrow(/NABU_LLM_MODEL/u);
     expect(() => providerFromEnv({ NABU_LLM: "anthropic", NABU_LLM_MODEL: "m" }, t)).toThrow(/ANTHROPIC_API_KEY/u);
   });
+
+  it("takes an empty setting for an unset one, as deploy/compose.yaml passes them", async () => {
+    const r = recorder({ content: [{ type: "tool_use", name: "JudgeOutput", input: VERDICT }] });
+    const env = { NABU_LLM: "anthropic", NABU_LLM_MODEL: "m", NABU_LLM_URL: "", NABU_LLM_KEY: "", NABU_LLM_TIMEOUT_MS: "", ANTHROPIC_API_KEY: "k" };
+    expect(await providerFromEnv(env, r.transport)?.complete(REQUEST)).toEqual({ ok: true, value: VERDICT });
+    expect(r.calls[0]?.url).toBe("https://api.anthropic.com/v1/messages");
+    expect(r.calls[0]?.headers).toMatchObject({ "x-api-key": "k" });
+  });
 });
 
 describe("prompt templates", () => {

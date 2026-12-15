@@ -8,7 +8,7 @@ with Postgres. One `.env` file configures it.
 | `compose.yaml` | Postgres, the API, Caddy with the web app; optional `llm` (Ollama) and `speech` profiles |
 | `Caddyfile` | HTTPS for your domain; the app and the API on one origin |
 | `api.Dockerfile`, `web.Dockerfile`, `speech.Dockerfile` | The images, built from the repository root |
-| `.env.example` | Every setting, with what it does |
+| `.env.example` | Every setting, with what it does (all are passed to the API: Settings below) |
 | `smoke.sh` | A running instance, end to end: sign up, upload, sync, export, delete |
 | `firebase/` | Rules for the report intake (ADR 0055), merged into a shared project's |
 | `pages/` | The GitHub Pages demo (local-only) |
@@ -53,8 +53,13 @@ deploy/smoke.sh https://your.domain     # optional: checks the instance end to e
   `GET /admin/v1/signoffs?course=fa`, a file `nabu review apply` takes as it is. Approved reports
   come out of `GET /admin/v1/reports.jsonl?status=approved`, for `nabu reports promote`.
 - **Game rules** (§12): to change them, mount a `game.json` into both the web image
-  (`/srv/www/game.json`) and the API (set `NABU_GAME` to its path). The API checks the file when
-  it starts; the game check, the account export and reminders (their streak and quests) follow it.
+  (`/srv/www/game.json`) and the API (set `NABU_GAME` to its path; see below). The API checks the
+  file when it starts; the game check, the account export and reminders (their streak and quests)
+  follow it.
+- **Reminders to the apps:** with `NABU_PUSH=1`, `NABU_FCM_SERVICE_ACCOUNT` (Android) and
+  `NABU_APNS_KEY` with `NABU_APNS_KEY_ID`, `NABU_APNS_TEAM_ID`, `NABU_APNS_TOPIC` (iOS) are paths
+  to the credential files, mounted into the API (below). The files stay on the server, never in
+  the repository.
 - **A local model** for the AI features: `--profile llm` starts Ollama. Pull a model
   (`docker compose … exec ollama ollama pull <model>`), then set `NABU_LLM=ollama`,
   `NABU_LLM_URL=http://ollama:11434` and `NABU_LLM_MODEL`. The judge stays off until evaluations
@@ -62,6 +67,50 @@ deploy/smoke.sh https://your.domain     # optional: checks the instance end to e
 - **Speech scoring**, tiers 1–2: `--profile speech` builds the speech service. CPU PyTorch and the
   recognizers make it several gigabytes, and CI does not build it. Then set
   `NABU_SPEECH_URL=http://speech:8790`.
+
+## Settings
+
+`compose.yaml` passes the API every setting it reads, each empty unless `deploy/.env` sets it, and
+an empty setting is an unset one. `.env.example` says what each does:
+
+| Settings | What |
+|---|---|
+| `NABU_RATE_LIMITS`, `NABU_RATE_LIMIT_SIGN_UP`, `_SIGN_IN`, `_EVENTS` | Abuse limits: off, or one as `<max>/<seconds>` |
+| `NABU_MIN_AGE` | The age gate (ADR 0069) |
+| `NABU_GAME`, `NABU_LEAGUES` | The game's rules (a path), weekly leagues |
+| `NABU_PUSH`, `NABU_VAPID_SUBJECT`, `NABU_VAPID_PRIVATE_JWK` | Practice reminders by Web Push |
+| `NABU_FCM_SERVICE_ACCOUNT`, `NABU_APNS_KEY`, `_KEY_ID`, `_TEAM_ID`, `_TOPIC`, `_SANDBOX` | Reminders to the Android and iOS apps (paths and ids) |
+| `NABU_ADMIN_TOKEN` | The review endpoints (`/admin/v1`) |
+| `NABU_LLM`, `NABU_LLM_MODEL`, `NABU_LLM_URL`, `NABU_LLM_KEY`, `NABU_LLM_TIMEOUT_MS` | The model for the AI features |
+| `NABU_AI_KILL`, `NABU_AI_BUDGET_USER`, `NABU_AI_BUDGET_INSTANCE` | Features switched off; model calls a day |
+| `NABU_GATES`, `NABU_BUNDLES` | The judge's gates and the course bundles the AI features read (paths) |
+| `NABU_SPEECH_URL` | The speech service |
+
+`NABU_TRUST_PROXY` is fixed at 1 (Caddy is the only way in). `NABU_PGLITE` and `NABU_TEST_HOOKS`
+are for development and tests, and compose never passes them. `apps/api/test/compose.test.ts`
+fails when the API reads a setting compose does not pass, or `.env.example` does not list;
+`smoke.sh` checks on a running instance that one (`NABU_GAME`) reaches the API's container.
+
+### Files the API reads
+
+A setting that names a file names it inside the API's container. Mount the files with an override
+file, named after `compose.yaml` in every command (`-f` turns off compose's own search for one):
+
+```yaml
+# deploy/compose.override.yaml
+services:
+  api:
+    volumes:
+      - /etc/nabu/game.json:/run/nabu/game.json:ro
+      - /etc/nabu/fcm.json:/run/nabu/fcm.json:ro
+```
+
+```sh
+docker compose -f deploy/compose.yaml -f deploy/compose.override.yaml --env-file deploy/.env up -d --build
+```
+
+and set `NABU_GAME=/run/nabu/game.json`, `NABU_FCM_SERVICE_ACCOUNT=/run/nabu/fcm.json` in
+`deploy/.env`. The API runs as the image's `node` user: the files must be readable by it.
 
 ## Back up and restore
 

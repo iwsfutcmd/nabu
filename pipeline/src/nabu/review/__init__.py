@@ -11,8 +11,9 @@ provenance to reviewed, with the reviewer and the date, keeping its author:
   with a `provenance:` gets its value replaced; one without gets a line after its `id:`, with the
   author it inherited from the course.
 
-`signoff_text` is the twin of @nabu/core/corrections `signoffText`: change both, with the test that
-pins them (tests/test_review.py).
+`sentence_text` and `story_text` are the twins of @nabu/core/corrections `sentenceSignoffText` and
+`storySignoffText`: change both, with the tests that pin them (tests/test_review.py and
+packages/core/test/signoff.test.ts).
 """
 
 from __future__ import annotations
@@ -32,6 +33,11 @@ from nabu.provenance import signed_off
 from nabu.schema.models import (
     BundleSentence,
     BundleStory,
+    BundleTag,
+    BundleTag1,
+    BundleTag2,
+    BundleTag3,
+    BundleTag4,
     BundleUnit,
     SignOffs,
     TaggedText,
@@ -54,11 +60,35 @@ def _block(forms: Mapping[str, TaggedText], translations: Mapping[str, TaggedTex
     ]
 
 
+def _tag_lines(tags: Sequence[BundleTag]) -> list[str]:
+    """A sentence's prompt tags (ADR 0147), one line each: persons, then registers, situations and
+    varieties, each kind's lines in code-point order (their order in the source says nothing)."""
+    persons: list[str] = []
+    registers: list[str] = []
+    situations: list[str] = []
+    varieties: list[str] = []
+    for tag in tags:
+        match tag:
+            case BundleTag1(persons=p):
+                values = p.model_dump(exclude_none=True)
+                persons += [f"tag\tpersons\t{k}\t{values[k]}" for k in sorted(values)]
+            case BundleTag2(register_=r):
+                registers.append(f"tag\tregister\t{r}")
+            case BundleTag4(situation=texts):
+                situations += [f"tag\tsituation\t{k}\t{_text(t)}" for k, t in texts.items()]
+            case BundleTag3(variety=v):
+                varieties.append(f"tag\tvariety\t{v}")
+    return [*sorted(persons), *sorted(registers), *sorted(situations), *sorted(varieties)]
+
+
 def sentence_text(sentence: Sentence) -> str:
-    """What a reviewer saw of a compiled sentence (signoffText's sentence form)."""
+    """What a reviewer saw of a compiled sentence (signoffText's sentence form): its forms,
+    translations and prompt tags, which change what it says (kifak to a man, kifik to a woman)."""
     forms = {o: f.text for o, f in sentence.forms.items()}
     translations = {k: t.text for k, t in sentence.translations.items()}
-    return "\n".join([f"sentence\t{sentence.id}", *_block(forms, translations)])
+    return "\n".join(
+        [f"sentence\t{sentence.id}", *_block(forms, translations), *_tag_lines(sentence.tags or [])]
+    )
 
 
 def story_text(story: Story) -> str:

@@ -2,8 +2,8 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-04
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this:
-  [0148](0148-projections-and-misses.md) (options come from leftovers)
+- Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (options come from
+  leftovers; built 2026-11-22, ADR 0153)
 - Amended 2026-11-21 (Proposed): a fatha before an alif may be written or not (below)
 - Amended 2026-11-25 (Proposed): so may a kasra before a bare ya and a damma before a bare waw (below)
 - Amended 2026-11-25 (Proposed): wrong options that are readings too, and the kasra under إ (below)

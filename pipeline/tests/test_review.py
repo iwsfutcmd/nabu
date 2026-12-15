@@ -19,7 +19,7 @@ from nabu.cli import app
 from nabu.corecli import CoreCli
 from nabu.review import fingerprint, provenance_text, sentence_text, shown_of, story_text
 from nabu.review.cli import _reviewer_of  # pyright: ignore[reportPrivateUsage]
-from nabu.schema.models import BundleUnit
+from nabu.schema.models import BundleSentence, BundleTag1, BundleUnit
 
 from .conftest import compiled_course
 
@@ -32,6 +32,15 @@ APC_S1 = (
     "form@Tapc-Arab/standard@Tمَرْحَبا!@N"
     "form@Tapc-Latn/arabizi@Tmar7aba!@N"
     "translation@Ten@THello!"
+)
+
+#: apc's s.6, a question to a man: its persons tag is part of what it says (ADR 0147).
+APC_S6 = (
+    "sentence@Ts.6@N"
+    "form@Tapc-Arab/standard@T\u0643\u064a\u0641\u064e\u0643\u061f@N"
+    "form@Tapc-Latn/arabizi@Tkifak?@N"
+    "translation@Ten@THow are you?@N"
+    "tag@Tpersons@Taddressee@Tm"
 )
 
 
@@ -51,6 +60,63 @@ def test_the_fingerprint_text_is_pinned() -> None:
     text = story_text(story)
     assert text.startswith(f"story\t{story.id}\nline\t0\nform\t")
     assert "\nchoose" not in text
+
+
+def _sentence(course: str, item: str) -> BundleSentence:
+    [found] = [s for u in _bundle_units(course) for s in u.sentences if s.id == item]
+    return found
+
+
+def test_a_sentences_prompt_tags_are_pinned() -> None:
+    assert sentence_text(_sentence("apc", "s.6")) == APC_S6.replace("@T", "\t").replace("@N", "\n")
+
+
+def test_re_tagging_a_sentence_invalidates_its_signoff() -> None:
+    # kifak said to a woman is not what was signed off (the issue's example).
+    s6 = _sentence("apc", "s.6")
+    signed = fingerprint(sentence_text(s6))
+    retag = [
+        [{"persons": {"addressee": "f"}}],
+        [{"persons": {"addressee": "m", "speaker": "f"}}],
+        None,
+    ]
+    for tags in retag:
+        changed = s6.model_copy(
+            update={"tags": None if tags is None else [BundleTag1.model_validate(t) for t in tags]}
+        )
+        assert fingerprint(sentence_text(changed)) != signed, tags
+
+
+def test_tags_are_written_canonically() -> None:
+    # As packages/core/test/signoff.test.ts: kinds in a fixed order, each kind's lines sorted.
+    s1 = _sentence("apc", "s.1")
+    situation = {
+        "en": s1.translations["en"].text.model_dump(mode="json", by_alias=True, exclude_none=True)
+    }
+    raw: list[dict[str, Any]] = [
+        {"register": "krama-lugu"},
+        {"situation": situation},
+        {"persons": {"speaker": "f", "addressee": "pl", "address": "polite"}},
+        {"register": "ngoko-alus"},
+        {"variety": "jv-ID"},
+    ]
+    tagged = BundleSentence.model_validate(
+        {**s1.model_dump(mode="json", by_alias=True, exclude_none=True), "tags": raw}
+    )
+    lines = [line for line in sentence_text(tagged).split("\n") if line.startswith("tag\t")]
+    assert lines == [
+        "tag\tpersons\taddress\tpolite",
+        "tag\tpersons\taddressee\tpl",
+        "tag\tpersons\tspeaker\tf",
+        "tag\tregister\tkrama-lugu",
+        "tag\tregister\tngoko-alus",
+        "tag\tsituation\ten\tHello!",
+        "tag\tvariety\tjv-ID",
+    ]
+    reverse = BundleSentence.model_validate(
+        {**s1.model_dump(mode="json", by_alias=True, exclude_none=True), "tags": raw[::-1]}
+    )
+    assert sentence_text(reverse) == sentence_text(tagged)
 
 
 @pytest.fixture(scope="module")
