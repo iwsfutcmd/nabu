@@ -21,9 +21,10 @@
 ## The track
 
 `courses/es/course.yaml` `tracks: [closed-first]`: thirteen units of its own (`courses/es/units/cf01.yaml` …
-`cf13.yaml`), 52 lessons and 289 sentences, no stories. Written by the track's generator (reference library:
-`nabu/notes/es/closed`, `gen.py` and one spec per unit), which asks @nabu/core for every token's lexical form and its
-spelling. Its tokens list their lexemes with no surfaces, as the main track's do; a pronoun chooses its values
+`cf13.yaml`), 52 lessons and 289 sentences, no stories. First written by a generator (`gen.py` and one spec per
+unit, asking @nabu/core for every token's lexical form and its spelling), which was never kept in the reference library
+(`nabu/notes/es/closed` holds only a note): the units are the source since 2026-12-15 (#106, #107), edited directly.
+Its tokens list their lexemes with no surfaces, as the main track's do; a pronoun chooses its values
 (`ustedes@Plur`), `^N` marks a token as word N of a phrase lexeme (`por-favor^0 por-favor^1`), `~` keeps a capital
 inside a sentence (`~el*+fem+sg habana`: La Habana), and ¿ and ¡ join the word after them.
 

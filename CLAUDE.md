@@ -812,8 +812,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - sk's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/sk/closed`: `gen.py`, tokens
   listing lexemes with no surfaces, a pronoun's case as `ja@Dat,Sing`, `!` for its short form, `s=so` for a spelled
   variant); docs/rules/sk-closed.md lists every closed lexeme with Mistrík's pages.
-- es's closed-first track: units/cf01-cf13 and cv01-cv08, by its generator (`nabu/notes/es/closed`: `gen.py`, as
-  sk's, with `^N` for word N of a phrase lexeme, `~` for a capital kept inside a sentence, ¿ ¡ joining the next word);
+- es's closed-first track: units/cf01-cf13 and cv01-cv08, first written by a generator never kept in the library
+  (`nabu/notes/es/closed` holds only a note): the YAML is the source (#106, #107, 2026-12-15); edit it directly.
   docs/rules/es-closed.md lists every closed lexeme (no grammar in the library: uncited). 2pl (vosotros) is `except`.
 - yue's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/yue/closed`: `gen.py` writes
   the characters and each token's Jyutping, then `nabu jyutping`; its own lexemes' readings from lex-yue-closed.yaml,
@@ -987,9 +987,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - The verb says a speaker's and a listener's gender (मी जातो, जाते): such sentences are tagged and drafted for both,
   तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
   take no -ने.
-- Every unit, the lexicon and conformance/realise-mr.json, spell-mr.json are the generator's (library:
-  `nabu/notes/mr/generator`: build_lex, gen main, cvspecs, gen closed-first, abc, vectors). Edit the specs and run it,
-  or edit the YAML directly (then the specs are stale: say so in the library).
+- Every unit, the lexicon and conformance/realise-mr.json, spell-mr.json were first the generator's (library:
+  `nabu/notes/mr/generator`), which is superseded: the YAML is the source since 2026-12-15 (#17, #112). Edit it
+  directly; never rerun the generator (its README says what it would undo).
 
 ## Javanese notes (see docs/adr/0174-0175)
 - courses/jv is Javanese as Yogyakarta and Surakarta speak it (jv-Java-ID) for English speakers, A1 to early A2, in
