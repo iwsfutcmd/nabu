@@ -38,10 +38,9 @@ segmentation: { content: hand-pinned, runtime: grapheme, wordMark: "\u200B" }
 # KAJ writes a comma before an opening one as the pada pangkat alone, which a mark-by-mark rule cannot say: a spec
 # leaves that comma out). A ZWNJ keeps a third tier from the stack before a word whose first letter carries a pasangan
 # of its own, unless that letter's pasangan sits beside the line (ha, sa, pa; a pasangan beside the line may take one of
-# its own, p. 126, f) or the third tier is a cakra or a pengkal. KAJ also lets panjingan la and wa make a third tier
-# (p. 126, e: mènèk klapa, among Tradisional's notes; Simplified's chapters say nothing of a third tier); the course
-# keeps a ZWNJ there (bapak mlaku), which KAJ's pangkon in mid-sentence also allows (p. 24). Pada adeg-adeg is not
-# written. REVIEW.
+# its own, p. 126, f) or the third tier is a sandhangan wyanjana: a cakra, keret or pengkal, or panjingan la or wa
+# (p. 126, e: mènèk klapa, mangan kwèni, among Tradisional's notes; Simplified's chapters say nothing of a third tier;
+# the owner, 2026-12-15: stack them as KAJ does). Pada adeg-adeg is not written. REVIEW.
 writing:
   punctuation:
     - { marks: ",", after: "\uA9C0", write: "", join: "\u200C" }
@@ -51,7 +50,7 @@ writing:
     - { marks: ":", write: "\uA9C7" }
     - { marks: "\"\u201C\u201D", write: "\uA9C7" }
   joins:
-    - { before: "\uA9C0$", after: "^[\uA98F-\uA9A4\uA9A6-\uA9B0]\uA9C0[\uA98F-\uA9A4\uA9A6-\uA9A9\uA9AC-\uA9B0]", insert: "\u200C" }
+    - { before: "\uA9C0$", after: "^[\uA98F-\uA9A4\uA9A6-\uA9B0]\uA9C0[\uA98F-\uA9A4\uA9A6-\uA9A9\uA9AC\uA9AF\uA9B0]", insert: "\u200C" }
 normalize:
   - nfc
   # The ZWNJ that keeps a third tier from a stack: an answer typed without it is the same answer. REVIEW.

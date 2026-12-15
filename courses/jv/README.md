@@ -72,7 +72,7 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
   from texts, so no learner sees one (they would keep the font from joining a word's last pangkon to the next word's
   pasangan); the accept sets keep them, the words a typed answer is graded by (ADR 0174: an answer typed with or without
   spaces is cut into the words of the accepted answer it is closest to). A ZWNJ where KAJ keeps a third tier from a
-  stack. Never written by hand: the generator writes both orthographies from one spec line and checks the aksara against
+  stack (never before panjingan la or wa, which KAJ lets stack: bapak mlaku). Never written by hand: the generator writes both orthographies from one spec line and checks the aksara against
   the transliterator.
 - **Latin** (`jv-Latn/pujl`): PUJL, é and è with their accents as a dictionary writes them, and an answer must write
   them too (the owner, 2026-12-13: e, é and è are three vowels), dh and th, a doubled word with a hyphen (bocah-bocah). Every aksara token pins its PUJL spelling as its reading.
