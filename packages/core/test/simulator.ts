@@ -129,7 +129,16 @@ export interface SimulationOptions {
   readonly exclude?: ReadonlySet<TemplateId>;
   /** Whether plans end with the gates open (ADR 0173): off as in the app until it shows them. */
   readonly gates?: boolean;
+  /**
+   * Where the learner's true ability stands among learners of `ability`, in standard deviations (`ABILITY_SD`),
+   * in place of a draw: a sample that checks a mean can spread its learners evenly. The draw is still made, so
+   * every later draw (each part's difficulty, each answer) is the same as without it.
+   */
+  readonly spread?: number;
 }
+
+/** How far learners of one nominal ability differ in their true ability (θ = ability + ABILITY_SD · z). */
+export const ABILITY_SD = 0.2;
 
 /** 30 days (or `days`) of a learner who follows the app; `onEvent` sees every event the device would log. */
 export const simulate = (
@@ -143,7 +152,8 @@ export const simulate = (
   const course = options.track === undefined ? loadCourse(courseId, orthography) : onTrack(loadCourse(courseId, orthography), options.track);
   const events = eventFactory(course, manifestOf(courseId).id);
   const rng = seededRng(seed);
-  const truth: Truth = { theta: ability + 0.2 * gauss(rng), learning: options.learning ?? 1, template: TRUE_TEMPLATE, part: new Map(), memory: new Map() };
+  const drawn = gauss(rng);
+  const truth: Truth = { theta: ability + ABILITY_SD * (options.spread ?? drawn), learning: options.learning ?? 1, template: TRUE_TEMPLATE, part: new Map(), memory: new Map() };
   let state: LearnerState = emptyLearnerState();
   const apply = (e: LearnerEvent): void => {
     state = applyEvents(state, [e]);

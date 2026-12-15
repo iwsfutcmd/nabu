@@ -17,13 +17,22 @@ export const SIMULATION_TIMEOUT_MS = 300_000;
 /** A learner's month: course, orthography, seed, ability (θ*) and, off the main track, the track. */
 export type MonthRun = readonly [string, string | undefined, number, number, string?];
 
-/** Two more learners of the same ability (their seeds, from the run's own), where one learner's luck would decide a check. */
-const MORE_LEARNERS = [100, 200, 300, 400];
+/**
+ * Four more learners of the run's ability (their seeds from the run's own), where one learner's luck would decide a
+ * check: their true abilities stand at the quartiles' midpoints of the learners' spread (the normal's 12.5th, 37.5th,
+ * 62.5th and 87.5th percentiles, in standard deviations), so their mean is that of learners of the nominal ability.
+ */
+const MORE_LEARNERS: readonly { readonly seed: number; readonly spread: number }[] = [
+  { seed: 100, spread: -1.1503 },
+  { seed: 200, spread: -0.3186 },
+  { seed: 300, spread: 0.3186 },
+  { seed: 400, spread: 1.1503 },
+];
 
 /** A learner's month on the path, with its log. */
-const month = (course: string, orthography: string | undefined, seed: number, ability: number, track?: string): { readonly r: ReturnType<typeof simulate>; readonly log: LearnerEvent[] } => {
+const month = (course: string, orthography: string | undefined, seed: number, ability: number, spread: number, track?: string): { readonly r: ReturnType<typeof simulate>; readonly log: LearnerEvent[] } => {
   const log: LearnerEvent[] = [];
-  return { r: simulate(course, orthography, seed, ability, (e) => log.push(e), track === undefined ? {} : { track }), log };
+  return { r: simulate(course, orthography, seed, ability, (e) => log.push(e), { spread, ...(track === undefined ? {} : { track }) }), log };
 };
 
 /**
@@ -58,16 +67,22 @@ export const describeMonths = (runs: readonly MonthRun[]): void => {
           Object.entries(r.byMode).map(([k, v]) => `${k}: n=${v.n} ok=${((v.ok / v.n) * 100).toFixed(1)}% p̂=${((v.p / v.n) * 100).toFixed(1)}%`).join("; "),
         );
         expect(r.firstTries).toBeGreaterThan(150);
-        // A weak learner's success sits near 80%, and one learner's month swings about 1.5 points with
-        // the luck of the difficulties the simulator draws for each part by its id: a change of ids
-        // draws them all again (the lexical model's did: this run's Uzbek learner went from 80.6% to
-        // 79.3%, five such learners from 83.0% to 82.4%). So a weak learner's checks are five
-        // learners'; a stronger one's is far from either bound. Three were too few: hbo's
-        // closed-first learners at seeds 43 and 143 drew 79.0% and 77.8%, and a change of pictures
-        // (issues #7, #15) moved the three's mean from 80.1% to 79.97% (seven learners: 82.4% both
-        // times; 2026-12-15).
-        const others = ability <= 1 ? MORE_LEARNERS.map((d) => month(course, orthography, seed + d, ability, track)) : [];
-        const rates = [rate, ...others.map((o) => o.r.correct / o.r.firstTries)];
+        // A weak learner's success sits near 80%, and one learner's month swings about 2 points with
+        // its luck: its true ability (θ* + 0.2·z, z drawn) and each part's difficulty, drawn as the
+        // learner first meets it (a change of ids or of order draws them again: the lexical model's
+        // did, this run's Uzbek learner going from 80.6% to 79.3%). So a weak learner's success is
+        // checked over four more learners (MORE_LEARNERS) spread evenly about the nominal ability, not
+        // drawn; a stronger one's is far from either bound. Of the two lucks the ability drawn weighs
+        // most (issue #113: over 16 learners of each closed-first track at θ* 1.0, it and the parts'
+        // mean difficulty explain three quarters of the spread, success rising about 6 points a unit
+        // of θ). Drawn, hbo's closed-first learners at seeds 43 to 443 had a mean θ of 0.93 and their
+        // parts +0.04, and scored 81.7% (seeds 43 and 143: 79.0%, 77.8%): luck, not the track, which
+        // at θ 1.0 scores about 82.9%, above apc's (81.5%) and fa's (81.9%) closed-first tracks and
+        // below uz's, sk's and es's (83.2–83.6%). Spread evenly they score 83.5%; the lowest weak run
+        // is now jv's main track (81.4%, drawn 80.3%; 2026-12-15).
+        const others = ability <= 1 ? MORE_LEARNERS.map((m) => month(course, orthography, seed + m.seed, ability, m.spread, track)) : [];
+        const rates = others.length > 0 ? others.map((o) => o.r.correct / o.r.firstTries) : [rate];
+        if (others.length > 0) console.log(`${course} ${orthography ?? ""} θ*=${ability}, four learners spread evenly: success ${((rates.reduce((a, x) => a + x, 0) / rates.length) * 100).toFixed(2)}% (${rates.map((x) => (x * 100).toFixed(1)).join(", ")})`);
         expect(Math.abs(rates.reduce((a, x) => a + x, 0) / rates.length - 0.85)).toBeLessThanOrEqual(0.05);
         // Words get typed (ADR 0101): every learner is asked to produce, and some word shows it can be
         // written. The success rate alone hid a month with no typing at all (the review's L5, L12).
