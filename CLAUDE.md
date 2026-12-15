@@ -1048,6 +1048,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   derived words is theirs: nabu.gates gates it on no word of its own.
 - Gate sentences (ADR 0173) from the start: 526 on the main track, 567 on the closed-first, the generator's
   specs/gates/<unit>.txt (`llm:claude@jv-gates-v1`), each on its unit's last lesson; `gate.missing` finds none short.
+  New ones come from `nabu gates build` (Gate notes): one spec line a level, its lexemes named, `register=` tags.
   The lessons write methik, nyimpen, nggoreng … in the passive alone so a gate asks their active (`rule:jv-nasal`'s
   branches). A voice's `none` before a no-voice verb is a gap (core `atomInventory`'s `gaps`): never gated. A bound
   lexeme writes through its `allomorphs` (ku, mu: one each), or it is taken for a zero.
@@ -1497,10 +1498,16 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - `cd pipeline && uv run nabu gates ../courses/<id>` measures what a track's pool must hold (rule atoms and bound
   lexemes on new hosts, closed-class lexemes; open-class ones wait for the composer). Report only.
   A rule whose every host is one lexeme or closed-class lexemes (chg's fleeting n) is those lexemes' own, gated anywhere.
-- chg's pool (gate: true in every unit; `llm:` drafts, REVIEW) is written by its builder in the reference library
-  (`nabu/notes/chg/gates`: `build.py` over one spec line a sentence, each word through core's realiser and speller,
-  placed where its lexemes and atoms are taught; `unwrite.py` takes them out to write them again), then
-  `nabu variants ../courses/chg --write`. Edit the specs and rerun, or edit the YAML (then say so in the library).
+- One builder for every course (issue #33): `cd pipeline && uv run nabu gates build ../courses/<id> <specs> [--write]`
+  (nabu/gate_builder.py; its docstring has the spec format: a word is its lexemes joined by `+`, values as
+  `id@Feat=Val`, marks and tags), each word realised and spelled by core in every orthography (a word the course writes
+  with the same lexemes copied as written), on the last lesson of the unit where its track has taught all it needs
+  (`--at node`: the node, as chg's are), `gate: true`; with --write it compiles the course, takes out what the
+  compiler refuses and adds the phrase rules' variants. Marks and joins between words are the profile's `writing`
+  (REVIEW). `nabu gates unwrite <course> --author <who> [--unit …]` takes an author's out. Specs stay in the library.
+- chg's pool (gate: true in every unit; `llm:` drafts, REVIEW) was written from its specs in the reference library
+  (`nabu/notes/chg/gates/specs`; `nabu gates build --at node` rebuilds them); edit the specs and rebuild, or edit
+  the YAML (then say so in the library).
 - Core (ADR 0173 step 3): @nabu/core/lesson `gateSentences`, `makeGate` (templates `gate-produce`, `gate-understand`:
   no solution, no prompt after, never retried in a session, never a mistake to practise); @nabu/core/learner
   `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections: never stored). The fold keeps
