@@ -3,8 +3,8 @@
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-06
 - Amends: [0051](0051-corrections.md), [0060](0060-audio-check.md)
-- Decided, not yet built (ADRs 0145–0151, accepted 2026-11-20), to amend this:
-  [0147](0147-underspecification.md) (a sign-off covers a sentence's tags)
+- Amended by [0147](0147-underspecification.md) (a sign-off covers a sentence's tags; built 2026-12-15, #8:
+  `signoffText` and nabu/review hash a sentence's persons, register, situation and variety tags)
 
 ## Context
 
