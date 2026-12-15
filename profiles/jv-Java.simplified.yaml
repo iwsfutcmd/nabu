@@ -31,16 +31,25 @@ lang: jv-Java
 # uses are listed here, and the audit checks against them.
 exemplarsExtra: ["ꦲ", "ꦤ", "ꦕ", "ꦫ", "ꦏ", "ꦢ", "ꦠ", "ꦱ", "ꦮ", "ꦭ", "ꦥ", "ꦝ", "ꦗ", "ꦪ", "ꦚ", "ꦩ", "ꦒ", "ꦧ", "ꦛ", "ꦔ", "ꦄ", "ꦆ", "ꦈ", "ꦌ", "ꦎ", "ꦉ", "ꦊ", "ꦶ", "ꦸ", "ꦺ", "ꦼ", "ꦴ", "ꦁ", "ꦂ", "ꦃ", "ꦿ", "ꦽ", "ꦾ", "꧀", "꦳", "꧈", "꧉", "꧇", "꧐", "꧑", "꧒", "꧓", "꧔", "꧕", "꧖", "꧗", "꧘", "꧙"]
 segmentation: { content: hand-pinned, runtime: grapheme, wordMark: "\u200B" }
-# How a sentence is written from its words (`nabu gates build`; the comments above): a comma after a pangkon is left
-# out and a ZWNJ ends the word before it; a full stop, a question or an exclamation after one is pada lingsa, pada
-# lungsi elsewhere; a ZWNJ keeps a third tier from the stack before a word whose first letter carries a pasangan of its
-# own (no ha, sa or pa beside the line, no cakra or pengkal under it). REVIEW.
+# How a sentence is written from its words (`nabu gates build`; the comments above), after KAJ (2021): a comma after a
+# pangkon is left out, the pangkon standing for it (p. 24), and a ZWNJ ends the word before it; a full stop after one
+# is pada lingsa (p. 24), a full stop elsewhere pada lungsi (p. 31); KAJ names no question or exclamation sign, so they
+# are written as a full stop (ours). A colon is pada pangkat, and so are the marks around a direct quotation (p. 31;
+# KAJ writes a comma before an opening one as the pada pangkat alone, which a mark-by-mark rule cannot say: a spec
+# leaves that comma out). A ZWNJ keeps a third tier from the stack before a word whose first letter carries a pasangan
+# of its own, unless that letter's pasangan sits beside the line (ha, sa, pa; a pasangan beside the line may take one of
+# its own, p. 126, f) or the third tier is a cakra or a pengkal. KAJ also lets panjingan la and wa make a third tier
+# (p. 126, e: mènèk klapa, among Tradisional's notes; Simplified's chapters say nothing of a third tier); the course
+# keeps a ZWNJ there (bapak mlaku), which KAJ's pangkon in mid-sentence also allows (p. 24). Pada adeg-adeg is not
+# written. REVIEW.
 writing:
   punctuation:
     - { marks: ",", after: "\uA9C0", write: "", join: "\u200C" }
     - { marks: ",", write: "\uA9C8" }
     - { marks: ".?!", after: "\uA9C0", write: "\uA9C8" }
     - { marks: ".?!", write: "\uA9C9" }
+    - { marks: ":", write: "\uA9C7" }
+    - { marks: "\"\u201C\u201D", write: "\uA9C7" }
   joins:
     - { before: "\uA9C0$", after: "^[\uA98F-\uA9A4\uA9A6-\uA9B0]\uA9C0[\uA98F-\uA9A4\uA9A6-\uA9A9\uA9AC-\uA9B0]", insert: "\u200C" }
 normalize:

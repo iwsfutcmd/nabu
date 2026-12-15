@@ -13,7 +13,15 @@ from typer.testing import CliRunner
 
 from nabu.cli import app
 from nabu.compiler import load_profiles
-from nabu.gate_builder import SpecError, Word, assemble, parse_lexemes, parse_spec, unpunctuated
+from nabu.gate_builder import (
+    SpecError,
+    Word,
+    assemble,
+    parse_lexemes,
+    parse_spec,
+    unpunctuated,
+    write_mark,
+)
 
 from .conftest import CoreCli, trimmed_copy
 
@@ -107,6 +115,15 @@ def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
         == f"{benik}{ZWNJ}{ZWSP}{klambi}{LUNGSI}"
     )
     assert unpunctuated(f"ꦲꦏꦸ{LUNGSI}") == "ꦲꦏꦸ"
+
+
+def test_aksara_writes_a_colon_and_quotation_marks_as_pada_pangkat() -> None:
+    # KAJ (2021) p. 31: a colon before a list, and the marks around a direct quotation.
+    java = PROFILES["jv-Java/simplified"]
+    pangkat = "꧇"
+    assert write_mark(java, ":", "ꦱꦼꦩ꧀ꦧꦏꦺꦴ") == (pangkat, None)
+    for mark in ('"', "“", "”"):
+        assert write_mark(java, mark, "ꦱꦶꦢ") == (pangkat, None)
 
 
 SPEC = """\
