@@ -286,11 +286,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هيدا أكبر، وهيدا أزغر.
-      tokens: [{surface: هيدا, lexeme: hayda}, {surface: أكبر, lexeme: akbar}, {surface: وهيدا, lexemes: [{lexeme: w, surface: و}, {lexeme: hayda, surface: هيدا, base: true}]}, {surface: أزغر, lexeme: azghar}]
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: أكبر, lexemes: [{lexeme: akbar, base: true}, {lexeme: ms}]}, {surface: وهيدا, lexemes: [{lexeme: w, surface: و}, {lexeme: hayda, surface: هيدا, base: true}]}, {surface: أزغر, lexemes: [{lexeme: azghar, base: true}, {lexeme: ms}]}]
       reverse: هيدا أكبر وهيدا أزغر
     apc-Latn/arabizi:
       text: hayda akbar, w hayda azghar.
-      tokens: [{surface: hayda, lexeme: hayda}, {surface: akbar, lexeme: akbar}, {surface: w, lexeme: w}, {surface: hayda, lexeme: hayda}, {surface: azghar, lexeme: azghar}]
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: akbar, lexemes: [{lexeme: akbar, base: true}, {lexeme: ms}]}, {surface: w, lexeme: w}, {surface: hayda, lexeme: hayda}, {surface: azghar, lexemes: [{lexeme: azghar, base: true}, {lexeme: ms}]}]
       reverse: hayda akbar w hayda azghar
   translations:
     en: This one is bigger, and this one is smaller.

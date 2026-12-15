@@ -9,7 +9,7 @@ dimensions:
   VERB: [Aspect, Voice, Mood, Person, Gender, Number]
   AUX: [Aspect, Mood, Person, Gender, Number]
   NOUN: [Number]
-  ADJ: [Gender, Number]
+  ADJ: [Number]
   PRON: [Gender, Number]
 lexical:
   NOUN: [Gender]
@@ -32,10 +32,14 @@ bare:
 # What a word needs before it is one (ADR 0158): a verb or an auxiliary is no word until its number is set, by the
 # lexemes merged with it (lexemes.yaml: the past's endings, the present's prefixes and endings, the command, the
 # participle's endings). A base that never inflects states none of its own (badd, fi, lezem, 3am: `requires: []`).
-# Nouns, adjectives and pronouns require nothing yet: their tokens may stand as their lemma (REVIEW).
+# A noun is no word until its number is set (sg, pl.noun or pl.sound), an adjective until its number is (ms, fs or
+# pl), as in hbo and es (#105). An adjective's gender is not required: ms and fs bring it with the singular, and the
+# plural -in marks none. Names and pronouns still stand as they are (REVIEW).
 requires:
   VERB: [Number]
   AUX: [Number]
+  NOUN: [Number]
+  ADJ: [Number]
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
 # every bound lexeme, and the words counted with them as fa's are (2026-11-29): have, want, can, must; ken and its
 # sisters; the pronominal and place adverbs and aktar; every numeral and the ordinals; yes and no.
