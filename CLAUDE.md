@@ -1545,7 +1545,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and reading by their orthography or scheme. Never an internal id. Colours: `--nabu-color-gate-bg`.
 
 ## Composed sentences notes (see docs/adr/0171)
-- A course with `composed: true` (course.yaml; chg, the owner's "chg first", jv, uz and lzh) ships sentences the rules make: the
+- A course with `composed: true` (course.yaml; chg, the owner's "chg first", jv, uz, lzh and tok) ships sentences the rules make: the
   compiler (`nabu.compiler.composed.compose_into`) swaps each sentence's subject as `nabu compose` does and compiles
   each through `compile_form` (unchanged words are the source's tokens; a changed one is the course's token for the
   same lexemes and surface, else built from core's lexemes, parted by core `token-morphs` where it can). A unit's
@@ -1574,7 +1574,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   valency. A light verb (šukr qïl-) and a set ezafe phrase (dargāh-i ḥaqq) are phrase lexemes (ADR 0170): a phrase may
   list an affix beside a word (`[dargah, nom, ezafe, haqq]`), which joins it (core `phraseWords`); the productive
   ezafe stays free. A language with no `phrase` (lzh) swaps nouns all the same: its forms carry only the heads their
-  source states (nabu.heads `find`), no subject is swapped. A bound lexeme whose hosts the rules cannot tell apart yet is `lexicalSwaps.attested` (chg: the
+  source states (nabu.heads `find`), no subject is swapped. An orthography that states no `spell` (sitelen pona) writes a
+  changed word only as the course writes its lexemes, else the sentence is not composed. A bound lexeme whose hosts the rules cannot tell apart yet is `lexicalSwaps.attested` (chg: the
   ezafe): a word with it takes only a lexeme the course writes with it. The composer drops a sentence that says what a
   gate says (`gate_texts`).
   A transformation is part-typed as a built word is (planner `PART_TYPED`): it never takes a sentence's typing slot.

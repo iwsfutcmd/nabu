@@ -97,6 +97,12 @@ audio:
     license: CC0-1.0
 # Every reading is fixed by its word's spelling, sense, form and morphs (ADR 0135): one read otherwise is an error.
 consistentReadings: true
+# Sentences composed by the rules (ADR 0171): nothing is marked, so no subject is swapped; nouns take another
+# lexeme, one each (ADR 0171 amendment).
+composed: true
+lexicalSwaps:
+  pos: [NOUN]
+  each: 1
 units:
 - units/u01-toki.yaml
 - units/u02-soweli-li-lape.yaml

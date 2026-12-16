@@ -175,6 +175,13 @@ commands that were missing, traps, what took longest. Later agents read it.
   shortfalls from 7 + 18 lexemes to none. About an eighth of the lines are `gate.seen` (a lesson or the other track says
   it).
 
+**C, tok (#89, 2026-12-16).** Short, after lzh's fix: the two keys and one more general fix.
+- The composer spells every changed word in each orthography, and sitelen pona states no `spell` (a logograph is
+  lexical): core refused. An orthography with no `spell` now takes a changed word only as the course writes the same
+  lexemes, and a sentence needing a word it never writes is not composed (compose.py). 454 ship in both orthographies.
+- tok's nouns are open class; #90 asks whether the whole lexicon is closed, and the composer swaps only open-class
+  lexemes (`candidates`), so that ruling decides whether these stay.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
