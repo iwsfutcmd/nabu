@@ -111,6 +111,16 @@ commands that were missing, traps, what took longest. Later agents read it.
 - The doc and vectors: copy packages/core/scripts/chg-phrases.ts per language (uz-phrases.ts) and run it from
   packages/core; the conformance harnesses pick the new JSON up by its name.
 
+**C, uz (#94, 2026-12-16).** Short once P was in: set the two keys, read `nabu compose`, build.
+- `nabu compose` takes a few minutes on uz (1,400 sentences); run it in the background and read the file.
+- A cased script was new to lexical swaps: a noun that opens a sentence was put in lower case (*ism qani?* for
+  *Kitob qani?*), since the composer takes case only from how the course writes the word. The composer now drops a
+  sentence whose changed word replaces a capitalized one and is never written capitalized (compose.py; test in
+  tests/test_compose.py). The "(the course writes U, core u)" lines are that case alone; check for anything else.
+- To see the cards a walk plans, a throwaway vitest file over `walkPath` and `plannedCards` (test/planned.ts) with
+  `loadCourse` counts `ex.template` (uz: 47 transform, 51 compose-gloss); run `pnpm bundles` first.
+- No golden file names uz; the simulation (CI, one learner a course) is what may move.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

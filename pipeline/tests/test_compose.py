@@ -199,3 +199,16 @@ def test_an_ezafe_takes_only_a_noun_the_course_writes_with_it(core_cli: CoreCli)
                     swapped += 1
                     assert base in hosts, (c.id, base)
     assert swapped > 0
+
+
+def test_no_sentence_is_composed_in_the_wrong_case(core_cli: CoreCli) -> None:
+    # uz Kitob qani? (s.11): a noun the course never writes capitalized (ism) does not open it,
+    # since no case is changed in code; every composed sentence starts as its source does.
+    _diags, compiled = compiled_course(core_cli, "uz")
+    assert compiled is not None and compiled.tokens is not None
+    made = compose(
+        compiled.tokens, compiled.units, compiled.lexicon, "uz-Latn/standard", {}, core_cli
+    )
+    assert made
+    assert ("s.11", "lexeme:ism") not in {(c.item, c.lexeme) for c in made}
+    assert all(c.text[:1] != c.text[:1].lower() for c in made if c.text[:1].isalpha())
