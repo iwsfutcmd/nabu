@@ -823,7 +823,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   every closed lexeme with M&Y's pages.
 - lzh's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a public-domain passage as its story), each token
   pinning its three readings as the course's tokens of the same lexeme do; docs/rules/lzh-closed.md lists every closed
-  lexeme with Pulleyblank's sections. tok has no closed-first track: its whole lexicon is closed.
+  lexeme with Pulleyblank's sections. tok has no closed-first track yet: its content words are open (the owner on #90,
+  2026-12-16), only its function words closed.
 - mnc's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's story), written with the main track
   by the course's generator (`nabu/notes/mnc/generator`: `gen.py` over one spec a unit, `cvspecs.py` writes the cv specs
   from the main track's); docs/rules/mnc-closed.md lists every closed lexeme with Gorelova's pages (`closed_table.py`).
@@ -1524,7 +1525,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   now. A homograph needs its suffixed id in a spec (從.from, 是.cop): the plain one builds too, as the other lexeme.
   A script written without spaces says so in its profile (`writing.space: ""`, lzh), or the builder spaces its words.
 - tok's pool (59, `llm:claude@tok-gates-v1`, REVIEW; sources in `nabu/notes/tok/gates`): its function words alone,
-  language.yaml's `closed` (whether its content words are closed waits for the owner, #90). An orthography with no
+  language.yaml's `closed` (its content words are open class, the owner on #90, 2026-12-16: noun swaps as elsewhere). An orthography with no
   `spell` (sitelen pona) takes a word only as the course writes it; `writing.capitalise: false` keeps tok-Latn's
   sentences in lower case, and sitelen pona's `writing` runs words together and writes no . , ! ?.
 - yue's pool (538, `llm:claude@yue-gates-v1`, REVIEW; sources in `nabu/notes/yue/gates`): Han written with no spaces
