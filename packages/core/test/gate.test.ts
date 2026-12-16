@@ -40,10 +40,11 @@ describe("gate pools", () => {
 
 /**
  * The longest a learner may take to be offered gates: jv's first came on day 55 (main) and 80 (closed-first), chg's within
- * 45 (2026-12-15); yue's on day 121 and 140 (2026-12-16: its open words wait for listening too, and its sentences hold
- * several closed lexemes, so a gate opens late).
+ * 45 (2026-12-15); yue's on day 142 and 206 (2026-12-16: its open words wait for listening too, and its sentences hold
+ * several closed lexemes, so a gate opens late; since #97 a classifier written with its demonstrative or number is a
+ * lexeme of its own to learn, which moved them from day 121 and 140).
  */
-const HORIZON = 180;
+const HORIZON = 240;
 // A walk runs until its learner first tries a gate: lzh/closed-first's tries one on day 56, some 110 s in CI, so a walk
 // has more than the suite's 120 s.
 const WALK_TIMEOUT = 300_000;
