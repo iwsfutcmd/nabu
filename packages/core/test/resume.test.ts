@@ -62,6 +62,8 @@ const responseTo = (ex: Exercise, right: boolean): Response | undefined => {
       return { tag: "tiles", order: ex.solution };
     case "translate-type.l1-l2":
     case "listen-type":
+    case "transform":
+    case "compose-gloss":
       return { tag: "text", text: surfaceOf(ex.canonical) };
     case "complete-translation":
       return { tag: "text", text: surfaceOf(ex.blank) };

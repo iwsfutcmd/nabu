@@ -596,7 +596,8 @@ describe("the cards the end of a session goes over (P9)", () => {
   const cards = [...new Map(lessonNodes(course).slice(0, 4).flatMap((n) => lessonAt(faWalk, n.node.id)).map((e) => [e.id, e] as const)).values()];
   const choices = cards.filter((e) => e.template !== "speak.tier-0" && wrongAnswer(e)?.tag === "choice");
   const [missed, skipped, claimed, right] = choices;
-  const typed = cards.find((e) => e.template === "translate-type.l1-l2");
+  // A typed card: a translation, or a sentence the rules composed (fa ships them, ADR 0171).
+  const typed = cards.find((e) => e.template === "translate-type.l1-l2" || e.template === "transform" || e.template === "compose-gloss");
   if (missed === undefined || skipped === undefined || claimed === undefined || right === undefined || typed === undefined) throw new Error("the lesson needs four choice cards and a typed one");
 
   it("are the first tries the score counts wrong, in order, with what was answered", () => {
