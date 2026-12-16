@@ -694,9 +694,44 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
     const put = { ...base, lexeme: id };
     const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
     const r = realisePhrase(lang, swapped, options);
-    if (r.ok) out.push({ lexeme: id, words: r.value });
+    if (r.ok) {
+      out.push({ lexeme: id, words: r.value });
+      continue;
+    }
+    // A dependent governed by lexeme (`listed`, #97: yue 一隻貓 → 一本書) takes the word put in's first-listed one, and
+    // is reported as changed: the lexeme it takes `added`, the one it had `removed`.
+    const regoverned = governedBy(lang, swapped, n, other);
+    if (regoverned === undefined) continue;
+    const again = realisePhrase(lang, regoverned.words, options);
+    if (!again.ok) continue;
+    out.push({ lexeme: id, words: again.value.map((w) => (regoverned.changed.get(w.n) === undefined ? w : { ...w, added: [...w.added, (regoverned.changed.get(w.n) as { readonly to: string }).to], removed: [...w.removed, (regoverned.changed.get(w.n) as { readonly from: string }).from] })) });
   }
   return ok(out);
+};
+
+/**
+ * The phrase with each dependent of word `n` governed by lexeme (its host's `listed`) whose base `head` does not list
+ * given the first lexeme `head` lists there instead; undefined where there is none, or `head` lists nothing there.
+ */
+const governedBy = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, head: Lexeme): { readonly words: readonly PhraseWord[]; readonly changed: ReadonlyMap<number, { readonly from: string; readonly to: string }> } | undefined => {
+  const roles = lang.declared.phrase ?? {};
+  const changed = new Map<number, { readonly from: string; readonly to: string }>();
+  const out = words.map((w) => {
+    if (w.head !== n) return w;
+    const base = baseOf(w);
+    const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
+    const on = entry?.pos === undefined ? undefined : roles[entry.pos]?.on;
+    if (base === undefined || entry === undefined || on === undefined) return w;
+    const key = [on, ...(on.or ?? [])].find((c) => c.rel === w.rel && c.listed !== undefined)?.listed;
+    if (key === undefined) return w;
+    const listed = (head[key] ?? []).map(lexemeId);
+    if (listed.includes(entry.id)) return w;
+    const to = listed[0];
+    if (to === undefined) return w;
+    changed.set(w.n, { from: entry.id, to });
+    return { ...w, lexemes: w.lexemes.map((l) => (l === base ? { ...l, lexeme: to } : l)) };
+  });
+  return changed.size === 0 ? undefined : { words: out, changed };
 };
 
 /** A phrase as its host's rules also let it be said: words left out (`drop`), values left unmarked (`unmarked`), or a word put for another of the same grammar and meaning. */

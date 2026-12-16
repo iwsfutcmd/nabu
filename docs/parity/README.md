@@ -223,6 +223,16 @@ form signatures and story distractors, 8 errors, and left a classifier question 
   tokens; 1 stays unsettled (嗰架係邊架巴士: 嗰架 stands alone). 53 vectors, `scripts/yue-phrases.ts`.
 - `nabu parity` counts `listed` among a phrase's mechanisms.
 
+**C, yue (#98, 2026-12-16).** Short, after #97: the two keys and one general fix. composed no → yes, shipped 0 → 450.
+- yue has no subjects to swap (its phrase states no `marks`), so every composed sentence is a lexical swap (NOUN, 1).
+- A noun put in a classifier's noun's place failed the merge where it does not take that classifier (`listed`), so
+  only nouns sharing it stood in. Core `putsAt` now gives each dependent governed by lexeme the new noun's first-listed
+  one (一隻貓 → 一本書, 呢隻貓 → 呢本書), reported as a word changed (`added`, `removed`), which compose.py respells and
+  counts as needed; a noun that lists none is not put in. 2 `phrase-puts` vectors in `scripts/yue-phrases.ts`.
+- Many swaps are odd (飲隻雞啦, 聽日可能會落日): lexical swaps ship in release builds only once the read sample signs
+  them off (ADR 0171 amendment, `nabu review sample`), as chg's. A walk plans 33 transform and 44 compose-gloss cards
+  in Han (55 and 8 in Jyutping).
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
