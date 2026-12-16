@@ -1564,7 +1564,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and reading by their orthography or scheme. Never an internal id. Colours: `--nabu-color-gate-bg`.
 
 ## Composed sentences notes (see docs/adr/0171)
-- A course with `composed: true` (course.yaml; chg, the owner's "chg first", jv, uz, lzh and tok) ships sentences the rules make: the
+- A course with `composed: true` (course.yaml; chg, the owner's "chg first", jv, uz, lzh, tok and yue) ships sentences the rules make: the
   compiler (`nabu.compiler.composed.compose_into`) swaps each sentence's subject as `nabu compose` does and compiles
   each through `compile_form` (unchanged words are the source's tokens; a changed one is the course's token for the
   same lexemes and surface, else built from core's lexemes, parted by core `token-morphs` where it can). A unit's
@@ -1589,7 +1589,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - A course may also list parts of speech whose words get another lexeme (`lexicalSwaps: {pos, each}`, ADR 0171
   amendment, Proposed; chg: NOUN, 1): Python picks the candidates (`nabu.compose.candidates`: taught at the place, open
   class, no zero, in a hashed order), core decides (`putsAt`, core-cli `phrase-puts`: same pos, same own values, another
-  gloss, the merge accepts it; never a phrase's word, never a phrase put in). Never list verbs until the rules state
+  gloss, the merge accepts it; never a phrase's word, never a phrase put in; a dependent governed by lexeme, yue's
+  classifier, becomes the new word's first-listed one: 一隻貓 → 一本書). Never list verbs until the rules state
   valency. A light verb (šukr qïl-) and a set ezafe phrase (dargāh-i ḥaqq) are phrase lexemes (ADR 0170): a phrase may
   list an affix beside a word (`[dargah, nom, ezafe, haqq]`), which joins it (core `phraseWords`); the productive
   ezafe stays free. A language with no `phrase` (lzh) swaps nouns all the same: its forms carry only the heads their

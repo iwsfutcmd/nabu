@@ -2896,6 +2896,305 @@
     }
    },
    "note": "stated: 嗰架 stands alone beside 邊架, stated: unsettled."
+  },
+  {
+   "id": "phrase-puts/yue/one-cat",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "yue",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:我"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:有"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:一"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:隻"
+       }
+      ],
+      "head": 5,
+      "rel": "clf"
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:貓"
+       }
+      ]
+     }
+    ],
+    "n": 5,
+    "lexemes": [
+     "lexeme:狗",
+     "lexeme:書",
+     "lexeme:錢"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:狗",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "我ngo5"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "有jau5"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "一jat1"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "隻zek3"
+        }
+       },
+       {
+        "n": 5,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "狗gau2"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:書",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "我ngo5"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "有jau5"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "一jat1"
+        }
+       },
+       {
+        "n": 4,
+        "added": [
+         "lexeme:本"
+        ],
+        "removed": [
+         "lexeme:隻"
+        ],
+        "realisation": {
+         "form": "本bun2"
+        }
+       },
+       {
+        "n": 5,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "書syu1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "one-cat: 狗 keeps 隻, 書 takes 本, 錢 lists none."
+  },
+  {
+   "id": "phrase-puts/yue/this-cat",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "yue",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:呢"
+       },
+       {
+        "lexeme": "lexeme:隻",
+        "base": true
+       }
+      ],
+      "head": 2,
+      "rel": "clf"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:貓"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:好"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:高"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:書",
+     "lexeme:咖啡"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:書",
+      "words": [
+       {
+        "n": 1,
+        "added": [
+         "lexeme:本"
+        ],
+        "removed": [
+         "lexeme:隻"
+        ],
+        "realisation": {
+         "form": "呢ni1+本bun2"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "書syu1"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "好hou2"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "高gou1"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:咖啡",
+      "words": [
+       {
+        "n": 1,
+        "added": [
+         "lexeme:杯"
+        ],
+        "removed": [
+         "lexeme:隻"
+        ],
+        "realisation": {
+         "form": "呢ni1+杯bui1"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "咖gaa3啡fe1"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "好hou2"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "高gou1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "this-cat: the classifier written with its demonstrative changes with it."
   }
  ]
 }
