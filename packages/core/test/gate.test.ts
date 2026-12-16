@@ -40,6 +40,9 @@ describe("gate pools", () => {
 
 /** The longest a learner may take to be offered gates: jv's first came on day 55 (main) and 80 (closed-first), chg's within 45 (2026-12-15). */
 const HORIZON = 120;
+// A walk runs until its learner first tries a gate: lzh/closed-first's tries one on day 56, some 110 s in CI, so a walk
+// has more than the suite's 120 s.
+const WALK_TIMEOUT = 300_000;
 const FULL = process.env.NABU_GATE_DAYS === undefined ? undefined : Number(process.env.NABU_GATE_DAYS);
 /** A gate tried, which the checks below need: the early stop of a CI run. */
 const gatesTried = (state: LearnerState): boolean => Object.values(state.gateSentences).some((r) => r.tried !== undefined);
@@ -173,5 +176,5 @@ describe.each(POOLS)("a learner of $label who follows the app", ({ id, orthograp
     expect(missedAlso["x:two"]?.missed).toBeDefined();
     expect(missedAlso["x:one"]).toBeUndefined();
     expect(missedAlso[any.exercise.gate.target]).toBeUndefined();
-  });
+  }, WALK_TIMEOUT);
 });
