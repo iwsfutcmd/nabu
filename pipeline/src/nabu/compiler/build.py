@@ -3140,7 +3140,7 @@ def _glossary(
         def cited(parts: list[dict[str, Any]], citations: Mapping[Any, Any] = citations) -> bool:
             base = next((p for p in parts if p.get("base")), None)
             entry = lang.get(str(base["lexeme"])) if base is not None else None
-            if entry is None or entry.pos is None:
+            if base is None or entry is None or entry.pos is None:
                 return False
             cell = entry.citation or citations.get(entry.pos)
             if not cell:

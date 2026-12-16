@@ -6,7 +6,7 @@ from __future__ import annotations
 import copy
 import shutil
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import yaml
 
@@ -137,9 +137,10 @@ def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Pa
     (tmp_path / "lexicons").symlink_to(repo / "lexicons")
     # The course's own pool (#95) out, so this gate is the only one.
     for path in sorted((course / "units").glob("*.yaml")):
-        source = yaml.safe_load(path.read_text(encoding="utf-8"))
-        kept = [s for s in source.get("sentences") or [] if not s.get("gate")]
-        if len(kept) != len(source.get("sentences") or []):
+        source = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+        sentences = cast(list[dict[str, Any]], source.get("sentences") or [])
+        kept = [s for s in sentences if not s.get("gate")]
+        if len(kept) != len(sentences):
             source["sentences"] = kept
             path.write_text(yamlio.dump(source), encoding="utf-8")
     unit_file = course / "units" / "cv03.yaml"
