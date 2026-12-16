@@ -130,7 +130,9 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                     continue
                 if not r.reachable(kind, atom, track):
                     continue
-                every: set[str] = hosts_of.get(atom, set()) if kind in ("rule", "allomorph") else set()
+                every: set[str] = (
+                    hosts_of.get(atom, set()) if kind in ("rule", "allomorph") else set()
+                )
                 if every and every <= r.closed:
                     if every & r.introduced.get(track, set()):
                         t.closed_own.append(atom)
