@@ -6710,6 +6710,12 @@ class Writing(BaseModel):
         extra="forbid",
         frozen=True,
     )
+    capitalise: Annotated[
+        bool | None,
+        Field(
+            description="Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true."
+        ),
+    ] = None
     space: Annotated[
         Literal["", " "] | None,
         Field(

@@ -7280,6 +7280,10 @@ export interface Spell1 {
  */
 export interface Writing {
   /**
+   * Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true.
+   */
+  readonly capitalise?: boolean;
+  /**
    * What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space.
    */
   readonly space?: "" | " ";

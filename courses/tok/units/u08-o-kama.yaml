@@ -625,6 +625,42 @@ sentences:
     en: |-
       The (warrior|soldier|fighter) is strong.
       (Warriors|Soldiers|Fighters) are strong
+- id: s.u08.39
+  node: tok.u08.fight
+  gate: true
+  forms:
+    tok-Latn/standard:
+      text: o lukin!
+      tokens: [{surface: o, lexeme: o, readings: {lasina: o}}, {surface: lukin, lexeme: lukin, readings: {lasina: lukin}}]
+      reverse: o lukin
+    tok-Qaap/sitelen-pona:
+      text: 󱥄󱤮
+      tokens: [{surface: 󱥄, lexeme: o, readings: {lasina: o}}, {surface: 󱤮, lexeme: lukin, readings: {lasina: lukin}}]
+      reverse: 󱥄󱤮
+  translations:
+    en: Look!
+  provenance:
+    author: llm:claude@tok-gates-v1
+    status: draft
+- id: s.u08.40
+  node: tok.u08.fight
+  gate: true
+  forms:
+    tok-Latn/standard:
+      text: o moku e kili!
+      tokens: [{surface: o, lexeme: o, readings: {lasina: o}}, {surface: moku, lexeme: moku, readings: {lasina: moku}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: kili, lexeme: kili, readings: {
+            lasina: kili}}]
+      reverse: o moku e kili
+    tok-Qaap/sitelen-pona:
+      text: 󱥄󱤶󱤉󱤚
+      tokens: [{surface: 󱥄, lexeme: o, readings: {lasina: o}}, {surface: 󱤶, lexeme: moku, readings: {lasina: moku}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤚, lexeme: kili, readings: {
+            lasina: kili}}]
+      reverse: 󱥄󱤶󱤉󱤚
+  translations:
+    en: Eat the fruit!
+  provenance:
+    author: llm:claude@tok-gates-v1
+    status: draft
 stories:
 - id: tok.story.at-the-market
   node: tok.u08.story
