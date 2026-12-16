@@ -82,8 +82,10 @@ commands that were missing, traps, what took longest. Later agents read it.
 
 ## 6. Landing
 
-1. `pnpm lint`, `pnpm typecheck`, the pipeline tests, `pnpm conformance` if you touched rules or vectors, and the
-   tests of the packages you changed. The fixture courses must stay green.
+1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
+   `pnpm conformance` if you touched rules or vectors, and the tests of what you touched; CI runs the full suites,
+   planner walks, simulation and e2e on the PR. Goldens you expect to move: `UPDATE_GOLDEN=1` here first. The fixture
+   courses must stay green.
 2. Commit with conventional commits. Every commit message ends with the attribution lines the session gives you.
    No model names in commits, code or docs.
 3. `git fetch origin main && git rebase origin/main`. Records conflict often: re-run the parity record's update

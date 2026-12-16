@@ -1650,6 +1650,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Changes land through pull requests (the owner, 2026-12-16; before then pushing straight to main was fine): push a
   branch, open a PR against main, and leave merging to the owner. Never push to main. One deliverable a PR; a PR that
   finishes an issue says `Closes #N`. CI (.github/workflows/ci.yml) must stay green on the PR.
+- Tests before a PR (the owner, 2026-12-16; it saves tokens): run here only the quick checks on what changed (compile
+  the course, `nabu parity`, `pnpm conformance` when rules or vectors change, the tests of what you touched) and leave
+  the full suites, planner walks, simulation, e2e and the visual matrix to CI. Golden files you expect to move: run
+  that test here with UPDATE_GOLDEN=1 first. Write long output to a file and read its tail.
 - Heavy compute (a course's clips, a voice bench, anything on a GPU or hours long) runs on Kaggle, never for hours
   on a session's CPU (the owner, 2026-11-24). Cloud sessions have the Kaggle API: the proxy adds the credentials and
   the CLI (`uvx --with six kaggle`) takes placeholders (`KAGGLE_USERNAME=iwsfutcmd`, a 32-hex `KAGGLE_KEY`).
