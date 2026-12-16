@@ -951,12 +951,12 @@ sentences:
     yue-Hant-HK/standard:
       text: 我想買嗰本書。
       tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}}, {surface: 嗰本, lexemes: [
-            {lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+            {lexeme: 嗰, surface: 嗰}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
       reverse: 我想買嗰本書
     yue-Latn/jyutping:
       text: ngo5 soeng2 maai5 go2 bun2 syu1.
       tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: go2 bun2,
-          lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+          lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
       reverse: ngo5 soeng2 maai5 go2 bun2 syu1
   translations:
     en: I('d like| want) to buy that book.
@@ -970,12 +970,12 @@ sentences:
     yue-Hant-HK/standard:
       text: 我想試呢條褲。
       tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 試, lexeme: 試, readings: {jyutping: si3}}, {surface: 呢條, lexemes: [{lexeme: 呢,
-              surface: 呢, base: true}, {lexeme: 條, surface: 條}], readings: {jyutping: ni1 tiu4}}, {surface: 褲, lexeme: 褲, readings: {jyutping: fu3}}]
+              surface: 呢}, {lexeme: 條, surface: 條, base: true}], readings: {jyutping: ni1 tiu4}}, {surface: 褲, lexeme: 褲, readings: {jyutping: fu3}}]
       reverse: 我想試呢條褲
     yue-Latn/jyutping:
       text: ngo5 soeng2 si3 ni1 tiu4 fu3.
       tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: si3, lexeme: 試, readings: {characters: 試}}, {surface: ni1 tiu4, lexemes: [
-            {lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 條, surface: tiu4}], readings: {characters: 呢條}}, {surface: fu3, lexeme: 褲, readings: {characters: 褲}}]
+            {lexeme: 呢, surface: 'ni1 '}, {lexeme: 條, surface: tiu4, base: true}], readings: {characters: 呢條}}, {surface: fu3, lexeme: 褲, readings: {characters: 褲}}]
       reverse: ngo5 soeng2 si3 ni1 tiu4 fu3
   translations:
     en: I('d like| want) to try on (these trousers|this pair of trousers|these pants).
@@ -1009,11 +1009,11 @@ sentences:
     yue-Hant-HK/standard:
       text: 你想要邊本書呀？
       tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 邊本, lexemes: [{
-              lexeme: 邊, surface: 邊, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: bin1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+              lexeme: 邊, surface: 邊}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: bin1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: 你想要邊本書呀
     yue-Latn/jyutping:
       text: nei5 soeng2 jiu3 bin1 bun2 syu1 aa3?
-      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: bin1 bun2, lexemes: [{lexeme: 邊, surface: 'bin1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 邊本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: bin1 bun2, lexemes: [{lexeme: 邊, surface: 'bin1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 邊本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: nei5 soeng2 jiu3 bin1 bun2 syu1 (aa3|aa4)
   translations:
     en: Which book do you want?

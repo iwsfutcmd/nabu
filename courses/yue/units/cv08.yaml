@@ -426,12 +426,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢個人係我嘅同事。
-      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 係, lexeme: 係,
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 個, surface: 個, base: true, n: 2, head: 3, rel: clf}], readings: {jyutping: ni1 go3}}, {surface: 人, lexeme: 人, n: 3, readings: {jyutping: jan4}}, {surface: 係, lexeme: 係,
           readings: {jyutping: hai6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 同事, lexeme: 同事, readings: {jyutping: tung4 si6}}]
       reverse: 呢個人係我嘅同事
     yue-Latn/jyutping:
       text: ni1 go3 jan4 hai6 ngo5 ge3 tung4 si6.
-      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: hai6,
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 個, surface: go3, base: true, n: 2, head: 3, rel: clf}], readings: {characters: 呢個}}, {surface: jan4, lexeme: 人, n: 3, readings: {characters: 人}}, {surface: hai6,
           lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: tung4 si6, lexeme: 同事, readings: {
             characters: 同事}}]
       reverse: ni1 go3 jan4 hai6 ngo5 ge3 tung4 si6
@@ -609,12 +609,12 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 一個禮拜。我同我同事一齊去。
-          tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 禮拜, lexeme: 禮拜, readings: {jyutping: lai5 baai3}}, {surface: 我, lexeme: 我,
+          tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, n: 2, head: 3, rel: clf, readings: {jyutping: go3}}, {surface: 禮拜, lexeme: 禮拜, n: 3, readings: {jyutping: lai5 baai3}}, {surface: 我, lexeme: 我,
               readings: {jyutping: ngo5}}, {surface: 同, lexeme: 同, readings: {jyutping: tung4}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 同事, lexeme: 同事, readings: {jyutping: tung4
                   si6}}, {surface: 一齊, lexeme: 一齊, readings: {jyutping: jat1 cai4}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}]
         yue-Latn/jyutping:
           text: jat1 go3 lai5 baai3. ngo5 tung4 ngo5 tung4 si6 jat1 cai4 heoi3.
-          tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: lai5 baai3, lexeme: 禮拜, readings: {characters: 禮拜}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: tung4, lexeme: 同, readings: {characters: 同}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: tung4 si6, lexeme: 同事, readings: {characters: 同事}}, {surface: jat1 cai4, lexeme: 一齊, readings: {characters: 一齊}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+          tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, n: 2, head: 3, rel: clf, readings: {characters: 個}}, {surface: lai5 baai3, lexeme: 禮拜, n: 3, readings: {characters: 禮拜}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: tung4, lexeme: 同, readings: {characters: 同}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: tung4 si6, lexeme: 同事, readings: {characters: 同事}}, {surface: jat1 cai4, lexeme: 一齊, readings: {characters: 一齊}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
       translations:
         en: A week. I went with my colleague.
   - choose:

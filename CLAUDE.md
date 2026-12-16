@@ -710,6 +710,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (scheme `characters`). Never written by hand: after changing a yue sentence, lexicon entry or story line, run
   `cd pipeline && uv run nabu jyutping ../courses/yue` (it lists readings it took from PyCantonese for a person to
   check); the compiler and `--check` (tests) catch a stale one. Tones are never typos there (contrast sets).
+- Classifiers are governed by lexeme (the owner on #97, 2026-12-16; docs/rules/yue-phrases.md): a noun lists the
+  classifiers and measure words it takes (lexemes.yaml `classifiers`, its usual one first; REVIEW), and language.yaml's
+  `phrase` merges a classifier (`clf`, before its noun) only onto a noun that lists it (`listed: classifiers`), never a
+  feature. A demonstrative, number or question word written with its classifier (呢本, 嗰隻, 幾位) is one token whose
+  base is the classifier. A new noun the course counts needs its list; where a classifier could govern two nouns of its
+  sentence, state the relation on its tokens (`n`, `head`, `rel`).
 
 ## Toki Pona notes (see docs/adr/0086)
 - courses/tok is in two orthographies, every sentence pinned in both: tok-Latn/standard (sitelen Lasina) and
@@ -1423,10 +1429,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `marksOnly`, only those values, by the head's base taking its counterpart of the same `concept`: jv honour); what a
   word or a lexeme `brings` (an owner's definiteness) and what a head's category `realises` (a name is definite) stand outside
   the head word's values. Core `realisePhrase` (core-cli `realise-phrase`) finds a word's lexemes with `mergeFor`; its errors
-  are the word merge's (`attach`, `twice`). Never a phrase rule beside `on`. A lexeme's `on.stored` merges it only
+  are the word merge's (`attach`, `twice`). Never a phrase rule beside `on`. `on.listed` names a key of the head's entry
+  that must list the word (government by lexeme: yue `classifiers`). A lexeme's `on.stored` merges it only
   onto a base that stores (true) or does not store (false) a form naming what it brings: blocking at the merge.
   A token that states no head has one found by the same merge (core `findHeads`, core-cli `find-heads`; `nabu heads
-  <course>` lists them): it attaches where the two words, merged, are what the form writes and the head marks a value
+  <course>` lists them): it attaches where the two words, merged, are what the form writes and the head lists it (`listed`) or marks a value
   the word decides (never one its part of speech gives of itself: a noun's third person); two heads, or two rivals for
   one, leave it unsettled; the course then states it on its tokens (`n`, `head`, `rel`: jv, #68), which `nabu heads`
   and `nabu compose` read as relations of the form. Never guess a head in Python. A composed sentence swaps one: core `swapsAt` (core-cli

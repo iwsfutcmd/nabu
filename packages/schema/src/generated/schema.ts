@@ -2972,6 +2972,7 @@ export interface MergeOn {
      */
     readonly agrees?: readonly string[];
     readonly as?: UdFeatures1;
+    readonly listed?: "classifiers";
     /**
      * @minItems 1
      */
@@ -2992,6 +2993,10 @@ export interface MergeOn {
    * @minItems 1
    */
   readonly agrees?: readonly string[];
+  /**
+   * In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused.
+   */
+  readonly listed?: "classifiers";
   readonly as?: UdFeatures4;
   /**
    * Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.
@@ -3963,6 +3968,12 @@ export interface Lexeme {
    * @minItems 1
    */
   readonly lexemes?: readonly LexemeId[];
+  /**
+   * The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.
+   *
+   * @minItems 1
+   */
+  readonly classifiers?: readonly LexemeId[];
   /**
    * Where a composite's Form and vowels are from, for reviewers (ADR 0170; a root's radicals carry their own): a reference and page, course or deduced.
    */

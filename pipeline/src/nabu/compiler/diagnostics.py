@@ -108,6 +108,13 @@ _LINTS = [
         "lists what a word is made of).",
     ),
     Lint(
+        "lexicon.classifier",
+        "error",
+        1,
+        "A noun takes a classifier (`classifiers`, government by lexeme: #97) that is not in the "
+        "lexicon.",
+    ),
+    Lint(
         "lexeme.derivable",
         "warning",
         1,

@@ -18,6 +18,14 @@ closed:
 # and a singular pronoun is the pronoun with nothing merged (no zero). Every other token of several lexemes writes
 # words of their own (呢本, 禮拜六, 四十, 得唔得閒). REVIEW.
 requires: {}
+# Merging across words (docs/rules/yue-phrases.md): nothing agrees, but a noun selects its classifier or measure word
+# (呢本書, 一隻貓, 兩杯咖啡; M&Y 6.1.4): government by lexeme (the owner on #97, 2026-12-16). A classifier stands before
+# its noun and merges onto it only where the noun lists it (`classifiers` in lexemes.yaml), so a noun swapped in takes
+# its own. A classifier with no noun after it (呢個係, 三點, 十蚊) heads its own phrase. REVIEW.
+phrase:
+  NOUN:
+    'on': {rel: clf, at: before, pos: [NOUN], listed: classifiers}
+    notes: {en: 'A classifier or measure word stands before the noun it counts or points at, and only a noun that takes it: 呢本書 this book, 一隻貓 a cat, 兩杯咖啡 two cups of coffee (M&Y 6.1.4).'}
 features:
   NounType: [Clf]
   NumType: [Card]

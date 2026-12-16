@@ -5008,6 +5008,7 @@ class OrItem(BaseModel):
     rel: UdRelation | None = None
     agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
     as_: Annotated[UdFeatures | None, Field(alias="as")] = None
+    listed: Literal["classifiers"] | None = None
     brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
     marks: Marks | None = None
     marksOnly: MarksOnly | None = None
@@ -5084,6 +5085,12 @@ class MergeOn(BaseModel):
         Field(
             description="In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.",
             min_length=1,
+        ),
+    ] = None
+    listed: Annotated[
+        Literal["classifiers"] | None,
+        Field(
+            description="In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused."
         ),
     ] = None
     as_: Annotated[
@@ -7705,6 +7712,13 @@ class Lexeme(BaseModel):
         list[LexemeId] | None,
         Field(
             description="The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam). Free words with no head and no stored form are a phrase (ADR 0170, the owner, 2026-12-11: tener que, palma real, 3a albak): each written as a word of its own, the lexemes merged onto the phrase taken by the part they merge onto (a token names its word; in a cell, the one part they merge onto, else the one of the phrase's part of speech), a part that agrees taking the phrase's values for what it requires (palmas reales), and a part merged onto its neighbour (`on.at`: apc 3a before albak) never taking them. A compound written as one word stores its form until a head says how its words join.",
+            min_length=1,
+        ),
+    ] = None
+    classifiers: Annotated[
+        list[LexemeId] | None,
+        Field(
+            description="The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.",
             min_length=1,
         ),
     ] = None

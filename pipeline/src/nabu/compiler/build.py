@@ -2797,6 +2797,14 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                     f"{ident} is made of {part}, which is not in the lexicon",
                     lang.loc(ident, "lexemes"),
                 )
+        # Government by lexeme (#97): every classifier a noun takes a lexeme of this lexicon.
+        for clf in [str(p) for p in entry.classifiers or []]:
+            if lang.get(clf) is None:
+                diags.report(
+                    "lexicon.classifier",
+                    f"{ident} takes the classifier {clf}, which is not in the lexicon",
+                    lang.loc(ident, "classifiers"),
+                )
     _composites(ctx)
     ids = [str(entry.id) for entry in lang.lexicon.lexemes]
     if ids != sorted(ids):
