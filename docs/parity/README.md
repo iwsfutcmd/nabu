@@ -276,7 +276,7 @@ Yousef p. 178); docs/rules/fa-phrases.md and 36 vectors from packages/core/scrip
 - Read `nabu compose` by base lexeme (`awk` on the swap lines, `uniq -c`): a word swapped far more than its share
   (کار, دوست) is the sign of a phrase.
 
-**G, fa (#55, 2026-12-16).** gate sentences 0 → 1,151 (main 471, closed-first 680), `llm:claude@fa-gates-v1`, REVIEW, from a generator in the
+**G, fa (#55, 2026-12-16).** gate sentences 0 → 1,157, `llm:claude@fa-gates-v1`, REVIEW, from a generator in the
 library (`nabu/notes/fa/gates`). Four general fixes to the builder (tests in tests/test_gate_builder.py):
 - A lexeme that merges before its base (`on.at: before`: mi-, na-, be-) is put before it whatever its place in the spec
   (`sided`): core reads which side a lexeme stands on off the list's order.
@@ -288,10 +288,10 @@ library (`nabu/notes/fa/gates`). Four general fixes to the builder (tests in tes
 - The profile's `writing` writes ? , ; as ؟ ، ؛.
 - A target needs a host its lessons do not already give it. Where the course had none, words were added (the owner,
   2026-12-16), each taught in the past or the singular on both tracks (u10, cv08), its gates asking the form it
-  hosts: رسیدن and پرسیدن (-idan), رساندن (-āndan), کاشتن (-āštan), پژمردن (-dan), فرمودن (the glide y), آموختن
-  (be-, na- before ā), راهنما (-yān), with گل beside them. Each entry says why it is there (REVIEW).
-- The -estan stem stays without a gate (tests/test_courses.py): Yousef's other -estan verbs are modal, literary or
-  obsolete.
+  hosts: رسیدن and پرسیدن (-idan), شایستن (-estan), رساندن (-āndan), کاشتن (-āštan), پژمردن (-dan), فرمودن (the
+  glide y), آموختن (be-, na- before ā), راهنما (-yān), with گل beside them. Each entry says why it is there (REVIEW).
+- The -estan stem has شایستن (to befit), literary but Yousef's "normal verb" (section 11.10.3, the owner: a
+  literary verb will do to show the pattern): taught as شایست, asked as می‌شاید، نمی‌شاید. fa builds with no warning.
 - Same text, any track, is `gate.seen`: a second track's gates need sentences of their own, not main's copied.
 - A gate is placed only where its track's lessons write every allomorph and branch it takes, else dropped in silence;
   and a word untaught on a track (لطفاً on closed-first) refuses the line.

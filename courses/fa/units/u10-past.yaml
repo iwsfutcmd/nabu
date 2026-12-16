@@ -7,7 +7,7 @@ title:
 cefr: A2
 nodes:
 - {id: fa.past.was, kind: lesson, introduces: ['lexeme:dirooz', 'rule:past', 'lexeme:past']}
-- {id: fa.past.did, kind: lesson, introduces: ['lexeme:film', 'lexeme:dishab', 'lexeme:gozashte', 'lexeme:pursidan', 'lexeme:gol', 'lexeme:pazhmordan', 'lexeme:kashtan', 'lexeme:rasandan', 'lexeme:rasidan', 'lexeme:farmudan', 'lexeme:amukhtan', 'lexeme:rahnama']}
+- {id: fa.past.did, kind: lesson, introduces: ['lexeme:film', 'lexeme:dishab', 'lexeme:gozashte', 'lexeme:pursidan', 'lexeme:gol', 'lexeme:pazhmordan', 'lexeme:kashtan', 'lexeme:rasandan', 'lexeme:rasidan', 'lexeme:farmudan', 'lexeme:amukhtan', 'lexeme:rahnama', 'lexeme:shayestan']}
 - {id: fa.past.weather, kind: lesson, introduces: ['lexeme:hava', 'lexeme:garm', 'lexeme:aftabi', 'lexeme:baran', 'lexeme:barf', 'lexeme:abri']}
 - {id: fa.past.seasons, kind: lesson, introduces: ['lexeme:bahar', 'lexeme:fasl', 'lexeme:tabestan', 'lexeme:zemestan', 'lexeme:paeez', 'lexeme:nowruz']}
 - {id: fa.past.trip, kind: lesson, introduces: ['lexeme:shomal', 'lexeme:darya', 'lexeme:aks', 'lexeme:gereftan', 'lexeme:yad-gereftan']}
@@ -727,7 +727,19 @@ sentences:
   provenance:
     author: llm:claude@fa-lessons-v1
     status: draft
-- id: s.past.193
+- id: s.past.375
+  node: fa.past.did
+  forms:
+    fa-Arab/standard:
+      text: این کار شما را شایست.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: شایست, lexemes: [{lexeme: shayestan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: šāyest}}]
+      reverse: "این کار شما را شایست"
+  translations:
+    en: "This (job|work) suited you."
+  provenance:
+    author: llm:claude@fa-lessons-v1
+    status: draft
+- id: s.past.376
   node: fa.past.perfect
   gate: true
   forms:
@@ -743,7 +755,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.194
+- id: s.past.377
   node: fa.past.perfect
   gate: true
   forms:
@@ -759,7 +771,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.195
+- id: s.past.378
   node: fa.past.perfect
   gate: true
   forms:
@@ -775,7 +787,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.196
+- id: s.past.379
   node: fa.past.perfect
   gate: true
   forms:
@@ -791,7 +803,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.197
+- id: s.past.380
   node: fa.past.perfect
   gate: true
   forms:
@@ -807,7 +819,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.198
+- id: s.past.381
   node: fa.past.perfect
   gate: true
   forms:
@@ -821,7 +833,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.199
+- id: s.past.382
   node: fa.past.perfect
   gate: true
   forms:
@@ -835,7 +847,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.200
+- id: s.past.383
   node: fa.past.perfect
   gate: true
   forms:
@@ -851,7 +863,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.201
+- id: s.past.384
   node: fa.past.perfect
   gate: true
   forms:
@@ -867,7 +879,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.202
+- id: s.past.385
   node: fa.past.perfect
   gate: true
   forms:
@@ -881,7 +893,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.204
+- id: s.past.387
   node: fa.past.perfect
   gate: true
   tags:
@@ -899,7 +911,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.206
+- id: s.past.389
   node: fa.past.perfect
   gate: true
   forms:
@@ -916,7 +928,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.207
+- id: s.past.390
   node: fa.past.perfect
   gate: true
   forms:
@@ -933,7 +945,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.208
+- id: s.past.391
   node: fa.past.perfect
   gate: true
   forms:
@@ -950,7 +962,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.209
+- id: s.past.392
   node: fa.past.perfect
   gate: true
   forms:
@@ -967,7 +979,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.210
+- id: s.past.393
   node: fa.past.perfect
   gate: true
   forms:
@@ -983,7 +995,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.211
+- id: s.past.394
   node: fa.past.perfect
   gate: true
   forms:
@@ -999,7 +1011,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.212
+- id: s.past.395
   node: fa.past.perfect
   gate: true
   forms:
@@ -1015,7 +1027,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.213
+- id: s.past.396
   node: fa.past.perfect
   gate: true
   forms:
@@ -1031,7 +1043,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.214
+- id: s.past.397
   node: fa.past.perfect
   gate: true
   forms:
@@ -1047,7 +1059,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.215
+- id: s.past.398
   node: fa.past.perfect
   gate: true
   forms:
@@ -1061,7 +1073,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.216
+- id: s.past.399
   node: fa.past.perfect
   gate: true
   forms:
@@ -1077,7 +1089,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.217
+- id: s.past.400
   node: fa.past.perfect
   gate: true
   forms:
@@ -1093,7 +1105,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.218
+- id: s.past.401
   node: fa.past.perfect
   gate: true
   forms:
@@ -1109,7 +1121,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.219
+- id: s.past.402
   node: fa.past.perfect
   gate: true
   forms:
@@ -1125,7 +1137,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.220
+- id: s.past.403
   node: fa.past.perfect
   gate: true
   forms:
@@ -1141,7 +1153,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.221
+- id: s.past.404
   node: fa.past.perfect
   gate: true
   forms:
@@ -1157,7 +1169,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.222
+- id: s.past.405
   node: fa.past.perfect
   gate: true
   forms:
@@ -1171,7 +1183,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.223
+- id: s.past.406
   node: fa.past.perfect
   gate: true
   forms:
@@ -1185,7 +1197,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.224
+- id: s.past.407
   node: fa.past.perfect
   gate: true
   forms:
@@ -1199,7 +1211,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.225
+- id: s.past.408
   node: fa.past.perfect
   gate: true
   forms:
@@ -1213,7 +1225,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.226
+- id: s.past.409
   node: fa.past.perfect
   gate: true
   forms:
@@ -1227,7 +1239,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.227
+- id: s.past.410
   node: fa.past.perfect
   gate: true
   forms:
@@ -1243,7 +1255,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.228
+- id: s.past.411
   node: fa.past.perfect
   gate: true
   forms:
@@ -1257,7 +1269,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.229
+- id: s.past.412
   node: fa.past.perfect
   gate: true
   forms:
@@ -1273,7 +1285,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.230
+- id: s.past.413
   node: fa.past.perfect
   gate: true
   forms:
@@ -1289,7 +1301,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.231
+- id: s.past.414
   node: fa.past.perfect
   gate: true
   forms:
@@ -1303,7 +1315,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.232
+- id: s.past.415
   node: fa.past.perfect
   gate: true
   forms:
@@ -1317,7 +1329,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.233
+- id: s.past.416
   node: fa.past.perfect
   gate: true
   forms:
@@ -1331,7 +1343,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.234
+- id: s.past.417
   node: fa.past.perfect
   gate: true
   forms:
@@ -1345,7 +1357,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.235
+- id: s.past.418
   node: fa.past.perfect
   gate: true
   forms:
@@ -1359,7 +1371,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.236
+- id: s.past.419
   node: fa.past.perfect
   gate: true
   forms:
@@ -1375,7 +1387,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.237
+- id: s.past.420
   node: fa.past.perfect
   gate: true
   forms:
@@ -1389,7 +1401,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.238
+- id: s.past.421
   node: fa.past.perfect
   gate: true
   forms:
@@ -1405,7 +1417,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.239
+- id: s.past.422
   node: fa.past.perfect
   gate: true
   forms:
@@ -1421,7 +1433,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.240
+- id: s.past.423
   node: fa.past.perfect
   gate: true
   tags:
@@ -1439,7 +1451,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.241
+- id: s.past.424
   node: fa.past.perfect
   gate: true
   tags:
@@ -1457,7 +1469,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.242
+- id: s.past.425
   node: fa.past.perfect
   gate: true
   tags:
@@ -1475,7 +1487,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.243
+- id: s.past.426
   node: fa.past.perfect
   gate: true
   tags:
@@ -1493,7 +1505,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.244
+- id: s.past.427
   node: fa.past.perfect
   gate: true
   tags:
@@ -1511,7 +1523,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.245
+- id: s.past.428
   node: fa.past.perfect
   gate: true
   tags:
@@ -1531,7 +1543,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.246
+- id: s.past.429
   node: fa.past.perfect
   gate: true
   tags:
@@ -1551,7 +1563,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.247
+- id: s.past.430
   node: fa.past.perfect
   gate: true
   tags:
@@ -1571,7 +1583,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.248
+- id: s.past.431
   node: fa.past.perfect
   gate: true
   tags:
@@ -1589,7 +1601,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.249
+- id: s.past.432
   node: fa.past.perfect
   gate: true
   tags:
@@ -1607,7 +1619,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.250
+- id: s.past.433
   node: fa.past.perfect
   gate: true
   tags:
@@ -1625,7 +1637,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.251
+- id: s.past.434
   node: fa.past.perfect
   gate: true
   tags:
@@ -1643,7 +1655,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.252
+- id: s.past.435
   node: fa.past.perfect
   gate: true
   tags:
@@ -1661,7 +1673,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.253
+- id: s.past.436
   node: fa.past.perfect
   gate: true
   tags:
@@ -1681,7 +1693,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.254
+- id: s.past.437
   node: fa.past.perfect
   gate: true
   tags:
@@ -1701,7 +1713,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.255
+- id: s.past.438
   node: fa.past.perfect
   gate: true
   tags:
@@ -1721,7 +1733,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.256
+- id: s.past.439
   node: fa.past.perfect
   gate: true
   forms:
@@ -1735,7 +1747,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.257
+- id: s.past.440
   node: fa.past.perfect
   gate: true
   forms:
@@ -1749,7 +1761,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.258
+- id: s.past.441
   node: fa.past.perfect
   gate: true
   forms:
@@ -1764,7 +1776,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.259
+- id: s.past.442
   node: fa.past.perfect
   gate: true
   forms:
@@ -1778,7 +1790,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.260
+- id: s.past.443
   node: fa.past.perfect
   gate: true
   forms:
@@ -1792,7 +1804,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.261
+- id: s.past.444
   node: fa.past.perfect
   gate: true
   forms:
@@ -1806,7 +1818,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.262
+- id: s.past.445
   node: fa.past.perfect
   gate: true
   forms:
@@ -1821,7 +1833,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.263
+- id: s.past.446
   node: fa.past.perfect
   gate: true
   forms:
@@ -1836,7 +1848,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.265
+- id: s.past.448
   node: fa.past.perfect
   gate: true
   forms:
@@ -1851,7 +1863,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.266
+- id: s.past.449
   node: fa.past.perfect
   gate: true
   forms:
@@ -1868,7 +1880,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.267
+- id: s.past.450
   node: fa.past.perfect
   gate: true
   forms:
@@ -1886,7 +1898,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.268
+- id: s.past.451
   node: fa.past.perfect
   gate: true
   forms:
@@ -1902,7 +1914,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.269
+- id: s.past.452
   node: fa.past.perfect
   gate: true
   forms:
@@ -1919,7 +1931,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.270
+- id: s.past.453
   node: fa.past.perfect
   gate: true
   forms:
@@ -1934,7 +1946,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.271
+- id: s.past.454
   node: fa.past.perfect
   gate: true
   forms:
@@ -1948,7 +1960,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.272
+- id: s.past.455
   node: fa.past.perfect
   gate: true
   forms:
@@ -1964,7 +1976,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.273
+- id: s.past.456
   node: fa.past.perfect
   gate: true
   forms:
@@ -1978,7 +1990,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.274
+- id: s.past.457
   node: fa.past.perfect
   gate: true
   forms:
@@ -1994,7 +2006,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.275
+- id: s.past.458
   node: fa.past.perfect
   gate: true
   tags:
@@ -2012,7 +2024,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.276
+- id: s.past.459
   node: fa.past.perfect
   gate: true
   tags:
@@ -2031,7 +2043,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.277
+- id: s.past.460
   node: fa.past.perfect
   gate: true
   forms:
@@ -2047,7 +2059,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.278
+- id: s.past.461
   node: fa.past.perfect
   gate: true
   tags:
@@ -2067,7 +2079,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.279
+- id: s.past.462
   node: fa.past.perfect
   gate: true
   forms:
@@ -2083,7 +2095,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.280
+- id: s.past.463
   node: fa.past.perfect
   gate: true
   forms:
@@ -2099,7 +2111,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.281
+- id: s.past.464
   node: fa.past.perfect
   gate: true
   tags:
@@ -2120,7 +2132,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.282
+- id: s.past.465
   node: fa.past.perfect
   gate: true
   forms:
@@ -2134,7 +2146,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.283
+- id: s.past.466
   node: fa.past.perfect
   gate: true
   forms:
@@ -2148,7 +2160,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.284
+- id: s.past.467
   node: fa.past.perfect
   gate: true
   forms:
@@ -2162,7 +2174,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.285
+- id: s.past.468
   node: fa.past.perfect
   gate: true
   forms:
@@ -2176,7 +2188,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.286
+- id: s.past.469
   node: fa.past.perfect
   gate: true
   forms:
@@ -2190,7 +2202,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.287
+- id: s.past.470
   node: fa.past.perfect
   gate: true
   tags:
@@ -2208,7 +2220,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.288
+- id: s.past.471
   node: fa.past.perfect
   gate: true
   tags:
@@ -2226,7 +2238,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.289
+- id: s.past.472
   node: fa.past.perfect
   gate: true
   tags:
@@ -2244,7 +2256,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.290
+- id: s.past.473
   node: fa.past.perfect
   gate: true
   tags:
@@ -2262,7 +2274,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.291
+- id: s.past.474
   node: fa.past.perfect
   gate: true
   tags:
@@ -2280,7 +2292,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.292
+- id: s.past.475
   node: fa.past.perfect
   gate: true
   forms:
@@ -2297,7 +2309,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.293
+- id: s.past.476
   node: fa.past.perfect
   gate: true
   forms:
@@ -2314,7 +2326,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.294
+- id: s.past.477
   node: fa.past.perfect
   gate: true
   forms:
@@ -2331,7 +2343,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.295
+- id: s.past.478
   node: fa.past.perfect
   gate: true
   forms:
@@ -2348,7 +2360,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.296
+- id: s.past.479
   node: fa.past.perfect
   gate: true
   forms:
@@ -2363,7 +2375,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.297
+- id: s.past.480
   node: fa.past.perfect
   gate: true
   forms:
@@ -2377,7 +2389,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.298
+- id: s.past.481
   node: fa.past.perfect
   gate: true
   forms:
@@ -2391,7 +2403,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.299
+- id: s.past.482
   node: fa.past.perfect
   gate: true
   tags:
@@ -2409,7 +2421,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.300
+- id: s.past.483
   node: fa.past.perfect
   gate: true
   forms:
@@ -2426,7 +2438,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.301
+- id: s.past.484
   node: fa.past.perfect
   gate: true
   forms:
@@ -2440,7 +2452,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.302
+- id: s.past.485
   node: fa.past.perfect
   gate: true
   forms:
@@ -2456,7 +2468,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.303
+- id: s.past.486
   node: fa.past.perfect
   gate: true
   tags:
@@ -2476,7 +2488,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.304
+- id: s.past.487
   node: fa.past.perfect
   gate: true
   forms:
@@ -2492,7 +2504,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.305
+- id: s.past.488
   node: fa.past.perfect
   gate: true
   forms:
@@ -2508,7 +2520,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.306
+- id: s.past.489
   node: fa.past.perfect
   gate: true
   tags:
@@ -2528,7 +2540,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.307
+- id: s.past.490
   node: fa.past.perfect
   gate: true
   forms:
@@ -2544,7 +2556,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.308
+- id: s.past.491
   node: fa.past.perfect
   gate: true
   forms:
@@ -2560,7 +2572,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.309
+- id: s.past.492
   node: fa.past.perfect
   gate: true
   forms:
@@ -2576,7 +2588,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.310
+- id: s.past.493
   node: fa.past.perfect
   gate: true
   tags:
@@ -2596,7 +2608,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.311
+- id: s.past.494
   node: fa.past.perfect
   gate: true
   forms:
@@ -2610,7 +2622,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.312
+- id: s.past.495
   node: fa.past.perfect
   gate: true
   forms:
@@ -2625,7 +2637,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.313
+- id: s.past.496
   node: fa.past.perfect
   gate: true
   forms:
@@ -2641,7 +2653,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.314
+- id: s.past.497
   node: fa.past.perfect
   gate: true
   forms:
@@ -2657,7 +2669,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.315
+- id: s.past.498
   node: fa.past.perfect
   gate: true
   tags:
@@ -2678,7 +2690,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.316
+- id: s.past.499
   node: fa.past.perfect
   gate: true
   forms:
@@ -2693,7 +2705,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.317
+- id: s.past.500
   node: fa.past.perfect
   gate: true
   tags:
@@ -2712,7 +2724,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.318
+- id: s.past.501
   node: fa.past.perfect
   gate: true
   forms:
@@ -2727,7 +2739,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.319
+- id: s.past.502
   node: fa.past.perfect
   gate: true
   forms:
@@ -2743,7 +2755,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.320
+- id: s.past.503
   node: fa.past.perfect
   gate: true
   tags:
@@ -2762,7 +2774,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.321
+- id: s.past.504
   node: fa.past.perfect
   gate: true
   tags:
@@ -2781,7 +2793,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.322
+- id: s.past.505
   node: fa.past.perfect
   gate: true
   forms:
@@ -2795,7 +2807,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.323
+- id: s.past.506
   node: fa.past.perfect
   gate: true
   forms:
@@ -2810,7 +2822,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.324
+- id: s.past.507
   node: fa.past.perfect
   gate: true
   tags:
@@ -2828,7 +2840,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.325
+- id: s.past.508
   node: fa.past.perfect
   gate: true
   forms:
@@ -2844,7 +2856,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.326
+- id: s.past.509
   node: fa.past.perfect
   gate: true
   forms:
@@ -2860,7 +2872,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.327
+- id: s.past.510
   node: fa.past.perfect
   gate: true
   forms:
@@ -2875,7 +2887,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.328
+- id: s.past.511
   node: fa.past.perfect
   gate: true
   forms:
@@ -2889,7 +2901,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.329
+- id: s.past.512
   node: fa.past.perfect
   gate: true
   tags:
@@ -2908,7 +2920,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.330
+- id: s.past.513
   node: fa.past.perfect
   gate: true
   forms:
@@ -2922,7 +2934,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.331
+- id: s.past.514
   node: fa.past.perfect
   gate: true
   forms:
@@ -2937,7 +2949,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.332
+- id: s.past.515
   node: fa.past.perfect
   gate: true
   tags:
@@ -2955,7 +2967,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.333
+- id: s.past.516
   node: fa.past.perfect
   gate: true
   tags:
@@ -2973,7 +2985,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.334
+- id: s.past.517
   node: fa.past.perfect
   gate: true
   forms:
@@ -2987,7 +2999,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.335
+- id: s.past.518
   node: fa.past.perfect
   gate: true
   forms:
@@ -3001,7 +3013,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.336
+- id: s.past.519
   node: fa.past.perfect
   gate: true
   forms:
@@ -3015,7 +3027,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.337
+- id: s.past.520
   node: fa.past.perfect
   gate: true
   tags:
@@ -3033,7 +3045,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.338
+- id: s.past.521
   node: fa.past.perfect
   gate: true
   tags:
@@ -3051,7 +3063,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.339
+- id: s.past.522
   node: fa.past.perfect
   gate: true
   forms:
@@ -3066,7 +3078,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.340
+- id: s.past.523
   node: fa.past.perfect
   gate: true
   forms:
@@ -3080,7 +3092,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.341
+- id: s.past.524
   node: fa.past.perfect
   gate: true
   forms:
@@ -3095,7 +3107,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.342
+- id: s.past.525
   node: fa.past.perfect
   gate: true
   forms:
@@ -3109,7 +3121,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.343
+- id: s.past.526
   node: fa.past.perfect
   gate: true
   tags:
@@ -3129,7 +3141,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.344
+- id: s.past.527
   node: fa.past.perfect
   gate: true
   forms:
@@ -3143,7 +3155,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.345
+- id: s.past.528
   node: fa.past.perfect
   gate: true
   forms:
@@ -3159,7 +3171,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.346
+- id: s.past.529
   node: fa.past.perfect
   gate: true
   forms:
@@ -3175,7 +3187,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.347
+- id: s.past.530
   node: fa.past.perfect
   gate: true
   forms:
@@ -3191,7 +3203,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.348
+- id: s.past.531
   node: fa.past.perfect
   gate: true
   forms:
@@ -3207,7 +3219,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.349
+- id: s.past.532
   node: fa.past.perfect
   gate: true
   forms:
@@ -3223,7 +3235,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.350
+- id: s.past.533
   node: fa.past.perfect
   gate: true
   forms:
@@ -3239,7 +3251,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.351
+- id: s.past.534
   node: fa.past.perfect
   gate: true
   forms:
@@ -3255,7 +3267,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.352
+- id: s.past.535
   node: fa.past.perfect
   gate: true
   forms:
@@ -3269,7 +3281,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.353
+- id: s.past.536
   node: fa.past.perfect
   gate: true
   tags:
@@ -3287,7 +3299,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.354
+- id: s.past.537
   node: fa.past.perfect
   gate: true
   forms:
@@ -3302,7 +3314,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.355
+- id: s.past.538
   node: fa.past.perfect
   gate: true
   forms:
@@ -3316,7 +3328,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.356
+- id: s.past.539
   node: fa.past.perfect
   gate: true
   forms:
@@ -3330,7 +3342,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.357
+- id: s.past.540
   node: fa.past.perfect
   gate: true
   tags:
@@ -3348,7 +3360,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.358
+- id: s.past.541
   node: fa.past.perfect
   gate: true
   tags:
@@ -3366,7 +3378,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.359
+- id: s.past.542
   node: fa.past.perfect
   gate: true
   forms:
@@ -3382,7 +3394,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.360
+- id: s.past.543
   node: fa.past.perfect
   gate: true
   forms:
@@ -3396,7 +3408,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.361
+- id: s.past.544
   node: fa.past.perfect
   gate: true
   tags:
@@ -3414,7 +3426,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.362
+- id: s.past.545
   node: fa.past.perfect
   gate: true
   forms:
@@ -3429,7 +3441,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.363
+- id: s.past.546
   node: fa.past.perfect
   gate: true
   forms:
@@ -3444,7 +3456,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.364
+- id: s.past.547
   node: fa.past.perfect
   gate: true
   tags:
@@ -3463,7 +3475,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.365
+- id: s.past.548
   node: fa.past.perfect
   gate: true
   tags:
@@ -3480,7 +3492,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.366
+- id: s.past.549
   node: fa.past.perfect
   gate: true
   forms:
@@ -3494,7 +3506,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.367
+- id: s.past.550
   node: fa.past.perfect
   gate: true
   tags:
@@ -3512,7 +3524,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.368
+- id: s.past.551
   node: fa.past.perfect
   gate: true
   tags:
@@ -3529,7 +3541,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.369
+- id: s.past.552
   node: fa.past.perfect
   gate: true
   tags:
@@ -3547,7 +3559,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.370
+- id: s.past.553
   node: fa.past.perfect
   gate: true
   forms:
@@ -3561,7 +3573,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.371
+- id: s.past.554
   node: fa.past.perfect
   gate: true
   forms:
@@ -3576,7 +3588,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.372
+- id: s.past.555
   node: fa.past.perfect
   gate: true
   forms:
@@ -3590,7 +3602,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.373
+- id: s.past.556
   node: fa.past.perfect
   gate: true
   forms:
@@ -3605,7 +3617,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.past.374
+- id: s.past.557
   node: fa.past.perfect
   gate: true
   forms:
@@ -3617,6 +3629,59 @@ sentences:
       reverse: "راهنمایان فارسی می\u200cدانند"
   translations:
     en: The guides know Persian.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.558
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "این کار شما را می\u200cشاید."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cشاید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shayestan, surface: شای, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: mí-šāyad}, vocalized: "می\u200cشایَد"}]
+      reverse: "این کار شما را می\u200cشاید"
+  translations:
+    en: This (job|work) suits you.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.559
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "این کار تو را نمی\u200cشاید."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "نمی\u200cشاید", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: shayestan, surface: شای, base: true},
+            {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-šāyad}, vocalized: "نِمی\u200cشایَد"}]
+      reverse: "این کار تو را نمی\u200cشاید"
+  translations:
+    en: This (job|work) doesn't suit you.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.560
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن کار او را می\u200cشاید."
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: او, lexeme: u, readings: {persian-transcription: u}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cشاید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shayestan, surface: شای, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: mí-šāyad}, vocalized: "می\u200cشایَد"}]
+      reverse: "آن کار او را می\u200cشاید\nآن کار را می\u200cشاید"
+  translations:
+    en: That (job|work) suits (him|her).
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft

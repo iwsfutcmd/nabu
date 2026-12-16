@@ -78,13 +78,6 @@ EXPECTED_WARNINGS = {
         ("enrich.reading-mismatch", "呢架"),
         ("enrich.reading-mismatch", "呢間"),
     },
-    "fa": {
-        # The present stem of an -estan verb (#55): the course's are dānestan and tavānestan, which
-        # lessons give it; the others (bāyestan, shāyestan, yārestan: Yousef 2018 section 11.10, the
-        # list in 11.13) are modal, literary or obsolete, no host for an A1 gate.
-        ("gate.missing", "rule:fa-present-estan|stem (main)"),
-        ("gate.missing", "rule:fa-present-estan|stem (closed-first)"),
-    },
     "chg": {
         # For the course's author: yer/yär, yol/yul, suyi/süyi, šahargä/šaharǧa, tizigä.
         ("reading.inconsistent-pending", "یر"),
