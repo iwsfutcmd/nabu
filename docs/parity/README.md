@@ -107,7 +107,7 @@ commands that were missing, traps, what took longest. Later agents read it.
   "they came"), which translates otherwise (ADR 0085). `nabu variants --write` only adds: after tightening a rule,
   check out the units and write the variants again.
 - `nabu heads` does not read a head a token states (`heads.word_of` passes none), so an unsettled word cannot be
-  settled in the source yet; chg keeps 16, uz 9 (a subject shared by two clauses, a possessor before two nouns).
+  settled in the source yet; chg keeps 16, uz 11 (a subject shared by two clauses, a possessor before two nouns, a noun before a noun: *oʻgʻil bola*).
 - The doc and vectors: copy packages/core/scripts/chg-phrases.ts per language (uz-phrases.ts) and run it from
   packages/core; the conformance harnesses pick the new JSON up by its name.
 
@@ -120,6 +120,23 @@ commands that were missing, traps, what took longest. Later agents read it.
 - To see the cards a walk plans, a throwaway vitest file over `walkPath` and `plannedCards` (test/planned.ts) with
   `loadCourse` counts `ex.template` (uz: 47 transform, 51 compose-gloss); run `pnpm bundles` first.
 - No golden file names uz; the simulation (CI, one learner a course) is what may move.
+
+**G, uz (#95, 2026-12-16).** The longest stage: half a day, most of it the spec generator and the shortfalls after it.
+- Draft the spec by a script over `nabu gates measure`'s targets (a throwaway generator: word tables with English,
+  frames per target kind), then `nabu gates build <dir> <spec>` without `--write` to see what core builds, then with
+  it. A first pass of ~790 lines wrote 720; the rest were `gate.seen`. `gate.seen` reaches across tracks, so a
+  frame that writes the same sentence on both tracks loses the second: draft each track's lines apart.
+- Write `+nom` on every noun and pronoun (uz requires a case; the builder refuses the word otherwise), tags
+  space-separated (`addressee=sg address=polite`), lexeme ids as the lexicon has them (bormoq, never bor).
+- The compiler's `lexeme.inflected-form` read a composed token's folded values as its own and failed doʻstim;
+  `cited()` in compiler/build.py now counts folded values as brought.
+- An allomorph whose every host is closed-class (acc, gen after men, sen) is those lexemes' own; `nabu gates`
+  only did this for rules. It now does it for allomorphs too (gates.py `measure` and `analyse`).
+- A target with "no new host" or one new host needs a lexeme introduced in a lesson where it stands bare (uz: eshik
+  on the main track, *Oshxonada eshik bor*; oʻgʻil on the closed-first, *Bobur oʻgʻil bola*), then gates on it.
+- Then read `gate.missing` and write a short second spec by hand for what is left (uz: 56 lines, then 1); repeat
+  until it is silent. Read every built English line: the generator's superlatives came out "most small".
+- The specs, the generator and a note are in the library (`nabu/notes/uz/gates`).
 
 ## 6. Landing
 

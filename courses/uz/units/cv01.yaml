@@ -28,6 +28,7 @@ nodes:
   - lexeme:malika
   - lexeme:maktab
   - lexeme:bobur
+  - lexeme:ogil
 - id: uz.cv01.story
   kind: story
 sentences:
@@ -343,6 +344,358 @@ sentences:
       The kids are glad.
   provenance:
     author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.17
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men akaga qalamni berdim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: akaga, lexemes: [{lexeme: aka, surface: aka, base: true}, {lexeme: dat, surface: ga}]}, {surface: qalamni, lexemes: [
+            {lexeme: qalam, surface: qalam, base: true}, {lexeme: acc, surface: ni}]}, {surface: berdim, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
+              surface: m}]}]
+      reverse: |-
+        Men akaga qalamni berdim
+        akaga qalamni berdim
+    uz-Cyrl/standard:
+      text: Мен акага қаламни бердим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: акага, lexemes: [{lexeme: aka, surface: ака, base: true}, {lexeme: dat, surface: га}]}, {surface: қаламни, lexemes: [
+            {lexeme: qalam, surface: қалам, base: true}, {lexeme: acc, surface: ни}]}, {surface: бердим, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg,
+              surface: м}]}]
+      reverse: |-
+        Мен акага қаламни бердим
+        акага қаламни бердим
+  translations:
+    en: I gave the pen to the (older|elder|big) brother.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.18
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz akaga qalamni beramiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: akaga, lexemes: [{lexeme: aka, surface: aka, base: true}, {lexeme: dat, surface: ga}]}, {surface: qalamni, lexemes: [
+            {lexeme: qalam, surface: qalam, base: true}, {lexeme: acc, surface: ni}]}, {surface: beramiz, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl,
+              surface: miz}]}]
+      reverse: |-
+        Biz akaga qalamni beramiz
+        akaga qalamni beramiz
+    uz-Cyrl/standard:
+      text: Биз акага қаламни берамиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: акага, lexemes: [{lexeme: aka, surface: ака, base: true}, {lexeme: dat, surface: га}]}, {surface: қаламни, lexemes: [
+            {lexeme: qalam, surface: қалам, base: true}, {lexeme: acc, surface: ни}]}, {surface: берамиз, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl,
+              surface: миз}]}]
+      reverse: |-
+        Биз акага қаламни берамиз
+        акага қаламни берамиз
+  translations:
+    en: We (give|will give) the pen to the (older|elder|big) brother.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.19
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Akaning soati kichik.
+      tokens: [{surface: Akaning, lexemes: [{lexeme: aka, surface: Aka, base: true}, {lexeme: gen, surface: ning}]}, {surface: soati, lexemes: [{lexeme: soat, surface: soat, base: true}, {lexeme: poss-3,
+              surface: i}, {lexeme: nom}]}, {surface: kichik, lexeme: kichik}]
+      reverse: Akaning soati kichik
+    uz-Cyrl/standard:
+      text: Аканинг соати кичик.
+      tokens: [{surface: Аканинг, lexemes: [{lexeme: aka, surface: Ака, base: true}, {lexeme: gen, surface: нинг}]}, {surface: соати, lexemes: [{lexeme: soat, surface: соат, base: true}, {lexeme: poss-3,
+              surface: и}, {lexeme: nom}]}, {surface: кичик, lexeme: kichik}]
+      reverse: Аканинг соати кичик
+  translations:
+    en: The (older|elder|big) brother's (watch|clock) is (small|little).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.20
+  node: uz.cv01.children
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Bolang chiroyli.
+      tokens: [{surface: Bolang, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: chiroyli, lexeme: chiroyli}]
+      reverse: Bolang chiroyli
+    uz-Cyrl/standard:
+      text: Боланг чиройли.
+      tokens: [{surface: Боланг, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: чиройли, lexeme: chiroyli}]
+      reverse: Боланг чиройли
+  translations:
+    en: Your (child|kid|boy) is (beautiful|pretty|nice).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.22
+  node: uz.cv01.children
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Opangizchi?
+      tokens: [{surface: Opangizchi, lexemes: [{lexeme: opa, surface: Opa, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}, {lexeme: chi, surface: chi}]}]
+      reverse: Opangizchi
+    uz-Cyrl/standard:
+      text: Опангизчи?
+      tokens: [{surface: Опангизчи, lexemes: [{lexeme: opa, surface: Опа, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}, {lexeme: chi, surface: чи}]}]
+      reverse: Опангизчи
+  translations:
+    en: And your (older|elder|big) sister?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.23
+  node: uz.cv01.children
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Ukangizchi?
+      tokens: [{surface: Ukangizchi, lexemes: [{lexeme: uka, surface: Uka, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}, {lexeme: chi, surface: chi}]}]
+      reverse: Ukangizchi
+    uz-Cyrl/standard:
+      text: Укангизчи?
+      tokens: [{surface: Укангизчи, lexemes: [{lexeme: uka, surface: Ука, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}, {lexeme: chi, surface: чи}]}]
+      reverse: Укангизчи
+  translations:
+    en: And your (younger|little) brother?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.24
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Ha, soat chiroyli.
+      tokens: [{surface: Ha, lexeme: ha}, {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: chiroyli, lexeme: chiroyli}]
+      reverse: Ha, soat chiroyli
+    uz-Cyrl/standard:
+      text: Ҳа, соат чиройли.
+      tokens: [{surface: Ҳа, lexeme: ha}, {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: чиройли, lexeme: chiroyli}]
+      reverse: Ҳа, соат чиройли
+  translations:
+    en: Yes, the (watch|clock) is (beautiful|pretty|nice).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.25
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Onam ham ketdi.
+      tokens: [{surface: Onam, lexemes: [{lexeme: ona, surface: Ona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: ketdi, lexemes: [{lexeme: ketmoq,
+              surface: ket, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Onam ham ketdi
+    uz-Cyrl/standard:
+      text: Онам ҳам кетди.
+      tokens: [{surface: Онам, lexemes: [{lexeme: ona, surface: Она, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: кетди, lexemes: [{lexeme: ketmoq,
+              surface: кет, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Онам ҳам кетди
+  translations:
+    en: My mother (also left|left too).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.26
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Otam ham keldi.
+      tokens: [{surface: Otam, lexemes: [{lexeme: ota, surface: Ota, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: keldi, lexemes: [{lexeme: kelmoq,
+              surface: kel, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Otam ham keldi
+    uz-Cyrl/standard:
+      text: Отам ҳам келди.
+      tokens: [{surface: Отам, lexemes: [{lexeme: ota, surface: Ота, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: келди, lexemes: [{lexeme: kelmoq,
+              surface: кел, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Отам ҳам келди
+  translations:
+    en: My father (also came|came too).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.27
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bolam singlim kabi.
+      tokens: [{surface: Bolam, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: singlim, lexemes: [{lexeme: singil, surface: singl, base: true},
+            {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: kabi, lexeme: kabi}]
+      reverse: Bolam singlim kabi
+    uz-Cyrl/standard:
+      text: Болам синглим каби.
+      tokens: [{surface: Болам, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: синглим, lexemes: [{lexeme: singil, surface: сингл, base: true},
+            {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: каби, lexeme: kabi}]
+      reverse: Болам синглим каби
+  translations:
+    en: My (child|kid|boy) is like my (younger|little) sister.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.28
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men bolamdan oldin keldim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bolamdan, lexemes: [{lexeme: bola, surface: bola, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: abl,
+              surface: dan}]}, {surface: oldin, lexeme: oldin}, {surface: keldim, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: |-
+        Men bolamdan oldin keldim
+        bolamdan oldin keldim
+    uz-Cyrl/standard:
+      text: Мен боламдан олдин келдим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: боламдан, lexemes: [{lexeme: bola, surface: бола, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: abl,
+              surface: дан}]}, {surface: олдин, lexeme: oldin}, {surface: келдим, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: |-
+        Мен боламдан олдин келдим
+        боламдан олдин келдим
+  translations:
+    en: I came before my (child|kid|boy).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.29
+  node: uz.cv01.children
+  forms:
+    uz-Latn/standard:
+      text: Bobur oʻgʻil bola.
+      tokens: [{surface: Bobur, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: oʻgʻil, lexemes: [{lexeme: ogil, base: true}, {lexeme: nom}]}, {surface: bola, lexemes: [{lexeme: bola, base: true}, {lexeme: nom}]}]
+      reverse: Bobur oʻgʻil bola
+    uz-Cyrl/standard:
+      text: Бобур ўғил бола.
+      tokens: [{surface: Бобур, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: ўғил, lexemes: [{lexeme: ogil, base: true}, {lexeme: nom}]}, {surface: бола, lexemes: [{lexeme: bola, base: true}, {lexeme: nom}]}]
+      reverse: Бобур ўғил бола
+  translations:
+    en: Bobur is a boy.
+  provenance:
+    author: llm:claude@parity-95
+    status: draft
+- id: s.cv01.30
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Mening onam uyda.
+      tokens: [{surface: Mening, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: gen, surface: ing}]}, {surface: onam, lexemes: [{lexeme: ona, surface: ona, base: true}, {lexeme: poss-1sg, surface: m},
+            {lexeme: nom}]}, {surface: uyda, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: |-
+        Mening onam uyda
+        onam uyda
+    uz-Cyrl/standard:
+      text: Менинг онам уйда.
+      tokens: [{surface: Менинг, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: онам, lexemes: [{lexeme: ona, surface: она, base: true}, {lexeme: poss-1sg, surface: м},
+            {lexeme: nom}]}, {surface: уйда, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: |-
+        Менинг онам уйда
+        онам уйда
+  translations:
+    en: My mother is (at home|home).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.31
+  node: uz.cv01.children
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sening opang qayerda?
+      tokens: [{surface: Sening, lexemes: [{lexeme: sen, surface: Sen, base: true}, {lexeme: gen, surface: ing}]}, {surface: opang, lexemes: [{lexeme: opa, surface: opa, base: true}, {lexeme: poss-2sg,
+              surface: ng}, {lexeme: nom}]}, {surface: qayerda, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: |-
+        Sening opang qayerda
+        opang qayerda
+    uz-Cyrl/standard:
+      text: Сенинг опанг қаерда?
+      tokens: [{surface: Сенинг, lexemes: [{lexeme: sen, surface: Сен, base: true}, {lexeme: gen, surface: инг}]}, {surface: опанг, lexemes: [{lexeme: opa, surface: опа, base: true}, {lexeme: poss-2sg,
+              surface: нг}, {lexeme: nom}]}, {surface: қаерда, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: |-
+        Сенинг опанг қаерда
+        опанг қаерда
+  translations:
+    en: Where is your (older|elder|big) sister?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.32
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U hozir maktabda.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: hozir, lexeme: hozir}, {surface: maktabda, lexemes: [{lexeme: maktab, surface: maktab, base: true}, {lexeme: loc,
+              surface: da}]}]
+      reverse: U hozir maktabda
+    uz-Cyrl/standard:
+      text: У ҳозир мактабда.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ҳозир, lexeme: hozir}, {surface: мактабда, lexemes: [{lexeme: maktab, surface: мактаб, base: true}, {lexeme: loc,
+              surface: да}]}]
+      reverse: У ҳозир мактабда
+  translations:
+    en: (He|She) is (at school now|now at school).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.33
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Oʻgʻlim maktabda.
+      tokens: [{surface: Oʻgʻlim, lexemes: [{lexeme: ogil, surface: Oʻgʻl, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: maktabda, lexemes: [{lexeme: maktab, surface: maktab,
+              base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Oʻgʻlim maktabda
+    uz-Cyrl/standard:
+      text: Ўғлим мактабда.
+      tokens: [{surface: Ўғлим, lexemes: [{lexeme: ogil, surface: Ўғл, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: мактабда, lexemes: [{lexeme: maktab, surface: мактаб, base: true},
+            {lexeme: loc, surface: да}]}]
+      reverse: Ўғлим мактабда
+  translations:
+    en: My son is at school.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv01.34
+  node: uz.cv01.children
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Oʻgʻli uyda.
+      tokens: [{surface: Oʻgʻli, lexemes: [{lexeme: ogil, surface: Oʻgʻl, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]}, {surface: uyda, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: loc,
+              surface: da}]}]
+      reverse: Oʻgʻli uyda
+    uz-Cyrl/standard:
+      text: Ўғли уйда.
+      tokens: [{surface: Ўғли, lexemes: [{lexeme: ogil, surface: Ўғл, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]}, {surface: уйда, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: loc,
+              surface: да}]}]
+      reverse: Ўғли уйда
+  translations:
+    en: (His|Her) son is (at home|home).
+  provenance:
+    author: llm:claude@uz-gates-v1
     status: draft
 stories:
 - id: uz.story.cv01

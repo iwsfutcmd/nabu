@@ -135,6 +135,13 @@ def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Pa
     course = tmp_path / "courses" / "uz"
     shutil.copytree(repo / "courses" / "uz", course, ignore=shutil.ignore_patterns("audio"))
     (tmp_path / "lexicons").symlink_to(repo / "lexicons")
+    # The course's own pool (#95) out, so this gate is the only one.
+    for path in sorted((course / "units").glob("*.yaml")):
+        source = yaml.safe_load(path.read_text(encoding="utf-8"))
+        kept = [s for s in source.get("sentences") or [] if not s.get("gate")]
+        if len(kept) != len(source.get("sentences") or []):
+            source["sentences"] = kept
+            path.write_text(yamlio.dump(source), encoding="utf-8")
     unit_file = course / "units" / "cv03.yaml"
     unit = yaml.safe_load(unit_file.read_text(encoding="utf-8"))
     unit["sentences"].append(MUSHUK)

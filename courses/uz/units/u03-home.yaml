@@ -10,7 +10,7 @@ nodes:
 - {id: uz.home.at-home, kind: lesson, introduces: ['lexeme:loc']}
 - {id: uz.home.where, kind: lesson, introduces: ['lexeme:qayer', 'lexeme:toshkent', 'lexeme:samarqand', 'lexeme:yer']}
 - {id: uz.home.rooms, kind: lesson, introduces: ['lexeme:oshxona', 'lexeme:xona', 'lexeme:lekin', 'lexeme:toza']}
-- {id: uz.home.things, kind: lesson, introduces: ['lexeme:stol', 'lexeme:ust', 'lexeme:telefon', 'lexeme:deraza']}
+- {id: uz.home.things, kind: lesson, introduces: ['lexeme:stol', 'lexeme:ust', 'lexeme:telefon', 'lexeme:deraza', 'lexeme:eshik']}
 - {id: uz.home.cat, kind: lesson, introduces: ['lexeme:mushuk', 'lexeme:divan', 'lexeme:yon', 'lexeme:hech', 'lexeme:kalit']}
 - {id: uz.home.story, kind: story}
 sentences:
@@ -318,6 +318,24 @@ sentences:
     en: |-
       There('s| is) a table in the kitchen.
       The kitchen has a table.
+- id: s.home.43
+  node: uz.home.things
+  forms:
+    uz-Latn/standard:
+      text: Oshxonada eshik bor.
+      tokens: [{surface: Oshxonada, lexemes: [{lexeme: oshxona, surface: Oshxona, base: true}, {lexeme: loc, surface: da}]}, {surface: eshik, lexemes: [{lexeme: eshik, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Oshxonada eshik bor
+    uz-Cyrl/standard:
+      text: Ошхонада эшик бор.
+      tokens: [{surface: Ошхонада, lexemes: [{lexeme: oshxona, surface: Ошхона, base: true}, {lexeme: loc, surface: да}]}, {surface: эшик, lexemes: [{lexeme: eshik, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Ошхонада эшик бор
+  translations:
+    en: |-
+      There('s| is) a door in the kitchen.
+      The kitchen has a door.
+  provenance:
+    author: llm:claude@parity-95
+    status: draft
 - id: s.home.23
   node: uz.home.things
   forms:
@@ -505,6 +523,225 @@ sentences:
       reverse: '[Бизнинг] ошхонамиз кичик'
   translations:
     en: Our kitchen is (small|little).
+- id: s.home.35
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Samarqandning kaliti katta.
+      tokens: [{surface: Samarqandning, lexemes: [{lexeme: samarqand, surface: Samarqand, base: true}, {lexeme: gen, surface: ning}]}, {surface: kaliti, lexemes: [{lexeme: kalit, surface: kalit, base: true},
+            {lexeme: poss-3, surface: i}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: Samarqandning kaliti katta
+    uz-Cyrl/standard:
+      text: Самарқанднинг калити катта.
+      tokens: [{surface: Самарқанднинг, lexemes: [{lexeme: samarqand, surface: Самарқанд, base: true}, {lexeme: gen, surface: нинг}]}, {surface: калити, lexemes: [{lexeme: kalit, surface: калит, base: true},
+            {lexeme: poss-3, surface: и}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: Самарқанднинг калити катта
+  translations:
+    en: Samarkand's key is big.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.36
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Samarqandning divani eski.
+      tokens: [{surface: Samarqandning, lexemes: [{lexeme: samarqand, surface: Samarqand, base: true}, {lexeme: gen, surface: ning}]}, {surface: divani, lexemes: [{lexeme: divan, surface: divan, base: true},
+            {lexeme: poss-3, surface: i}, {lexeme: nom}]}, {surface: eski, lexeme: eski}]
+      reverse: Samarqandning divani eski
+    uz-Cyrl/standard:
+      text: Самарқанднинг дивани эски.
+      tokens: [{surface: Самарқанднинг, lexemes: [{lexeme: samarqand, surface: Самарқанд, base: true}, {lexeme: gen, surface: нинг}]}, {surface: дивани, lexemes: [{lexeme: divan, surface: диван, base: true},
+            {lexeme: poss-3, surface: и}, {lexeme: nom}]}, {surface: эски, lexeme: eski}]
+      reverse: Самарқанднинг дивани эски
+  translations:
+    en: Samarkand's (sofa|couch) is old.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.37
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Stolim chiroyli.
+      tokens: [{surface: Stolim, lexemes: [{lexeme: stol, surface: Stol, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: chiroyli, lexeme: chiroyli}]
+      reverse: Stolim chiroyli
+    uz-Cyrl/standard:
+      text: Столим чиройли.
+      tokens: [{surface: Столим, lexemes: [{lexeme: stol, surface: Стол, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: чиройли, lexeme: chiroyli}]
+      reverse: Столим чиройли
+  translations:
+    en: My table is (beautiful|pretty|nice).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.38
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Otam eski.
+      tokens: [{surface: Otam, lexemes: [{lexeme: ota, surface: Ota, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: eski, lexeme: eski}]
+      reverse: Otam eski
+    uz-Cyrl/standard:
+      text: Отам эски.
+      tokens: [{surface: Отам, lexemes: [{lexeme: ota, surface: Ота, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: эски, lexeme: eski}]
+      reverse: Отам эски
+  translations:
+    en: My father is old.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.39
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bu deraza juda kichik.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: deraza, lexemes: [{lexeme: deraza, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: kichik,
+          lexeme: kichik}]
+      reverse: Bu deraza juda kichik
+    uz-Cyrl/standard:
+      text: Бу дераза жуда кичик.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: дераза, lexemes: [{lexeme: deraza, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: кичик,
+          lexeme: kichik}]
+      reverse: Бу дераза жуда кичик
+  translations:
+    en: This window is very (small|little).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.40
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bu telefon yaxshimi?
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: telefon, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}, {surface: yaxshimi, lexemes: [{lexeme: yaxshi,
+              surface: yaxshi, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: Bu telefon yaxshimi
+    uz-Cyrl/standard:
+      text: Бу телефон яхшими?
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: телефон, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}, {surface: яхшими, lexemes: [{lexeme: yaxshi,
+              surface: яхши, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: Бу телефон яхшими
+  translations:
+    en: Is this (phone|telephone) good?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.41
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Stolim qani?
+      tokens: [{surface: Stolim, lexemes: [{lexeme: stol, surface: Stol, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: qani, lexeme: qani}]
+      reverse: Stolim qani
+    uz-Cyrl/standard:
+      text: Столим қани?
+      tokens: [{surface: Столим, lexemes: [{lexeme: stol, surface: Стол, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: қани, lexeme: qani}]
+      reverse: Столим қани
+  translations:
+    en: Where is my table?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.42
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Menda divan yoʻq.
+      tokens: [{surface: Menda, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: loc, surface: da}]}, {surface: divan, lexemes: [{lexeme: divan, base: true}, {lexeme: nom}]}, {surface: yoʻq,
+          lexeme: yoq}]
+      reverse: Menda divan yoʻq
+    uz-Cyrl/standard:
+      text: Менда диван йўқ.
+      tokens: [{surface: Менда, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: loc, surface: да}]}, {surface: диван, lexemes: [{lexeme: divan, base: true}, {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}]
+      reverse: Менда диван йўқ
+  translations:
+    en: I (do not|don't) have (a|an|any) (sofa|couch).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.44
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Kim uyda?
+      tokens: [{surface: Kim, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}, {surface: uyda, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Kim uyda
+    uz-Cyrl/standard:
+      text: Ким уйда?
+      tokens: [{surface: Ким, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}, {surface: уйда, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Ким уйда
+  translations:
+    en: Who is (at home|home)?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.45
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Mening uyim katta.
+      tokens: [{surface: Mening, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: gen, surface: ing}]}, {surface: uyim, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: poss-1sg, surface: im},
+            {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: |-
+        Mening uyim katta
+        uyim katta
+    uz-Cyrl/standard:
+      text: Менинг уйим катта.
+      tokens: [{surface: Менинг, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: уйим, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: poss-1sg, surface: им},
+            {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: |-
+        Менинг уйим катта
+        уйим катта
+  translations:
+    en: My house is big.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.46
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Eshigimiz yangi.
+      tokens: [{surface: Eshigimiz, lexemes: [{lexeme: eshik, surface: Eshig, base: true}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}, {surface: yangi, lexeme: yangi}]
+      reverse: Eshigimiz yangi
+    uz-Cyrl/standard:
+      text: Эшигимиз янги.
+      tokens: [{surface: Эшигимиз, lexemes: [{lexeme: eshik, surface: Эшиг, base: true}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}, {surface: янги, lexeme: yangi}]
+      reverse: Эшигимиз янги
+  translations:
+    en: Our door is new.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.home.47
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Eshigi eski.
+      tokens: [{surface: Eshigi, lexemes: [{lexeme: eshik, surface: Eshig, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]}, {surface: eski, lexeme: eski}]
+      reverse: Eshigi eski
+    uz-Cyrl/standard:
+      text: Эшиги эски.
+      tokens: [{surface: Эшиги, lexemes: [{lexeme: eshik, surface: Эшиг, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]}, {surface: эски, lexeme: eski}]
+      reverse: Эшиги эски
+  translations:
+    en: (His|Her|Its) door is old.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
 stories:
 - id: uz.story.home
   node: uz.home.story

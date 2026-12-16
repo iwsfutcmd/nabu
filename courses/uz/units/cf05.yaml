@@ -514,3 +514,30 @@ sentences:
   provenance:
     author: llm:claude@uz-closed-first-v1
     status: draft
+- id: s.cf05.21
+  node: uz.cf05.after-before
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz qachon kelasiz?
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: qachon, lexeme: qachon}, {surface: kelasiz, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-2, surface: siz}]}]
+      reverse: |-
+        Siz qachon kelasiz
+        qachon kelasiz
+    uz-Cyrl/standard:
+      text: Сиз қачон келасиз?
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: қачон, lexeme: qachon}, {surface: келасиз, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: |-
+        Сиз қачон келасиз
+        қачон келасиз
+  translations:
+    en: When (will you come|do you come)?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft

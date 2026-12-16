@@ -632,3 +632,26 @@ sentences:
   provenance:
     author: llm:claude@uz-closed-first-v1
     status: draft
+- id: s.cf04.26
+  node: uz.cf04.when-why
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz keyin ketamiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: keyin, lexeme: keyin}, {surface: ketamiz, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: |-
+        Biz keyin ketamiz
+        keyin ketamiz
+    uz-Cyrl/standard:
+      text: Биз кейин кетамиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: кейин, lexeme: keyin}, {surface: кетамиз, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: |-
+        Биз кейин кетамиз
+        кейин кетамиз
+  translations:
+    en: We (will leave|leave) (later|then|after that).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft

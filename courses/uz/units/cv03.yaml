@@ -354,6 +354,653 @@ sentences:
   provenance:
     author: llm:claude@uz-closed-first-v1
     status: draft
+- id: s.cv03.17
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men osh yey olaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: yey, lexemes: [{lexeme: yemoq, surface: ye,
+              base: true}, {lexeme: cvb-a, surface: y}]}, {surface: olaman, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men osh yey olaman
+        osh yey olaman
+    uz-Cyrl/standard:
+      text: Мен ош ей оламан.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: ей, lexemes: [{lexeme: yemoq, surface: е,
+              base: true}, {lexeme: cvb-a, surface: й}]}, {surface: оламан, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен ош ей оламан
+        ош ей оламан
+  translations:
+    en: I can eat (plov|pilaf).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.18
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz osh yey olamiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: yey, lexemes: [{lexeme: yemoq, surface: ye,
+              base: true}, {lexeme: cvb-a, surface: y}]}, {surface: olamiz, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: |-
+        Biz osh yey olamiz
+        osh yey olamiz
+    uz-Cyrl/standard:
+      text: Биз ош ей оламиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: ей, lexemes: [{lexeme: yemoq, surface: е,
+              base: true}, {lexeme: cvb-a, surface: й}]}, {surface: оламиз, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: |-
+        Биз ош ей оламиз
+        ош ей оламиз
+  translations:
+    en: We can eat (plov|pilaf).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.20
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bolam issiq.
+      tokens: [{surface: Bolam, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+      reverse: Bolam issiq
+    uz-Cyrl/standard:
+      text: Болам иссиқ.
+      tokens: [{surface: Болам, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Болам иссиқ
+  translations:
+    en: My (child|kid|boy) is (hot|warm).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.21
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Qutim mazali.
+      tokens: [{surface: Qutim, lexemes: [{lexeme: quti, surface: Quti, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: mazali, lexeme: mazali}]
+      reverse: Qutim mazali
+    uz-Cyrl/standard:
+      text: Қутим мазали.
+      tokens: [{surface: Қутим, lexemes: [{lexeme: quti, surface: Қути, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: мазали, lexeme: mazali}]
+      reverse: Қутим мазали
+  translations:
+    en: My box is (tasty|delicious).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.22
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Olmang issiq.
+      tokens: [{surface: Olmang, lexemes: [{lexeme: olma, surface: Olma, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+      reverse: Olmang issiq
+    uz-Cyrl/standard:
+      text: Олманг иссиқ.
+      tokens: [{surface: Олманг, lexemes: [{lexeme: olma, surface: Олма, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Олманг иссиқ
+  translations:
+    en: Your apple is (hot|warm).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.23
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Olmang yaxshi.
+      tokens: [{surface: Olmang, lexemes: [{lexeme: olma, surface: Olma, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: yaxshi, lexeme: yaxshi}]
+      reverse: Olmang yaxshi
+    uz-Cyrl/standard:
+      text: Олманг яхши.
+      tokens: [{surface: Олманг, lexemes: [{lexeme: olma, surface: Олма, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: яхши, lexeme: yaxshi}]
+      reverse: Олманг яхши
+  translations:
+    en: Your apple is good.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.24
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Bolang sovuq.
+      tokens: [{surface: Bolang, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: sovuq, lexeme: sovuq}]
+      reverse: Bolang sovuq
+    uz-Cyrl/standard:
+      text: Боланг совуқ.
+      tokens: [{surface: Боланг, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: совуқ, lexeme: sovuq}]
+      reverse: Боланг совуқ
+  translations:
+    en: Your (child|kid|boy) is cold.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.25
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Olmangiz kichik.
+      tokens: [{surface: Olmangiz, lexemes: [{lexeme: olma, surface: Olma, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}]}, {surface: kichik, lexeme: kichik}]
+      reverse: Olmangiz kichik
+    uz-Cyrl/standard:
+      text: Олмангиз кичик.
+      tokens: [{surface: Олмангиз, lexemes: [{lexeme: olma, surface: Олма, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}]}, {surface: кичик, lexeme: kichik}]
+      reverse: Олмангиз кичик
+  translations:
+    en: Your apple is (small|little).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.26
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Qalamingiz sovuq.
+      tokens: [{surface: Qalamingiz, lexemes: [{lexeme: qalam, surface: Qalam, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: nom}]}, {surface: sovuq, lexeme: sovuq}]
+      reverse: Qalamingiz sovuq
+    uz-Cyrl/standard:
+      text: Қаламингиз совуқ.
+      tokens: [{surface: Қаламингиз, lexemes: [{lexeme: qalam, surface: Қалам, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: совуқ, lexeme: sovuq}]
+      reverse: Қаламингиз совуқ
+  translations:
+    en: Your pen is cold.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.27
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Kitobi issiq.
+      tokens: [{surface: Kitobi, lexemes: [{lexeme: kitob, surface: Kitob, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+      reverse: Kitobi issiq
+    uz-Cyrl/standard:
+      text: Китоби иссиқ.
+      tokens: [{surface: Китоби, lexemes: [{lexeme: kitob, surface: Китоб, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Китоби иссиқ
+  translations:
+    en: (His|Her|Its) book is (hot|warm).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.28
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Kitobi sovuq.
+      tokens: [{surface: Kitobi, lexemes: [{lexeme: kitob, surface: Kitob, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]}, {surface: sovuq, lexeme: sovuq}]
+      reverse: Kitobi sovuq
+    uz-Cyrl/standard:
+      text: Китоби совуқ.
+      tokens: [{surface: Китоби, lexemes: [{lexeme: kitob, surface: Китоб, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]}, {surface: совуқ, lexeme: sovuq}]
+      reverse: Китоби совуқ
+  translations:
+    en: (His|Her|Its) book is cold.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.29
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen goʻsht yeyapsan.
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: goʻsht, lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: yeyapsan, lexemes: [{lexeme: yemoq,
+              surface: ye, base: true}, {lexeme: prog, surface: yap}, {lexeme: cop-2sg, surface: san}]}]
+      reverse: |-
+        Sen goʻsht yeyapsan
+        goʻsht yeyapsan
+    uz-Cyrl/standard:
+      text: Сен гўшт еяпсан.
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: гўшт, lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: еяпсан, lexemes: [{lexeme: yemoq, surface: е,
+              base: true}, {lexeme: prog, surface: яп}, {lexeme: cop-2sg, surface: сан}]}]
+      reverse: |-
+        Сен гўшт еяпсан
+        гўшт еяпсан
+  translations:
+    en: You are eating meat.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.30
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U non yesin.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: yesin, lexemes: [{lexeme: yemoq, surface: ye,
+              base: true}, {lexeme: opt-3, surface: sin}]}]
+      reverse: U non yesin
+    uz-Cyrl/standard:
+      text: У нон есин.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: есин, lexemes: [{lexeme: yemoq, surface: е,
+              base: true}, {lexeme: opt-3, surface: син}]}]
+      reverse: У нон есин
+  translations:
+    en: Let (him|her) eat bread.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.31
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Ular non yesin.
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: yesin, lexemes: [{lexeme: yemoq, surface: ye,
+              base: true}, {lexeme: opt-3, surface: sin}]}]
+      reverse: Ular non yesin
+    uz-Cyrl/standard:
+      text: Улар нон есин.
+      tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: есин, lexemes: [{lexeme: yemoq, surface: е,
+              base: true}, {lexeme: opt-3, surface: син}]}]
+      reverse: Улар нон есин
+  translations:
+    en: Let them eat bread.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.32
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz non yedik.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: yedik, lexemes: [{lexeme: yemoq, surface: ye,
+              base: true}, {lexeme: past, surface: di}, {lexeme: past-1pl, surface: k}]}]
+      reverse: |-
+        Biz non yedik
+        non yedik
+    uz-Cyrl/standard:
+      text: Биз нон едик.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: едик, lexemes: [{lexeme: yemoq, surface: е,
+              base: true}, {lexeme: past, surface: ди}, {lexeme: past-1pl, surface: к}]}]
+      reverse: |-
+        Биз нон едик
+        нон едик
+  translations:
+    en: We ate bread.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.34
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz suv ichdingiz.
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: suv, lexemes: [{lexeme: suv, base: true}, {lexeme: nom}]}, {surface: ichdingiz, lexemes: [{lexeme: ichmoq, surface: ich,
+              base: true}, {lexeme: past, surface: di}, {lexeme: past-2, surface: ngiz}]}]
+      reverse: |-
+        Siz suv ichdingiz
+        suv ichdingiz
+    uz-Cyrl/standard:
+      text: Сиз сув ичдингиз.
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: сув, lexemes: [{lexeme: suv, base: true}, {lexeme: nom}]}, {surface: ичдингиз, lexemes: [{lexeme: ichmoq, surface: ич,
+              base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}]}]
+      reverse: |-
+        Сиз сув ичдингиз
+        сув ичдингиз
+  translations:
+    en: You drank water.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.35
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen choy ichding.
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: choy, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ichding, lexemes: [{lexeme: ichmoq, surface: ich,
+              base: true}, {lexeme: past, surface: di}, {lexeme: past-2sg, surface: ng}]}]
+      reverse: |-
+        Sen choy ichding
+        choy ichding
+    uz-Cyrl/standard:
+      text: Сен чой ичдинг.
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: чой, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ичдинг, lexemes: [{lexeme: ichmoq, surface: ич,
+              base: true}, {lexeme: past, surface: ди}, {lexeme: past-2sg, surface: нг}]}]
+      reverse: |-
+        Сен чой ичдинг
+        чой ичдинг
+  translations:
+    en: You drank tea.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.37
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz goʻsht pishirmoqchimiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: goʻsht, lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: pishirmoqchimiz, lexemes: [{lexeme: pishirmoq,
+              surface: pishir, base: true}, {lexeme: want, surface: moqchi}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: |-
+        Biz goʻsht pishirmoqchimiz
+        goʻsht pishirmoqchimiz
+    uz-Cyrl/standard:
+      text: Биз гўшт пиширмоқчимиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: гўшт, lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: пиширмоқчимиз, lexemes: [{lexeme: pishirmoq,
+              surface: пишир, base: true}, {lexeme: want, surface: моқчи}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: |-
+        Биз гўшт пиширмоқчимиз
+        гўшт пиширмоқчимиз
+  translations:
+    en: We want to cook meat.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.38
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bu birinchi olma.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: birinchi, lexeme: birinchi}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}]
+      reverse: Bu birinchi olma
+    uz-Cyrl/standard:
+      text: Бу биринчи олма.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: биринчи, lexeme: birinchi}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}]
+      reverse: Бу биринчи олма
+  translations:
+    en: This is the first apple.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.39
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Deraza tayyor boʻldi.
+      tokens: [{surface: Deraza, lexemes: [{lexeme: deraza, base: true}, {lexeme: nom}]}, {surface: tayyor, lexeme: tayyor}, {surface: boʻldi, lexemes: [{lexeme: bolmoq, surface: boʻl, base: true}, {lexeme: past,
+              surface: di}, {lexeme: p3}]}]
+      reverse: Deraza tayyor boʻldi
+    uz-Cyrl/standard:
+      text: Дераза тайёр бўлди.
+      tokens: [{surface: Дераза, lexemes: [{lexeme: deraza, base: true}, {lexeme: nom}]}, {surface: тайёр, lexeme: tayyor}, {surface: бўлди, lexemes: [{lexeme: bolmoq, surface: бўл, base: true}, {lexeme: past,
+              surface: ди}, {lexeme: p3}]}]
+      reverse: Дераза тайёр бўлди
+  translations:
+    en: The window (got|became|is) ready.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.40
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Kalit tayyor boʻldi.
+      tokens: [{surface: Kalit, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: tayyor, lexeme: tayyor}, {surface: boʻldi, lexemes: [{lexeme: bolmoq, surface: boʻl, base: true}, {lexeme: past,
+              surface: di}, {lexeme: p3}]}]
+      reverse: Kalit tayyor boʻldi
+    uz-Cyrl/standard:
+      text: Калит тайёр бўлди.
+      tokens: [{surface: Калит, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: тайёр, lexeme: tayyor}, {surface: бўлди, lexemes: [{lexeme: bolmoq, surface: бўл, base: true}, {lexeme: past,
+              surface: ди}, {lexeme: p3}]}]
+      reverse: Калит тайёр бўлди
+  translations:
+    en: The key (got|became|is) ready.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.42
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bu soat juda issiq.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: issiq, lexeme: issiq}]
+      reverse: Bu soat juda issiq
+    uz-Cyrl/standard:
+      text: Бу соат жуда иссиқ.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Бу соат жуда иссиқ
+  translations:
+    en: This (watch|clock) is very (hot|warm).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.43
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bu stol juda mazali.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: stol, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: mazali,
+          lexeme: mazali}]
+      reverse: Bu stol juda mazali
+    uz-Cyrl/standard:
+      text: Бу стол жуда мазали.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: стол, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: мазали,
+          lexeme: mazali}]
+      reverse: Бу стол жуда мазали
+  translations:
+    en: This table is very (tasty|delicious).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.45
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz nima pishirdingiz?
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: pishirdingiz, lexemes: [{lexeme: pishirmoq,
+              surface: pishir, base: true}, {lexeme: past, surface: di}, {lexeme: past-2, surface: ngiz}]}]
+      reverse: |-
+        Siz nima pishirdingiz
+        nima pishirdingiz
+    uz-Cyrl/standard:
+      text: Сиз нима пиширдингиз?
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: пиширдингиз, lexemes: [{lexeme: pishirmoq,
+              surface: пишир, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}]}]
+      reverse: |-
+        Сиз нима пиширдингиз
+        нима пиширдингиз
+  translations:
+    en: What did you cook?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.46
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Oʻsha stol tayyor.
+      tokens: [{surface: Oʻsha, lexemes: [{lexeme: osha, base: true}, {lexeme: nom}]}, {surface: stol, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: tayyor, lexeme: tayyor}]
+      reverse: Oʻsha stol tayyor
+    uz-Cyrl/standard:
+      text: Ўша стол тайёр.
+      tokens: [{surface: Ўша, lexemes: [{lexeme: osha, base: true}, {lexeme: nom}]}, {surface: стол, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: тайёр, lexeme: tayyor}]
+      reverse: Ўша стол тайёр
+  translations:
+    en: That table is ready.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.47
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Qaysi olma yaxshi?
+      tokens: [{surface: Qaysi, lexeme: qaysi}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: yaxshi, lexeme: yaxshi}]
+      reverse: Qaysi olma yaxshi
+    uz-Cyrl/standard:
+      text: Қайси олма яхши?
+      tokens: [{surface: Қайси, lexeme: qaysi}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: яхши, lexeme: yaxshi}]
+      reverse: Қайси олма яхши
+  translations:
+    en: Which apple is good?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.48
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Yana olma olaman.
+      tokens: [{surface: Yana, lexeme: yana}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: olaman, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Yana olma olaman
+    uz-Cyrl/standard:
+      text: Яна олма оламан.
+      tokens: [{surface: Яна, lexeme: yana}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: оламан, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а},
+            {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Яна олма оламан
+  translations:
+    en: I (will buy|will take|buy|take) (another|one more) apple.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.49
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men yarim non oldim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: yarim, lexeme: yarim}, {surface: non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: oldim,
+          lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: |-
+        Men yarim non oldim
+        yarim non oldim
+    uz-Cyrl/standard:
+      text: Мен ярим нон олдим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ярим, lexeme: yarim}, {surface: нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: олдим,
+          lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: |-
+        Мен ярим нон олдим
+        ярим нон олдим
+  translations:
+    en: I (bought|took) half (a|an) bread.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.50
+  node: uz.cv03.plov
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Qahva yoki choy ichasizmi?
+      tokens: [{surface: Qahva, lexemes: [{lexeme: qahva, base: true}, {lexeme: nom}]}, {surface: yoki, lexeme: yoki}, {surface: choy, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ichasizmi,
+          lexemes: [{lexeme: ichmoq, surface: ich, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2, surface: siz}, {lexeme: q, surface: mi}]}]
+      reverse: Qahva yoki choy ichasizmi
+    uz-Cyrl/standard:
+      text: Қаҳва ёки чой ичасизми?
+      tokens: [{surface: Қаҳва, lexemes: [{lexeme: qahva, base: true}, {lexeme: nom}]}, {surface: ёки, lexeme: yoki}, {surface: чой, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ичасизми,
+          lexemes: [{lexeme: ichmoq, surface: ич, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2, surface: сиз}, {lexeme: q, surface: ми}]}]
+      reverse: Қаҳва ёки чой ичасизми
+  translations:
+    en: (Do you drink|Will you drink|Will you have) coffee or tea?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.51
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz mushukka suv berdik.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: mushukka, lexemes: [{lexeme: mushuk, surface: mushuk, base: true}, {lexeme: dat, surface: ka}]}, {surface: suv,
+          lexemes: [{lexeme: suv, base: true}, {lexeme: nom}]}, {surface: berdik, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: past, surface: di}, {lexeme: past-1pl, surface: k}]}]
+      reverse: |-
+        Biz mushukka suv berdik
+        mushukka suv berdik
+    uz-Cyrl/standard:
+      text: Биз мушукка сув бердик.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: мушукка, lexemes: [{lexeme: mushuk, surface: мушук, base: true}, {lexeme: dat, surface: ка}]}, {surface: сув,
+          lexemes: [{lexeme: suv, base: true}, {lexeme: nom}]}, {surface: бердик, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1pl, surface: к}]}]
+      reverse: |-
+        Биз мушукка сув бердик
+        мушукка сув бердик
+  translations:
+    en: We gave water to the cat.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cv03.52
+  node: uz.cv03.plov
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U mushukka goʻsht berdi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: mushukka, lexemes: [{lexeme: mushuk, surface: mushuk, base: true}, {lexeme: dat, surface: ka}]}, {surface: goʻsht,
+          lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: berdi, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: |-
+        U mushukka goʻsht berdi
+        mushukka goʻsht berdi
+    uz-Cyrl/standard:
+      text: У мушукка гўшт берди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: мушукка, lexemes: [{lexeme: mushuk, surface: мушук, base: true}, {lexeme: dat, surface: ка}]}, {surface: гўшт, lexemes: [
+            {lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: берди, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: |-
+        У мушукка гўшт берди
+        мушукка гўшт берди
+  translations:
+    en: (He|She) gave meat to the cat.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
 stories:
 - id: uz.story.cv03
   node: uz.cv03.story

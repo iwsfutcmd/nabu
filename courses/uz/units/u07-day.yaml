@@ -700,6 +700,590 @@ sentences:
       reverse: '[Мен] душанбадан жумагача ишлайман'
   translations:
     en: I work from Monday (to|till|until|through) Friday.
+- id: s.day.41
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz mushukka goʻsht beramiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: mushukka, lexemes: [{lexeme: mushuk, surface: mushuk, base: true}, {lexeme: dat, surface: ka}]}, {surface: goʻsht,
+          lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: beramiz, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: |-
+        Biz mushukka goʻsht beramiz
+        mushukka goʻsht beramiz
+    uz-Cyrl/standard:
+      text: Биз мушукка гўшт берамиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: мушукка, lexemes: [{lexeme: mushuk, surface: мушук, base: true}, {lexeme: dat, surface: ка}]}, {surface: гўшт,
+          lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: берамиз, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: |-
+        Биз мушукка гўшт берамиз
+        мушукка гўшт берамиз
+  translations:
+    en: We (give|will give) meat to the cat.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.42
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Soati issiq.
+      tokens: [{surface: Soati, lexemes: [{lexeme: soat, surface: Soat, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+      reverse: Soati issiq
+    uz-Cyrl/standard:
+      text: Соати иссиқ.
+      tokens: [{surface: Соати, lexemes: [{lexeme: soat, surface: Соат, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Соати иссиқ
+  translations:
+    en: (His|Her|Its) (watch|clock) is (hot|warm).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.43
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U uyni olyapti.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: uyni, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: acc, surface: ni}]}, {surface: olyapti, lexemes: [
+            {lexeme: olmoq, surface: ol, base: true}, {lexeme: prog, surface: yap}, {lexeme: pres-3sg, surface: ti}]}]
+      reverse: |-
+        U uyni olyapti
+        uyni olyapti
+    uz-Cyrl/standard:
+      text: У уйни оляпти.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: уйни, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: acc, surface: ни}]}, {surface: оляпти, lexemes: [
+            {lexeme: olmoq, surface: ол, base: true}, {lexeme: prog, surface: яп}, {lexeme: pres-3sg, surface: ти}]}]
+      reverse: |-
+        У уйни оляпти
+        уйни оляпти
+  translations:
+    en: (He|she) is (buying|taking) the (house|home).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.44
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U oʻngga burilyapti.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: oʻngga, lexemes: [{lexeme: ong, surface: oʻng, base: true}, {lexeme: dat, surface: ga}]}, {surface: burilyapti,
+          lexemes: [{lexeme: burilmoq, surface: buril, base: true}, {lexeme: prog, surface: yap}, {lexeme: pres-3sg, surface: ti}]}]
+      reverse: |-
+        U oʻngga burilyapti
+        oʻngga burilyapti
+    uz-Cyrl/standard:
+      text: У ўнгга буриляпти.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ўнгга, lexemes: [{lexeme: ong, surface: ўнг, base: true}, {lexeme: dat, surface: га}]}, {surface: буриляпти, lexemes: [
+            {lexeme: burilmoq, surface: бурил, base: true}, {lexeme: prog, surface: яп}, {lexeme: pres-3sg, surface: ти}]}]
+      reverse: |-
+        У ўнгга буриляпти
+        ўнгга буриляпти
+  translations:
+    en: (He|she) is turning right.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.45
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men Samarqandgacha boraman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: Samarqandgacha, lexemes: [{lexeme: samarqand, surface: Samarqand, base: true}, {lexeme: term, surface: gacha}]},
+        {surface: boraman, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men Samarqandgacha boraman
+        Samarqandgacha boraman
+    uz-Cyrl/standard:
+      text: Мен Самарқандгача бораман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: Самарқандгача, lexemes: [{lexeme: samarqand, surface: Самарқанд, base: true}, {lexeme: term, surface: гача}]},
+        {surface: бораман, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен Самарқандгача бораман
+        Самарқандгача бораман
+  translations:
+    en: I (go|will go) as far as Samarkand.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.46
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men Oʻzbekistongacha boraman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: Oʻzbekistongacha, lexemes: [{lexeme: ozbekiston, surface: Oʻzbekiston, base: true}, {lexeme: term, surface: gacha}]},
+        {surface: boraman, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men Oʻzbekistongacha boraman
+        Oʻzbekistongacha boraman
+    uz-Cyrl/standard:
+      text: Мен Ўзбекистонгача бораман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: Ўзбекистонгача, lexemes: [{lexeme: ozbekiston, surface: Ўзбекистон, base: true}, {lexeme: term, surface: гача}]},
+        {surface: бораман, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен Ўзбекистонгача бораман
+        Ўзбекистонгача бораман
+  translations:
+    en: I (go|will go) as far as Uzbekistan.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.47
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz uxlaymiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: uxlaymiz, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1pl,
+              surface: miz}]}]
+      reverse: |-
+        Biz uxlaymiz
+        uxlaymiz
+    uz-Cyrl/standard:
+      text: Биз ухлаймиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: ухлаймиз, lexemes: [{lexeme: uxlamoq, surface: ухла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1pl,
+              surface: миз}]}]
+      reverse: |-
+        Биз ухлаймиз
+        ухлаймиз
+  translations:
+    en: We (sleep|will sleep).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.48
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men chapga burilyapman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: chapga, lexemes: [{lexeme: chap, surface: chap, base: true}, {lexeme: dat, surface: ga}]}, {surface: burilyapman,
+          lexemes: [{lexeme: burilmoq, surface: buril, base: true}, {lexeme: prog, surface: yap}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men chapga burilyapman
+        chapga burilyapman
+    uz-Cyrl/standard:
+      text: Мен чапга буриляпман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: чапга, lexemes: [{lexeme: chap, surface: чап, base: true}, {lexeme: dat, surface: га}]}, {surface: буриляпман,
+          lexemes: [{lexeme: burilmoq, surface: бурил, base: true}, {lexeme: prog, surface: яп}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен чапга буриляпман
+        чапга буриляпман
+  translations:
+    en: I am turning left.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.49
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men Oʻzbekistonda ishlayman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: Oʻzbekistonda, lexemes: [{lexeme: ozbekiston, surface: Oʻzbekiston, base: true}, {lexeme: loc, surface: da}]},
+        {surface: ishlayman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men Oʻzbekistonda ishlayman
+        Oʻzbekistonda ishlayman
+    uz-Cyrl/standard:
+      text: Мен Ўзбекистонда ишлайман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: Ўзбекистонда, lexemes: [{lexeme: ozbekiston, surface: Ўзбекистон, base: true}, {lexeme: loc, surface: да}]},
+        {surface: ишлайман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен Ўзбекистонда ишлайман
+        Ўзбекистонда ишлайман
+  translations:
+    en: I (work|will work) in Uzbekistan.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.50
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men markazda ishlayman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: markazda, lexemes: [{lexeme: markaz, surface: markaz, base: true}, {lexeme: loc, surface: da}]}, {surface: ishlayman,
+          lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men markazda ishlayman
+        markazda ishlayman
+    uz-Cyrl/standard:
+      text: Мен марказда ишлайман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: марказда, lexemes: [{lexeme: markaz, surface: марказ, base: true}, {lexeme: loc, surface: да}]}, {surface: ишлайман,
+          lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен марказда ишлайман
+        марказда ишлайман
+  translations:
+    en: I (work|will work) (at|in) the (centre|center).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.51
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz kitobni oʻqiymiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: kitobni, lexemes: [{lexeme: kitob, surface: kitob, base: true}, {lexeme: acc, surface: ni}]}, {surface: oʻqiymiz,
+          lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: |-
+        Biz kitobni oʻqiymiz
+        kitobni oʻqiymiz
+    uz-Cyrl/standard:
+      text: Биз китобни ўқиймиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: китобни, lexemes: [{lexeme: kitob, surface: китоб, base: true}, {lexeme: acc, surface: ни}]}, {surface: ўқиймиз,
+          lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: |-
+        Биз китобни ўқиймиз
+        китобни ўқиймиз
+  translations:
+    en: We (read|will read) the book.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.52
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men har kun uxlayman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: har, lexeme: har}, {surface: kun, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}]}, {surface: uxlayman,
+          lexemes: [{lexeme: uxlamoq, surface: uxla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men har kun uxlayman
+        har kun uxlayman
+    uz-Cyrl/standard:
+      text: Мен ҳар кун ухлайман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ҳар, lexeme: har}, {surface: кун, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}]}, {surface: ухлайман,
+          lexemes: [{lexeme: uxlamoq, surface: ухла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен ҳар кун ухлайман
+        ҳар кун ухлайман
+  translations:
+    en: I sleep every day.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.53
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men hozir kelyapman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: hozir, lexeme: hozir}, {surface: kelyapman, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: prog,
+              surface: yap}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men hozir kelyapman
+        hozir kelyapman
+    uz-Cyrl/standard:
+      text: Мен ҳозир келяпман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ҳозир, lexeme: hozir}, {surface: келяпман, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: prog,
+              surface: яп}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен ҳозир келяпман
+        ҳозир келяпман
+  translations:
+    en: I am coming now.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.54
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz keyin ishlaymiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: keyin, lexeme: keyin}, {surface: ishlaymiz, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: pres,
+              surface: y}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: |-
+        Biz keyin ishlaymiz
+        keyin ishlaymiz
+    uz-Cyrl/standard:
+      text: Биз кейин ишлаймиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: кейин, lexeme: keyin}, {surface: ишлаймиз, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: pres,
+              surface: й}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: |-
+        Биз кейин ишлаймиз
+        кейин ишлаймиз
+  translations:
+    en: We (will work|work) (later|then|after that).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.55
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz keyin uxlaymiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: keyin, lexeme: keyin}, {surface: uxlaymiz, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true}, {lexeme: pres,
+              surface: y}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: |-
+        Biz keyin uxlaymiz
+        keyin uxlaymiz
+    uz-Cyrl/standard:
+      text: Биз кейин ухлаймиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: кейин, lexeme: keyin}, {surface: ухлаймиз, lexemes: [{lexeme: uxlamoq, surface: ухла, base: true}, {lexeme: pres,
+              surface: й}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: |-
+        Биз кейин ухлаймиз
+        кейин ухлаймиз
+  translations:
+    en: We (will sleep|sleep) (later|then|after that).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.56
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men kitobni oʻqiyman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: kitobni, lexemes: [{lexeme: kitob, surface: kitob, base: true}, {lexeme: acc, surface: ni}]}, {surface: oʻqiyman,
+          lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men kitobni oʻqiyman
+        kitobni oʻqiyman
+    uz-Cyrl/standard:
+      text: Мен китобни ўқийман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: китобни, lexemes: [{lexeme: kitob, surface: китоб, base: true}, {lexeme: acc, surface: ни}]}, {surface: ўқийман,
+          lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен китобни ўқийман
+        китобни ўқийман
+  translations:
+    en: I (read|will read) the book.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.57
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men choy ichyapman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: choy, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ichyapman, lexemes: [{lexeme: ichmoq,
+              surface: ich, base: true}, {lexeme: prog, surface: yap}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: |-
+        Men choy ichyapman
+        choy ichyapman
+    uz-Cyrl/standard:
+      text: Мен чой ичяпман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: чой, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ичяпман, lexemes: [{lexeme: ichmoq, surface: ич,
+              base: true}, {lexeme: prog, surface: яп}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: |-
+        Мен чой ичяпман
+        чой ичяпман
+  translations:
+    en: I am drinking tea.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.58
+  node: uz.day.now
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Sizda nechta soat bor?
+      tokens: [{surface: Sizda, lexemes: [{lexeme: siz, surface: Siz, base: true}, {lexeme: loc, surface: da}]}, {surface: nechta, lexemes: [{lexeme: necha, surface: nech, base: true}, {lexeme: count, surface: ta}]},
+        {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Sizda nechta soat bor
+    uz-Cyrl/standard:
+      text: Сизда нечта соат бор?
+      tokens: [{surface: Сизда, lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: loc, surface: да}]}, {surface: нечта, lexemes: [{lexeme: necha, surface: неч, base: true}, {lexeme: count, surface: та}]},
+        {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Сизда нечта соат бор
+  translations:
+    en: How many (watches|clocks) do you have?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.60
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U nima qiladi?
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: qiladi, lexemes: [{lexeme: qilmoq, surface: qil,
+              base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: |-
+        U nima qiladi
+        nima qiladi
+    uz-Cyrl/standard:
+      text: У нима қилади?
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: қилади, lexemes: [{lexeme: qilmoq, surface: қил,
+              base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: |-
+        У нима қилади
+        нима қилади
+  translations:
+    en: What (does|will) (he|she) do?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.61
+  node: uz.day.now
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz telefonni olyapsiz.
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: telefonni, lexemes: [{lexeme: telefon, surface: telefon, base: true}, {lexeme: acc, surface: ni}]}, {surface: olyapsiz,
+          lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: prog, surface: yap}, {lexeme: cop-2, surface: siz}]}]
+      reverse: |-
+        Siz telefonni olyapsiz
+        telefonni olyapsiz
+    uz-Cyrl/standard:
+      text: Сиз телефонни оляпсиз.
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: телефонни, lexemes: [{lexeme: telefon, surface: телефон, base: true}, {lexeme: acc, surface: ни}]}, {surface: оляпсиз,
+          lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: prog, surface: яп}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: |-
+        Сиз телефонни оляпсиз
+        телефонни оляпсиз
+  translations:
+    en: You are (buying|taking) the (phone|telephone).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.62
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Biz turamiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: turamiz, lexemes: [{lexeme: turmoq, surface: tur, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl,
+              surface: miz}]}]
+      reverse: |-
+        Biz turamiz
+        turamiz
+    uz-Cyrl/standard:
+      text: Биз турамиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: турамиз, lexemes: [{lexeme: turmoq, surface: тур, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl,
+              surface: миз}]}]
+      reverse: |-
+        Биз турамиз
+        турамиз
+  translations:
+    en: We (get up|will get up).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.63
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U non yeyapti.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: yeyapti, lexemes: [{lexeme: yemoq, surface: ye,
+              base: true}, {lexeme: prog, surface: yap}, {lexeme: pres-3sg, surface: ti}]}]
+      reverse: |-
+        U non yeyapti
+        non yeyapti
+    uz-Cyrl/standard:
+      text: У нон еяпти.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: еяпти, lexemes: [{lexeme: yemoq, surface: е,
+              base: true}, {lexeme: prog, surface: яп}, {lexeme: pres-3sg, surface: ти}]}]
+      reverse: |-
+        У нон еяпти
+        нон еяпти
+  translations:
+    en: (He|she) is eating bread.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.64
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Menda soat yoʻq.
+      tokens: [{surface: Menda, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: loc, surface: da}]}, {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}]
+      reverse: Menda soat yoʻq
+    uz-Cyrl/standard:
+      text: Менда соат йўқ.
+      tokens: [{surface: Менда, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: loc, surface: да}]}, {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}]
+      reverse: Менда соат йўқ
+  translations:
+    en: I (do not|don't) have (a|an|any) (watch|clock).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.65
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U har kun choy ichadi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: har, lexeme: har}, {surface: kun, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}]}, {surface: choy, lexemes: [
+            {lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ichadi, lexemes: [{lexeme: ichmoq, surface: ich, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: |-
+        U har kun choy ichadi
+        har kun choy ichadi
+    uz-Cyrl/standard:
+      text: У ҳар кун чой ичади.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ҳар, lexeme: har}, {surface: кун, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}]}, {surface: чой, lexemes: [
+            {lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ичади, lexemes: [{lexeme: ichmoq, surface: ич, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: |-
+        У ҳар кун чой ичади
+        ҳар кун чой ичади
+  translations:
+    en: (He|She) (drinks|will drink) tea every day.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.66
+  node: uz.day.now
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Uyda ishlang.
+      tokens: [{surface: Uyda, lexemes: [{lexeme: uy, surface: Uy, base: true}, {lexeme: loc, surface: da}]}, {surface: ishlang, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: imp, surface: ng}]}]
+      reverse: Uyda ishlang
+    uz-Cyrl/standard:
+      text: Уйда ишланг.
+      tokens: [{surface: Уйда, lexemes: [{lexeme: uy, surface: Уй, base: true}, {lexeme: loc, surface: да}]}, {surface: ишланг, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: imp, surface: нг}]}]
+      reverse: Уйда ишланг
+  translations:
+    en: Work at home.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.day.67
+  node: uz.day.now
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Avtobusda ellikkacha kishi bor.
+      tokens: [{surface: Avtobusda, lexemes: [{lexeme: avtobus, surface: Avtobus, base: true}, {lexeme: loc, surface: da}]}, {surface: ellikkacha, lexemes: [{lexeme: ellik, surface: ellik, base: true},
+            {lexeme: term, surface: kacha}]}, {surface: kishi, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Avtobusda ellikkacha kishi bor
+    uz-Cyrl/standard:
+      text: Автобусда элликкача киши бор.
+      tokens: [{surface: Автобусда, lexemes: [{lexeme: avtobus, surface: Автобус, base: true}, {lexeme: loc, surface: да}]}, {surface: элликкача, lexemes: [{lexeme: ellik, surface: эллик, base: true}, {
+              lexeme: term, surface: кача}]}, {surface: киши, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Автобусда элликкача киши бор
+  translations:
+    en: There are up to fifty people on the bus.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
 stories:
 - id: uz.story.day
   node: uz.day.story

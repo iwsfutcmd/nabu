@@ -3145,7 +3145,12 @@ def _glossary(
             cell = entry.citation or citations.get(entry.pos)
             if not cell:
                 return False
-            brought: dict[str, str] = {}
+            # Values folded onto the base count as brought (a composed word's zero case, ADR 0171).
+            brought: dict[str, str] = {
+                k: str(v)
+                for k, v in cast(Mapping[str, Any], base.get("feats") or {}).items()
+                if k in cell
+            }
             for p in parts:
                 if p is base:
                     continue
