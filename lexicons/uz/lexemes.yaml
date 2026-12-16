@@ -127,7 +127,7 @@ lexemes:
   form: "birinchi"
 - id: lexeme:biz
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Plur, Person: '1', PronType: Prs}  # the person and number its verb's and predicate's endings mark (#93; REVIEW)
   gloss: {en: we}
   form: "biz"
 - id: lexeme:bobur
@@ -688,7 +688,7 @@ lexemes:
   form: "mehmonxona"
 - id: lexeme:men
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}  # the person and number its verb's and predicate's endings mark (#93; REVIEW)
   gloss: {en: I}
   form: "men"
 - id: lexeme:metro
@@ -1007,7 +1007,7 @@ lexemes:
   - {form: m, after: {endsIn: "{V}"}, spelled: {uz-Latn/standard: [m], uz-Cyrl/standard: [м]}}
   - {form: im, spelled: {uz-Latn/standard: [im], uz-Cyrl/standard: [им]}}
 - id: lexeme:poss-2
-  realises: {'Person[psor]': '2', Polite: Form}
+  realises: {'Person[psor]': '2', 'Polite[psor]': Form}
   'on': {at: after, pos: [NOUN, PROPN, ADJ], outside: ['lexeme:pl', Degree], or: [{pos: [PRON], has: {PronType: Tot}}, {pos: [PRON], has: {Reflex: 'Yes'}}]}
   gloss: {en: '-(i)ngiz: your (polite)'}
   allomorphs:
@@ -1268,7 +1268,7 @@ lexemes:
   - {spelled: {uz-Latn/standard: [singl], uz-Cyrl/standard: [сингл]}}  # its stem before a vowel: rule:uz-vowel-drop
 - id: lexeme:siz
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Person: '2', Polite: Form, PronType: Prs}  # the person and number its verb's and predicate's endings mark (#93; REVIEW)
   gloss: {en: you (polite)}
   form: "siz"
 - id: lexeme:soat
@@ -1383,7 +1383,7 @@ lexemes:
   - {spelled: {uz-Latn/standard: [tushun], uz-Cyrl/standard: [тушун]}}  # its lexical form
 - id: lexeme:u
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '3', PronType: Prs}  # the person and number its verb's and predicate's endings mark (#93; REVIEW)
   gloss: {en: 'he, she, it; that'}
   notes: {en: 'Uzbek has one third-person pronoun for he, she and it.'}
   form: "u"

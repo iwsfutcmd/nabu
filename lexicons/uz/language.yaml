@@ -8,7 +8,7 @@ registers: [formal, neutral, colloquial]
 # The features each category inflects for (docs/rules/uz.md): an affix lexeme a token lists brings the values it
 # realises (bor + past + past-1sg: Tense=Past, Person=1, Number=Sing; ADR 0158).
 dimensions:
-  NOUN: [Number, 'Person[psor]', 'Number[psor]', Polite, Case]
+  NOUN: [Number, 'Person[psor]', 'Number[psor]', 'Polite[psor]', Case]
   PROPN: [Case]
   PRON: ['Person[psor]', Case]
   ADJ: [Degree, 'Person[psor]']
@@ -56,6 +56,7 @@ features:
   Person[psor]: ['1', '2', '3']
   Polarity: [Neg]
   Polite: [Form]
+  Polite[psor]: [Form]
   PronType: [Dem, Int, Neg, Prs, Tot]
   Reflex: ['Yes']
   Tense: [Past, Pres]
@@ -64,6 +65,60 @@ classes:
 - {id: vowel-drop, pos: NOUN, gloss: {en: 'a noun whose last vowel drops before an ending that begins with a vowel (singil, singlim; oʻgʻil, oʻgʻli)'}, notes: {en: 'REVIEW: Sjoberg (1963) 3.231 B, pp. 51-52: i, u, a in a final stressed syllable, after one or two consonants and before a sonant or a fricative (burun, burni; ogʻiz, ogʻzim; shahar, shahrim), not in every such word (kelin, kelini); Hancock-Parmer pp. 63-64 (fleeting vowels).'}}
 # What the paradigms call each form (the gloss dialog, the Data page): a label for each cell, named with
 # Hancock-Parmer's and Sjoberg's terms (docs/rules/uz.md). REVIEW, every one.
+# Merging across words (docs/rules/uz-phrases.md, #93; every ruling REVIEW). A subject stands before its verb or
+# predicate and has its person and number marked there: one set of endings on both (Sjoberg's set 1; HP). A
+# possessor in the genitive has its person and number marked on what it owns (mening kitobim). Each may be left
+# out where its head still marks one of its values (uz is pro-drop: keldim, kitobim).
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      at: before
+      as: {Case: Nom}
+      pos: [VERB, AUX, NOUN, PROPN, PRON, ADJ, NUM, ADV]
+      marks: {Person: Person, Number: Number, Polite: Polite}
+      drop: true
+      unmarked:
+      - {leave: [Number], where: {Person: '3', Number: Plur}, beside: true}
+      or:
+      - rel: 'nmod:poss'
+        as: {Case: Gen}
+        pos: [NOUN, PROPN, ADJ]
+        marks: {Person: 'Person[psor]', Number: 'Number[psor]', Polite: 'Polite[psor]'}
+        drop: true
+    notes: {en: 'A subject pronoun stands before its verb or predicate and marks its person and number on it: men keldim, sen kelding, ular keldilar; men talabaman. It may be left out where its head says its person (keldim); a third person''s -lar may be left out while the subject stands (ular keldi), never with the subject gone (keldi says he or she). A pronoun in the genitive marks its person on what it owns, and may be left out the same way: mening kitobim, kitobim.'}
+  NOUN:
+    'on':
+      rel: nsubj
+      at: before
+      as: {Case: Nom}
+      pos: [VERB, AUX, NOUN, PROPN, PRON, ADJ, NUM, ADV]
+      marks: {Person: Person, Number: Number}
+      unmarked:
+      - {leave: [Number], where: {Person: '3', Number: Plur}, beside: true}
+      or:
+      - rel: 'nmod:poss'
+        as: {Case: Gen}
+        pos: [NOUN, PROPN, ADJ]
+        marks: {Person: 'Person[psor]', Number: 'Number[psor]'}
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person on its verb (bolalar keldi(lar)); in the genitive, the third person on what it owns (akamning qizi).'}
+  PROPN:
+    'on':
+      rel: nsubj
+      at: before
+      as: {Case: Nom}
+      pos: [VERB, AUX, NOUN, PROPN, PRON, ADJ, NUM, ADV]
+      marks: {Person: Person, Number: Number}
+      unmarked:
+      - {leave: [Number], where: {Person: '3', Number: Plur}, beside: true}
+      or:
+      - rel: 'nmod:poss'
+        as: {Case: Gen}
+        pos: [NOUN, PROPN, ADJ]
+        marks: {Person: 'Person[psor]', Number: 'Number[psor]'}
+    realises: {Person: '3'}
+    notes: {en: 'A name, as a noun: Malika keldi; Malikaning kitobi.'}
 # What a learner is shown for each rewrite (core gateNames), as chg's. Drafted 2026-12-16 (#92), every one REVIEW.
 rules:
 - id: 'rule:uz-vowel-drop'
@@ -92,10 +147,10 @@ labels:
 - {feats: {Case: Gen, 'Number[psor]': Sing, 'Person[psor]': '1'}, gloss: {en: 'my, genitive (-ning: of, ''s)'}}
 - {feats: {Case: Dat, 'Number[psor]': Sing, 'Person[psor]': '1'}, gloss: {en: 'my, dative (-ga: to, for)'}}
 - {feats: {Case: Loc, 'Number[psor]': Sing, 'Person[psor]': '1'}, gloss: {en: 'my, locative (-da: in, at)'}}
-- {feats: {Case: Nom, 'Person[psor]': '2', Polite: Form}, gloss: {en: 'your (polite), nominative'}}
-- {feats: {Case: Gen, 'Person[psor]': '2', Polite: Form}, gloss: {en: 'your (polite), genitive (-ning: of, ''s)'}}
-- {feats: {Case: Acc, 'Person[psor]': '2', Polite: Form}, gloss: {en: 'your (polite), accusative (-ni: the definite object)'}}
-- {feats: {Case: Loc, 'Person[psor]': '2', Polite: Form}, gloss: {en: 'your (polite), locative (-da: in, at)'}}
+- {feats: {Case: Nom, 'Person[psor]': '2', 'Polite[psor]': Form}, gloss: {en: 'your (polite), nominative'}}
+- {feats: {Case: Gen, 'Person[psor]': '2', 'Polite[psor]': Form}, gloss: {en: 'your (polite), genitive (-ning: of, ''s)'}}
+- {feats: {Case: Acc, 'Person[psor]': '2', 'Polite[psor]': Form}, gloss: {en: 'your (polite), accusative (-ni: the definite object)'}}
+- {feats: {Case: Loc, 'Person[psor]': '2', 'Polite[psor]': Form}, gloss: {en: 'your (polite), locative (-da: in, at)'}}
 - {feats: {Case: Nom, 'Person[psor]': '3'}, gloss: {en: 'his, her, its, their, nominative'}}
 - {feats: {Case: Dat, 'Person[psor]': '3'}, gloss: {en: 'his, her, its, their, dative (-ga: to, for)'}}
 - {feats: {Case: Loc, 'Person[psor]': '3'}, gloss: {en: 'his, her, its, their, locative (-da: in, at)'}}

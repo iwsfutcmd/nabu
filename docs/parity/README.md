@@ -96,6 +96,21 @@ commands that were missing, traps, what took longest. Later agents read it.
   use; the compiler's i+1 and untaught lints then pass first time. A `rules[]` entry in YAML flow style needs its
   branch text quoted when it has commas.
 
+**P, uz (#93, 2026-12-16).** About two hours; most of it the doc script and one merge clash.
+- A personal pronoun needs its own `Person`, `Number` (and `Polite`) stored, or a head's `marks` has nothing to mark.
+- A value both a pronoun stores and a possessive brings clashes in the merge (`attach ... lacks: [Polite]` on sizlar):
+  core reads the possessive's value as written outside the plural. The possessor's values are a layer of their own
+  (`Polite[psor]`, as `Person[psor]`); a layered feature needs a `features` entry in language.yaml and its vectors'
+  cells updated.
+- `or` alternatives in a `phrase` `on` cannot carry `at` (the schema refuses it); they inherit the first's.
+- `unmarked` without `beside: true` lets a variant drop both the pronoun and the third person's -lar (keldi for
+  "they came"), which translates otherwise (ADR 0085). `nabu variants --write` only adds: after tightening a rule,
+  check out the units and write the variants again.
+- `nabu heads` does not read a head a token states (`heads.word_of` passes none), so an unsettled word cannot be
+  settled in the source yet; chg keeps 16, uz 9 (a subject shared by two clauses, a possessor before two nouns).
+- The doc and vectors: copy packages/core/scripts/chg-phrases.ts per language (uz-phrases.ts) and run it from
+  packages/core; the conformance harnesses pick the new JSON up by its name.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
