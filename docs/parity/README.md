@@ -125,6 +125,18 @@ commands that were missing, traps, what took longest. Later agents read it.
   `loadCourse` counts `ex.template` (uz: 47 transform, 51 compose-gloss); run `pnpm bundles` first.
 - No golden file names uz; the simulation (CI, one learner a course) is what may move.
 
+**C, jv (#69, 2026-12-16).** One key and a test: jv was already `composed`, its stated heads (#68) in.
+- Why only 14 subject swaps ship: a subject pronoun's others of its person are mostly another level's (aku, kula),
+  so the words share no level and the compiler drops the sentence (`_levels`, ADR 0175). Only honour swaps
+  (dhèwèké → panjenengané) survive. A noun swap asks the same own values (`putsAt`, Polite included), so its words
+  share levels: 962 shipped, 976 in all. Its tags are its words' levels, which may be wider than an author's
+  (*Panjenengané guru*, ngoko alus; *Panjenengané anak*, both ngoko).
+- A noun swapped in an untagged line (said in every level) is untagged too; composed.test.ts allows that only where
+  its source is.
+- Lexical swaps here make lines that are true to the grammar and absurd (*Tas gerah*, a bag honoured as ill): release
+  builds hold them until the course's read sample signs them off (`nabu review sample`).
+- Walk (Latin, aksara): main 117/75 transform, 30/32 compose-gloss; closed-first 92/68, 104/94.
+
 **G, uz (#95, 2026-12-16).** The longest stage: half a day, most of it the spec generator and the shortfalls after it.
 - Draft the spec by a script over `nabu gates measure`'s targets (a throwaway generator: word tables with English,
   frames per target kind), then `nabu gates build <dir> <spec>` without `--write` to see what core builds, then with
