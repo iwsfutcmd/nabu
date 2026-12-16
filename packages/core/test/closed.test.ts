@@ -79,6 +79,10 @@ describe("closedProgress", () => {
   });
 
   it("finds no closed classes in a course whose language states none", () => {
-    expect(hasClosedClasses(load("tok"))).toBe(false);
+    // Every fixture course states some (tok's function words since #90): a view of tok's with none marked.
+    const tok = load("tok");
+    const none: CourseView = { ...tok, lexicon: { ...tok.lexicon, lexemes: tok.lexicon.lexemes.map(({ closed: _, ...l }) => l) } };
+    expect(hasClosedClasses(tok)).toBe(true);
+    expect(hasClosedClasses(none)).toBe(false);
   });
 });
