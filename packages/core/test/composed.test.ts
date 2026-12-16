@@ -177,3 +177,22 @@ describe("composed sentences in jv's bundle: honour (ADR 0174, the owner's answe
     expect(sets.every((r) => r.includes("\u200b"))).toBe(true);
   });
 });
+
+describe("composed sentences in lzh's bundle: a noun each, no phrase merge (#71)", () => {
+  const lzh = loadCourse("lzh", "lzh-Hant/standard");
+  const composed = [lzh, onTrack(lzh, "closed-first")].flatMap((view) => allSentences(view).flatMap((s) => composedFrom(view, s.id)));
+
+  it("ships lexical swaps alone: nothing is marked, so no subject is swapped", () => {
+    expect(composed.length).toBeGreaterThan(500);
+    expect(composed.every((c) => c.swap.kind === "lexical")).toBe(true);
+  });
+
+  it("pins every word's three readings, chosen by lexeme as the course's tokens pin them", () => {
+    for (const c of composed) {
+      for (const t of c.forms["lzh-Hant/standard"]?.text.tokens ?? []) {
+        if (t.kind !== "lexical") continue;
+        expect(Object.keys(t.readings ?? {}).sort(), `${c.id} ${t.surface}`).toEqual(["baxter", "jyutping", "pinyin"]);
+      }
+    }
+  });
+});

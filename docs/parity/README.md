@@ -154,6 +154,15 @@ commands that were missing, traps, what took longest. Later agents read it.
   until it is silent. Read every built English line: the generator's superlatives came out "most small".
 - The specs, the generator and a note are in the library (`nabu/notes/uz/gates`).
 
+**C, lzh (#71, 2026-12-16).** Short: one general fix, then the two keys.
+- A language with no `phrase` composed nothing: nabu.heads `find` returned no forms, and the compiler skipped
+  composition. It now gives every form with only the heads its source states, so lexical swaps run (no subject is
+  swapped); `nabu heads` still says the language states no `phrase`.
+- The composer copies a changed word as the course writes the same lexeme, readings and all: every composed token pins
+  its Pinyin, Jyutping and Baxter (composed.test.ts checks it). 1,008 ship; walk (main, closed-first): 41/55 transform,
+  38/83 compose-gloss.
+- To count a walk's cards, a throwaway vitest file must write to a file: the runner swallows `console.log` of a pass.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
