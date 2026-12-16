@@ -346,7 +346,8 @@ jobs:
           path: packages/ui/src/fonts/built
       - name: Grading p95 under 5 ms with 4x CPU throttling (Phase 1 acceptance)
         if: matrix.shard == 1
-        run: pnpm test:perf
+        # --only: the bundles are this run's (downloaded above); this image has no uv to build them (turbo's //#bundles).
+        run: pnpm turbo run test:perf --only
       - name: Lessons by keyboard and touch, IME composition, axe; local-first progress and sync against the API (Phase 3-4 acceptance)
         run: pnpm test:e2e --shard=${{ matrix.shard }}/2
       - name: Upload report on failure
