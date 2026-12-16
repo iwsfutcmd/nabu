@@ -215,9 +215,9 @@ form signatures and story distractors, 8 errors, and left a classifier question 
 - A noun lists its classifiers and measure words (lexemes.yaml `classifiers`, new in the schema); `phrase.NOUN.on` has
   `listed: classifiers` (new: core `hostVerdict` refuses a word the head's entry does not list). 38 nouns listed.
 - `findHeads` took only a head that `marks` its word as evidence; a head that lists it is evidence too. A word stated
-  under the same head by the same relation is a rival now, or a classifier standing alone beside a stated one would be
-  found as a second. It also leaves jv's 8 clefts unsettled (Sapa sing ana ing kono?, and sinten): `sing` is stated
-  as ana's subject, and the merge had found sapa as a second one; jv's P line now reads unsettled 8.
+  under the same head by the same relation is a rival now where only the head's list proves the found one, or a
+  classifier standing alone beside a stated one would be found as a second. A relation the head marks stands beside a
+  stated one (jv's 8 clefts, Sapa sing ana ing kono?: `sing` stated, sapa found, both ana's subjects; unsettled 0).
 - 呢本-type tokens re-parted with the classifier as base (286 tokens, both orthographies; `nabu jyutping` after), so the
   token's relation is read off the classifier. 11 forms where a classifier could govern two nouns state it on their
   tokens; 1 stays unsettled (嗰架係邊架巴士: 嗰架 stands alone). 53 vectors, `scripts/yue-phrases.ts`.
