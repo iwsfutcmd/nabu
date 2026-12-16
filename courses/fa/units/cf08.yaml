@@ -27,8 +27,8 @@ nodes:
   - lexeme:kardan
   - lexeme:gush
   - lexeme:dadan
-  - lexeme:yad
   - lexeme:gereftan
+  - lexeme:yad-gereftan
   - lexeme:zang
   - lexeme:zadan
   - lexeme:shodan
@@ -277,8 +277,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "جعبه را باز می\u200cکنم."
-      tokens: [{surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: باز, lexeme: baz, readings: {persian-transcription: bāz}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true},
-            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
+      tokens: [{surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: باز, lexeme: baz, readings: {persian-transcription: bāz}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
       reverse: "جعبه را باز می\u200cکنم\nمن جعبه را باز می\u200cکنم"
   translations:
     en: |-
@@ -322,7 +321,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "کاوه یاد می\u200cگیرد."
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: یاد, lexeme: yad, readings: {persian-transcription: yād}}, {surface: "می\u200cگیرد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-girad}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: یاد, lexeme: yad-gereftan, readings: {persian-transcription: yād}}, {surface: "می\u200cگیرد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: yad-gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-girad}}]
       reverse: "کاوه یاد می\u200cگیرد"
   translations:
     en: |-
@@ -336,8 +335,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: به نسرین زنگ زدم.
-      tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: زنگ, lexeme: zang, readings: {persian-transcription: zang}}, {surface: زدم, lexemes: [{lexeme: zadan, surface: زد, base: true}, {lexeme: past}, {lexeme: 1sg,
-              surface: م}], readings: {persian-transcription: zádam}}]
+      tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: زنگ, lexeme: zang, readings: {persian-transcription: zang}}, {surface: زدم, lexemes: [{lexeme: zadan, surface: زد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: zádam}}]
       reverse: |-
         به نسرین زنگ زدم
         من به نسرین زنگ زدم
@@ -401,7 +399,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من می\u200cخواهم یاد بگیرم."
-      tokens: [{surface: من, lexeme: man, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: یاد, lexeme: yad, readings: {persian-transcription: yād}}, {surface: بگیرم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-giram}}]
+      tokens: [{surface: من, lexeme: man, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: یاد, lexeme: yad-gereftan, readings: {persian-transcription: yād}}, {surface: بگیرم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: yad-gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-giram}}]
       reverse: "[من] می\u200cخواهم یاد بگیرم"
   translations:
     en: I want to learn.
@@ -427,14 +425,28 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "آن\u200cها جعبه را باز نمی\u200cکنند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: باز, lexeme: baz, readings: {persian-transcription: bāz}},
-        {surface: "نمی\u200cکنند", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: né-mi-konand}}]
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: باز, lexeme: baz, readings: {persian-transcription: bāz}}, {surface: "نمی\u200cکنند", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: né-mi-konand}}]
       reverse: "آن\u200cها جعبه را باز نمی\u200cکنند\nایشان جعبه را باز نمی\u200cکنند"
   translations:
     en: |-
       They are not opening the box.
       They don't open the box.
       They aren't opening the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf08.29
+  node: fa.cf08.light
+  forms:
+    fa-Arab/standard:
+      text: کاوه نامه را گرفت.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: گرفت, lexemes: [{lexeme: gereftan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: gereft}}]
+      reverse: کاوه نامه را گرفت
+  translations:
+    en: |-
+      Kaveh took the letter.
+      Kaveh got the letter.
+      Kaveh received the letter.
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft

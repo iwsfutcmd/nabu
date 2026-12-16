@@ -6,12 +6,12 @@ title:
   en: My day
 cefr: A1
 nodes:
-- {id: fa.day.work, kind: lesson, introduces: ['lexeme:kar', 'lexeme:kardan', 'lexeme:mi', 'lexeme:daneshgah', 'lexeme:sherkat', 'lexeme:inf']}
+- {id: fa.day.work, kind: lesson, introduces: ['lexeme:kar', 'lexeme:kardan', 'lexeme:mi', 'lexeme:daneshgah', 'lexeme:sherkat', 'lexeme:inf', 'lexeme:kar-kardan']}
 - {id: fa.day.go, kind: lesson, introduces: ['lexeme:raftan', 'lexeme:be', 'lexeme:amadan', 'lexeme:madrese']}
 - {id: fa.day.meals, kind: lesson, introduces: ['lexeme:khordan', 'lexeme:nahar', 'lexeme:sham', 'lexeme:sobh']}
 - {id: fa.day.night, kind: lesson, introduces: ['lexeme:khandan', 'lexeme:shab', 'lexeme:khabidan', 'lexeme:zud', 'lexeme:dir']}
 - {id: fa.day.every, kind: lesson, introduces: ['lexeme:ruz', 'lexeme:har', 'lexeme:hamishe', 'lexeme:mamulan']}
-- {id: fa.day.study, kind: lesson, introduces: ['lexeme:ra', 'lexeme:dars', 'lexeme:farsi', 'lexeme:sohbat', 'lexeme:kami', 'lexeme:shostan', 'lexeme:danestan']}
+- {id: fa.day.study, kind: lesson, introduces: ['lexeme:ra', 'lexeme:dars-khandan', 'lexeme:farsi', 'lexeme:sohbat-kardan', 'lexeme:kami', 'lexeme:shostan', 'lexeme:danestan']}
 - {id: fa.day.story, kind: story}
 sentences:
 - id: s.day.1
@@ -31,7 +31,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: کار کردن خوب است.
-      tokens: [{surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: کردن, lexemes: [{lexeme: kardan, base: true}, {lexeme: inf}], readings: {persian-transcription: kardan}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: کردن, lexemes: [{lexeme: kar-kardan, base: true}, {lexeme: inf}], readings: {persian-transcription: kardan}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: کار کردن (خوب است|خوبه)
   translations:
     en: |-
@@ -43,7 +43,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من کار می\u200cکنم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kar-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
       reverse: "[من] کار می\u200cکنم"
   translations:
     en: |-
@@ -54,7 +54,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "پدرم هم کار می\u200cکند."
-      tokens: [{surface: پدرم, lexemes: [{lexeme: pedar, surface: پدر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: pedar-am}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-konad}}]
+      tokens: [{surface: پدرم, lexemes: [{lexeme: pedar, surface: پدر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: pedar-am}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: "می\u200cکند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kar-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-konad}}]
       reverse: "(پدرم|پدر من) هم کار می\u200cکند"
   translations:
     en: |-
@@ -69,7 +69,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما کجا کار می\u200cکنید؟"
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kar-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
       reverse: "[شما] کجا کار می\u200cکنید"
   translations:
     en: |-
@@ -80,7 +80,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من در دانشگاه کار می\u200cکنم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: دانشگاه, lexeme: daneshgah, readings: {persian-transcription: dānešgāh}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: دانشگاه, lexeme: daneshgah, readings: {persian-transcription: dānešgāh}}, {surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kar-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
       reverse: "[من] (در|توی) دانشگاه کار می\u200cکنم"
   translations:
     en: |-
@@ -91,7 +91,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "مادرم در یک شرکت کار می\u200cکند."
-      tokens: [{surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: mādar-am}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: شرکت, lexeme: sherkat, readings: {persian-transcription: šerkat}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-konad}}]
+      tokens: [{surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: mādar-am}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: شرکت, lexeme: sherkat, readings: {persian-transcription: šerkat}}, {surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: "می\u200cکند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kar-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-konad}}]
       reverse: "(مادرم|مادر من) (در|توی) یک شرکت کار می\u200cکند"
   translations:
     en: |-
@@ -288,7 +288,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من پنج روز کار می\u200cکنم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پنج, lexeme: panj, readings: {persian-transcription: panj}}, {surface: روز, lexeme: ruz, readings: {persian-transcription: ruz}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پنج, lexeme: panj, readings: {persian-transcription: panj}}, {surface: روز, lexeme: ruz, readings: {persian-transcription: ruz}}, {surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kar-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
       reverse: "[من] پنج روز کار می\u200cکنم\n[من] پنج روز در هفته کار می\u200cکنم\n[من] هفته\u200cای پنج روز کار می\u200cکنم"
   translations:
     en: I work (five|5) days [a week].
@@ -297,7 +297,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من هر روز کار می\u200cکنم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: هر, lexeme: har, readings: {persian-transcription: har}}, {surface: روز, lexeme: ruz, readings: {persian-transcription: ruz}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: هر, lexeme: har, readings: {persian-transcription: har}}, {surface: روز, lexeme: ruz, readings: {persian-transcription: ruz}}, {surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kar-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
       reverse: "[من] هر روز کار می\u200cکنم\nهر روز من کار می\u200cکنم"
   translations:
     en: I work every day.
@@ -335,7 +335,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "ما درس می\u200cخوانیم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: درس, lexeme: dars, readings: {persian-transcription: dars}}, {surface: "می\u200cخوانیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xānim}}]
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: درس, lexeme: dars-khandan, readings: {persian-transcription: dars}}, {surface: "می\u200cخوانیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: dars-khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xānim}}]
       reverse: "[ما] درس می\u200cخوانیم\nما داریم درس می\u200cخوانیم"
   translations:
     en: |-
@@ -360,7 +360,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما فارسی صحبت می\u200cکنید؟"
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: صحبت, lexeme: sohbat, readings: {persian-transcription: sohbat}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: صحبت, lexeme: sohbat-kardan, readings: {persian-transcription: sohbat}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: sohbat-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
       reverse: "[شما] فارسی (صحبت می\u200cکنید|حرف می\u200cزنید)\nآیا شما فارسی صحبت می\u200cکنید"
   translations:
     en: Do you speak (Persian|Farsi)?
@@ -369,7 +369,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "بله، کمی فارسی صحبت می\u200cکنم."
-      tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: کمی, lexeme: kami, readings: {persian-transcription: kámi}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: صحبت, lexeme: sohbat, readings: {persian-transcription: sohbat}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
+      tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: کمی, lexeme: kami, readings: {persian-transcription: kámi}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: صحبت, lexeme: sohbat-kardan, readings: {persian-transcription: sohbat}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: sohbat-kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
       reverse: "(بله|آره) [من] (کمی|یک کمی) فارسی (صحبت می\u200cکنم|حرف می\u200cزنم)\nبله یک کم فارسی صحبت می\u200cکنم"
   translations:
     en: |-
@@ -472,7 +472,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: "بله، من دانشجو هستم. در دانشگاه درس می\u200cخوانم."
-          tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: من, lexeme: man, n: 2, head: 4, rel: nsubj, readings: {persian-transcription: man}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true, n: 4}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: دانشگاه, lexeme: daneshgah, readings: {persian-transcription: dānešgāh}}, {surface: درس, lexeme: dars, readings: {persian-transcription: dars}}, {surface: "می\u200cخوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xānam}}]
+          tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: من, lexeme: man, n: 2, head: 4, rel: nsubj, readings: {persian-transcription: man}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true, n: 4}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: دانشگاه, lexeme: daneshgah, readings: {persian-transcription: dānešgāh}}, {surface: درس, lexeme: dars-khandan, readings: {persian-transcription: dars}}, {surface: "می\u200cخوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: dars-khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xānam}}]
       translations:
         en: Yes, I'm a student. I study at the university.
   - choose:

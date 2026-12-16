@@ -260,6 +260,22 @@ Yousef p. 178); docs/rules/fa-phrases.md and 36 vectors from packages/core/scrip
   after it. State `n`/`head`/`rel` on the base lexeme of a token of several lexemes, never at token level (ignored
   silently). `n` counts lexemes with zeros folded: let the compiler's message correct it.
 
+**C, fa (#54, 2026-12-16).** composed no → yes, shipped 0 → 1,480; one general fix and three of fa's own.
+- A course whose bundle adds vowel marks (fa, apc) composed almost nothing (33): the composer read each sentence from
+  the compiled units (marked: مَن مَریَم هَستَم) and looked for the source's surfaces (من مریم هستم) in it. It now
+  reads the source text where `compiled.written` has it (compose.py `_texts`; test in tests/test_compose.py), and
+  the composed form is compiled with its marks as an authored one is.
+- Light verbs swapped their noun (کار می‌کنم → آب می‌کنم, قهوه دوست دارم → قهوه پزشک دارم): the lexicalized ones are
+  phrase lexemes now (ADR 0170: کار کردن, یاد گرفتن, درس خواندن, صحبت کردن, سفر کردن; دوست داشتن was one already,
+  named only in `uses`), their tokens naming the phrase. Productive ones stay free (باز کردن, an adjective and "make";
+  پول دادن, عکس گرفتن). A closed verb used only inside phrases on a track needs a sentence of its own there
+  (`track.closed-untaught`): cf08 got کاوه نامه را گرفت.
+- مالِ is closed (`closed.also`, Yousef p. 56): as a swapped-in noun it made nonsense (نامه در مال است).
+- The possessive after a vowel ی is written apart (صندلی‌ام); after ای/وی it joins (چایم). Two allomorphs a suffix,
+  ordered, since patterns have no negated sets (REVIEW).
+- Read `nabu compose` by base lexeme (`awk` on the swap lines, `uniq -c`): a word swapped far more than its share
+  (کار, دوست) is the sign of a phrase.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
