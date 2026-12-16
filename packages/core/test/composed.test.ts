@@ -55,7 +55,7 @@ describe("composed sentences in chg's bundle", () => {
   });
 
   it("are left out of every course that has not switched them on", () => {
-    for (const id of ["apc", "es", "fa", "tok"]) {
+    for (const id of ["apc", "es", "fa", "sk"]) {
       const course = loadCourse(id);
       expect(course.composed, id).toBeUndefined();
       const out = courseExclusions(course);
