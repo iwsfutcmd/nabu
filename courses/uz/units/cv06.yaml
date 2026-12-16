@@ -360,6 +360,26 @@ sentences:
   provenance:
     author: llm:claude@adr-0172
     status: draft
+- id: s.cv06.18
+  node: uz.cv06.buy
+  forms:
+    uz-Latn/standard:
+      text: Qoshigʻim yoʻq.
+      tokens: [{surface: Qoshigʻim, lexemes: [{lexeme: qoshiq, surface: Qoshigʻ, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}]
+      reverse: '[Mening] qoshigʻim yoʻq'
+    uz-Cyrl/standard:
+      text: Қошиғим йўқ.
+      tokens: [{surface: Қошиғим, lexemes: [{lexeme: qoshiq, surface: Қошиғ, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}]
+      reverse: '[Менинг] қошиғим йўқ'
+  translations:
+    en: |-
+      I (don't|do not) have (my|a) spoon.
+      I have no spoon.
+      I('ve| have) got no spoon.
+      I (haven't|have not) got (my|a) spoon.
+  provenance:
+    author: llm:claude@parity-92
+    status: draft
 stories:
 - id: uz.story.cv06
   node: uz.cv06.story

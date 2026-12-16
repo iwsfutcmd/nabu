@@ -80,6 +80,22 @@ commands that were missing, traps, what took longest. Later agents read it.
 
 (The uz and jv agents fill this in.)
 
+**R, uz (#92, 2026-12-16).** Small: about an hour of work, most of it reading.
+- `nabu parity <course>` takes a course directory (`../courses/uz`), not an id. `nabu parity <dir> --write` rewrites
+  the record (`UPDATE` in nabu/parity.py); `nabu build` writes to dist/ (it has no `-o`).
+- Which atoms are short and on which words: `nabu atoms <dir> --json f.json`, then each atom's `tracks.<track>`
+  (`written`, `askable`, `hosts`). The `!` lines of `nabu atoms` are what the R line counts; `nabu gates` lists
+  "one new host" / "no new host" too, but those are the G stage's pool, not R's: writing a lesson word on the only
+  askable host uses that host up for the gate pool. Leave them for G (where they need another lexeme introduced).
+- An atom whose hosts are all closed-class lexemes (uz's acc and gen after men, sen) is not short: it is those
+  lexemes' own, gated anywhere.
+- A rewrite that only fires still needs a branch (uz vowel drop: `drop`); adding one changes the `steps` of every
+  realise vector naming the rule: give them the branch (the JSON round-trips with `json.dumps(indent=2,
+  ensure_ascii=False)`).
+- Put each new sentence on the node that introduces its host noun, using only words that node's sentences already
+  use; the compiler's i+1 and untaught lints then pass first time. A `rules[]` entry in YAML flow style needs its
+  branch text quoted when it has commas.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
