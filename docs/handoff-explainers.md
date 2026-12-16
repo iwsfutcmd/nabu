@@ -74,7 +74,7 @@ irregular (505 forms), 0 provisional, 0 unaccounted. Recount from there:
 - **Look at the result:** screenshot with Playwright, which is preinstalled (`require('playwright')`):
   `page.goto('file:///home/user/nabu/docs/explainers/<file>.html')`, fullPage. Check the RTL spans and that the
   tables don't overflow on a phone width (about 390 px).
-- **Commit and push to main:** use a conventional `docs(explainers): …` message with the session's attribution lines.
+- **Commit, push a branch and open a PR** (never push to main, the owner, 2026-12-16): use a conventional `docs(explainers): …` message with the session's attribution lines.
   On a rejected push, fetch and merge (never rebase or force), then push.
 - **Republish each artifact:**
   1. `get_artifact(slug)` for the live version.
