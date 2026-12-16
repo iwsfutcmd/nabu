@@ -135,6 +135,8 @@ export type RealiseError =
       readonly at?: "before" | "after";
       readonly lacks?: readonly string[];
       readonly stored?: boolean;
+      /** In a phrase: the key of the host's entry that does not list it (`listed`: a classifier its noun does not take). */
+      readonly listed?: string;
       /** In a phrase: the relation no host of its part of speech merges by. */
       readonly rel?: string;
     }
@@ -1633,6 +1635,8 @@ export interface MergeConditions {
   readonly lacks?: readonly string[] | undefined;
   readonly complete?: true | undefined;
   readonly stored?: boolean | undefined;
+  /** In a phrase: the key of the host base's entry that must list the word's base (`listed`, #97). */
+  readonly listed?: "classifiers" | undefined;
 }
 
 /**
@@ -1686,6 +1690,8 @@ const TAKES: Verdict = { kind: "takes" };
 export const hostVerdict = (base: Lexeme, lexeme: Lexeme, c: MergeConditions, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>, blocking: boolean, ids: ReadonlySet<string> = new Set()): Verdict => {
   if (c.pos !== undefined && (base.pos === undefined || !c.pos.includes(base.pos))) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, pos: c.pos } };
   if (c.stored !== undefined && storesFor(base, lexeme, word, blocking) !== c.stored) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, stored: c.stored } };
+  // Government by lexeme (#97): the host's base lists the word's base (yue 書 lists 本 under `classifiers`).
+  if (c.listed !== undefined && !(base[c.listed] ?? []).some((id) => lexemeId(id) === lexemeId(lexeme.id))) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, listed: c.listed } };
   // A `lacks` names a feature another lexeme brings, or a lexeme the word has (`ids`: chg -dur never with -mu).
   if (c.lacks !== undefined && c.lacks.some((f) => (f.startsWith("lexeme:") ? ids.has(f) : others[f] !== undefined))) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, lacks: c.lacks } };
   const waits: string[] = [];

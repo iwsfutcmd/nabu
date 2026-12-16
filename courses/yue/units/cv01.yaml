@@ -413,12 +413,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢個係我爸爸。
-      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我,
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 個, surface: 個, base: true}], readings: {jyutping: ni1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我,
           readings: {jyutping: ngo5}}, {surface: 爸爸, lexeme: 爸爸, readings: {jyutping: baa4 baa1}}]
       reverse: 呢個係我爸爸
     yue-Latn/jyutping:
       text: ni1 go3 hai6 ngo5 baa4 baa1.
-      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: baa4 baa1, lexeme: 爸爸, readings: {characters: 爸爸}}]
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 個, surface: go3, base: true}], readings: {characters: 呢個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: baa4 baa1, lexeme: 爸爸, readings: {characters: 爸爸}}]
       reverse: ni1 go3 hai6 ngo5 baa4 baa1
   translations:
     en: This is my (dad|father).
@@ -430,12 +430,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 嗰個係我媽媽。
-      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我,
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 個, surface: 個, base: true}], readings: {jyutping: go2 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我,
           readings: {jyutping: ngo5}}, {surface: 媽媽, lexeme: 媽媽, readings: {jyutping: maa4 maa1}}]
       reverse: 嗰個係我媽媽
     yue-Latn/jyutping:
       text: go2 go3 hai6 ngo5 maa4 maa1.
-      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: maa4 maa1, lexeme: 媽媽, readings: {characters: 媽媽}}]
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 個, surface: go3, base: true}], readings: {characters: 嗰個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: maa4 maa1, lexeme: 媽媽, readings: {characters: 媽媽}}]
       reverse: go2 go3 hai6 ngo5 maa4 maa1
   translations:
     en: That('s| is) my (mum|mom|mother).
@@ -620,13 +620,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢位小姐係我嘅老師。
-      tokens: [{surface: 呢位, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 位, surface: 位}], readings: {jyutping: ni1 wai2}}, {surface: 小姐, lexeme: 小姐, readings: {jyutping: siu2 ze2}}, {surface: 係,
+      tokens: [{surface: 呢位, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 位, surface: 位, base: true, n: 2, head: 3, rel: clf}], readings: {jyutping: ni1 wai2}}, {surface: 小姐, lexeme: 小姐, n: 3, readings: {jyutping: siu2 ze2}}, {surface: 係,
           lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 老師, lexeme: 老師, readings: {jyutping: lou5
               si1}}]
       reverse: 呢位小姐係我嘅老師
     yue-Latn/jyutping:
       text: ni1 wai2 siu2 ze2 hai6 ngo5 ge3 lou5 si1.
-      tokens: [{surface: ni1 wai2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 位, surface: wai2}], readings: {characters: 呢位}}, {surface: siu2 ze2, lexeme: 小姐, readings: {characters: 小姐}},
+      tokens: [{surface: ni1 wai2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 位, surface: wai2, base: true, n: 2, head: 3, rel: clf}], readings: {characters: 呢位}}, {surface: siu2 ze2, lexeme: 小姐, n: 3, readings: {characters: 小姐}},
         {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: lou5 si1, lexeme: 老師,
           readings: {characters: 老師}}]
       reverse: ni1 wai2 siu2 ze2 hai6 ngo5 ge3 lou5 si1
@@ -856,12 +856,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 邊個係你哥哥呀？
-      tokens: [{surface: 邊個, lexemes: [{lexeme: 邊, surface: 邊, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: bin1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你,
+      tokens: [{surface: 邊個, lexemes: [{lexeme: 邊, surface: 邊}, {lexeme: 個, surface: 個, base: true}], readings: {jyutping: bin1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你,
           readings: {jyutping: nei5}}, {surface: 哥哥, lexeme: 哥哥, readings: {jyutping: go4 go1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: 邊個係你哥哥呀
     yue-Latn/jyutping:
       text: bin1 go3 hai6 nei5 go4 go1 aa3?
-      tokens: [{surface: bin1 go3, lexemes: [{lexeme: 邊, surface: 'bin1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 邊個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: go4 go1, lexeme: 哥哥, readings: {characters: 哥哥}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: bin1 go3, lexemes: [{lexeme: 邊, surface: 'bin1 '}, {lexeme: 個, surface: go3, base: true}], readings: {characters: 邊個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: go4 go1, lexeme: 哥哥, readings: {characters: 哥哥}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: bin1 go3 hai6 nei5 go4 go1 (aa3|aa4)
   translations:
     en: Which [one ]is your older brother?
@@ -1085,11 +1085,11 @@ stories:
         yue-Hant-HK/standard:
           text: 冇。我有一個家姐同一個細妹。
           tokens: [{surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 一, lexeme: 一,
-              readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 家姐, lexeme: 家姐, readings: {jyutping: gaa1 ze1}}, {surface: 同, lexeme: 同, readings: {jyutping: tung4}},
-            {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 細妹, lexeme: 細妹, readings: {jyutping: sai3 mui2}}]
+              readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, n: 5, head: 6, rel: clf, readings: {jyutping: go3}}, {surface: 家姐, lexeme: 家姐, n: 6, readings: {jyutping: gaa1 ze1}}, {surface: 同, lexeme: 同, readings: {jyutping: tung4}},
+            {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, n: 9, head: 10, rel: clf, readings: {jyutping: go3}}, {surface: 細妹, lexeme: 細妹, n: 10, readings: {jyutping: sai3 mui2}}]
         yue-Latn/jyutping:
           text: mou5. ngo5 jau5 jat1 go3 gaa1 ze1 tung4 jat1 go3 sai3 mui2.
-          tokens: [{surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: gaa1 ze1, lexeme: 家姐, readings: {characters: 家姐}}, {surface: tung4, lexeme: 同, readings: {characters: 同}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: sai3 mui2, lexeme: 細妹, readings: {characters: 細妹}}]
+          tokens: [{surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, n: 5, head: 6, rel: clf, readings: {characters: 個}}, {surface: gaa1 ze1, lexeme: 家姐, n: 6, readings: {characters: 家姐}}, {surface: tung4, lexeme: 同, readings: {characters: 同}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, n: 9, head: 10, rel: clf, readings: {characters: 個}}, {surface: sai3 mui2, lexeme: 細妹, n: 10, readings: {characters: 細妹}}]
       translations:
         en: No. I have an older sister and a younger sister.
   - choose:

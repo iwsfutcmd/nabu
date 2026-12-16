@@ -478,11 +478,11 @@ sentences:
     yue-Hant-HK/standard:
       text: 佢食過呢個。
       tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 過, lexeme: 過, readings: {jyutping: gwo3}}, {surface: 呢個, lexemes: [{lexeme: 呢,
-              surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}]
+              surface: 呢}, {lexeme: 個, surface: 個, base: true}], readings: {jyutping: ni1 go3}}]
       reverse: 佢食過呢個
     yue-Latn/jyutping:
       text: keoi5 sik6 gwo3 ni1 go3.
-      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gwo3, lexeme: 過, readings: {characters: 過}}, {surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}]
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gwo3, lexeme: 過, readings: {characters: 過}}, {surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 個, surface: go3, base: true}], readings: {characters: 呢個}}]
       reverse: keoi5 sik6 gwo3 ni1 go3
   translations:
     en: (He|She)('s| has) (eaten|had|tried) this (before|).
@@ -956,12 +956,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢個電話三千蚊。
-      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 電話, lexeme: 電話, readings: {jyutping: din6 waa2}}, {surface: 三,
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 個, surface: 個, base: true}], readings: {jyutping: ni1 go3}}, {surface: 電話, lexeme: 電話, readings: {jyutping: din6 waa2}}, {surface: 三,
           lexeme: 三, readings: {jyutping: saam1}}, {surface: 千, lexeme: 千, readings: {jyutping: cin1}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
       reverse: 呢個電話三千蚊
     yue-Latn/jyutping:
       text: ni1 go3 din6 waa2 saam1 cin1 man1.
-      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: din6 waa2, lexeme: 電話, readings: {characters: 電話}},
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 個, surface: go3, base: true}], readings: {characters: 呢個}}, {surface: din6 waa2, lexeme: 電話, readings: {characters: 電話}},
         {surface: saam1, lexeme: 三, readings: {characters: 三}}, {surface: cin1, lexeme: 千, readings: {characters: 千}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       reverse: ni1 go3 din6 waa2 saam1 cin1 man1
   translations:
@@ -1133,12 +1133,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢個係佢嘅電話。
-      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 佢, lexeme: 佢,
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 個, surface: 個, base: true}], readings: {jyutping: ni1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 佢, lexeme: 佢,
           readings: {jyutping: keoi5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 電話, lexeme: 電話, readings: {jyutping: din6 waa2}}]
       reverse: 呢個係佢嘅電話
     yue-Latn/jyutping:
       text: ni1 go3 hai6 keoi5 ge3 din6 waa2.
-      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: keoi5,
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 個, surface: go3, base: true}], readings: {characters: 呢個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: keoi5,
           lexeme: 佢, readings: {characters: 佢}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: din6 waa2, lexeme: 電話, readings: {characters: 電話}}]
       reverse: ni1 go3 hai6 keoi5 ge3 din6 waa2
   translations:
@@ -1210,12 +1210,12 @@ sentences:
     yue-Hant-HK/standard:
       text: 我睇晒嗰本書。
       tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 睇, lexeme: 睇, readings: {jyutping: tai2}}, {surface: 晒, lexeme: 晒, readings: {jyutping: saai3}}, {surface: 嗰本, lexemes: [{lexeme: 嗰,
-              surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+              surface: 嗰}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
       reverse: 我睇晒嗰本書
     yue-Latn/jyutping:
       text: ngo5 tai2 saai3 go2 bun2 syu1.
       tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: tai2, lexeme: 睇, readings: {characters: 睇}}, {surface: saai3, lexeme: 晒, readings: {characters: 晒}}, {surface: go2 bun2, lexemes: [
-            {lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+            {lexeme: 嗰, surface: 'go2 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
       reverse: ngo5 tai2 saai3 go2 bun2 syu1
   translations:
     en: I('ve| have|) read that whole book.
@@ -1486,11 +1486,11 @@ sentences:
     yue-Hant-HK/standard:
       text: 邊個買咗呢本書呀？
       tokens: [{surface: 邊個, lexeme: 邊個, readings: {jyutping: bin1 go3}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}}, {surface: 咗, lexeme: 咗, readings: {jyutping: zo2}}, {surface: 呢本, lexemes: [
-            {lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+            {lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: 邊個買咗呢本書呀
     yue-Latn/jyutping:
       text: bin1 go3 maai5 zo2 ni1 bun2 syu1 aa3?
-      tokens: [{surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}, {surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}, {surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: bin1 go3 maai5 zo2 ni1 bun2 syu1 (aa3|aa4)
   translations:
     en: Who bought this book?

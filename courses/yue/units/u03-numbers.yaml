@@ -249,14 +249,14 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢本書係唔係你嘅？
-      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
       reverse: |-
         呢本書(係唔係|係咪)你(嘅|既)
         呢本書係你(嘅|既)嗎
         呢本(係唔係|係咪)你(嘅|既)書[呀]
     yue-Latn/jyutping:
       text: ni1 bun2 syu1 hai6 m4 hai6 nei5 ge3?
-      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
       reverse: |-
         ni1 bun2 syu1 (hai6 m4 hai6|hai6 mai6) nei5 ge3
         ni1 bun2 syu1 hai6 nei5 ge3 maa3
@@ -270,11 +270,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 嗰隻貓好靚。
-      tokens: [{surface: 嗰隻, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 隻, surface: 隻}], readings: {jyutping: go2 zek3}}, {surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 靚, lexeme: 靚, readings: {jyutping: leng3}}]
+      tokens: [{surface: 嗰隻, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 隻, surface: 隻, base: true}], readings: {jyutping: go2 zek3}}, {surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 靚, lexeme: 靚, readings: {jyutping: leng3}}]
       reverse: 嗰隻貓好靚(|呀)
     yue-Latn/jyutping:
       text: go2 zek3 maau1 hou2 leng3.
-      tokens: [{surface: go2 zek3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 隻, surface: zek3}], readings: {characters: 嗰隻}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: leng3, lexeme: 靚, readings: {characters: 靚}}]
+      tokens: [{surface: go2 zek3, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 隻, surface: zek3, base: true}], readings: {characters: 嗰隻}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: leng3, lexeme: 靚, readings: {characters: 靚}}]
       reverse: go2 zek3 maau1 hou2 leng3 (|aa4|aa3)
   translations:
     en: That cat is (very |really |so |)(pretty|beautiful|good-looking).
@@ -283,13 +283,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 嗰本書係我嘅。
-      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
+      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
       reverse: |-
         嗰本書(係|)我(嘅|既)
         嗰本係我(嘅|既)書
     yue-Latn/jyutping:
       text: go2 bun2 syu1 hai6 ngo5 ge3.
-      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
+      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
       reverse: |-
         go2 bun2 syu1 (hai6|) ngo5 ge3
         go2 bun2 hai6 ngo5 ge3 syu1
@@ -353,14 +353,14 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢隻狗係唔係你嘅？
-      tokens: [{surface: 呢隻, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 隻, surface: 隻}], readings: {jyutping: ni1 zek3}}, {surface: 狗, lexeme: 狗, readings: {jyutping: gau2}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
+      tokens: [{surface: 呢隻, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 隻, surface: 隻, base: true}], readings: {jyutping: ni1 zek3}}, {surface: 狗, lexeme: 狗, readings: {jyutping: gau2}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
       reverse: |-
         呢隻狗(係唔係|係咪)你(嘅|既)
         呢隻狗係你(嘅|既)嗎
         呢隻(係唔係|係咪)你(嘅|既)狗[呀]
     yue-Latn/jyutping:
       text: ni1 zek3 gau2 hai6 m4 hai6 nei5 ge3?
-      tokens: [{surface: ni1 zek3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 隻, surface: zek3}], readings: {characters: 呢隻}}, {surface: gau2, lexeme: 狗, readings: {characters: 狗}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
+      tokens: [{surface: ni1 zek3, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 隻, surface: zek3, base: true}], readings: {characters: 呢隻}}, {surface: gau2, lexeme: 狗, readings: {characters: 狗}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
       reverse: |-
         ni1 zek3 gau2 (hai6 m4 hai6|hai6 mai6) nei5 ge3
         ni1 zek3 gau2 hai6 nei5 ge3 maa3
@@ -412,13 +412,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢本書幾多錢呀？
-      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}, {surface: 錢, lexeme: 錢, readings: {jyutping: cin2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}, {surface: 錢, lexeme: 錢, readings: {jyutping: cin2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: |-
         呢本(書|)幾(多|)錢[呀]
         呢本書要幾多錢呀
     yue-Latn/jyutping:
       text: ni1 bun2 syu1 gei2 do1 cin2 aa3?
-      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: cin2, lexeme: 錢, readings: {characters: 錢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: cin2, lexeme: 錢, readings: {characters: 錢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: |-
         ni1 bun2 (syu1|) gei2 (do1|) cin2 [(aa3|aa4)]
         ni1 bun2 syu1 jiu3 gei2 do1 cin2 (aa3|aa4)
@@ -461,11 +461,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢本書七蚊。
-      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
       reverse: 呢本(書|)(|係|要)七(蚊|元)
     yue-Latn/jyutping:
       text: ni1 bun2 syu1 cat1 man1.
-      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: cat1, lexeme: 七, readings: {characters: 七}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: cat1, lexeme: 七, readings: {characters: 七}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       reverse: ni1 bun2 (syu1|) (|hai6|jiu3) cat1 (man1|jyun4)
   translations:
     en: |-
@@ -477,11 +477,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 嗰本書八蚊。
-      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 八, lexeme: 八, readings: {jyutping: baat3}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
+      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 八, lexeme: 八, readings: {jyutping: baat3}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
       reverse: 嗰本(書|)(|係|要)八(蚊|元)
     yue-Latn/jyutping:
       text: go2 bun2 syu1 baat3 man1.
-      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: baat3, lexeme: 八, readings: {characters: 八}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
+      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: baat3, lexeme: 八, readings: {characters: 八}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       reverse: go2 bun2 (syu1|) (|hai6|jiu3) baat3 (man1|jyun4)
   translations:
     en: |-
@@ -506,11 +506,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢本書十蚊。
-      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
       reverse: 呢本(書|)(|係|要)十(蚊|元)
     yue-Latn/jyutping:
       text: ni1 bun2 syu1 sap6 man1.
-      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: sap6, lexeme: 十, readings: {characters: 十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: sap6, lexeme: 十, readings: {characters: 十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       reverse: ni1 bun2 (syu1|) (|hai6|jiu3) sap6 (man1|jyun4)
   translations:
     en: |-
@@ -522,11 +522,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我買呢本書。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}}, {surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}}, {surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
       reverse: 我(買|要)呢本(書|)
     yue-Latn/jyutping:
       text: ngo5 maai5 ni1 bun2 syu1.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
       reverse: ngo5 (maai5|jiu3) ni1 bun2 (syu1|)
   translations:
     en: |-
@@ -592,11 +592,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢本書一百蚊。
-      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 一百, lexemes: [{lexeme: 一, surface: 一}, {lexeme: 百, surface: 百}], readings: {jyutping: jat1 baak3}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 一百, lexemes: [{lexeme: 一, surface: 一}, {lexeme: 百, surface: 百}], readings: {jyutping: jat1 baak3}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
       reverse: 呢本(書|)(|係|要)(一|)百(蚊|元)
     yue-Latn/jyutping:
       text: ni1 bun2 syu1 jat1 baak3 man1.
-      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: jat1 baak3, lexemes: [{lexeme: 一, surface: 'jat1 '}, {lexeme: 百, surface: baak3}], readings: {characters: 一百}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: jat1 baak3, lexemes: [{lexeme: 一, surface: 'jat1 '}, {lexeme: 百, surface: baak3}], readings: {characters: 一百}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       reverse: ni1 bun2 (syu1|) (|hai6|jiu3) (jat1|) baak3 (man1|jyun4)
   translations:
     en: |-
@@ -608,11 +608,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 嗰本書四十蚊。
-      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 四十, lexemes: [{lexeme: 四, surface: 四}, {lexeme: 十, surface: 十}], readings: {jyutping: sei3 sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
+      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 四十, lexemes: [{lexeme: 四, surface: 四}, {lexeme: 十, surface: 十}], readings: {jyutping: sei3 sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
       reverse: 嗰本(書|)(|係|要)四十(蚊|元)
     yue-Latn/jyutping:
       text: go2 bun2 syu1 sei3 sap6 man1.
-      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: sei3 sap6, lexemes: [{lexeme: 四, surface: 'sei3 '}, {lexeme: 十, surface: sap6}], readings: {characters: 四十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
+      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: sei3 sap6, lexemes: [{lexeme: 四, surface: 'sei3 '}, {lexeme: 十, surface: sap6}], readings: {characters: 四十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       reverse: go2 bun2 (syu1|) (|hai6|jiu3) sei3 sap6 (man1|jyun4)
   translations:
     en: |-
@@ -755,12 +755,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 嗰個係我爸爸。
-      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我,
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 個, surface: 個, base: true}], readings: {jyutping: go2 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我,
           readings: {jyutping: ngo5}}, {surface: 爸爸, lexeme: 爸爸, readings: {jyutping: baa4 baa1}}]
       reverse: 嗰個係我爸爸
     yue-Latn/jyutping:
       text: go2 go3 hai6 ngo5 baa4 baa1.
-      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5,
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 個, surface: go3, base: true}], readings: {characters: 嗰個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5,
           lexeme: 我, readings: {characters: 我}}, {surface: baa4 baa1, lexeme: 爸爸, readings: {characters: 爸爸}}]
       reverse: go2 go3 hai6 ngo5 baa4 baa1
   translations:
@@ -774,12 +774,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 嗰個人係邊個呀？
-      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 係, lexeme: 係,
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 個, surface: 個, base: true}], readings: {jyutping: go2 go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 係, lexeme: 係,
           readings: {jyutping: hai6}}, {surface: 邊個, lexeme: 邊個, readings: {jyutping: bin1 go3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: 嗰個人係邊個呀
     yue-Latn/jyutping:
       text: go2 go3 jan4 hai6 bin1 go3 aa3?
-      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 個, surface: go3, base: true}], readings: {characters: 嗰個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: go2 go3 jan4 hai6 bin1 go3 (aa3|aa4)
   translations:
     en: Who is that (person|man|woman)?
@@ -925,12 +925,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 呢本書五十蚊。
-      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 五, lexeme: 五,
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 五, lexeme: 五,
           readings: {jyutping: ng5}}, {surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
       reverse: 呢本書五十蚊
     yue-Latn/jyutping:
       text: ni1 bun2 syu1 ng5 sap6 man1.
-      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {
           surface: ng5, lexeme: 五, readings: {characters: 五}}, {surface: sap6, lexeme: 十, readings: {characters: 十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       reverse: ni1 bun2 syu1 ng5 sap6 man1
   translations:
@@ -1039,10 +1039,10 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 你好！呢本書幾多錢呀？
-          tokens: [{surface: 你好, lexeme: 你好, readings: {jyutping: nei5 hou2}}, {surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}, {surface: 錢, lexeme: 錢, readings: {jyutping: cin2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+          tokens: [{surface: 你好, lexeme: 你好, readings: {jyutping: nei5 hou2}}, {surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}, {surface: 錢, lexeme: 錢, readings: {jyutping: cin2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
         yue-Latn/jyutping:
           text: nei5 hou2! ni1 bun2 syu1 gei2 do1 cin2 aa3?
-          tokens: [{surface: nei5 hou2, lexeme: 你好, readings: {characters: 你好}}, {surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: cin2, lexeme: 錢, readings: {characters: 錢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+          tokens: [{surface: nei5 hou2, lexeme: 你好, readings: {characters: 你好}}, {surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: cin2, lexeme: 錢, readings: {characters: 錢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       translations:
         en: Hello! How much is this book?
   - line:
@@ -1050,10 +1050,10 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 呢本八十蚊。
-          tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 八十, lexemes: [{lexeme: 八, surface: 八}, {lexeme: 十, surface: 十}], readings: {jyutping: baat3 sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
+          tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: ni1 bun2}}, {surface: 八十, lexemes: [{lexeme: 八, surface: 八}, {lexeme: 十, surface: 十}], readings: {jyutping: baat3 sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
         yue-Latn/jyutping:
           text: ni1 bun2 baat3 sap6 man1.
-          tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: baat3 sap6, lexemes: [{lexeme: 八, surface: 'baat3 '}, {lexeme: 十, surface: sap6}], readings: {characters: 八十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
+          tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 呢本}}, {surface: baat3 sap6, lexemes: [{lexeme: 八, surface: 'baat3 '}, {lexeme: 十, surface: sap6}], readings: {characters: 八十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       translations:
         en: This one is eighty dollars.
   - line:
@@ -1062,10 +1062,10 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 嗰本呢？
-          tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
+          tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: go2 bun2}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
         yue-Latn/jyutping:
           text: go2 bun2 ne1?
-          tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
+          tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 嗰本}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
       translations:
         en: And that one?
   - line:
@@ -1073,10 +1073,10 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 嗰本二十蚊。
-          tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 二十, lexemes: [{lexeme: 二, surface: 二}, {lexeme: 十, surface: 十}], readings: {jyutping: ji6 sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
+          tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 本, surface: 本, base: true}], readings: {jyutping: go2 bun2}}, {surface: 二十, lexemes: [{lexeme: 二, surface: 二}, {lexeme: 十, surface: 十}], readings: {jyutping: ji6 sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
         yue-Latn/jyutping:
           text: go2 bun2 ji6 sap6 man1.
-          tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: ji6 sap6, lexemes: [{lexeme: 二, surface: 'ji6 '}, {lexeme: 十, surface: sap6}], readings: {characters: 二十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
+          tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 本, surface: bun2, base: true}], readings: {characters: 嗰本}}, {surface: ji6 sap6, lexemes: [{lexeme: 二, surface: 'ji6 '}, {lexeme: 十, surface: sap6}], readings: {characters: 二十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
       translations:
         en: That one is twenty dollars.
   - choose:

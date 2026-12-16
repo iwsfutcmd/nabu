@@ -52,7 +52,7 @@ PHRASE_OPS = frozenset(
     {"realise-phrase", "find-heads", "phrase-swaps", "phrase-variants", "phrase-puts"}
 )
 #: The mechanisms a phrase role's `on` may state (language.yaml `phrase`).
-MECHANISMS = ("agrees", "as", "brings", "drop", "marks", "marksOnly", "unmarked")
+MECHANISMS = ("agrees", "as", "brings", "drop", "listed", "marks", "marksOnly", "unmarked")
 #: An atom's statuses that leave it on fewer than two lesson words of a track (nabu.atoms).
 SHORT = frozenset({"sentences", "one-word", "no-word", "story-only"})
 

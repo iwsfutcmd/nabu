@@ -210,6 +210,19 @@ is asked on the issue (`needs owner`); this lands the function words, which are 
   (closed-first): the walk's `HORIZON` is 180.
 - 嗰位 joins test_courses' expected reading mismatches, as 呢位 and 幾位 (位 wai2 as a classifier).
 
+**P, yue (#97, 2026-12-16).** The owner chose government by lexeme over a `NounClass` feature (which acted as gender in
+form signatures and story distractors, 8 errors, and left a classifier question no other classifier to offer).
+- A noun lists its classifiers and measure words (lexemes.yaml `classifiers`, new in the schema); `phrase.NOUN.on` has
+  `listed: classifiers` (new: core `hostVerdict` refuses a word the head's entry does not list). 38 nouns listed.
+- `findHeads` took only a head that `marks` its word as evidence; a head that lists it is evidence too. A word stated
+  under the same head by the same relation is a rival now where only the head's list proves the found one, or a
+  classifier standing alone beside a stated one would be found as a second. A relation the head marks stands beside a
+  stated one (jv's 8 clefts, Sapa sing ana ing kono?: `sing` stated, sapa found, both ana's subjects; unsettled 0).
+- 呢本-type tokens re-parted with the classifier as base (286 tokens, both orthographies; `nabu jyutping` after), so the
+  token's relation is read off the classifier. 11 forms where a classifier could govern two nouns state it on their
+  tokens; 1 stays unsettled (嗰架係邊架巴士: 嗰架 stands alone). 53 vectors, `scripts/yue-phrases.ts`.
+- `nabu parity` counts `listed` among a phrase's mechanisms.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

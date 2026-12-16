@@ -480,7 +480,7 @@ export interface HeadSearch {
  * The heads of words that state none, found by the one merge across words: a word attaches onto another by a relation
  * of its part of speech's `on` where the two, merged, are what the sentence writes (neither word gains or loses a
  * lexeme) and the head as written marks the word (`marks`: chg's verb its subject's person), so the merge proves the
- * relation. A word that more than one head would take, or a head that would take more than one such word by the same
+ * relation; so does a head whose entry lists the word (`listed`: government by lexeme, a yue noun its classifier). A word that more than one head would take, or a head that would take more than one such word by the same
  * relation, settles none of them (`unsettled`): the merge cannot tell (chg ul at aldi, both third persons). A word
  * marked itself (its lexemes bring what a head marks: a predicate with its copula) heads its clause. Words that
  * state a head or a relation keep it, and the found relations are checked once more with them, the phrase whole.
@@ -497,6 +497,8 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
   for (const role of Object.values(roles)) for (const c of role.on === undefined ? [] : [role.on, ...(role.on.or ?? [])]) for (const f of Object.values(c.marks ?? {})) marked.add(f);
   const marksItself = (w: PhraseWord): boolean => w.lexemes.some((l) => l.base !== true && Object.keys(lang.lexemes.get(lexemeId(l.lexeme))?.realises ?? {}).some((f) => marked.has(f)));
   const takes = new Map<number, { head: number; rel: string }[]>();
+  // Relations proven by a head's list alone (government by lexeme), which a stated word under that head contests.
+  const byList = new Set<string>();
   for (const [i, w] of words.entries()) {
     if (w.head !== undefined || w.rel !== undefined || marksItself(w)) continue;
     const pos = posOf(w);
@@ -522,7 +524,10 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
         const given = new Set((mine?.phrase ?? []).filter((d) => d.by === "realises").map((d) => d.feature));
         const evidence = new Set(Object.entries(chosen?.marks ?? {}).filter(([from]) => !given.has(from)).map(([, to]) => to));
         const marked = made.value.some((r) => r.n === h.n && r.agrees.some((d) => d.by === "marks" && d.from === w.n && evidence.has(d.feature)));
-        if (unchanged && marked) takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel }]);
+        // Government by lexeme proves it too: the head lists the word's base (`listed`, #97: yue 書 lists 本).
+        const listed = chosen?.listed !== undefined;
+        if (unchanged && (marked || listed)) takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel }]);
+        if (unchanged && listed && !marked) byList.add(`${w.n}>${h.n}:${rel}`);
       }
     }
   }
@@ -534,8 +539,12 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
   }
   const found: FoundHead[] = [];
   for (const f of single) {
+    // Where only the head's list proves it, a word stated under the same head by the same relation is a rival too (yue
+    // 嗰架係邊架巴士: 邊架 is stated as 巴士's classifier, so 嗰架 is not found as another). A relation the head marks
+    // stands beside a stated one (jv Sapa sing ana: sing is stated, sapa found, both ana's subjects).
     const rivals = single.filter((o) => o.head === f.head && o.rel === f.rel);
-    if (rivals.length === 1) found.push(f);
+    const stated = byList.has(`${f.n}>${f.head}:${f.rel}`) && words.some((w) => w.n !== f.n && w.head === f.head && w.rel === f.rel);
+    if (rivals.length === 1 && !stated) found.push(f);
     else unsettled.push({ n: f.n, heads: [{ head: f.head, rel: f.rel }] });
   }
   // The found relations together, over the words they join (a word no relation joins is no concern of theirs).

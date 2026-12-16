@@ -1628,6 +1628,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "A lexeme made of a base the lexicon does not have.",
         m(lambda c: entry(c, "lexeme:talaba").update(lexemes=["lexeme:nothing"])),
     ),
+    "lexicon.classifier": (
+        "A noun taking a classifier the lexicon does not have.",
+        m(lambda c: entry(c, "lexeme:talaba").update(classifiers=["lexeme:nothing"])),
+    ),
     "lexeme.derivable": (
         "A composite stores the part of speech its head makes.",
         m(_composite(pos="NOUN")),

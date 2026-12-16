@@ -113,6 +113,13 @@
           "uniqueItems": true,
           "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
         },
+        "classifiers": {
+          "description": "The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
+        },
         "source": { "description": "Where a composite's Form and vowels are from, for reviewers (ADR 0170; a root's radicals carry their own): a reference and page, course or deduced.", "type": "string", "minLength": 1 },
         "basis": { "description": "What a composite's deduced Form or vowel was deduced from, for reviewers (never shown to a learner).", "type": "string", "minLength": 1 },
         "note": { "description": "What else a reviewer should know of a composite's form (never shown to a learner).", "type": "string", "minLength": 1 },
