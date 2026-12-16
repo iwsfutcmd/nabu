@@ -497,6 +497,8 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
   for (const role of Object.values(roles)) for (const c of role.on === undefined ? [] : [role.on, ...(role.on.or ?? [])]) for (const f of Object.values(c.marks ?? {})) marked.add(f);
   const marksItself = (w: PhraseWord): boolean => w.lexemes.some((l) => l.base !== true && Object.keys(lang.lexemes.get(lexemeId(l.lexeme))?.realises ?? {}).some((f) => marked.has(f)));
   const takes = new Map<number, { head: number; rel: string }[]>();
+  // Relations proven by a head's list alone (government by lexeme), which a stated word under that head contests.
+  const byList = new Set<string>();
   for (const [i, w] of words.entries()) {
     if (w.head !== undefined || w.rel !== undefined || marksItself(w)) continue;
     const pos = posOf(w);
@@ -525,6 +527,7 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
         // Government by lexeme proves it too: the head lists the word's base (`listed`, #97: yue 書 lists 本).
         const listed = chosen?.listed !== undefined;
         if (unchanged && (marked || listed)) takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel }]);
+        if (unchanged && listed && !marked) byList.add(`${w.n}>${h.n}:${rel}`);
       }
     }
   }
@@ -536,10 +539,11 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
   }
   const found: FoundHead[] = [];
   for (const f of single) {
-    // A word stated under the same head by the same relation is a rival too (yue 嗰架係邊架巴士: 邊架 is stated as
-    // 巴士's classifier, so 嗰架 is not found as another).
+    // Where only the head's list proves it, a word stated under the same head by the same relation is a rival too (yue
+    // 嗰架係邊架巴士: 邊架 is stated as 巴士's classifier, so 嗰架 is not found as another). A relation the head marks
+    // stands beside a stated one (jv Sapa sing ana: sing is stated, sapa found, both ana's subjects).
     const rivals = single.filter((o) => o.head === f.head && o.rel === f.rel);
-    const stated = words.some((w) => w.n !== f.n && w.head === f.head && w.rel === f.rel);
+    const stated = byList.has(`${f.n}>${f.head}:${f.rel}`) && words.some((w) => w.n !== f.n && w.head === f.head && w.rel === f.rel);
     if (rivals.length === 1 && !stated) found.push(f);
     else unsettled.push({ n: f.n, heads: [{ head: f.head, rel: f.rel }] });
   }
