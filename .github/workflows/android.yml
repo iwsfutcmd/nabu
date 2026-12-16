@@ -32,6 +32,8 @@ jobs:
       # The web build's font step (ADR 0151) runs the pipeline's pinned fontTools.
       - run: pipx install uv==0.11.32 && uv --version
       - run: pnpm install --frozen-lockfile
+      # The course bundles the app carries (ADR 0178: built, never committed).
+      - uses: ./.github/actions/bundles
       - name: The web build, with every course inside, copied into the Android project
         run: pnpm --filter @nabu/web build && pnpm --filter @nabu/mobile exec cap sync android
       # A debug build as org.nabu.app.preview, signed with the committed public preview key and

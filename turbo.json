@@ -38,6 +38,9 @@
         "UV_*"
       ]
     },
+    "//#bundles": {
+      "cache": false
+    },
     "typecheck": {},
     "lint": {},
     "lint:css": {},
@@ -49,7 +52,12 @@
         "$TURBO_ROOT$/courses/**",
         "$TURBO_ROOT$/conformance/**",
         "$TURBO_ROOT$/eslint.config.js",
-        "$TURBO_ROOT$/stylelint.config.js"
+        "$TURBO_ROOT$/stylelint.config.js",
+        "$TURBO_ROOT$/lexicons/**",
+        "$TURBO_ROOT$/pipeline/src/**"
+      ],
+      "dependsOn": [
+        "//#bundles"
       ]
     },
     "build": {
@@ -63,12 +71,16 @@
     },
     "build-storybook": {
       "dependsOn": [
-        "fonts"
+        "fonts",
+        "//#bundles"
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/profiles/**",
-        "$TURBO_ROOT$/apps/web/public/bundles/**"
+        "$TURBO_ROOT$/courses/**",
+        "$TURBO_ROOT$/lexicons/**",
+        "$TURBO_ROOT$/schemas/**",
+        "$TURBO_ROOT$/pipeline/src/**"
       ],
       "outputs": [
         "storybook-static/**"
@@ -90,7 +102,10 @@
     },
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "dependsOn": [
+        "//#bundles"
+      ]
     },
     "storybook": {
       "cache": false,
@@ -101,6 +116,9 @@
       "passThroughEnv": [
         "CI",
         "PLAYWRIGHT_BROWSERS_PATH"
+      ],
+      "dependsOn": [
+        "//#bundles"
       ]
     },
     "@nabu/pipeline#test": {
@@ -112,10 +130,15 @@
         "$TURBO_ROOT$/conformance/**",
         "$TURBO_ROOT$/packages/core/src/**",
         "$TURBO_ROOT$/packages/core-cli/src/**",
-        "$TURBO_ROOT$/packages/i18n/src/**"
+        "$TURBO_ROOT$/packages/i18n/src/**",
+        "$TURBO_ROOT$/lexicons/**",
+        "$TURBO_ROOT$/pipeline/src/**"
       ],
       "env": [
         "NABU_REQUIRE_TOOLS"
+      ],
+      "dependsOn": [
+        "//#bundles"
       ]
     },
     "@nabu/core-cli#test": {
@@ -136,8 +159,25 @@
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/apps/web/public/bundles/**",
-        "$TURBO_ROOT$/packages/i18n/src/generated/**"
+        "$TURBO_ROOT$/packages/i18n/src/generated/**",
+        "$TURBO_ROOT$/courses/**",
+        "$TURBO_ROOT$/lexicons/**",
+        "$TURBO_ROOT$/profiles/**",
+        "$TURBO_ROOT$/schemas/**",
+        "$TURBO_ROOT$/pipeline/src/**"
+      ],
+      "dependsOn": [
+        "//#bundles"
+      ]
+    },
+    "@nabu/web#build": {
+      "dependsOn": [
+        "^build",
+        "^fonts",
+        "//#bundles"
+      ],
+      "outputs": [
+        "dist/**"
       ]
     }
   }

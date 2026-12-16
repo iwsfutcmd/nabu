@@ -34,6 +34,8 @@ jobs:
       # The derived fonts (ADR 0151) are built by the pipeline's pinned fontTools.
       - run: pipx install uv==0.11.32 && uv --version
       - run: pnpm install --frozen-lockfile
+      # The course bundles (ADR 0178: built, never committed), from CI's cache where it can.
+      - uses: ./.github/actions/bundles
       # `vite build` below is called directly, past the web app's own build script and its font step.
       - run: pnpm fonts
       # Storybook reads the demo's bundles rather than carrying a copy (packages/ui/.storybook/main.ts).

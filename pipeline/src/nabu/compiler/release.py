@@ -23,7 +23,7 @@ reviewed or published (generated drills are reviewed by construction), and then:
   pictures of kept lexemes.
 - **The manifest** says `release: true`; its provenance and license counts are of what is kept.
 
-The demo and the committed bundles stay full builds: drafts are what reviewers read.
+The demo's bundles (pnpm bundles) stay full builds: drafts are what reviewers read.
 """
 
 from __future__ import annotations

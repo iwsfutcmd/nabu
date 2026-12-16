@@ -20686,6 +20686,135 @@
         }
       },
       "note": "niečoho: niečo declines as čo (Mistrík p. 60-61)."
+    },
+    {
+      "id": "realise/sk/phrase/velka-noc-ins",
+      "note": "Veľkou nocou: a phrase in a cell (ADR 0170, issue #120): veľký agrees with noc, its gender (Fem, noc's own) brought by the phrase as well as the case and number the cell brings.",
+      "op": "realise-token",
+      "args": {
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:veľká-noc",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ins.sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "veľk+ou noc+ou",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:sk-ending"
+            }
+          ],
+          "inflected": true,
+          "feats": {
+            "Gender": "Fem",
+            "Case": "Ins",
+            "Number": "Sing"
+          }
+        }
+      }
+    },
+    {
+      "id": "realise/sk/phrase/velka-noc-word-0",
+      "note": "s.u15: Veľká, the phrase's word 0: veľký in the nominative with noc's feminine, which the token does not list.",
+      "op": "realise-token",
+      "args": {
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:veľká-noc",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:nom.sg"
+          }
+        ],
+        "word": 0
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "veľk+á",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:sk-ending"
+            }
+          ],
+          "allomorphs": [
+            "lexeme:nom.sg|form=á;Gender=Fem"
+          ],
+          "patterns": [
+            {
+              "atom": "lexeme:nom.sg|form=á;Gender=Fem",
+              "pattern": "after.endsIn=+[ýy]"
+            }
+          ],
+          "morphs": [
+            {
+              "lexeme": "lexeme:veľká-noc",
+              "written": true
+            },
+            {
+              "lexeme": "lexeme:nom.sg",
+              "written": true
+            }
+          ],
+          "feats": {
+            "Gender": "Fem",
+            "Case": "Nom",
+            "Number": "Sing"
+          },
+          "inflected": true
+        }
+      }
+    },
+    {
+      "id": "realise/sk/phrase/stedry-vecer-gen",
+      "note": "Štedrého večera: štedrý takes večer's masculine and inanimate (večer.noun's own Animacy, its gender by a default), as anim and inan merge onto an adjective.",
+      "op": "realise-token",
+      "args": {
+        "lang": "sk",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:štedrý-večer",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:gen.sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "štedr+ého večer+a",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:sk-ending"
+            }
+          ],
+          "inflected": true,
+          "feats": {
+            "Animacy": "Inan",
+            "Gender": "Masc",
+            "Case": "Gen",
+            "Number": "Sing"
+          }
+        }
+      }
     }
   ]
 }
