@@ -31,8 +31,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: کاوه نامه نوشته است.
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: است, lexemes: [
-            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: کاوه نامه نوشته است
   translations:
     en: |-
@@ -62,9 +61,10 @@ sentences:
   forms:
     fa-Arab/standard:
       text: او از کاوه پرسیده است.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: پرسیده, lexemes: [{lexeme: pursidan, surface: پرسید, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: porside}},
-        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: او از کاوه پرسیده است
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: پرسیده, lexemes: [{lexeme: pursidan, surface: پرسید, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: porside}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        او از کاوه پرسیده است
+        از کاوه پرسیده است
   translations:
     en: |-
       He has asked Kaveh.
@@ -111,8 +111,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "ما نامه\u200cها را نوشته\u200cایم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "نوشته\u200cایم", lexemes: [
-            {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: nevešte-im}}]
+      tokens: [{surface: ما, lexeme: ma, n: 1, head: 5, rel: nsubj, readings: {persian-transcription: mā}}, {surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "نوشته\u200cایم", lexemes: [{lexeme: neveshtan, surface: نوشت, base: true, n: 5}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: nevešte-im}}]
       reverse: "[ما] نامه\u200cها را نوشته\u200cایم"
   translations:
     en: |-
@@ -175,8 +174,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: کاوه نامه ننوشته است.
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: ننوشته, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: ná-nevešte}},
-        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: ننوشته, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: ná-nevešte}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: کاوه نامه ننوشته است
   translations:
     en: |-
@@ -206,8 +204,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: کاوه قبل از نسرین گفته بود.
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: قبل, lexeme: ghabl, readings: {persian-transcription: qabl}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: گفته, lexemes: [{lexeme: goftan, surface: گفت, base: true},
-            {lexeme: ptcp, surface: ه}], readings: {persian-transcription: gofte}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: قبل, lexeme: ghabl, readings: {persian-transcription: qabl}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: گفته, lexemes: [{lexeme: goftan, surface: گفت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: gofte}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
       reverse: کاوه قبل از نسرین گفته بود
   translations:
     en: |-
@@ -238,9 +235,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "وقتی کاوه اینجا بود، نسرین نامه\u200cاش را نوشته بود."
-      tokens: [{surface: وقتی, lexeme: vaghti, readings: {persian-transcription: vaqti}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}},
-        {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "نامه\u200cاش", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-3sg, surface: اش}], readings: {persian-transcription: nāme-aš}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: نوشته, lexemes: [
-            {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      tokens: [{surface: وقتی, lexeme: vaghti, readings: {persian-transcription: vaqti}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "نامه\u200cاش", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-3sg, surface: اش}], readings: {persian-transcription: nāme-aš}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
       reverse: "وقتی کاوه اینجا بود نسرین نامه\u200cاش را نوشته بود"
   translations:
     en: |-
@@ -270,8 +265,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: کاوه به نسرین خواهد گفت.
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: خواهد, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3sg,
-              surface: د}], readings: {persian-transcription: xā́had}}, {surface: گفت, lexemes: [{lexeme: goftan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: goft}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: خواهد, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: xā́had}}, {surface: گفت, lexemes: [{lexeme: goftan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: goft}}]
       reverse: کاوه به نسرین خواهد گفت
   translations:
     en: |-
@@ -364,8 +358,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این نامه برای نسرین نوشته شد.
-      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: برای, lexeme: baraye, readings: {persian-transcription: barāye}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت,
-              base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: شد, lexemes: [{lexeme: shodan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: šod}}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: برای, lexeme: baraye, readings: {persian-transcription: barāye}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: شد, lexemes: [{lexeme: shodan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: šod}}]
       reverse: این نامه برای نسرین نوشته شد
   translations:
     en: This letter was written for Nasrin.

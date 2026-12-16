@@ -97,6 +97,7 @@ lexemes:
   form: اَگَر
 - id: lexeme:agha
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: Mr.; sir; gentleman}
   notes: {en: 'Before a surname with the ezafe: آقای رضایی. After a first name it is friendly: علی آقا.'}
   form: آقا
@@ -183,11 +184,13 @@ lexemes:
   readings: {persian-transcription: āš}
 - id: lexeme:ashna
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: acquaintance; someone one knows}
   notes: {en: 'Also an adjective, familiar. Plural آشنایان (REVIEW: drafted 2026-12-16, #52).'}
   form: آشنا
 - id: lexeme:ashpaz
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: cook (a person)}
   lexemes: [lexeme:ash, lexeme:pokhtan]  # REVIEW: one who cooks soup
   form: آشپَز
@@ -243,6 +246,7 @@ lexemes:
   form: با
 - id: lexeme:bachche
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: child; kid}
   notes: {en: "بچه\u200cها: children; also a friendly 'guys'."}
   form: "بَچِّه\u06df"
@@ -272,6 +276,7 @@ lexemes:
   form: بانک
 - id: lexeme:baradar
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: brother}
   form: بَرادَر
 - id: lexeme:baran
@@ -534,6 +539,7 @@ lexemes:
   form: دانِشگاه
 - id: lexeme:daneshju
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: (university) student}
   lexemes: [lexeme:danesh, lexeme:jostan]  # REVIEW: word formation drafted
   notes: {en: "A school pupil is دانش\u200cآموز."}
@@ -658,10 +664,12 @@ lexemes:
   form: دُو
 - id: lexeme:dokhtar
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: daughter; girl}
   form: دُختَر
 - id: lexeme:doost
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: 'friend (also in دوست داشتن: to like)'}
   form: دوست
 - id: lexeme:doost-dashtan
@@ -1049,8 +1057,7 @@ lexemes:
   form: ایرانی
 - id: lexeme:ishan
   pos: PRON
-  feats:
-    PronType: Prs
+  feats: {Number: Plur, Person: '3', PronType: Prs}
   gloss:
     en: they (of people); he, she (polite)
   notes:
@@ -1176,6 +1183,7 @@ lexemes:
   - {spelled: {fa-Arab/standard: [خوابید]}}
 - id: lexeme:khahar
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: sister}
   notes: {en: 'The و of خواهر is not pronounced: khāhar.'}
   form: "خو\u06dfاهَر"
@@ -1194,12 +1202,14 @@ lexemes:
   spelled: {fa-Arab/standard: [خانه, خانهٔ]}
 - id: lexeme:khanevade
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: family}
   notes: {en: 'Usually takes a plural verb when it means the people: خانوادهٔ شما خوب هستند؟'}
   form: "خانِوادِه\u06df"
   spelled: {fa-Arab/standard: [خانواده, خانوادهٔ]}
 - id: lexeme:khanom
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: Mrs.; Ms.; lady}
   notes: {en: 'Before a surname: خانمِ احمدی. After a first name it is polite: مریم خانم.'}
   form: خانُم
@@ -1330,11 +1340,12 @@ lexemes:
   spelled: {fa-Arab/standard: [لطفاً]}
 - id: lexeme:ma
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: we; our (after a noun)}
   form: ما
 - id: lexeme:madar
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: mother}
   notes: {en: 'Everyday speech also says مامان (māmān), mum.'}
   form: مادَر
@@ -1365,7 +1376,7 @@ lexemes:
   spelled: {fa-Arab/standard: [معمولاً]}
 - id: lexeme:man
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: I; me; my (after a noun)}
   form: مَن
 - id: lexeme:mandan
@@ -1375,6 +1386,7 @@ lexemes:
   form: ماندَن
 - id: lexeme:mard
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss:
     en: man
   form: مَرد
@@ -1441,6 +1453,7 @@ lexemes:
   form: میز
 - id: lexeme:moallem
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: teacher}
   image: {file: ../../courses/images/teacher.svg, license: CC0-1.0, provenance: {author: 'llm:claude@ff0d70b80db5', status: draft}, source: Drawn for Nabu (courses/images)}
   form: مُعَلِّم
@@ -1451,6 +1464,7 @@ lexemes:
   form: مُبارَک
 - id: lexeme:morgh
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: chicken}
   form: مُرغ
 - id: lexeme:mostaghim
@@ -1742,15 +1756,18 @@ lexemes:
   - {form: ""}  # REVIEW: the tense is the stem's (Yousef p. 158)
 - id: lexeme:pedar
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: father}
   notes: {en: 'Everyday speech also says بابا (bābā), dad.'}
   form: پِدَر
 - id: lexeme:pesar
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: son; boy}
   form: پِسَر
 - id: lexeme:pezeshk
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss: {en: doctor; physician}
   notes: {en: Everyday speech often says دکتر (doktor).}
   form: پِزِشک
@@ -2196,7 +2213,7 @@ lexemes:
       - شد
 - id: lexeme:shoma
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Plur, Person: '2', PronType: Prs}
   gloss: {en: 'you (polite, or more than one)'}
   form: شُما
 - id: lexeme:shomal
@@ -2327,7 +2344,7 @@ lexemes:
   form: تِهران
 - id: lexeme:to
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: 'you (one person, familiar)'}
   form: تُو
 - id: lexeme:toman
@@ -2337,7 +2354,7 @@ lexemes:
   form: تُومان
 - id: lexeme:u
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: he; she}
   notes: {en: 'Persian has no grammatical gender: او is he or she. It is used for people; for things, use آن. Spoken Tehrani often says اون (un).'}
   form: او
@@ -2424,6 +2441,7 @@ lexemes:
       - زد
 - id: lexeme:zan
   pos: NOUN
+  feats: {Animacy: Anim}
   gloss:
     en: woman; wife
   form: زَن

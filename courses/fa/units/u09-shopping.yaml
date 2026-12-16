@@ -91,7 +91,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: بازارِ تهران خیلی بزرگ است.
-      tokens: [{surface: بازارِ, lexemes: [{lexeme: bazar, surface: بازارِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: bāzār-e}}, {surface: تهران, lexeme: tehran, readings: {persian-transcription: tehrān}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: بزرگ, lexeme: bozorg, readings: {persian-transcription: bozorg}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: بازارِ, lexemes: [{lexeme: bazar, surface: بازارِ, base: true}, {lexeme: ezafe, surface: ""}], readings: {persian-transcription: bāzār-e}}, {surface: تهران, lexeme: tehran, readings: {persian-transcription: tehrān}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: بزرگ, lexeme: bozorg, readings: {persian-transcription: bozorg}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         بازار تهران خیلی بزرگ است
         بازار تهران بسیار بزرگ است
@@ -128,7 +128,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من می\u200cخواهم یک کتاب بخرم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: بخرم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-xaram}}]
+      tokens: [{surface: من, lexeme: man, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: بخرم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-xaram}}]
       reverse: "[من] می\u200cخواهم یک کتاب بخرم\nمن می\u200cخواهم کتاب بخرم"
   translations:
     en: |-
@@ -154,7 +154,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "تو چه می\u200cخواهی بخری؟"
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: بخری, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-xari}}]
+      tokens: [{surface: تو, lexeme: to, n: 1, head: 4, rel: nsubj, readings: {persian-transcription: to}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 4}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: بخری, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-xari}}]
       reverse: "[تو] (چه|چی) می\u200cخواهی بخری\nتو چه چیزی می\u200cخواهی بخری"
   translations:
     en: |-
@@ -165,7 +165,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: رنگِ این پیراهن قشنگ است.
-      tokens: [{surface: رنگِ, lexemes: [{lexeme: rang, surface: رنگِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: rang-e}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پیراهن, lexeme: pirahan, readings: {persian-transcription: pirāhan}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: رنگِ, lexemes: [{lexeme: rang, surface: رنگِ, base: true}, {lexeme: ezafe, surface: ""}], readings: {persian-transcription: rang-e}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پیراهن, lexeme: pirahan, readings: {persian-transcription: pirāhan}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         رنگ این پیراهن (قشنگ است|قشنگه)
         رنگ این پیراهن زیبا است
@@ -402,7 +402,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما چه می\u200cخواهید بخرید؟"
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}, {surface: بخرید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-xarid}}]
+      tokens: [{surface: شما, lexeme: shoma, n: 1, head: 4, rel: nsubj, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 4}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}, {surface: بخرید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-xarid}}]
       reverse: "[شما] (چه|چی) می\u200cخواهید بخرید\nشما چه چیزی می\u200cخواهید بخرید"
   translations:
     en: |-
@@ -422,7 +422,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "او مغازه\u200cای دارد."
-      tokens: [{surface: "او", lexeme: "u", readings: {persian-transcription: u}}, {surface: "مغازه\u200cای", lexemes: [{lexeme: "maghaze", surface: "مغازه\u200c", base: true}, {lexeme: "indef", surface: "ای"}], readings: {persian-transcription: maġāze-i}}, {surface: "دارد", lexemes: [{lexeme: "dashtan", surface: "دار", base: true}, {lexeme: "pres"}, {lexeme: "3sg", surface: "د"}], readings: {persian-transcription: dā́rad}}]
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "مغازه\u200cای", lexemes: [{lexeme: maghaze, surface: "مغازه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: maġāze-i}}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
       reverse: "[او] [یک] مغازه\u200cای دارد\n[او] یک مغازه دارد"
   translations:
     en: "(He|She) has a (shop|store)."
@@ -431,7 +431,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "او دانشجویی است."
-      tokens: [{surface: "او", lexeme: "u", readings: {persian-transcription: u}}, {surface: "دانشجویی", lexemes: [{lexeme: "daneshju", surface: "دانشجو", base: true}, {lexeme: "indef", surface: "یی"}], readings: {persian-transcription: dānešju-yi}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: دانشجویی, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: dānešju-yi}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: "[او] [یک] دانشجویی است\n[او] [یک] دانشجو است\n[او] دانشجوست"
   translations:
     en: "(He|She) is a student."

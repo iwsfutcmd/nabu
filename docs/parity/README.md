@@ -247,6 +247,19 @@ form signatures and story distractors, 8 errors, and left a classifier question 
   -ostan on main (shostan; jostan and rostan are literary), *va*, and shalvār's v before ā. A second host needs
   a rare verb or a new word for one spelling: left for the owner.
 
+**P, fa (#53, 2026-12-16).** A subject marks its verb's person and number (`phrase`: PRON drops, NOUN and PROPN do not;
+Yousef p. 178); docs/rules/fa-phrases.md and 36 vectors from packages/core/scripts/fa-phrases.ts (a copy of uz's).
+- Pronouns stored no Person or Number, so only او found a head: store them on the personal pronouns first.
+- fa has no singular zero on nouns, so a bare noun left Number open and the verb took 3pl. A phrase role's new `default`
+  (schema; core `phraseValue`, after the word's own) makes it singular; `realises` would override -hā's plural. A
+  default counts as no evidence for `findHeads`, as `realises` does, or every predicate noun becomes a second subject.
+- Inanimate plurals may take a singular verb (`unmarked: leave Number`, an `Animacy` lexical feature defaulting to Inan,
+  Anim stored on people and animals). Every person ending says a number, so core now tries the left feature's other
+  values when no lexeme leaves it without one (chg's number-less p3 still wins first).
+- Heads: `nabu heads` left the pronouns of two-verb sentences unsettled (21); a script stated each on the first verb
+  after it. State `n`/`head`/`rel` on the base lexeme of a token of several lexemes, never at token level (ignored
+  silently). `n` counts lexemes with zeros folded: let the compiler's message correct it.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

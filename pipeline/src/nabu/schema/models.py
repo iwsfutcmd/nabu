@@ -5547,7 +5547,7 @@ class Rewrite(BaseModel):
 
 class PhraseRole(BaseModel):
     """
-    A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), and what it brings onto the phrase it heads (`realises`, standing outside its own word's values).
+    A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).
     """
 
     model_config = ConfigDict(
@@ -5556,6 +5556,7 @@ class PhraseRole(BaseModel):
     )
     on: MergeOn | None = None
     realises: UdFeatures | None = None
+    default: UdFeatures | None = None
     notes: Annotated[
         dict[str, NotesAdditionalProperty] | None,
         Field(description="What a reviewer should know, by support language.", min_length=1),

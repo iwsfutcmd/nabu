@@ -106,8 +106,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این زن است، آن مرد است.
-      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: مرد,
-          lexeme: mard, readings: {persian-transcription: mard}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: این زن است آن مرد است
   translations:
     en: |-
@@ -219,7 +218,9 @@ sentences:
     fa-Arab/standard:
       text: او خسته است.
       tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: او خسته است
+      reverse: |-
+        او خسته است
+        خسته است
   translations:
     en: |-
       He is tired.
@@ -234,9 +235,10 @@ sentences:
   forms:
     fa-Arab/standard:
       text: نسرین زن است، او شاد است.
-      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: شاد,
-          lexeme: shad, readings: {persian-transcription: šād}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: نسرین زن است او شاد است
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        نسرین زن است او شاد است
+        نسرین زن است، شاد است
   translations:
     en: |-
       Nasrin is a woman, she is happy.
@@ -327,7 +329,7 @@ sentences:
     fa-Arab/standard:
       text: ایشان خسته هستند.
       tokens: [{surface: ایشان, lexeme: ishan, readings: {persian-transcription: išān}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
-      reverse: "ایشان خسته هستند\nآن\u200cها خسته هستند"
+      reverse: "ایشان خسته هستند\nآن\u200cها خسته هستند\nخسته هستند"
   translations:
     en: |-
       They are tired.
@@ -392,7 +394,9 @@ sentences:
     fa-Arab/standard:
       text: او خسته نیست.
       tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
-      reverse: او خسته نیست
+      reverse: |-
+        او خسته نیست
+        خسته نیست
   translations:
     en: |-
       He is not tired.
@@ -439,8 +443,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: ما خسته نیستیم، شاد هستیم.
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: نیستیم, lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: nístim}},
-        {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: hástim}}]
+      tokens: [{surface: ما, lexeme: ma, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: mā}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: نیستیم, lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true, n: 3}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: nístim}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: hástim}}]
       reverse: '[ما] خسته نیستیم شاد هستیم'
   translations:
     en: |-

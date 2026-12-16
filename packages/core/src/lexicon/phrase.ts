@@ -110,7 +110,8 @@ interface Host {
  * A phrase realised (ADR 0158 carried to phrases): every word, in the order given, with the lexemes it is written with.
  * `options` are each word's (blocking, pinned forms, forms that pin spellings only); `next` is set to the base of the word after it.
  * `leave` names, by word, features it marks that it leaves unmarked (its host's `unmarked`: `phraseVariants`): the
- * lexemes that bring them are taken away and not found again.
+ * lexemes that bring them are taken away and not found again; where none leaves the feature without a value, the
+ * feature's other values are tried (fa: a singular verb beside an inanimate plural).
  */
 export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}, leave: ReadonlyMap<number, ReadonlySet<string>> = new Map()): Result<readonly PhraseRealisedWord[], PhraseError> => {
   const byN = new Map(words.map((w) => [w.n, w]));
@@ -148,7 +149,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
   };
 
   // A feature's value for the phrase `n` heads, but for what `exclude` brings: what a word or a lexeme brings onto it,
-  // else what its head's part of speech realises onto it, else its head word's own.
+  // else what its head's part of speech realises onto it, else its head word's own, else its part of speech's `default`.
   const phraseValue = (n: number, feature: string, exclude?: number): Result<Derived | { readonly value?: string; readonly by?: undefined }, PhraseError> => {
     const key = `${n}:${feature}:${exclude ?? ""}`;
     if (busy.has(key)) return err({ kind: "cycle", n });
@@ -186,7 +187,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       const realised = base.value.pos === undefined ? undefined : roles[base.value.pos]?.realises?.[feature];
       if (realised !== undefined) return ok({ feature, value: realised, by: "realises" });
       const own = word.value.realisation.feats?.[feature];
-      return ok(own === undefined ? {} : { value: own });
+      if (own !== undefined) return ok({ value: own });
+      const fallback = base.value.pos === undefined ? undefined : roles[base.value.pos]?.default?.[feature];
+      return ok(fallback === undefined ? {} : { feature, value: fallback, by: "realises" });
     } finally {
       busy.delete(key);
     }
@@ -405,6 +408,21 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       for (const m of subset) cell[m.feature] = m.value;
       return [{ subset, cell, open: [] as readonly string[] }, ...(marking && open.length > 0 ? [{ subset, cell, open }] : [])];
     });
+    // Where no lexeme leaves a feature its dependents leave unmarked without a value (fa: every person ending says a
+    // number), it takes the feature's other values instead: کتاب‌ها هست for کتاب‌ها هستند (Yousef p. 178).
+    if (marking && left !== undefined) {
+      const others = marked.filter((m) => left.has(m.feature));
+      const kept0 = marked.filter((m) => !left.has(m.feature));
+      for (const m of others) {
+        for (const value of lang.declared.features?.[m.feature] ?? []) {
+          if (value === m.value) continue;
+          const cell: Record<string, string> = { ...cellOf };
+          for (const k of kept0) cell[k.feature] = k.value;
+          cell[m.feature] = value;
+          attempts.push({ subset: [...kept0, { ...m, value }], cell, open: [] });
+        }
+      }
+    }
     for (const { subset, cell, open: leaves } of attempts) {
       const found = mergeFor(lang, baseEntry.id, cell, { ...options, open: leaves });
       if (found === undefined) {
@@ -439,7 +457,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
   const phraseFeatures = new Set<string>();
   for (const role of Object.values(roles)) {
     for (const c of role.on === undefined ? [] : [role.on, ...(role.on.or ?? [])]) for (const f of c.brings ?? []) phraseFeatures.add(f);
-    for (const f of Object.keys(role.realises ?? {})) phraseFeatures.add(f);
+    for (const f of Object.keys({ ...role.realises, ...role.default })) phraseFeatures.add(f);
   }
   for (const l of lang.lexemes.values()) for (const f of l.on?.brings ?? []) phraseFeatures.add(f);
 

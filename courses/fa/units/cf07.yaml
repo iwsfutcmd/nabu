@@ -72,8 +72,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: کاوه کلید ندارد.
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: ندارد, lexemes: [{lexeme: neg, surface: ن}, {lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg,
-              surface: د}], readings: {persian-transcription: ná-dārad}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: ندارد, lexemes: [{lexeme: neg, surface: ن}, {lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: ná-dārad}}]
       reverse: کاوه کلید ندارد
   translations:
     en: |-
@@ -119,8 +118,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من می\u200cخواهم یک نامه بنویسم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: یک,
-          lexeme: yek, readings: {persian-transcription: yek}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-nevisam}}]
+      tokens: [{surface: من, lexeme: man, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-nevisam}}]
       reverse: "[من] می\u200cخواهم یک نامه بنویسم\n[من] می\u200cخواهم نامه بنویسم"
   translations:
     en: I want to write a letter.
@@ -147,8 +145,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "نسرین می\u200cخواهد بداند."
-      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}},
-        {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bé-dānad}}]
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}}, {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bé-dānad}}]
       reverse: "نسرین می\u200cخواهد بداند"
   translations:
     en: Nasrin wants to know.
@@ -160,8 +157,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "ما می\u200cخواهیم از کاوه بپرسیم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: از,
-          lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بپرسیم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-porsim}}]
+      tokens: [{surface: ما, lexeme: ma, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 3}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بپرسیم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-porsim}}]
       reverse: "[ما] می\u200cخواهیم از کاوه بپرسیم"
   translations:
     en: We want to ask Kaveh.
@@ -173,8 +169,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من نمی\u200cخواهم بدانم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "نمی\u200cخواهم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg,
-              surface: م}], readings: {persian-transcription: né-mi-xāham}}, {surface: بدانم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-dānam}}]
+      tokens: [{surface: من, lexeme: man, n: 1, head: 4, rel: nsubj, readings: {persian-transcription: man}}, {surface: "نمی\u200cخواهم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 4}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: né-mi-xāham}}, {surface: بدانم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-dānam}}]
       reverse: "[من] نمی\u200cخواهم بدانم"
   translations:
     en: |-
@@ -188,8 +183,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من می\u200cتوانم بپرسم؟"
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cتوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-tavānam}}, {surface: بپرسم,
-          lexemes: [{lexeme: subj, surface: ب}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-porsam}}]
+      tokens: [{surface: من, lexeme: man, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: man}}, {surface: "می\u200cتوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-tavānam}}, {surface: بپرسم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-porsam}}]
       reverse: "[من] می\u200cتوانم بپرسم"
   translations:
     en: |-
@@ -205,8 +199,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "تو می\u200cتوانی به او بگویی؟"
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cتوانی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-tavāni}}, {surface: به,
-          lexeme: be, readings: {persian-transcription: be}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: بگویی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-guyi}}]
+      tokens: [{surface: تو, lexeme: to, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: to}}, {surface: "می\u200cتوانی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-tavāni}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: بگویی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-guyi}}]
       reverse: "[تو] می\u200cتوانی به او بگویی"
   translations:
     en: |-
@@ -220,9 +213,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "نسرین نمی\u200cتواند نامه بنویسد."
-      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "نمی\u200cتواند", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-tavānad}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسد, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg,
-              surface: د}], readings: {persian-transcription: bé-nevisad}}]
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "نمی\u200cتواند", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-tavānad}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسد, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bé-nevisad}}]
       reverse: "نسرین نمی\u200cتواند نامه بنویسد"
   translations:
     en: |-
@@ -304,7 +295,9 @@ sentences:
       text: شاید او بداند.
       tokens: [{surface: شاید, lexeme: shayad, readings: {persian-transcription: šāyad}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg,
               surface: د}], readings: {persian-transcription: bé-dānad}}]
-      reverse: شاید او بداند
+      reverse: |-
+        شاید او بداند
+        شاید بداند
   translations:
     en: |-
       Maybe he knows.

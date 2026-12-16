@@ -23,6 +23,10 @@ requires:
 # A verb's lexical form is its infinitive, which its tense's stem rules below take apart: every cell, the citation's
 # too, is the rules' (the tense comes from a merged zero, so the base chooses nothing itself).
 stemmed: [VERB, AUX]
+# A noun's animacy (Yousef p. 178: an animate plural subject takes a plural verb): stored on the animate ones,
+# inanimate by default. REVIEW.
+lexical:
+  NOUN: [Animacy]
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
 # every bound lexeme, and the words the owner counts with them (2026-11-29: have, want, can, must; the light verbs;
 # the pronominal adverbs; every numeral). docs/rules/fa-closed.md lists them with Yousef's (2018) pages. REVIEW.
@@ -33,6 +37,7 @@ closed:
   # them yet, so the closed-first track leaves them out until one does (as es leaves out vosotros).
   except: ['lexeme:obj-1pl', 'lexeme:obj-1sg', 'lexeme:obj-2pl', 'lexeme:obj-2sg', 'lexeme:obj-3pl', 'lexeme:obj-3sg']
 features:
+  Animacy: [Anim, Inan]
   Aspect: [Imp]
   Definite: [Ind]
   Degree: [Cmp, Sup]
@@ -58,6 +63,41 @@ features:
   # language-specific feature, as UD's Variant is elsewhere (Czech short and long forms).
   Variant: [Long, Short]
   VerbForm: [Fin, Inf, Part]
+defaults:
+- {id: noun-inanimate, when: {pos: NOUN}, gives: {Animacy: Inan}}
+# The phrase merge (ADR 0158 carried to phrases; docs/rules/fa-phrases.md), drafted 2026-12-16 (#53), every ruling
+# REVIEW. A subject stands before its verb or copula and marks its person and number there (Yousef 2018 section 11.4,
+# p. 178); a subject pronoun may be left out, since the ending says its person. An inanimate plural subject may take a
+# singular verb (Yousef p. 178: preferred, a plural not wrong); an animate one may not.
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX, NOUN, PROPN, ADJ, ADV, PRON, NUM]
+      marks: {Person: Person, Number: Number}
+      drop: true
+    notes: {en: 'A subject pronoun stands before its verb and marks its person and number there: من رفتم، ما رفتیم، آن‌ها رفتند. It may be left out (رفتم), since the ending says its person (Yousef p. 178).'}
+  NOUN:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX, NOUN, PROPN, ADJ, ADV, PRON, NUM]
+      marks: {Person: Person, Number: Number}
+      unmarked:
+      - {leave: [Number], where: {Animacy: Inan, Number: Plur}, beside: true}
+    realises: {Person: '3'}
+    default: {Number: Sing}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person and its number on its verb (بچه‌ها آمدند); with no plural ending it is singular (بچه آمد). An inanimate plural may take a singular verb (کتاب‌ها روی میز است), which Yousef (p. 178) calls the preferred one; a plural verb is not wrong.'}
+  PROPN:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX, NOUN, PROPN, ADJ, ADV, PRON, NUM]
+      marks: {Person: Person, Number: Number}
+    realises: {Person: '3'}
+    default: {Number: Sing}
+    notes: {en: 'A name, as a noun: علی آمد.'}
 rules:
 - {id: 'rule:past', gloss: {en: 'the simple past: past stem + ending (رفتم, I went)'}, notes: {en: 'Each verb has a past stem: رفت- (go), آمد- (come), خورد- (eat), کرد- (do), خرید- (buy), دید- (see). He/she has no ending: رفت, he went. The negative adds na-: نرفتم.'}, was: 'construction:past'}
 - {id: 'rule:subjunctive', gloss: {en: 'the subjunctive: be- + present stem + ending after ''want'' and ''can'''}, notes: {en: "می\u200cخواهم یک کتاب بخرم: I want to buy a book. می\u200cتوانم ببینم؟ Can I see?"}, was: 'construction:subjunctive'}
