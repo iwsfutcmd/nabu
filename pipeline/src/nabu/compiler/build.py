@@ -1488,6 +1488,14 @@ def _token_sites(ctx: Ctx, units: list[Unit]) -> list[lexical_forms.Site]:
                     ctx.merged.get(id(t)),
                     readings,
                     following_text,
+                    tuple(
+                        (
+                            None if p.get("n") is None else int(p["n"]),
+                            None if p.get("head") is None else int(p["head"]),
+                            None if p.get("rel") is None else str(p["rel"]),
+                        )
+                        for p in parts
+                    ),
                 )
             )
 

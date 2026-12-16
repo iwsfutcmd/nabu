@@ -59,8 +59,9 @@ def _forms(sites: Iterable[Site], orth: str) -> list[list[Site]]:
     return out
 
 
-def word_of(n: int, site: Site) -> dict[str, Any]:
-    """A site as core-cli's phrase word: its lexemes as the realiser takes them."""
+def word_of(n: int, site: Site, stated: tuple[int, str] | None = None) -> dict[str, Any]:
+    """A site as core-cli's phrase word: its lexemes as the realiser takes them, and the head (a
+    word's number) and relation its source states, if any."""
     lexemes = [
         {
             "lexeme": str(w["lexeme"]),
@@ -69,7 +70,25 @@ def word_of(n: int, site: Site) -> dict[str, Any]:
         }
         for w in (site.merged or site.written)
     ]
-    return {"n": n, "lexemes": lexemes}
+    return {
+        "n": n,
+        "lexemes": lexemes,
+        **({} if stated is None else {"head": stated[0], "rel": stated[1]}),
+    }
+
+
+def stated_heads(sites: list[Site]) -> dict[int, tuple[int, str]]:
+    """The heads a form's source states, by word: a lexeme's `head` names another lexeme's `n`,
+    which is in some word of the form (each word numbered from 1, as `word_of`)."""
+    word_of_lexeme = {
+        n: w for w, site in enumerate(sites, 1) for n, _, _ in site.relations if n is not None
+    }
+    out: dict[int, tuple[int, str]] = {}
+    for w, site in enumerate(sites, 1):
+        for _, head, rel in site.relations:
+            if head is not None and rel is not None and head in word_of_lexeme:
+                out[w] = (word_of_lexeme[head], rel)
+    return out
 
 
 def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
@@ -83,7 +102,7 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
         {
             "op": "find-heads",
             **source,
-            "words": [word_of(n, s) for n, s in enumerate(sites, 1)],
+            "words": [word_of(n, s, stated_heads(sites).get(n)) for n, s in enumerate(sites, 1)],
             "spellings": False,
         }
         for sites in forms
@@ -98,6 +117,9 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
             continue
         heads = result["value"]
         found = [Relation(int(f["n"]), int(f["head"]), str(f["rel"])) for f in heads["found"]]
+        # A head the source states is a relation of the form too (core keeps it as stated).
+        found += [Relation(n, h, rel) for n, (h, rel) in stated_heads(sites).items()]
+        found.sort(key=lambda r: r.n)
         unsettled = [
             (
                 int(u["n"]),

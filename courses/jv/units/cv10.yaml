@@ -508,12 +508,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦢꦸꦮꦺ\u200bꦧꦸꦏꦸ\u200bꦲꦏꦺꦃ꧉"
-      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦢꦸꦮꦺ, lexeme: duwe, readings: {pujl: duwé}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦲꦏꦺꦃ, lexeme: akeh,
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, n: 1, head: 2, rel: nsubj, readings: {pujl: aku}}, {surface: ꦢꦸꦮꦺ, lexeme: duwe, n: 2, readings: {pujl: duwé}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦲꦏꦺꦃ, lexeme: akeh,
           readings: {pujl: akèh}}]
       reverse: "ꦲꦏꦸ\u200bꦢꦸꦮꦺ\u200bꦧꦸꦏꦸ\u200bꦲꦏꦺꦃ꧉"
     jv-Latn/pujl:
       text: Aku duwé buku akèh.
-      tokens: [{surface: Aku, lexeme: aku}, {surface: duwé, lexeme: duwe}, {surface: buku, lexeme: buku}, {surface: akèh, lexeme: akeh}]
+      tokens: [{surface: Aku, lexeme: aku, n: 1, head: 2, rel: nsubj}, {surface: duwé, lexeme: duwe, n: 2}, {surface: buku, lexeme: buku}, {surface: akèh, lexeme: akeh}]
       reverse: Aku duwé buku akèh.
   translations:
     en: I have (a lot of|lots of|many) books.
@@ -526,12 +526,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦏꦸꦭ\u200bꦒꦝꦃ\u200bꦧꦸꦏꦸ\u200bꦏꦛꦃ꧉"
-      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦒꦝꦃ, lexeme: gadhah, readings: {pujl: gadhah}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦏꦛꦃ, lexeme: kathah,
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, n: 1, head: 2, rel: nsubj, readings: {pujl: kula}}, {surface: ꦒꦝꦃ, lexeme: gadhah, n: 2, readings: {pujl: gadhah}}, {surface: ꦧꦸꦏꦸ, lexeme: buku, readings: {pujl: buku}}, {surface: ꦏꦛꦃ, lexeme: kathah,
           readings: {pujl: kathah}}]
       reverse: "ꦏꦸꦭ\u200bꦒꦝꦃ\u200bꦧꦸꦏꦸ\u200bꦏꦛꦃ꧉"
     jv-Latn/pujl:
       text: Kula gadhah buku kathah.
-      tokens: [{surface: Kula, lexeme: kula}, {surface: gadhah, lexeme: gadhah}, {surface: buku, lexeme: buku}, {surface: kathah, lexeme: kathah}]
+      tokens: [{surface: Kula, lexeme: kula, n: 1, head: 2, rel: nsubj}, {surface: gadhah, lexeme: gadhah, n: 2}, {surface: buku, lexeme: buku}, {surface: kathah, lexeme: kathah}]
       reverse: Kula gadhah buku kathah.
   translations:
     en: I have (a lot of|lots of|many) books.
@@ -688,12 +688,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦲꦏꦸ\u200bꦲꦢꦸꦱ꧀\u200c\u200bꦧꦤ꧀ꦗꦸꦂ\u200bꦩꦔꦤ꧀꧈"
-      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: "ꦲꦢꦸꦱ꧀\u200c", lexeme: adus, readings: {pujl: adus}}, {surface: ꦧꦤ꧀ꦗꦸꦂ, lexeme: banjur, readings: {pujl: banjur}}, {surface: ꦩꦔꦤ꧀,
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, n: 1, head: 2, rel: nsubj, readings: {pujl: aku}}, {surface: "ꦲꦢꦸꦱ꧀\u200c", lexeme: adus, n: 2, readings: {pujl: adus}}, {surface: ꦧꦤ꧀ꦗꦸꦂ, lexeme: banjur, readings: {pujl: banjur}}, {surface: ꦩꦔꦤ꧀,
           lexemes: [{lexeme: av}, {lexeme: mangan, base: true}], readings: {pujl: mangan}}]
       reverse: "ꦲꦏꦸ\u200bꦲꦢꦸꦱ꧀\u200c\u200bꦧꦤ꧀ꦗꦸꦂ\u200bꦩꦔꦤ꧀꧈"
     jv-Latn/pujl:
       text: Aku adus, banjur mangan.
-      tokens: [{surface: Aku, lexeme: aku}, {surface: adus, lexeme: adus}, {surface: banjur, lexeme: banjur}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}]
+      tokens: [{surface: Aku, lexeme: aku, n: 1, head: 2, rel: nsubj}, {surface: adus, lexeme: adus, n: 2}, {surface: banjur, lexeme: banjur}, {surface: mangan, lexemes: [{lexeme: av}, {lexeme: mangan, base: true}]}]
       reverse: Aku adus, banjur mangan.
   translations:
     en: I (have a bath|bathe|take a bath|have a wash), (then|and then) (I eat|eat|I have something to eat).
@@ -706,12 +706,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦏꦸꦭ\u200bꦲꦢꦸꦱ꧀\u200c\u200bꦭꦗꦼꦁ\u200bꦤꦼꦝ꧉"
-      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: "ꦲꦢꦸꦱ꧀\u200c", lexeme: adus, readings: {pujl: adus}}, {surface: ꦭꦗꦼꦁ, lexeme: lajeng, readings: {pujl: lajeng}}, {surface: ꦤꦼꦝ,
+      tokens: [{surface: ꦏꦸꦭ, lexeme: kula, n: 1, head: 2, rel: nsubj, readings: {pujl: kula}}, {surface: "ꦲꦢꦸꦱ꧀\u200c", lexeme: adus, n: 2, readings: {pujl: adus}}, {surface: ꦭꦗꦼꦁ, lexeme: lajeng, readings: {pujl: lajeng}}, {surface: ꦤꦼꦝ,
           lexemes: [{lexeme: av}, {lexeme: nedha, base: true}], readings: {pujl: nedha}}]
       reverse: "ꦏꦸꦭ\u200bꦲꦢꦸꦱ꧀\u200c\u200bꦭꦗꦼꦁ\u200bꦤꦼꦝ꧉"
     jv-Latn/pujl:
       text: Kula adus, lajeng nedha.
-      tokens: [{surface: Kula, lexeme: kula}, {surface: adus, lexeme: adus}, {surface: lajeng, lexeme: lajeng}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}]
+      tokens: [{surface: Kula, lexeme: kula, n: 1, head: 2, rel: nsubj}, {surface: adus, lexeme: adus, n: 2}, {surface: lajeng, lexeme: lajeng}, {surface: nedha, lexemes: [{lexeme: av}, {lexeme: nedha, base: true}]}]
       reverse: Kula adus, lajeng nedha.
   translations:
     en: I (have a bath|bathe|take a bath|have a wash), (then|and then) (I eat|eat|I have something to eat).
@@ -759,12 +759,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦔꦶ꧈ ꦭꦗꦼꦁ\u200bꦲꦢꦸꦱ꧀꧈"
-      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, readings: {pujl: kula}}, {surface: ꦠꦔꦶ, lexeme: tangi, readings: {pujl: tangi}}, {surface: ꦭꦗꦼꦁ, lexeme: lajeng,
+      tokens: [{surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}, {surface: ꦏꦸꦭ, lexeme: kula, n: 2, head: 3, rel: nsubj, readings: {pujl: kula}}, {surface: ꦠꦔꦶ, lexeme: tangi, n: 3, readings: {pujl: tangi}}, {surface: ꦭꦗꦼꦁ, lexeme: lajeng,
           readings: {pujl: lajeng}}, {surface: ꦲꦢꦸꦱ꧀, lexeme: adus, readings: {pujl: adus}}]
       reverse: "ꦧꦥꦏ꧀\u200bꦏꦸꦭ\u200bꦠꦔꦶ꧈ ꦭꦗꦼꦁ\u200bꦲꦢꦸꦱ꧀꧈"
     jv-Latn/pujl:
       text: Bapak kula tangi, lajeng adus.
-      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula}, {surface: tangi, lexeme: tangi}, {surface: lajeng, lexeme: lajeng}, {surface: adus, lexeme: adus}]
+      tokens: [{surface: Bapak, lexeme: bapak}, {surface: kula, lexeme: kula, n: 2, head: 3, rel: nsubj}, {surface: tangi, lexeme: tangi, n: 3}, {surface: lajeng, lexeme: lajeng}, {surface: adus, lexeme: adus}]
       reverse: Bapak kula tangi, lajeng adus.
   translations:
     en: My (father|dad) (gets|wakes) up, (then|and then) (he has|has|he takes|takes) a bath.
@@ -917,12 +917,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦱꦥ\u200bꦱꦶꦁ\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦏꦺꦴꦤꦺꦴ꧉"
-      tokens: [{surface: ꦱꦥ, lexeme: sapa, readings: {pujl: sapa}}, {surface: ꦱꦶꦁ, lexeme: sing, readings: {pujl: sing}}, {surface: ꦲꦤ, lexeme: ana, readings: {pujl: ana}}, {surface: ꦲꦶꦁ, lexeme: ing, readings: {
+      tokens: [{surface: ꦱꦥ, lexeme: sapa, readings: {pujl: sapa}}, {surface: ꦱꦶꦁ, lexeme: sing, n: 2, head: 3, rel: nsubj, readings: {pujl: sing}}, {surface: ꦲꦤ, lexeme: ana, n: 3, readings: {pujl: ana}}, {surface: ꦲꦶꦁ, lexeme: ing, readings: {
             pujl: ing}}, {surface: ꦏꦺꦴꦤꦺꦴ, lexeme: kono, readings: {pujl: kono}}]
       reverse: "ꦱꦥ\u200bꦱꦶꦁ\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦏꦺꦴꦤꦺꦴ꧉\nꦱꦥ\u200bꦱꦶꦁ\u200bꦲꦶꦁ\u200bꦏꦺꦴꦤꦺꦴ꧉\nꦱꦥ\u200bꦱꦶꦁ\u200bꦲꦶꦁ\u200bꦏꦤ꧉\nꦱꦥ\u200bꦱꦶꦁ\u200bꦲꦤ\u200bꦲꦶꦁ\u200bꦏꦤ꧉"
     jv-Latn/pujl:
       text: Sapa sing ana ing kono?
-      tokens: [{surface: Sapa, lexeme: sapa}, {surface: sing, lexeme: sing}, {surface: ana, lexeme: ana}, {surface: ing, lexeme: ing}, {surface: kono, lexeme: kono}]
+      tokens: [{surface: Sapa, lexeme: sapa}, {surface: sing, lexeme: sing, n: 2, head: 3, rel: nsubj}, {surface: ana, lexeme: ana, n: 3}, {surface: ing, lexeme: ing}, {surface: kono, lexeme: kono}]
       reverse: |-
         Sapa sing ana ing kono?
         Sapa sing ing kono?
@@ -939,12 +939,12 @@ sentences:
   forms:
     jv-Java/simplified:
       text: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁꦏꦁ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦔꦿꦶꦏꦸ꧉"
-      tokens: [{surface: ꦱꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: sinten, readings: {pujl: sinten}}, {surface: ꦲꦶꦁꦏꦁ, lexeme: ingkang, readings: {pujl: ingkang}}, {surface: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀, lexeme: wonten, readings: {pujl: wonten}},
+      tokens: [{surface: ꦱꦶꦤ꧀ꦠꦼꦤ꧀, lexeme: sinten, readings: {pujl: sinten}}, {surface: ꦲꦶꦁꦏꦁ, lexeme: ingkang, n: 2, head: 3, rel: nsubj, readings: {pujl: ingkang}}, {surface: ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀, lexeme: wonten, n: 3, readings: {pujl: wonten}},
         {surface: ꦲꦶꦁ, lexeme: ing, readings: {pujl: ing}}, {surface: ꦔꦿꦶꦏꦸ, lexeme: ngriku, readings: {pujl: ngriku}}]
       reverse: "ꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁꦏꦁ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦔꦿꦶꦏꦸ꧉\nꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁꦏꦁ\u200bꦲꦶꦁ\u200bꦔꦿꦶꦏꦸ꧉\nꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁꦏꦁ\u200bꦲꦶꦁ\u200bꦔꦿꦶꦏ꧉\nꦱꦶꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁꦏꦁ\u200bꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀\u200bꦲꦶꦁ\u200bꦔꦿꦶꦏ꧉"
     jv-Latn/pujl:
       text: Sinten ingkang wonten ing ngriku?
-      tokens: [{surface: Sinten, lexeme: sinten}, {surface: ingkang, lexeme: ingkang}, {surface: wonten, lexeme: wonten}, {surface: ing, lexeme: ing}, {surface: ngriku, lexeme: ngriku}]
+      tokens: [{surface: Sinten, lexeme: sinten}, {surface: ingkang, lexeme: ingkang, n: 2, head: 3, rel: nsubj}, {surface: wonten, lexeme: wonten, n: 3}, {surface: ing, lexeme: ing}, {surface: ngriku, lexeme: ngriku}]
       reverse: |-
         Sinten ingkang wonten ing ngriku?
         Sinten ingkang ing ngriku?
@@ -1338,11 +1338,11 @@ stories:
       forms:
         jv-Java/simplified:
           text: "ꦲꦏꦸ\u200bꦲꦺꦴꦫ\u200bꦢꦸꦮꦺ\u200bꦮꦼꦏ꧀ꦠꦸ꧉ ꦲꦏꦸ\u200bꦲꦶꦱꦶꦃ\u200bꦱꦶꦤꦲꦸ꧉"
-          tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦢꦸꦮꦺ, lexeme: duwe, readings: {pujl: duwé}}, {surface: ꦮꦼꦏ꧀ꦠꦸ, lexeme: wektu,
+          tokens: [{surface: ꦲꦏꦸ, lexeme: aku, n: 1, head: 3, rel: nsubj, readings: {pujl: aku}}, {surface: ꦲꦺꦴꦫ, lexeme: ora, readings: {pujl: ora}}, {surface: ꦢꦸꦮꦺ, lexeme: duwe, n: 3, readings: {pujl: duwé}}, {surface: ꦮꦼꦏ꧀ꦠꦸ, lexeme: wektu,
               readings: {pujl: wektu}}, {surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦶꦱꦶꦃ, lexeme: isih, readings: {pujl: isih}}, {surface: ꦱꦶꦤꦲꦸ, lexeme: sinau, readings: {pujl: sinau}}]
         jv-Latn/pujl:
           text: Aku ora duwé wektu. Aku isih sinau.
-          tokens: [{surface: Aku, lexeme: aku}, {surface: ora, lexeme: ora}, {surface: duwé, lexeme: duwe}, {surface: wektu, lexeme: wektu}, {surface: Aku, lexeme: aku}, {surface: isih, lexeme: isih}, {
+          tokens: [{surface: Aku, lexeme: aku, n: 1, head: 3, rel: nsubj}, {surface: ora, lexeme: ora}, {surface: duwé, lexeme: duwe, n: 3}, {surface: wektu, lexeme: wektu}, {surface: Aku, lexeme: aku}, {surface: isih, lexeme: isih}, {
               surface: sinau, lexeme: sinau}]
       translations:
         en: I don't have time. I'm still studying.
@@ -1374,11 +1374,11 @@ stories:
       forms:
         jv-Java/simplified:
           text: "ꦲꦏꦸ\u200bꦲꦸꦒ\u200bꦲꦉꦥ꧀\u200bꦠꦸꦏꦸ\u200bꦏ꧀ꦭꦩ꧀ꦧꦶ\u200bꦲꦚꦂ꧉"
-          tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦲꦸꦒ, lexeme: uga, readings: {pujl: uga}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦠꦸꦏꦸ, lexemes: [
-                {lexeme: av}, {lexeme: tuku, base: true}], readings: {pujl: tuku}}, {surface: ꦏ꧀ꦭꦩ꧀ꦧꦶ, lexeme: klambi, readings: {pujl: klambi}}, {surface: ꦲꦚꦂ, lexeme: anyar, readings: {pujl: anyar}}]
+          tokens: [{surface: ꦲꦏꦸ, lexeme: aku, n: 1, head: 5, rel: nsubj, readings: {pujl: aku}}, {surface: ꦲꦸꦒ, lexeme: uga, readings: {pujl: uga}}, {surface: ꦲꦉꦥ꧀, lexeme: arep, readings: {pujl: arep}}, {surface: ꦠꦸꦏꦸ, lexemes: [
+                {lexeme: av}, {lexeme: tuku, base: true, n: 5}], readings: {pujl: tuku}}, {surface: ꦏ꧀ꦭꦩ꧀ꦧꦶ, lexeme: klambi, readings: {pujl: klambi}}, {surface: ꦲꦚꦂ, lexeme: anyar, readings: {pujl: anyar}}]
         jv-Latn/pujl:
           text: Aku uga arep tuku klambi anyar.
-          tokens: [{surface: Aku, lexeme: aku}, {surface: uga, lexeme: uga}, {surface: arep, lexeme: arep}, {surface: tuku, lexemes: [{lexeme: av}, {lexeme: tuku, base: true}]}, {surface: klambi, lexeme: klambi},
+          tokens: [{surface: Aku, lexeme: aku, n: 1, head: 5, rel: nsubj}, {surface: uga, lexeme: uga}, {surface: arep, lexeme: arep}, {surface: tuku, lexemes: [{lexeme: av}, {lexeme: tuku, base: true, n: 5}]}, {surface: klambi, lexeme: klambi},
             {surface: anyar, lexeme: anyar}]
       translations:
         en: I want to buy a new shirt too.
