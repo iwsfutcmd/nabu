@@ -28,10 +28,10 @@ where its English does, else `.`. Tags: `addressee=sg`, `speaker=f`, `address=po
 
 How a sentence is written (`assemble`): words joined by the profile's `wordMark` or its
 `writing.space` (a space unless it says otherwise), a written mark followed by that space, a
-word joined to the next by the profile's `writing.joins`, the first word (and each after `. ? !`) capitalised where the profile states a case locale (ICU's
-upper case in that locale; a word the course writes in the right case is copied as written). The
-reverse set is the text and each other wording, final punctuation left off, as the composer
-writes one.
+word joined to the next by the profile's `writing.joins`, the first word (and each after
+`. ? !`) capitalised where the profile states a case locale (ICU's upper case in that locale; a
+word the course writes in the right case is copied as written). The reverse set is the text and
+each other wording, final punctuation left off, as the composer writes one.
 """
 
 from __future__ import annotations
