@@ -388,3 +388,31 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cf05.25
+  node: fa.cf05.like
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این جعبه چقدر است؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: چقدر, lexeme: cheghadr, readings: {persian-transcription: čeqadr}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این جعبه چقدر است
+  translations:
+    en: How much is this box?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf05.26
+  node: fa.cf05.like
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: جعبه اینجاست.
+      tokens: [{surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {
+            persian-transcription: injāst}}]
+      reverse: جعبه اینجاست
+  translations:
+    en: The box is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft

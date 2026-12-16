@@ -78,6 +78,29 @@ EXPECTED_WARNINGS = {
         ("enrich.reading-mismatch", "呢架"),
         ("enrich.reading-mismatch", "呢間"),
     },
+    "fa": {
+        # Gate targets no gate can test yet (#55): no word the course has takes them on a host its
+        # lessons do not already give them (-ān after ā, the glide y, be-/na- before a vowel, the
+        # present stems of -āndan, -āštan, -dan, -estan, -idan on closed-first). New verbs would;
+        # which ones is the owner's choice.
+        ("gate.missing", "lexeme:pl-an|after.endsIn=.\u0627 (main)"),
+        ("gate.missing", "lexeme:pl-an|after.endsIn=.\u0627 (closed-first)"),
+        ("gate.missing", "rule:fa-glide|y (main)"),
+        ("gate.missing", "rule:fa-glide|y (closed-first)"),
+        ("gate.missing", "rule:fa-prefix-y|be (main)"),
+        ("gate.missing", "rule:fa-prefix-y|be (closed-first)"),
+        ("gate.missing", "rule:fa-prefix-y|na (main)"),
+        ("gate.missing", "rule:fa-prefix-y|na (closed-first)"),
+        ("gate.missing", "rule:fa-present-andan|stem (main)"),
+        ("gate.missing", "rule:fa-present-andan|stem (closed-first)"),
+        ("gate.missing", "rule:fa-present-class|asht (main)"),
+        ("gate.missing", "rule:fa-present-class|asht (closed-first)"),
+        ("gate.missing", "rule:fa-present-class|dan (main)"),
+        ("gate.missing", "rule:fa-present-class|dan (closed-first)"),
+        ("gate.missing", "rule:fa-present-estan|stem (main)"),
+        ("gate.missing", "rule:fa-present-estan|stem (closed-first)"),
+        ("gate.missing", "rule:fa-present-idan|stem (closed-first)"),
+    },
     "chg": {
         # For the course's author: yer/yär, yol/yul, suyi/süyi, šahargä/šaharǧa, tizigä.
         ("reading.inconsistent-pending", "یر"),
@@ -148,7 +171,11 @@ def base_of(token: dict[str, Any]) -> str | None:
 
 
 def surface(diag_message: str) -> str:
-    return diag_message.split("'")[1]
+    """What a warning is about: its first quoted text, else what precedes its first ": " (a gate
+    target and its track)."""
+    if "'" in diag_message:
+        return diag_message.split("'")[1]
+    return diag_message.split(": ", 1)[0]
 
 
 @pytest.mark.parametrize("course", sorted(TOOLS))

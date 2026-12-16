@@ -7,7 +7,7 @@ title:
 cefr: A2
 nodes:
 - {id: fa.past.was, kind: lesson, introduces: ['lexeme:dirooz', 'rule:past', 'lexeme:past']}
-- {id: fa.past.did, kind: lesson, introduces: ['lexeme:film', 'lexeme:dishab', 'lexeme:gozashte']}
+- {id: fa.past.did, kind: lesson, introduces: ['lexeme:film', 'lexeme:dishab', 'lexeme:gozashte', 'lexeme:pursidan']}
 - {id: fa.past.weather, kind: lesson, introduces: ['lexeme:hava', 'lexeme:garm', 'lexeme:aftabi', 'lexeme:baran', 'lexeme:barf', 'lexeme:abri']}
 - {id: fa.past.seasons, kind: lesson, introduces: ['lexeme:bahar', 'lexeme:fasl', 'lexeme:tabestan', 'lexeme:zemestan', 'lexeme:paeez', 'lexeme:nowruz']}
 - {id: fa.past.trip, kind: lesson, introduces: ['lexeme:shomal', 'lexeme:darya', 'lexeme:aks', 'lexeme:gereftan', 'lexeme:yad-gereftan']}
@@ -623,6 +623,2386 @@ sentences:
       reverse: "بچه\u200cها این فیلم را دیده\u200cاند"
   translations:
     en: "The (children|kids) have seen this (film|movie)."
+- id: s.past.37
+  node: fa.past.did
+  forms:
+    fa-Arab/standard:
+      text: من از معلم پرسیدم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: پرسیدم, lexemes: [{lexeme: pursidan, surface: پرسید, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: porsídam}}]
+      reverse: "[من] از معلم پرسیدم"
+  translations:
+    en: I asked the teacher.
+  provenance:
+    author: llm:claude@fa-lessons-v1
+    status: draft
+- id: s.past.38
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما با اتوبوس رفتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: اتوبوس, lexeme: otobus, readings: {persian-transcription: otobus}},
+        {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: |-
+        ما با اتوبوس رفتیم
+        با اتوبوس رفتیم
+  translations:
+    en: We went by bus.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.39
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما به پارک رفتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: پارک, lexeme: park, readings: {persian-transcription: pārk}},
+        {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: |-
+        ما به پارک رفتیم
+        به پارک رفتیم
+  translations:
+    en: We went to the park.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.40
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما به بانک رفتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: بانک, lexeme: bank, readings: {persian-transcription: bānk}},
+        {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: |-
+        ما به بانک رفتیم
+        به بانک رفتیم
+  translations:
+    en: We went to the bank.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.41
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما به مدرسه رفتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: مدرسه, lexeme: madrese, readings: {persian-transcription: madrese}},
+        {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: |-
+        ما به مدرسه رفتیم
+        به مدرسه رفتیم
+  translations:
+    en: We went to the school.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.42
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما به رستوران رفتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: رستوران, lexeme: restoran, readings: {persian-transcription: restorān}},
+        {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: |-
+        ما به رستوران رفتیم
+        به رستوران رفتیم
+  translations:
+    en: We went to the restaurant.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.43
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: اتاق سرد بود.
+      tokens: [{surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: سرد, lexeme: sard, readings: {persian-transcription: sard}}, {surface: بود, lexemes: [{lexeme: budan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: اتاق سرد بود
+  translations:
+    en: The room was cold.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.44
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشپزخانه سرد بود.
+      tokens: [{surface: آشپزخانه, lexeme: ashpazkhane, readings: {persian-transcription: āšpazxāne}}, {surface: سرد, lexeme: sard, readings: {persian-transcription: sard}}, {surface: بود, lexemes: [{lexeme: budan,
+              base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: آشپزخانه سرد بود
+  translations:
+    en: The kitchen was cold.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.45
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما در پارک بودیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: پارک, lexeme: park, readings: {persian-transcription: pārk}},
+        {surface: بودیم, lexemes: [{lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: búdim}}]
+      reverse: |-
+        ما در پارک بودیم
+        در پارک بودیم
+  translations:
+    en: We were in the park.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.46
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما در بانک بودیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: بانک, lexeme: bank, readings: {persian-transcription: bānk}},
+        {surface: بودیم, lexemes: [{lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: búdim}}]
+      reverse: |-
+        ما در بانک بودیم
+        در بانک بودیم
+  translations:
+    en: We were in the bank.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.47
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: نوروز چندشنبه است؟
+      tokens: [{surface: نوروز, lexeme: nowruz, readings: {persian-transcription: noruz}}, {surface: چندشنبه, lexeme: chandshanbe, readings: {persian-transcription: čandšanbe}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نوروز چندشنبه است
+  translations:
+    en: What day is Nowruz?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.49
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: چه دیدی؟
+      tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: دیدی, lexemes: [{lexeme: didan, surface: دید, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {
+            persian-transcription: dídi}}]
+      reverse: چه دیدی
+  translations:
+    en: What did you see?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.51
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من کتاب را به علی دادم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: دادم, lexemes: [{lexeme: dadan, surface: داد, base: true},
+            {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́dam}}]
+      reverse: |-
+        من کتاب را به علی دادم
+        کتاب را به علی دادم
+  translations:
+    en: I gave the book to Ali.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.52
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من دفتر را به علی دادم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: دادم, lexemes: [{lexeme: dadan, surface: داد, base: true},
+            {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́dam}}]
+      reverse: |-
+        من دفتر را به علی دادم
+        دفتر را به علی دادم
+  translations:
+    en: I gave the notebook to Ali.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.53
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من خودکار را به علی دادم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: خودکار, lexeme: khodkar, readings: {persian-transcription: xodkār}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: دادم, lexemes: [{lexeme: dadan, surface: داد, base: true},
+            {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́dam}}]
+      reverse: |-
+        من خودکار را به علی دادم
+        خودکار را به علی دادم
+  translations:
+    en: I gave the pen to Ali.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.54
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من کیف را به علی دادم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: دادم, lexemes: [{lexeme: dadan, surface: داد, base: true},
+            {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́dam}}]
+      reverse: |-
+        من کیف را به علی دادم
+        کیف را به علی دادم
+  translations:
+    en: I gave the bag to Ali.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.55
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من تاکسی گرفتم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: تاکسی, lexeme: taksi, readings: {persian-transcription: tāksi}}, {surface: گرفتم, lexemes: [{lexeme: gereftan,
+              surface: گرفت, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: geréftam}, vocalized: گِرِفتَم}]
+      reverse: |-
+        من تاکسی گرفتم
+        تاکسی گرفتم
+  translations:
+    en: I took a taxi.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.56
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من اتوبوس گرفتم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اتوبوس, lexeme: otobus, readings: {persian-transcription: otobus}}, {surface: گرفتم, lexemes: [{lexeme: gereftan,
+              surface: گرفت, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: geréftam}, vocalized: گِرِفتَم}]
+      reverse: |-
+        من اتوبوس گرفتم
+        اتوبوس گرفتم
+  translations:
+    en: I took a bus.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.57
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من مترو گرفتم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: مترو, lexeme: metro, readings: {persian-transcription: metro}}, {surface: گرفتم, lexemes: [{lexeme: gereftan,
+              surface: گرفت, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: geréftam}, vocalized: گِرِفتَم}]
+      reverse: |-
+        من مترو گرفتم
+        مترو گرفتم
+  translations:
+    en: I took a metro.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.58
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کیف را گرفت.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: گرفت, lexemes: [{lexeme: gereftan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: gereft}}]
+      reverse: |-
+        او کیف را گرفت
+        کیف را گرفت
+  translations:
+    en: (He|She) took the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.59
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما هم رفتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت,
+              base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: |-
+        ما هم رفتیم
+        هم رفتیم
+  translations:
+    en: We went too.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.60
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: علی هم آمد.
+      tokens: [{surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: آمد, lexemes: [{lexeme: amadan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: āmad}}]
+      reverse: علی هم آمد
+  translations:
+    en: Ali came too.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.61
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او چه کرد؟
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: کرد, lexemes: [{lexeme: kardan, base: true}, {
+              lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: kard}}]
+      reverse: |-
+        او چه کرد
+        چه کرد
+  translations:
+    en: What did (he|she) do?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.62
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما چه کردیم؟
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: کردیم, lexemes: [{lexeme: kardan, surface: کرد,
+              base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: kárdim}, vocalized: کَردیم}]
+      reverse: |-
+        ما چه کردیم
+        چه کردیم
+  translations:
+    en: What did we do?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.63
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من سیب را خوردم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: سیب, lexeme: sib, readings: {persian-transcription: sib}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: خوردم, lexemes: [{lexeme: khordan, surface: خورد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: xórdam}, vocalized: خُوردَم}]
+      reverse: |-
+        من سیب را خوردم
+        سیب را خوردم
+  translations:
+    en: I ate the apple.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.64
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من پرتقال را خوردم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پرتقال, lexeme: porteghal, readings: {persian-transcription: porteqāl}}, {surface: را, lexeme: ra, readings: {
+            persian-transcription: rā}}, {surface: خوردم, lexemes: [{lexeme: khordan, surface: خورد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: xórdam}, vocalized: خُوردَم}]
+      reverse: |-
+        من پرتقال را خوردم
+        پرتقال را خوردم
+  translations:
+    en: I ate the orange.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.65
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کتاب را خواند.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: خواند, lexemes: [{lexeme: khandan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: xānd}}]
+      reverse: |-
+        او کتاب را خواند
+        کتاب را خواند
+  translations:
+    en: (He|She) read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.66
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما نان را خوردیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: خوردیم, lexemes: [{lexeme: khordan, surface: خورد, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: xórdim}}]
+      reverse: |-
+        ما نان را خوردیم
+        نان را خوردیم
+  translations:
+    en: We ate the bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.67
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما اینجا آمده\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "آمده\u200cایم", lexemes: [{lexeme: amadan,
+              surface: آمد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: āmade-im}, vocalized: "آمَدِه\u200cایم"}]
+      reverse: "ما اینجا آمده\u200cایم\nاینجا آمده\u200cایم"
+  translations:
+    en: We have come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.68
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما کتاب را آورده\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "آورده\u200cایم", lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: āvarde-im}, vocalized: "آوَردِه\u200cایم"}]
+      reverse: "ما کتاب را آورده\u200cایم\nکتاب را آورده\u200cایم"
+  translations:
+    en: We have brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.69
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما پول داده\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "داده\u200cایم", lexemes: [{lexeme: dadan, surface: داد,
+              base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: dāde-im}, vocalized: "دادِه\u200cایم"}]
+      reverse: "ما پول داده\u200cایم\nپول داده\u200cایم"
+  translations:
+    en: We have given money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.70
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما کتاب داشته\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: "داشته\u200cایم", lexemes: [{lexeme: dashtan,
+              surface: داشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: dāšte-im}, vocalized: "داشتِه\u200cایم"}]
+      reverse: "ما کتاب داشته\u200cایم\nکتاب داشته\u200cایم"
+  translations:
+    en: We have had a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.71
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما کیف را گرفته\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "گرفته\u200cایم", lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: gerefte-im}, vocalized: "گِرِفتِه\u200cایم"}]
+      reverse: "ما کیف را گرفته\u200cایم\nکیف را گرفته\u200cایم"
+  translations:
+    en: We have taken the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.72
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما اینجا آمدیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: آمدیم, lexemes: [{lexeme: amadan, surface: آمد,
+              base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: āmádim}, vocalized: آمَدیم}]
+      reverse: |-
+        ما اینجا آمدیم
+        اینجا آمدیم
+  translations:
+    en: We came here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.73
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما پول دادیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: دادیم, lexemes: [{lexeme: dadan, surface: داد,
+              base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: dā́dim}}]
+      reverse: |-
+        ما پول دادیم
+        پول دادیم
+  translations:
+    en: We gave money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.74
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما اتاق را دیدیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: دیدیم, lexemes: [{lexeme: didan, surface: دید, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: dídim}}]
+      reverse: |-
+        ما اتاق را دیدیم
+        اتاق را دیدیم
+  translations:
+    en: We saw the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.75
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من اینجا آمده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "آمده\u200cام", lexemes: [{lexeme: amadan,
+              surface: آمد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: āmade-am}, vocalized: "آمَدِه\u200cاَم"}]
+      reverse: "من اینجا آمده\u200cام\nاینجا آمده\u200cام"
+  translations:
+    en: I have come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.76
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من کتاب را آورده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "آورده\u200cام", lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: āvarde-am}, vocalized: "آوَردِه\u200cاَم"}]
+      reverse: "من کتاب را آورده\u200cام\nکتاب را آورده\u200cام"
+  translations:
+    en: I have brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.77
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من پول داده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "داده\u200cام", lexemes: [{lexeme: dadan, surface: داد,
+              base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: dāde-am}, vocalized: "دادِه\u200cاَم"}]
+      reverse: "من پول داده\u200cام\nپول داده\u200cام"
+  translations:
+    en: I have given money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.78
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من کتاب داشته\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: "داشته\u200cام", lexemes: [{lexeme: dashtan,
+              surface: داشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: dāšte-am}, vocalized: "داشتِه\u200cاَم"}]
+      reverse: "من کتاب داشته\u200cام\nکتاب داشته\u200cام"
+  translations:
+    en: I have had a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.79
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من اتاق را دیده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "دیده\u200cام", lexemes: [{lexeme: didan, surface: دید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: dide-am}, vocalized: "دیدِه\u200cاَم"}]
+      reverse: "من اتاق را دیده\u200cام\nاتاق را دیده\u200cام"
+  translations:
+    en: I have seen the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.80
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من کیف را گرفتم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: گرفتم, lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: geréftam}, vocalized: گِرِفتَم}]
+      reverse: |-
+        من کیف را گرفتم
+        کیف را گرفتم
+  translations:
+    en: I took the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.81
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من پیچیدم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پیچیدم, lexemes: [{lexeme: pichidan, surface: پیچید, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}],
+          readings: {persian-transcription: pičídam}, vocalized: پیچیدَم}]
+      reverse: |-
+        من پیچیدم
+        پیچیدم
+  translations:
+    en: I turned.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.82
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من کیف را می\u200cگیرم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cگیرم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-giram},
+          vocalized: "می\u200cگیرَم"}]
+      reverse: "من کیف را می\u200cگیرم\nکیف را می\u200cگیرم"
+  translations:
+    en: I (take|am taking) the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.83
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من اینجا ماندم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: ماندم, lexemes: [{lexeme: mandan, surface: ماند,
+              base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mā́ndam}, vocalized: ماندَم}]
+      reverse: |-
+        من اینجا ماندم
+        اینجا ماندم
+  translations:
+    en: I stayed here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.84
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما کتاب را آورده\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "آورده\u200cاید", lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: āvarde-id}, vocalized: "آوَردِه\u200cاید"}]
+      reverse: "شما کتاب را آورده\u200cاید\nکتاب را آورده\u200cاید"
+  translations:
+    en: You have brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.85
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما پول داده\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "داده\u200cاید", lexemes: [{lexeme: dadan,
+              surface: داد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: dāde-id}, vocalized: "دادِه\u200cاید"}]
+      reverse: "شما پول داده\u200cاید\nپول داده\u200cاید"
+  translations:
+    en: You have given money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.86
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما کتاب داشته\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: "داشته\u200cاید", lexemes: [{lexeme: dashtan,
+              surface: داشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: dāšte-id}, vocalized: "داشتِه\u200cاید"}]
+      reverse: "شما کتاب داشته\u200cاید\nکتاب داشته\u200cاید"
+  translations:
+    en: You have had a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.87
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما کیف را گرفته\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "گرفته\u200cاید", lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: gerefte-id}, vocalized: "گِرِفتِه\u200cاید"}]
+      reverse: "شما کیف را گرفته\u200cاید\nکیف را گرفته\u200cاید"
+  translations:
+    en: You have taken the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.88
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما خوابیده\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "خوابیده\u200cاید", lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
+            {lexeme: 2pl, surface: اید}], readings: {persian-transcription: xābide-id}, vocalized: "خوابیدِه\u200cاید"}]
+      reverse: "شما خوابیده\u200cاید\nخوابیده\u200cاید"
+  translations:
+    en: You have slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.89
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما کتاب را آوردید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: آوردید, lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: āvárdid}, vocalized: آوَردید}]
+      reverse: |-
+        شما کتاب را آوردید
+        کتاب را آوردید
+  translations:
+    en: You brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.90
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما اتاق را دیدید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: دیدید, lexemes: [{lexeme: didan, surface: دید, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dídid}}]
+      reverse: |-
+        شما اتاق را دیدید
+        اتاق را دیدید
+  translations:
+    en: You saw the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.91
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما کیف را می\u200cگیرید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cگیرید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-girid}}]
+      reverse: "شما کیف را می\u200cگیرید\nکیف را می\u200cگیرید"
+  translations:
+    en: You (take|are taking) the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.92
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما خوابیدید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوابیدید, lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}],
+          readings: {persian-transcription: xābídid}}]
+      reverse: |-
+        شما خوابیدید
+        خوابیدید
+  translations:
+    en: You slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.93
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو اینجا آمده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "آمده\u200cای", lexemes: [{lexeme: amadan,
+              surface: آمد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: āmade-i}, vocalized: "آمَدِه\u200cای"}]
+      reverse: "تو اینجا آمده\u200cای\nاینجا آمده\u200cای"
+  translations:
+    en: You have come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.94
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو کتاب را آورده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "آورده\u200cای", lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: āvarde-i}, vocalized: "آوَردِه\u200cای"}]
+      reverse: "تو کتاب را آورده\u200cای\nکتاب را آورده\u200cای"
+  translations:
+    en: You have brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.95
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو پول داده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "داده\u200cای", lexemes: [{lexeme: dadan, surface: داد,
+              base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: dāde-i}, vocalized: "دادِه\u200cای"}]
+      reverse: "تو پول داده\u200cای\nپول داده\u200cای"
+  translations:
+    en: You have given money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.96
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو کتاب داشته\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: "داشته\u200cای", lexemes: [{lexeme: dashtan,
+              surface: داشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: dāšte-i}, vocalized: "داشتِه\u200cای"}]
+      reverse: "تو کتاب داشته\u200cای\nکتاب داشته\u200cای"
+  translations:
+    en: You have had a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.97
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو اتاق را دیده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "دیده\u200cای", lexemes: [{lexeme: didan, surface: دید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: dide-i}, vocalized: "دیدِه\u200cای"}]
+      reverse: "تو اتاق را دیده\u200cای\nاتاق را دیده\u200cای"
+  translations:
+    en: You have seen the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.98
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو کتاب را آوردی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: آوردی, lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: āvárdi}, vocalized: آوَردی}]
+      reverse: |-
+        تو کتاب را آوردی
+        کتاب را آوردی
+  translations:
+    en: You brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.99
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو دانستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: دانستی, lexemes: [{lexeme: danestan, surface: دانست, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {
+            persian-transcription: dānésti}, vocalized: دانِستی}]
+      reverse: |-
+        تو دانستی
+        دانستی
+  translations:
+    en: You knew.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.100
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو خوابیدی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: خوابیدی, lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}],
+          readings: {persian-transcription: xābídi}}]
+      reverse: |-
+        تو خوابیدی
+        خوابیدی
+  translations:
+    en: You slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.101
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها اینجا آمده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}},
+        {surface: "آمده\u200cاند", lexemes: [{lexeme: amadan, surface: آمد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: āmade-and}, vocalized: "آمَدِه\u200cاَند"}]
+      reverse: "آن\u200cها اینجا آمده\u200cاند"
+  translations:
+    en: They have come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.102
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها کتاب را آورده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "آورده\u200cاند", lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}],
+          readings: {persian-transcription: āvarde-and}, vocalized: "آوَردِه\u200cاَند"}]
+      reverse: "آن\u200cها کتاب را آورده\u200cاند"
+  translations:
+    en: They have brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.103
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها پول داده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}},
+        {surface: "داده\u200cاند", lexemes: [{lexeme: dadan, surface: داد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: dāde-and}, vocalized: "دادِه\u200cاَند"}]
+      reverse: "آن\u200cها پول داده\u200cاند"
+  translations:
+    en: They have given money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.104
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها کتاب داشته\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: "داشته\u200cاند", lexemes: [{lexeme: dashtan, surface: داشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: dāšte-and}, vocalized: "داشتِه\u200cاَند"}]
+      reverse: "آن\u200cها کتاب داشته\u200cاند"
+  translations:
+    en: They have had a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.105
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها کیف را گرفته\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "گرفته\u200cاند", lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}],
+          readings: {persian-transcription: gerefte-and}, vocalized: "گِرِفتِه\u200cاَند"}]
+      reverse: "آن\u200cها کیف را گرفته\u200cاند"
+  translations:
+    en: They have taken the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.106
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها اینجا آمدند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}},
+        {surface: آمدند, lexemes: [{lexeme: amadan, surface: آمد, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: āmádand}, vocalized: آمَدَند}]
+      reverse: "آن\u200cها اینجا آمدند"
+  translations:
+    en: They came here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.107
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها پول دادند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}},
+        {surface: دادند, lexemes: [{lexeme: dadan, surface: داد, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: dā́dand}, vocalized: دادَند}]
+      reverse: "آن\u200cها پول دادند"
+  translations:
+    en: They gave money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.108
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها اتاق را دیدند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: دیدند, lexemes: [{lexeme: didan, surface: دید, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: dídand},
+          vocalized: دیدَند}]
+      reverse: "آن\u200cها اتاق را دیدند"
+  translations:
+    en: They saw the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.109
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دریای مریم اینجا است.
+      tokens: [{surface: دریای, lexemes: [{lexeme: darya, surface: دریا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: daryā-ye}, vocalized: دَریای}, {surface: مریم, lexeme: maryam,
+          readings: {persian-transcription: maryam}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: دریای مریم اینجا است
+  translations:
+    en: Maryam's sea is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.110
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: چهارشنبهٔ گذشته ما به پارک رفتیم.
+      tokens: [{surface: چهارشنبهٔ, lexemes: [{lexeme: chaharshanbe, base: true}, {lexeme: ezafe}], readings: {persian-transcription: čahāršanbe-ye}, vocalized: چَهارشَنبِهٔ}, {surface: گذشته, lexeme: gozashte,
+          readings: {persian-transcription: gozašte}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: پارک,
+          lexeme: park, readings: {persian-transcription: pārk}}, {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: |-
+        چهارشنبهٔ گذشته ما به پارک رفتیم
+        چهارشنبهٔ گذشته به پارک رفتیم
+  translations:
+    en: Last Wednesday we went to the park.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.111
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دوشنبهٔ گذشته من به تهران آمدم.
+      tokens: [{surface: دوشنبهٔ, lexemes: [{lexeme: doshanbe, base: true}, {lexeme: ezafe}], readings: {persian-transcription: došanbe-ye}, vocalized: دُوشَنبِهٔ}, {surface: گذشته, lexeme: gozashte, readings: {
+            persian-transcription: gozašte}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: تهران, lexeme: tehran,
+          readings: {persian-transcription: tehrān}}, {surface: آمدم, lexemes: [{lexeme: amadan, surface: آمد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: āmádam},
+          vocalized: آمَدَم}]
+      reverse: |-
+        دوشنبهٔ گذشته من به تهران آمدم
+        دوشنبهٔ گذشته به تهران آمدم
+  translations:
+    en: Last Monday I came to Tehran.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.112
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "جمعهٔ گذشته آن\u200cها به بازار رفتند."
+      tokens: [{surface: جمعهٔ, lexemes: [{lexeme: jome, base: true}, {lexeme: ezafe}], readings: {persian-transcription: jomʿe-ye}, vocalized: جُمعِهٔ}, {surface: گذشته, lexeme: gozashte, readings: {persian-transcription: gozašte}},
+        {surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}},
+        {surface: بازار, lexeme: bazar, readings: {persian-transcription: bāzār}}, {surface: رفتند, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {
+            persian-transcription: ráftand}, vocalized: رَفتَند}]
+      reverse: "جمعهٔ گذشته آن\u200cها به بازار رفتند"
+  translations:
+    en: Last Friday they went to the bazaar.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.113
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: پنجشنبهٔ گذشته او به شیراز آمد.
+      tokens: [{surface: پنجشنبهٔ, lexemes: [{lexeme: panjshanbe, base: true}, {lexeme: ezafe}], readings: {persian-transcription: panjšanbe-ye}, vocalized: پَنجشَنبِهٔ}, {surface: گذشته, lexeme: gozashte,
+          readings: {persian-transcription: gozašte}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شیراز,
+          lexeme: shiraz, readings: {persian-transcription: širāz}}, {surface: آمد, lexemes: [{lexeme: amadan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: āmad}}]
+      reverse: |-
+        پنجشنبهٔ گذشته او به شیراز آمد
+        پنجشنبهٔ گذشته به شیراز آمد
+  translations:
+    en: Last Thursday (he|she) came to Shiraz.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.114
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "سه\u200cشنبهٔ گذشته ما به پارک رفتیم."
+      tokens: [{surface: "سه\u200cشنبهٔ", lexemes: [{lexeme: seshanbe, base: true}, {lexeme: ezafe}], readings: {persian-transcription: se-šanbe-ye}, vocalized: "سِه\u200cشَنبِهٔ"}, {surface: گذشته, lexeme: gozashte,
+          readings: {persian-transcription: gozašte}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: پارک,
+          lexeme: park, readings: {persian-transcription: pārk}}, {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: "سه\u200cشنبهٔ گذشته ما به پارک رفتیم\nسه\u200cشنبهٔ گذشته به پارک رفتیم"
+  translations:
+    en: Last Tuesday we went to the park.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.115
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او دریایی دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: دریایی, lexemes: [{lexeme: darya, surface: دریا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: daryā-yi},
+          vocalized: دَریایی}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او دریایی دارد
+        دریایی دارد
+  translations:
+    en: (He|She) has a sea.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.116
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما عکسی داریم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: عکسی, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: ʿaks-i},
+          vocalized: عَکسی}, {surface: داریم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: dā́rim}}]
+      reverse: |-
+        ما عکسی داریم
+        عکسی داریم
+  translations:
+    en: We have a photo.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.117
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما کیف را نمی\u200cگیریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "نمی\u200cگیریم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: né-mi-girim},
+          vocalized: "نِمی\u200cگیریم"}]
+      reverse: "ما کیف را نمی\u200cگیریم\nکیف را نمی\u200cگیریم"
+  translations:
+    en: We don't take the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.118
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من پول ندادم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: ندادم, lexemes: [{lexeme: neg, surface: ن},
+            {lexeme: dadan, surface: داد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: ná-dādam}, vocalized: نَدادَم}]
+      reverse: |-
+        من پول ندادم
+        پول ندادم
+  translations:
+    en: I didn't give money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.119
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو ندانستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: ندانستی, lexemes: [{lexeme: neg, surface: ن}, {lexeme: danestan, surface: دانست, base: true}, {lexeme: past}, {
+              lexeme: 2sg, surface: ی}], readings: {persian-transcription: ná-dānesti}, vocalized: نَدانِستی}]
+      reverse: |-
+        تو ندانستی
+        ندانستی
+  translations:
+    en: You didn't know.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.120
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او اتاق را ندید.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: ندید, lexemes: [{lexeme: neg, surface: ن}, {lexeme: didan, surface: دید, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-did}, vocalized: نَدید}]
+      reverse: |-
+        او اتاق را ندید
+        اتاق را ندید
+  translations:
+    en: (He|She) didn't see the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.121
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما کیف را نگرفتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: نگرفتیم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: gereftan, surface: گرفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ná-gereftim},
+          vocalized: نَگِرِفتیم}]
+      reverse: |-
+        ما کیف را نگرفتیم
+        کیف را نگرفتیم
+  translations:
+    en: We didn't take the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.122
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما نخوابیدید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: نخوابیدید, lexemes: [{lexeme: neg, surface: ن}, {lexeme: khabidan, surface: خوابید, base: true}, {lexeme: past},
+            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: ná-xābidid}, vocalized: نَخوابیدید}]
+      reverse: |-
+        شما نخوابیدید
+        نخوابیدید
+  translations:
+    en: You didn't sleep.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.123
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دریایم اینجا است.
+      tokens: [{surface: دریایم, lexemes: [{lexeme: darya, surface: دریا, base: true}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: daryā-yam}, vocalized: دَریایَم}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دریایم اینجا است
+  translations:
+    en: My sea is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.124
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: عکسم آنجا است.
+      tokens: [{surface: عکسم, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: ʿaks-am}, vocalized: عَکسَم}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: عکسم آنجا است
+  translations:
+    en: My photo is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.125
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: دریایت اینجا است.
+      tokens: [{surface: دریایت, lexemes: [{lexeme: darya, surface: دریا, base: true}, {lexeme: poss-2sg, surface: یت}], readings: {persian-transcription: daryā-yat}, vocalized: دَریایَت}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دریایت اینجا است
+  translations:
+    en: Your sea is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.126
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: عکست آنجا است.
+      tokens: [{surface: عکست, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: ʿaks-at}, vocalized: عَکسَت}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: عکست آنجا است
+  translations:
+    en: Your photo is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.127
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cخواهند کیف را بگیرند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: کیف,
+          lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: بگیرند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: gereftan,
+              surface: گیر, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: bé-girand}, vocalized: بِگیرَند}]
+      reverse: "آن\u200cها می\u200cخواهند کیف را بگیرند"
+  translations:
+    en: They want to take the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.128
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کتاب را آورده است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: آورده, lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: āvarde}, vocalized: آوَردِه}, {surface: است, lexemes: [{lexeme: budan,
+              base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        او کتاب را آورده است
+        کتاب را آورده است
+  translations:
+    en: (He|She) has brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.129
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او پول داده است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: داده, lexemes: [{lexeme: dadan, surface: داد,
+              base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: dāde}, vocalized: دادِه}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: |-
+        او پول داده است
+        پول داده است
+  translations:
+    en: (He|She) has given money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.130
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کتاب داشته است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: داشته, lexemes: [{lexeme: dashtan, surface: داشت,
+              base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: dāšte}, vocalized: داشتِه}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: |-
+        او کتاب داشته است
+        کتاب داشته است
+  translations:
+    en: (He|She) has had a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.131
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من کیف را گرفته\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "گرفته\u200cام", lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: gerefte-am}, vocalized: "گِرِفتِه\u200cاَم"}]
+      reverse: "من کیف را گرفته\u200cام\nکیف را گرفته\u200cام"
+  translations:
+    en: I have taken the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.132
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها خوابیده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "خوابیده\u200cاند", lexemes: [{lexeme: khabidan,
+              surface: خوابید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: xābide-and}, vocalized: "خوابیدِه\u200cاَند"}]
+      reverse: "آن\u200cها خوابیده\u200cاند"
+  translations:
+    en: They have slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.133
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو کیف را گرفته\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "گرفته\u200cای", lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: gerefte-i}, vocalized: "گِرِفتِه\u200cای"}]
+      reverse: "تو کیف را گرفته\u200cای\nکیف را گرفته\u200cای"
+  translations:
+    en: You have taken the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.134
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من خوابیده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "خوابیده\u200cام", lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg,
+              surface: ام}], readings: {persian-transcription: xābide-am}, vocalized: "خوابیدِه\u200cاَم"}]
+      reverse: "من خوابیده\u200cام\nخوابیده\u200cام"
+  translations:
+    en: I have slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.135
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من کتاب را خوانده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "خوانده\u200cام", lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: xānde-am}, vocalized: "خواندِه\u200cاَم"}]
+      reverse: "من کتاب را خوانده\u200cام\nکتاب را خوانده\u200cام"
+  translations:
+    en: I have read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.136
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو میوه خریده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: "خریده\u200cای", lexemes: [{lexeme: kharidan,
+              surface: خرید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: xaride-i}, vocalized: "خَریدِه\u200cای"}]
+      reverse: "تو میوه خریده\u200cای\nمیوه خریده\u200cای"
+  translations:
+    en: You have bought fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.137
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما اینجا مانده\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "مانده\u200cایم", lexemes: [{lexeme: mandan,
+              surface: ماند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: mānde-im}, vocalized: "ماندِه\u200cایم"}]
+      reverse: "ما اینجا مانده\u200cایم\nاینجا مانده\u200cایم"
+  translations:
+    en: We have stayed here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.138
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من پول دادم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: دادم, lexemes: [{lexeme: dadan, surface: داد,
+              base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́dam}}]
+      reverse: |-
+        من پول دادم
+        پول دادم
+  translations:
+    en: I gave money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.139
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او دانست.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: دانست, lexemes: [{lexeme: danestan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: dānest},
+          vocalized: دانِست}]
+      reverse: |-
+        او دانست
+        دانست
+  translations:
+    en: (He|She) knew.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.140
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کتاب داشت.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: داشت, lexemes: [{lexeme: dashtan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: dāšt}}]
+      reverse: |-
+        او کتاب داشت
+        کتاب داشت
+  translations:
+    en: (He|She) had a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.141
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما کتاب را خواندیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: خواندیم, lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: xā́ndim}}]
+      reverse: |-
+        ما کتاب را خواندیم
+        کتاب را خواندیم
+  translations:
+    en: We read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.142
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما چای خواستید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: خواستید, lexemes: [{lexeme: khastan,
+              surface: خواست, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: xā́stid}}]
+      reverse: |-
+        شما چای خواستید
+        چای خواستید
+  translations:
+    en: You wanted tea.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.143
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو پول دادی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: دادی, lexemes: [{lexeme: dadan, surface: داد,
+              base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́di}}]
+      reverse: |-
+        تو پول دادی
+        پول دادی
+  translations:
+    en: You gave money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.144
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما دانستیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: دانستیم, lexemes: [{lexeme: danestan, surface: دانست, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}],
+          readings: {persian-transcription: dānéstim}, vocalized: دانِستیم}]
+      reverse: |-
+        ما دانستیم
+        دانستیم
+  translations:
+    en: We knew.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.145
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما کتاب داشتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: داشتیم, lexemes: [{lexeme: dashtan, surface: داشت,
+              base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: dā́štim}}]
+      reverse: |-
+        ما کتاب داشتیم
+        کتاب داشتیم
+  translations:
+    en: We had a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.146
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما کتاب را خواندید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: خواندید, lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: xā́ndid}}]
+      reverse: |-
+        شما کتاب را خواندید
+        کتاب را خواندید
+  translations:
+    en: You read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.147
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها چای خواستند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}},
+        {surface: خواستند, lexemes: [{lexeme: khastan, surface: خواست, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: xā́stand}, vocalized: خواستَند}]
+      reverse: "آن\u200cها چای خواستند"
+  translations:
+    en: They wanted tea.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.148
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من اینجا نیامدم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: نیامدم, lexemes: [{lexeme: neg, surface: نی},
+            {lexeme: amadan, surface: امد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: ná-yāmadam}, vocalized: نَیامَدَم}]
+      reverse: |-
+        من اینجا نیامدم
+        اینجا نیامدم
+  translations:
+    en: I didn't come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.149
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کتاب را نیاورد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: نیاورد, lexemes: [{lexeme: neg, surface: نی}, {lexeme: avardan, surface: اورد, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-yāvard}}]
+      reverse: |-
+        او کتاب را نیاورد
+        کتاب را نیاورد
+  translations:
+    en: (He|She) didn't bring the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.150
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او اینجا نیامد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: نیامد, lexemes: [{lexeme: neg, surface: نی},
+            {lexeme: amadan, surface: امد, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-yāmad}}]
+      reverse: |-
+        او اینجا نیامد
+        اینجا نیامد
+  translations:
+    en: (He|She) didn't come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.151
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما اینجا نیامدید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: نیامدید, lexemes: [{lexeme: neg,
+              surface: نی}, {lexeme: amadan, surface: امد, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: ná-yāmadid}, vocalized: نَیامَدید}]
+      reverse: |-
+        شما اینجا نیامدید
+        اینجا نیامدید
+  translations:
+    en: You didn't come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.152
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cخواهی کیف را بگیری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بگیری, lexemes: [{lexeme: subj, surface: ب}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-giri}, vocalized: بِگیری}]
+      reverse: "تو می\u200cخواهی کیف را بگیری"
+  translations:
+    en: You want to take the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.153
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او کیف را می\u200cگیرد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cگیرد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-girad},
+          vocalized: "می\u200cگیرَد"}]
+      reverse: "او کیف را می\u200cگیرد\nکیف را می\u200cگیرد"
+  translations:
+    en: (He|She) (takes|is taking) the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.154
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم کیف را بگیریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بگیریم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-girim}, vocalized: بِگیریم}]
+      reverse: "ما می\u200cخواهیم کیف را بگیریم"
+  translations:
+    en: We want to take the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.155
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cپرسم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cپرسم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-porsam}}]
+      reverse: "من می\u200cپرسم\nمی\u200cپرسم"
+  translations:
+    en: I (ask|am asking).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.156
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cخواهی بپرسی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: بپرسی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-porsi}, vocalized: بِپُرسی}]
+      reverse: "تو می\u200cخواهی بپرسی"
+  translations:
+    en: You want to ask.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.157
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او می\u200cپرسد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cپرسد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-porsad}, vocalized: "می\u200cپُرسَد"}]
+      reverse: "او می\u200cپرسد\nمی\u200cپرسد"
+  translations:
+    en: (He|She) (asks|is asking).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.158
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم بپرسیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: بپرسیم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-porsim}}]
+      reverse: "ما می\u200cخواهیم بپرسیم"
+  translations:
+    en: We want to ask.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.159
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما می\u200cپرسید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cپرسید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres},
+            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-porsid}, vocalized: "می\u200cپُرسید"}]
+      reverse: "شما می\u200cپرسید\nمی\u200cپرسید"
+  translations:
+    en: You (ask|are asking).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.160
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما اینجا آمده\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "آمده\u200cاید", lexemes: [{lexeme: amadan,
+              surface: آمد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: āmade-id}}]
+      reverse: "شما اینجا آمده\u200cاید\nاینجا آمده\u200cاید"
+  translations:
+    en: You have come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.161
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما خوابیده\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "خوابیده\u200cایم", lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl,
+              surface: ایم}], readings: {persian-transcription: xābide-im}, vocalized: "خوابیدِه\u200cایم"}]
+      reverse: "ما خوابیده\u200cایم\nخوابیده\u200cایم"
+  translations:
+    en: We have slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.162
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها کتاب را خوانده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "خوانده\u200cاند", lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}],
+          readings: {persian-transcription: xānde-and}, vocalized: "خواندِه\u200cاَند"}]
+      reverse: "آن\u200cها کتاب را خوانده\u200cاند"
+  translations:
+    en: They have read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.163
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من میوه خریده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: "خریده\u200cام", lexemes: [{lexeme: kharidan,
+              surface: خرید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: xaride-am}, vocalized: "خَریدِه\u200cاَم"}]
+      reverse: "من میوه خریده\u200cام\nمیوه خریده\u200cام"
+  translations:
+    en: I have bought fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.164
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها اینجا مانده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}},
+        {surface: "مانده\u200cاند", lexemes: [{lexeme: mandan, surface: ماند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: mānde-and}, vocalized: "ماندِه\u200cاَند"}]
+      reverse: "آن\u200cها اینجا مانده\u200cاند"
+  translations:
+    en: They have stayed here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.165
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما کیف را می\u200cگیریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cگیریم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-girim}}]
+      reverse: "ما کیف را می\u200cگیریم\nکیف را می\u200cگیریم"
+  translations:
+    en: We (take|are taking) the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.166
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو کیف را می\u200cگیری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cگیری", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-giri}}]
+      reverse: "تو کیف را می\u200cگیری\nکیف را می\u200cگیری"
+  translations:
+    en: You (take|are taking) the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.167
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cپرسیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cپرسیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-porsim}, vocalized: "می\u200cپُرسیم"}]
+      reverse: "ما می\u200cپرسیم\nمی\u200cپرسیم"
+  translations:
+    en: We (ask|are asking).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.168
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو دریایی داری.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: دریایی, lexemes: [{lexeme: darya, surface: دریا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: daryā-yi},
+          vocalized: دَریایی}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: |-
+        تو دریایی داری
+        دریایی داری
+  translations:
+    en: You have a sea.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.169
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من دریایی دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: دریایی, lexemes: [{lexeme: darya, surface: دریا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: daryā-yi},
+          vocalized: دَریایی}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من دریایی دارم
+        دریایی دارم
+  translations:
+    en: I have a sea.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.170
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کتاب را آورد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: آورد, lexemes: [{lexeme: avardan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: āvard}, vocalized: آوَرد}]
+      reverse: |-
+        او کتاب را آورد
+        کتاب را آورد
+  translations:
+    en: (He|She) brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.171
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او پول داد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: داد, lexemes: [{lexeme: dadan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: dād}}]
+      reverse: |-
+        او پول داد
+        پول داد
+  translations:
+    en: (He|She) gave money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.172
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او اتاق را دید.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: دید, lexemes: [{lexeme: didan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: did}}]
+      reverse: |-
+        او اتاق را دید
+        اتاق را دید
+  translations:
+    en: (He|She) saw the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.173
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "این اتاق از آن اتاق گرم\u200cتر است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: از, lexeme: az, readings: {persian-transcription: az}},
+        {surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: "گرم\u200cتر", lexemes: [{lexeme: garm, surface: "گرم\u200c",
+              base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: garm-tar}, vocalized: "گَرم\u200cتَر"}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: "این اتاق از آن اتاق گرم\u200cتر است"
+  translations:
+    en: This room is warmer than that room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.174
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها کیف را می\u200cگیرند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cگیرند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 3pl,
+              surface: ند}], readings: {persian-transcription: mí-girand}, vocalized: "می\u200cگیرَند"}]
+      reverse: "آن\u200cها کیف را می\u200cگیرند"
+  translations:
+    en: They (take|are taking) the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.175
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cپرسند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cپرسند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-porsand}}]
+      reverse: "آن\u200cها می\u200cپرسند"
+  translations:
+    en: They (ask|are asking).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.176
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cپرسی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cپرسی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-porsi}, vocalized: "می\u200cپُرسی"}]
+      reverse: "تو می\u200cپرسی\nمی\u200cپرسی"
+  translations:
+    en: You (ask|are asking).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.177
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "عکس\u200cها اینجا هستند."
+      tokens: [{surface: "عکس\u200cها", lexemes: [{lexeme: aks, surface: "عکس\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ʿaks-hā}, vocalized: "عَکس\u200cها"}, {surface: اینجا, lexeme: inja,
+          readings: {persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "عکس\u200cها اینجا هستند"
+  translations:
+    en: The photos are here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.178
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کیف را گرفته است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: گرفته, lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: gerefte}, vocalized: گِرِفتِه}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        او کیف را گرفته است
+        کیف را گرفته است
+  translations:
+    en: (He|She) has taken the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.179
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو خوابیده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "خوابیده\u200cای", lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg,
+              surface: ای}], readings: {persian-transcription: xābide-i}, vocalized: "خوابیدِه\u200cای"}]
+      reverse: "تو خوابیده\u200cای\nخوابیده\u200cای"
+  translations:
+    en: You have slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.180
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو کتاب را خوانده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "خوانده\u200cای", lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: xānde-i}, vocalized: "خواندِه\u200cای"}]
+      reverse: "تو کتاب را خوانده\u200cای\nکتاب را خوانده\u200cای"
+  translations:
+    en: You have read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.181
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او میوه خریده است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: خریده, lexemes: [{lexeme: kharidan, surface: خرید,
+              base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: xaride}, vocalized: خَریدِه}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: |-
+        او میوه خریده است
+        میوه خریده است
+  translations:
+    en: (He|She) has bought fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.182
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما اینجا مانده\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "مانده\u200cاید", lexemes: [{lexeme: mandan,
+              surface: ماند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: mānde-id}, vocalized: "ماندِه\u200cاید"}]
+      reverse: "شما اینجا مانده\u200cاید\nاینجا مانده\u200cاید"
+  translations:
+    en: You have stayed here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.183
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او می\u200cخواهد کیف را بگیرد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بگیرد, lexemes: [{lexeme: subj, surface: ب}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bé-girad}, vocalized: بِگیرَد}]
+      reverse: "او می\u200cخواهد کیف را بگیرد"
+  translations:
+    en: (He|She) wants to take the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.184
+  node: fa.past.perfect
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    fa-Arab/standard:
+      text: نوروز شما مبارک!
+      tokens: [{surface: نوروز, lexemes: [{lexeme: nowruz, base: true}, {lexeme: ezafe}], readings: {persian-transcription: noruz-e}, vocalized: نُوروزِ}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}},
+        {surface: مبارک, lexeme: mobarak, readings: {persian-transcription: mobārak}}]
+      reverse: نوروز شما مبارک
+  translations:
+    en: Happy Nowruz!
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.185
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: نوروز تهران قشنگ است.
+      tokens: [{surface: نوروز, lexemes: [{lexeme: nowruz, base: true}, {lexeme: ezafe}], readings: {persian-transcription: noruz-e}, vocalized: نُوروزِ}, {surface: تهران, lexeme: tehran, readings: {persian-transcription: tehrān}},
+        {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نوروز تهران قشنگ است
+  translations:
+    en: Nowruz in Tehran is beautiful.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 stories:
 - id: fa.story.weekend
   node: fa.past.story

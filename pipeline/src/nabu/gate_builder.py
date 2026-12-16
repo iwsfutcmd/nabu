@@ -453,7 +453,8 @@ class Words:
             str(e.id) for e in lang.lexicon.lexemes if e.pos is not None and e.on is not None
         }
         every = schemes()
-        #: Orthography → its ruby layers' ids, each with the orthography its reading is spelled in.
+        #: Orthography → its ruby layers' schemes (what a token keys its `readings` by), each
+        #: with the orthography its reading is spelled in.
         self.layers: dict[str, list[tuple[str, str]]] = {}
         for orth in course.orthographies:
             out: list[tuple[str, str]] = []
@@ -466,26 +467,48 @@ class Words:
                 if kind != "reading" or scheme is None:
                     continue
                 if scheme.answer is not None:
-                    out.append((str(layer.id), str(scheme.answer)))
+                    out.append((str(sid), str(scheme.answer)))
                     continue
                 # A scheme never typed (yue's `characters`, over Jyutping) is spelled in the
                 # course orthography its layer's text is tagged as.
                 tag = str(getattr(layer, "lang", "") or "")
                 same = [o for o in course.orthographies if str(self.profiles[o].lang) == tag]
                 if same:
-                    out.append((str(layer.id), same[0]))
+                    out.append((str(sid), same[0]))
+                    continue
+                # A scheme spelled from the form by its `latin` orthography (fa's transcription,
+                # which `nabu readings` pins the same way).
+                latin = getattr(scheme, "latin", None)
+                spelt = latin is not None and str(latin) in self.profiles
+                if spelt and self.profiles[str(latin)].spell:
+                    out.append((str(sid), str(latin)))
             self.layers[orth] = out
         self._spelled: dict[tuple[str, str], str] = {}
 
-    def spell(self, profile: str, form: str) -> str:
-        key = (profile, form)
+    def spell(self, profile: str, form: str, layer: str | None = None) -> str:
+        key = (profile if layer is None else f"{profile}#{layer}", form)
         if key not in self._spelled:
+            extra = {} if layer is None else {"layer": layer}
             self._spelled[key] = str(
-                self.cli.result("spell", profile=profile, notation=self.notation, form=form)[
-                    "spelling"
-                ]
+                self.cli.result(
+                    "spell", profile=profile, notation=self.notation, form=form, **extra
+                )["spelling"]
             )
         return self._spelled[key]
+
+    def vocalized(self, orth: str, form: str, spelled: str) -> str | None:
+        """The word with its vowel marks, as the orthography's vocalization layer spells its
+        form, where that differs from the plain spelling: a built token pins it (`vocalized`),
+        since the course's vocalization marks the word as its lessons write it (fa's ezafe on
+        a word no lesson gives one: عَلیِ, never عَلی). A course whose text carries its marks
+        (hbo: no vocalization file) spells them in the word itself."""
+        if not (self.course.path / "vocalization.yaml").is_file():
+            return None
+        for layer in self.profiles[orth].annotations or []:
+            if layer.kind == "vocalization" and layer.spell is not None:
+                marked = self.spell(orth, form, str(layer.id))
+                return None if marked == spelled else marked
+        return None
 
     def _pieces(
         self, orth: str, lx: list[dict[str, Any]], form: str, spelled: str, r: Mapping[str, Any]
@@ -551,9 +574,22 @@ class Words:
         lx = sorted(lx, key=lambda x: written.index(x["lexeme"]) if x["lexeme"] in written else 99)
         return lx, [texts.get(str(x["lexeme"])) or None for x in lx]
 
+    def sided(self, lx: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """The spec's lexemes (the base first) as a token lists them: a lexeme that merges
+        before its base (`on.at: before`: fa mi-, na-) before it, each side in the spec's order.
+        Core reads which side a lexeme stands on off the list."""
+
+        def before(x: dict[str, Any]) -> bool:
+            e = self.lang.get(str(x["lexeme"]))
+            at = None if e is None or e.on is None else e.on.at
+            side = None if at is None else str(getattr(at, "value", at))
+            return not x.get("base") and side == "before"
+
+        return [x for x in lx if before(x)] + [x for x in lx if not before(x)]
+
     def word(self, w: Word) -> tuple[Token | None, list[str]]:
         """The word's token in every orthography and the atoms it takes, or what is wrong."""
-        lx = copy.deepcopy(w.lexemes)
+        lx = self.sided(copy.deepcopy(w.lexemes))
         ok, r = self.cli.try_result("realise-token", **self.args, lexemes=lx, spellings=False)
         if not ok:
             return None, [f"{_name(w)}: {r}"]
@@ -632,6 +668,9 @@ class Words:
                 t["lexemes"] = parts
             if readings:
                 t["readings"] = readings
+            marked = self.vocalized(orth, form, spelled)
+            if marked is not None:
+                t["vocalized"] = marked
             by_orth[orth], copied[orth] = t, False
         return Token(by_orth, atoms, [str(x["lexeme"]) for x in lx], copied), problems
 
@@ -640,9 +679,16 @@ def _name(w: Word) -> str:
     return "+".join(str(x["lexeme"]).removeprefix(LEXEME) for x in w.lexemes)
 
 
+RELATION = ("n", "head", "rel")
+
+
 def _strip(token: dict[str, Any], chars: str) -> None:
     """A copied token without a join its next word gave it (at its surface's end and its last
-    piece's)."""
+    piece's), and without the relations its sentence stated (`n`, `head`, `rel`: they name that
+    sentence's words, not the gate's)."""
+    for x in [token, *cast(list[dict[str, Any]], token.get("lexemes") or [])]:
+        for k in RELATION:
+            x.pop(k, None)
     if not chars:
         return
     token["surface"] = str(token["surface"]).rstrip(chars)

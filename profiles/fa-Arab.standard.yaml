@@ -3,6 +3,11 @@
 id: fa-Arab/standard
 lang: fa-Arab
 exemplars: cldr:fa                     # main/auxiliary/punctuation/numbers exemplars drive lints (§7.5)
+writing:                               # how the gate builder writes a spec's marks (Persian punctuation)
+  punctuation:
+    - { marks: "?", write: "\u061F" }
+    - { marks: ",", write: "\u060C" }
+    - { marks: ";", write: "\u061B" }
 segmentation: { content: hazm, runtime: grapheme }
 normalize:                             # applied identically to learner answers and to accept sets
   - nfc

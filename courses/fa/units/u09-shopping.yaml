@@ -435,6 +435,1446 @@ sentences:
       reverse: "[او] [یک] دانشجویی است\n[او] [یک] دانشجو است\n[او] دانشجوست"
   translations:
     en: "(He|She) is a student."
+- id: s.shopping.32
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: کیف قشنگ است اما گران است.
+      tokens: [{surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: است, lexemes: [{lexeme: budan,
+              base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: اما, lexeme: amma, readings: {persian-transcription: ámmā}}, {surface: گران, lexeme: geran,
+          readings: {persian-transcription: gerān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کیف قشنگ است اما گران است
+  translations:
+    en: The bag is beautiful but (it is|it's) expensive.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.33
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آن کیف گران است.
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: گران, lexeme: geran, readings: {persian-transcription: gerān}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آن کیف گران است
+  translations:
+    en: That bag is expensive.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.34
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: بیست کیف در اتاق است.
+      tokens: [{surface: بیست, lexeme: bist, readings: {persian-transcription: bist}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}},
+        {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: بیست کیف در اتاق است
+  translations:
+    en: There are twenty bags in the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.35
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: چند کیف داری؟
+      tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار,
+              base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: چند کیف داری
+  translations:
+    en: How many bags do you have?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.36
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "چه می\u200cخوری؟"
+      tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخوری", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xori}}]
+      reverse: "چه می\u200cخوری"
+  translations:
+    en: What (do you eat|are you eating)?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.37
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "چه می\u200cخوانید؟"
+      tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخوانید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres},
+            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xānid}}]
+      reverse: "چه می\u200cخوانید"
+  translations:
+    en: What (do you read|are you reading)?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.38
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این کیف چقدر است؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: چقدر, lexeme: cheghadr, readings: {persian-transcription: čeqadr}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این کیف چقدر است
+  translations:
+    en: How much is this bag?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.39
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: قیمتِ این کیف چیست؟
+      tokens: [{surface: قیمتِ, lexemes: [{lexeme: gheymat, surface: قیمتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: qeymat-e}}, {surface: این, lexeme: in, readings: {
+            persian-transcription: in}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
+      reverse: قیمتِ این کیف چیست
+  translations:
+    en: What is the price of this bag?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.40
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ده کیف در اتاق است.
+      tokens: [{surface: ده, lexeme: dah, readings: {persian-transcription: dah}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}},
+        {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: ده کیف در اتاق است
+  translations:
+    en: There are ten bags in the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.41
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: کتاب در کیف است.
+      tokens: [{surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کتاب در کیف است
+  translations:
+    en: The book is in the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.42
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دفتر در کیف است.
+      tokens: [{surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دفتر در کیف است
+  translations:
+    en: The notebook is in the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.43
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: خودکار در کیف است.
+      tokens: [{surface: خودکار, lexeme: khodkar, readings: {persian-transcription: xodkār}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: کیف, lexeme: kif, readings: {
+            persian-transcription: kif}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: خودکار در کیف است
+  translations:
+    en: The pen is in the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.44
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من یک کیف دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من یک کیف دارم
+        یک کیف دارم
+  translations:
+    en: I have a bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.45
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این کیف قدیمی است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: قدیمی, lexeme: ghadimi, readings: {persian-transcription: qadimi}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این کیف قدیمی است
+  translations:
+    en: This bag is old.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.46
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: کیف اینجاست.
+      tokens: [{surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: کیف اینجاست
+  translations:
+    en: The bag is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.47
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما چه می\u200cکنید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
+      reverse: "شما چه می\u200cکنید\nچه می\u200cکنید"
+  translations:
+    en: What are you doing?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.48
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو چه می\u200cکنی؟"
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cکنی", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-koni}, vocalized: "می\u200cکُنی"}]
+      reverse: "تو چه می\u200cکنی\nچه می\u200cکنی"
+  translations:
+    en: What are you doing?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.49
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: بازار کنارِ پارک است.
+      tokens: [{surface: بازار, lexeme: bazar, readings: {persian-transcription: bāzār}}, {surface: کنارِ, lexemes: [{lexeme: kenar, surface: کنارِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {
+            persian-transcription: kenār-e}}, {surface: پارک, lexeme: park, readings: {persian-transcription: pārk}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: بازار کنارِ پارک است
+  translations:
+    en: The bazaar is next to the park.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.51
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من قهوه می\u200cخواهم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      reverse: "من قهوه می\u200cخواهم\nقهوه می\u200cخواهم"
+  translations:
+    en: I want coffee.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.52
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من آب می\u200cخواهم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: آب, lexeme: ab, readings: {persian-transcription: āb}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      reverse: "من آب می\u200cخواهم\nآب می\u200cخواهم"
+  translations:
+    en: I want water.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.53
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او یک کتاب می\u200cخواهد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}}]
+      reverse: "او یک کتاب می\u200cخواهد\nیک کتاب می\u200cخواهد"
+  translations:
+    en: (He|She) wants a book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.54
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: پنج کیف در اتاق است.
+      tokens: [{surface: پنج, lexeme: panj, readings: {persian-transcription: panj}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}},
+        {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: پنج کیف در اتاق است
+  translations:
+    en: There are five bags in the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.55
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: کیف روی صندلی است.
+      tokens: [{surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: روی, lexeme: ruye, readings: {persian-transcription: ru-ye}}, {surface: صندلی, lexeme: sandali, readings: {
+            persian-transcription: sandali}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کیف روی صندلی است
+  translations:
+    en: The bag is on the chair.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.56
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من شش کیف دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: شش, lexeme: shesh, readings: {persian-transcription: šeš}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من شش کیف دارم
+        شش کیف دارم
+  translations:
+    en: I have six bags.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.57
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من سی کیف دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: سی, lexeme: si, readings: {persian-transcription: si}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من سی کیف دارم
+        سی کیف دارم
+  translations:
+    en: I have thirty bags.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.58
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cتوانم فارسی بخوانم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cتوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-tavānam}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: بخوانم, lexemes: [{lexeme: subj,
+              surface: ب}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-xānam}, vocalized: بِخوانَم}]
+      reverse: "من می\u200cتوانم فارسی بخوانم"
+  translations:
+    en: I can read Persian.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.59
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او می\u200cتواند بیاید."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cتواند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-tavānad}, vocalized: "می\u200cتَوانَد"}, {surface: بیاید, lexemes: [{lexeme: subj, surface: بی}, {lexeme: amadan, surface: ای, base: true},
+            {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bí-yāyad}, vocalized: بیایَد}]
+      reverse: "او می\u200cتواند بیاید"
+  translations:
+    en: (He|She) can come.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.60
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cتوانیم برویم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cتوانیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-tavānim}, vocalized: "می\u200cتَوانیم"}, {surface: برویم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true},
+            {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-ravim}, vocalized: بِرَویم}]
+      reverse: "ما می\u200cتوانیم برویم"
+  translations:
+    en: We can go.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.61
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cتوانی بیایی؟"
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cتوانی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-tavāni}}, {surface: بیایی, lexemes: [{lexeme: subj, surface: بی}, {lexeme: amadan, surface: ای, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bí-yāyi}}]
+      reverse: "تو می\u200cتوانی بیایی"
+  translations:
+    en: Can you come?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.62
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: یک کیف روی میز است.
+      tokens: [{surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: روی, lexeme: ruye, readings: {persian-transcription: ru-ye}},
+        {surface: میز, lexeme: miz, readings: {persian-transcription: miz}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: یک کیف روی میز است
+  translations:
+    en: There is one bag on the table.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.63
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: کیف زیرِ میز است.
+      tokens: [{surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: زیرِ, lexemes: [{lexeme: zir, surface: زیرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: zir-e}},
+        {surface: میز, lexeme: miz, readings: {persian-transcription: miz}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کیف زیرِ میز است
+  translations:
+    en: The bag is under the table.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.64
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو پول می\u200cدهی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهی", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-dahi}, vocalized: "می\u200cدَهی"}]
+      reverse: "تو پول می\u200cدهی\nپول می\u200cدهی"
+  translations:
+    en: You (give|are giving) money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.65
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو اتاق را می\u200cبینی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cبینی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: didan, surface: بین, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-bini}}]
+      reverse: "تو اتاق را می\u200cبینی\nاتاق را می\u200cبینی"
+  translations:
+    en: You (see|are seeing) the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.66
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آقایی اینجا است.
+      tokens: [{surface: آقایی, lexemes: [{lexeme: agha, surface: آقا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: āqā-yi}}, {surface: اینجا, lexeme: inja, readings: {
+            persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آقایی اینجا است
+  translations:
+    en: A gentleman is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.67
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایی آنجا است.
+      tokens: [{surface: آشنایی, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: āšnā-yi}}, {surface: آنجا, lexeme: anja, readings: {
+            persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایی آنجا است
+  translations:
+    en: An acquaintance is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.68
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو متروی داری.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: متروی, lexemes: [{lexeme: metro, surface: مترو, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: metro-i},
+          vocalized: مِترُوی}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: |-
+        تو متروی داری
+        متروی داری
+  translations:
+    en: You have a metro.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.69
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من آشپزخانه\u200cای دارم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "آشپزخانه\u200cای", lexemes: [{lexeme: ashpazkhane, surface: "آشپزخانه\u200c", base: true}, {lexeme: indef, surface: ای}],
+          readings: {persian-transcription: āšpazxāne-i}, vocalized: "آشپَزخانِه\u200cای"}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}],
+          readings: {persian-transcription: dā́ram}}]
+      reverse: "من آشپزخانه\u200cای دارم\nآشپزخانه\u200cای دارم"
+  translations:
+    en: I have a kitchen.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.70
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cای آنجا است."
+      tokens: [{surface: "بچه\u200cای", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: bačče-i}, vocalized: "بَچِّه\u200cای"}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "بچه\u200cای آنجا است"
+  translations:
+    en: A child is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.71
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او دقیقه\u200cای دارد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "دقیقه\u200cای", lexemes: [{lexeme: daghighe, surface: "دقیقه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {
+            persian-transcription: daqiqe-i}, vocalized: "دَقیقِه\u200cای"}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: "او دقیقه\u200cای دارد\nدقیقه\u200cای دارد"
+  translations:
+    en: (He|She) has a minute.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.72
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو داروخانه\u200cای داری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "داروخانه\u200cای", lexemes: [{lexeme: darukhane, surface: "داروخانه\u200c", base: true}, {lexeme: indef, surface: ای}],
+          readings: {persian-transcription: dāruxāne-i}, vocalized: "داروخانِه\u200cای"}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {
+            persian-transcription: dā́ri}}]
+      reverse: "تو داروخانه\u200cای داری\nداروخانه\u200cای داری"
+  translations:
+    en: You have a pharmacy.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.73
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها هفته\u200cای دارند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "هفته\u200cای", lexemes: [{lexeme: hafte,
+              surface: "هفته\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: hafte-i}, vocalized: "هَفتِه\u200cای"}, {surface: دارند, lexemes: [{lexeme: dashtan, surface: دار,
+              base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: dā́rand}}]
+      reverse: "آن\u200cها هفته\u200cای دارند"
+  translations:
+    en: They have a week.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.74
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او آپارتمانی دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: آپارتمانی, lexemes: [{lexeme: aparteman, surface: آپارتمان, base: true}, {lexeme: indef, surface: ی}], readings: {
+            persian-transcription: āpārtemān-i}, vocalized: آپارتِمانی}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او آپارتمانی دارد
+        آپارتمانی دارد
+  translations:
+    en: (He|She) has an apartment.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.75
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو بانکی داری.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: بانکی, lexemes: [{lexeme: bank, surface: بانک, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: bānk-i}},
+        {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: |-
+        تو بانکی داری
+        بانکی داری
+  translations:
+    en: You have a bank.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.76
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: برادری اینجا است.
+      tokens: [{surface: برادری, lexemes: [{lexeme: baradar, surface: برادر, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: barādar-i}, vocalized: بَرادَری}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: برادری اینجا است
+  translations:
+    en: A brother is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.77
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها بازاری دارند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: بازاری, lexemes: [{lexeme: bazar, surface: بازار,
+              base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: bāzār-i}}, {surface: دارند, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3pl,
+              surface: ند}], readings: {persian-transcription: dā́rand}}]
+      reverse: "آن\u200cها بازاری دارند"
+  translations:
+    en: They have a bazaar.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.78
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او اتاق را نمی\u200cبیند."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "نمی\u200cبیند", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: didan, surface: بین, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-binad},
+          vocalized: "نِمی\u200cبینَد"}]
+      reverse: "او اتاق را نمی\u200cبیند\nاتاق را نمی\u200cبیند"
+  translations:
+    en: (He|She) doesn't see the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.79
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: بازارم اینجا است.
+      tokens: [{surface: بازارم, lexemes: [{lexeme: bazar, surface: بازار, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: bāzār-am}, vocalized: بازارَم}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: بازارم اینجا است
+  translations:
+    en: My bazaar is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.80
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cخواهی کتاب را بیاوری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بیاوری, lexemes: [{lexeme: subj, surface: بی}, {lexeme: avardan, surface: اور, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bí-yāvari}, vocalized: بیاوَری}]
+      reverse: "تو می\u200cخواهی کتاب را بیاوری"
+  translations:
+    en: You want to bring the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.81
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او پول می\u200cدهد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهد", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-dahad}, vocalized: "می\u200cدَهَد"}]
+      reverse: "او پول می\u200cدهد\nپول می\u200cدهد"
+  translations:
+    en: (He|She) (gives|is giving) money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.82
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم اتاق را ببینیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: ببینیم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: didan, surface: بین, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-binim}, vocalized: بِبینیم}]
+      reverse: "ما می\u200cخواهیم اتاق را ببینیم"
+  translations:
+    en: We want to see the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.83
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cخواهم اینجا بیایم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بیایم, lexemes: [{lexeme: subj, surface: بی},
+            {lexeme: amadan, surface: ای, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bí-yāyam}, vocalized: بیایَم}]
+      reverse: "من می\u200cخواهم اینجا بیایم"
+  translations:
+    en: I want to come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.84
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او می\u200cخواهد کتاب را بیاورد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بیاورد, lexemes: [{lexeme: subj, surface: بی}, {lexeme: avardan, surface: اور, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bí-yāvarad}, vocalized: بیاوَرَد}]
+      reverse: "او می\u200cخواهد کتاب را بیاورد"
+  translations:
+    en: (He|She) wants to bring the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.85
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او می\u200cخواهد اینجا بیاید."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بیاید, lexemes: [{lexeme: subj, surface: بی},
+            {lexeme: amadan, surface: ای, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bí-yāyad}, vocalized: بیایَد}]
+      reverse: "او می\u200cخواهد اینجا بیاید"
+  translations:
+    en: (He|She) wants to come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.86
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم کتاب را بیاوریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بیاوریم, lexemes: [{lexeme: subj, surface: بی}, {lexeme: avardan, surface: اور, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bí-yāvarim},
+          vocalized: بیاوَریم}]
+      reverse: "ما می\u200cخواهیم کتاب را بیاوریم"
+  translations:
+    en: We want to bring the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.87
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما می\u200cخواهید اینجا بیایید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بیایید, lexemes: [{lexeme: subj,
+              surface: بی}, {lexeme: amadan, surface: ای, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bí-yāyid}}]
+      reverse: "شما می\u200cخواهید اینجا بیایید"
+  translations:
+    en: You want to come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.88
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cخواهی نان بخوری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: بخوری, lexemes: [{lexeme: subj, surface: ب},
+            {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-xori}, vocalized: بِخُوری}]
+      reverse: "تو می\u200cخواهی نان بخوری"
+  translations:
+    en: You want to eat bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.89
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم پول بدهیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: بدهیم, lexemes: [{lexeme: subj, surface: ب},
+            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-dahim}, vocalized: بِدَهیم}]
+      reverse: "ما می\u200cخواهیم پول بدهیم"
+  translations:
+    en: We want to give money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.90
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما اتاق را می\u200cبینید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cبینید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: didan, surface: بین, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-binid}}]
+      reverse: "شما اتاق را می\u200cبینید\nاتاق را می\u200cبینید"
+  translations:
+    en: You (see|are seeing) the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.91
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما پول می\u200cدهید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهید", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-dahid}}]
+      reverse: "شما پول می\u200cدهید\nپول می\u200cدهید"
+  translations:
+    en: You (give|are giving) money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.92
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cخواهند اتاق را ببینند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: اتاق,
+          lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: ببینند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: didan,
+              surface: بین, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: bé-binand}, vocalized: بِبینَند}]
+      reverse: "آن\u200cها می\u200cخواهند اتاق را ببینند"
+  translations:
+    en: They want to see the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.93
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم نان بخوریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: بخوریم, lexemes: [{lexeme: subj, surface: ب},
+            {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-xorim}, vocalized: بِخُوریم}]
+      reverse: "ما می\u200cخواهیم نان بخوریم"
+  translations:
+    en: We want to eat bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.94
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cخواهند کتاب را بیاورند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: کتاب,
+          lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: بیاورند, lexemes: [{lexeme: subj, surface: بی}, {lexeme: avardan,
+              surface: اور, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: bí-yāvarand}, vocalized: بیاوَرَند}]
+      reverse: "آن\u200cها می\u200cخواهند کتاب را بیاورند"
+  translations:
+    en: They want to bring the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.95
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cخواهند پول بدهند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: پول,
+          lexeme: pool, readings: {persian-transcription: pul}}, {surface: بدهند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}],
+          readings: {persian-transcription: bé-dahand}, vocalized: بِدَهَند}]
+      reverse: "آن\u200cها می\u200cخواهند پول بدهند"
+  translations:
+    en: They want to give money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.96
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من اتاق را می\u200cبینم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cبینم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: didan, surface: بین, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-binam}}]
+      reverse: "من اتاق را می\u200cبینم\nاتاق را می\u200cبینم"
+  translations:
+    en: I (see|am seeing) the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.97
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من پول می\u200cدهم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-daham}}]
+      reverse: "من پول می\u200cدهم\nپول می\u200cدهم"
+  translations:
+    en: I (give|am giving) money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.98
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cخواهی اتاق را ببینی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: ببینی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: didan, surface: بین, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-bini}, vocalized: بِبینی}]
+      reverse: "تو می\u200cخواهی اتاق را ببینی"
+  translations:
+    en: You want to see the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.99
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cخواهند میوه بخرند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: میوه,
+          lexeme: mive, readings: {persian-transcription: mive}}, {surface: بخرند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}],
+          readings: {persian-transcription: bé-xarand}, vocalized: بِخَرَند}]
+      reverse: "آن\u200cها می\u200cخواهند میوه بخرند"
+  translations:
+    en: They want to buy fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.100
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من خانواده\u200cای دارم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "خانواده\u200cای", lexemes: [{lexeme: khanevade, surface: "خانواده\u200c", base: true}, {lexeme: indef, surface: ای}],
+          readings: {persian-transcription: xānevāde-i}, vocalized: "خانِوادِه\u200cای"}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {
+            persian-transcription: dā́ram}}]
+      reverse: "من خانواده\u200cای دارم\nخانواده\u200cای دارم"
+  translations:
+    en: I have a family.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.101
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما مدرسه\u200cای داریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "مدرسه\u200cای", lexemes: [{lexeme: madrese, surface: "مدرسه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {
+            persian-transcription: madrese-i}, vocalized: "مَدرِسِه\u200cای"}, {surface: داریم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {
+            persian-transcription: dā́rim}}]
+      reverse: "ما مدرسه\u200cای داریم\nمدرسه\u200cای داریم"
+  translations:
+    en: We have a school.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.102
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو پنجره\u200cای داری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "پنجره\u200cای", lexemes: [{lexeme: panjere, surface: "پنجره\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {
+            persian-transcription: panjare-i}, vocalized: "پَنجَرِه\u200cای"}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: "تو پنجره\u200cای داری\nپنجره\u200cای داری"
+  translations:
+    en: You have a window.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.103
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما آشپزخانه\u200cای دارید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "آشپزخانه\u200cای", lexemes: [{lexeme: ashpazkhane, surface: "آشپزخانه\u200c", base: true}, {lexeme: indef, surface: ای}],
+          readings: {persian-transcription: āšpazxāne-i}, vocalized: "آشپَزخانِه\u200cای"}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}],
+          readings: {persian-transcription: dā́rid}}]
+      reverse: "شما آشپزخانه\u200cای دارید\nآشپزخانه\u200cای دارید"
+  translations:
+    en: You have a kitchen.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.104
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من دقیقه\u200cای دارم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "دقیقه\u200cای", lexemes: [{lexeme: daghighe, surface: "دقیقه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {
+            persian-transcription: daqiqe-i}, vocalized: "دَقیقِه\u200cای"}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: "من دقیقه\u200cای دارم\nدقیقه\u200cای دارم"
+  translations:
+    en: I have a minute.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.105
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او اتاق را می\u200cبیند."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cبیند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: didan, surface: بین, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-binad}, vocalized: "می\u200cبینَد"}]
+      reverse: "او اتاق را می\u200cبیند\nاتاق را می\u200cبیند"
+  translations:
+    en: (He|She) (sees|is seeing) the room.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.106
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او دفتری دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: دفتری, lexemes: [{lexeme: daftar, surface: دفتر, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: daftar-i},
+          vocalized: دَفتَری}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او دفتری دارد
+        دفتری دارد
+  translations:
+    en: (He|She) has a notebook.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.107
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دختری اینجا است.
+      tokens: [{surface: دختری, lexemes: [{lexeme: dokhtar, surface: دختر, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: doxtar-i}, vocalized: دُختَری}, {surface: اینجا, lexeme: inja,
+          readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دختری اینجا است
+  translations:
+    en: A girl is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.108
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دوستی آنجا است.
+      tokens: [{surface: دوستی, lexemes: [{lexeme: doost, surface: دوست, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: dust-i}}, {surface: آنجا, lexeme: anja, readings: {
+            persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دوستی آنجا است
+  translations:
+    en: A friend is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.109
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من اسمی دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اسمی, lexemes: [{lexeme: esm, surface: اسم, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: esm-i},
+          vocalized: اِسمی}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من اسمی دارم
+        اسمی دارم
+  translations:
+    en: I have a name.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.110
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آقایی آنجا است.
+      tokens: [{surface: آقایی, lexemes: [{lexeme: agha, surface: آقا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: āqā-yi}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آقایی آنجا است
+  translations:
+    en: A gentleman is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.111
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایی اینجا است.
+      tokens: [{surface: آشنایی, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: āšnā-yi}}, {surface: اینجا, lexeme: inja, readings: {
+            persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایی اینجا است
+  translations:
+    en: An acquaintance is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.112
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دانشجویی آنجا است.
+      tokens: [{surface: دانشجویی, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: dānešju-yi}}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دانشجویی آنجا است
+  translations:
+    en: A student is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.113
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او متروی دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: متروی, lexemes: [{lexeme: metro, surface: مترو, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: metro-i},
+          vocalized: مِترُوی}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او متروی دارد
+        متروی دارد
+  translations:
+    en: (He|She) has a metro.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.114
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من لباس را می\u200cشویم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: لباس, lexeme: lebas, readings: {persian-transcription: lebās}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cشویم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shostan, surface: شوی, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-šuyam}}]
+      reverse: "من لباس را می\u200cشویم\nلباس را می\u200cشویم"
+  translations:
+    en: I (wash|am washing) the clothes.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.115
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو لباس را می\u200cشویی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: لباس, lexeme: lebas, readings: {persian-transcription: lebās}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cشویی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shostan, surface: شوی, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-šuyi}}]
+      reverse: "تو لباس را می\u200cشویی\nلباس را می\u200cشویی"
+  translations:
+    en: You (wash|are washing) the clothes.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.116
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او لباس را می\u200cشوید."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: لباس, lexeme: lebas, readings: {persian-transcription: lebās}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cشوید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shostan, surface: شوی, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-šuyad},
+          vocalized: "می\u200cشویَد"}]
+      reverse: "او لباس را می\u200cشوید\nلباس را می\u200cشوید"
+  translations:
+    en: (He|She) (washes|is washing) the clothes.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.117
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما لباس را می\u200cشوییم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: لباس, lexeme: lebas, readings: {persian-transcription: lebās}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cشوییم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shostan, surface: شوی, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-šuyim}}]
+      reverse: "ما لباس را می\u200cشوییم\nلباس را می\u200cشوییم"
+  translations:
+    en: We (wash|are washing) the clothes.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.118
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما لباس را می\u200cشویید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: لباس, lexeme: lebas, readings: {persian-transcription: lebās}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cشویید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shostan, surface: شوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-šuyid}}]
+      reverse: "شما لباس را می\u200cشویید\nلباس را می\u200cشویید"
+  translations:
+    en: You (wash|are washing) the clothes.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.119
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "این خانه از آن خانه بزرگ\u200cتر است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}}, {surface: از, lexeme: az, readings: {persian-transcription: az}},
+        {surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}}, {surface: "بزرگ\u200cتر", lexemes: [{lexeme: bozorg, surface: "بزرگ\u200c",
+              base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: bozorg-tar}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {
+            persian-transcription: ast}}]
+      reverse: "این خانه از آن خانه بزرگ\u200cتر است"
+  translations:
+    en: This house is bigger than that house.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.120
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "این پارک از آن پارک دور\u200cتر است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پارک, lexeme: park, readings: {persian-transcription: pārk}}, {surface: از, lexeme: az, readings: {persian-transcription: az}},
+        {surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: پارک, lexeme: park, readings: {persian-transcription: pārk}}, {surface: "دور\u200cتر", lexemes: [{lexeme: dur, surface: "دور\u200c",
+              base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: dur-tar}, vocalized: "دور\u200cتَر"}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: "این پارک از آن پارک دور\u200cتر است"
+  translations:
+    en: This park is farther than that park.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.121
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cخواهم پول بدهم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: بدهم, lexemes: [{lexeme: subj, surface: ب},
+            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-daham}, vocalized: بِدَهَم}]
+      reverse: "من می\u200cخواهم پول بدهم"
+  translations:
+    en: I want to give money.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.122
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cخواهی بدانی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: بدانی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-dāni}, vocalized: بِدانی}]
+      reverse: "تو می\u200cخواهی بدانی"
+  translations:
+    en: You want to know.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.123
+  node: fa.shop.bargain
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم بخوابیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: بخوابیم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-xābim}, vocalized: بِخوابیم}]
+      reverse: "ما می\u200cخواهیم بخوابیم"
+  translations:
+    en: We want to sleep.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.124
+  node: fa.shop.bargain
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما می\u200cخواهید کتاب را بخوانید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بخوانید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-xānid}, vocalized: بِخوانید}]
+      reverse: "شما می\u200cخواهید کتاب را بخوانید"
+  translations:
+    en: You want to read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 stories:
 - id: fa.story.shirt
   node: fa.shop.story

@@ -461,3 +461,31 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cf03.30
+  node: fa.cf03.mine
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این کلید چقدر است؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: چقدر, lexeme: cheghadr, readings: {
+            persian-transcription: čeqadr}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این کلید چقدر است
+  translations:
+    en: How much is this key?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf03.31
+  node: fa.cf03.mine
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: کلید اینجاست.
+      tokens: [{surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {
+            persian-transcription: injāst}}]
+      reverse: کلید اینجاست
+  translations:
+    en: The key is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft

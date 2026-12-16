@@ -433,6 +433,266 @@ sentences:
       reverse: "خانم\u200cها و آقایان، سلام\nآقایان و خانم\u200cها، سلام"
   translations:
     en: "Ladies and gentlemen, (hello|hi)!"
+- id: s.family.38
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: مادرِ شما چطور است؟
+      tokens: [{surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mādar-e}}, {surface: شما, lexeme: shoma, readings: {
+            persian-transcription: šomā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: مادرِ شما چطور است
+  translations:
+    en: How is your mother?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.39
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو چطور هستی؟
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست,
+              base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        تو چطور هستی
+        چطور هستی
+  translations:
+    en: How are you?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.40
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: پدرِ تو چطور است؟
+      tokens: [{surface: پدرِ, lexemes: [{lexeme: pedar, surface: پدرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pedar-e}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}},
+        {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: پدرِ تو چطور است
+  translations:
+    en: How is your father?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.41
+  node: fa.family.work
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: اسمِ او چیست؟
+      tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: esm-e}}, {surface: او, lexeme: u, readings: {persian-transcription: u}},
+        {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
+      reverse: اسمِ او چیست
+  translations:
+    en: What is (his|her) name?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.42
+  node: fa.family.work
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: معلم کیست؟
+      tokens: [{surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
+      reverse: معلم کیست
+  translations:
+    en: Who is the teacher?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.43
+  node: fa.family.work
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: پزشک کیست؟
+      tokens: [{surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
+      reverse: پزشک کیست
+  translations:
+    en: Who is the doctor?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.44
+  node: fa.family.work
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دانشجو کیست؟
+      tokens: [{surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
+      reverse: دانشجو کیست
+  translations:
+    en: Who is the student?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.45
+  node: fa.family.work
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این پسر کیست؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پسر, lexeme: pesar, readings: {persian-transcription: pesar}, vocalized: پِسَر}, {surface: کیست, lexeme: kist,
+          readings: {persian-transcription: kist}}]
+      reverse: این پسر کیست
+  translations:
+    en: Who is this boy?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.46
+  node: fa.family.work
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من معلم هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: هستم, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: |-
+        من معلم هستم
+        معلم هستم
+  translations:
+    en: I am a teacher.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.49
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما پزشک هستید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: هستید, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        شما پزشک هستید
+        پزشک هستید
+  translations:
+    en: You are a doctor.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.50
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما معلم هستید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: هستید, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        شما معلم هستید
+        معلم هستید
+  translations:
+    en: You are a teacher.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.51
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما دانشجو هستید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستید, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        شما دانشجو هستید
+        دانشجو هستید
+  translations:
+    en: You are a student.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.52
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو دانشجو هستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستی, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        تو دانشجو هستی
+        دانشجو هستی
+  translations:
+    en: You are a student.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.53
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو معلم هستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: هستی, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        تو معلم هستی
+        معلم هستی
+  translations:
+    en: You are a teacher.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.family.54
+  node: fa.family.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو پزشک هستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست,
+              base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        تو پزشک هستی
+        پزشک هستی
+  translations:
+    en: You are a doctor.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 stories:
 - id: fa.story.family
   node: fa.family.story

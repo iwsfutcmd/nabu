@@ -203,3 +203,54 @@ def test_build_writes_refuses_and_unwrites(core_cli: CoreCli, tmp_path: Path) ->
     out = runner.invoke(app, ["gates", "unwrite", str(course), "--author", "llm:test@gate-builder"])
     assert out.exit_code == 0, out.output
     assert unit.read_text(encoding="utf-8") == lessons
+
+
+FA_UNITS = [
+    "units/intro.yaml",
+    "units/u02-family.yaml",
+    "units/u03-numbers.yaml",
+    "units/u04-food.yaml",
+    "units/u05-home.yaml",
+    "units/u06-day.yaml",
+]
+
+
+def test_a_prefix_stands_before_its_base_and_a_transcription_is_pinned(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """fa's mi- merges before its base (`on.at: before`), whatever its place in the spec, and the
+    transcription (a scheme no one types, spelled by its `latin` orthography) is pinned as
+    `nabu readings` pins it, keyed by the scheme. A word built with the ezafe, which no lesson
+    gives that word, pins its vowel marks as core spells them (the vocalization file marks the
+    word as lessons write it)."""
+    course = trimmed_copy("fa", tmp_path, FA_UNITS, audio=False, cli=core_cli)
+    runner = CliRunner()
+    for unit in FA_UNITS:
+        authors = {
+            str(s["provenance"]["author"]) for s in _sentences(course / unit) if s.get("gate")
+        }
+        for author in authors:
+            out = runner.invoke(app, ["gates", "unwrite", str(course), "--author", author])
+            assert out.exit_code == 0, out.output
+    spec = tmp_path / "spec.txt"
+    spec.write_text(
+        "track: main\nauthor: llm:test@gate-builder\nma ab khordan+mi+pres+1pl | We drink water.\n"
+        "ali+ezafe kuchak inja budan+pres+3sg.zero | Little Ali is here.\n",
+        encoding="utf-8",
+    )
+    out = runner.invoke(app, ["gates", "build", str(course), str(spec), "--write"])
+    assert out.exit_code == 0, out.output
+    gates = {
+        s["translations"]["en"]: s
+        for u in FA_UNITS
+        for s in _sentences(course / u)
+        if s.get("gate")
+    }
+    assert set(gates) == {"We drink water.", "Little Ali is here."}
+    ali = gates["Little Ali is here."]["forms"]["fa-Arab/standard"]["tokens"][0]
+    assert ali["surface"] == "علی" and ali["vocalized"] == "عَلیِ"
+    form = gates["We drink water."]["forms"]["fa-Arab/standard"]
+    assert form["text"] == f"ما آب می{ZWNJ}خوریم."
+    verb = form["tokens"][-1]
+    assert [x["lexeme"] for x in verb["lexemes"]][:2] == ["mi", "khordan"]
+    assert all("persian-transcription" in t.get("readings", {}) for t in form["tokens"])

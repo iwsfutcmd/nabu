@@ -276,6 +276,24 @@ Yousef p. 178); docs/rules/fa-phrases.md and 36 vectors from packages/core/scrip
 - Read `nabu compose` by base lexeme (`awk` on the swap lines, `uniq -c`): a word swapped far more than its share
   (کار, دوست) is the sign of a phrase.
 
+**G, fa (#55, 2026-12-16).** gate sentences 0 → 1,098 (main 454, closed-first 644; 457 variants added),
+`llm:claude@fa-gates-v1`, REVIEW, from a generator in the library (`nabu/notes/fa/gates`). Four general fixes to the
+builder (tests in tests/test_gate_builder.py):
+- A lexeme that merges before its base (`on.at: before`: mi-, na-, be-) is put before it whatever its place in the spec
+  (`sided`): core reads which side a lexeme stands on off the list's order.
+- A copied token drops the relations its sentence stated (`n`, `head`, `rel`): they name that sentence's words.
+- Readings are keyed by scheme, and a scheme no one types is spelled by its `latin` orthography where that states
+  `spell` (fa's transcription, as `nabu readings` pins it); yue and lzh name layers by their scheme, so nothing moved.
+- A built token pins `vocalized` where the course keeps a vocalization file: the file marks a word as lessons write
+  it, so an ezafe on a word no lesson gives one (علی کوچک) failed the token check (عَلیِ, never عَلی).
+- The profile's `writing` writes ? , ; as ؟ ، ؛. A lesson sentence (من از معلم پرسیدم) gives the present of -idan
+  a host on main.
+- 17 `gate.missing` stay (tests/test_courses.py lists them): -ān after ā, the glide y, be-/na- before a vowel, and the
+  present stems of -āndan, -āštan, -dan and -estan (and -idan on closed-first). No verb or noun of the course takes
+  them on a host its lessons do not already give them: new verbs would (the owner's choice, asked on #55).
+- A gate is placed only where its track's lessons write every allomorph and branch it takes, else dropped in silence:
+  adding a cf lesson for shostan's present moved nothing, since no cf lesson writes present-ostan.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
