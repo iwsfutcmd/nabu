@@ -61,7 +61,7 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   // nominative is seen in that form since uz merges (its zero is folded into its values: docs/rules/uz.md).
   ["uz", "uz-Latn/standard", "parts-whole:s.family.12", ["lexeme:ism|form:Case=Nom", "lexeme:poss-3", "lexeme:bobur|form:Case=Nom", "lexeme:aka"], ["lexeme:poss-1sg", "lexeme:gen"]],
   // Siz talabasiz. writes the copula's ending on its word: a pair of its own; the whole-parts card's tile is the lemma.
-  ["uz", "uz-Latn/standard", "whole-parts:s.18", ["lexeme:siz|form:Case=Nom", "lexeme:talaba|form:Case=Nom", "lexeme:cop-2", "lexeme:oqituvchi", "lexeme:ism", "lexeme:talaba"], []],
+  ["uz", "uz-Latn/standard", "whole-parts:s.18", ["lexeme:siz|form:Case=Nom", "lexeme:talaba|form:Case=Nom", "lexeme:cop-2", "lexeme:ism", "lexeme:talaba", "lexeme:kitob"], []],
   // A heard word's written options are on the card.
   ["uz", "uz-Latn/standard", "listen-select:lexeme:ha", ["lexeme:oqituvchi", "lexeme:salom", "lexeme:ha"], []],
   ["uz", "uz-Latn/standard", "complete-translation:s.5", ["lexeme:rahmat"], ["lexeme:yoq"]],
