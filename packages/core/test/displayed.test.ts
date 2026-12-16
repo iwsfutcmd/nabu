@@ -67,11 +67,11 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   ["uz", "uz-Latn/standard", "complete-translation:s.5", ["lexeme:rahmat"], ["lexeme:yoq"]],
   // Reading cards: the sentence; its options are readings, never displayed.
   ["yue", undefined, "char-read:s.5:拜拜", ["lexeme:拜拜"], []],
-  ["yue", undefined, "reading-feature:s.19:老師", ["lexeme:你", "lexeme:pl", "lexeme:係", "lexeme:唔", "lexeme:老師", "lexeme:呀"], []],
+  ["yue", undefined, "transform:s.17.c3-老師", ["lexeme:我", "lexeme:pl", "lexeme:係", "lexeme:學生"], ["lexeme:老師"]],
   ["yue", undefined, "transcribe:s.2", ["lexeme:你好"], []],
   // 我唔係學生。 with 我 left out.
   ["yue", undefined, "complete-translation:s.13", ["lexeme:唔", "lexeme:係", "lexeme:學生"], ["lexeme:我"]],
-  ["yue", undefined, "gap-fill:s.17", ["lexeme:係", "lexeme:學生", "lexeme:佢", "lexeme:pl", "lexeme:我", "lexeme:你"], []],
+  ["yue", undefined, "gap-fill:s.17", ["lexeme:係", "lexeme:學生", "lexeme:我", "lexeme:pl", "lexeme:佢", "lexeme:你"], []],
 ];
 
 describe("what a card displays (ADR 0146)", () => {
