@@ -1,0 +1,2168 @@
+{
+ "$comment": "Persian subjects marking their person and number on their verb or copula (merging across words, `marks`), heads found by the merge (`find-heads`), and left out or left unmarked (`phrase-variants`); docs/rules/fa-phrases.md, written with these by packages/core/scripts/fa-phrases.ts. Every form is REVIEW.",
+ "vectors": [
+  {
+   "id": "realise/fa/phrase/past/man",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "مَن"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "رَفتَ+م"
+      }
+     }
+    ]
+   },
+   "note": "man>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/past/to",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:to"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "تُو"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "رَفتْ+ی"
+      }
+     }
+    ]
+   },
+   "note": "to>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/past/u",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:u"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "او"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg.zero"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "رَفتْ"
+      }
+     }
+    ]
+   },
+   "note": "u>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/past/ma",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ma"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ما"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "رَفتْ+یم"
+      }
+     }
+    ]
+   },
+   "note": "ma>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/past/shoma",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:shoma"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "شُما"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "رَفتْ+ید"
+      }
+     }
+    ]
+   },
+   "note": "shoma>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/past/ishan",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ishan"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ایشان"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "رَفتَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "ishan>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/past/bachche",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bachche"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بَچِّه۟"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg.zero"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "رَفتْ"
+      }
+     }
+    ]
+   },
+   "note": "*bachche>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/past/bachche-hā",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bachche",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بَچِّه۟+‌ها"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "رَفتَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "*bachche,pl>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/past/ketab-hā",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ketab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "کِتابْ+‌ها"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "رَفتَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "*ketab,pl>2:nsubj *raftan,past,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/man",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "مَن"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "می‌+رَوَ+م"
+      }
+     }
+    ]
+   },
+   "note": "man>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/to",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:to"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "تُو"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "می‌+رَوْ+ی"
+      }
+     }
+    ]
+   },
+   "note": "to>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/u",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:u"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "او"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "می‌+رَوَ+د"
+      }
+     }
+    ]
+   },
+   "note": "u>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/ma",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ma"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ما"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "می‌+رَوْ+یم"
+      }
+     }
+    ]
+   },
+   "note": "ma>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/shoma",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:shoma"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "شُما"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "می‌+رَوْ+ید"
+      }
+     }
+    ]
+   },
+   "note": "shoma>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/ishan",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ishan"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ایشان"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "می‌+رَوَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "ishan>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/bachche",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bachche"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بَچِّه۟"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "می‌+رَوَ+د"
+      }
+     }
+    ]
+   },
+   "note": "*bachche>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/bachche-hā",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bachche",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بَچِّه۟+‌ها"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "می‌+رَوَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "*bachche,pl>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/present/ketab-hā",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ketab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "کِتابْ+‌ها"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "می‌+رَوَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "*ketab,pl>2:nsubj mi,*raftan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/man",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "مَن"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "هَستَ+م"
+      }
+     }
+    ]
+   },
+   "note": "man>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/to",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:to"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "تُو"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "هَستْ+ی"
+      }
+     }
+    ]
+   },
+   "note": "to>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/u",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:u"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "او"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg.zero"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "اَست"
+      }
+     }
+    ]
+   },
+   "note": "u>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/ma",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ma"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ما"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "هَستْ+یم"
+      }
+     }
+    ]
+   },
+   "note": "ma>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/shoma",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:shoma"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "شُما"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "هَستْ+ید"
+      }
+     }
+    ]
+   },
+   "note": "shoma>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/ishan",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ishan"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ایشان"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "هَستَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "ishan>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/bachche",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bachche"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بَچِّه۟"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg.zero"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "اَست"
+      }
+     }
+    ]
+   },
+   "note": "*bachche>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/bachche-hā",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bachche",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بَچِّه۟+‌ها"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "هَستَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "*bachche,pl>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/copula/ketab-hā",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ketab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "کِتابْ+‌ها"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "هَستَ+ند"
+      }
+     }
+    ]
+   },
+   "note": "*ketab,pl>2:nsubj *budan,pres,1sg."
+  },
+  {
+   "id": "realise/fa/phrase/refused/after",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man"
+       }
+      ],
+      "head": 1,
+      "rel": "nsubj"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "attach",
+      "lexeme": "lexeme:man",
+      "at": "before"
+     }
+    }
+   },
+   "note": "*raftan,past,1sg man>1:nsubj: word."
+  },
+  {
+   "id": "realise/fa/phrase/refused/two-subjects",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:to"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 3,
+     "error": {
+      "kind": "twice",
+      "feature": "Person",
+      "lexemes": [
+       "1",
+       "2"
+      ]
+     }
+    }
+   },
+   "note": "man>3:nsubj to>3:nsubj *raftan,past,1sg: word."
+  },
+  {
+   "id": "find-heads/fa/s.day.1",
+   "op": "find-heads",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dashtan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.day.1: the verb's ending marks its subject."
+  },
+  {
+   "id": "find-heads/fa/copula",
+   "op": "find-heads",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:u"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg.zero"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "copula: a third person: the copula's zero marks it."
+  },
+  {
+   "id": "find-heads/fa/want",
+   "op": "find-heads",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi"
+       },
+       {
+        "lexeme": "lexeme:khastan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:subj"
+       },
+       {
+        "lexeme": "lexeme:kharidan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": [
+      {
+       "n": 1,
+       "heads": [
+        {
+         "head": 2,
+         "rel": "nsubj"
+        },
+        {
+         "head": 3,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "note": "want: a subject before a verb and its subjunctive: unsettled."
+  },
+  {
+   "id": "phrase-variants/fa/drop-past",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:raftan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "رَفتَ+م"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "man>2:nsubj *raftan,past,1sg: a verb's ending says I."
+  },
+  {
+   "id": "phrase-variants/fa/drop-copula",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:u"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg.zero"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "اَست"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "u>2:nsubj *budan,pres,3sg.zero: the copula says he or she."
+  },
+  {
+   "id": "phrase-variants/fa/inanimate",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ketab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:budan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "کِتابْ+‌ها"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "اَست"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*ketab,pl>2:nsubj *budan,pres,3pl: the books: a singular verb too."
+  },
+  {
+   "id": "phrase-variants/fa/animate",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "fa",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bachche",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amadan",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*bachche,pl>2:nsubj *amadan,past,3pl: the children: the plural only."
+  }
+ ]
+}

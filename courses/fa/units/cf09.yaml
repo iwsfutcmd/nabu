@@ -73,8 +73,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: من خسته هستم اما شاد هستم.
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: اما,
-          lexeme: amma, readings: {persian-transcription: ámmā}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      tokens: [{surface: من, lexeme: man, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: man}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: اما, lexeme: amma, readings: {persian-transcription: ámmā}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
       reverse: '[من] خسته هستم اما شاد هستم'
   translations:
     en: |-
@@ -89,8 +88,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: کاوه نامه نوشت ولی نسرین ننوشت.
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشت, lexemes: [{lexeme: neveshtan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: nevešt}}, {surface: ولی, lexeme: vali, readings: {persian-transcription: vali}},
-        {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: ننوشت, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-nevešt}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشت, lexemes: [{lexeme: neveshtan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: nevešt}}, {surface: ولی, lexeme: vali, readings: {persian-transcription: vali}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: ننوشت, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-nevešt}}]
       reverse: کاوه نامه نوشت ولی نسرین ننوشت
   translations:
     en: |-
@@ -136,8 +134,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: کاوه گفت که خسته است.
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: گفت, lexemes: [{lexeme: goftan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: goft}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {
-          surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: گفت, lexemes: [{lexeme: goftan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: goft}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: کاوه گفت که خسته است
   translations:
     en: |-
@@ -152,8 +149,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: مردی که اینجاست کاوه است.
-      tokens: [{surface: مردی, lexemes: [{lexeme: mard, surface: مرد, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: mard-i}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true},
-            {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: مردی, lexemes: [{lexeme: mard, surface: مرد, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: mard-i}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: مردی که اینجاست کاوه است
   translations:
     en: The man who is here is Kaveh.
@@ -214,8 +210,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: وقتی نسرین اینجا بود، کاوه آنجا بود.
-      tokens: [{surface: وقتی, lexeme: vaghti, readings: {persian-transcription: vaqti}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}},
-        {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      tokens: [{surface: وقتی, lexeme: vaghti, readings: {persian-transcription: vaqti}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
       reverse: وقتی نسرین اینجا بود کاوه آنجا بود
   translations:
     en: When Nasrin was here, Kaveh was there.
@@ -227,9 +222,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "نامه می\u200cنویسم تا کاوه بداند."
-      tokens: [{surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-nevisam}}, {
-          surface: تا, lexeme: ta.conj, readings: {persian-transcription: tā}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg,
-              surface: د}], readings: {persian-transcription: bé-dānad}}]
+      tokens: [{surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-nevisam}}, {surface: تا, lexeme: ta.conj, readings: {persian-transcription: tā}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bé-dānad}}]
       reverse: "نامه می\u200cنویسم تا کاوه بداند\nمن نامه می\u200cنویسم تا کاوه بداند"
   translations:
     en: |-
@@ -307,9 +300,10 @@ sentences:
   forms:
     fa-Arab/standard:
       text: او خسته نیست بلکه شاد است.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}, {surface: بلکه, lexeme: balke, readings: {persian-transcription: balke}},
-        {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: او خسته نیست بلکه شاد است
+      tokens: [{surface: او, lexeme: u, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: u}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}, {surface: بلکه, lexeme: balke, readings: {persian-transcription: balke}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        او خسته نیست بلکه شاد است
+        خسته نیست بلکه شاد است
   translations:
     en: |-
       He is not tired but happy.
@@ -354,8 +348,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "نسرین از کاوه شاد\u200cتر است."
-      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "شاد\u200cتر", lexemes: [{lexeme: shad, surface: "شاد\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: šād-tar}},
-        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "شاد\u200cتر", lexemes: [{lexeme: shad, surface: "شاد\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: šād-tar}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: "نسرین از کاوه شاد\u200cتر است"
   translations:
     en: Nasrin is happier than Kaveh.
@@ -433,8 +426,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "در جعبه نامه\u200cای هست؟"
-      tokens: [{surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: "نامه\u200cای", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: nāme-i}}, {surface: هست, lexemes: [
-            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: long}, {lexeme: 3sg.zero}], readings: {persian-transcription: hast}}]
+      tokens: [{surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: "نامه\u200cای", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: nāme-i}}, {surface: هست, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: long}, {lexeme: 3sg.zero}], readings: {persian-transcription: hast}}]
       reverse: "در جعبه نامه\u200cای هست\nدر جعبه یک نامه هست"
   translations:
     en: Is there a letter in the box?

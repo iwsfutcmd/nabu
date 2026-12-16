@@ -73,8 +73,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "کاوه نامه می\u200cنویسد."
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-nevisad}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-nevisad}}]
       reverse: "کاوه نامه می\u200cنویسد"
   translations:
     en: |-
@@ -88,8 +87,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "ما نامه\u200cها می\u200cنویسیم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: "می\u200cنویسیم", lexemes: [{lexeme: mi, surface: "می\u200c"},
-            {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-nevisim}}]
+      tokens: [{surface: ما, lexeme: ma, n: 1, head: 5, rel: nsubj, readings: {persian-transcription: mā}}, {surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: "می\u200cنویسیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true, n: 5}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-nevisim}}]
       reverse: "[ما] نامه\u200cها می\u200cنویسیم"
   translations:
     en: |-
@@ -173,8 +171,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "کاوه نامه نمی\u200cنویسد."
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "نمی\u200cنویسد", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس,
-              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-nevisad}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "نمی\u200cنویسد", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-nevisad}}]
       reverse: "کاوه نامه نمی\u200cنویسد"
   translations:
     en: |-
@@ -220,8 +217,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "کاوه نامه\u200cاش را می\u200cنویسد."
-      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "نامه\u200cاش", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-3sg, surface: اش}], readings: {persian-transcription: nāme-aš}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cنویسد",
-          lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-nevisad}}]
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "نامه\u200cاش", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-3sg, surface: اش}], readings: {persian-transcription: nāme-aš}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cنویسد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-nevisad}}]
       reverse: "کاوه نامه\u200cاش را می\u200cنویسد\nکاوه نامهٔ خودش را می\u200cنویسد"
   translations:
     en: |-

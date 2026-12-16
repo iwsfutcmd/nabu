@@ -4909,7 +4909,7 @@ export interface Condition3 {
   readonly context?: Slug5;
 }
 /**
- * A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), and what it brings onto the phrase it heads (`realises`, standing outside its own word's values).
+ * A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "PhraseRole".
@@ -4917,6 +4917,7 @@ export interface Condition3 {
 export interface PhraseRole {
   readonly on?: MergeOn;
   readonly realises?: UdFeatures1;
+  readonly default?: UdFeatures1;
   /**
    * What a reviewer should know, by support language.
    */

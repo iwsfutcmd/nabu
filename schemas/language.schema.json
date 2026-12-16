@@ -588,13 +588,14 @@
     },
     "PhraseRole": {
       "title": "PhraseRole",
-      "description": "A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), and what it brings onto the phrase it heads (`realises`, standing outside its own word's values).",
+      "description": "A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).",
       "type": "object",
       "minProperties": 1,
       "additionalProperties": false,
       "properties": {
         "on": { "$ref": "common.schema.json#/$defs/MergeOn" },
         "realises": { "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "default": { "$ref": "common.schema.json#/$defs/UdFeatures" },
         "notes": { "description": "What a reviewer should know, by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
       }
     },
