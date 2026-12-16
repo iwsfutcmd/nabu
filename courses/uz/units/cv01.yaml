@@ -230,6 +230,24 @@ sentences:
   provenance:
     author: llm:claude@uz-closed-first-v1
     status: draft
+- id: s.cv01.16
+  node: uz.cv01.brothers
+  forms:
+    uz-Latn/standard:
+      text: Singlim bor.
+      tokens: [{surface: Singlim, lexemes: [{lexeme: singil, surface: Singl, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: '[Mening] singlim bor'
+    uz-Cyrl/standard:
+      text: Синглим бор.
+      tokens: [{surface: Синглим, lexemes: [{lexeme: singil, surface: Сингл, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: '[Менинг] синглим бор'
+  translations:
+    en: |-
+      I have a (younger|little) sister.
+      I('ve| have) got a (younger|little) sister.
+  provenance:
+    author: llm:claude@parity-92
+    status: draft
 - id: s.cv01.11
   node: uz.cv01.children
   forms:

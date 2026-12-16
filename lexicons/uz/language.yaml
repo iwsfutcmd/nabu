@@ -64,6 +64,14 @@ classes:
 - {id: vowel-drop, pos: NOUN, gloss: {en: 'a noun whose last vowel drops before an ending that begins with a vowel (singil, singlim; oʻgʻil, oʻgʻli)'}, notes: {en: 'REVIEW: Sjoberg (1963) 3.231 B, pp. 51-52: i, u, a in a final stressed syllable, after one or two consonants and before a sonant or a fricative (burun, burni; ogʻiz, ogʻzim; shahar, shahrim), not in every such word (kelin, kelini); Hancock-Parmer pp. 63-64 (fleeting vowels).'}}
 # What the paradigms call each form (the gloss dialog, the Data page): a label for each cell, named with
 # Hancock-Parmer's and Sjoberg's terms (docs/rules/uz.md). REVIEW, every one.
+# What a learner is shown for each rewrite (core gateNames), as chg's. Drafted 2026-12-16 (#92), every one REVIEW.
+rules:
+- id: 'rule:uz-vowel-drop'
+  name: {en: "a word's last vowel before an ending"}
+  branches: {drop: {en: "before an ending that begins with a vowel (singil, singlim; shahar, shahri)"}}
+- id: 'rule:uz-voicing'
+  name: {en: "a noun's last k or q before the possessive"}
+  branches: {k: {en: "k written g (mushuk, mushugi)"}, q: {en: "q written gʻ (qishloq, qishlogʻi)"}}
 labels:
 - {feats: {'Person[psor]': '3'}, gloss: {en: 'his, her, its, their'}}
 - {feats: {Degree: Cmp}, gloss: {en: 'comparative (-roq)'}}
@@ -132,7 +140,7 @@ notation:
 phonology:  # in order, each once over the whole form
 # The stem's last vowel, after one or two consonants (three units where the first vowel is oʻ: oʻgʻil), never
 # an ending's (singillarim): singil + im, singlim; oʻgʻil + i, oʻgʻli (Sjoberg pp. 51-52).
-- {id: 'rule:uz-vowel-drop', when: {class: vowel-drop}, find: "[aiu]{C}+", after: ["{V}{C}", "{V}{C}{C}", "{V}{C}{C}{C}"], before: "{V}", to: "{C}+"}
+- {id: 'rule:uz-vowel-drop', branch: drop, when: {class: vowel-drop}, find: "[aiu]{C}+", after: ["{V}{C}", "{V}{C}{C}", "{V}{C}{C}{C}"], before: "{V}", to: "{C}+"}
 # REVIEW: a noun of more than one syllable writes its last k as g, its last q as gʻ, before the possessive's i
 # (uzuk, uzugim; yongʻoq, yongʻogʻing: HP p. 10-11; Sjoberg p. 45-46 has it as voicing before any voiced sound,
 # which the spelling does not write in verbs: yoqadi). A word of one syllable keeps it (park, parkim): the

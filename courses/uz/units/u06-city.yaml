@@ -531,6 +531,23 @@ sentences:
       I('m| am) going to the village.
       I('ll| will) go to the village.
       I go to the village.
+- id: s.city.35
+  node: uz.city.town
+  forms:
+    uz-Latn/standard:
+      text: Bizning qishlogʻimiz katta.
+      tokens: [{surface: Bizning, lexemes: [{lexeme: biz, surface: Biz, base: true}, {lexeme: gen, surface: ning}]}, {surface: qishlogʻimiz, lexemes: [{lexeme: qishloq, surface: qishlogʻ, base: true}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: '[Bizning] qishlogʻimiz katta'
+    uz-Cyrl/standard:
+      text: Бизнинг қишлоғимиз катта.
+      tokens: [{surface: Бизнинг, lexemes: [{lexeme: biz, surface: Биз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: қишлоғимиз, lexemes: [{lexeme: qishloq, surface: қишлоғ, base: true}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: '[Бизнинг] қишлоғимиз катта'
+  translations:
+    en: |-
+      Our village is (big|large).
+  provenance:
+    author: llm:claude@parity-92
+    status: draft
 - id: s.city.34
   node: uz.city.go
   forms:
