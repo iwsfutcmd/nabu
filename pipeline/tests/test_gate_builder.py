@@ -13,7 +13,15 @@ from typer.testing import CliRunner
 
 from nabu.cli import app
 from nabu.compiler import load_profiles
-from nabu.gate_builder import SpecError, Word, assemble, parse_lexemes, parse_spec, unpunctuated
+from nabu.gate_builder import (
+    SpecError,
+    Word,
+    assemble,
+    parse_lexemes,
+    parse_spec,
+    unpunctuated,
+    write_mark,
+)
 
 from .conftest import CoreCli, trimmed_copy
 
@@ -100,13 +108,24 @@ def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
     written = assemble(java, _words(",", "?"), [mboten, f"ꦮꦸꦭꦤ{PANGKON}"])
     assert written.text == f"{mboten}{ZWNJ}{ZWSP}ꦮꦸꦭꦤ{PANGKON}{LINGSA}"
     assert written.tails == [ZWNJ, ""]
-    # A dead consonant before a word whose first letter carries a pasangan of its own.
-    benik, klambi = f"ꦧꦼꦤꦶꦏ{PANGKON}", f"ꦏ{PANGKON}ꦭꦩ{PANGKON}ꦧꦶ"
+    # A dead consonant before a word whose first letter carries a pasangan of its own: a ZWNJ
+    # keeps the third tier from the stack (benik mbak), but for panjingan la or wa, which KAJ
+    # (2021) p. 126 lets stack (benik klambi, as mènèk klapa).
+    benik, mbak, klambi = f"ꦧꦼꦤꦶꦏ{PANGKON}", f"ꦩ{PANGKON}ꦧꦏ{PANGKON}", f"ꦏ{PANGKON}ꦭꦩ{PANGKON}ꦧꦶ"
     assert (
-        assemble(java, _words("", "."), [benik, klambi]).text
-        == f"{benik}{ZWNJ}{ZWSP}{klambi}{LUNGSI}"
+        assemble(java, _words("", "."), [benik, mbak]).text == f"{benik}{ZWNJ}{ZWSP}{mbak}{LINGSA}"
     )
+    assert assemble(java, _words("", "."), [benik, klambi]).text == f"{benik}{ZWSP}{klambi}{LUNGSI}"
     assert unpunctuated(f"ꦲꦏꦸ{LUNGSI}") == "ꦲꦏꦸ"
+
+
+def test_aksara_writes_a_colon_and_quotation_marks_as_pada_pangkat() -> None:
+    # KAJ (2021) p. 31: a colon before a list, and the marks around a direct quotation.
+    java = PROFILES["jv-Java/simplified"]
+    pangkat = "꧇"
+    assert write_mark(java, ":", "ꦱꦼꦩ꧀ꦧꦏꦺꦴ") == (pangkat, None)
+    for mark in ('"', "“", "”"):
+        assert write_mark(java, mark, "ꦱꦶꦢ") == (pangkat, None)
 
 
 SPEC = """\
