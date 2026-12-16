@@ -415,6 +415,24 @@ sentences:
         معلم ما بسیار مهربان است
   translations:
     en: Our teacher( is|'s) (very|really) (kind|nice).
+- id: s.family.r1
+  node: fa.family.work
+  forms:
+    fa-Arab/standard:
+      text: "دانشجویم مهربان است."
+      tokens: [{surface: "دانشجویم", lexemes: [{lexeme: "daneshju", surface: "دانشجو", base: true}, {lexeme: "poss-1sg", surface: "یم"}], readings: {persian-transcription: dānešju-yam}}, {surface: "مهربان", lexeme: "mehraban", readings: {persian-transcription: mehrabān}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "دانشجویم مهربان است\nدانشجوی من مهربان است"
+  translations:
+    en: "My student is kind."
+- id: s.family.r2
+  node: fa.family.work
+  forms:
+    fa-Arab/standard:
+      text: "خانم\u200cها و آقایان، سلام!"
+      tokens: [{surface: "خانم\u200cها", lexemes: [{lexeme: "khanom", surface: "خانم\u200c", base: true}, {lexeme: "pl", surface: "ها"}], readings: {persian-transcription: xānom-hā}}, {surface: "و", lexeme: "va", readings: {persian-transcription: va}}, {surface: "آقایان", lexemes: [{lexeme: "agha", surface: "آقا", base: true}, {lexeme: "pl-an", surface: "یان"}], readings: {persian-transcription: āqāiān}}, {surface: "سلام", lexeme: "salam", readings: {persian-transcription: salām}}]
+      reverse: "خانم\u200cها و آقایان، سلام\nآقایان و خانم\u200cها، سلام"
+  translations:
+    en: "Ladies and gentlemen, (hello|hi)!"
 stories:
 - id: fa.story.family
   node: fa.family.story

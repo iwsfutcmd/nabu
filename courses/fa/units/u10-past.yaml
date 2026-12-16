@@ -10,8 +10,9 @@ nodes:
 - {id: fa.past.did, kind: lesson, introduces: ['lexeme:film', 'lexeme:dishab', 'lexeme:gozashte']}
 - {id: fa.past.weather, kind: lesson, introduces: ['lexeme:hava', 'lexeme:garm', 'lexeme:aftabi', 'lexeme:baran', 'lexeme:barf', 'lexeme:abri']}
 - {id: fa.past.seasons, kind: lesson, introduces: ['lexeme:bahar', 'lexeme:fasl', 'lexeme:tabestan', 'lexeme:zemestan', 'lexeme:paeez', 'lexeme:nowruz']}
-- {id: fa.past.trip, kind: lesson, introduces: ['lexeme:shomal', 'lexeme:darya', 'lexeme:aks', 'lexeme:gereftan']}
+- {id: fa.past.trip, kind: lesson, introduces: ['lexeme:shomal', 'lexeme:darya', 'lexeme:aks', 'lexeme:gereftan', 'lexeme:yad']}
 - {id: fa.past.fun, kind: lesson, introduces: ['lexeme:safar', 'lexeme:khosh', 'lexeme:gozashtan']}
+- {id: fa.past.perfect, kind: lesson, introduces: ['lexeme:ptcp']}
 - {id: fa.past.story, kind: story}
 sentences:
 - id: s.past.1
@@ -487,6 +488,141 @@ sentences:
         شما چه چیزی خریدید
   translations:
     en: What did you buy?
+- id: s.past.r1
+  node: fa.past.was
+  forms:
+    fa-Arab/standard:
+      text: "دیروز در رستوران غذایی خوردیم."
+      tokens: [{surface: "دیروز", lexeme: "dirooz", readings: {persian-transcription: diruz}}, {surface: "در", lexeme: "dar", readings: {persian-transcription: dar}}, {surface: "رستوران", lexeme: "restoran", readings: {persian-transcription: restorān}}, {surface: "غذایی", lexemes: [{lexeme: "ghaza", surface: "غذا", base: true}, {lexeme: "indef", surface: "یی"}], readings: {persian-transcription: ġazā-yi}}, {surface: "خوردیم", lexemes: [{lexeme: "khordan", surface: "خورد", base: true}, {lexeme: "past"}, {lexeme: "1pl", surface: "یم"}], readings: {persian-transcription: xórdim}}]
+      reverse: "[ما] دیروز در [یک] رستوران (غذا|غذایی) خوردیم"
+  translations:
+    en: "(Yesterday we ate|We ate) (a meal|some food|food) (at|in) (a|the) restaurant [yesterday]."
+- id: s.past.r2
+  node: fa.past.was
+  forms:
+    fa-Arab/standard:
+      text: "او دیروز نیامد."
+      tokens: [{surface: "او", lexeme: "u", readings: {persian-transcription: u}}, {surface: "دیروز", lexeme: "dirooz", readings: {persian-transcription: diruz}}, {surface: "نیامد", lexemes: [{lexeme: "neg", surface: "نی"}, {lexeme: "amadan", surface: "امد", base: true}, {lexeme: "past"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ná-yāmad}}]
+      reverse: "[او] دیروز نیامد\nدیروز او نیامد"
+  translations:
+    en: "(He|She) (didn't|did not) come yesterday."
+- id: s.past.r3
+  node: fa.past.was
+  forms:
+    fa-Arab/standard:
+      text: "علی کتاب را نیاورد."
+      tokens: [{surface: "علی", lexeme: "ali", readings: {persian-transcription: ʿali}}, {surface: "کتاب", lexeme: "ketab", readings: {persian-transcription: ketāb}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "نیاورد", lexemes: [{lexeme: "neg", surface: "نی"}, {lexeme: "avardan", surface: "اورد", base: true}, {lexeme: "past"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ná-yāvard}}]
+      reverse: "علی کتاب را نیاورد"
+  translations:
+    en: "Ali (didn't|did not) bring the book."
+- id: s.past.r4
+  node: fa.past.fun
+  forms:
+    fa-Arab/standard:
+      text: "وقت زود می\u200cگذرد."
+      tokens: [{surface: "وقت", lexeme: "vaght", readings: {persian-transcription: vaqt}}, {surface: "زود", lexeme: "zud", readings: {persian-transcription: zud}}, {surface: "می\u200cگذرد", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "gozashtan", surface: "گذر", base: true}, {lexeme: "pres"}, {lexeme: "3sg", surface: "د"}], readings: {persian-transcription: mí-gozarad}}]
+      reverse: "وقت زود می\u200cگذرد"
+  translations:
+    en: "Time (passes|goes by) (quickly|fast)."
+- id: s.past.r5
+  node: fa.past.trip
+  forms:
+    fa-Arab/standard:
+      text: "من فارسی یاد می\u200cگیرم."
+      tokens: [{surface: "من", lexeme: "man", readings: {persian-transcription: man}}, {surface: "فارسی", lexeme: "farsi", readings: {persian-transcription: fārsi}}, {surface: "یاد", lexeme: "yad", readings: {persian-transcription: yād}}, {surface: "می\u200cگیرم", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "gereftan", surface: "گیر", base: true}, {lexeme: "pres"}, {lexeme: "1sg", surface: "م"}], readings: {persian-transcription: mí-giram}}]
+      reverse: "[من] فارسی یاد می\u200cگیرم"
+  translations:
+    en: "I (am learning|learn) Persian."
+- id: s.past.p1
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "من به شیراز رفته\u200cام."
+      tokens: [{surface: "من", lexeme: "man", readings: {persian-transcription: man}}, {surface: "به", lexeme: "be", readings: {persian-transcription: be}}, {surface: "شیراز", lexeme: "shiraz", readings: {persian-transcription: širāz}}, {surface: "رفته\u200cام", lexemes: [{lexeme: "raftan", surface: "رفت", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "1sg", surface: "ام"}], readings: {persian-transcription: rafte-am}}]
+      reverse: "[من] به شیراز رفته\u200cام"
+  translations:
+    en: "I have (been|gone) to Shiraz."
+- id: s.past.p2
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "من کباب خورده\u200cام."
+      tokens: [{surface: "من", lexeme: "man", readings: {persian-transcription: man}}, {surface: "کباب", lexeme: "kabab", readings: {persian-transcription: kabāb}}, {surface: "خورده\u200cام", lexemes: [{lexeme: "khordan", surface: "خورد", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "1sg", surface: "ام"}], readings: {persian-transcription: xorde-am}}]
+      reverse: "[من] کباب خورده\u200cام"
+  translations:
+    en: "I have eaten (kabab|kebab)."
+- id: s.past.p3
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "ما به اصفهان رفته\u200cایم."
+      tokens: [{surface: "ما", lexeme: "ma", readings: {persian-transcription: mā}}, {surface: "به", lexeme: "be", readings: {persian-transcription: be}}, {surface: "اصفهان", lexeme: "esfahan", readings: {persian-transcription: esfahān}}, {surface: "رفته\u200cایم", lexemes: [{lexeme: "raftan", surface: "رفت", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "1pl", surface: "ایم"}], readings: {persian-transcription: rafte-im}}]
+      reverse: "[ما] به اصفهان رفته\u200cایم"
+  translations:
+    en: "We have (been|gone) to Isfahan."
+- id: s.past.p4
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "ما این فیلم را دیده\u200cایم."
+      tokens: [{surface: "ما", lexeme: "ma", readings: {persian-transcription: mā}}, {surface: "این", lexeme: "in", readings: {persian-transcription: in}}, {surface: "فیلم", lexeme: "film", readings: {persian-transcription: film}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "دیده\u200cایم", lexemes: [{lexeme: "didan", surface: "دید", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "1pl", surface: "ایم"}], readings: {persian-transcription: dide-im}}]
+      reverse: "[ما] این فیلم را دیده\u200cایم"
+  translations:
+    en: "We have seen this (film|movie)."
+- id: s.past.p5
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "تو به شمال رفته\u200cای؟"
+      tokens: [{surface: "تو", lexeme: "to", readings: {persian-transcription: to}}, {surface: "به", lexeme: "be", readings: {persian-transcription: be}}, {surface: "شمال", lexeme: "shomal", readings: {persian-transcription: šomāl}}, {surface: "رفته\u200cای", lexemes: [{lexeme: "raftan", surface: "رفت", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "2sg", surface: "ای"}], readings: {persian-transcription: rafte-i}}]
+      reverse: "[تو] به شمال رفته\u200cای\n[شما] به شمال رفته\u200cاید"
+  translations:
+    en: "Have you (been|gone) to the north?"
+- id: s.past.p6
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "تو کباب خورده\u200cای؟"
+      tokens: [{surface: "تو", lexeme: "to", readings: {persian-transcription: to}}, {surface: "کباب", lexeme: "kabab", readings: {persian-transcription: kabāb}}, {surface: "خورده\u200cای", lexemes: [{lexeme: "khordan", surface: "خورد", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "2sg", surface: "ای"}], readings: {persian-transcription: xorde-i}}]
+      reverse: "[تو] کباب خورده\u200cای\n[شما] کباب خورده\u200cاید"
+  translations:
+    en: "Have you eaten (kabab|kebab)?"
+- id: s.past.p7
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "شما این فیلم را دیده\u200cاید؟"
+      tokens: [{surface: "شما", lexeme: "shoma", readings: {persian-transcription: šomā}}, {surface: "این", lexeme: "in", readings: {persian-transcription: in}}, {surface: "فیلم", lexeme: "film", readings: {persian-transcription: film}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "دیده\u200cاید", lexemes: [{lexeme: "didan", surface: "دید", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "2pl", surface: "اید"}], readings: {persian-transcription: dide-id}}]
+      reverse: "[شما] این فیلم را دیده\u200cاید\n[تو] این فیلم را دیده\u200cای"
+  translations:
+    en: "Have you seen this (film|movie)?"
+- id: s.past.p8
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "شما به تهران آمده\u200cاید؟"
+      tokens: [{surface: "شما", lexeme: "shoma", readings: {persian-transcription: šomā}}, {surface: "به", lexeme: "be", readings: {persian-transcription: be}}, {surface: "تهران", lexeme: "tehran", readings: {persian-transcription: tehrān}}, {surface: "آمده\u200cاید", lexemes: [{lexeme: "amadan", surface: "آمد", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "2pl", surface: "اید"}], readings: {persian-transcription: āmade-id}}]
+      reverse: "[شما] به تهران آمده\u200cاید\n[تو] به تهران آمده\u200cای"
+  translations:
+    en: "Have you (been|come) to Tehran?"
+- id: s.past.p9
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "مریم و علی به شمال رفته\u200cاند."
+      tokens: [{surface: "مریم", lexeme: "maryam", readings: {persian-transcription: maryam}}, {surface: "و", lexeme: "va", readings: {persian-transcription: va}}, {surface: "علی", lexeme: "ali", readings: {persian-transcription: ʿali}}, {surface: "به", lexeme: "be", readings: {persian-transcription: be}}, {surface: "شمال", lexeme: "shomal", readings: {persian-transcription: šomāl}}, {surface: "رفته\u200cاند", lexemes: [{lexeme: "raftan", surface: "رفت", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "3pl", surface: "اند"}], readings: {persian-transcription: rafte-and}}]
+      reverse: "(مریم و علی|علی و مریم) به شمال رفته\u200cاند"
+  translations:
+    en: "(Maryam and Ali|Ali and Maryam) have (been|gone) to the north."
+- id: s.past.p10
+  node: fa.past.perfect
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cها این فیلم را دیده\u200cاند."
+      tokens: [{surface: "بچه\u200cها", lexemes: [{lexeme: "bachche", surface: "بچه\u200c", base: true}, {lexeme: "pl", surface: "ها"}], readings: {persian-transcription: bačče-hā}}, {surface: "این", lexeme: "in", readings: {persian-transcription: in}}, {surface: "فیلم", lexeme: "film", readings: {persian-transcription: film}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "دیده\u200cاند", lexemes: [{lexeme: "didan", surface: "دید", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "3pl", surface: "اند"}], readings: {persian-transcription: dide-and}}]
+      reverse: "بچه\u200cها این فیلم را دیده\u200cاند"
+  translations:
+    en: "The (children|kids) have seen this (film|movie)."
 stories:
 - id: fa.story.weekend
   node: fa.past.story

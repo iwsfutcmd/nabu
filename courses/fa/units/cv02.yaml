@@ -10,6 +10,7 @@ nodes:
 - id: fa.cv02.breakfast
   kind: lesson
   introduces:
+  - lexeme:avardan
   - lexeme:nan
   - lexeme:panir
   - lexeme:khordan
@@ -426,6 +427,42 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cv02.r1
+  node: fa.cv02.lunch
+  forms:
+    fa-Arab/standard:
+      text: "غذایمان سرد است."
+      tokens: [{surface: "غذایمان", lexemes: [{lexeme: "ghaza", surface: "غذا", base: true}, {lexeme: "poss-1pl", surface: "یمان"}], readings: {persian-transcription: ġazā-yemān}}, {surface: "سرد", lexeme: "sard", readings: {persian-transcription: sard}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "غذایمان سرد است\nغذای ما سرد است"
+  translations:
+    en: "Our (food|meal) is cold."
+- id: s.cv02.r2
+  node: fa.cv02.lunch
+  forms:
+    fa-Arab/standard:
+      text: "غذایت خوشمزه است؟"
+      tokens: [{surface: "غذایت", lexemes: [{lexeme: "ghaza", surface: "غذا", base: true}, {lexeme: "poss-2sg", surface: "یت"}], readings: {persian-transcription: ġazā-yat}}, {surface: "خوشمزه", lexeme: "khoshmaze", readings: {persian-transcription: xošmaze}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "غذای(ت|تان) خوشمزه است\nغذای (تو|شما) خوشمزه است"
+  translations:
+    en: "Is your (food|meal) (delicious|tasty)?"
+- id: s.cv02.r3
+  node: fa.cv02.lunch
+  forms:
+    fa-Arab/standard:
+      text: "غذایشان خوشمزه است."
+      tokens: [{surface: "غذایشان", lexemes: [{lexeme: "ghaza", surface: "غذا", base: true}, {lexeme: "poss-3pl", surface: "یشان"}], readings: {persian-transcription: ġazā-yešān}}, {surface: "خوشمزه", lexeme: "khoshmaze", readings: {persian-transcription: xošmaze}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "غذایشان خوشمزه است\nغذای (آن\u200cها|ایشان) خوشمزه است"
+  translations:
+    en: "Their (food|meal) is (delicious|tasty)."
+- id: s.cv02.r4
+  node: fa.cv02.breakfast
+  forms:
+    fa-Arab/standard:
+      text: "چای بیاور!"
+      tokens: [{surface: "چای", lexeme: "chay", readings: {persian-transcription: čāy}}, {surface: "بیاور", lexemes: [{lexeme: "subj", surface: "بی"}, {lexeme: "avardan", surface: "اور", base: true}, {lexeme: "pres"}, {lexeme: "2sg.imp"}], readings: {persian-transcription: bí-yāvar}}]
+      reverse: "چای (بیاور|بیاورید)"
+  translations:
+    en: "Bring [some] tea!"
 stories:
 - id: fa.story.cv02
   node: fa.cv02.story

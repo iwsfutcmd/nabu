@@ -323,6 +323,24 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cv05.r1
+  node: fa.cv05.week
+  forms:
+    fa-Arab/standard:
+      text: "او دیروز نیامد."
+      tokens: [{surface: "او", lexeme: "u", readings: {persian-transcription: u}}, {surface: "دیروز", lexeme: "dirooz", readings: {persian-transcription: diruz}}, {surface: "نیامد", lexemes: [{lexeme: "neg", surface: "نی"}, {lexeme: "amadan", surface: "امد", base: true}, {lexeme: "past"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ná-yāmad}}]
+      reverse: "[او] دیروز نیامد\nدیروز او نیامد"
+  translations:
+    en: "(He|She) (didn't|did not) come yesterday."
+- id: s.cv05.r2
+  node: fa.cv05.early
+  forms:
+    fa-Arab/standard:
+      text: "وقت زود می\u200cگذرد."
+      tokens: [{surface: "وقت", lexeme: "vaght", readings: {persian-transcription: vaqt}}, {surface: "زود", lexeme: "zud", readings: {persian-transcription: zud}}, {surface: "می\u200cگذرد", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "gozashtan", surface: "گذر", base: true}, {lexeme: "pres"}, {lexeme: "3sg", surface: "د"}], readings: {persian-transcription: mí-gozarad}}]
+      reverse: "وقت زود می\u200cگذرد"
+  translations:
+    en: "Time (passes|goes by) (quickly|fast)."
 stories:
 - id: fa.story.cv05
   node: fa.cv05.story

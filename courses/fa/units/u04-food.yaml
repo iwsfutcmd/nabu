@@ -403,6 +403,15 @@ sentences:
       reverse: "[شما] قهوه [را] دوست دارید\nآیا شما قهوه دوست دارید\nشما از قهوه خوشتان می\u200cآید"
   translations:
     en: Do you (like|love) coffee?
+- id: s.food.r1
+  node: fa.food.meal
+  forms:
+    fa-Arab/standard:
+      text: "غذایم سرد است."
+      tokens: [{surface: "غذایم", lexemes: [{lexeme: "ghaza", surface: "غذا", base: true}, {lexeme: "poss-1sg", surface: "یم"}], readings: {persian-transcription: ġazā-yam}}, {surface: "سرد", lexeme: "sard", readings: {persian-transcription: sard}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "غذایم سرد است\nغذای من سرد است"
+  translations:
+    en: "My (food|meal) is cold."
 stories:
 - id: fa.story.tea
   node: fa.food.story

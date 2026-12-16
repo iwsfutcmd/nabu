@@ -6,12 +6,12 @@ title:
   en: In the city
 cefr: A1
 nodes:
-- {id: fa.city.cities, kind: lesson, introduces: ['lexeme:tehran', 'lexeme:zendegi', 'lexeme:shahr', 'lexeme:esfahan', 'lexeme:ahl', 'lexeme:shiraz']}
+- {id: fa.city.cities, kind: lesson, introduces: ['lexeme:tehran', 'lexeme:zendegi', 'lexeme:shahr', 'lexeme:esfahan', 'lexeme:ahl', 'lexeme:shiraz', 'lexeme:ashna']}
 - {id: fa.city.places, kind: lesson, introduces: ['lexeme:khiyaban', 'lexeme:bank', 'lexeme:restoran', 'lexeme:park', 'lexeme:nazdik']}
 - {id: fa.city.asking, kind: lesson, introduces: ['lexeme:dur', 'lexeme:bebakhshid', 'lexeme:darukhane']}
 - {id: fa.city.transport, kind: lesson, introduces: ['lexeme:metro', 'lexeme:otobus', 'lexeme:taksi', 'lexeme:istgah', 'lexeme:meydan', 'lexeme:piyade']}
-- {id: fa.city.turns, kind: lesson, introduces: ['lexeme:subj', 'lexeme:mostaghim', 'lexeme:pichidan', 'lexeme:rast', 'lexeme:chap']}
-- {id: fa.city.directions, kind: lesson, introduces: ['lexeme:samt', 'lexeme:bad']}
+- {id: fa.city.turns, kind: lesson, introduces: ['lexeme:subj', 'lexeme:mostaghim', 'lexeme:pichidan', 'lexeme:rast', 'lexeme:chap', 'lexeme:2sg.imp']}
+- {id: fa.city.directions, kind: lesson, introduces: ['lexeme:samt', 'lexeme:bad', 'lexeme:avardan']}
 - {id: fa.city.story, kind: story}
 sentences:
 - id: s.city.1
@@ -363,6 +363,51 @@ sentences:
     en: |-
       No, it('s| is) (close|near|nearby). [It's|It is] (ten|10) minutes on foot.
       No, it('s| is) (close|near|nearby). (It's|It is) a (ten|10) minute walk.
+- id: s.city.r1
+  node: fa.city.places
+  forms:
+    fa-Arab/standard:
+      text: "مدرسه\u200cام نزدیک است."
+      tokens: [{surface: "مدرسه\u200cام", lexemes: [{lexeme: "madrese", surface: "مدرسه\u200c", base: true}, {lexeme: "poss-1sg", surface: "ام"}], readings: {persian-transcription: madrese-am}}, {surface: "نزدیک", lexeme: "nazdik", readings: {persian-transcription: nazdik}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "مدرسه\u200cام نزدیک است\nمدرس(هٔ|ه\u200cی|ه) من نزدیک است"
+  translations:
+    en: "My school is (near|close|nearby)."
+- id: s.city.r2
+  node: fa.city.cities
+  forms:
+    fa-Arab/standard:
+      text: "آشنایانِ ما در تهران هستند."
+      tokens: [{surface: "آشنایانِ", lexemes: [{lexeme: "ashna", surface: "آشنا", base: true}, {lexeme: "pl-an", surface: "یانِ"}, {lexeme: "ezafe", surface: ""}], readings: {persian-transcription: āšnāiān-e}}, {surface: "ما", lexeme: "ma", readings: {persian-transcription: mā}}, {surface: "در", lexeme: "dar", readings: {persian-transcription: dar}}, {surface: "تهران", lexeme: "tehran", readings: {persian-transcription: tehrān}}, {surface: "هستند", lexemes: [{lexeme: "budan", surface: "هست", base: true}, {lexeme: "pres"}, {lexeme: "3pl", surface: "ند"}], readings: {persian-transcription: hástand}}]
+      reverse: "آشنایان ما در تهران هستند\nآشنایانمان در تهران هستند\nآشنا\u200cهای ما در تهران هستند"
+  translations:
+    en: "Our acquaintances are in Tehran."
+- id: s.city.r3
+  node: fa.city.turns
+  forms:
+    fa-Arab/standard:
+      text: "بیا اینجا!"
+      tokens: [{surface: "بیا", lexemes: [{lexeme: "subj", surface: "بی"}, {lexeme: "amadan", surface: "ا", base: true}, {lexeme: "pres"}, {lexeme: "2sg.imp"}], readings: {persian-transcription: bí-yā}}, {surface: "اینجا", lexeme: "inja", readings: {persian-transcription: injā}}]
+      reverse: "بیا اینجا\nاینجا بیا\nبیایید اینجا\nاینجا بیایید"
+  translations:
+    en: "Come here!"
+- id: s.city.r4
+  node: fa.city.directions
+  forms:
+    fa-Arab/standard:
+      text: "لطفاً چای بیاور!"
+      tokens: [{surface: "لطفاً", lexeme: "lotfan", readings: {persian-transcription: lótfan}}, {surface: "چای", lexeme: "chay", readings: {persian-transcription: čāy}}, {surface: "بیاور", lexemes: [{lexeme: "subj", surface: "بی"}, {lexeme: "avardan", surface: "اور", base: true}, {lexeme: "pres"}, {lexeme: "2sg.imp"}], readings: {persian-transcription: bí-yāvar}}]
+      reverse: "لطفاً چای (بیاور|بیاورید)\nچای (بیاور|بیاورید)، لطفاً"
+  translations:
+    en: "(Please bring tea|Bring tea, please|Bring some tea, please|Please bring some tea)!"
+- id: s.city.r5
+  node: fa.city.directions
+  forms:
+    fa-Arab/standard:
+      text: "فردا کتاب را می\u200cآورم."
+      tokens: [{surface: "فردا", lexeme: "farda", readings: {persian-transcription: fardā}}, {surface: "کتاب", lexeme: "ketab", readings: {persian-transcription: ketāb}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "می\u200cآورم", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "avardan", surface: "آور", base: true}, {lexeme: "pres"}, {lexeme: "1sg", surface: "م"}], readings: {persian-transcription: mí-āvaram}}]
+      reverse: "[من] فردا کتاب را می\u200cآورم\nفردا من کتاب را می\u200cآورم"
+  translations:
+    en: "(I'll|I will|I am going to) bring the book tomorrow."
 stories:
 - id: fa.story.metro
   node: fa.city.story

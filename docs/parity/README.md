@@ -233,6 +233,20 @@ form signatures and story distractors, 8 errors, and left a classifier question 
   them off (ADR 0171 amendment, `nabu review sample`), as chg's. A walk plans 33 transform and 44 compose-gloss cards
   in Han (55 and 8 in Jyutping).
 
+**R, fa (#52, 2026-12-16).** Two hours: the names took minutes, the sentences the rest. Short atoms 28/26 → 6/6.
+- Realisation rules are named in `rules[]` too (the R line counts them): give each its branches as rewrites have.
+- A script over the atoms JSON (`nabu atoms <dir> --json`) listed each short atom with its hosts; drafting by atom
+  (an ending after ه۟ and after ا/و, on two nouns each) wrote some sixty sentences in one pass. Write tokens without
+  readings, then `nabu readings <dir> --scheme persian-transcription` fills them; the compiler names what is wrong.
+- Main had no present perfect, so the person endings after ه۟ were `no-word`: a node `fa.past.perfect` (ptcp) now
+  teaches it. Main also had no imperative zero (`2sg.imp`): introduce it where the first imperative stands.
+- `grading.duplicate` fires on optional parts that normalize away: an ezafe kasra (marks are compared without
+  marks), an optional comma, `[pronoun]` lines that differ only by the dropped pronoun. Accept sets here have no
+  empty alternative `(a|)`: use `[a]`.
+- What stays short is one word by nature: budan's own allomorphs, the classes ah (khāstan) and is (neveshtan), and
+  -ostan on main (shostan; jostan and rostan are literary), *va*, and shalvār's v before ā. A second host needs
+  a rare verb or a new word for one spelling: left for the owner.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

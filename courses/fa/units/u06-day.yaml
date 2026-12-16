@@ -11,7 +11,7 @@ nodes:
 - {id: fa.day.meals, kind: lesson, introduces: ['lexeme:khordan', 'lexeme:nahar', 'lexeme:sham', 'lexeme:sobh']}
 - {id: fa.day.night, kind: lesson, introduces: ['lexeme:khandan', 'lexeme:shab', 'lexeme:khabidan', 'lexeme:zud', 'lexeme:dir']}
 - {id: fa.day.every, kind: lesson, introduces: ['lexeme:ruz', 'lexeme:har', 'lexeme:hamishe', 'lexeme:mamulan']}
-- {id: fa.day.study, kind: lesson, introduces: ['lexeme:ra', 'lexeme:dars', 'lexeme:farsi', 'lexeme:sohbat', 'lexeme:kami']}
+- {id: fa.day.study, kind: lesson, introduces: ['lexeme:ra', 'lexeme:dars', 'lexeme:farsi', 'lexeme:sohbat', 'lexeme:kami', 'lexeme:shostan', 'lexeme:danestan']}
 - {id: fa.day.story, kind: story}
 sentences:
 - id: s.day.1
@@ -400,6 +400,33 @@ sentences:
       reverse: "[شما] چای می\u200cخورید\nآیا شما چای می\u200cخورید\nشما چای می\u200cنوشید"
   translations:
     en: (Do you drink|Will you have|Would you like) [some] tea?
+- id: s.day.r1
+  node: fa.day.go
+  forms:
+    fa-Arab/standard:
+      text: "دختران و پسران در مدرسه هستند."
+      tokens: [{surface: "دختران", lexemes: [{lexeme: "dokhtar", surface: "دختر", base: true}, {lexeme: "pl-an", surface: "ان"}], readings: {persian-transcription: doxtarān}}, {surface: "و", lexeme: "va", readings: {persian-transcription: va}}, {surface: "پسران", lexemes: [{lexeme: "pesar", surface: "پسر", base: true}, {lexeme: "pl-an", surface: "ان"}], readings: {persian-transcription: pesarān}}, {surface: "در", lexeme: "dar", readings: {persian-transcription: dar}}, {surface: "مدرسه", lexeme: "madrese", readings: {persian-transcription: madrese}}, {surface: "هستند", lexemes: [{lexeme: "budan", surface: "هست", base: true}, {lexeme: "pres"}, {lexeme: "3pl", surface: "ند"}], readings: {persian-transcription: hástand}}]
+      reverse: "(دختران|دخترها) و (پسران|پسرها) در مدرسه هستند\n(پسران|پسرها) و (دختران|دخترها) در مدرسه هستند"
+  translations:
+    en: "[The] girls and boys are (at|in) [the] school."
+- id: s.day.r2
+  node: fa.day.study
+  forms:
+    fa-Arab/standard:
+      text: "میوه را می\u200cشویم."
+      tokens: [{surface: "میوه", lexeme: "mive", readings: {persian-transcription: mive}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "می\u200cشویم", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "shostan", surface: "شوی", base: true}, {lexeme: "pres"}, {lexeme: "1sg", surface: "م"}], readings: {persian-transcription: mí-šuyam}}]
+      reverse: "[من] میوه را می\u200cشویم\n[من] میوه\u200cها را می\u200cشویم"
+  translations:
+    en: "I (wash|am washing) the fruit."
+- id: s.day.r3
+  node: fa.day.study
+  forms:
+    fa-Arab/standard:
+      text: "نمی\u200cدانم."
+      tokens: [{surface: "نمی\u200cدانم", lexemes: [{lexeme: "neg", surface: "ن"}, {lexeme: "mi", surface: "می\u200c"}, {lexeme: "danestan", surface: "دان", base: true}, {lexeme: "pres"}, {lexeme: "1sg", surface: "م"}], readings: {persian-transcription: né-mi-dānam}}]
+      reverse: "[من] نمی\u200cدانم"
+  translations:
+    en: "I (don't|do not) know."
 stories:
 - id: fa.story.reza-day
   node: fa.day.story
