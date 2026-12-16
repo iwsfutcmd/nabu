@@ -12,6 +12,16 @@ exemplars: cldr:zh_Hant
 # (its function words and passages, docs/rules/lzh-closed.md).
 exemplarsExtra: [焉, 歟, 孰, 奚, 罔, 慍, 誨, 殆, 踰, 矩, 濠, 鯈, 遽, 墜, 耕, 株, 冀, 耒, 鬻, 叟, 啼, 曷, 盍, 遂, 苟, 咸, 丞, 刃, 喻, 寡, 履, 恕, 悖, 揠, 昔, 栩, 槁, 畏, 笠, 蓑, 蘧, 閔]
 segmentation: { content: hand-pinned, runtime: grapheme }
+# How a new sentence is written from its words (`nabu gates build`): no space, full-width marks. REVIEW.
+writing:
+  space: ""
+  punctuation:
+    - { marks: ".", write: "\u3002" }
+    - { marks: ",", write: "\uFF0C" }
+    - { marks: "?", write: "\uFF1F" }
+    - { marks: "!", write: "\uFF01" }
+    - { marks: ":", write: "\uFF1A" }
+    - { marks: ";", write: "\uFF1B" }
 normalize:
   - nfc
   - fold-width: { ascii: half, punctuation: full }

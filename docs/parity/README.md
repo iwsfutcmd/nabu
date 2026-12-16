@@ -163,6 +163,18 @@ commands that were missing, traps, what took longest. Later agents read it.
   38/83 compose-gloss.
 - To count a walk's cards, a throwaway vitest file must write to a file: the runner swallows `console.log` of a pass.
 
+**G, lzh (#72, 2026-12-16).** About three hours, nearly all of it drafting ~640 lines of Classical Chinese.
+- The builder spaced Han words: a profile now states `writing.space` (`""` for lzh; schema, codegen, a test). Its
+  `writing.punctuation` writes the spec's marks full-width.
+- No rules, no bound lexemes: the pool is closed-class lexemes alone, two sentences each per track. Draft each target's
+  lines by hand from the track's own vocabulary (a script checking every id against the lexemes its lessons use saves
+  a build per typo), with `{a|b}` groups for the accept set's other wordings (吾/我, 汝/爾, 此/是, 於/于).
+- The trap was homographs: a spec's plain id is the other lexeme and builds without complaint (從 "follow" for 從.from,
+  是 "this" for 是.cop), and `gate.missing` then reports the right one at 0. Grep the spec for every suffixed id.
+- `nabu gates unwrite --author` and a rebuild of the whole spec is simpler than patching: three rounds took the
+  shortfalls from 7 + 18 lexemes to none. About an eighth of the lines are `gate.seen` (a lesson or the other track says
+  it).
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

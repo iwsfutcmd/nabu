@@ -501,6 +501,35 @@ sentences:
   provenance:
     author: llm:claude@lzh-closed-first-v1
     status: draft
+- id: s.cv04.28
+  node: lzh.cv04.change
+  gate: true
+  forms:
+    lzh-Hant/standard:
+      text: 茲物新。
+      tokens: [{surface: 茲, lexeme: 茲, readings: {pinyin: zī, jyutping: zi1, baxter: tsi}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 新, lexeme: 新, readings: {
+            pinyin: xīn, jyutping: san1, baxter: sin}}]
+      reverse: |-
+        茲物新
+        此物新
+  translations:
+    en: This thing is new.
+  provenance:
+    author: llm:claude@lzh-gates-v1
+    status: draft
+- id: s.cv04.29
+  node: lzh.cv04.change
+  gate: true
+  forms:
+    lzh-Hant/standard:
+      text: 萬物。
+      tokens: [{surface: 萬, lexeme: 萬, readings: {pinyin: wàn, jyutping: maan6, baxter: mjonH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}]
+      reverse: 萬物
+  translations:
+    en: the ten thousand things
+  provenance:
+    author: llm:claude@lzh-gates-v1
+    status: draft
 stories:
 - id: lzh.story.butterfly-dream
   node: lzh.cv04.story

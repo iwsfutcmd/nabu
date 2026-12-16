@@ -7280,6 +7280,10 @@ export interface Spell1 {
  */
 export interface Writing {
   /**
+   * What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space.
+   */
+  readonly space?: "" | " ";
+  /**
    * What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself.
    */
   readonly punctuation?: readonly PunctuationWriting[];

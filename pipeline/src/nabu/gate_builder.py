@@ -26,12 +26,12 @@ at a word's start or end, as the spec's marks: each orthography writes them by i
 where its English does, else `.`. Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
 `register=<id>` (one entry each).
 
-How a sentence is written (`assemble`): words joined by the profile's `wordMark` or a space, a
-written mark followed by a space, a word joined to the next by the profile's `writing.joins`, the
-first word (and each after `. ? !`) capitalised where the profile states a case locale (ICU's
-upper case in that locale; a word the course writes in the right case is copied as written). The
-reverse set is the text and each other wording, final punctuation left off, as the composer
-writes one.
+How a sentence is written (`assemble`): words joined by the profile's `wordMark` or its
+`writing.space` (a space unless it says otherwise), a written mark followed by that space, a
+word joined to the next by the profile's `writing.joins`, the first word (and each after
+`. ? !`) capitalised where the profile states a case locale (ICU's upper case in that locale; a
+word the course writes in the right case is copied as written). The reverse set is the text and
+each other wording, final punctuation left off, as the composer writes one.
 """
 
 from __future__ import annotations
@@ -234,7 +234,14 @@ def case_locale(profile: OrthographyProfile) -> str | None:
 
 def word_mark(profile: OrthographyProfile) -> str:
     mark = profile.segmentation.wordMark
-    return " " if mark is None else str(getattr(mark, "value", mark))
+    return space(profile) if mark is None else str(getattr(mark, "value", mark))
+
+
+def space(profile: OrthographyProfile) -> str:
+    """What the orthography writes between two words and after a written mark (`writing.space`:
+    nothing in a script written without spaces), else a space."""
+    written = profile.writing.space if profile.writing is not None else None
+    return " " if written is None else str(getattr(written, "value", written))
 
 
 def write_mark(profile: OrthographyProfile, mark: str, before: str) -> tuple[str, str | None]:
@@ -318,7 +325,7 @@ def assemble(
     text = ""
     for i, s in enumerate(out):
         if i:
-            text += " " if closings[i - 1] or openings[i] else mark
+            text += space(profile) if closings[i - 1] or openings[i] else mark
         text += openings[i] + s + closings[i]
     return Written(text, out, caps, tails)
 

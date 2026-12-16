@@ -6710,6 +6710,12 @@ class Writing(BaseModel):
         extra="forbid",
         frozen=True,
     )
+    space: Annotated[
+        Literal["", " "] | None,
+        Field(
+            description="What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space."
+        ),
+    ] = None
     punctuation: Annotated[
         list[PunctuationWriting] | None,
         Field(
