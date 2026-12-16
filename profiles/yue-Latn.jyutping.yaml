@@ -24,6 +24,8 @@ normalize:
   - punctuation: strip
   - split: { after: "123456" }
   - whitespace: collapse
+# For a tool that writes new sentences (`nabu gates build`): sentences in lower case, as the course writes them.
+writing: { capitalise: false }
 match:
   case: { locale: en }
   typo:

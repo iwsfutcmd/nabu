@@ -6,6 +6,15 @@ exemplars: cldr:yue_Hant
 # REVIEW: CLDR 49 yue_Hant main exemplars are the zh_Hant set and lack everyday Cantonese
 # characters. These are gaps to report upstream (docs/gameplan-errata.md), not a wider audit.
 exemplarsExtra: [佢, 哋, 嘅, 咗, 嘢, 冇, 咩, 啲, 嚟, 喺, 噉, 乜, 嗰, 啱, 搵, 睇, 攰, 冧, 嘥, 喎, 嘞, 嗮, 咁, 揸, 瞓, 嬲, 靚, 餸, 嘈, 𨋢, 籬, 吓]  # 籬 (隔籬, M&Y 7.1.1) and 吓 (睇吓, 11.2.7): the closed-first track; REVIEW
+# For a tool that writes new sentences (`nabu gates build`): no spaces between words, the marks full-width. REVIEW.
+writing:
+  space: ""
+  punctuation:
+    - { marks: ".", write: "\u3002" }
+    - { marks: ",", write: "\uFF0C" }
+    - { marks: "?", write: "\uFF1F" }
+    - { marks: "!", write: "\uFF01" }
+    - { marks: ":", write: "\uFF1A" }
 segmentation: { content: pycantonese, runtime: grapheme }
 normalize:
   - nfc

@@ -23,7 +23,8 @@ Targets, per track, from the atoms report (nabu.atoms):
   gated as an atom is, on a new host (a word its paradigms merge it onto that no text of the
   track writes with it).
 - A rule's atom whose every host is one lexeme, or a derived word (a composite, ADR 0170), is
-  those lexemes' own: no new host can be found for it, since each is learned whole.
+  those lexemes' own: no new host can be found for it, since each is learned whole. So is a
+  rule, allomorph or bound lexeme whose every host is closed-class (yue's plural 哋).
 - **A lexeme's atoms** (ADR 0173 §5): each lexeme the track introduces, zeros left out (never
   asked alone, ADR 0159) and bound lexemes (above); and a base's own allomorphs (chg män's
   meṉ-). Its gate needs no new host, only a sentence never seen. The closed-class ones
@@ -154,6 +155,17 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
             if lexeme in zero or lexeme in with_atoms:
                 continue
             if lexeme in bound:
+                # A bound lexeme whose every host is closed-class (yue's plural 哋 on 我, 你,
+                # 佢) is those lexemes' own, as such a rule or allomorph is: gated anywhere.
+                every: set[str] = set[str]().union(
+                    *(
+                        h.askable | set(h.written) | set(h.stories)
+                        for h in r.affixes.get(lexeme, {}).values()
+                    )
+                )
+                if every and every <= r.closed:
+                    t.closed_own.append(lexeme)
+                    continue
                 # A bound lexeme of one form is used productively: its gate, as an atom's,
                 # puts it on a word never seen with it.
                 h = r.affixes.get(lexeme, {}).get(track) or Hosts()
@@ -330,7 +342,9 @@ def analyse(
                     m = str(w["lexeme"])
                     if m == host or m in r.bound:
                         if m != host:
-                            take(m, host, not _seen_on(r.affixes.get(m, {}).get(track), host))
+                            own = mine.get(m) == "own"
+                            seen = _seen_on(r.affixes.get(m, {}).get(track), host)
+                            take(m, None if own else host, own or not seen)
                         continue
                     take(m, None, True)
                 take(host, None, True)

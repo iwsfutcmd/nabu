@@ -1527,6 +1527,13 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   language.yaml's `closed` (whether its content words are closed waits for the owner, #90). An orthography with no
   `spell` (sitelen pona) takes a word only as the course writes it; `writing.capitalise: false` keeps tok-Latn's
   sentences in lower case, and sitelen pona's `writing` runs words together and writes no . , ! ?.
+- yue's pool (538, `llm:claude@yue-gates-v1`, REVIEW; sources in `nabu/notes/yue/gates`): Han written with no spaces
+  and full-width marks (the profile's `writing`), Jyutping in lower case; a demonstrative is written with its classifier
+  (`呢+本` in a spec). After a build, strip "，" from Han `reverse` lines and run `nabu jyutping`. A ruby layer whose
+  scheme has no `answer` (yue's `characters`) is spelled in the course orthography of its `lang`. A bound lexeme whose
+  every host is closed-class (yue's 哋) is those lexemes' own, as such a rule is. Never 飲 + 茶 as two words: the
+  glossary reads them as 飲茶 (dim sum). Nearly every yue sentence holds several closed lexemes, and a gate opens only once its
+  other targets are learned: each track starts with gates holding one closed lexeme among open words (我飲奶茶).
 - Core (ADR 0173 step 3): @nabu/core/lesson `gateSentences`, `makeGate` (templates `gate-produce`, `gate-understand`:
   no solution, no prompt after, never retried in a session, never a mistake to practise); @nabu/core/learner
   `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections: never stored). The fold keeps

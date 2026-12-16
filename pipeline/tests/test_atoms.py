@@ -62,6 +62,19 @@ def test_uz_gates_need_a_sentence_per_target_and_direction(core_cli: CoreCli) ->
     assert "lexeme:mushuk" in k.new
 
 
+def test_a_bound_lexeme_on_closed_hosts_alone_is_theirs(core_cli: CoreCli) -> None:
+    """yue's plural 哋 merges onto 我, 你 and 佢 alone, all closed-class: no new host exists, so it
+    is those lexemes' own, gated by any sentence never seen that writes it (#99)."""
+    from nabu.gates import measure
+
+    _diags, compiled = compiled_course(core_cli, "yue")
+    assert compiled is not None and compiled.tokens is not None
+    r = report("yue", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
+    for t in measure(r, compiled.lexicon, None).tracks:
+        assert "lexeme:pl" in t.closed_own
+        assert not any(x.atom == "lexeme:pl" for x in t.rules)
+
+
 def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
     """A voice prefix has no form before a verb with no voice (lunga, turu: the allomorph
     `none`): a gap, which no word writes and no gate asks for. Every other allomorph and the

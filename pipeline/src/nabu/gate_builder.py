@@ -463,8 +463,17 @@ class Words:
                     getattr(getattr(layer, "kind", None), "value", getattr(layer, "kind", ""))
                 )
                 scheme = every.get(str(sid)) if sid is not None else None
-                if kind == "reading" and scheme is not None and scheme.answer is not None:
+                if kind != "reading" or scheme is None:
+                    continue
+                if scheme.answer is not None:
                     out.append((str(layer.id), str(scheme.answer)))
+                    continue
+                # A scheme never typed (yue's `characters`, over Jyutping) is spelled in the
+                # course orthography its layer's text is tagged as.
+                tag = str(getattr(layer, "lang", "") or "")
+                same = [o for o in course.orthographies if str(self.profiles[o].lang) == tag]
+                if same:
+                    out.append((str(layer.id), same[0]))
             self.layers[orth] = out
         self._spelled: dict[tuple[str, str], str] = {}
 

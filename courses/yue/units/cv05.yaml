@@ -458,6 +458,103 @@ sentences:
   provenance:
     author: llm:claude@yue-closed-first-v1
     status: draft
+- id: s.cv05.26
+  node: yue.cv05.pay
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋冇現金。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 現金,
+          lexeme: 現金, readings: {jyutping: jin6 gam1}}]
+      reverse: 我哋冇現金
+    yue-Latn/jyutping:
+      text: ngo5 dei6 mou5 jin6 gam1.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}},
+        {surface: jin6 gam1, lexeme: 現金, readings: {characters: 現金}}]
+      reverse: ngo5 dei6 mou5 jin6 gam1
+  translations:
+    en: We (don't have any|don't have|have no) cash.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.cv05.27
+  node: yue.cv05.pay
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢條魚好大。
+      tokens: [{surface: 呢條, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 條, surface: 條}], readings: {jyutping: ni1 tiu4}}, {surface: 魚, lexeme: 魚, readings: {jyutping: jyu2}}, {surface: 好, lexeme: 好,
+          readings: {jyutping: hou2}}, {surface: 大, lexeme: 大, readings: {jyutping: daai6}}]
+      reverse: 呢條魚好大
+    yue-Latn/jyutping:
+      text: ni1 tiu4 jyu2 hou2 daai6.
+      tokens: [{surface: ni1 tiu4, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 條, surface: tiu4}], readings: {characters: 呢條}}, {surface: jyu2, lexeme: 魚, readings: {characters: 魚}}, {
+          surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: daai6, lexeme: 大, readings: {characters: 大}}]
+      reverse: ni1 tiu4 jyu2 hou2 daai6
+  translations:
+    en: This fish is (very|really) big.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.cv05.28
+  node: yue.cv05.pay
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 我嘅貓好細。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}, {surface: 好, lexeme: 好, readings: {
+            jyutping: hou2}}, {surface: 細, lexeme: 細, readings: {jyutping: sai3}}]
+      reverse: 我嘅貓好細
+    yue-Latn/jyutping:
+      text: ngo5 ge3 maau1 hou2 sai3.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}, {surface: hou2, lexeme: 好,
+          readings: {characters: 好}}, {surface: sai3, lexeme: 細, readings: {characters: 細}}]
+      reverse: ngo5 ge3 maau1 hou2 sai3
+  translations:
+    en: My cat is (very|really) small.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.cv05.29
+  node: yue.cv05.pay
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你細嘅時候鍾意乜嘢呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 細, lexeme: 細, readings: {jyutping: sai3}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 時候, lexeme: 時候, readings: {
+            jyutping: si4 hau6}}, {surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}, {surface: 乜嘢, lexeme: 乜嘢, readings: {jyutping: mat1 je5}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你細嘅時候鍾意乜嘢呀
+    yue-Latn/jyutping:
+      text: nei5 sai3 ge3 si4 hau6 zung1 ji3 mat1 je5 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sai3, lexeme: 細, readings: {characters: 細}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: si4 hau6, lexeme: 時候, readings: {characters: 時候}}, {surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 sai3 ge3 si4 hau6 zung1 ji3 mat1 je5 (aa3|aa4)
+  translations:
+    en: What did you like when you were (small|little|young)?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.cv05.30
+  node: yue.cv05.pay
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢唔用現金。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 用, lexeme: 用, readings: {jyutping: jung6}}, {surface: 現金, lexeme: 現金, readings: {
+            jyutping: jin6 gam1}}]
+      reverse: 佢唔用現金
+    yue-Latn/jyutping:
+      text: keoi5 m4 jung6 jin6 gam1.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: jung6, lexeme: 用, readings: {characters: 用}}, {surface: jin6 gam1, lexeme: 現金,
+          readings: {characters: 現金}}]
+      reverse: keoi5 m4 jung6 jin6 gam1
+  translations:
+    en: (He|She) doesn't (use|pay with|pay in) cash.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
 stories:
 - id: yue.story.cv05
   node: yue.cv05.story

@@ -38,8 +38,12 @@ describe("gate pools", () => {
   });
 });
 
-/** The longest a learner may take to be offered gates: jv's first came on day 55 (main) and 80 (closed-first), chg's within 45 (2026-12-15). */
-const HORIZON = 120;
+/**
+ * The longest a learner may take to be offered gates: jv's first came on day 55 (main) and 80 (closed-first), chg's within
+ * 45 (2026-12-15); yue's on day 121 and 140 (2026-12-16: its open words wait for listening too, and its sentences hold
+ * several closed lexemes, so a gate opens late).
+ */
+const HORIZON = 180;
 // A walk runs until its learner first tries a gate: lzh/closed-first's tries one on day 56, some 110 s in CI, so a walk
 // has more than the suite's 120 s.
 const WALK_TIMEOUT = 300_000;

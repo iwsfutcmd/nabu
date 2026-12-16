@@ -591,3 +591,21 @@ sentences:
   provenance:
     author: llm:claude@yue-closed-first-v1
     status: draft
+- id: s.cf01.31
+  node: yue.cf01.also
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢係醫生呀？
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 醫生, lexeme: 醫生, readings: {jyutping: ji1 sang1}}, {surface: 呀, lexeme: 呀.q,
+          readings: {jyutping: aa4}}]
+      reverse: 佢係醫生呀
+    yue-Latn/jyutping:
+      text: keoi5 hai6 ji1 sang1 aa4?
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ji1 sang1, lexeme: 醫生, readings: {characters: 醫生}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      reverse: keoi5 hai6 ji1 sang1 (aa4|aa3)
+  translations:
+    en: (He|She)('s| is) a doctor?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
