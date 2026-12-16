@@ -214,3 +214,153 @@ sentences:
   provenance:
     author: llm:claude@uz-closed-first-v1
     status: draft
+- id: s.cf10.11
+  node: uz.cf10.bigger
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men kitobni oʻqib ketdim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: kitobni, lexemes: [{lexeme: kitob, surface: kitob, base: true}, {lexeme: acc, surface: ni}]}, {surface: oʻqib,
+          lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: cvb-b, surface: b}]}, {surface: ketdim, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
+              surface: m}]}]
+      reverse: |-
+        Men kitobni oʻqib ketdim
+        kitobni oʻqib ketdim
+    uz-Cyrl/standard:
+      text: Мен китобни ўқиб кетдим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: китобни, lexemes: [{lexeme: kitob, surface: китоб, base: true}, {lexeme: acc, surface: ни}]}, {surface: ўқиб,
+          lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: cvb-b, surface: б}]}, {surface: кетдим, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg,
+              surface: м}]}]
+      reverse: |-
+        Мен китобни ўқиб кетдим
+        китобни ўқиб кетдим
+  translations:
+    en: I read the book and left.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cf10.12
+  node: uz.cf10.bigger
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men kitobni berdim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: kitobni, lexemes: [{lexeme: kitob, surface: kitob, base: true}, {lexeme: acc, surface: ni}]}, {surface: berdim,
+          lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: |-
+        Men kitobni berdim
+        kitobni berdim
+    uz-Cyrl/standard:
+      text: Мен китобни бердим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: китобни, lexemes: [{lexeme: kitob, surface: китоб, base: true}, {lexeme: acc, surface: ни}]}, {surface: бердим,
+          lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: |-
+        Мен китобни бердим
+        китобни бердим
+  translations:
+    en: I gave the book.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cf10.13
+  node: uz.cf10.bigger
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen kitobni oʻqiding.
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: kitobni, lexemes: [{lexeme: kitob, surface: kitob, base: true}, {lexeme: acc, surface: ni}]}, {surface: oʻqiding,
+          lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: past, surface: di}, {lexeme: past-2sg, surface: ng}]}]
+      reverse: |-
+        Sen kitobni oʻqiding
+        kitobni oʻqiding
+    uz-Cyrl/standard:
+      text: Сен китобни ўқидинг.
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: китобни, lexemes: [{lexeme: kitob, surface: китоб, base: true}, {lexeme: acc, surface: ни}]}, {surface: ўқидинг,
+          lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2sg, surface: нг}]}]
+      reverse: |-
+        Сен китобни ўқидинг
+        китобни ўқидинг
+  translations:
+    en: You read the book.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cf10.14
+  node: uz.cf10.bigger
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen kitobni oʻqiysan.
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: kitobni, lexemes: [{lexeme: kitob, surface: kitob, base: true}, {lexeme: acc, surface: ni}]}, {surface: oʻqiysan,
+          lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-2sg, surface: san}]}]
+      reverse: |-
+        Sen kitobni oʻqiysan
+        kitobni oʻqiysan
+    uz-Cyrl/standard:
+      text: Сен китобни ўқийсан.
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: китобни, lexemes: [{lexeme: kitob, surface: китоб, base: true}, {lexeme: acc, surface: ни}]}, {surface: ўқийсан,
+          lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-2sg, surface: сан}]}]
+      reverse: |-
+        Сен китобни ўқийсан
+        китобни ўқийсан
+  translations:
+    en: You (read|will read) the book.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cf10.15
+  node: uz.cf10.bigger
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Men bolamiz uchun qalam oldim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bolamiz, lexemes: [{lexeme: bola, surface: bola, base: true}, {lexeme: poss-1pl, surface: miz}, {lexeme: nom}]},
+        {surface: uchun, lexeme: uchun}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: oldim, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: past, surface: di},
+            {lexeme: past-1sg, surface: m}]}]
+      reverse: |-
+        Men bolamiz uchun qalam oldim
+        bolamiz uchun qalam oldim
+    uz-Cyrl/standard:
+      text: Мен боламиз учун қалам олдим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: боламиз, lexemes: [{lexeme: bola, surface: бола, base: true}, {lexeme: poss-1pl, surface: миз}, {lexeme: nom}]},
+        {surface: учун, lexeme: uchun}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: олдим, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: past, surface: ди},
+            {lexeme: past-1sg, surface: м}]}]
+      reverse: |-
+        Мен боламиз учун қалам олдим
+        боламиз учун қалам олдим
+  translations:
+    en: I bought (a|an) pen for our (child|kid|boy).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.cf10.16
+  node: uz.cf10.bigger
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Kitobni oʻqing.
+      tokens: [{surface: Kitobni, lexemes: [{lexeme: kitob, surface: Kitob, base: true}, {lexeme: acc, surface: ni}]}, {surface: oʻqing, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: imp,
+              surface: ng}]}]
+      reverse: Kitobni oʻqing
+    uz-Cyrl/standard:
+      text: Китобни ўқинг.
+      tokens: [{surface: Китобни, lexemes: [{lexeme: kitob, surface: Китоб, base: true}, {lexeme: acc, surface: ни}]}, {surface: ўқинг, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: imp,
+              surface: нг}]}]
+      reverse: Китобни ўқинг
+  translations:
+    en: Read the book.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft

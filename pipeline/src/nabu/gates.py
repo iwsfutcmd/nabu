@@ -111,10 +111,13 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
     # So is one taken only inside derived words (ADR 0170: composites, each learned whole as a
     # lexeme of its own, its form what its parts make): jv's suffix vowel (nukokaké, nunggoni).
     derived = {str(lx.id) for lx in lexicon.lexemes if lx.madeOf}
+    # So is a bound lexeme's allomorph whose every host is closed-class (uz's -ni and -ning after
+    # men and sen: meni, mening), gated with those lexemes.
     hosts_of: dict[str, set[str]] = defaultdict(set)
-    for atom, by_track in r.atoms.get("rule", {}).items():
-        for h in by_track.values():
-            hosts_of[atom] |= h.askable | set(h.written) | set(h.stories)
+    for kind in ("rule", "allomorph"):
+        for atom, by_track in r.atoms.get(kind, {}).items():
+            for h in by_track.values():
+                hosts_of[atom] |= h.askable | set(h.written) | set(h.stories)
     out: list[Track] = []
     for track in r.tracks:
         t = Track(track)
@@ -127,12 +130,14 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                     continue
                 if not r.reachable(kind, atom, track):
                     continue
-                every: set[str] = hosts_of.get(atom, set()) if kind == "rule" else set()
+                every: set[str] = (
+                    hosts_of.get(atom, set()) if kind in ("rule", "allomorph") else set()
+                )
                 if every and every <= r.closed:
                     if every & r.introduced.get(track, set()):
                         t.closed_own.append(atom)
                     continue
-                if len(every) == 1 or (every and every <= derived):
+                if kind == "rule" and (len(every) == 1 or (every and every <= derived)):
                     t.own.append(atom)
                     continue
                 h = by_atom[atom].get(track) or Hosts()
@@ -309,7 +314,7 @@ def analyse(
                 host = str(base["lexeme"])
                 on[0] = host
                 for atom in c.allomorphs:
-                    own = atom.split("|", 1)[0] not in r.bound
+                    own = atom.split("|", 1)[0] not in r.bound or mine.get(atom) == "own"
                     hosts = r.atoms.get("allomorph", {}).get(atom, {}).get(track)
                     take(atom, None if own else host, own or not _seen_on(hosts, host))
                 for step in c.steps:

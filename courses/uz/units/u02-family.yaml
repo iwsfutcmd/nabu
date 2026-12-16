@@ -531,6 +531,82 @@ sentences:
     en: |-
       How are you?
       Are you (well|okay|OK|fine|all right)?
+- id: s.family.35
+  node: uz.family.and-you
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Singillar yaxshi.
+      tokens: [{surface: Singillar, lexemes: [{lexeme: singil, surface: Singil, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: yaxshi, lexeme: yaxshi}]
+      reverse: Singillar yaxshi
+    uz-Cyrl/standard:
+      text: Сингиллар яхши.
+      tokens: [{surface: Сингиллар, lexemes: [{lexeme: singil, surface: Сингил, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: яхши, lexeme: yaxshi}]
+      reverse: Сингиллар яхши
+  translations:
+    en: The (younger|little) sisters are good.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.family.36
+  node: uz.family.and-you
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Singillar katta.
+      tokens: [{surface: Singillar, lexemes: [{lexeme: singil, surface: Singil, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: Singillar katta
+    uz-Cyrl/standard:
+      text: Сингиллар катта.
+      tokens: [{surface: Сингиллар, lexemes: [{lexeme: singil, surface: Сингил, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: Сингиллар катта
+  translations:
+    en: The (younger|little) sisters are big.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.family.37
+  node: uz.family.and-you
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Oʻqituvchingizchi?
+      tokens: [{surface: Oʻqituvchingizchi, lexemes: [{lexeme: oqituvchi, surface: Oʻqituvchi, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}, {lexeme: chi, surface: chi}]}]
+      reverse: Oʻqituvchingizchi
+    uz-Cyrl/standard:
+      text: Ўқитувчингизчи?
+      tokens: [{surface: Ўқитувчингизчи, lexemes: [{lexeme: oqituvchi, surface: Ўқитувчи, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}, {lexeme: chi, surface: чи}]}]
+      reverse: Ўқитувчингизчи
+  translations:
+    en: And your teacher?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.family.38
+  node: uz.family.and-you
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Onangizchi?
+      tokens: [{surface: Onangizchi, lexemes: [{lexeme: ona, surface: Ona, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}, {lexeme: chi, surface: chi}]}]
+      reverse: Onangizchi
+    uz-Cyrl/standard:
+      text: Онангизчи?
+      tokens: [{surface: Онангизчи, lexemes: [{lexeme: ona, surface: Она, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}, {lexeme: chi, surface: чи}]}]
+      reverse: Онангизчи
+  translations:
+    en: And your mother?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
 stories:
 - id: uz.story.family
   node: uz.family.story

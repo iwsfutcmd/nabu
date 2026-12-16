@@ -594,6 +594,236 @@ sentences:
       Will you have [some] coffee?
       Would you like [some] coffee?
       Do you all drink coffee?
+- id: s.food.36
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Xonamiz issiq.
+      tokens: [{surface: Xonamiz, lexemes: [{lexeme: xona, surface: Xona, base: true}, {lexeme: poss-1pl, surface: miz}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+      reverse: Xonamiz issiq
+    uz-Cyrl/standard:
+      text: Хонамиз иссиқ.
+      tokens: [{surface: Хонамиз, lexemes: [{lexeme: xona, surface: Хона, base: true}, {lexeme: poss-1pl, surface: миз}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Хонамиз иссиқ
+  translations:
+    en: Our room is (hot|warm).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.37
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Derazam sovuq.
+      tokens: [{surface: Derazam, lexemes: [{lexeme: deraza, surface: Deraza, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: sovuq, lexeme: sovuq}]
+      reverse: Derazam sovuq
+    uz-Cyrl/standard:
+      text: Деразам совуқ.
+      tokens: [{surface: Деразам, lexemes: [{lexeme: deraza, surface: Дераза, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: совуқ, lexeme: sovuq}]
+      reverse: Деразам совуқ
+  translations:
+    en: My window is cold.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.38
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Stolim issiq.
+      tokens: [{surface: Stolim, lexemes: [{lexeme: stol, surface: Stol, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+      reverse: Stolim issiq
+    uz-Cyrl/standard:
+      text: Столим иссиқ.
+      tokens: [{surface: Столим, lexemes: [{lexeme: stol, surface: Стол, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Столим иссиқ
+  translations:
+    en: My table is (hot|warm).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.39
+  node: uz.food.please
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Olmangiz mazali.
+      tokens: [{surface: Olmangiz, lexemes: [{lexeme: olma, surface: Olma, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}]}, {surface: mazali, lexeme: mazali}]
+      reverse: Olmangiz mazali
+    uz-Cyrl/standard:
+      text: Олмангиз мазали.
+      tokens: [{surface: Олмангиз, lexemes: [{lexeme: olma, surface: Олма, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}]}, {surface: мазали, lexeme: mazali}]
+      reverse: Олмангиз мазали
+  translations:
+    en: Your apple is (tasty|delicious).
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.40
+  node: uz.food.please
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Olmangiz toza.
+      tokens: [{surface: Olmangiz, lexemes: [{lexeme: olma, surface: Olma, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}]}, {surface: toza, lexeme: toza}]
+      reverse: Olmangiz toza
+    uz-Cyrl/standard:
+      text: Олмангиз тоза.
+      tokens: [{surface: Олмангиз, lexemes: [{lexeme: olma, surface: Олма, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}]}, {surface: тоза, lexeme: toza}]
+      reverse: Олмангиз тоза
+  translations:
+    en: Your apple is clean.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.41
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U non yeydi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: yeydi, lexemes: [{lexeme: yemoq, surface: ye,
+              base: true}, {lexeme: pres, surface: y}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: |-
+        U non yeydi
+        non yeydi
+    uz-Cyrl/standard:
+      text: У нон ейди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: ейди, lexemes: [{lexeme: yemoq, surface: е,
+              base: true}, {lexeme: pres, surface: й}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: |-
+        У нон ейди
+        нон ейди
+  translations:
+    en: (He|she) (eats|will eat) bread.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.42
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: U kalitni oladi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: kalitni, lexemes: [{lexeme: kalit, surface: kalit, base: true}, {lexeme: acc, surface: ni}]}, {surface: oladi, lexemes: [
+            {lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: |-
+        U kalitni oladi
+        kalitni oladi
+    uz-Cyrl/standard:
+      text: У калитни олади.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: калитни, lexemes: [{lexeme: kalit, surface: калит, base: true}, {lexeme: acc, surface: ни}]}, {surface: олади, lexemes: [
+            {lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: |-
+        У калитни олади
+        калитни олади
+  translations:
+    en: (He|she) ((buys|takes)|will (buy|take)) the key.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.43
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Menda ellikta olma bor.
+      tokens: [{surface: Menda, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: loc, surface: da}]}, {surface: ellikta, lexemes: [{lexeme: ellik, surface: ellik, base: true}, {lexeme: count,
+              surface: ta}]}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Menda ellikta olma bor
+    uz-Cyrl/standard:
+      text: Менда элликта олма бор.
+      tokens: [{surface: Менда, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: loc, surface: да}]}, {surface: элликта, lexemes: [{lexeme: ellik, surface: эллик, base: true}, {lexeme: count,
+              surface: та}]}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Менда элликта олма бор
+  translations:
+    en: I have fifty apples.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.44
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bu olma toza emas.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: toza, lexeme: toza}, {surface: emas, lexeme: emas}]
+      reverse: Bu olma toza emas
+    uz-Cyrl/standard:
+      text: Бу олма тоза эмас.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: тоза, lexeme: toza}, {surface: эмас, lexeme: emas}]
+      reverse: Бу олма тоза эмас
+  translations:
+    en: This apple is not clean.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.45
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bu olma juda yangi.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: yangi, lexeme: yangi}]
+      reverse: Bu olma juda yangi
+    uz-Cyrl/standard:
+      text: Бу олма жуда янги.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: янги, lexeme: yangi}]
+      reverse: Бу олма жуда янги
+  translations:
+    en: This apple is very new.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.46
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bu kitob tayyormi?
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: kitob, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: tayyormi, lexemes: [{lexeme: tayyor,
+              surface: tayyor, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: Bu kitob tayyormi
+    uz-Cyrl/standard:
+      text: Бу китоб тайёрми?
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: китоб, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: тайёрми, lexemes: [{lexeme: tayyor, surface: тайёр,
+              base: true}, {lexeme: q, surface: ми}]}]
+      reverse: Бу китоб тайёрми
+  translations:
+    en: Is this book ready?
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
+- id: s.food.47
+  node: uz.food.please
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Menda toʻrtta olma bor.
+      tokens: [{surface: Menda, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: loc, surface: da}]}, {surface: toʻrtta, lexemes: [{lexeme: tort, surface: toʻrt, base: true}, {lexeme: count,
+              surface: ta}]}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Menda toʻrtta olma bor
+    uz-Cyrl/standard:
+      text: Менда тўртта олма бор.
+      tokens: [{surface: Менда, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: loc, surface: да}]}, {surface: тўртта, lexemes: [{lexeme: tort, surface: тўрт, base: true}, {lexeme: count, surface: та}]},
+        {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Менда тўртта олма бор
+  translations:
+    en: I have four apples.
+  provenance:
+    author: llm:claude@uz-gates-v1
+    status: draft
 stories:
 - id: uz.story.food
   node: uz.food.story
