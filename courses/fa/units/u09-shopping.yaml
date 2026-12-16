@@ -408,6 +408,33 @@ sentences:
     en: |-
       What do you want to buy?
       What would you like to buy?
+- id: s.shop.r1
+  node: fa.shop.more
+  forms:
+    fa-Arab/standard:
+      text: "ما خانه\u200cای در تهران داریم."
+      tokens: [{surface: "ما", lexeme: "ma", readings: {persian-transcription: mā}}, {surface: "خانه\u200cای", lexemes: [{lexeme: "khane", surface: "خانه\u200c", base: true}, {lexeme: "indef", surface: "ای"}], readings: {persian-transcription: xāne-i}}, {surface: "در", lexeme: "dar", readings: {persian-transcription: dar}}, {surface: "تهران", lexeme: "tehran", readings: {persian-transcription: tehrān}}, {surface: "داریم", lexemes: [{lexeme: "dashtan", surface: "دار", base: true}, {lexeme: "pres"}, {lexeme: "1pl", surface: "یم"}], readings: {persian-transcription: dā́rim}}]
+      reverse: "[ما] خانه\u200cای در تهران داریم\n[ما] یک خانه در تهران داریم\n[ما] یک خانه\u200cای در تهران داریم\n[ما] در تهران [یک] خانه\u200cای داریم\n[ما] در تهران یک خانه داریم"
+  translations:
+    en: "We have a (house|home) in Tehran."
+- id: s.shop.r2
+  node: fa.shop.more
+  forms:
+    fa-Arab/standard:
+      text: "او مغازه\u200cای دارد."
+      tokens: [{surface: "او", lexeme: "u", readings: {persian-transcription: u}}, {surface: "مغازه\u200cای", lexemes: [{lexeme: "maghaze", surface: "مغازه\u200c", base: true}, {lexeme: "indef", surface: "ای"}], readings: {persian-transcription: maġāze-i}}, {surface: "دارد", lexemes: [{lexeme: "dashtan", surface: "دار", base: true}, {lexeme: "pres"}, {lexeme: "3sg", surface: "د"}], readings: {persian-transcription: dā́rad}}]
+      reverse: "[او] [یک] مغازه\u200cای دارد\n[او] یک مغازه دارد"
+  translations:
+    en: "(He|She) has a (shop|store)."
+- id: s.shop.r3
+  node: fa.shop.more
+  forms:
+    fa-Arab/standard:
+      text: "او دانشجویی است."
+      tokens: [{surface: "او", lexeme: "u", readings: {persian-transcription: u}}, {surface: "دانشجویی", lexemes: [{lexeme: "daneshju", surface: "دانشجو", base: true}, {lexeme: "indef", surface: "یی"}], readings: {persian-transcription: dānešju-yi}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "[او] [یک] دانشجویی است\n[او] [یک] دانشجو است\n[او] دانشجوست"
+  translations:
+    en: "(He|She) is a student."
 stories:
 - id: fa.story.shirt
   node: fa.shop.story

@@ -10,7 +10,7 @@ nodes:
 - {id: fa.time.today, kind: lesson, introduces: ['lexeme:emruz', 'lexeme:farda', 'lexeme:vaght']}
 - {id: fa.time.parts, kind: lesson, introduces: ['lexeme:zohr', 'lexeme:asr', 'lexeme:hafte', 'lexeme:shanbe', 'lexeme:chandshanbe']}
 - {id: fa.time.week, kind: lesson, introduces: ['lexeme:yekshanbe', 'lexeme:doshanbe', 'lexeme:seshanbe', 'lexeme:chaharshanbe', 'lexeme:panjshanbe']}
-- {id: fa.time.weekend, kind: lesson, introduces: ['lexeme:jome', 'lexeme:tatil', 'lexeme:az', 'lexeme:ta', 'lexeme:akhar']}
+- {id: fa.time.weekend, kind: lesson, introduces: ['lexeme:jome', 'lexeme:tatil', 'lexeme:az', 'lexeme:ta', 'lexeme:akhar', 'lexeme:mandan']}
 - {id: fa.time.plans, kind: lesson, introduces: ['lexeme:tavallod', 'lexeme:mobarak']}
 - {id: fa.time.story, kind: story}
 sentences:
@@ -402,6 +402,15 @@ sentences:
       Where are you going (at the|on the|this) weekend?
       Where do you go (at|on) the weekend?
       Where will you go at the weekend?
+- id: s.time.r1
+  node: fa.time.weekend
+  forms:
+    fa-Arab/standard:
+      text: "آخرِ هفته در خانه می\u200cمانیم."
+      tokens: [{surface: "آخرِ", lexemes: [{lexeme: "akhar", surface: "آخرِ", base: true}, {lexeme: "ezafe", surface: ""}], readings: {persian-transcription: āxar-e}}, {surface: "هفته", lexeme: "hafte", readings: {persian-transcription: hafte}}, {surface: "در", lexeme: "dar", readings: {persian-transcription: dar}}, {surface: "خانه", lexeme: "khane", readings: {persian-transcription: xāne}}, {surface: "می\u200cمانیم", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "mandan", surface: "مان", base: true}, {lexeme: "pres"}, {lexeme: "1pl", surface: "یم"}], readings: {persian-transcription: mí-mānim}}]
+      reverse: "آخر هفته [ما] در خانه می\u200cمانیم\nما آخر هفته در خانه می\u200cمانیم\nآخر هفته [ما] خانه می\u200cمانیم"
+  translations:
+    en: "(At|On) the weekend we stay [at] home."
 stories:
 - id: fa.story.tomorrow
   node: fa.time.story

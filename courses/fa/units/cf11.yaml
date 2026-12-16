@@ -386,3 +386,30 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cf11.r1
+  node: fa.cf11.has-written
+  forms:
+    fa-Arab/standard:
+      text: "ما این را گفته\u200cایم."
+      tokens: [{surface: "ما", lexeme: "ma", readings: {persian-transcription: mā}}, {surface: "این", lexeme: "in", readings: {persian-transcription: in}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "گفته\u200cایم", lexemes: [{lexeme: "goftan", surface: "گفت", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "1pl", surface: "ایم"}], readings: {persian-transcription: gofte-im}}]
+      reverse: "[ما] این را گفته\u200cایم"
+  translations:
+    en: "We have said (this|that)."
+- id: s.cf11.r2
+  node: fa.cf11.has-written
+  forms:
+    fa-Arab/standard:
+      text: "تو نامه را نوشته\u200cای؟"
+      tokens: [{surface: "تو", lexeme: "to", readings: {persian-transcription: to}}, {surface: "نامه", lexeme: "name", readings: {persian-transcription: nāme}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "نوشته\u200cای", lexemes: [{lexeme: "neveshtan", surface: "نوشت", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "2sg", surface: "ای"}], readings: {persian-transcription: nevešte-i}}]
+      reverse: "[تو] نامه را نوشته\u200cای\n[شما] نامه را نوشته\u200cاید"
+  translations:
+    en: "Have you written the letter?"
+- id: s.cf11.r3
+  node: fa.cf11.has-written
+  forms:
+    fa-Arab/standard:
+      text: "ایشان نامه را نوشته\u200cاند."
+      tokens: [{surface: "ایشان", lexeme: "ishan", readings: {persian-transcription: išān}}, {surface: "نامه", lexeme: "name", readings: {persian-transcription: nāme}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "نوشته\u200cاند", lexemes: [{lexeme: "neveshtan", surface: "نوشت", base: true}, {lexeme: "ptcp", surface: "ه\u200c"}, {lexeme: "3pl", surface: "اند"}], readings: {persian-transcription: nevešte-and}}]
+      reverse: "[ایشان] نامه را نوشته\u200cاند\nآن\u200cها نامه را نوشته\u200cاند"
+  translations:
+    en: "They have written the letter."

@@ -334,6 +334,33 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cv06.r1
+  node: fa.cv06.university
+  forms:
+    fa-Arab/standard:
+      text: "مدرسه\u200cشان نزدیک است."
+      tokens: [{surface: "مدرسه\u200cشان", lexemes: [{lexeme: "madrese", surface: "مدرسه\u200c", base: true}, {lexeme: "poss-3pl", surface: "شان"}], readings: {persian-transcription: madrese-šān}}, {surface: "نزدیک", lexeme: "nazdik", readings: {persian-transcription: nazdik}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "مدرسه\u200cشان نزدیک است\nمدرس(هٔ|ه\u200cی|ه) (آن\u200cها|ایشان) نزدیک است"
+  translations:
+    en: "Their school is (near|close|nearby)."
+- id: s.cv06.r2
+  node: fa.cv06.book
+  forms:
+    fa-Arab/standard:
+      text: "علی کتاب را نیاورد."
+      tokens: [{surface: "علی", lexeme: "ali", readings: {persian-transcription: ʿali}}, {surface: "کتاب", lexeme: "ketab", readings: {persian-transcription: ketāb}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "نیاورد", lexemes: [{lexeme: "neg", surface: "نی"}, {lexeme: "avardan", surface: "اورد", base: true}, {lexeme: "past"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ná-yāvard}}]
+      reverse: "علی کتاب را نیاورد"
+  translations:
+    en: "Ali (didn't|did not) bring the book."
+- id: s.cv06.r3
+  node: fa.cv06.book
+  forms:
+    fa-Arab/standard:
+      text: "فردا کتاب را می\u200cآورم."
+      tokens: [{surface: "فردا", lexeme: "farda", readings: {persian-transcription: fardā}}, {surface: "کتاب", lexeme: "ketab", readings: {persian-transcription: ketāb}}, {surface: "را", lexeme: "ra", readings: {persian-transcription: rā}}, {surface: "می\u200cآورم", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "avardan", surface: "آور", base: true}, {lexeme: "pres"}, {lexeme: "1sg", surface: "م"}], readings: {persian-transcription: mí-āvaram}}]
+      reverse: "[من] فردا کتاب را می\u200cآورم\nفردا من کتاب را می\u200cآورم"
+  translations:
+    en: "(I'll|I will|I am going to) bring the book tomorrow."
 stories:
 - id: fa.story.cv06
   node: fa.cv06.story

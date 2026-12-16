@@ -10,6 +10,7 @@ nodes:
 - id: fa.cv03.house
   kind: lesson
   introduces:
+  - lexeme:mandan
   - lexeme:aparteman
   - lexeme:zendegi
   - lexeme:ghadimi
@@ -409,6 +410,24 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cv03.r1
+  node: fa.cv03.house
+  forms:
+    fa-Arab/standard:
+      text: "خانه\u200cاش قدیمی است."
+      tokens: [{surface: "خانه\u200cاش", lexemes: [{lexeme: "khane", surface: "خانه\u200c", base: true}, {lexeme: "poss-3sg", surface: "اش"}], readings: {persian-transcription: xāne-aš}}, {surface: "قدیمی", lexeme: "ghadimi", readings: {persian-transcription: qadimi}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "خانه\u200cاش قدیمی است\nخان(هٔ|ه\u200cی|ه) او قدیمی است"
+  translations:
+    en: "(His|Her) (house|home) is old."
+- id: s.cv03.r2
+  node: fa.cv03.house
+  forms:
+    fa-Arab/standard:
+      text: "امروز در خانه می\u200cمانیم."
+      tokens: [{surface: "امروز", lexeme: "emruz", readings: {persian-transcription: emruz}}, {surface: "در", lexeme: "dar", readings: {persian-transcription: dar}}, {surface: "خانه", lexeme: "khane", readings: {persian-transcription: xāne}}, {surface: "می\u200cمانیم", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "mandan", surface: "مان", base: true}, {lexeme: "pres"}, {lexeme: "1pl", surface: "یم"}], readings: {persian-transcription: mí-mānim}}]
+      reverse: "امروز [ما] [در] خانه می\u200cمانیم\nما امروز [در] خانه می\u200cمانیم"
+  translations:
+    en: "Today we (stay|are staying) [at] home."
 stories:
 - id: fa.story.cv03
   node: fa.cv03.story

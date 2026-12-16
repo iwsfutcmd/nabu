@@ -340,6 +340,24 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cv04.r1
+  node: fa.cv04.go
+  forms:
+    fa-Arab/standard:
+      text: "آقایی آمد."
+      tokens: [{surface: "آقایی", lexemes: [{lexeme: "agha", surface: "آقا", base: true}, {lexeme: "indef", surface: "یی"}], readings: {persian-transcription: āqā-yi}}, {surface: "آمد", lexemes: [{lexeme: "amadan", base: true}, {lexeme: "past"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: āmad}}]
+      reverse: "[یک] آقایی آمد\nیک آقا آمد"
+  translations:
+    en: "A (gentleman|man) came."
+- id: s.cv04.r2
+  node: fa.cv04.go
+  forms:
+    fa-Arab/standard:
+      text: "بیا اینجا!"
+      tokens: [{surface: "بیا", lexemes: [{lexeme: "subj", surface: "بی"}, {lexeme: "amadan", surface: "ا", base: true}, {lexeme: "pres"}, {lexeme: "2sg.imp"}], readings: {persian-transcription: bí-yā}}, {surface: "اینجا", lexeme: "inja", readings: {persian-transcription: injā}}]
+      reverse: "بیا اینجا\nاینجا بیا\nبیایید اینجا\nاینجا بیایید"
+  translations:
+    en: "Come here!"
 stories:
 - id: fa.story.cv04
   node: fa.cv04.story

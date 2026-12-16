@@ -61,6 +61,38 @@ features:
 rules:
 - {id: 'rule:past', gloss: {en: 'the simple past: past stem + ending (رفتم, I went)'}, notes: {en: 'Each verb has a past stem: رفت- (go), آمد- (come), خورد- (eat), کرد- (do), خرید- (buy), دید- (see). He/she has no ending: رفت, he went. The negative adds na-: نرفتم.'}, was: 'construction:past'}
 - {id: 'rule:subjunctive', gloss: {en: 'the subjunctive: be- + present stem + ending after ''want'' and ''can'''}, notes: {en: "می\u200cخواهم یک کتاب بخرم: I want to buy a book. می\u200cتوانم ببینم؟ Can I see?"}, was: 'construction:subjunctive'}
+# What a learner is shown for each rewrite and realisation rule (core gateNames), as chg's. Drafted 2026-12-16 (#52),
+# every one REVIEW (Yousef 2018, the pages the rules below cite).
+- id: 'rule:fa-past'
+  name: {en: "a verb's past stem"}
+  branches: {stem: {en: "the infinitive without -an (khordan, khord)"}, an: {en: "-an dropped before an ending (raftan, raftam)"}}
+- id: 'rule:fa-participle'
+  name: {en: "the past participle's stem"}
+  branches: {stem: {en: "the past stem (neveshtan, nevesht-e)"}, an: {en: "-an dropped before -e (neveshtan, neveshte)"}}
+- id: 'rule:fa-short-infinitive'
+  name: {en: "the short infinitive after khāh-"}
+  branches: {stem: {en: "the past stem (khāham raft)"}, an: {en: "-an dropped (raftan, raft)"}}
+- id: 'rule:fa-present-idan'
+  name: {en: "the present stem of a verb in -idan"}
+  branches: {stem: {en: "-idan dropped (kharidan, mi-kharam)"}}
+- id: 'rule:fa-present-andan'
+  name: {en: "the present stem of a verb in -āndan"}
+  branches: {stem: {en: "-dan dropped (khāndan, mi-khānam)"}}
+- id: 'rule:fa-present-estan'
+  name: {en: "the present stem of a verb in -estan"}
+  branches: {stem: {en: "-estan dropped (dānestan, mi-dānam)"}}
+- id: 'rule:fa-present-ostan'
+  name: {en: "the present stem of a verb in -ostan"}
+  branches: {stem: {en: "-ostan becomes -u (shostan, mi-shuyam)"}}
+- id: 'rule:fa-present-class'
+  name: {en: "a present stem by its verb's class"}
+  branches: {asht: {en: "-asht becomes -r (dāshtan, dāram)"}, is: {en: "-eshtan becomes -is (neveshtan, minevisam)"}, ah: {en: "-stan becomes -h (khāstan, mikhāham)"}, dan: {en: "-dan dropped (khordan, mikhoram)"}, adan: {en: "-ādan dropped (istādan, mistam)"}}
+- id: 'rule:fa-glide'
+  name: {en: "y between a present stem in ā or u and its ending"}
+  branches: {y: {en: "mi-ā-y-am, mi-gu-y-am"}}
+- id: 'rule:fa-prefix-y'
+  name: {en: "y after na- or be- before a stem in ā"}
+  branches: {na: {en: "na- + āmad: nayāmad"}, be: {en: "be- + ā: biyā"}}
 # What the paradigms call each form (the gloss dialog, the Data page): a label for each cell, in Yousef's (2018)
 # terms (docs/rules/fa.md). REVIEW, every one.
 labels:

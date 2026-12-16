@@ -35,6 +35,7 @@ nodes:
 - id: fa.cv01.friends
   kind: lesson
   introduces:
+  - lexeme:ashna
   - lexeme:khanevade
   - lexeme:tehran
   - lexeme:doost
@@ -419,6 +420,96 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cv01.r1
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: "او دانشجویی است."
+      tokens: [{surface: "او", lexeme: "u", readings: {persian-transcription: u}}, {surface: "دانشجویی", lexemes: [{lexeme: "daneshju", surface: "دانشجو", base: true}, {lexeme: "indef", surface: "یی"}], readings: {persian-transcription: dānešju-yi}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "[او] [یک] دانشجویی است\n[او] [یک] دانشجو است\n[او] دانشجوست"
+  translations:
+    en: "(He|She) is a student."
+- id: s.cv01.r2
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: "دانشجویمان ایرانی است."
+      tokens: [{surface: "دانشجویمان", lexemes: [{lexeme: "daneshju", surface: "دانشجو", base: true}, {lexeme: "poss-1pl", surface: "یمان"}], readings: {persian-transcription: dānešju-yemān}}, {surface: "ایرانی", lexeme: "irani", readings: {persian-transcription: irāni}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "دانشجویمان ایرانی است\nدانشجوی ما ایرانی است"
+  translations:
+    en: "Our student is Iranian."
+- id: s.cv01.r3
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: "خانه\u200cمان بزرگ است."
+      tokens: [{surface: "خانه\u200cمان", lexemes: [{lexeme: "khane", surface: "خانه\u200c", base: true}, {lexeme: "poss-1pl", surface: "مان"}], readings: {persian-transcription: xāne-mān}}, {surface: "بزرگ", lexeme: "bozorg", readings: {persian-transcription: bozorg}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "خانه\u200cمان بزرگ است\nخان(هٔ|ه\u200cی|ه) ما بزرگ است"
+  translations:
+    en: "Our (house|home) is (big|large)."
+- id: s.cv01.r4
+  node: fa.cv01.friends
+  forms:
+    fa-Arab/standard:
+      text: "دوستمان ایرانی است."
+      tokens: [{surface: "دوستمان", lexemes: [{lexeme: "doost", surface: "دوست", base: true}, {lexeme: "poss-1pl", surface: "مان"}], readings: {persian-transcription: dust-emān}}, {surface: "ایرانی", lexeme: "irani", readings: {persian-transcription: irāni}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "دوستمان ایرانی است\nدوست ما ایرانی است"
+  translations:
+    en: "Our friend is Iranian."
+- id: s.cv01.r5
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: "خانه\u200cتان بزرگ است؟"
+      tokens: [{surface: "خانه\u200cتان", lexemes: [{lexeme: "khane", surface: "خانه\u200c", base: true}, {lexeme: "poss-2pl", surface: "تان"}], readings: {persian-transcription: xāne-tān}}, {surface: "بزرگ", lexeme: "bozorg", readings: {persian-transcription: bozorg}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "خانه\u200c(تان|ات) بزرگ است\nخان(هٔ|ه\u200cی|ه) (شما|تو) بزرگ است"
+  translations:
+    en: "Is your (house|home) (big|large)?"
+- id: s.cv01.r6
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: "خانه\u200cات کوچک است؟"
+      tokens: [{surface: "خانه\u200cات", lexemes: [{lexeme: "khane", surface: "خانه\u200c", base: true}, {lexeme: "poss-2sg", surface: "ات"}], readings: {persian-transcription: xāne-at}}, {surface: "کوچک", lexeme: "kuchak", readings: {persian-transcription: kučak}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "خانه\u200c(ات|تان) کوچک است\nخان(هٔ|ه\u200cی|ه) (تو|شما) کوچک است"
+  translations:
+    en: "Is your (house|home) (small|little)?"
+- id: s.cv01.r7
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: "خانه\u200cشان بزرگ است."
+      tokens: [{surface: "خانه\u200cشان", lexemes: [{lexeme: "khane", surface: "خانه\u200c", base: true}, {lexeme: "poss-3pl", surface: "شان"}], readings: {persian-transcription: xāne-šān}}, {surface: "بزرگ", lexeme: "bozorg", readings: {persian-transcription: bozorg}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "خانه\u200cشان بزرگ است\nخان(هٔ|ه\u200cی|ه) (آن\u200cها|ایشان) بزرگ است"
+  translations:
+    en: "Their (house|home) is (big|large)."
+- id: s.cv01.r8
+  node: fa.cv01.friends
+  forms:
+    fa-Arab/standard:
+      text: "دوستشان مهربان است."
+      tokens: [{surface: "دوستشان", lexemes: [{lexeme: "doost", surface: "دوست", base: true}, {lexeme: "poss-3pl", surface: "شان"}], readings: {persian-transcription: dust-ešān}}, {surface: "مهربان", lexeme: "mehraban", readings: {persian-transcription: mehrabān}}, {surface: "است", lexemes: [{lexeme: "budan", base: true}, {lexeme: "pres"}, {lexeme: "3sg.zero"}], readings: {persian-transcription: ast}}]
+      reverse: "دوستشان مهربان است\nدوست (آن\u200cها|ایشان) مهربان است"
+  translations:
+    en: "Their friend is kind."
+- id: s.cv01.r9
+  node: fa.cv01.mr
+  forms:
+    fa-Arab/standard:
+      text: "خانم\u200cها و آقایان، سلام!"
+      tokens: [{surface: "خانم\u200cها", lexemes: [{lexeme: "khanom", surface: "خانم\u200c", base: true}, {lexeme: "pl", surface: "ها"}], readings: {persian-transcription: xānom-hā}}, {surface: "و", lexeme: "va", readings: {persian-transcription: va}}, {surface: "آقایان", lexemes: [{lexeme: "agha", surface: "آقا", base: true}, {lexeme: "pl-an", surface: "یان"}], readings: {persian-transcription: āqāiān}}, {surface: "سلام", lexeme: "salam", readings: {persian-transcription: salām}}]
+      reverse: "خانم\u200cها و آقایان، سلام\nآقایان و خانم\u200cها، سلام"
+  translations:
+    en: "Ladies and gentlemen, (hello|hi)!"
+- id: s.cv01.r10
+  node: fa.cv01.friends
+  forms:
+    fa-Arab/standard:
+      text: "آشنایانِ ما در تهران هستند."
+      tokens: [{surface: "آشنایانِ", lexemes: [{lexeme: "ashna", surface: "آشنا", base: true}, {lexeme: "pl-an", surface: "یانِ"}, {lexeme: "ezafe", surface: ""}], readings: {persian-transcription: āšnāiān-e}}, {surface: "ما", lexeme: "ma", readings: {persian-transcription: mā}}, {surface: "در", lexeme: "dar", readings: {persian-transcription: dar}}, {surface: "تهران", lexeme: "tehran", readings: {persian-transcription: tehrān}}, {surface: "هستند", lexemes: [{lexeme: "budan", surface: "هست", base: true}, {lexeme: "pres"}, {lexeme: "3pl", surface: "ند"}], readings: {persian-transcription: hástand}}]
+      reverse: "آشنایان ما در تهران هستند\nآشنایانمان در تهران هستند\nآشنا\u200cهای ما در تهران هستند"
+  translations:
+    en: "Our acquaintances are in Tehran."
 stories:
 - id: fa.story.cv01
   node: fa.cv01.story
