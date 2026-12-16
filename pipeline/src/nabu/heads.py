@@ -92,12 +92,27 @@ def stated_heads(sites: list[Site]) -> dict[int, tuple[int, str]]:
 
 
 def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
-    """Every form of the course in `orth`, with the heads core finds for its words. Empty for a
-    language that states no `phrase`."""
-    if not report.lang.declared.phrase:
-        return []
+    """Every form of the course in `orth`, with the heads core finds for its words. A language
+    that states no `phrase` merges nothing across words: its forms carry only the heads their
+    source states, nothing unsettled (a lexical swap still stands on them, ADR 0171)."""
     source = language_args(report.lang)
     forms = _forms((c.site for c in report.checks), orth)
+    if not report.lang.declared.phrase:
+        return [
+            FormHeads(
+                sites[0].item,
+                sites[0].orth,
+                sites[0].file,
+                sites[0].line,
+                [s.surface for s in sites],
+                found=sorted(
+                    (Relation(n, h, rel) for n, (h, rel) in stated_heads(sites).items()),
+                    key=lambda r: r.n,
+                ),
+                sites=sites,
+            )
+            for sites in forms
+        ]
     requests = [
         {
             "op": "find-heads",

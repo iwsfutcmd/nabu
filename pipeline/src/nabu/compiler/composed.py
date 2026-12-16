@@ -145,7 +145,7 @@ def compose_into(
 
     course = compiled.course
     report = compiled.tokens
-    if not course.composed or report is None or not ctx.lang.declared.phrase:
+    if not course.composed or report is None:
         return compiled.units
     found: dict[str, list[Composed]] = {
         orth: compose(

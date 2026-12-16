@@ -29,9 +29,12 @@ def test_chg_subjects_are_found_and_nothing_fails(core_cli: CoreCli) -> None:
 
 
 def test_a_language_with_no_phrase_finds_nothing(core_cli: CoreCli) -> None:
+    # Its forms are listed (a lexical swap stands on them), with no head found and none unsettled.
     _diags, compiled = compiled_course(core_cli, "tok")
     assert compiled is not None and compiled.tokens is not None
-    assert find(compiled.tokens, "tok-Latn/standard", core_cli) == []
+    forms = find(compiled.tokens, "tok-Latn/standard", core_cli)
+    assert forms
+    assert all(not f.found and not f.unsettled and f.error is None for f in forms)
 
 
 def test_jv_heads_stated_on_tokens_are_read(core_cli: CoreCli) -> None:

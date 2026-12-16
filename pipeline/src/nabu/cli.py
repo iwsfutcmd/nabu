@@ -673,10 +673,10 @@ def heads_command(
                 typer.echo(d.format(), err=True)
             typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
+        if not compiled.tokens.lang.declared.phrase:
+            typer.echo(f"{course}: its language states no `phrase`")
+            return
         forms = find(compiled.tokens, compiled.orthographies[0], cli)
-    if not forms:
-        typer.echo(f"{course}: its language states no `phrase`")
-        return
     for line in format_report(forms):
         typer.echo(line)
 
