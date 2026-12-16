@@ -1523,6 +1523,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (`nabu/notes/lzh/gates`: one line a sentence, `{a|b}` expanded to the accept set's other wordings); edit the YAML
   now. A homograph needs its suffixed id in a spec (從.from, 是.cop): the plain one builds too, as the other lexeme.
   A script written without spaces says so in its profile (`writing.space: ""`, lzh), or the builder spaces its words.
+- tok's pool (59, `llm:claude@tok-gates-v1`, REVIEW; sources in `nabu/notes/tok/gates`): its function words alone,
+  language.yaml's `closed` (whether its content words are closed waits for the owner, #90). An orthography with no
+  `spell` (sitelen pona) takes a word only as the course writes it; `writing.capitalise: false` keeps tok-Latn's
+  sentences in lower case, and sitelen pona's `writing` runs words together and writes no . , ! ?.
 - Core (ADR 0173 step 3): @nabu/core/lesson `gateSentences`, `makeGate` (templates `gate-produce`, `gate-understand`:
   no solution, no prompt after, never retried in a session, never a mistake to practise); @nabu/core/learner
   `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections: never stored). The fold keeps

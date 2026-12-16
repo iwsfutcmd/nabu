@@ -661,6 +661,57 @@ sentences:
     en: |-
       (I'm|I am) eating!
       We're eating!
+- id: s.u01.40
+  node: tok.u01.oh
+  gate: true
+  forms:
+    tok-Latn/standard:
+      text: mi wawa.
+      tokens: [{surface: mi, lexeme: mi, readings: {lasina: mi}}, {surface: wawa, lexeme: wawa, readings: {lasina: wawa}}]
+      reverse: mi wawa
+    tok-Qaap/sitelen-pona:
+      text: 󱤴󱥵
+      tokens: [{surface: 󱤴, lexeme: mi, readings: {lasina: mi}}, {surface: 󱥵, lexeme: wawa, readings: {lasina: wawa}}]
+      reverse: 󱤴󱥵
+  translations:
+    en: (I am|We are) strong.
+  provenance:
+    author: llm:claude@tok-gates-v1
+    status: draft
+- id: s.u01.43
+  node: tok.u01.oh
+  gate: true
+  forms:
+    tok-Latn/standard:
+      text: sina ike.
+      tokens: [{surface: sina, lexeme: sina, readings: {lasina: sina}}, {surface: ike, lexeme: ike, readings: {lasina: ike}}]
+      reverse: sina ike
+    tok-Qaap/sitelen-pona:
+      text: 󱥞󱤍
+      tokens: [{surface: 󱥞, lexeme: sina, readings: {lasina: sina}}, {surface: 󱤍, lexeme: ike, readings: {lasina: ike}}]
+      reverse: 󱥞󱤍
+  translations:
+    en: You are bad.
+  provenance:
+    author: llm:claude@tok-gates-v1
+    status: draft
+- id: s.u01.45
+  node: tok.u01.oh
+  gate: true
+  forms:
+    tok-Latn/standard:
+      text: a, sina wawa!
+      tokens: [{surface: a, lexeme: a, readings: {lasina: a}}, {surface: sina, lexeme: sina, readings: {lasina: sina}}, {surface: wawa, lexeme: wawa, readings: {lasina: wawa}}]
+      reverse: a, sina wawa
+    tok-Qaap/sitelen-pona:
+      text: 󱤀󱥞󱥵
+      tokens: [{surface: 󱤀, lexeme: a, readings: {lasina: a}}, {surface: 󱥞, lexeme: sina, readings: {lasina: sina}}, {surface: 󱥵, lexeme: wawa, readings: {lasina: wawa}}]
+      reverse: 󱤀󱥞󱥵
+  translations:
+    en: Oh, you are strong!
+  provenance:
+    author: llm:claude@tok-gates-v1
+    status: draft
 stories:
 - id: tok.story.hello
   node: tok.u01.story

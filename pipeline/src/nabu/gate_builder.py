@@ -29,8 +29,9 @@ where its English does, else `.`. Tags: `addressee=sg`, `speaker=f`, `address=po
 How a sentence is written (`assemble`): words joined by the profile's `wordMark` or its
 `writing.space` (a space unless it says otherwise), a written mark followed by that space, a
 word joined to the next by the profile's `writing.joins`, the first word (and each after
-`. ? !`) capitalised where the profile states a case locale (ICU's upper case in that locale; a
-word the course writes in the right case is copied as written). The reverse set is the text and
+`. ? !`) capitalised where the profile states a case locale and `writing.capitalise` is not
+false (ICU's upper case in that locale; a word the course writes in the right case is copied as
+written). The reverse set is the text and
 each other wording, final punctuation left off, as the composer writes one.
 """
 
@@ -227,7 +228,10 @@ def _upper_first(word: str, locale: str) -> str:
 
 
 def case_locale(profile: OrthographyProfile) -> str | None:
-    """The locale the orthography's case is in, where it has case."""
+    """The locale the orthography's case is in, where it has case and capitalises a sentence
+    (`writing.capitalise`)."""
+    if profile.writing is not None and profile.writing.capitalise is False:
+        return None
     case = profile.match.case if profile.match is not None else None
     return None if case is None or isinstance(case, str) else str(case.locale)
 
@@ -567,8 +571,20 @@ class Words:
         by_orth: dict[str, dict[str, Any]] = {}
         copied: dict[str, bool] = {}
         for orth in self.course.orthographies:
-            spelled = self.spell(orth, form)
             known = self.course.known.get((orth, key))
+            if self.profiles[orth].spell is None:
+                # An orthography that states no `spell` (sitelen pona: a logograph is lexical)
+                # writes the word only as the course writes the same lexemes.
+                if not known:
+                    return None, [
+                        *problems,
+                        f"{_name(w)}: {orth} states no spell, and no lesson writes it",
+                    ]
+                t = copy.deepcopy(known[0])
+                _strip(t, trailing_joins(self.profiles[orth]))
+                by_orth[orth], copied[orth] = t, True
+                continue
+            spelled = self.spell(orth, form)
             if known:
                 # As the course writes it, in the case core spells it (a sentence's first word is
                 # capitalised by the sentence) and without a join its next word gave it there.

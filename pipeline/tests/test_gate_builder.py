@@ -102,6 +102,21 @@ def test_latin_capitalises_the_first_word_in_its_locale() -> None:
     assert assemble(latn, _words(".", "."), ["iya", "aku"]).text == "Iya. Aku."
 
 
+def test_an_orthography_in_lower_case_is_not_capitalised() -> None:
+    # `writing.capitalise: false` (tok-Latn): sentences in lower case, as the course writes them.
+    latn = PROFILES["tok-Latn/standard"]
+    written = assemble(latn, _words("", "", "."), ["mi", "moku", "pona"])
+    assert written.text == "mi moku pona."
+    assert written.capitalised == [False, False, False]
+
+
+def test_sitelen_pona_runs_its_words_together_and_writes_no_marks() -> None:
+    # `writing.space: ""` and . , ! ? written as nothing (Common Sitelen Pona).
+    sp = PROFILES["tok-Qaap/sitelen-pona"]
+    mi, moku, o = "\U000f1934", "\U000f1939", "\U000f1944"
+    assert assemble(sp, _words(",", "", "!"), [mi, o, moku]).text == mi + o + moku
+
+
 def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
     java = PROFILES["jv-Java/simplified"]
     # A comma after a vowel: pada lingsa, then a space; a question at the end: pada lungsi.

@@ -6,6 +6,11 @@ provenance: {author: 'llm:claude@7d391133b373', status: draft}
 varieties: [tok]
 registers: [neutral]
 dimensions: {}
+# Closed classes (ADR 0162): the function words, as lzh's, and the adverbs that work as they do (not, too, but). Toki
+# Pona's content words are a fixed list too; whether they are closed waits for the owner (#90). REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:ala', 'lexeme:kin', 'lexeme:taso']
 # What a word requires before it is whole (ADR 0158; docs/rules/tok.md): nothing. Toki Pona does not inflect, so it
 # merges no lexeme into another and every token stands in its citation cell, its lexeme's form. Stated, so that tok
 # is read as the languages that merge are (ADR 0159: lexemes the only parts). REVIEW.

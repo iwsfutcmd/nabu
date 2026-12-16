@@ -13,6 +13,8 @@ normalize:
   - map: { "’": "'", "‘": "'" }
   - punctuation: strip
   - whitespace: collapse
+# For a tool that writes new sentences (`nabu gates build`): sentences in lower case, as the course writes them.
+writing: { capitalise: false }
 match:
   # Names are capitalized and words are not, but a capital typed at the start of a sentence (Mi moku) is
   # no mistake.

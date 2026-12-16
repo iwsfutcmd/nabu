@@ -182,6 +182,17 @@ commands that were missing, traps, what took longest. Later agents read it.
 - tok's nouns are open class; #90 asks whether the whole lexicon is closed, and the composer swaps only open-class
   lexemes (`candidates`), so that ruling decides whether these stay.
 
+**G, tok (#90, part, 2026-12-16).** An hour. The issue's key (every lexeme closed) would end #89's lexical swaps, so it
+is asked on the issue (`needs owner`); this lands the function words, which are closed either way.
+- `closed` in language.yaml: the function-word parts of speech and ala, kin, taso. `nabu gates` then asks 23 lexemes,
+  46 sentences; 68 drafted lines wrote 50 (18 `gate.seen`: Toki Pona's short sentences repeat the lessons'), and 9 more
+  by hand for the three `gate.missing` left. 59 ship.
+- The builder spelled every word in each orthography: sitelen pona states no `spell`, so it now copies the course's
+  token there or refuses the word (gate_builder `word`). `writing.space: ""` and `. , ! ?` written as nothing give
+  Common Sitelen Pona; `writing.capitalise: false` (new, schema and codegen) keeps tok-Latn in lower case, or the
+  compiler reads a capitalised first word as a name with no cartouche.
+- Never `li` after a bare mi or sina: the draft had two such lines.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
