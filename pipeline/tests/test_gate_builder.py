@@ -87,6 +87,12 @@ def test_an_orthography_writes_a_spec_s_marks_by_its_profile() -> None:
     assert assemble(chg, _words("!"), ["کل"]).text == "کل!"
 
 
+def test_a_script_written_without_spaces_joins_its_words() -> None:
+    # `writing.space: ""` (lzh): nothing between words or after a written mark; full-width marks.
+    lzh = PROFILES["lzh-Hant/standard"]
+    assert assemble(lzh, _words("", ",", "", "?"), ["子", "曰", "吾", "知"]).text == "子曰，吾知？"
+
+
 def test_latin_capitalises_the_first_word_in_its_locale() -> None:
     latn = PROFILES["jv-Latn/pujl"]
     written = assemble(latn, _words(",", "", "?"), ["ora", "aku", "solo"])

@@ -1519,6 +1519,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - chg's pool (gate: true in every unit; `llm:` drafts, REVIEW) was written from its specs in the reference library
   (`nabu/notes/chg/gates/specs`; `nabu gates build --at node` rebuilds them); edit the specs and rebuild, or edit
   the YAML (then say so in the library).
+- lzh's pool (603, `llm:claude@lzh-gates-v1`, REVIEW) was written from sources in the reference library
+  (`nabu/notes/lzh/gates`: one line a sentence, `{a|b}` expanded to the accept set's other wordings); edit the YAML
+  now. A homograph needs its suffixed id in a spec (從.from, 是.cop): the plain one builds too, as the other lexeme.
+  A script written without spaces says so in its profile (`writing.space: ""`, lzh), or the builder spaces its words.
 - Core (ADR 0173 step 3): @nabu/core/lesson `gateSentences`, `makeGate` (templates `gate-produce`, `gate-understand`:
   no solution, no prompt after, never retried in a session, never a mistake to practise); @nabu/core/learner
   `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections: never stored). The fold keeps

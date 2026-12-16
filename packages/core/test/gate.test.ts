@@ -44,8 +44,17 @@ const FULL = process.env.NABU_GATE_DAYS === undefined ? undefined : Number(proce
 /** A gate tried, which the checks below need: the early stop of a CI run. */
 const gatesTried = (state: LearnerState): boolean => Object.values(state.gateSentences).some((r) => r.tried !== undefined);
 
-/** A word of the text's own script that no course writes: its first letter four times over. */
-const nonsense = (surface: string): string => (graphemes(surface)[0] ?? "x").repeat(4);
+/**
+ * A word of the text's own script that no course writes: its first letter four times over. Where the orthography's units
+ * are graphemes (spaces do not survive its normalization: lzh), the answer is aligned grapheme by grapheme: there it is
+ * as long as the word, each grapheme the one after its first letter (我 → 戒戒 for a word of two), so it shares no
+ * letter and shifts nothing.
+ */
+const nonsense = (course: CourseView, surface: string): string => {
+  const first = graphemes(surface)[0] ?? "x";
+  if (course.profiles.get(course.orthography)?.unitKind !== "grapheme") return first.repeat(4);
+  return String.fromCodePoint((first.codePointAt(0) ?? 0x78) + 1).repeat(graphemes(surface).length);
+};
 
 const productionsOf = (course: CourseView): readonly GateProduce[] =>
   gateSentences(course).flatMap(({ sentence }) =>
@@ -84,7 +93,7 @@ describe.each(POOLS)("gate cards on $label's pool", ({ view: course }) => {
   it("place a miss on the tested word, or on the rest", () => {
     const card = productions.find((c) => c.tested.length === 1 && c.canonical.tokens.filter((t) => t.kind === "lexical").length >= 2) as GateProduce;
     const words = card.canonical.tokens.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === "lexical");
-    const typed = (wrong: number): string => card.canonical.tokens.map((t, i) => (i === wrong ? nonsense(t.surface) : t.surface)).join("");
+    const typed = (wrong: number): string => card.canonical.tokens.map((t, i) => (i === wrong ? nonsense(course, t.surface) : t.surface)).join("");
     const testedWord = card.tested[0] as number;
     const other = (words.find(({ i }) => i !== testedWord) as { i: number }).i;
     const atTested = gateMissOf(card, gradeExercise(card, { tag: "text", text: typed(testedWord) }, grader), course.profiles);
@@ -94,7 +103,7 @@ describe.each(POOLS)("gate cards on $label's pool", ({ view: course }) => {
     expect(elsewhere?.tested).toBe(false);
     expect(elsewhere?.others.length).toBeGreaterThan(0);
     const first = (words[0] as { t: { surface: string } }).t.surface;
-    const nothing = gateMissOf(card, gradeExercise(card, { tag: "text", text: `${nonsense(first)} ${nonsense(first)}${nonsense(first)}` }, grader), course.profiles);
+    const nothing = gateMissOf(card, gradeExercise(card, { tag: "text", text: `${nonsense(course, first)} ${nonsense(course, first)}${nonsense(course, first)}` }, grader), course.profiles);
     expect(nothing?.tested).toBe(true);
   });
 
@@ -114,7 +123,7 @@ describe.each(POOLS)("gate cards on $label's pool", ({ view: course }) => {
     const right = gradeExercise(card, { tag: "text", text: surfaceOf(card.canonical) }, grader);
     expect(gateAlsoOf(card, right, course.profiles)).toEqual({ unwritten: [], missed: [] });
     const wrongAt = other.tested?.[0] as number;
-    const typed = card.canonical.tokens.map((t, i) => (i === wrongAt ? nonsense(t.surface) : t.surface)).join("");
+    const typed = card.canonical.tokens.map((t, i) => (i === wrongAt ? nonsense(course, t.surface) : t.surface)).join("");
     const miss = gateAlsoOf(card, gradeExercise(card, { tag: "text", text: typed }, grader), course.profiles);
     expect(miss.missed).toContain(other.target);
     expect(gateMissOf(card, gradeExercise(card, { tag: "text", text: typed }, grader), course.profiles)?.tested).toBe(false);
