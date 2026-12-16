@@ -71,6 +71,7 @@ EXPECTED_WARNINGS = {
         ("enrich.reading-mismatch", "呢位"),
         ("enrich.reading-mismatch", "幾位"),
         ("enrich.reading-mismatch", "嗰個"),
+        ("enrich.reading-mismatch", "嗰位"),
         ("enrich.reading-mismatch", "成日"),
         ("enrich.reading-mismatch", "喂"),
         ("enrich.reading-mismatch", "呢啲"),

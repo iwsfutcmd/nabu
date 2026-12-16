@@ -697,6 +697,287 @@ sentences:
       Are you tired?
       Are you all tired?
       Are you guys tired?
+- id: s.u02.41
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢係醫生嗎？
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 醫生, lexeme: 醫生, readings: {jyutping: ji1 sang1}}, {surface: 嗎, lexeme: 嗎,
+          readings: {jyutping: maa3}}]
+      reverse: 佢係醫生嗎
+    yue-Latn/jyutping:
+      text: keoi5 hai6 ji1 sang1 maa3?
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ji1 sang1, lexeme: 醫生, readings: {characters: 醫生}}, {surface: maa3,
+          lexeme: 嗎, readings: {characters: 嗎}}]
+      reverse: keoi5 hai6 ji1 sang1 maa3
+  translations:
+    en: Is (he|she) a doctor?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.42
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢叫乜嘢名呀？
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}, {surface: 乜嘢, lexeme: 乜嘢, readings: {jyutping: mat1 je5}}, {surface: 名, lexeme: 名,
+          readings: {jyutping: meng2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 佢叫乜嘢名呀
+    yue-Latn/jyutping:
+      text: keoi5 giu3 mat1 je5 meng2 aa3?
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: giu3, lexeme: 叫, readings: {characters: 叫}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: meng2, lexeme: 名, readings: {characters: 名}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: keoi5 giu3 mat1 je5 meng2 (aa3|aa4)
+  translations:
+    en: What's (his|her) name?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.43
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢攰呀？
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 攰, lexeme: 攰, readings: {jyutping: gui6}}, {surface: 呀, lexeme: 呀.q, readings: {jyutping: aa4}}]
+      reverse: 佢攰呀
+    yue-Latn/jyutping:
+      text: keoi5 gui6 aa4?
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: gui6, lexeme: 攰, readings: {characters: 攰}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      reverse: keoi5 gui6 (aa4|aa3)
+  translations:
+    en: (He|She) is tired?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.44
+  node: yue.describe
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你哥哥呢？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 哥哥, lexeme: 哥哥, readings: {jyutping: go4 go1}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
+      reverse: 你哥哥呢
+    yue-Latn/jyutping:
+      text: nei5 go4 go1 ne1?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: go4 go1, lexeme: 哥哥, readings: {characters: 哥哥}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
+      reverse: nei5 go4 go1 ne1
+  translations:
+    en: (And|What about) your older brother?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.45
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢個係咩呀？
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 咩, lexeme: 咩,
+          readings: {jyutping: me1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 呢個係咩呀
+    yue-Latn/jyutping:
+      text: ni1 go3 hai6 me1 aa3?
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: me1, lexeme: 咩, readings: {characters: 咩}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: ni1 go3 hai6 me1 (aa3|aa4)
+  translations:
+    en: What is this?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.46
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢係我嘅朋友。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {
+            jyutping: ge3}}, {surface: 朋友, lexeme: 朋友, readings: {jyutping: pang4 jau5}}]
+      reverse: 佢係我嘅朋友
+    yue-Latn/jyutping:
+      text: keoi5 hai6 ngo5 ge3 pang4 jau5.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅,
+          readings: {characters: 嘅}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}]
+      reverse: keoi5 hai6 ngo5 ge3 pang4 jau5
+  translations:
+    en: (He|She) is my friend.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.47
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 我好攰。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 攰, lexeme: 攰, readings: {jyutping: gui6}}]
+      reverse: 我好攰
+    yue-Latn/jyutping:
+      text: ngo5 hou2 gui6.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: gui6, lexeme: 攰, readings: {characters: 攰}}]
+      reverse: ngo5 hou2 gui6
+  translations:
+    en: I'm (very|really|so) tired.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.48
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢哋都係學生。
+      tokens: [{surface: 佢哋, lexemes: [{lexeme: 佢, surface: 佢, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: keoi5 dei6}}, {surface: 都, lexeme: 都, readings: {jyutping: dou1}}, {surface: 係,
+          lexeme: 係, readings: {jyutping: hai6}}, {surface: 學生, lexeme: 學生, readings: {jyutping: hok6 saang1}}]
+      reverse: 佢哋都係學生
+    yue-Latn/jyutping:
+      text: keoi5 dei6 dou1 hai6 hok6 saang1.
+      tokens: [{surface: keoi5 dei6, lexemes: [{lexeme: 佢, surface: 'keoi5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 佢哋}}, {surface: dou1, lexeme: 都, readings: {characters: 都}},
+        {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: hok6 saang1, lexeme: 學生, readings: {characters: 學生}}]
+      reverse: keoi5 dei6 dou1 hai6 hok6 saang1
+  translations:
+    en: They('re| are) (all|also) students.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.49
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢哋係我嘅同事。
+      tokens: [{surface: 佢哋, lexemes: [{lexeme: 佢, surface: 佢, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: keoi5 dei6}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我,
+          lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 同事, lexeme: 同事, readings: {jyutping: tung4 si6}}]
+      reverse: 佢哋係我嘅同事
+    yue-Latn/jyutping:
+      text: keoi5 dei6 hai6 ngo5 ge3 tung4 si6.
+      tokens: [{surface: keoi5 dei6, lexemes: [{lexeme: 佢, surface: 'keoi5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 佢哋}}, {surface: hai6, lexeme: 係, readings: {characters: 係}},
+        {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: tung4 si6, lexeme: 同事, readings: {characters: 同事}}]
+      reverse: keoi5 dei6 hai6 ngo5 ge3 tung4 si6
+  translations:
+    en: They('re| are) my colleagues.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.52
+  node: yue.describe
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你唔去呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 呀, lexeme: 呀.q, readings: {
+            jyutping: aa4}}]
+      reverse: 你唔去呀
+    yue-Latn/jyutping:
+      text: nei5 m4 heoi3 aa4?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      reverse: nei5 m4 heoi3 (aa4|aa3)
+  translations:
+    en: You're not going?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.53
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢唔係老師。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 老師, lexeme: 老師, readings: {
+            jyutping: lou5 si1}}]
+      reverse: 佢唔係老師
+    yue-Latn/jyutping:
+      text: keoi5 m4 hai6 lou5 si1.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: lou5 si1, lexeme: 老師,
+          readings: {characters: 老師}}]
+      reverse: keoi5 m4 hai6 lou5 si1
+  translations:
+    en: (He|She) (isn't|is not) a teacher.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.55
+  node: yue.describe
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    yue-Hant-HK/standard:
+      text: 你哋好嗎？
+      tokens: [{surface: 你哋, lexemes: [{lexeme: 你, surface: 你, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: nei5 dei6}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 嗎,
+          lexeme: 嗎, readings: {jyutping: maa3}}]
+      reverse: 你哋好嗎
+    yue-Latn/jyutping:
+      text: nei5 dei6 hou2 maa3?
+      tokens: [{surface: nei5 dei6, lexemes: [{lexeme: 你, surface: 'nei5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 你哋}}, {surface: hou2, lexeme: 好, readings: {characters: 好}},
+        {surface: maa3, lexeme: 嗎, readings: {characters: 嗎}}]
+      reverse: nei5 dei6 hou2 maa3
+  translations:
+    en: How are you?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.56
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋都好攰。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 都, lexeme: 都, readings: {jyutping: dou1}}, {surface: 好,
+          lexeme: 好, readings: {jyutping: hou2}}, {surface: 攰, lexeme: 攰, readings: {jyutping: gui6}}]
+      reverse: 我哋都好攰
+    yue-Latn/jyutping:
+      text: ngo5 dei6 dou1 hou2 gui6.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: dou1, lexeme: 都, readings: {characters: 都}},
+        {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: gui6, lexeme: 攰, readings: {characters: 攰}}]
+      reverse: ngo5 dei6 dou1 hou2 gui6
+  translations:
+    en: We('re| are) [all ](very|really) tired.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.57
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 爸爸係老師。
+      tokens: [{surface: 爸爸, lexeme: 爸爸, readings: {jyutping: baa4 baa1}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 老師, lexeme: 老師, readings: {jyutping: lou5 si1}}]
+      reverse: 爸爸係老師
+    yue-Latn/jyutping:
+      text: baa4 baa1 hai6 lou5 si1.
+      tokens: [{surface: baa4 baa1, lexeme: 爸爸, readings: {characters: 爸爸}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: lou5 si1, lexeme: 老師, readings: {characters: 老師}}]
+      reverse: baa4 baa1 hai6 lou5 si1
+  translations:
+    en: (Dad|Father) (is|'s) a teacher.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.u02.58
+  node: yue.describe
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 媽媽係醫生。
+      tokens: [{surface: 媽媽, lexeme: 媽媽, readings: {jyutping: maa4 maa1}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 醫生, lexeme: 醫生, readings: {jyutping: ji1 sang1}}]
+      reverse: 媽媽係醫生
+    yue-Latn/jyutping:
+      text: maa4 maa1 hai6 ji1 sang1.
+      tokens: [{surface: maa4 maa1, lexeme: 媽媽, readings: {characters: 媽媽}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ji1 sang1, lexeme: 醫生, readings: {characters: 醫生}}]
+      reverse: maa4 maa1 hai6 ji1 sang1
+  translations:
+    en: (Mum|Mom|Mother) (is|'s) a doctor.
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
 stories:
 - id: yue.story.family-photo
   node: yue.family-story

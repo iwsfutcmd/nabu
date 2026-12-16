@@ -609,3 +609,43 @@ sentences:
   provenance:
     author: llm:claude@yue-closed-first-v1
     status: draft
+- id: s.cf03.32
+  node: yue.cf03.own
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰本書係佢嘅。
+      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 係, lexeme: 係,
+          readings: {jyutping: hai6}}, {surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
+      reverse: 嗰本書係佢嘅
+    yue-Latn/jyutping:
+      text: go2 bun2 syu1 hai6 keoi5 ge3.
+      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {
+          surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
+      reverse: go2 bun2 syu1 hai6 keoi5 ge3
+  translations:
+    en: That book is (his|hers).
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft
+- id: s.cf03.33
+  node: yue.cf03.own
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 邊個係你嘅老師呀？
+      tokens: [{surface: 邊個, lexeme: 邊個, readings: {jyutping: bin1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 嘅, lexeme: 嘅,
+          readings: {jyutping: ge3}}, {surface: 老師, lexeme: 老師, readings: {jyutping: lou5 si1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 邊個係你嘅老師呀
+    yue-Latn/jyutping:
+      text: bin1 go3 hai6 nei5 ge3 lou5 si1 aa3?
+      tokens: [{surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: lou5 si1, lexeme: 老師, readings: {characters: 老師}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: bin1 go3 hai6 nei5 ge3 lou5 si1 (aa3|aa4)
+  translations:
+    en: Who is your teacher?
+  provenance:
+    author: llm:claude@yue-gates-v1
+    status: draft

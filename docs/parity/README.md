@@ -193,6 +193,22 @@ is asked on the issue (`needs owner`); this lands the function words, which are 
   compiler reads a capitalised first word as a name with no cartouche.
 - Never `li` after a bare mi or sina: the draft had two such lines.
 
+**G, yue (#99, 2026-12-16).** Two hours. Main 0 → 224 of at least 178, closed-first 0 → 314 of at least 272,
+`gate.missing` 0.
+- yue-Hant-HK's profile gains `writing` (no space, full-width 。，？！：) and yue-Latn's `capitalise: false`. A
+  demonstrative alone (呢, 嗰) is no word: the specs write it with its classifier (`呢+本`).
+- The builder spells a ruby layer whose scheme has no `answer` (`characters`) in the course orthography of its `lang`.
+- The 哋 plural merges only onto pronouns, all closed: `nabu gates` counted it as a bound lexeme needing new hosts it
+  can never have. A bound lexeme whose every host is closed-class is now those lexemes' own (gates.py), as rules were.
+- Built multi-lexeme Jyutping tokens need `nabu jyutping` after the build, which refuses a Han `reverse` with "，"
+  (the course's own drop it). Three lines writing 飲 and 茶 apart were taken out: `glossary.shadowed` (飲茶).
+- The first walk offered no gate in 120 days: a gate opens only once its sentence's other targets are learned, and
+  yue's sentences hold three or four closed lexemes (lzh's mostly one). The first one-target gates stood in u09 and
+  cv02. 27 starters a track, one closed lexeme among open words (我飲奶茶, 媽媽喺屋企), begin the chain early.
+  Its open words wait for listening too (a good voice), so the first gate still comes on day 121 (main) and 140
+  (closed-first): the walk's `HORIZON` is 180.
+- 嗰位 joins test_courses' expected reading mismatches, as 呢位 and 幾位 (位 wai2 as a classifier).
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
