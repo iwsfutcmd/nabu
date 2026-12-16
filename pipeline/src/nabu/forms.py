@@ -400,6 +400,9 @@ class Site:
     #: The next token as written, where `following` is given: what an allomorph's textual `before`
     #: reads where nothing follows in the token (hbo מָה before א).
     following_text: str | None = None
+    #: What each lexeme it writes says of the form's relations (`n`, `head`, `rel`, None where
+    #: unsaid), in order: a head is the `n` of another lexeme of the form.
+    relations: tuple[tuple[int | None, int | None, str | None], ...] = ()
 
     @property
     def key(self) -> str:

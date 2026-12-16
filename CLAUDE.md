@@ -1033,7 +1033,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   or adjective take its counterpart with `Polite=Elev` (`marksOnly`: the head's base swapped by `concept`, never a
   lexeme it lists), or give it up. Only the composer reads it (jv `composed: true`): a swap that crosses honour is not
   made while another word could honour the same person (kersa, putra, rama), nor where the head has counterparts but
-  no honorific (krungu: the lexicon lacks midhanget). Pronouns store `Person` and `PronType`; question words are
+  no honorific. Pronouns store `Person` and `PronType`; question words are
   never swapped.
 - Merges from the start: a verb requires a voice (`av`, the nasal prefix, `rule:jv-nasal` by the stem's first sound;
   `di`, `dipun`, `dak`, `kok`), classes `bare-active` (tuku) and `no-voice` (lunga, `requires: []`); a noun takes
@@ -1427,7 +1427,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   A token that states no head has one found by the same merge (core `findHeads`, core-cli `find-heads`; `nabu heads
   <course>` lists them): it attaches where the two words, merged, are what the form writes and the head marks a value
   the word decides (never one its part of speech gives of itself: a noun's third person); two heads, or two rivals for
-  one, leave it unsettled. Never guess a head in Python. A composed sentence swaps one: core `swapsAt` (core-cli
+  one, leave it unsettled; the course then states it on its tokens (`n`, `head`, `rel`: jv, #68), which `nabu heads`
+  and `nabu compose` read as relations of the form. Never guess a head in Python. A composed sentence swaps one: core `swapsAt` (core-cli
   `phrase-swaps`) puts in each lexeme differing from the word's base only in what a head marks for it, the merge makes
   the head again; a phrase with a reflexive (Reflex=Yes) is not swapped. `nabu compose <course>` (nabu/compose.py)
   spells the changed words through core, writes a word as the course writes the same lexemes where it does, and lists

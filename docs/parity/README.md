@@ -106,8 +106,12 @@ commands that were missing, traps, what took longest. Later agents read it.
 - `unmarked` without `beside: true` lets a variant drop both the pronoun and the third person's -lar (keldi for
   "they came"), which translates otherwise (ADR 0085). `nabu variants --write` only adds: after tightening a rule,
   check out the units and write the variants again.
-- `nabu heads` does not read a head a token states (`heads.word_of` passes none), so an unsettled word cannot be
-  settled in the source yet; chg keeps 16, uz 11 (a subject shared by two clauses, a possessor before two nouns, a noun before a noun: *oʻgʻil bola*).
+- `nabu heads` reads a head a token states (`n`, `head`, `rel` on its lexeme, since jv #68): an unsettled word is
+  settled in the source. chg keeps 16 unsettled, uz 11 (a subject shared by two clauses, a possessor before two nouns,
+  a noun before a noun: *oʻgʻil bola*); jv stated all 132 of its own.
+- A stated `n` counts the compiled token's lexemes, after a zero folds into its base (jv's `av`): numbering the
+  source's list gives `parse.token-relation` errors whose message names the lexeme each `n` is. A first clause's
+  subject (*Yèn aku bisa, aku teka*) is a rival of the main clause's for one head: state both.
 - The doc and vectors: copy packages/core/scripts/chg-phrases.ts per language (uz-phrases.ts) and run it from
   packages/core; the conformance harnesses pick the new JSON up by its name.
 
