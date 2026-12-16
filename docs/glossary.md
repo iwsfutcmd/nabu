@@ -37,7 +37,7 @@ is a file in [adr/](adr/).
 - **Sign-off**: a reviewer marks a sentence, story or unit as reviewed.
   `nabu review apply` writes that into the source, with a hash of the text signed (ADR 0072).
 - **Release build**: `nabu build --release`, a bundle with only reviewed content (ADR 0073). The
-  committed bundles and the demo are full builds.
+  demo's bundles (`pnpm bundles`) are full builds.
 - **Reference library**: grammars and dictionaries in the owner's private Drive, reached through a
   relay (`nabu refs`, ADR 0079). Courses take facts from them, never their text.
 - **Conventional commits**: commit messages of the form `type(scope): summary`, such as

@@ -155,23 +155,55 @@ def build(
             help="A release build (ADR 0073): only reviewed content. Demo bundles keep drafts."
         ),
     ] = False,
+    force: Annotated[
+        bool,
+        typer.Option(
+            help="Build every course, even one whose bundle in --out was built from the same "
+            "inputs (ADR 0178)."
+        ),
+    ] = False,
 ) -> None:
-    """Compile courses into content-addressed bundles (gameplan §7.5)."""
+    """Compile courses into content-addressed bundles (gameplan §7.5). A course whose bundle in
+    --out was built from the same inputs is left as it is (ADR 0178: compiler/stamp.py)."""
     from nabu.analyzers import analyzers_by_tool
-    from nabu.compiler import compile_course, load_profiles, write_bundle
+    from nabu.compiler import compile_course, load_profiles, stamp, write_bundle
+    from nabu.compiler.build import lexicons_dir
     from nabu.compiler.package import canonical
     from nabu.corecli import CoreCli
 
-    profiles = load_profiles()
-    analyzers = analyzers_by_tool()
     paths = _course_paths(courses)
     if not paths:
         typer.echo("✗ no courses found", err=True)
         raise typer.Exit(code=1)
     failed = False
     index: list[dict[str, Any]] = []
-    with CoreCli() as cli:
+    digests: dict[Path, str | None] = {}
+    if not check:
         for course in paths:
+            if course.is_dir():
+                digests[course] = stamp.course_digest(
+                    course, lexicons_dir(course / "course.yaml"), release=release
+                )
+    built: set[str] = set()
+    pending: list[Path] = []
+    for course in paths:
+        digest = digests.get(course)
+        course_id = course.name
+        if not check and not force and stamp.is_current(out / course_id, digest):
+            manifest = json.loads((out / course_id / "manifest.json").read_text(encoding="utf-8"))
+            typer.echo(f"· {course_id} → {manifest['id']} (inputs unchanged; --force builds it)")
+            index.append(_index_entry(course_id, manifest))
+            built.add(course_id)
+        else:
+            pending.append(course)
+    if not pending:
+        _write_index(out, index, failed=failed, many=len(paths) > 1, canonical=canonical)
+        _prune(out, courses, built)
+        raise typer.Exit(code=0)
+    profiles = load_profiles()
+    analyzers = analyzers_by_tool()
+    with CoreCli() as cli:
+        for course in pending:
             diags, compiled = compile_course(course, cli, profiles, analyzers)
             for d in diags.sorted():
                 typer.echo(d.format(), err=True)
@@ -205,24 +237,54 @@ def build(
                 manifest = write_bundle(
                     compiled, profiles, analyzers, out / compiled.course.id, release=release
                 )
+                # A course's folder is its id: a stamp under another name would never be read.
+                if compiled.course.id == course.name:
+                    stamp.write(out / compiled.course.id, digests.get(course))
                 typer.echo(f"✓ {compiled.course.id} → {manifest['id']} ({summary})")
-                index.append(
-                    {
-                        "id": compiled.course.id,
-                        "target": manifest["target"],
-                        "orthographies": manifest["orthographies"],
-                        "support": manifest["support"],
-                        # A list of courses names each before loading it (ADR 0109).
-                        **({"names": manifest["names"]} if "names" in manifest else {}),
-                        "manifest": f"{compiled.course.id}/manifest.json",
-                        "bundle": manifest["id"],
-                    }
-                )
-    if index and not failed and len(paths) > 1:
+                index.append(_index_entry(compiled.course.id, manifest))
+                built.add(compiled.course.id)
+    _write_index(out, index, failed=failed, many=len(paths) > 1, canonical=canonical)
+    if not failed and not check:
+        _prune(out, courses, built)
+    raise typer.Exit(code=1 if failed else 0)
+
+
+def _index_entry(course_id: str, manifest: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": course_id,
+        "target": manifest["target"],
+        "orthographies": manifest["orthographies"],
+        "support": manifest["support"],
+        # A list of courses names each before loading it (ADR 0109).
+        **({"names": manifest["names"]} if "names" in manifest else {}),
+        "manifest": f"{course_id}/manifest.json",
+        "bundle": manifest["id"],
+    }
+
+
+def _write_index(
+    out: Path, index: list[dict[str, Any]], *, failed: bool, many: bool, canonical: Any
+) -> None:
+    if index and not failed and many:
         # The courses a client can offer, for a directory of bundles (apps/web/public/bundles).
         entries = sorted(index, key=lambda c: c["id"])
         (out / "index.json").write_bytes(canonical({"courses": entries}))
-    raise typer.Exit(code=1 if failed else 0)
+
+
+def _prune(out: Path, courses: list[Path], built: set[str]) -> None:
+    """Where a directory of courses was built, takes out of --out the bundles of courses it no
+    longer holds (a course removed or renamed): bundles are no longer committed (ADR 0178), so an
+    old one would otherwise stay in a builder's folder and its cache."""
+    import shutil
+
+    if not any(p.is_dir() and not (p / "course.yaml").is_file() for p in courses):
+        return
+    if not out.is_dir():
+        return
+    for folder in sorted(out.iterdir()):
+        if folder.is_dir() and folder.name not in built and (folder / "manifest.json").is_file():
+            typer.echo(f"- {folder.name} (no such course any more: its bundle is removed)")
+            shutil.rmtree(folder)
 
 
 @app.command()

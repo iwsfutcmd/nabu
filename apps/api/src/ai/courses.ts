@@ -1,6 +1,6 @@
 /**
  * Courses on the server, from the same compiled bundles the app plays (NABU_BUNDLES, default
- * the web app's committed bundles). The judge and the explanations read prompts and accept sets
+ * the web app's, which `pnpm bundles` builds). The judge and the explanations read prompts and accept sets
  * from here, never from the request: a client cannot hand the judge its own accept set.
  */
 import { existsSync, readFileSync } from "node:fs";

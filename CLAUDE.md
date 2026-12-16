@@ -42,7 +42,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - pnpm tables                      # regenerate profiles/tables from pinned Unihan/OpenCC
 - pnpm courses                     # compile every course in courses/ (lint only; diagnostics as file:line)
 - cd pipeline && uv run nabu build ../courses/<id>   # write the bundle to dist/<id>; `uv run nabu lints` lists lints
-- pnpm bundles                     # rebuild apps/web/public/bundles (committed; CI fails if stale)
+- pnpm bundles                     # build apps/web/public/bundles (git-ignored, ADR 0178; only courses whose inputs changed)
 - pnpm test:e2e                    # lesson per course by keyboard and touch, IME composition, axe
 - pnpm license-check               # what ships (web, API, mobile, the speech image's Python, fonts) has only allowed licenses
 - pnpm fonts                        # build derived fonts from packages/ui/src/fonts/manifest.json (ADR 0151; never committed)
@@ -99,8 +99,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   planned*.test.ts (`GROUPS`) so Vitest and CI's core shards run them side by side: a new course joins a group. Distractors come from the item's own unit or an earlier one
   (ADR 0050), so adding a unit never changes earlier lessons. The player shell and views are @nabu/ui/player; views
   render state and dispatch PlayerEvents, never grade or advance themselves.
-- After changing courses/, lexicons/ or profiles/, run `pnpm bundles`: the web app, Storybook and tests read the
-  committed bundles.
+- Bundles are built, never committed (ADR 0178): `pnpm bundles` writes apps/web/public/bundles (git-ignored), building
+  only courses whose inputs changed (a digest beside each bundle, pipeline/src/nabu/compiler/stamp.py: a new input a
+  compile reads goes there); turbo's `//#bundles` runs it before test, dev and build-storybook (run it yourself before
+  `pnpm storybook` and `pnpm test:e2e`). The web app, Storybook and tests read them. CI's `bundles` job builds them once a run (.github/actions/bundles, the Actions cache) and hands
+  them to every job as an artifact; nightly it also builds afresh and compares.
 - Typing is left to the device keyboard or IME; on-screen keyboards are deferred (ADR 0034). Keep the field IME-safe.
   A new text field for language text spreads `keyboardHint` (ADR 0143), so the Android app can switch the keyboard.
 - Check stays enabled while an IME composes: a press is held until compositionend (core `queued`) and moves focus to
@@ -542,7 +545,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   with the pinned text in packages/core/test/signoff.test.ts and pipeline/tests/test_review.py.
 - Release builds (ADR 0073): `uv run nabu build ../courses/<id> --release` keeps only reviewed sentences, stories and
   scenarios, and script tracks: an alphabet node keeps its letters and the lexemes reviewed content uses (D51);
-  script tracks alone are no release. Committed bundles and the demo stay full builds. The manifest's summary counts come from
+  script tracks alone are no release. The demo's bundles stay full builds. The manifest's summary counts come from
   `compiled.counted` (compiler/counts.py): count through `count()`, never by editing the dicts.
 - Review workspace (ADR 0074): reviewer accounts (`PUT /admin/v1/reviewers {email, handle, courses}`) work at `#/review`
   through /v1/review/* (apps/api/src/review.ts, apps/web/src/Review.tsx, @nabu/ui/review). Every route checks the course is

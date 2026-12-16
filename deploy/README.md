@@ -24,6 +24,10 @@ docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build
 deploy/smoke.sh https://your.domain     # optional: checks the instance end to end
 ```
 
+- **Course bundles** are built, not kept in the repository (ADR 0178). The first build of the images
+  compiles every course (some minutes, inside the `bundles` stage, `bundles.sh`). Run `pnpm bundles`
+  first and the images take `apps/web/public/bundles` as they find it (so after a pull, run it again,
+  or delete that folder).
 - **HTTPS:** Caddy gets a certificate for `NABU_DOMAIN` by itself. The microphone and the
   service worker need a secure context.
 - **Trying it on your own machine:** `NABU_DOMAIN=localhost` makes Caddy use its own local CA.

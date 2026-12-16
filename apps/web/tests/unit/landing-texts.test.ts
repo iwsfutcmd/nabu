@@ -1,6 +1,6 @@
 /**
  * The landing page credits the texts the stories quote (issue #16): each work with the passages read from it,
- * the edition they were taken from and its licence, from the committed bundles' `source` and `license`.
+ * the edition they were taken from and its licence, from the built bundles' `source` and `license`.
  */
 import { join, resolve } from "node:path";
 import { createTranslator, sourceCatalog } from "@nabu/i18n";

@@ -86,9 +86,8 @@ commands that were missing, traps, what took longest. Later agents read it.
    tests of the packages you changed. The fixture courses must stay green.
 2. Commit with conventional commits. Every commit message ends with the attribution lines the session gives you.
    No model names in commits, code or docs.
-3. `git fetch origin main && git rebase origin/main`. Committed bundles and records conflict often: never
-   hand-merge a bundle; re-run `pnpm bundles` (and the parity record's update) after the rebase, then re-run the
-   tests. Push with `git push origin HEAD:main` (pushing to main is fine here; never force-push main).
+3. `git fetch origin main && git rebase origin/main`. Records conflict often: re-run the parity record's update
+   after the rebase, then `pnpm bundles` and the tests (bundles are built, never committed: ADR 0178). Push with `git push origin HEAD:main` (pushing to main is fine here; never force-push main).
 4. Comment on the issue: what was done, the parity line before and after, anything left open (each open thing as a
    new issue in the milestone, labelled and linked). End every GitHub comment with:
 

@@ -1,6 +1,6 @@
 /**
  * The lesson player as it renders each state (server-rendered: no effects run), driven through the
- * pure state machine from the committed fixture bundles.
+ * pure state machine from the fixture courses' bundles (pnpm bundles).
  */
 import { cardGallery, createGrader, gradeExercise, sampleExercise, start, step, type CourseView, type Draft, type Exercise, type PlayerState, type TemplateId } from "@nabu/core/lesson";
 import { describe, expect, it } from "vitest";

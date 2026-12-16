@@ -41,8 +41,8 @@ def tree(root: Path) -> dict[str, bytes]:
 
 
 def test_builds_are_byte_for_byte_deterministic(core_cli: CoreCli, tmp_path: Path) -> None:
-    # The fixture course here; every course of courses/ is built again in CI (`pnpm bundles`) and
-    # compared with the committed bundles, another machine's build, byte for byte.
+    # The fixture course here; every course of courses/ is built afresh in CI's nightly run and
+    # compared with its incremental build, byte for byte (ADR 0178).
     a = build(core_cli, FIXTURES / "clean.yaml", tmp_path / "a")
     b = build(core_cli, FIXTURES / "clean.yaml", tmp_path / "b")
     assert a["id"] == b["id"]

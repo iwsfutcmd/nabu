@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-03
+- Amended by: [ADR 0178](0178-bundles-built-not-committed.md) (bundles are built, never committed)
 
 ## Context
 

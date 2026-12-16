@@ -1,4 +1,4 @@
-/** The fixture courses as the app loads them (the committed bundles), for rendering players in tests. */
+/** The fixture courses as the app loads them (the bundles pnpm bundles builds), for rendering players in tests. */
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { assembleCourse, MEDIA_ROLES, type CourseView } from "@nabu/core/lesson";

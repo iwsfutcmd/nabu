@@ -1,0 +1,68 @@
+name: Course bundles
+description: >-
+  Builds every course's bundle into apps/web/public/bundles (pnpm bundles), which are no longer
+  committed (ADR 0178). The last build is restored from the Actions cache first, so a course whose
+  inputs did not change is left as it is (nabu build's stamps, pipeline/src/nabu/compiler/stamp.py),
+  and an exact hit builds nothing. Needs Node, pnpm, uv and `pnpm install` before it.
+inputs:
+  fresh:
+    description: Also build every course afresh into a folder of its own and fail if anything differs from the incremental build (CI's nightly run).
+    default: "false"
+outputs:
+  key:
+    description: The cache key of these inputs.
+    value: ${{ steps.key.outputs.key }}
+  hit:
+    description: Whether the cache held a build of exactly these inputs.
+    value: ${{ steps.cache.outputs.cache-hit }}
+runs:
+  using: composite
+  steps:
+    # What a build reads (compiler/stamp.py lists it), and the tools' versions. ubuntu-24.04 pins ICU.
+    - name: The bundles' cache key
+      id: key
+      shell: bash
+      run: >-
+        echo "key=bundles-v1-${{ runner.os }}-${{ hashFiles('courses/**', 'lexicons/**', 'profiles/**',
+        'schemas/**', 'pipeline/src/**', 'pipeline/pyproject.toml', 'pipeline/uv.lock', 'pnpm-lock.yaml',
+        '.node-version', 'packages/schema/src/**', 'packages/core/src/**', 'packages/core-cli/src/**',
+        'packages/i18n/src/**', 'packages/*/package.json') }}" >> "$GITHUB_OUTPUT"
+    - name: Restore the last build (these inputs', else the newest)
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: apps/web/public/bundles
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: bundles-v1-${{ runner.os }}-
+    - name: This month (the apt cache's key)
+      id: month
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.fresh == 'true'
+      shell: bash
+      run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.fresh == 'true'
+      with:
+        path: ~/apt-archives
+        key: apt-${{ runner.os }}-noble-libicu-${{ steps.month.outputs.month }}
+        restore-keys: apt-${{ runner.os }}-noble-libicu-
+    # PyICU (CLDR RBNF drills) is part of what a bundle holds: build with it, as every build does.
+    - name: ICU headers for PyICU, and the pipeline's environment
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.fresh == 'true'
+      shell: bash
+      run: |
+        mkdir -p ~/apt-archives/partial
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends -o Dir::Cache::Archives="$HOME/apt-archives" libicu-dev pkg-config
+        sudo chown -R "$USER" ~/apt-archives
+        cd pipeline && uv sync --frozen --group icu
+    - name: Build the courses whose inputs changed (pnpm bundles)
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: pnpm bundles
+    - name: Every course built afresh matches the incremental build
+      if: inputs.fresh == 'true'
+      shell: bash
+      run: |
+        fresh="$RUNNER_TEMP/bundles-fresh"
+        (cd pipeline && uv run --frozen nabu build ../courses --out "$fresh" --force)
+        diff -r --exclude=.built-from apps/web/public/bundles "$fresh"
