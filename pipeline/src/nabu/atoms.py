@@ -34,7 +34,7 @@ from nabu.schema.models import BundleLexicon, BundleUnit
 
 MAIN = "main"
 #: An atom's statuses on a track, the worst last (`Report.status`).
-STATUSES = ("ok", "gap", "sentences", "one-word", "story-only", "no-word", "-")
+STATUSES = ("ok", "paired", "gap", "sentences", "one-word", "story-only", "no-word", "-")
 
 
 @dataclass
@@ -125,7 +125,9 @@ class Report:
         """What the track lacks for the atom (ADR 0172 §1a: two words a track): `-` not the
         track's, `no-word` no word it introduces could host it, `one-word` one could,
         `sentences` it has the words and writes fewer than two of them, `ok` (or, chosen by class,
-        written on one word of a pattern the lessons write on two); `story-only` where
+        written on one word of a pattern the lessons write on two); `paired` where the track has
+        two words for it and its lessons write one: the other is its gate's new host (the owner,
+        2026-12-16, #167: of two candidates one teaches and one is the gate); `story-only` where
         only a story writes it and no word could be asked it; `gap` an allomorph no word writes."""
         if not self.reachable(kind, atom, track):
             return "-"
@@ -139,6 +141,8 @@ class Report:
             return "story-only" if h.stories else "no-word"
         if len(candidates) == 1:
             return "one-word"
+        if len(candidates) == 2 and len(h.written) == 1 and not (candidates - set(h.written)) & set(h.stories):
+            return "paired"
         return "sentences" if len(h.written) < 2 else "ok"
 
 
@@ -714,7 +718,7 @@ def format_report(r: Report) -> list[str]:
                     cols.append(f"{track} -")
                     continue
                 cols.append(f"{track} {len(h.written)}/{len(h.stories)}s/{len(h.askable)}a")
-            short = sorted({r.status(kind, atom, t) for t in r.tracks} - {"-", "ok", "gap"})
+            short = sorted({r.status(kind, atom, t) for t in r.tracks} - {"-", "ok", "paired", "gap"})
             flag = f" ! {','.join(short)}" if short else ""
             lines.append(f"  {atom}: {', '.join(cols)}{flag}")
     if r.alternations:

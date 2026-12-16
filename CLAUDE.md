@@ -1517,6 +1517,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - `cd pipeline && uv run nabu gates ../courses/<id>` measures what a track's pool must hold (rule atoms and bound
   lexemes on new hosts, closed-class lexemes; open-class ones wait for the composer). Report only.
   A rule whose every host is one lexeme or closed-class lexemes (chg's fleeting n) is those lexemes' own, gated anywhere.
+- Every atom is written on two words of each track's lessons (ADR 0172 §1a), but where the track has only two words
+  for it the lessons write one and its gates ask the other (the owner, 2026-12-16, #167: fa کاستن beside خواستن):
+  `nabu atoms` status `paired`, not short. Never write both then: no gate could test it.
 - One builder for every course (issue #33): `cd pipeline && uv run nabu gates build ../courses/<id> <specs> [--write]`
   (nabu/gate_builder.py; its docstring has the spec format: a word is its lexemes joined by `+`, values as
   `id@Feat=Val`, marks and tags), each word realised and spelled by core in every orthography (a word the course writes

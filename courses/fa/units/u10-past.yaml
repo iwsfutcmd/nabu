@@ -7,7 +7,7 @@ title:
 cefr: A2
 nodes:
 - {id: fa.past.was, kind: lesson, introduces: ['lexeme:dirooz', 'rule:past', 'lexeme:past']}
-- {id: fa.past.did, kind: lesson, introduces: ['lexeme:film', 'lexeme:dishab', 'lexeme:gozashte', 'lexeme:pursidan', 'lexeme:gol', 'lexeme:pazhmordan', 'lexeme:kashtan', 'lexeme:rasandan', 'lexeme:rasidan', 'lexeme:farmudan', 'lexeme:amukhtan', 'lexeme:rahnama', 'lexeme:shayestan']}
+- {id: fa.past.did, kind: lesson, introduces: ['lexeme:film', 'lexeme:dishab', 'lexeme:gozashte', 'lexeme:pursidan', 'lexeme:gol', 'lexeme:pazhmordan', 'lexeme:kashtan', 'lexeme:rasandan', 'lexeme:rasidan', 'lexeme:farmudan', 'lexeme:amukhtan', 'lexeme:rahnama', 'lexeme:shayestan', 'lexeme:dard', 'lexeme:kastan', 'lexeme:jostan']}
 - {id: fa.past.weather, kind: lesson, introduces: ['lexeme:hava', 'lexeme:garm', 'lexeme:aftabi', 'lexeme:baran', 'lexeme:barf', 'lexeme:abri']}
 - {id: fa.past.seasons, kind: lesson, introduces: ['lexeme:bahar', 'lexeme:fasl', 'lexeme:tabestan', 'lexeme:zemestan', 'lexeme:paeez', 'lexeme:nowruz']}
 - {id: fa.past.trip, kind: lesson, introduces: ['lexeme:shomal', 'lexeme:darya', 'lexeme:aks', 'lexeme:gereftan', 'lexeme:yad-gereftan']}
@@ -736,6 +736,32 @@ sentences:
       reverse: "این کار شما را شایست"
   translations:
     en: "This (job|work) suited you."
+  provenance:
+    author: llm:claude@fa-lessons-v1
+    status: draft
+- id: s.past.561
+  node: fa.past.did
+  forms:
+    fa-Arab/standard:
+      text: "چای از درد کاست."
+      tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: درد, lexeme: dard, readings: {persian-transcription: dard}}, {surface: کاست, lexemes: [{lexeme: kastan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: kāst}}]
+      reverse: "چای از درد کاست"
+  translations:
+    en: "Tea (eased|lessened|reduced) (the pain|pain)."
+  provenance:
+    author: llm:claude@fa-lessons-v1
+    status: draft
+- id: s.past.562
+  node: fa.past.did
+  forms:
+    fa-Arab/standard:
+      text: "او کار جست."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: جست, lexemes: [{lexeme: jostan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: jost}}]
+      reverse: |-
+        او کار جست
+        کار جست
+  translations:
+    en: "(He|She) (sought|looked for) work."
   provenance:
     author: llm:claude@fa-lessons-v1
     status: draft
@@ -3682,6 +3708,108 @@ sentences:
       reverse: "آن کار او را می\u200cشاید\nآن کار را می\u200cشاید"
   translations:
     en: That (job|work) suits (him|her).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.563
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "چای از درد می\u200cکاهد."
+      tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: درد, lexeme: dard, readings: {persian-transcription: dard}},
+        {surface: "می\u200cکاهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kastan, surface: کاه, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-kāhad},
+          vocalized: "می\u200cکاهَد"}]
+      reverse: "چای از درد می\u200cکاهد"
+  translations:
+    en: Tea (eases|lessens|reduces) (the pain|pain).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.564
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آبِ گرم از درد می\u200cکاهد."
+      tokens: [{surface: آبِ, lexemes: [{lexeme: ab, surface: آبِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āb-e}}, {surface: گرم, lexeme: garm, readings: {persian-transcription: garm}},
+        {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: درد, lexeme: dard, readings: {persian-transcription: dard}}, {surface: "می\u200cکاهد", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: kastan, surface: کاه, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-kāhad}, vocalized: "می\u200cکاهَد"}]
+      reverse: "آبِ گرم از درد می\u200cکاهد"
+  translations:
+    en: Hot water (eases|lessens|reduces) the pain.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.565
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "این چای از درد نمی\u200cکاهد."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: از, lexeme: az, readings: {persian-transcription: az}},
+        {surface: درد, lexeme: dard, readings: {persian-transcription: dard}}, {surface: "نمی\u200cکاهد", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: kastan, surface: کاه, base: true},
+            {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-kāhad}, vocalized: "نِمی\u200cکاهَد"}]
+      reverse: "این چای از درد نمی\u200cکاهد"
+  translations:
+    en: This tea doesn't (ease|lessen|reduce) the pain.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.566
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او همیشه کار می\u200cجوید."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: همیشه, lexeme: hamishe, readings: {persian-transcription: hamiše}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}},
+        {surface: "می\u200cجوید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: jostan, surface: جوی, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-juyad},
+          vocalized: "می\u200cجویَد"}]
+      reverse: "او همیشه کار می\u200cجوید\nهمیشه کار می\u200cجوید"
+  translations:
+    en: (He|She) is always (looking for|seeking) work.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.567
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما کار می\u200cجوییم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cجوییم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: jostan, surface: جوی, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-juyim}}]
+      reverse: "ما کار می\u200cجوییم\nکار می\u200cجوییم"
+  translations:
+    en: We are (looking for|seeking) work.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.568
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من کار نمی\u200cجویم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "نمی\u200cجویم", lexemes: [{lexeme: neg, surface: ن},
+            {lexeme: mi, surface: "می\u200c"}, {lexeme: jostan, surface: جوی, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: né-mi-juyam}, vocalized: "نِمی\u200cجویَم"}]
+      reverse: "من کار نمی\u200cجویم\nکار نمی\u200cجویم"
+  translations:
+    en: I am not (looking for|seeking) work.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.past.569
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او کار نمی\u200cجوید."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "نمی\u200cجوید", lexemes: [{lexeme: neg, surface: ن},
+            {lexeme: mi, surface: "می\u200c"}, {lexeme: jostan, surface: جوی, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-juyad}, vocalized: "نِمی\u200cجویَد"}]
+      reverse: "او کار نمی\u200cجوید\nکار نمی\u200cجوید"
+  translations:
+    en: (He|She) isn't (looking for|seeking) work.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
