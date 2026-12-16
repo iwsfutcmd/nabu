@@ -212,3 +212,17 @@ def test_no_sentence_is_composed_in_the_wrong_case(core_cli: CoreCli) -> None:
     assert made
     assert ("s.11", "lexeme:ism") not in {(c.item, c.lexeme) for c in made}
     assert all(c.text[:1] != c.text[:1].lower() for c in made if c.text[:1].isalpha())
+
+
+def test_a_vocalized_course_composes_from_its_source(core_cli: CoreCli) -> None:
+    # fa's bundle adds vowel marks (مَن مَریَم هَستَم); its tokens are the source's (من مریم
+    # هستم). The sentence is read as the source writes it (`written`), or no word is found in it.
+    _diags, compiled = compiled_course(core_cli, "fa")
+    assert compiled is not None and compiled.tokens is not None
+    tokens, units, lexicon = compiled.tokens, compiled.units, compiled.lexicon
+    orth = "fa-Arab/standard"
+    made = compose(tokens, units, lexicon, orth, {}, core_cli, written=compiled.written)
+    texts = {(c.item, c.lexeme): c.text for c in made}
+    assert texts[("s.13", "lexeme:ishan")] == "ایشان مریم هستند."
+    marked = compose(tokens, units, lexicon, orth, {}, core_cli)
+    assert ("s.13", "lexeme:ishan") not in {(c.item, c.lexeme) for c in marked}

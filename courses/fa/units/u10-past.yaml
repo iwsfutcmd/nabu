@@ -10,7 +10,7 @@ nodes:
 - {id: fa.past.did, kind: lesson, introduces: ['lexeme:film', 'lexeme:dishab', 'lexeme:gozashte']}
 - {id: fa.past.weather, kind: lesson, introduces: ['lexeme:hava', 'lexeme:garm', 'lexeme:aftabi', 'lexeme:baran', 'lexeme:barf', 'lexeme:abri']}
 - {id: fa.past.seasons, kind: lesson, introduces: ['lexeme:bahar', 'lexeme:fasl', 'lexeme:tabestan', 'lexeme:zemestan', 'lexeme:paeez', 'lexeme:nowruz']}
-- {id: fa.past.trip, kind: lesson, introduces: ['lexeme:shomal', 'lexeme:darya', 'lexeme:aks', 'lexeme:gereftan', 'lexeme:yad']}
+- {id: fa.past.trip, kind: lesson, introduces: ['lexeme:shomal', 'lexeme:darya', 'lexeme:aks', 'lexeme:gereftan', 'lexeme:yad-gereftan']}
 - {id: fa.past.fun, kind: lesson, introduces: ['lexeme:safar', 'lexeme:khosh', 'lexeme:gozashtan']}
 - {id: fa.past.perfect, kind: lesson, introduces: ['lexeme:ptcp']}
 - {id: fa.past.story, kind: story}
@@ -126,7 +126,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: دیروز کار نکردم.
-      tokens: [{surface: دیروز, lexeme: dirooz, readings: {persian-transcription: diruz}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: نکردم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: kardan, surface: کرد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: ná-kardam}}]
+      tokens: [{surface: دیروز, lexeme: dirooz, readings: {persian-transcription: diruz}}, {surface: کار, lexeme: kar-kardan, readings: {persian-transcription: kār}}, {surface: نکردم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: kar-kardan, surface: کرد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: ná-kardam}}]
       reverse: |-
         [من] دیروز کار نکردم
         دیروز من کار نکردم
@@ -297,7 +297,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: من این فصل را دوست دارم.
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: فصل, lexeme: fasl, readings: {persian-transcription: fasl}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: فصل, lexeme: fasl, readings: {persian-transcription: fasl}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: دوست, lexeme: doost-dashtan, readings: {persian-transcription: dust}}, {surface: دارم, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
       reverse: '[من] این فصل را دوست دارم'
   translations:
     en: I (like|love) this season.
@@ -529,7 +529,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "من فارسی یاد می\u200cگیرم."
-      tokens: [{surface: "من", lexeme: "man", readings: {persian-transcription: man}}, {surface: "فارسی", lexeme: "farsi", readings: {persian-transcription: fārsi}}, {surface: "یاد", lexeme: "yad", readings: {persian-transcription: yād}}, {surface: "می\u200cگیرم", lexemes: [{lexeme: "mi", surface: "می\u200c"}, {lexeme: "gereftan", surface: "گیر", base: true}, {lexeme: "pres"}, {lexeme: "1sg", surface: "م"}], readings: {persian-transcription: mí-giram}}]
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: یاد, lexeme: yad-gereftan, readings: {persian-transcription: yād}}, {surface: "می\u200cگیرم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: yad-gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-giram}}]
       reverse: "[من] فارسی یاد می\u200cگیرم"
   translations:
     en: "I (am learning|learn) Persian."

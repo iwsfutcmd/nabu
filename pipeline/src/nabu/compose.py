@@ -93,14 +93,25 @@ def _taught(units: Sequence[BundleUnit]) -> dict[str, tuple[str, set[str]]]:
     return out
 
 
-def _texts(units: Sequence[BundleUnit], orth: str) -> dict[str, list[tuple[str, str]]]:
-    """Each sentence's tokens in `orth` as the bundle has them: (kind, surface)."""
-    return {
-        str(s.id): [(str(t.kind), str(t.surface)) for t in s.forms[orth].text.tokens]
-        for unit in units
-        for s in unit.sentences
-        if orth in s.forms
-    }
+def _texts(
+    units: Sequence[BundleUnit],
+    orth: str,
+    written: Mapping[tuple[str, str], Sequence[str]] | None = None,
+) -> dict[str, list[tuple[str, str]]]:
+    """Each sentence's tokens in `orth` as the bundle has them: (kind, surface), a word as the
+    source writes it where the bundle added vowel marks (`written`, ADR 0053: fa, apc), so the
+    sentence is composed from the source and compiled with its marks as an authored one is."""
+    out: dict[str, list[tuple[str, str]]] = {}
+    for unit in units:
+        for s in unit.sentences:
+            if orth not in s.forms:
+                continue
+            tokens = [(str(t.kind), str(t.surface)) for t in s.forms[orth].text.tokens]
+            plain = (written or {}).get((str(s.id), orth))
+            if plain is not None and len(plain) == len(tokens):
+                tokens = [(kind, surface) for (kind, _), surface in zip(tokens, plain, strict=True)]
+            out[str(s.id)] = tokens
+    return out
 
 
 def _latin(
@@ -313,13 +324,14 @@ def compose(
     cli: CoreCli,
     forms: Sequence[FormHeads] | None = None,
     lexical: LexicalSwaps | None = None,
+    written: Mapping[tuple[str, str], Sequence[str]] | None = None,
 ) -> list[Composed]:
     """Every sentence of the course in `orth` with each found dependent swapped (`find-heads`,
     then `phrase-swaps`), and each word of a part of speech `lexical` lists given other lexemes
     (`phrase-puts`, at most `lexical.each` a word), spelled. Story lines are left as they are."""
     heads = list(find(report, orth, cli) if forms is None else forms)
-    texts = _texts(units, orth)
-    written = {"".join(t for _, t in tokens): sid for sid, tokens in texts.items()}
+    texts = _texts(units, orth, written)
+    by_text = {"".join(t for _, t in tokens): sid for sid, tokens in texts.items()}
     taught = _taught(units)
     zeros = {str(x.id) for x in lexicon.lexemes if x.zero}
     source = language_args(report.lang)
@@ -494,7 +506,7 @@ def compose(
                 text,
                 tokens,
                 untaught,
-                written.get(text),
+                by_text.get(text),
                 differs,
                 kind=kind,
             )

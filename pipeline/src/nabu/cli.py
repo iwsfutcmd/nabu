@@ -713,6 +713,7 @@ def compose_command(
             profiles,
             cli,
             lexical=compiled.course.lexicalSwaps,
+            written=compiled.written,
         )
     for line in format_report(made):
         typer.echo(line)

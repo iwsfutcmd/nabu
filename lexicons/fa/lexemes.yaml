@@ -575,6 +575,10 @@ lexemes:
   pos: NOUN
   gloss: {en: lesson; studies}
   form: دَرس
+- id: lexeme:dars-khandan
+  pos: VERB
+  gloss: {en: 'to study'}
+  lexemes: [lexeme:dars, lexeme:khandan]  # a phrase (ADR 0170): a light verb, its forms khandan's (Yousef §11.5, pp. 178-179; REVIEW)
 - id: lexeme:daru
   pos: NOUN
   gloss: {en: medicine; drug}
@@ -1123,6 +1127,10 @@ lexemes:
   gloss: {en: work; job}
   notes: {en: 'کار دارم: I''m busy (literally ''I have work'').'}
   form: کار
+- id: lexeme:kar-kardan
+  pos: VERB
+  gloss: {en: 'to work'}
+  lexemes: [lexeme:kar, lexeme:kardan]  # a phrase (ADR 0170): a light verb, its forms kardan's (Yousef §11.5, pp. 178-179; REVIEW)
 - id: lexeme:kardan
   pos: VERB
   gloss: {en: to do; to make (present stem کن-)}
@@ -1602,6 +1610,8 @@ lexemes:
   clitic: true
   allomorphs:
   - {form: "\u200cاَم", after: {endsIn: "ه\u06df"}}
+  - {form: "ـَم", spelled: {fa-Arab/standard: [م]}, after: {endsIn: '[او]ی'}}  # چایم, a final ی after ا or و is y
+  - {form: "\u200cاَم", after: {endsIn: ی}}  # after the vowel ی: صندلی\u200cام (the Academy's spelling; Yousef states no rule for it; REVIEW)
   - {form: یَم, after: {endsIn: '.[او]'}}
   - {form: "ـَم", spelled: {fa-Arab/standard: [م]}}
 - id: lexeme:obj-2pl
@@ -1633,6 +1643,8 @@ lexemes:
   clitic: true
   allomorphs:
   - {form: "\u200cاَت", after: {endsIn: "ه\u06df"}}
+  - {form: "ـَت", spelled: {fa-Arab/standard: [ت]}, after: {endsIn: '[او]ی'}}  # چایم, a final ی after ا or و is y
+  - {form: "\u200cاَت", after: {endsIn: ی}}  # after the vowel ی: صندلی\u200cام (the Academy's spelling; Yousef states no rule for it; REVIEW)
   - {form: یَت, after: {endsIn: '.[او]'}}
   - {form: "ـَت", spelled: {fa-Arab/standard: [ت]}}
 - id: lexeme:obj-3pl
@@ -1666,6 +1678,15 @@ lexemes:
   - form: "\u200cاَش"
     after:
       endsIn: "ه\u06df"
+  - form: ـَش
+    spelled:
+      fa-Arab/standard:
+      - ش
+    after:
+      endsIn: '[او]ی'
+  - form: "\u200cاَش"
+    after:
+      endsIn: ی
   - form: یَش
     after:
       endsIn: .[او]
@@ -1865,6 +1886,8 @@ lexemes:
   clitic: true
   allomorphs:
   - {form: "\u200cاَم", after: {endsIn: "ه\u06df"}}
+  - {form: "ـَم", spelled: {fa-Arab/standard: [م]}, after: {endsIn: '[او]ی'}}  # چایم, a final ی after ا or و is y
+  - {form: "\u200cاَم", after: {endsIn: ی}}  # after the vowel ی: صندلی\u200cام (the Academy's spelling; Yousef states no rule for it; REVIEW)
   - {form: یَم, after: {endsIn: '.[او]'}}
   - {form: "ـَم", spelled: {fa-Arab/standard: [م]}}
 - id: lexeme:poss-2pl
@@ -1902,6 +1925,8 @@ lexemes:
   clitic: true
   allomorphs:
   - {form: "\u200cاَت", after: {endsIn: "ه\u06df"}}
+  - {form: "ـَت", spelled: {fa-Arab/standard: [ت]}, after: {endsIn: '[او]ی'}}  # چایم, a final ی after ا or و is y
+  - {form: "\u200cاَت", after: {endsIn: ی}}  # after the vowel ی: صندلی\u200cام (the Academy's spelling; Yousef states no rule for it; REVIEW)
   - {form: یَت, after: {endsIn: '.[او]'}}
   - {form: "ـَت", spelled: {fa-Arab/standard: [ت]}}
 - id: lexeme:poss-3pl
@@ -1947,6 +1972,15 @@ lexemes:
   - form: "\u200cاَش"
     after:
       endsIn: "ه\u06df"
+  - form: ـَش
+    spelled:
+      fa-Arab/standard:
+      - ش
+    after:
+      endsIn: '[او]ی'
+  - form: "\u200cاَش"
+    after:
+      endsIn: ی
   - form: یَش
     after:
       endsIn: .[او]
@@ -2051,6 +2085,10 @@ lexemes:
   pos: NOUN
   gloss: {en: trip; journey; travel}
   form: سَفَر
+- id: lexeme:safar-kardan
+  pos: VERB
+  gloss: {en: 'to travel'}
+  lexemes: [lexeme:safar, lexeme:kardan]  # a phrase (ADR 0170): a light verb, its forms kardan's (Yousef §11.5, pp. 178-179; REVIEW)
 - id: lexeme:sakht
   pos: ADJ
   gloss:
@@ -2270,6 +2308,10 @@ lexemes:
   gloss: {en: 'talk; conversation (صحبت کردن: to speak)'}
   notes: {en: 'Spoken: حرف زدن (harf zadan), to talk.'}
   form: صُحبَت
+- id: lexeme:sohbat-kardan
+  pos: VERB
+  gloss: {en: 'to speak, to talk'}
+  lexemes: [lexeme:sohbat, lexeme:kardan]  # a phrase (ADR 0170): a light verb, its forms kardan's (Yousef §11.5, pp. 178-179; REVIEW)
 - id: lexeme:subj
   realises: {Mood: Sub}
   'on': {at: before, pos: [VERB], has: {Tense: Pres}, lacks: [Aspect]}
@@ -2390,6 +2432,10 @@ lexemes:
   gloss:
     en: 'memory (یاد گرفتن: to learn)'
   form: یاد
+- id: lexeme:yad-gereftan
+  pos: VERB
+  gloss: {en: 'to learn'}
+  lexemes: [lexeme:yad, lexeme:gereftan]  # a phrase (ADR 0170): a light verb, its forms gereftan's (Yousef §11.5, pp. 178-179; REVIEW)
 - id: lexeme:yakh
   pos: NOUN
   gloss: {en: ice}
