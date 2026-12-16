@@ -143,13 +143,20 @@ describe("composed sentences in jv's bundle: honour (ADR 0174, the owner's answe
 
   it("tags every one with the levels all its words are said in, and mixes none", () => {
     expect(composed.length).toBeGreaterThan(0);
-    for (const { c } of composed) {
-      expect((c.tags ?? []).length).toBeGreaterThan(0);
+    for (const { s, c } of composed) {
+      // Untagged is every level: only where its source is too (a noun swapped in a line said in all four).
+      const levels = (tags: typeof c.tags): unknown[] => (tags ?? []).filter((t) => "register" in t);
+      if (levels(c.tags).length === 0) expect(levels(s.tags), c.id).toEqual([]);
       const ids = lexemes(c);
       // A plain "you" beside an honouring word, or a question word swapped, would be a mixed or another line.
       expect(ids.includes("lexeme:kowe") && ids.some((i) => ["lexeme:ngunjuk", "lexeme:kersa", "lexeme:putra", "lexeme:rama"].includes(i))).toBe(false);
       expect(["lexeme:apa", "lexeme:sapa", "lexeme:punapa", "lexeme:sinten"]).not.toContain(c.swap.lexeme);
     }
+  });
+
+  it("puts another noun in a line (lexicalSwaps, #69)", () => {
+    // Its levels are those its words are said in (checked above), not its source's tags, which an author may narrow.
+    expect(composed.filter(({ c }) => c.swap.kind === "lexical").length).toBeGreaterThan(100);
   });
 
   it("names the composed sentence's levels on a transformation and a gloss card, not its source's", () => {
