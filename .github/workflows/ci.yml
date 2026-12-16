@@ -26,7 +26,7 @@ env:
 
 jobs:
   checks:
-    name: Codegen, lint, typecheck, courses and bundles
+    name: Codegen, lint and typecheck
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -71,14 +71,39 @@ jobs:
         run: pnpm lint
       - name: Typecheck (tsc, pyright)
         run: pnpm typecheck
-      # Also the fixture courses' compile check (Phase 2): it fails on any error and lists the
-      # diagnostics as file:line, as `pnpm courses` does; the pipeline job holds them to their
-      # expected warnings too (test_course_builds_clean).
-      - name: Fixture courses compile and the web bundles are up to date (pnpm bundles → apps/web/public/bundles)
-        run: |
-          pnpm bundles
-          git diff --exit-code -- apps/web/public/bundles
-          test -z "$(git status --porcelain -- apps/web/public/bundles)"
+
+  # The course bundles (ADR 0178: built, never committed), for every job that reads them: they
+  # download this run's artifact. The build is also the fixture courses' compile check (Phase 2): it
+  # fails on any error and lists the diagnostics as file:line, as `pnpm courses` does; the pipeline
+  # job holds them to their expected warnings too (test_course_builds_clean). Only courses whose
+  # inputs changed are built (the Actions cache keeps the last build); nightly, every course is
+  # built afresh too and must match.
+  bundles:
+    name: Course bundles (pnpm bundles, incremental)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: pnpm (version from package.json#packageManager)
+        run: corepack enable && pnpm --version
+      - name: uv
+        run: pipx install uv==0.11.32 && uv --version
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/bundles
+        with:
+          fresh: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+      # Audio and pictures are compressed already: storing them unzipped is faster.
+      - uses: actions/upload-artifact@v5
+        with:
+          name: bundles
+          path: apps/web/public/bundles
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
 
   # The derived fonts (ADR 0151), for the jobs that build the UI in the Playwright image, which has no
   # Python: they download them, and the packages' font step finds them built (their sha256 pinned).
@@ -106,6 +131,7 @@ jobs:
 
   unit:
     name: Unit tests (Vitest, every package but the pipeline and core)
+    needs: bundles
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -116,13 +142,20 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
+      - name: The course bundles (the bundles job's build; ADR 0178)
+        uses: actions/download-artifact@v5
+        with:
+          name: bundles
+          path: apps/web/public/bundles
+      # --only: the bundles are this run's (downloaded above), never built here (turbo's //#bundles).
       - name: Vitest (incl. lint-rule fixtures and CLDR data check; pytest is the pipeline job, core the core job)
-        run: pnpm turbo run test --filter='!@nabu/pipeline' --filter='!@nabu/core'
+        run: pnpm turbo run test --only --filter='!@nabu/pipeline' --filter='!@nabu/core'
 
   # @nabu/core's tests walk and simulate every course: about 45 minutes of one core's time. Vitest shards
   # by file, so the walks (planned*.test.ts) and simulations (simulation*.test.ts) are split over files.
   core:
     name: Unit tests (Vitest, @nabu/core, shard ${{ matrix.shard }} of 3)
+    needs: bundles
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -137,10 +170,16 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
+      - name: The course bundles (the bundles job's build; ADR 0178)
+        uses: actions/download-artifact@v5
+        with:
+          name: bundles
+          path: apps/web/public/bundles
       - run: pnpm --filter @nabu/core exec vitest run --shard=${{ matrix.shard }}/3
 
   pipeline:
     name: Pipeline tests (pytest, on every core)
+    needs: bundles
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -170,6 +209,11 @@ jobs:
           sudo chown -R "$USER" ~/apt-archives
       # The compiler calls @nabu/core through core-cli, which runs on the workspace's Node packages.
       - run: pnpm install --frozen-lockfile
+      - name: The course bundles (the bundles job's build; ADR 0178)
+        uses: actions/download-artifact@v5
+        with:
+          name: bundles
+          path: apps/web/public/bundles
       - name: uv sync (all groups but speech, tts and omnivoice; committed audio needs no speech model)
         run: uv sync --frozen --all-groups --no-group speech --no-group tts --no-group omnivoice
         working-directory: pipeline
@@ -181,12 +225,18 @@ jobs:
 
   deploy:
     name: Self-hosted instance (deploy/compose.yaml over HTTPS, smoke test)
+    needs: bundles
     runs-on: ubuntu-24.04
     env:
       POSTGRES_PASSWORD: ci-only-not-a-secret
       NABU_DOMAIN: localhost
     steps:
       - uses: actions/checkout@v5
+      - name: The course bundles (the bundles job's build; ADR 0178)
+        uses: actions/download-artifact@v5
+        with:
+          name: bundles
+          path: apps/web/public/bundles
       - name: Build the images and start Caddy, the API and Postgres
         run: docker compose -f deploy/compose.yaml up -d --build --wait --wait-timeout 300
       - name: Sign up, upload, sync, export and delete, through Caddy
@@ -197,6 +247,7 @@ jobs:
 
   api-postgres:
     name: API tests on Postgres (the image deploy/compose.yaml runs)
+    needs: bundles
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -216,6 +267,11 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
+      - name: The course bundles (the bundles job's build; ADR 0178)
+        uses: actions/download-artifact@v5
+        with:
+          name: bundles
+          path: apps/web/public/bundles
       - name: Every API test file on its own fresh Postgres database (test/database.ts)
         run: pnpm --filter @nabu/api test
         env:
@@ -223,7 +279,7 @@ jobs:
 
   visual:
     name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 4)
-    needs: fonts
+    needs: [bundles, fonts]
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -241,6 +297,11 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
+      - name: The course bundles (the bundles job's build; ADR 0178)
+        uses: actions/download-artifact@v5
+        with:
+          name: bundles
+          path: apps/web/public/bundles
       - uses: actions/download-artifact@v5
         with:
           name: fonts
@@ -260,7 +321,7 @@ jobs:
 
   e2e:
     name: Lesson e2e (Playwright, shard ${{ matrix.shard }} of 2)${{ matrix.shard == 1 && ' and grading performance' || '' }}
-    needs: fonts
+    needs: [bundles, fonts]
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -274,6 +335,11 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
+      - name: The course bundles (the bundles job's build; ADR 0178)
+        uses: actions/download-artifact@v5
+        with:
+          name: bundles
+          path: apps/web/public/bundles
       - uses: actions/download-artifact@v5
         with:
           name: fonts
@@ -299,7 +365,7 @@ jobs:
   ci-passed:
     name: CI passed
     if: always()
-    needs: [checks, fonts, unit, core, pipeline, deploy, api-postgres, visual, e2e]
+    needs: [checks, bundles, fonts, unit, core, pipeline, deploy, api-postgres, visual, e2e]
     runs-on: ubuntu-24.04
     steps:
       - name: Every job succeeded

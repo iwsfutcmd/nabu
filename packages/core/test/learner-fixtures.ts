@@ -1,4 +1,4 @@
-/** Shared helpers for learner tests: courses from the committed bundles, and event builders. */
+/** Shared helpers for learner tests: courses from the built bundles (pnpm bundles), and event builders. */
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { AliasTable, BundleManifest, LearnerEvent, PartCredit, Prediction } from "@nabu/schema";

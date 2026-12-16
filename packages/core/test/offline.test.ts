@@ -1,6 +1,6 @@
 /**
  * Offline courses (Phase 10): what a device must store, what a download costs, and a course
- * restricted to the media a device has. Uses the committed bundles' manifests.
+ * restricted to the media a device has. Uses the built bundles' manifests (pnpm bundles).
  */
 import type { BundleManifest } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
