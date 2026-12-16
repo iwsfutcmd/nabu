@@ -2230,76 +2230,16 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: "ما کتاب را خوانده\u200cایم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "خوانده\u200cایم", lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: xānde-im}, vocalized: "خواندِه\u200cایم"}]
-      reverse: "ما کتاب را خوانده\u200cایم\nکتاب را خوانده\u200cایم"
+      text: "من کتاب را خوانده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "خوانده\u200cام", lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: xānde-am}, vocalized: "خواندِه\u200cاَم"}]
+      reverse: "من کتاب را خوانده\u200cام\nکتاب را خوانده\u200cام"
   translations:
-    en: We have read the book.
+    en: I have read the book.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.cv06.145
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: ما کتاب را آوردیم.
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: آوردیم, lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: āvárdim}, vocalized: آوَردیم}]
-      reverse: |-
-        ما کتاب را آوردیم
-        کتاب را آوردیم
-  translations:
-    en: We brought the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.146
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "ما کتاب را می\u200cخوانیم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "می\u200cخوانیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xānim}}]
-      reverse: "ما کتاب را می\u200cخوانیم\nکتاب را می\u200cخوانیم"
-  translations:
-    en: We (read|are reading) the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.147
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: من کتاب را آوردم.
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: آوردم, lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: āvárdam}, vocalized: آوَردَم}]
-      reverse: |-
-        من کتاب را آوردم
-        کتاب را آوردم
-  translations:
-    en: I brought the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.148
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "من کتاب را می\u200cخوانم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "می\u200cخوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xānam}}]
-      reverse: "من کتاب را می\u200cخوانم\nکتاب را می\u200cخوانم"
-  translations:
-    en: I (read|am reading) the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.149
   node: fa.cv06.persian
   gate: true
   tags:
@@ -2308,16 +2248,18 @@ sentences:
       address: polite
   forms:
     fa-Arab/standard:
-      text: "شما کتاب را خوانده\u200cاید."
+      text: شما کتاب را آوردید.
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "خوانده\u200cاید", lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: xānde-id}, vocalized: "خواندِه\u200cاید"}]
-      reverse: "شما کتاب را خوانده\u200cاید\nکتاب را خوانده\u200cاید"
+        {surface: آوردید, lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: āvárdid}, vocalized: آوَردید}]
+      reverse: |-
+        شما کتاب را آوردید
+        کتاب را آوردید
   translations:
-    en: You have read the book.
+    en: You brought the book.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.150
+- id: s.cv06.146
   node: fa.cv06.persian
   gate: true
   tags:
@@ -2335,66 +2277,90 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
+- id: s.cv06.147
+  node: fa.cv06.persian
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو کتاب را خوانده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "خوانده\u200cای", lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: xānde-i}, vocalized: "خواندِه\u200cای"}]
+      reverse: "تو کتاب را خوانده\u200cای\nکتاب را خوانده\u200cای"
+  translations:
+    en: You have read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.148
+  node: fa.cv06.persian
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو کتاب را آوردی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: آوردی, lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: āvárdi}, vocalized: آوَردی}]
+      reverse: |-
+        تو کتاب را آوردی
+        کتاب را آوردی
+  translations:
+    en: You brought the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.149
+  node: fa.cv06.persian
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها کتاب را خوانده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "خوانده\u200cاند", lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}],
+          readings: {persian-transcription: xānde-and}, vocalized: "خواندِه\u200cاَند"}]
+      reverse: "آن\u200cها کتاب را خوانده\u200cاند"
+  translations:
+    en: They have read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.150
+  node: fa.cv06.persian
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها کتاب را می\u200cآورند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cآورند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 3pl,
+              surface: ند}], readings: {persian-transcription: mí-āvarand}, vocalized: "می\u200cآوَرَند"}]
+      reverse: "آن\u200cها کتاب را می\u200cآورند"
+  translations:
+    en: They (bring|are bringing) the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 - id: s.cv06.151
   node: fa.cv06.persian
   gate: true
   forms:
     fa-Arab/standard:
-      text: "آن\u200cها کتاب را آوردند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
-        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: آوردند, lexemes: [{lexeme: avardan, surface: آورد, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {
-            persian-transcription: āvárdand}, vocalized: آوَردَند}]
-      reverse: "آن\u200cها کتاب را آوردند"
+      text: دفترِ رضا اینجا است.
+      tokens: [{surface: دفترِ, lexemes: [{lexeme: daftar, surface: دفترِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: daftar-e}}, {surface: رضا, lexeme: reza, readings: {
+            persian-transcription: rezā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: دفترِ رضا اینجا است
   translations:
-    en: They brought the book.
+    en: Reza's notebook is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.cv06.152
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "آن\u200cها کتاب را خواندند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
-        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: خواندند, lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {
-            persian-transcription: xā́ndand}, vocalized: خواندَند}]
-      reverse: "آن\u200cها کتاب را خواندند"
-  translations:
-    en: They read the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.153
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: دفترِ نسرین اینجا است.
-      tokens: [{surface: دفترِ, lexemes: [{lexeme: daftar, surface: دفترِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: daftar-e}}, {surface: نسرین, lexeme: nasrin, readings: {
-            persian-transcription: nasrin}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
-          readings: {persian-transcription: ast}}]
-      reverse: دفترِ نسرین اینجا است
-  translations:
-    en: Nasrin's notebook is here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.154
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: کلاس رضا اینجا است.
-      tokens: [{surface: کلاس, lexemes: [{lexeme: kelas, base: true}, {lexeme: ezafe}], readings: {persian-transcription: kelās-e}, vocalized: کِلاسِ}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}},
-        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: کلاس رضا اینجا است
-  translations:
-    en: Reza's class is here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.155
   node: fa.cv06.persian
   gate: true
   tags:
@@ -2414,97 +2380,38 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.156
+- id: s.cv06.153
   node: fa.cv06.persian
   gate: true
   forms:
     fa-Arab/standard:
-      text: "او کتاب را نمی\u200cآورد."
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "نمی\u200cآورد", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-āvarad},
-          vocalized: "نِمی\u200cآوَرَد"}]
-      reverse: "او کتاب را نمی\u200cآورد\nکتاب را نمی\u200cآورد"
+      text: "ما کتاب را نمی\u200cآوریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "نمی\u200cآوریم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: né-mi-āvarim},
+          vocalized: "نِمی\u200cآوَریم"}]
+      reverse: "ما کتاب را نمی\u200cآوریم\nکتاب را نمی\u200cآوریم"
   translations:
-    en: (He|She) doesn't bring the book.
+    en: We don't bring the book.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.157
-  node: fa.cv06.persian
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: polite
-  forms:
-    fa-Arab/standard:
-      text: شما کتاب را نخواندید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: نخواندید, lexemes: [{lexeme: neg, surface: ن}, {lexeme: khandan, surface: خواند, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: ná-xāndid},
-          vocalized: نَخواندید}]
-      reverse: |-
-        شما کتاب را نخواندید
-        کتاب را نخواندید
-  translations:
-    en: You didn't read the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.158
-  node: fa.cv06.persian
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: دفترت آنجا است.
-      tokens: [{surface: دفترت, lexemes: [{lexeme: daftar, surface: دفتر, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: daftar-at}, vocalized: دَفتَرَت}, {surface: آنجا,
-          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: دفترت آنجا است
-  translations:
-    en: Your notebook is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.159
-  node: fa.cv06.persian
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: "تو می\u200cخواهی کتاب را بخوانی."
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: بخوانی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-xāni}, vocalized: بِخوانی}]
-      reverse: "تو می\u200cخواهی کتاب را بخوانی"
-  translations:
-    en: You want to read the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.160
+- id: s.cv06.154
   node: fa.cv06.persian
   gate: true
   forms:
     fa-Arab/standard:
-      text: او کتاب را خوانده است.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: خوانده, lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: xānde}, vocalized: خواندِه}, {surface: است, lexemes: [{
-              lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: |-
-        او کتاب را خوانده است
-        کتاب را خوانده است
+      text: "آن\u200cها می\u200cخواهند کتاب را بیاورند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: کتاب,
+          lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: بیاورند, lexemes: [{lexeme: subj, surface: بی}, {lexeme: avardan,
+              surface: اور, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: bí-yāvarand}, vocalized: بیاوَرَند}]
+      reverse: "آن\u200cها می\u200cخواهند کتاب را بیاورند"
   translations:
-    en: (He|She) has read the book.
+    en: They want to bring the book.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.161
+- id: s.cv06.155
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2520,7 +2427,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.162
+- id: s.cv06.156
   node: fa.cv06.persian
   gate: true
   tags:
@@ -2540,7 +2447,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.163
+- id: s.cv06.157
   node: fa.cv06.persian
   gate: true
   tags:
@@ -2560,7 +2467,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.164
+- id: s.cv06.158
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2574,27 +2481,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.165
-  node: fa.cv06.persian
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: polite
-  forms:
-    fa-Arab/standard:
-      text: "شما می\u200cخواهید کتاب را بیاورید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
-            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: بیاورید, lexemes: [{lexeme: subj, surface: بی}, {lexeme: avardan, surface: اور, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bí-yāvarid},
-          vocalized: بیاوَرید}]
-      reverse: "شما می\u200cخواهید کتاب را بیاورید"
-  translations:
-    en: You want to bring the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.166
+- id: s.cv06.159
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2609,28 +2496,23 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.167
+- id: s.cv06.160
   node: fa.cv06.persian
   gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: polite
   forms:
     fa-Arab/standard:
-      text: شما کتاب را نیاوردید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: نیاوردید, lexemes: [{lexeme: neg, surface: نی}, {lexeme: avardan, surface: اورد, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: ná-yāvardid},
-          vocalized: نَیاوَردید}]
+      text: او کتاب را نیاورد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: نیاورد, lexemes: [{lexeme: neg, surface: نی}, {lexeme: avardan, surface: اورد, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-yāvard}}]
       reverse: |-
-        شما کتاب را نیاوردید
-        کتاب را نیاوردید
+        او کتاب را نیاورد
+        کتاب را نیاورد
   translations:
-    en: You didn't bring the book.
+    en: (He|She) didn't bring the book.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.168
+- id: s.cv06.161
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2645,24 +2527,54 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.169
+- id: s.cv06.162
   node: fa.cv06.persian
   gate: true
   forms:
     fa-Arab/standard:
-      text: من کتاب را نیاوردم.
+      text: "من کتاب را می\u200cآورم."
       tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: نیاوردم, lexemes: [{lexeme: neg, surface: نی}, {lexeme: avardan, surface: اورد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: ná-yāvardam},
-          vocalized: نَیاوَردَم}]
-      reverse: |-
-        من کتاب را نیاوردم
-        کتاب را نیاوردم
+        {surface: "می\u200cآورم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-āvaram}}]
+      reverse: "من کتاب را می\u200cآورم\nکتاب را می\u200cآورم"
   translations:
-    en: I didn't bring the book.
+    en: I (bring|am bringing) the book.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.170
+- id: s.cv06.163
+  node: fa.cv06.persian
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من کتاب را می\u200cخوانم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cخوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xānam}}]
+      reverse: "من کتاب را می\u200cخوانم\nکتاب را می\u200cخوانم"
+  translations:
+    en: I (read|am reading) the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.164
+  node: fa.cv06.persian
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cخواهی کتاب را بخوانی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بخوانی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-xāni}, vocalized: بِخوانی}]
+      reverse: "تو می\u200cخواهی کتاب را بخوانی"
+  translations:
+    en: You want to read the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.165
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2676,7 +2588,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.171
+- id: s.cv06.166
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2691,44 +2603,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.172
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "آن\u200cها می\u200cخواهند کتاب را بخوانند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
-              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: کتاب,
-          lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: بخوانند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khandan,
-              surface: خوان, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: bé-xānand}, vocalized: بِخوانَند}]
-      reverse: "آن\u200cها می\u200cخواهند کتاب را بخوانند"
-  translations:
-    en: They want to read the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.173
-  node: fa.cv06.persian
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: تو کتاب را خواهی آورد.
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: خواهی, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: xā́hi}}, {surface: آورد, lexemes: [{lexeme: avardan,
-              base: true}, {lexeme: inf.short}], readings: {persian-transcription: āvard}, vocalized: آوَرد}]
-      reverse: |-
-        تو کتاب را خواهی آورد
-        کتاب را خواهی آورد
-  translations:
-    en: You will bring the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.174
+- id: s.cv06.167
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2745,7 +2620,24 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.175
+- id: s.cv06.168
+  node: fa.cv06.persian
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما کتاب را خواهیم آورد.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: خواهیم, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: xā́him}}, {surface: آورد, lexemes: [{lexeme: avardan,
+              base: true}, {lexeme: inf.short}], readings: {persian-transcription: āvard}, vocalized: آوَرد}]
+      reverse: |-
+        ما کتاب را خواهیم آورد
+        کتاب را خواهیم آورد
+  translations:
+    en: We will bring the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.169
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2759,22 +2651,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.176
-  node: fa.cv06.persian
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "آن\u200cها کتاب را می\u200cخوانند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
-        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cخوانند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 3pl,
-              surface: ند}], readings: {persian-transcription: mí-xānand}, vocalized: "می\u200cخوانَند"}]
-      reverse: "آن\u200cها کتاب را می\u200cخوانند"
-  translations:
-    en: They (read|are reading) the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv06.177
+- id: s.cv06.170
   node: fa.cv06.persian
   gate: true
   tags:
@@ -2792,7 +2669,41 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.178
+- id: s.cv06.171
+  node: fa.cv06.persian
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما کتاب را می\u200cخوانیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cخوانیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xānim}}]
+      reverse: "ما کتاب را می\u200cخوانیم\nکتاب را می\u200cخوانیم"
+  translations:
+    en: We (read|are reading) the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.172
+  node: fa.cv06.persian
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو کلاسی داری.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کلاسی, lexemes: [{lexeme: kelas, surface: کلاس, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: kelās-i},
+          vocalized: کِلاسی}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: |-
+        تو کلاسی داری
+        کلاسی داری
+  translations:
+    en: You have a class.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.173
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2808,7 +2719,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.179
+- id: s.cv06.174
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2824,7 +2735,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.180
+- id: s.cv06.175
   node: fa.cv06.persian
   gate: true
   forms:
@@ -2838,22 +2749,26 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.181
+- id: s.cv06.176
   node: fa.cv06.persian
   gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
   forms:
     fa-Arab/standard:
-      text: "او می\u200cخواهد کتاب را بخواند."
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: بخواند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bé-xānad}, vocalized: بِخوانَد}]
-      reverse: "او می\u200cخواهد کتاب را بخواند"
+      text: "شما می\u200cخواهید کتاب را بخوانید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بخوانید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-xānid}, vocalized: بِخوانید}]
+      reverse: "شما می\u200cخواهید کتاب را بخوانید"
   translations:
-    en: (He|She) wants to read the book.
+    en: You want to read the book.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv06.182
+- id: s.cv06.177
   node: fa.cv06.persian
   gate: true
   forms:

@@ -1621,6 +1621,34 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
+      text: "ما خوابیده\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "خوابیده\u200cایم", lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl,
+              surface: ایم}], readings: {persian-transcription: xābide-im}, vocalized: "خوابیدِه\u200cایم"}]
+      reverse: "ما خوابیده\u200cایم\nخوابیده\u200cایم"
+  translations:
+    en: We have slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv03.106
+  node: fa.cv03.sleep
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما اینجا مانده\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "مانده\u200cایم", lexemes: [{lexeme: mandan,
+              surface: ماند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: mānde-im}, vocalized: "ماندِه\u200cایم"}]
+      reverse: "ما اینجا مانده\u200cایم\nاینجا مانده\u200cایم"
+  translations:
+    en: We have stayed here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv03.107
+  node: fa.cv03.sleep
+  gate: true
+  forms:
+    fa-Arab/standard:
       text: "ما می\u200cخوابیم."
       tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخوابیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres},
             {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xābim}}]
@@ -1630,7 +1658,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.106
+- id: s.cv03.108
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -1644,7 +1672,21 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.107
+- id: s.cv03.109
+  node: fa.cv03.sleep
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من اینجا می\u200cمانم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "می\u200cمانم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-mānam}, vocalized: "می\u200cمانَم"}]
+      reverse: "من اینجا می\u200cمانم\nاینجا می\u200cمانم"
+  translations:
+    en: I (stay|am staying) here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv03.110
   node: fa.cv03.sleep
   gate: true
   tags:
@@ -1653,16 +1695,54 @@ sentences:
       address: polite
   forms:
     fa-Arab/standard:
-      text: "شما اینجا می\u200cمانید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "می\u200cمانید", lexemes: [{lexeme: mi,
-              surface: "می\u200c"}, {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-mānid}}]
-      reverse: "شما اینجا می\u200cمانید\nاینجا می\u200cمانید"
+      text: "شما خوابیده\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "خوابیده\u200cاید", lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
+            {lexeme: 2pl, surface: اید}], readings: {persian-transcription: xābide-id}, vocalized: "خوابیدِه\u200cاید"}]
+      reverse: "شما خوابیده\u200cاید\nخوابیده\u200cاید"
   translations:
-    en: You (stay|are staying) here.
+    en: You have slept.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.108
+- id: s.cv03.111
+  node: fa.cv03.sleep
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما اینجا مانده\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "مانده\u200cاید", lexemes: [{lexeme: mandan,
+              surface: ماند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: mānde-id}, vocalized: "ماندِه\u200cاید"}]
+      reverse: "شما اینجا مانده\u200cاید\nاینجا مانده\u200cاید"
+  translations:
+    en: You have stayed here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv03.112
+  node: fa.cv03.sleep
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما خوابیدید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوابیدید, lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}],
+          readings: {persian-transcription: xābídid}}]
+      reverse: |-
+        شما خوابیدید
+        خوابیدید
+  translations:
+    en: You slept.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv03.113
   node: fa.cv03.sleep
   gate: true
   tags:
@@ -1680,55 +1760,35 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.109
-  node: fa.cv03.sleep
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: "تو اینجا می\u200cمانی."
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "می\u200cمانی", lexemes: [{lexeme: mi, surface: "می\u200c"},
-            {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-māni}}]
-      reverse: "تو اینجا می\u200cمانی\nاینجا می\u200cمانی"
-  translations:
-    en: You (stay|are staying) here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.110
+- id: s.cv03.114
   node: fa.cv03.sleep
   gate: true
   forms:
     fa-Arab/standard:
-      text: "آن\u200cها نمی\u200cخوابند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "نمی\u200cخوابند", lexemes: [{lexeme: neg,
-              surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: né-mi-xāband}, vocalized: "نِمی\u200cخوابَند"}]
-      reverse: "آن\u200cها نمی\u200cخوابند"
+      text: "آن\u200cها خوابیده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "خوابیده\u200cاند", lexemes: [{lexeme: khabidan,
+              surface: خوابید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: xābide-and}, vocalized: "خوابیدِه\u200cاَند"}]
+      reverse: "آن\u200cها خوابیده\u200cاند"
   translations:
-    en: They don't sleep.
+    en: They have slept.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.111
+- id: s.cv03.115
   node: fa.cv03.sleep
   gate: true
   forms:
     fa-Arab/standard:
-      text: ما نخوابیدیم.
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: نخوابیدیم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: khabidan, surface: خوابید, base: true}, {lexeme: past},
-            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ná-xābidim}, vocalized: نَخوابیدیم}]
-      reverse: |-
-        ما نخوابیدیم
-        نخوابیدیم
+      text: "آن\u200cها اینجا مانده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}},
+        {surface: "مانده\u200cاند", lexemes: [{lexeme: mandan, surface: ماند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: mānde-and}, vocalized: "ماندِه\u200cاَند"}]
+      reverse: "آن\u200cها اینجا مانده\u200cاند"
   translations:
-    en: We didn't sleep.
+    en: They have stayed here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.112
+- id: s.cv03.116
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -1742,35 +1802,35 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.113
+- id: s.cv03.117
   node: fa.cv03.sleep
   gate: true
   forms:
     fa-Arab/standard:
-      text: آپارتمانمان آنجا است.
+      text: آپارتمانمان اینجا است.
       tokens: [{surface: آپارتمانمان, lexemes: [{lexeme: aparteman, surface: آپارتمان, base: true}, {lexeme: poss-1pl, surface: مان}], readings: {persian-transcription: āpārtemān-emān}, vocalized: آپارتِمانِمان},
-        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: آپارتمانمان آنجا است
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آپارتمانمان اینجا است
   translations:
-    en: Our apartment is there.
+    en: Our apartment is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.114
+- id: s.cv03.118
   node: fa.cv03.sleep
   gate: true
   forms:
     fa-Arab/standard:
-      text: آپارتمانم آنجا است.
+      text: آپارتمانم اینجا است.
       tokens: [{surface: آپارتمانم, lexemes: [{lexeme: aparteman, surface: آپارتمان, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: āpārtemān-am}, vocalized: آپارتِمانَم},
-        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: آپارتمانم آنجا است
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آپارتمانم اینجا است
   translations:
-    en: My apartment is there.
+    en: My apartment is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.115
+- id: s.cv03.119
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -1784,7 +1844,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.116
+- id: s.cv03.120
   node: fa.cv03.sleep
   gate: true
   tags:
@@ -1802,7 +1862,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.117
+- id: s.cv03.121
   node: fa.cv03.sleep
   gate: true
   tags:
@@ -1811,16 +1871,16 @@ sentences:
       address: polite
   forms:
     fa-Arab/standard:
-      text: آپارتمانتان آنجا است.
+      text: آپارتمانتان اینجا است.
       tokens: [{surface: آپارتمانتان, lexemes: [{lexeme: aparteman, surface: آپارتمان, base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: āpārtemān-etān}, vocalized: آپارتِمانِتان},
-        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: آپارتمانتان آنجا است
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آپارتمانتان اینجا است
   translations:
-    en: Your apartment is there.
+    en: Your apartment is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.118
+- id: s.cv03.122
   node: fa.cv03.sleep
   gate: true
   tags:
@@ -1838,7 +1898,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.119
+- id: s.cv03.123
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -1852,35 +1912,35 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.120
+- id: s.cv03.124
   node: fa.cv03.sleep
   gate: true
   forms:
     fa-Arab/standard:
-      text: آپارتمانشان آنجا است.
+      text: آپارتمانشان اینجا است.
       tokens: [{surface: آپارتمانشان, lexemes: [{lexeme: aparteman, surface: آپارتمان, base: true}, {lexeme: poss-3pl, surface: شان}], readings: {persian-transcription: āpārtemān-ešān}, vocalized: آپارتِمانِشان},
-        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: آپارتمانشان آنجا است
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آپارتمانشان اینجا است
   translations:
-    en: Their apartment is there.
+    en: Their apartment is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.121
+- id: s.cv03.125
   node: fa.cv03.sleep
   gate: true
   forms:
     fa-Arab/standard:
-      text: آپارتمانش آنجا است.
+      text: آپارتمانش اینجا است.
       tokens: [{surface: آپارتمانش, lexemes: [{lexeme: aparteman, surface: آپارتمان, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: āpārtemān-aš}, vocalized: آپارتِمانَش},
-        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: آپارتمانش آنجا است
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آپارتمانش اینجا است
   translations:
-    en: (His|Her) apartment is there.
+    en: (His|Her) apartment is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.122
+- id: s.cv03.126
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -1894,23 +1954,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.123
-  node: fa.cv03.sleep
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: او خوابیده است.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: خوابیده, lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: xābide},
-          vocalized: خوابیدِه}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: |-
-        او خوابیده است
-        خوابیده است
-  translations:
-    en: (He|She) has slept.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.124
+- id: s.cv03.127
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -1927,7 +1971,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.125
+- id: s.cv03.128
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -1943,7 +1987,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.126
+- id: s.cv03.129
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -1959,120 +2003,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.127
-  node: fa.cv03.sleep
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "آن\u200cها می\u200cخواهند اینجا بمانند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
-              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: اینجا,
-          lexeme: inja, readings: {persian-transcription: injā}}, {surface: بمانند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}],
-          readings: {persian-transcription: bé-mānand}, vocalized: بِمانَند}]
-      reverse: "آن\u200cها می\u200cخواهند اینجا بمانند"
-  translations:
-    en: They want to stay here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.128
-  node: fa.cv03.sleep
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: "تو می\u200cخواهی اینجا بمانی."
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بمانی, lexemes: [{lexeme: subj, surface: ب},
-            {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-māni}, vocalized: بِمانی}]
-      reverse: "تو می\u200cخواهی اینجا بمانی"
-  translations:
-    en: You want to stay here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.129
-  node: fa.cv03.sleep
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "من می\u200cخوابم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخوابم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres},
-            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xābam}}]
-      reverse: "من می\u200cخوابم\nمی\u200cخوابم"
-  translations:
-    en: I (sleep|am sleeping).
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
 - id: s.cv03.130
-  node: fa.cv03.sleep
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "او اینجا می\u200cماند."
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "می\u200cماند", lexemes: [{lexeme: mi, surface: "می\u200c"},
-            {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-mānad}, vocalized: "می\u200cمانَد"}]
-      reverse: "او اینجا می\u200cماند\nاینجا می\u200cماند"
-  translations:
-    en: (He|She) (stays|is staying) here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.131
-  node: fa.cv03.sleep
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: "تو می\u200cخواهی بخوابی."
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: بخوابی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-xābi}, vocalized: بِخوابی}]
-      reverse: "تو می\u200cخواهی بخوابی"
-  translations:
-    en: You want to sleep.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.132
-  node: fa.cv03.sleep
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "آن\u200cها خواهند خوابید."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: خواهند, lexemes: [{lexeme: khastan,
-              surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: xā́hand}}, {surface: خوابید, lexemes: [{lexeme: khabidan, base: true}, {lexeme: inf.short}],
-          readings: {persian-transcription: xābid}}]
-      reverse: "آن\u200cها خواهند خوابید"
-  translations:
-    en: They will sleep.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.133
-  node: fa.cv03.sleep
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: من خواهم خوابید.
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: خواهم, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {
-            persian-transcription: xā́ham}}, {surface: خوابید, lexemes: [{lexeme: khabidan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: xābid}}]
-      reverse: |-
-        من خواهم خوابید
-        خواهم خوابید
-  translations:
-    en: I will sleep.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.134
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -2087,21 +2018,21 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.135
+- id: s.cv03.131
   node: fa.cv03.sleep
   gate: true
   forms:
     fa-Arab/standard:
-      text: "آن\u200cها می\u200cخوابند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخوابند", lexemes: [{lexeme: mi,
-              surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāband}}]
-      reverse: "آن\u200cها می\u200cخوابند"
+      text: "من می\u200cخوابم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخوابم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xābam}}]
+      reverse: "من می\u200cخوابم\nمی\u200cخوابم"
   translations:
-    en: They (sleep|are sleeping).
+    en: I (sleep|am sleeping).
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.136
+- id: s.cv03.132
   node: fa.cv03.sleep
   gate: true
   forms:
@@ -2116,51 +2047,17 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv03.137
+- id: s.cv03.133
   node: fa.cv03.sleep
   gate: true
   forms:
     fa-Arab/standard:
-      text: "آن\u200cها اینجا می\u200cمانند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}},
-        {surface: "می\u200cمانند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-mānand},
-          vocalized: "می\u200cمانَند"}]
-      reverse: "آن\u200cها اینجا می\u200cمانند"
+      text: "او اینجا می\u200cماند."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "می\u200cماند", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-mānad}, vocalized: "می\u200cمانَد"}]
+      reverse: "او اینجا می\u200cماند\nاینجا می\u200cماند"
   translations:
-    en: They (stay|are staying) here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.138
-  node: fa.cv03.sleep
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: "تو می\u200cخوابی."
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخوابی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xābi}}]
-      reverse: "تو می\u200cخوابی\nمی\u200cخوابی"
-  translations:
-    en: You (sleep|are sleeping).
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv03.139
-  node: fa.cv03.sleep
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "من می\u200cخواهم اینجا بمانم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
-            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بمانم, lexemes: [{lexeme: subj, surface: ب},
-            {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-mānam}, vocalized: بِمانَم}]
-      reverse: "من می\u200cخواهم اینجا بمانم"
-  translations:
-    en: I want to stay here.
+    en: (He|She) (stays|is staying) here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft

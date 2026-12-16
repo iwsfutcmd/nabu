@@ -635,6 +635,42 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
+      text: او اینجا نیامد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: نیامد, lexemes: [{lexeme: neg, surface: نی},
+            {lexeme: amadan, surface: امد, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-yāmad}}]
+      reverse: |-
+        او اینجا نیامد
+        اینجا نیامد
+  translations:
+    en: (He|She) didn't come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv05.42
+  node: fa.cv05.early
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما اینجا نیامدید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: نیامدید, lexemes: [{lexeme: neg,
+              surface: نی}, {lexeme: amadan, surface: امد, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: ná-yāmadid}, vocalized: نَیامَدید}]
+      reverse: |-
+        شما اینجا نیامدید
+        اینجا نیامدید
+  translations:
+    en: You didn't come here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv05.43
+  node: fa.cv05.early
+  gate: true
+  forms:
+    fa-Arab/standard:
       text: "دقیقه\u200cها اینجا هستند."
       tokens: [{surface: "دقیقه\u200cها", lexemes: [{lexeme: daghighe, surface: "دقیقه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: daqiqe-hā}, vocalized: "دَقیقِه\u200cها"}, {surface: اینجا,
           lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]

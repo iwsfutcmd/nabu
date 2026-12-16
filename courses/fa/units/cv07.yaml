@@ -949,14 +949,12 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: ما کیف را گرفتیم.
+      text: "ما کیف را می\u200cگیریم."
       tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: گرفتیم, lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: geréftim}}]
-      reverse: |-
-        ما کیف را گرفتیم
-        کیف را گرفتیم
+        {surface: "می\u200cگیریم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-girim}}]
+      reverse: "ما کیف را می\u200cگیریم\nکیف را می\u200cگیریم"
   translations:
-    en: We took the bag.
+    en: We (take|are taking) the bag.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -966,17 +964,15 @@ sentences:
   tags:
   - persons:
       addressee: sg
-      address: polite
+      address: familiar
   forms:
     fa-Arab/standard:
-      text: شما کیف را گرفتید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: گرفتید, lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: geréftid}, vocalized: گِرِفتید}]
-      reverse: |-
-        شما کیف را گرفتید
-        کیف را گرفتید
+      text: "تو پول می\u200cدهی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهی", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-dahi}, vocalized: "می\u200cدَهی"}]
+      reverse: "تو پول می\u200cدهی\nپول می\u200cدهی"
   translations:
-    en: You took the bag.
+    en: You (give|are giving) money.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -1005,13 +1001,12 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: "آن\u200cها پول می\u200cدهند."
+      text: "آن\u200cها پول دادند."
       tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}},
-        {surface: "می\u200cدهند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-dahand},
-          vocalized: "می\u200cدَهَند"}]
-      reverse: "آن\u200cها پول می\u200cدهند"
+        {surface: دادند, lexemes: [{lexeme: dadan, surface: داد, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: dā́dand}, vocalized: دادَند}]
+      reverse: "آن\u200cها پول دادند"
   translations:
-    en: They (give|are giving) money.
+    en: They gave money.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -1035,13 +1030,13 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: بازارِ علی آنجا است.
-      tokens: [{surface: بازارِ, lexemes: [{lexeme: bazar, surface: بازارِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: bāzār-e}}, {surface: علی, lexeme: ali, readings: {
-            persian-transcription: ʿali}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+      text: بازارِ کاوه آنجا است.
+      tokens: [{surface: بازارِ, lexemes: [{lexeme: bazar, surface: بازارِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: bāzār-e}}, {surface: کاوه, lexeme: kaveh, readings: {
+            persian-transcription: kāve}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
           readings: {persian-transcription: ast}}]
-      reverse: بازارِ علی آنجا است
+      reverse: بازارِ کاوه آنجا است
   translations:
-    en: Ali's bazaar is there.
+    en: Kaveh's bazaar is there.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -1066,51 +1061,43 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: "او پول نمی\u200cدهد."
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "نمی\u200cدهد", lexemes: [{lexeme: neg, surface: ن},
-            {lexeme: mi, surface: "می\u200c"}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-dahad}, vocalized: "نِمی\u200cدَهَد"}]
-      reverse: "او پول نمی\u200cدهد\nپول نمی\u200cدهد"
+      text: "ما پول نمی\u200cدهیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "نمی\u200cدهیم", lexemes: [{lexeme: neg, surface: ن},
+            {lexeme: mi, surface: "می\u200c"}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: né-mi-dahim}, vocalized: "نِمی\u200cدَهیم"}]
+      reverse: "ما پول نمی\u200cدهیم\nپول نمی\u200cدهیم"
   translations:
-    en: (He|She) doesn't give money.
+    en: We don't give money.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.cv07.70
   node: fa.cv07.cheaper
   gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: polite
   forms:
     fa-Arab/standard:
-      text: "شما کیف را نمی\u200cگیرید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "نمی\u200cگیرید", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: né-mi-girid},
-          vocalized: "نِمی\u200cگیرید"}]
-      reverse: "شما کیف را نمی\u200cگیرید\nکیف را نمی\u200cگیرید"
+      text: "آن\u200cها کیف را نمی\u200cگیرند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}},
+        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "نمی\u200cگیرند", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true},
+            {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: né-mi-girand}, vocalized: "نِمی\u200cگیرَند"}]
+      reverse: "آن\u200cها کیف را نمی\u200cگیرند"
   translations:
-    en: You don't take the bag.
+    en: They don't take the bag.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.cv07.71
   node: fa.cv07.cheaper
   gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
   forms:
     fa-Arab/standard:
-      text: تو پول ندادی.
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: ندادی, lexemes: [{lexeme: neg, surface: ن},
-            {lexeme: dadan, surface: داد, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: ná-dādi}, vocalized: نَدادی}]
+      text: او پول نداد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: نداد, lexemes: [{lexeme: neg, surface: ن},
+            {lexeme: dadan, surface: داد, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-dād}, vocalized: نَداد}]
       reverse: |-
-        تو پول ندادی
-        پول ندادی
+        او پول نداد
+        پول نداد
   translations:
-    en: You didn't give money.
+    en: (He|She) didn't give money.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -1119,32 +1106,19 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: او کیف را نگرفت.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: نگرفت, lexemes: [{lexeme: neg, surface: ن}, {lexeme: gereftan, surface: گرفت, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-gereft}, vocalized: نَگِرِفت}]
+      text: ما کیف را نگرفتیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: نگرفتیم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: gereftan, surface: گرفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ná-gereftim},
+          vocalized: نَگِرِفتیم}]
       reverse: |-
-        او کیف را نگرفت
-        کیف را نگرفت
+        ما کیف را نگرفتیم
+        کیف را نگرفتیم
   translations:
-    en: (He|She) didn't take the bag.
+    en: We didn't take the bag.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.cv07.73
-  node: fa.cv07.cheaper
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: بازارم آنجا است.
-      tokens: [{surface: بازارم, lexemes: [{lexeme: bazar, surface: بازار, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: bāzār-am}, vocalized: بازارَم}, {surface: آنجا,
-          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: بازارم آنجا است
-  translations:
-    en: My bazaar is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cv07.74
   node: fa.cv07.cheaper
   gate: true
   tags:
@@ -1153,12 +1127,28 @@ sentences:
       address: familiar
   forms:
     fa-Arab/standard:
-      text: بازارت آنجا است.
-      tokens: [{surface: بازارت, lexemes: [{lexeme: bazar, surface: بازار, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: bāzār-at}, vocalized: بازارَت}, {surface: آنجا,
-          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: بازارت آنجا است
+      text: بازارت اینجا است.
+      tokens: [{surface: بازارت, lexemes: [{lexeme: bazar, surface: بازار, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: bāzār-at}, vocalized: بازارَت}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: بازارت اینجا است
   translations:
-    en: Your bazaar is there.
+    en: Your bazaar is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv07.74
+  node: fa.cv07.cheaper
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cخواهند پول بدهند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: پول,
+          lexeme: pool, readings: {persian-transcription: pul}}, {surface: بدهند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}],
+          readings: {persian-transcription: bé-dahand}, vocalized: بِدَهَند}]
+      reverse: "آن\u200cها می\u200cخواهند پول بدهند"
+  translations:
+    en: They want to give money.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -1171,13 +1161,13 @@ sentences:
       address: familiar
   forms:
     fa-Arab/standard:
-      text: "تو می\u200cخواهی پول بدهی."
+      text: "تو می\u200cخواهی کیف را بگیری."
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: بدهی, lexemes: [{lexeme: subj, surface: ب},
-            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-dahi}, vocalized: بِدَهی}]
-      reverse: "تو می\u200cخواهی پول بدهی"
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بگیری, lexemes: [{lexeme: subj, surface: ب}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-giri}, vocalized: بِگیری}]
+      reverse: "تو می\u200cخواهی کیف را بگیری"
   translations:
-    en: You want to give money.
+    en: You want to take the bag.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -1186,36 +1176,29 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: او پول خواهد داد.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: خواهد, lexemes: [{lexeme: khastan, surface: خواه,
-              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: xā́had}}, {surface: داد, lexemes: [{lexeme: dadan, base: true}, {lexeme: inf.short}], readings: {
-            persian-transcription: dād}}]
+      text: او کیف را گرفته است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: گرفته, lexemes: [{lexeme: gereftan, surface: گرفت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: gerefte}, vocalized: گِرِفتِه}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
-        او پول خواهد داد
-        پول خواهد داد
+        او کیف را گرفته است
+        کیف را گرفته است
   translations:
-    en: (He|She) will give money.
+    en: (He|She) has taken the bag.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.cv07.77
   node: fa.cv07.cheaper
   gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: polite
   forms:
     fa-Arab/standard:
-      text: شما کیف را خواهید گرفت.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: خواهید, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: xā́hid}}, {surface: گرفت, lexemes: [{lexeme: gereftan,
-              base: true}, {lexeme: inf.short}], readings: {persian-transcription: gereft}, vocalized: گِرِفت}]
-      reverse: |-
-        شما کیف را خواهید گرفت
-        کیف را خواهید گرفت
+      text: "من پول می\u200cدهم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-daham}}]
+      reverse: "من پول می\u200cدهم\nپول می\u200cدهم"
   translations:
-    en: You will take the bag.
+    en: I (give|am giving) money.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -1254,18 +1237,42 @@ sentences:
 - id: s.cv07.80
   node: fa.cv07.cheaper
   gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
   forms:
     fa-Arab/standard:
-      text: "ما پول می\u200cدهیم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهیم", lexemes: [{lexeme: mi, surface: "می\u200c"},
-            {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-dahim}}]
-      reverse: "ما پول می\u200cدهیم\nپول می\u200cدهیم"
+      text: شما پول خواهید داد.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: خواهید, lexemes: [{lexeme: khastan,
+              surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: xā́hid}}, {surface: داد, lexemes: [{lexeme: dadan, base: true}, {lexeme: inf.short}],
+          readings: {persian-transcription: dād}}]
+      reverse: |-
+        شما پول خواهید داد
+        پول خواهید داد
   translations:
-    en: We (give|are giving) money.
+    en: You will give money.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.cv07.81
+  node: fa.cv07.cheaper
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من کیف را خواهم گرفت.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: خواهم, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: xā́ham}}, {surface: گرفت, lexemes: [{lexeme: gereftan,
+              base: true}, {lexeme: inf.short}], readings: {persian-transcription: gereft}, vocalized: گِرِفت}]
+      reverse: |-
+        من کیف را خواهم گرفت
+        کیف را خواهم گرفت
+  translations:
+    en: I will take the bag.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv07.82
   node: fa.cv07.cheaper
   gate: true
   tags:
@@ -1285,22 +1292,39 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv07.82
+- id: s.cv07.83
   node: fa.cv07.cheaper
   gate: true
   forms:
     fa-Arab/standard:
-      text: "آن\u200cها کفشی دارند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کفشی, lexemes: [{lexeme: kafsh, surface: کفش,
-              base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: kafš-i}, vocalized: کَفشی}, {surface: دارند, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres},
-            {lexeme: 3pl, surface: ند}], readings: {persian-transcription: dā́rand}}]
-      reverse: "آن\u200cها کفشی دارند"
+      text: من بازاری دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: بازاری, lexemes: [{lexeme: bazar, surface: بازار, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: bāzār-i}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من بازاری دارم
+        بازاری دارم
   translations:
-    en: They have a shoe.
+    en: I have a bazaar.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv07.83
+- id: s.cv07.84
+  node: fa.cv07.cheaper
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او کفشی دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کفشی, lexemes: [{lexeme: kafsh, surface: کفش, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: kafš-i},
+          vocalized: کَفشی}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او کفشی دارد
+        کفشی دارد
+  translations:
+    en: (He|She) has a shoe.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv07.85
   node: fa.cv07.cheaper
   gate: true
   forms:
@@ -1316,7 +1340,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv07.84
+- id: s.cv07.86
   node: fa.cv07.cheaper
   gate: true
   forms:
@@ -1330,18 +1354,18 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cv07.85
+- id: s.cv07.87
   node: fa.cv07.cheaper
   gate: true
   forms:
     fa-Arab/standard:
-      text: "من می\u200cخواهم کیف را بگیرم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
-            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: بگیرم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-giram}, vocalized: بِگیرَم}]
-      reverse: "من می\u200cخواهم کیف را بگیرم"
+      text: "او می\u200cخواهد کیف را بگیرد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: بگیرد, lexemes: [{lexeme: subj, surface: ب}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bé-girad}, vocalized: بِگیرَد}]
+      reverse: "او می\u200cخواهد کیف را بگیرد"
   translations:
-    en: I want to take the bag.
+    en: (He|She) wants to take the bag.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft

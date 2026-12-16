@@ -833,266 +833,16 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: "ما کتاب را می\u200cآوریم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "می\u200cآوریم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-āvarim},
-          vocalized: "می\u200cآوَریم"}]
-      reverse: "ما کتاب را می\u200cآوریم\nکتاب را می\u200cآوریم"
+      text: "من می\u200cپیچم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cپیچم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-pičam}, vocalized: "می\u200cپیچَم"}]
+      reverse: "من می\u200cپیچم\nمی\u200cپیچم"
   translations:
-    en: We (bring|are bringing) the book.
+    en: I (turn|am turning).
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.city.61
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "آن\u200cها کتاب را می\u200cآورند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
-        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cآورند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 3pl,
-              surface: ند}], readings: {persian-transcription: mí-āvarand}, vocalized: "می\u200cآوَرَند"}]
-      reverse: "آن\u200cها کتاب را می\u200cآورند"
-  translations:
-    en: They (bring|are bringing) the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.62
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: آشنای سارا آنجا است.
-      tokens: [{surface: آشنای, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: āšnā-ye}}, {surface: سارا, lexeme: sara, readings: {
-            persian-transcription: sārā}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
-          readings: {persian-transcription: ast}}]
-      reverse: آشنای سارا آنجا است
-  translations:
-    en: Sara's acquaintance is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.63
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: بانک مریم اینجا است.
-      tokens: [{surface: بانک, lexemes: [{lexeme: bank, base: true}, {lexeme: ezafe}], readings: {persian-transcription: bānk-e}, vocalized: بانکِ}, {surface: مریم, lexeme: maryam, readings: {persian-transcription: maryam}},
-        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: بانک مریم اینجا است
-  translations:
-    en: Maryam's bank is here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.64
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: خیابان رضا آنجا است.
-      tokens: [{surface: خیابان, lexemes: [{lexeme: khiyaban, base: true}, {lexeme: ezafe}], readings: {persian-transcription: xiyābān-e}, vocalized: خیابانِ}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}},
-        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: خیابان رضا آنجا است
-  translations:
-    en: Reza's street is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.65
-  node: fa.city.directions
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: "تو کتاب را نمی\u200cآوری."
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "نمی\u200cآوری", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: né-mi-āvari},
-          vocalized: "نِمی\u200cآوَری"}]
-      reverse: "تو کتاب را نمی\u200cآوری\nکتاب را نمی\u200cآوری"
-  translations:
-    en: You don't bring the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.66
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: آشنایان آنجا هستند.
-      tokens: [{surface: آشنایان, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: pl-an, surface: یان}], readings: {persian-transcription: āšnāiān}}, {surface: آنجا, lexeme: anja, readings: {
-            persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
-      reverse: آشنایان آنجا هستند
-  translations:
-    en: The acquaintances are there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.67
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: آشنایم آنجا است.
-      tokens: [{surface: آشنایم, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: āšnā-yam}, vocalized: آشنایَم}, {surface: آنجا,
-          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: آشنایم آنجا است
-  translations:
-    en: My acquaintance is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.68
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: متروم آنجا است.
-      tokens: [{surface: متروم, lexemes: [{lexeme: metro, surface: مترو, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: metro-am}, vocalized: مِترُوَم}, {surface: آنجا,
-          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: متروم آنجا است
-  translations:
-    en: My metro is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.69
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: بانکم آنجا است.
-      tokens: [{surface: بانکم, lexemes: [{lexeme: bank, surface: بانک, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: bānk-am}, vocalized: بانکَم}, {surface: آنجا, lexeme: anja,
-          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: بانکم آنجا است
-  translations:
-    en: My bank is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.70
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "تاکسی\u200cام اینجا است."
-      tokens: [{surface: "تاکسی\u200cام", lexemes: [{lexeme: taksi, surface: "تاکسی\u200c", base: true}, {lexeme: poss-1sg, surface: ام}], readings: {persian-transcription: tāksi-am}, vocalized: "تاکسی\u200cاَم"}, {surface: اینجا,
-          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: "تاکسی\u200cام اینجا است"
-  translations:
-    en: My taxi is here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.71
-  node: fa.city.directions
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: آشنایت آنجا است.
-      tokens: [{surface: آشنایت, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-2sg, surface: یت}], readings: {persian-transcription: āšnā-yat}, vocalized: آشنایَت}, {surface: آنجا,
-          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: آشنایت آنجا است
-  translations:
-    en: Your acquaintance is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.72
-  node: fa.city.directions
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: متروت آنجا است.
-      tokens: [{surface: متروت, lexemes: [{lexeme: metro, surface: مترو, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: metro-at}, vocalized: مِترُوَت}, {surface: آنجا,
-          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: متروت آنجا است
-  translations:
-    en: Your metro is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.73
-  node: fa.city.directions
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: بانکت آنجا است.
-      tokens: [{surface: بانکت, lexemes: [{lexeme: bank, surface: بانک, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: bānk-at}, vocalized: بانکَت}, {surface: آنجا, lexeme: anja,
-          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: بانکت آنجا است
-  translations:
-    en: Your bank is there.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.74
-  node: fa.city.directions
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: familiar
-  forms:
-    fa-Arab/standard:
-      text: "تاکسی\u200cات اینجا است."
-      tokens: [{surface: "تاکسی\u200cات", lexemes: [{lexeme: taksi, surface: "تاکسی\u200c", base: true}, {lexeme: poss-2sg, surface: ات}], readings: {persian-transcription: tāksi-at}, vocalized: "تاکسی\u200cاَت"}, {surface: اینجا,
-          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: "تاکسی\u200cات اینجا است"
-  translations:
-    en: Your taxi is here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.75
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "ما کتاب را نمی\u200cآوریم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "نمی\u200cآوریم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: né-mi-āvarim},
-          vocalized: "نِمی\u200cآوَریم"}]
-      reverse: "ما کتاب را نمی\u200cآوریم\nکتاب را نمی\u200cآوریم"
-  translations:
-    en: We don't bring the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.76
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "او کتاب را می\u200cآورد."
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "می\u200cآورد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-āvarad},
-          vocalized: "می\u200cآوَرَد"}]
-      reverse: "او کتاب را می\u200cآورد\nکتاب را می\u200cآورد"
-  translations:
-    en: (He|She) (brings|is bringing) the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.77
   node: fa.city.directions
   gate: true
   tags:
@@ -1111,21 +861,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.city.78
-  node: fa.city.directions
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "من کتاب را می\u200cآورم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "می\u200cآورم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-āvaram}}]
-      reverse: "من کتاب را می\u200cآورم\nکتاب را می\u200cآورم"
-  translations:
-    en: I (bring|am bringing) the book.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.city.79
+- id: s.city.62
   node: fa.city.directions
   gate: true
   tags:
@@ -1144,21 +880,135 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.city.80
+- id: s.city.63
   node: fa.city.directions
   gate: true
   forms:
     fa-Arab/standard:
-      text: "او می\u200cپیچد."
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cپیچد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-pičad}, vocalized: "می\u200cپیچَد"}]
-      reverse: "او می\u200cپیچد\nمی\u200cپیچد"
+      text: آشنای مریم اینجا است.
+      tokens: [{surface: آشنای, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: āšnā-ye}}, {surface: مریم, lexeme: maryam, readings: {
+            persian-transcription: maryam}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: آشنای مریم اینجا است
   translations:
-    en: (He|She) (turns|is turning).
+    en: Maryam's acquaintance is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.city.81
+- id: s.city.64
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: بانک رضا آنجا است.
+      tokens: [{surface: بانک, lexemes: [{lexeme: bank, base: true}, {lexeme: ezafe}], readings: {persian-transcription: bānk-e}, vocalized: بانکِ}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}},
+        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: بانک رضا آنجا است
+  translations:
+    en: Reza's bank is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.65
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: خیابان علی اینجا است.
+      tokens: [{surface: خیابان, lexemes: [{lexeme: khiyaban, base: true}, {lexeme: ezafe}], readings: {persian-transcription: xiyābān-e}, vocalized: خیابانِ}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}},
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: خیابان علی اینجا است
+  translations:
+    en: Ali's street is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.66
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او کتاب را نمی\u200cآورد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "نمی\u200cآورد", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-āvarad},
+          vocalized: "نِمی\u200cآوَرَد"}]
+      reverse: "او کتاب را نمی\u200cآورد\nکتاب را نمی\u200cآورد"
+  translations:
+    en: (He|She) doesn't bring the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.67
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایان آنجا هستند.
+      tokens: [{surface: آشنایان, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: pl-an, surface: یان}], readings: {persian-transcription: āšnāiān}}, {surface: آنجا, lexeme: anja, readings: {
+            persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: آشنایان آنجا هستند
+  translations:
+    en: The acquaintances are there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.68
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایم اینجا است.
+      tokens: [{surface: آشنایم, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: āšnā-yam}, vocalized: آشنایَم}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایم اینجا است
+  translations:
+    en: My acquaintance is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.69
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: متروم اینجا است.
+      tokens: [{surface: متروم, lexemes: [{lexeme: metro, surface: مترو, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: metro-am}, vocalized: مِترُوَم}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: متروم اینجا است
+  translations:
+    en: My metro is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.70
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: بانکم اینجا است.
+      tokens: [{surface: بانکم, lexemes: [{lexeme: bank, surface: بانک, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: bānk-am}, vocalized: بانکَم}, {surface: اینجا, lexeme: inja,
+          readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: بانکم اینجا است
+  translations:
+    en: My bank is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.71
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "تاکسی\u200cام اینجا است."
+      tokens: [{surface: "تاکسی\u200cام", lexemes: [{lexeme: taksi, surface: "تاکسی\u200c", base: true}, {lexeme: poss-1sg, surface: ام}], readings: {persian-transcription: tāksi-am}, vocalized: "تاکسی\u200cاَم"}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "تاکسی\u200cام اینجا است"
+  translations:
+    en: My taxi is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.72
   node: fa.city.directions
   gate: true
   tags:
@@ -1167,16 +1017,119 @@ sentences:
       address: familiar
   forms:
     fa-Arab/standard:
-      text: "تو می\u200cپیچی."
-      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cپیچی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres},
-            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-piči}}]
-      reverse: "تو می\u200cپیچی\nمی\u200cپیچی"
+      text: آشنایت اینجا است.
+      tokens: [{surface: آشنایت, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-2sg, surface: یت}], readings: {persian-transcription: āšnā-yat}, vocalized: آشنایَت}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایت اینجا است
   translations:
-    en: You (turn|are turning).
+    en: Your acquaintance is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.city.82
+- id: s.city.73
+  node: fa.city.directions
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: متروت اینجا است.
+      tokens: [{surface: متروت, lexemes: [{lexeme: metro, surface: مترو, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: metro-at}, vocalized: مِترُوَت}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: متروت اینجا است
+  translations:
+    en: Your metro is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.74
+  node: fa.city.directions
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: بانکت اینجا است.
+      tokens: [{surface: بانکت, lexemes: [{lexeme: bank, surface: بانک, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: bānk-at}, vocalized: بانکَت}, {surface: اینجا, lexeme: inja,
+          readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: بانکت اینجا است
+  translations:
+    en: Your bank is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.75
+  node: fa.city.directions
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تاکسی\u200cات اینجا است."
+      tokens: [{surface: "تاکسی\u200cات", lexemes: [{lexeme: taksi, surface: "تاکسی\u200c", base: true}, {lexeme: poss-2sg, surface: ات}], readings: {persian-transcription: tāksi-at}, vocalized: "تاکسی\u200cاَت"}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "تاکسی\u200cات اینجا است"
+  translations:
+    en: Your taxi is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.76
+  node: fa.city.directions
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو کتاب را نمی\u200cآوری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "نمی\u200cآوری", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: né-mi-āvari},
+          vocalized: "نِمی\u200cآوَری"}]
+      reverse: "تو کتاب را نمی\u200cآوری\nکتاب را نمی\u200cآوری"
+  translations:
+    en: You don't bring the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.77
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او کتاب را می\u200cآورد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cآورد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-āvarad},
+          vocalized: "می\u200cآوَرَد"}]
+      reverse: "او کتاب را می\u200cآورد\nکتاب را می\u200cآورد"
+  translations:
+    en: (He|She) (brings|is bringing) the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.78
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما کتاب را می\u200cآوریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cآوریم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: avardan, surface: آور, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-āvarim},
+          vocalized: "می\u200cآوَریم"}]
+      reverse: "ما کتاب را می\u200cآوریم\nکتاب را می\u200cآوریم"
+  translations:
+    en: We (bring|are bringing) the book.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.79
   node: fa.city.directions
   gate: true
   tags:
@@ -1194,7 +1147,21 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.city.83
+- id: s.city.80
+  node: fa.city.directions
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cپیچیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cپیچیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-pičim}}]
+      reverse: "ما می\u200cپیچیم\nمی\u200cپیچیم"
+  translations:
+    en: We (turn|are turning).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.city.81
   node: fa.city.directions
   gate: true
   forms:

@@ -500,40 +500,20 @@ sentences:
 - id: s.cf08.33
   node: fa.cf08.listen
   gate: true
-  tags:
-  - persons:
-      addressee: sg
-      address: polite
   forms:
     fa-Arab/standard:
-      text: شما پرسیدید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: پرسیدید, lexemes: [{lexeme: pursidan, surface: پرسید, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}],
-          readings: {persian-transcription: porsídid}, vocalized: پُرسیدید}]
+      text: ما ندانستیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: ندانستیم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: danestan, surface: دانست, base: true}, {lexeme: past},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ná-dānestim}, vocalized: نَدانِستیم}]
       reverse: |-
-        شما پرسیدید
-        پرسیدید
+        ما ندانستیم
+        ندانستیم
   translations:
-    en: You asked.
+    en: We didn't know.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
 - id: s.cf08.34
-  node: fa.cf08.listen
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: او ندانست.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: ندانست, lexemes: [{lexeme: neg, surface: ن}, {lexeme: danestan, surface: دانست, base: true}, {lexeme: past}, {lexeme: 3sg.zero}],
-          readings: {persian-transcription: ná-dānest}, vocalized: نَدانِست}]
-      reverse: |-
-        او ندانست
-        ندانست
-  translations:
-    en: (He|She) didn't know.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cf08.35
   node: fa.cf08.listen
   gate: true
   forms:

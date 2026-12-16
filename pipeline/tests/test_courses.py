@@ -79,27 +79,11 @@ EXPECTED_WARNINGS = {
         ("enrich.reading-mismatch", "呢間"),
     },
     "fa": {
-        # Gate targets no gate can test yet (#55): no word the course has takes them on a host its
-        # lessons do not already give them (-ān after ā, the glide y, be-/na- before a vowel, the
-        # present stems of -āndan, -āštan, -dan, -estan, -idan on closed-first). New verbs would;
-        # which ones is the owner's choice.
-        ("gate.missing", "lexeme:pl-an|after.endsIn=.\u0627 (main)"),
-        ("gate.missing", "lexeme:pl-an|after.endsIn=.\u0627 (closed-first)"),
-        ("gate.missing", "rule:fa-glide|y (main)"),
-        ("gate.missing", "rule:fa-glide|y (closed-first)"),
-        ("gate.missing", "rule:fa-prefix-y|be (main)"),
-        ("gate.missing", "rule:fa-prefix-y|be (closed-first)"),
-        ("gate.missing", "rule:fa-prefix-y|na (main)"),
-        ("gate.missing", "rule:fa-prefix-y|na (closed-first)"),
-        ("gate.missing", "rule:fa-present-andan|stem (main)"),
-        ("gate.missing", "rule:fa-present-andan|stem (closed-first)"),
-        ("gate.missing", "rule:fa-present-class|asht (main)"),
-        ("gate.missing", "rule:fa-present-class|asht (closed-first)"),
-        ("gate.missing", "rule:fa-present-class|dan (main)"),
-        ("gate.missing", "rule:fa-present-class|dan (closed-first)"),
+        # The present stem of an -estan verb (#55): the course's are dānestan and tavānestan, which
+        # lessons give it; the others (bāyestan, shāyestan, yārestan: Yousef 2018 section 11.10, the
+        # list in 11.13) are modal, literary or obsolete, no host for an A1 gate.
         ("gate.missing", "rule:fa-present-estan|stem (main)"),
         ("gate.missing", "rule:fa-present-estan|stem (closed-first)"),
-        ("gate.missing", "rule:fa-present-idan|stem (closed-first)"),
     },
     "chg": {
         # For the course's author: yer/yär, yol/yul, suyi/süyi, šahargä/šaharǧa, tizigä.

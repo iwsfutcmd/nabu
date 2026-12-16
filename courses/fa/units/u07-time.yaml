@@ -545,26 +545,12 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: "من اینجا می\u200cمانم."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "می\u200cمانم", lexemes: [{lexeme: mi, surface: "می\u200c"},
-            {lexeme: mandan, surface: مان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-mānam}, vocalized: "می\u200cمانَم"}]
-      reverse: "من اینجا می\u200cمانم\nاینجا می\u200cمانم"
+      text: کلاس مریم اینجا است.
+      tokens: [{surface: کلاس, lexemes: [{lexeme: kelas, base: true}, {lexeme: ezafe}], readings: {persian-transcription: kelās-e}, vocalized: کِلاسِ}, {surface: مریم, lexeme: maryam, readings: {persian-transcription: maryam}},
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کلاس مریم اینجا است
   translations:
-    en: I (stay|am staying) here.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.time.45
-  node: fa.time.plans
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: کلاس سارا آنجا است.
-      tokens: [{surface: کلاس, lexemes: [{lexeme: kelas, base: true}, {lexeme: ezafe}], readings: {persian-transcription: kelās-e}, vocalized: کِلاسِ}, {surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}},
-        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: کلاس سارا آنجا است
-  translations:
-    en: Sara's class is there.
+    en: Maryam's class is here.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft

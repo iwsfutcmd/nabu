@@ -437,20 +437,6 @@ sentences:
 - id: s.cf11.26
   node: fa.cf11.was-written
   gate: true
-  forms:
-    fa-Arab/standard:
-      text: "من نامه را نوشته\u200cام."
-      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "نوشته\u200cام", lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: nevešte-am}}]
-      reverse: "من نامه را نوشته\u200cام\nنامه را نوشته\u200cام"
-  translations:
-    en: I have written the letter.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cf11.27
-  node: fa.cf11.was-written
-  gate: true
   tags:
   - persons:
       addressee: sg
@@ -466,7 +452,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cf11.28
+- id: s.cf11.27
   node: fa.cf11.was-written
   gate: true
   tags:
@@ -484,7 +470,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cf11.30
+- id: s.cf11.28
   node: fa.cf11.was-written
   gate: true
   forms:
@@ -498,39 +484,7 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
-- id: s.cf11.31
-  node: fa.cf11.was-written
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "آن\u200cها نامه را نوشته\u200cاند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}},
-        {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "نوشته\u200cاند", lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}],
-          readings: {persian-transcription: nevešte-and}}]
-      reverse: "آن\u200cها نامه را نوشته\u200cاند"
-  translations:
-    en: They have written the letter.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cf11.32
-  node: fa.cf11.was-written
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: او نامه را نوشته است.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: است, lexemes: [{lexeme: budan, base: true},
-            {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: |-
-        او نامه را نوشته است
-        نامه را نوشته است
-  translations:
-    en: (He|She) has written the letter.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cf11.33
+- id: s.cf11.29
   node: fa.cf11.was-written
   gate: true
   tags:
@@ -545,36 +499,6 @@ sentences:
       reverse: "شما پرسیده\u200cاید\nپرسیده\u200cاید"
   translations:
     en: You have asked.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cf11.34
-  node: fa.cf11.was-written
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: "ما نامه را نوشته\u200cایم."
-      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
-        {surface: "نوشته\u200cایم", lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: nevešte-im}}]
-      reverse: "ما نامه را نوشته\u200cایم\nنامه را نوشته\u200cایم"
-  translations:
-    en: We have written the letter.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cf11.35
-  node: fa.cf11.was-written
-  gate: true
-  forms:
-    fa-Arab/standard:
-      text: او پرسیده است.
-      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پرسیده, lexemes: [{lexeme: pursidan, surface: پرسید, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: porside}},
-        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: |-
-        او پرسیده است
-        پرسیده است
-  translations:
-    en: (He|She) has asked.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft

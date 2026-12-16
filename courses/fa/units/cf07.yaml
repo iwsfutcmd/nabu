@@ -542,28 +542,32 @@ sentences:
   gate: true
   forms:
     fa-Arab/standard:
-      text: "آن\u200cها می\u200cخواهند نامه را بنویسند."
-      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
-              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: نامه,
-          lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: بنویسند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan,
-              surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: bé-nevisand}, vocalized: بِنِویسَند}]
-      reverse: "آن\u200cها می\u200cخواهند نامه را بنویسند"
-  translations:
-    en: They want to write the letter.
-  provenance:
-    author: llm:claude@fa-gates-v1
-    status: draft
-- id: s.cf07.35
-  node: fa.cf07.write
-  gate: true
-  forms:
-    fa-Arab/standard:
       text: "من جعبه\u200cای دارم."
       tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "جعبه\u200cای", lexemes: [{lexeme: jabe, surface: "جعبه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {
             persian-transcription: jaʿbe-i}, vocalized: "جَعبِه\u200cای"}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
       reverse: "من جعبه\u200cای دارم\nجعبه\u200cای دارم"
   translations:
     en: I have a box.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf07.35
+  node: fa.cf07.write
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما کلیدی دارید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کلیدی, lexemes: [{lexeme: kelid, surface: کلید, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: kelid-i}},
+        {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      reverse: |-
+        شما کلیدی دارید
+        کلیدی دارید
+  translations:
+    en: You have a key.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
