@@ -388,6 +388,9 @@ def compose(
                 }
                 asks.append((f, n, ask))
     swapped = cli.batch([a for _, _, a in asks])
+    # An orthography that states no `spell` (sitelen pona: a logograph is lexical) writes a changed
+    # word only as the course writes the same lexemes; a sentence needing another is not composed.
+    spells_orth = profiles[orth].spell is not None if orth in profiles else True
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
     pending: list[
         tuple[FormHeads, int, str, str, list[dict[str, Any]], list[dict[str, Any]], SwapKind]
@@ -406,7 +409,7 @@ def compose(
             changed = [w for w in swap["words"] if w["n"] == n or w["added"] or w["removed"]]
             pending.append((f, n, base, str(swap["lexeme"]), changed, swap["words"], kind))
             for w in changed:
-                for profile in [orth, *latin]:
+                for profile in [orth, *latin] if spells_orth else latin:
                     spells.append(
                         {
                             "op": "spell",
@@ -421,18 +424,27 @@ def compose(
     for f, n, base, lexeme, changed, whole, kind in pending:
         tokens: list[ComposedToken] = []
         differs: list[tuple[str, list[str]]] = []
+        unwritten = False
         for w in changed:
-            got = next(spelled)
-            ways = {str(got["spelling"]), *(str(x["spelling"]) for x in got["alternatives"])}
-            surface = str(got["spelling"])
+            surface: str | None = None
+            ways: set[str] = set()
+            if spells_orth:
+                got = next(spelled)
+                ways = {str(got["spelling"]), *(str(x["spelling"]) for x in got["alternatives"])}
+                surface = str(got["spelling"])
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
             writes = course.get(lexeme_key(w["lexemes"]))
             if writes:
                 (surface, pinned), _ = _cased(writes, f.sites[int(w["n"]) - 1].surface)
                 readings = {**readings, **dict(pinned)}
-                if surface not in ways:
+                if spells_orth and surface not in ways:
                     differs.append((surface, sorted(ways)))
+            if surface is None:
+                unwritten = True
+                continue
             tokens.append(ComposedToken(int(w["n"]), surface, list(w["lexemes"]), readings))
+        if unwritten:
+            continue
         # A word that replaces a capitalized one (a sentence's first word, in a cased script) and
         # that the course never writes capitalized would leave the sentence in the wrong case: no
         # case is changed in code, so no such sentence is composed (uz ism for Kitob, #94).

@@ -55,7 +55,7 @@ describe("composed sentences in chg's bundle", () => {
   });
 
   it("are left out of every course that has not switched them on", () => {
-    for (const id of ["apc", "es", "fa", "tok"]) {
+    for (const id of ["apc", "es", "fa", "sk"]) {
       const course = loadCourse(id);
       expect(course.composed, id).toBeUndefined();
       const out = courseExclusions(course);
@@ -193,6 +193,22 @@ describe("composed sentences in lzh's bundle: a noun each, no phrase merge (#71)
         if (t.kind !== "lexical") continue;
         expect(Object.keys(t.readings ?? {}).sort(), `${c.id} ${t.surface}`).toEqual(["baxter", "jyutping", "pinyin"]);
       }
+    }
+  });
+});
+
+describe("composed sentences in tok's bundle: a noun each, in both orthographies (#89)", () => {
+  const latin = loadCourse("tok", "tok-Latn/standard");
+  const composed = allSentences(latin).flatMap((s) => composedFrom(latin, s.id));
+
+  it("ships lexical swaps alone, each made in sitelen pona too, as the course writes its logographs", () => {
+    expect(composed.length).toBeGreaterThan(200);
+    expect(composed.every((c) => c.swap.kind === "lexical")).toBe(true);
+    const written = new Set(allSentences(latin).flatMap((s) => (s.forms["tok-Qaap/sitelen-pona"]?.text.tokens ?? []).map((t) => t.surface)));
+    for (const c of composed) {
+      const pona = c.forms["tok-Qaap/sitelen-pona"]?.text.tokens ?? [];
+      expect(pona.length, c.id).toBeGreaterThan(0);
+      for (const t of pona) if (t.kind === "lexical") expect(written.has(t.surface), `${c.id} ${t.surface}`).toBe(true);
     }
   });
 });
