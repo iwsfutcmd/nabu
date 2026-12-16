@@ -411,6 +411,149 @@ sentences:
       reverse: "آخر هفته [ما] در خانه می\u200cمانیم\nما آخر هفته در خانه می\u200cمانیم\nآخر هفته [ما] خانه می\u200cمانیم"
   translations:
     en: "(At|On) the weekend we stay [at] home."
+- id: s.time.33
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: الان در مدرسه هستم.
+      tokens: [{surface: الان, lexeme: alan, readings: {persian-transcription: alān}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: مدرسه, lexeme: madrese, readings: {persian-transcription: madrese}},
+        {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: الان در مدرسه هستم
+  translations:
+    en: I am in the school now.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.34
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این کتاب از معلم است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: از, lexeme: az, readings: {persian-transcription: az}},
+        {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این کتاب از معلم است
+  translations:
+    en: This book is from the teacher.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.35
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این دفتر از معلم است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: از, lexeme: az, readings: {persian-transcription: az}},
+        {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این دفتر از معلم است
+  translations:
+    en: This notebook is from the teacher.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.38
+  node: fa.time.plans
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تولدِ تو چندشنبه است؟
+      tokens: [{surface: تولدِ, lexemes: [{lexeme: tavallod, surface: تولدِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: tavallod-e}}, {surface: تو, lexeme: to, readings: {
+            persian-transcription: to}}, {surface: چندشنبه, lexeme: chandshanbe, readings: {persian-transcription: čandšanbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: تولدِ تو چندشنبه است
+  translations:
+    en: What day is your birthday?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.39
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: سه و نیم.
+      tokens: [{surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: نیم, lexeme: nim, readings: {persian-transcription: nim}}]
+      reverse: سه و نیم
+  translations:
+    en: three and a half
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.40
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ساعت هفت و نیم است.
+      tokens: [{surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}, {surface: هفت, lexeme: haft, readings: {persian-transcription: haft}}, {surface: و, lexeme: va, readings: {persian-transcription: va}},
+        {surface: نیم, lexeme: nim, readings: {persian-transcription: nim}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: ساعت هفت و نیم است
+  translations:
+    en: It is half past seven.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.41
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: نیم ساعت.
+      tokens: [{surface: نیم, lexeme: nim, readings: {persian-transcription: nim}}, {surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}]
+      reverse: نیم ساعت
+  translations:
+    en: half an hour
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.42
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ساعت سه و نیم است.
+      tokens: [{surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: و, lexeme: va, readings: {persian-transcription: va}},
+        {surface: نیم, lexeme: nim, readings: {persian-transcription: nim}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: ساعت سه و نیم است
+  translations:
+    en: It is half past three.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.43
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: از اینجا تا مدرسه.
+      tokens: [{surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: تا, lexeme: ta, readings: {persian-transcription: tā}},
+        {surface: مدرسه, lexeme: madrese, readings: {persian-transcription: madrese}}]
+      reverse: از اینجا تا مدرسه
+  translations:
+    en: from here to the school
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.time.44
+  node: fa.time.plans
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: کلاس مریم اینجا است.
+      tokens: [{surface: کلاس, lexemes: [{lexeme: kelas, base: true}, {lexeme: ezafe}], readings: {persian-transcription: kelās-e}, vocalized: کِلاسِ}, {surface: مریم, lexeme: maryam, readings: {persian-transcription: maryam}},
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کلاس مریم اینجا است
+  translations:
+    en: Maryam's class is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 stories:
 - id: fa.story.tomorrow
   node: fa.time.story

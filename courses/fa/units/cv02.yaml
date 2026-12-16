@@ -457,6 +457,828 @@ sentences:
       reverse: "چای (بیاور|بیاورید)"
   translations:
     en: "Bring [some] tea!"
+- id: s.cv02.26
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما در رستوران بودیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: رستوران, lexeme: restoran, readings: {persian-transcription: restorān}},
+        {surface: بودیم, lexemes: [{lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: búdim}}]
+      reverse: |-
+        ما در رستوران بودیم
+        در رستوران بودیم
+  translations:
+    en: We were in the restaurant.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.27
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او چه خورد؟
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: خورد, lexemes: [{lexeme: khordan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: xord}, vocalized: خُورد}]
+      reverse: |-
+        او چه خورد
+        چه خورد
+  translations:
+    en: What did (he|she) eat?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.28
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها چه خریدند؟"
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}},
+        {surface: خریدند, lexemes: [{lexeme: kharidan, surface: خرید, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: xarídand}, vocalized: خَریدَند}]
+      reverse: "آن\u200cها چه خریدند"
+  translations:
+    en: What did they buy?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.29
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: غذا چطور است؟
+      tokens: [{surface: غذا, lexeme: ghaza, readings: {persian-transcription: ġazā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan,
+              base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: غذا چطور است
+  translations:
+    en: How is the food?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.30
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من هیچ\u200cچیز نخریدم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "هیچ\u200cچیز", lexeme: hichchiz, readings: {persian-transcription: hič-čiz}}, {surface: نخریدم, lexemes: [{lexeme: neg,
+              surface: ن}, {lexeme: kharidan, surface: خرید, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: ná-xaridam}, vocalized: نَخَریدَم}]
+      reverse: "من هیچ\u200cچیز نخریدم\nهیچ\u200cچیز نخریدم"
+  translations:
+    en: I didn't buy anything.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.31
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این سیب قرمز است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: سیب, lexeme: sib, readings: {persian-transcription: sib}}, {surface: قرمز, lexeme: ghermez, readings: {persian-transcription: qermez}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این سیب قرمز است
+  translations:
+    en: This apple is red.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.32
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "نه چای می\u200cخورم نه قهوه."
+      tokens: [{surface: نه, lexeme: na.conj, vocalized: نَه, readings: {persian-transcription: na}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: "می\u200cخورم", lexemes: [
+            {lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xoram}}, {surface: نه, lexeme: na.conj,
+          vocalized: نَه, readings: {persian-transcription: na}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}]
+      reverse: "نه چای می\u200cخورم نه قهوه"
+  translations:
+    en: I drink neither tea nor coffee.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.33
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "نه سیب می\u200cخواهم نه پرتقال."
+      tokens: [{surface: نه, lexeme: na.conj, vocalized: نَه, readings: {persian-transcription: na}}, {surface: سیب, lexeme: sib, readings: {persian-transcription: sib}}, {surface: "می\u200cخواهم", lexemes: [
+            {lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: نه, lexeme: na.conj,
+          vocalized: نَه, readings: {persian-transcription: na}}, {surface: پرتقال, lexeme: porteghal, readings: {persian-transcription: porteqāl}}]
+      reverse: "نه سیب می\u200cخواهم نه پرتقال"
+  translations:
+    en: I want neither an apple nor an orange.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.34
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: چای و آب.
+      tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: آب, lexeme: ab, readings: {persian-transcription: āb}}]
+      reverse: چای و آب
+  translations:
+    en: tea and water
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.35
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: سیب و پرتقال.
+      tokens: [{surface: سیب, lexeme: sib, readings: {persian-transcription: sib}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: پرتقال, lexeme: porteghal, readings: {persian-transcription: porteqāl}}]
+      reverse: سیب و پرتقال
+  translations:
+    en: apples and oranges
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.36
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: نان یا برنج؟
+      tokens: [{surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: برنج, lexeme: berenj, readings: {persian-transcription: berenj}}]
+      reverse: نان یا برنج
+  translations:
+    en: Bread or rice?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.37
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما نان خورده\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: "خورده\u200cایم", lexemes: [{lexeme: khordan, surface: خورد,
+              base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: xorde-im}, vocalized: "خُوردِه\u200cایم"}]
+      reverse: "ما نان خورده\u200cایم\nنان خورده\u200cایم"
+  translations:
+    en: We have eaten bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.38
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من میوه خریده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: "خریده\u200cام", lexemes: [{lexeme: kharidan,
+              surface: خرید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: xaride-am}, vocalized: "خَریدِه\u200cاَم"}]
+      reverse: "من میوه خریده\u200cام\nمیوه خریده\u200cام"
+  translations:
+    en: I have bought fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.39
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من نان خورده\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: "خورده\u200cام", lexemes: [{lexeme: khordan,
+              surface: خورد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: xorde-am}}]
+      reverse: "من نان خورده\u200cام\nنان خورده\u200cام"
+  translations:
+    en: I have eaten bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.40
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما نان خورده\u200cاید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: "خورده\u200cاید", lexemes: [{lexeme: khordan,
+              surface: خورد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: xorde-id}, vocalized: "خُوردِه\u200cاید"}]
+      reverse: "شما نان خورده\u200cاید\nنان خورده\u200cاید"
+  translations:
+    en: You have eaten bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.41
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو میوه خریده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: "خریده\u200cای", lexemes: [{lexeme: kharidan,
+              surface: خرید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: xaride-i}, vocalized: "خَریدِه\u200cای"}]
+      reverse: "تو میوه خریده\u200cای\nمیوه خریده\u200cای"
+  translations:
+    en: You have bought fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.42
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو نان خورده\u200cای."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: "خورده\u200cای", lexemes: [{lexeme: khordan, surface: خورد,
+              base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2sg, surface: ای}], readings: {persian-transcription: xorde-i}}]
+      reverse: "تو نان خورده\u200cای\nنان خورده\u200cای"
+  translations:
+    en: You have eaten bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.43
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها میوه خریده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}},
+        {surface: "خریده\u200cاند", lexemes: [{lexeme: kharidan, surface: خرید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: xaride-and}, vocalized: "خَریدِه\u200cاَند"}]
+      reverse: "آن\u200cها میوه خریده\u200cاند"
+  translations:
+    en: They have bought fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.44
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها نان خورده\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}},
+        {surface: "خورده\u200cاند", lexemes: [{lexeme: khordan, surface: خورد, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: xorde-and}, vocalized: "خُوردِه\u200cاَند"}]
+      reverse: "آن\u200cها نان خورده\u200cاند"
+  translations:
+    en: They have eaten bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.45
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "قهوه\u200cمان آنجا است."
+      tokens: [{surface: "قهوه\u200cمان", lexemes: [{lexeme: ghahve, surface: "قهوه\u200c", base: true}, {lexeme: poss-1pl, surface: مان}], readings: {persian-transcription: qahve-mān}, vocalized: "قَهوِه\u200cمان"},
+        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "قهوه\u200cمان آنجا است"
+  translations:
+    en: Our coffee is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.46
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آبمان آنجا است.
+      tokens: [{surface: آبمان, lexemes: [{lexeme: ab, surface: آب, base: true}, {lexeme: poss-1pl, surface: مان}], readings: {persian-transcription: āb-emān}, vocalized: آبِمان}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آبمان آنجا است
+  translations:
+    en: Our water is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.47
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: غذایم اینجا است.
+      tokens: [{surface: غذایم, lexemes: [{lexeme: ghaza, surface: غذا, base: true}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: ġazā-yam}}, {surface: اینجا, lexeme: inja, readings: {
+            persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: غذایم اینجا است
+  translations:
+    en: My food is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.48
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آبم آنجا است.
+      tokens: [{surface: آبم, lexemes: [{lexeme: ab, surface: آب, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: āb-am}, vocalized: آبَم}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آبم آنجا است
+  translations:
+    en: My water is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.49
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: چایم آنجا است.
+      tokens: [{surface: چایم, lexemes: [{lexeme: chay, surface: چای, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: čāy-am}, vocalized: چایَم}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: چایم آنجا است
+  translations:
+    en: My tea is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.50
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: غذایتان اینجا است.
+      tokens: [{surface: غذایتان, lexemes: [{lexeme: ghaza, surface: غذا, base: true}, {lexeme: poss-2pl, surface: یتان}], readings: {persian-transcription: ġazā-yetān}, vocalized: غَذایِتان}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: غذایتان اینجا است
+  translations:
+    en: Your food is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.51
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "قهوه\u200cتان آنجا است."
+      tokens: [{surface: "قهوه\u200cتان", lexemes: [{lexeme: ghahve, surface: "قهوه\u200c", base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: qahve-tān}, vocalized: "قَهوِه\u200cتان"},
+        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "قهوه\u200cتان آنجا است"
+  translations:
+    en: Your coffee is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.52
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: آبتان آنجا است.
+      tokens: [{surface: آبتان, lexemes: [{lexeme: ab, surface: آب, base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: āb-etān}, vocalized: آبِتان}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آبتان آنجا است
+  translations:
+    en: Your water is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.53
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: آبت آنجا است.
+      tokens: [{surface: آبت, lexemes: [{lexeme: ab, surface: آب, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: āb-at}, vocalized: آبَت}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آبت آنجا است
+  translations:
+    en: Your water is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.54
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: چایت آنجا است.
+      tokens: [{surface: چایت, lexemes: [{lexeme: chay, surface: چای, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: čāy-at}, vocalized: چایَت}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: چایت آنجا است
+  translations:
+    en: Your tea is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.55
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "قهوه\u200cشان آنجا است."
+      tokens: [{surface: "قهوه\u200cشان", lexemes: [{lexeme: ghahve, surface: "قهوه\u200c", base: true}, {lexeme: poss-3pl, surface: شان}], readings: {persian-transcription: qahve-šān}, vocalized: "قَهوِه\u200cشان"},
+        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "قهوه\u200cشان آنجا است"
+  translations:
+    en: Their coffee is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.56
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آبشان آنجا است.
+      tokens: [{surface: آبشان, lexemes: [{lexeme: ab, surface: آب, base: true}, {lexeme: poss-3pl, surface: شان}], readings: {persian-transcription: āb-ešān}, vocalized: آبِشان}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آبشان آنجا است
+  translations:
+    en: Their water is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.57
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: غذایش اینجا است.
+      tokens: [{surface: غذایش, lexemes: [{lexeme: ghaza, surface: غذا, base: true}, {lexeme: poss-3sg, surface: یش}], readings: {persian-transcription: ġazā-yaš}, vocalized: غَذایَش}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: غذایش اینجا است
+  translations:
+    en: (His|Her) food is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.58
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آبش آنجا است.
+      tokens: [{surface: آبش, lexemes: [{lexeme: ab, surface: آب, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: āb-aš}, vocalized: آبَش}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آبش آنجا است
+  translations:
+    en: (His|Her) water is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.59
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: چایش آنجا است.
+      tokens: [{surface: چایش, lexemes: [{lexeme: chay, surface: چای, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: čāy-aš}, vocalized: چایَش}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: چایش آنجا است
+  translations:
+    en: (His|Her) tea is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.60
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم نان بخوریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: بخوریم, lexemes: [{lexeme: subj, surface: ب},
+            {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-xorim}, vocalized: بِخُوریم}]
+      reverse: "ما می\u200cخواهیم نان بخوریم"
+  translations:
+    en: We want to eat bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.61
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cخواهند میوه بخرند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: میوه,
+          lexeme: mive, readings: {persian-transcription: mive}}, {surface: بخرند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}],
+          readings: {persian-transcription: bé-xarand}, vocalized: بِخَرَند}]
+      reverse: "آن\u200cها می\u200cخواهند میوه بخرند"
+  translations:
+    en: They want to buy fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.62
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او میوه خریده است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: خریده, lexemes: [{lexeme: kharidan, surface: خرید,
+              base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: xaride}, vocalized: خَریدِه}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: |-
+        او میوه خریده است
+        میوه خریده است
+  translations:
+    en: (He|She) has bought fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.63
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او نان خورده است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: خورده, lexemes: [{lexeme: khordan, surface: خورد,
+              base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: xorde}, vocalized: خُوردِه}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: |-
+        او نان خورده است
+        نان خورده است
+  translations:
+    en: (He|She) has eaten bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.64
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو چای خواستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: خواستی, lexemes: [{lexeme: khastan, surface: خواست,
+              base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: xā́sti}}]
+      reverse: |-
+        تو چای خواستی
+        چای خواستی
+  translations:
+    en: You wanted tea.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.65
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او چای خواست.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: خواست, lexemes: [{lexeme: khastan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: xāst}}]
+      reverse: |-
+        او چای خواست
+        چای خواست
+  translations:
+    en: (He|She) wanted tea.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.66
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما نان می\u200cخورید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: "می\u200cخورید", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xorid}}]
+      reverse: "شما نان می\u200cخورید\nنان می\u200cخورید"
+  translations:
+    en: You (eat|are eating) bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.67
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من میوه می\u200cخرم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: "می\u200cخرم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xaram}}]
+      reverse: "من میوه می\u200cخرم\nمیوه می\u200cخرم"
+  translations:
+    en: I (buy|am buying) fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.68
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cخواهند نان بخورند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cخواهند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāhand}, vocalized: "می\u200cخواهَند"}, {surface: نان,
+          lexeme: nan, readings: {persian-transcription: nān}}, {surface: بخورند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}],
+          readings: {persian-transcription: bé-xorand}, vocalized: بِخُورَند}]
+      reverse: "آن\u200cها می\u200cخواهند نان بخورند"
+  translations:
+    en: They want to eat bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.69
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cخواهی میوه بخری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: بخری, lexemes: [{lexeme: subj, surface: ب},
+            {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-xari}}]
+      reverse: "تو می\u200cخواهی میوه بخری"
+  translations:
+    en: You want to buy fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.70
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او میوه می\u200cخرد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: "می\u200cخرد", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xarad}, vocalized: "می\u200cخَرَد"}]
+      reverse: "او میوه می\u200cخرد\nمیوه می\u200cخرد"
+  translations:
+    en: (He|She) (buys|is buying) fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.71
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم میوه بخریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: بخریم, lexemes: [{lexeme: subj, surface: ب},
+            {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-xarim}, vocalized: بِخَریم}]
+      reverse: "ما می\u200cخواهیم میوه بخریم"
+  translations:
+    en: We want to buy fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.72
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما میوه می\u200cخرید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: "می\u200cخرید", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xarid}, vocalized: "می\u200cخَرید"}]
+      reverse: "شما میوه می\u200cخرید\nمیوه می\u200cخرید"
+  translations:
+    en: You (buy|are buying) fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.73
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما میوه می\u200cخریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: "می\u200cخریم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xarim}}]
+      reverse: "ما میوه می\u200cخریم\nمیوه می\u200cخریم"
+  translations:
+    en: We (buy|are buying) fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.74
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو نان می\u200cخوری."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: "می\u200cخوری", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xori}}]
+      reverse: "تو نان می\u200cخوری\nنان می\u200cخوری"
+  translations:
+    en: You (eat|are eating) bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.75
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها میوه می\u200cخرند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}},
+        {surface: "می\u200cخرند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xarand},
+          vocalized: "می\u200cخَرَند"}]
+      reverse: "آن\u200cها میوه می\u200cخرند"
+  translations:
+    en: They (buy|are buying) fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.76
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او میوه خرید.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: خرید, lexemes: [{lexeme: kharidan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: xarid}}]
+      reverse: |-
+        او میوه خرید
+        میوه خرید
+  translations:
+    en: (He|She) bought fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.77
+  node: fa.cv02.restaurant
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما نان می\u200cخوریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: "می\u200cخوریم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xorim}}]
+      reverse: "ما نان می\u200cخوریم\nنان می\u200cخوریم"
+  translations:
+    en: We (eat|are eating) bread.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv02.78
+  node: fa.cv02.restaurant
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "شما می\u200cخواهید میوه بخرید."
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: بخرید, lexemes: [{lexeme: subj, surface: ب},
+            {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-xarid}}]
+      reverse: "شما می\u200cخواهید میوه بخرید"
+  translations:
+    en: You want to buy fruit.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 stories:
 - id: fa.story.cv02
   node: fa.cv02.story

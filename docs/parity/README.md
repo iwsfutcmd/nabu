@@ -276,6 +276,26 @@ Yousef p. 178); docs/rules/fa-phrases.md and 36 vectors from packages/core/scrip
 - Read `nabu compose` by base lexeme (`awk` on the swap lines, `uniq -c`): a word swapped far more than its share
   (کار, دوست) is the sign of a phrase.
 
+**G, fa (#55, 2026-12-16).** gate sentences 0 → 1,157, `llm:claude@fa-gates-v1`, REVIEW, from a generator in the
+library (`nabu/notes/fa/gates`). Four general fixes to the builder (tests in tests/test_gate_builder.py):
+- A lexeme that merges before its base (`on.at: before`: mi-, na-, be-) is put before it whatever its place in the spec
+  (`sided`): core reads which side a lexeme stands on off the list's order.
+- A copied token drops the relations its sentence stated (`n`, `head`, `rel`): they name that sentence's words.
+- Readings are keyed by scheme, and a scheme no one types is spelled by its `latin` orthography where that states
+  `spell` (fa's transcription, as `nabu readings` pins it); yue and lzh name layers by their scheme, so nothing moved.
+- A built token pins `vocalized` where the course keeps a vocalization file: the file marks a word as lessons write
+  it, so an ezafe on a word no lesson gives one (علی کوچک) failed the token check (عَلیِ, never عَلی).
+- The profile's `writing` writes ? , ; as ؟ ، ؛.
+- A target needs a host its lessons do not already give it. Where the course had none, words were added (the owner,
+  2026-12-16), each taught in the past or the singular on both tracks (u10, cv08), its gates asking the form it
+  hosts: رسیدن and پرسیدن (-idan), شایستن (-estan), رساندن (-āndan), کاشتن (-āštan), پژمردن (-dan), فرمودن (the
+  glide y), آموختن (be-, na- before ā), راهنما (-yān), with گل beside them. Each entry says why it is there (REVIEW).
+- The -estan stem has شایستن (to befit), literary but Yousef's "normal verb" (section 11.10.3, the owner: a
+  literary verb will do to show the pattern): taught as شایست, asked as می‌شاید، نمی‌شاید. fa builds with no warning.
+- Same text, any track, is `gate.seen`: a second track's gates need sentences of their own, not main's copied.
+- A gate is placed only where its track's lessons write every allomorph and branch it takes, else dropped in silence;
+  and a word untaught on a track (لطفاً on closed-first) refuses the line.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

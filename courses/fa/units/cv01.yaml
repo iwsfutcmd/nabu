@@ -501,6 +501,968 @@ sentences:
       reverse: "آشنایان ما در تهران هستند\nآشنایانمان در تهران هستند\nآشنا\u200cهای ما در تهران هستند"
   translations:
     en: "Our acquaintances are in Tehran."
+- id: s.cv01.25
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آیا او دانشجو است؟
+      tokens: [{surface: آیا, lexeme: aya, readings: {persian-transcription: āyā}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        آیا او دانشجو است
+        آیا دانشجو است
+  translations:
+    en: Is (he|she) a student?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.26
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من کلید را به علی دادم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: دادم, lexemes: [{lexeme: dadan, surface: داد, base: true},
+            {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́dam}}]
+      reverse: |-
+        من کلید را به علی دادم
+        کلید را به علی دادم
+  translations:
+    en: I gave the key to Ali.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.27
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من جعبه را به علی دادم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: دادم, lexemes: [{lexeme: dadan, surface: داد, base: true},
+            {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́dam}}]
+      reverse: |-
+        من جعبه را به علی دادم
+        جعبه را به علی دادم
+  translations:
+    en: I gave the box to Ali.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.28
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: پدر هم در خانه است.
+      tokens: [{surface: پدر, lexeme: pedar, readings: {persian-transcription: pedar}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}},
+        {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: پدر هم در خانه است
+  translations:
+    en: Father is at home too.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.29
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ایشان دانشجو هستند.
+      tokens: [{surface: ایشان, lexeme: ishan, readings: {persian-transcription: išān}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستند, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: |-
+        ایشان دانشجو هستند
+        دانشجو هستند
+  translations:
+    en: They are students.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.30
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: همه اینجا هستند جز دانشجو.
+      tokens: [{surface: همه, lexeme: hame, readings: {persian-transcription: hame}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}, {surface: جز, lexeme: joz, readings: {persian-transcription: joz}}, {surface: دانشجو,
+          lexeme: daneshju, readings: {persian-transcription: dānešju}}]
+      reverse: همه اینجا هستند جز دانشجو
+  translations:
+    en: Everyone is here except the student.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.31
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: خودت اینجا هستی.
+      tokens: [{surface: خودت, lexemes: [{lexeme: khod, surface: خود, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: xod-at}, vocalized: خُودَت}, {surface: اینجا, lexeme: inja,
+          readings: {persian-transcription: injā}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: خودت اینجا هستی
+  translations:
+    en: You yourself are here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.32
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما ایرانی هستیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: ایرانی, lexeme: irani, readings: {persian-transcription: irāni}}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست,
+              base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: hástim}}]
+      reverse: |-
+        ما ایرانی هستیم
+        ایرانی هستیم
+  translations:
+    en: We are Iranian.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.33
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من در خانه هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}},
+        {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: |-
+        من در خانه هستم
+        در خانه هستم
+  translations:
+    en: I am at home.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.34
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این خانه مثلِ آن خانه است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}}, {surface: مثلِ, lexemes: [{lexeme: mesl, surface: مثلِ,
+              base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mesl-e}}, {surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: خانه, lexeme: khane, readings: {
+            persian-transcription: xāne}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این خانه مثلِ آن خانه است
+  translations:
+    en: This house is like that house.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.35
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: علی مثلِ رضا است.
+      tokens: [{surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: مثلِ, lexemes: [{lexeme: mesl, surface: مثلِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mesl-e}},
+        {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: علی مثلِ رضا است
+  translations:
+    en: Ali is like Reza.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.36
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: نه علی اینجاست نه رضا.
+      tokens: [{surface: نه, lexeme: na.conj, vocalized: نَه, readings: {persian-transcription: na}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: اینجاست, lexemes: [
+            {lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}, {surface: نه, lexeme: na.conj, vocalized: نَه, readings: {persian-transcription: na}},
+        {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}]
+      reverse: نه علی اینجاست نه رضا
+  translations:
+    en: Neither Ali nor Reza is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.37
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: شاید او در خانه است.
+      tokens: [{surface: شاید, lexeme: shayad, readings: {persian-transcription: šāyad}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}},
+        {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        شاید او در خانه است
+        شاید در خانه است
+  translations:
+    en: Maybe (he|she) is at home.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.38
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو ایرانی هستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: ایرانی, lexeme: irani, readings: {persian-transcription: irāni}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست,
+              base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        تو ایرانی هستی
+        ایرانی هستی
+  translations:
+    en: You are Iranian.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.39
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: پدر و مادر در خانه هستند.
+      tokens: [{surface: پدر, lexeme: pedar, readings: {persian-transcription: pedar}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: مادر, lexeme: madar, readings: {persian-transcription: mādar},
+          vocalized: مادَر}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}}, {surface: هستند, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: پدر و مادر در خانه هستند
+  translations:
+    en: Father and mother are at home.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.40
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما به رضا زنگ می\u200cزنیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}},
+        {surface: زنگ, lexeme: zang, readings: {persian-transcription: zang}}, {surface: "می\u200cزنیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: zadan, surface: زن, base: true}, {lexeme: pres}, {lexeme: 1pl,
+              surface: یم}], readings: {persian-transcription: mí-zanim}, vocalized: "می\u200cزَنیم"}]
+      reverse: "ما به رضا زنگ می\u200cزنیم\nبه رضا زنگ می\u200cزنیم"
+  translations:
+    en: We (call|are calling) Reza.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.41
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: رضای کوچک آنجا است.
+      tokens: [{surface: رضای, lexemes: [{lexeme: reza, surface: رضا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: rezā-ye}, vocalized: رِضای}, {surface: کوچک, lexeme: kuchak,
+          readings: {persian-transcription: kučak}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: رضای کوچک آنجا است
+  translations:
+    en: Little Reza is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.42
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنای کاوه آنجا است.
+      tokens: [{surface: آشنای, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: āšnā-ye}}, {surface: کاوه, lexeme: kaveh, readings: {
+            persian-transcription: kāve}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: آشنای کاوه آنجا است
+  translations:
+    en: Kaveh's acquaintance is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.43
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دانشجوی کاوه آنجا است.
+      tokens: [{surface: دانشجوی, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: dānešju-ye}, vocalized: دانِشجوی}, {surface: کاوه,
+          lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دانشجوی کاوه آنجا است
+  translations:
+    en: Kaveh's student is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.44
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: کاوهٔ کوچک آنجا است.
+      tokens: [{surface: کاوهٔ, lexemes: [{lexeme: kaveh, base: true}, {lexeme: ezafe}], readings: {persian-transcription: kāve-ye}, vocalized: کاوِهٔ}, {surface: کوچک, lexeme: kuchak, readings: {persian-transcription: kučak}},
+        {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کاوهٔ کوچک آنجا است
+  translations:
+    en: Little Kaveh is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.45
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: برادرِ علی آنجا است.
+      tokens: [{surface: برادرِ, lexemes: [{lexeme: baradar, surface: برادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: barādar-e}}, {surface: علی, lexeme: ali, readings: {
+            persian-transcription: ʿali}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}],
+          readings: {persian-transcription: ast}}]
+      reverse: برادرِ علی آنجا است
+  translations:
+    en: Ali's brother is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.46
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: شما صدایی دارید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: صدایی, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: sedā-yi},
+          vocalized: صِدایی}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      reverse: |-
+        شما صدایی دارید
+        صدایی دارید
+  translations:
+    en: You have a voice.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.47
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cای اینجا است."
+      tokens: [{surface: "بچه\u200cای", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: bačče-i}, vocalized: "بَچِّه\u200cای"}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "بچه\u200cای اینجا است"
+  translations:
+    en: A child is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.48
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من خانه\u200cای دارم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "خانه\u200cای", lexemes: [{lexeme: khane, surface: "خانه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {
+            persian-transcription: xāne-i}}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: "من خانه\u200cای دارم\nخانه\u200cای دارم"
+  translations:
+    en: I have a house.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.49
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما خانواده\u200cای داریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "خانواده\u200cای", lexemes: [{lexeme: khanevade, surface: "خانواده\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {
+            persian-transcription: xānevāde-i}, vocalized: "خانِوادِه\u200cای"}, {surface: داریم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {
+            persian-transcription: dā́rim}}]
+      reverse: "ما خانواده\u200cای داریم\nخانواده\u200cای داریم"
+  translations:
+    en: We have a family.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.50
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دختری آنجا است.
+      tokens: [{surface: دختری, lexemes: [{lexeme: dokhtar, surface: دختر, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: doxtar-i}, vocalized: دُختَری}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دختری آنجا است
+  translations:
+    en: A girl is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.51
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دوستی اینجا است.
+      tokens: [{surface: دوستی, lexemes: [{lexeme: doost, surface: دوست, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: dust-i}}, {surface: اینجا, lexeme: inja, readings: {
+            persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دوستی اینجا است
+  translations:
+    en: A friend is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.52
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آقایان آنجا هستند.
+      tokens: [{surface: آقایان, lexemes: [{lexeme: agha, surface: آقا, base: true}, {lexeme: pl-an, surface: یان}], readings: {persian-transcription: āqāiān}}, {surface: آنجا, lexeme: anja, readings: {
+            persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: آقایان آنجا هستند
+  translations:
+    en: The gentlemen are there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.53
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایان اینجا هستند.
+      tokens: [{surface: آشنایان, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: pl-an, surface: یان}], readings: {persian-transcription: āšnāiān}}, {surface: اینجا, lexeme: inja, readings: {
+            persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: آشنایان اینجا هستند
+  translations:
+    en: The acquaintances are here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.54
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دانشجوان آنجا هستند.
+      tokens: [{surface: دانشجوان, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: pl-an, surface: ان}], readings: {persian-transcription: dānešjuān}, vocalized: دانِشجوان}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: دانشجوان آنجا هستند
+  translations:
+    en: The students are there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.55
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: برادران آنجا هستند.
+      tokens: [{surface: برادران, lexemes: [{lexeme: baradar, surface: برادر, base: true}, {lexeme: pl-an, surface: ان}], readings: {persian-transcription: barādarān}, vocalized: بَرادَران}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: برادران آنجا هستند
+  translations:
+    en: The brothers are there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.56
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دختران اینجا هستند.
+      tokens: [{surface: دختران, lexemes: [{lexeme: dokhtar, surface: دختر, base: true}, {lexeme: pl-an, surface: ان}], readings: {persian-transcription: doxtarān}}, {surface: اینجا, lexeme: inja, readings: {
+            persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: دختران اینجا هستند
+  translations:
+    en: The girls are here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.57
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دوستان آنجا هستند.
+      tokens: [{surface: دوستان, lexemes: [{lexeme: doost, surface: دوست, base: true}, {lexeme: pl-an, surface: ان}], readings: {persian-transcription: dustān}}, {surface: آنجا, lexeme: anja, readings: {
+            persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: دوستان آنجا هستند
+  translations:
+    en: The friends are there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.58
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: خواهران اینجا هستند.
+      tokens: [{surface: خواهران, lexemes: [{lexeme: khahar, surface: خواهر, base: true}, {lexeme: pl-an, surface: ان}], readings: {persian-transcription: xāharān}, vocalized: خواهَران}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: خواهران اینجا هستند
+  translations:
+    en: The sisters are here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.59
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: خانمان آنجا هستند.
+      tokens: [{surface: خانمان, lexemes: [{lexeme: khanom, surface: خانم, base: true}, {lexeme: pl-an, surface: ان}], readings: {persian-transcription: xānomān}, vocalized: خانُمان}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: خانمان آنجا هستند
+  translations:
+    en: The ladies are there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.60
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایمان آنجا است.
+      tokens: [{surface: آشنایمان, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-1pl, surface: یمان}], readings: {persian-transcription: āšnā-yemān}, vocalized: آشنایِمان}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایمان آنجا است
+  translations:
+    en: Our acquaintance is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.61
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: صدایمان اینجا است.
+      tokens: [{surface: صدایمان, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: poss-1pl, surface: یمان}], readings: {persian-transcription: sedā-yemān}, vocalized: صِدایِمان}, {surface: اینجا,
+          lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: صدایمان اینجا است
+  translations:
+    en: Our voice is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.62
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cمان اینجا است."
+      tokens: [{surface: "بچه\u200cمان", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: poss-1pl, surface: مان}], readings: {persian-transcription: bačče-mān}, vocalized: "بَچِّه\u200cمان"}, {
+          surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "بچه\u200cمان اینجا است"
+  translations:
+    en: Our child is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.63
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: عکسمان آنجا است.
+      tokens: [{surface: عکسمان, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: poss-1pl, surface: مان}], readings: {persian-transcription: ʿaks-emān}, vocalized: عَکسِمان}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: عکسمان آنجا است
+  translations:
+    en: Our photo is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.64
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایم آنجا است.
+      tokens: [{surface: آشنایم, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: āšnā-yam}, vocalized: آشنایَم}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایم آنجا است
+  translations:
+    en: My acquaintance is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.65
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دانشجویم اینجا است.
+      tokens: [{surface: دانشجویم, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: dānešju-yam}}, {surface: اینجا, lexeme: inja,
+          readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دانشجویم اینجا است
+  translations:
+    en: My student is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.66
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: عکسم آنجا است.
+      tokens: [{surface: عکسم, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: ʿaks-am}, vocalized: عَکسَم}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: عکسم آنجا است
+  translations:
+    en: My photo is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.67
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: آشنایتان آنجا است.
+      tokens: [{surface: آشنایتان, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-2pl, surface: یتان}], readings: {persian-transcription: āšnā-yetān}, vocalized: آشنایِتان}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایتان آنجا است
+  translations:
+    en: Your acquaintance is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.68
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: دانشجویتان اینجا است.
+      tokens: [{surface: دانشجویتان, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: poss-2pl, surface: یتان}], readings: {persian-transcription: dānešju-yetān}, vocalized: دانِشجویِتان},
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دانشجویتان اینجا است
+  translations:
+    en: Your student is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.69
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cتان اینجا است."
+      tokens: [{surface: "بچه\u200cتان", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: bačče-tān}, vocalized: "بَچِّه\u200cتان"}, {
+          surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "بچه\u200cتان اینجا است"
+  translations:
+    en: Your child is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.70
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    fa-Arab/standard:
+      text: عکستان آنجا است.
+      tokens: [{surface: عکستان, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: ʿaks-etān}, vocalized: عَکسِتان}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: عکستان آنجا است
+  translations:
+    en: Your photo is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.71
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: آشنایت آنجا است.
+      tokens: [{surface: آشنایت, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-2sg, surface: یت}], readings: {persian-transcription: āšnā-yat}, vocalized: آشنایَت}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایت آنجا است
+  translations:
+    en: Your acquaintance is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.72
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: دانشجویت اینجا است.
+      tokens: [{surface: دانشجویت, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: poss-2sg, surface: یت}], readings: {persian-transcription: dānešju-yat}}, {surface: اینجا, lexeme: inja,
+          readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دانشجویت اینجا است
+  translations:
+    en: Your student is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.73
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: عکست آنجا است.
+      tokens: [{surface: عکست, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: ʿaks-at}, vocalized: عَکسَت}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: عکست آنجا است
+  translations:
+    en: Your photo is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.74
+  node: fa.cv01.mr
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: برادرت آنجا است.
+      tokens: [{surface: برادرت, lexemes: [{lexeme: baradar, surface: برادر, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: barādar-at}, vocalized: بَرادَرَت}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: برادرت آنجا است
+  translations:
+    en: Your brother is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.75
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایشان آنجا است.
+      tokens: [{surface: آشنایشان, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-3pl, surface: یشان}], readings: {persian-transcription: āšnā-yešān}, vocalized: آشنایِشان}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایشان آنجا است
+  translations:
+    en: Their acquaintance is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.76
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دانشجویشان اینجا است.
+      tokens: [{surface: دانشجویشان, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: poss-3pl, surface: یشان}], readings: {persian-transcription: dānešju-yešān}, vocalized: دانِشجویِشان},
+        {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دانشجویشان اینجا است
+  translations:
+    en: Their student is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.77
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cشان اینجا است."
+      tokens: [{surface: "بچه\u200cشان", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: poss-3pl, surface: شان}], readings: {persian-transcription: bačče-šān}, vocalized: "بَچِّه\u200cشان"}, {
+          surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "بچه\u200cشان اینجا است"
+  translations:
+    en: Their child is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.78
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: عکسشان آنجا است.
+      tokens: [{surface: عکسشان, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: poss-3pl, surface: شان}], readings: {persian-transcription: ʿaks-ešān}, vocalized: عَکسِشان}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: عکسشان آنجا است
+  translations:
+    en: Their photo is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.79
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آشنایش آنجا است.
+      tokens: [{surface: آشنایش, lexemes: [{lexeme: ashna, surface: آشنا, base: true}, {lexeme: poss-3sg, surface: یش}], readings: {persian-transcription: āšnā-yaš}, vocalized: آشنایَش}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشنایش آنجا است
+  translations:
+    en: (His|Her) acquaintance is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.80
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: دانشجویش اینجا است.
+      tokens: [{surface: دانشجویش, lexemes: [{lexeme: daneshju, surface: دانشجو, base: true}, {lexeme: poss-3sg, surface: یش}], readings: {persian-transcription: dānešju-yaš}, vocalized: دانِشجویَش}, {
+          surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دانشجویش اینجا است
+  translations:
+    en: (His|Her) student is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.81
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: عکسش آنجا است.
+      tokens: [{surface: عکسش, lexemes: [{lexeme: aks, surface: عکس, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: ʿaks-aš}, vocalized: عَکسَش}, {surface: آنجا, lexeme: anja,
+          readings: {persian-transcription: ānjā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: عکسش آنجا است
+  translations:
+    en: (His|Her) photo is there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.82
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "ما خانه\u200cای داریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "خانه\u200cای", lexemes: [{lexeme: khane, surface: "خانه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {
+            persian-transcription: xāne-i}}, {surface: داریم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: dā́rim}}]
+      reverse: "ما خانه\u200cای داریم\nخانه\u200cای داریم"
+  translations:
+    en: We have a house.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.83
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما اسمی داریم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: اسمی, lexemes: [{lexeme: esm, surface: اسم, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: esm-i},
+          vocalized: اِسمی}, {surface: داریم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: dā́rim}}]
+      reverse: |-
+        ما اسمی داریم
+        اسمی داریم
+  translations:
+    en: We have a name.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.84
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من صدایی دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: صدایی, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: indef, surface: یی}], readings: {persian-transcription: sedā-yi},
+          vocalized: صِدایی}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من صدایی دارم
+        صدایی دارم
+  translations:
+    en: I have a voice.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.85
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها اسمی دارند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: اسمی, lexemes: [{lexeme: esm, surface: اسم,
+              base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: esm-i}, vocalized: اِسمی}, {surface: دارند, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres},
+            {lexeme: 3pl, surface: ند}], readings: {persian-transcription: dā́rand}}]
+      reverse: "آن\u200cها اسمی دارند"
+  translations:
+    en: They have a name.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.86
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "برادر\u200cها آنجا هستند."
+      tokens: [{surface: "برادر\u200cها", lexemes: [{lexeme: baradar, surface: "برادر\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: barādar-hā}, vocalized: "بَرادَر\u200cها"}, {surface: آنجا,
+          lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "برادر\u200cها آنجا هستند"
+  translations:
+    en: The brothers are there.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv01.87
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "این بزرگ\u200cترین خانه است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: "بزرگ\u200cترین", lexemes: [{lexeme: bozorg, surface: "بزرگ\u200c", base: true}, {lexeme: sup, surface: ترین}], readings: {
+            persian-transcription: bozorg-tarin}, vocalized: "بُزُرگ\u200cتَرین"}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}}, {surface: است, lexemes: [{lexeme: budan, base: true},
+            {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "این بزرگ\u200cترین خانه است"
+  translations:
+    en: This is the biggest house.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 stories:
 - id: fa.story.cv01
   node: fa.cv01.story

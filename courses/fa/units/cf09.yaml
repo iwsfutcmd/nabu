@@ -447,3 +447,54 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cf09.28
+  node: fa.cf09.there-is
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: تو هم خسته هستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}},
+        {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        تو هم خسته هستی
+        هم خسته هستی
+  translations:
+    en: You are tired too.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf09.29
+  node: fa.cf09.there-is
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما هم خسته هستیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}},
+        {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: hástim}}]
+      reverse: |-
+        ما هم خسته هستیم
+        هم خسته هستیم
+  translations:
+    en: We are tired too.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf09.30
+  node: fa.cf09.there-is
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cدانم که او اینجاست."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cدانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-dānam}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: او, lexeme: u, readings: {persian-transcription: u}},
+        {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: "من می\u200cدانم که او اینجاست\nمی\u200cدانم که او اینجاست"
+  translations:
+    en: I know that (he|she) is here.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft

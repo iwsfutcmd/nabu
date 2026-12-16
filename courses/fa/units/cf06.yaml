@@ -449,3 +449,35 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cf06.28
+  node: fa.cf06.when
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او نامه را می\u200cنویسد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cنویسد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-nevisad}}]
+      reverse: "او نامه را می\u200cنویسد\nنامه را می\u200cنویسد"
+  translations:
+    en: (He|She) (writes|is writing) the letter.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf06.29
+  node: fa.cf06.when
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: "تو نامه را می\u200cنویسی."
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+        {surface: "می\u200cنویسی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-nevisi}}]
+      reverse: "تو نامه را می\u200cنویسی\nنامه را می\u200cنویسی"
+  translations:
+    en: You (write|are writing) the letter.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft

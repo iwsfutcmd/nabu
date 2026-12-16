@@ -460,6 +460,322 @@ sentences:
     en: |-
       How many sisters do you have?
       How many sisters have you got?
+- id: s.numbers.37
+  node: fa.numbers.prices
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: چند کتاب داری؟
+      tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: داری, lexemes: [{lexeme: dashtan,
+              surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: چند کتاب داری
+  translations:
+    en: How many books do you have?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.38
+  node: fa.numbers.prices
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: چند دفتر داری؟
+      tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: داری, lexemes: [{lexeme: dashtan,
+              surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: چند دفتر داری
+  translations:
+    en: How many notebooks do you have?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.39
+  node: fa.numbers.prices
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    fa-Arab/standard:
+      text: چند خودکار داری؟
+      tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: خودکار, lexeme: khodkar, readings: {persian-transcription: xodkār}}, {surface: داری, lexemes: [{lexeme: dashtan,
+              surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: چند خودکار داری
+  translations:
+    en: How many pens do you have?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.40
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این کتاب چقدر است؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: چقدر, lexeme: cheghadr, readings: {
+            persian-transcription: čeqadr}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این کتاب چقدر است
+  translations:
+    en: How much is this book?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.41
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این دفتر چقدر است؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: چقدر, lexeme: cheghadr, readings: {
+            persian-transcription: čeqadr}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این دفتر چقدر است
+  translations:
+    en: How much is this notebook?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.42
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: این خودکار چقدر است؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خودکار, lexeme: khodkar, readings: {persian-transcription: xodkār}}, {surface: چقدر, lexeme: cheghadr, readings: {
+            persian-transcription: čeqadr}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این خودکار چقدر است
+  translations:
+    en: How much is this pen?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.43
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: قیمتِ این کتاب چیست؟
+      tokens: [{surface: قیمتِ, lexemes: [{lexeme: gheymat, surface: قیمتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: qeymat-e}}, {surface: این, lexeme: in, readings: {
+            persian-transcription: in}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
+      reverse: قیمتِ این کتاب چیست
+  translations:
+    en: What is the price of this book?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.44
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: قیمتِ این دفتر چیست؟
+      tokens: [{surface: قیمتِ, lexemes: [{lexeme: gheymat, surface: قیمتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: qeymat-e}}, {surface: این, lexeme: in, readings: {
+            persian-transcription: in}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
+      reverse: قیمتِ این دفتر چیست
+  translations:
+    en: What is the price of this notebook?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.45
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من یک خودکار دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: خودکار, lexeme: khodkar, readings: {persian-transcription: xodkār}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من یک خودکار دارم
+        یک خودکار دارم
+  translations:
+    en: I have a pen.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.47
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من یک دفتر دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من یک دفتر دارم
+        یک دفتر دارم
+  translations:
+    en: I have a notebook.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.48
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او هشت تومان دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: هشت, lexeme: hasht, readings: {persian-transcription: hašt}}, {surface: تومان, lexeme: toman, readings: {persian-transcription: tomān}},
+        {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او هشت تومان دارد
+        هشت تومان دارد
+  translations:
+    en: (He|She) has eight tomans.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.49
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او پنجاه تومان دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پنجاه, lexeme: panjah, readings: {persian-transcription: panjāh}}, {surface: تومان, lexeme: toman, readings: {persian-transcription: tomān}},
+        {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او پنجاه تومان دارد
+        پنجاه تومان دارد
+  translations:
+    en: (He|She) has fifty tomans.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.50
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او صد تومان دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: صد, lexeme: sad, readings: {persian-transcription: sad}}, {surface: تومان, lexeme: toman, readings: {persian-transcription: tomān}},
+        {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او صد تومان دارد
+        صد تومان دارد
+  translations:
+    en: (He|She) has a hundred tomans.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.51
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او سه تومان دارد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: تومان, lexeme: toman, readings: {persian-transcription: tomān}},
+        {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: |-
+        او سه تومان دارد
+        سه تومان دارد
+  translations:
+    en: (He|She) has three tomans.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.52
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من شش کتاب دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: شش, lexeme: shesh, readings: {persian-transcription: šeš}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من شش کتاب دارم
+        شش کتاب دارم
+  translations:
+    en: I have six books.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.53
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من شش دفتر دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: شش, lexeme: shesh, readings: {persian-transcription: šeš}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من شش دفتر دارم
+        شش دفتر دارم
+  translations:
+    en: I have six notebooks.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.54
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من شش خودکار دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: شش, lexeme: shesh, readings: {persian-transcription: šeš}}, {surface: خودکار, lexeme: khodkar, readings: {persian-transcription: xodkār}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من شش خودکار دارم
+        شش خودکار دارم
+  translations:
+    en: I have six pens.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.55
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من سی کتاب دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: سی, lexeme: si, readings: {persian-transcription: si}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من سی کتاب دارم
+        سی کتاب دارم
+  translations:
+    en: I have thirty books.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.56
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من سی دفتر دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: سی, lexeme: si, readings: {persian-transcription: si}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من سی دفتر دارم
+        سی دفتر دارم
+  translations:
+    en: I have thirty notebooks.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.numbers.57
+  node: fa.numbers.prices
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من سی خودکار دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: سی, lexeme: si, readings: {persian-transcription: si}}, {surface: خودکار, lexeme: khodkar, readings: {persian-transcription: xodkār}},
+        {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        من سی خودکار دارم
+        سی خودکار دارم
+  translations:
+    en: I have thirty pens.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 stories:
 - id: fa.story.notebook
   node: fa.numbers.story

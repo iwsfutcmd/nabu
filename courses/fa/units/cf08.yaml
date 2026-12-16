@@ -450,3 +450,82 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cf08.30
+  node: fa.cf08.listen
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها چه کردند؟"
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}},
+        {surface: کردند, lexemes: [{lexeme: kardan, surface: کرد, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: kárdand}, vocalized: کَردَند}]
+      reverse: "آن\u200cها چه کردند"
+  translations:
+    en: What did they do?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf08.31
+  node: fa.cf08.listen
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما خسته شدیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: شدیم, lexemes: [{lexeme: shodan, surface: شد,
+              base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: šódim}}]
+      reverse: |-
+        ما خسته شدیم
+        خسته شدیم
+  translations:
+    en: We got tired.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf08.32
+  node: fa.cf08.listen
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او به ما زنگ زد.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}},
+        {surface: زنگ, lexeme: zang, readings: {persian-transcription: zang}}, {surface: زد, lexemes: [{lexeme: zadan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: zad},
+          vocalized: زَد}]
+      reverse: |-
+        او به ما زنگ زد
+        به ما زنگ زد
+  translations:
+    en: (He|She) called us.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf08.33
+  node: fa.cf08.listen
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ما ندانستیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: ندانستیم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: danestan, surface: دانست, base: true}, {lexeme: past},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ná-dānestim}, vocalized: نَدانِستیم}]
+      reverse: |-
+        ما ندانستیم
+        ندانستیم
+  translations:
+    en: We didn't know.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf08.34
+  node: fa.cf08.listen
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او پرسید.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پرسید, lexemes: [{lexeme: pursidan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: porsid},
+          vocalized: پُرسید}]
+      reverse: |-
+        او پرسید
+        پرسید
+  translations:
+    en: (He|She) asked.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft

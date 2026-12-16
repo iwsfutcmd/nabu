@@ -412,6 +412,107 @@ sentences:
       reverse: "غذایم سرد است\nغذای من سرد است"
   translations:
     en: "My (food|meal) is cold."
+- id: s.food.33
+  node: fa.food.fruit
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: مریم با رضا است.
+      tokens: [{surface: مریم, lexeme: maryam, readings: {persian-transcription: maryam}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: مریم با رضا است
+  translations:
+    en: Maryam is with Reza.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.food.34
+  node: fa.food.fruit
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من با دوست هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}},
+        {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: |-
+        من با دوست هستم
+        با دوست هستم
+  translations:
+    en: I am with a friend.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.food.35
+  node: fa.food.fruit
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: او با علی است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        او با علی است
+        با علی است
+  translations:
+    en: (He|She) is with Ali.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.food.36
+  node: fa.food.fruit
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: من هم ایرانی هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: ایرانی, lexeme: irani, readings: {persian-transcription: irāni}},
+        {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: |-
+        من هم ایرانی هستم
+        هم ایرانی هستم
+  translations:
+    en: I am Iranian too.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.food.38
+  node: fa.food.fruit
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: چای و قهوه.
+      tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}]
+      reverse: چای و قهوه
+  translations:
+    en: tea and coffee
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.food.39
+  node: fa.food.fruit
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آب و قهوه.
+      tokens: [{surface: آب, lexeme: ab, readings: {persian-transcription: āb}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}]
+      reverse: آب و قهوه
+  translations:
+    en: water and coffee
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.food.41
+  node: fa.food.fruit
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: چای یا آب؟
+      tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: آب, lexeme: ab, readings: {persian-transcription: āb}}]
+      reverse: چای یا آب
+  translations:
+    en: Tea or water?
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
 stories:
 - id: fa.story.tea
   node: fa.food.story

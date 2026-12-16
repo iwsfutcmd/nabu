@@ -147,6 +147,13 @@ lexemes:
   gloss: {en: but}
   notes: {en: ولی (vali) is a common alternative.}
   form: "اَ\u0301مّا"
+- id: lexeme:amukhtan
+  pos: VERB
+  gloss: {en: to learn; to teach (present stem آموز-)}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host: na- and be- before its ā (نیاموخت, بیاموز: rule:fa-prefix-y). یاد گرفتن is the everyday verb.'}
+  form: آموختَن
+  forms:
+  - {feats: {Tense: Pres}, form: آموز, status: listed, statement: {author: 'llm:claude@fa-gates-v1', status: draft}}
 - id: lexeme:an
   pos: DET
   feats: {PronType: Dem}
@@ -750,6 +757,13 @@ lexemes:
   pos: ADV
   gloss: {en: tomorrow}
   form: فَردا
+- id: lexeme:farmudan
+  pos: VERB
+  gloss: {en: 'to say (polite, of what someone else says); to command (present stem فرما-)'}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host: the glide y after its ā (بفرمایید, please). Yousef 2018 section 15.2.2, p. 335.'}
+  form: فَرمودَن
+  forms:
+  - {feats: {Tense: Pres}, form: فَرما, status: listed, statement: {author: 'llm:claude@fa-gates-v1', status: draft}}
 - id: lexeme:fars
   pos: PROPN
   gloss: {en: Fars (the province)}
@@ -857,6 +871,11 @@ lexemes:
   - spelled:
       fa-Arab/standard:
       - گفت
+- id: lexeme:gol
+  pos: NOUN
+  gloss: {en: flower}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host (with کاشتن and پژمردن).'}
+  form: گُل
 - id: lexeme:gozashtan
   pos: VERB
   classes: [asht]
@@ -1142,6 +1161,12 @@ lexemes:
   allomorphs:
   - {spelled: {fa-Arab/standard: [کن]}}
   - {spelled: {fa-Arab/standard: [کرد]}}
+- id: lexeme:kashtan
+  pos: VERB
+  classes: [asht]
+  gloss: {en: to plant; to sow (present stem کار-)}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host: the -āshtan class (Yousef 2018 section 11.13: kāshtan, kār).'}
+  form: کاشتَن
 - id: lexeme:kaveh
   pos: PROPN
   gloss:
@@ -1775,6 +1800,12 @@ lexemes:
   notes: {en: 'The past stem is the infinitive less -an (Yousef 2018 p. 158): رفتن, رفت. The past is a zero that chooses it; the person ending comes after it.'}
   allomorphs:
   - {form: ""}  # REVIEW: the tense is the stem's (Yousef p. 158)
+- id: lexeme:pazhmordan
+  pos: VERB
+  classes: [dan]
+  gloss: {en: to wither; to wilt (present stem پژمر-)}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host: the -dan class (Yousef 2018 section 11.13: pazhmordan, pazhmor).'}
+  form: پَژمُردَن
 - id: lexeme:pedar
   pos: NOUN
   feats: {Animacy: Anim}
@@ -2043,10 +2074,26 @@ lexemes:
   allomorphs:
   - {spelled: {fa-Arab/standard: [رو]}}
   - {spelled: {fa-Arab/standard: [رفت]}}
+- id: lexeme:rahnama
+  pos: NOUN
+  feats: {Animacy: Anim}
+  gloss: {en: guide (a person)}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host: -ān after its ā (راهنمایان, as آقایان: Yousef 2018 p. 27). As a book it is inanimate (راهنماها).'}
+  form: راهنَما
 - id: lexeme:rang
   pos: NOUN
   gloss: {en: colour}
   form: رَنگ
+- id: lexeme:rasandan
+  pos: VERB
+  gloss: {en: to deliver; to take (to someone or somewhere) (present stem رسان-)}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host: an -āndan verb (rule:fa-present-andan), the causative of رسیدن.'}
+  form: رَساندَن
+- id: lexeme:rasidan
+  pos: VERB
+  gloss: {en: to arrive; to reach (present stem رس-)}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host: an -idan verb (Yousef 2018 p. 159: residan, res).'}
+  form: رِسیدَن
 - id: lexeme:rast
   pos: NOUN
   gloss: {en: right (direction); also true}
@@ -2202,6 +2249,11 @@ lexemes:
   notes:
     en: 'With the subjunctive: شاید بداند, maybe he knows (Yousef 2018 p. 249).'
   form: شایَد
+- id: lexeme:shayestan
+  pos: VERB
+  gloss: {en: 'to befit; to suit; to be worthy of (literary; present stem شای-)'}
+  notes: {en: 'REVIEW: added 2026-12-16 (#55) to give a gate a host: an -estan verb (rule:fa-present-estan), literary. Yousef 2018 section 11.10.3, p. 191: "a normal verb, meaning to befit"; its 3sg شاید lives on as an adverb (lexeme:shayad, maybe).'}
+  form: شایِستَن
 - id: lexeme:sherkat
   pos: NOUN
   gloss: {en: company; firm}

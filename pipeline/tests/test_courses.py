@@ -148,7 +148,11 @@ def base_of(token: dict[str, Any]) -> str | None:
 
 
 def surface(diag_message: str) -> str:
-    return diag_message.split("'")[1]
+    """What a warning is about: its first quoted text, else what precedes its first ": " (a gate
+    target and its track)."""
+    if "'" in diag_message:
+        return diag_message.split("'")[1]
+    return diag_message.split(": ", 1)[0]
 
 
 @pytest.mark.parametrize("course", sorted(TOOLS))
