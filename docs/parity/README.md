@@ -179,8 +179,7 @@ commands that were missing, traps, what took longest. Later agents read it.
 - The composer spells every changed word in each orthography, and sitelen pona states no `spell` (a logograph is
   lexical): core refused. An orthography with no `spell` now takes a changed word only as the course writes the same
   lexemes, and a sentence needing a word it never writes is not composed (compose.py). 454 ship in both orthographies.
-- tok's nouns are open class; #90 asks whether the whole lexicon is closed, and the composer swaps only open-class
-  lexemes (`candidates`), so that ruling decides whether these stay.
+- tok's nouns are open class (the owner on #90, 2026-12-16: content words open, so the composer swaps them as elsewhere).
 
 **G, tok (#90, part, 2026-12-16).** An hour. The issue's key (every lexeme closed) would end #89's lexical swaps, so it
 is asked on the issue (`needs owner`); this lands the function words, which are closed either way.
@@ -192,6 +191,8 @@ is asked on the issue (`needs owner`); this lands the function words, which are 
   Common Sitelen Pona; `writing.capitalise: false` (new, schema and codegen) keeps tok-Latn in lower case, or the
   compiler reads a capitalised first word as a name with no cartouche.
 - Never `li` after a bare mi or sina: the draft had two such lines.
+- The owner's answer (2026-12-16): tok's content words are open class, as option 1 proposed; nothing more to build.
+  Content-word gates wait for the composer, as in chg's.
 
 **G, yue (#99, 2026-12-16).** Two hours. Main 0 → 224 of at least 178, closed-first 0 → 314 of at least 272,
 `gate.missing` 0.
