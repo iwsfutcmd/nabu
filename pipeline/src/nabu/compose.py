@@ -433,6 +433,16 @@ def compose(
                 if surface not in ways:
                     differs.append((surface, sorted(ways)))
             tokens.append(ComposedToken(int(w["n"]), surface, list(w["lexemes"]), readings))
+        # A word that replaces a capitalized one (a sentence's first word, in a cased script) and
+        # that the course never writes capitalized would leave the sentence in the wrong case: no
+        # case is changed in code, so no such sentence is composed (uz ism for Kitob, #94).
+        if any(
+            (old := f.sites[t.n - 1].surface)[:1] != old[:1].lower()
+            and t.surface[:1] == t.surface[:1].lower()
+            and t.surface[:1] != t.surface[:1].upper()
+            for t in tokens
+        ):
+            continue
         put: dict[int, str | None] = {t.n: t.surface for t in tokens}
         surfaces = [s.surface for s in f.sites]
         text = respell("".join(t for _, t in texts[f.item]), surfaces, put)
