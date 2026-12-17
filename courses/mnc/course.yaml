@@ -88,6 +88,12 @@ facets:
 # The course asks words by their parts (ADR 0152): a verb built from its stem and its ending, and a word's parts
 # picked out. REVIEW: the endings' glosses have not been checked by a reader.
 wordParts: true
+# Sentences composed by the rules (ADR 0171, #76). Manchu verbs mark no person, so no subject is swapped: nouns are.
+composed: true
+# Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each.
+lexicalSwaps:
+  pos: [NOUN]
+  each: 1
 # Every reading is fixed by its word's spelling (ADR 0135): a transliteration is one letter for one letter.
 consistentReadings: true
 units:

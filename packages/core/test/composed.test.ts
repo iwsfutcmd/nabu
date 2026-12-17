@@ -212,3 +212,19 @@ describe("composed sentences in tok's bundle: a noun each, in both orthographies
     }
   });
 });
+
+describe("composed sentences in mnc's bundle: a noun each, nothing marked (#76)", () => {
+  const mnc = loadCourse("mnc", "mnc-Mong/standard");
+  const composed = [mnc, onTrack(mnc, "closed-first")].flatMap((view) => allSentences(view).flatMap((s) => composedFrom(view, s.id)));
+
+  it("ships lexical swaps alone, each in the script and in Möllendorff, every script word with its ruby", () => {
+    expect(composed.length).toBeGreaterThan(400);
+    expect(composed.every((c) => c.swap.kind === "lexical")).toBe(true);
+    for (const c of composed) {
+      expect(c.forms["mnc-Latn/mollendorff"]?.text.tokens.length, c.id).toBeGreaterThan(0);
+      for (const t of c.forms["mnc-Mong/standard"]?.text.tokens ?? []) {
+        if (t.kind === "lexical") expect(t.readings?.mollendorff, `${c.id} ${t.surface}`).toBeTruthy();
+      }
+    }
+  });
+});
