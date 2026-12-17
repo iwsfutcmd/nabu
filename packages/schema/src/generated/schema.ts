@@ -304,6 +304,18 @@ export type FeatureValueId = string;
  */
 export type ConceptId = string;
 /**
+ * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Drop".
+ */
+export type Drop =
+  | true
+  | {
+      readonly where?: UdFeatures1;
+      readonly at?: "before" | "after";
+    };
+/**
  * In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.
  *
  * @minItems 1
@@ -1059,6 +1071,7 @@ export interface NabuSchemaIndex {
   readonly PartId: PartId;
   readonly ConceptId: ConceptId;
   readonly RegisterId: RegisterId;
+  readonly Drop: Drop;
   readonly Marks: Marks;
   readonly MarksOnly: MarksOnly;
   readonly Unmarked: Unmarked;
@@ -2979,7 +2992,7 @@ export interface MergeOn {
     readonly brings?: readonly string[];
     readonly marks?: Marks;
     readonly marksOnly?: MarksOnly;
-    readonly drop?: true;
+    readonly drop?: Drop;
     readonly unmarked?: Unmarked;
     readonly stored?: boolean;
   }[];
@@ -3006,10 +3019,7 @@ export interface MergeOn {
   readonly brings?: readonly string[];
   readonly marks?: Marks;
   readonly marksOnly?: MarksOnly;
-  /**
-   * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants.
-   */
-  readonly drop?: true;
+  readonly drop?: Drop;
   readonly unmarked?: Unmarked;
   /**
    * Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.

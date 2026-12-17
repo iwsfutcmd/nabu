@@ -76,6 +76,7 @@ lexemes:
   - {form: ''}  # REVIEW: the noun marks no case (Weiß 44–48); an article's or a pronoun's case is in its own forms (in, mi)
 - id: lexeme:af
   pos: ADP
+  feats: {Case: 'Acc,Dat'}
   gloss: {en: on; onto; to (a place up high)}
   notes: {en: 'Af is auf. Af der Olm: on the mountain pasture.'}
   form: af
@@ -94,6 +95,7 @@ lexemes:
   form: Bar
 - id: lexeme:bei
   pos: ADP
+  feats: {Case: Dat}
   gloss: {en: at (someone's place); near}
   notes: {en: 'Bei der Oma: at grandma''s.'}
   form: bei
@@ -372,6 +374,7 @@ lexemes:
   form: find
 - id: lexeme:fir
   pos: ADP
+  feats: {Case: Acc}
   gloss: {en: for}
   form: fir
 - id: lexeme:flori
@@ -680,6 +683,7 @@ lexemes:
   - {form: ''}  # REVIEW: the bare stem (Moser: gea, kimm, gib, schaug)
 - id: lexeme:in
   pos: ADP
+  feats: {Case: 'Acc,Dat'}
   gloss: {en: in; into}
   form: in
 - id: lexeme:inf
@@ -927,6 +931,7 @@ lexemes:
   - {feats: {Case: Dat}, form: ins, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # the course; Moser: uns [zwiflen]: for the owner
 - id: lexeme:mit
   pos: ADP
+  feats: {Case: Dat}
   gloss: {en: with}
   form: mit
 - id: lexeme:mittog
@@ -1005,6 +1010,7 @@ lexemes:
   form: nix
 - id: lexeme:noch
   pos: ADP
+  feats: {Case: Dat}
   gloss: {en: to (a town); after}
   notes: {en: 'Noch is nach: noch Meran, to Meran.'}
   form: noch
@@ -1475,6 +1481,7 @@ lexemes:
   form: Uhr
 - id: lexeme:um
   pos: ADP
+  feats: {Case: Acc}
   gloss: {en: at (a time); around}
   notes: {en: 'Um drei: at three.'}
   form: um
@@ -1488,6 +1495,7 @@ lexemes:
   form: untn
 - id: lexeme:va
   pos: ADP
+  feats: {Case: Dat}
   gloss: {en: from; of}
   notes: {en: 'Va is von. Va Bozn: from Bozen.'}
   form: va
@@ -1623,6 +1631,7 @@ lexemes:
   image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@bar-course-v1', status: draft}, source: Drawn for Nabu (courses/images)}
 - id: lexeme:za
   pos: ADP
+  feats: {Case: Dat}
   gloss: {en: to (a person or a place)}
   notes: {en: 'Za is zu. Za ins: to our place.'}
   form: za

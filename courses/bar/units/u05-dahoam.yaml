@@ -39,7 +39,9 @@ sentences:
     bar-Latn/moser:
       text: Bisch du dahoam?
       tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: dahoam, lexeme: dahoam}]
-      reverse: (Bisch du|Du bisch) dahoam
+      reverse: |-
+        (Bisch du|Du bisch) dahoam
+        Bisch dahoam
   translations:
     en: Are you (at home|home)?
 - id: s.u05.4
@@ -381,7 +383,9 @@ sentences:
     bar-Latn/moser:
       text: Wo schlofsch du?
       tokens: [{surface: Wo, lexeme: wo}, {surface: schlofsch, lexemes: [{lexeme: schlofn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
-      reverse: Wo schlofsch du
+      reverse: |-
+        Wo schlofsch du
+        Wo schlofsch
   translations:
     en: |-
       Where do you sleep?

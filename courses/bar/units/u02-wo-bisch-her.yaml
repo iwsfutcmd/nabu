@@ -52,7 +52,9 @@ sentences:
     bar-Latn/moser:
       text: Bisch du va Brixn?
       tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: va, lexeme: va}, {surface: Brixn, lexemes: [{lexeme: brixn, base: true}, {lexeme: sg}, {lexeme: dat}]}]
-      reverse: (Bisch du|Du bisch) (va|vo|von) Brixn
+      reverse: |-
+        (Bisch du|Du bisch) (va|vo|von) Brixn
+        Bisch va Brixn
   translations:
     en: |-
       Are you from Brixen?
@@ -128,7 +130,9 @@ sentences:
     bar-Latn/moser:
       text: Seids es va Meran?
       tokens: [{surface: Seids, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: va, lexeme: va}, {surface: Meran, lexemes: [{lexeme: meran, base: true}, {lexeme: sg}, {lexeme: dat}]}]
-      reverse: (Seids es|Es seids) (va|vo|von) Meran
+      reverse: |-
+        (Seids es|Es seids) (va|vo|von) Meran
+        Seids va Meran
   translations:
     en: |-
       Are you (all) from Meran?
@@ -184,7 +188,9 @@ sentences:
     bar-Latn/moser:
       text: Redsch du walsch?
       tokens: [{surface: Redsch, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: walsch, lexeme: walsch}]
-      reverse: (Redsch du|Du redsch) (walsch|italienisch)
+      reverse: |-
+        (Redsch du|Du redsch) (walsch|italienisch)
+        Redsch walsch
   translations:
     en: Do you speak Italian?
 - id: s.u02.18
@@ -224,7 +230,9 @@ sentences:
     bar-Latn/moser:
       text: Redsch du italienisch?
       tokens: [{surface: Redsch, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: italienisch, lexeme: italienisch}]
-      reverse: (Redsch du|Du redsch) (italienisch|walsch)
+      reverse: |-
+        (Redsch du|Du redsch) (italienisch|walsch)
+        Redsch italienisch
   translations:
     en: Do you speak Italian?
 - id: s.u02.22
@@ -244,7 +252,9 @@ sentences:
     bar-Latn/moser:
       text: Redts es englisch?
       tokens: [{surface: Redts, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: englisch, lexeme: englisch}]
-      reverse: (Redts es|Es redts) englisch
+      reverse: |-
+        (Redts es|Es redts) englisch
+        Redts englisch
   translations:
     en: |-
       Do you (all) speak English?
@@ -277,7 +287,9 @@ sentences:
     bar-Latn/moser:
       text: Versteahsch du mi?
       tokens: [{surface: Versteahsch, lexemes: [{lexeme: versteahn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mi, lexemes: [{lexeme: i, base: true}, {lexeme: acc}]}]
-      reverse: (Versteahsch du|Du versteahsch) mi
+      reverse: |-
+        (Versteahsch du|Du versteahsch) mi
+        Versteahsch mi
   translations:
     en: Do you understand me?
 - id: s.u02.27
@@ -376,7 +388,9 @@ sentences:
     bar-Latn/moser:
       text: Wohnsch du a do?
       tokens: [{surface: Wohnsch, lexemes: [{lexeme: wohnen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: a, lexeme: a.auch}, {surface: do, lexeme: do}]
-      reverse: (Wohnsch du|Du wohnsch) a do
+      reverse: |-
+        (Wohnsch du|Du wohnsch) a do
+        Wohnsch a do
   translations:
     en: |-
       Do you live here too?
