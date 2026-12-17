@@ -59,6 +59,24 @@ classes:
 - {id: pl-si, pos: NOUN, gloss: {en: 'a noun whose plural is -si (hahasi, hehesi)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
 - {id: pl-ta, pos: NOUN, gloss: {en: 'a noun whose plural is -ta (ahūta)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
 - {id: pl-te, pos: NOUN, gloss: {en: 'a noun whose plural is -te (deote)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
+# Merging across words (one merge, ADR 0158 carried to phrases; docs/rules/mnc-phrases.md). A Manchu verb marks no
+# person and a noun no possessor (Gorelova pp. 216-219, 244), so nothing marks: an owner's and an object's role governs its case; a subject's (the unmarked nominative) none. A
+# pronoun writes its case as one word with it (bi, mini, mimbe, minde, minci); a noun takes its case word apart
+# (bithe be). Nothing may be left out: the head says nothing of the word. REVIEW, every rule.
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX, NOUN, PROPN, ADJ, NUM]
+      or:
+      - rel: 'nmod:poss'
+        as: {Case: Gen}
+        pos: [NOUN, PROPN]
+      - rel: obj
+        as: {Case: Acc}
+        pos: [VERB]
+    notes: {en: 'A pronoun before its verb or predicate is its subject, as it stands: the nominative is unmarked, and only bi and be have a form of their own for it (bi genembi beside min-; si genembi), so a subject governs no case here; before a noun in the genitive, its owner (mini boo); in the accusative, the object of its verb (mimbe tuwambi). The case is written as one word with the pronoun (Gorelova pp. 216-219). Nothing is marked on the head.'}
 # What a learner is shown for each rule and its branches (ADR 0173: core gateNames). Drafted 2026-12-17, REVIEW.
 rules:
 - id: 'rule:mnc-mb'
