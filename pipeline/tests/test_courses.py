@@ -89,8 +89,8 @@ EXPECTED_WARNINGS = {
         ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
     "mnc": {
-        # Gate targets no gate can test yet (ADR 0173): no noun takes -se, and -si only on the two
-        # nouns the lessons write; -ke and -ko are one verb's each (jeke, and none); the closed-first
+        # Gate targets no gate can test yet (ADR 0173): no noun takes -se, and -si only on the
+        # two nouns the lessons write; -ke is one verb's (jeke) and -ko none; the closed-first
         # lessons write the -ro of ombi nowhere. They wait for lexicon entries or lessons.
         ("gate.missing", "lexeme:pl|after.class=pl-se (main)"),
         ("gate.missing", "lexeme:pl|after.class=pl-si (main)"),
