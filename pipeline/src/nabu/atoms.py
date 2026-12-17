@@ -141,7 +141,8 @@ class Report:
             return "story-only" if h.stories else "no-word"
         if len(candidates) == 1:
             return "one-word"
-        if len(candidates) == 2 and len(h.written) == 1 and not (candidates - set(h.written)) & set(h.stories):
+        unwritten = candidates - set(h.written)
+        if len(candidates) == 2 and len(h.written) == 1 and not unwritten & set(h.stories):
             return "paired"
         return "sentences" if len(h.written) < 2 else "ok"
 
@@ -718,7 +719,8 @@ def format_report(r: Report) -> list[str]:
                     cols.append(f"{track} -")
                     continue
                 cols.append(f"{track} {len(h.written)}/{len(h.stories)}s/{len(h.askable)}a")
-            short = sorted({r.status(kind, atom, t) for t in r.tracks} - {"-", "ok", "paired", "gap"})
+            covered = {"-", "ok", "paired", "gap"}
+            short = sorted({r.status(kind, atom, t) for t in r.tracks} - covered)
             flag = f" ! {','.join(short)}" if short else ""
             lines.append(f"  {atom}: {', '.join(cols)}{flag}")
     if r.alternations:
