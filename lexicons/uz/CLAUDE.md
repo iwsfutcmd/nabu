@@ -1,0 +1,1 @@
+@../../courses/uz/CLAUDE.md

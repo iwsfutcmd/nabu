@@ -1,0 +1,1 @@
+@../../courses/mnc/CLAUDE.md

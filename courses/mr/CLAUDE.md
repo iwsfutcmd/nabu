@@ -1,0 +1,36 @@
+# Marathi (courses/mr)
+
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/mr, its rules docs/rules/mr*.md.
+
+## The course (see docs/adr/0169)
+- courses/mr is standard Marathi (mr-Deva-IN) for English speakers, A1 to early A2; the brief is courses/mr/README.md,
+  the rules docs/rules/mr.md. Facts from Deshpande & Salpekar (1991; its text layer is OCR: read Devanagari from page
+  images), Dhongade & Wali (2009: clean text; the paradigms are checked against it), Pandharipande (2007) and Masica
+  (1991); the library's dictionary is a scan without a text layer, so the words are Claude's. Notes in
+  `nabu/notes/mr/`. Every sentence is an LLM's draft (REVIEW). Voices (ADR 0169, the owner, 2026-12-03): OmniVoice designing
+  two (mr-f, mr-m: `nabu audio cast --instruct`), cloned for every clip, CC-BY-NC-4.0; clips are made on a GPU
+  (Kaggle, or Modal through pipeline/modal/audio.sh when Kaggle's queue stalls), then `nabu audio align`.
+- One orthography, mr-Deva/standard, in Noto Sans Devanagari (@nabu/ui fonts.css). Vowel length is not contrastive
+  (the owner, 2026-12-13): ि/ी and ु/ू are fixed correspondences, the vowel signs read as units of their own
+  (`sound.splits`); श/ष are not stated. A transcription (scheme
+  `marathi-transcription`, ISO 15919 as said: mulgā, karto) is ruby, never typed or graded; `cd pipeline && uv run nabu
+  readings ../courses/mr --scheme marathi-transcription` pins it from each token's form, never by hand.
+- A lexeme's form is that Latin (`_` a conjunct, `ṁ` the anusvara); the profiles' `spell` writes it. Merges from the
+  start: a noun takes one lexeme for its case and number (`dir.sg`, `dir.pl`, `obl.sg`, `obl.pl`), an agreeing word a
+  gender zero first (`m`, `f`, `n`), a verb its form (`prs`, `pst`, `fut`, `inf`, `ipfv`, `cvb`, `sup`, `imp.sg`,
+  `imp.pl`) and, if finite, its person (`1sg` … `3pl`); a postposition (-ला, -त, -ने, -चा …) is a clitic word on the
+  oblique (ADR 0166), listed with its own surface and its base with the letters before it (घरात: घरा + त), so it
+  stays a lexeme of the token; the genitive -चा takes its agreement from zeros merged onto it (`m` + `dir.sg`, `obl`
+  before a postposition). A pronoun merges its case (`dir`, `obl`; the owner, 2026-12-08). Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
+- The verb says a speaker's and a listener's gender (मी जातो, जाते): such sentences are tagged and drafted for both,
+  तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
+  take no -ने.
+- Every unit, the lexicon and conformance/realise-mr.json, spell-mr.json were first the generator's (library:
+  `nabu/notes/mr/generator`), which is superseded: the YAML is the source since 2026-12-15 (#17, #112). Edit it
+  directly; never rerun the generator (its README says what it would undo).
+
+## Closed-first track
+- mr's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's lessons and story), written with
+  the main track by the course's generator (`nabu/notes/mr/generator`: `gen.py` over one spec a unit, `cvspecs.py`
+  writes the cv specs from the main track's); docs/rules/mr-closed.md lists every closed lexeme with Deshpande &
+  Salpekar's pages (`closed_table.py`).
