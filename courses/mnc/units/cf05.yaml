@@ -393,3 +393,19 @@ sentences:
   translations:
     en: (He|She) (takes|is taking|will take) a book from me.
   provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf05.20
+  node: mnc.cf05.give
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳᡨᡥᡝ ᠪᡝ ᡤᠠᡳᠰᡠ᠉
+      tokens: [{surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡤᠠᡳᠰᡠ, lexemes: [{lexeme: gaimbi, surface: ᡤᠠᡳ, base: true},
+            {lexeme: imp, surface: ᠰᡠ}], readings: {mollendorff: gaisu}}]
+      reverse: ᠪᡳᡨᡥᡝ ᠪᡝ ᡤᠠᡳᠰᡠ
+    mnc-Latn/mollendorff:
+      text: Bithe be gaisu!
+      tokens: [{surface: Bithe, lexeme: bithe}, {surface: be, lexeme: be.acc}, {surface: gaisu, lexemes: [{lexeme: gaimbi, surface: gai, base: true}, {lexeme: imp, surface: su}]}]
+      reverse: Bithe be gaisu
+  translations:
+    en: Take the book!
+  provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}

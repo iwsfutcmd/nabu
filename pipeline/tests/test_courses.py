@@ -88,6 +88,20 @@ EXPECTED_WARNINGS = {
         # ḥaqqgä (s.18.30): Schluessel reads the dative after qq voiced; the rules give ḥaqqkä.
         ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
+    "mnc": {
+        # Gate targets no gate can test yet (ADR 0173): no noun takes -se, and -si only on the
+        # two nouns the lessons write; -ke is one verb's (jeke) and -ko none; the closed-first
+        # lessons write the -ro of ombi nowhere. They wait for lexicon entries or lessons.
+        ("gate.missing", "lexeme:pl|after.class=pl-se (main)"),
+        ("gate.missing", "lexeme:pl|after.class=pl-si (main)"),
+        ("gate.missing", "lexeme:prf|after.class=ke (main)"),
+        ("gate.missing", "lexeme:prf|after.class=ko (main)"),
+        ("gate.missing", "lexeme:ipt|after.class=o (closed-first)"),
+        ("gate.missing", "lexeme:pl|after.class=pl-se (closed-first)"),
+        ("gate.missing", "lexeme:pl|after.class=pl-si (closed-first)"),
+        ("gate.missing", "lexeme:prf|after.class=ke (closed-first)"),
+        ("gate.missing", "lexeme:prf|after.class=ko (closed-first)"),
+    },
 }
 TOOLS = {
     "fa": ["hazm", "icu"],
