@@ -94,6 +94,49 @@ labels:
 - {feats: {Number: Plur}, gloss: {en: 'plural'}, notes: {en: 'Kinder, Buabm, Heiser, Epfl: more than one. The article is di for every gender.'}}
 rules:
 - {id: 'rule:tian-would', gloss: {en: 'tat + infinitive: would …'}, notes: {en: 'I tat gearn kemmen: I would like to come. Tat is the old past of tian (to do); with another verb it is the dialect''s würde.'}}
+# The rewrites, named for a learner with their branches (ADR 0173: core gateNames). Drafted 2026-12-17, REVIEW.
+- id: 'rule:bar-e-i'
+  name: {en: "the e of kemmen, gebm, essn in the singular"}
+  branches: {i: {en: "i in the present singular and the command (i kimm, gib!)"}}
+- id: 'rule:bar-umlaut'
+  name: {en: "umlaut in the plural"}
+  branches: {au: {en: "au becomes ei (Haus, Heiser)"}, ua: {en: "ua becomes ia (Bruader, Briader)"}, vowel: {en: "a, o become e, u becomes i (Apfl, Epfl; Tog, Teg)"}}
+- id: 'rule:bar-ian'
+  name: {en: "the stems of gian and tian before -n"}
+  branches: {ea: {en: "ea becomes ia (gian)"}, ua: {en: "ua becomes ia (tian)"}}
+- id: 'rule:bar-ablaut'
+  name: {en: "the participle's vowel (trunkn, gholfn)"}
+  branches: {u: {en: "i becomes u before a nasal (trinkn, trunkn)"}, o: {en: "e becomes o before l (helfn, gholfn)"}}
+- id: 'rule:bar-third-fusion'
+  name: {en: "the stem and -t for he and she"}
+  branches: {b: {en: "b and -t become p (gip)"}, m: {en: "mm and -t become mp (kimp)"}}
+- id: 'rule:bar-ge'
+  name: {en: "the participle's g-"}
+  branches: {plosive: {en: "not written before b, d, g, k, p, t, z (kemmen, brocht)"}, ver: {en: "not written before ver-"}}
+- id: 'rule:bar-nasal'
+  name: {en: "-n after a nasal"}
+  branches: {en: {en: "-en after m, n, ng (kemmen, singen)"}}
+- id: 'rule:bar-assimilation'
+  name: {en: "-n after b"}
+  branches: {m: {en: "-m after b (hobm, gebm)"}}
+- id: 'rule:bar-epenthesis'
+  name: {en: "-t after t or a plosive and n"}
+  branches: {t: {en: "-et after t (orbatet)"}, nasal: {en: "-et after a plosive and n (regnet)"}}
+- id: 'rule:bar-scht'
+  name: {en: "st inside a word"}
+  branches: {scht: {en: "scht before a vowel (koschtet beside kostn)"}}
+- id: 'rule:bar-sibilant'
+  name: {en: "-sch after an s-sound"}
+  branches: {sz: {en: "ß and -sch are -sch (muasch)"}, ss: {en: "ss and -sch are -sch"}, sch: {en: "sch and -sch are -sch"}}
+- id: 'rule:bar-adjective-e'
+  name: {en: "an adjective's -s after an s-sound"}
+  branches: {es: {en: "-es after s, ß, x, z, sch (groaßes, frisches)"}}
+- id: 'rule:bar-plural-e'
+  name: {en: "a noun's final e before the plural's -n"}
+  branches: {drop: {en: "gives way to -n (Tatte, Tattn)"}}
+- id: 'rule:bar-degemination'
+  name: {en: "n and -n at a word's end"}
+  branches: {one: {en: "written as one n (koan, Keschtn)"}}
 # Rules in a lexicon (docs/rules-design.md; docs/rules/bar.md): the classes the rules read, the notation and the
 # rewrites. bar merges lexemes (ADR 0158, 2026-11-29): what its realisation rules added by feature value is the affix
 # lexemes' own forms now (lexemes.yaml: the person endings, the tenses' and moods' zeros, the infinitive, the
@@ -133,7 +176,7 @@ notation:
     SIB: "[sßxz]"
     UML: "[aAoOuU]"
 phonology:  # in order, each once over the whole form
-- {id: 'rule:bar-e-i', when: {class: e-i, feats: {Mood: 'Imp,Ind', Number: Sing}}, find: e, after: ['#', '#{C}', '#{C}{C}'], to: i}  # REVIEW: the stem's first vowel (kemm: kimm; geb: gib)
+- {id: 'rule:bar-e-i', branch: i, when: {class: e-i, feats: {Mood: 'Imp,Ind', Number: Sing}}, find: e, after: ['#', '#{C}', '#{C}{C}'], to: i}  # REVIEW: the stem's first vowel (kemm: kimm; geb: gib)
 - {id: 'rule:bar-umlaut', branch: au, when: {class: umlaut, feats: {Number: Plur}}, find: au, to: ei}  # REVIEW: Haus, Heiser (the course's notes)
 - {id: 'rule:bar-umlaut', branch: ua, when: {class: umlaut, feats: {Number: Plur}}, find: ua, to: ia}  # REVIEW: Bruader, Briader (the course's notes)
 - {id: 'rule:bar-umlaut', branch: vowel, when: {class: umlaut, feats: {Number: Plur}}, find: '{UML}', after: ['#', '{C}'], before: '{C}', map: {a: e, A: E, o: e, O: E, u: i, U: I}}  # REVIEW: Apfl, Epfl; Tog, Teg (the course): a vowel alone, not in a diphthong
@@ -145,14 +188,14 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:bar-third-fusion', branch: m, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: mm+t, to: mp+}  # kimm+t, kimp (Moser: kimp)
 - {id: 'rule:bar-ge', branch: plosive, find: g+, at: start, before: '{GE}', to: ''}  # REVIEW: no g- before b, d, g, k, p, t, z (Moser: ge-: buntn, pfiffn; the course: kemmen, trunkn, kaft, brocht, gongen)
 - {id: 'rule:bar-ge', branch: ver, find: g+, at: start, before: ver, to: ''}  # REVIEW: none before the unstressed ver- (Claude's, as in German)
-- {id: 'rule:bar-nasal', when: {feats: {VerbForm: 'Fin,Inf,Part'}}, find: +n, after: ['{N}', ng], to: +en}  # REVIEW: -en after a nasal (Moser: kemmen; the course: lernen, wohnen, singen, kinnen)
-- {id: 'rule:bar-assimilation', find: +n, after: b, to: +m}  # REVIEW: -n is -m after b (Moser: Fachausdrücke, Assimilation: gloubm; hobm, gebm)
+- {id: 'rule:bar-nasal', branch: en, when: {feats: {VerbForm: 'Fin,Inf,Part'}}, find: +n, after: ['{N}', ng], to: +en}  # REVIEW: -en after a nasal (Moser: kemmen; the course: lernen, wohnen, singen, kinnen)
+- {id: 'rule:bar-assimilation', branch: m, find: +n, after: b, to: +m}  # REVIEW: -n is -m after b (Moser: Fachausdrücke, Assimilation: gloubm; hobm, gebm)
 - {id: 'rule:bar-epenthesis', branch: t, when: {feats: {VerbForm: 'Fin,Part'}}, find: t+t, to: t+et}  # REVIEW: -et after t (the course: orbatet, gorbatet, koschtet)
 - {id: 'rule:bar-epenthesis', branch: nasal, when: {feats: {VerbForm: 'Fin,Part'}}, find: '{OBS}n+t', to: '{OBS}n+et'}  # REVIEW: and after a plosive and n (the course: regnet); not after r, l, h or n (lernt, wohnt)
-- {id: 'rule:bar-scht', find: st+, before: '{V}', to: scht+}  # REVIEW: st is scht inside a word (Moser: Buchstaben und Lauten; the course: koschtet beside kostn)
+- {id: 'rule:bar-scht', branch: scht, find: st+, before: '{V}', to: scht+}  # REVIEW: st is scht inside a word (Moser: Buchstaben und Lauten; the course: koschtet beside kostn)
 - {id: 'rule:bar-sibilant', branch: sz, find: ß+sch, to: +sch}  # REVIEW: -sch takes in the stem's s-sound (Moser: muasch(e) [-sche])
 - {id: 'rule:bar-sibilant', branch: ss, find: ss+sch, to: +sch}  # REVIEW: Claude's, by the same
 - {id: 'rule:bar-sibilant', branch: sch, find: sch+sch, to: +sch}  # REVIEW: Claude's, by the same
-- {id: 'rule:bar-adjective-e', when: {pos: ADJ}, find: +s, after: ['{SIB}', sch], to: +es}  # REVIEW: -es after an s-sound (the course: groaßes, frisches; kolts, schians)
-- {id: 'rule:bar-plural-e', when: {pos: NOUN, feats: {Number: Plur}}, find: e+n, at: end, to: +n}  # REVIEW: a final e gives way to -n (Moser: Tatte, Tattn; Ache, Achn)
-- {id: 'rule:bar-degemination', find: n+n, at: end, to: n}  # REVIEW: n and -n at a word's end are one n (the course: koan for him, Keschtn)
+- {id: 'rule:bar-adjective-e', branch: es, when: {pos: ADJ}, find: +s, after: ['{SIB}', sch], to: +es}  # REVIEW: -es after an s-sound (the course: groaßes, frisches; kolts, schians)
+- {id: 'rule:bar-plural-e', branch: drop, when: {pos: NOUN, feats: {Number: Plur}}, find: e+n, at: end, to: +n}  # REVIEW: a final e gives way to -n (Moser: Tatte, Tattn; Ache, Achn)
+- {id: 'rule:bar-degemination', branch: one, find: n+n, at: end, to: n}  # REVIEW: n and -n at a word's end are one n (the course: koan for him, Keschtn)
