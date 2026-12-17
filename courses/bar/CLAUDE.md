@@ -1,0 +1,30 @@
+# South Tyrolean (courses/bar)
+
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/bar, its rules docs/rules/bar*.md.
+
+## The course (see docs/adr/0156)
+- courses/bar is the South Tyrolean dialect (bar-Latn-IT), never Standard German, for English speakers, A1 to early A2
+  in ten units; the brief is courses/bar/README.md. Spelling and the words Standard German lacks from Moser's
+  *Wörterbuch der Südtiroler Mundarten* (2015; notes in `nabu/notes/bar/`); Weiß (1998) is Central Bavarian: only
+  rules he states for Bavarian as a whole. Every form Moser does not attest is Claude's (REVIEW).
+- No norm: one spelling per word, Moser's without his stress marks; long a and the dark short a both o (Tog, Wosser:
+  the voice reads å as o, ADR 0156); å typed is read as o (normalize). The everyday variants are free correspondences
+  in bar-Latn.moser.yaml (-n/-en, ia/ie, ß/ss, -sch/-scht), never accept-set alternatives; oa/ua is left out (it would
+  take Boa for Bua). A new free variant needs vectors and a check that no two course words newly compare alike.
+- Central forms canonical (koan, isch, kemmen, gian, nit); other valleys' are notes. Standard German answers are wrong.
+- Nouns store gender (no defaults); a token's case and number (lexemes since bar merges), a noun's case its phrase's. Predicative adjectives
+  carry no features. Fused forms are one token writing two lexemes: geat's, gip's (verb + 's), afn, mitn (preposition +
+  the article written as n). The past is the perfect; wor is sein's past; tat + infinitive is `rule:tian-would`.
+- Voices: OmniVoice cloning two VinKo Corpus speakers (CC BY-NC-SA 4.0: U0430 Bozen, U1810 Meran), `language: de`;
+  clips CC-BY-NC-SA-4.0, good (the owner's rating, 2026-11-24, over ADR 0091's iffy for a borrowed model). Generate
+  with `--no-check` (Whisper writes Standard German and fails every dialect clip).
+- The units and lexicon were first written by a generator (library: `nabu/notes/bar/generator`); edit the YAML now.
+
+## Merging
+- bar merges (2026-11-29, docs/rules/bar.md): its realisation rules are affixes' allomorphs now. A verb's tense or mood
+  is a zero (`pres`; `past` and `sub` only after their classes' verbs) and the person an ending (`1sg` … `3pl`; 3sg ∅
+  after a past and in the modals); the command is `imp.sg`/`imp.pl`; `ptcp` is a circumfix (g- … -t, an allomorph's
+  `prefix`). A noun takes `sg`/`pl` (by class), then a case zero (`nom`, `acc`, `dat`: the noun marks none); an
+  adjective or article its gender and number (`ms`, `fs`, `ns`; an article's `pl`), then the case; a pronoun the case.
+  Leit's singular and olle's (class `plural-det`) are `none`. The clitic 's in a fused token (geat's) is `es.it` + `nom`,
+  the article's n (afn, mitn) `der` + `ms` + the case; PRON requires a case (wos, nix `acc`). A new bar token lists its lexemes, never `feats` on its base.

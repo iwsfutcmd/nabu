@@ -1,0 +1,34 @@
+# Attic Greek (courses/grc)
+
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/grc, its rules docs/rules/grc*.md.
+
+## The course (see docs/adr/0087)
+- courses/grc is Attic, never Modern Greek: no voice may read its text. Every word token pins `readings: {attic: …}`,
+  its spelling with each α, ι, υ outside a diphthong marked long (ᾱ) or short (ᾰ) unless a circumflex or subscript
+  settles it; `cd pipeline && uv run nabu attic <reading>` checks one. After a change, `nabu audio generate ../courses/grc`
+  (needs the tts group: `uv sync --group tts`). The voice is Piper's Greek rapunzelina given IPA (`attic.piper`), a stopgap
+  rated bad (ADR 0091): its clips (CC-BY-NC-SA-4.0) are heard only in the audio check, never shipped.
+- Grave = acute (silent); missing marks are CORRECT_MARKS unless they spell another course word. Write graves and
+  enclitic accents as editions do, in every accept-set alternative too. A lexeme's spellings are lemmas (a grave-only
+  variant is a dead glossary entry). Units read public-domain passages (Perseus); take only facts from CGCG and the CGL.
+- The alphabet track asks a word as its lexeme's Attic reading in Latin, lengths kept (χώρᾱ chōrā, ADR 0133). A lemma
+  no sentence spells gets `readings: {attic: …}` on its lexicon entry (ἀγορά: ᾰ̓γορᾱ́), with the lengths its inflected
+  tokens show.
+- A noun's gender is its lexeme's (stored where language.yaml's `defaults` do not give it; παῖς `chooses: [Gender]`);
+  its tokens list the lexeme that brings case and number (ADR 0158: `{lexeme: logos, base: true}, {lexeme: gen.sg}`).
+  Adjectives, pronouns and the article list a gender zero before it (ADR 0132 amendment): ὁ `[ho, masc, nom.sg]`,
+  τὴν `[ho, fem, acc.sg]`, τὸ `[ho, neut, dir.sg]` (a neuter is one form as subject, object or address: `dir.sg`,
+  Acc,Nom,Voc). A new sentence's tokens need them; ἐγώ, σύ, ἡμεῖς, ὑμεῖς choose case and number (their number is
+  their own).
+
+## Merging
+- grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
+  the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
+  token's base lexeme's own form, the lemma (`ends`, `endsIn`), with blocking off too (it is no class): the middle
+  endings after a verb cited in -ομαι, a declension by -ος, -η/-ᾱ, -ᾰ, -ης, -ον. A verb takes `pres`, `impf`, `aor`,
+  `aor.sub` (-σ-, or nothing by class), `fut` or `perf`, then `1sg` … `3pl`; or `imp.2sg`/`imp.2pl`, `inf`, `ptcp`;
+  `mid` for Voice=Mid. A nominal takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`), an
+  agreeing word (and παῖς) a gender zero first (`masc`, `fem`, `neut`), a comparable adjective `cmp`; the second
+  declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
+  pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς merge their case (`nom`, `dat`, `acc`: case alone), their number their own (the owner,
+  2026-12-08; REVIEW). A new grc token lists its lexemes, never `feats` on its base.

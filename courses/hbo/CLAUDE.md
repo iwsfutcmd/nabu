@@ -1,0 +1,66 @@
+# Biblical Hebrew (courses/hbo)
+
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/hbo, its rules docs/rules/hbo*.md.
+
+## The course (see docs/adr/0082–0084, 0089)
+- courses/hbo is Biblical Hebrew, never Modern: no voice may read its text. Voices read the pinned `tiberian`
+  reading (SBL transliteration, acute on non-final stress, final "-" for maqaf-bound words), which
+  nabu/audio/tiberian.py turns into phonemes. The voice is Piper's Arabic `ar_JO-kareem-medium` (ADR 0089), given
+  IPA (`tiberian.piper`, the scheme's plug-in in nabu/schemes.py): Khan's vowels and stress, Arabic-bent
+  consonants (vav [w], alveolar [r], ṭ ṣ as the voice's t̪ s̪, [jj], no aspiration). After a reading changes,
+  `nabu audio generate ../courses/hbo` (speech and tts groups; minutes; MIT), `nabu audio align ../courses/hbo` (word
+  timings), then `pnpm bundles`. It is read, not heard: its `facets` leave out listen and its voice is iffy (ADR 0091:
+  no listening exercises; clips still play once a card is answered).
+- Text is written pointed (WLC pointing, no accents, no meteg); `reverse` unpointed. The profile's marks set is
+  the points only (what "Show vowel marks" hides and a vocalize card asks for); accents and meteg are removed in
+  normalization. Write points and escapes in profiles with Python (chr(92)), never a heredoc.
+- Every word token pins `readings: {tiberian: …}`, taken from the same pointed form in the Westminster Leningrad
+  Codex (stress from its accent), or, for a form the Codex does not have (a new sentence: drafted sentences are fine
+  for hbo, the owner, 2026-12-01), from a printed paradigm table (Pratico & Van Pelt's Charts, Lambdin; REVIEW,
+  the table's page in the unit's header): never guess one. A word in pause or with its stress drawn back reads otherwise than
+  the same word elsewhere: label it `context: pause` or `context: nesiga` (ADR 0135); a maqaf-bound word's "-" must
+  match the maqaf (`reading.bound`). Copy the word with its accents from the WLC and run
+  `cd pipeline && uv run nabu tiberian <word>` (nabu/audio/pointing.py); keep a verse's ׃ on its last word (its
+  meteg sign is then silluq). The divine name is ʾăḏōnāy (its qere).
+- Readings stay SBL's (šāmərû); `tiberian.ipa` says them as Khan, vol. I, describes (ADR 0084: silent shewa after a long
+  vowel, the echo vowel, uvular resh, [ɟɟ]). A sound rule changes only with a page of Khan; listed rules are not modelled.
+  The voice's Arabic consonants (ADR 0089) are Ben's choice, not Khan's: keep them apart (`arabic=True`).
+- References (ADR 0084; notes in nabu/notes/hbo): Khan for sounds, Joüon–Muraoka for forms and stems,
+  Holladay for glosses; for new sentences, paradigms from Van Pelt & Pratico's *Charts* (2007), Pratico & Van Pelt
+  (2007) and Lambdin (1971), syntax from Waltke & O'Connor (1990) and van der Merwe et al. (1999). Contrast sets limited by `forms` (words whose tokens stand in those forms: a part of speech and
+  feature values, `FormCondition`) carry the verb's person prefixes and endings and agreement; a noun's first letter
+  and an infinitive's -ôṯ stay typos.
+- A noun's gender is its lexeme's, stored only where language.yaml's `defaults` (-â, -t feminine) do not give it; its
+  token lists its number and state (ADR 0132 amendment, ADR 0158): `sg`, `pl`, `sg` + `cons`; nouns always plural
+  list `pl` (מַיִם), אֱלֹהִים as God `sg`. הִיא, אַתְּ, זֹאת still choose `{Gender: Fem, Number:
+  Sing}`; הֵם, אֵלֶּה plural. A new sentence's nouns need them; the agreement contrast (`forms: [{pos: [NOUN, …], feats:
+  {Gender: Fem}}, …]`) reaches them.
+- Units read a Bible passage (the WLC, public domain) as their story; lessons teach its words. Verbs are lexemes by
+  stem (hithallekh beside halakh); prefixes and suffixes are lexemes the token writes (הַ ha in הַשָּׁמַיִם); a verb's
+  form is the lexemes merged into it, the conjugation's and the person's, each taught where the course taught its
+  values (iPlusOne 2).
+- A sentence's `reverse` lists its own order, then the other order of subject and predicate where Biblical Hebrew has
+  both and the English translation would be the same (ADR 0084): nominal and participle clauses, plain qatal/yiqtol,
+  a distinct jussive. Never a subject before wayyiqtol or weqatal; not identity clauses (קין אחי), the blessing
+  formula, a wish in a plain yiqtol, or an order that reads unpointed as a construct chain (בגן האדם). Keep it so.
+- Then the forms the English cannot tell apart (ADR 0085): a wayyiqtol's X-qatal (האשה אמרה, והאשה אמרה) or bare
+  qatal with or without its pronoun (ברח, הוא ברח, והוא ברח; never וברח), a weqatal's yiqtol, a pronoun before a plain
+  qatal/yiqtol; only Codex-attested forms; vav forms only where every English line has its "and".
+
+## Closed-first track
+- hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
+  main track's for the same word, else nabu.audio.pointing's, corrected where the rules err (REVIEW);
+  docs/rules/hbo-closed.md lists every closed lexeme and the forms the rules do not give yet.
+
+## Merging
+- hbo merges (2026-11-29, docs/rules/hbo.md): the conjugation is a lexeme of its own (the wayyiqtol perfective and
+  past, the weqatal imperfective and future: JM § 117-119): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
+  `yiqtol` ∅ or the wayyiqtol's וַ with the prefixes (`impf-1cs`, `impf-1cp`, `impf-2`, `impf-3`, `impf-3fs`) and the
+  endings the imperfect and the imperative share (`fs.verb`, `mp.verb`, `fp.verb`, `ms.verb` ∅); `impv`, `inf`, `ptc`,
+  `pass` zeros; agreement `fs`, `mp`, `fp`, `ms`; a noun's `sg` ∅, and `pl`, `du`, `cons` with no form of their own
+  (the noun stores them). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). The perfect's
+  shape is named apart from the wayyiqtol's: its endings and dagesh lene onto Aspect=Perf with no tense or Tense=Fut
+  (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`; the prefixes likewise onto the
+  yiqtol or the wayyiqtol only (`has: {Aspect: Imp, Mood: Ind}`, no tense, or Tense=Past), whose vav states `outside:
+  [Person]`. `jus`, `coh` stand for whole stored forms (no person named); a pronoun's gender and number are its
+  own (stored); demonstratives still choose values (REVIEW).

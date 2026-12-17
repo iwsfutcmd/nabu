@@ -1,0 +1,41 @@
+# Slovak (courses/sk)
+
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/sk, its rules docs/rules/sk*.md.
+
+## The course (see docs/adr/0155)
+- courses/sk is standard Slovak for English speakers, A1 to early B1 in twenty units: forms from Mistrík (1988), the
+  order from Krížom-krážom A1 (2009) and Naughton (2012); notes in `nabu/notes/sk/`; the brief is courses/sk/README.md.
+  Everyday scenes in Žilina with people of its own (Lucka, Tereza, Dominik, Simona, Rudo, Samko, babka, Liam).
+- Marks are spelling: a missing acute is length, a missing caron another consonant, both wrong (as es, ADR 0148).
+  d' for ď is a missing caron, never folded (the owner). The profile states i/y, soft d t n l before e and i, ä,
+  voicing and v said as u as sound-alike spellings (REVIEW); d t n l that stay hard before e or i (teraz, ten) are its cost.
+- Lexemes as es's: aspect partners are two lexemes, each storing `Aspect` (robiť / urobiť); a perfective's present
+  says the future (its label's note); reflexives cited with their clitic (`volať-sa`, spelled `volať sa`); a
+  pronoun is one lexeme with every form (ja: mňa, ma, mi, mne, mnou); vocalized prepositions are spelled variants
+  (v, vo). A masculine noun stores its animacy (no ending gives it); animals decline as things in the plural.
+- A token's values are as es's (brought by lexemes since sk merges: Merging lexemes notes): a noun's case and
+  number; an agreeing word's gender, case, number and, in the masculine, animacy. Comparatives and superlatives are the adjective's (or adverb's) forms (`Degree`); the passive
+  participle is its verb's, declined (`VerbForm: Part, Voice: Pass` with the agreement); `by` is AUX
+  `{Mood: Cnd}`, the -l form beside it keeps `Tense: Past` (UD's way). Accept sets keep the clitics second.
+- The voice is Piper's `sk_SK-lili-medium` (CC-BY-4.0, one woman's voice for every line). After a sentence changes,
+  `cd pipeline && uv run nabu audio generate ../courses/sk`, then `pnpm bundles`. No listener has heard it yet;
+  the round trip failed 353 clips (275 lone words), held back until a listener passes them.
+- Unit 17's story is the start of Dobšinský's *Ako šlo vajce na vandrovku* (1881, public domain): the page's
+  words in today's spelling, each change in the unit's header. The tale's *kde* (where to) and *rečie* stay; the
+  lessons teach *kam*. Kozliatka and the twelve months were too dialectal; a new passage only from a page image.
+- The units and lexicon were first written by a generator (library: `nabu/notes/sk/generator`); they are sources
+  now, edited directly. Draft sentences: every case form a reviewer should check is on the Data page.
+
+## Closed-first track
+- sk's closed-first track: units/cf01-cf12 and cv01-cv08; docs/rules/sk-closed.md lists every closed lexeme with
+  Mistrík's pages.
+
+## Merging
+- sk merges (2026-11-29, docs/rules/sk.md): its 38 realisation rules are affixes' allomorphs, written from them in the
+  rules' order, each with its rule's condition (`own` is read by an allomorph now). A case and number is one ending
+  (`nom.sg` … `ins.pl`) by declension, or by an agreeing word's gender (`masc`, `fem`, `neut`) and a masculine's
+  animacy (`anim`, `inan`), zeros before it; `cmp` -š-, `sup` naj- … -š- (a circumfix). A verb takes `pres` or `fut`
+  (byť, ísť) and a person ending by paradigm, or `imp.2sg`/`imp.2pl`/`imp.1pl`, `pst.m`/`f`/`n`/`pl`, `pass`, `inf`;
+  `neg` ne- before it (no rewrite); by `cnd`. A defective class is `none` (plural-only, no-degree, no-imperative; poď
+  is `imperative-only`). A pronoun merges its case (`nom` … `ins`, case alone: its number is its own, stored or
+  in `chooses`: on, ona, ono; the owner, 2026-12-08). A new sk token lists its lexemes, never `feats` on its base.
