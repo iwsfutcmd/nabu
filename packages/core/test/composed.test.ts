@@ -5,6 +5,7 @@
  * change makes (the transformation) or every word typed (the gloss card). A course that has not switched them on
  * ships none and plans none.
  */
+import type { SchemeId } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { askedParts, creditOf } from "../src/learner/credit.ts";
 import {
@@ -209,6 +210,22 @@ describe("composed sentences in tok's bundle: a noun each, in both orthographies
       const pona = c.forms["tok-Qaap/sitelen-pona"]?.text.tokens ?? [];
       expect(pona.length, c.id).toBeGreaterThan(0);
       for (const t of pona) if (t.kind === "lexical") expect(written.has(t.surface), `${c.id} ${t.surface}`).toBe(true);
+    }
+  });
+});
+
+describe("composed sentences in mnc's bundle: a noun each, nothing marked (#76)", () => {
+  const mnc = loadCourse("mnc", "mnc-Mong/standard");
+  const composed = [mnc, onTrack(mnc, "closed-first")].flatMap((view) => allSentences(view).flatMap((s) => composedFrom(view, s.id)));
+
+  it("ships lexical swaps alone, each in the script and in Möllendorff, every script word with its ruby", () => {
+    expect(composed.length).toBeGreaterThan(400);
+    expect(composed.every((c) => c.swap.kind === "lexical")).toBe(true);
+    for (const c of composed) {
+      expect(c.forms["mnc-Latn/mollendorff"]?.text.tokens.length, c.id).toBeGreaterThan(0);
+      for (const t of c.forms["mnc-Mong/standard"]?.text.tokens ?? []) {
+        if (t.kind === "lexical") expect(t.readings?.["mollendorff" as SchemeId], `${c.id} ${t.surface}`).toBeTruthy();
+      }
     }
   });
 });
