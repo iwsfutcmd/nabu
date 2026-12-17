@@ -452,6 +452,22 @@ sentences:
   translations:
     en: The (emperor's|khan's) (son|child) (is not|isn't) in the (city|town).
   provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.25
+  node: mnc.u02.child
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳᠣ,
+          lexemes: [{lexeme: bi.ex, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+      reverse: ᠠᠮᠠ ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: Ama boo de bio?
+      tokens: [{surface: Ama, lexeme: ama}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bio, lexemes: [{lexeme: bi.ex, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      reverse: Ama boo de bio
+  translations:
+    en: Is (father|dad|my father) (at home|home)?
+  provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
 stories:
 - id: mnc.story.u02
   node: mnc.u02.story

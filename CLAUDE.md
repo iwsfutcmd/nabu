@@ -1545,6 +1545,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   every host is closed-class (yue's 哋) is those lexemes' own, as such a rule is. Never 飲 + 茶 as two words: the
   glossary reads them as 飲茶 (dim sum). Nearly every yue sentence holds several closed lexemes, and a gate opens only once its
   other targets are learned: each track starts with gates holding one closed lexeme among open words (我飲奶茶).
+- mnc's pool (533 main, 479 closed-first, `llm:claude@mnc-gates-v1`, REVIEW; sources in `nabu/notes/mnc/gates`): edit
+  the YAML now. The Manchu script's marks are its profile's `writing` (᠉ for . ? !). A build blames a gate that repeats
+  another track's on the one already there, and refuses nothing: build the main track's specs first.
 - Core (ADR 0173 step 3): @nabu/core/lesson `gateSentences`, `makeGate` (templates `gate-produce`, `gate-understand`:
   no solution, no prompt after, never retried in a session, never a mistake to practise); @nabu/core/learner
   `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections: never stored). The fold keeps

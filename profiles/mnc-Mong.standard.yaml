@@ -23,6 +23,14 @@ lang: mnc-Mong
 # variation selectors and the vowel separator choose a letter's shape, never another letter.
 exemplarsExtra: ["\u1820", "\u1823", "\u1828", "\u1829", "\u182A", "\u182E", "\u182F", "\u1830", "\u1834", "\u1835", "\u1836", "\u1838", "\u183A", "\u185D", "\u1860", "\u1861", "\u1864", "\u1865", "\u1866", "\u1867", "\u1868", "\u1869", "\u186C", "\u186D", "\u186E", "\u186F", "\u1870", "\u1871", "\u1873", "\u1874", "\u1875", "\u1876", "\u1877", "\u185F", "\u180B", "\u180C", "\u180D", "\u180F", "\u180E", "\u1808", "\u1809"]
 letters: ["\u1871", "\u186E", "\u183A", "\u186C", "\u186D", "\u1829", "\u186F", "\u1877", "\u1820", "\u185D", "\u1873", "\u1823", "\u1860", "\u1861", "\u1828", "\u1874", "\u1864", "\u1865", "\u182A", "\u1866", "\u1830", "\u1867", "\u1868", "\u1869", "\u182F", "\u182E", "\u1834", "\u1835", "\u1836", "\u1875", "\u1876", "\u1838", "\u1870"]
+# How gate sentences are written (nabu gates build): the Manchu comma and full stop; a question and a
+# command end with the full stop too (the particle marks a question).
+writing:
+  punctuation:
+    - { marks: ".", write: "\u1809" }
+    - { marks: "?", write: "\u1809" }
+    - { marks: "!", write: "\u1809" }
+    - { marks: ",", write: "\u1808" }
 segmentation: { content: hand-pinned, runtime: grapheme }
 normalize:
   - nfc
