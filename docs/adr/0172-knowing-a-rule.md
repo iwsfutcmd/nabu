@@ -125,6 +125,10 @@ Ruled (questions 1 and 2): the atom is the unit of memory, and its name is deriv
   ending in k for -kacha, none in q), words and sentences are added; never the threshold lowered for a course.
   `rule.single-host` is a warning now and an error with `rule.unexercised`. uz's one-word atoms (above) were the
   first list, fixed the same day.
+- **Two words only: one teaches, one is the gate** (ruled, 2026-12-16, issue #167): where a track has only two words
+  for an atom (fa's -āstan → -āh present: خواستن and کاستن, the only two), the lessons write it on one and the
+  other is its gate's new host, never written by a lesson or a story. Written on both, no gate could test it.
+  `nabu atoms` calls that `paired`; it is not short. With a third word the two-word rule holds again.
 
 ### 2. Knowing a rule is producing it on a host one has never seen it on
 

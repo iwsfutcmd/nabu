@@ -158,3 +158,19 @@ def test_a_class_chosen_atom_is_covered_per_pattern() -> None:
     # Chosen by sound, one word is one word.
     r.pattern_words[(MAIN, "after.endsIn=k")] = {"lexeme:park", "lexeme:tushlik"}
     assert r.status("allomorph", ka, MAIN) != "ok"
+
+
+def test_an_atom_of_two_words_teaches_on_one_and_gates_on_the_other() -> None:
+    """The owner, 2026-12-16 (#167): where a track has only two words for an atom (fa's -āstan
+    present, khāstan and kāstan), the lessons write it on one and the other is its gate's new
+    host: `paired`, not short. With a third word the lessons write two again."""
+    from nabu.atoms import Hosts, Report
+
+    ah = "rule:fa-present-class|ah"
+    h = Hosts()
+    h.written["lexeme:khastan"].add("s.1")
+    h.askable |= {"lexeme:khastan", "lexeme:kastan"}
+    r = Report("zz", [MAIN], {"rule": {ah: {MAIN: h}}}, {}, [], [], {MAIN: set()})
+    assert r.status("rule", ah, MAIN) == "paired"
+    h.askable.add("lexeme:third")
+    assert r.status("rule", ah, MAIN) == "sentences"

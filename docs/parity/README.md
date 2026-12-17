@@ -296,6 +296,17 @@ library (`nabu/notes/fa/gates`). Four general fixes to the builder (tests in tes
 - A gate is placed only where its track's lessons write every allomorph and branch it takes, else dropped in silence;
   and a word untaught on a track (لطفاً on closed-first) refuses the line.
 
+**R, fa: the short atoms (#167, 2026-12-16).** atoms on fewer than two lesson words 6 / 6 → 4 / 4. The owner's
+ruling: **where a track has only two words for an atom, the lessons teach it on one and the gate asks the other**.
+Persian has two regular verbs of the -āstan → -āh class (خواستن، کاستن) and two of the -eštan → -is class (نوشتن،
+رشتن, Yousef 2018 section 11.13); with both in lessons no new host would be left for a gate. nabu.atoms' `status`
+names this `paired` (two candidates on the track, one written, the other in no story), which parity does not count
+short. Each new verb is taught in the past (چای از درد کاست، مادر پشم رشت، او کار جست) and asked in the present by
+its gates: کاستن on both tracks, رشتن on closed-first (where نوشتن is the present's one word), جستن (literary) on
+main (where شستن is). جستن's gates also test the ū of و on a new site, so main has four of them. The four left are
+a lexeme's own (budan's else and هست, the word و) or a spelling no second taught word has (the v of شَلْوار after a
+consonant with no vowel; جَواب does not take it). fa still builds with no warning, gate.missing 0.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

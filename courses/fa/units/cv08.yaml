@@ -45,6 +45,10 @@ nodes:
 - id: fa.cv08.nowruz
   kind: lesson
   introduces:
+  - lexeme:dard
+  - lexeme:kastan
+  - lexeme:pashm
+  - lexeme:reshtan
   - lexeme:mobarak
 - id: fa.cv08.story
   kind: story
@@ -420,6 +424,30 @@ sentences:
       reverse: "این کار شما را شایست"
   translations:
     en: "This (job|work) suited you."
+  provenance:
+    author: llm:claude@fa-lessons-v1
+    status: draft
+- id: s.cv08.219
+  node: fa.cv08.nowruz
+  forms:
+    fa-Arab/standard:
+      text: "چای از درد کاست."
+      tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: درد, lexeme: dard, readings: {persian-transcription: dard}}, {surface: کاست, lexemes: [{lexeme: kastan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: kāst}}]
+      reverse: "چای از درد کاست"
+  translations:
+    en: "Tea (eased|lessened|reduced) (the pain|pain)."
+  provenance:
+    author: llm:claude@fa-lessons-v1
+    status: draft
+- id: s.cv08.220
+  node: fa.cv08.nowruz
+  forms:
+    fa-Arab/standard:
+      text: "مادر پشم رشت."
+      tokens: [{surface: مادر, lexeme: madar, readings: {persian-transcription: mādar}}, {surface: پشم, lexeme: pashm, readings: {persian-transcription: pašm}}, {surface: رشت, lexemes: [{lexeme: reshtan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: rešt}}]
+      reverse: "مادر پشم رشت"
+  translations:
+    en: "(Mother|Mom|The mother) spun wool."
   provenance:
     author: llm:claude@fa-lessons-v1
     status: draft
@@ -1825,6 +1853,94 @@ sentences:
       reverse: "این کار ما را نمی\u200cشاید"
   translations:
     en: This (job|work) doesn't suit us.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv08.221
+  node: fa.cv08.nowruz
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "چای همیشه از درد می\u200cکاهد."
+      tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: همیشه, lexeme: hamishe, readings: {persian-transcription: hamiše}}, {surface: از, lexeme: az, readings: {persian-transcription: az}},
+        {surface: درد, lexeme: dard, readings: {persian-transcription: dard}}, {surface: "می\u200cکاهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kastan, surface: کاه, base: true}, {lexeme: pres}, {
+              lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-kāhad}, vocalized: "می\u200cکاهَد"}]
+      reverse: "چای همیشه از درد می\u200cکاهد"
+  translations:
+    en: Tea always (eases|lessens|reduces) (the pain|pain).
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv08.222
+  node: fa.cv08.nowruz
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آبِ گرم از درد نمی\u200cکاهد."
+      tokens: [{surface: آبِ, lexemes: [{lexeme: ab, surface: آبِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āb-e}}, {surface: گرم, lexeme: garm, readings: {persian-transcription: garm}},
+        {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: درد, lexeme: dard, readings: {persian-transcription: dard}}, {surface: "نمی\u200cکاهد", lexemes: [{lexeme: neg, surface: ن},
+            {lexeme: mi, surface: "می\u200c"}, {lexeme: kastan, surface: کاه, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-kāhad}, vocalized: "نِمی\u200cکاهَد"}]
+      reverse: "آبِ گرم از درد نمی\u200cکاهد"
+  translations:
+    en: Hot water doesn't (ease|lessen|reduce) the pain.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv08.223
+  node: fa.cv08.nowruz
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن چای از درد می\u200cکاهد."
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: از, lexeme: az, readings: {persian-transcription: az}},
+        {surface: درد, lexeme: dard, readings: {persian-transcription: dard}}, {surface: "می\u200cکاهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kastan, surface: کاه, base: true}, {lexeme: pres}, {
+              lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-kāhad}, vocalized: "می\u200cکاهَد"}]
+      reverse: "آن چای از درد می\u200cکاهد"
+  translations:
+    en: That tea (eases|lessens|reduces) the pain.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv08.224
+  node: fa.cv08.nowruz
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "مادر پشم می\u200cریسد."
+      tokens: [{surface: مادر, lexeme: madar, readings: {persian-transcription: mādar}, vocalized: مادَر}, {surface: پشم, lexeme: pashm, readings: {persian-transcription: pašm}}, {surface: "می\u200cریسد", lexemes: [
+            {lexeme: mi, surface: "می\u200c"}, {lexeme: reshtan, surface: ریس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-risad}, vocalized: "می\u200cریسَد"}]
+      reverse: "مادر پشم می\u200cریسد"
+  translations:
+    en: (Mother|Mom|The mother) (spins|is spinning) wool.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv08.225
+  node: fa.cv08.nowruz
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من پشم می\u200cریسم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پشم, lexeme: pashm, readings: {persian-transcription: pašm}}, {surface: "می\u200cریسم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: reshtan, surface: ریس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-risam}, vocalized: "می\u200cریسَم"}]
+      reverse: "من پشم می\u200cریسم\nپشم می\u200cریسم"
+  translations:
+    en: I (spin|am spinning) wool.
+  provenance:
+    author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv08.226
+  node: fa.cv08.nowruz
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "مادر پشم نمی\u200cریسد."
+      tokens: [{surface: مادر, lexeme: madar, readings: {persian-transcription: mādar}, vocalized: مادَر}, {surface: پشم, lexeme: pashm, readings: {persian-transcription: pašm}}, {surface: "نمی\u200cریسد", lexemes: [
+            {lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: reshtan, surface: ریس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-risad},
+          vocalized: "نِمی\u200cریسَد"}]
+      reverse: "مادر پشم نمی\u200cریسد"
+  translations:
+    en: (Mother|Mom|The mother) doesn't spin wool.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
