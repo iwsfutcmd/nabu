@@ -359,3 +359,26 @@ sentences:
   translations:
     en: Why (didn't you|did you not|haven't you) look?
   provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.17
+  node: mnc.cf06.not
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡤᡝᠨᡝᡵᠠᡴᡡᠨ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡤᡝᠨᡝᡵᠠᡴᡡᠨ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}, {lexeme: o, surface: ᠨ}],
+          readings: {mollendorff: generakūn}}]
+      reverse: |-
+        ᠰᡳ ᡤᡝᠨᡝᡵᠠᡴᡡᠨ
+        ᡤᡝᠨᡝᡵᠠᡴᡡᠨ
+    mnc-Latn/mollendorff:
+      text: si generakūn?
+      tokens: [{surface: si, lexeme: si}, {surface: generakūn, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: neg.ipt, surface: rakū}, {lexeme: o, surface: n}]}]
+      reverse: |-
+        si generakūn
+        generakūn
+  translations:
+    en: |-
+      (Aren't you|Are you not) going?
+      (Won't you|Will you not|Don't you) go?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
