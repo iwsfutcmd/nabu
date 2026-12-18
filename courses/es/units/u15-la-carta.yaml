@@ -13,7 +13,7 @@ nodes:
 - {id: es.u15.la-hache, kind: lesson, introduces: ['lexeme:ay', 'lexeme:ahí', 'lexeme:hache', 'lexeme:ola']}
 - {id: es.u15.b-y-v, kind: lesson, introduces: ['lexeme:bueno', 'lexeme:beber']}
 - {id: es.u15.ll-y-y, kind: lesson, introduces: ['lexeme:tubo']}
-- {id: es.u15.suena-igual, kind: lesson, introduces: ['lexeme:haber', 'lexeme:hecho']}
+- {id: es.u15.suena-igual, kind: lesson, introduces: ['lexeme:haber', 'lexeme:hecho', 'lexeme:incluir']}
 - {id: es.u15.story, kind: story}
 sentences:
 - id: s.u15.1
@@ -456,6 +456,19 @@ sentences:
       reverse: (Mami|Mamá) (echa|pone|mete) la carta y la foto en el paquete
   translations:
     en: (Mom|Mommy|Mum) (puts|is putting) the letter and the (photo|picture) in the (package|parcel).
+- id: s.u15.36
+  node: es.u15.suena-igual
+  forms:
+    es-Latn/standard:
+      text: El paquete incluye medicina.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: paquete, lexemes: [{lexeme: paquete, base: true}, {lexeme: sg}]}, {surface: incluye, lexemes: [
+            {lexeme: incluir, surface: incluy, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: medicina, lexemes: [{lexeme: medicina, base: true}, {lexeme: sg}]}]
+      reverse: El paquete incluye medicina
+  translations:
+    en: The package (includes|has) medicine( in it|).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u15
   node: es.u15.story

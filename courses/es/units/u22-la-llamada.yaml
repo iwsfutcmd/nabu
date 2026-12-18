@@ -12,7 +12,7 @@ nodes:
 - {id: es.u22.se-cayo, kind: lesson, introduces: ['lexeme:caerse', 'lexeme:congelarse', 'lexeme:apagón', 'lexeme:corriente', 'lexeme:nada', 'lexeme:colgar']}
 - {id: es.u22.me-alegra, kind: lesson, introduces: ['lexeme:alegrar', 'lexeme:sentir']}
 - {id: es.u22.me-preocupa, kind: lesson, introduces: ['lexeme:preocupar', 'lexeme:cosa', 'lexeme:recarga']}
-- {id: es.u22.no-creo, kind: lesson, introduces: ['lexeme:creer', 'lexeme:dudar']}
+- {id: es.u22.no-creo, kind: lesson, introduces: ['lexeme:creer', 'lexeme:dudar', 'lexeme:seguir', 'lexeme:enviar']}
 - {id: es.u22.story, kind: story}
 sentences:
 - id: s.u22.1
@@ -426,6 +426,46 @@ sentences:
     en: |-
       (It's|It is) possible [that] Yunior (will come|comes|is coming|might come) to Miami next year.
       Yunior (may|might|could) come to Miami next year.
+- id: s.u22.35
+  node: es.u22.no-creo
+  forms:
+    es-Latn/standard:
+      text: Mañana oiremos la música.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: oiremos, lexemes: [{lexeme: oír, surface: oir, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: música, lexemes: [{lexeme: música, base: true}, {lexeme: sg}]}]
+      reverse: '[Mañana] [(nosotros|nosotras)] (oiremos|vamos a oír) la música [mañana]'
+  translations:
+    en: (Tomorrow we'll hear|Tomorrow we will hear|We'll hear|We will hear) the music( tomorrow|).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u22.36
+  node: es.u22.no-creo
+  forms:
+    es-Latn/standard:
+      text: Yo sigo en Miami.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sigo, lexemes: [{lexeme: seguir, surface: sig, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      reverse: '[Yo] sigo en Miami'
+  translations:
+    en: I('m| am) still in Miami.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u22.37
+  node: es.u22.no-creo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    es-Latn/standard:
+      text: Yo te envío un mensaje.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: envío, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: un, lexemes: [
+            {lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] te (envío|mando|voy a enviar|voy a mandar|enviaré|mandaré) un mensaje'
+  translations:
+    en: I('ll send| will send|'m sending| am sending| send) you a message.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u22
   node: es.u22.story

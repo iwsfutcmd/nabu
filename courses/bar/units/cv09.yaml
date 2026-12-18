@@ -115,15 +115,14 @@ sentences:
   node: bar.cv09.nimp
   forms:
     bar-Latn/moser:
-      text: Der Wirt nimp in Wein.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: nimp, lexemes: [
-            {lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true},
-            {lexeme: sg}, {lexeme: acc}]}]
-      reverse: Der Wirt nimp in Wein
+      text: Mir nemmen in Wein.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: nemmen, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir nemmen in Wein
   translations:
-    en: The (innkeeper|landlord|host) (takes|is taking) the wine.
+    en: (We'll take|We will take|We're taking|We are taking|We take) the wine.
   provenance:
-    author: llm:claude@bar-closed-first-v1
+    author: llm:claude@bar-hosts-v1
     status: draft
 - id: s.cv09.8
   node: bar.cv09.nimp
@@ -311,6 +310,49 @@ sentences:
       reverse: Wos kinnen mir tian
   translations:
     en: What can we do?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.37
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Wirt nimp in Wein.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: nimp, lexemes: [
+            {lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Der Wirt nimp in Wein
+  translations:
+    en: The (innkeeper|landlord|host) (takes|is taking) the wine.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.38
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Er nimp 's Brot.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: nimp, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der,
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Er nimp 's Brot
+  translations:
+    en: He (takes|is taking) the bread.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.39
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Sie nimp in Kaffee.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: nimp, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Sie nimp in Kaffee
+  translations:
+    en: She (takes|is taking) the coffee.
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft

@@ -372,11 +372,6 @@ def test_a_signoff_is_written_where_its_item_keeps_its_keys(core_cli: CoreCli) -
     assert s2 == _sentence_block(before, "s.2") and "provenance" not in s2
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="`nabu review apply` edits only the main track's unit files (review.unit_files): an "
-    "item of another track (ADR 0162) is skipped as not in the unit files: issue #196.",
-)
 def test_an_item_of_another_track_is_signed_off(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None
