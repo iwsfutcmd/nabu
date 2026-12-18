@@ -1,0 +1,142 @@
+# mr phrases: agreement across words (generated)
+Written by packages/core/scripts/mr-phrases.ts from lexicons/mr and profiles/mr-Deva.standard.yaml: never by hand.
+Merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`). One merge: a word
+merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
+`phrase`. A subject in the direct case (`nsubj`) stands before its verb and marks its person and number there; a noun
+subject marks its gender too (मुलगा आला, मुलगी आली, मूल आले). A pronoun marks no gender: मी and तू have none of their
+own (who speaks and who listens is the sentence's `persons` tag), and a demonstrative chooses its own on its token, so
+the verb keeps the gender it is written with. A verb that takes an object (`Subcat: Tran`, stored on the verb) agrees
+in the past with its object in the direct case (`obj`), whatever its subject (मी आंबा खाल्ला, मी पोळी खाल्ली; the
+subject takes -ने, or none: मी, आम्ही); in the present and future it agrees with its subject as any verb does. An
+adjective in -ā, a possessive or a determiner before its noun takes its gender, number and case (`agrees`: मोठा घोडा,
+मोठ्या घरात, माझी बहीण). A noun or a name heads a third person's phrase. Dhongade & Wali (2009), pp. 91-93; Pandharipande
+(2007). Every form is REVIEW.
+
+To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
+shorthand into its address: `#/mr/mr-Deva/standard/phrases/w=*tumhi,dir>2:nsubj *ja,prs,m,1sg` (words apart by spaces,
+each its lexemes apart by commas, the base marked *, then `>head:rel`).
+
+## jāto, I go: the present
+
+| subject | | the phrase | the head |
+|---|---|---|---|
+| mi | I (a man) | <bdi lang="mr-Deva">मी जातो</bdi> | **ja** + m + prs + 1sg |
+| tu | you (one, familiar; a man) | <bdi lang="mr-Deva">तू जातोस</bdi> | **ja** + m + prs + 2sg (in place of 1sg) |
+| amhi | we (not you) | <bdi lang="mr-Deva">आम्ही जातो</bdi> | **ja** + m + prs + 1pl (in place of 1sg) |
+| apan | we (you and I) | <bdi lang="mr-Deva">आपण जातो</bdi> | **ja** + m + prs + 1pl (in place of 1sg) |
+| tumhi | you (several, or polite) | <bdi lang="mr-Deva">तुम्ही जाता</bdi> | **ja** + m + prs + 2pl (in place of 1sg) |
+| mulga | the boy | <bdi lang="mr-Deva">मुलगा जातो</bdi> | **ja** + m + prs + 3sg (in place of 1sg) |
+| mulgi | the girl | <bdi lang="mr-Deva">मुलगी जाते</bdi> | **ja** + f + prs + 3sg (in place of m, 1sg) |
+| mul | the child | <bdi lang="mr-Deva">मूल जाते</bdi> | **ja** + n + prs + 3sg (in place of m, 1sg) |
+| mulga (pl) | the boys | <bdi lang="mr-Deva">मुलगे जातात</bdi> | **ja** + m + prs + 3pl (in place of 1sg) |
+| mulgi (pl) | the girls | <bdi lang="mr-Deva">मुली जातात</bdi> | **ja** + f + prs + 3pl (in place of m, 1sg) |
+
+## gelo, I went: the past of a verb with no object
+
+| subject | | the phrase | the head |
+|---|---|---|---|
+| mi | I (a man) | <bdi lang="mr-Deva">मी गेलो</bdi> | **ja** + m + pst + 1sg |
+| tu | you (one, familiar; a man) | <bdi lang="mr-Deva">तू गेलास</bdi> | **ja** + m + pst + 2sg (in place of 1sg) |
+| amhi | we (not you) | <bdi lang="mr-Deva">आम्ही गेलो</bdi> | **ja** + m + pst + 1pl (in place of 1sg) |
+| apan | we (you and I) | <bdi lang="mr-Deva">आपण गेलो</bdi> | **ja** + m + pst + 1pl (in place of 1sg) |
+| tumhi | you (several, or polite) | <bdi lang="mr-Deva">तुम्ही गेलात</bdi> | **ja** + m + pst + 2pl (in place of 1sg) |
+| mulga | the boy | <bdi lang="mr-Deva">मुलगा गेला</bdi> | **ja** + m + pst + 3sg (in place of 1sg) |
+| mulgi | the girl | <bdi lang="mr-Deva">मुलगी गेली</bdi> | **ja** + f + pst + 3sg (in place of m, 1sg) |
+| mul | the child | <bdi lang="mr-Deva">मूल गेले</bdi> | **ja** + n + pst + 3sg (in place of m, 1sg) |
+| mulga (pl) | the boys | <bdi lang="mr-Deva">मुलगे गेले</bdi> | **ja** + m + pst + 3pl (in place of 1sg) |
+| mulgi (pl) | the girls | <bdi lang="mr-Deva">मुली गेल्या</bdi> | **ja** + f + pst + 3pl (in place of m, 1sg) |
+
+## jāīn, I will go: the future
+
+| subject | | the phrase | the head |
+|---|---|---|---|
+| mi | I (a man) | <bdi lang="mr-Deva">मी जाईन</bdi> | **ja** + fut + 1sg |
+| tu | you (one, familiar; a man) | <bdi lang="mr-Deva">तू जाशील</bdi> | **ja** + fut + 2sg (in place of 1sg) |
+| amhi | we (not you) | <bdi lang="mr-Deva">आम्ही जाऊ</bdi> | **ja** + fut + 1pl (in place of 1sg) |
+| apan | we (you and I) | <bdi lang="mr-Deva">आपण जाऊ</bdi> | **ja** + fut + 1pl (in place of 1sg) |
+| tumhi | you (several, or polite) | <bdi lang="mr-Deva">तुम्ही जाल</bdi> | **ja** + fut + 2pl (in place of 1sg) |
+| mulga | the boy | <bdi lang="mr-Deva">मुलगा जाईल</bdi> | **ja** + m + fut + 3sg (in place of 1sg) |
+| mulgi | the girl | <bdi lang="mr-Deva">मुलगी जाईल</bdi> | **ja** + f + fut + 3sg (in place of 1sg) |
+| mul | the child | <bdi lang="mr-Deva">मूल जाईल</bdi> | **ja** + n + fut + 3sg (in place of 1sg) |
+| mulga (pl) | the boys | <bdi lang="mr-Deva">मुलगे जातील</bdi> | **ja** + m + fut + 3pl (in place of 1sg) |
+| mulgi (pl) | the girls | <bdi lang="mr-Deva">मुली जातील</bdi> | **ja** + f + fut + 3pl (in place of 1sg) |
+
+## āhe, is: the copula
+
+| subject | | the phrase | the head |
+|---|---|---|---|
+| mi | I (a man) | <bdi lang="mr-Deva">मी आहे</bdi> | **as** + prs + 1sg |
+| tu | you (one, familiar; a man) | <bdi lang="mr-Deva">तू आहेस</bdi> | **as** + prs + 2sg (in place of 1sg) |
+| amhi | we (not you) | <bdi lang="mr-Deva">आम्ही आहोत</bdi> | **as** + prs + 1pl (in place of 1sg) |
+| apan | we (you and I) | <bdi lang="mr-Deva">आपण आहोत</bdi> | **as** + prs + 1pl (in place of 1sg) |
+| tumhi | you (several, or polite) | <bdi lang="mr-Deva">तुम्ही आहात</bdi> | **as** + prs + 2pl (in place of 1sg) |
+| mulga | the boy | <bdi lang="mr-Deva">मुलगा आहे</bdi> | **as** + m + prs + 3sg (in place of 1sg) |
+| mulgi | the girl | <bdi lang="mr-Deva">मुलगी आहे</bdi> | **as** + f + prs + 3sg (in place of 1sg) |
+| mul | the child | <bdi lang="mr-Deva">मूल आहे</bdi> | **as** + n + prs + 3sg (in place of 1sg) |
+| mulga (pl) | the boys | <bdi lang="mr-Deva">मुलगे आहेत</bdi> | **as** + m + prs + 3pl (in place of 1sg) |
+| mulgi (pl) | the girls | <bdi lang="mr-Deva">मुली आहेत</bdi> | **as** + f + prs + 3pl (in place of 1sg) |
+
+## khāllā, ate: the past of a verb with an object agrees with the object
+
+| | the phrase | the words |
+|---|---|---|
+| I ate a mango (मी: no -ने) | <bdi lang="mr-Deva">मी आंबा खाल्ला</bdi> | **mi** + dir · **amba** + dir.sg · **kha** + m + pst + 3sg (in place of 1sg) |
+| I ate a chapati | <bdi lang="mr-Deva">मी पोळी खाल्ली</bdi> | **mi** + dir · **poli** + dir.sg · **kha** + f + pst + 3sg (in place of m, 1sg) |
+| I ate a banana | <bdi lang="mr-Deva">मी केळे खाल्ले</bdi> | **mi** + dir · **kele** + dir.sg · **kha** + n + pst + 3sg (in place of m, 1sg) |
+| I ate mangoes | <bdi lang="mr-Deva">मी आंबे खाल्ले</bdi> | **mi** + dir · **amba** + dir.pl · **kha** + m + pst + 3pl (in place of 1sg) |
+| she ate a chapati (तिने) | <bdi lang="mr-Deva">तिने पोळी खाल्ली</bdi> | **to** + obl + ne · **poli** + dir.sg · **kha** + f + pst + 3sg (in place of m) |
+| Rahul read the book | <bdi lang="mr-Deva">राहुलने पुस्तक वाचले</bdi> | **rahul** + obl.sg + ne · **pustak** + dir.sg · **vac** + n + pst + 3sg (in place of m) |
+
+## khāto, eats: in the present a verb with an object agrees with its subject
+
+| | the phrase | the words |
+|---|---|---|
+| the girl eats a mango | <bdi lang="mr-Deva">मुलगी आंबा खाते</bdi> | **mulgi** + dir.sg · **amba** + dir.sg · **kha** + f + prs + 3sg (in place of m) |
+| the boys eat a chapati | <bdi lang="mr-Deva">मुलगे पोळी खातात</bdi> | **mulga** + dir.pl · **poli** + dir.sg · **kha** + m + prs + 3pl (in place of 3sg) |
+
+## moṭhā, big: an adjective or a possessive takes its noun's gender, number and case
+
+| | the phrase | the words |
+|---|---|---|
+| a big house | <bdi lang="mr-Deva">मोठे घर</bdi> | **motha** + n + dir.sg · **ghar** + dir.sg |
+| a big school | <bdi lang="mr-Deva">मोठी शाळा</bdi> | **motha** + f + dir.sg · **shala** + dir.sg |
+| a big boy | <bdi lang="mr-Deva">मोठा मुलगा</bdi> | **motha** + m + dir.sg · **mulga** + dir.sg |
+| big houses | <bdi lang="mr-Deva">मोठी घरे</bdi> | **motha** + n + dir.pl · **ghar** + dir.pl |
+| in the big house (मोठ्या घरात) | <bdi lang="mr-Deva">मोठ्या घरात</bdi> | **motha** + n + obl.sg · **ghar** + obl.sg + ta |
+| my sister | <bdi lang="mr-Deva">माझी बहीण</bdi> | **maza** + f + dir.sg · **bahin** + dir.sg |
+
+## What the rules refuse
+
+| | |
+|---|---|
+| ✗ attach mi (at before) | A subject after its verb: a subject stands before its head (`at: before`). |
+| ✗ twice Case (obl, ja) | A subject in the oblique (मला): a subject is in the direct case (`as`). |
+| ✗ twice Person (1, 2) | Two subjects marking two persons on one verb. |
+| ✗ twice Gender (m, ghar) | An adjective in another gender than its noun's (मोठा घर). |
+
+## Heads found by the merge
+
+The course's tokens state few heads: core `findHeads` finds them by the same merge, where the head marks a value the
+word decides (a subject's person and number). A subject before two verbs (मी चहा पिते आणि शाळेत जाते; two clauses: मी
+आलो नाही कारण मी आजारी होतो) is stated on its token in the source (`n`, `head`, `rel`), to the first. Each row is a
+phrase as a course sentence writes it.
+
+| sentence | the words | found | unsettled |
+|---|---|---|---|
+| subject: a pronoun's person on its verb | <bdi lang="mr-Deva">मी जातो</bdi> | 1 → 2 nsubj |  |
+| noun: a noun subject: its values are its own, no evidence (stated where it matters) | <bdi lang="mr-Deva">मुलगी आली</bdi> | none |  |
+| two-verbs: a subject before two verbs: unsettled | <bdi lang="mr-Deva">मी चहा पिते आणि जाते</bdi> | none | 1: 3 nsubj or 5 nsubj |
+
+## Left out
+
+What the prompt does not decide, the learner may choose (ADR 0085): a personal pronoun subject may be left out, since the
+verb's ending says its person (`drop: {where: {PronType: Prs}}`: जातो for मी जातो); a demonstrative (तो, ती, हा), which
+says which one is meant, and a noun subject never are. `nabu variants ../courses/mr --write` adds them to the accept
+sets. Every row is REVIEW.
+
+| phrase | the variants |
+|---|---|
+| <bdi lang="mr-Deva">मी जातो</bdi>: the ending says I | <bdi lang="mr-Deva">जातो</bdi> |
+| <bdi lang="mr-Deva">तुम्ही गेलात</bdi>: the ending says you | <bdi lang="mr-Deva">गेलात</bdi> |
+| <bdi lang="mr-Deva">तो गेला</bdi>: a demonstrative stays | none |
+| <bdi lang="mr-Deva">मुलगी आली</bdi>: a noun stays | none |

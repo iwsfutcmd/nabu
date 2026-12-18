@@ -1877,7 +1877,8 @@ const glossDirection = (glosses: ComposeGloss["glosses"]): "ltr" | "rtl" => {
  * order and direction, as interlinear slots: a box a word, in the sentence's direction, with that word's glosses
  * under it in theirs. The boxes say where the sentence starts and how many words it has, which the glosses alone
  * cannot when their direction differs from the sentence's (Latin glosses under Arabic). Once answered, each box
- * shows its word. The learner types the sentence. No clip.
+ * shows its word, tappable for its meaning (P1): a tap looks the word up in the whole sentence, so a phrase or a
+ * word glossed by its neighbours is found as it is in a sentence card. The learner types the sentence. No clip.
  */
 export const ComposeGlossView = (props: Props<ComposeGloss>): JSX.Element => {
   const { ex } = props;
@@ -1885,6 +1886,8 @@ export const ComposeGlossView = (props: Props<ComposeGloss>): JSX.Element => {
   const dir = glossDirection(ex.glosses);
   const at = wordIndexes(ex.canonical);
   const answered = props.outcome !== undefined;
+  // Each word shown is one token of the sentence itself, so a tap on it names the sentence's own token.
+  const taps = tapsOn(props, "answer", ex.canonical, "answered");
   return (
     <div className={styles.body}>
       <ol
@@ -1899,7 +1902,7 @@ export const ComposeGlossView = (props: Props<ComposeGloss>): JSX.Element => {
           return (
             <li key={k} className={styles.glossedWord}>
               <span className={styles.glossSlot} data-gloss-slot={shown === undefined ? "" : "filled"} aria-hidden={shown === undefined || undefined}>
-                {shown !== undefined && <T text={shown} />}
+                {shown !== undefined && <T text={shown} {...taps} />}
               </span>
               <GlossLine word={word} dir={dir} />
             </li>

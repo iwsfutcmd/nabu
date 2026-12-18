@@ -394,7 +394,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nos casamos un año después.
-      tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}}, {surface: casamos, lexemes: [{lexeme: casarse, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}]
+      tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: casamos, lexemes: [{lexeme: casarse, base: true, n: 2}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}]
       reverse: |-
         [Nosotros] nos casamos un año después
         Un año después [nosotros] nos casamos
@@ -602,7 +602,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Nos casamos un año después, en Matanzas.
-          tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}}, {surface: casamos, lexemes: [{lexeme: casarse, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
+          tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: casamos, lexemes: [{lexeme: casarse, base: true, n: 2}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
       translations:
         en: We got married a year later, in Matanzas.
   - line:

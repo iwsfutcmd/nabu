@@ -113,7 +113,9 @@ sentences:
       text: Ella no quiere trabajar.
       tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trabajar, lexemes: [{lexeme: trabajar,
               base: true}, {lexeme: inf}]}]
-      reverse: Ella no quiere trabajar
+      reverse: |-
+        Ella no quiere trabajar
+        no quiere trabajar
   translations:
     en: |-
       She doesn't want to work.
@@ -199,6 +201,8 @@ sentences:
         [Tú] sabes dónde vive ella
         [Tú] sabes dónde ella vive
         Sabes tú dónde vive ella
+        ¿Tú sabes dónde vive
+        ¿sabes dónde vive
   translations:
     en: Do you know where she lives?
   provenance:
@@ -438,7 +442,9 @@ sentences:
       text: ¡Ella es tan cubana!
       tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: cubana, lexemes: [{lexeme: cubano,
               base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: Ella es tan cubana
+      reverse: |-
+        Ella es tan cubana
+        ¡es tan cubana
   translations:
     en: |-
       She is so Cuban!
