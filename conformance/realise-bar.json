@@ -2726,6 +2726,73 @@
    "note": "mir's accusative is its dative, ins (the course's; Moser: uns, for the owner; Weiß 87: uns/uns) (#186). REVIEW."
   },
   {
+   "id": "realise/bar/listed/pronoun-3sg-fem-dat",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:sie",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dat"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "iar",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:sie|form:Case=Dat",
+     "feats": {
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Person": "3",
+      "PronType": "Prs",
+      "Case": "Dat"
+     }
+    }
+   },
+   "note": "sie's dative is iar, the full form in Weiß's Bavarian table (87); Moser lists none (#210). Never ihr: that is Standard German. REVIEW."
+  },
+  {
+   "id": "realise/bar/listed/pronoun-3pl-dat",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:sie.pl",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dat"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "eana",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:sie.pl|form:Case=Dat",
+     "feats": {
+      "Number": "Plur",
+      "Person": "3",
+      "PronType": "Prs",
+      "Case": "Dat"
+     }
+    }
+   },
+   "note": "Moser: éana, íanen, the 3pl dative, as sie.formal's Eana (#210). REVIEW."
+  },
+  {
    "id": "realise/bar/listed/participle-stem",
    "op": "realise-token",
    "args": {
