@@ -417,6 +417,16 @@ written; unsettled 50 → 0.
 - Unsettled subjects of two clauses: a throwaway script stated each on the nearest verb, its clause's; read the ones
   in subordinate clauses and after prepositions by hand (4 of 50 were wrong).
 
+**P, hbo (#64, 2026-12-18).** About two hours, on fa's and bar's model. A subject marks person, gender and number on
+a finite verb, gender and number on a participle or adjective predicate (`or`); PRON drops, NOUN and PROPN bring
+Person 3 (`realises`) and stay; SCONJ bounds a clause; an attributive adjective stands after its noun and agrees, a
+dual's taking the plural (`as`). The personal pronouns now store their person as well as gender and number.
+- A noun subject and an attributive adjective are never found by `findHeads` (their own number and gender lexemes
+  count as marked: #249, shared with grc and bar); counting a part of speech's `requires` as its own leaves hbo with
+  116 unsettled, bar 91 (the copula), so it was left. Sentences where two verbs could take a subject state it.
+- Give an attributive adjective bare in a vector (`tov>1:amod`): given `ms`, it clashes with a feminine noun's
+  gender. Nouns whose plural is stored as two spellings (נָשִׁים) tie with spellings on; left out of the tables.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
