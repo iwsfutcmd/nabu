@@ -1,0 +1,466 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), its vocabulary phase, unit 1: greetings and goodbyes,
+# Herr and Frau, where people are from, the languages (deitsch, walsch, englisch, Dialekt), versteahn and lernen.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cv01
+title:
+  en: Griaß di! Greetings and languages
+cefr: A1
+phase: vocabulary
+nodes:
+- id: bar.cv01.griass
+  kind: lesson
+  introduces:
+  - lexeme:griaß-di
+  - lexeme:griaß-enk
+  - lexeme:servus
+  - lexeme:ciao
+  - lexeme:pfiat-di
+  - lexeme:pfiat-enk
+  - lexeme:danke
+  - lexeme:bitte
+  - lexeme:guatn-morgn
+  - lexeme:guate-nocht
+- id: bar.cv01.herr
+  kind: lesson
+  introduces:
+  - lexeme:griaß-gott
+  - lexeme:frau
+  - lexeme:pichler
+  - lexeme:herr
+  - lexeme:gruber
+- id: bar.cv01.her
+  kind: lesson
+  introduces:
+  - lexeme:her
+  - lexeme:sidtirol
+  - lexeme:brixn
+  - lexeme:italien
+  - lexeme:wohnen
+  - lexeme:wien
+  - lexeme:innsbruck
+- id: bar.cv01.redn
+  kind: lesson
+  introduces:
+  - lexeme:englisch
+  - lexeme:italienisch
+  - lexeme:walsch
+  - lexeme:dialekt
+  - lexeme:versteahn
+  - lexeme:lernen
+  - lexeme:viel
+  - lexeme:schian
+  - lexeme:sproch
+sentences:
+- id: s.cv01.1
+  node: bar.cv01.griass
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Griaß di, Lena!
+      tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexemes: [{lexeme: griaß-di, base: true}, {lexeme: acc}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Griaß di Lena
+  translations:
+    en: (Hi|Hello), Lena!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: bar.cv01.griass
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Griaß enk!
+      tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexemes: [{lexeme: griaß-enk, base: true}, {lexeme: acc}]}]
+      reverse: Griaß enk
+  translations:
+    en: (Hi|Hello) (everyone|all|everybody)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: bar.cv01.griass
+  forms:
+    bar-Latn/moser:
+      text: Servus, Hannes!
+      tokens: [{surface: Servus, lexeme: servus}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Servus Hannes
+  translations:
+    en: (Hi|Bye), Hannes!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: bar.cv01.griass
+  forms:
+    bar-Latn/moser:
+      text: Ciao, Mamme!
+      tokens: [{surface: Ciao, lexeme: ciao}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Ciao Mamme
+  translations:
+    en: (Hi|Bye), (Mum|Mom)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: bar.cv01.griass
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Pfiat di, Luis!
+      tokens: [{surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexemes: [{lexeme: pfiat-di, base: true}, {lexeme: acc}]}, {surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Pfiat di Luis
+  translations:
+    en: (Bye|Goodbye), Luis!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: bar.cv01.griass
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Pfiat enk!
+      tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexemes: [{lexeme: pfiat-enk, base: true}, {lexeme: acc}]}]
+      reverse: Pfiat enk
+  translations:
+    en: (Bye|Goodbye) (everyone|all|everybody)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: bar.cv01.griass
+  forms:
+    bar-Latn/moser:
+      text: Danke, Oma!
+      tokens: [{surface: Danke, lexeme: danke}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Danke Oma
+  translations:
+    en: (Thanks|Thank you), (Grandma|Granny)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: bar.cv01.griass
+  forms:
+    bar-Latn/moser:
+      text: Jo, bitte!
+      tokens: [{surface: Jo, lexeme: jo}, {surface: bitte, lexeme: bitte}]
+      reverse: Jo bitte
+  translations:
+    en: Yes, please!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: bar.cv01.griass
+  forms:
+    bar-Latn/moser:
+      text: Guatn Morgn, Tatte!
+      tokens: [{surface: Guatn, lexemes: [{lexeme: guatn-morgn, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Morgn, lexeme: guatn-morgn}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true},
+            {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Guatn Morgn Tatte
+  translations:
+    en: Good morning, (Dad|Daddy)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: bar.cv01.griass
+  forms:
+    bar-Latn/moser:
+      text: Guate Nocht, Kinder!
+      tokens: [{surface: Guate, lexemes: [{lexeme: guate-nocht, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Nocht, lexeme: guate-nocht}, {surface: Kinder, lexemes: [{lexeme: kind, base: true},
+            {lexeme: pl}, {lexeme: nom}]}]
+      reverse: Guate Nocht Kinder
+  translations:
+    en: Good night, (children|kids)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: bar.cv01.herr
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    bar-Latn/moser:
+      text: Griaß Gott!
+      tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}]
+      reverse: Griaß Gott
+  translations:
+    en: (Hello|Good day)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: bar.cv01.herr
+  forms:
+    bar-Latn/moser:
+      text: Griaß Gott, Frau Pichler!
+      tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [
+            {lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Griaß Gott Frau Pichler
+  translations:
+    en: (Hello|Good day), Mrs Pichler!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: bar.cv01.herr
+  forms:
+    bar-Latn/moser:
+      text: Der Herr Gruber isch do.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Herr, lexemes: [{lexeme: herr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Gruber, lexemes: [
+            {lexeme: gruber, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Der Herr Gruber isch do
+  translations:
+    en: Mr Gruber is here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: bar.cv01.herr
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    bar-Latn/moser:
+      text: Sein Sie di Frau Pichler?
+      tokens: [{surface: Sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: di, lexemes: [
+            {lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Sein Sie di Frau Pichler
+  translations:
+    en: Are you Mrs Pichler?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: bar.cv01.herr
+  forms:
+    bar-Latn/moser:
+      text: Danke, Herr Gruber!
+      tokens: [{surface: Danke, lexeme: danke}, {surface: Herr, lexemes: [{lexeme: herr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Gruber, lexemes: [{lexeme: gruber, base: true}, {lexeme: sg},
+            {lexeme: nom}]}]
+      reverse: Danke Herr Gruber
+  translations:
+    en: (Thanks|Thank you), Mr Gruber!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.16
+  node: bar.cv01.her
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wo bisch du her?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: her,
+          lexeme: her}]
+      reverse: |-
+        Wo bisch du her
+        Wo bisch her
+  translations:
+    en: Where are you from?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.17
+  node: bar.cv01.her
+  forms:
+    bar-Latn/moser:
+      text: I bin va Sidtirol.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: va, lexeme: va}, {surface: Sidtirol,
+          lexemes: [{lexeme: sidtirol, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I bin va Sidtirol
+  translations:
+    en: (I'm|I am) from South Tyrol.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.18
+  node: bar.cv01.her
+  forms:
+    bar-Latn/moser:
+      text: Er isch va Brixn.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: va, lexeme: va}, {surface: Brixn,
+          lexemes: [{lexeme: brixn, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er isch va Brixn
+  translations:
+    en: (He's|He is) from Brixen.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.19
+  node: bar.cv01.her
+  forms:
+    bar-Latn/moser:
+      text: Sie isch va Italien.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: va, lexeme: va}, {surface: Italien,
+          lexemes: [{lexeme: italien, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Sie isch va Italien
+  translations:
+    en: (She's|She is) from Italy.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.20
+  node: bar.cv01.her
+  forms:
+    bar-Latn/moser:
+      text: Mir wohnen in Wien.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: wohnen, lexemes: [{lexeme: wohnen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexeme: in},
+        {surface: Wien, lexemes: [{lexeme: wien, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Mir wohnen in Wien
+  translations:
+    en: We live in Vienna.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.21
+  node: bar.cv01.her
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wohnsch du in Innsbruck?
+      tokens: [{surface: Wohnsch, lexemes: [{lexeme: wohnen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: in, lexeme: in}, {
+          surface: Innsbruck, lexemes: [{lexeme: innsbruck, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: |-
+        Wohnsch du in Innsbruck
+        Wohnsch in Innsbruck
+  translations:
+    en: Do you live in Innsbruck?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.22
+  node: bar.cv01.redn
+  forms:
+    bar-Latn/moser:
+      text: I red englisch.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: red, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: englisch, lexeme: englisch}]
+      reverse: I red englisch
+  translations:
+    en: I speak English.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.23
+  node: bar.cv01.redn
+  forms:
+    bar-Latn/moser:
+      text: Er redt italienisch.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: redt, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: italienisch, lexeme: italienisch}]
+      reverse: |-
+        Er redt italienisch
+        Er redt walsch
+  translations:
+    en: He speaks Italian.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.24
+  node: bar.cv01.redn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Redsch du walsch?
+      tokens: [{surface: Redsch, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: walsch, lexeme: walsch}]
+      reverse: |-
+        Redsch du walsch
+        Redsch du italienisch
+        Redsch walsch
+  translations:
+    en: Do you speak Italian?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.25
+  node: bar.cv01.redn
+  forms:
+    bar-Latn/moser:
+      text: Mir redn Dialekt.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: redn, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Dialekt, lexemes: [{
+              lexeme: dialekt, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir redn Dialekt
+  translations:
+    en: We speak (dialect|the dialect).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.26
+  node: bar.cv01.redn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: I versteah di nit.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: versteah, lexemes: [{lexeme: versteahn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{
+              lexeme: du, base: true}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+      reverse: I versteah di nit
+  translations:
+    en: I (don't|do not) understand you.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.27
+  node: bar.cv01.redn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Versteahsch du deitsch?
+      tokens: [{surface: Versteahsch, lexemes: [{lexeme: versteahn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: deitsch, lexeme: deitsch}]
+      reverse: |-
+        Versteahsch du deitsch
+        Versteahsch deitsch
+  translations:
+    en: Do you understand German?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.28
+  node: bar.cv01.redn
+  forms:
+    bar-Latn/moser:
+      text: I lern deitsch.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: lern, lexemes: [{lexeme: lernen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: deitsch, lexeme: deitsch}]
+      reverse: I lern deitsch
+  translations:
+    en: |-
+      I('m| am) learning German.
+      I learn German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.29
+  node: bar.cv01.redn
+  forms:
+    bar-Latn/moser:
+      text: Er redt viel.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: redt, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viel, lexeme: viel}]
+      reverse: Er redt viel
+  translations:
+    en: He talks a lot.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv01.30
+  node: bar.cv01.redn
+  forms:
+    bar-Latn/moser:
+      text: Dialekt isch a schiane Sproch.
+      tokens: [{surface: Dialekt, lexemes: [{lexeme: dialekt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a,
+          lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: schiane, lexemes: [{lexeme: schian, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Sproch, lexemes: [{lexeme: sproch,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Dialekt isch a schiane Sproch
+  translations:
+    en: Dialect is a (beautiful|lovely) language.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

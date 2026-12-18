@@ -1,0 +1,362 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), unit 1: the personal pronouns in the nominative (i, du,
+# er, sie, es, mir, es, sie, Sie), sein in the present with its persons, nit, und, a (also) and sehr (Moser 2015;
+# docs/rules/bar-closed.md). Hosts: miad, guat, do.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cf01
+title:
+  en: 'I bin do: I, you, he, she, we, they'
+cefr: A1
+nodes:
+- id: bar.cf01.bin
+  kind: lesson
+  introduces:
+  - lexeme:miad
+  - lexeme:i
+  - lexeme:nom
+  - lexeme:sein
+  - lexeme:pres
+  - lexeme:1sg
+  - lexeme:jo
+  - lexeme:du
+  - lexeme:2sg
+  - lexeme:na
+  - lexeme:nit
+  - lexeme:do
+- id: bar.cf01.er
+  kind: lesson
+  introduces:
+  - lexeme:er
+  - lexeme:3sg
+  - lexeme:sie
+  - lexeme:es.it
+  - lexeme:guat
+  - lexeme:des
+  - lexeme:und
+  - lexeme:a.auch
+- id: bar.cf01.mir
+  kind: lesson
+  introduces:
+  - lexeme:mir
+  - lexeme:1pl
+  - lexeme:es
+  - lexeme:2pl
+  - lexeme:sie.pl
+  - lexeme:3pl
+  - lexeme:sie.formal
+  - lexeme:sehr
+sentences:
+- id: s.cf01.1
+  node: bar.cf01.bin
+  forms:
+    bar-Latn/moser:
+      text: Miad?
+      tokens: [{surface: Miad, lexeme: miad}]
+      reverse: Miad
+  translations:
+    en: Tired?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.2
+  node: bar.cf01.bin
+  forms:
+    bar-Latn/moser:
+      text: I bin miad.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: miad, lexeme: miad}]
+      reverse: I bin miad
+  translations:
+    en: (I'm|I am) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.3
+  node: bar.cf01.bin
+  forms:
+    bar-Latn/moser:
+      text: Jo, i bin miad.
+      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: miad,
+          lexeme: miad}]
+      reverse: Jo i bin miad
+  translations:
+    en: Yes, (I'm|I am) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.4
+  node: bar.cf01.bin
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Du bisch miad.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: miad, lexeme: miad}]
+      reverse: Du bisch miad
+  translations:
+    en: (You're|You are) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.5
+  node: bar.cf01.bin
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Bisch du miad?
+      tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: miad, lexeme: miad}]
+      reverse: |-
+        Bisch du miad
+        Bisch miad
+  translations:
+    en: Are you tired?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.6
+  node: bar.cf01.bin
+  forms:
+    bar-Latn/moser:
+      text: Na, i bin nit miad.
+      tokens: [{surface: Na, lexeme: na}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nit,
+          lexeme: nit}, {surface: miad, lexeme: miad}]
+      reverse: Na i bin nit miad
+  translations:
+    en: No, (I'm not|I am not) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.7
+  node: bar.cf01.bin
+  forms:
+    bar-Latn/moser:
+      text: I bin do.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}]
+      reverse: I bin do
+  translations:
+    en: (I'm|I am) here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.8
+  node: bar.cf01.bin
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Bisch du do?
+      tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: do, lexeme: do}]
+      reverse: |-
+        Bisch du do
+        Bisch do
+  translations:
+    en: Are you here?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.9
+  node: bar.cf01.er
+  forms:
+    bar-Latn/moser:
+      text: Er isch do.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Er isch do
+  translations:
+    en: (He's|He is) here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.10
+  node: bar.cf01.er
+  forms:
+    bar-Latn/moser:
+      text: Sie isch miad.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: miad, lexeme: miad}]
+      reverse: Sie isch miad
+  translations:
+    en: (She's|She is) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.11
+  node: bar.cf01.er
+  forms:
+    bar-Latn/moser:
+      text: Er isch nit do.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}, {surface: do,
+          lexeme: do}]
+      reverse: Er isch nit do
+  translations:
+    en: (He's not|He isn't|He is not) here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.12
+  node: bar.cf01.er
+  forms:
+    bar-Latn/moser:
+      text: Isch sie do?
+      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: do, lexeme: do}]
+      reverse: Isch sie do
+  translations:
+    en: Is she here?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.13
+  node: bar.cf01.er
+  forms:
+    bar-Latn/moser:
+      text: Es isch guat.
+      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: guat, lexeme: guat}]
+      reverse: Es isch guat
+  translations:
+    en: (It's|It is) good.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.14
+  node: bar.cf01.er
+  forms:
+    bar-Latn/moser:
+      text: Des isch guat.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: guat, lexeme: guat}]
+      reverse: Des isch guat
+  translations:
+    en: (That's|That is|This is) good.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.15
+  node: bar.cf01.er
+  forms:
+    bar-Latn/moser:
+      text: Des isch nit guat.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}, {
+          surface: guat, lexeme: guat}]
+      reverse: Des isch nit guat
+  translations:
+    en: (That's not|That isn't|That is not) good.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.16
+  node: bar.cf01.er
+  forms:
+    bar-Latn/moser:
+      text: Er isch miad und i bin a miad.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: miad, lexeme: miad}, {
+          surface: und, lexeme: und}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a,
+          lexeme: a.auch}, {surface: miad, lexeme: miad}]
+      reverse: Er isch miad und i bin a miad
+  translations:
+    en: (He's|He is) tired and (I'm|I am) tired too.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.17
+  node: bar.cf01.mir
+  forms:
+    bar-Latn/moser:
+      text: Mir sein do.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: do, lexeme: do}]
+      reverse: Mir sein do
+  translations:
+    en: (We're|We are) here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.18
+  node: bar.cf01.mir
+  forms:
+    bar-Latn/moser:
+      text: Mir sein miad.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: miad, lexeme: miad}]
+      reverse: Mir sein miad
+  translations:
+    en: (We're|We are) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.19
+  node: bar.cf01.mir
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Es seids do.
+      tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: seids, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: do, lexeme: do}]
+      reverse: Es seids do
+  translations:
+    en: (You're|You are) here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.20
+  node: bar.cf01.mir
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Seids es miad?
+      tokens: [{surface: Seids, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: miad, lexeme: miad}]
+      reverse: |-
+        Seids es miad
+        Seids miad
+  translations:
+    en: Are you tired?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.21
+  node: bar.cf01.mir
+  forms:
+    bar-Latn/moser:
+      text: Sie sein do.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: do, lexeme: do}]
+      reverse: Sie sein do
+  translations:
+    en: (They're|They are) here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.22
+  node: bar.cf01.mir
+  forms:
+    bar-Latn/moser:
+      text: Sie sein nit miad.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nit, lexeme: nit},
+        {surface: miad, lexeme: miad}]
+      reverse: Sie sein nit miad
+  translations:
+    en: (They're not|They aren't|They are not) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.23
+  node: bar.cf01.mir
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    bar-Latn/moser:
+      text: Sein Sie miad?
+      tokens: [{surface: Sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: miad, lexeme: miad}]
+      reverse: Sein Sie miad
+  translations:
+    en: Are you tired?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf01.24
+  node: bar.cf01.mir
+  forms:
+    bar-Latn/moser:
+      text: Jo, mir sein sehr miad.
+      tokens: [{surface: Jo, lexeme: jo}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: sehr,
+          lexeme: sehr}, {surface: miad, lexeme: miad}]
+      reverse: Jo mir sein sehr miad
+  translations:
+    en: Yes, (we're|we are) very tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

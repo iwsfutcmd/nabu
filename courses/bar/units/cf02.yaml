@@ -1,0 +1,335 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), unit 2: des, the question words wer, wos, wo and wia, do
+# and dert, oder and ober (Moser 2015; docs/rules/bar-closed.md). Hosts: hoaßn and four names.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cf02
+title:
+  en: Wer isch des? Who, what, where
+cefr: A1
+nodes:
+- id: bar.cf02.wer
+  kind: lesson
+  introduces:
+  - lexeme:wer
+  - lexeme:lena
+  - lexeme:sg
+  - lexeme:hannes
+  - lexeme:luis
+- id: bar.cf02.wo
+  kind: lesson
+  introduces:
+  - lexeme:wo
+  - lexeme:dert
+  - lexeme:oder
+  - lexeme:ober
+- id: bar.cf02.wia
+  kind: lesson
+  introduces:
+  - lexeme:wia
+  - lexeme:hoaßn
+  - lexeme:giulia
+  - lexeme:wos
+sentences:
+- id: s.cf02.1
+  node: bar.cf02.wer
+  forms:
+    bar-Latn/moser:
+      text: Wer isch des?
+      tokens: [{surface: Wer, lexemes: [{lexeme: wer, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexemes: [{lexeme: des,
+              base: true}, {lexeme: nom}]}]
+      reverse: Wer isch des
+  translations:
+    en: Who's (that|this)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: bar.cf02.wer
+  forms:
+    bar-Latn/moser:
+      text: Des isch Lena.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lena, lexemes: [{lexeme: lena,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch Lena
+  translations:
+    en: (That's|That is|This is) Lena.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: bar.cf02.wer
+  forms:
+    bar-Latn/moser:
+      text: Isch des Hannes?
+      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: Hannes, lexemes: [{lexeme: hannes,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Isch des Hannes
+  translations:
+    en: Is (that|this) Hannes?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: bar.cf02.wer
+  forms:
+    bar-Latn/moser:
+      text: Na, des isch nit Hannes, des isch Luis.
+      tokens: [{surface: Na, lexeme: na}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit,
+          lexeme: nit}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Na des isch nit Hannes des isch Luis
+  translations:
+    en: No, (that's not|that isn't|that is not) Hannes, (that's|that is) Luis.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: bar.cf02.wer
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wer bisch du?
+      tokens: [{surface: Wer, lexemes: [{lexeme: wer, base: true}, {lexeme: nom}]}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du,
+              base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Wer bisch du
+        Wer bisch
+  translations:
+    en: Who are you?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: bar.cf02.wer
+  forms:
+    bar-Latn/moser:
+      text: I bin Lena.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: I bin Lena
+  translations:
+    en: (I'm|I am) Lena.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: bar.cf02.wer
+  forms:
+    bar-Latn/moser:
+      text: Wer sein sie?
+      tokens: [{surface: Wer, lexemes: [{lexeme: wer, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sie, lexemes: [{lexeme: sie.pl,
+              base: true}, {lexeme: nom}]}]
+      reverse: Wer sein sie
+  translations:
+    en: Who are they?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: bar.cf02.wo
+  forms:
+    bar-Latn/moser:
+      text: Wo isch Lena?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Wo isch Lena
+  translations:
+    en: Where's Lena?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: bar.cf02.wo
+  forms:
+    bar-Latn/moser:
+      text: Lena isch dert.
+      tokens: [{surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert,
+          lexeme: dert}]
+      reverse: Lena isch dert
+  translations:
+    en: Lena is (there|over there).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: bar.cf02.wo
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wo bisch du?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Wo bisch du
+        Wo bisch
+  translations:
+    en: Where are you?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: bar.cf02.wo
+  forms:
+    bar-Latn/moser:
+      text: I bin dert.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dert, lexeme: dert}]
+      reverse: I bin dert
+  translations:
+    en: (I'm|I am) (there|over there).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: bar.cf02.wo
+  forms:
+    bar-Latn/moser:
+      text: Isch Hannes do oder dert?
+      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: do,
+          lexeme: do}, {surface: oder, lexeme: oder}, {surface: dert, lexeme: dert}]
+      reverse: Isch Hannes do oder dert
+  translations:
+    en: Is Hannes here or (there|over there)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: bar.cf02.wo
+  forms:
+    bar-Latn/moser:
+      text: Luis isch nit do, ober Lena isch do.
+      tokens: [{surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit,
+          lexeme: nit}, {surface: do, lexeme: do}, {surface: ober, lexeme: ober}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Luis isch nit do ober Lena isch do
+  translations:
+    en: Luis (isn't|is not) here, but Lena is.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: bar.cf02.wo
+  forms:
+    bar-Latn/moser:
+      text: Wo sein mir?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}]
+      reverse: Wo sein mir
+  translations:
+    en: Where are we?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: bar.cf02.wo
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Wo seids es?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: seids, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Wo seids es
+        Wo seids
+  translations:
+    en: Where are you?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: bar.cf02.wia
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wia hoasch du?
+      tokens: [{surface: Wia, lexeme: wia}, {surface: hoasch, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Wia hoasch du
+        Wia hoasch
+  translations:
+    en: What's your name?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: bar.cf02.wia
+  forms:
+    bar-Latn/moser:
+      text: I hoaß Giulia.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Giulia, lexemes: [{lexeme: giulia,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: I hoaß Giulia
+  translations:
+    en: |-
+      My name is Giulia.
+      I'm called Giulia.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: bar.cf02.wia
+  forms:
+    bar-Latn/moser:
+      text: Er hoaßt Luis.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hoaßt, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Luis, lexemes: [{lexeme: luis,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Er hoaßt Luis
+  translations:
+    en: |-
+      His name is Luis.
+      He's called Luis.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: bar.cf02.wia
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    bar-Latn/moser:
+      text: Wia hoaßn Sie?
+      tokens: [{surface: Wia, lexeme: wia}, {surface: hoaßn, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}]
+      reverse: Wia hoaßn Sie
+  translations:
+    en: What's your name?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: bar.cf02.wia
+  forms:
+    bar-Latn/moser:
+      text: Wia hoaßt sie?
+      tokens: [{surface: Wia, lexeme: wia}, {surface: hoaßt, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}]
+      reverse: Wia hoaßt sie
+  translations:
+    en: What's her name?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: bar.cf02.wia
+  forms:
+    bar-Latn/moser:
+      text: Wos isch des?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexemes: [{lexeme: des,
+              base: true}, {lexeme: nom}]}]
+      reverse: Wos isch des
+  translations:
+    en: What's (that|this)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: bar.cf02.wia
+  forms:
+    bar-Latn/moser:
+      text: Des isch guat, ober i bin miad.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: guat, lexeme: guat},
+        {surface: ober, lexeme: ober}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: miad,
+          lexeme: miad}]
+      reverse: Des isch guat ober i bin miad
+  translations:
+    en: (That's|That is) good, but (I'm|I am) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

@@ -1,0 +1,444 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), unit 3: the article (der, di, 's; a; koan) in the
+# nominative, gender and number, the plural, the possessives (mei, dei, sei, ihr) and olle, and an adjective's
+# endings after a (Moser 2015; Weiß 1998 pp. 44-48; docs/rules/bar-closed.md). Hosts: Tatte, Mamme, Kind, Hund,
+# Kotz, Haus, groaß, kloan.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cf03
+title:
+  en: 'Der, di, ''s: the, a, my'
+cefr: A1
+nodes:
+- id: bar.cf03.der
+  kind: lesson
+  introduces:
+  - lexeme:tatte
+  - lexeme:der
+  - lexeme:ms
+  - lexeme:mamme
+  - lexeme:fs
+  - lexeme:ns
+  - lexeme:kind
+- id: bar.cf03.a
+  kind: lesson
+  introduces:
+  - lexeme:a
+  - lexeme:hund
+  - lexeme:kotz
+  - lexeme:koan
+  - lexeme:haus
+- id: bar.cf03.pl
+  kind: lesson
+  introduces:
+  - lexeme:pl
+  - lexeme:groaß
+  - lexeme:kloan
+  - lexeme:olle
+- id: bar.cf03.mei
+  kind: lesson
+  introduces:
+  - lexeme:mei
+  - lexeme:dei
+  - lexeme:sei
+  - lexeme:ihr.poss
+sentences:
+- id: s.cf03.1
+  node: bar.cf03.der
+  forms:
+    bar-Latn/moser:
+      text: Tatte!
+      tokens: [{surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Tatte
+  translations:
+    en: (Dad|Daddy)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.2
+  node: bar.cf03.der
+  forms:
+    bar-Latn/moser:
+      text: Der Tatte isch do.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Der Tatte isch do
+  translations:
+    en: |-
+      (Dad|Daddy) is here.
+      The father is here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.3
+  node: bar.cf03.der
+  forms:
+    bar-Latn/moser:
+      text: Mamme!
+      tokens: [{surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Mamme
+  translations:
+    en: (Mum|Mom|Mummy|Mommy)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.4
+  node: bar.cf03.der
+  forms:
+    bar-Latn/moser:
+      text: Di Mamme isch miad.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: miad, lexeme: miad}]
+      reverse: Di Mamme isch miad
+  translations:
+    en: |-
+      (Mum|Mom) is tired.
+      The mother is tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.5
+  node: bar.cf03.der
+  forms:
+    bar-Latn/moser:
+      text: '''s Kind isch do.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: '''s Kind isch do'
+  translations:
+    en: The child is here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.6
+  node: bar.cf03.der
+  forms:
+    bar-Latn/moser:
+      text: Wo isch der Tatte?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]},
+        {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Wo isch der Tatte
+  translations:
+    en: |-
+      Where's (Dad|Daddy)?
+      Where is the father?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.7
+  node: bar.cf03.der
+  forms:
+    bar-Latn/moser:
+      text: Di Mamme isch do, ober der Tatte isch dert.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: ober, lexeme: ober}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]},
+        {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      reverse: Di Mamme isch do ober der Tatte isch dert
+  translations:
+    en: (Mum|Mom) is here, but (Dad|Daddy) is (there|over there).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.8
+  node: bar.cf03.a
+  forms:
+    bar-Latn/moser:
+      text: Des isch a Kind.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a Kind
+  translations:
+    en: (That's|That is|This is) a child.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.9
+  node: bar.cf03.a
+  forms:
+    bar-Latn/moser:
+      text: Des isch a Hund.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a Hund
+  translations:
+    en: (That's|That is|This is) a dog.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.10
+  node: bar.cf03.a
+  forms:
+    bar-Latn/moser:
+      text: Des isch a Kotz.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a Kotz
+  translations:
+    en: (That's|That is|This is) a cat.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.11
+  node: bar.cf03.a
+  forms:
+    bar-Latn/moser:
+      text: Des isch koan Hund.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koan, lexemes: [{lexeme: koan,
+              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch koan Hund
+  translations:
+    en: (That's not|That isn't|That is not|This isn't|This is not) a dog.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.12
+  node: bar.cf03.a
+  forms:
+    bar-Latn/moser:
+      text: Des isch koane Kotz.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koane, lexemes: [{lexeme: koan,
+              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch koane Kotz
+  translations:
+    en: (That's not|That isn't|That is not|This isn't|This is not) a cat.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.13
+  node: bar.cf03.a
+  forms:
+    bar-Latn/moser:
+      text: Isch des a Haus?
+      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Isch des a Haus
+  translations:
+    en: Is (that|this) a house?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.14
+  node: bar.cf03.a
+  forms:
+    bar-Latn/moser:
+      text: Na, des isch koan Haus.
+      tokens: [{surface: Na, lexeme: na}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koan,
+          lexemes: [{lexeme: koan, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Na des isch koan Haus
+  translations:
+    en: No, (that's not|that isn't|that is not|this isn't|this is not) a house.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.15
+  node: bar.cf03.pl
+  forms:
+    bar-Latn/moser:
+      text: Di Kinder sein do.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: do, lexeme: do}]
+      reverse: Di Kinder sein do
+  translations:
+    en: The children are here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.16
+  node: bar.cf03.pl
+  forms:
+    bar-Latn/moser:
+      text: Di Hund sein miad.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: miad, lexeme: miad}]
+      reverse: Di Hund sein miad
+  translations:
+    en: The dogs are tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.17
+  node: bar.cf03.pl
+  forms:
+    bar-Latn/moser:
+      text: Di Tattn sein dert.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Tattn, lexemes: [{lexeme: tatte, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dert, lexeme: dert}]
+      reverse: Di Tattn sein dert
+  translations:
+    en: The (dads|fathers) are (there|over there).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.18
+  node: bar.cf03.pl
+  forms:
+    bar-Latn/moser:
+      text: '''s Haus isch groaß.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: groaß, lexeme: groaß}]
+      reverse: '''s Haus isch groaß'
+  translations:
+    en: The house is big.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.19
+  node: bar.cf03.pl
+  forms:
+    bar-Latn/moser:
+      text: Di Heiser sein kloan.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Heiser, lexemes: [{lexeme: haus, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: kloan, lexeme: kloan}]
+      reverse: Di Heiser sein kloan
+  translations:
+    en: The houses are small.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.20
+  node: bar.cf03.pl
+  forms:
+    bar-Latn/moser:
+      text: Olle Kinder sein do.
+      tokens: [{surface: Olle, lexemes: [{lexeme: olle, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: do, lexeme: do}]
+      reverse: Olle Kinder sein do
+  translations:
+    en: All the children are here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.21
+  node: bar.cf03.pl
+  forms:
+    bar-Latn/moser:
+      text: Olle sein miad.
+      tokens: [{surface: Olle, lexemes: [{lexeme: olle, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: miad,
+          lexeme: miad}]
+      reverse: Olle sein miad
+  translations:
+    en: (Everyone is|Everybody is|They're all|They are all|All are) tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.22
+  node: bar.cf03.mei
+  forms:
+    bar-Latn/moser:
+      text: Des isch mei Hund.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei,
+              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch mei Hund
+  translations:
+    en: (That's|That is|This is) my dog.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.23
+  node: bar.cf03.mei
+  forms:
+    bar-Latn/moser:
+      text: Des isch mei Mamme.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei,
+              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch mei Mamme
+  translations:
+    en: (That's|That is|This is) my (mum|mom|mother).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.24
+  node: bar.cf03.mei
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Isch des dei Kotz?
+      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: dei, lexemes: [{lexeme: dei,
+              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Isch des dei Kotz
+  translations:
+    en: Is (that|this) your cat?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.25
+  node: bar.cf03.mei
+  forms:
+    bar-Latn/moser:
+      text: Des isch sei Haus.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sei, lexemes: [{lexeme: sei,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch sei Haus
+  translations:
+    en: (That's|That is|This is) his house.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.26
+  node: bar.cf03.mei
+  forms:
+    bar-Latn/moser:
+      text: Des isch ihr Hund.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ihr, lexemes: [{lexeme: ihr.poss,
+              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch ihr Hund
+  translations:
+    en: (That's|That is|This is) (her|their) dog.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.27
+  node: bar.cf03.mei
+  forms:
+    bar-Latn/moser:
+      text: Wo isch mei Kind?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ns}, {lexeme: nom}]},
+        {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Wo isch mei Kind
+  translations:
+    en: Where's my child?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.28
+  node: bar.cf03.mei
+  forms:
+    bar-Latn/moser:
+      text: Des isch a groaßer Hund.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: groaßer, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {
+              lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a groaßer Hund
+  translations:
+    en: (That's|That is|This is) a big dog.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.29
+  node: bar.cf03.mei
+  forms:
+    bar-Latn/moser:
+      text: Des isch a kloane Kotz.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: kloane, lexemes: [{lexeme: kloan, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {
+              lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a kloane Kotz
+  translations:
+    en: (That's|That is|This is) a (small|little) cat.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf03.30
+  node: bar.cf03.mei
+  forms:
+    bar-Latn/moser:
+      text: Des isch a kloans Haus.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: kloans, lexemes: [{lexeme: kloan, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {
+              lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a kloans Haus
+  translations:
+    en: (That's|That is|This is) a (small|little) house.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

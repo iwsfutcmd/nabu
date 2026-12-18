@@ -1,0 +1,317 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), its vocabulary phase, unit 3: food and drink, the
+# afternoon Marende, hunger and thirst, hot and cold.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cv03
+title:
+  en: 'Marende: food and drink'
+cefr: A1
+phase: vocabulary
+nodes:
+- id: bar.cv03.hunger
+  kind: lesson
+  introduces:
+  - lexeme:hunger
+  - lexeme:durscht
+  - lexeme:marende
+  - lexeme:speck
+  - lexeme:kas
+  - lexeme:fein
+  - lexeme:schittlbrot
+- id: bar.cv03.trinkn
+  kind: lesson
+  introduces:
+  - lexeme:bier
+  - lexeme:wein
+  - lexeme:milch
+  - lexeme:frisch
+  - lexeme:suppe
+  - lexeme:hoaß
+  - lexeme:kolt
+  - lexeme:worm
+- id: bar.cv03.epfl
+  kind: lesson
+  introduces:
+  - lexeme:knedl
+  - lexeme:apfl
+  - lexeme:essn.noun
+sentences:
+- id: s.cv03.1
+  node: bar.cv03.hunger
+  forms:
+    bar-Latn/moser:
+      text: I hon Hunger.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Hunger, lexemes: [{lexeme: hunger,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hon Hunger
+  translations:
+    en: (I'm|I am) hungry.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: bar.cv03.hunger
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Hosch du Durscht?
+      tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Durscht, lexemes: [{lexeme: durscht,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: |-
+        Hosch du Durscht
+        Hosch Durscht
+  translations:
+    en: Are you thirsty?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: bar.cv03.hunger
+  forms:
+    bar-Latn/moser:
+      text: Mir essn Marende.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Marende, lexemes: [{
+              lexeme: marende, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir essn Marende
+  translations:
+    en: (We're having|We have) (Marende|a snack|our afternoon snack).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: bar.cv03.hunger
+  forms:
+    bar-Latn/moser:
+      text: I iss Speck und Kas.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: iss, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Speck, lexemes: [{lexeme: speck,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I iss Speck und Kas
+  translations:
+    en: I('m eating| eat) (speck|bacon) and cheese.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: bar.cv03.hunger
+  forms:
+    bar-Latn/moser:
+      text: Der Speck isch fein.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Speck, lexemes: [{lexeme: speck, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fein, lexeme: fein}]
+      reverse: Der Speck isch fein
+  translations:
+    en: The (speck|bacon) is (delicious|tasty|good).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: bar.cv03.hunger
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Willsch du Schittlbrot?
+      tokens: [{surface: Willsch, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Schittlbrot, lexemes: [
+            {lexeme: schittlbrot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: |-
+        Willsch du Schittlbrot
+        Willsch Schittlbrot
+  translations:
+    en: Do you want (crispbread|Schüttelbrot)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: bar.cv03.trinkn
+  forms:
+    bar-Latn/moser:
+      text: Er trinkt a Bier.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: trinkt, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Bier, lexemes: [{lexeme: bier, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Er trinkt a Bier
+  translations:
+    en: He('s having| is drinking| drinks) a beer.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: bar.cv03.trinkn
+  forms:
+    bar-Latn/moser:
+      text: Der Wein isch guat.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: guat, lexeme: guat}]
+      reverse: Der Wein isch guat
+  translations:
+    en: The wine is good.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: bar.cv03.trinkn
+  forms:
+    bar-Latn/moser:
+      text: Di Kinder trinkn Milch.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: trinkn,
+          lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Milch, lexemes: [{lexeme: milch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Di Kinder trinkn Milch
+  translations:
+    en: The children (drink|are drinking) milk.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: bar.cv03.trinkn
+  forms:
+    bar-Latn/moser:
+      text: Di Milch isch frisch.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Milch, lexemes: [{lexeme: milch, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: frisch, lexeme: frisch}]
+      reverse: Di Milch isch frisch
+  translations:
+    en: The milk is fresh.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: bar.cv03.trinkn
+  forms:
+    bar-Latn/moser:
+      text: Di Suppe isch hoaß.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hoaß, lexeme: hoaß}]
+      reverse: Di Suppe isch hoaß
+  translations:
+    en: The soup is hot.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: bar.cv03.trinkn
+  forms:
+    bar-Latn/moser:
+      text: '''s Bier isch kolt.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Bier, lexemes: [{lexeme: bier, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kolt, lexeme: kolt}]
+      reverse: '''s Bier isch kolt'
+  translations:
+    en: The beer is cold.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: bar.cv03.trinkn
+  forms:
+    bar-Latn/moser:
+      text: Di Suppe isch nou worm.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nou, lexeme: nou}, {surface: worm, lexeme: worm}]
+      reverse: Di Suppe isch nou worm
+  translations:
+    en: The soup is still (warm|hot).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: bar.cv03.epfl
+  forms:
+    bar-Latn/moser:
+      text: I iss gearn Knedl.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: iss, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: Knedl,
+          lexemes: [{lexeme: knedl, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I iss gearn Knedl
+  translations:
+    en: I like (eating )?dumplings.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: bar.cv03.epfl
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Mogsch du Epfl?
+      tokens: [{surface: Mogsch, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Epfl, lexemes: [{lexeme: apfl,
+              base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: |-
+        Mogsch du Epfl
+        Mogsch Epfl
+  translations:
+    en: Do you like apples?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.16
+  node: bar.cv03.epfl
+  forms:
+    bar-Latn/moser:
+      text: Di Epfl sein frisch.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Epfl, lexemes: [{lexeme: apfl, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: frisch, lexeme: frisch}]
+      reverse: Di Epfl sein frisch
+  translations:
+    en: The apples are fresh.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.17
+  node: bar.cv03.epfl
+  forms:
+    bar-Latn/moser:
+      text: '''s Essn isch fein.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Essn, lexemes: [{lexeme: essn.noun, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fein, lexeme: fein}]
+      reverse: '''s Essn isch fein'
+  translations:
+    en: The food is (delicious|tasty|good).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.18
+  node: bar.cv03.epfl
+  forms:
+    bar-Latn/moser:
+      text: Er isst an Apfl.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isst, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: an, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Apfl, lexemes: [{lexeme: apfl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Er isst an Apfl
+  translations:
+    en: |-
+      He('s| is) eating an apple.
+      He eats an apple.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.19
+  node: bar.cv03.epfl
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Wos essts es gearn?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: essts, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es,
+              base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}]
+      reverse: |-
+        Wos essts es gearn
+        Wos essts gearn
+  translations:
+    en: What do you like (to eat|eating)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv03.20
+  node: bar.cv03.epfl
+  forms:
+    bar-Latn/moser:
+      text: Des isch a frisches Brot.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: frisches, lexemes: [{lexeme: frisch, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true},
+            {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a frisches Brot
+  translations:
+    en: (That's|This is) (fresh bread|a fresh loaf).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

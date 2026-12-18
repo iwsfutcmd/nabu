@@ -56,6 +56,16 @@ bare:
   PRON: {Case: Nom}
   VERB: {VerbForm: Inf}
   AUX: {VerbForm: Inf}
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme, and the words counted with them as fa's are (the owner, 2026-11-29, for fa: have, want, can,
+# must; the light verbs; the pronominal adverbs): the modals megn and welln (hobm, sein and the other modals are AUX),
+# tian (do; the would of rule:tian-would), gearn and liaber (liking is said with them), and the pronominal and
+# focus adverbs. docs/rules/bar-closed.md lists them with Moser's (2015) entries. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:a.auch', 'lexeme:dert', 'lexeme:do', 'lexeme:gearn', 'lexeme:iatz', 'lexeme:lei', 'lexeme:liaber', 'lexeme:megn', 'lexeme:nor', 'lexeme:nou', 'lexeme:schun', 'lexeme:sehr', 'lexeme:tian', 'lexeme:welln', 'lexeme:wia', 'lexeme:wiaviel', 'lexeme:wo']
+  # bissl stands only inside the phrase a bissl (lexeme:a-bissl), which the track teaches: never written alone.
+  except: ['lexeme:bissl']
 features:
   Case: [Acc, Dat, Nom]
   Definite: [Def, Ind]

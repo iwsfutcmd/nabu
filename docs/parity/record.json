@@ -77,14 +77,19 @@
           "NOUN"
         ]
       },
-      "shipped": 629
+      "shipped": 1180
     },
     "G": {
       "gateMissing": 0,
       "tracks": {
+        "closed-first": {
+          "deferred": 418,
+          "minimum": 224,
+          "sentences": 0
+        },
         "main": {
-          "deferred": 562,
-          "minimum": 84,
+          "deferred": 424,
+          "minimum": 222,
           "sentences": 0
         }
       }
@@ -104,6 +109,10 @@
     },
     "R": {
       "atomsOnFewerThanTwoWords": {
+        "closed-first": {
+          "classChosen": 0,
+          "short": 4
+        },
         "main": {
           "classChosen": 0,
           "short": 4
@@ -117,8 +126,9 @@
       "unnamed": []
     },
     "T": {
-      "closedFirst": false,
+      "closedFirst": true,
       "tracks": {
+        "closed-first": "closed-first",
         "main": "main"
       }
     }

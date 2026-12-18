@@ -1,0 +1,275 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), its vocabulary phase, unit 8: the weather (regnen,
+# schneibm), the mountains, the Alm and its hut, cowbells, a hike.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cv08
+title:
+  en: 'Af der Olm: up on the mountain'
+cefr: A1
+phase: vocabulary
+nodes:
+- id: bar.cv08.wetter
+  kind: lesson
+  introduces:
+  - lexeme:wetter
+  - lexeme:sunn
+  - lexeme:regnen
+  - lexeme:schneibm
+  - lexeme:schnee
+  - lexeme:regn
+- id: bar.cv08.olm
+  kind: lesson
+  introduces:
+  - lexeme:olm
+  - lexeme:berg
+  - lexeme:hoach
+  - lexeme:steil
+  - lexeme:weg
+  - lexeme:gach
+  - lexeme:wold
+  - lexeme:see
+  - lexeme:hittn
+  - lexeme:wondern
+- id: bar.cv08.fiass
+  kind: lesson
+  introduces:
+  - lexeme:fuass
+  - lexeme:schelle
+  - lexeme:stian
+sentences:
+- id: s.cv08.1
+  node: bar.cv08.wetter
+  forms:
+    bar-Latn/moser:
+      text: '''s Wetter isch schian.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Wetter, lexemes: [{lexeme: wetter, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
+      reverse: '''s Wetter isch schian'
+  translations:
+    en: The weather is (nice|lovely|beautiful|fine).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: bar.cv08.wetter
+  forms:
+    bar-Latn/moser:
+      text: Di Sunn isch do.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Sunn, lexemes: [{lexeme: sunn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Di Sunn isch do
+  translations:
+    en: The sun is (out|here).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: bar.cv08.wetter
+  forms:
+    bar-Latn/moser:
+      text: Iatz regnet es.
+      tokens: [{surface: Iatz, lexeme: iatz}, {surface: regnet, lexemes: [{lexeme: regnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}]
+      reverse: Iatz regnet es
+  translations:
+    en: Now it('s raining| rains).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: bar.cv08.wetter
+  forms:
+    bar-Latn/moser:
+      text: Es konn morgn schneibm.
+      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: konn, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: morgn, lexeme: morgn},
+        {surface: schneibm, lexemes: [{lexeme: schneibm, base: true}, {lexeme: inf}]}]
+      reverse: Es konn morgn schneibm
+  translations:
+    en: It (can|could|may|might) snow tomorrow.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: bar.cv08.wetter
+  forms:
+    bar-Latn/moser:
+      text: Der Schnee isch kolt.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Schnee, lexemes: [{lexeme: schnee, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kolt, lexeme: kolt}]
+      reverse: Der Schnee isch kolt
+  translations:
+    en: The snow is cold.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: bar.cv08.wetter
+  forms:
+    bar-Latn/moser:
+      text: I mog in Regn nit.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: mog, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Regn, lexemes: [{lexeme: regn, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
+      reverse: I mog in Regn nit
+  translations:
+    en: I (don't|do not) like the rain.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Mir gian af di Olm.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: af, lexeme: af}, {surface: di,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Olm, lexemes: [{lexeme: olm, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir gian af di Olm
+  translations:
+    en: (We're going|We go) up to the (Alm|mountain pasture).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Der Berg isch hoach.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Berg, lexemes: [{lexeme: berg, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hoach, lexeme: hoach}]
+      reverse: Der Berg isch hoach
+  translations:
+    en: The mountain is high.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Di Berg sein steil.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Berg, lexemes: [{lexeme: berg, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: steil, lexeme: steil}]
+      reverse: Di Berg sein steil
+  translations:
+    en: The mountains are steep.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Der Weg isch gach.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: gach, lexeme: gach}]
+      reverse: Der Weg isch gach
+  translations:
+    en: The (path|way|trail) is steep.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Der Wold isch nohent.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wold, lexemes: [{lexeme: wold, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nohent, lexeme: nohent}]
+      reverse: Der Wold isch nohent
+  translations:
+    en: The (forest|wood|woods) (is|are) (near|close|nearby|close by).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Der See isch kolt.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: See, lexemes: [{lexeme: see, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kolt, lexeme: kolt}]
+      reverse: Der See isch kolt
+  translations:
+    en: The lake is cold.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Di Hittn isch obm.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Hittn, lexemes: [{lexeme: hittn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: obm, lexeme: obm}]
+      reverse: Di Hittn isch obm
+  translations:
+    en: The hut is up (there|at the top).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Mir wondern gearn.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: wondern, lexemes: [{lexeme: wondern, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: gearn, lexeme: gearn}]
+      reverse: Mir wondern gearn
+  translations:
+    en: We like (hiking|to hike).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.15
+  node: bar.cv08.fiass
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wosch dir di Fiaß!
+      tokens: [{surface: Wosch, lexemes: [{lexeme: woschn, base: true}, {lexeme: imp.sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: di, lexemes: [{lexeme: der, base: true},
+            {lexeme: pl}, {lexeme: acc}]}, {surface: Fiaß, lexemes: [{lexeme: fuass, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: Wosch dir di Fiaß
+  translations:
+    en: Wash your feet!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.16
+  node: bar.cv08.fiass
+  forms:
+    bar-Latn/moser:
+      text: Di Schelle isch groaß.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Schelle, lexemes: [{lexeme: schelle, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: groaß, lexeme: groaß}]
+      reverse: Di Schelle isch groaß
+  translations:
+    en: The (bell|cowbell) is big.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.17
+  node: bar.cv08.fiass
+  forms:
+    bar-Latn/moser:
+      text: I siach drei Schelln.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drei, lexeme: drei}, {
+          surface: Schelln, lexemes: [{lexeme: schelle, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I siach drei Schelln
+  translations:
+    en: I (see|can see) three (bells|cowbells).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv08.18
+  node: bar.cv08.fiass
+  forms:
+    bar-Latn/moser:
+      text: Er steat afn Weg.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: steat, lexemes: [{lexeme: stian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: afn, lexemes: [{lexeme: af,
+              surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er steat afn Weg
+  translations:
+    en: |-
+      (He's|He is) standing on the (path|way|trail).
+      He stands on the (path|way|trail).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

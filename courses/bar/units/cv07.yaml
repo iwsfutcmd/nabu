@@ -1,0 +1,269 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), its vocabulary phase, unit 7: friends, the weekend, a
+# film and a party, and what people did (gschaug, gfrog, gholfn, vergessn).
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cv07
+title:
+  en: 'Geschter: yesterday, with friends'
+cefr: A1
+phase: vocabulary
+nodes:
+- id: bar.cv07.freind
+  kind: lesson
+  introduces:
+  - lexeme:geschter
+  - lexeme:kronk
+  - lexeme:freind
+  - lexeme:freindin
+  - lexeme:wochnend
+  - lexeme:fescht
+  - lexeme:zfriedn
+- id: bar.cv07.gschaug
+  kind: lesson
+  introduces:
+  - lexeme:film
+  - lexeme:schaugn
+  - lexeme:buach
+  - lexeme:sogn
+  - lexeme:frogn
+  - lexeme:helfn
+  - lexeme:spieln
+- id: bar.cv07.ratsch
+  kind: lesson
+  introduces:
+  - lexeme:ratschn
+  - lexeme:bringen
+  - lexeme:vergessn
+sentences:
+- id: s.cv07.1
+  node: bar.cv07.freind
+  forms:
+    bar-Latn/moser:
+      text: Geschter wor i kronk.
+      tokens: [{surface: Geschter, lexeme: geschter}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]},
+        {surface: kronk, lexeme: kronk}]
+      reverse: Geschter wor i kronk
+  translations:
+    en: Yesterday I was (ill|sick).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.2
+  node: bar.cv07.freind
+  forms:
+    bar-Latn/moser:
+      text: Mei Freind isch do.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Freind, lexemes: [{lexeme: freind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Mei Freind isch do
+  translations:
+    en: My friend is here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.3
+  node: bar.cv07.freind
+  forms:
+    bar-Latn/moser:
+      text: Mei Freindin hoaßt Giulia.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Freindin, lexemes: [{lexeme: freindin, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hoaßt,
+          lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Mei Freindin hoaßt Giulia
+  translations:
+    en: |-
+      My (girl)?friend is called Giulia.
+      My (girl)?friend's name is Giulia.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.4
+  node: bar.cv07.freind
+  forms:
+    bar-Latn/moser:
+      text: '''s Wochnend wor schian.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Wochnend, lexemes: [{lexeme: wochnend, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: wor,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
+      reverse: '''s Wochnend wor schian'
+  translations:
+    en: The weekend was (nice|lovely|beautiful).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.5
+  node: bar.cv07.freind
+  forms:
+    bar-Latn/moser:
+      text: '''s Fescht wor sehr fein.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: wor,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: sehr, lexeme: sehr}, {surface: fein, lexeme: fein}]
+      reverse: '''s Fescht wor sehr fein'
+  translations:
+    en: The party was (very good|great|really nice).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.6
+  node: bar.cv07.freind
+  forms:
+    bar-Latn/moser:
+      text: I bin zfriedn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zfriedn, lexeme: zfriedn}]
+      reverse: I bin zfriedn
+  translations:
+    en: (I'm|I am) (happy|content|satisfied).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.7
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm an Film gschaugt.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: an, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gschaugt, lexemes: [{lexeme: schaugn, base: true},
+            {lexeme: ptcp}]}]
+      reverse: Mir hobm an Film gschaugt
+  translations:
+    en: We (watched|have watched|'ve watched) a film.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.8
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: Des isch mei Buach.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch mei Buach
+  translations:
+    en: (That's|This is) my book.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.9
+  node: bar.cv07.gschaug
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wos hosch du gsogt?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du,
+              base: true}, {lexeme: nom}]}, {surface: gsogt, lexemes: [{lexeme: sogn, base: true}, {lexeme: ptcp}]}]
+      reverse: |-
+        Wos hosch du gsogt
+        Wos hosch gsogt
+  translations:
+    en: |-
+      What did you say?
+      What have you said?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.10
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: Er hot mi gfrogt.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: i,
+              base: true}, {lexeme: acc}]}, {surface: gfrogt, lexemes: [{lexeme: frogn, base: true}, {lexeme: ptcp}]}]
+      reverse: Er hot mi gfrogt
+  translations:
+    en: |-
+      He asked me.
+      He has asked me.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.11
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: Di Oma hot mir gholfn.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
+            {lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: gholfn, lexemes: [{lexeme: helfn, base: true}, {lexeme: ptcp}]}]
+      reverse: Di Oma hot mir gholfn
+  translations:
+    en: |-
+      (Grandma|Granny) helped me.
+      (Grandma|Granny) has helped me.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.12
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: Di Kinder spieln dahoam.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: spieln,
+          lexemes: [{lexeme: spieln, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dahoam, lexeme: dahoam}]
+      reverse: Di Kinder spieln dahoam
+  translations:
+    en: The children (play|are playing) at home.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.13
+  node: bar.cv07.ratsch
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Du ratsch viel.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: ratsch, lexemes: [{lexeme: ratschn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: viel, lexeme: viel}]
+      reverse: Du ratsch viel
+  translations:
+    en: You (chat|talk) a lot.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.14
+  node: bar.cv07.ratsch
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Bringsch du in Wein?
+      tokens: [{surface: Bringsch, lexemes: [{lexeme: bringen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: in, lexemes: [{
+              lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: |-
+        Bringsch du in Wein
+        Bringsch in Wein
+  translations:
+    en: |-
+      Are you bringing the wine?
+      Will you bring the wine?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.15
+  node: bar.cv07.ratsch
+  forms:
+    bar-Latn/moser:
+      text: I hon 's Buach vergessn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der,
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: vergessn, lexemes: [{lexeme: vergessn, base: true},
+            {lexeme: ptcp}]}]
+      reverse: I hon 's Buach vergessn
+  translations:
+    en: I (forgot|have forgotten|'ve forgotten) the book.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv07.16
+  node: bar.cv07.ratsch
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Vergisch du oft eppes?
+      tokens: [{surface: Vergisch, lexemes: [{lexeme: vergessn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: oft, lexeme: oft},
+        {surface: eppes, lexemes: [{lexeme: eppes, base: true}, {lexeme: acc}]}]
+      reverse: |-
+        Vergisch du oft eppes
+        Vergisch oft eppes
+  translations:
+    en: Do you often forget (something|things)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

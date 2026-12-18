@@ -1,0 +1,338 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), its vocabulary phase, unit 6: the town, the way (links,
+# rechts, gradaus), the bus and the train, shopping and paying.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cv06
+title:
+  en: 'In der Stodt: in town'
+cefr: A1
+phase: vocabulary
+nodes:
+- id: bar.cv06.stodt
+  kind: lesson
+  introduces:
+  - lexeme:stodt
+  - lexeme:kirch
+  - lexeme:links
+  - lexeme:bohnhof
+  - lexeme:rechts
+  - lexeme:gradaus
+  - lexeme:morkt
+  - lexeme:weit
+  - lexeme:nohent
+  - lexeme:plotz
+  - lexeme:bar
+- id: bar.cv06.fohrn
+  kind: lesson
+  introduces:
+  - lexeme:fohrn
+  - lexeme:bus
+  - lexeme:zug
+  - lexeme:zomm
+- id: bar.cv06.kafn
+  kind: lesson
+  introduces:
+  - lexeme:kafn
+  - lexeme:kostn
+  - lexeme:euro
+  - lexeme:teier
+  - lexeme:billig
+  - lexeme:zohln
+  - lexeme:glei
+  - lexeme:gscheft
+- id: bar.cv06.findn
+  kind: lesson
+  introduces:
+  - lexeme:suachn
+  - lexeme:findn
+sentences:
+- id: s.cv06.1
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Di Stodt isch groaß.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Stodt, lexemes: [{lexeme: stodt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: groaß, lexeme: groaß}]
+      reverse: Di Stodt isch groaß
+  translations:
+    en: The (town|city) is big.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Di Kirch isch links.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kirch, lexemes: [{lexeme: kirch, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: links, lexeme: links}]
+      reverse: Di Kirch isch links
+  translations:
+    en: The church is (on the left|to the left).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Der Bohnhof isch rechts.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Bohnhof, lexemes: [{lexeme: bohnhof, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rechts, lexeme: rechts}]
+      reverse: Der Bohnhof isch rechts
+  translations:
+    en: The station is (on the right|to the right).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: bar.cv06.stodt
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Gea gradaus!
+      tokens: [{surface: Gea, lexemes: [{lexeme: gian, base: true}, {lexeme: imp.sg}]}, {surface: gradaus, lexeme: gradaus}]
+      reverse: Gea gradaus
+  translations:
+    en: Go straight (on|ahead)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Isch der Morkt weit?
+      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Morkt,
+          lexemes: [{lexeme: morkt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: weit, lexeme: weit}]
+      reverse: Isch der Morkt weit
+  translations:
+    en: Is the market far( away)??
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Na, der Morkt isch nohent.
+      tokens: [{surface: Na, lexeme: na}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Morkt, lexemes: [{lexeme: morkt, base: true}, {lexeme: sg}, {lexeme: nom}]},
+        {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nohent, lexeme: nohent}]
+      reverse: Na der Morkt isch nohent
+  translations:
+    en: No, the market is (near|close|nearby|close by).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Mir sein afn Plotz.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: afn, lexemes: [{lexeme: af,
+              surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Plotz, lexemes: [{lexeme: plotz, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Mir sein afn Plotz
+  translations:
+    en: (We're|We are) (on|in) the square.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Di Bar isch dert.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Bar, lexemes: [{lexeme: bar, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      reverse: Di Bar isch dert
+  translations:
+    en: The (bar|café) is (there|over there).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: bar.cv06.fohrn
+  forms:
+    bar-Latn/moser:
+      text: I fohr mitn Bus.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: fohr, lexemes: [{lexeme: fohrn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mitn, lexemes: [{lexeme: mit,
+              surface: mit, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Bus, lexemes: [{lexeme: bus, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I fohr mitn Bus
+  translations:
+    en: |-
+      I('m going| go) by bus.
+      I('m taking| take) the bus.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: bar.cv06.fohrn
+  forms:
+    bar-Latn/moser:
+      text: Er fohrt mitn Zug noch Bozn.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: fohrt, lexemes: [{lexeme: fohrn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mitn, lexemes: [{lexeme: mit,
+              surface: mit, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Zug, lexemes: [{lexeme: zug, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: noch, lexeme: noch},
+        {surface: Bozn, lexemes: [{lexeme: bozn, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er fohrt mitn Zug noch Bozn
+  translations:
+    en: He('s going| goes) to Bozen by train.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: bar.cv06.fohrn
+  forms:
+    bar-Latn/moser:
+      text: Mir gian zomm.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: zomm, lexeme: zomm}]
+      reverse: Mir gian zomm
+  translations:
+    en: |-
+      (We're|We are) going together.
+      We go together.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: bar.cv06.kafn
+  forms:
+    bar-Latn/moser:
+      text: I kaf Brot.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: kaf, lexemes: [{lexeme: kafn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Brot, lexemes: [{lexeme: brot,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I kaf Brot
+  translations:
+    en: I('m buying| buy) bread.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: bar.cv06.kafn
+  forms:
+    bar-Latn/moser:
+      text: Wiaviel koschtet 's Brot?
+      tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: koschtet, lexemes: [{lexeme: kostn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns},
+            {lexeme: nom}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Wiaviel koschtet 's Brot
+  translations:
+    en: How much (does the bread cost|is the bread)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: bar.cv06.kafn
+  forms:
+    bar-Latn/moser:
+      text: Es koschtet drei Euro.
+      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: koschtet, lexemes: [{lexeme: kostn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drei, lexeme: drei},
+        {surface: Euro, lexemes: [{lexeme: euro, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: Es koschtet drei Euro
+  translations:
+    en: It costs three euros.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: bar.cv06.kafn
+  forms:
+    bar-Latn/moser:
+      text: Des isch teier.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: teier, lexeme: teier}]
+      reverse: Des isch teier
+  translations:
+    en: (That's|That is|This is) (expensive|dear).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: bar.cv06.kafn
+  forms:
+    bar-Latn/moser:
+      text: Des isch billig.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: billig, lexeme: billig}]
+      reverse: Des isch billig
+  translations:
+    en: (That's|That is|This is) cheap.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.17
+  node: bar.cv06.kafn
+  forms:
+    bar-Latn/moser:
+      text: I zohl glei.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: zohl, lexemes: [{lexeme: zohln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: glei, lexeme: glei}]
+      reverse: I zohl glei
+  translations:
+    en: I('ll| will) pay (right away|in a moment).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.18
+  node: bar.cv06.kafn
+  forms:
+    bar-Latn/moser:
+      text: Des isch a schians Gscheft.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: schians, lexemes: [{lexeme: schian, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Gscheft, lexemes: [{lexeme: gscheft, base: true},
+            {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a schians Gscheft
+  translations:
+    en: (That's|This is) a (nice|beautiful|lovely) shop.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.19
+  node: bar.cv06.findn
+  forms:
+    bar-Latn/moser:
+      text: I suach in Bohnhof.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: suach, lexemes: [{lexeme: suachn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Bohnhof, lexemes: [{lexeme: bohnhof, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I suach in Bohnhof
+  translations:
+    en: I('m looking| look) for the station.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.20
+  node: bar.cv06.findn
+  forms:
+    bar-Latn/moser:
+      text: I hon in Bohnhof gfundn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Bohnhof, lexemes: [{lexeme: bohnhof, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gfundn, lexemes: [{lexeme: findn, base: true},
+            {lexeme: ptcp}]}]
+      reverse: I hon in Bohnhof gfundn
+  translations:
+    en: I (found|have found|'ve found) the station.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.21
+  node: bar.cv06.findn
+  forms:
+    bar-Latn/moser:
+      text: Er hot nit kinnen.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}, {surface: kinnen,
+          lexemes: [{lexeme: kinnen, base: true}, {lexeme: ptcp}]}]
+      reverse: Er hot nit kinnen
+  translations:
+    en: He (couldn't|could not|wasn't able to|was not able to).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv06.22
+  node: bar.cv06.findn
+  forms:
+    bar-Latn/moser:
+      text: I hon nit miassn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nit, lexeme: nit}, {surface: miassn,
+          lexemes: [{lexeme: miassn, base: true}, {lexeme: ptcp}]}]
+      reverse: I hon nit miassn
+  translations:
+    en: I (didn't have to|did not have to).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

@@ -1,0 +1,450 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), unit 4: a verb's present and its person endings (-, -sch,
+# -t, -n, -ts, -n), the accusative (an, koan, the pronouns mi, di, ihn, ins, enk), wos, eppes and nix, and hobm
+# (Moser 2015; Weiß 1998; docs/rules/bar-closed.md). Hosts: redn, trinkn, essn, sechn, deitsch, Wosser, Kaffee, Brot.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cf04
+title:
+  en: 'I red, du redsch: the present'
+cefr: A1
+nodes:
+- id: bar.cf04.red
+  kind: lesson
+  introduces:
+  - lexeme:redn
+  - lexeme:deitsch
+- id: bar.cf04.trink
+  kind: lesson
+  introduces:
+  - lexeme:wosser
+  - lexeme:trinkn
+  - lexeme:acc
+  - lexeme:kaffee
+  - lexeme:essn
+  - lexeme:brot
+  - lexeme:nix
+  - lexeme:eppes
+- id: bar.cf04.hon
+  kind: lesson
+  introduces:
+  - lexeme:hobm
+- id: bar.cf04.mi
+  kind: lesson
+  introduces:
+  - lexeme:sechn
+sentences:
+- id: s.cf04.1
+  node: bar.cf04.red
+  forms:
+    bar-Latn/moser:
+      text: I red deitsch.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: red, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: deitsch, lexeme: deitsch}]
+      reverse: I red deitsch
+  translations:
+    en: I speak German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: bar.cf04.red
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Du redsch deitsch.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: redsch, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: deitsch, lexeme: deitsch}]
+      reverse: Du redsch deitsch
+  translations:
+    en: You speak German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: bar.cf04.red
+  forms:
+    bar-Latn/moser:
+      text: Er redt deitsch.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: redt, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: deitsch, lexeme: deitsch}]
+      reverse: Er redt deitsch
+  translations:
+    en: He speaks German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: bar.cf04.red
+  forms:
+    bar-Latn/moser:
+      text: Mir redn deitsch.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: redn, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: deitsch, lexeme: deitsch}]
+      reverse: Mir redn deitsch
+  translations:
+    en: We speak German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: bar.cf04.red
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Es redts deitsch.
+      tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: redts, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: deitsch, lexeme: deitsch}]
+      reverse: Es redts deitsch
+  translations:
+    en: You speak German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: bar.cf04.red
+  forms:
+    bar-Latn/moser:
+      text: Sie redn nit deitsch.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: redn, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nit, lexeme: nit},
+        {surface: deitsch, lexeme: deitsch}]
+      reverse: Sie redn nit deitsch
+  translations:
+    en: They (don't|do not) speak German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: bar.cf04.red
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Redsch du deitsch?
+      tokens: [{surface: Redsch, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: deitsch, lexeme: deitsch}]
+      reverse: |-
+        Redsch du deitsch
+        Redsch deitsch
+  translations:
+    en: Do you speak German?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: bar.cf04.trink
+  forms:
+    bar-Latn/moser:
+      text: Wosser?
+      tokens: [{surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Wosser
+  translations:
+    en: Water?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: bar.cf04.trink
+  forms:
+    bar-Latn/moser:
+      text: I trink Wosser.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Wosser, lexemes: [{lexeme: wosser,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I trink Wosser
+  translations:
+    en: I('m drinking| drink) water.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: bar.cf04.trink
+  forms:
+    bar-Latn/moser:
+      text: Er trinkt Kaffee.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: trinkt, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Kaffee, lexemes: [
+            {lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Er trinkt Kaffee
+  translations:
+    en: He('s drinking| drinks) coffee.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: bar.cf04.trink
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wos trinksch du?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [
+            {lexeme: du, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Wos trinksch du
+        Wos trinksch
+  translations:
+    en: |-
+      What are you drinking?
+      What do you drink?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: bar.cf04.trink
+  forms:
+    bar-Latn/moser:
+      text: I iss Brot.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: iss, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Brot, lexemes: [{lexeme: brot,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I iss Brot
+  translations:
+    en: I('m eating| eat) bread.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: bar.cf04.trink
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Du isch nix.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: nix, lexemes: [{lexeme: nix,
+              base: true}, {lexeme: acc}]}]
+      reverse: Du isch nix
+  translations:
+    en: |-
+      You('re| are) not eating anything.
+      You eat nothing.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: bar.cf04.trink
+  forms:
+    bar-Latn/moser:
+      text: Er isst eppes.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isst, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: eppes, lexemes: [{lexeme: eppes,
+              base: true}, {lexeme: acc}]}]
+      reverse: Er isst eppes
+  translations:
+    en: He('s| is) eating something.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: bar.cf04.trink
+  forms:
+    bar-Latn/moser:
+      text: Wos essn mir?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir,
+              base: true}, {lexeme: nom}]}]
+      reverse: Wos essn mir
+  translations:
+    en: |-
+      What are we eating?
+      What do we eat?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: I hon an Hund.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: an, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hon an Hund
+  translations:
+    en: I have a dog.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: bar.cf04.hon
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Hosch du a Kotz?
+      tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: |-
+        Hosch du a Kotz
+        Hosch a Kotz
+  translations:
+    en: Do you have a cat?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: Er hot koan Hund.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koan, lexemes: [{lexeme: koan,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Er hot koan Hund
+  translations:
+    en: He (doesn't have|does not have|has no) dog.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm a Haus.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir hobm a Haus
+  translations:
+    en: We have a house.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: bar.cf04.hon
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Hobts es Kinder?
+      tokens: [{surface: Hobts, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind,
+              base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: |-
+        Hobts es Kinder
+        Hobts Kinder
+  translations:
+    en: Do you have children?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: Sie hobm nix.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nix, lexemes: [{lexeme: nix,
+              base: true}, {lexeme: acc}]}]
+      reverse: Sie hobm nix
+  translations:
+    en: |-
+      They have nothing.
+      They (don't|do not) have anything.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: bar.cf04.hon
+  forms:
+    bar-Latn/moser:
+      text: Der Tatte hot in Hund.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
+            {lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Der Tatte hot in Hund
+  translations:
+    en: (Dad|The father) has the dog.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: bar.cf04.mi
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: I siach di.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: du,
+              base: true}, {lexeme: acc}]}]
+      reverse: I siach di
+  translations:
+    en: I (see|can see) you.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.24
+  node: bar.cf04.mi
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Siachsch du mi?
+      tokens: [{surface: Siachsch, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mi, lexemes: [{lexeme: i,
+              base: true}, {lexeme: acc}]}]
+      reverse: |-
+        Siachsch du mi
+        Siachsch mi
+  translations:
+    en: (Do|Can) you see me?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.25
+  node: bar.cf04.mi
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Mir sechn di.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: di, lexemes: [{lexeme: du,
+              base: true}, {lexeme: acc}]}]
+      reverse: Mir sechn di
+  translations:
+    en: We (see|can see) you.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.26
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: Er siacht mi.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: siacht, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: i,
+              base: true}, {lexeme: acc}]}]
+      reverse: Er siacht mi
+  translations:
+    en: He (sees|can see) me.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.27
+  node: bar.cf04.mi
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: I siach enk.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: enk, lexemes: [{lexeme: es,
+              base: true}, {lexeme: acc}]}]
+      reverse: I siach enk
+  translations:
+    en: I (see|can see) you.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.28
+  node: bar.cf04.mi
+  forms:
+    bar-Latn/moser:
+      text: Sie siacht sie.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: siacht, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sie, lexemes: [{lexeme: sie.pl,
+              base: true}, {lexeme: acc}]}]
+      reverse: Sie siacht sie
+  translations:
+    en: She (sees|can see) them.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf04.29
+  node: bar.cf04.mi
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wos siachsch du?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: siachsch, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{
+              lexeme: du, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Wos siachsch du
+        Wos siachsch
+  translations:
+    en: What (do|can) you see?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
