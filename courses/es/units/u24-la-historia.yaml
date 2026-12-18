@@ -417,6 +417,20 @@ sentences:
     en: |-
       (Before|Until now), Daniel (didn't know|did not know) how his family had (come|gotten|got) to Miami.
       Before, Daniel didn't know how his family had arrived in Miami.
+- id: s.u24.36
+  node: es.u24.juntos
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    es-Latn/standard:
+      text: Ayer te busqué.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: te, lexeme: te}, {surface: busqué, lexemes: [{lexeme: buscar, surface: busqu, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}]
+      reverse: '[Ayer] [yo] te busqué [ayer]'
+  translations:
+    en: I (looked for|was looking for) you yesterday.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u24
   node: es.u24.story

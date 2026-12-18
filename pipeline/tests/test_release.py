@@ -134,11 +134,9 @@ def test_a_release_holds_only_what_was_signed_off(core_cli: CoreCli, course: str
     assert out.units, "a sample signed off makes a release"
     assert len(compiled.units) == len(signed.units), "what it was given is left as it was"
 
-    # A unit of practice nodes alone (generated drills) ships no more: test_drills_ship.
     reviewed = {
         s.id
         for u in signed.units
-        if any(n.kind != "practice" for n in u.nodes)
         for s in [*u.sentences, *(u.stories or [])]
         if s.provenance is not None and signed_off(s.provenance.status)
     }
@@ -204,19 +202,20 @@ def test_a_release_holds_only_what_was_signed_off(core_cli: CoreCli, course: str
     assert out.provenance.get("status.reviewed", 0) >= len(reviewed)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="A unit of practice nodes alone (fa's and yue's generated number drills, reviewed by "
-    "construction) is dropped: a practice node stays only while its unit keeps a lesson, though "
-    "the report counts its sentences kept: issue #197.",
-)
 def test_drills_ship(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "fa")
     assert compiled is not None
     signed = _signed_sample(compiled)
-    out, _report = release(signed)
+    out, report = release(signed)
     drills = {s.id for u in signed.units for s in u.sentences if s.id.startswith("drill.")}
     assert drills and drills <= {s.id for u in out.units for s in u.sentences}
+    # The report counts what ships: a unit that goes counts its sentences dropped.
+    shipped = sum(len(u.sentences) for u in out.units)
+    assert report.kept["sentences"] == shipped
+    # Drills, like script tracks, go along with reviewed content: alone they make no release.
+    alone, alone_report = release(compiled)
+    assert not alone.units
+    assert alone_report.kept.get("sentences", 0) == 0
 
 
 def test_the_command_builds_a_release_and_the_full_build_beside_it(

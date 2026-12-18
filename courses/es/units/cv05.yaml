@@ -27,6 +27,7 @@ nodes:
   - lexeme:descansar
   - lexeme:fin-de-semana
   - lexeme:visitar
+  - lexeme:leer
 - id: es.cv05.story
   kind: story
 sentences:
@@ -259,6 +260,69 @@ sentences:
       She visits Grandma every week.
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.16
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Mañana saldremos.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: saldremos, lexemes: [{lexeme: salir, surface: saldr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}]
+      reverse: '[Mañana] [(nosotros|nosotras)] (saldremos|vamos a salir) [mañana]'
+  translations:
+    en: (We'll|We will|We're going to|We are going to) go out tomorrow.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv05.17
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Ayer nosotros leímos mucho.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: leímos, lexemes: [{lexeme: leer, surface: le, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: ímos}]},
+        {surface: mucho, lexeme: mucho.adv}]
+      reverse: '[Ayer] [(nosotros|nosotras)] leímos mucho [ayer]'
+  translations:
+    en: (Yesterday we read a lot|We read a lot yesterday).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv05.18
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Ella leyó mucho.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: leyó, lexemes: [{lexeme: leer, surface: le, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: yó}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: '[Ella] leyó mucho'
+  translations:
+    en: She read a lot.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv05.19
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Ella no lo creyó.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: lo, lexeme: lo}, {surface: creyó, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret}, {lexeme: 3sg,
+              surface: yó}]}]
+      reverse: '[Ella] no lo creyó'
+  translations:
+    en: She (didn't|did not) believe it.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv05.20
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Nosotros no lo creímos.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: 'no', lexeme: 'no'}, {surface: lo, lexeme: lo}, {surface: creímos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret}, {
+              lexeme: 1pl, surface: ímos}]}]
+      reverse: '[(Nosotros|Nosotras)] no lo creímos'
+  translations:
+    en: We (didn't|did not) believe it.
+  provenance:
+    author: llm:claude@es-atoms-v1
     status: draft
 stories:
 - id: es.story.cv05
