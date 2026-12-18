@@ -323,7 +323,8 @@ consonant with no vowel; جَواب does not take it). fa still builds with no w
    branch opens its PR against that branch (`-f base=<that branch>`), so each PR shows only its own commits; only the
    lowest PR of a stack targets main. Say in the body what it stacks on.
    Anything you find outside the stage, or that needs the owner (a ruling, an upload to the library, a run you cannot
-   make), goes in a new issue in the milestone, labelled and linked, not in chat (the owner, 2026-12-17).
+   make), goes in a new issue in the milestone, labelled and linked, not in chat: a step another session or the owner's
+   personal Claude account can take later says exactly what to run (the owner, 2026-12-17).
 4. Comment on the issue with the PR's link: what was done, the parity line before and after, anything left open (each open thing as a
    new issue in the milestone, labelled and linked). End every GitHub comment with:
 
