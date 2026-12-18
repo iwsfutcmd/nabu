@@ -71,5 +71,5 @@ first word, vergelt's, is a token the generator does not yet write).
 ## What it needed of the lexicon
 
 Nothing new: the closed classes were all in the lexicon. Where a form is missing the track says it otherwise (no
-accusative of er or mir is stored, so no line asks for ihn or ins as objects), and a masculine dative after af and
+accusative of er or mir was stored until #186, so no line asks for eam or ins as objects), and a masculine dative after af and
 mit is written fused, as the main track writes it (afn, mitn).

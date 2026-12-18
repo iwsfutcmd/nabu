@@ -295,8 +295,12 @@ lexemes:
 - id: lexeme:er
   pos: PRON
   feats: {Gender: Masc, Number: Sing, Person: '3', PronType: Prs}
-  gloss: {en: he; it (masculine)}
+  gloss: {en: he; him; it (masculine)}
+  notes: {en: 'Eam is ihm and ihn (him): i siach eam, I see him. Other valleys say iam or im.'}
   form: er
+  forms:
+  - {feats: {Case: Acc}, form: eam, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Weiß 87: Bavarian's full accusative is eam; Moser lists none
+  - {feats: {Case: Dat}, form: eam, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: éam, íam, im (stressed dative of er)
 - id: lexeme:es
   pos: PRON
   feats: {Number: Plur, Person: '2', PronType: Prs}
@@ -942,6 +946,7 @@ lexemes:
   notes: {en: Mir is wir (we); ins is uns (us).}
   form: mir
   forms:
+  - {feats: {Case: Acc}, form: ins, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # as the dative (Weiß 87: uns/uns); Moser: uns [zwiflen]: for the owner
   - {feats: {Case: Dat}, form: ins, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # the course; Moser: uns [zwiflen]: for the owner
 - id: lexeme:mit
   pos: ADP

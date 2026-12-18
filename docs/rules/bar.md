@@ -59,9 +59,9 @@ lernen, singen); `bar-assimilation` (-n is -m after b: Moser, Fachausdrücke: ho
 the rules give, rather than a guess (Moser's tally, fem -n, masc none, neut -er, is a default with many exceptions; the
 owner may want it).
 
-**Listed** (46, each with its statement and source): whole forms 29 (bin, bisch, isch, seids; hon; gian ×2 and tian ×2
-for the infinitive and the plural; kimp, gip; geton; Buabm; the article's six; the pronouns' mi, mir, di, dir, ins,
-sie, Eana; ar; koane ×2), stems 17 (ho, hatt, wor, wes, tat, gong, holf, trunk, broch, fund, sung, verstond, siach,
+**Listed** (49, each with its statement and source): whole forms 32 (bin, bisch, isch, seids; hon; gian ×2 and tian ×2
+for the infinitive and the plural; kimp, gip; geton; Buabm; the article's six; the pronouns' mi, mir, di, dir, ins ×2,
+eam ×2, sie, Eana; ar; koane ×2), stems 17 (ho, hatt, wor, wes, tat, gong, holf, trunk, broch, fund, sung, verstond, siach,
 konn, muaß, will, mog: a stem the regular endings go on, ADR 0145's tuv-).
 
 **Pinned with a form:** none since 2026-12-05. hoaßn's 2sg is *hoasch* by the rule, as Moser's *muasch*, *géasch*
@@ -124,7 +124,8 @@ alternatives. Both harnesses pass over every file of conformance/ (1,344 TS test
 
 - *hoasch* (2sg), which the course wrote *hoaßt* until 2026-12-05 (changed to the rule, as Moser's *muasch*).
 - *koane* for her (Acc F) where Moser writes *koa Folge*; Moser's *koane* is the plural.
-- *konn*, *konnsch* where Moser has *kunn*, *kannsch*; *mogsch* where he has *maggsch*; *ins* where he has *uns*;
+- *konn*, *konnsch* where Moser has *kunn*, *kannsch*; *mogsch* where he has *maggsch*; *ins* where he has *uns*
+  (the dative and, since #186, the accusative);
   *tat* where he has *tetn* (Deutschn.). The course's forms are listed as written.
 - *törggelen*: -en after l, as Moser's headword (listed).
 
