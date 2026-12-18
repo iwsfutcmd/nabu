@@ -17,9 +17,11 @@ from nabu.gate_builder import (
     SpecError,
     Word,
     assemble,
+    by_author,
     parse_lexemes,
     parse_spec,
     unpunctuated,
+    unwrite,
     write_mark,
 )
 
@@ -254,3 +256,65 @@ def test_a_prefix_stands_before_its_base_and_a_transcription_is_pinned(
     verb = form["tokens"][-1]
     assert [x["lexeme"] for x in verb["lexemes"]][:2] == ["mi", "khordan"]
     assert all("persian-transcription" in t.get("readings", {}) for t in form["tokens"])
+
+
+BAR_UNITS = [
+    "units/u01-griass-di.yaml",
+    "units/u02-wo-bisch-her.yaml",
+    "units/u03-mei-familie.yaml",
+    "units/u04-marende.yaml",
+    "units/u05-dahoam.yaml",
+    "units/u06-der-tog.yaml",
+    "units/u07-in-der-stodt.yaml",
+    "units/u08-geschter.yaml",
+]
+
+
+def test_a_circumfix_and_a_homograph_of_a_lemma_compile(core_cli: CoreCli, tmp_path: Path) -> None:
+    """Issue #190, on bar. A participle no lesson writes (glernt: g- … -t, `ptcp` `on.at: after`)
+    lists its base first and is not parted: its letters do not stand together, and a piece before
+    the base would put ptcp on the wrong side for core's token check. A word parted whose spelling
+    is its lexeme's derived lemma (woschn, wosch+n: we wash) is no `lexeme.inflected-form`."""
+    course = trimmed_copy("bar", tmp_path, BAR_UNITS, audio=False, cli=core_cli)
+    spec = tmp_path / "spec.txt"
+    spec.write_text(
+        "author: llm:test@gate-builder\n"
+        "er+nom hobm+pres+3sg lernen+ptcp . | He learned.\n"
+        "mir+nom woschn+pres+1pl . | We wash.\n",
+        encoding="utf-8",
+    )
+    runner = CliRunner()
+    out = runner.invoke(app, ["gates", "build", str(course), str(spec), "--write"])
+    assert out.exit_code == 0, out.output
+    assert "2 written, 0 refused" in out.output
+    gates = {
+        s["translations"]["en"]: s["forms"]["bar-Latn/moser"]
+        for u in BAR_UNITS
+        for s in _sentences(course / u)
+        if s.get("gate") and s["provenance"]["author"] == "llm:test@gate-builder"
+    }
+    learned = gates["He learned."]
+    assert learned["text"] == "Er hot glernt."
+    assert learned["tokens"][-1] == {
+        "surface": "glernt",
+        "lexemes": [{"lexeme": "lernen", "base": True}, {"lexeme": "ptcp"}],
+    }
+    wash = gates["We wash."]
+    assert wash["text"] == "Mir woschn."
+    assert [x.get("surface") for x in wash["tokens"][-1]["lexemes"]] == ["wosch", None, "n"]
+
+
+def test_unwrite_keeps_a_file_s_final_newline(tmp_path: Path) -> None:
+    """Issue #190: a gate sentence that is the file's last is taken out with the file's final
+    newline kept."""
+    unit = tmp_path / "u01.yaml"
+    head = (
+        "id: u01\nsentences:\n- id: s.u01.1\n  node: n1\n- id: s.u01.2\n  node: n1\n  gate: true\n"
+    )
+    unit.write_text(
+        head + "  provenance:\n    author: llm:test@gate-builder\n    status: draft\n",
+        encoding="utf-8",
+    )
+    taken = unwrite([unit], by_author("llm:test@gate-builder"))
+    assert taken == {unit: ["s.u01.2"]}
+    assert unit.read_text(encoding="utf-8") == "id: u01\nsentences:\n- id: s.u01.1\n  node: n1\n"
