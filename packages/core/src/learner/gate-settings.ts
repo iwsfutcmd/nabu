@@ -10,4 +10,9 @@ export const GATE = {
   reconfirm: 1,
   /** Gate cards a lesson or review may end with (REVIEW: one per target; tuned only against the simulation). */
   perSession: 2,
+  /**
+   * The gate sentences nearest to opening whose missing skills the planner aims at (issue #160: the first gate within a
+   * week or two). REVIEW: tuned only against the simulation.
+   */
+  pull: 3,
 } as const;
