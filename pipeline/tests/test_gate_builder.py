@@ -207,6 +207,37 @@ def test_build_writes_refuses_and_unwrites(core_cli: CoreCli, tmp_path: Path) ->
     assert unit.read_text(encoding="utf-8") == lessons
 
 
+def test_build_takes_out_what_it_wrote_when_the_course_stops_compiling(
+    core_cli: CoreCli, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Issue #200: a written sentence can stop the course compiling at all (no diagnostics to
+    blame one by); the run then takes out everything it wrote before it exits."""
+    import typer
+
+    from nabu import gates_cli
+
+    course = trimmed_copy(
+        "chg", tmp_path, ["units/u01-a-small-country.yaml"], audio=False, cli=core_cli
+    )
+    unit = course / "units" / "u01-a-small-country.yaml"
+    runner = CliRunner()
+    before = unit.read_text(encoding="utf-8")
+    real = vars(gates_cli)["_compile"]
+
+    def broken(*args: Any, mending: bool = False, **kw: Any) -> Any:
+        if mending:
+            raise typer.Exit(code=1)
+        return real(*args, mending=mending, **kw)
+
+    monkeypatch.setattr(gates_cli, "_compile", broken)
+    spec = tmp_path / "spec.txt"
+    spec.write_text(SPEC, encoding="utf-8")
+    out = runner.invoke(app, ["gates", "build", str(course), str(spec), "--write"])
+    assert out.exit_code == 1, out.output
+    assert "stopped compiling" in out.output
+    assert unit.read_text(encoding="utf-8") == before
+
+
 FA_UNITS = [
     "units/intro.yaml",
     "units/u02-family.yaml",

@@ -193,7 +193,14 @@ def build_command(
             return
         written = gb.write(source, result.built)
         ours = {i for ids in written.values() for i in ids}
-        diags, again = _compile(course, cli, profiles, mending=True)
+        try:
+            diags, again = _compile(course, cli, profiles, mending=True)
+        except typer.Exit:
+            # The course no longer compiles at all (its diagnostics are printed): nothing says
+            # which sentence broke it, so take out all this run wrote (issue #200).
+            gb.unwrite(written, lambda s: str(s["id"]) not in ours)
+            typer.echo(f"✗ the course stopped compiling: {len(ours)} taken out again", err=True)
+            raise
     refused: dict[str, list[str]] = {}
     by_display = {str(f.relative_to(course.parent)): f for f in written}
     for d in diags.items:
