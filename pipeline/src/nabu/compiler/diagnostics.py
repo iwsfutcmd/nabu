@@ -449,6 +449,14 @@ _LINTS = [
         "sentence that breaks the cycle is better.",
     ),
     Lint(
+        "gate.unheard",
+        "warning",
+        5,
+        "A closed lexeme a track gates that a clip on another track says but none on its own "
+        "(#205): its listening is asked, so on this track it never shows known and its gates "
+        "never open. Give the track's sentences their clips.",
+    ),
+    Lint(
         "curriculum.unused",
         "warning",
         5,

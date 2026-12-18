@@ -1127,6 +1127,9 @@ def compile_course(
             )
     if audio:
         check_audio(ctx, course, course_file, display, compiled)
+        from nabu.compiler.gates import unheard_closed
+
+        unheard_closed(ctx, course, compiled)
     if diags.errors and not mending:
         return diags, None
     return diags, compiled

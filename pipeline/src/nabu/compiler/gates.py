@@ -1,7 +1,8 @@
 """The gate pool's analysis (ADR 0173 §6, §7), for a course with gate sentences: what each tests
 (shipped as its `tests`), the cycles (`gate.circular`) and what the pool lacks (`gate.missing`).
 The analysis is nabu.gates'; this applies it to a compiled course. And that no gate sentence is
-one the learner can have seen (`gate.seen`)."""
+one the learner can have seen (`gate.seen`), and that no closed target waits on a clip its track
+lacks (`gate.unheard`)."""
 
 from __future__ import annotations
 
@@ -117,6 +118,47 @@ def gate_units(ctx: Ctx, course: CourseSource, units: list[Unit], compiled: Comp
         )
         for u in compiled.units
     ]
+
+
+def unheard_closed(ctx: Ctx, course: CourseSource, compiled: Compiled) -> None:
+    """A closed lexeme a track gates that the course asks `listen` of but no clip on that track
+    says (#205, `gate.unheard`). Core's `skillsAsked` asks a word's listening wherever any clip
+    of the course says it, on any track; a gate's closed target is ready only once its lexeme is
+    known (`readyOf`), every skill asked of it shown. So where only another track's clips say it,
+    a learner of this track never hears it, never knows it and never opens its gates: bar's
+    closed-first track stood so until its clips came (#185). Run after the audio index is read
+    (`audio_items`)."""
+    needs = compiled.gate_needs
+    if needs is None or not compiled.audio_items:
+        return
+    # Listening asked at all: the course practises it and its voice is good enough to ask it.
+    facets = [str(getattr(f, "value", f)) for f in course.facets] if course.facets else None
+    quality = course.audio.quality if course.audio is not None else None
+    if (facets is not None and "listen" not in facets) or str(
+        getattr(quality, "value", quality)
+    ) in ("iffy", "bad"):
+        return
+    clips = set(compiled.audio_items)
+    heard: set[str] = {item for item in clips if item.startswith("lexeme:")}
+    on_track: dict[str, set[str]] = {}
+    for u in compiled.units:
+        for s in u.sentences:
+            if s.id in clips:
+                parts = {str(p) for p in s.parts}
+                heard |= parts
+                on_track.setdefault(u.track or "main", set()).update(parts)
+    own = {item for item in clips if item.startswith("lexeme:")}
+    for t in needs.tracks:
+        here = on_track.get(t.track, set()) | own
+        for lexeme in t.closed:
+            if lexeme in heard and lexeme not in here:
+                ctx.diags.report(
+                    "gate.unheard",
+                    f"{lexeme} ({t.track}): a clip says it on another track, so it is asked for"
+                    f" listening, but none on {t.track} does: it never shows known there and its"
+                    " gates never open (#205)",
+                    ctx.lang.loc(lexeme),
+                )
 
 
 def _said(tokens: list[dict[str, Any]]) -> tuple[object, ...]:

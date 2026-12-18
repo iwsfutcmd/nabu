@@ -572,6 +572,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   fold keeps `supplied`, `gates`, `gateSentences`, `suspended`; events carry `exercise.gate` and `outcome.gate`, so the
   fold reads no bundle. Settings: `GATE` (learner/gate-settings.ts, never from pacing.ts), `PACE[band].gateRetry`.
   Simulated for every course whose bundle ships gates (test/gate.test.ts).
+- A closed target is ready only once known, so a track whose clips never say it never opens its gates: `gate.unheard`
+  (#205) warns where only another track's clips do.
 - UI: `GateView`, `GateFeedback` (never the answer; no report or claim beyond the gate's own). Names come from core
   `gateNames`, never an internal id. Colour `--nabu-color-gate-bg`.
 

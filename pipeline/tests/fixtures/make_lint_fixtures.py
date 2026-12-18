@@ -1939,6 +1939,47 @@ def _read(text: str) -> dict[str, Any]:
     return {**clip("s.1", b"")[1]["synthesis"], "input": text}
 
 
+def _unheard(c: Course) -> None:
+    """apc's nouns closed and gated (`_apc_gates`), a second track teaching them, and a voice:
+    only main's bet has a clip, so the track never hears bet (#205)."""
+    _apc_gates(c, ["bet"])
+    c["audio"] = {"voices": [{**VOICE, "voice": "ar", "orthography": APC_ORTH}]}
+    c["tracks"] = [
+        {
+            "id": "closed-first",
+            "kind": "closed-first",
+            "names": {"en": {"track": "Grammar words first"}},
+            "units": [
+                {
+                    "id": "cf01",
+                    "nodes": [
+                        {
+                            "id": "cf01.1",
+                            "kind": "lesson",
+                            "introduces": ["lexeme:bet", "lexeme:dar"],
+                        }
+                    ],
+                    "sentences": [
+                        {
+                            "id": f"s.cf.{i}",
+                            "node": "cf01.1",
+                            "forms": {
+                                APC_ORTH: {
+                                    "text": w,
+                                    "tokens": [{"surface": w, "lexeme": w}],
+                                    "reverse": w,
+                                }
+                            },
+                            "translations": {"en": en},
+                        }
+                        for i, (w, en) in enumerate([("bet", "a house"), ("dar", "a home")], 1)
+                    ],
+                }
+            ],
+        }
+    ]
+
+
 AUDIO: dict[str, tuple[str, Callable[[Course], None], list[tuple[bytes, dict[str, Any]]]]] = {
     "audio.schema": (
         "A clip without its license.",
@@ -1975,6 +2016,11 @@ AUDIO: dict[str, tuple[str, Callable[[Course], None], list[tuple[bytes, dict[str
         _with_voice,
         [clip("s.1", b"unchecked")],
     ),
+    "gate.unheard": (
+        "A clip says bet on main, none on the closed-first track, whose gates bet waits on.",
+        _unheard,
+        [clip("s.1", b"unheard", synthesis={**_read("bet"), "voice": "ar"})],
+    ),
     "audio.held-back": (
         "A clip the round-trip check failed, not yet reviewed.",
         _with_voice,
@@ -1983,6 +2029,8 @@ AUDIO: dict[str, tuple[str, Callable[[Course], None], list[tuple[bytes, dict[str
 }
 for _lint, (_why, _mutate, _clips) in AUDIO.items():
     FIXTURES[_lint] = (_why, m(_mutate))
+# The gate pool needs a language with rules (apc's): this one's course is apc's.
+FIXTURES["gate.unheard"] = (AUDIO["gate.unheard"][0], m(_unheard, APC))
 
 
 def main() -> None:
