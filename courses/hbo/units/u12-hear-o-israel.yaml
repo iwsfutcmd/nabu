@@ -425,6 +425,37 @@ sentences:
     en: |-
       and when you lie down and when you (rise|get up)
       when you lie down and when you (rise|get up)
+- id: s.12.36
+  node: hbo.u12.sitting-and-walking
+  forms:
+    hbo-Hebr/tiberian:
+      text: בֵּיתֵנוּ גָּדוֹל׃
+      tokens: [{surface: בֵּיתֵנוּ, lexemes: [{lexeme: bayit, surface: בֵּיתֵ, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: bêṯēnû}}, {surface: גָּדוֹל, lexemes: [{
+              lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        ביתנו גדול
+        גדול ביתנו
+  translations:
+    en: Our house is (big|great).
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.12.37
+  node: hbo.u12.sitting-and-walking
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְשָׁמַרְתִּי אֶת־הַדָּבָר׃
+      tokens: [{surface: וְשָׁמַרְתִּי, lexemes: [{lexeme: weqatal, surface: וְ}, {lexeme: shamar, surface: שָׁמַרְ, base: true}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: wəšāmartî}}, {
+          surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true}, {lexeme: sg}], readings: {tiberian: haddāḇār}}]
+      reverse: |-
+        ושמרתי את הדבר
+        אשמר את הדבר
+        ואשמר את הדבר
+  translations:
+    en: And I will keep the word.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
 stories:
 - id: hbo.story.hear-o-israel
   node: hbo.u12.story

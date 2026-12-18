@@ -702,3 +702,28 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   רֵעֵהוּ, מְלַאכְתְּךָ, הַבַּיְתָה, הַחֲצִי); אַחַת and שְׁתַּיִם (אֶחָד and שְׁנַיִם choose their gender: אַחַת
   needs the old doubled ח and d's assimilation to -t for one word); וַתֵּלַכְנָה; בְּלֶכְתְּךָ (Dt 6:7 has בְּשִׁבְתְּךָ beside
   it: lexical); יְהוֹשִׁיעַ and אֻכָּל (old forms); the free forms (אֵין, אַחֲרֵי, הֵמָּה, הִוא, יְהֹוָה, …).
+## Rules named for gates (issue #63, 2026-12-18)
+
+- Every rewrite carries a `branch` (29 had none: the one-way rules took `double`, `guttural`, `closed`, `nun`, `suffix`,
+  `plural`, `ending`, `adonay`, `stress`, `retract`, and the quiescent alef after the 1cs prefix `holem`), and
+  language.yaml `rules[]` names all 31 rules and their branches for a learner (core `gateNames`; every name REVIEW).
+  conformance/realise-hbo.json's steps name the branches.
+- 41 lesson sentences (`llm:claude@hbo-atoms-v1`, draft, REVIEW) write a second word for short atoms: on main the
+  cohortative after -eh (נַעֲלֶה), the 3fp prefix (תִּשְׁמַעְנָה), the quiescent alef (אֹמַר), the helping vowel
+  (שָׁמַעַתְּ), the weqatal's 1cs (וְשָׁמַרְתִּי, וְהָלַכְתִּי), the construct (דִּבְרֵי), suffixes on nouns (אִישֵׁךְ,
+  אָבִיו, עַבְדֵיהֶם, בָּנֶיהָ, בֵּיתָהּ, בֵּיתֵנוּ, רֵעֵהוּ); on closed-first the construct's branches (דְּבַר,
+  דִּבְרֵי, עַבְדֵי, מַלְאַךְ, אַדְמַת, מֵי), the segolate and geminate plurals (הָעֲבָדִים, הַמְּלָכִים, הַגְּמַלִּים), the
+  wayyiqtol's 1cs (וָאֶשְׁמַע), the 1cs prefix before a shewa (אֲדַבֵּר, אֲכַבֵּד), the hollow verbs' -î and -û (קוּמִי,
+  שׁוּבִי, קוּמוּ, יָקוּמוּ), the cohortative (נְדַבְּרָה, נַעֲלֶה) and the 3fp (תְּדַבֵּרְנָה). Built with the gate
+  builder; every form is the rules' and was read against the Codex's or a paradigm's. Readings by
+  nabu.audio.pointing, the stress corrected where its rules erred (the readings stress what the Codex accents:
+  עַבְדֵיהֶם final, בָּנֶ֫יהָ, תִּשְׁמַ֫עְנָה, יָק֫וּמוּ); REVIEW. Atoms on fewer than two lesson words: main 59 → 54,
+  closed-first 82 → 62.
+- Forms the rules give wrong, so left out (each a rule to fix, issue #63's follow-up): the construct of עֵץ (עְצֵי for
+  עֲצֵי: no branch reduces a guttural's tsere), a feminine's construct and suffix forms after a closed syllable (בִּרְכַת for
+  בִּרְכַּת, בְּרְכָתוֹ for בִּרְכָתוֹ), a segolate's plural construct (מִלְכֵי for מַלְכֵי), the 3mp suffix on בָּנִים and
+  דְּבָרִים (בָּנֵיהֶם, דָּבְרֵיהֶם for בְּנֵיהֶם, דִּבְרֵיהֶם), שֵׁם before -ḵā (שְּׁמֶךָ for שִׁמְךָ), הָלַךְ's 3fp
+  (תֵּלֵכְנָה for תֵּלַכְנָה), אָמַר's wayyiqtol 1cs (וָאֹמֶר for וָאֹמַר).
+- The gate builder now writes hbo: a course whose text carries its vowel marks (a vocalization layer that spells, no
+  vocalization file) gets its words pointed and its reverse sets plain, and the profile's `writing` ends a sentence with
+  sof pasuq and binds אֶת, אֶל, עַל, כָּל, מִן to the next word with a maqaf (a `bound` join: no space, outside both tokens).

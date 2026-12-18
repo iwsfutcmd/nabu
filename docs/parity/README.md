@@ -317,6 +317,7 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
+
 **R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
 - The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
 - Some short atoms were no atoms: an invariable word (`requires: []`: आजारी, नको) was asked in its category's cells
@@ -362,6 +363,21 @@ agrees with the object (`Subcat: Tran`, a lexical feature stored on 16 verbs, in
 - The builder left an opening ¡ or ¿ on reverse lines; `unpunctuated` drops it now (a quote that opens a line stays).
 - Write the accept sets by hand afterwards in the course's style (`[Yo]`, `(Nosotros|Nosotras)`, the ir a future):
   the builder's reverse is only the wordings the spec lists.
+
+**R, hbo (#63, 2026-12-18).** Names and branches in an hour; sentences the rest. 41 lines: main 59 → 54, closed-first
+82 → 62 (class-chosen 5, 23).
+- The gate builder could not write hbo: it spelled words without their points and wrote `.` and a space after אֶת.
+  A course whose text carries its vowel marks (a vocalization layer that spells, no vocalization file) now gets its
+  words pointed and its reverse sets plain; `writing.joins` takes `bound: true` (schema, codegen) for a join that ties
+  two words with no space, outside both tokens (hbo's maqaf). Tests in tests/test_gate_builder.py.
+- Write a spec's prefixes after their base (`sadeh+sg+be+ha`, never `be+ha+sadeh+sg`): the token comes out the same,
+  but the plain spelling of the reverse set read the article's he (הבשדה).
+- The builder gives hbo no readings: the session's script filled them from nabu.audio.pointing, whose stress by
+  rule is often wrong (-ēhem, segolate-like -énâ, weqatal's -tî): read each one. A token copied from a maqaf-bound
+  place keeps its "-" (`reading.bound` names it).
+- Read every form: the rules still give some wrong (listed in docs/rules/hbo.md); such a line is dropped, never the
+  rule bent. Most of what is left is one word by nature (מָה, הִנֵּה, אֶת's and מִן's own allomorphs, the qere, the
+  pausal forms) or a suffix allomorph whose second host the course has not taught.
 
 **R, grc (#58, 2026-12-18).** Atoms on fewer than two lesson words 27 → 0 (class-chosen 149 → 134); rules 0 → 22
 named, unbranched 5 → 0. About three hours.
