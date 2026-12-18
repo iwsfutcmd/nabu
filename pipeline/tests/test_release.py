@@ -4,7 +4,6 @@ still have content; the full build is unchanged."""
 from __future__ import annotations
 
 import json
-import shutil
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, cast
@@ -18,7 +17,8 @@ from nabu.cli import app
 from nabu.compiler.build import Compiled
 from nabu.compiler.release import ReleaseReport, release
 from nabu.corecli import CoreCli
-from nabu.review import composed_text, fingerprint
+from nabu.provenance import signed_off
+from nabu.review import composed_text, fingerprint, sample_of
 from nabu.schema.models import (
     BundleComposed,
     BundleScenario,
@@ -29,32 +29,10 @@ from nabu.schema.models import (
     Swap,
 )
 
-from .conftest import FIXTURES, compiled_course
+from .conftest import FIXTURES, compiled_course, trimmed_copy
 from .test_courses import build
 
 ROOT = Path(__file__).resolve().parents[2]
-
-
-def _copy(tmp_path: Path, name: str) -> Path:
-    """A copy of a course to change, with its language's lexicon beside it (lexicons/, as in the
-    repo) and the pictures it points at."""
-    out = tmp_path / "courses" / name
-    shutil.copytree(ROOT / "courses" / name, out)
-    shutil.copytree(ROOT / "courses" / "images", tmp_path / "courses" / "images")
-    lexicon = yaml.safe_load((out / "course.yaml").read_text(encoding="utf-8"))["lexicon"]
-    shutil.copytree(ROOT / "lexicons" / lexicon, tmp_path / "lexicons" / lexicon)
-    return out
-
-
-@pytest.fixture
-def course(tmp_path: Path) -> Path:
-    return _copy(tmp_path, "apc")
-
-
-def _lexicon(out: Path, course: Path, manifest: dict[str, Any]) -> dict[str, Any]:
-    """The bundle's lexicon file."""
-    [file] = [f for f in manifest["files"] if f["role"] == "lexicon"]
-    return cast(dict[str, Any], json.loads((out / course.name / file["path"]).read_text("utf-8")))
 
 
 def _build(
@@ -104,72 +82,173 @@ def test_nothing_reviewed_makes_no_release(tmp_path: Path) -> None:
     assert code == 1 and "nothing reviewed yet" in output
 
 
-def test_a_release_holds_only_what_was_signed_off(
-    core_cli: CoreCli, course: Path, tmp_path: Path
-) -> None:
-    # The copy is apc as it is in the repo until the sign-offs below: what the run compiled.
-    _diags, compiled = compiled_course(core_cli, "apc")
+#: Every course in courses/: what a release keeps depends on what the course has (stories, script
+#: tracks, composed sentences, gates, scenarios, clips and pictures).
+COURSES = sorted(p.parent.name for p in (ROOT / "courses").glob("*/course.yaml"))
+
+
+def _signed_sample(compiled: Compiled) -> Compiled:
+    """The course with every third sentence of each unit and each unit's first story signed off,
+    as `nabu review apply` and a compile would make them (the summary's counts included)."""
+    author = compiled.course.provenance.author if compiled.course.provenance else "llm:x@y"
+    marked: set[str] = set()
+
+    def signed(provenance: Provenance | None) -> Provenance:
+        own = provenance or Provenance(author=author, status="draft")
+        return own.model_copy(
+            update={"status": "reviewed", "reviewedBy": "human:ben", "reviewedAt": "2026-12-17"}
+        )
+
+    units: list[BundleUnit] = []
+    for unit in compiled.units:
+        sentences = [
+            s.model_copy(update={"provenance": signed(s.provenance)}) if i % 3 == 0 else s
+            for i, s in enumerate(unit.sentences)
+        ]
+        marked |= {s.id for i, s in enumerate(unit.sentences) if i % 3 == 0}
+        update: dict[str, object] = {"sentences": sentences}
+        if unit.stories:
+            first, *rest = unit.stories
+            update["stories"] = [
+                first.model_copy(update={"provenance": signed(first.provenance)}),
+                *rest,
+            ]
+            marked.add(first.id)
+        units.append(unit.model_copy(update=update))
+    counted = [
+        replace(c, status="reviewed") if c.item in marked and c.status is not None else c
+        for c in compiled.counted
+    ]
+    return replace(compiled, units=units, counted=counted)
+
+
+@pytest.mark.parametrize("course", COURSES)
+def test_a_release_holds_only_what_was_signed_off(core_cli: CoreCli, course: str) -> None:
+    """ADR 0073 over each course: a sample signed off, the release keeps exactly the signed-off
+    sentences and stories, the nodes and units that still have them, the lexemes they name, their
+    clips and pictures, and counts only what ships."""
+    _diags, compiled = compiled_course(core_cli, course)
     assert compiled is not None
-    committed = {"licenses": dict(compiled.licenses), "provenance": dict(compiled.provenance)}
-    first = compiled.units[0]
-    story = (first.stories or [])[0]
-    source = yaml.safe_load((course / "course.yaml").read_text(encoding="utf-8"))
-    _sign_off(course, source["units"][0], {"s.1", "s.2"}, {story.id})
+    signed = _signed_sample(compiled)
+    out, _report = release(signed)
+    assert out.units, "a sample signed off makes a release"
+    assert len(compiled.units) == len(signed.units), "what it was given is left as it was"
+
+    # A unit of practice nodes alone (generated drills) ships no more: test_drills_ship.
+    reviewed = {
+        s.id
+        for u in signed.units
+        if any(n.kind != "practice" for n in u.nodes)
+        for s in [*u.sentences, *(u.stories or [])]
+        if s.provenance is not None and signed_off(s.provenance.status)
+    }
+    sentences = {s.id for u in out.units for s in u.sentences}
+    stories = {s.id: s for u in out.units for s in u.stories or []}
+    assert sentences | set(stories) == reviewed
+    for unit in out.units:
+        assert unit.nodes, unit.id
+        for node in unit.nodes:
+            assert set(node.sentences) <= sentences, node.id
+            if node.kind == "lesson":
+                assert node.sentences, node.id
+            if node.kind == "story":
+                assert any(s.node == node.id for s in stories.values()), node.id
+    assert {s.node for s in stories.values()} <= {n.id for u in out.units for n in u.nodes}
+    # Gate sentences are drafts here: none ships.
+    assert not any(u.gates for u in out.units)
+
+    # Composed sentences go with the sentence they were made from: a grammatical swap unread, a
+    # lexical one only while the course's read sample holds (ADR 0171).
+    holds = sample_of(signed.composed_review, signed.units).holds
+    expected = {
+        c.id
+        for u in signed.units
+        for c in u.composed or []
+        if c.from_ in sentences and (c.swap.kind == "grammatical" or holds)
+    }
+    assert {c.id for u in out.units for c in u.composed or []} == expected
+
+    # Script tracks: every alphabet node stays with its letters, its words those kept content uses.
+    used = {str(p) for u in out.units for s in [*u.sentences, *(u.stories or [])] for p in s.parts}
+    before = {n.id: n.alphabet for u in signed.units for n in u.nodes if n.alphabet is not None}
+    after = {n.id: n.alphabet for u in out.units for n in u.nodes if n.alphabet is not None}
+    assert list(after) == list(before)
+    for node, alphabet in before.items():
+        assert after[node].letters == alphabet.letters, node
+        assert after[node].lexemes == [w for w in alphabet.lexemes if str(w.id) in used], node
+
+    # The lexicon: every lexeme kept content names, from the course's, and none it does not name.
+    lexicon = {str(e.id) for e in out.lexicon.lexemes}
+    assert lexicon <= {str(e.id) for e in signed.lexicon.lexemes}
+    named = {p.partition("|")[0] for p in used if p.startswith("lexeme:")}
+    assert named <= lexicon
+    kept_text = "".join(u.model_dump_json() for u in out.units)
+    assert all(f'"{e}' in kept_text for e in lexicon), sorted(
+        e for e in lexicon if f'"{e}' not in kept_text
+    )
+
+    # Media: only the clips of what is kept, every one of them, and the kept lexemes' pictures.
+    lines = {f"{sid}#{i}" for sid, story in stories.items() for i, _ in enumerate(story.steps)}
+    taught = {str(t) for u in out.units for n in u.nodes for t in [*n.introduces, *n.reinforces]}
+    assert set(out.audio_items) <= sentences | lexicon | lines | taught
+    assert set(out.audio_files) == {
+        c.path for item in out.audio_items.values() for c in item.values()
+    }
+    assert set(out.images) == {e.image for e in out.lexicon.lexemes if e.image}
+
+    # The summary counts what ships, and what was signed off is reviewed in it.
+    assert sum(out.licenses.values()) == sum(1 for c in out.counted if c.license is not None)
+    assert {c.item for c in out.counted} <= (
+        sentences | set(stories) | lexicon | lines | taught | set(out.audio_items) | set(out.images)
+    )
+    assert out.provenance.get("status.reviewed", 0) >= len(reviewed)
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="A unit of practice nodes alone (fa's and yue's generated number drills, reviewed by "
+    "construction) is dropped: a practice node stays only while its unit keeps a lesson, though "
+    "the report counts its sentences kept: issue #197.",
+)
+def test_drills_ship(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "fa")
+    assert compiled is not None
+    signed = _signed_sample(compiled)
+    out, _report = release(signed)
+    drills = {s.id for u in signed.units for s in u.sentences if s.id.startswith("drill.")}
+    assert drills and drills <= {s.id for u in out.units for s in u.sentences}
+
+
+def test_the_command_builds_a_release_and_the_full_build_beside_it(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """`nabu build --release` end to end, on apc's intro unit alone: two sentences and a story
+    signed off in the source make a release that says so and holds them alone; the full build
+    keeps everything, three counts moved from draft to reviewed."""
+    course = trimmed_copy("apc", tmp_path, ["units/intro.yaml"], cli=core_cli)
+    code, output, full_before, all_units = _build(course, tmp_path / "before")
+    assert code == 0, output
+    [first] = all_units
+    story = first["stories"][0]
+    _sign_off(course, "units/intro.yaml", {"s.1", "s.2"}, {story["id"]})
 
     code, output, manifest, units = _build(course, tmp_path / "release", "--release")
     assert code == 0, output
     assert manifest["release"] is True
-    assert [u["id"] for u in units] == [first.id]
     [unit] = units
     assert [s["id"] for s in unit["sentences"]] == ["s.1", "s.2"]
-    assert [s["id"] for s in unit["stories"]] == [story.id]
-    lessons = [n for n in unit["nodes"] if n["kind"] == "lesson"]
-    assert [n["sentences"] for n in lessons] == [["s.1", "s.2"]]
-    assert [n["id"] for n in unit["nodes"] if n["kind"] == "story"] == [story.node]
-    assert unit.get("scenarios", []) == []
-    # Only the clips of what is kept travel with it.
-    index = next((f for f in manifest["files"] if f["role"] == "audio-index"), None)
-    assert index is not None
-    items = json.loads((tmp_path / "release" / "apc" / index["path"]).read_text(encoding="utf-8"))[
-        "items"
-    ]
-    lexemes = _lexicon(tmp_path / "release", course, manifest)["lexemes"]
-    # The lexicon keeps only the lexemes what is kept names: its parts, its nodes' and the
-    # options its story's questions offer.
-    named = {
-        p.partition("|")[0] for x in [*unit["sentences"], *unit["stories"]] for p in x["parts"]
-    }
-    named |= {t for n in unit["nodes"] for t in [*n["introduces"], *n["reinforces"]]}
-    named |= {
-        part["lexeme"]
-        for step in unit["stories"][0]["steps"]
-        for option in step.get("line", {}).get("options", [])
-        for text in option.values()
-        for t in text["tokens"]
-        for part in t.get("lexemes", [])
-    }
-    assert {e["id"] for e in lexemes} <= named
-    lines = {f"{story.id}#{i}" for i, _ in enumerate(story.steps)}
-    assert set(items) <= {"s.1", "s.2"} | {e["id"] for e in lexemes} | lines
-    clips = {f["path"] for f in manifest["files"] if f["role"] == "audio"}
-    assert clips == {c["path"] for item in items.values() for c in item.values()}
-    images = {f["path"] for f in manifest["files"] if f["role"] == "image"}
-    assert images == {e["image"] for e in lexemes if e.get("image")}
-    # The summary counts what ships: the two sentences, the story, each clip, each image.
-    shipped = 2 + 1 + sum(len(item) for item in items.values()) + len(images)
-    assert sum(manifest["licenses"].values()) == shipped
+    assert [s["id"] for s in unit["stories"]] == [story["id"]]
+    assert [n["sentences"] for n in unit["nodes"] if n["kind"] == "lesson"] == [["s.1", "s.2"]]
     statuses = {k: v for k, v in manifest["provenance"].items() if k.startswith("status.")}
-    assert sum(statuses.values()) == shipped and statuses["status.reviewed"] >= 3
+    assert sum(statuses.values()) == sum(manifest["licenses"].values())
+    assert statuses["status.reviewed"] >= 3
 
-    # The full build still has everything, and says nothing of a release.
     code, output, full, full_units = _build(course, tmp_path / "full")
     assert code == 0, output
     assert "release" not in full
-    assert len(full_units) == len(compiled.units)
-    # Signing off two sentences and a story moved three counts from draft to reviewed, and
-    # nothing else.
-    before = committed["provenance"]
-    assert full["licenses"] == committed["licenses"]
+    assert len(full_units) == len(all_units)
+    before = full_before["provenance"]
+    assert full["licenses"] == full_before["licenses"]
     assert full["provenance"] == {
         **before,
         "status.draft": before["status.draft"] - 3,
@@ -312,56 +391,6 @@ def test_a_lexical_swap_waits_for_a_signed_off_sample(core_cli: CoreCli) -> None
         )
     )
     assert ids == grammatical and report.stale == ["s.gone.c1-x"]
-
-
-def _review_every_third(course: Path) -> None:
-    """Signs off every third sentence of each unit file, keeping each sentence's author."""
-    source = yaml.safe_load((course / "course.yaml").read_text(encoding="utf-8"))
-    author = source["provenance"]["author"]
-    for ref in source["units"]:
-        path = course / ref
-        unit = yaml.safe_load(path.read_text(encoding="utf-8"))
-        for i, s in enumerate(unit.get("sentences") or []):
-            if i % 3 == 0:
-                own = cast(dict[str, Any], s.get("provenance") or {})
-                s["provenance"] = {
-                    "author": own.get("author", author),
-                    "status": "reviewed",
-                    "reviewedBy": "human:ben",
-                    "reviewedAt": "2026-11-13",
-                }
-        path.write_text(yamlio.dump(unit), encoding="utf-8")
-
-
-def _alphabets(units: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Each alphabet node's `alphabet` (letters and lexemes), by node id, in course order."""
-    return {n["id"]: n["alphabet"] for u in units for n in u["nodes"] if "alphabet" in n}
-
-
-def test_a_release_keeps_the_script_track_and_the_words_reviewed_content_uses(
-    tmp_path: Path,
-) -> None:
-    """D51: grc's release keeps every alphabet node with its letters, and of its words those
-    whose lexemes the release keeps and reviewed sentences or stories use (every third
-    sentence)."""
-    course = _copy(tmp_path, "grc")
-    code, output, _m, full = _build(course, tmp_path / "full")
-    assert code == 0, output
-    _review_every_third(course)
-    code, output, manifest, units = _build(course, tmp_path / "release", "--release")
-    assert code == 0, output
-    tracks, kept = _alphabets(full), _alphabets(units)
-    assert list(kept) == list(tracks) and len(kept) == 8
-    defined = {e["id"] for e in _lexicon(tmp_path / "release", course, manifest)["lexemes"]}
-    used = {p for u in units for x in [*u["sentences"], *u.get("stories", [])] for p in x["parts"]}
-    for node, alphabet in tracks.items():
-        assert kept[node]["letters"] == alphabet["letters"], node
-        words = [w for w in alphabet["lexemes"] if w["id"] in defined and w["id"] in used]
-        assert kept[node]["lexemes"] == words, node
-    left_out = sum(len(a["lexemes"]) for a in tracks.values())
-    left_out -= sum(len(a["lexemes"]) for a in kept.values())
-    assert 0 < left_out < sum(len(a["lexemes"]) for a in tracks.values())
-    assert f"left out {left_out} alphabet words" in output
 
 
 def test_a_script_track_alone_makes_no_release_and_may_teach_letters_alone(

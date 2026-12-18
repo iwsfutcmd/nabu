@@ -13,7 +13,7 @@ import yaml
 
 from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
-from nabu.compiler import Diagnostics, compile_course, load_profiles
+from nabu.compiler import Diagnostics, compile_course, load_profiles, saved
 from nabu.compiler.build import Compiled
 from nabu.corecli import CoreCli
 
@@ -67,13 +67,27 @@ def pytest_unconfigure(config: pytest.Config) -> None:
         os.environ.pop(_SHARED, None)
 
 
+#: Where `pnpm bundles` keeps each course's compile, and its bundles (compiler/saved.py).
+KEPT_COMPILES = ROOT / "pipeline" / ".compiled"
+BUNDLES = ROOT / "apps" / "web" / "public" / "bundles"
+#: Compile every course here rather than read a kept compile (CI's nightly run: an input the
+#: digest leaves out shows there).
+FRESH_COMPILES = os.environ.get("NABU_FRESH_COMPILES") == "1"
+
+
 def _compile(cli: CoreCli, course: str) -> tuple[Diagnostics, Compiled | None]:
+    if not FRESH_COMPILES:
+        kept = saved.load(KEPT_COMPILES, ROOT / "courses" / course, BUNDLES / course)
+        if kept is not None:
+            return kept
     return compile_course(ROOT / "courses" / course, cli, load_profiles(), analyzers_by_tool())
 
 
 def compiled_course(cli: CoreCli, course: str) -> tuple[Diagnostics, Compiled | None]:
     """courses/<course> compiled once per test run (every profile and analyzer), for tests that
     only read it: a course compile takes seconds, and some twenty test files used to make their own.
+    Where `pnpm bundles` kept the course's compile from these same inputs (compiler/saved.py), it is
+    read instead of compiled.
     Under xdist the first worker to need a course compiles it and the others load its pickle.
     Never change what it returns; a test that edits a course copies it and compiles the copy."""
     if course in _compiled:
