@@ -12,6 +12,10 @@ merges onto its head's phrase as a lexeme merges onto its word, by its part of s
 - An article (`det`) and an adjective before its noun (`amod`) take the noun's gender, number and case (`agrees`);
   in the plural, number and case alone (di Kinder: the plural shows no gender). The noun marks no case: the article
   does (Weiß 1998, pp. 44–48, for Bavarian as a whole). A predicative adjective (der Wein isch guat) takes none.
+- The article brings its definiteness onto its noun's phrase (`brings`), and an adjective agrees in it as in the rest:
+  the article sets the adjective's strong or weak ending (Weiß 1998, p. 84: roude Haisa, de roudn Haisa). A noun's
+  phrase with no article, or with koan or a possessive, is indefinite (`default`). The adjective's definiteness is a
+  zero it merges (`def`, `ind`), as UD's Scandinavian adjectives carry Definite.
 - A preposition (`case`) governs its noun's case: its own `Case` (UD's convention for a preposition), which its noun's
   phrase must have (`agrees`). in and af store both (Acc,Dat: where something is, where it goes); a word fits any of a
   value its base stores.
@@ -118,19 +122,60 @@ Each article is given bare: the merge finds its gender, number and case.
 
 ## The adjective before its noun
 
-Given bare, as the article. The lexicon gives an adjective its ending after a, koan and mei, in the nominative and the
-accusative singular (a guater Wein, a guate Suppe, a schians Madl: the course's own forms, REVIEW). It gives none yet after
-der, in the dative or in the plural: the course writes no adjective there, and a sentence that did would stop on the
-missing form (`form`, below), never be guessed.
+Given bare, as the article. After der, di and 's an adjective takes the weak endings: -e in the nominative singular
+and the feminine and neuter accusative, -n elsewhere (Moser 2015: di hålbe Årbit, in eigenen Såck, di gånzn Lehrer). After
+a, koan or a possessive it takes the strong ones in the nominative and accusative singular (a guater Wein, a guate Suppe, a
+schians Madl: the course's own; Moser: a guater Daggl, an guatn Riacher), -n in the dative; with no article, the strong
+plural -e (Weiß 1998, p. 84: roude Haisa). The course writes none after der, in the dative or in the plural yet. Every
+form not cited is Claude's (REVIEW).
 
-| noun | case | the phrase | the adjective |
-|---|---|---|---|
-| Tatte, dad (masculine) | nom | <bdi lang="bar-Latn-IT">a schianer Tatte</bdi> | **schian** + ms + nom |
-| Tatte, dad (masculine) | acc | <bdi lang="bar-Latn-IT">an schian Tatte</bdi> | **schian** + ms + acc |
-| Mamme, mum (feminine) | nom | <bdi lang="bar-Latn-IT">a schiane Mamme</bdi> | **schian** + fs + nom |
-| Mamme, mum (feminine) | acc | <bdi lang="bar-Latn-IT">a schiane Mamme</bdi> | **schian** + fs + acc |
-| Kind, child (neuter) | nom | <bdi lang="bar-Latn-IT">a schians Kind</bdi> | **schian** + ns + nom |
-| Kind, child (neuter) | acc | <bdi lang="bar-Latn-IT">a schians Kind</bdi> | **schian** + ns + acc |
+| before it | noun | case | the phrase | the adjective |
+|---|---|---|---|---|
+| der | Tatte, dad (masculine) | nom | <bdi lang="bar-Latn-IT">der schiane Tatte</bdi> | **schian** + def + ms + nom |
+| der | Tatte, dad (masculine) | acc | <bdi lang="bar-Latn-IT">in schian Tatte</bdi> | **schian** + def + ms + acc |
+| der | Tatte, dad (masculine) | dat | <bdi lang="bar-Latn-IT">in schian Tatte</bdi> | **schian** + def + ms + dat |
+| der | Mamme, mum (feminine) | nom | <bdi lang="bar-Latn-IT">di schiane Mamme</bdi> | **schian** + def + fs + nom |
+| der | Mamme, mum (feminine) | acc | <bdi lang="bar-Latn-IT">di schiane Mamme</bdi> | **schian** + def + fs + acc |
+| der | Mamme, mum (feminine) | dat | <bdi lang="bar-Latn-IT">der schian Mamme</bdi> | **schian** + def + fs + dat |
+| der | Kind, child (neuter) | nom | <bdi lang="bar-Latn-IT">'s schiane Kind</bdi> | **schian** + def + ns + nom |
+| der | Kind, child (neuter) | acc | <bdi lang="bar-Latn-IT">'s schiane Kind</bdi> | **schian** + def + ns + acc |
+| der | Kind, child (neuter) | dat | <bdi lang="bar-Latn-IT">in schian Kind</bdi> | **schian** + def + ns + dat |
+| der | Kinder, children | nom | <bdi lang="bar-Latn-IT">di schian Kinder</bdi> | **schian** + def + pl + nom |
+| der | Kinder, children | acc | <bdi lang="bar-Latn-IT">di schian Kinder</bdi> | **schian** + def + pl + acc |
+| der | Kinder, children | dat | <bdi lang="bar-Latn-IT">di schian Kinder</bdi> | **schian** + def + pl + dat |
+| a | Tatte, dad (masculine) | nom | <bdi lang="bar-Latn-IT">a schianer Tatte</bdi> | **schian** + ind + ms + nom |
+| a | Tatte, dad (masculine) | acc | <bdi lang="bar-Latn-IT">an schian Tatte</bdi> | **schian** + ind + ms + acc |
+| a | Tatte, dad (masculine) | dat | <bdi lang="bar-Latn-IT">an schian Tatte</bdi> | **schian** + ind + ms + dat |
+| a | Mamme, mum (feminine) | nom | <bdi lang="bar-Latn-IT">a schiane Mamme</bdi> | **schian** + ind + fs + nom |
+| a | Mamme, mum (feminine) | acc | <bdi lang="bar-Latn-IT">a schiane Mamme</bdi> | **schian** + ind + fs + acc |
+| a | Mamme, mum (feminine) | dat | <bdi lang="bar-Latn-IT">ar schian Mamme</bdi> | **schian** + ind + fs + dat |
+| a | Kind, child (neuter) | nom | <bdi lang="bar-Latn-IT">a schians Kind</bdi> | **schian** + ind + ns + nom |
+| a | Kind, child (neuter) | acc | <bdi lang="bar-Latn-IT">a schians Kind</bdi> | **schian** + ind + ns + acc |
+| a | Kind, child (neuter) | dat | <bdi lang="bar-Latn-IT">an schian Kind</bdi> | **schian** + ind + ns + dat |
+| koan | Tatte, dad (masculine) | nom | <bdi lang="bar-Latn-IT">koan schianer Tatte</bdi> | **schian** + ind + ms + nom |
+| koan | Tatte, dad (masculine) | acc | <bdi lang="bar-Latn-IT">koan schian Tatte</bdi> | **schian** + ind + ms + acc |
+| koan | Tatte, dad (masculine) | dat | <bdi lang="bar-Latn-IT">koan schian Tatte</bdi> | **schian** + ind + ms + dat |
+| koan | Mamme, mum (feminine) | nom | <bdi lang="bar-Latn-IT">koane schiane Mamme</bdi> | **schian** + ind + fs + nom |
+| koan | Mamme, mum (feminine) | acc | <bdi lang="bar-Latn-IT">koane schiane Mamme</bdi> | **schian** + ind + fs + acc |
+| koan | Mamme, mum (feminine) | dat | ✗ form fs |  |
+| koan | Kind, child (neuter) | nom | <bdi lang="bar-Latn-IT">koan schians Kind</bdi> | **schian** + ind + ns + nom |
+| koan | Kind, child (neuter) | acc | <bdi lang="bar-Latn-IT">koan schians Kind</bdi> | **schian** + ind + ns + acc |
+| koan | Kind, child (neuter) | dat | <bdi lang="bar-Latn-IT">koan schian Kind</bdi> | **schian** + ind + ns + dat |
+| koan | Kinder, children | nom | <bdi lang="bar-Latn-IT">koane schiane Kinder</bdi> | **schian** + ind + pl + nom |
+| koan | Kinder, children | acc | <bdi lang="bar-Latn-IT">koane schiane Kinder</bdi> | **schian** + ind + pl + acc |
+| koan | Kinder, children | dat | <bdi lang="bar-Latn-IT">koane schiane Kinder</bdi> | **schian** + ind + pl + dat |
+| nothing | Tatte, dad (masculine) | nom | <bdi lang="bar-Latn-IT">schianer Tatte</bdi> | **schian** + ind + ms + nom |
+| nothing | Tatte, dad (masculine) | acc | <bdi lang="bar-Latn-IT">schian Tatte</bdi> | **schian** + ind + ms + acc |
+| nothing | Tatte, dad (masculine) | dat | <bdi lang="bar-Latn-IT">schian Tatte</bdi> | **schian** + ind + ms + dat |
+| nothing | Mamme, mum (feminine) | nom | <bdi lang="bar-Latn-IT">schiane Mamme</bdi> | **schian** + ind + fs + nom |
+| nothing | Mamme, mum (feminine) | acc | <bdi lang="bar-Latn-IT">schiane Mamme</bdi> | **schian** + ind + fs + acc |
+| nothing | Mamme, mum (feminine) | dat | <bdi lang="bar-Latn-IT">schian Mamme</bdi> | **schian** + ind + fs + dat |
+| nothing | Kind, child (neuter) | nom | <bdi lang="bar-Latn-IT">schians Kind</bdi> | **schian** + ind + ns + nom |
+| nothing | Kind, child (neuter) | acc | <bdi lang="bar-Latn-IT">schians Kind</bdi> | **schian** + ind + ns + acc |
+| nothing | Kind, child (neuter) | dat | <bdi lang="bar-Latn-IT">schian Kind</bdi> | **schian** + ind + ns + dat |
+| nothing | Kinder, children | nom | <bdi lang="bar-Latn-IT">schiane Kinder</bdi> | **schian** + ind + pl + nom |
+| nothing | Kinder, children | acc | <bdi lang="bar-Latn-IT">schiane Kinder</bdi> | **schian** + ind + pl + acc |
+| nothing | Kinder, children | dat | <bdi lang="bar-Latn-IT">schiane Kinder</bdi> | **schian** + ind + pl + dat |
 
 ## Prepositions govern the case
 
@@ -156,7 +201,7 @@ missing form (`form`, below), never be guessed.
 | ✗ twice Number (ms, tatte) | A singular article before a plural noun. |
 | ✗ twice Case (acc, sein) | A subject in the accusative: a subject is nominative. |
 | ✗ twice Person (1, 2) | Two subjects marking two persons on one verb: the person is marked twice. |
-| ✗ form fs | An adjective in the dative: the lexicon gives it no ending yet (REVIEW), so it stops. |
+| ✗ form pl | a before a plural noun: a has no plural. |
 
 ## Heads found by the merge
 

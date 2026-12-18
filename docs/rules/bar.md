@@ -170,11 +170,18 @@ choices).
   nouns, names, adjectives and articles (they `needs: [Number]`, so they stand outside it, whatever order the lexemes
   are added in: ADR 0158, amended 2026-12-01), and onto pronouns, whose listed forms hold them (mi, mir, Eana).
 - **Adjectives and articles**: their gender and number are a lexeme (the owner, ADR 0158 §1: an adjective is
-  underspecified for gender): `ms` (-er for the subject and -n otherwise on an adjective; -n for him and to him on
-  a, koan, mei; ∅ on an article for the subject), `fs` (-e on an adjective; ∅ on a, koan, mei), `ns` (-s on an
-  adjective, -es after an s-sound by the rewrite; -n to or for it on a, koan, mei), and `pl` (an article's plural, its
-  listed di and koane). der's forms are listed and hold the lexemes whose values they have (a form stored for the
-  merged word).
+  underspecified for gender): `ms` (-er for the subject and -n otherwise on an adjective, -e for the subject after
+  der; -n for him and to him on a, koan, mei; ∅ on an article for the subject), `fs` (-e on an adjective, -n in the
+  dative; ∅ on a, koan, mei), `ns` (-s on an adjective, -es after an s-sound by the rewrite, -e after 's, -n in the
+  dative; -n to or for it on a, koan, mei), and `pl` (an article's plural, its listed di and koane; an adjective's -n
+  after di and -e elsewhere). der's forms are listed and hold the lexemes whose values they have (a form stored for
+  the merged word).
+- **Strong and weak** (#179): the article brings its definiteness onto its noun's phrase (language.yaml `phrase`,
+  DET `brings: [Definite]`; a noun's phrase is `Ind` by `default`, with koan, a possessive or no article), and an
+  adjective agrees in it, through a zero of its own: `def` after der, di, 's (the weak endings), `ind` elsewhere (the
+  strong). Weiß (1998, p. 84) states it for Bavarian as a whole (roude Haisa, de roudn Haisa); Moser (2015) has di
+  hålbe Årbit, in eigenen Såck, di gånzn Lehrer. UD gives Definite to Scandinavian adjectives so; the zeros are
+  Claude's (REVIEW). docs/rules/bar-phrases.md tables every cell. No sentence writes an adjective after der yet.
 - **olle** has a class of its own, `plural-det` (a determiner said only of several): `pl` is ∅ after it and `ms`
   none, so its singular cells give nothing (the masculine's zero would have given olle).
 - **The tokens**: a converter listed the lexemes that bring each value set on 1,445 tokens (NOUN 330, AUX 276, PRON

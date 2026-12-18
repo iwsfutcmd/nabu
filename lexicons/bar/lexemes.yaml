@@ -212,6 +212,13 @@ lexemes:
   notes: {en: 'The noun shows no case; the article does: mit der Mamme, va in Tatte, bei di Kinder.'}
   allomorphs:
   - {form: ''}  # REVIEW: the noun marks no case (Weiß 44–48); an article's or a pronoun's case is in its own forms (in, der, mir)
+- id: lexeme:def
+  realises: {Definite: Def}
+  'on': {at: after, pos: [ADJ]}
+  gloss: {en: 'after der, di, ''s: no ending of its own'}
+  notes: {en: 'An adjective after der, di or ''s takes the weak endings: der guate Wein, ''s schiane Madl, di gånzn Lehrer.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: Claude's; the article's definiteness on its adjective, as UD's Scandinavian adjectives carry it (Definite=Def for the weak form)
 - id: lexeme:dei
   pos: DET
   feats: {'Number[psor]': Sing, 'Person[psor]': '2', Poss: 'Yes', PronType: Prs}
@@ -442,7 +449,8 @@ lexemes:
   gloss: {en: '-e: her, it (feminine), one (a guate Suppe)'}
   notes: {en: 'Di Mamme, a liabe Mamme, a guate Suppe: an adjective before a feminine noun takes -e; a, koan and mei take nothing (a Suppe, mei Mamme).'}
   allomorphs:
-  - {form: e, after: {pos: ADJ, feats: {Case: 'Acc,Nom'}}}  # REVIEW: Claude's, from the course's own (a guate Suppe, a liabe Mamme)
+  - {form: n, after: {pos: ADJ, feats: {Case: Dat}}}  # REVIEW: Claude's, the dative after der and a alike (der guatn Mamme), as the masculine's
+  - {form: e, after: {pos: ADJ, feats: {Case: 'Acc,Nom'}}}  # REVIEW: from the course's own (a guate Suppe, a liabe Mamme); Moser: a guate Fårb [Fårbe], di hålbe Årbit [kreischtn]
   - {form: '', after: {class: ein, feats: {Case: 'Acc,Nom'}}}  # REVIEW: a, koan, mei as they are (Moser: a [a¹]); ar and koane are listed
 - id: lexeme:fuass
   pos: NOUN
@@ -705,6 +713,13 @@ lexemes:
   feats: {Case: 'Acc,Dat'}
   gloss: {en: in; into}
   form: in
+- id: lexeme:ind
+  realises: {Definite: Ind}
+  'on': {at: after, pos: [ADJ]}
+  gloss: {en: 'after a: no ending of its own'}
+  notes: {en: 'An adjective after a takes the strong endings: a guater Wein, a schians Madl.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: Claude's; the article's definiteness on its adjective, as UD's Scandinavian adjectives carry it (Definite=Ind for the strong form)
 - id: lexeme:inf
   realises: {VerbForm: Inf}
   'on': {at: after, pos: [VERB, AUX]}
@@ -1010,8 +1025,9 @@ lexemes:
   gloss: {en: '-er, -n: him, it (masculine), one (a guater Wein, an groaßn Morkt)'}
   notes: {en: 'Der Tatte, a guater Wein: an adjective before a masculine noun takes -er as the subject and -n otherwise (an groaßn Morkt); a, koan and mei take -n for him and to him (an Hund, mein Tatte).'}
   allomorphs:
-  - {form: er, after: {pos: ADJ, feats: {Case: Nom}}}  # REVIEW: Claude's, from the course's own (a guater Wein, a groaßer Hund)
-  - {form: n, after: {pos: ADJ, feats: {Case: 'Acc,Dat'}}}  # REVIEW: Claude's, from the course's own (an groaßn Morkt)
+  - {form: e, after: {pos: ADJ, feats: {Case: Nom, Definite: Def}}}  # REVIEW: Claude's, the weak form after der (der guate Wein), Weiß 84: the article sets an adjective's strong or weak ending
+  - {form: er, after: {pos: ADJ, feats: {Case: Nom}}}  # REVIEW: Claude's, from the course's own (a guater Wein, a groaßer Hund); Moser: a guater Daggl [Daggl]
+  - {form: n, after: {pos: ADJ, feats: {Case: 'Acc,Dat'}}}  # REVIEW: from the course's own (an groaßn Morkt); Moser: an guatn Riacher [Riacher], in eigenen Såck [Sack]
   - {form: n, after: {class: ein, feats: {Case: 'Acc,Dat'}}}  # REVIEW: Moser: an [a¹, an]; Weiß 46–48
   - {none: true, after: {class: plural-det}}  # olle has no singular
   - {form: '', after: {pos: DET, feats: {Case: Nom}}}  # der, a, mei as they are
@@ -1089,6 +1105,8 @@ lexemes:
   gloss: {en: '-s: it (neuter), one (a schians Madl)'}
   notes: {en: '''s Haus, a schians Madl: an adjective before a neuter noun takes -s (-es after an s-sound: a groaßes Haus); a, koan and mei take -n to or for it (in an Haus).'}
   allomorphs:
+  - {form: e, after: {pos: ADJ, feats: {Case: 'Acc,Nom', Definite: Def}}}  # REVIEW: Claude's, the weak form after 's ('s schiane Madl), as the masculine's
+  - {form: n, after: {pos: ADJ, feats: {Case: Dat}}}  # REVIEW: Claude's, the dative after in and an alike (in schianen Haus), as the masculine's
   - {form: s, after: {pos: ADJ, feats: {Case: 'Acc,Nom'}}}  # REVIEW: Claude's, from the course's own (a schians Madl, a nuis Buach)
   - {form: n, after: {class: ein, feats: {Case: Dat}}}  # REVIEW: Moser: an [a¹, an]; Weiß 46–48
   - {form: '', after: {class: ein, feats: {Case: 'Acc,Nom'}}}  # a, koan, mei as they are
@@ -1199,9 +1217,9 @@ lexemes:
   form: Pichler
 - id: lexeme:pl
   realises: {Number: Plur}
-  'on': {at: after, pos: [NOUN, DET]}
+  'on': {at: after, pos: [NOUN, DET, ADJ]}
   gloss: {en: 'more than one (plural): -er, -n or no ending'}
-  notes: {en: 'Kinder, Heiser, Tattn, Keschtn; Hund and Knedl stay as they are. The article is di for every gender.'}
+  notes: {en: 'Kinder, Heiser, Tattn, Keschtn; Hund and Knedl stay as they are. The article is di for every gender. An adjective takes -n after di (di gånzn Lehrer) and -e with no article (guate Leit).'}
   allomorphs:
   - {form: er, after: {class: pl-er}}  # REVIEW: Kinder (the course), Heiser (the course's notes); Moser: Jecher [Joch]
   - {form: n, after: {class: pl-n}}  # REVIEW: Tattn (Moser: Tatte), Keschtn (the course)
@@ -1209,6 +1227,8 @@ lexemes:
   - {form: '', after: {class: plural-only}}  # REVIEW: Leit (the course)
   - {form: '', after: {class: plural-det}}  # REVIEW: olle (the course)
   - {form: e, after: {class: ein, feats: {PronType: 'Neg,Prs'}}}  # koane, meine (Moser: koane Taschn [Pfoat]); a has no plural
+  - {form: n, after: {pos: ADJ, feats: {Definite: Def}}}  # REVIEW: after di, in every case (Moser: di gånzn Lehrer [ganz]; Weiß 84: de roudn Haisa)
+  - {form: e, after: {pos: ADJ}}  # REVIEW: with no article (Weiß 84: roude Haisa); after koane, meine Claude's (guate Leit, koane guate Leit)
 - id: lexeme:plotz
   pos: NOUN
   feats: {Gender: Masc}
