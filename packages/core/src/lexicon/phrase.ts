@@ -857,7 +857,9 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     // Left out anywhere, or only where the word has the values of `where` and stands on the side `at` of its host (bar:
     // du and es after their verb; never i or er, never a du before its verb, which is topic drop).
     const side = words.findIndex((w) => w.n === r.n) < words.findIndex((w) => w.n === word.head) ? "before" : "after";
-    if (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side))) {
+    // Never a word with words of its own (es yo mismo, nosotros dos): leaving it out would strand them.
+    const governs = words.some((w) => w.head === r.n);
+    if (!governs && (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side)))) {
       choices.push({ drop: true });
       for (const u of leaves) if (u.beside !== true) choices.push({ drop: true, leave: u.leave });
     }

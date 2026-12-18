@@ -95,8 +95,11 @@ sentences:
   forms:
     es-Latn/standard:
       text: Toma, mi'jo, pica tú la cebolla y yo pico el ajo.
-      tokens: [{surface: Toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pica, lexemes: [{lexeme: picar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: tú, lexeme: tú}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: pico, lexemes: [{lexeme: picar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 11}, {lexeme: sg}]}]
-      reverse: '[Toma] (mi''jo|mi hijo) pica [tú] la cebolla y yo pico el ajo'
+      tokens: [{surface: Toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pica, lexemes: [{lexeme: picar, base: true, n: 3}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: tú, lexeme: tú, n: 4, head: 3, rel: nsubj}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: pico, lexemes: [{lexeme: picar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 11}, {lexeme: sg}]}]
+      reverse: |-
+        [Toma] (mi'jo|mi hijo) pica [tú] la cebolla y yo pico el ajo
+        Toma, mi'jo, pica tú la cebolla y pico el ajo
+        Toma, mi'jo, pica la cebolla y pico el ajo
   translations:
     en: Here, (honey|sweetie|son|kiddo|my boy), you (chop|dice) the onion and (I'll|I will|I) (chop|dice) the garlic.
 - id: s.u14.8

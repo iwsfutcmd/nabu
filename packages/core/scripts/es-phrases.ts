@@ -1,0 +1,225 @@
+/**
+ * Cuban Spanish phrases (merging across words: lexicons/es's `phrase`, one merge, ADR 0158 carried to phrases): a
+ * subject marks its person and number on its verb, and a pronoun subject may be left out; a determiner and an adjective
+ * take their noun's gender and number. Writes the tables a reviewer reads, docs/rules/es-phrases.md, and the vectors
+ * that pin them, conformance/realise-es-phrases.json. Run from packages/core after changing the rules (and
+ * after a reviewer has checked the change):
+ *   node scripts/es-phrases.ts
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import { parse } from "yaml";
+import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+
+const ROOT = resolve(import.meta.dirname, "../../..");
+const declared = parse(readFileSync(`${ROOT}/lexicons/es/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/lexicons/es/lexemes.yaml`, "utf8")) as Lexicon;
+const profile = parse(readFileSync(`${ROOT}/profiles/es-Latn.standard.yaml`, "utf8")) as OrthographyProfile;
+const lang = compileLanguage(declared, lexicon);
+const notation = declared.notation ?? { sets: {} };
+const latn = compileSpeller(profile, notation);
+if (!lang.ok || !latn.ok) throw new Error(JSON.stringify([lang, latn].flatMap((r) => (r.ok ? [] : r.error))));
+
+/**
+ * A phrase in shorthand, as the phrase explorer's address writes it: words apart by spaces, each its lexemes apart by
+ * commas (the base marked by a leading * where there are several), then `>head:rel` where it depends on another.
+ */
+const parsePhrase = (spec: string): PhraseWord[] =>
+  spec.split(" ").map((word, k) => {
+    const [body = "", dep] = word.split(">");
+    const lexemes = body.split(",").map((id) => (id.startsWith("*") ? { lexeme: `lexeme:${id.slice(1)}`, base: true } : { lexeme: `lexeme:${id}` }));
+    const at = dep?.indexOf(":") ?? -1;
+    return {
+      n: k + 1,
+      lexemes: lexemes.length === 1 ? [{ lexeme: (lexemes[0] as { lexeme: string }).lexeme }] : lexemes,
+      ...(dep !== undefined && { head: Number(dep.slice(0, at)), rel: dep.slice(at + 1) }),
+    };
+  });
+
+const vectors: unknown[] = [];
+const short = (id: string): string => id.replace(/^lexeme:/u, "");
+const spelled = (words: readonly PhraseRealisedWord[]): string => `<bdi lang="es-Latn-CU">${words.map((w) => spell(latn.value, w.realisation.form).spelling).join(" ")}</bdi>`;
+
+/** A phrase realised and spelled, pinned as a vector under `id`; an error as ✗ and its kind. */
+const phrase = (id: string, spec: string): { text: string; words?: readonly PhraseRealisedWord[] } => {
+  const words = parsePhrase(spec);
+  const r = realisePhrase(lang.value, words);
+  const args = { lang: "es", words };
+  if (!r.ok) {
+    vectors.push({ id: `realise/es/phrase/${id}`, op: "realise-phrase", args, expected: { ok: false, error: r.error }, note: `${spec}: ${r.error.kind}.` });
+    const e = r.error.kind === "word" ? r.error.error : r.error;
+    const what = [e.kind, "feature" in e ? e.feature : undefined, "lexemes" in e ? `(${e.lexemes.map(short).join(", ")})` : undefined, "lexeme" in e ? short(e.lexeme) : undefined, "at" in e ? `(at ${String(e.at)})` : undefined, "missing" in e ? e.missing.join(" ") : undefined];
+    return { text: `✗ ${what.filter((x) => x !== undefined).join(" ")}` };
+  }
+  const text = spelled(r.value);
+  vectors.push({
+    id: `realise/es/phrase/${id}`,
+    op: "realise-phrase",
+    args,
+    expected: { ok: true, value: r.value.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) },
+    note: `${spec}.`,
+  });
+  return { text, words: r.value };
+};
+
+/** A word's lexemes after the merge, those it was given and lost named. */
+const how = (w: PhraseRealisedWord | undefined): string => {
+  if (w === undefined) return "";
+  const lexemes = w.lexemes.map((l) => (l.base === true ? `**${short(l.lexeme)}**` : short(l.lexeme))).join(" + ");
+  return `${lexemes}${w.removed.length > 0 ? ` (in place of ${w.removed.map(short).join(", ")})` : ""}`;
+};
+
+const SUBJECTS = [
+  ["yo", "yo", "I"],
+  ["tú", "tú", "you (one, familiar)"],
+  ["usted", "usted", "you (one, polite)"],
+  ["él", "él", "he"],
+  ["ella", "ella", "she"],
+  ["nosotros", "nosotros", "we"],
+  ["ustedes", "ustedes", "you (several)"],
+  ["ellos", "ellos", "they"],
+  ["*niño,masc,sg", "el niño", "the boy"],
+  ["*niño,masc,pl", "los niños", "the children"],
+  ["*marisol", "Marisol", "Marisol"],
+] as const;
+const HEADS = [
+  ["hablar", "hablo, hablas, habla: a regular verb (hablar, to speak)", "*hablar,pres,1sg"],
+  ["ser", "soy, eres, es: ser (to be)", "*ser,pres,1sg"],
+  ["tener", "tengo, tienes, tiene: tener (to have)", "*tener,pres,1sg"],
+  ["pret", "hablé, hablaste, habló: hablar's preterite", "*hablar,pret,1sg"],
+] as const;
+
+let out = `# es phrases: agreement across words (generated)
+Written by packages/core/scripts/es-phrases.ts from lexicons/es and profiles/es-Latn.standard.yaml: never by hand.
+Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
+merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
+\`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, #48, for a native reviewer).
+
+- A subject (\`nsubj\`) has its person and number marked on its verb (\`marks\`): the verb takes them, in place of the
+  person ending it was given. A noun or a name heads a third person's phrase (\`realises: {Person: '3'}\`); usted and
+  ustedes are third person by their own values. A subject stands before or after its verb (¿Qué tú quieres?), so its
+  side is not stated. In a copular sentence the subject depends on the copula (ser, estar), whose ending says its
+  person, where UD would hang it on the predicate: a departure, as fa's and bar's.
+- A pronoun subject may be left out (\`drop\`): the ending says who is meant. Never one with words of its own (yo mismo),
+  and never a clitic (me, nos, se: \`expl:pv\`, \`obj\`) or a pronoun after comparative como (\`obl\`), which the source
+  states on their tokens.
+- A determiner (\`det\`, before its noun) and an adjective (\`amod\`, either side) take the noun's gender and number
+  (\`agrees\`). A predicative adjective (la casa es blanca) takes the subject's: not stated here.
+
+To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
+shorthand into its address: \`#/es/es-Latn/standard/phrases/w=yo>2:nsubj *hablar,pres,1sg\` (words apart by spaces, each
+its lexemes apart by commas, the base marked *, then \`>head:rel\`).
+`;
+for (const [key, title, head] of HEADS) {
+  out += `\n## ${title}\n\n| subject | | the phrase | the verb |\n|---|---|---|---|\n`;
+  for (const [s, word, gloss] of SUBJECTS) {
+    const words = s.startsWith("*niño") ? `el>2:det ${s}>3:nsubj ${head}` : `${s}>2:nsubj ${head}`;
+    const r = phrase(`${key}/${word.replace(/ /gu, "-")}`, words);
+    out += `| ${word} | ${gloss} | ${r.text} | ${how(r.words?.[r.words.length - 1])} |\n`;
+  }
+}
+
+out += `\n## The noun phrase: the determiner and the adjective take the noun's values\n\nEach is given bare: the merge finds its gender and number.\n\n| noun | the phrase | the determiner | the adjective |\n|---|---|---|---|\n`;
+const NOUNS = [
+  ["libro", "sg", "libro, book (masculine)"],
+  ["casa", "sg", "casa, house (feminine)"],
+  ["libro", "pl", "libros, books"],
+  ["casa", "pl", "casas, houses"],
+] as const;
+for (const [noun, number, gloss] of NOUNS) {
+  for (const det of ["el", "un", "este", "mi"] as const) {
+    const r = phrase(`np/${det}/${noun}/${number}`, `${det}>2:det *${noun},${number} nuevo>2:amod`);
+    out += `| ${gloss}, ${det} | ${r.text} | ${how(r.words?.[0])} | ${how(r.words?.[2])} |\n`;
+  }
+}
+
+out += `\n## What the rules refuse\n\n| | |\n|---|---|\n`;
+const refused = [
+  ["gender", "*el,fem,sg>2:det *libro,sg", "A feminine article before a masculine noun: the article takes its noun's gender."],
+  ["number", "*el,masc,sg>2:det *libro,pl", "A singular article before a plural noun."],
+  ["adj-gender", "*casa,sg *blanco,masc,sg>1:amod", "A masculine adjective after a feminine noun."],
+  ["two-subjects", "yo>3:nsubj tú>3:nsubj *hablar,pres,1sg", "Two subjects marking two persons on one verb: the person is marked twice."],
+] as const;
+for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
+
+out += `
+## Heads found by the merge
+
+A course's tokens may state no head: core \`findHeads\` finds them by the same merge. A word attaches onto another by a
+relation of its part of speech's \`on\` only where the two, merged, are what the sentence writes and the head marks a value
+the word decides: its person and number, never one its part of speech brings of itself (a noun's third person). So a
+pronoun subject is found; a determiner or an adjective is not (agreement proves no head), and a sentence that needs one
+states it. Each row is a course sentence's tokens.
+
+| sentence | the words | found | unsettled |
+|---|---|---|---|
+`;
+const FOUND = [
+  ["s.cf01.8", "él *ser,pres,3sg *cubano,masc,sg", "a pronoun before its verb"],
+  ["s.cf05.10", "Qué tú *saber,pres,2sg", "a pronoun after its verb, in a Cuban question"],
+] as const;
+for (const [id, spec, why] of FOUND) {
+  const words = parsePhrase(spec.replace("Qué ", "qué "));
+  const r = findHeads(lang.value, words, { spellings: false });
+  vectors.push({ id: `find-heads/es/${id}`, op: "find-heads", args: { lang: "es", words, spellings: false }, expected: r.ok ? { ok: true, value: r.value } : { ok: false, error: r.error }, note: `${id}: ${why}.` });
+  if (!r.ok) {
+    out += `| ${id} | \`${spec}\` | ✗ ${r.error.kind} | |\n`;
+    continue;
+  }
+  const joined = words.map((w) => {
+    const f = r.value.found.find((x) => x.n === w.n);
+    return f === undefined ? w : { ...w, head: f.head, rel: f.rel };
+  });
+  const made = realisePhrase(lang.value, joined);
+  const text = made.ok ? spelled(made.value) : `\`${spec}\``;
+  const found = r.value.found.map((x) => `${String(x.n)} → ${String(x.head)} ${x.rel}`).join(", ");
+  const unsettled = r.value.unsettled.map((x) => `${String(x.n)}: ${x.heads.map((h) => `${String(h.head)} ${h.rel}`).join(" or ")}`).join("; ");
+  out += `| ${id}: ${why} | ${text} | ${found || "none"} | ${unsettled} |\n`;
+}
+
+out += `
+## Left out
+
+What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
+\`phraseVariants\`, language.yaml \`drop\`), and the one merge makes each variant. Spanish is a null-subject language: a
+pronoun subject may be left out wherever its verb's ending says the person (hablo, hablamos), and the course's Cuban
+forms keep it more than most (¿Qué tú quieres?). A noun subject stays. A pronoun with words of its own (yo mismo) stays,
+in every language (core). The course keeps writing the pronoun where it writes it; \`nabu variants ../courses/es --write\`
+adds the variants to the accept sets.
+
+| phrase | the variants |
+|---|---|
+`;
+const VARIANTS = [
+  ["yo-before", "yo>2:nsubj *hablar,pres,1sg", "yo before its verb: left out"],
+  ["tú-after", "qué *querer,pres,2sg tú>2:nsubj", "tú after its verb: left out"],
+  ["ella", "ella>2:nsubj *ser,pres,3sg", "ella: left out"],
+  ["noun", "el>2:det *niño,masc,sg>3:nsubj *hablar,pres,3sg", "a noun subject: stays"],
+  ["yo-mismo", "yo>3:nsubj *mismo,masc,sg>1:det *hacer,pret,1sg", "yo with mismo of its own: stays"],
+] as const;
+for (const [id, spec, why] of VARIANTS) {
+  const words = parsePhrase(spec);
+  const r = phraseVariants(lang.value, words, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ dropped: x.dropped, left: x.left, alike: x.alike, words: x.words.map((w) => ({ n: w.n, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-variants/es/${id}`, op: "phrase-variants", args: { lang: "es", words, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
+  const made = realisePhrase(lang.value, words, { spellings: false });
+  const self = made.ok ? spelled(made.value) : "✗";
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
+  out += `| ${self}: ${why} | ${text} |\n`;
+}
+
+writeFileSync(`${ROOT}/docs/rules/es-phrases.md`, out);
+writeFileSync(
+  `${ROOT}/conformance/realise-es-phrases.json`,
+  `${JSON.stringify(
+    {
+      $comment:
+        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
+      vectors,
+    },
+    null,
+    1,
+  )}\n`,
+);
+console.log(`${String(vectors.length)} vectors`);

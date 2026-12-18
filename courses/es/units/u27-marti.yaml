@@ -188,7 +188,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Yo soy sincera, mi''jo: digo lo que pienso.'
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sincera, lexemes: [{lexeme: sincero, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: digo, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: pienso, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sincera, lexemes: [{lexeme: sincero, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: digo, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: pienso, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] soy sincera (mi''jo|mi hijo) [y] digo lo que pienso'
   translations:
     en: |-
@@ -308,7 +308,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili, ¿tú te sabías los versos de memoria cuando eras niña?
-      tokens: [{surface: Lili, lexeme: lili}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: sabías, lexemes: [{lexeme: saber, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 6}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: memoria, lexemes: [{lexeme: memoria, base: true, n: 8}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: eras, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: tú, lexeme: tú, n: 2, head: 4, rel: nsubj}, {surface: te, lexeme: te}, {surface: sabías, lexemes: [{lexeme: saber, base: true, n: 4}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 6}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: memoria, lexemes: [{lexeme: memoria, base: true, n: 8}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: eras, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: Lili (tú te sabías|te sabías [tú]|tú sabías|sabías [tú]) los versos de memoria cuando eras (niña|chiquita)
   translations:
     en: Lili, did you know the (verses|poems|lines) by heart when you were (a girl|a little girl|a child|little)?
@@ -373,7 +373,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para serte franca, mi'jo, yo lloro cuando leo ese poema.
-      tokens: [{surface: Para, lexeme: para}, {surface: serte, lexemes: [{lexeme: ser, surface: ser, base: true}, {lexeme: inf}, {lexeme: te, surface: te}]}, {surface: franca, lexemes: [{lexeme: franco, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: lloro, lexemes: [{lexeme: llorar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cuando, lexeme: cuando}, {surface: leo, lexemes: [{lexeme: leer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: poema, lexemes: [{lexeme: poema, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Para, lexeme: para}, {surface: serte, lexemes: [{lexeme: ser, surface: ser, base: true}, {lexeme: inf}, {lexeme: te, surface: te}]}, {surface: franca, lexemes: [{lexeme: franco, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yo, lexeme: yo, n: 6, head: 7, rel: nsubj}, {surface: lloro, lexemes: [{lexeme: llorar, base: true, n: 7}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cuando, lexeme: cuando}, {surface: leo, lexemes: [{lexeme: leer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: poema, lexemes: [{lexeme: poema, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         Para serte (franca|sincera) (mi'jo|mi hijo) [yo] lloro (cuando leo|cada vez que leo) (ese|este) poema
         Para ser franca, mi'jo, yo lloro cuando leo ese poema
@@ -434,7 +434,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo me sé la Guantanamera, pero nunca he leído a Martí.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Guantanamera, lexeme: guantanamera, n: 5}, {surface: pero, lexeme: pero}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: leído, lexemes: [{lexeme: leer, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Martí, lexeme: martí, n: 11}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: me, lexeme: me}, {surface: sé, lexemes: [{lexeme: saber, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Guantanamera, lexeme: guantanamera, n: 5}, {surface: pero, lexeme: pero}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: leído, lexemes: [{lexeme: leer, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Martí, lexeme: martí, n: 11}]
       translations:
         en: I know Guantanamera by heart, but I've never read Martí.
   - line:

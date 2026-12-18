@@ -355,7 +355,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Perdone, señor, ¿usted va hasta el Capitolio?
-      tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: usted, lexeme: usted}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hasta, lexeme: hasta, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Capitolio, lexeme: capitolio, n: 7}]
+      tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: usted, lexeme: usted, n: 3, head: 4, rel: nsubj}, {surface: va, lexemes: [{lexeme: ir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hasta, lexeme: hasta, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Capitolio, lexeme: capitolio, n: 7}]
       reverse: (Perdone|Disculpe|Oiga) señor (usted va|va [usted]) hasta el Capitolio
   translations:
     en: (Excuse me|Sorry|Pardon me), sir, (are you going|do you go) (to|as far as|all the way to) (the Capitol|El Capitolio)?

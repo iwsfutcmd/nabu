@@ -71,7 +71,9 @@ sentences:
     es-Latn/standard:
       text: Ella vivió en Cuba.
       tokens: [{surface: Ella, lexeme: ella}, {surface: vivió, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
-      reverse: Ella vivió en Cuba
+      reverse: |-
+        Ella vivió en Cuba
+        vivió en Cuba
   translations:
     en: She lived in Cuba.
   provenance:
@@ -98,7 +100,9 @@ sentences:
       text: Ellos estudiaron español.
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: estudiaron, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: español, lexemes: [{lexeme: español,
               base: true}, {lexeme: sg}]}]
-      reverse: Ellos estudiaron español
+      reverse: |-
+        Ellos estudiaron español
+        estudiaron español
   translations:
     en: They studied Spanish.
   provenance:
@@ -193,6 +197,7 @@ sentences:
       reverse: |-
         Ayer ella tuvo que trabajar
         Ella tuvo que trabajar ayer
+        Ayer tuvo que trabajar
   translations:
     en: |-
       Yesterday she had to work.
@@ -240,7 +245,9 @@ sentences:
       text: Ella tuvo un hijo.
       tokens: [{surface: Ella, lexeme: ella}, {surface: tuvo, lexemes: [{lexeme: tener, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
               lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
-      reverse: Ella tuvo un hijo
+      reverse: |-
+        Ella tuvo un hijo
+        tuvo un hijo
   translations:
     en: |-
       She had a son.
@@ -288,6 +295,7 @@ sentences:
         Ya llegó ella
         Ella ya llegó
         Ya ella llegó
+        ¿Ya llegó
   translations:
     en: |-
       Has she arrived yet?
