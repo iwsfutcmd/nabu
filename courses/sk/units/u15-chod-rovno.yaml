@@ -230,6 +230,73 @@ sentences:
       reverse: Samko maľuj vajcia
   translations:
     en: Samko, paint the eggs!
+- id: s.u15.24
+  node: sk.u15.velka-noc
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Počkajte tu!
+      tokens: [{surface: Počkajte, lexemes: [{lexeme: počkať, surface: Počk, base: true}, {lexeme: imp.2pl, surface: ajte}]}, {surface: tu, lexeme: tu}]
+      reverse: Počkajte tu
+  translations:
+    en: Wait here!
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u15.25
+  node: sk.u15.velka-noc
+  forms:
+    sk-Latn/standard:
+      text: Počkajme tu.
+      tokens: [{surface: Počkajme, lexemes: [{lexeme: počkať, surface: Počk, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: tu, lexeme: tu}]
+      reverse: Počkajme tu
+  translations:
+    en: Let's wait here.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u15.26
+  node: sk.u15.velka-noc
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Hľadajte Samka!
+      tokens: [{surface: Hľadajte, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: imp.2pl, surface: ajte}]}, {surface: Samka, lexemes: [{lexeme: samko, base: true}, {lexeme: acc.sg}]}]
+      reverse: Hľadajte Samka
+  translations:
+    en: Look for Samko!
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u15.27
+  node: sk.u15.velka-noc
+  forms:
+    sk-Latn/standard:
+      text: Lucka si sadla.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: sadla, lexemes: [{lexeme: sadnúť-si, base: true}, {lexeme: pst.f}]}]
+      reverse: Lucka si sadla
+  translations:
+    en: Lucka sat down.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u15.28
+  node: sk.u15.velka-noc
+  forms:
+    sk-Latn/standard:
+      text: Dedkovia sedia v parku.
+      tokens: [{surface: Dedkovia, lexemes: [{lexeme: dedko, surface: Dedk, base: true}, {lexeme: nom.pl, surface: ovia}]}, {surface: sedia, lexemes: [{lexeme: sedieť, surface: sed, base: true}, {lexeme: pres},
+            {lexeme: 3pl, surface: ia}]}, {surface: v, lexeme: v}, {surface: parku, lexemes: [{lexeme: park, surface: park, base: true}, {lexeme: loc.sg, surface: u}]}]
+      reverse: (Dedkovia sedia v parku|V parku sedia dedkovia)
+  translations:
+    en: The grandfathers (are sitting|sit) in the park.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.u15
   node: sk.u15.story

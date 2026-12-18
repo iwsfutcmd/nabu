@@ -328,6 +328,18 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - A masculine -ā noun's oblique singular (आंब्याचा) was never written in mr's lessons: class-chosen atoms with
   `w: []` and many candidates are often such gaps, cheap to fill.
 
+**R, sk (#84, 2026-12-18).** Short atoms 34 / 35 → 16 / 14; rules 0 → 17 named, unbranched 7 → 0. Half a day.
+- Naming branches can make atoms: sk-shortening split by vowel (o, a, ie) would have been three atoms of one word
+  each. A rule whose branches differ only by the sound they act on is one branch (`short`). Run `nabu parity` after
+  naming, before drafting lines.
+- Teaching a word on a second track opens what it alone takes there (televízia on closed-first opened sk-soft|ia; a
+  second -ia noun, lotéria, closed it; dedko opened chlap's -ami). Re-list after each batch.
+- The builder copies a spelled variant as the course first writes it (`zo` of z, from *zo Žiliny*), whatever the next
+  word, and spells a phrase lexeme whole (`sadla si` for sadnúť-si): fix both by hand and build.
+- A pronoun's case allomorph `else` counts on, ona, ono as askable: their paradigm cells without a number (they
+  `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
+- sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
+
 **P, mr (#80, 2026-12-18).** The phrase: subjects mark person and number (nouns gender too); a past verb with an object
 agrees with the object (`Subcat: Tran`, a lexical feature stored on 16 verbs, in `has`); adjectives and possessives agree.
 - A role with marking and non-marking alternatives (mr's subject of a past transitive, which marks nothing) cycled in core:

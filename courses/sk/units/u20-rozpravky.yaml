@@ -185,6 +185,19 @@ sentences:
     en: |-
       I (don't|do not) know anybody.
       I know (nobody|no one).
+- id: s.u20.18
+  node: sk.u20.treba
+  forms:
+    sk-Latn/standard:
+      text: Babka vie veľa rozprávok.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa},
+        {surface: rozprávok, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: gen.pl}]}]
+      reverse: Babka vie veľa rozprávok
+  translations:
+    en: Grandma knows (a lot of|lots of|many) (stories|fairy tales).
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.u20
   node: sk.u20.story
