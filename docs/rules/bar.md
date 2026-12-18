@@ -53,11 +53,12 @@ lernen, singen); `bar-assimilation` (-n is -m after b: Moser, Fachausdrücke: ho
 `bar-sibilant` [sz, ss, sch] (-sch takes in the stem's s: Moser's muasch; the other two Claude's); `bar-adjective-e`
 (groaßes, frisches); `bar-plural-e` (Tatte, Tattn); `bar-degemination` (koan for him; Keschtn).
 
-**Classes** (11, declared in language.yaml, stored on 43 lexemes): strong 15, pl-zero 10, ein 6, modal 5, e-i 4, umlaut
-4, pl-er 2, pl-n 2, subjunctive 2, plural-only 1, past 1. A noun has a plural class only where its plural is attested
-(the course's tokens, its own lexicon notes, Moser): 15 of 92 nouns, and Bua's listed Buabm. The rest have no plural
-the rules give, rather than a guess (Moser's tally, fem -n, masc none, neut -er, is a default with many exceptions; the
-owner may want it).
+**Classes** (14, declared in language.yaml, stored on 56 lexemes): strong 21, pl-zero 13, umlaut 8, ein 6, modal 5,
+e-i 5, ablaut-iii 5, pl-n 4, pl-er 3, ian 3, subjunctive 2, plural-only 1, plural-det 1, past 1. A noun has a plural
+class only where its plural is attested (the course's tokens, its own lexicon notes, Moser) or follows one of Moser's
+patterns (#188: Biacher, Gertn, Stubn, each as a pattern of his tally gives it): 21 of 97 nouns, and Bua's listed Buabm.
+The rest have no plural the rules give, rather than a guess (Moser's tally, fem -n, masc none, neut -er, is a default
+with many exceptions; the owner may want it).
 
 **Listed** (49, each with its statement and source): whole forms 32 (bin, bisch, isch, seids; hon; gian ×2 and tian ×2
 for the infinitive and the plural; kimp, gip; geton; Buabm; the article's six; the pronouns' mi, mir, di, dir, ins ×2,
@@ -225,9 +226,9 @@ choices).
 400 listed tokens to 377 (each orthography counted; 47 listed forms to 37). Four patterns became rules, every one
 REVIEW:
 
-- **Class `ablaut-iii`** (trinkn, findn, singen, helfn): the participle's stem vowel is u where the stem has i before a
+- **Class `ablaut-iii`** (trinkn, findn, singen, schwimmen, helfn): the participle's stem vowel is u where the stem has i before a
   nasal, o where it has e before l (`rule:bar-ablaut|u`, `|o`), as German's third ablaut series. The course has trunkn
-  and gholfn; gfundn and gsungen are Claude's.
+  and gholfn; gfundn, gsungen and gschwummen are Claude's.
 - **Class `ian`** (gian, tian): ea and ua are said ia before the -n of the infinitive and the plural's we and they
   (`rule:bar-ian|ea`, `|ua`; Moser: gian [gian¹], gian mer; tian), but i gea, er geat, er tuat.
 - **The third person's fusion** in class `e-i` (`rule:bar-third-fusion|b`, `|m`): gib+t is gip, kimm+t is kimp
@@ -274,3 +275,23 @@ Moser, *Wörterbuch der Südtiroler Mundarten* (2015), by headword and appendix 
 Assimilation; ge-), through the library notes `nabu/notes/bar/survey.md`; Weiß, *Syntax des Bairischen* (1998), pp.
 44–48 (case on the article, the dative's -n), 50–54 (the substitute infinitive), 101 (clitic 's). The course's own
 forms where neither has a form; the rest Claude's.
+
+## Gate hosts (2026-12-18, issue #188)
+
+Twelve gate targets had no word the lessons leave to a gate (ADR 0173: a gate tests an atom on a word its track's
+lessons never write with it). Each now has one, every choice REVIEW:
+
+- **Plural classes on taught nouns** (no new sentence): *Buach* pl-er and umlaut (Biacher: -er and ua to ia, as Moser's
+  Jecher [Joch] and Fias [Fuas]), *Gortn* pl-zero and umlaut (Gertn, as his Falbedn [Falbodn]), *Stube* pl-n (Stubn,
+  as his Achn [Ache]). Their plurals are Claude's by those patterns. Lessons write them singular; gates ask the plural:
+  pl-er, umlaut|ua and |vowel, pl-n, plural-e|drop. With a third word for umlaut|ua and plural-e|drop, main's lessons
+  write two (ADR 0172's ruling of 2026-12-16): u03 now writes Briader and u05 Stubn, so main's umlaut|ua gates moved
+  from Briader to Biacher, and Schelln stays plural-e|drop's gate.
+- **New verbs**, taught in forms without the atom on both tracks: *betn* (Moser: betn; er betet, epenthesis|t),
+  *segnen* (Moser: auf|segnan; er segnet, epenthesis|nasal), *schwimmen* (Claude's; gschwummen, ablaut|u), and on
+  closed-first *wischn* (Moser: wịschn; du wisch, sibilant|sch) and *lossn* (Moser's låssn; du losch, sibilant|ss).
+  Moser's own plosive-and-n and i-and-nasal verbs (zwognen, tiftnen, schịntn, aug|singen) are too rare for A1.
+- **Left to gates on closed-first, as on main** (option 2): umlaut|au (Meis) and third-fusion|m (nimp). Moser attests
+  no au noun with an umlaut plural the course could take (Sei would spell the possessive sei; Bam and Tram have no au),
+  and only kemmen and nemmen fuse mm and -t. cv04's mice and cv09's innkeeper were reworded to forms without them.
+- For the owner: Moser's *gebeitet* [beitn] keeps the participle's g- before b, against `rule:bar-ge|plosive` (#222).
