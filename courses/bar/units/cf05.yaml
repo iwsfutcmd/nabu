@@ -1,0 +1,300 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), unit 5: the prepositions and the case each governs (va,
+# mit, bei, za, noch: dative; fir, um: accusative; in, af: both), the dative article and pronouns (mir, dir, ins)
+# (Moser 2015; Weiß 1998; docs/rules/bar-closed.md). Hosts: gian, kemmen, Tisch, Bozn, Meran.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cf05
+title:
+  en: 'Mit, va, bei, za: the prepositions'
+cefr: A1
+nodes:
+- id: bar.cf05.va
+  kind: lesson
+  introduces:
+  - lexeme:va
+  - lexeme:bozn
+  - lexeme:dat
+  - lexeme:meran
+  - lexeme:in
+  - lexeme:bei
+  - lexeme:mit
+- id: bar.cf05.za
+  kind: lesson
+  introduces:
+  - lexeme:gian
+  - lexeme:za
+  - lexeme:noch
+  - lexeme:kemmen
+- id: bar.cf05.fir
+  kind: lesson
+  introduces:
+  - lexeme:fir
+  - lexeme:af
+  - lexeme:tisch
+  - lexeme:oma
+  - lexeme:um
+sentences:
+- id: s.cf05.1
+  node: bar.cf05.va
+  forms:
+    bar-Latn/moser:
+      text: I bin va Bozn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: va, lexeme: va}, {surface: Bozn,
+          lexemes: [{lexeme: bozn, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I bin va Bozn
+  translations:
+    en: (I'm|I am) from Bozen.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: bar.cf05.va
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Bisch du va Meran?
+      tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: va, lexeme: va}, {surface: Meran,
+          lexemes: [{lexeme: meran, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: |-
+        Bisch du va Meran
+        Bisch va Meran
+  translations:
+    en: Are you from Meran?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: bar.cf05.va
+  forms:
+    bar-Latn/moser:
+      text: Er isch in Bozn.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: Bozn,
+          lexemes: [{lexeme: bozn, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er isch in Bozn
+  translations:
+    en: (He's|He is) in Bozen.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: bar.cf05.va
+  forms:
+    bar-Latn/moser:
+      text: Mir sein in Meran.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexeme: in}, {surface: Meran,
+          lexemes: [{lexeme: meran, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Mir sein in Meran
+  translations:
+    en: (We're|We are) in Meran.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: bar.cf05.va
+  forms:
+    bar-Latn/moser:
+      text: Mir sein bei der Mamme.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bei, lexeme: bei}, {
+          surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Mir sein bei der Mamme
+  translations:
+    en: (We're|We are) at (Mum's|Mom's|our mother's).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: bar.cf05.va
+  forms:
+    bar-Latn/moser:
+      text: Lena isch mitn Tatte do.
+      tokens: [{surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mitn,
+          lexemes: [{lexeme: mit, surface: mit, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: dat}]},
+        {surface: do, lexeme: do}]
+      reverse: Lena isch mitn Tatte do
+  translations:
+    en: Lena is here with (Dad|her father).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: bar.cf05.za
+  forms:
+    bar-Latn/moser:
+      text: I gea za der Mamme.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: za, lexeme: za}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I gea za der Mamme
+  translations:
+    en: I('m going| go) to (Mum's|Mom's|Mum|Mom|my mother).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: bar.cf05.za
+  forms:
+    bar-Latn/moser:
+      text: Er geat noch Meran.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: geat, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: noch, lexeme: noch}, {
+          surface: Meran, lexemes: [{lexeme: meran, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er geat noch Meran
+  translations:
+    en: He('s going| goes) to Meran.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: bar.cf05.za
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Kimmsch du mit mir?
+      tokens: [{surface: Kimmsch, lexemes: [{lexeme: kemmen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mit, lexeme: mit},
+        {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}]
+      reverse: |-
+        Kimmsch du mit mir
+        Kimmsch mit mir
+  translations:
+    en: Are you coming with me?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: bar.cf05.za
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: I gea mit dir.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mit, lexeme: mit}, {surface: dir,
+          lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}]
+      reverse: I gea mit dir
+  translations:
+    en: I('m going| go| will go|'ll go) with you.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: bar.cf05.za
+  forms:
+    bar-Latn/moser:
+      text: Er isch bei ins.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bei, lexeme: bei}, {surface: ins,
+          lexemes: [{lexeme: mir, base: true}, {lexeme: dat}]}]
+      reverse: Er isch bei ins
+  translations:
+    en: (He's|He is) (at our place|with us).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: bar.cf05.za
+  forms:
+    bar-Latn/moser:
+      text: Di Kinder kemmen za ins.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: kemmen,
+          lexemes: [{lexeme: kemmen, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: za, lexeme: za}, {surface: ins, lexemes: [{lexeme: mir, base: true}, {lexeme: dat}]}]
+      reverse: Di Kinder kemmen za ins
+  translations:
+    en: The children are coming to (us|our place|our house).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: bar.cf05.fir
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Des isch fir di.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fir, lexeme: fir}, {
+          surface: di, lexemes: [{lexeme: du, base: true}, {lexeme: acc}]}]
+      reverse: Des isch fir di
+  translations:
+    en: (That's|That is|This is) for you.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: bar.cf05.fir
+  forms:
+    bar-Latn/moser:
+      text: Des isch fir di Mamme.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fir, lexeme: fir}, {
+          surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Des isch fir di Mamme
+  translations:
+    en: (That's|That is|This is) for (Mum|Mom|my mother).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: bar.cf05.fir
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz isch afn Tisch.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Tisch,
+          lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Di Kotz isch afn Tisch
+  translations:
+    en: The cat is on the table.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: bar.cf05.fir
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz geat afn Tisch.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: geat, lexemes: [
+            {lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: acc}]}, {surface: Tisch,
+          lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Di Kotz geat afn Tisch
+  translations:
+    en: The cat (is getting|gets|goes) onto the table.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: bar.cf05.fir
+  forms:
+    bar-Latn/moser:
+      text: '''s Kind isch bei der Oma.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bei, lexeme: bei}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Oma, lexemes: [
+            {lexeme: oma, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: '''s Kind isch bei der Oma'
+  translations:
+    en: The child is at (grandma's|granny's|grandmother's).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: bar.cf05.fir
+  forms:
+    bar-Latn/moser:
+      text: I gea in 's Haus.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexeme: in}, {surface: '''s',
+          lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I gea in 's Haus
+  translations:
+    en: I('m going| go) into the house.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: bar.cf05.fir
+  forms:
+    bar-Latn/moser:
+      text: Der Hund isch um 's Haus.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: um, lexeme: um}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Haus, lexemes: [
+            {lexeme: haus, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Der Hund isch um 's Haus
+  translations:
+    en: The dog is (around|round) the house.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

@@ -1,0 +1,294 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), its vocabulary phase, unit 2: the family, how old people
+# are, and what they are like (olt, jung, liab, verheiratet).
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cv02
+title:
+  en: 'Mei Familie: my family'
+cefr: A1
+phase: vocabulary
+nodes:
+- id: bar.cv02.familie
+  kind: lesson
+  introduces:
+  - lexeme:familie
+  - lexeme:bruader
+  - lexeme:schwester
+- id: bar.cv02.olt
+  kind: lesson
+  introduces:
+  - lexeme:opa
+  - lexeme:olt
+  - lexeme:jung
+  - lexeme:flori
+  - lexeme:johr
+  - lexeme:bua
+- id: bar.cv02.liab
+  kind: lesson
+  introduces:
+  - lexeme:liab
+  - lexeme:madl
+  - lexeme:leit
+  - lexeme:verheiratet
+sentences:
+- id: s.cv02.1
+  node: bar.cv02.familie
+  forms:
+    bar-Latn/moser:
+      text: Des isch mei Familie.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei,
+              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Familie, lexemes: [{lexeme: familie, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch mei Familie
+  translations:
+    en: (This is|That's|That is) my family.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: bar.cv02.familie
+  forms:
+    bar-Latn/moser:
+      text: I hon an Bruader.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: an, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Bruader, lexemes: [{lexeme: bruader, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hon an Bruader
+  translations:
+    en: I have a brother.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: bar.cv02.familie
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Hosch du a Schwester?
+      tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Schwester, lexemes: [{lexeme: schwester, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: |-
+        Hosch du a Schwester
+        Hosch a Schwester
+  translations:
+    en: Do you have a sister?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: bar.cv02.familie
+  forms:
+    bar-Latn/moser:
+      text: Er hot zwoa Briader.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zwoa, lexeme: zwoa}, {surface: Briader,
+          lexemes: [{lexeme: bruader, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: Er hot zwoa Briader
+  translations:
+    en: He has two brothers.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: bar.cv02.familie
+  forms:
+    bar-Latn/moser:
+      text: I hon koane Briader.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: koane, lexemes: [{lexeme: koan,
+              base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: Briader, lexemes: [{lexeme: bruader, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I hon koane Briader
+  translations:
+    en: I (don't have any|have no) brothers.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: bar.cv02.familie
+  forms:
+    bar-Latn/moser:
+      text: Mei Schwester hot koane Kinder.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Schwester, lexemes: [{lexeme: schwester, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot,
+          lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: koane, lexemes: [{lexeme: koan, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: Kinder, lexemes: [{lexeme: kind,
+              base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: Mei Schwester hot koane Kinder
+  translations:
+    en: My sister (doesn't have any|has no) children.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: bar.cv02.olt
+  forms:
+    bar-Latn/moser:
+      text: Der Opa isch olt.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: olt, lexeme: olt}]
+      reverse: Der Opa isch olt
+  translations:
+    en: (Grandpa|Granddad) is old.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: bar.cv02.olt
+  forms:
+    bar-Latn/moser:
+      text: Di Oma isch nit olt.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}, {surface: olt, lexeme: olt}]
+      reverse: Di Oma isch nit olt
+  translations:
+    en: (Grandma|Granny) (isn't|is not) old.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: bar.cv02.olt
+  forms:
+    bar-Latn/moser:
+      text: '''s Kind isch jung.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jung, lexeme: jung}]
+      reverse: '''s Kind isch jung'
+  translations:
+    en: The child is young.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: bar.cv02.olt
+  forms:
+    bar-Latn/moser:
+      text: Flori isch zehn Johr olt.
+      tokens: [{surface: Flori, lexemes: [{lexeme: flori, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zehn,
+          lexeme: zehn}, {surface: Johr, lexemes: [{lexeme: johr, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: olt, lexeme: olt}]
+      reverse: Flori isch zehn Johr olt
+  translations:
+    en: Flori is ten( years old)?.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: bar.cv02.olt
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wia olt bisch du?
+      tokens: [{surface: Wia, lexeme: wia}, {surface: olt, lexeme: olt}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true},
+            {lexeme: nom}]}]
+      reverse: |-
+        Wia olt bisch du
+        Wia olt bisch
+  translations:
+    en: How old are you?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: bar.cv02.olt
+  forms:
+    bar-Latn/moser:
+      text: Der Bua isch sechs.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Bua, lexemes: [{lexeme: bua, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sechs, lexeme: sechs}]
+      reverse: Der Bua isch sechs
+  translations:
+    en: The boy is six.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: bar.cv02.liab
+  forms:
+    bar-Latn/moser:
+      text: Des isch a liabs Madl.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Madl, lexemes: [{lexeme: madl, base: true}, {lexeme: sg},
+            {lexeme: nom}]}]
+      reverse: Des isch a liabs Madl
+  translations:
+    en: (That's|She's) a (sweet|lovely|nice) girl.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: bar.cv02.liab
+  forms:
+    bar-Latn/moser:
+      text: Des isch a schians Haus.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: schians, lexemes: [{lexeme: schian, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true},
+            {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Des isch a schians Haus
+  translations:
+    en: (That's|This is) a (beautiful|lovely|nice) house.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: bar.cv02.liab
+  forms:
+    bar-Latn/moser:
+      text: Di Leit sein liab.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Leit, lexemes: [{lexeme: leit, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: liab, lexeme: liab}]
+      reverse: Di Leit sein liab
+  translations:
+    en: The people are (nice|kind|lovely).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.16
+  node: bar.cv02.liab
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Bisch du verheiratet?
+      tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: verheiratet, lexeme: verheiratet}]
+      reverse: |-
+        Bisch du verheiratet
+        Bisch verheiratet
+  translations:
+    en: Are you married?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.17
+  node: bar.cv02.liab
+  forms:
+    bar-Latn/moser:
+      text: Na, i bin nit verheiratet.
+      tokens: [{surface: Na, lexeme: na}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nit,
+          lexeme: nit}, {surface: verheiratet, lexeme: verheiratet}]
+      reverse: Na i bin nit verheiratet
+  translations:
+    en: No, (I'm not|I am not) married.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.18
+  node: bar.cv02.liab
+  forms:
+    bar-Latn/moser:
+      text: Er redt mit an Madl.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: redt, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mit, lexeme: mit}, {surface: an,
+          lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: dat}]}, {surface: Madl, lexemes: [{lexeme: madl, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er redt mit an Madl
+  translations:
+    en: (He's|He is) talking (to|with) a girl.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv02.19
+  node: bar.cv02.liab
+  forms:
+    bar-Latn/moser:
+      text: Mir wohnen in an Haus.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: wohnen, lexemes: [{lexeme: wohnen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexeme: in},
+        {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: dat}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Mir wohnen in an Haus
+  translations:
+    en: We live in a house.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

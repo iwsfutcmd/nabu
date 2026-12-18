@@ -1,0 +1,256 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), unit 7: the past (hobm or sein with the participle;
+# g- … -t, g- … -n), sein's own past (wor), and the adverbs schun, nou, iatz, nor and lei; a bissl (Moser 2015; Weiß
+# 1998; docs/rules/bar-closed.md).
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cf07
+title:
+  en: 'I hon gessn: the past'
+cefr: A1
+nodes:
+- id: bar.cf07.hon
+  kind: lesson
+  introduces:
+  - lexeme:ptcp
+  - lexeme:schun
+- id: bar.cf07.wor
+  kind: lesson
+  introduces:
+  - lexeme:past
+- id: bar.cf07.iatz
+  kind: lesson
+  introduces:
+  - lexeme:iatz
+  - lexeme:nou
+  - lexeme:lei
+  - lexeme:nor
+  - lexeme:a-bissl
+sentences:
+- id: s.cf07.1
+  node: bar.cf07.hon
+  forms:
+    bar-Latn/moser:
+      text: I hon Kaffee trunkn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: trunkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: ptcp}]}]
+      reverse: I hon Kaffee trunkn
+  translations:
+    en: I (drank|had|'ve had|have had) coffee.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.2
+  node: bar.cf07.hon
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Hosch du schun Brot gessn?
+      tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: schun, lexeme: schun},
+        {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
+      reverse: |-
+        Hosch du schun Brot gessn
+        Hosch schun Brot gessn
+  translations:
+    en: |-
+      Have you (already )?eaten bread?
+      Did you eat bread (already)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.3
+  node: bar.cf07.hon
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm deitsch gredt.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: deitsch, lexeme: deitsch},
+        {surface: gredt, lexemes: [{lexeme: redn, base: true}, {lexeme: ptcp}]}]
+      reverse: Mir hobm deitsch gredt
+  translations:
+    en: We spoke German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.4
+  node: bar.cf07.hon
+  forms:
+    bar-Latn/moser:
+      text: Er hot mi gsechn.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: i,
+              base: true}, {lexeme: acc}]}, {surface: gsechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: ptcp}]}]
+      reverse: Er hot mi gsechn
+  translations:
+    en: He (saw|has seen|'s seen) me.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.5
+  node: bar.cf07.hon
+  forms:
+    bar-Latn/moser:
+      text: Er isch kemmen.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kemmen, lexemes: [{lexeme: kemmen,
+              base: true}, {lexeme: ptcp}]}]
+      reverse: Er isch kemmen
+  translations:
+    en: He (came|has come|'s come).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.6
+  node: bar.cf07.hon
+  forms:
+    bar-Latn/moser:
+      text: I bin noch Bozn gongen.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: noch, lexeme: noch}, {surface: Bozn,
+          lexemes: [{lexeme: bozn, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gongen, lexemes: [{lexeme: gian, base: true}, {lexeme: ptcp}]}]
+      reverse: I bin noch Bozn gongen
+  translations:
+    en: |-
+      I went to Bozen.
+      I've been to Bozen.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.7
+  node: bar.cf07.wor
+  forms:
+    bar-Latn/moser:
+      text: I wor do.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 1sg}]}, {surface: do, lexeme: do}]
+      reverse: I wor do
+  translations:
+    en: I was here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.8
+  node: bar.cf07.wor
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Worsch du do?
+      tokens: [{surface: Worsch, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: do, lexeme: do}]
+      reverse: |-
+        Worsch du do
+        Worsch do
+  translations:
+    en: Were you here?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.9
+  node: bar.cf07.wor
+  forms:
+    bar-Latn/moser:
+      text: Es wor guat.
+      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: guat, lexeme: guat}]
+      reverse: Es wor guat
+  translations:
+    en: It was good.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.10
+  node: bar.cf07.wor
+  forms:
+    bar-Latn/moser:
+      text: Mir worn miad.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: worn, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 1pl}]}, {surface: miad, lexeme: miad}]
+      reverse: Mir worn miad
+  translations:
+    en: We were tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.11
+  node: bar.cf07.wor
+  forms:
+    bar-Latn/moser:
+      text: Sie worn in Meran.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: worn, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3pl}]}, {surface: in, lexeme: in}, {
+          surface: Meran, lexemes: [{lexeme: meran, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Sie worn in Meran
+  translations:
+    en: They were in Meran.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.12
+  node: bar.cf07.iatz
+  forms:
+    bar-Latn/moser:
+      text: Iatz bin i do.
+      tokens: [{surface: Iatz, lexeme: iatz}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: do,
+          lexeme: do}]
+      reverse: Iatz bin i do
+  translations:
+    en: Now (I'm|I am) here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.13
+  node: bar.cf07.iatz
+  forms:
+    bar-Latn/moser:
+      text: I bin nou miad.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nou, lexeme: nou}, {surface: miad,
+          lexeme: miad}]
+      reverse: I bin nou miad
+  translations:
+    en: (I'm|I am) still tired.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.14
+  node: bar.cf07.iatz
+  forms:
+    bar-Latn/moser:
+      text: I hon lei Wosser.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lei, lexeme: lei}, {surface: Wosser,
+          lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hon lei Wosser
+  translations:
+    en: I only have water.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.15
+  node: bar.cf07.iatz
+  forms:
+    bar-Latn/moser:
+      text: Nor gian mir.
+      tokens: [{surface: Nor, lexeme: nor}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}]
+      reverse: Nor gian mir
+  translations:
+    en: Then we('ll go| go| are going).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.16
+  node: bar.cf07.iatz
+  forms:
+    bar-Latn/moser:
+      text: I red a bissl deitsch.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: red, lexemes: [{lexeme: redn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a-bissl}, {surface: bissl,
+          lexeme: a-bissl}, {surface: deitsch, lexeme: deitsch}]
+      reverse: I red a bissl deitsch
+  translations:
+    en: I speak a (little|bit of) German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf07.17
+  node: bar.cf07.iatz
+  forms:
+    bar-Latn/moser:
+      text: Er isch schun do.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schun, lexeme: schun},
+        {surface: do, lexeme: do}]
+      reverse: Er isch schun do
+  translations:
+    en: (He's|He is) already here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

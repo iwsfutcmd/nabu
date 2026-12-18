@@ -1,0 +1,392 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), unit 6: the modals (kinnen, miassn, derfn, welln, megn)
+# with the infinitive, gearn and liaber, the command (kimm!, kemmts!), and the would of tat and hatt (tian, hobm;
+# rule:tian-would) (Moser 2015; Weiß 1998; docs/rules/bar-closed.md).
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cf06
+title:
+  en: 'I konn, i muaß, i mog: can, must, like'
+cefr: A1
+nodes:
+- id: bar.cf06.konn
+  kind: lesson
+  introduces:
+  - lexeme:kinnen
+  - lexeme:inf
+  - lexeme:miassn
+  - lexeme:derfn
+- id: bar.cf06.will
+  kind: lesson
+  introduces:
+  - lexeme:welln
+  - lexeme:megn
+  - lexeme:gearn
+  - lexeme:liaber
+- id: bar.cf06.kimm
+  kind: lesson
+  introduces:
+  - lexeme:imp.sg
+  - lexeme:imp.pl
+- id: bar.cf06.tat
+  kind: lesson
+  introduces:
+  - lexeme:tian
+  - lexeme:sub
+  - rule:tian-would
+sentences:
+- id: s.cf06.1
+  node: bar.cf06.konn
+  forms:
+    bar-Latn/moser:
+      text: I konn deitsch redn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: konn, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: deitsch, lexeme: deitsch},
+        {surface: redn, lexemes: [{lexeme: redn, base: true}, {lexeme: inf}]}]
+      reverse: I konn deitsch redn
+  translations:
+    en: I can speak German.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: bar.cf06.konn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Konnsch du deitsch redn?
+      tokens: [{surface: Konnsch, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: deitsch, lexeme: deitsch},
+        {surface: redn, lexemes: [{lexeme: redn, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Konnsch du deitsch redn
+        Konnsch deitsch redn
+  translations:
+    en: Can you speak German?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: bar.cf06.konn
+  forms:
+    bar-Latn/moser:
+      text: I muaß gian.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: muaß, lexemes: [{lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: gian, lexemes: [{lexeme: gian,
+              base: true}, {lexeme: inf}]}]
+      reverse: I muaß gian
+  translations:
+    en: |-
+      I (have to|must) go.
+      I've got to go.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: bar.cf06.konn
+  forms:
+    bar-Latn/moser:
+      text: Mir miassn nit gian.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: miassn, lexemes: [{lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nit, lexeme: nit},
+        {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: inf}]}]
+      reverse: Mir miassn nit gian
+  translations:
+    en: We (don't have to|do not have to) go.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: bar.cf06.konn
+  forms:
+    bar-Latn/moser:
+      text: Er derf nit kemmen.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: derf, lexemes: [{lexeme: derfn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}, {surface: kemmen,
+          lexemes: [{lexeme: kemmen, base: true}, {lexeme: inf}]}]
+      reverse: Er derf nit kemmen
+  translations:
+    en: |-
+      He (isn't|is not) allowed to come.
+      He (may not|can't|cannot) come.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: bar.cf06.konn
+  forms:
+    bar-Latn/moser:
+      text: Derf i?
+      tokens: [{surface: Derf, lexemes: [{lexeme: derfn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}]
+      reverse: Derf i
+  translations:
+    en: |-
+      May I?
+      Can I?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: bar.cf06.konn
+  forms:
+    bar-Latn/moser:
+      text: Kinnen sie kemmen?
+      tokens: [{surface: Kinnen, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: kemmen, lexemes: [
+            {lexeme: kemmen, base: true}, {lexeme: inf}]}]
+      reverse: Kinnen sie kemmen
+  translations:
+    en: Can they come?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: bar.cf06.will
+  forms:
+    bar-Latn/moser:
+      text: I will Wosser.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Wosser, lexemes: [{lexeme: wosser,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I will Wosser
+  translations:
+    en: I want (water|some water).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: bar.cf06.will
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Willsch du eppes trinkn?
+      tokens: [{surface: Willsch, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: eppes, lexemes: [{
+              lexeme: eppes, base: true}, {lexeme: acc}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Willsch du eppes trinkn
+        Willsch eppes trinkn
+  translations:
+    en: Do you want (to drink something|something to drink)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: bar.cf06.will
+  forms:
+    bar-Latn/moser:
+      text: I mog Kaffee.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: mog, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I mog Kaffee
+  translations:
+    en: I like coffee.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: bar.cf06.will
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Mogsch du Hund?
+      tokens: [{surface: Mogsch, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund,
+              base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: |-
+        Mogsch du Hund
+        Mogsch Hund
+  translations:
+    en: Do you like dogs?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: bar.cf06.will
+  forms:
+    bar-Latn/moser:
+      text: I trink gearn Kaffee.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn},
+        {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I trink gearn Kaffee
+  translations:
+    en: I like (drinking|to drink) coffee.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: bar.cf06.will
+  forms:
+    bar-Latn/moser:
+      text: I trink liaber Wosser.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: liaber, lexeme: liaber},
+        {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I trink liaber Wosser
+  translations:
+    en: |-
+      I prefer (drinking|to drink) water.
+      I'd rather drink water.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: bar.cf06.will
+  forms:
+    bar-Latn/moser:
+      text: Er will nit essn.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}, {surface: essn,
+          lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
+      reverse: Er will nit essn
+  translations:
+    en: He (doesn't|does not) want to eat.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: bar.cf06.kimm
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Kimm!
+      tokens: [{surface: Kimm, lexemes: [{lexeme: kemmen, base: true}, {lexeme: imp.sg}]}]
+      reverse: Kimm
+  translations:
+    en: Come (here|on)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: bar.cf06.kimm
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Gea!
+      tokens: [{surface: Gea, lexemes: [{lexeme: gian, base: true}, {lexeme: imp.sg}]}]
+      reverse: Gea
+  translations:
+    en: Go!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: bar.cf06.kimm
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Kemmts!
+      tokens: [{surface: Kemmts, lexemes: [{lexeme: kemmen, base: true}, {lexeme: imp.pl}]}]
+      reverse: Kemmts
+  translations:
+    en: Come (here|on)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.18
+  node: bar.cf06.kimm
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Trink Wosser!
+      tokens: [{surface: Trink, lexemes: [{lexeme: trinkn, base: true}, {lexeme: imp.sg}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Trink Wosser
+  translations:
+    en: Drink (water|some water)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.19
+  node: bar.cf06.kimm
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Essts Brot!
+      tokens: [{surface: Essts, lexemes: [{lexeme: essn, base: true}, {lexeme: imp.pl}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Essts Brot
+  translations:
+    en: Eat (bread|some bread)!
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.20
+  node: bar.cf06.tat
+  uses:
+  - rule:tian-would
+  forms:
+    bar-Latn/moser:
+      text: I tat gearn Kaffee trinkn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: tat, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: Kaffee,
+          lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: inf}]}]
+      reverse: I tat gearn Kaffee trinkn
+  translations:
+    en: |-
+      I'd like to drink coffee.
+      I would like to drink coffee.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.21
+  node: bar.cf06.tat
+  uses:
+  - rule:tian-would
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Tatsch du kemmen?
+      tokens: [{surface: Tatsch, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: kemmen, lexemes: [{lexeme: kemmen,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Tatsch du kemmen
+        Tatsch kemmen
+  translations:
+    en: Would you come?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.22
+  node: bar.cf06.tat
+  forms:
+    bar-Latn/moser:
+      text: I hatt gearn an Kaffee.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hatt, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: an,
+          lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I hatt gearn an Kaffee
+  translations:
+    en: |-
+      I'd like a coffee.
+      I would like a coffee.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.23
+  node: bar.cf06.tat
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Hattsch du gearn Wosser?
+      tokens: [{surface: Hattsch, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn},
+        {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: |-
+        Hattsch du gearn Wosser
+        Hattsch gearn Wosser
+  translations:
+    en: Would you like (water|some water)?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf06.24
+  node: bar.cf06.tat
+  uses:
+  - rule:tian-would
+  forms:
+    bar-Latn/moser:
+      text: Mir tatn gearn kemmen.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: tatn, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 1pl}]}, {surface: gearn, lexeme: gearn},
+        {surface: kemmen, lexemes: [{lexeme: kemmen, base: true}, {lexeme: inf}]}]
+      reverse: Mir tatn gearn kemmen
+  translations:
+    en: |-
+      We'd like to come.
+      We would like to come.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

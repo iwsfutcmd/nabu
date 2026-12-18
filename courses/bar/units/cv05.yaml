@@ -1,0 +1,316 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), its vocabulary phase, unit 5: the days of the week, the
+# time, work and school, morning and night.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cv05
+title:
+  en: 'Der Tog: the day and the week'
+cefr: A1
+phase: vocabulary
+nodes:
+- id: bar.cv05.tog
+  kind: lesson
+  introduces:
+  - lexeme:heint
+  - lexeme:montog
+  - lexeme:morgn
+  - lexeme:dienstog
+  - lexeme:mittwoch
+  - lexeme:pfinztig
+  - lexeme:freitog
+  - lexeme:samstog
+  - lexeme:sunntig
+  - lexeme:wochn
+  - lexeme:tog
+- id: bar.cv05.orbatn
+  kind: lesson
+  introduces:
+  - lexeme:orbatn
+  - lexeme:orbet
+  - lexeme:spitol
+  - lexeme:schual
+  - lexeme:mochn
+  - lexeme:oft
+- id: bar.cv05.uhr
+  kind: lesson
+  introduces:
+  - lexeme:uhr
+  - lexeme:friah
+  - lexeme:nocht
+  - lexeme:mittog
+sentences:
+- id: s.cv05.1
+  node: bar.cv05.tog
+  forms:
+    bar-Latn/moser:
+      text: Heint isch Montog.
+      tokens: [{surface: Heint, lexeme: heint}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Montog, lexemes: [{lexeme: montog, base: true}, {lexeme: sg},
+            {lexeme: nom}]}]
+      reverse: Heint isch Montog
+  translations:
+    en: (Today is|It's) Monday( today)?.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: bar.cv05.tog
+  forms:
+    bar-Latn/moser:
+      text: Morgn isch Dienstog.
+      tokens: [{surface: Morgn, lexeme: morgn}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dienstog, lexemes: [{lexeme: dienstog, base: true}, {lexeme: sg},
+            {lexeme: nom}]}]
+      reverse: Morgn isch Dienstog
+  translations:
+    en: Tomorrow is Tuesday.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: bar.cv05.tog
+  forms:
+    bar-Latn/moser:
+      text: Heint isch Mittwoch, morgn isch Pfinztig.
+      tokens: [{surface: Heint, lexeme: heint}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Mittwoch, lexemes: [{lexeme: mittwoch, base: true}, {lexeme: sg},
+            {lexeme: nom}]}, {surface: morgn, lexeme: morgn}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Pfinztig, lexemes: [{lexeme: pfinztig, base: true},
+            {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Heint isch Mittwoch morgn isch Pfinztig
+  translations:
+    en: Today is Wednesday, tomorrow is Thursday.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: bar.cv05.tog
+  forms:
+    bar-Latn/moser:
+      text: Heint isch Freitog.
+      tokens: [{surface: Heint, lexeme: heint}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Freitog, lexemes: [{lexeme: freitog, base: true}, {lexeme: sg},
+            {lexeme: nom}]}]
+      reverse: Heint isch Freitog
+  translations:
+    en: (Today is|It's) Friday( today)?.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: bar.cv05.tog
+  forms:
+    bar-Latn/moser:
+      text: Morgn isch Samstog.
+      tokens: [{surface: Morgn, lexeme: morgn}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Samstog, lexemes: [{lexeme: samstog, base: true}, {lexeme: sg},
+            {lexeme: nom}]}]
+      reverse: Morgn isch Samstog
+  translations:
+    en: Tomorrow is Saturday.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: bar.cv05.tog
+  forms:
+    bar-Latn/moser:
+      text: Isch heint Sunntig?
+      tokens: [{surface: Isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: heint, lexeme: heint}, {surface: Sunntig, lexemes: [{lexeme: sunntig, base: true}, {lexeme: sg},
+            {lexeme: nom}]}]
+      reverse: Isch heint Sunntig
+  translations:
+    en: Is (it|today) Sunday( today)??
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: bar.cv05.tog
+  forms:
+    bar-Latn/moser:
+      text: Di Wochn hot siebm Teg.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Wochn, lexemes: [{lexeme: wochn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [
+            {lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: siebm, lexeme: siebm}, {surface: Teg, lexemes: [{lexeme: tog, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: Di Wochn hot siebm Teg
+  translations:
+    en: |-
+      The week has seven days.
+      A week has seven days.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: bar.cv05.tog
+  forms:
+    bar-Latn/moser:
+      text: Der Tog isch schian.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tog, lexemes: [{lexeme: tog, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
+      reverse: Der Tog isch schian
+  translations:
+    en: The day is (beautiful|lovely|nice).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: bar.cv05.orbatn
+  forms:
+    bar-Latn/moser:
+      text: I orbat heint.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: orbat, lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: heint, lexeme: heint}]
+      reverse: I orbat heint
+  translations:
+    en: |-
+      I('m| am) working today.
+      I work today.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: bar.cv05.orbatn
+  forms:
+    bar-Latn/moser:
+      text: Er orbatet viel.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: orbatet, lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viel, lexeme: viel}]
+      reverse: Er orbatet viel
+  translations:
+    en: He works a lot.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: bar.cv05.orbatn
+  forms:
+    bar-Latn/moser:
+      text: Sie geat in di Orbet.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: geat, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: di,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Orbet, lexemes: [{lexeme: orbet, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Sie geat in di Orbet
+  translations:
+    en: |-
+      (She's|She is) going to work.
+      She goes to work.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: bar.cv05.orbatn
+  forms:
+    bar-Latn/moser:
+      text: Mei Mamme orbatet in an Spitol.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: orbatet,
+          lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: dat}]}, {surface: Spitol,
+          lexemes: [{lexeme: spitol, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Mei Mamme orbatet in an Spitol
+  translations:
+    en: My (mum|mom|mother) works in a hospital.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: bar.cv05.orbatn
+  forms:
+    bar-Latn/moser:
+      text: Flori geat heint nit in di Schual.
+      tokens: [{surface: Flori, lexemes: [{lexeme: flori, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: geat, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: heint,
+          lexeme: heint}, {surface: nit, lexeme: nit}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Schual, lexemes: [{lexeme: schual,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Flori geat heint nit in di Schual
+  translations:
+    en: |-
+      Flori (isn't|is not) going to school today.
+      Flori doesn't go to school today.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: bar.cv05.orbatn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wos mochsch du heint?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: mochsch, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du,
+              base: true}, {lexeme: nom}]}, {surface: heint, lexeme: heint}]
+      reverse: |-
+        Wos mochsch du heint
+        Wos mochsch heint
+  translations:
+    en: What are you doing today?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: bar.cv05.orbatn
+  forms:
+    bar-Latn/moser:
+      text: I bin oft dahoam.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: oft, lexeme: oft}, {surface: dahoam,
+          lexeme: dahoam}]
+      reverse: I bin oft dahoam
+  translations:
+    en: (I'm|I am) often (at home|home).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.16
+  node: bar.cv05.uhr
+  forms:
+    bar-Latn/moser:
+      text: Wiaviel Uhr isch es?
+      tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: Uhr, lexemes: [{lexeme: uhr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}]
+      reverse: Wiaviel Uhr isch es
+  translations:
+    en: What time is it?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.17
+  node: bar.cv05.uhr
+  forms:
+    bar-Latn/moser:
+      text: Es isch ocht Uhr.
+      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ocht, lexeme: ocht},
+        {surface: Uhr, lexemes: [{lexeme: uhr, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Es isch ocht Uhr
+  translations:
+    en: (It's|It is) eight o'clock.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.18
+  node: bar.cv05.uhr
+  forms:
+    bar-Latn/moser:
+      text: I orbat in der Friah.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: orbat, lexemes: [{lexeme: orbatn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexeme: in}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Friah, lexemes: [{lexeme: friah, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I orbat in der Friah
+  translations:
+    en: I work in the morning.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.19
+  node: bar.cv05.uhr
+  forms:
+    bar-Latn/moser:
+      text: In der Nocht schlofn mir.
+      tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Nocht, lexemes: [{lexeme: nocht, base: true}, {lexeme: sg}, {lexeme: dat}]},
+        {surface: schlofn, lexemes: [{lexeme: schlofn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}]
+      reverse: In der Nocht schlofn mir
+  translations:
+    en: |-
+      (At|In the) night we sleep.
+      We sleep at night.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv05.20
+  node: bar.cv05.uhr
+  forms:
+    bar-Latn/moser:
+      text: Um zwelf essn mir Mittog.
+      tokens: [{surface: Um, lexeme: um}, {surface: zwelf, lexeme: zwelf}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true},
+            {lexeme: nom}]}, {surface: Mittog, lexemes: [{lexeme: mittog, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Um zwelf essn mir Mittog
+  translations:
+    en: We (have|eat) lunch at twelve.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

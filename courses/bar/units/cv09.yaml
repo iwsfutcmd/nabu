@@ -1,0 +1,212 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), its vocabulary phase, unit 9: autumn and törggelen, the
+# inn and the innkeeper, chestnuts and Krapfen, music and singing.
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cv09
+title:
+  en: 'Törggelen: autumn at the inn'
+cefr: A1
+phase: vocabulary
+nodes:
+- id: bar.cv09.herbscht
+  kind: lesson
+  introduces:
+  - lexeme:herbscht
+  - lexeme:törggelen
+  - lexeme:keschtn
+  - lexeme:goschthaus
+  - lexeme:wirt
+  - lexeme:krapfn
+- id: bar.cv09.nimp
+  kind: lesson
+  introduces:
+  - lexeme:nemmen
+  - lexeme:gfolln
+  - lexeme:feiern
+  - lexeme:singen
+  - lexeme:musig
+  - lexeme:tiwaggnen
+sentences:
+- id: s.cv09.1
+  node: bar.cv09.herbscht
+  forms:
+    bar-Latn/moser:
+      text: Der Herbscht isch do.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Herbscht, lexemes: [{lexeme: herbscht, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Der Herbscht isch do
+  translations:
+    en: |-
+      Autumn is here.
+      Fall is here.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.2
+  node: bar.cv09.herbscht
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    bar-Latn/moser:
+      text: Geats es törggelen?
+      tokens: [{surface: Geats, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: törggelen, lexemes: [
+            {lexeme: törggelen, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Geats es törggelen
+        Geats törggelen
+  translations:
+    en: Are you going törggelen?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.3
+  node: bar.cv09.herbscht
+  forms:
+    bar-Latn/moser:
+      text: Di Keschtn sein hoaß.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hoaß, lexeme: hoaß}]
+      reverse: Di Keschtn sein hoaß
+  translations:
+    en: The chestnuts are hot.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.4
+  node: bar.cv09.herbscht
+  forms:
+    bar-Latn/moser:
+      text: '''s Goschthaus isch olt.'
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Goschthaus, lexemes: [{lexeme: goschthaus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: olt, lexeme: olt}]
+      reverse: '''s Goschthaus isch olt'
+  translations:
+    en: The inn is old.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.5
+  node: bar.cv09.herbscht
+  forms:
+    bar-Latn/moser:
+      text: Der Wirt isch liab.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: liab, lexeme: liab}]
+      reverse: Der Wirt isch liab
+  translations:
+    en: The (innkeeper|landlord|host) is (nice|kind|friendly).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.6
+  node: bar.cv09.herbscht
+  forms:
+    bar-Latn/moser:
+      text: I iss zwoa Krapfn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: iss, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zwoa, lexeme: zwoa}, {surface: Krapfn,
+          lexemes: [{lexeme: krapfn, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I iss zwoa Krapfn
+  translations:
+    en: I('m eating| eat| 'll have) two (Krapfen|doughnuts).
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.7
+  node: bar.cv09.nimp
+  forms:
+    bar-Latn/moser:
+      text: Der Wirt nimp in Wein.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: nimp, lexemes: [
+            {lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Der Wirt nimp in Wein
+  translations:
+    en: The (innkeeper|landlord|host) (takes|is taking) the wine.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.8
+  node: bar.cv09.nimp
+  forms:
+    bar-Latn/moser:
+      text: Des gfollt mir.
+      tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{
+              lexeme: i, base: true}, {lexeme: dat}]}]
+      reverse: Des gfollt mir
+  translations:
+    en: |-
+      I like (that|this|it).
+      (That|This|It) pleases me.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.9
+  node: bar.cv09.nimp
+  forms:
+    bar-Latn/moser:
+      text: Mir feiern heint.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: feiern, lexemes: [{lexeme: feiern, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: heint, lexeme: heint}]
+      reverse: Mir feiern heint
+  translations:
+    en: (We're celebrating|We celebrate) today.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.10
+  node: bar.cv09.nimp
+  forms:
+    bar-Latn/moser:
+      text: Wos tian sie?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: tian, lexemes: [{lexeme: tian, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sie, lexemes: [{lexeme: sie.pl,
+              base: true}, {lexeme: nom}]}]
+      reverse: Wos tian sie
+  translations:
+    en: |-
+      What are they doing?
+      What do they do?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.11
+  node: bar.cv09.nimp
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm viel gsungen.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: viel, lexeme: viel},
+        {surface: gsungen, lexemes: [{lexeme: singen, base: true}, {lexeme: ptcp}]}]
+      reverse: Mir hobm viel gsungen
+  translations:
+    en: |-
+      We sang a lot.
+      We('ve| have) sung a lot.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.12
+  node: bar.cv09.nimp
+  forms:
+    bar-Latn/moser:
+      text: Di Musig isch guat.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Musig, lexemes: [{lexeme: musig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: guat, lexeme: guat}]
+      reverse: Di Musig isch guat
+  translations:
+    en: The music is good.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cv09.13
+  node: bar.cv09.nimp
+  forms:
+    bar-Latn/moser:
+      text: Der Opa tiwaggnet.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: tiwaggnet,
+          lexemes: [{lexeme: tiwaggnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Der Opa tiwaggnet
+  translations:
+    en: |-
+      (Grandpa|Granddad) smokes.
+      (Grandpa|Granddad) is smoking.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

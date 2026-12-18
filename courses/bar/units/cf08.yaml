@@ -1,0 +1,250 @@
+# South Tyrolean (bar), the closed-first track (ADR 0162), unit 8: the numbers oans to zwelf, wiaviel, um with a
+# time (Moser 2015; docs/rules/bar-closed.md).
+# Written by the track's generator (library: nabu/notes/bar/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits review by a native speaker.
+id: cf08
+title:
+  en: 'Oans, zwoa, drei: numbers'
+cefr: A1
+nodes:
+- id: bar.cf08.oans
+  kind: lesson
+  introduces:
+  - lexeme:oans
+  - lexeme:zwoa
+  - lexeme:drei
+  - lexeme:vier
+  - lexeme:fimf
+  - lexeme:sechs
+  - lexeme:siebm
+  - lexeme:ocht
+  - lexeme:nein
+  - lexeme:zehn
+  - lexeme:zwelf
+- id: bar.cf08.wiaviel
+  kind: lesson
+  introduces:
+  - lexeme:wiaviel
+- id: bar.cf08.um
+  kind: lesson
+  introduces: []
+sentences:
+- id: s.cf08.1
+  node: bar.cf08.oans
+  forms:
+    bar-Latn/moser:
+      text: Oans, zwoa.
+      tokens: [{surface: Oans, lexeme: oans}, {surface: zwoa, lexeme: zwoa}]
+      reverse: Oans zwoa
+  translations:
+    en: One, two.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.2
+  node: bar.cf08.oans
+  forms:
+    bar-Latn/moser:
+      text: Oans, zwoa, drei, vier.
+      tokens: [{surface: Oans, lexeme: oans}, {surface: zwoa, lexeme: zwoa}, {surface: drei, lexeme: drei}, {surface: vier, lexeme: vier}]
+      reverse: Oans zwoa drei vier
+  translations:
+    en: One, two, three, four.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.3
+  node: bar.cf08.oans
+  forms:
+    bar-Latn/moser:
+      text: Fimf, sechs.
+      tokens: [{surface: Fimf, lexeme: fimf}, {surface: sechs, lexeme: sechs}]
+      reverse: Fimf sechs
+  translations:
+    en: Five, six.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.4
+  node: bar.cf08.oans
+  forms:
+    bar-Latn/moser:
+      text: Siebm, ocht.
+      tokens: [{surface: Siebm, lexeme: siebm}, {surface: ocht, lexeme: ocht}]
+      reverse: Siebm ocht
+  translations:
+    en: Seven, eight.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.5
+  node: bar.cf08.oans
+  forms:
+    bar-Latn/moser:
+      text: Nein, zehn.
+      tokens: [{surface: Nein, lexeme: nein}, {surface: zehn, lexeme: zehn}]
+      reverse: Nein zehn
+  translations:
+    en: Nine, ten.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.6
+  node: bar.cf08.oans
+  forms:
+    bar-Latn/moser:
+      text: Zehn, zwelf.
+      tokens: [{surface: Zehn, lexeme: zehn}, {surface: zwelf, lexeme: zwelf}]
+      reverse: Zehn zwelf
+  translations:
+    en: Ten, twelve.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.7
+  node: bar.cf08.oans
+  forms:
+    bar-Latn/moser:
+      text: I hon zwoa Hund.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zwoa, lexeme: zwoa}, {surface: Hund,
+          lexemes: [{lexeme: hund, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I hon zwoa Hund
+  translations:
+    en: I have two dogs.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.8
+  node: bar.cf08.oans
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm drei Heiser.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: drei, lexeme: drei},
+        {surface: Heiser, lexemes: [{lexeme: haus, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: Mir hobm drei Heiser
+  translations:
+    en: We have three houses.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.9
+  node: bar.cf08.wiaviel
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wiaviel Kinder hosch du?
+      tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres},
+            {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Wiaviel Kinder hosch du
+        Wiaviel Kinder hosch
+  translations:
+    en: How many children do you have?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.10
+  node: bar.cf08.wiaviel
+  forms:
+    bar-Latn/moser:
+      text: I hon vier Kinder.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vier, lexeme: vier}, {surface: Kinder,
+          lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I hon vier Kinder
+  translations:
+    en: I have four children.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.11
+  node: bar.cf08.wiaviel
+  forms:
+    bar-Latn/moser:
+      text: Wiaviel isch zwoa und drei?
+      tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zwoa, lexeme: zwoa}, {surface: und, lexeme: und}, {surface: drei,
+          lexeme: drei}]
+      reverse: Wiaviel isch zwoa und drei
+  translations:
+    en: (What's|What is|How much is) two (and|plus) three?
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.12
+  node: bar.cf08.wiaviel
+  forms:
+    bar-Latn/moser:
+      text: Zwoa und drei isch fimf.
+      tokens: [{surface: Zwoa, lexeme: zwoa}, {surface: und, lexeme: und}, {surface: drei, lexeme: drei}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fimf,
+          lexeme: fimf}]
+      reverse: Zwoa und drei isch fimf
+  translations:
+    en: Two (and|plus) three (is|are|makes) five.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.13
+  node: bar.cf08.wiaviel
+  forms:
+    bar-Latn/moser:
+      text: Sechs und sechs isch zwelf.
+      tokens: [{surface: Sechs, lexeme: sechs}, {surface: und, lexeme: und}, {surface: sechs, lexeme: sechs}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zwelf,
+          lexeme: zwelf}]
+      reverse: Sechs und sechs isch zwelf
+  translations:
+    en: Six (and|plus) six (is|are|makes) twelve.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.14
+  node: bar.cf08.um
+  forms:
+    bar-Latn/moser:
+      text: Um ocht gea i.
+      tokens: [{surface: Um, lexeme: um}, {surface: ocht, lexeme: ocht}, {surface: gea, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true},
+            {lexeme: nom}]}]
+      reverse: Um ocht gea i
+  translations:
+    en: I('m going| go| leave) at eight.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.15
+  node: bar.cf08.um
+  forms:
+    bar-Latn/moser:
+      text: Um zehn kimp er.
+      tokens: [{surface: Um, lexeme: um}, {surface: zehn, lexeme: zehn}, {surface: kimp, lexemes: [{lexeme: kemmen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: er, lexemes: [{lexeme: er, base: true},
+            {lexeme: nom}]}]
+      reverse: Um zehn kimp er
+  translations:
+    en: (He's coming|He comes) at ten.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.16
+  node: bar.cf08.um
+  forms:
+    bar-Latn/moser:
+      text: Um siebm essn mir.
+      tokens: [{surface: Um, lexeme: um}, {surface: siebm, lexeme: siebm}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true},
+            {lexeme: nom}]}]
+      reverse: Um siebm essn mir
+  translations:
+    en: We eat at seven.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft
+- id: s.cf08.17
+  node: bar.cf08.um
+  forms:
+    bar-Latn/moser:
+      text: Um nein bin i do.
+      tokens: [{surface: Um, lexeme: um}, {surface: nein, lexeme: nein}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true},
+            {lexeme: nom}]}, {surface: do, lexeme: do}]
+      reverse: Um nein bin i do
+  translations:
+    en: (I'll be|I'm) here at nine.
+  provenance:
+    author: llm:claude@bar-closed-first-v1
+    status: draft

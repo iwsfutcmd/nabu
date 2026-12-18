@@ -28,3 +28,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   adjective or article its gender and number (`ms`, `fs`, `ns`; an article's `pl`), then the case; a pronoun the case.
   Leit's singular and olle's (class `plural-det`) are `none`. The clitic 's in a fused token (geat's) is `es.it` + `nom`,
   the article's n (afn, mitn) `der` + `ms` + the case; PRON requires a case (wos, nix `acc`). A new bar token lists its lexemes, never `feats` on its base.
+
+## The closed-first track (#41, docs/rules/bar-closed.md)
+- `tracks: [closed-first]`: cf01-cf08 (the closed phase) and cv01-cv09 (`phase: vocabulary`), every sentence new.
+  language.yaml `closed` names the closed classes (89 lexemes; bissl is `except`, taught as a bissl).
+- Written by the generator in the library (`nabu/notes/bar/closed-first`: gen.py, one spec a unit); the specs are the
+  source: edit a spec, rerun gen.py over every spec in order (it tracks what each unit introduces), then
+  `nabu variants ../courses/bar --write` (the dropped du and es) and build.
