@@ -445,7 +445,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no bailo bien, pero bailaré en los quince.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: bailaré, lexemes: [{lexeme: bailar, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: quince, lexeme: quince, n: 9}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: bailo, lexemes: [{lexeme: bailar, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: bailaré, lexemes: [{lexeme: bailar, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: quince, lexeme: quince, n: 9}]
       reverse: '[Yo] no bailo bien pero (bailaré|voy a bailar) en los quince'
   translations:
     en: |-
@@ -582,7 +582,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ellos están en La Habana, pero hablaremos con ellos por teléfono.
-          tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: pero, lexeme: pero}, {surface: hablaremos, lexemes: [{lexeme: hablar, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: ellos, lexeme: ellos, feats: {Number: Plur}, n: 9}, {surface: por, lexeme: por, n: 10, head: 11, rel: case}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 11}, {lexeme: sg}]}]
+          tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}, n: 1, head: 2, rel: nsubj}, {surface: están, lexemes: [{lexeme: estar, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: pero, lexeme: pero}, {surface: hablaremos, lexemes: [{lexeme: hablar, base: true, n: 7}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: ellos, lexeme: ellos, feats: {Number: Plur}, n: 9, head: 7, rel: obl}, {surface: por, lexeme: por, n: 10, head: 11, rel: case}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 11}, {lexeme: sg}]}]
       translations:
         en: They're in Havana, but we'll talk to them on the phone.
   - choose:

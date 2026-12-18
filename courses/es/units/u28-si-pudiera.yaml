@@ -72,7 +72,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si ustedes tienen tiempo esta noche, llámenme por WhatsApp.
-      tokens: [{surface: Si, lexeme: si}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: tienen, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tiempo, lexemes: [{lexeme: tiempo, base: true}, {lexeme: sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 6}, {lexeme: sg}]}, {surface: llámenme, lexemes: [{lexeme: llamar, surface: llámen, base: true}, {lexeme: imp}, {lexeme: 3pl}, {lexeme: me, surface: me}]}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 10}]
+      tokens: [{surface: Si, lexeme: si}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 2, head: 3, rel: nsubj}, {surface: tienen, lexemes: [{lexeme: tener, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tiempo, lexemes: [{lexeme: tiempo, base: true}, {lexeme: sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 6}, {lexeme: sg}]}, {surface: llámenme, lexemes: [{lexeme: llamar, surface: llámen, base: true}, {lexeme: imp}, {lexeme: 3pl}, {lexeme: me, surface: me}]}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 10}]
       reverse: |-
         Si [ustedes] tienen tiempo esta noche (llámenme|me llaman) por WhatsApp
         Llámenme por WhatsApp si tienen tiempo esta noche
@@ -163,7 +163,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú harías si te ganaras la lotería?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: harías, lexemes: [{lexeme: hacer, base: true}, {lexeme: cond}, {lexeme: 2sg}]}, {surface: si, lexeme: si}, {surface: te, lexeme: te}, {surface: ganaras, lexemes: [{lexeme: ganar, base: true}, {lexeme: subj.impf}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: lotería, lexemes: [{lexeme: lotería, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú, n: 2, head: 3, rel: nsubj}, {surface: harías, lexemes: [{lexeme: hacer, base: true, n: 3}, {lexeme: cond}, {lexeme: 2sg}]}, {surface: si, lexeme: si}, {surface: te, lexeme: te}, {surface: ganaras, lexemes: [{lexeme: ganar, base: true}, {lexeme: subj.impf}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: lotería, lexemes: [{lexeme: lotería, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         (Qué tú harías|Qué harías [tú]) si (te ganaras|te ganases|ganaras|ganases|te sacaras) la lotería
         Si te ganaras la lotería, ¿qué tú harías?
@@ -490,9 +490,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo consigo la visa, voy a Miami.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: consigo, lexemes: [{lexeme: conseguir, surface: consig, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: la,
-          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true}, {lexeme: sg}]}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres},
-            {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: Miami, lexeme: miami}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: consigo, lexemes: [{lexeme: conseguir, surface: consig, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true}, {lexeme: sg}]}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: Miami, lexeme: miami}]
       reverse: |-
         Si [yo] consigo la visa (voy|iré|voy a ir) a Miami
         (Voy|Iré|Voy a ir) a Miami si [yo] consigo la visa
@@ -540,7 +538,7 @@ stories:
       forms:
         es-Latn/standard:
           text: 'Díganme una cosa: ¿qué harían ustedes si pudieran?'
-          tokens: [{surface: Díganme, lexemes: [{lexeme: decir, surface: Dígan, base: true}, {lexeme: imp}, {lexeme: 3pl}, {lexeme: me, surface: me}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cosa, lexemes: [{lexeme: cosa, base: true, n: 4}, {lexeme: sg}]}, {surface: qué, lexeme: qué}, {surface: harían, lexemes: [{lexeme: hacer, base: true}, {lexeme: cond}, {lexeme: 3pl}]}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: si, lexeme: si}, {surface: pudieran, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: 3pl}]}]
+          tokens: [{surface: Díganme, lexemes: [{lexeme: decir, surface: Dígan, base: true}, {lexeme: imp}, {lexeme: 3pl}, {lexeme: me, surface: me}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cosa, lexemes: [{lexeme: cosa, base: true, n: 4}, {lexeme: sg}]}, {surface: qué, lexeme: qué}, {surface: harían, lexemes: [{lexeme: hacer, base: true, n: 6}, {lexeme: cond}, {lexeme: 3pl}]}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 7, head: 6, rel: nsubj}, {surface: si, lexeme: si}, {surface: pudieran, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: 3pl}]}]
       translations:
         en: 'Tell me something: what would you all do if you could?'
   - line:
@@ -586,7 +584,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo no sé, primo. Si me sacara el bombo, no sé si me iría.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Si, lexeme: si}, {surface: me, lexeme: me}, {surface: sacara, lexemes: [{lexeme: sacar, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bombo, lexemes: [{lexeme: bombo, base: true, n: 9}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si}, {surface: me, lexeme: me}, {surface: iría, lexemes: [{lexeme: irse, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Si, lexeme: si}, {surface: me, lexeme: me}, {surface: sacara, lexemes: [{lexeme: sacar, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bombo, lexemes: [{lexeme: bombo, base: true, n: 9}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si}, {surface: me, lexeme: me}, {surface: iría, lexemes: [{lexeme: irse, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}]
       translations:
         en: I don't know, cousin. If I won the visa lottery, I don't know if I'd go.
   - line:

@@ -579,7 +579,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo no puedo viajar este verano. ¡Pero quiero ir!
-          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}, {surface: este, lexemes: [{lexeme: este, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 6}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}, {surface: este, lexemes: [{lexeme: este, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 6}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}]
       translations:
         en: I can't travel this summer. But I want to go!
   - choose:
@@ -595,7 +595,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo no voy. No quiero ir en avión.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: 'No', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: avión, lexemes: [{lexeme: avión, base: true, n: 8}, {lexeme: sg}]}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: voy, lexemes: [{lexeme: ir, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: 'No', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: avión, lexemes: [{lexeme: avión, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: I'm not going. I don't want to go by plane.
   - line:

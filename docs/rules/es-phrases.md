@@ -1,0 +1,146 @@
+# es phrases: agreement across words (generated)
+Written by packages/core/scripts/es-phrases.ts from lexicons/es and profiles/es-Latn.standard.yaml: never by hand.
+Merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`). One merge: a word
+merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
+`phrase`. Every ruling here is REVIEW (drafted 2026-12-18, #48, for a native reviewer).
+
+- A subject (`nsubj`) has its person and number marked on its verb (`marks`): the verb takes them, in place of the
+  person ending it was given. A noun or a name heads a third person's phrase (`realises: {Person: '3'}`); usted and
+  ustedes are third person by their own values. A subject stands before or after its verb (¿Qué tú quieres?), so its
+  side is not stated. In a copular sentence the subject depends on the copula (ser, estar), whose ending says its
+  person, where UD would hang it on the predicate: a departure, as fa's and bar's.
+- A pronoun subject may be left out (`drop`): the ending says who is meant. Never one with words of its own (yo mismo),
+  and never a clitic (me, nos, se: `expl:pv`, `obj`) or a pronoun after comparative como (`obl`), which the source
+  states on their tokens.
+- A determiner (`det`, before its noun) and an adjective (`amod`, either side) take the noun's gender and number
+  (`agrees`). A predicative adjective (la casa es blanca) takes the subject's: not stated here.
+
+To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
+shorthand into its address: `#/es/es-Latn/standard/phrases/w=yo>2:nsubj *hablar,pres,1sg` (words apart by spaces, each
+its lexemes apart by commas, the base marked *, then `>head:rel`).
+
+## hablo, hablas, habla: a regular verb (hablar, to speak)
+
+| subject | | the phrase | the verb |
+|---|---|---|---|
+| yo | I | <bdi lang="es-Latn-CU">yo hablo</bdi> | **hablar** + pres + 1sg |
+| tú | you (one, familiar) | <bdi lang="es-Latn-CU">tú hablas</bdi> | **hablar** + pres + 2sg (in place of 1sg) |
+| usted | you (one, polite) | <bdi lang="es-Latn-CU">usted habla</bdi> | **hablar** + pres + 3sg (in place of 1sg) |
+| él | he | <bdi lang="es-Latn-CU">él habla</bdi> | **hablar** + pres + 3sg (in place of 1sg) |
+| ella | she | <bdi lang="es-Latn-CU">ella habla</bdi> | **hablar** + pres + 3sg (in place of 1sg) |
+| nosotros | we | <bdi lang="es-Latn-CU">nosotros hablamos</bdi> | **hablar** + pres + 1pl (in place of 1sg) |
+| ustedes | you (several) | <bdi lang="es-Latn-CU">ustedes hablan</bdi> | **hablar** + pres + 3pl (in place of 1sg) |
+| ellos | they | <bdi lang="es-Latn-CU">ellos hablan</bdi> | **hablar** + pres + 3pl (in place of 1sg) |
+| el niño | the boy | <bdi lang="es-Latn-CU">el niño habla</bdi> | **hablar** + pres + 3sg (in place of 1sg) |
+| los niños | the children | <bdi lang="es-Latn-CU">los niños hablan</bdi> | **hablar** + pres + 3pl (in place of 1sg) |
+| Marisol | Marisol | <bdi lang="es-Latn-CU">Marisol habla</bdi> | **hablar** + pres + 3sg (in place of 1sg) |
+
+## soy, eres, es: ser (to be)
+
+| subject | | the phrase | the verb |
+|---|---|---|---|
+| yo | I | <bdi lang="es-Latn-CU">yo soy</bdi> | **ser** + pres + 1sg |
+| tú | you (one, familiar) | <bdi lang="es-Latn-CU">tú eres</bdi> | **ser** + pres + 2sg (in place of 1sg) |
+| usted | you (one, polite) | <bdi lang="es-Latn-CU">usted es</bdi> | **ser** + pres + 3sg (in place of 1sg) |
+| él | he | <bdi lang="es-Latn-CU">él es</bdi> | **ser** + pres + 3sg (in place of 1sg) |
+| ella | she | <bdi lang="es-Latn-CU">ella es</bdi> | **ser** + pres + 3sg (in place of 1sg) |
+| nosotros | we | <bdi lang="es-Latn-CU">nosotros somos</bdi> | **ser** + pres + 1pl (in place of 1sg) |
+| ustedes | you (several) | <bdi lang="es-Latn-CU">ustedes son</bdi> | **ser** + pres + 3pl (in place of 1sg) |
+| ellos | they | <bdi lang="es-Latn-CU">ellos son</bdi> | **ser** + pres + 3pl (in place of 1sg) |
+| el niño | the boy | <bdi lang="es-Latn-CU">el niño es</bdi> | **ser** + pres + 3sg (in place of 1sg) |
+| los niños | the children | <bdi lang="es-Latn-CU">los niños son</bdi> | **ser** + pres + 3pl (in place of 1sg) |
+| Marisol | Marisol | <bdi lang="es-Latn-CU">Marisol es</bdi> | **ser** + pres + 3sg (in place of 1sg) |
+
+## tengo, tienes, tiene: tener (to have)
+
+| subject | | the phrase | the verb |
+|---|---|---|---|
+| yo | I | <bdi lang="es-Latn-CU">yo tengo</bdi> | **tener** + pres + 1sg |
+| tú | you (one, familiar) | <bdi lang="es-Latn-CU">tú tienes</bdi> | **tener** + pres + 2sg (in place of 1sg) |
+| usted | you (one, polite) | <bdi lang="es-Latn-CU">usted tiene</bdi> | **tener** + pres + 3sg (in place of 1sg) |
+| él | he | <bdi lang="es-Latn-CU">él tiene</bdi> | **tener** + pres + 3sg (in place of 1sg) |
+| ella | she | <bdi lang="es-Latn-CU">ella tiene</bdi> | **tener** + pres + 3sg (in place of 1sg) |
+| nosotros | we | <bdi lang="es-Latn-CU">nosotros tenemos</bdi> | **tener** + pres + 1pl (in place of 1sg) |
+| ustedes | you (several) | <bdi lang="es-Latn-CU">ustedes tienen</bdi> | **tener** + pres + 3pl (in place of 1sg) |
+| ellos | they | <bdi lang="es-Latn-CU">ellos tienen</bdi> | **tener** + pres + 3pl (in place of 1sg) |
+| el niño | the boy | <bdi lang="es-Latn-CU">el niño tiene</bdi> | **tener** + pres + 3sg (in place of 1sg) |
+| los niños | the children | <bdi lang="es-Latn-CU">los niños tienen</bdi> | **tener** + pres + 3pl (in place of 1sg) |
+| Marisol | Marisol | <bdi lang="es-Latn-CU">Marisol tiene</bdi> | **tener** + pres + 3sg (in place of 1sg) |
+
+## hablé, hablaste, habló: hablar's preterite
+
+| subject | | the phrase | the verb |
+|---|---|---|---|
+| yo | I | <bdi lang="es-Latn-CU">yo hablé</bdi> | **hablar** + pret + 1sg |
+| tú | you (one, familiar) | <bdi lang="es-Latn-CU">tú hablaste</bdi> | **hablar** + pret + 2sg (in place of 1sg) |
+| usted | you (one, polite) | <bdi lang="es-Latn-CU">usted habló</bdi> | **hablar** + pret + 3sg (in place of 1sg) |
+| él | he | <bdi lang="es-Latn-CU">él habló</bdi> | **hablar** + pret + 3sg (in place of 1sg) |
+| ella | she | <bdi lang="es-Latn-CU">ella habló</bdi> | **hablar** + pret + 3sg (in place of 1sg) |
+| nosotros | we | <bdi lang="es-Latn-CU">nosotros hablamos</bdi> | **hablar** + pret + 1pl (in place of 1sg) |
+| ustedes | you (several) | <bdi lang="es-Latn-CU">ustedes hablaron</bdi> | **hablar** + pret + 3pl (in place of 1sg) |
+| ellos | they | <bdi lang="es-Latn-CU">ellos hablaron</bdi> | **hablar** + pret + 3pl (in place of 1sg) |
+| el niño | the boy | <bdi lang="es-Latn-CU">el niño habló</bdi> | **hablar** + pret + 3sg (in place of 1sg) |
+| los niños | the children | <bdi lang="es-Latn-CU">los niños hablaron</bdi> | **hablar** + pret + 3pl (in place of 1sg) |
+| Marisol | Marisol | <bdi lang="es-Latn-CU">Marisol habló</bdi> | **hablar** + pret + 3sg (in place of 1sg) |
+
+## The noun phrase: the determiner and the adjective take the noun's values
+
+Each is given bare: the merge finds its gender and number.
+
+| noun | the phrase | the determiner | the adjective |
+|---|---|---|---|
+| libro, book (masculine), el | <bdi lang="es-Latn-CU">el libro nuevo</bdi> | **el** + masc + sg | **nuevo** + masc + sg |
+| libro, book (masculine), un | <bdi lang="es-Latn-CU">un libro nuevo</bdi> | **un** + masc + sg | **nuevo** + masc + sg |
+| libro, book (masculine), este | <bdi lang="es-Latn-CU">este libro nuevo</bdi> | **este** + masc + sg | **nuevo** + masc + sg |
+| libro, book (masculine), mi | <bdi lang="es-Latn-CU">mi libro nuevo</bdi> | **mi** + masc + sg | **nuevo** + masc + sg |
+| casa, house (feminine), el | <bdi lang="es-Latn-CU">la casa nueva</bdi> | **el** + fem + sg | **nuevo** + fem + sg |
+| casa, house (feminine), un | <bdi lang="es-Latn-CU">una casa nueva</bdi> | **un** + fem + sg | **nuevo** + fem + sg |
+| casa, house (feminine), este | <bdi lang="es-Latn-CU">esta casa nueva</bdi> | **este** + fem + sg | **nuevo** + fem + sg |
+| casa, house (feminine), mi | <bdi lang="es-Latn-CU">mi casa nueva</bdi> | **mi** + fem + sg | **nuevo** + fem + sg |
+| libros, books, el | <bdi lang="es-Latn-CU">los libros nuevos</bdi> | **el** + masc + pl | **nuevo** + masc + pl |
+| libros, books, un | <bdi lang="es-Latn-CU">unos libros nuevos</bdi> | **un** + masc + pl | **nuevo** + masc + pl |
+| libros, books, este | <bdi lang="es-Latn-CU">estos libros nuevos</bdi> | **este** + masc + pl | **nuevo** + masc + pl |
+| libros, books, mi | <bdi lang="es-Latn-CU">mis libros nuevos</bdi> | **mi** + masc + pl | **nuevo** + masc + pl |
+| casas, houses, el | <bdi lang="es-Latn-CU">las casas nuevas</bdi> | **el** + fem + pl | **nuevo** + fem + pl |
+| casas, houses, un | <bdi lang="es-Latn-CU">unas casas nuevas</bdi> | **un** + fem + pl | **nuevo** + fem + pl |
+| casas, houses, este | <bdi lang="es-Latn-CU">estas casas nuevas</bdi> | **este** + fem + pl | **nuevo** + fem + pl |
+| casas, houses, mi | <bdi lang="es-Latn-CU">mis casas nuevas</bdi> | **mi** + fem + pl | **nuevo** + fem + pl |
+
+## What the rules refuse
+
+| | |
+|---|---|
+| ✗ twice Gender (fem, libro) | A feminine article before a masculine noun: the article takes its noun's gender. |
+| ✗ twice Number (sg, libro) | A singular article before a plural noun. |
+| ✗ twice Gender (masc, casa) | A masculine adjective after a feminine noun. |
+| ✗ twice Person (1, 2) | Two subjects marking two persons on one verb: the person is marked twice. |
+
+## Heads found by the merge
+
+A course's tokens may state no head: core `findHeads` finds them by the same merge. A word attaches onto another by a
+relation of its part of speech's `on` only where the two, merged, are what the sentence writes and the head marks a value
+the word decides: its person and number, never one its part of speech brings of itself (a noun's third person). So a
+pronoun subject is found; a determiner or an adjective is not (agreement proves no head), and a sentence that needs one
+states it. Each row is a course sentence's tokens.
+
+| sentence | the words | found | unsettled |
+|---|---|---|---|
+| s.cf01.8: a pronoun before its verb | <bdi lang="es-Latn-CU">él es cubano</bdi> | 1 → 2 nsubj |  |
+| s.cf05.10: a pronoun after its verb, in a Cuban question | <bdi lang="es-Latn-CU">qué tú sabes</bdi> | 2 → 3 nsubj |  |
+
+## Left out
+
+What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
+`phraseVariants`, language.yaml `drop`), and the one merge makes each variant. Spanish is a null-subject language: a
+pronoun subject may be left out wherever its verb's ending says the person (hablo, hablamos), and the course's Cuban
+forms keep it more than most (¿Qué tú quieres?). A noun subject stays. A pronoun with words of its own (yo mismo) stays,
+in every language (core). The course keeps writing the pronoun where it writes it; `nabu variants ../courses/es --write`
+adds the variants to the accept sets.
+
+| phrase | the variants |
+|---|---|
+| <bdi lang="es-Latn-CU">yo hablo</bdi>: yo before its verb: left out | <bdi lang="es-Latn-CU">hablo</bdi> |
+| <bdi lang="es-Latn-CU">qué quieres tú</bdi>: tú after its verb: left out | <bdi lang="es-Latn-CU">qué quieres</bdi> |
+| <bdi lang="es-Latn-CU">ella es</bdi>: ella: left out | <bdi lang="es-Latn-CU">es</bdi> |
+| <bdi lang="es-Latn-CU">el niño habla</bdi>: a noun subject: stays | none |
+| <bdi lang="es-Latn-CU">yo mismo hice</bdi>: yo with mismo of its own: stays | none |

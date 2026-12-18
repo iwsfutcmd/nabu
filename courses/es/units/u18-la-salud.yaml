@@ -393,6 +393,7 @@ sentences:
       reverse: |-
         [Y] ustedes también coman menos azúcar
         [Y] coman menos azúcar ustedes también
+        Y también, coman menos azúcar
   translations:
     en: |-
       And (you|you all|you guys|y'all|you two) (too|as well), eat less sugar.
@@ -442,7 +443,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El tilo está bien, pero usted tiene que tomar sus pastillas.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tilo, lexemes: [{lexeme: tilo, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: usted, lexeme: usted}, {surface: tiene, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: tener-que}, {surface: tomar, lexemes: [{lexeme: tomar, base: true}, {lexeme: inf}]}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas, lexemes: [{lexeme: pastilla, base: true, n: 11}, {lexeme: pl}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tilo, lexemes: [{lexeme: tilo, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: usted, lexeme: usted, n: 6, head: 7, rel: nsubj}, {surface: tiene, lexemes: [{lexeme: tener-que, base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: tener-que}, {surface: tomar, lexemes: [{lexeme: tomar, base: true}, {lexeme: inf}]}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas, lexemes: [{lexeme: pastilla, base: true, n: 11}, {lexeme: pl}]}]
       reverse: El tilo está bien pero [usted] tiene que tomar (sus|las) pastillas
   translations:
     en: |-
@@ -484,7 +485,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo me siento bien, Cachita. No tengo que ir.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}, {surface: Cachita, lexeme: cachita}, {surface: 'No', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}, {surface: Cachita, lexeme: cachita}, {surface: 'No', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}]
       translations:
         en: I feel fine, Cachita. I don't have to go.
   - line:
