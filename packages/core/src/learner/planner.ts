@@ -32,7 +32,7 @@ import { PERFORMANCE_MODEL, predict } from "./performance.ts";
 import { runTest } from "../lesson/adaptive.ts";
 import { placementTest, type PlacementTest } from "./placement.ts";
 import { cardKey, meanRetrievability, parseCardKey, readingSkill, retrievability, sameQuestion, type LearnerState } from "./state.ts";
-import { gateCards } from "./gate.ts";
+import { gateCards, gateNeeds } from "./gate.ts";
 import { PACE, type PaceBand } from "./pacing.ts";
 import { NONE_OFF, skillsAsked } from "./words.ts";
 import { cardCrediting, creditedKeys, dueFacets, sentencesCarrying } from "./due.ts";
@@ -158,6 +158,12 @@ const REVIEW_SESSION_MAX = 15;
  */
 const NEED_GAIN = 0.5;
 /**
+ * Skills that stand between the learner and the gates nearest to opening (`gateNeeds`, issue #160) are worth this
+ * more again, where the plan ends with gates: so the words a gate waits on show their skills first. REVIEW: tuned
+ * only against the simulation (test/gate.test.ts).
+ */
+const GATE_GAIN = 1;
+/**
  * The skills a session has words show (ADR 0101): typing a word met on an earlier day that has not
  * shown it can be produced, and hearing one that has not shown it is heard (where the course's voice
  * may be relied on). These are the hardest cards, which the calibration alone rarely picks, so each
@@ -179,6 +185,7 @@ const SKILL_EASY = 0.65;
  * evidence. Tuned against the simulation (REVIEW on real logs).
  */
 const SKILL_START = 3;
+const NO_PULL: ReadonlySet<string> = new Set();
 /** The skills that are shown by typing: a lexeme produced, a feature value chosen (ADR 0146). */
 const PRODUCED: ReadonlySet<Skill> = new Set<Skill>(["produce", "choose"]);
 
@@ -248,8 +255,9 @@ const reviewSentences = (
   needs: ReadonlySet<string>,
   desired: number,
   count = REVIEW_SENTENCES,
+  pull: ReadonlySet<string> = NO_PULL,
 ): readonly BundleSentence[] => {
-  const worth = (k: string): number => (due.has(k) ? desired - (due.get(k) ?? desired) : 0) + (needs.has(k) ? NEED_GAIN : 0);
+  const worth = (k: string): number => (due.has(k) ? desired - (due.get(k) ?? desired) : 0) + (needs.has(k) ? NEED_GAIN + (pull.has(k) ? GATE_GAIN : 0) : 0);
   // The cards that need review, by their part.
   const byPart = new Map<string, string[]>();
   for (const k of new Set([...due.keys(), ...needs])) {
@@ -394,6 +402,11 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   const needs = request.mode === "mistakes" ? new Set<string>() : skillNeeds(course, state, options.today ?? now.slice(0, 10), facetsOff);
   // What the session wants typed: a lexeme to produce, a feature value to choose.
   const focus = new Set([...needs].flatMap((k) => (PRODUCED.has(parseCardKey(k).skill) ? [parseCardKey(k).part] : [])));
+  // Of those, the skills the gates nearest to opening wait on (issue #160), where the plan ends with gates.
+  const pull: ReadonlySet<string> =
+    options.gates === true && (request.mode === "lesson" || request.mode === "review")
+      ? new Set([...gateNeeds(course, state, { today: options.today ?? now.slice(0, 10), band: options.pace, facetsOff })].filter((k) => needs.has(k)))
+      : NO_PULL;
   /** How well a part is known on the reading side: a lexeme recognized, a feature value read off. */
   const recall = (part: string): number => retrievability(state, part, readingSkill(part), orthography, now);
 
@@ -440,7 +453,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     // Interleave: the earlier sentences that need review most (ADR 0097), marked as review.
     const lessons = lessonNodes(course);
     const past = lessons.slice(0, lessons.indexOf(found)).flatMap((n) => sentencesOf(course, n.unit, n.node));
-    const picked = reviewSentences(past, seen, due, needs, desired);
+    const picked = reviewSentences(past, seen, due, needs, desired, REVIEW_SENTENCES, pull);
     const earlier = [...picked, ...wellKnownSentences(past, picked, seen, recall)];
     for (const s of earlier) reviewItems.add(s.id);
     // Earlier words to be heard (ADR 0101): a word's own clip is the gentlest way to show it.
@@ -455,10 +468,10 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     // How much each part needs review: how far its due cards have fallen, and the skills it lacks.
     const worth = new Map<string, number>();
     for (const [k, r] of due) worth.set(parseCardKey(k).part, (worth.get(parseCardKey(k).part) ?? 0) + (desired - r));
-    for (const k of needs) worth.set(parseCardKey(k).part, (worth.get(parseCardKey(k).part) ?? 0) + NEED_GAIN);
+    for (const k of needs) worth.set(parseCardKey(k).part, (worth.get(parseCardKey(k).part) ?? 0) + NEED_GAIN + (pull.has(k) ? GATE_GAIN : 0));
     size = options.size ?? Math.max(REVIEW_SESSION_MIN, Math.min(REVIEW_SESSION_MAX, worth.size));
     const neediest = new Set([...worth].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 3 * size).map(([part]) => part));
-    const picked = reviewSentences(studied, seen, due, needs, desired, 2 * size);
+    const picked = reviewSentences(studied, seen, due, needs, desired, 2 * size, pull);
     const sentences = [...picked, ...wellKnownSentences(studied, picked, seen, recall)];
     // Due cards have the highest gain; the well-known sentences are what the calibration can pick
     // to keep the session near the target success rate.
@@ -509,7 +522,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       const fresh = targets.has(part) ? (facet === "produce" ? 0.5 : 1) : 0.5;
       const base = state.cards[k] === undefined ? fresh : due.has(k) ? 0.6 + (desired - (due.get(k) ?? 0)) : 0.15;
       // A skill the word has yet to show (ADR 0101) is worth more, once a session.
-      return covered.has(k) ? base * 0.3 : base + (needs.has(k) ? NEED_GAIN : 0);
+      return covered.has(k) ? base * 0.3 : base + (needs.has(k) ? NEED_GAIN + (pull.has(k) ? GATE_GAIN : 0) : 0);
     });
     return parts.length === 0 ? 0 : parts.reduce((a, b) => a + b, 0) / parts.length;
   };
