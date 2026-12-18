@@ -7378,6 +7378,10 @@ export interface WordJoin {
    * What is written at the end of the word before.
    */
   readonly insert: string;
+  /**
+   * The insert binds the two words into one written unit: no word mark or space follows it (hbo's maqaf). Default false: the word mark follows it (jv's ZWNJ).
+   */
+  readonly bound?: boolean;
 }
 /**
  * A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).

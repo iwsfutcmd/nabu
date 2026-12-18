@@ -143,7 +143,8 @@
       "properties": {
         "before": { "description": "A regular expression the word before must match (searched: anchor it with $).", "type": "string", "minLength": 1 },
         "after": { "description": "A regular expression the next word must match (searched: anchor it with ^).", "type": "string", "minLength": 1 },
-        "insert": { "description": "What is written at the end of the word before.", "type": "string", "minLength": 1 }
+        "insert": { "description": "What is written at the end of the word before.", "type": "string", "minLength": 1 },
+        "bound": { "description": "The insert binds the two words into one written unit: no word mark or space follows it (hbo's maqaf). Default false: the word mark follows it (jv's ZWNJ).", "type": "boolean" }
       }
     },
     "Policy": {

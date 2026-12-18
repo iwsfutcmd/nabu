@@ -243,6 +243,36 @@ sentences:
   provenance:
     author: llm:claude@hbo-closed-first-v1
     status: draft
+- id: s.cv06.16
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַדְמַת הַמֶּלֶךְ טוֹבָה׃
+      tokens: [{surface: אַדְמַת, lexemes: [{lexeme: adamah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾaḏmaṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: |-
+        אדמת המלך טובה
+        טובה אדמת המלך
+  translations:
+    en: The (king's land|land of the king) is good.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv06.17
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֹמַר אֶל־הַמֶּלֶךְ׃
+      tokens: [{surface: אֹמַר, lexemes: [{lexeme: impf-1cs, surface: אֹ}, {lexeme: amar, surface: מַר, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾōmar}}, {surface: אֶל, lexeme: el, readings: {
+            tiberian: ʾel-}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        (אמר|אומר) אל המלך
+        (אני|אנכי|אנוכי) (אמר|אומר) אל המלך
+  translations:
+    en: I will say to the king.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
 stories:
 - id: hbo.story.cv06
   node: hbo.cv06.story

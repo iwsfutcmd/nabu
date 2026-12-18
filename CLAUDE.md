@@ -552,7 +552,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   words of each track's lessons; where a track has only two words for it, lessons write one and gates ask the other.
 - One builder: `nabu gates build ../courses/<id> <specs> [--write] [--at node]` (nabu/gate_builder.py docstring has the
   spec format); `nabu gates unwrite`. Specs stay in the library. Marks and spacing between words are the profile's
-  `writing` (`space`, `capitalise`; REVIEW); an orthography with no `spell` takes a word only as the course writes it;
+  `writing` (`space`, `capitalise`, `joins`: `bound` for hbo's maqaf; REVIEW); an orthography with no `spell` takes a word only as the course writes it;
   a ruby layer with no `answer` is spelled in the orthography of its `lang`. A bound lexeme or rule whose every host is
   closed-class is those lexemes' own.
 - Core: `gateSentences`, `makeGate`, `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections). The

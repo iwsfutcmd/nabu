@@ -239,6 +239,121 @@ sentences:
   provenance:
     author: llm:claude@hbo-closed-first-v1
     status: draft
+- id: s.cv03.16
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעֲבָדִים בַּבַּיִת׃
+      tokens: [{surface: הָעֲבָדִים, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: eved, surface: עֲבָדִ, base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: hāʿăḇāḏîm}}, {surface: בַּבַּיִת,
+          lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
+      reverse: |-
+        העבדים בבית
+        בבית העבדים
+  translations:
+    en: The servants are in the house.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv03.17
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַמְּלָכִים יֹשְׁבִים בָּעִיר׃
+      tokens: [{surface: הַמְּלָכִים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מְּלָכִ, base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: hamməlāḵîm}}, {surface: יֹשְׁבִים,
+          lexemes: [{lexeme: yashav, base: true}, {lexeme: ptc}, {lexeme: mp}], readings: {tiberian: yōšəḇîm}}, {surface: בָּעִיר, lexemes: [{lexeme: be, surface: בָּ}, {lexeme: ha, surface: ''}, {lexeme: ir,
+              surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bāʿîr}}]
+      reverse: |-
+        המלכים (ישבים|יושבים) בעיר
+        (ישבים|יושבים) המלכים בעיר
+  translations:
+    en: The kings are (sitting|living) in the city.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv03.18
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: עַבְדּוֹ בַּבַּיִת׃
+      tokens: [{surface: עַבְדּוֹ, lexemes: [{lexeme: eved, surface: עַבְדּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʿaḇdô}}, {surface: בַּבַּיִת, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
+      reverse: |-
+        עבדו בבית
+        בבית עבדו
+  translations:
+    en: His servant is in the house.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv03.19
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: וָאֶשְׁמַע אֶת־קוֹל הַמֶּלֶךְ׃
+      tokens: [{surface: וָאֶשְׁמַע, lexemes: [{lexeme: wayyiqtol, surface: וָ}, {lexeme: impf-1cs, surface: אֶ}, {lexeme: shama, surface: שְׁמַע, base: true}], readings: {tiberian: wāʾešmaʿ}}, {surface: אֶת,
+          lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        ואשמע את קול המלך
+        שמעתי את קול המלך
+        (אני|אנכי|אנוכי) שמעתי את קול המלך
+        ו(אני|אנכי|אנוכי) שמעתי את קול המלך
+  translations:
+    en: And I heard the (king's voice|voice of the king).
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv03.20
+  node: hbo.cv03.people
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמַעַתְּ אֶת־קוֹל הַמֶּלֶךְ׃
+      tokens: [{surface: שָׁמַעַתְּ, lexemes: [{lexeme: shama, surface: שָׁמַעַ, base: true}, {lexeme: qatal}, {lexeme: perf-2fs, surface: תְּ}], readings: {tiberian: šāmáʿatt}}, {surface: אֶת, lexeme: et,
+          readings: {tiberian: ʾeṯ-}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        שמעת את קול המלך
+        את שמעת את קול המלך
+  translations:
+    en: You heard the (king's voice|voice of the king).
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv03.21
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: עַבְדֵי הַמֶּלֶךְ בָּעִיר׃
+      tokens: [{surface: עַבְדֵי, lexemes: [{lexeme: eved, surface: עַבְדֵ, base: true}, {lexeme: pl, surface: י}, {lexeme: cons}], readings: {tiberian: ʿaḇḏê}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: בָּעִיר, lexemes: [{lexeme: be, surface: בָּ}, {lexeme: ha, surface: ''},
+            {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bāʿîr}}]
+      reverse: |-
+        עבדי המלך בעיר
+        בעיר עבדי המלך
+  translations:
+    en: The (king's servants|servants of the king) are in the city.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv03.22
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַלְאַךְ אֱלֹהִים בַּשָּׂדֶה׃
+      tokens: [{surface: מַלְאַךְ, lexemes: [{lexeme: malakh, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: malʾaḵ}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}],
+          readings: {tiberian: ʾĕlōhîm}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {
+            tiberian: baśśāḏeh}}]
+      reverse: |-
+        מלאך (אלהים|אלוהים) בשדה
+        בשדה מלאך (אלהים|אלוהים)
+  translations:
+    en: (The angel|The messenger) of God is in the field.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
 stories:
 - id: hbo.story.cv03
   node: hbo.cv03.story

@@ -362,6 +362,21 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - Write the accept sets by hand afterwards in the course's style (`[Yo]`, `(Nosotros|Nosotras)`, the ir a future):
   the builder's reverse is only the wordings the spec lists.
 
+**R, hbo (#63, 2026-12-18).** Names and branches in an hour; sentences the rest. 41 lines: main 59 → 54, closed-first
+82 → 62 (class-chosen 5, 23).
+- The gate builder could not write hbo: it spelled words without their points and wrote `.` and a space after אֶת.
+  A course whose text carries its vowel marks (a vocalization layer that spells, no vocalization file) now gets its
+  words pointed and its reverse sets plain; `writing.joins` takes `bound: true` (schema, codegen) for a join that ties
+  two words with no space, outside both tokens (hbo's maqaf). Tests in tests/test_gate_builder.py.
+- Write a spec's prefixes after their base (`sadeh+sg+be+ha`, never `be+ha+sadeh+sg`): the token comes out the same,
+  but the plain spelling of the reverse set read the article's he (הבשדה).
+- The builder gives hbo no readings: the session's script filled them from nabu.audio.pointing, whose stress by
+  rule is often wrong (-ēhem, segolate-like -énâ, weqatal's -tî): read each one. A token copied from a maqaf-bound
+  place keeps its "-" (`reading.bound` names it).
+- Read every form: the rules still give some wrong (listed in docs/rules/hbo.md); such a line is dropped, never the
+  rule bent. Most of what is left is one word by nature (מָה, הִנֵּה, אֶת's and מִן's own allomorphs, the qere, the
+  pausal forms) or a suffix allomorph whose second host the course has not taught.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
