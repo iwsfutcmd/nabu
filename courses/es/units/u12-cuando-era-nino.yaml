@@ -124,7 +124,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Dónde tú vivías cuando eras niño?
-      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: vivías, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: cuando, lexeme: cuando}, {surface: eras, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú, n: 2, head: 3, rel: nsubj}, {surface: vivías, lexemes: [{lexeme: vivir, base: true, n: 3}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: cuando, lexeme: cuando}, {surface: eras, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         (Dónde tú vivías|Dónde vivías [tú]) cuando (eras|tú eras) (niño|chiquito|pequeño)
         ¿Tú dónde vivías cuando eras niño?
@@ -331,7 +331,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú empinabas papalote cuando eras niño?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: empinabas, lexemes: [{lexeme: empinar, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: papalote, lexemes: [{lexeme: papalote, base: true}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: eras, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Tú, lexeme: tú, n: 1, head: 2, rel: nsubj}, {surface: empinabas, lexemes: [{lexeme: empinar, base: true, n: 2}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: papalote, lexemes: [{lexeme: papalote, base: true}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: eras, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         (Tú empinabas|Empinabas [tú]) (papalote|papalotes) cuando (eras|tú eras) (niño|chiquito|pequeño)
         ¿Tú volabas papalotes cuando eras niño?
@@ -563,7 +563,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Los domingos íbamos al río y nos bañábamos.
-          tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: pl}]}, {surface: íbamos, lexemes: [{lexeme: ir, base: true}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: al, lexeme: al, n: 4, head: 5, rel: case}, {surface: río, lexemes: [{lexeme: río, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: bañábamos, lexemes: [{lexeme: bañarse, base: true}, {lexeme: impf}, {lexeme: 1pl}]}]
+          tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: pl}]}, {surface: íbamos, lexemes: [{lexeme: ir, base: true}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: al, lexeme: al, n: 4, head: 5, rel: case}, {surface: río, lexemes: [{lexeme: río, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: nos, lexeme: nos, feats: {Number: Plur}, n: 7, head: 8, rel: 'expl:pv'}, {surface: bañábamos, lexemes: [{lexeme: bañarse, base: true, n: 8}, {lexeme: impf}, {lexeme: 1pl}]}]
       translations:
         en: On Sundays we went to the river and swam.
   - line:

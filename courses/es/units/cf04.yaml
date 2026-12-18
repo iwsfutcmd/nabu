@@ -72,7 +72,9 @@ sentences:
       text: Ella habla español y inglés.
       tokens: [{surface: Ella, lexeme: ella}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]},
         {surface: y, lexeme: y}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
-      reverse: Ella habla español y inglés
+      reverse: |-
+        Ella habla español y inglés
+        habla español y inglés
   translations:
     en: She speaks Spanish and English.
   provenance:
@@ -98,7 +100,9 @@ sentences:
       text: Ellos hablan inglés.
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: hablan, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: inglés, lexemes: [{lexeme: inglés,
               base: true}, {lexeme: sg}]}]
-      reverse: Ellos hablan inglés
+      reverse: |-
+        Ellos hablan inglés
+        hablan inglés
   translations:
     en: They speak English.
   provenance:
@@ -117,6 +121,7 @@ sentences:
       reverse: |-
         Usted habla español
         Habla usted español
+        ¿habla español
   translations:
     en: Do you speak Spanish?
   provenance:
@@ -266,7 +271,9 @@ sentences:
       text: Ella habla inglés, pero yo no.
       tokens: [{surface: Ella, lexeme: ella}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]},
         {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}]
-      reverse: Ella habla inglés pero yo no
+      reverse: |-
+        Ella habla inglés pero yo no
+        habla inglés, pero yo no
   translations:
     en: |-
       She speaks English, but I don't.
@@ -337,9 +344,10 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos trabajan y estudian.
-      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: trabajan, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: y, lexeme: y}, {surface: estudian,
-          lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
-      reverse: Ellos trabajan y estudian
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}, n: 1, head: 2, rel: nsubj}, {surface: trabajan, lexemes: [{lexeme: trabajar, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: y, lexeme: y}, {surface: estudian, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: |-
+        Ellos trabajan y estudian
+        trabajan y estudian
   translations:
     en: |-
       They work and study.
@@ -356,9 +364,11 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Usted trabaja o estudia?
-      tokens: [{surface: Usted, lexeme: usted}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o}, {surface: estudia, lexemes: [{lexeme: estudiar,
+      tokens: [{surface: Usted, lexeme: usted, n: 1, head: 2, rel: nsubj}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o}, {surface: estudia, lexemes: [{lexeme: estudiar,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
-      reverse: Usted trabaja o estudia
+      reverse: |-
+        Usted trabaja o estudia
+        ¿trabaja o estudia
   translations:
     en: |-
       Do you work or study?
@@ -371,8 +381,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi hermano no trabaja, estudia.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: 'no',
-          lexeme: 'no'}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Mi hermano no trabaja estudia
   translations:
     en: |-

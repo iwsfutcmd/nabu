@@ -51,7 +51,7 @@ import yaml
 from nabu import yamlio
 from nabu.compose import lexeme_key
 from nabu.forms import language_args
-from nabu.lexicon import LEXEME
+from nabu.lexicon import LEXEME, Language
 from nabu.paradigms import is_zero
 from nabu.schemes import schemes
 from nabu.yamlio import Flow, FlowList
@@ -60,7 +60,6 @@ if TYPE_CHECKING:
     from nabu.atoms import Report
     from nabu.compiler.build import Compiled
     from nabu.corecli import CoreCli
-    from nabu.lexicon import Language
     from nabu.schema.models import OrthographyProfile
 
 MAIN = "main"
@@ -266,6 +265,15 @@ def joined(profile: OrthographyProfile, before: str, after: str) -> str | None:
     return None
 
 
+def bound(profile: OrthographyProfile, tail: str) -> bool:
+    """Whether a join written at a word's end binds it to the next with no word mark between
+    (`bound`: hbo's maqaf)."""
+    writing = profile.writing
+    return bool(tail) and any(
+        j.insert == tail and j.bound for j in (writing.joins or [] if writing is not None else [])
+    )
+
+
 def trailing_joins(profile: OrthographyProfile) -> str:
     """The characters `writing` may put at a word's end (taken off a word copied from the
     course, whose next word was another)."""
@@ -296,6 +304,7 @@ def assemble(
     out: list[str] = []
     caps: list[bool] = []
     tails: list[str] = []
+    binds: list[str] = []
     openings: list[str] = []
     closings: list[str] = []
     opens = True
@@ -322,6 +331,12 @@ def assemble(
                 tail = join or ""
             elif not w.closing and not words[i + 1].opening:
                 tail = joined(profile, s, surfaces[i + 1]) or ""
+        if bound(profile, tail):
+            # A join that binds the words (hbo's maqaf) stands between them, outside both tokens.
+            binds.append(tail)
+            tail = ""
+        else:
+            binds.append("")
         tails.append(tail)
         out.append(s + tail)
         opens = any(m in STOPS for m in w.closing)
@@ -329,9 +344,22 @@ def assemble(
     text = ""
     for i, s in enumerate(out):
         if i:
-            text += space(profile) if closings[i - 1] or openings[i] else mark
+            if closings[i - 1] or openings[i]:
+                text += space(profile)
+            else:
+                text += binds[i - 1] or mark
         text += openings[i] + s + closings[i]
     return Written(text, out, caps, tails)
+
+
+def reversed_line(
+    profile: OrthographyProfile, orth: str, words: Sequence[Word], tokens: Sequence[Token]
+) -> str:
+    """A wording as a reverse set writes it: where the course's text carries its vowel marks
+    (hbo), each word without them."""
+    return assemble(
+        profile, words, [t.plain.get(orth) or str(t.by_orth[orth]["surface"]) for t in tokens]
+    ).text
 
 
 def unpunctuated(text: str) -> str:
@@ -359,6 +387,14 @@ class Token:
     lexemes: list[str]
     #: Orthography → whether the token was copied from the course.
     copied: dict[str, bool]
+    #: Orthography → the word without its vowel marks, where the course's text carries them
+    #: (hbo): what its reverse sets write.
+    plain: dict[str, str] = field(default_factory=lambda: {})
+    #: Orthography → the word as core spells it (where it spells it): which of the course's
+    #: spellings a copy keeps where the course writes the lexemes more than one way.
+    spelled: dict[str, str] = field(default_factory=lambda: {})
+    #: The (orthography, lexeme key) the copy was looked up by.
+    key: tuple[str, ...] = ()
 
 
 @dataclass
@@ -375,6 +411,11 @@ class Course:
     known: dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]]
     #: Orthographies whose reverse sets keep a sentence's final mark, as most of the course's do.
     keeps_marks: set[str] = field(default_factory=lambda: set())
+    #: Beside `known`, in its order: the surface of the word after each token in its sentence
+    #: (None at a sentence's end), which says which spelling a variant takes there (sk z, zo).
+    following: dict[tuple[str, tuple[str, ...]], list[str | None]] = field(
+        default_factory=lambda: {}
+    )
 
 
 def unit_files(path: Path) -> list[tuple[str, Path]]:
@@ -392,6 +433,7 @@ def read_course(
     files: dict[str, Path] = {}
     tracks: dict[str, str] = {}
     known: dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]] = {}
+    following: dict[tuple[str, tuple[str, ...]], list[str | None]] = {}
     marks: dict[str, Counter[bool]] = {}
     orths = list(compiled.orthographies)
     for track, f in unit_files(path):
@@ -406,7 +448,8 @@ def read_course(
                 reverse = str((form or {}).get("reverse") or "").split("\n", 1)[0]
                 if text and unicodedata.category(text[-1]).startswith("P") and reverse:
                     marks.setdefault(orth, Counter())[reverse.endswith(text[-1])] += 1
-                for t in cast(list[dict[str, Any]], (form or {}).get("tokens") or []):
+                tokens = cast(list[dict[str, Any]], (form or {}).get("tokens") or [])
+                for i, t in enumerate(tokens):
                     written = t.get("lexemes") or (
                         [{"lexeme": t["lexeme"], "feats": t.get("feats")}]
                         if t.get("lexeme")
@@ -424,9 +467,18 @@ def read_course(
                         ]
                     )
                     known.setdefault((orth, key), []).append(t)
+                    after = next(
+                        (
+                            str(n["surface"])
+                            for n in tokens[i + 1 :]
+                            if n.get("lexeme") or n.get("lexemes")
+                        ),
+                        None,
+                    )
+                    following.setdefault((orth, key), []).append(after)
     support = profiles[compiled.support[0]].lang.split("-")[0] if compiled.support else "en"
     keeps = {o for o, c in marks.items() if c[True] > c[False]}
-    return Course(path, files, tracks, orths, support, known, keeps)
+    return Course(path, files, tracks, orths, support, known, keeps, following)
 
 
 class Words:
@@ -498,6 +550,17 @@ class Words:
                 )["spelling"]
             )
         return self._spelled[key]
+
+    def marks_written(self, orth: str) -> str | None:
+        """The vocalization layer a course writes in its text, where it does: a layer that
+        spells (`spell`) in a course with no vocalization file (hbo writes its points; fa and apc
+        keep a vocalization file and write the plain spelling)."""
+        if (self.course.path / "vocalization.yaml").is_file():
+            return None
+        for layer in self.profiles[orth].annotations or []:
+            if layer.kind == "vocalization" and layer.spell is not None:
+                return str(layer.id)
+        return None
 
     def vocalized(self, orth: str, form: str, spelled: str) -> str | None:
         """The word with its vowel marks, as the orthography's vocalization layer spells its
@@ -642,10 +705,12 @@ class Words:
         ]
         if "form" not in r:
             return None, problems or [f"{_name(w)}: no form"]
-        form = str(r["form"])
+        form = self._phrase_word(lx, str(r["form"]))
         key = lexeme_key(lx)
         by_orth: dict[str, dict[str, Any]] = {}
         copied: dict[str, bool] = {}
+        plain: dict[str, str] = {}
+        core: dict[str, str] = {}
         for orth in self.course.orthographies:
             known = self.course.known.get((orth, key))
             if self.profiles[orth].spell is None:
@@ -661,6 +726,12 @@ class Words:
                 by_orth[orth], copied[orth] = t, True
                 continue
             spelled = self.spell(orth, form)
+            layer = self.marks_written(orth)
+            if layer is not None:
+                # The text carries the marks: the word is written with them, its reverse without.
+                plain[orth] = spelled
+                spelled = self.spell(orth, form, layer)
+            core[orth] = spelled
             if known:
                 # As the course writes it, in the case core spells it (a sentence's first word is
                 # capitalised by the sentence) and without a join its next word gave it there.
@@ -703,7 +774,67 @@ class Words:
             if marked is not None:
                 t["vocalized"] = marked
             by_orth[orth], copied[orth] = t, False
-        return Token(by_orth, atoms, [str(x["lexeme"]) for x in lx], copied), problems
+        lexemes = [str(x["lexeme"]) for x in lx]
+        return Token(by_orth, atoms, lexemes, copied, plain, core, key), problems
+
+    def _phrase_word(self, lx: list[dict[str, Any]], form: str) -> str:
+        """A phrase lexeme's token is one word of it (ADR 0170; issue #233): of the phrase core
+        realises (sk sadni+te si), the one word that differs from its citation (sadnú+ť si), whose
+        other words the sentence writes as words of their own. Else the form as it is."""
+        base = next((x for x in lx if x.get("base")), lx[0] if len(lx) == 1 else None)
+        entry = None if base is None else self.lang.get(str(base["lexeme"]))
+        if entry is None or not Language.is_phrase(entry) or " " not in form:
+            return form
+        ok, r = self.cli.try_result(
+            "realise-token",
+            **self.args,
+            lexemes=[{"lexeme": str(base["lexeme"]) if base else "", "base": True}],
+            spellings=False,
+        )
+        r = cast(dict[str, Any], r) if ok else {}
+        if "value" in r and r.get("ok"):
+            r = cast(dict[str, Any], r["value"])
+        cited = str(r.get("form") or "").split(" ")
+        words = form.split(" ")
+        if len(cited) != len(words):
+            return form
+        changed = [w for w, c in zip(words, cited, strict=True) if w != c]
+        return changed[0] if len(changed) == 1 else form
+
+    def in_context(self, tokens: list[Token]) -> None:
+        """Each copied word the course writes more than one way (sk z, zo; v, vo) given the
+        spelling the course writes before a word that starts as this one's next word does, else
+        the one core spells (issue #233: never zo obchodu because the course first wrote zo
+        Žiliny). In place."""
+        for i, t in enumerate(tokens):
+            nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+            for orth, was in t.by_orth.items():
+                if not t.copied.get(orth):
+                    continue
+                known = self.course.known.get((orth, t.key)) or []
+                after = self.course.following.get((orth, t.key)) or []
+
+                def low(x: str) -> str:
+                    return x.casefold()
+
+                if len({low(str(k["surface"])) for k in known}) < 2:
+                    continue
+                cased = [
+                    (k, a)
+                    for k, a in zip(known, after, strict=True)
+                    if (str(k["surface"])[:1] != low(str(k["surface"])[:1]))
+                    == (str(was["surface"])[:1] != low(str(was["surface"])[:1]))
+                ]
+                start = None if nxt is None else str(nxt.by_orth[orth]["surface"])[:1]
+                pick = next((k for k, a in cased if start and a and low(a[:1]) == low(start)), None)
+                if pick is None:
+                    spelled = low(t.spelled.get(orth, ""))
+                    pick = next((k for k, _ in cased if low(str(k["surface"])) == spelled), None)
+                if pick is None or low(str(pick["surface"])) == low(str(was["surface"])):
+                    continue
+                c = copy.deepcopy(pick)
+                _strip(c, trailing_joins(self.profiles[orth]))
+                t.by_orth[orth] = c
 
 
 def _name(w: Word) -> str:
@@ -851,6 +982,7 @@ def build(
             problems += p
             if t is not None:
                 tokens.append(t)
+        words.in_context(tokens)
         others: list[list[Token]] = []
         for wording in spec.others:
             ts: list[Token] = []
@@ -859,6 +991,7 @@ def build(
                 problems += p
                 if t is not None:
                     ts.append(t)
+            words.in_context(ts)
             others.append(ts)
         if problems:
             refused.append((spec, problems))
@@ -943,10 +1076,11 @@ def build(
                 )
             )
             keep = orth in course.keeps_marks
-            reverse = [written.text if keep else unpunctuated(written.text)]
+            first = reversed_line(profile, orth, spec.words, tokens)
+            reverse = [first if keep else unpunctuated(first)]
             for wording, ts in zip(spec.others, others, strict=True):
-                alt = assemble(profile, wording, [str(t.by_orth[orth]["surface"]) for t in ts])
-                line = alt.text if keep else unpunctuated(alt.text)
+                alt = reversed_line(profile, orth, wording, ts)
+                line = alt if keep else unpunctuated(alt)
                 if line not in reverse:
                     reverse.append(line)
             forms[orth] = {"text": written.text, "tokens": toks, "reverse": "\n".join(reverse)}

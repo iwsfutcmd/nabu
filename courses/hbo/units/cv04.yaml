@@ -242,6 +242,21 @@ sentences:
   provenance:
     author: llm:claude@hbo-closed-first-v1
     status: draft
+- id: s.cv04.16
+  node: hbo.cv04.give
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַגְּמַלִּים בַּשָּׂדֶה׃
+      tokens: [{surface: הַגְּמַלִּים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gamal, surface: גְּמַלִּים, base: true}, {lexeme: pl}], readings: {tiberian: haggəmallîm}}, {surface: בַּשָּׂדֶה, lexemes: [
+            {lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: |-
+        הגמלים בשדה
+        בשדה הגמלים
+  translations:
+    en: The camels are in the field.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
 stories:
 - id: hbo.story.cv04
   node: hbo.cv04.story

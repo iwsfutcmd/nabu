@@ -269,3 +269,33 @@ sentences:
   provenance:
     author: llm:claude@hbo-closed-first-v1
     status: draft
+- id: s.cf11.16
+  node: hbo.cf11.pairs
+  forms:
+    hbo-Hebr/tiberian:
+      text: בֵּיתוֹ גָּדוֹל׃
+      tokens: [{surface: בֵּיתוֹ, lexemes: [{lexeme: bayit, surface: בֵּית, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: bêṯô}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        ביתו גדול
+        גדול ביתו
+  translations:
+    en: His house is (big|great).
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cf11.17
+  node: hbo.cf11.pairs
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲכַבֵּד אֶת־אָבִי׃
+      tokens: [{surface: אֲכַבֵּד, lexemes: [{lexeme: impf-1cs, surface: אֲ}, {lexeme: kibbed, surface: כַבֵּד, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾăḵabbēḏ}}, {surface: אֶת, lexeme: et,
+          readings: {tiberian: ʾeṯ-}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
+      reverse: |-
+        אכבד את אבי
+        (אני|אנכי|אנוכי) אכבד את אבי
+  translations:
+    en: I will honour my father.
+  provenance:
+    author: llm:claude@hbo-atoms-v1
+    status: draft

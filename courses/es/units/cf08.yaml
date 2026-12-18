@@ -51,6 +51,7 @@ sentences:
       reverse: |-
         Cuándo viene ella
         Cuándo ella viene
+        ¿Cuándo viene
   translations:
     en: |-
       When is she coming?
@@ -223,7 +224,10 @@ sentences:
       text: Yo sé que ella vive aquí.
       tokens: [{surface: Yo, lexeme: yo}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella}, {surface: vive,
           lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
-      reverse: '[Yo] sé que ella vive aquí'
+      reverse: |-
+        [Yo] sé que ella vive aquí
+        Yo sé que vive aquí
+        sé que vive aquí
   translations:
     en: |-
       I know that she lives here.
@@ -268,7 +272,11 @@ sentences:
       text: Mientras ella trabaja, yo estudio.
       tokens: [{surface: Mientras, lexeme: mientras}, {surface: ella, lexeme: ella}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: yo, lexeme: yo},
         {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
-      reverse: Mientras ella trabaja yo estudio
+      reverse: |-
+        Mientras ella trabaja yo estudio
+        Mientras ella trabaja, estudio
+        Mientras trabaja, yo estudio
+        Mientras trabaja, estudio
   translations:
     en: |-
       While she works, I study.
@@ -314,7 +322,9 @@ sentences:
       text: Ella es más alta que yo.
       tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: alta, lexemes: [{lexeme: alto, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: yo, lexeme: yo}]
-      reverse: Ella es más alta que yo
+      reverse: |-
+        Ella es más alta que yo
+        es más alta que yo
   translations:
     en: |-
       She is taller than me.
@@ -330,7 +340,9 @@ sentences:
       text: Él habla como un cubano.
       tokens: [{surface: Él, lexeme: él}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: como, lexeme: como.like}, {surface: un, lexemes: [{lexeme: un,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
-      reverse: Él habla como un cubano
+      reverse: |-
+        Él habla como un cubano
+        habla como un cubano
   translations:
     en: |-
       He talks like a Cuban.

@@ -1597,12 +1597,12 @@ lexemes:
   - {form: l, before: {startsIn: '[ao]'}}  # REVIEW: l- before its gender's ending (la, los, las); el where none is written
 - id: lexeme:ella
   pos: PRON
-  feats: {Gender: Fem, Number: Sing, PronType: Prs}
+  feats: {Gender: Fem, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: she; her}
   form: ella
 - id: lexeme:ellos
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '3', PronType: Prs}
   gloss: {en: they}
   notes: {en: Ellas if they are all women.}
   form: ellos
@@ -3007,7 +3007,7 @@ lexemes:
   form: nos
 - id: lexeme:nosotros
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: we}
   notes: {en: 'Nosotras if the group is all women. Usually left out: somos, tenemos.'}
   form: nosotros
@@ -4392,7 +4392,7 @@ lexemes:
   form: tío
 - id: lexeme:tú
   pos: PRON
-  feats: {Number: Sing, PronType: Prs}
+  feats: {Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: you (familiar)}
   notes: {en: 'Cubans say tú to friends, family and most people their age, and keep it before the verb in questions: ¿Cómo tú estás? Tu without the accent means your. After a preposition it is ti, never with an accent, though many write tí (para ti, a ti), and with con it is contigo, never con ti.'}
   form: tú
@@ -4424,13 +4424,13 @@ lexemes:
   form: uno
 - id: lexeme:usted
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: you (polite)}
   notes: {en: 'For elders, strangers and formal settings. Its verb is like él''s: usted está. Cuba has no vosotros: you all is ustedes.'}
   form: usted
 - id: lexeme:ustedes
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '3', PronType: Prs}
   gloss: {en: you (plural)}
   notes: {en: 'Cuba, like all of Latin America, has no vosotros: ustedes is you all, for family and strangers alike. Its verb is like ellos'': ustedes son.'}
   form: ustedes
@@ -4651,7 +4651,7 @@ lexemes:
   form: Yasiel
 - id: lexeme:yo
   pos: PRON
-  feats: {Number: Sing, PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: I; me}
   notes: {en: 'Spanish often leaves it out (soy Daniel); Cubans say it more than most. After a preposition it is mí, with its accent (para mí, a mí me gusta: mi without one is my), and with con it is conmigo, never con mí.'}
   form: yo
@@ -4693,7 +4693,7 @@ lexemes:
   form: árbol
 - id: lexeme:él
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: he; him}
   notes: {en: With its accent. El without one means the.}
   form: él

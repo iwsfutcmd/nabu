@@ -52,6 +52,7 @@ sentences:
       reverse: |-
         मी काल पुण्याला गेलो.
         काल मी पुण्याला गेलो.
+        काल पुण्याला गेलो.
   translations:
     en: I went to Pune yesterday.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -79,6 +80,7 @@ sentences:
       reverse: |-
         आम्ही बाजारात गेलो.
         आपण बाजारात गेलो.
+        बाजारात गेलो.
   translations:
     en: We went to the market.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -162,6 +164,7 @@ sentences:
       reverse: |-
         मी सकाळी आले.
         सकाळी मी आले.
+        सकाळी आले.
   translations:
     en: I came in the morning.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -220,6 +223,7 @@ sentences:
       reverse: |-
         काल मी घरी होते.
         मी काल घरी होते.
+        काल घरी होते.
   translations:
     en: (Yesterday I was|I was) [at] home(| yesterday).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -244,6 +248,7 @@ sentences:
       reverse: |-
         आम्ही तिथे होतो.
         आपण तिथे होतो.
+        तिथे होतो.
   translations:
     en: We were there.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -301,6 +306,7 @@ sentences:
       reverse: |-
         मी सकाळी लवकर उठले.
         सकाळी मी लवकर उठले.
+        सकाळी लवकर उठले.
   translations:
     en: I (got up|woke up) early [in the morning].
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -355,6 +361,7 @@ sentences:
         आम्ही काल उशिरा झोपलो.
         आपण काल उशिरा झोपलो.
         काल आम्ही उशिरा झोपलो.
+        काल उशिरा झोपलो.
   translations:
     en: We (went to bed|slept|went to sleep) late (yesterday|last night).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -407,6 +414,7 @@ sentences:
       reverse: |-
         आम्ही समुद्राजवळ गेलो.
         आपण समुद्राजवळ गेलो.
+        समुद्राजवळ गेलो.
   translations:
     en: We went (near|close to) the (sea|ocean).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -420,6 +428,7 @@ sentences:
       reverse: |-
         पावसात आम्ही घरी थांबलो.
         पावसात आपण घरी थांबलो.
+        पावसात घरी थांबलो.
   translations:
     en: (In the rain|Because of the rain) we stayed [at] home.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -477,7 +486,9 @@ sentences:
       text: मी उशिरा आलो.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {marathi-transcription: uśirā}}, {surface: आलो, lexemes: [
             {lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: ālo}}]
-      reverse: मी उशिरा आलो.
+      reverse: |-
+        मी उशिरा आलो.
+        उशिरा आलो.
   translations:
     en: I (came|was) late.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -604,8 +615,8 @@ stories:
       forms:
         mr-Deva/standard:
           text: मी आजारी होते. मी घरी होते.
-          tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: होते, lexemes: [
-                {lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: hote}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}},
+          tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: होते, lexemes: [
+                {lexeme: as, base: true, n: 3}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: hote}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}},
             {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: होते, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: hote}}]
       translations:
         en: I was ill. I was at home.

@@ -146,6 +146,54 @@ def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
     assert unpunctuated("«Sí»") == "«Sí"
 
 
+def test_a_maqaf_binds_two_words_outside_both_tokens() -> None:
+    # hbo's `writing.joins` maqaf is `bound`: no space after it, and no token's surface holds it;
+    # a full stop is sof pasuq.
+    hbo = PROFILES["hbo-Hebr/tiberian"]
+    et, qol = "\u05d0\u05b6\u05ea", "\u05e7\u05d5\u05b9\u05dc"
+    written = assemble(hbo, _words("", "."), [et, qol])
+    assert written.text == f"{et}\u05be{qol}\u05c3"
+    assert written.surfaces == [et, qol]
+    assert written.tails == ["", ""]
+
+
+def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """hbo writes its vowel points in its text (no vocalization file): a built word is spelled with
+    them, its reverse set without them."""
+    from nabu import gate_builder as gb
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("hbo", tmp_path, HBO_UNITS, audio=False, cli=core_cli)
+    from nabu.atoms import report, scheme_relations
+
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("hbo", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    spec = gb.parse_spec(
+        "author: llm:test@gate-builder\nunit: u03-where-are-you\n"
+        "adam+sg+ha shama+qatal+perf-3ms . | The man heard.\n"
+    )
+    res = gb.build(spec, src, words, gb.placing(c, atoms), c.lang, None)
+    assert not res.refused, res.refused
+    form = res.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
+    assert (
+        form["text"]
+        == "\u05d4\u05b8\u05d0\u05b8\u05d3\u05b8\u05dd \u05e9\u05b8\u05c1\u05de\u05b7\u05e2\u05c3"
+    )
+    assert form["reverse"] == "\u05d4\u05d0\u05d3\u05dd \u05e9\u05de\u05e2"
+
+
+HBO_UNITS = [
+    "units/u01-let-there-be-light.yaml",
+    "units/u02-in-the-beginning.yaml",
+    "units/u03-where-are-you.yaml",
+]
+
+
 def test_aksara_writes_a_colon_and_quotation_marks_as_pada_pangkat() -> None:
     # KAJ (2021) p. 31: a colon before a list, and the marks around a direct quotation.
     java = PROFILES["jv-Java/simplified"]
@@ -356,3 +404,25 @@ def test_unwrite_keeps_a_file_s_final_newline(tmp_path: Path) -> None:
     taken = unwrite([unit], by_author("llm:test@gate-builder"))
     assert taken == {unit: ["s.u01.2"]}
     assert unit.read_text(encoding="utf-8") == "id: u01\nsentences:\n- id: s.u01.1\n  node: n1\n"
+
+
+def test_a_variant_spelling_follows_its_next_word_and_a_phrase_writes_one_word(
+    tmp_path: Path,
+) -> None:
+    """Issue #233, on sk (nothing written): z / zo is copied as the course writes it before a
+    word starting alike, else as core spells it (z obchodu, though the course first wrote zo
+    Žiliny); a phrase lexeme (sadnúť si) writes its one changed word, the reflexive its own."""
+    course = Path(__file__).parents[2] / "courses" / "sk"
+    spec = tmp_path / "spec.txt"
+    spec.write_text(
+        "track: main\nauthor: llm:test@gate-builder\n"
+        "ísť+pres+1sg z obchod+gen.sg . | I am coming from the shop.\n"
+        "ísť+pres+1sg z žilina+gen.sg . | I am coming from Žilina.\n"
+        "ona@Number=Sing+nom sadnúť-si+pst.f si.refl+dat . | She sat down.\n",
+        encoding="utf-8",
+    )
+    out = CliRunner().invoke(app, ["gates", "build", str(course), str(spec)])
+    assert out.exit_code == 0, out.output
+    assert "Idem z obchodu." in out.output
+    assert "Idem zo Žiliny." in out.output
+    assert "Ona sadla si." in out.output and "si si" not in out.output
