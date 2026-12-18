@@ -774,7 +774,8 @@ class Words:
             if marked is not None:
                 t["vocalized"] = marked
             by_orth[orth], copied[orth] = t, False
-        return Token(by_orth, atoms, [str(x["lexeme"]) for x in lx], copied, plain, core, key), problems
+        lexemes = [str(x["lexeme"]) for x in lx]
+        return Token(by_orth, atoms, lexemes, copied, plain, core, key), problems
 
     def _phrase_word(self, lx: list[dict[str, Any]], form: str) -> str:
         """A phrase lexeme's token is one word of it (ADR 0170; issue #233): of the phrase core
