@@ -8,7 +8,7 @@ from pathlib import Path
 from nabu.compiler import stamp
 
 
-def _course(root: Path) -> tuple[Path, Path]:
+def course_in(root: Path) -> tuple[Path, Path]:
     course = root / "courses" / "xx"
     (course / "units").mkdir(parents=True)
     (course / "course.yaml").write_text("id: xx\nlexicon: xx\n", encoding="utf-8")
@@ -21,7 +21,7 @@ def _course(root: Path) -> tuple[Path, Path]:
 
 
 def test_the_digest_follows_the_course_and_its_own_lexicon(tmp_path: Path) -> None:
-    course, lexicons = _course(tmp_path)
+    course, lexicons = course_in(tmp_path)
     before = stamp.course_digest(course, lexicons, release=False)
     assert before is not None
     assert stamp.course_digest(course, lexicons, release=False) == before
@@ -39,7 +39,7 @@ def test_the_digest_follows_the_course_and_its_own_lexicon(tmp_path: Path) -> No
 
 
 def test_a_course_that_names_no_lexicon_is_always_built(tmp_path: Path) -> None:
-    course, lexicons = _course(tmp_path)
+    course, lexicons = course_in(tmp_path)
     (course / "course.yaml").write_text("id: xx\n", encoding="utf-8")
     assert stamp.course_digest(course, lexicons, release=False) is None
     assert not stamp.is_current(tmp_path / "out", None)

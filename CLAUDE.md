@@ -134,7 +134,9 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Bundles are built, never committed (ADR 0178): `pnpm bundles` builds only courses whose inputs changed (a digest beside
   each, pipeline/src/nabu/compiler/stamp.py: a new input a compile reads goes there). turbo runs it before test, dev and
   build-storybook; run it yourself before `pnpm storybook` and `pnpm test:e2e`. CI builds them once a run and shares
-  them as an artifact; nightly it also builds afresh and compares.
+  them as an artifact; nightly it also builds afresh and compares. It also keeps each course's compile in
+  pipeline/.compiled (git-ignored, never shipped; compiler/saved.py), which pytest's `compiled_course` reads while the
+  digest matches instead of compiling again (`NABU_FRESH_COMPILES=1` compiles anyway; CI does nightly).
 - Typing is left to the device keyboard or IME (ADR 0034). A new text field for language text spreads `keyboardHint`.
 - IME (ADR 0118): Check stays enabled while composing; a press is held until compositionend (core `queued`); Enter never
   checks while composing. Other buttons that submit typed text use `useSettledSubmit`; never disable one while composing.

@@ -1,7 +1,8 @@
 name: Course bundles
 description: >-
   Builds every course's bundle into apps/web/public/bundles (pnpm bundles), which are no longer
-  committed (ADR 0178). The last build is restored from the Actions cache first, so a course whose
+  committed (ADR 0178), and keeps each course's compile in pipeline/.compiled for the pipeline's
+  tests. The last build is restored from the Actions cache first, so a course whose
   inputs did not change is left as it is (nabu build's stamps, pipeline/src/nabu/compiler/stamp.py),
   and an exact hit builds nothing. Needs Node, pnpm, uv and `pnpm install` before it.
 inputs:
@@ -31,7 +32,10 @@ runs:
       id: cache
       uses: actions/cache@v4
       with:
-        path: apps/web/public/bundles
+        # With each course's compile, kept for the pipeline's tests (compiler/saved.py).
+        path: |
+          apps/web/public/bundles
+          pipeline/.compiled
         key: ${{ steps.key.outputs.key }}
         restore-keys: bundles-v1-${{ runner.os }}-
     - name: This month (the apt cache's key)

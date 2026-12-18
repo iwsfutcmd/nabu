@@ -273,3 +273,89 @@ sentences:
   provenance:
     author: llm:claude@bar-closed-first-v1
     status: draft
+- id: s.cv08.19
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Sie hobm an Fuaß.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: an, lexemes: [{lexeme: a,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Fuaß, lexemes: [{lexeme: fuass, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Sie hobm an Fuaß
+  translations:
+    en: They have a foot.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.35
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir stian iatz do.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: stian, lexemes: [{lexeme: stian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: iatz, lexeme: iatz},
+        {surface: do, lexeme: do}]
+      reverse: Mir stian iatz do
+  translations:
+    en: We stand here now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.37
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Sie stian iatz do.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: stian, lexemes: [{lexeme: stian, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: iatz, lexeme: iatz},
+        {surface: do, lexeme: do}]
+      reverse: Sie stian iatz do
+  translations:
+    en: They stand here now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.43
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I will do stian.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: stian,
+          lexemes: [{lexeme: stian, base: true}, {lexeme: inf}]}]
+      reverse: I will do stian
+  translations:
+    en: I want to stand here.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.44
+  node: bar.cv08.fiass
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Stea iatz do!
+      tokens: [{surface: Stea, lexemes: [{lexeme: stian, base: true}, {lexeme: imp.sg}]}, {surface: iatz, lexeme: iatz}, {surface: do, lexeme: do}]
+      reverse: Stea iatz do
+  translations:
+    en: Stand here now!
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.46
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I bin iatz afn Berg.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iatz, lexeme: iatz}, {surface: afn,
+          lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Berg, lexemes: [{lexeme: berg, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: I bin iatz afn Berg
+  translations:
+    en: I am on the mountain now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft

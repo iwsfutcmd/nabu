@@ -552,6 +552,34 @@ sentences:
       reverse: Jo i bin der Herr Gruber
   translations:
     en: Yes, (I'm|I am) Mr Gruber.
+- id: s.u01.51
+  node: bar.u01.formal
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Wer isch Lena?
+      tokens: [{surface: Wer, lexemes: [{lexeme: wer, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lena, lexemes: [{lexeme: lena,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Wer isch Lena
+  translations:
+    en: Who is Lena?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u01.52
+  node: bar.u01.formal
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Wer isch Luis?
+      tokens: [{surface: Wer, lexemes: [{lexeme: wer, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Luis, lexemes: [{lexeme: luis,
+              base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Wer isch Luis
+  translations:
+    en: Who is Luis?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
 stories:
 - id: bar.story.u01
   node: bar.u01.story
