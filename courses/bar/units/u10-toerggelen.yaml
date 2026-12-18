@@ -10,6 +10,7 @@ nodes:
 - {id: bar.u10.hatt, kind: lesson, introduces: ['lexeme:wirt', 'lexeme:krapfn', 'lexeme:sub']}
 - {id: bar.u10.tat, kind: lesson, introduces: ['lexeme:tian', 'rule:tian-would', 'lexeme:gfolln']}
 - {id: bar.u10.feiern, kind: lesson, introduces: ['lexeme:feiern', 'lexeme:singen', 'lexeme:musig', 'lexeme:vergelts-gott']}
+- {id: bar.u10.nemmen, kind: lesson, introduces: ['lexeme:nemmen', 'lexeme:tiwaggnen']}
 - {id: bar.u10.story, kind: story}
 sentences:
 - id: s.u10.1
@@ -289,6 +290,55 @@ sentences:
       Thank you!
       God bless you (for it)!
       Thanks!
+- id: s.u10.26
+  node: bar.u10.nemmen
+  forms:
+    bar-Latn/moser:
+      text: I nimm an Krapfn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: nimm, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I nimm an Krapfn
+  translations:
+    en: I('ll| will)? (take|have) a (Krapfen|doughnut).
+- id: s.u10.27
+  node: bar.u10.nemmen
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm gsungen.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: gsungen, lexemes: [{lexeme: singen, base: true}, {lexeme: ptcp}]}]
+      reverse: Mir hobm gsungen
+  translations:
+    en: We (sang|have sung|'ve sung).
+- id: s.u10.28
+  node: bar.u10.nemmen
+  forms:
+    bar-Latn/moser:
+      text: Wos tian mir heint?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: tian, lexemes: [{lexeme: tian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: heint, lexeme: heint}]
+      reverse: Wos tian mir heint
+  translations:
+    en: What (are we doing|do we do|shall we do|will we do) today?
+- id: s.u10.29
+  node: bar.u10.nemmen
+  forms:
+    bar-Latn/moser:
+      text: Konnsch du mir a Wosser gebm?
+      tokens: [{surface: Konnsch, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gebm, lexemes: [{lexeme: gebm, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Konnsch du mir a Wosser gebm
+        Konnsch mir a Wosser gebm
+  translations:
+    en: |-
+      (Can|Could) you give me (a|some) water?
+      (Can|Could) you give me a glass of water?
+- id: s.u10.30
+  node: bar.u10.nemmen
+  forms:
+    bar-Latn/moser:
+      text: Der Wirt tiwaggnet nit.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: tiwaggnet, lexemes: [{lexeme: tiwaggnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}]
+      reverse: Der Wirt tiwaggnet nit
+  translations:
+    en: The (innkeeper|landlord|host) (doesn't|does not) smoke.
 stories:
 - id: bar.story.u10
   node: bar.u10.story
