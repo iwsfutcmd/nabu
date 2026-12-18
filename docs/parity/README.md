@@ -442,6 +442,21 @@ dual's taking the plural (`as`). The personal pronouns now store their person as
 - Give an attributive adjective bare in a vector (`tov>1:amod`): given `ms`, it clashes with a feminine noun's
   gender. Nouns whose plural is stored as two spellings (נָשִׁים) tie with spellings on; left out of the tables.
 
+**C, mr (#81, 2026-12-18).** composed no → yes, shipped 0 → 717; one general fix, five phrase lexemes, two issues.
+- Read by base lexeme (`uniq -c`, as fa's note says): काम, जेवण (with करणे), भूक, तहान (with लागणे) and पाऊस (with पडणे)
+  swapped into nonsense (*मला पोळी लागली आहे*, *आजोबा पडत आहे*). They are phrase lexemes now (ADR 0170: kam-kar,
+  jevan-kar, bhuk-lag, tahan-lag, paus-pad; REVIEW), both tokens naming the phrase, the noun keeping its case lexeme
+  and the verb its agreement; the nodes introduce the phrase (lag and pad live only in phrases now). The verb still
+  agrees with the noun: the phrase's word realises with the token's lexemes as any word does.
+- A phrase's token is first tried as the whole phrase spelled as one word of it, and that realisation carried no
+  `allomorphs`, so its atoms vanished from `nabu atoms` (mr's main R line 4 → 5). Core's whole-phrase realisation now
+  carries the atoms of its inflecting word (realise.ts `phraseOfParts`; two vectors in realise-mr.json); every other
+  course's parity record unchanged.
+- Left open: स्टेशनत, -त straight onto an invariable loanword (#306), and *तुम्ही तुला सांगाल*, a subject swap onto the
+  object's person in the other number, which the binding guard keys on person and number (#307: a proposal to key it
+  on person alone, which moves chg's vectors).
+- Walk: main 28 transform, 39 compose-gloss; closed-first 29, 103.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
