@@ -50,7 +50,8 @@ never fired: each irregular got its listed form before the check ran.
 (no g- before b d g k p t z: Moser's ge-; none before ver-: Claude's); `bar-nasal` (-en after a nasal, verbs: kemmen,
 lernen, singen); `bar-assimilation` (-n is -m after b: Moser, Fachausdrücke: hobm); `bar-epenthesis` [t, nasal]
 (orbatet, koschtet, regnet; not lernt, wohnt); `bar-scht` (st is scht before a vowel: koschtet beside kostn);
-`bar-sibilant` [sz, ss, sch] (-sch takes in the stem's s: Moser's muasch; the other two Claude's); `bar-adjective-e`
+`bar-sibilant` [sz, ss, sch] (-sch takes in the stem's s: Moser's muasch, from muaß-; ss and sch are Claude's by the
+same fusion, as Moser has the 2sg in -sch throughout and has no 2sg in -st or -t: *du isch* for essn, #187); `bar-adjective-e`
 (groaßes, frisches); `bar-plural-e` (Tatte, Tattn); `bar-degemination` (koan for him; Keschtn).
 
 **Classes** (11, declared in language.yaml, stored on 43 lexemes): strong 15, pl-zero 10, ein 6, modal 5, e-i 4, umlaut
@@ -132,7 +133,7 @@ alternatives. Both harnesses pass over every file of conformance/ (1,344 TS test
 ## What waits for the owner
 
 - Every branch and class (REVIEW), above all Claude's: the adjective endings, the possessives' -n (*mein*, *dein*),
-  the past's and the subjunctive's 2pl, *du isch* (essn) and *du ratsch* by the sibilant rule, the participles of
+  the past's and the subjunctive's 2pl, *du ratsch* by the sibilant rule, the participles of
   verbs the course never writes in it (gfundn, gsungen, verstondn, geton, the AUX modals' infinitive), *siach* for the
   command.
 - Whether the course should introduce the unmarked values (present cells would ship) or paradigms.py should treat them
