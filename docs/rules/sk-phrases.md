@@ -1,0 +1,231 @@
+# sk phrases: agreement and government across words (generated)
+Written by packages/core/scripts/sk-phrases.ts from lexicons/sk and profiles/sk-Latn.standard.yaml: never by hand.
+Merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`). One merge: a word
+merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
+`phrase`. Every ruling here is REVIEW (drafted 2026-12-18, #85, from Mistrík 1988), for a native reviewer.
+
+- A subject (`nsubj`) is nominative (`as`) and has its person and number marked on its verb (`marks`), and in the past
+  (the -l form) its gender and number: the verb takes them, by `mergeFor`, in place of the ending it was given. A noun or
+  a name heads a third person's phrase (`realises: {Person: '3'}`). It stands before or after its verb, so its side is
+  not stated. The personal pronouns store their person (ja, my 1; ty, vy 2; on, ona, ono 3), as fa's do. In the past
+  the auxiliary (bol som) is its own word, a clitic the tables leave out: the -l form alone shows the agreement.
+- In a copular sentence the subject depends on the copula (byť), whose ending says its person, where UD would hang it on
+  the predicate: a departure, as fa's and bar's.
+- A demonstrative or possessive (`det`), an adjective (`amod`) and dva, tri, štyri (`nummod`) before their noun take
+  its gender, number and case, and a masculine's animacy (`agrees`). From five on, a numeral governs the genitive plural
+  and does not change: no agreement is stated for it.
+- A preposition (`case`) governs its noun's case: its own `Case` (UD's convention for a preposition), which its noun's
+  phrase must have (`agrees`). v, na, o, po and medzi, nad, pod, pred, za store two (where, and where to or when); a word
+  fits any value its base stores.
+- A focus particle (aj, ani, i: `advmod`) stands before the word it is about. It marks nothing, so its tokens state it.
+
+To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
+shorthand into its address: `#/sk/sk-Latn/standard/phrases/w=*ja,nom>2:nsubj *robiť,pres,1sg` (words apart by spaces, each
+its lexemes apart by commas, the base marked *, then `>head:rel`).
+
+## som, si, je: byť (to be)
+
+| subject | | the phrase | the verb |
+|---|---|---|---|
+| ja | I | <bdi lang="sk">ja som</bdi> | **byť** + pres + 1sg |
+| ty | you (one, familiar) | <bdi lang="sk">ty si</bdi> | **byť** + pres + 2sg (in place of 1sg) |
+| on | he | <bdi lang="sk">on je</bdi> | **byť** + pres + 3sg (in place of 1sg) |
+| ona | she | <bdi lang="sk">ona je</bdi> | **byť** + pres + 3sg (in place of 1sg) |
+| ono | it | <bdi lang="sk">ono je</bdi> | **byť** + pres + 3sg (in place of 1sg) |
+| my | we | <bdi lang="sk">my sme</bdi> | **byť** + pres + 1pl (in place of 1sg) |
+| vy | you (several, or polite) | <bdi lang="sk">vy ste</bdi> | **byť** + pres + 2pl (in place of 1sg) |
+| ony | they (women, or things) | <bdi lang="sk">ony sú</bdi> | **byť** + pres + 3pl (in place of 1sg) |
+| oni | they (men, or people) | <bdi lang="sk">oni sú</bdi> | **byť** + pres + 3pl (in place of 1sg) |
+| brat | the brother | <bdi lang="sk">brat je</bdi> | **byť** + pres + 3sg (in place of 1sg) |
+| sestra | the sister | <bdi lang="sk">sestra je</bdi> | **byť** + pres + 3sg (in place of 1sg) |
+| mesto | the town | <bdi lang="sk">mesto je</bdi> | **byť** + pres + 3sg (in place of 1sg) |
+| bratia | the brothers | <bdi lang="sk">bratia sú</bdi> | **byť** + pres + 3pl (in place of 1sg) |
+| Lucka | Lucka | <bdi lang="sk">Lucka je</bdi> | **byť** + pres + 3sg (in place of 1sg) |
+
+## robím, robíš, robí: a regular verb
+
+| subject | | the phrase | the verb |
+|---|---|---|---|
+| ja | I | <bdi lang="sk">ja robím</bdi> | **robiť** + pres + 1sg |
+| ty | you (one, familiar) | <bdi lang="sk">ty robíš</bdi> | **robiť** + pres + 2sg (in place of 1sg) |
+| on | he | <bdi lang="sk">on robí</bdi> | **robiť** + pres + 3sg (in place of 1sg) |
+| ona | she | <bdi lang="sk">ona robí</bdi> | **robiť** + pres + 3sg (in place of 1sg) |
+| ono | it | <bdi lang="sk">ono robí</bdi> | **robiť** + pres + 3sg (in place of 1sg) |
+| my | we | <bdi lang="sk">my robíme</bdi> | **robiť** + pres + 1pl (in place of 1sg) |
+| vy | you (several, or polite) | <bdi lang="sk">vy robíte</bdi> | **robiť** + pres + 2pl (in place of 1sg) |
+| ony | they (women, or things) | <bdi lang="sk">ony robia</bdi> | **robiť** + pres + 3pl (in place of 1sg) |
+| oni | they (men, or people) | <bdi lang="sk">oni robia</bdi> | **robiť** + pres + 3pl (in place of 1sg) |
+| brat | the brother | <bdi lang="sk">brat robí</bdi> | **robiť** + pres + 3sg (in place of 1sg) |
+| sestra | the sister | <bdi lang="sk">sestra robí</bdi> | **robiť** + pres + 3sg (in place of 1sg) |
+| mesto | the town | <bdi lang="sk">mesto robí</bdi> | **robiť** + pres + 3sg (in place of 1sg) |
+| bratia | the brothers | <bdi lang="sk">bratia robia</bdi> | **robiť** + pres + 3pl (in place of 1sg) |
+| Lucka | Lucka | <bdi lang="sk">Lucka robí</bdi> | **robiť** + pres + 3sg (in place of 1sg) |
+
+## robil, robila, robilo, robili: the past, by gender and number
+
+| subject | | the phrase | the verb |
+|---|---|---|---|
+| ja | I | <bdi lang="sk">ja robil</bdi> | **robiť** + pst.m |
+| ty | you (one, familiar) | <bdi lang="sk">ty robil</bdi> | **robiť** + pst.m |
+| on | he | <bdi lang="sk">on robil</bdi> | **robiť** + pst.m |
+| ona | she | <bdi lang="sk">ona robila</bdi> | **robiť** + pst.f (in place of pst.m) |
+| ono | it | <bdi lang="sk">ono robilo</bdi> | **robiť** + pst.n (in place of pst.m) |
+| my | we | <bdi lang="sk">my robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
+| vy | you (several, or polite) | <bdi lang="sk">vy robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
+| ony | they (women, or things) | <bdi lang="sk">ony robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
+| oni | they (men, or people) | <bdi lang="sk">oni robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
+| brat | the brother | <bdi lang="sk">brat robil</bdi> | **robiť** + pst.m |
+| sestra | the sister | <bdi lang="sk">sestra robila</bdi> | **robiť** + pst.f (in place of pst.m) |
+| mesto | the town | <bdi lang="sk">mesto robilo</bdi> | **robiť** + pst.n (in place of pst.m) |
+| bratia | the brothers | <bdi lang="sk">bratia robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
+| Lucka | Lucka | <bdi lang="sk">Lucka robila</bdi> | **robiť** + pst.f (in place of pst.m) |
+
+## robila: the past written for a woman (ja and ty keep the gender the speaker gives)
+
+| subject | | the phrase | the verb |
+|---|---|---|---|
+| ja | I | <bdi lang="sk">ja robila</bdi> | **robiť** + pst.f |
+| ty | you (one, familiar) | <bdi lang="sk">ty robila</bdi> | **robiť** + pst.f |
+| on | he | <bdi lang="sk">on robil</bdi> | **robiť** + pst.m (in place of pst.f) |
+| ona | she | <bdi lang="sk">ona robila</bdi> | **robiť** + pst.f |
+| ono | it | <bdi lang="sk">ono robilo</bdi> | **robiť** + pst.n (in place of pst.f) |
+| my | we | <bdi lang="sk">my robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
+| vy | you (several, or polite) | <bdi lang="sk">vy robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
+| ony | they (women, or things) | <bdi lang="sk">ony robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
+| oni | they (men, or people) | <bdi lang="sk">oni robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
+| brat | the brother | <bdi lang="sk">brat robil</bdi> | **robiť** + pst.m (in place of pst.f) |
+| sestra | the sister | <bdi lang="sk">sestra robila</bdi> | **robiť** + pst.f |
+| mesto | the town | <bdi lang="sk">mesto robilo</bdi> | **robiť** + pst.n (in place of pst.f) |
+| bratia | the brothers | <bdi lang="sk">bratia robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
+| Lucka | Lucka | <bdi lang="sk">Lucka robila</bdi> | **robiť** + pst.f |
+
+## The noun phrase: the demonstrative and the adjective take the noun's values
+
+Each is given bare: the merge finds its gender, animacy, number and case.
+
+| noun | case | the phrase | the demonstrative | the adjective |
+|---|---|---|---|---|
+| brat, brother (masculine, animate) | nom | <bdi lang="sk">ten nový brat</bdi> | **ten** + masc + anim + nom.sg | **nový** + masc + anim + nom.sg |
+| brat, brother (masculine, animate) | gen | <bdi lang="sk">toho nového brata</bdi> | **ten** + masc + anim + gen.sg | **nový** + masc + anim + gen.sg |
+| brat, brother (masculine, animate) | dat | <bdi lang="sk">tomu novému bratovi</bdi> | **ten** + masc + anim + dat.sg | **nový** + masc + anim + dat.sg |
+| brat, brother (masculine, animate) | acc | <bdi lang="sk">toho nového brata</bdi> | **ten** + masc + anim + acc.sg | **nový** + masc + anim + acc.sg |
+| brat, brother (masculine, animate) | loc | <bdi lang="sk">tom novom bratovi</bdi> | **ten** + masc + anim + loc.sg | **nový** + masc + anim + loc.sg |
+| brat, brother (masculine, animate) | ins | <bdi lang="sk">tým novým bratom</bdi> | **ten** + masc + anim + ins.sg | **nový** + masc + anim + ins.sg |
+| dom, house (masculine, inanimate) | nom | <bdi lang="sk">ten nový dom</bdi> | **ten** + masc + inan + nom.sg | **nový** + masc + inan + nom.sg |
+| dom, house (masculine, inanimate) | gen | <bdi lang="sk">toho nového domu</bdi> | **ten** + masc + inan + gen.sg | **nový** + masc + inan + gen.sg |
+| dom, house (masculine, inanimate) | dat | <bdi lang="sk">tomu novému domu</bdi> | **ten** + masc + inan + dat.sg | **nový** + masc + inan + dat.sg |
+| dom, house (masculine, inanimate) | acc | <bdi lang="sk">ten nový dom</bdi> | **ten** + masc + inan + acc.sg | **nový** + masc + inan + acc.sg |
+| dom, house (masculine, inanimate) | loc | <bdi lang="sk">tom novom dome</bdi> | **ten** + masc + inan + loc.sg | **nový** + masc + inan + loc.sg |
+| dom, house (masculine, inanimate) | ins | <bdi lang="sk">tým novým domom</bdi> | **ten** + masc + inan + ins.sg | **nový** + masc + inan + ins.sg |
+| izba, room (feminine) | nom | <bdi lang="sk">tá nová izba</bdi> | **ten** + fem + nom.sg | **nový** + fem + nom.sg |
+| izba, room (feminine) | gen | <bdi lang="sk">tej novej izby</bdi> | **ten** + fem + gen.sg | **nový** + fem + gen.sg |
+| izba, room (feminine) | dat | <bdi lang="sk">tej novej izbe</bdi> | **ten** + fem + dat.sg | **nový** + fem + dat.sg |
+| izba, room (feminine) | acc | <bdi lang="sk">tú novú izbu</bdi> | **ten** + fem + acc.sg | **nový** + fem + acc.sg |
+| izba, room (feminine) | loc | <bdi lang="sk">tej novej izbe</bdi> | **ten** + fem + loc.sg | **nový** + fem + loc.sg |
+| izba, room (feminine) | ins | <bdi lang="sk">tou novou izbou</bdi> | **ten** + fem + ins.sg | **nový** + fem + ins.sg |
+| mesto, town (neuter) | nom | <bdi lang="sk">to nové mesto</bdi> | **ten** + neut + nom.sg | **nový** + neut + nom.sg |
+| mesto, town (neuter) | gen | <bdi lang="sk">toho nového mesta</bdi> | **ten** + neut + gen.sg | **nový** + neut + gen.sg |
+| mesto, town (neuter) | dat | <bdi lang="sk">tomu novému mestu</bdi> | **ten** + neut + dat.sg | **nový** + neut + dat.sg |
+| mesto, town (neuter) | acc | <bdi lang="sk">to nové mesto</bdi> | **ten** + neut + acc.sg | **nový** + neut + acc.sg |
+| mesto, town (neuter) | loc | <bdi lang="sk">tom novom meste</bdi> | **ten** + neut + loc.sg | **nový** + neut + loc.sg |
+| mesto, town (neuter) | ins | <bdi lang="sk">tým novým mestom</bdi> | **ten** + neut + ins.sg | **nový** + neut + ins.sg |
+| bratia, brothers | nom | <bdi lang="sk">tí noví bratia</bdi> | **ten** + masc + anim + nom.pl | **nový** + masc + anim + nom.pl |
+| bratia, brothers | gen | <bdi lang="sk">tých nových bratov</bdi> | **ten** + masc + anim + gen.pl | **nový** + masc + anim + gen.pl |
+| bratia, brothers | dat | <bdi lang="sk">tým novým bratom</bdi> | **ten** + masc + anim + dat.pl | **nový** + masc + anim + dat.pl |
+| bratia, brothers | acc | <bdi lang="sk">tých nových bratov</bdi> | **ten** + masc + anim + acc.pl | **nový** + masc + anim + acc.pl |
+| bratia, brothers | loc | <bdi lang="sk">tých nových bratoch</bdi> | **ten** + masc + anim + loc.pl | **nový** + masc + anim + loc.pl |
+| bratia, brothers | ins | <bdi lang="sk">tými novými bratmi</bdi> | **ten** + masc + anim + ins.pl | **nový** + masc + anim + ins.pl |
+| domy, houses | nom | <bdi lang="sk">tie nové domy</bdi> | **ten** + masc + inan + nom.pl | **nový** + masc + inan + nom.pl |
+| domy, houses | gen | <bdi lang="sk">tých nových domov</bdi> | **ten** + masc + inan + gen.pl | **nový** + masc + inan + gen.pl |
+| domy, houses | dat | <bdi lang="sk">tým novým domom</bdi> | **ten** + masc + inan + dat.pl | **nový** + masc + inan + dat.pl |
+| domy, houses | acc | <bdi lang="sk">tie nové domy</bdi> | **ten** + masc + inan + acc.pl | **nový** + masc + inan + acc.pl |
+| domy, houses | loc | <bdi lang="sk">tých nových domoch</bdi> | **ten** + masc + inan + loc.pl | **nový** + masc + inan + loc.pl |
+| domy, houses | ins | <bdi lang="sk">tými novými domami</bdi> | **ten** + masc + inan + ins.pl | **nový** + masc + inan + ins.pl |
+| izby, rooms | nom | <bdi lang="sk">tie nové izby</bdi> | **ten** + fem + nom.pl | **nový** + fem + nom.pl |
+| izby, rooms | gen | <bdi lang="sk">tých nových izieb</bdi> | **ten** + fem + gen.pl | **nový** + fem + gen.pl |
+| izby, rooms | dat | <bdi lang="sk">tým novým izbám</bdi> | **ten** + fem + dat.pl | **nový** + fem + dat.pl |
+| izby, rooms | acc | <bdi lang="sk">tie nové izby</bdi> | **ten** + fem + acc.pl | **nový** + fem + acc.pl |
+| izby, rooms | loc | <bdi lang="sk">tých nových izbách</bdi> | **ten** + fem + loc.pl | **nový** + fem + loc.pl |
+| izby, rooms | ins | <bdi lang="sk">tými novými izbami</bdi> | **ten** + fem + ins.pl | **nový** + fem + ins.pl |
+
+## Possessives and numerals
+
+| | the phrase | the first word |
+|---|---|---|
+| môj before men: moji | <bdi lang="sk">moji bratia</bdi> | **môj** + masc + anim + nom.pl |
+| môj in the locative | <bdi lang="sk">mojom dome</bdi> | **môj** + masc + inan + loc.sg |
+| náš before a feminine, instrumental | <bdi lang="sk">našou izbou</bdi> | **náš** + fem + ins.sg |
+| dva before things | <bdi lang="sk">dva domy</bdi> | **dva** + masc + inan + nom.pl |
+| dva before men: dvaja | <bdi lang="sk">dvaja bratia</bdi> | **dva** + masc + anim + nom.pl |
+| dva before a feminine: dve | <bdi lang="sk">dve izby</bdi> | **dva** + fem + nom.pl |
+| dva in the instrumental (pred dvoma týždňami) | <bdi lang="sk">dvoma týždňami</bdi> | **dva** + masc + inan + ins.pl |
+
+## Prepositions govern the case
+
+| preposition | governs | the phrase |
+|---|---|---|
+| bez | genitive | <bdi lang="sk">bez cukru</bdi> |
+| do | genitive | <bdi lang="sk">do mesta</bdi> |
+| k | dative | <bdi lang="sk">k bratovi</bdi> |
+| pre | accusative | <bdi lang="sk">pre brata</bdi> |
+| o | locative | <bdi lang="sk">o dome</bdi> |
+| s | instrumental | <bdi lang="sk">s bratom</bdi> |
+| v | locative (where) | <bdi lang="sk">v izbe</bdi> |
+| v | accusative (when) | <bdi lang="sk">v sobotu</bdi> |
+| na | locative (where) | <bdi lang="sk">na námestí</bdi> |
+| na | accusative (where to) | <bdi lang="sk">na námestie</bdi> |
+| pred | instrumental (where) | <bdi lang="sk">pred domom</bdi> |
+
+## What the rules refuse
+
+| | |
+|---|---|
+| ✗ twice Case (s, brat) | s with a genitive: s governs the instrumental. |
+| ✗ twice Case (do, mesto) | do with an accusative: do governs the genitive. |
+| ✗ twice Gender (fem, dom) | A feminine demonstrative before a masculine noun: it takes its noun's gender. |
+| ✗ twice Animacy (anim, dom) | An animate adjective before a thing: it takes its noun's animacy. |
+| ✗ twice Number (nom.sg, dom) | A singular demonstrative before a plural noun. |
+| ✗ twice Case (acc, robiť) | A subject in the accusative: a subject is nominative. |
+| ✗ twice Person (1, 2) | Two subjects marking two persons on one verb: the person is marked twice. |
+
+## Heads found by the merge
+
+A course's tokens may state no head: core `findHeads` finds them by the same merge. A word attaches onto another by a
+relation of its part of speech's `on` only where the two, merged, are what the sentence writes and the head marks a value
+the word decides: its person and number, never one its part of speech brings of itself (a noun's third person). So a
+pronoun subject is found; a demonstrative, an adjective or a preposition is not (agreement proves no head), and a sentence
+that needs one states it. A subject two verbs would take (*My ideme na vandrovku; poď, budeme traja*) is stated on its
+token in the source (`n`, `head`, `rel`), to the first verb; so is a particle's word (*ani ja*). Each row is a course
+sentence's tokens.
+
+| sentence | the words | found | unsettled |
+|---|---|---|---|
+| s.u01.15: the verb's ending marks its subject | <bdi lang="sk">ja sa volám Dominik</bdi> | 1 → 3 nsubj |  |
+| s.cf04.1: a regular verb | <bdi lang="sk">ja čítam</bdi> | 1 → 2 nsubj |  |
+| s.u02.11: a subject two verbs could take: unsettled | <bdi lang="sk">rozumiem ja nehovorím</bdi> | none | 2: 1 nsubj or 3 nsubj |
+
+## Left out
+
+What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
+`phraseVariants`, language.yaml `drop`), and the one merge makes each variant. A Slovak subject pronoun is usually left
+out, the verb's ending saying who (Mistrík p. 54): `drop`, in every person (an English "he" or "she" is what the
+ending and the context say; the past's ending keeps the gender). Two exceptions, both general mechanisms:
+- `notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]`: never where the reflexive sa or si, or the conditional's by, comes
+  next. Clitics stand second; left first, they would open the clause (*Ja sa volám Dominik* takes *Volám sa Dominik*,
+  written by its author, never *Sa volám Dominik*; *On by chcel ísť*, never *By chcel ísť*). The other clitics (mi, ti,
+  ho, mu; the auxiliary som of the past) are not told apart by their values from the long forms (mne, tebe, jeho, jemu;
+  the copula som, which may open a clause), so nothing states them yet; no course sentence has a subject pronoun before
+  one (#251).
+- A word another word depends on is never left out (core, every language): *ani ja*, *i ja* (me neither, me too) keep
+  their pronoun; *ani nechcem* means "I don't even want".
+A noun subject is never left out. `nabu variants ../courses/sk --write` adds the variants to the accept sets.
+
+| phrase | the variants |
+|---|---|
+| <bdi lang="sk">ja som</bdi>: ja: left out | <bdi lang="sk">som</bdi> |
+| <bdi lang="sk">on robí</bdi>: on: left out | <bdi lang="sk">robí</bdi> |
+| <bdi lang="sk">ona robila</bdi>: ona in the past: left out, the -la keeps her gender | <bdi lang="sk">robila</bdi> |
+| <bdi lang="sk">ja sa volám</bdi>: ja before sa: stays | none |
+| <bdi lang="sk">on by chcel</bdi>: on before by: stays | none |
+| <bdi lang="sk">ani ja nechcem</bdi>: ani ja: stays | none |
+| <bdi lang="sk">brat robí</bdi>: a noun: stays | none |

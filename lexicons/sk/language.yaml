@@ -24,9 +24,9 @@ dimensions:
 lexical:
   NOUN: [Animacy, Gender]
   PROPN: [Animacy, Gender]
-  # A pronoun's gender, number and animacy are its own (ja, my; on, ona, ono), stored or chosen on its tokens; its
+  # A pronoun's person, gender, number and animacy are its own (ja, my; on, ona, ono), stored or chosen on its tokens; its
   # case is a lexeme merged with it (the owner, 2026-12-08). REVIEW.
-  PRON: [Animacy, Gender, Number]
+  PRON: [Animacy, Gender, Number, Person]
   VERB: [Aspect]
 citation:
   NOUN: {Case: Nom, Number: Sing}
@@ -238,6 +238,101 @@ notation:
     CL2: "[nrlmvdp]"
     CS: "[szkhc]"
     NLR: "[bcčdďfghjkľmnňpqsštťvwxzž]"
+# Merging across words (ADR 0158 carried to phrases; docs/rules/sk-phrases.md): what a word of each part of speech
+# does in its phrase. Every ruling REVIEW (drafted 2026-12-18, #85), from Mistrík (1988).
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      has: {Tense: Past}
+      as: {Case: Nom}
+      marks: {Gender: Gender, Number: Number}
+      drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]}
+      or:
+      - rel: nsubj
+        pos: [VERB, AUX]
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number}
+        drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]}
+    notes: {en: 'A subject pronoun is in the nominative and its verb takes its person and number (ja robím, my robíme), and in the past its gender and number (on robil, ona robila, oni robili). It is usually left out: the ending says who (robím; Mistrík p. 54, 88); never before sa, si or the conditional''s by, which stand second (ja sa volám, volám sa, never sa volám; on by chcel, chcel by, never by chcel). A pronoun a particle is about (aj ja, ani ja, i ja) is never left out.'}
+  NOUN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      has: {Tense: Past}
+      as: {Case: Nom}
+      marks: {Gender: Gender, Number: Number}
+      or:
+      - rel: nsubj
+        pos: [VERB, AUX]
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number}
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (brat robí, bratia robia), in the past its gender and number (brat robil, sestra robila, mesto bolo).'}
+  PROPN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      has: {Tense: Past}
+      as: {Case: Nom}
+      marks: {Gender: Gender, Number: Number}
+      or:
+      - rel: nsubj
+        pos: [VERB, AUX]
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number}
+    realises: {Person: '3'}
+    notes: {en: 'A name, as a noun: Lucka býva v Žiline; Samko prišiel.'}
+  DET:
+    'on':
+      rel: det
+      at: before
+      pos: [NOUN, PROPN]
+      has: {Gender: Masc}
+      agrees: [Gender, Animacy, Number, Case]
+      or:
+      - rel: det
+        pos: [NOUN, PROPN]
+        agrees: [Gender, Number, Case]
+    notes: {en: 'A demonstrative or a possessive stands before its noun and takes its gender, number and case, and a masculine''s animacy: ten dom, tá izba, toho brata, môj brat, moji bratia, v našom dome (Mistrík p. 58-62).'}
+  ADJ:
+    'on':
+      rel: amod
+      at: before
+      pos: [NOUN, PROPN]
+      has: {Gender: Masc}
+      agrees: [Gender, Animacy, Number, Case]
+      or:
+      - rel: amod
+        pos: [NOUN, PROPN]
+        agrees: [Gender, Number, Case]
+    notes: {en: 'An adjective before its noun takes its gender, number and case, and a masculine''s animacy: pekný dom, pekná izba, dobrí bratia, dobré stoly, v novom byte (Mistrík p. 47-53).'}
+  NUM:
+    'on':
+      rel: nummod
+      at: before
+      pos: [NOUN]
+      has: {Gender: Masc}
+      agrees: [Gender, Animacy, Number, Case]
+      or:
+      - rel: nummod
+        pos: [NOUN]
+        agrees: [Gender, Number, Case]
+    notes: {en: 'Two, three and four take their noun''s gender, case and a masculine''s animacy: dva domy, dve ženy, dvaja bratia, pred dvoma týždňami (Mistrík p. 63). From five on, the noun is in the genitive plural and the numeral does not change (päť izieb): no agreement is stated for it.'}
+  PART:
+    'on':
+      rel: advmod
+      at: before
+      pos: [PRON, NOUN, PROPN]
+    notes: {en: 'A focus particle (aj, ani, i) stands before the word it is about: aj ja, ani ja, i ja. Its pronoun is stressed and never left out (ani ja nechcem: me neither; ani nechcem: I do not even want). Stated on the tokens: it marks nothing, so the merge finds none.'}
+  ADP:
+    'on':
+      rel: case
+      at: before
+      pos: [NOUN, PROPN, PRON, ADJ, DET, NUM]
+      agrees: [Case]
+    notes: {en: 'A preposition stands before its noun or pronoun, which takes the case it governs (its own Case, as UD gives one; Mistrík p. 99-105): bez, do, od, okolo, u, vedľa, z the genitive; k the dative; cez, pre the accusative; o, po, pri the locative (o and po the accusative too); s the instrumental; v and na the locative for where, the accusative for where to and when; medzi, nad, pod, pred, za the instrumental for where, the accusative for where to.'}
 # What a learner is shown for each rule and its branches (core `gateNames`, ADR 0173): every rewrite of `phonology`
 # by id and branch. Names drafted from Mistrík (1988), pages as the rewrites give them. REVIEW.
 rules:
