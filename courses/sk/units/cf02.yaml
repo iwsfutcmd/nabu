@@ -356,9 +356,11 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On je tu, ale ona nie.
-      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu,
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu,
           lexeme: tu}, {surface: ale, lexeme: ale}, {surface: ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: nie, lexeme: nie}]
-      reverse: On je tu ale ona nie
+      reverse: |-
+        On je tu ale ona nie
+        Je tu, ale ona nie
   translations:
     en: |-
       He is here, but she is not.

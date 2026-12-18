@@ -64,7 +64,9 @@ sentences:
     sk-Latn/standard:
       text: Ja som.
       tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
-      reverse: Ja som
+      reverse: |-
+        Ja som
+        Som
   translations:
     en: |-
       It's me.
@@ -139,7 +141,9 @@ sentences:
       text: Nie, ja som sestra.
       tokens: [{surface: Nie, lexeme: nie}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra,
           lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
-      reverse: Nie ja som sestra
+      reverse: |-
+        Nie ja som sestra
+        Nie, som sestra
   translations:
     en: |-
       No, I am a sister.
@@ -154,7 +158,9 @@ sentences:
       text: On je brat.
       tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
           lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}]
-      reverse: On je brat
+      reverse: |-
+        On je brat
+        Je brat
   translations:
     en: |-
       He is a brother.
@@ -169,7 +175,9 @@ sentences:
       text: Ona je sestra.
       tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sestra, lexemes: [
             {lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
-      reverse: Ona je sestra
+      reverse: |-
+        Ona je sestra
+        Je sestra
   translations:
     en: |-
       She is a sister.
@@ -183,7 +191,9 @@ sentences:
     sk-Latn/standard:
       text: Ono je tu.
       tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
-      reverse: Ono je tu
+      reverse: |-
+        Ono je tu
+        Je tu
   translations:
     en: |-
       It is here.
@@ -258,7 +268,9 @@ sentences:
       text: Oni sú tu.
       tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu,
           lexeme: tu}]
-      reverse: Oni sú tu
+      reverse: |-
+        Oni sú tu
+        Sú tu
   translations:
     en: |-
       They are here.
@@ -272,7 +284,9 @@ sentences:
     sk-Latn/standard:
       text: Ony sú tam.
       tokens: [{surface: Ony, lexemes: [{lexeme: ona, base: true, feats: {Number: Plur}}, {lexeme: nom}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tam, lexeme: tam}]
-      reverse: Ony sú tam
+      reverse: |-
+        Ony sú tam
+        Sú tam
   translations:
     en: |-
       They are there.
@@ -320,6 +334,7 @@ sentences:
       reverse: |-
         On tu nie je
         On nie je tu
+        Tu nie je
   translations:
     en: |-
       He is not here.

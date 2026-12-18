@@ -313,6 +313,7 @@ lexemes:
   form: Baláž
 - id: lexeme:bez
   pos: ADP
+  feats: {Case: Gen}
   gloss: {en: without}
   notes: {en: 'With the genitive: bez cukru, without sugar.'}
   form: bez
@@ -403,6 +404,7 @@ lexemes:
   form: cestov+a+ť
 - id: lexeme:cez
   pos: ADP
+  feats: {Case: Acc}
   gloss: {en: through; across; during}
   notes: {en: 'With the accusative: cez víkend, over the weekend; cez park, across the park.'}
   form: cez
@@ -612,6 +614,7 @@ lexemes:
   form: dnes
 - id: lexeme:do
   pos: ADP
+  feats: {Case: Gen}
   gloss: {en: 'to, into; until'}
   notes: {en: 'With the genitive: do školy, to school; do Bratislavy, to Bratislava.'}
   form: do
@@ -1090,7 +1093,7 @@ lexemes:
   form: izb+a
 - id: lexeme:ja
   pos: PRON
-  feats: {Number: Sing, PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: I; me}
   notes: {en: 'Usually left out: the verb says who (som, I am). Said for emphasis or contrast.'}
   form: ja
@@ -1181,6 +1184,7 @@ lexemes:
   form: júl
 - id: lexeme:k
   pos: ADP
+  feats: {Case: Dat}
   gloss: {en: 'to, towards (a person)'}
   notes: {en: 'With the dative: k babke, to Grandma''s. Ku before k and g: ku Kováčovi.'}
   form: k
@@ -1563,6 +1567,7 @@ lexemes:
   form: med
 - id: lexeme:medzi
   pos: ADP
+  feats: {Case: 'Acc,Ins'}
   gloss: {en: 'between, among (where: with the instrumental)'}
   notes: {en: 'Mistrík pp. 99-105. REVIEW (closed-first track).'}
   form: medzi
@@ -1621,7 +1626,7 @@ lexemes:
   form: mus+ie+ť
 - id: lexeme:my
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: we; us}
   form: my
   citation: {Case: Nom, Number: Plur}
@@ -1666,11 +1671,13 @@ lexemes:
   form: môj
 - id: lexeme:na
   pos: ADP
+  feats: {Case: 'Acc,Loc'}
   gloss: {en: on; to; at; for}
   notes: {en: 'Where to, with the accusative: idem na námestie. Where, with the locative: som na námestí.'}
   form: na
 - id: lexeme:nad
   pos: ADP
+  feats: {Case: 'Acc,Ins'}
   gloss: {en: 'above, over'}
   form: nad
 - id: lexeme:napísať
@@ -1890,6 +1897,7 @@ lexemes:
   form: náš
 - id: lexeme:o
   pos: ADP
+  feats: {Case: 'Acc,Loc'}
   gloss: {en: at (a time); about}
   notes: {en: 'With the locative: o šiestej, at six; o Samkovi, about Samko.'}
   form: o
@@ -1922,6 +1930,7 @@ lexemes:
   form: oblátk+a
 - id: lexeme:od
   pos: ADP
+  feats: {Case: Gen}
   gloss: {en: from (someone); since}
   notes: {en: 'With the genitive: darček od Simony, a present from Simona.'}
   form: od
@@ -1951,12 +1960,13 @@ lexemes:
   form: okn+o
 - id: lexeme:okolo
   pos: ADP
+  feats: {Case: Gen}
   gloss: {en: around; past}
   notes: {en: 'With the genitive: okolo jazera, around the lake.'}
   form: okolo
 - id: lexeme:on
   pos: PRON
-  feats: {Gender: Masc, PronType: Prs}
+  feats: {Gender: Masc, Person: '3', PronType: Prs}
   chooses: [Animacy, Number]
   gloss: {en: he; it (masculine)}
   form: 'on'
@@ -1984,7 +1994,7 @@ lexemes:
   - {feats: {Case: Ins, Gender: Masc, Number: Plur}, form: nimi, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:ona
   pos: PRON
-  feats: {Gender: Fem, PronType: Prs}
+  feats: {Gender: Fem, Person: '3', PronType: Prs}
   chooses: [Number]
   gloss: {en: she; it (feminine)}
   form: ona
@@ -2008,7 +2018,7 @@ lexemes:
   - {feats: {Case: Ins, Gender: Fem, Number: Plur}, form: nimi, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:ono
   pos: PRON
-  feats: {Gender: Neut, PronType: Prs}
+  feats: {Gender: Neut, Person: '3', PronType: Prs}
   chooses: [Number]
   gloss: {en: it (neuter)}
   form: ono
@@ -2121,6 +2131,7 @@ lexemes:
   form: pi+ť
 - id: lexeme:po
   pos: ADP
+  feats: {Case: 'Acc,Loc'}
   gloss: {en: after; around; in (a language)}
   notes: {en: 'With the locative: po práci, after work; po meste, around town. Po slovensky: in Slovak.'}
   form: po
@@ -2152,6 +2163,7 @@ lexemes:
   spelled: {sk-Latn/standard: [po slovensky]}
 - id: lexeme:pod
   pos: ADP
+  feats: {Case: 'Acc,Ins'}
   gloss: {en: 'under, below'}
   form: pod
 - id: lexeme:polievka
@@ -2286,11 +2298,13 @@ lexemes:
   form: pracov+a+ť
 - id: lexeme:pre
   pos: ADP
+  feats: {Case: Acc}
   gloss: {en: for}
   notes: {en: 'With the accusative: pre Samka, for Samko; pre teba, for you.'}
   form: pre
 - id: lexeme:pred
   pos: ADP
+  feats: {Case: 'Acc,Ins'}
   gloss: {en: in front of; before; ago}
   notes: {en: 'Where, with the instrumental: pred domom. Pred rokom: a year ago.'}
   form: pred
@@ -2351,6 +2365,7 @@ lexemes:
   form: prečít+a+ť
 - id: lexeme:pri
   pos: ADP
+  feats: {Case: Loc}
   gloss: {en: 'by, near, at'}
   notes: {en: 'With the locative: pri univerzite, by the university.'}
   form: pri
@@ -2558,6 +2573,7 @@ lexemes:
   form: ráno
 - id: lexeme:s
   pos: ADP
+  feats: {Case: Ins}
   gloss: {en: with}
   notes: {en: 'With the instrumental: s Luckou, with Lucka; so mnou, with me (so before s, z, š, ž and mnou).'}
   form: s
@@ -2901,7 +2917,7 @@ lexemes:
   form: tvoj
 - id: lexeme:ty
   pos: PRON
-  feats: {Number: Sing, PronType: Prs}
+  feats: {Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: you (one person you know well)}
   notes: {en: 'To family, friends, children and young people of your age. To anyone else, vy.'}
   form: ty
@@ -2933,6 +2949,7 @@ lexemes:
   form: týždeň
 - id: lexeme:u
   pos: ADP
+  feats: {Case: Gen}
   gloss: {en: at (someone's place); by}
   notes: {en: 'With the genitive: u babky, at Grandma''s; u nás, at our place.'}
   form: u
@@ -3011,6 +3028,7 @@ lexemes:
   form: už
 - id: lexeme:v
   pos: ADP
+  feats: {Case: 'Acc,Loc'}
   gloss: {en: in; at; on (a day)}
   notes: {en: 'Where, with the locative: v Žiline, in Žilina. When, with the accusative: v pondelok, on Monday. Vo before v and f: vo vlaku.'}
   form: v
@@ -3042,6 +3060,7 @@ lexemes:
   - {feats: {Mood: Imp}, stem: vedz, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:vedľa
   pos: ADP
+  feats: {Case: Gen}
   gloss: {en: 'next to, beside'}
   notes: {en: 'With the genitive: vedľa jazera, next to the lake.'}
   form: vedľa
@@ -3180,7 +3199,7 @@ lexemes:
   form: vstáv+a+ť
 - id: lexeme:vy
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '2', PronType: Prs}
   gloss: {en: 'you (several people, or one person politely)'}
   notes: {en: 'To several people, and to one person you do not know well, or older than you: Ako sa máte?'}
   form: vy
@@ -3281,12 +3300,14 @@ lexemes:
   form: vždy
 - id: lexeme:z
   pos: ADP
+  feats: {Case: Gen}
   gloss: {en: from; out of}
   notes: {en: 'With the genitive: z Poľska, from Poland. Zo before s, z, š, ž and some clusters: zo Slovenska.'}
   form: z
   spelled: {sk-Latn/standard: [z, zo]}
 - id: lexeme:za
   pos: ADP
+  feats: {Case: 'Acc,Ins'}
   gloss: {en: behind; for; in (a time)}
   notes: {en: 'Where, with the instrumental: za domom, behind the house. Ďakujem za darček (accusative): thanks for the present.'}
   form: za
