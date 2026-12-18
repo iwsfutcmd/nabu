@@ -33,12 +33,23 @@ jobs:
     outputs:
       code: ${{ steps.diff.outputs.code }}
     steps:
-      - uses: actions/checkout@v5
+      # Every commit's trees but no file contents: enough for the names of the changed files.
+      - name: Checkout (history, no file contents)
+        id: checkout
         if: github.event_name == 'pull_request'
-        with:
-          # Every commit's trees but no file contents: enough for the names of the changed files.
+        uses: actions/checkout@v5
+        continue-on-error: true
+        with: &history
           fetch-depth: 0
           filter: blob:none
+      # A failed checkout is tried again after a minute (#258; see the checks job).
+      - name: The checkout failed (#258); wait a minute before trying again
+        if: steps.checkout.outcome == 'failure'
+        run: sleep 60
+      - name: Checkout, again
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v5
+        with: *history
       - name: Anything but Markdown outside prompts/?
         id: diff
         env:
@@ -63,7 +74,31 @@ jobs:
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      # The checkout is tried twice (#258). actions/checkout retries its fetch three times within about 40
+      # seconds; a drop on GitHub's side (RPC failed, early EOF) has outlasted that, so a second checkout
+      # follows after a minute. Jobs that never read the course audio clips from the repository (181 of
+      # its 289 MiB) leave them out: a blob-less clone checked out without courses/*/audio/clips/. The
+      # jobs that do (the bundles build, the pipeline's tests, the images, e2e's audio check) take all.
+      - &checkout-light
+        name: Checkout (without the course audio clips)
+        id: checkout
+        uses: actions/checkout@v5
+        continue-on-error: true
+        with: &light
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/courses/*/audio/clips/
+      - &checkout-wait
+        name: The checkout failed (#258); wait a minute before trying again
+        if: steps.checkout.outcome == 'failure'
+        run: sleep 60
+      - &checkout-light-again
+        name: Checkout, again (without the course audio clips)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v5
+        with: *light
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -118,7 +153,16 @@ jobs:
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - &checkout-full
+        name: Checkout
+        id: checkout
+        uses: actions/checkout@v5
+        continue-on-error: true
+      - *checkout-wait
+      - &checkout-full-again
+        name: Checkout, again
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -158,7 +202,9 @@ jobs:
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - *checkout-light
+      - *checkout-wait
+      - *checkout-light-again
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -181,7 +227,9 @@ jobs:
     needs: bundles
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - *checkout-light
+      - *checkout-wait
+      - *checkout-light-again
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -209,7 +257,9 @@ jobs:
       matrix:
         shard: [1, 2, 3]
     steps:
-      - uses: actions/checkout@v5
+      - *checkout-light
+      - *checkout-wait
+      - *checkout-light-again
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -229,7 +279,9 @@ jobs:
     needs: bundles
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - *checkout-full
+      - *checkout-wait
+      - *checkout-full-again
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -286,7 +338,9 @@ jobs:
       POSTGRES_PASSWORD: ci-only-not-a-secret
       NABU_DOMAIN: localhost
     steps:
-      - uses: actions/checkout@v5
+      - *checkout-full
+      - *checkout-wait
+      - *checkout-full-again
       - name: The course bundles (the bundles job's build; ADR 0178)
         uses: actions/download-artifact@v5
         with:
@@ -314,7 +368,9 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U nabu" --health-interval 2s --health-timeout 5s --health-retries 30
     steps:
-      - uses: actions/checkout@v5
+      - *checkout-light
+      - *checkout-wait
+      - *checkout-light-again
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -348,7 +404,9 @@ jobs:
     env:
       NABU_VISUAL_ENV: container
     steps:
-      - uses: actions/checkout@v5
+      - *checkout-light
+      - *checkout-wait
+      - *checkout-light-again
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
@@ -386,7 +444,9 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --ipc=host
     steps:
-      - uses: actions/checkout@v5
+      - *checkout-full
+      - *checkout-wait
+      - *checkout-full-again
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
