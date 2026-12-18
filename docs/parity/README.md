@@ -348,7 +348,9 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - Core learned three things (phrase.ts): a word another word depends on is never dropped (ani ja, i ja); a drop can be
   refused before a word whose values match `drop.notBefore` (sa, si, by: *Sa volám*); a word marked by its subject keeps
   its other values and is first tried as written (ja robila stays feminine). The second re-found chg's and uz's
-  optatives after a dropped subject: `nabu variants --write` added them (8 in chg, 14 in uz).
+  optatives after a dropped subject: `nabu variants --write` added them (8 in chg, 14 in uz, mr's तुम्ही इथे या →
+  इथे या). The third takes an unstored value to be the one written, so a pronoun must store every lexical value it has:
+  es nos stored no Person and was found as the subject of *Nos gustan los libros* (now Person 1).
 - A pronoun subject is not dropped before the clitics mi, ti, ho or past som either, but notBefore cannot see those
   yet: left open (#251).
 
