@@ -276,6 +276,9 @@ def test_a_circumfix_and_a_homograph_of_a_lemma_compile(core_cli: CoreCli, tmp_p
     the base would put ptcp on the wrong side for core's token check. A word parted whose spelling
     is its lexeme's derived lemma (woschn, wosch+n: we wash) is no `lexeme.inflected-form`."""
     course = trimmed_copy("bar", tmp_path, BAR_UNITS, audio=False, cli=core_cli)
+    # The course's own gate pool may already say these sentences (gate.seen): build on a copy
+    # without it, so the test is of the builder, not of what bar ships.
+    unwrite([course / u for u in BAR_UNITS], lambda _s: False)
     spec = tmp_path / "spec.txt"
     spec.write_text(
         "author: llm:test@gate-builder\n"
