@@ -181,8 +181,9 @@ merge does not join yet. Nor is a first or second person put in where a personal
 postposition's complement) has its person and number: the subject would be its antecedent, which needs a reflexive
 (män sän učun kälämän never becomes sän sän učun, which would mean özüŋ učun). Only a pronoun of the subject's own
 clause counts (the PRON role's \`binding\`; core \`clausesOf\`): a conjunction joining clauses (\`clause\`: ammā, kim,
--ke; never wa or taqi) ends one, so män mundä, ammā ul anda·dur becomes män mundä, ammā män anda·män. Each row is a
-course sentence, its subject found by the merge, swapped at the word named.
+-ke; not wa or taqi, which join words as well, so a clause they join is not split) ends one, so män munda, ammā ul
+anda·dur becomes män munda, ammā män anda·män. Each row is a course sentence, its subject found by the merge, swapped
+at the word named.
 
 | sentence | the swaps |
 |---|---|
