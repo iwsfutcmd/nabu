@@ -304,7 +304,7 @@ export type FeatureValueId = string;
  */
 export type ConceptId = string;
 /**
- * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60).
+ * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Drop".
@@ -314,6 +314,10 @@ export type Drop =
   | {
       readonly where?: UdFeatures1;
       readonly at?: "before" | "after";
+      /**
+       * @minItems 1
+       */
+      readonly notBefore?: readonly UdFeatures1[];
     };
 /**
  * In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.

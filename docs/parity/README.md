@@ -329,6 +329,17 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
   `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
 - sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
 
+**P, sk (#85, 2026-12-18).** phrase no → yes (agrees, as, drop, marks, realises); unsettled 0; 133 vectors.
+- A past participle marks its subject's gender and number, a present verb its person and number: two `on` roles for one
+  relation, the first with `has: {Tense: Past}`, the second its `or`. An `or` without Animacy serves the feminine and
+  neuter (which have none). Store Person on personal pronouns, or a 2sg verb finds ty as a subject only by luck.
+- Core learned three things (phrase.ts): a word another word depends on is never dropped (ani ja, i ja); a drop can be
+  refused before a word whose values match `drop.notBefore` (sa, si, by: *Sa volám*); a word marked by its subject keeps
+  its other values and is first tried as written (ja robila stays feminine). The second re-found chg's and uz's
+  optatives after a dropped subject: `nabu variants --write` added them (8 in chg, 14 in uz).
+- A pronoun subject is not dropped before the clitics mi, ti, ho or past som either, but notBefore cannot see those
+  yet: left open (#251).
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

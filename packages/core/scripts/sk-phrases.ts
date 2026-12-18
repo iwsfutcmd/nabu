@@ -1,0 +1,289 @@
+/**
+ * Slovak phrases (merging across words: lexicons/sk's `phrase`, one merge, ADR 0158 carried to phrases): a subject marks
+ * its person and number on its verb, and in the past its gender and number; a demonstrative, a possessive, an adjective
+ * and two, three, four take their noun's gender, animacy, number and case; a preposition governs its noun's case. Writes
+ * the tables a reviewer reads, docs/rules/sk-phrases.md, and the vectors that pin them, conformance/realise-sk-phrases.json.
+ * Run from packages/core after changing the rules (and after a reviewer has checked the change):
+ *   node scripts/sk-phrases.ts
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import { parse } from "yaml";
+import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+
+const ROOT = resolve(import.meta.dirname, "../../..");
+const declared = parse(readFileSync(`${ROOT}/lexicons/sk/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/lexicons/sk/lexemes.yaml`, "utf8")) as Lexicon;
+const profile = parse(readFileSync(`${ROOT}/profiles/sk-Latn.standard.yaml`, "utf8")) as OrthographyProfile;
+const lang = compileLanguage(declared, lexicon);
+const notation = declared.notation ?? { sets: {} };
+const latn = compileSpeller(profile, notation);
+if (!lang.ok || !latn.ok) throw new Error(JSON.stringify([lang, latn].flatMap((r) => (r.ok ? [] : r.error))));
+
+/**
+ * A phrase in shorthand, as the phrase explorer's address writes it: words apart by spaces, each its lexemes apart by
+ * commas (the base marked by a leading * where there are several), then `>head:rel` where it depends on another.
+ */
+const parsePhrase = (spec: string): PhraseWord[] =>
+  spec.split(" ").map((word, k) => {
+    const [body = "", dep] = word.split(">");
+    // A lexeme's chosen values after @ (on@Number=Sing), as a token states them.
+    const lexemes = body.split(",").map((part) => {
+      const [id = "", chosen] = part.split("@");
+      const feats = chosen === undefined ? undefined : Object.fromEntries(chosen.split(";").map((kv) => kv.split("=") as [string, string]));
+      const lexeme = `lexeme:${id.replace(/^\*/u, "")}`;
+      return { lexeme, ...(id.startsWith("*") && { base: true }), ...(feats !== undefined && { feats }) };
+    });
+    const at = dep?.indexOf(":") ?? -1;
+    return {
+      n: k + 1,
+      lexemes: lexemes.length === 1 && (lexemes[0] as { feats?: unknown }).feats === undefined ? [{ lexeme: (lexemes[0] as { lexeme: string }).lexeme }] : lexemes,
+      ...(dep !== undefined && { head: Number(dep.slice(0, at)), rel: dep.slice(at + 1) }),
+    };
+  });
+
+const vectors: unknown[] = [];
+const short = (id: string): string => id.replace(/^lexeme:/u, "");
+const spelled = (words: readonly PhraseRealisedWord[]): string => `<bdi lang="sk">${words.map((w) => spell(latn.value, w.realisation.form).spelling).join(" ")}</bdi>`;
+
+/** A phrase realised and spelled, pinned as a vector under `id`; an error as ✗ and its kind. */
+const phrase = (id: string, spec: string): { text: string; words?: readonly PhraseRealisedWord[] } => {
+  const words = parsePhrase(spec);
+  const r = realisePhrase(lang.value, words);
+  const args = { lang: "sk", words };
+  if (!r.ok) {
+    vectors.push({ id: `realise/sk/phrase/${id}`, op: "realise-phrase", args, expected: { ok: false, error: r.error }, note: `${spec}: ${r.error.kind}.` });
+    const e = r.error.kind === "word" ? r.error.error : r.error;
+    const what = [e.kind, "feature" in e ? e.feature : undefined, "lexemes" in e ? `(${e.lexemes.map(short).join(", ")})` : undefined, "lexeme" in e ? short(e.lexeme) : undefined, "at" in e ? `(at ${String(e.at)})` : undefined, "missing" in e ? e.missing.join(" ") : undefined];
+    return { text: `✗ ${what.filter((x) => x !== undefined).join(" ")}` };
+  }
+  const text = spelled(r.value);
+  vectors.push({
+    id: `realise/sk/phrase/${id}`,
+    op: "realise-phrase",
+    args,
+    expected: { ok: true, value: r.value.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) },
+    note: `${spec}.`,
+  });
+  return { text, words: r.value };
+};
+
+/** A word's lexemes after the merge, those it was given and lost named. */
+const how = (w: PhraseRealisedWord | undefined): string => {
+  if (w === undefined) return "";
+  const lexemes = w.lexemes.map((l) => (l.base === true ? `**${short(l.lexeme)}**` : short(l.lexeme))).join(" + ");
+  return `${lexemes}${w.removed.length > 0 ? ` (in place of ${w.removed.map(short).join(", ")})` : ""}`;
+};
+
+const SUBJECTS = [
+  ["*ja,nom", "ja", "I"],
+  ["*ty,nom", "ty", "you (one, familiar)"],
+  ["*on@Number=Sing;Animacy=Anim,nom", "on", "he"],
+  ["*ona@Number=Sing,nom", "ona", "she"],
+  ["*ono@Number=Sing,nom", "ono", "it"],
+  ["*my,nom", "my", "we"],
+  ["*vy,nom", "vy", "you (several, or polite)"],
+  ["*ona@Number=Plur,nom", "ony", "they (women, or things)"],
+  ["*on@Number=Plur;Animacy=Anim,nom", "oni", "they (men, or people)"],
+  ["*brat,nom.sg", "brat", "the brother"],
+  ["*sestra,nom.sg", "sestra", "the sister"],
+  ["*mesto,nom.sg", "mesto", "the town"],
+  ["*brat,nom.pl", "bratia", "the brothers"],
+  ["*lucka,nom.sg", "Lucka", "Lucka"],
+] as const;
+const HEADS = [
+  ["byt", "som, si, je: byť (to be)", "*byť,pres,1sg"],
+  ["robit", "robím, robíš, robí: a regular verb", "*robiť,pres,1sg"],
+  ["past", "robil, robila, robilo, robili: the past, by gender and number", "*robiť,pst.m"],
+  ["past-f", "robila: the past written for a woman (ja and ty keep the gender the speaker gives)", "*robiť,pst.f"],
+] as const;
+
+let out = `# sk phrases: agreement and government across words (generated)
+Written by packages/core/scripts/sk-phrases.ts from lexicons/sk and profiles/sk-Latn.standard.yaml: never by hand.
+Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
+merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
+\`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, #85, from Mistrík 1988), for a native reviewer.
+
+- A subject (\`nsubj\`) is nominative (\`as\`) and has its person and number marked on its verb (\`marks\`), and in the past
+  (the -l form) its gender and number: the verb takes them, by \`mergeFor\`, in place of the ending it was given. A noun or
+  a name heads a third person's phrase (\`realises: {Person: '3'}\`). It stands before or after its verb, so its side is
+  not stated. The personal pronouns store their person (ja, my 1; ty, vy 2; on, ona, ono 3), as fa's do. In the past
+  the auxiliary (bol som) is its own word, a clitic the tables leave out: the -l form alone shows the agreement.
+- In a copular sentence the subject depends on the copula (byť), whose ending says its person, where UD would hang it on
+  the predicate: a departure, as fa's and bar's.
+- A demonstrative or possessive (\`det\`), an adjective (\`amod\`) and dva, tri, štyri (\`nummod\`) before their noun take
+  its gender, number and case, and a masculine's animacy (\`agrees\`). From five on, a numeral governs the genitive plural
+  and does not change: no agreement is stated for it.
+- A preposition (\`case\`) governs its noun's case: its own \`Case\` (UD's convention for a preposition), which its noun's
+  phrase must have (\`agrees\`). v, na, o, po and medzi, nad, pod, pred, za store two (where, and where to or when); a word
+  fits any value its base stores.
+- A focus particle (aj, ani, i: \`advmod\`) stands before the word it is about. It marks nothing, so its tokens state it.
+
+To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
+shorthand into its address: \`#/sk/sk-Latn/standard/phrases/w=*ja,nom>2:nsubj *robiť,pres,1sg\` (words apart by spaces, each
+its lexemes apart by commas, the base marked *, then \`>head:rel\`).
+`;
+for (const [key, title, head] of HEADS) {
+  out += `\n## ${title}\n\n| subject | | the phrase | the verb |\n|---|---|---|---|\n`;
+  for (const [s, word, gloss] of SUBJECTS) {
+    const r = phrase(`${key}/${word}`, `${s}>2:nsubj ${head}`);
+    out += `| ${word} | ${gloss} | ${r.text} | ${how(r.words?.[1])} |\n`;
+  }
+}
+
+out += `\n## The noun phrase: the demonstrative and the adjective take the noun's values\n\nEach is given bare: the merge finds its gender, animacy, number and case.\n\n| noun | case | the phrase | the demonstrative | the adjective |\n|---|---|---|---|---|\n`;
+const NOUNS = [
+  ["brat", "sg", "brat, brother (masculine, animate)"],
+  ["dom", "sg", "dom, house (masculine, inanimate)"],
+  ["izba", "sg", "izba, room (feminine)"],
+  ["mesto", "sg", "mesto, town (neuter)"],
+  ["brat", "pl", "bratia, brothers"],
+  ["dom", "pl", "domy, houses"],
+  ["izba", "pl", "izby, rooms"],
+] as const;
+for (const [noun, number, gloss] of NOUNS) {
+  for (const c of ["nom", "gen", "dat", "acc", "loc", "ins"] as const) {
+    const r = phrase(`np/${noun}/${number}/${c}`, `ten>3:det nový>3:amod *${noun},${c}.${number}`);
+    out += `| ${gloss} | ${c} | ${r.text} | ${how(r.words?.[0])} | ${how(r.words?.[1])} |\n`;
+  }
+}
+
+out += `\n## Possessives and numerals\n\n| | the phrase | the first word |\n|---|---|---|\n`;
+const OTHERS = [
+  ["moj-brat-pl", "môj>2:det *brat,nom.pl", "môj before men: moji"],
+  ["moj-dom-loc", "môj>2:det *dom,loc.sg", "môj in the locative"],
+  ["nas-izba-ins", "náš>2:det *izba,ins.sg", "náš before a feminine, instrumental"],
+  ["dva-dom", "dva>2:nummod *dom,nom.pl", "dva before things"],
+  ["dva-brat", "dva>2:nummod *brat,nom.pl", "dva before men: dvaja"],
+  ["dva-izba", "dva>2:nummod *izba,nom.pl", "dva before a feminine: dve"],
+  ["dva-tyzden-ins", "dva>2:nummod *týždeň,ins.pl", "dva in the instrumental (pred dvoma týždňami)"],
+] as const;
+for (const [key, spec, why] of OTHERS) {
+  const r = phrase(`np/${key}`, spec);
+  out += `| ${why} | ${r.text} | ${how(r.words?.[0])} |\n`;
+}
+
+out += `\n## Prepositions govern the case\n\n| preposition | governs | the phrase |\n|---|---|---|\n`;
+const GOVERNED = [
+  ["bez", "genitive", "gen", "cukor"],
+  ["do", "genitive", "gen", "mesto"],
+  ["k", "dative", "dat", "brat"],
+  ["pre", "accusative", "acc", "brat"],
+  ["o", "locative", "loc", "dom"],
+  ["s", "instrumental", "ins", "brat"],
+  ["v", "locative (where)", "loc", "izba"],
+  ["v", "accusative (when)", "acc", "sobota"],
+  ["na", "locative (where)", "loc", "námestie"],
+  ["na", "accusative (where to)", "acc", "námestie"],
+  ["pred", "instrumental (where)", "ins", "dom"],
+] as const;
+for (const [p, governs, c, noun] of GOVERNED) {
+  const r = phrase(`case/${p}/${c}`, `${p}>2:case *${noun},${c}.sg`);
+  out += `| ${p} | ${governs} | ${r.text} |\n`;
+}
+
+out += `\n## What the rules refuse\n\n| | |\n|---|---|\n`;
+const refused = [
+  ["s-gen", "s>2:case *brat,gen.sg", "s with a genitive: s governs the instrumental."],
+  ["do-acc", "do>2:case *mesto,acc.sg", "do with an accusative: do governs the genitive."],
+  ["gender", "*ten,fem,nom.sg>2:det *dom,nom.sg", "A feminine demonstrative before a masculine noun: it takes its noun's gender."],
+  ["animacy", "*nový,masc,anim,nom.pl>2:amod *dom,nom.pl", "An animate adjective before a thing: it takes its noun's animacy."],
+  ["number", "*ten,masc,inan,nom.sg>2:det *dom,nom.pl", "A singular demonstrative before a plural noun."],
+  ["subject-case", "*ja,acc>2:nsubj *robiť,pres,1sg", "A subject in the accusative: a subject is nominative."],
+  ["two-subjects", "*ja,nom>3:nsubj *ty,nom>3:nsubj *robiť,pres,1sg", "Two subjects marking two persons on one verb: the person is marked twice."],
+] as const;
+for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
+
+out += `
+## Heads found by the merge
+
+A course's tokens may state no head: core \`findHeads\` finds them by the same merge. A word attaches onto another by a
+relation of its part of speech's \`on\` only where the two, merged, are what the sentence writes and the head marks a value
+the word decides: its person and number, never one its part of speech brings of itself (a noun's third person). So a
+pronoun subject is found; a demonstrative, an adjective or a preposition is not (agreement proves no head), and a sentence
+that needs one states it. A subject two verbs would take (*My ideme na vandrovku; poď, budeme traja*) is stated on its
+token in the source (\`n\`, \`head\`, \`rel\`), to the first verb; so is a particle's word (*ani ja*). Each row is a course
+sentence's tokens.
+
+| sentence | the words | found | unsettled |
+|---|---|---|---|
+`;
+const FOUND = [
+  ["s.u01.15", "*ja,nom *sa,acc *volať-sa,pres,1sg *dominik,nom.sg", "the verb's ending marks its subject"],
+  ["s.cf04.1", "*ja,nom *čítať,pres,1sg", "a regular verb"],
+  ["s.u02.11", "*rozumieť,pres,1sg *ja,nom neg,*hovoriť,pres,1sg", "a subject two verbs could take: unsettled"],
+] as const;
+for (const [id, spec, why] of FOUND) {
+  const words = parsePhrase(spec);
+  const r = findHeads(lang.value, words, { spellings: false });
+  vectors.push({ id: `find-heads/sk/${id}`, op: "find-heads", args: { lang: "sk", words, spellings: false }, expected: r.ok ? { ok: true, value: r.value } : { ok: false, error: r.error }, note: `${id}: ${why}.` });
+  if (!r.ok) {
+    out += `| ${id} | \`${spec}\` | ✗ ${r.error.kind} | |\n`;
+    continue;
+  }
+  const joined = words.map((w) => {
+    const f = r.value.found.find((x) => x.n === w.n);
+    return f === undefined ? w : { ...w, head: f.head, rel: f.rel };
+  });
+  const made = realisePhrase(lang.value, joined);
+  const text = made.ok ? spelled(made.value) : `\`${spec}\``;
+  const found = r.value.found.map((x) => `${String(x.n)} → ${String(x.head)} ${x.rel}`).join(", ");
+  const unsettled = r.value.unsettled.map((x) => `${String(x.n)}: ${x.heads.map((h) => `${String(h.head)} ${h.rel}`).join(" or ")}`).join("; ");
+  out += `| ${id}: ${why} | ${text} | ${found || "none"} | ${unsettled} |\n`;
+}
+
+out += `
+## Left out
+
+What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
+\`phraseVariants\`, language.yaml \`drop\`), and the one merge makes each variant. A Slovak subject pronoun is usually left
+out, the verb's ending saying who (Mistrík p. 54): \`drop\`, in every person (an English "he" or "she" is what the
+ending and the context say; the past's ending keeps the gender). Two exceptions, both general mechanisms:
+- \`notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]\`: never where the reflexive sa or si, or the conditional's by, comes
+  next. Clitics stand second; left first, they would open the clause (*Ja sa volám Dominik* takes *Volám sa Dominik*,
+  written by its author, never *Sa volám Dominik*; *On by chcel ísť*, never *By chcel ísť*). The other clitics (mi, ti,
+  ho, mu; the auxiliary som of the past) are not told apart by their values from the long forms (mne, tebe, jeho, jemu;
+  the copula som, which may open a clause), so nothing states them yet; no course sentence has a subject pronoun before
+  one (#251).
+- A word another word depends on is never left out (core, every language): *ani ja*, *i ja* (me neither, me too) keep
+  their pronoun; *ani nechcem* means "I don't even want".
+A noun subject is never left out. \`nabu variants ../courses/sk --write\` adds the variants to the accept sets.
+
+| phrase | the variants |
+|---|---|
+`;
+const VARIANTS = [
+  ["ja", "*ja,nom>2:nsubj *byť,pres,1sg", "ja: left out"],
+  ["on", "*on@Number=Sing;Animacy=Anim,nom>2:nsubj *robiť,pres,3sg", "on: left out"],
+  ["ona-past", "*ona@Number=Sing,nom>2:nsubj *robiť,pst.f", "ona in the past: left out, the -la keeps her gender"],
+  ["ja-sa", "*ja,nom>3:nsubj *sa,acc *volať-sa,pres,1sg", "ja before sa: stays"],
+  ["on-by", "*on@Number=Sing;Animacy=Anim,nom>3:nsubj *by,cnd *chcieť,pst.m", "on before by: stays"],
+  ["ani-ja", "ani>2:advmod *ja,nom>3:nsubj neg,*chcieť,pres,1sg", "ani ja: stays"],
+  ["noun", "*brat,nom.sg>2:nsubj *robiť,pres,3sg", "a noun: stays"],
+] as const;
+for (const [id, spec, why] of VARIANTS) {
+  const words = parsePhrase(spec);
+  const r = phraseVariants(lang.value, words, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ dropped: x.dropped, left: x.left, alike: x.alike, words: x.words.map((w) => ({ n: w.n, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-variants/sk/${id}`, op: "phrase-variants", args: { lang: "sk", words, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
+  const made = realisePhrase(lang.value, words, { spellings: false });
+  const self = made.ok ? spelled(made.value) : "✗";
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
+  out += `| ${self}: ${why} | ${text} |\n`;
+}
+
+writeFileSync(`${ROOT}/docs/rules/sk-phrases.md`, out);
+writeFileSync(
+  `${ROOT}/conformance/realise-sk-phrases.json`,
+  `${JSON.stringify(
+    {
+      $comment:
+        "Slovak subjects marking their person and number (and in the past their gender) on their verb, demonstratives, possessives, adjectives and dva agreeing with their noun, prepositions governing its case (merging across words: `marks`, `agrees`, `as`), heads found by the merge (`find-heads`), and the subject pronoun left out but before sa or si or where a particle is about it (`phrase-variants`, `drop` with `notBefore`); docs/rules/sk-phrases.md, written with these by packages/core/scripts/sk-phrases.ts. Every form is REVIEW.",
+      vectors,
+    },
+    null,
+    1,
+  )}\n`,
+);
+console.log(`${String(vectors.length)} vectors`);

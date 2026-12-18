@@ -372,6 +372,12 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       const l = lang.lexemes.get(lexemeId(w.lexeme));
       for (const [f, v] of Object.entries(l?.realises ?? {})) given[f] = { value: v, by: l?.id ?? w.lexeme };
     }
+    // A lexeme taken away keeps what it brings beside the marked features, to be found again with them (sk's -la says
+    // the past and the participle beside its gender and number: ona robila, never a word with no form).
+    for (const w of removed) {
+      const l = lang.lexemes.get(lexemeId(w.lexeme));
+      for (const [f, v] of Object.entries(l?.realises ?? {})) if (!targets.has(f) && given[f] === undefined) given[f] = { value: v, by: l?.id ?? w.lexeme };
+    }
     const headId = word.head === undefined ? "" : (baseOf(byN.get(word.head) as PhraseWord)?.lexeme ?? "");
     // A value its base stores may be several (UD's multi-value: bar's in and af govern Acc,Dat): it fits any of them.
     const fitsGiven = (g: { value: string; by: string }, value: string): boolean => g.value === value || (g.by === baseEntry.id && g.value.split(",").includes(value));
@@ -408,7 +414,17 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     const attempts = tries.flatMap((subset) => {
       const cell: Record<string, string> = { ...cellOf };
       for (const m of subset) cell[m.feature] = m.value;
-      return [{ subset, cell, open: [] as readonly string[] }, ...(marking && open.length > 0 ? [{ subset, cell, open }] : [])];
+      // A feature its dependents leave open keeps, where it can, the value the word was written with (sk: ja robil and
+      // ja robila, the speaker's gender), before any other is tried.
+      const written: Record<string, string> = {};
+      for (const f of open) {
+        for (const w of removed) {
+          const v = lang.lexemes.get(lexemeId(w.lexeme))?.realises?.[f];
+          if (v !== undefined && written[f] === undefined) written[f] = v;
+        }
+      }
+      const asWritten = Object.keys(written).length > 0 ? [{ subset, cell: { ...cell, ...written }, open: [] as readonly string[] }] : [];
+      return [{ subset, cell, open: [] as readonly string[] }, ...(marking && open.length > 0 ? [...asWritten, { subset, cell, open }] : [])];
     });
     // Where no lexeme leaves a feature its dependents leave unmarked without a value (fa: every person ending says a
     // number), it takes the feature's other values instead: کتاب‌ها هست for کتاب‌ها هستند (Yousef p. 178).
@@ -857,7 +873,16 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     // Left out anywhere, or only where the word has the values of `where` and stands on the side `at` of its host (bar:
     // du and es after their verb; never i or er, never a du before its verb, which is topic drop).
     const side = words.findIndex((w) => w.n === r.n) < words.findIndex((w) => w.n === word.head) ? "before" : "after";
-    if (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side))) {
+    // Never a word another word depends on: its dependent would be left with nothing (sk: ani ja, i ja, a focus
+    // particle on a stressed subject; ani nechcem means "I do not even want").
+    const governs = words.some((w) => w.head === r.n);
+    // Never before a word with all of one of `notBefore`'s values (sk: the reflexive sa, si and the conditional's by
+    // stand second; left first, they would open the clause).
+    const next = words[words.findIndex((w) => w.n === r.n) + 1];
+    const nextValues: Readonly<Record<string, string>> = (next === undefined ? undefined : made.value.find((w) => w.n === next.n)?.realisation.feats) ?? {};
+    const notBefore = c.drop === undefined || c.drop === true ? undefined : c.drop.notBefore;
+    const blocked = notBefore !== undefined && notBefore.some((values) => Object.entries(values).every(([f, v]) => nextValues[f] === v));
+    if (!governs && !blocked && (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side)))) {
       choices.push({ drop: true });
       for (const u of leaves) if (u.beside !== true) choices.push({ drop: true, leave: u.leave });
     }

@@ -508,7 +508,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Rozumiem. Ja nehovorím po poľsky.
-          tokens: [{surface: Rozumiem, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nehovorím, lexemes: [{lexeme: neg}, {lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-poľsky}, {surface: poľsky, lexeme: po-poľsky}]
+          tokens: [{surface: Rozumiem, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Ja, lexemes: [{lexeme: ja, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: nom}]}, {surface: nehovorím, lexemes: [{lexeme: neg}, {lexeme: hovoriť, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-poľsky}, {surface: poľsky, lexeme: po-poľsky}]
       translations:
         en: I see. I don't speak Polish.
   - line:
