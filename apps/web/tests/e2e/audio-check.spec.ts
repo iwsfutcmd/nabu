@@ -74,6 +74,10 @@ test("every item with a clip can be heard and judged, and the verdicts download"
 
   // Kept on the device across a reload.
   await page.reload();
+  // A reload starts the app cold (the store, the course, then the audio index and every row) and
+  // shows the list all at once, verdicts read with it: wait for each as on the first visit (#162).
+  await expect(page.locator("[data-audio-check=fa]")).toBeVisible();
+  await expect(page.locator("[data-audio-item]")).toHaveCount(items.size);
   await expect(page.locator("[data-audio-item]").nth(1).locator("[data-action=sounds-right]")).toHaveAttribute("aria-pressed", "true");
   await page.locator("[data-filter=mine]").selectOption("wrong");
   await expect(page.locator("[data-audio-item]")).toHaveCount(1);
