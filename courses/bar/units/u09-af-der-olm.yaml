@@ -9,6 +9,7 @@ nodes:
 - {id: bar.u09.wetter, kind: lesson, introduces: ['lexeme:wetter', 'lexeme:sunn', 'lexeme:regn', 'lexeme:schnee', 'lexeme:regnen', 'lexeme:schneibm', 'lexeme:olm']}
 - {id: bar.u09.olm, kind: lesson, introduces: ['lexeme:berg', 'lexeme:wold', 'lexeme:see', 'lexeme:hittn', 'lexeme:weg', 'lexeme:hoach']}
 - {id: bar.u09.wondern, kind: lesson, introduces: ['lexeme:wondern', 'lexeme:steil', 'lexeme:gach']}
+- {id: bar.u09.fiass, kind: lesson, introduces: ['lexeme:fuass', 'lexeme:schelle', 'lexeme:stian']}
 - {id: bar.u09.story, kind: story}
 sentences:
 - id: s.u09.1
@@ -255,6 +256,55 @@ sentences:
       reverse: (In Bozn isch es hoaß|In Bozn isch's hoaß|Es isch hoaß in Bozn)
   translations:
     en: It's hot in Bozen.
+- id: s.u09.26
+  node: bar.u09.fiass
+  forms:
+    bar-Latn/moser:
+      text: Di Fiaß sein miad.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Fiaß, lexemes: [{lexeme: fuass, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: miad, lexeme: miad}]
+      reverse: Di Fiaß sein miad
+  translations:
+    en: (The|My) feet are tired.
+- id: s.u09.27
+  node: bar.u09.fiass
+  forms:
+    bar-Latn/moser:
+      text: Do obm isch a Schelle.
+      tokens: [{surface: Do, lexeme: do}, {surface: obm, lexeme: obm}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Schelle, lexemes: [{lexeme: schelle, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Do obm isch a Schelle
+  translations:
+    en: |-
+      (There's|There is) a bell up (here|there).
+      Up (here|there) (there's|there is) a bell.
+- id: s.u09.28
+  node: bar.u09.fiass
+  forms:
+    bar-Latn/moser:
+      text: Er steat do obm.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: steat, lexemes: [{lexeme: stian, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: obm, lexeme: obm}]
+      reverse: Er steat do obm
+  translations:
+    en: |-
+      He('s| is) standing up (here|there).
+      He stands up (here|there).
+- id: s.u09.29
+  node: bar.u09.fiass
+  forms:
+    bar-Latn/moser:
+      text: Di Tattn sein af der Olm.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Tattn, lexemes: [{lexeme: tatte, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: af, lexeme: af}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Olm, lexemes: [{lexeme: olm, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Di Tattn sein af der Olm
+  translations:
+    en: The (dads|fathers) are (up )?on the (Alm|mountain pasture).
+- id: s.u09.30
+  node: bar.u09.fiass
+  forms:
+    bar-Latn/moser:
+      text: I hon in Weg gfundn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Weg, lexemes: [{lexeme: weg, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gfundn, lexemes: [{lexeme: findn, base: true}, {lexeme: ptcp}]}]
+      reverse: I hon in Weg gfundn
+  translations:
+    en: I (found|have found|'ve found) the (way|path).
 stories:
 - id: bar.story.u09
   node: bar.u09.story

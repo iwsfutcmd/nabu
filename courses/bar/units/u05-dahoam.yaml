@@ -11,6 +11,7 @@ nodes:
 - {id: bar.u05.gips, kind: lesson, introduces: ['lexeme:gebm', 'lexeme:hof', 'lexeme:kotz', 'lexeme:hund', 'lexeme:kondominium', 'lexeme:ritten', 'lexeme:imp.sg']}
 - {id: bar.u05.schian, kind: lesson, introduces: ['lexeme:schian', 'lexeme:schiach', 'lexeme:nui']}
 - {id: bar.u05.huckn, kind: lesson, introduces: ['lexeme:huckn', 'lexeme:schlofn', 'lexeme:bei', 'lexeme:za', 'lexeme:hoam', 'lexeme:her', 'lexeme:kemmen']}
+- {id: bar.u05.woschn, kind: lesson, introduces: ['lexeme:woschn', 'lexeme:maus']}
 - {id: bar.u05.story, kind: story}
 sentences:
 - id: s.u05.1
@@ -433,6 +434,33 @@ sentences:
     en: |-
       The cat is sitting on the table.
       The cat sits on the table.
+- id: s.u05.42
+  node: bar.u05.woschn
+  forms:
+    bar-Latn/moser:
+      text: Di Oma woscht in der Kuchl.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: woscht, lexemes: [{lexeme: woschn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Di Oma woscht in der Kuchl
+  translations:
+    en: (Grandma|Granny|Grandmother) (is washing|washes) in the kitchen.
+- id: s.u05.43
+  node: bar.u05.woschn
+  forms:
+    bar-Latn/moser:
+      text: Do isch a Maus.
+      tokens: [{surface: Do, lexeme: do}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Maus, lexemes: [{lexeme: maus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: Do isch a Maus
+  translations:
+    en: (There's|There is|Here's|Here is) a mouse.
+- id: s.u05.44
+  node: bar.u05.woschn
+  forms:
+    bar-Latn/moser:
+      text: Di Heiser sein groaß.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Heiser, lexemes: [{lexeme: haus, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: groaß, lexeme: groaß}]
+      reverse: Di Heiser sein groaß
+  translations:
+    en: The houses are (big|large).
 stories:
 - id: bar.story.u05
   node: bar.u05.story

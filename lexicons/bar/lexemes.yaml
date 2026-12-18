@@ -433,6 +433,13 @@ lexemes:
   allomorphs:
   - {form: e, after: {pos: ADJ, feats: {Case: 'Acc,Nom'}}}  # REVIEW: Claude's, from the course's own (a guate Suppe, a liabe Mamme)
   - {form: '', after: {class: ein, feats: {Case: 'Acc,Nom'}}}  # REVIEW: a, koan, mei as they are (Moser: a [a¹]); ar and koane are listed
+- id: lexeme:fuass
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [pl-zero, umlaut]
+  gloss: {en: foot}
+  notes: {en: 'Plural Fiaß, the ua made ia as in Bruader, Briader (Moser: Fúaß, Plural Fiaß [Fúas]). Added for the umlaut of ua (#42).'}
+  form: Fuaß
 - id: lexeme:gach
   pos: ADJ
   gloss: {en: sudden; steep}
@@ -885,6 +892,13 @@ lexemes:
   gloss: {en: 'afternoon snack (bread, speck, cheese)'}
   notes: {en: 'Marende (from Italian merenda) is the snack of the afternoon, around five: bread, speck, cheese, wine. It also names that time of day.'}
   form: Marende
+- id: lexeme:maus
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [pl-zero, umlaut]
+  gloss: {en: mouse}
+  notes: {en: 'Plural Meis, as Haus, Heiser. REVIEW: Moser has Maus (Mausgeir, Mauskopf), not its plural. Added for the umlaut of au (#42).'}
+  form: Maus
 - id: lexeme:megn
   pos: VERB
   classes: [modal]
@@ -997,6 +1011,14 @@ lexemes:
   feats: {NumType: Card}
   gloss: {en: nine}
   form: nein
+- id: lexeme:nemmen
+  pos: VERB
+  classes: [strong, e-i]
+  gloss: {en: to take}
+  notes: {en: 'I nimm, du nimmsch, er nimp; i hon gnommen (Moser: gnommen [hurti]). Nimp is kimp''s pattern (#42).'}
+  form: nemm
+  forms:
+  - {feats: {VerbForm: Part}, stem: nomm, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # Moser: du håsch hurti gnommen [hurti]
 - id: lexeme:nit
   pos: PART
   feats: {Polarity: Neg}
@@ -1229,6 +1251,13 @@ lexemes:
   gloss: {en: to look}
   notes: {en: Schaug! Look!}
   form: schaug
+- id: lexeme:schelle
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [pl-n]
+  gloss: {en: bell (a cowbell)}
+  notes: {en: 'Plural Schelln, the e giving way to -n as in Tatte, Tattn (Moser: Schelle, Plural Schelln [Schelle]). Added for that rule (#42).'}
+  form: Schelle
 - id: lexeme:schiach
   pos: ADJ
   gloss: {en: ugly; nasty (of weather)}
@@ -1388,6 +1417,14 @@ lexemes:
   pos: ADJ
   gloss: {en: steep}
   form: steil
+- id: lexeme:stian
+  pos: VERB
+  classes: [strong, ian]
+  gloss: {en: to stand}
+  notes: {en: 'I steah, er steat, mir stian, as gian (Moser: in Borscht stian låssn [Borscht]). REVIEW: the participle gstondn is Claude''s. Added for -ian (#42).'}
+  form: stea
+  forms:
+  - {feats: {VerbForm: Part}, stem: stond, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # REVIEW: Claude's (German gestanden)
 - id: lexeme:stodt
   pos: NOUN
   feats: {Gender: Fem}
@@ -1455,6 +1492,11 @@ lexemes:
   feats: {Gender: Masc}
   gloss: {en: table}
   form: Tisch
+- id: lexeme:tiwaggnen
+  pos: VERB
+  gloss: {en: to smoke (tobacco)}
+  notes: {en: 'From Tabak (Moser: tiwạggnen [tiwạggnen]). Er tiwaggnet, with -et after g and n as in regnet (#42).'}
+  form: tiwaggn
 - id: lexeme:tog
   pos: NOUN
   feats: {Gender: Masc}
@@ -1509,6 +1551,14 @@ lexemes:
   gloss: {en: thank you (old-fashioned; in the country)}
   lexemes: [lexeme:vergeltn, lexeme:es.it, lexeme:gott]  # a phrase (ADR 0170): vergeltn with 's written onto it (vergelt's, its apostrophe left out), and Gott; the verb stands as its stem, its form unsaid
   spelled: {bar-Latn/moser: [vergelts Gott]}
+- id: lexeme:vergessn
+  pos: VERB
+  classes: [strong]
+  gloss: {en: to forget}
+  notes: {en: 'I vergiss, du vergisch, er vergisst; i hon vergessn, with no g- before ver-. REVIEW: Claude''s; Moser has no entry. Added for -sch after ss and for ver- (#42).'}
+  form: vergess
+  forms:
+  - {feats: {Mood: Ind, Number: Sing, Tense: Pres}, stem: vergiss, status: listed, statement: {author: 'llm:claude@rules-bar', status: draft}}  # the e-i rule reads a stem's first vowel: vergess would be virgess
 - id: lexeme:verheiratet
   pos: ADJ
   gloss: {en: married}
@@ -1623,6 +1673,12 @@ lexemes:
   gloss: {en: what}
   notes: {en: 'Wos is was (what), with the dialect''s o.'}
   form: wos
+- id: lexeme:woschn
+  pos: VERB
+  classes: [strong]
+  gloss: {en: to wash}
+  notes: {en: 'I wosch, du wosch, er woscht; i hon gwoschn (Moser: wåschn [wåschn]). Du wosch, as du ratsch: -sch after sch (#42).'}
+  form: wosch
 - id: lexeme:wosser
   pos: NOUN
   feats: {Gender: Neut}

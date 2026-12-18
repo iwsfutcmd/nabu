@@ -307,6 +307,16 @@ main (where شستن is). جستن's gates also test the ū of و on a new site,
 a lexeme's own (budan's else and هست, the word و) or a spelling no second taught word has (the v of شَلْوار after a
 consonant with no vowel; جَواب does not take it). fa still builds with no warning, gate.missing 0.
 
+**R, bar: the short atoms (#42, 2026-12-17).** atoms on fewer than two lesson words 15 → 4 (and class-chosen 1 → 0).
+Eleven took a second word from Moser (2015) or a lesson line for one already there: Fuaß (Fiaß, ua → ia), Maus (Meis),
+nemmen (nimp, beside kimp), Schelle (Schelln), stian (as gian), woschn (du wosch, -sch after sch), vergessn (ver- with
+no g-, and du vergisch), tiwaggnen (tiwaggnet, beside regnet), and lines writing hot welln and hobm kinnen (the
+participle after a modal), gfundn and gsungen, Heiser and Tattn. Maus's plural, stian's participle and vergessn are
+Claude's (REVIEW). The four left have no second host in Moser: ablaut o (only helfn, gholfn), ua → ia before n (only
+tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st → scht before a vowel (Moser writes
+glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
+(OmniVoice, on Kaggle) is left for the next audio run.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

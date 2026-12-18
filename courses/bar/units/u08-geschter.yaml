@@ -11,6 +11,7 @@ nodes:
 - {id: bar.u08.wor, kind: lesson, introduces: ['lexeme:wochnend', 'lexeme:fescht', 'lexeme:zfriedn', 'lexeme:miad', 'lexeme:past']}
 - {id: bar.u08.sechn, kind: lesson, introduces: ['lexeme:sechn', 'lexeme:schaugn', 'lexeme:film', 'lexeme:buach', 'lexeme:sogn', 'lexeme:frogn']}
 - {id: bar.u08.helfn, kind: lesson, introduces: ['lexeme:helfn', 'lexeme:spieln', 'lexeme:ratschn', 'lexeme:bringen']}
+- {id: bar.u08.vergessn, kind: lesson, introduces: ['lexeme:vergessn']}
 - {id: bar.u08.story, kind: story}
 sentences:
 - id: s.u08.1
@@ -391,6 +392,55 @@ sentences:
     en: |-
       Have you seen your (friend|girlfriend)?
       Did you see your (friend|girlfriend)?
+- id: s.u08.38
+  node: bar.u08.vergessn
+  forms:
+    bar-Latn/moser:
+      text: I hon des vergessn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: acc}]}, {surface: vergessn, lexemes: [{lexeme: vergessn, base: true}, {lexeme: ptcp}]}]
+      reverse: I hon des vergessn
+  translations:
+    en: I (forgot|have forgotten|'ve forgotten) (that|it).
+- id: s.u08.39
+  node: bar.u08.vergessn
+  forms:
+    bar-Latn/moser:
+      text: Du vergisch eppes.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: vergisch, lexemes: [{lexeme: vergessn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: eppes, lexemes: [{lexeme: eppes, base: true}, {lexeme: acc}]}]
+      reverse: Du vergisch eppes
+  translations:
+    en: |-
+      You('re| are) forgetting something.
+      You forget something.
+- id: s.u08.40
+  node: bar.u08.vergessn
+  forms:
+    bar-Latn/moser:
+      text: Du ratsch gearn.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: ratsch, lexemes: [{lexeme: ratschn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: gearn, lexeme: gearn}]
+      reverse: Du ratsch gearn
+  translations:
+    en: |-
+      You like (chatting|to chat).
+      You enjoy chatting.
+- id: s.u08.41
+  node: bar.u08.vergessn
+  forms:
+    bar-Latn/moser:
+      text: Er hot nit welln.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit, lexeme: nit}, {surface: welln, lexemes: [{lexeme: welln, base: true}, {lexeme: ptcp}]}]
+      reverse: Er hot nit welln
+  translations:
+    en: He (didn't|did not) want to.
+- id: s.u08.42
+  node: bar.u08.vergessn
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm nit kinnen.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nit, lexeme: nit}, {surface: kinnen, lexemes: [{lexeme: kinnen, base: true}, {lexeme: ptcp}]}]
+      reverse: Mir hobm nit kinnen
+  translations:
+    en: We (couldn't|could not|weren't able to|were not able to).
 stories:
 - id: bar.story.u08
   node: bar.u08.story
