@@ -186,7 +186,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | p1s | (unwritten) | -män: I (on the verb) | cf04 | chg.cf04.i-you |
 | bound | p2 | (unwritten) | -siz: you, politely, to one person or several (on the verb) | cf04 | chg.cf04.i-you |
 | bound | p2s | (unwritten) | -sän: you, to a friend, a child, God (on the verb) | cf04 | chg.cf04.i-you |
-| bound | p3.dur | (unwritten) | -dur: he, she, it (in the present-future: baradur "goes") | cf04 | chg.cf04.he-they |
+| bound | p3.dur | (unwritten) | -dur: he, she, it (in the present-future: baradur "goes"; -tur after -ip: saliptur "he built") | cf04 | chg.cf04.he-they |
 | bound | p3pl | (unwritten) | -lar, -lär: they; after -siz, you (to several): bardilar, baradurlar, barasizlar | cf04 | chg.cf04.he-they |
 | bound | pres | (unwritten) | -a, -ä (-y after a vowel): the present-future: does, is doing, will do | cf04 | chg.cf04.i-you |
 | bound | abl | (unwritten) | -din (-dan, -tin): from; than | cf05 | chg.cf05.from |
@@ -214,7 +214,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | aor | (unwritten) | -ur, -ar (-r after a vowel; -s after the negative -ma-): does, will do; is, as a rule | cf10 | chg.cf10.does |
 | bound | aor.ptcp | (unwritten) | -ur, -ar (-r after a vowel): who does, which does; with -da: while doing | cf10 | chg.cf10.was-washed |
 | bound | mis | (unwritten) | -miš: did, it is said; (with er-) ermiš "was, they say" | cf10 | chg.cf10.they-say |
-| bound | narr | تور | -ptur (-iptur, -uptur, -üptur): did, it is told; is (found) | cf10 | chg.cf10.they-say |
+| bound | narr | یب | -ip (-up, -üp; -p after a vowel): did, it is told; is (found); with -tur (`p3.dur`) for he, she, it | cf10 | chg.cf10.they-say |
 | bound | pass | (unwritten) | -il-, -l-, -n-: the passive | cf10 | chg.cf10.was-washed |
 | bound | pcp | (unwritten) | -ǧan, -gän (-qan, -kän): who did, which was; (with -da) when | cf10 | chg.cf10.who-came |
 | bound | cmp | (unwritten) | -raq, -räk: more ..., -er | cf11 | chg.cf11.more |

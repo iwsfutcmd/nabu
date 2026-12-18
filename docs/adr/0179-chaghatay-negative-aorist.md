@@ -1,4 +1,4 @@
-# 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw; andaq and näččä
+# 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw; andaq and näččä; the narrative's -tur
 
 - Status: Proposed
 - Date: 2026-12-18
@@ -6,7 +6,7 @@
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (every value a word has is brought by one lexeme) and
   [0159](0159-learning-merged-lexemes.md) (what is learned is lexemes).
 - The owner, 2026-12-18, of `lexeme:aor-neg`: "Can this be broken down further?", and "Sure" to doing it; the same
-  question of `paytakht`, `ikkawlan`, `agarcha`, `let`, `andaq` and `nachcha`, with "just throw these all in the same PR".
+  question of `paytakht`, `ikkawlan`, `agarcha`, `let`, `andaq`, `nachcha` and `narr` (its -tur: "present-future"), with "just throw these all in the same PR".
 
 ## Context
 
@@ -69,8 +69,22 @@ course, its meaning not theirs), `let` (-ali "let us": an optative -a- and a 1pl
 and -ayin's -ay- does not match; Schluessel teaches it whole) and `agarcha` (Persian agar "if" + če: agar is chg's, če is not; -čä is not the
 equative, which takes no conjunction and would not mean "although").
 
+## The narrative past's -tur
+
+`narr` was -iptur whole, its -tur written into the allomorphs (Ŭp̤+tur, Ĭp̤+tur …) and a person after it. Schluessel
+(S 11.5, p. 93) gives the narrative past as -ip and -tur; the -tur is the present-future's third person -dur
+(`p3.dur`), not the copula -dur ("is"), on the owner's choice. `narr` is now -ip (-up, -üp; -p after a vowel), and
+`p3.dur` merges onto a verb with Aspect=Perf and Evident=Nfh too, written -tur after -ip (and, free, -dur and ·tur as
+the course writes yatipdur and salip·tur). The zero third person `p3` no longer stands on the narrative (`lacks:
+[Aspect]` on its Nfh branch), so the third person there is always heard. Other persons follow -ip directly (tapipsän,
+baripmän); kiriptursän and boluptursän, which keep -tur before -sän, stay free allomorphs of `narr` (Ĭp̤+tur,
+Ŭp̤+tur). 31 tokens now list `narr` + `p3.dur` (saliptur is سال + یب + تور, as the rules split it). REVIEW.
+
 ## Consequences
 
 - No new card asks for -mas as a unit: it is credited as -ma- and the aorist's -s, each where the prompt decides it.
-- `nabu parity` for chg is unchanged; the compile's diagnostics differ only by the renamed part.
+- `nabu parity` for chg: the -mas split changes nothing; after the -tur split each gate pool must hold two more sentences
+  (main 410, closed-first 448; the pools hold 436 and 455), and the composer swaps a narrative's subject to
+  baripmän, baripsän, baripmiz (before, bariptur+män). The compile's diagnostics differ only by renamed and new branch
+  parts (`p3.dur|after.with=lexeme:narr`).
 - REVIEW: the allomorph cites Schluessel 10.7.1 (p. 80).

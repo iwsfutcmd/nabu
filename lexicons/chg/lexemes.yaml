@@ -1856,25 +1856,16 @@ lexemes:
   realises: {Aspect: Perf, Evident: Nfh, VerbForm: Fin}
   'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
-  gloss: {en: '-ptur (-iptur, -uptur, -üptur): did, it is told; is (found)'}
-  notes: {en: 'The narrative past: the -p converb and -tur. Babur describes his country in it, what is so and what was done there: bir mawzūn taǧ tüšüptur "a well-shaped mountain lies there"; bir ḥujra saliptur "he built a pavilion".'}
+  gloss: {en: '-ip (-up, -üp; -p after a vowel): did, it is told; is (found)'}
+  notes: {en: 'The narrative past, -ip with a person after it: -tur for he, she, it (the present-future''s -dur), -sän for you. Babur describes his country in it, what is so and what was done there: bir mawzūn taǧ tüšüptur "a well-shaped mountain lies there"; bir ḥujra saliptur "he built a pavilion"; tapipsän "you found".'}
   allomorphs:
-  - {form: "\u016Cp\u0324+tur", after: {endsIn: "{RV}*{C}*"}}
-  - {form: "\u012Dp\u0324+tur"}  # REVIEW: S 11.5 (p. 93): -ip + -tur
-  - {form: "\u012Dp\u0324+dur", free: true}
-  - {form: "\u016Cp\u0324+dur", after: {endsIn: "{RV}*{C}*"}, free: true}
-  - {form: "\u012Dp\u0324", before: {startsIn: "{L}*"}, free: true}
-  - {form: "\u00B7p\u0324+tur", after: {endsIn: "{V}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7\u016Cp\u0324+tur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7\u012Dp\u0324+tur", free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7\u012Dp\u0324+dur", free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7\u016Cp\u0324+dur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u00B7\u012Dp\u0324", before: {startsIn: "{L}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
-  - {form: "\u012Dp\u0324+\u00B7dur", free: true}  # REVIEW: its -tur after a half-space
-  - {form: "\u012Dp\u0324+\u00B7tur", free: true}  # REVIEW: its -tur after a half-space
-  - {form: "\u016Cp\u0324+\u00B7dur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: its -tur after a half-space
-  - {form: "\u016Cp\u0324+\u00B7tur", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: its -tur after a half-space
-  - {spelled: {chg-Arab/standard: [تور]}}  # REVIEW: the course's segmentation of a token the rules write otherwise (docs/rules/chg.md)
+  - {form: "\u016Cp\u0324", after: {endsIn: "{RV}*{C}*"}}  # REVIEW: S 11.5 (p. 93): -ip + -tur; -up/-üp after a rounded stem
+  - {form: "\u012Dp\u0324"}  # REVIEW: S 11.5 (p. 93): -ip
+  - {form: "\u00B7p\u0324", after: {endsIn: "{V}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "\u00B7\u016Cp\u0324", after: {endsIn: "{RV}*{C}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "\u00B7\u012Dp\u0324", free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "\u016Cp\u0324+tur", after: {endsIn: "{RV}*{C}*", with: ['lexeme:p2s']}, free: true}  # REVIEW: boluptursän (cf10), as below
+  - {form: "\u012Dp\u0324+tur", after: {with: ['lexeme:p2s']}, free: true}  # REVIEW: kiriptursän (cv07), boluptursän (cf10): -tur kept before another person, as Uzbek -ibdursan; the present-future's -dur cannot stand there (a second person)
 - id: lexeme:nashpati
   pos: NOUN
   gloss: {en: 'pear, pears'}
@@ -2070,17 +2061,20 @@ lexemes:
   - {form: "\u00B7sen", free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:p3
   realises: {Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, or: [{pos: [VERB, AUX], has: {Aspect: Hab, VerbForm: Fin}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Mood: Cnd}}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, or: [{pos: [VERB, AUX], has: {Aspect: Hab, VerbForm: Fin}}, {pos: [VERB, AUX], has: {Evident: Nfh}, lacks: [Aspect]}, {pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Mood: Cnd}}]}
   gloss: {en: 'he, she, it, they: no ending (the third person of a finite verb: bardi "went")'}
   notes: {en: 'bardi "he went", barur "he goes", barmiš "he went, they say": the third person has no ending; -lar may follow it for "they" (bardilar).'}
   allomorphs:
   - {form: ""}  # REVIEW: S 5.2.1, 6.3.2: nothing, but in the present-future (-dur)
 - id: lexeme:p3.dur
   realises: {Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Aspect]}
-  gloss: {en: '-dur: he, she, it (in the present-future: baradur "goes")'}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Aspect], or: [{pos: [VERB, AUX], has: {Aspect: Perf, Evident: Nfh}}]}  # REVIEW (ADR 0179): the narrative past's -tur too (S 11.5: -ip + -tur)
+  gloss: {en: '-dur: he, she, it (in the present-future: baradur "goes"; -tur after -ip: saliptur "he built")'}
   notes: {en: 'The present-future''s third person: baradur "he goes", baradurlar "they go". Schluessel (5.2.1) keeps it apart from the -dur that means "is": it cannot be replaced with emäs or take -mu.'}
   allomorphs:
+  - {form: "tur", after: {with: ['lexeme:narr']}}  # REVIEW: S 11.5 (p. 93): -tur after the narrative past's -ip
+  - {form: "dur", after: {with: ['lexeme:narr']}, free: true}  # REVIEW: -ipdur, as the course writes it (yatipdur)
+  - {form: "\u00B7tur", after: {with: ['lexeme:narr']}, free: true}  # REVIEW: after a half-space, as the course writes it (salip·tur)
   - {form: "dur"}  # REVIEW: S 5.2.1 (p. 28): the present-future's -dur
   - {form: "tur", after: {endsIn: "{VL}*"}, free: true}
   - {form: "\u00B7dur", free: true}  # REVIEW: after a half-space, as the course writes it
