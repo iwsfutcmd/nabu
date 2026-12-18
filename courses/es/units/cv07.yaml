@@ -28,6 +28,8 @@ nodes:
   - lexeme:pastilla
   - lexeme:medicina
   - lexeme:dominó
+  - lexeme:dormirse
+  - lexeme:caerse
 - id: es.cv07.story
   kind: story
 sentences:
@@ -282,6 +284,59 @@ sentences:
       I'm already feeling better.
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.16
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Ayer ella se sintió mal.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: sintió, lexemes: [{lexeme: sentirse, surface: sint, base: true}, {lexeme: pret}, {lexeme: 3sg,
+              surface: ió}]}, {surface: mal, lexeme: mal}]
+      reverse: '[Ayer] [ella] se sintió mal [ayer]'
+  translations:
+    en: (Yesterday she felt bad|She felt bad yesterday|Yesterday she felt sick|She felt sick yesterday).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv07.17
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: El niño se durmió.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: se, lexeme: se},
+        {surface: durmió, lexemes: [{lexeme: dormirse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+      reverse: El niño se durmió
+  translations:
+    en: The (boy|little boy) fell asleep.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv07.18
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Ella durmió mal.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: durmió, lexemes: [{lexeme: dormir, surface: durm, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: mal, lexeme: mal}]
+      reverse: '[Ella] durmió mal'
+  translations:
+    en: She slept badly.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv07.19
+  node: es.cv07.medicine
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: ¡No te caigas!
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: te, lexeme: te}, {surface: caigas, lexemes: [{lexeme: caerse, surface: ca, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg, surface: igas}]}]
+      reverse: No te caigas
+  translations:
+    en: (Don't|Do not) fall( down|)!
+  provenance:
+    author: llm:claude@es-atoms-v1
     status: draft
 stories:
 - id: es.story.cv07

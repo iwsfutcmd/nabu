@@ -37,6 +37,7 @@ nodes:
   - lexeme:ulica
   - lexeme:dlhý
   - lexeme:blízko
+  - lexeme:lotéria
 - id: sk.cv07.story
   kind: story
 sentences:
@@ -298,6 +299,98 @@ sentences:
       The hospital is close.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.18
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Idem z obchodu.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: obchodu, lexemes: [{lexeme: obchod, surface: obchod, base: true},
+            {lexeme: gen.sg, surface: u}]}]
+      reverse: (Idem|Ja idem) z obchodu
+  translations:
+    en: (I'm coming|I'm going|I come) from the (shop|store).
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv07.19
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Otec prešiel cez námestie.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: prešiel, lexemes: [{lexeme: prejsť, surface: prešie, base: true}, {lexeme: pst.m, surface: l}]}, {surface: cez,
+          lexeme: cez}, {surface: námestie, lexemes: [{lexeme: námestie, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec prešiel cez námestie
+  translations:
+    en: (Dad|Father) (crossed|went across) the square.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv07.20
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Sme v parku.
+      tokens: [{surface: Sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: parku, lexemes: [{lexeme: park, surface: park, base: true}, {lexeme: loc.sg,
+              surface: u}]}]
+      reverse: (Sme|My sme) v parku
+  translations:
+    en: (We're|We are) in the park.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv07.21
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: V obchode je veľa televízií.
+      tokens: [{surface: V, lexeme: v}, {surface: obchode, lexemes: [{lexeme: obchod, surface: obchod, base: true}, {lexeme: loc.sg, surface: e}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: televízií, lexemes: [{lexeme: televízia, base: true}, {lexeme: gen.pl}]}]
+      reverse: V obchode je veľa televízií
+  translations:
+    en: (There are|There're) (a lot of|many) (televisions|TVs) in the shop.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv07.22
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Slováci a čašníci sú tu.
+      tokens: [{surface: Slováci, lexemes: [{lexeme: slovák, surface: Slovác, base: true}, {lexeme: nom.pl, surface: i}]}, {surface: a, lexeme: a}, {surface: čašníci, lexemes: [{lexeme: čašník, surface: čašníc,
+              base: true}, {lexeme: nom.pl, surface: i}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
+      reverse: (Slováci a čašníci sú tu|Tu sú Slováci a čašníci)
+  translations:
+    en: (The Slovaks|Slovaks) and the waiters are here.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv07.23
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Otec hovorí o lotériách.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: lotériách, lexemes: [{lexeme: lotéria, surface: lotéri, base: true}, {lexeme: loc.pl, surface: ách}]}]
+      reverse: Otec hovorí o lotériách
+  translations:
+    en: (Dad|Father) (is talking|talks) about lotteries.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv07.24
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Obchod s televíziami je na námestí.
+      tokens: [{surface: Obchod, lexemes: [{lexeme: obchod, base: true}, {lexeme: nom.sg}]}, {surface: s, lexeme: s}, {surface: televíziami, lexemes: [{lexeme: televízia, surface: televízi, base: true},
+            {lexeme: ins.pl, surface: ami}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na}, {surface: námestí, lexemes: [{lexeme: námestie,
+              base: true}, {lexeme: loc.sg}]}]
+      reverse: (Obchod s televíziami je na námestí|Na námestí je obchod s televíziami)
+  translations:
+    en: The (shop|store) with (televisions|TVs) is on the square.
+  provenance:
+    author: llm:claude@sk-atoms-v1
     status: draft
 stories:
 - id: sk.story.cv07

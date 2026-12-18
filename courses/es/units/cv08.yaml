@@ -233,6 +233,19 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cv08.15
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Los aviones llegan tarde.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: aviones, lexemes: [{lexeme: avión, surface: avion, base: true}, {lexeme: pl, surface: es}]}, {
+          surface: llegan, lexemes: [{lexeme: llegar, surface: lleg, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: tarde, lexeme: tarde}]
+      reverse: 'Los aviones (llegan|están llegando) tarde'
+  translations:
+    en: The (planes|airplanes) (arrive|are arriving) late.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.cv08
   node: es.cv08.story

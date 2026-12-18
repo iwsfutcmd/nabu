@@ -306,6 +306,20 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cv02.18
+  node: es.cv02.outside
+  forms:
+    es-Latn/standard:
+      text: Los sillones están en la sala.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: sillones, lexemes: [{lexeme: sillón, surface: sillon, base: true}, {lexeme: pl, surface: es}]},
+        {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: sala, lexemes: [{lexeme: sala, base: true}, {lexeme: sg}]}]
+      reverse: Los sillones están en la sala
+  translations:
+    en: The armchairs are in the living room.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.cv02
   node: es.cv02.story

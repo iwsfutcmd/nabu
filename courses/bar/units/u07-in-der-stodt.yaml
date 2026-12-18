@@ -7,7 +7,7 @@ title:
   en: In der Stodt In town
 cefr: A1
 nodes:
-- {id: bar.u07.stodt, kind: lesson, introduces: ['lexeme:stodt', 'lexeme:plotz', 'lexeme:bar', 'lexeme:kirch', 'lexeme:morkt']}
+- {id: bar.u07.stodt, kind: lesson, introduces: ['lexeme:stodt', 'lexeme:plotz', 'lexeme:bar', 'lexeme:kirch', 'lexeme:morkt', 'lexeme:betn', 'lexeme:segnen']}
 - {id: bar.u07.weg, kind: lesson, introduces: ['lexeme:links', 'lexeme:rechts', 'lexeme:gradaus', 'lexeme:weit', 'lexeme:nohent', 'lexeme:bohnhof']}
 - {id: bar.u07.miassn, kind: lesson, introduces: ['lexeme:miassn', 'lexeme:kinnen', 'lexeme:derfn', 'lexeme:fohrn', 'lexeme:bus', 'lexeme:zug', 'lexeme:zomm', 'lexeme:noch', 'lexeme:inf']}
 - {id: bar.u07.kafn, kind: lesson, introduces: ['lexeme:kafn', 'lexeme:zohln', 'lexeme:kostn', 'lexeme:euro', 'lexeme:gscheft']}
@@ -918,6 +918,102 @@ sentences:
       reverse: Olle Kinder welln essn
   translations:
     en: All the children want to eat.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u07.125
+  node: bar.u07.stodt
+  forms:
+    bar-Latn/moser:
+      text: Mir betn in der Kirch.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: betn, lexemes: [{lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexeme: in}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Kirch, lexemes: [{lexeme: kirch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Mir betn in der Kirch
+  translations:
+    en: (We pray|We're praying|We are praying) in the church.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.u07.126
+  node: bar.u07.stodt
+  forms:
+    bar-Latn/moser:
+      text: Di Leit betn.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Leit, lexemes: [{lexeme: leit, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: betn, lexemes: [
+            {lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: Di Leit betn
+  translations:
+    en: (The )?people (pray|are praying).
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.u07.127
+  node: bar.u07.stodt
+  forms:
+    bar-Latn/moser:
+      text: Mir segnen 's Brot.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: segnen, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: '''s', lexemes: [
+            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir segnen 's Brot
+  translations:
+    en: (We bless|We're blessing|We are blessing) the bread.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.u07.128
+  node: bar.u07.stodt
+  forms:
+    bar-Latn/moser:
+      text: I segn 's Essn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: segn, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der,
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Essn, lexemes: [{lexeme: essn.noun, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I segn 's Essn
+  translations:
+    en: (I bless|I'm blessing|I am blessing) the (food|meal).
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.u07.129
+  node: bar.u07.suachn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Oma betet.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: betet, lexemes: [
+            {lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Di Oma betet
+  translations:
+    en: (Grandma|Granny) (prays|is praying).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u07.130
+  node: bar.u07.suachn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Er betet in der Kirch.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: betet, lexemes: [{lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Kirch, lexemes: [{lexeme: kirch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Er betet in der Kirch
+  translations:
+    en: He (prays|is praying) in the church.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u07.131
+  node: bar.u07.suachn
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Es betets.
+      tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: betets, lexemes: [{lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      reverse: Es betets
+  translations:
+    en: You (pray|are praying).
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft

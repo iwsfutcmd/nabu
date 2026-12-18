@@ -5,12 +5,13 @@ reviewer has signed off (ADR 0072).
 reviewed or published (generated drills are reviewed by construction), and then:
 
 - **Nodes:** a lesson or convert node keeps its reviewed sentences, and goes when none is left; a
-  story node goes with its story; a practice node stays while its unit keeps a lesson; a scenario
-  stays while the node it follows does.
+  story node goes with its story; a practice node stays while its unit keeps a lesson or it keeps
+  reviewed sentences of its own (generated drills, issue #197); a scenario stays while the node it
+  follows does.
 - **Script tracks** (ADR 0073's amendment, D51): an alphabet node stays, with its letters, which
   are the profile's. It keeps the lexemes its reviewed sentences or stories use; with none, it
-  teaches its letters alone. Tracks go along with reviewed content: with nothing reviewed there
-  is no release.
+  teaches its letters alone. Tracks, like drills, go along with reviewed content: with nothing
+  reviewed there is no release.
 - **Composed sentences** (ADR 0171, the owner's rulings of 2026-12-15): by the kind of their swap.
   A grammatical one (a subject swapped, its head made again) goes with the sentence it was made
   from, unread. A lexical one (`lexicalSwaps`: another lexeme in a word's place) goes with it only
@@ -56,9 +57,12 @@ def _count(table: dict[str, int], key: str, by: int = 1) -> None:
     table[key] = table.get(key, 0) + by
 
 
-def _nodes(unit: BundleUnit, sentences: set[str], stories: set[str]) -> list[BundleNode]:
+def _nodes(
+    unit: BundleUnit, sentences: set[str], stories: set[str], own: set[str]
+) -> list[BundleNode]:
     """The unit's nodes that keep content: lessons and convert nodes with a kept sentence, story
-    nodes with their story, alphabet nodes, and practice nodes while a lesson stays."""
+    nodes with their story, alphabet nodes, and practice nodes while a lesson stays or while they
+    keep sentences of their own (`own`: the nodes kept sentences name)."""
     nodes: list[BundleNode] = []
     for node in unit.nodes:
         if node.alphabet is not None:
@@ -75,7 +79,7 @@ def _nodes(unit: BundleUnit, sentences: set[str], stories: set[str]) -> list[Bun
         else:
             nodes.append(node)
     lessons = [n for n in nodes if n.kind in ("lesson", "script") and n.alphabet is None]
-    return [n for n in nodes if n.kind in ("lesson", "script", "story") or lessons]
+    return [n for n in nodes if n.kind in ("lesson", "script", "story") or lessons or n.id in own]
 
 
 def _alphabet_lexemes(unit: BundleUnit, kept: set[str], report: ReleaseReport) -> BundleUnit:
@@ -123,19 +127,23 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
     # A lexical swap ships only once a read sample of the course's has been signed off.
     sample = sample_of(compiled.composed_review, compiled.units)
     report.stale = sample.stale
-    parts: list[tuple[BundleUnit, list[BundleNode]]] = []
+    # What each unit keeps is counted once the unit is known to ship: a unit that goes drops it.
+    parts: list[tuple[BundleUnit, list[BundleNode], dict[str, int]]] = []
     for unit in compiled.units:
         kept = [s for s in unit.sentences if _reviewed(s.provenance)]
         stories = [s for s in unit.stories or [] if _reviewed(s.provenance)]
-        nodes = _nodes(unit, {s.id for s in kept}, {s.node for s in stories})
+        mine: dict[str, int] = {}
+        nodes = _nodes(
+            unit, {s.id for s in kept}, {s.node for s in stories}, {s.node for s in kept}
+        )
         # A gate sentence (ADR 0173) ships reviewed, on a node that ships.
         on = {n.id for n in nodes}
         gates = [s for s in unit.gates or [] if _reviewed(s.provenance) and s.node in on]
-        _count(report.kept, "gates", len(gates))
+        _count(mine, "gates", len(gates))
         _count(report.dropped, "gates", len(unit.gates or []) - len(gates))
-        _count(report.kept, "sentences", len(kept))
+        _count(mine, "sentences", len(kept))
         _count(report.dropped, "sentences", len(unit.sentences) - len(kept))
-        _count(report.kept, "stories", len(stories))
+        _count(mine, "stories", len(stories))
         _count(report.dropped, "stories", len(unit.stories or []) - len(stories))
         update: dict[str, object] = {"sentences": kept, "nodes": nodes}
         if unit.stories is not None:
@@ -153,7 +161,7 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
                     kept_of_kind = 0
                 else:
                     kept_of_kind = sum(1 for c in of_kind if c.from_ in ids)
-                _count(report.kept, f"composed ({kind})", kept_of_kind)
+                _count(mine, f"composed ({kind})", kept_of_kind)
                 _count(report.dropped, f"composed ({kind})", len(of_kind) - kept_of_kind)
             composed = [
                 c
@@ -161,16 +169,22 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
                 if c.from_ in ids and (c.swap.kind == "grammatical" or sample.holds)
             ]
             update["composed"] = composed or None
-        parts.append((unit.model_copy(update=update), nodes))
-    # Script tracks go along with reviewed content: alone, they make no release.
-    reviewed = any(n.alphabet is None for _, nodes in parts for n in nodes)
+        parts.append((unit.model_copy(update=update), nodes, mine))
+    # Script tracks and drills go along with reviewed content: alone, they make no release.
+    reviewed = any(
+        n.alphabet is None and n.kind != "practice" for _, nodes, _ in parts for n in nodes
+    )
     units: list[BundleUnit] = []
-    for unit, nodes in parts:
+    for unit, nodes, mine in parts:
         if not nodes or not reviewed:
+            for key, n in mine.items():
+                _count(report.dropped, key, n)
             _count(report.dropped, "units")
             _count(report.dropped, "scenarios", len(unit.scenarios or []))
             continue
         units.append(unit)
+        for key, n in mine.items():
+            _count(report.kept, key, n)
         _count(report.kept, "units")
     # An alphabet node's lexemes: those reviewed content uses.
     used = {str(part) for u in units for s in u.sentences for part in s.parts}

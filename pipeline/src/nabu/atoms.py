@@ -151,6 +151,13 @@ def base_of(written: list[dict[str, Any]]) -> dict[str, Any] | None:
     return written[0] if len(written) == 1 else next((w for w in written if w.get("base")), None)
 
 
+def _invariable(lang: Language, ident: str) -> bool:
+    """Whether a lexeme's entry states it requires nothing (`requires: []`): a word that never
+    changes, whatever its category's cells."""
+    entry = lang.get(ident)
+    return entry is not None and entry.requires is not None and len(entry.requires) == 0
+
+
 def step_id(step: Mapping[str, Any]) -> str:
     rule = str(step["rule"])
     return f"{rule}|{step['branch']}" if step.get("branch") else rule
@@ -385,7 +392,11 @@ def report(
     introduced = _introduced(units)
     pos_of = {str(lx.id): str(lx.pos) for lx in lexicon.lexemes if lx.pos is not None}
     every_introduced = sorted({x for xs in introduced.values() for x in xs})
-    asked = [x for x in every_introduced if cells.get(pos_of.get(x, ""))]
+    # A lexeme whose entry says it never changes (`requires: []`: mr आजारी, नको) has no cells:
+    # only its own form is asked (the spellings below).
+    asked = [
+        x for x in every_introduced if cells.get(pos_of.get(x, "")) and not _invariable(lang, x)
+    ]
     requests = [
         {
             "op": "paradigm",

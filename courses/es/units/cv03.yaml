@@ -32,6 +32,9 @@ nodes:
   - lexeme:azúcar
   - lexeme:tomar
   - lexeme:cerveza
+  - lexeme:ají
+  - lexeme:pedir
+  - lexeme:traer
 - id: es.cv03.story
   kind: story
 sentences:
@@ -283,6 +286,101 @@ sentences:
       For me, water, please.
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.17
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: El arroz ya está cocinado.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: está,
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinado, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: part, surface: ad}, {lexeme: masc,
+              surface: o}, {lexeme: sg}]}]
+      reverse: |-
+        El arroz ya está cocinado
+        Ya está cocinado el arroz
+  translations:
+    en: The rice is (already|) (cooked|done).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv03.18
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Me gustan los ajíes.
+      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
+              lexeme: pl}]}, {surface: ajíes, lexemes: [{lexeme: ají, surface: ají, base: true}, {lexeme: pl, surface: es}]}]
+      reverse: '[A mí] me gustan [los] ajíes'
+  translations:
+    en: I like (the|) (peppers|ajíes).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv03.19
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Yo quiero dos congríes.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dos, lexeme: dos}, {surface: congríes, lexemes: [{lexeme: congrí,
+              surface: congrí, base: true}, {lexeme: pl, surface: es}]}]
+      reverse: '[Yo] quiero dos congríes'
+  translations:
+    en: I (want|'d like) two (congrís|orders of congrí).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv03.20
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Yo pido un café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pido, lexemes: [{lexeme: pedir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] (pido|voy a pedir) un café'
+  translations:
+    en: I('ll| will|'m going to| am going to|) (order|have|ask for) a coffee.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv03.21
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Mis tíos trajeron el arroz.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: tíos, lexemes: [{lexeme: tío, surface: tío, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]},
+        {surface: trajeron, lexemes: [{lexeme: traer, surface: traj, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: '(Mis tíos|Mis tías) trajeron el arroz'
+  translations:
+    en: My (uncles|aunts|aunts and uncles) brought the rice.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv03.22
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Ellos no dijeron nada.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: 'no', lexeme: 'no'}, {surface: dijeron, lexemes: [{lexeme: decir, surface: dij, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: nada,
+          lexeme: nada}]
+      reverse: '[(Ellos|Ellas)] no dijeron nada'
+  translations:
+    en: They (didn't|did not) say anything.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv03.23
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Yo traigo el café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: traigo, lexemes: [{lexeme: traer, surface: tra, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: igo}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] (traigo|voy a traer) el café'
+  translations:
+    en: I('m bringing| am bringing|'ll bring| bring) the coffee.
+  provenance:
+    author: llm:claude@es-atoms-v1
     status: draft
 stories:
 - id: es.story.cv03
