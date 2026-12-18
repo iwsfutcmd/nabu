@@ -8,7 +8,7 @@ cefr: B1
 nodes:
 - {id: sk.u18.lepsi, kind: lesson, introduces: ['lexeme:cmp', 'lexeme:než']}
 - {id: sk.u18.najlepsi, kind: lesson, introduces: ['lexeme:sup', 'lexeme:rieka', 'lexeme:váh']}
-- {id: sk.u18.strany, kind: lesson, introduces: ['lexeme:sever', 'lexeme:juh', 'lexeme:východ', 'lexeme:západ', 'lexeme:radšej']}
+- {id: sk.u18.strany, kind: lesson, introduces: ['lexeme:sever', 'lexeme:juh', 'lexeme:východ', 'lexeme:západ', 'lexeme:radšej', 'lexeme:ľahký']}
 - {id: sk.u18.story, kind: story}
 sentences:
 - id: s.u18.1
@@ -236,6 +236,33 @@ sentences:
     en: |-
       Which do you prefer, coffee or tea?
       What do you prefer, coffee or tea?
+- id: s.u18.24
+  node: sk.u18.strany
+  forms:
+    sk-Latn/standard:
+      text: Hrušky sú sladšie.
+      tokens: [{surface: Hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sladšie, lexemes: [
+            {lexeme: sladký, surface: slad, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}]
+      reverse: Hrušky sú sladšie
+  translations:
+    en: (The pears|Pears) are sweeter.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u18.25
+  node: sk.u18.strany
+  forms:
+    sk-Latn/standard:
+      text: Táto kniha je ľahšia.
+      tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ľahšia, lexemes: [{lexeme: ľahký, surface: ľah, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.sg,
+              surface: ia}]}]
+      reverse: Táto kniha je ľahšia
+  translations:
+    en: This book is (lighter|easier).
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.u18
   node: sk.u18.story

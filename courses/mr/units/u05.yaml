@@ -61,6 +61,7 @@ sentences:
       reverse: |-
         मी सकाळी उठते.
         सकाळी मी उठते.
+        सकाळी उठते.
   translations:
     en: I (get up|wake up) in the morning.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -76,6 +77,7 @@ sentences:
       reverse: |-
         मी रोज लवकर उठते.
         रोज मी लवकर उठते.
+        रोज लवकर उठते.
   translations:
     en: I (get up|wake up) early every day.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -135,6 +137,7 @@ sentences:
         आम्ही सकाळी दूध पितो.
         आपण सकाळी दूध पितो.
         सकाळी आम्ही दूध पितो.
+        सकाळी दूध पितो.
   translations:
     en: We drink milk in the morning.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -149,6 +152,7 @@ sentences:
         आम्ही रात्री जेवतो.
         आपण रात्री जेवतो.
         रात्री आम्ही जेवतो.
+        रात्री जेवतो.
   translations:
     en: We (eat dinner|have dinner|eat|have a meal) (at night|in the evening).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -177,6 +181,7 @@ sentences:
       reverse: |-
         मी दुपारी घरी जेवतो.
         दुपारी मी घरी जेवतो.
+        दुपारी घरी जेवतो.
   translations:
     en: I (eat lunch|have lunch|eat) at home in the afternoon.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -328,7 +333,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: थोडे, lexemes: [{lexeme: thoda, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: thoḍe}},
         {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: बोलते, lexemes: [{lexeme: bol, base: true}, {lexeme: prs}, {lexeme: f},
             {lexeme: 1sg}], readings: {marathi-transcription: bolte}}]
-      reverse: मी थोडे मराठी बोलते.
+      reverse: |-
+        मी थोडे मराठी बोलते.
+        थोडे मराठी बोलते.
   translations:
     en: I speak a little Marathi.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -388,6 +395,7 @@ sentences:
       reverse: |-
         आम्ही मराठी शिकतो.
         आपण मराठी शिकतो.
+        मराठी शिकतो.
   translations:
     en: We (learn|are learning|study) Marathi.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -487,6 +495,7 @@ sentences:
       reverse: |-
         मी आता पुस्तक वाचत आहे.
         आता मी पुस्तक वाचत आहे.
+        आता पुस्तक वाचत आहे.
   translations:
     en: (I am|I'm) reading a book (|right )now.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -585,9 +594,9 @@ stories:
       forms:
         mr-Deva/standard:
           text: मी रोज लवकर उठते. मी चहा पिते आणि शाळेत जाते.
-          tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}}, {surface: लवकर, lexeme: lavkar,
-              readings: {marathi-transcription: lavkar}}, {surface: उठते, lexemes: [{lexeme: uth, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: uṭhte}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {
-              surface: पिते, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: pite}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}},
+          tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}}, {surface: लवकर, lexeme: lavkar,
+              readings: {marathi-transcription: lavkar}}, {surface: उठते, lexemes: [{lexeme: uth, base: true, n: 4}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: uṭhte}}, {surface: मी, lexemes: [{lexeme: mi, base: true, n: 5, head: 7, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {
+              surface: पिते, lexemes: [{lexeme: pi, base: true, n: 7}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: pite}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}},
             {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जाते, lexemes: [{lexeme: ja,
                   base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
       translations:
@@ -605,8 +614,8 @@ stories:
       forms:
         mr-Deva/standard:
           text: मी दुपारी घरी जेवते आणि पुस्तक वाचते.
-          tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: दुपारी, lexeme: dupari, readings: {marathi-transcription: dupārī}}, {surface: घरी, lexeme: ghari,
-              readings: {marathi-transcription: gharī}}, {surface: जेवते, lexemes: [{lexeme: jev, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jevte}}, {surface: आणि,
+          tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: दुपारी, lexeme: dupari, readings: {marathi-transcription: dupārī}}, {surface: घरी, lexeme: ghari,
+              readings: {marathi-transcription: gharī}}, {surface: जेवते, lexemes: [{lexeme: jev, base: true, n: 4}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jevte}}, {surface: आणि,
               lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचते,
               lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: vācte}}]
       translations:

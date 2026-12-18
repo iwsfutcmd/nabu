@@ -440,7 +440,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וָאִירָא כִּי־עֵירֹם אָנֹכִי׃
-      tokens: [{surface: וָאִירָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs}, {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: עֵירֹם, lexemes: [{lexeme: erom, base: true}, {lexeme: ms}], readings: {tiberian: ʿêrōm}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānōḵî}}]
+      tokens: [{surface: וָאִירָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs}, {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: עֵירֹם, lexemes: [{lexeme: erom, base: true, n: 3}, {lexeme: ms}], readings: {tiberian: ʿêrōm}}, {surface: אָנֹכִי, lexeme: anokhi, n: 4, head: 3, rel: nsubj, readings: {tiberian: ʾānōḵî}}]
       reverse: ואירא כי (עירם|עירום) (אנכי|אנוכי)
   translations:
     en: |-
@@ -534,7 +534,12 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: אֶת־קֹלְךָ שָׁמַעְתִּי בַּגָּן וָאִירָא כִּי־עֵירֹם אָנֹכִי וָאֵחָבֵא׃
-          tokens: [{surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}}, {surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 5, head: 7, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: baggān}}, {surface: וָאִירָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs}, {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: עֵירֹם, lexemes: [{lexeme: erom, base: true}, {lexeme: ms}], readings: {tiberian: ʿêrōm}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānṓḵî}, context: pause}, {surface: וָאֵחָבֵא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs}, {lexeme: hava, base: true}], readings: {tiberian: wāʾēḥāḇēʾ}}]
+          tokens: [{surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}},
+            {surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 5, head: 7,
+                  rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: baggān}}, {surface: וָאִירָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs},
+                {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: עֵירֹם, lexemes: [{lexeme: erom, base: true, n: 9}, {lexeme: ms}], readings: {
+                tiberian: ʿêrōm}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānṓḵî}, context: pause, n: 10, head: 9, rel: nsubj}, {surface: וָאֵחָבֵא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs},
+                {lexeme: hava, base: true}], readings: {tiberian: wāʾēḥāḇēʾ}}]
       translations:
         en: “I heard your voice in the garden, and I was afraid, because I was naked; and I hid.”
   - choose:

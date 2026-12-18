@@ -63,3 +63,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   onto its part of speech, and `form.incomplete` (error) a token whose words still lack what they require (a phrase as a whole: one of its words brings what its category requires; a phrase whose
   category requires nothing, a formula such as por favor, is not checked; #106), in every merging language; demonstratives (`PronType=Dem`) and phrase lexemes are let through, and a pronoun
   merges its case like any word (the owner, 2026-12-08: its own values stored or in `chooses`).
+- apc's phrase (#37, docs/rules/apc-phrases.md, REVIEW): a subject marks its verb's person, gender and number and a
+  participle's or predicate's gender and number; a subject pronoun drops only before a finite verb; an adjective
+  follows its noun and agrees (its number alone after a plural). Personal pronouns store Person, Gender, Number; the
+  possessive and object suffixes bring `Person[psor]`/`Person[obj]` and the rest. A predicate after a definite noun
+  (el akl tayyeb) is stated on its token as the noun's head (`nsubj`), since no value tells it from an attribute.

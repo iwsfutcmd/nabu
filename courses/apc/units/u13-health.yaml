@@ -54,13 +54,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: سامي مريض اليوم.
-      tokens: [{surface: سامي, lexeme: sami, n: 1}, {surface: مريض, lexemes: [{lexeme: mrid, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 3, head: 4, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: سامي, lexeme: sami, n: 1, head: 2, rel: nsubj}, {surface: مريض, lexemes: [{lexeme: mrid, base: true, n: 2}, {lexeme: ms}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 3, head: 4, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         سامي مريض اليوم
         اليوم سامي مريض
     apc-Latn/arabizi:
       text: Sami mrid el yom.
-      tokens: [{surface: Sami, lexeme: sami, n: 1}, {surface: mrid, lexemes: [{lexeme: mrid, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}]}, {surface: el, lexeme: el, n: 3, head: 4, rel: det}, {surface: yom, lexemes: [{lexeme: yom, base: true, n: 4}, {lexeme: sg}]}]
+      tokens: [{surface: Sami, lexeme: sami, n: 1, head: 2, rel: nsubj}, {surface: mrid, lexemes: [{lexeme: mrid, base: true, n: 2}, {lexeme: ms}]}, {surface: el, lexeme: el, n: 3, head: 4, rel: det}, {surface: yom, lexemes: [{lexeme: yom, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Sami (mrid|mareed|mreed) (el|l|il) (yom|youm)
         el yom Sami mrid
@@ -646,14 +646,14 @@ sentences:
   forms:
     apc-Arab/standard:
       text: ما فيّي اشتغل، أنا مريضة.
-      tokens: [{surface: ما, lexeme: ma}, {surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اشتغل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: أنا, lexeme: ana}, {surface: مريضة, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: ما, lexeme: ma}, {surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اشتغل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: أنا, lexeme: ana, n: 5, head: 6, rel: nsubj}, {surface: مريضة, lexemes: [{lexeme: mrid, base: true, n: 6}, {lexeme: fs}]}]
       reverse: |-
         ما (فيّي|فيني) اشتغل أنا مريضة
         ما فيّي اشتغل مريضة
         أنا ما فيّي اشتغل أنا مريضة
     apc-Latn/arabizi:
       text: ma fiyyi eshteghel, ana mrida.
-      tokens: [{surface: ma, lexeme: ma}, {surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: eshteghel, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: ana, lexeme: ana}, {surface: mrida, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: ma, lexeme: ma}, {surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: eshteghel, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: ana, lexeme: ana, n: 5, head: 6, rel: nsubj}, {surface: mrida, lexemes: [{lexeme: mrid, base: true, n: 6}, {lexeme: fs}]}]
       reverse: |-
         ma (fiyyi|fiyye|fiye|fiyi|fini|fine) (eshteghel|ishteghel|eshtighel) ana (mrida|mreeda|marida|mride)
         ma fiyyi eshteghel mrida
@@ -698,10 +698,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: مِش مْنيحَة، أَنا مْريضَة.
-          tokens: [{surface: مِش, lexeme: mish}, {surface: مْنيحَة, lexemes: [{lexeme: mni7, base: true}, {lexeme: fs}]}, {surface: أَنا, lexeme: ana}, {surface: مْريضَة, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
+          tokens: [{surface: مِش, lexeme: mish}, {surface: مْنيحَة, lexemes: [{lexeme: mni7, base: true, n: 2}, {lexeme: fs}]}, {surface: أَنا, lexeme: ana, n: 3, head: 4, rel: nsubj}, {surface: مْريضَة, lexemes: [{lexeme: mrid, base: true, n: 4}, {lexeme: fs}]}]
         apc-Latn/arabizi:
           text: mish mni7a, ana mrida.
-          tokens: [{surface: mish, lexeme: mish}, {surface: mni7a, lexemes: [{lexeme: mni7, base: true}, {lexeme: fs}]}, {surface: ana, lexeme: ana}, {surface: mrida, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
+          tokens: [{surface: mish, lexeme: mish}, {surface: mni7a, lexemes: [{lexeme: mni7, base: true, n: 2}, {lexeme: fs}]}, {surface: ana, lexeme: ana, n: 3, head: 4, rel: nsubj}, {surface: mrida, lexemes: [{lexeme: mrid, base: true, n: 4}, {lexeme: fs}]}]
       translations:
         en: Not good, I'm sick.
   - line:

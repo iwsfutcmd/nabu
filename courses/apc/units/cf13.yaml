@@ -34,11 +34,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي صار نعسان.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: صار, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: صار, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
       reverse: رامي صار نعسان
     apc-Latn/arabizi:
       text: Rami sar na3san.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: sar, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: sar, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
       reverse: Rami sar na3san
   translations:
     en: |-
@@ -52,11 +52,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نور صارت فرحانة.
-      tokens: [{surface: نور, lexeme: nour}, {surface: صارت, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3fs}]}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: نور, lexeme: nour, n: 1, head: 2, rel: nsubj}, {surface: صارت, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3fs}]}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
       reverse: نور صارت فرحانة
     apc-Latn/arabizi:
       text: Nour saret fer7ane.
-      tokens: [{surface: Nour, lexeme: nour}, {surface: saret, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3fs}]}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: Nour, lexeme: nour, n: 1, head: 2, rel: nsubj}, {surface: saret, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3fs}]}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
       reverse: Nour saret fer7ane
   translations:
     en: |-
@@ -112,11 +112,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هنّ صاروا فرحانين.
-      tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ}, {surface: صاروا, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ, n: 1, head: 2, rel: nsubj}, {surface: صاروا, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3pl}]}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
       reverse: '[هنّ] صاروا فرحانين'
     apc-Latn/arabizi:
       text: henne saro fer7anin.
-      tokens: [{surface: henne, lexeme: henne}, {surface: saro, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: fer7anin, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: henne, lexeme: henne, n: 1, head: 2, rel: nsubj}, {surface: saro, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3pl}]}, {surface: fer7anin, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
       reverse: '[henne] saro fer7anin'
   translations:
     en: |-
@@ -146,12 +146,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي ضلّ يكتب.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: ضلّ, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-3ms}], vocalized: ضَلّ}, {surface: يكتب, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab,
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: ضلّ, lexemes: [{lexeme: dall, base: true, n: 2}, {lexeme: perf-3ms}], vocalized: ضَلّ}, {surface: يكتب, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab,
               base: true}, {lexeme: ms.verb}]}]
       reverse: رامي ضلّ يكتب
     apc-Latn/arabizi:
       text: Rami dall yektob.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: dall, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-3ms}]}, {surface: yektob, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab, base: true},
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: dall, lexemes: [{lexeme: dall, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: yektob, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab, base: true},
             {lexeme: ms.verb}]}]
       reverse: Rami dall yektob
   translations:

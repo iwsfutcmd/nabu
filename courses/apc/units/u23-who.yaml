@@ -413,6 +413,25 @@ sentences:
     en: |-
       Every day (it's|it is) the same thing!
       The same thing every day!
+- id: s.who.27
+  node: apc.who.same
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بدقّلك بكرا.
+      tokens: [{surface: بدقّلك, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, surface: بدقّ, base: true}, {lexeme: la-2ms, surface: لك}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: بدقّلك بكرا
+    apc-Latn/arabizi:
+      text: bde22lak bukra.
+      tokens: [{surface: bde22lak, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, surface: bde22, base: true}, {lexeme: la-2ms, surface: lak}]}, {surface: bukra, lexeme: bukra}]
+      reverse: bde22lak bukra
+  translations:
+    en: (I'll call you|I'm calling you) tomorrow.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.new-neighbours
   node: apc.who.story
@@ -474,10 +493,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: هِيّ مَرْتُه. هِيّ بْتِشْتِغِل بِالمَدْرَسِة.
-          tokens: [{surface: هِيّ, lexeme: hiyye}, {surface: مَرْتُه, lexemes: [{lexeme: mara, surface: مَرْتُ, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}]}, {surface: هِيّ, lexeme: hiyye}, {surface: بْتِشْتِغِل, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: eshteghel, base: true}]}, {surface: بِالمَدْرَسِة, lexemes: [{lexeme: b, surface: بِ, n: 6, head: 8, rel: case}, {lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: madrase, surface: مَدْرَسِة, base: true, n: 8}, {lexeme: sg}]}]
+          tokens: [{surface: هِيّ, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: مَرْتُه, lexemes: [{lexeme: mara, surface: مَرْتُ, base: true, n: 2}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}]}, {surface: هِيّ, lexeme: hiyye, n: 4, head: 5, rel: nsubj}, {surface: بْتِشْتِغِل, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: eshteghel, base: true, n: 5}]}, {surface: بِالمَدْرَسِة, lexemes: [{lexeme: b, surface: بِ, n: 6, head: 8, rel: case}, {lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: madrase, surface: مَدْرَسِة, base: true, n: 8}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: hiyye marto. hiyye bteshteghel bel madrase.
-          tokens: [{surface: hiyye, lexeme: hiyye}, {surface: marto, lexemes: [{lexeme: mara, surface: mart, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: o}]}, {surface: hiyye, lexeme: hiyye}, {surface: bteshteghel, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: eshteghel, base: true}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, n: 6, head: 8, rel: case, base: true}, {lexeme: el,
+          tokens: [{surface: hiyye, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: marto, lexemes: [{lexeme: mara, surface: mart, base: true, n: 2}, {lexeme: sg}, {lexeme: poss-3ms, surface: o}]}, {surface: hiyye, lexeme: hiyye, n: 4, head: 5, rel: nsubj}, {surface: bteshteghel, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: eshteghel, base: true, n: 5}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, n: 6, head: 8, rel: case, base: true}, {lexeme: el,
                   surface: el, n: 7, head: 8, rel: det}]}, {surface: madrase, lexemes: [{lexeme: madrase, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: She's his wife. She works at the school.

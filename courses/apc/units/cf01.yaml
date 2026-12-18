@@ -518,12 +518,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي فرحانة أو نعسانة؟
-      tokens: [{surface: إنتي, lexeme: enti}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}, {surface: أو, lexeme: aw}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true},
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true, n: 2}, {lexeme: fs}]}, {surface: أو, lexeme: aw}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true, n: 4, head: 2, rel: conj},
             {lexeme: fs}]}]
       reverse: إنتي فرحانة أو نعسانة
     apc-Latn/arabizi:
       text: enti fer7ane aw na3sane?
-      tokens: [{surface: enti, lexeme: enti}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}, {surface: aw, lexeme: aw}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true},
+      tokens: [{surface: enti, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true, n: 2}, {lexeme: fs}]}, {surface: aw, lexeme: aw}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true, n: 4, head: 2, rel: conj},
             {lexeme: fs}]}]
       reverse: enti fer7ane aw na3sane
   translations:
@@ -555,13 +555,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نحنا مش نعسانين، نحنا فرحانين.
-      tokens: [{surface: نحنا, lexeme: nehna}, {surface: مش, lexeme: mish}, {surface: نعسانين, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}, {surface: نحنا, lexeme: nehna}, {surface: فرحانين,
-          lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: نحنا, lexeme: nehna, n: 1, head: 3, rel: nsubj}, {surface: مش, lexeme: mish}, {surface: نعسانين, lexemes: [{lexeme: na3san, base: true, n: 3}, {lexeme: pl}]}, {surface: نحنا, lexeme: nehna, n: 4, head: 5, rel: nsubj}, {surface: فرحانين,
+          lexemes: [{lexeme: fer7an, base: true, n: 5}, {lexeme: pl}]}]
       reverse: نحنا مش نعسانين نحنا فرحانين
     apc-Latn/arabizi:
       text: ne7na mish na3sanin, ne7na fer7anin.
-      tokens: [{surface: ne7na, lexeme: nehna}, {surface: mish, lexeme: mish}, {surface: na3sanin, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}, {surface: ne7na, lexeme: nehna}, {surface: fer7anin,
-          lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: ne7na, lexeme: nehna, n: 1, head: 3, rel: nsubj}, {surface: mish, lexeme: mish}, {surface: na3sanin, lexemes: [{lexeme: na3san, base: true, n: 3}, {lexeme: pl}]}, {surface: ne7na, lexeme: nehna, n: 4, head: 5, rel: nsubj}, {surface: fer7anin,
+          lexemes: [{lexeme: fer7an, base: true, n: 5}, {lexeme: pl}]}]
       reverse: ne7na mish na3sanin ne7na fer7anin
   translations:
     en: |-

@@ -475,6 +475,27 @@ sentences:
       reverse: emmi btetbokh ktir mni7
   translations:
     en: My (mother|mom|mum) cooks (very well|really well).
+- id: s.cook.31
+  node: apc.cook.tabbouleh
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: حطلي مي.
+      tokens: [{surface: حطلي, lexemes: [{lexeme: 7att, surface: حط, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}], vocalized: حِطِّلّي}, {surface: مي, lexemes: [{lexeme: may,
+              base: true}, {lexeme: sg}]}]
+      reverse: حطلي مي
+    apc-Latn/arabizi:
+      text: 7ettelli may.
+      tokens: [{surface: 7ettelli, lexemes: [{lexeme: 7att, surface: 7ette, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: lli}]}, {surface: may, lexemes: [{lexeme: may, base: true},
+            {lexeme: sg}]}]
+      reverse: 7ettelli may
+  translations:
+    en: (Pour|Put) me some water.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.tabbouleh
   node: apc.cook.story

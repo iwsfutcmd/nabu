@@ -355,3 +355,23 @@ Every change is REVIEW; CGCG's sections are in language.yaml beside each rule.
 - The personal pronouns merge their case (the owner, 2026-12-08): `nom`, `gen`, `dat`, `acc`, `voc` bring the case
   alone onto a pronoun with no gender (`on.lacks: [Gender]`), since its number is its own (ἐγώ με: ego + `acc`; CGCG
   7.1; REVIEW). The others take a gender zero and a case and number, as nouns do.
+
+## Rules ready for gates (2026-12-18, #58)
+
+Every rewrite has a branch: the four that had none are `grc-contract-length|long`, `grc-alpha|pure`,
+`grc-first-vocative|short-a` and `grc-final-stop|drop` (their 35 vector steps name them). `rules[]` names every
+rewrite and realisation rule, each rewrite's branches by where they act, for the gate's feedback (core `gateNames`);
+all REVIEW.
+
+The 27 sound-chosen atoms a lesson wrote on fewer than two words are each on two now, or paired (one written, the other
+left for its gate, the owner's ruling on #167). 35 lesson lines (`llm:claude@grc-atoms-v1`, draft, REVIEW) in u10,
+on a new lesson `grc.u10.up-and-down`, e.g. τὸν πατέρα ὁρῶ (e-grade), ἐβάδισα οἴκαδε (σ after a dental), κελεύω σε
+γράψαι (after a labial), νυκτὸς ἀφικνεῖται (a one-syllable stem's genitive; ε+ε), μὴ καταβῆτε (the root aorist's
+subjunctive), ὁ γείτων βοᾷ (α+ει). Seven new words give atoms with one host a second: Ἱπποκράτης (a name in -κράτης,
+called Ἱππόκρατες), ἀναβαίνω (ἀνέβην, the prefix's vowel lost to the augment), μένω (ἔμεινα), φύλαξ (a stem in κ),
+γείτων (ω long only in the nominative), πολίτης (ὦ πολῖτα) and γράμμα (-ματ-). Each stands in a lesson in a form
+that does not write its atom, so its gates have a new host (paired); CGCG sections are in their notes.
+
+The profile's `writing` (for the gate builder) keeps lines in lower case and writes ? as ;. The builder writes no
+grave: the lines were given their graves, the enclitic accents (ἑτοιμότερός ἐστι) and their Attic readings by hand.
+The class-chosen cells (134) are #102's patterns, left to the gate pool.

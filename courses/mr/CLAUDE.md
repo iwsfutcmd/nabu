@@ -24,7 +24,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   before a postposition). A pronoun merges its case (`dir`, `obl`; the owner, 2026-12-08). Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
 - The verb says a speaker's and a listener's gender (मी जातो, जाते): such sentences are tagged and drafted for both,
   तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
-  take no -ने.
+  take no -ने. That is language.yaml `phrase` (docs/rules/mr-phrases.md, `scripts/mr-phrases.ts`): a verb that takes an
+  object stores `Subcat: Tran`; a past one agrees with its `obj`, any other finite verb with its `nsubj` (a pronoun its
+  person and number only, a noun its gender too); adjectives and possessives `agrees` with their noun. Only a personal
+  pronoun subject drops (`nabu variants ../courses/mr --write`).
 - Every unit, the lexicon and conformance/realise-mr.json, spell-mr.json were first the generator's (library:
   `nabu/notes/mr/generator`), which is superseded: the YAML is the source since 2026-12-15 (#17, #112). Edit it
   directly; never rerun the generator (its README says what it would undo).

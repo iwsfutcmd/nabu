@@ -427,7 +427,9 @@ sentences:
       text: मी खूप आनंदी आहे.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: आनंदी, lexeme: anandi,
           readings: {marathi-transcription: ānaṁdī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
-      reverse: मी खूप आनंदी आहे.
+      reverse: |-
+        मी खूप आनंदी आहे.
+        खूप आनंदी आहे.
   translations:
     en: (I am|I'm) (very|really|so) happy.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -531,9 +533,9 @@ stories:
       forms:
         mr-Deva/standard:
           text: हा माझा मोठा भाऊ आहे. त्याचे नाव अमित आहे.
-          tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {
+          tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, n: 1, head: 5, rel: nsubj, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {
                   lexeme: dir.sg}], readings: {marathi-transcription: mājhā}}, {surface: मोठा, lexemes: [{lexeme: motha, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhā}},
-            {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+            {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true, n: 5}, {lexeme: prs}, {lexeme: 3sg}],
               readings: {marathi-transcription: āhe}}, {surface: त्याचे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tyāce}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nāv}},
             {surface: अमित, lexemes: [{lexeme: amit, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: amit}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
               readings: {marathi-transcription: āhe}}]
@@ -554,8 +556,8 @@ stories:
       forms:
         mr-Deva/standard:
           text: नाही, तो शिक्षक आहे. तो खूप हुशार आहे.
-          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}},
-            {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {
+          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: तो, lexemes: [{lexeme: to, base: true, n: 2, head: 4, rel: nsubj, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}},
+            {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}}, {surface: आहे, lexemes: [{lexeme: as, base: true, n: 4}, {lexeme: prs}, {
                   lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: खूप,
               lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: हुशार, lexeme: hushar, readings: {marathi-transcription: huśār}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
                 {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
@@ -574,9 +576,9 @@ stories:
       forms:
         mr-Deva/standard:
           text: ही माझी आजी आहे. ती खूप आनंदी आहे.
-          tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
+          tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, n: 1, head: 4, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
               readings: {marathi-transcription: mājhī}}, {surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ājī}}, {surface: आहे, lexemes: [{lexeme: as,
-                  base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}},
+                  base: true, n: 4}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}},
             {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: आनंदी, lexeme: anandi, readings: {marathi-transcription: ānaṁdī}}, {surface: आहे, lexemes: [{lexeme: as, base: true},
                 {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       translations:

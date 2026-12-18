@@ -46,6 +46,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Then the forms the English cannot tell apart (ADR 0085): a wayyiqtol's X-qatal (האשה אמרה, והאשה אמרה) or bare
   qatal with or without its pronoun (ברח, הוא ברח, והוא ברח; never וברח), a weqatal's yiqtol, a pronoun before a plain
   qatal/yiqtol; only Codex-attested forms; vav forms only where every English line has its "and".
+- The gate builder writes hbo's words pointed and its reverse sets plain, sof pasuq at the end, maqaf after אֶת, אֶל, עַל,
+  כָּל, מִן (the profile's `writing`); it pins no reading: fill them from nabu.audio.pointing and read each one's stress.
+  Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
@@ -62,5 +65,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   shape is named apart from the wayyiqtol's: its endings and dagesh lene onto Aspect=Perf with no tense or Tense=Fut
   (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`; the prefixes likewise onto the
   yiqtol or the wayyiqtol only (`has: {Aspect: Imp, Mood: Ind}`, no tense, or Tense=Past), whose vav states `outside:
-  [Person]`. `jus`, `coh` stand for whole stored forms (no person named); a pronoun's gender and number are its
-  own (stored); demonstratives still choose values (REVIEW).
+  [Person]`. `jus`, `coh` stand for whole stored forms (no person named); a pronoun's person, gender and number
+  are its own (stored); demonstratives still choose values (REVIEW).
+- Phrases (issue #64, docs/rules/hbo-phrases.md from packages/core/scripts/hbo-phrases.ts, REVIEW): language.yaml
+  `phrase`. Noun subjects are not found (#249): state `n`, `head`, `rel` where two verbs could take one.

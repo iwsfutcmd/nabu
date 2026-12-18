@@ -43,6 +43,7 @@ sentences:
       reverse: |-
         मी आता घरात आहे.
         आता मी घरात आहे.
+        आता घरात आहे.
   translations:
     en: (I am|I'm) (in the house|at home|indoors) now.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -100,6 +101,7 @@ sentences:
       reverse: |-
         काल मी मुंबईला गेलो.
         मी काल मुंबईला गेलो.
+        काल मुंबईला गेलो.
   translations:
     en: (Yesterday I went|I went) to Mumbai(| yesterday).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -129,6 +131,7 @@ sentences:
         काल आम्ही घरात होतो.
         काल आपण घरात होतो.
         आम्ही काल घरात होतो.
+        काल घरात होतो.
   translations:
     en: (Yesterday we were|We were) (in the house|at home|indoors)(| yesterday).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -260,7 +263,9 @@ sentences:
       text: मी खूप बोलते.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: बोलते, lexemes: [{lexeme: bol,
               base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: bolte}}]
-      reverse: मी खूप बोलते.
+      reverse: |-
+        मी खूप बोलते.
+        खूप बोलते.
   translations:
     en: I (talk|speak) a lot.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -291,3 +296,36 @@ sentences:
   translations:
     en: When (will we|shall we|do we) go?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf08.19
+  node: mr.cf08.always
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही काल गेलात का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {
+          surface: गेलात, lexemes: [{lexeme: ja, surface: गे, base: true}, {lexeme: pst, surface: ला}, {lexeme: 2pl, surface: त}], readings: {marathi-transcription: gelāt}}, {surface: का, lexeme: ka.q,
+          readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही काल गेलात का?
+        काल गेलात का?
+        काल तुम्ही गेलात का?
+  translations:
+    en: Did you (|all )go yesterday?
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cf08.20
+  node: mr.cf08.always
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही उद्या जाल का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}},
+        {surface: जाल, lexemes: [{lexeme: ja, surface: जा, base: true}, {lexeme: fut}, {lexeme: 2pl, surface: ल}], readings: {marathi-transcription: jāl}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही उद्या जाल का?
+        उद्या जाल का?
+        उद्या तुम्ही जाल का?
+  translations:
+    en: Will you (|all )go tomorrow?
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}

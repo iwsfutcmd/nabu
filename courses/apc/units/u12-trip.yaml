@@ -180,13 +180,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الضيعة حلوة كتير.
-      tokens: [{surface: الضيعة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: day3a, surface: ضيعة, base: true, n: 2}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
+      tokens: [{surface: الضيعة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: day3a, surface: ضيعة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
       reverse: |-
         الضيعة حلوة كتير
         الضيعة كتير حلوة
     apc-Latn/arabizi:
       text: el day3a 7elwe ktir.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: day3a, lexemes: [{lexeme: day3a, base: true, n: 2}, {lexeme: sg}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: day3a, lexemes: [{lexeme: day3a, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
       reverse: |-
         (el|l|il) (day3a|dey3a|day3ah|dai3a) (7elwe|7elwi|7ilwe|helwe) (ktir|kteer)
         el day3a ktir 7elwe
@@ -285,11 +285,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: السيّارة زغيرة.
-      tokens: [{surface: السيّارة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 2}, {lexeme: sg}]}, {surface: زغيرة, lexemes: [{lexeme: zghir, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: السيّارة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: زغيرة, lexemes: [{lexeme: zghir, base: true, n: 3}, {lexeme: fs}]}]
       reverse: السيّارة (زغيرة|صغيرة)
     apc-Latn/arabizi:
       text: el siyyara zghire.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true, n: 2}, {lexeme: sg}]}, {surface: zghire, lexemes: [{lexeme: zghir, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: zghire, lexemes: [{lexeme: zghir, base: true, n: 3}, {lexeme: fs}]}]
       reverse: (el|l|il) (siyyara|siyara|sayyara|sayara|syara) (zghire|zghiri|zgheere)
   translations:
     en: |-
@@ -464,13 +464,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الشنطة كبيرة كتير!
-      tokens: [{surface: الشنطة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: shanta, surface: شنطة, base: true, n: 2}, {lexeme: sg}]}, {surface: كبيرة, lexemes: [{lexeme: kbir, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
+      tokens: [{surface: الشنطة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: shanta, surface: شنطة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: كبيرة, lexemes: [{lexeme: kbir, base: true, n: 3}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
       reverse: |-
         الشنطة كبيرة كتير
         الشنطة كتير كبيرة
     apc-Latn/arabizi:
       text: el shanta kbire ktir!
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: shanta, lexemes: [{lexeme: shanta, base: true, n: 2}, {lexeme: sg}]}, {surface: kbire, lexemes: [{lexeme: kbir, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: shanta, lexemes: [{lexeme: shanta, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: kbire, lexemes: [{lexeme: kbir, base: true, n: 3}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
       reverse: |-
         (el|l|il) (shanta|shante|shan6a) (kbire|kbeere|kbiri) (ktir|kteer)
         el shanta ktir kbire
@@ -684,11 +684,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أنا مبسوطة، رح روح عالضيعة!
-      tokens: [{surface: أنا, lexeme: ana}, {surface: مبسوطة, lexemes: [{lexeme: mabsout, base: true}, {lexeme: fs}]}, {surface: رح, lexeme: ra7.fut}, {surface: روح, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: ra7, base: true}]}, {surface: عالضيعة, lexemes: [{lexeme: 3a, surface: ع, n: 5, head: 7, rel: case}, {lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: day3a, surface: ضيعة, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: أنا, lexeme: ana, n: 1, head: 2, rel: nsubj}, {surface: مبسوطة, lexemes: [{lexeme: mabsout, base: true, n: 2}, {lexeme: fs}]}, {surface: رح, lexeme: ra7.fut}, {surface: روح, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: ra7, base: true}]}, {surface: عالضيعة, lexemes: [{lexeme: 3a, surface: ع, n: 5, head: 7, rel: case}, {lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: day3a, surface: ضيعة, base: true, n: 7}, {lexeme: sg}]}]
       reverse: '[أنا] مبسوطة (رح|لح) روح (عالضيعة|ع الضيعة|على الضيعة)'
     apc-Latn/arabizi:
       text: ana mabsouta, ra7 ru7 3al day3a!
-      tokens: [{surface: ana, lexeme: ana}, {surface: mabsouta, lexemes: [{lexeme: mabsout, base: true}, {lexeme: fs}]}, {surface: ra7, lexeme: ra7.fut}, {surface: ru7, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: ra7, base: true}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true, n: 5, head: 7, rel: case}, {lexeme: el, surface: l, n: 6, head: 7, rel: det}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: ana, lexeme: ana, n: 1, head: 2, rel: nsubj}, {surface: mabsouta, lexemes: [{lexeme: mabsout, base: true, n: 2}, {lexeme: fs}]}, {surface: ra7, lexeme: ra7.fut}, {surface: ru7, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: ra7, base: true}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true, n: 5, head: 7, rel: case}, {lexeme: el, surface: l, n: 6, head: 7, rel: det}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true, n: 7}, {lexeme: sg}]}]
       reverse: '[ana] (mabsouta|mabsoute|mabsoota) (ra7|la7|rah) (ru7|ro7) (3al|3a l|3a el) (day3a|dey3a|day3ah|dai3a)'
   translations:
     en: |-

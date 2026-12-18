@@ -11,8 +11,8 @@
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the cases, the plural, the possessives, the tense, mood and person suffixes, the converbs and
-  participles, the passive) but the derivational suffixes (-či, -čilik, -la, -liq, -ī) and the ordinal -inči: a
-  derived word is a lexeme of its own (the owner, 2026-11-28), and the ordinals are lexemes;
+  participles, the passive) but the derivational suffixes (-či, -čilik, -la, -liq, -ī), the ordinal -inči, the
+  collective -äw and the similative -daq: a derived word is a lexeme of its own (the owner, 2026-11-28), and the ordinals are lexemes;
 - the words counted with them as fa's and apc's are: bar and yoq, bol-, the light verbs et- and qil-, istä- and tilä-
   (want, ask for), de- (say), lāzim; the pronominal adverbs and the words of degree (qayda, qäni, qačan, nečük,
   munčä, andaq, daǧi, häm, yänä, čand, besyār, tola, köp); the ordinals ikkinči, törtünči, bäšinči; ay, āri, yaq.
@@ -84,7 +84,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | PRON | nema | نمه nemä | what? | cf02 | chg.cf02.what-who |
 | PRON | shu | شو šu | this, that (just mentioned) | cf02 | chg.cf02.this-that |
 | PRON | oz | اوز öz | self; own | cf03 | chg.cf03.his-our |
-| PRON | biraw | براو biräw | someone; one | cf11 | chg.cf11.all-every |
+| PRON | biraw | براو biräw | someone; one (bir + -äw) | cf11 | chg.cf11.all-every |
 | DET | bu | بو bu | this | cf02 | chg.cf02.this-that |
 | DET | shul | شول šul | that (very) | cf02 | chg.cf02.this-that |
 | DET | ushbu | اوشبو ušbu | this (here) | cf02 | chg.cf02.this-that |
@@ -92,7 +92,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | DET | barcha | بارچه barčä | all | cf11 | chg.cf11.all-every |
 | DET | hamma | همه hämmä | all | cf11 | chg.cf11.all-every |
 | DET | hech | هیچ heč | no, not any; ever | cf11 | chg.cf11.all-every |
-| DET | nachcha | نچه näččä | some, several; how many? | cf11 | chg.cf11.all-every |
+| DET | nachcha | نچه näččä | some, several; how many? (ne + -čä) | cf11 | chg.cf11.all-every |
 | DET | qancha | قانچه qančä | how much?, how many? | cf11 | chg.cf11.second |
 | DET | qandagh | قانداغ qandaǧ | what kind of?; how? | cf11 | chg.cf11.how-many |
 | DET | qaysi | قایسی qaysi | which? | cf11 | chg.cf11.second |
@@ -118,7 +118,8 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | NUM | allik | الیک ällik | fifty | cf11 | chg.cf11.tens |
 | NUM | alta | الته altä | six | cf11 | chg.cf11.one-to-ten |
 | NUM | bash | بش bäš | five | cf11 | chg.cf11.one-to-ten |
-| NUM | ikkawlan | ایکاولان ikkäwlän | the two of them, both together | cf11 | chg.cf11.how-many |
+| NUM | ikkawlan | ایکاولان ikkäwlän | the two of them, both together (ikkäw + bilän) | cf11 | chg.cf11.how-many |
+| NUM | ikkaw | (only in ikkäwlän) | the two together (ikki + -äw) | cf11 | taught through ikkawlan |
 | NUM | ikki | ایکی ikki | two | cf11 | chg.cf11.one-to-ten |
 | NUM | ming | مینک miŋ | thousand | cf11 | chg.cf11.tens |
 | NUM | on | اون on | ten | cf11 | chg.cf11.one-to-ten |
@@ -155,11 +156,11 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | ADV | ham | هم häm | also, too; and | cf04 | chg.cf04.but-also |
 | ADV | nechuk | نیچوک nečük | how?; why? | cf04 | chg.cf04.but-also |
 | ADV | qachan | قچان qačan | when? | cf04 | chg.cf04.do-you |
-| ADV | andaq | انداق andaq | so, thus, like that | cf11 | chg.cf11.more |
+| ADV | andaq | انداق andaq | so, thus, like that (ul + -daq) | cf11 | chg.cf11.more |
 | ADV | besyar | بسیار besyār | very (Persian) | cf11 | chg.cf11.more |
 | ADV | chand | چند čand | how many; some (Persian) | cf11 | chg.cf11.how-many |
 | ADV | daghi | داغی daǧi | also, too | cf11 | chg.cf11.more |
-| ADV | munca | مونچه munčä | this much, so much | cf11 | chg.cf11.how-many |
+| ADV | munca | مونچه munčä | this much, so much ([bu, ca]: mun- + -čä, its ä as stored) | cf11 | chg.cf11.how-many |
 | ADV | yana | ینه yänä | again; another, one more | cf11 | chg.cf11.more |
 | ADJ | bar | بار bar | there is, there are; exists | cf02 | chg.cf02.there-is |
 | ADJ | yoq | یوق yoq | there is no, there are no; no | cf02 | chg.cf02.there-is |
@@ -185,7 +186,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | p1s | (unwritten) | -män: I (on the verb) | cf04 | chg.cf04.i-you |
 | bound | p2 | (unwritten) | -siz: you, politely, to one person or several (on the verb) | cf04 | chg.cf04.i-you |
 | bound | p2s | (unwritten) | -sän: you, to a friend, a child, God (on the verb) | cf04 | chg.cf04.i-you |
-| bound | p3.dur | (unwritten) | -dur: he, she, it (in the present-future: baradur "goes") | cf04 | chg.cf04.he-they |
+| bound | p3.dur | (unwritten) | -dur: he, she, it (in the present-future: baradur "goes"; -tur after -ip: saliptur "he built") | cf04 | chg.cf04.he-they |
 | bound | p3pl | (unwritten) | -lar, -lär: they; after -siz, you (to several): bardilar, baradurlar, barasizlar | cf04 | chg.cf04.he-they |
 | bound | pres | (unwritten) | -a, -ä (-y after a vowel): the present-future: does, is doing, will do | cf04 | chg.cf04.i-you |
 | bound | abl | (unwritten) | -din (-dan, -tin): from; than | cf05 | chg.cf05.from |
@@ -210,11 +211,10 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | cv-p | (unwritten) | -p, -ip, -up, -üp: and (then); having done | cf09 | chg.cf09.and-then |
 | bound | gac | (unwritten) | -ǧač, -gäč (-qač, -käč): as soon as, when | cf09 | chg.cf09.as-soon-as |
 | bound | gali | (unwritten) | -ǧali, -gäli (-qali, -käli): in order to; since | cf09 | chg.cf09.as-soon-as |
-| bound | aor | (unwritten) | -ur, -ar (-r after a vowel): does, will do; is, as a rule | cf10 | chg.cf10.does |
-| bound | aor-neg | (unwritten) | -mas, -mäs: does not, will not; is not, as a rule | cf10 | chg.cf10.does |
+| bound | aor | (unwritten) | -ur, -ar (-r after a vowel; -s after the negative -ma-): does, will do; is, as a rule | cf10 | chg.cf10.does |
 | bound | aor.ptcp | (unwritten) | -ur, -ar (-r after a vowel): who does, which does; with -da: while doing | cf10 | chg.cf10.was-washed |
 | bound | mis | (unwritten) | -miš: did, it is said; (with er-) ermiš "was, they say" | cf10 | chg.cf10.they-say |
-| bound | narr | تور | -ptur (-iptur, -uptur, -üptur): did, it is told; is (found) | cf10 | chg.cf10.they-say |
+| bound | narr | یب | -ip (-up, -üp; -p after a vowel): did, it is told; is (found); with -tur (`p3.dur`) for he, she, it | cf10 | chg.cf10.they-say |
 | bound | pass | (unwritten) | -il-, -l-, -n-: the passive | cf10 | chg.cf10.was-washed |
 | bound | pcp | (unwritten) | -ǧan, -gän (-qan, -kän): who did, which was; (with -da) when | cf10 | chg.cf10.who-came |
 | bound | cmp | (unwritten) | -raq, -räk: more ..., -er | cf11 | chg.cf11.more |

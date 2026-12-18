@@ -54,11 +54,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: لو أنا إنت، ما بقول هيك.
-      tokens: [{surface: لو, lexeme: law}, {surface: أنا, lexeme: ana}, {surface: إنت, lexeme: enta}, {surface: ما, lexeme: ma}, {surface: بقول, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 2al, base: true}]}, {surface: هيك, lexeme: hek}]
+      tokens: [{surface: لو, lexeme: law}, {surface: أنا, lexeme: ana, n: 2, head: 3, rel: nsubj}, {surface: إنت, lexeme: enta, n: 3}, {surface: ما, lexeme: ma}, {surface: بقول, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 2al, base: true}]}, {surface: هيك, lexeme: hek}]
       reverse: لو أنا إنت ما بقول هيك
     apc-Latn/arabizi:
       text: law ana enta, ma b2ul hek.
-      tokens: [{surface: law, lexeme: law}, {surface: ana, lexeme: ana}, {surface: enta, lexeme: enta}, {surface: ma, lexeme: ma}, {surface: b2ul, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 2al, base: true}]}, {surface: hek, lexeme: hek}]
+      tokens: [{surface: law, lexeme: law}, {surface: ana, lexeme: ana, n: 2, head: 3, rel: nsubj}, {surface: enta, lexeme: enta, n: 3}, {surface: ma, lexeme: ma}, {surface: b2ul, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 2al, base: true}]}, {surface: hek, lexeme: hek}]
       reverse: law ana enta ma b2ul hek
   translations:
     en: |-
@@ -71,12 +71,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: لو أنا إنتي، بحكي معها.
-      tokens: [{surface: لو, lexeme: law}, {surface: أنا, lexeme: ana}, {surface: إنتي, lexeme: enti}, {surface: بحكي, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7aka, base: true}]}, {surface: معها,
+      tokens: [{surface: لو, lexeme: law}, {surface: أنا, lexeme: ana, n: 2, head: 3, rel: nsubj}, {surface: إنتي, lexeme: enti, n: 3}, {surface: بحكي, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7aka, base: true}]}, {surface: معها,
           lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: obj-3fs, surface: ها}]}]
       reverse: لو أنا إنتي بحكي معها
     apc-Latn/arabizi:
       text: law ana enti, be7ki ma3a.
-      tokens: [{surface: law, lexeme: law}, {surface: ana, lexeme: ana}, {surface: enti, lexeme: enti}, {surface: be7ki, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7aka, base: true}]}, {surface: ma3a,
+      tokens: [{surface: law, lexeme: law}, {surface: ana, lexeme: ana, n: 2, head: 3, rel: nsubj}, {surface: enti, lexeme: enti, n: 3}, {surface: be7ki, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7aka, base: true}]}, {surface: ma3a,
           lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: obj-3fs, surface: a}]}]
       reverse: law ana enti be7ki ma3a
   translations:
@@ -207,11 +207,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: لو كانت مايا هون، كانت مبسوطة.
-      tokens: [{surface: لو, lexeme: law}, {surface: كانت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: مايا, lexeme: maya}, {surface: هون, lexeme: hon}, {surface: كانت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: مبسوطة, lexemes: [{lexeme: mabsout, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: لو, lexeme: law}, {surface: كانت, lexemes: [{lexeme: kan, base: true, n: 2}, {lexeme: perf-3fs}]}, {surface: مايا, lexeme: maya, n: 3, head: 2, rel: nsubj}, {surface: هون, lexeme: hon}, {surface: كانت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: مبسوطة, lexemes: [{lexeme: mabsout, base: true}, {lexeme: fs}]}]
       reverse: لو كانت مايا هون كانت مبسوطة
     apc-Latn/arabizi:
       text: law kenet Maya hon, kenet mabsouta.
-      tokens: [{surface: law, lexeme: law}, {surface: kenet, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: Maya, lexeme: maya}, {surface: hon, lexeme: hon}, {surface: kenet, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: mabsouta, lexemes: [{lexeme: mabsout, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: law, lexeme: law}, {surface: kenet, lexemes: [{lexeme: kan, base: true, n: 2}, {lexeme: perf-3fs}]}, {surface: Maya, lexeme: maya, n: 3, head: 2, rel: nsubj}, {surface: hon, lexeme: hon}, {surface: kenet, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: mabsouta, lexemes: [{lexeme: mabsout, base: true}, {lexeme: fs}]}]
       reverse: law kenet Maya hon kenet mabsouta
   translations:
     en: If Maya (were|was|had been) here, she('d| would) (be|have been) happy.

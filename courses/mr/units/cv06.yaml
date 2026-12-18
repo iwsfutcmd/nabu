@@ -71,6 +71,7 @@ sentences:
       reverse: |-
         मी काल पुण्याला गेलो.
         काल मी पुण्याला गेलो.
+        काल पुण्याला गेलो.
   translations:
     en: I went to Pune yesterday.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -98,6 +99,7 @@ sentences:
       reverse: |-
         आम्ही बाजारात गेलो.
         आपण बाजारात गेलो.
+        बाजारात गेलो.
   translations:
     en: We went to the market.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -181,6 +183,7 @@ sentences:
       reverse: |-
         मी सकाळी आले.
         सकाळी मी आले.
+        सकाळी आले.
   translations:
     en: I came in the morning.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -239,6 +242,7 @@ sentences:
       reverse: |-
         काल मी घरी होते.
         मी काल घरी होते.
+        काल घरी होते.
   translations:
     en: (Yesterday I was|I was) [at] home(| yesterday).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -263,6 +267,7 @@ sentences:
       reverse: |-
         आम्ही तिथे होतो.
         आपण तिथे होतो.
+        तिथे होतो.
   translations:
     en: We were there.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -320,6 +325,7 @@ sentences:
       reverse: |-
         मी सकाळी लवकर उठले.
         सकाळी मी लवकर उठले.
+        सकाळी लवकर उठले.
   translations:
     en: I (got up|woke up) early [in the morning].
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -374,6 +380,7 @@ sentences:
         आम्ही काल उशिरा झोपलो.
         आपण काल उशिरा झोपलो.
         काल आम्ही उशिरा झोपलो.
+        काल उशिरा झोपलो.
   translations:
     en: We (went to bed|slept|went to sleep) late (yesterday|last night).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -426,6 +433,7 @@ sentences:
       reverse: |-
         आम्ही समुद्राजवळ गेलो.
         आपण समुद्राजवळ गेलो.
+        समुद्राजवळ गेलो.
   translations:
     en: We went (near|close to) the (sea|ocean).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -439,6 +447,7 @@ sentences:
       reverse: |-
         पावसात आम्ही घरी थांबलो.
         पावसात आपण घरी थांबलो.
+        पावसात घरी थांबलो.
   translations:
     en: (In the rain|Because of the rain) we stayed [at] home.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -496,7 +505,9 @@ sentences:
       text: मी उशिरा आलो.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {marathi-transcription: uśirā}}, {surface: आलो, lexemes: [
             {lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: ālo}}]
-      reverse: मी उशिरा आलो.
+      reverse: |-
+        मी उशिरा आलो.
+        उशिरा आलो.
   translations:
     en: I (came|was) late.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -603,7 +614,9 @@ sentences:
       text: मी चहा प्यायले.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}},
         {surface: प्यायले, lexemes: [{lexeme: pi, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: pyāyle}}]
-      reverse: मी चहा प्यायले.
+      reverse: |-
+        मी चहा प्यायले.
+        चहा प्यायले.
   translations:
     en: I drank (|(some|the) )tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -748,6 +761,7 @@ sentences:
       reverse: |-
         आम्ही मराठी शिकलो.
         आपण मराठी शिकलो.
+        मराठी शिकलो.
   translations:
     en: We (learned|learnt) Marathi.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -894,6 +908,56 @@ sentences:
   translations:
     en: Seema (phoned|called|rang) yesterday.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv06.67
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: त्या इथे बसल्या.
+      tokens: [{surface: त्या, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: tyā}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}},
+        {surface: बसल्या, lexemes: [{lexeme: bas, surface: बस, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3pl, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: baslyā}}]
+      reverse: |-
+        त्या इथे बसल्या.
+        ते इथे बसले.
+        ती इथे बसली.
+  translations:
+    en: They sat here.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv06.68
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: राहुल दोन वेळा आला.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: दोन, lexeme: don, readings: {marathi-transcription: don}},
+        {surface: वेळा, lexemes: [{lexeme: vel, surface: वेळ, base: true}, {lexeme: dir.pl, surface: ा}], readings: {marathi-transcription: veḷā}}, {surface: आला, lexemes: [{lexeme: ye, base: true}, {lexeme: pst},
+            {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
+      reverse: राहुल दोन वेळा आला.
+  translations:
+    en: Rahul came twice.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv06.69
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: राहुल बहिणीला फोन करतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: बहिणीला, lexemes: [{lexeme: bahin, base: true}, {lexeme: obl.sg},
+            {lexeme: la}], readings: {marathi-transcription: bahiṇīlā}}, {surface: फोन, lexemes: [{lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phon}}, {surface: करतो,
+          lexemes: [{lexeme: kar, surface: कर, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: karto}}]
+      reverse: राहुल बहिणीला फोन करतो.
+  translations:
+    en: Rahul (phones|calls|rings) (his|the) sister.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv06.70
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: राहुल बहिणींना फोन करतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: बहिणींना, lexemes: [{lexeme: bahin, base: true}, {lexeme: obl.pl},
+            {lexeme: la}], readings: {marathi-transcription: bahiṇīṁnā}}, {surface: फोन, lexemes: [{lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phon}}, {surface: करतो,
+          lexemes: [{lexeme: kar, surface: कर, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: karto}}]
+      reverse: राहुल बहिणींना फोन करतो.
+  translations:
+    en: Rahul (phones|calls|rings) (his|the) sisters.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
 stories:
 - id: mr.story.cv06
   node: mr.cv06.story

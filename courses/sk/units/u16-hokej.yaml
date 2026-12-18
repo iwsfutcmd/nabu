@@ -248,6 +248,87 @@ sentences:
       reverse: (Nepoznám ich|Ja ich nepoznám)
   translations:
     en: I (don't|do not) know them.
+- id: s.u16.25
+  node: sk.u16.zamena
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Hráte hokej?
+      tokens: [{surface: Hráte, lexemes: [{lexeme: hrať, surface: Hr, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: áte}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
+      reverse: (Hráte|Vy hráte) hokej
+  translations:
+    en: Do you play hockey?
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u16.26
+  node: sk.u16.zamena
+  forms:
+    sk-Latn/standard:
+      text: Hrajme hokej!
+      tokens: [{surface: Hrajme, lexemes: [{lexeme: hrať, surface: Hr, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
+      reverse: Hrajme hokej
+  translations:
+    en: Let's play hockey!
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u16.27
+  node: sk.u16.zamena
+  forms:
+    sk-Latn/standard:
+      text: Otcovia hrajú hokej.
+      tokens: [{surface: Otcovia, lexemes: [{lexeme: otec, surface: Otc, base: true}, {lexeme: nom.pl, surface: ovia}]}, {surface: hrajú, lexemes: [{lexeme: hrať, surface: hr, base: true}, {lexeme: pres},
+            {lexeme: 3pl, surface: ajú}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otcovia hrajú hokej
+  translations:
+    en: The fathers (are playing|play) hockey.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u16.28
+  node: sk.u16.zamena
+  forms:
+    sk-Latn/standard:
+      text: Slováci hrajú hokej.
+      tokens: [{surface: Slováci, lexemes: [{lexeme: slovák, surface: Slovác, base: true}, {lexeme: nom.pl, surface: i}]}, {surface: hrajú, lexemes: [{lexeme: hrať, surface: hr, base: true}, {lexeme: pres},
+            {lexeme: 3pl, surface: ajú}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
+      reverse: Slováci hrajú hokej
+  translations:
+    en: (Slovaks|The Slovaks) play hockey.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u16.29
+  node: sk.u16.zamena
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: O čom hovoríš?
+      tokens: [{surface: O, lexeme: o}, {surface: čom, lexemes: [{lexeme: čo, base: true}, {lexeme: loc}]}, {surface: hovoríš, lexemes: [{lexeme: hovoriť, surface: hovor, base: true}, {lexeme: pres}, {
+              lexeme: 2sg, surface: íš}]}]
+      reverse: O čom hovoríš
+  translations:
+    en: What are you talking about?
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u16.30
+  node: sk.u16.zamena
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o niečom.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: o, lexeme: o}, {surface: niečom, lexemes: [{lexeme: niečo, base: true}, {lexeme: loc}]}]
+      reverse: (Hovoríme|My hovoríme) o niečom
+  translations:
+    en: (We're|We are) talking about something.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.u16
   node: sk.u16.story

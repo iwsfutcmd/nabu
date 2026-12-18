@@ -318,6 +318,56 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 (OmniVoice, on Kaggle) is left for the next audio run.
 
 
+**R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
+- The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
+- Some short atoms were no atoms: an invariable word (`requires: []`: आजारी, नको) was asked in its category's cells
+  (आजारीए, नकोआल), a vowel letter after a vowel. nabu.atoms now asks such a word in its own form alone (general).
+- Lesson lines through the gate builder (the es tool, with `teach:` lines): a `- id: <node>` with `introduces: []`
+  needs its own case in the script. A line placed before its words are taught is refused with the unit it needs.
+- Writing a category's first oblique (an adjective's: तिसऱ्या) opens its oblique cells on every word of it, so a new
+  short atom may appear on main (the eyelash on पांढरा): re-list after each batch.
+- A masculine -ā noun's oblique singular (आंब्याचा) was never written in mr's lessons: class-chosen atoms with
+  `w: []` and many candidates are often such gaps, cheap to fill.
+
+**R, sk (#84, 2026-12-18).** Short atoms 34 / 35 → 16 / 14; rules 0 → 17 named, unbranched 7 → 0. Half a day.
+- Naming branches can make atoms: sk-shortening split by vowel (o, a, ie) would have been three atoms of one word
+  each. A rule whose branches differ only by the sound they act on is one branch (`short`). Run `nabu parity` after
+  naming, before drafting lines.
+- Teaching a word on a second track opens what it alone takes there (televízia on closed-first opened sk-soft|ia; a
+  second -ia noun, lotéria, closed it; dedko opened chlap's -ami). Re-list after each batch.
+- The builder copies a spelled variant as the course first writes it (`zo` of z, from *zo Žiliny*), whatever the next
+  word, and spells a phrase lexeme whole (`sadla si` for sadnúť-si): fix both by hand and build.
+- A pronoun's case allomorph `else` counts on, ona, ono as askable: their paradigm cells without a number (they
+  `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
+- sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
+
+**P, sk (#85, 2026-12-18).** phrase no → yes (agrees, as, drop, marks, realises); unsettled 0; 133 vectors.
+- A past participle marks its subject's gender and number, a present verb its person and number: two `on` roles for one
+  relation, the first with `has: {Tense: Past}`, the second its `or`. An `or` without Animacy serves the feminine and
+  neuter (which have none). Store Person on personal pronouns, or a 2sg verb finds ty as a subject only by luck.
+- Core learned three things (phrase.ts): a word another word depends on is never dropped (ani ja, i ja); a drop can be
+  refused before a word whose values match `drop.notBefore` (sa, si, by: *Sa volám*); a word marked by its subject keeps
+  its other values and is first tried as written (ja robila stays feminine). The second re-found chg's and uz's
+  optatives after a dropped subject: `nabu variants --write` added them (8 in chg, 14 in uz, mr's तुम्ही इथे या →
+  इथे या). The third reads only a feature `lexical` to the dependent's category (a value of its own left unstored:
+  ja's gender); unlimited, hbo's nouns, which have no person, fitted any verb (62 unsettled). So a pronoun stores
+  every lexical value it has: es nos stored no Person and was found as the subject of *Nos gustan los libros* (now
+  Person 1). hbo's אָתָּה of *עַם אָתָּה* is stated (nsubj of עַם).
+- A pronoun subject is not dropped before the clitics mi, ti, ho or past som either, but notBefore cannot see those
+  yet: left open (#251).
+
+**P, mr (#80, 2026-12-18).** The phrase: subjects mark person and number (nouns gender too); a past verb with an object
+agrees with the object (`Subcat: Tran`, a lexical feature stored on 16 verbs, in `has`); adjectives and possessives agree.
+- A role with marking and non-marking alternatives (mr's subject of a past transitive, which marks nothing) cycled in core:
+  a non-marking host read the head's phrase, which waits on what the word marks. `hostFor` now reads every host off the
+  head as written once any of the relation's hosts marks (phrase.ts, general; every other course's vectors unchanged).
+- `has: {Mood: Imp}` on an alternative makes a past verb *wait* (it has no Mood), and a wait beats a refusal: give each
+  verb form an alternative that takes it, or the merge reports `incomplete Mood`.
+- `drop: true` dropped demonstratives and nouns' subjects too (124 variants like राहुल आहे.): `drop: {where: {PronType:
+  Prs}}` keeps only personal pronouns' (124 → 0 errors after `nabu variants --write`).
+- A pronoun marks no gender: मी and तू have none (the `persons` tag says it), so marking it clashed with the verb's zero.
+- 25 subjects before two verbs settled by a script stating `n`/`head`/`rel` to the first verb; the head's `n` too.
+
 **R, es (#47, 2026-12-18).** Short atoms 19 / 21 → 6 / 6; rules 0 → 17 named, unbranched 8 → 0. Half a day.
 - The gate builder writes lesson lines too: give each spec line a `unit:` (an atom no lesson writes yet is then only
   a warning), write, then drop `gate: true` on the lines written. A word new to a track is refused as untaught until a
@@ -328,6 +378,69 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - The builder left an opening ¡ or ¿ on reverse lines; `unpunctuated` drops it now (a quote that opens a line stays).
 - Write the accept sets by hand afterwards in the course's style (`[Yo]`, `(Nosotros|Nosotras)`, the ir a future):
   the builder's reverse is only the wordings the spec lists.
+
+**R, hbo (#63, 2026-12-18).** Names and branches in an hour; sentences the rest. 41 lines: main 59 → 54, closed-first
+82 → 62 (class-chosen 5, 23).
+- The gate builder could not write hbo: it spelled words without their points and wrote `.` and a space after אֶת.
+  A course whose text carries its vowel marks (a vocalization layer that spells, no vocalization file) now gets its
+  words pointed and its reverse sets plain; `writing.joins` takes `bound: true` (schema, codegen) for a join that ties
+  two words with no space, outside both tokens (hbo's maqaf). Tests in tests/test_gate_builder.py.
+- Write a spec's prefixes after their base (`sadeh+sg+be+ha`, never `be+ha+sadeh+sg`): the token comes out the same,
+  but the plain spelling of the reverse set read the article's he (הבשדה).
+- The builder gives hbo no readings: the session's script filled them from nabu.audio.pointing, whose stress by
+  rule is often wrong (-ēhem, segolate-like -énâ, weqatal's -tî): read each one. A token copied from a maqaf-bound
+  place keeps its "-" (`reading.bound` names it).
+- Read every form: the rules still give some wrong (listed in docs/rules/hbo.md); such a line is dropped, never the
+  rule bent. Most of what is left is one word by nature (מָה, הִנֵּה, אֶת's and מִן's own allomorphs, the qere, the
+  pausal forms) or a suffix allomorph whose second host the course has not taught.
+
+**R, grc (#58, 2026-12-18).** Atoms on fewer than two lesson words 27 → 0 (class-chosen 149 → 134); rules 0 → 22
+named, unbranched 5 → 0. About three hours.
+- The builder writes lesson lines as well as gates (a `unit:` on each line; seed a new word as taught at the unit's
+  last lesson), but grc needs a pass after it: it writes no grave (ὁ πατὴρ κελεύει), no enclitic accent
+  (σοφώτερός ἐστι) and no Attic reading on a form the course never wrote (the attic scheme has no `spell`, so
+  `nabu readings` cannot fill them). Re-dump each new sentence with `nabu.yamlio` (tokens as `Flow`), not the file.
+- A one-host atom takes a new word, introduced in a form that does not write it, so the atom is `paired` and its
+  gate keeps a host. Put the new words on a lesson of their own, not on the unit's last.
+- `askable` can name a word that never writes the step: πατέρα takes `grc-accent|e-grade` without moving the accent,
+  so core records no step; μητέρα moves it.
+- After the new lines the build warned of a regularised cell spelled outside the exemplars (ὡράσαμεν,
+  `form.spelling-script`): ὡ is an Attic letter, so the profile's `exemplarsExtra` takes it (REVIEW).
+
+**P, grc (#59, 2026-12-18).** About two hours. phrase no → yes (agrees, as, drop, marks, realises, unmarked); unsettled
+0; 93 vectors (`scripts/grc-phrases.ts`).
+- A preposition storing its `Case` became a nominal to the stem rules (πρός read as an o-stem, πρ): a class
+  `preposition` and `notClass` on the stem rules keep them off it.
+- A neuter's dir.sg (Acc,Nom,Voc) failed a subject's `as: {Case: Nom}`: core `fitsGiven` now lets a lexeme's
+  multi-value fit any of its values, as a base's did. `drop.where` may be a multi-value (`Person: '1,2'`) and reads the
+  base's own values (a pronoun's Person).
+- `nabu variants --write` dropped ἐγώ before μέν and σύ before δέ, leaving the particle first: a lexeme may be
+  `postpositive` (lexicon schema), and a variant never leaves out the word one leans on. Check every added variant.
+- `findHeads` skips a word whose own lexemes bring a marked feature (nom.sg brings Number), so grc's noun subjects are
+  never found; only pronouns are. Making nouns searchable (only words of a marking host's part of speech count as
+  "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left (#249).
+
+**P, es (#48, 2026-12-18).** A subject marks its verb's person and number (PRON drops; NOUN and PROPN do not); DET and
+ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `scripts/es-phrases.ts`; 58 variants
+written; unsettled 50 → 0.
+- Storing Person on the pronouns broke a story gap's form signature (`story.distractor-form`): state the pronoun's
+  Person in `lexical` (`PRON: [Person]`) and choose a gap whose options share a part of speech.
+- Core's `drop` now keeps a pronoun with words of its own (yo mismo): a general guard, in every language.
+- Not every wrong drop is a missing guard: state the clitic before a finite verb (`expl:pv`) and a pronoun after
+  comparative como or a preposition (`obl`, with its `case`) on its tokens. Read every variant before `--write`.
+- An `or` host inherits `at` from the first: a role whose alternatives stand on different sides states no side.
+- Unsettled subjects of two clauses: a throwaway script stated each on the nearest verb, its clause's; read the ones
+  in subordinate clauses and after prepositions by hand (4 of 50 were wrong).
+
+**P, hbo (#64, 2026-12-18).** About two hours, on fa's and bar's model. A subject marks person, gender and number on
+a finite verb, gender and number on a participle or adjective predicate (`or`); PRON drops, NOUN and PROPN bring
+Person 3 (`realises`) and stay; SCONJ bounds a clause; an attributive adjective stands after its noun and agrees, a
+dual's taking the plural (`as`). The personal pronouns now store their person as well as gender and number.
+- A noun subject and an attributive adjective are never found by `findHeads` (their own number and gender lexemes
+  count as marked: #249, shared with grc and bar); counting a part of speech's `requires` as its own leaves hbo with
+  116 unsettled, bar 91 (the copula), so it was left. Sentences where two verbs could take a subject state it.
+- Give an attributive adjective bare in a vector (`tov>1:amod`): given `ms`, it clashes with a feminine noun's
+  gender. Nouns whose plural is stored as two spellings (נָשִׁים) tie with spellings on; left out of the tables.
 
 ## 6. Landing
 

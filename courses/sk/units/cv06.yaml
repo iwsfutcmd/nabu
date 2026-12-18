@@ -275,6 +275,84 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cv06.18
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Auto stálo pred domom.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: stálo, lexemes: [{lexeme: stáť, surface: stá, base: true}, {lexeme: pst.n, surface: lo}]}, {surface: pred,
+          lexeme: pred}, {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
+      reverse: Auto stálo pred domom
+  translations:
+    en: The car (stood|was standing) in front of the house.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv06.19
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Pred domami stoja autá.
+      tokens: [{surface: Pred, lexeme: pred}, {surface: domami, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: ins.pl, surface: ami}]}, {surface: stoja, lexemes: [{lexeme: stáť, surface: stoj,
+              base: true}, {lexeme: pres}, {lexeme: 3pl, surface: a}]}, {surface: autá, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: nom.pl, surface: á}]}]
+      reverse: (Pred domami stoja autá|Autá stoja pred domami)
+  translations:
+    en: (The cars|Cars) are standing in front of the houses.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv06.20
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Kúpim dva lístky.
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: im}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc},
+            {lexeme: inan}, {lexeme: acc.pl, surface: a}]}, {surface: lístky, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: acc.pl, surface: y}]}]
+      reverse: (Kúpim|Ja kúpim) dva lístky
+  translations:
+    en: (I'll|I will) buy two tickets.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv06.21
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Kúpim dva chleby.
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: im}]}, {surface: dva, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc},
+            {lexeme: inan}, {lexeme: acc.pl, surface: a}]}, {surface: chleby, lexemes: [{lexeme: chlieb, surface: chleb, base: true}, {lexeme: acc.pl, surface: y}]}]
+      reverse: (Kúpim|Ja kúpim) dva chleby
+  translations:
+    en: (I'll|I will) buy two (loaves of bread|loaves).
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv06.22
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Kúpim kilo paradajok.
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, surface: Kúp, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: im}]}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.sg}]},
+        {surface: paradajok, lexemes: [{lexeme: paradajka, base: true}, {lexeme: gen.pl}]}]
+      reverse: (Kúpim|Ja kúpim) kilo paradajok
+  translations:
+    en: (I'll|I will) buy a kilo of tomatoes.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv06.23
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Hrušky sú sladšie.
+      tokens: [{surface: Hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sladšie, lexemes: [
+            {lexeme: sladký, surface: slad, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.pl, surface: ie}]}]
+      reverse: Hrušky sú sladšie
+  translations:
+    en: (The pears|Pears) are sweeter.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.cv06
   node: sk.cv06.story

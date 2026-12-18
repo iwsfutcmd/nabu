@@ -207,7 +207,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ani ja nechcem ísť.
-      tokens: [{surface: Ani, lexeme: ani}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Ani, lexeme: ani, n: 1, head: 2, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 2}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
       reverse: (Ani ja nechcem ísť|Ja tiež nechcem ísť)
   translations:
     en: |-
@@ -227,7 +227,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pôjdem i ja.
-      tokens: [{surface: Pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}]
+      tokens: [{surface: Pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i, n: 2, head: 3, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 3}, {lexeme: nom}]}]
       reverse: Pôjdem (i|aj) ja
   translations:
     en: (I'll|I will) (go|come) too.
@@ -338,7 +338,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: „A veď ani ja nechcem byť horší od teba; pôjdem i ja!“
-          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: od, lexeme: od}, {surface: teba, lexemes: [{lexeme: ty, base: true}, {lexeme: gen}]}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani, n: 3, head: 4, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true, n: 5}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: od, lexeme: od}, {surface: teba, lexemes: [{lexeme: ty, base: true}, {lexeme: gen}]}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true, n: 10}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i, n: 11, head: 12, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 12, head: 10, rel: nsubj}, {lexeme: nom}]}]
       translations:
         en: '"Well, I don''t want to be worse than you either; I''ll come too!"'
   - choose:
@@ -386,7 +386,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: „My ideme na vandrovku; poď, budeme traja.“
-          tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: poď, lexemes: [{lexeme: poď, base: true}, {lexeme: imp.2sg}]}, {surface: budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}]
+          tokens: [{surface: My, lexemes: [{lexeme: my, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: ideme, lexemes: [{lexeme: ísť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: poď, lexemes: [{lexeme: poď, base: true}, {lexeme: imp.2sg}]}, {surface: budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}]
       translations:
         en: '"We''re going off wandering; come, there''ll be three of us."'
   - line:

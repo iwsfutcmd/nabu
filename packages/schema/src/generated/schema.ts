@@ -304,7 +304,7 @@ export type FeatureValueId = string;
  */
 export type ConceptId = string;
 /**
- * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60).
+ * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Drop".
@@ -314,6 +314,10 @@ export type Drop =
   | {
       readonly where?: UdFeatures1;
       readonly at?: "before" | "after";
+      /**
+       * @minItems 1
+       */
+      readonly notBefore?: readonly UdFeatures1[];
     };
 /**
  * In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.
@@ -3979,6 +3983,10 @@ export interface Lexeme {
    */
   readonly lexemes?: readonly LexemeId[];
   /**
+   * It never stands first in its clause: it leans on the word before it (grc δέ, μέν, γάρ, οὖν, γε: CGCG chapter 60). A phrase variant never leaves out the word it leans on (core `phraseVariants`: ἐγὼ μὲν … never μὲν …).
+   */
+  readonly postpositive?: true;
+  /**
    * The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.
    *
    * @minItems 1
@@ -7374,6 +7382,10 @@ export interface WordJoin {
    * What is written at the end of the word before.
    */
   readonly insert: string;
+  /**
+   * The insert binds the two words into one written unit: no word mark or space follows it (hbo's maqaf). Default false: the word mark follows it (jv's ZWNJ).
+   */
+  readonly bound?: boolean;
 }
 /**
  * A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).

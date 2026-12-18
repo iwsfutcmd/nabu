@@ -60,6 +60,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Changes land through pull requests: push a branch, open a PR against main, leave merging to the owner. Never push to
   main. One deliverable a PR; a PR that finishes an issue says `Closes #N`. CI (.github/workflows/ci.yml) stays green.
   A pull request that changes only Markdown outside prompts/ runs no CI job but `changes` and `CI passed` (ci.yml).
+- A PR you open you watch until it is merged or closed (the owner, 2026-12-18): subscribe to its activity at once,
+  unasked, and fix every CI failure it shows by a new commit on its branch.
 - PRs that build on one another are stacked (the owner, 2026-12-17): each PR's base is the branch of the one below it
   (`gh pr create --base <branch below>`), never main with the lower PRs' commits carried along; only the lowest targets main.
 - Found something outside the issue you are working on, or something that needs the owner's input or action (a
@@ -523,10 +525,12 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   (`lexemeSwaps`); credit misses only them (`swappedValues`).
 - Merging across words is the same merge (`realisePhrase`): a word merges onto its head's phrase by language.yaml
   `phrase` (`agrees`, `as`, `marks`, `marksOnly`, `brings`, `drop`, `unmarked`). Never a phrase rule beside `on`.
+  A head's lexeme taken away for what it marks keeps asking its other values (apc perf-3ms: Aspect=Perf beside the person).
   Heads not stated are found by `findHeads` (`nabu heads <course>`); unsettled ones are stated on tokens. Never guess a
   head in Python. A sentence's `reverse` must take every phrase variant (`grading.variant-missing`): `nabu variants
   <course> --write`, never by hand. A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`
   (`reflexive`) bound where `swapsAt` looks for a pronoun a subject swap would bind (ADR 0171, 2026-12-17).
+  A `postpositive` lexeme (grc μέν, δέ) leans on the word before it: a variant never leaves that word out.
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings (UD layered: `Person[psor]`, `Person[obj]`), never a key
   of its own; a clitic may have `pos` and `realises` both, read by the merge alone. A clitic's join (=) is a word edge.
 
@@ -552,7 +556,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   words of each track's lessons; where a track has only two words for it, lessons write one and gates ask the other.
 - One builder: `nabu gates build ../courses/<id> <specs> [--write] [--at node]` (nabu/gate_builder.py docstring has the
   spec format); `nabu gates unwrite`. Specs stay in the library. Marks and spacing between words are the profile's
-  `writing` (`space`, `capitalise`; REVIEW); an orthography with no `spell` takes a word only as the course writes it;
+  `writing` (`space`, `capitalise`, `joins`: `bound` for hbo's maqaf; REVIEW); an orthography with no `spell` takes a word only as the course writes it;
   a ruby layer with no `answer` is spelled in the orthography of its `lang`. A bound lexeme or rule whose every host is
   closed-class is those lexemes' own.
 - Core: `gateSentences`, `makeGate`, `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections). The

@@ -128,7 +128,9 @@ sentences:
       text: Ellos nunca hablaban inglés.
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: nunca, lexeme: nunca}, {surface: hablaban, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: inglés,
           lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
-      reverse: Ellos nunca hablaban inglés
+      reverse: |-
+        Ellos nunca hablaban inglés
+        nunca hablaban inglés
   translations:
     en: |-
       They never spoke English.
@@ -178,7 +180,9 @@ sentences:
     es-Latn/standard:
       text: Ella vendrá después.
       tokens: [{surface: Ella, lexeme: ella}, {surface: vendrá, lexemes: [{lexeme: venir, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: después, lexeme: después}]
-      reverse: Ella vendrá después
+      reverse: |-
+        Ella vendrá después
+        vendrá después
   translations:
     en: |-
       She'll come later.

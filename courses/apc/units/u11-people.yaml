@@ -787,10 +787,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: لَأ، هِيّ أَميرْكانِيِّة، بَسّ بْتِحْكي عَرَبي.
-          tokens: [{surface: لَأ, lexeme: la2}, {surface: هِيّ, lexeme: hiyye}, {surface: أَميرْكانِيِّة, lexemes: [{lexeme: amerkene, base: true}, {lexeme: fs}]}, {surface: بَسّ, lexeme: bas}, {surface: بْتِحْكي, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: 7aka, base: true}]}, {surface: عَرَبي, lexemes: [{lexeme: 3arabe, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: لَأ, lexeme: la2}, {surface: هِيّ, lexeme: hiyye, n: 2, head: 3, rel: nsubj}, {surface: أَميرْكانِيِّة, lexemes: [{lexeme: amerkene, base: true, n: 3}, {lexeme: fs}]}, {surface: بَسّ, lexeme: bas}, {surface: بْتِحْكي, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: 7aka, base: true}]}, {surface: عَرَبي, lexemes: [{lexeme: 3arabe, base: true}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: la2, hiyye amerkeniyye, bas bte7ki 3arabe.
-          tokens: [{surface: la2, lexeme: la2}, {surface: hiyye, lexeme: hiyye}, {surface: amerkeniyye, lexemes: [{lexeme: amerkene, base: true}, {lexeme: fs}]}, {surface: bas, lexeme: bas}, {surface: bte7ki, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: 7aka, base: true}]}, {surface: 3arabe, lexemes: [{lexeme: 3arabe, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: la2, lexeme: la2}, {surface: hiyye, lexeme: hiyye, n: 2, head: 3, rel: nsubj}, {surface: amerkeniyye, lexemes: [{lexeme: amerkene, base: true, n: 3}, {lexeme: fs}]}, {surface: bas, lexeme: bas}, {surface: bte7ki, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: 7aka, base: true}]}, {surface: 3arabe, lexemes: [{lexeme: 3arabe, base: true}, {lexeme: sg}]}]
       translations:
         en: No, she's American, but she speaks Arabic.
   - choose:

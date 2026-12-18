@@ -1,0 +1,8776 @@
+{
+ "$comment": "Slovak subjects marking their person and number (and in the past their gender) on their verb, demonstratives, possessives, adjectives and dva agreeing with their noun, prepositions governing its case (merging across words: `marks`, `agrees`, `as`), heads found by the merge (`find-heads`), and the subject pronoun left out but before sa or si or where a particle is about it (`phrase-variants`, `drop` with `notBefore`); docs/rules/sk-phrases.md, written with these by packages/core/scripts/sk-phrases.ts. Every form is REVIEW.",
+ "vectors": [
+  {
+   "id": "realise/sk/phrase/byt/ja",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ja"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "som"
+      }
+     }
+    ]
+   },
+   "note": "*ja,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/ty",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ty",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ty"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "si"
+      }
+     }
+    ]
+   },
+   "note": "*ty,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/on",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Sing",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "on"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "je"
+      }
+     }
+    ]
+   },
+   "note": "*on@Number=Sing;Animacy=Anim,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/ona",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ona"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "je"
+      }
+     }
+    ]
+   },
+   "note": "*ona@Number=Sing,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/ono",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ono",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ono"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "je"
+      }
+     }
+    ]
+   },
+   "note": "*ono@Number=Sing,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/my",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:my",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "my"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "sme"
+      }
+     }
+    ]
+   },
+   "note": "*my,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/vy",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "vy"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "ste"
+      }
+     }
+    ]
+   },
+   "note": "*vy,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/ony",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Plur"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ony"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "sú"
+      }
+     }
+    ]
+   },
+   "note": "*ona@Number=Plur,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/oni",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Plur",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "oni"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "sú"
+      }
+     }
+    ]
+   },
+   "note": "*on@Number=Plur;Animacy=Anim,nom>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/brat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "je"
+      }
+     }
+    ]
+   },
+   "note": "*brat,nom.sg>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/sestra",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sestra",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sestr+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "je"
+      }
+     }
+    ]
+   },
+   "note": "*sestra,nom.sg>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/mesto",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+o"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "je"
+      }
+     }
+    ]
+   },
+   "note": "*mesto,nom.sg>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/bratia",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "sú"
+      }
+     }
+    ]
+   },
+   "note": "*brat,nom.pl>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/byt/Lucka",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lucka",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Luck+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "je"
+      }
+     }
+    ]
+   },
+   "note": "*lucka,nom.sg>2:nsubj *byť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/ja",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ja"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+ím"
+      }
+     }
+    ]
+   },
+   "note": "*ja,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/ty",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ty",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ty"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+íš"
+      }
+     }
+    ]
+   },
+   "note": "*ty,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/on",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Sing",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "on"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+í"
+      }
+     }
+    ]
+   },
+   "note": "*on@Number=Sing;Animacy=Anim,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/ona",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ona"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+í"
+      }
+     }
+    ]
+   },
+   "note": "*ona@Number=Sing,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/ono",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ono",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ono"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+í"
+      }
+     }
+    ]
+   },
+   "note": "*ono@Number=Sing,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/my",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:my",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "my"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+íme"
+      }
+     }
+    ]
+   },
+   "note": "*my,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/vy",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "vy"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+íte"
+      }
+     }
+    ]
+   },
+   "note": "*vy,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/ony",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Plur"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ony"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+ia"
+      }
+     }
+    ]
+   },
+   "note": "*ona@Number=Plur,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/oni",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Plur",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "oni"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+ia"
+      }
+     }
+    ]
+   },
+   "note": "*on@Number=Plur;Animacy=Anim,nom>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/brat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+í"
+      }
+     }
+    ]
+   },
+   "note": "*brat,nom.sg>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/sestra",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sestra",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sestr+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+í"
+      }
+     }
+    ]
+   },
+   "note": "*sestra,nom.sg>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/mesto",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+o"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+í"
+      }
+     }
+    ]
+   },
+   "note": "*mesto,nom.sg>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/bratia",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+ia"
+      }
+     }
+    ]
+   },
+   "note": "*brat,nom.pl>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/robit/Lucka",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lucka",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Luck+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "rob+í"
+      }
+     }
+    ]
+   },
+   "note": "*lucka,nom.sg>2:nsubj *robiť,pres,1sg."
+  },
+  {
+   "id": "realise/sk/phrase/past/ja",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ja"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+l"
+      }
+     }
+    ]
+   },
+   "note": "*ja,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/ty",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ty",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ty"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+l"
+      }
+     }
+    ]
+   },
+   "note": "*ty,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/on",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Sing",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "on"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+l"
+      }
+     }
+    ]
+   },
+   "note": "*on@Number=Sing;Animacy=Anim,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/ona",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ona"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.f"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+la"
+      }
+     }
+    ]
+   },
+   "note": "*ona@Number=Sing,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/ono",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ono",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ono"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.n"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+lo"
+      }
+     }
+    ]
+   },
+   "note": "*ono@Number=Sing,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/my",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:my",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "my"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*my,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/vy",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "vy"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*vy,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/ony",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Plur"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ony"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*ona@Number=Plur,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/oni",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Plur",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "oni"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*on@Number=Plur;Animacy=Anim,nom>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/brat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+l"
+      }
+     }
+    ]
+   },
+   "note": "*brat,nom.sg>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/sestra",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sestra",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sestr+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.f"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+la"
+      }
+     }
+    ]
+   },
+   "note": "*sestra,nom.sg>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/mesto",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+o"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.n"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+lo"
+      }
+     }
+    ]
+   },
+   "note": "*mesto,nom.sg>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/bratia",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*brat,nom.pl>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past/Lucka",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lucka",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Luck+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.f"
+      ],
+      "removed": [
+       "lexeme:pst.m"
+      ],
+      "realisation": {
+       "form": "rob+i+la"
+      }
+     }
+    ]
+   },
+   "note": "*lucka,nom.sg>2:nsubj *robiť,pst.m."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/ja",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ja"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+la"
+      }
+     }
+    ]
+   },
+   "note": "*ja,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/ty",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ty",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ty"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+la"
+      }
+     }
+    ]
+   },
+   "note": "*ty,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/on",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Sing",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "on"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.m"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+l"
+      }
+     }
+    ]
+   },
+   "note": "*on@Number=Sing;Animacy=Anim,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/ona",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ona"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+la"
+      }
+     }
+    ]
+   },
+   "note": "*ona@Number=Sing,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/ono",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ono",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ono"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.n"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+lo"
+      }
+     }
+    ]
+   },
+   "note": "*ono@Number=Sing,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/my",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:my",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "my"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*my,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/vy",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "vy"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*vy,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/ony",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Plur"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ony"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*ona@Number=Plur,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/oni",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Plur",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "oni"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*on@Number=Plur;Animacy=Anim,nom>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/brat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.m"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+l"
+      }
+     }
+    ]
+   },
+   "note": "*brat,nom.sg>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/sestra",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sestra",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sestr+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+la"
+      }
+     }
+    ]
+   },
+   "note": "*sestra,nom.sg>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/mesto",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+o"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.n"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+lo"
+      }
+     }
+    ]
+   },
+   "note": "*mesto,nom.sg>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/bratia",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pst.pl"
+      ],
+      "removed": [
+       "lexeme:pst.f"
+      ],
+      "realisation": {
+       "form": "rob+i+li"
+      }
+     }
+    ]
+   },
+   "note": "*brat,nom.pl>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/past-f/Lucka",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lucka",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Luck+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "rob+i+la"
+      }
+     }
+    ]
+   },
+   "note": "*lucka,nom.sg>2:nsubj *robiť,pst.f."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/sg/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ten"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ý"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,nom.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/sg/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+oho"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ého"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+a"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,gen.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/sg/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+omu"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ému"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ovi"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,dat.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/sg/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+oho"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ého"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+a"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,acc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/sg/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+om"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+om"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ovi"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,loc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/sg/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ým"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ým"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+om"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,ins.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/sg/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ten"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ý"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,nom.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/sg/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+oho"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ého"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+u"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,gen.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/sg/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+omu"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ému"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+u"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,dat.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/sg/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ten"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ý"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,acc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/sg/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+om"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+om"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+e"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,loc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/sg/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ým"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ým"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+om"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,ins.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/sg/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+á"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+á"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+a"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,nom.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/sg/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ej"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ej"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+y"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,gen.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/sg/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ej"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ej"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+e"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,dat.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/sg/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ú"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ú"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+u"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,acc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/sg/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ej"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ej"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+e"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,loc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/sg/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ou"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ou"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+ou"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,ins.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/mesto/sg/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+o"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:neut",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+é"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+o"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *mesto,nom.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/mesto/sg/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+oho"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:neut",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ého"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+a"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *mesto,gen.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/mesto/sg/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+omu"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:neut",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ému"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+u"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *mesto,dat.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/mesto/sg/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+o"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:neut",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+é"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+o"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *mesto,acc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/mesto/sg/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+om"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:neut",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+om"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+e"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *mesto,loc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/mesto/sg/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ým"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:neut",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ým"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+om"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *mesto,ins.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/pl/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+í"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+í"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,nom.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/pl/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:gen.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ých"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:gen.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ých"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ov"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,gen.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/pl/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:dat.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ým"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:dat.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ým"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+om"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,dat.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/pl/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:acc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ých"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:acc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ých"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ov"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,acc.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/pl/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:loc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ých"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:loc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ých"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+och"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,loc.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/brat/pl/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:ins.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ými"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:ins.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ými"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+mi"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *brat,ins.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/pl/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ie"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+é"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+y"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,nom.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/pl/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:gen.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ých"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:gen.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ých"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+ov"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,gen.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/pl/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:dat.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ým"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:dat.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ým"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+om"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,dat.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/pl/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:acc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ie"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:acc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+é"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+y"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,acc.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/pl/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:loc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ých"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:loc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ých"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+och"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,loc.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dom/pl/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:ins.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ými"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:ins.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ými"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+ami"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *dom,ins.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/pl/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ie"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+é"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+y"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,nom.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/pl/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ých"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ých"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izieb"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,gen.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/pl/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dat.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ým"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dat.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ým"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+ám"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,dat.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/pl/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ie"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+é"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+y"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,acc.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/pl/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:loc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ých"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:loc.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ých"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+ách"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,loc.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/izba/pl/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:ins.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "t+ými"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:ins.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "nov+ými"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+ami"
+      }
+     }
+    ]
+   },
+   "note": "ten>3:det nový>3:amod *izba,ins.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/moj-brat-pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:môj"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "moj+i"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     }
+    ]
+   },
+   "note": "môj>2:det *brat,nom.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/moj-dom-loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:môj"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:loc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "moj+om"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+e"
+      }
+     }
+    ]
+   },
+   "note": "môj>2:det *dom,loc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/nas-izba-ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:náš"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:ins.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "naš+ou"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+ou"
+      }
+     }
+    ]
+   },
+   "note": "náš>2:det *izba,ins.sg."
+  },
+  {
+   "id": "realise/sk/phrase/np/dva-dom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dva"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "dv+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+y"
+      }
+     }
+    ]
+   },
+   "note": "dva>2:nummod *dom,nom.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dva-brat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dva"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:anim",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "dv+aja"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     }
+    ]
+   },
+   "note": "dva>2:nummod *brat,nom.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dva-izba",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dva"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "dv+e"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+y"
+      }
+     }
+    ]
+   },
+   "note": "dva>2:nummod *izba,nom.pl."
+  },
+  {
+   "id": "realise/sk/phrase/np/dva-tyzden-ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dva"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:týždeň",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:inan",
+       "lexeme:ins.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "dv+oma"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "týždň+ami"
+      }
+     }
+    ]
+   },
+   "note": "dva>2:nummod *týždeň,ins.pl."
+  },
+  {
+   "id": "realise/sk/phrase/case/bez/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bez"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:cukor",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "bez"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "cukr+u"
+      }
+     }
+    ]
+   },
+   "note": "bez>2:case *cukor,gen.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/do/gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:do"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "do"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mest+a"
+      }
+     }
+    ]
+   },
+   "note": "do>2:case *mesto,gen.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/k/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:k"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "k"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ovi"
+      }
+     }
+    ]
+   },
+   "note": "k>2:case *brat,dat.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/pre/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pre"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pre"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+a"
+      }
+     }
+    ]
+   },
+   "note": "pre>2:case *brat,acc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/o/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:o"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "o"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+e"
+      }
+     }
+    ]
+   },
+   "note": "o>2:case *dom,loc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/s/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:s"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "s"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+om"
+      }
+     }
+    ]
+   },
+   "note": "s>2:case *brat,ins.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/v/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:v"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:izba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "v"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "izb+e"
+      }
+     }
+    ]
+   },
+   "note": "v>2:case *izba,loc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/v/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:v"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sobota",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "v"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sobot+u"
+      }
+     }
+    ]
+   },
+   "note": "v>2:case *sobota,acc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/na/loc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:na"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:námestie",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "na"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "námest+í"
+      }
+     }
+    ]
+   },
+   "note": "na>2:case *námestie,loc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/na/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:na"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:námestie",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "na"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "námest+ie"
+      }
+     }
+    ]
+   },
+   "note": "na>2:case *námestie,acc.sg."
+  },
+  {
+   "id": "realise/sk/phrase/case/pred/ins",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pred"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ins.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pred"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "dom+om"
+      }
+     }
+    ]
+   },
+   "note": "pred>2:case *dom,ins.sg."
+  },
+  {
+   "id": "realise/sk/phrase/refused/s-gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:s"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:s",
+       "lexeme:brat"
+      ]
+     }
+    }
+   },
+   "note": "s>2:case *brat,gen.sg: word."
+  },
+  {
+   "id": "realise/sk/phrase/refused/do-acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:do"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mesto",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:do",
+       "lexeme:mesto"
+      ]
+     }
+    }
+   },
+   "note": "do>2:case *mesto,acc.sg: word."
+  },
+  {
+   "id": "realise/sk/phrase/refused/gender",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Gender",
+      "lexemes": [
+       "lexeme:fem",
+       "lexeme:dom"
+      ]
+     }
+    }
+   },
+   "note": "*ten,fem,nom.sg>2:det *dom,nom.sg: word."
+  },
+  {
+   "id": "realise/sk/phrase/refused/animacy",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nový",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:anim"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "amod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Animacy",
+      "lexemes": [
+       "lexeme:anim",
+       "lexeme:dom"
+      ]
+     }
+    }
+   },
+   "note": "*nový,masc,anim,nom.pl>2:amod *dom,nom.pl: word."
+  },
+  {
+   "id": "realise/sk/phrase/refused/number",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ten",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:inan"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Number",
+      "lexemes": [
+       "lexeme:nom.sg",
+       "lexeme:dom"
+      ]
+     }
+    }
+   },
+   "note": "*ten,masc,inan,nom.sg>2:det *dom,nom.pl: word."
+  },
+  {
+   "id": "realise/sk/phrase/refused/subject-case",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:acc",
+       "lexeme:robiť"
+      ]
+     }
+    }
+   },
+   "note": "*ja,acc>2:nsubj *robiť,pres,1sg: word."
+  },
+  {
+   "id": "realise/sk/phrase/refused/two-subjects",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ty",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 3,
+     "error": {
+      "kind": "twice",
+      "feature": "Person",
+      "lexemes": [
+       "1",
+       "2"
+      ]
+     }
+    }
+   },
+   "note": "*ja,nom>3:nsubj *ty,nom>3:nsubj *robiť,pres,1sg: word."
+  },
+  {
+   "id": "find-heads/sk/s.u01.15",
+   "op": "find-heads",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sa",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:volať-sa",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:dominik",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 3,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.u01.15: the verb's ending marks its subject."
+  },
+  {
+   "id": "find-heads/sk/s.cf04.1",
+   "op": "find-heads",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:čítať",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.cf04.1: a regular verb."
+  },
+  {
+   "id": "find-heads/sk/s.u02.11",
+   "op": "find-heads",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rozumieť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:neg"
+       },
+       {
+        "lexeme": "lexeme:hovoriť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": [
+      {
+       "n": 2,
+       "heads": [
+        {
+         "head": 1,
+         "rel": "nsubj"
+        },
+        {
+         "head": 3,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "note": "s.u02.11: a subject two verbs could take: unsettled."
+  },
+  {
+   "id": "phrase-variants/sk/ja",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "som"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*ja,nom>2:nsubj *byť,pres,1sg: ja: left out."
+  },
+  {
+   "id": "phrase-variants/sk/on",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Sing",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "rob+í"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*on@Number=Sing;Animacy=Anim,nom>2:nsubj *robiť,pres,3sg: on: left out."
+  },
+  {
+   "id": "phrase-variants/sk/ona-past",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ona",
+        "base": true,
+        "feats": {
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "rob+i+la"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*ona@Number=Sing,nom>2:nsubj *robiť,pst.f: ona in the past: left out, the -la keeps her gender."
+  },
+  {
+   "id": "phrase-variants/sk/ja-sa",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sa",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:volať-sa",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*ja,nom>3:nsubj *sa,acc *volať-sa,pres,1sg: ja before sa: stays."
+  },
+  {
+   "id": "phrase-variants/sk/on-by",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Sing",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:by",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:cnd"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:chcieť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.m"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*on@Number=Sing;Animacy=Anim,nom>3:nsubj *by,cnd *chcieť,pst.m: on before by: stays."
+  },
+  {
+   "id": "phrase-variants/sk/ani-ja",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ani"
+       }
+      ],
+      "head": 2,
+      "rel": "advmod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ja",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:neg"
+       },
+       {
+        "lexeme": "lexeme:chcieť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "ani>2:advmod *ja,nom>3:nsubj neg,*chcieť,pres,1sg: ani ja: stays."
+  },
+  {
+   "id": "phrase-variants/sk/noun",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:robiť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*brat,nom.sg>2:nsubj *robiť,pres,3sg: a noun: stays."
+  }
+ ]
+}

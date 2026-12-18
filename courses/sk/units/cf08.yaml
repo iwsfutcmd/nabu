@@ -116,7 +116,9 @@ sentences:
     sk-Latn/standard:
       text: On tu bol.
       tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: tu, lexeme: tu}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}]
-      reverse: On tu bol
+      reverse: |-
+        On tu bol
+        Tu bol
   translations:
     en: He was here.
   provenance:
@@ -128,7 +130,9 @@ sentences:
     sk-Latn/standard:
       text: Ona tam bola.
       tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: tam, lexeme: tam}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}]
-      reverse: Ona tam bola
+      reverse: |-
+        Ona tam bola
+        Tam bola
   translations:
     en: She was there.
   provenance:
@@ -156,7 +160,9 @@ sentences:
       text: Oni boli v škole.
       tokens: [{surface: Oni, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: nom}]}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: v, lexeme: v},
         {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
-      reverse: Oni boli v škole
+      reverse: |-
+        Oni boli v škole
+        Boli v škole
   translations:
     en: |-
       They were at school.
@@ -255,7 +261,9 @@ sentences:
       text: On hovoril o bratovi.
       tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: hovoril, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pst.m}]}, {surface: o, lexeme: o},
         {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: loc.sg}]}]
-      reverse: On hovoril o bratovi
+      reverse: |-
+        On hovoril o bratovi
+        Hovoril o bratovi
   translations:
     en: |-
       He talked about his brother.
@@ -306,7 +314,9 @@ sentences:
       text: Ona nečítala tú knihu.
       tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: nečítala, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: tú, lexemes: [
             {lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
-      reverse: Ona nečítala tú knihu
+      reverse: |-
+        Ona nečítala tú knihu
+        Nečítala tú knihu
   translations:
     en: |-
       She didn't read that book.

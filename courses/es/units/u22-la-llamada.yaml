@@ -62,7 +62,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú tienes wifi en la casa, o estás en el parque?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: wifi, lexemes: [{lexeme: wifi, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 6}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Tú, lexeme: tú, n: 1, head: 2, rel: nsubj}, {surface: tienes, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: wifi, lexemes: [{lexeme: wifi, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 6}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true, n: 11}, {lexeme: sg}]}]
       reverse: (Tú tienes|Tienes [tú]) wifi en [la] casa o (tú estás|estás [tú]) en el parque
   translations:
     en: (Do you have|Have you got) wifi at home, or are you (in|at) the park?
@@ -258,7 +258,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo también te extraño, y siento que estemos tan lejos.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: y, lexeme: y}, {surface: siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: estemos, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: tan, lexeme: tan}, {surface: lejos, lexeme: lejos}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 4, rel: nsubj}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexemes: [{lexeme: extrañar, base: true, n: 4}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: y, lexeme: y}, {surface: siento, lexemes: [{lexeme: sentir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: estemos, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: tan, lexeme: tan}, {surface: lejos, lexeme: lejos}]
       reverse: |-
         [Yo] también te extraño y siento que estemos tan lejos
         Yo también te extraño, y lamento que estemos tan lejos

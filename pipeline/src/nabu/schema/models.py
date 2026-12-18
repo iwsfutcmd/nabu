@@ -737,7 +737,7 @@ type RegisterId = Annotated[
 
 class Drop1(BaseModel):
     """
-    In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60).
+    In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).
     """
 
     model_config = ConfigDict(
@@ -746,12 +746,13 @@ class Drop1(BaseModel):
     )
     where: UdFeatures | None = None
     at: Literal["before", "after"] | None = None
+    notBefore: Annotated[list[UdFeatures] | None, Field(min_length=1)] = None
 
 
 type Drop = Annotated[
     Literal[True] | Drop1,
     Field(
-        description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60).",
+        description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).",
         title="Drop",
     ),
 ]
@@ -3386,6 +3387,12 @@ class WordJoin(BaseModel):
     insert: Annotated[
         str, Field(description="What is written at the end of the word before.", min_length=1)
     ]
+    bound: Annotated[
+        bool | None,
+        Field(
+            description="The insert binds the two words into one written unit: no word mark or space follows it (hbo's maqaf). Default false: the word mark follows it (jv's ZWNJ)."
+        ),
+    ] = None
 
 
 type Policy = Annotated[
@@ -7773,6 +7780,12 @@ class Lexeme(BaseModel):
         Field(
             description="The lexemes a composite is made of, merged (ADR 0170, the owner, 2026-12-09: no base and pattern, a tuple of lexemes): a Semitic verb's root, its Form and its Form's vowels (kataba: root-ktb, form-i, form-i.past-a.present-u); a derivative's base and its affix (chg qoyči: qoy, ci); a compound's words in the order it writes them (دانشجو: دانش, جستن). Which is the head is read off the lexemes (a `head`, a pattern's templates, a value head), never off its place. It stores no field its parts give: its form is what the rules make of them, its part of speech the head's `makes`, its features what the head `sets`; a field stored beside them is an override. One lexeme: a derivative whose base alone is listed (ADR 0145: m3allem, from 3allam). Free words with no head and no stored form are a phrase (ADR 0170, the owner, 2026-12-11: tener que, palma real, 3a albak): each written as a word of its own, the lexemes merged onto the phrase taken by the part they merge onto (a token names its word; in a cell, the one part they merge onto, else the one of the phrase's part of speech), a part that agrees taking the phrase's values for what it requires (palmas reales), and a part merged onto its neighbour (`on.at`: apc 3a before albak) never taking them. A compound written as one word stores its form until a head says how its words join.",
             min_length=1,
+        ),
+    ] = None
+    postpositive: Annotated[
+        Literal[True] | None,
+        Field(
+            description="It never stands first in its clause: it leans on the word before it (grc δέ, μέν, γάρ, οὖν, γε: CGCG chapter 60). A phrase variant never leaves out the word it leans on (core `phraseVariants`: ἐγὼ μὲν … never μὲν …)."
         ),
     ] = None
     classifiers: Annotated[
