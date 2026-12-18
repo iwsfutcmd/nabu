@@ -95,10 +95,23 @@ EXPECTED_WARNINGS = {
         # definiteness onto an adjective.
         ("gate.missing", "lexeme:fs|after.feats.Case=Dat;after.pos=ADJ (main)"),
         ("gate.missing", "lexeme:fs|after.feats.Case=Dat;after.pos=ADJ (closed-first)"),
-        ("gate.missing", "lexeme:ms|after.feats.Case=Nom;after.feats.Definite=Def;after.pos=ADJ (main)"),
-        ("gate.missing", "lexeme:ms|after.feats.Case=Nom;after.feats.Definite=Def;after.pos=ADJ (closed-first)"),
-        ("gate.missing", "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ (main)"),
-        ("gate.missing", "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:ms|after.feats.Case=Nom;after.feats.Definite=Def;after.pos=ADJ (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:ms|after.feats.Case=Nom;after.feats.Definite=Def;after.pos=ADJ (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ"
+            " (closed-first)",
+        ),
         ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
     },
     "mnc": {
