@@ -213,6 +213,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       if (all.length === 0) return err({ kind: "word", n: word.n, error: { kind: "attach", lexeme: base.value.id, rel: word.rel ?? "" } });
       const side = words.indexOf(word) < words.indexOf(head) ? "before" : "after";
       const judged: { readonly host: Host; readonly kind: string; readonly error?: RealiseError; readonly waits?: readonly string[] }[] = [];
+      // A word some host of whose relation marks its head reads every host of it off the head as written: the head's
+      // phrase waits on what this word marks (mr's subject of a past verb with an object, which marks nothing there).
+      const marksAny = all.some((h) => h.conditions.marks !== undefined);
       for (const host of all) {
         if (host.conditions.at !== undefined && host.conditions.at !== side) {
           judged.push({ host, kind: "refuses", error: { kind: "attach", lexeme: base.value.id, at: host.conditions.at } });
@@ -221,7 +224,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         const others: Record<string, string> = {};
         for (const f of mentioned(host.conditions)) {
           // A host the word marks is read as written: what it marks would change what its conditions read.
-          if (host.conditions.marks !== undefined) {
+          if (marksAny) {
             const v = written(head)[f];
             if (v !== undefined) others[f] = v;
             continue;

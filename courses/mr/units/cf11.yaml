@@ -110,8 +110,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती इथे नाही कारण ती मुंबईला गेली.
-      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: नाही,
-          lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}, {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}}, {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg},
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, n: 1, head: 3, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: नाही,
+          lexemes: [{lexeme: nahi, base: true, n: 3}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}, {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}}, {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg},
             {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: गेली, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: gelī}}]
       reverse: ती इथे नाही कारण ती मुंबईला गेली.
   translations:
@@ -128,7 +128,9 @@ sentences:
           readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
             {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: म्हणून, lexeme: mhanun, readings: {marathi-transcription: mhaṇūn}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: तिच्याकडे, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: obl}, {lexeme: ca, surface: च्या}, {lexeme: obl}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: ticyākaḍe}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m},
             {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
-      reverse: ती माझी मैत्रीण आहे, म्हणून मी तिच्याकडे जातो.
+      reverse: |-
+        ती माझी मैत्रीण आहे, म्हणून मी तिच्याकडे जातो.
+        ती माझी मैत्रीण आहे, म्हणून तिच्याकडे जातो.
   translations:
     en: (She is|She's) my friend, so I go to her (place|house).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -167,7 +169,11 @@ sentences:
       text: जर तू आलास तर मी येईन.
       tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: आलास, lexemes: [{lexeme: ye,
               base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: ālās}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: येईन, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: yeīn}}]
-      reverse: जर तू आलास तर मी येईन.
+      reverse: |-
+        जर तू आलास तर मी येईन.
+        जर तू आलास तर येईन.
+        जर आलास तर मी येईन.
+        जर आलास तर येईन.
   translations:
     en: If you come, (I will|I'll) come(| too).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -180,7 +186,9 @@ sentences:
           lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: असेल, lexemes: [{lexeme: as, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}}, {surface: तर,
           lexeme: tar, readings: {marathi-transcription: tar}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: जाईन, lexemes: [{lexeme: ja, base: true},
             {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: jāīn}}]
-      reverse: जर तो इथे असेल तर मी जाईन.
+      reverse: |-
+        जर तो इथे असेल तर मी जाईन.
+        जर तो इथे असेल तर जाईन.
   translations:
     en: If (he is|he's) here, (I will|I'll) go.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}

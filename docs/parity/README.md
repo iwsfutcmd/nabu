@@ -328,6 +328,18 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - A masculine -ā noun's oblique singular (आंब्याचा) was never written in mr's lessons: class-chosen atoms with
   `w: []` and many candidates are often such gaps, cheap to fill.
 
+**P, mr (#80, 2026-12-18).** The phrase: subjects mark person and number (nouns gender too); a past verb with an object
+agrees with the object (`Subcat: Tran`, a lexical feature stored on 16 verbs, in `has`); adjectives and possessives agree.
+- A role with marking and non-marking alternatives (mr's subject of a past transitive, which marks nothing) cycled in core:
+  a non-marking host read the head's phrase, which waits on what the word marks. `hostFor` now reads every host off the
+  head as written once any of the relation's hosts marks (phrase.ts, general; every other course's vectors unchanged).
+- `has: {Mood: Imp}` on an alternative makes a past verb *wait* (it has no Mood), and a wait beats a refusal: give each
+  verb form an alternative that takes it, or the merge reports `incomplete Mood`.
+- `drop: true` dropped demonstratives and nouns' subjects too (124 variants like राहुल आहे.): `drop: {where: {PronType:
+  Prs}}` keeps only personal pronouns' (124 → 0 errors after `nabu variants --write`).
+- A pronoun marks no gender: मी and तू have none (the `persons` tag says it), so marking it clashed with the verb's zero.
+- 25 subjects before two verbs settled by a script stating `n`/`head`/`rel` to the first verb; the head's `n` too.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
