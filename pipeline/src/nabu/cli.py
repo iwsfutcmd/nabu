@@ -162,11 +162,18 @@ def build(
             "inputs (ADR 0178)."
         ),
     ] = False,
+    keep_compiled: Annotated[
+        Path | None,
+        typer.Option(
+            help="Also keep each course's compile in this folder, for the pipeline's tests "
+            "(compiler/saved.py). A course is built again where its kept compile is out of date."
+        ),
+    ] = None,
 ) -> None:
     """Compile courses into content-addressed bundles (gameplan §7.5). A course whose bundle in
     --out was built from the same inputs is left as it is (ADR 0178: compiler/stamp.py)."""
     from nabu.analyzers import analyzers_by_tool
-    from nabu.compiler import compile_course, load_profiles, stamp, write_bundle
+    from nabu.compiler import compile_course, load_profiles, saved, stamp, write_bundle
     from nabu.compiler.build import lexicons_dir
     from nabu.compiler.package import canonical
     from nabu.corecli import CoreCli
@@ -189,7 +196,13 @@ def build(
     for course in paths:
         digest = digests.get(course)
         course_id = course.name
-        if not check and not force and stamp.is_current(out / course_id, digest):
+        keep = keep_compiled if not release else None
+        if (
+            not check
+            and not force
+            and stamp.is_current(out / course_id, digest)
+            and (keep is None or saved.is_current(keep, course_id, saved.digest_of(course)))
+        ):
             manifest = json.loads((out / course_id / "manifest.json").read_text(encoding="utf-8"))
             typer.echo(f"· {course_id} → {manifest['id']} (inputs unchanged; --force builds it)")
             index.append(_index_entry(course_id, manifest))
@@ -240,6 +253,10 @@ def build(
                 # A course's folder is its id: a stamp under another name would never be read.
                 if compiled.course.id == course.name:
                     stamp.write(out / compiled.course.id, digests.get(course))
+                    if keep_compiled is not None and not release:
+                        saved.save(
+                            keep_compiled, course.name, saved.digest_of(course), diags, compiled
+                        )
                 typer.echo(f"✓ {compiled.course.id} → {manifest['id']} ({summary})")
                 index.append(_index_entry(compiled.course.id, manifest))
                 built.add(compiled.course.id)

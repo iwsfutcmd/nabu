@@ -44,7 +44,7 @@ def apply_command(
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
     from nabu.corecli import CoreCli
-    from nabu.review import apply
+    from nabu.review import apply, unit_files
     from nabu.schema.models import SignOffs
 
     raw: object = json.loads(signoffs.read_text(encoding="utf-8"))
@@ -71,8 +71,7 @@ def apply_command(
             courses = ", ".join(sorted({d.course for d, _ in batches})) or "no course"
             typer.echo(f"✗ these sign-offs are for {courses}, not {compiled.course.id}", err=True)
             raise typer.Exit(code=1)
-        # Units written inline in course.yaml are not files to edit; their items are skipped.
-        units = [course / u for u in compiled.course.units if isinstance(u, str)]
+        units = unit_files(compiled.course, course)
         author = compiled.course.provenance.author if compiled.course.provenance else ""
         for data, who in mine:
             outcome = apply(data, course, units, compiled.units, author, who)

@@ -35,3 +35,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Written by the generator in the library (`nabu/notes/bar/closed-first`: gen.py, one spec a unit); the specs are the
   source: edit a spec, rerun gen.py over every spec in order (it tracks what each unit introduces), then
   `nabu variants ../courses/bar --write` (the dropped du and es) and build.
+
+## Gates (#45, ADR 0173)
+- Main's gate pool (310 sentences, `gate: true` in u01-u10) is written from specs in the library (`nabu/notes/bar/gates`:
+  gen.py → bar.txt, atoms.py → atoms.txt over dump.py's needs, extra.txt by hand, trim.py keeping three a target);
+  the specs are the source. Build through the library's build.py, which writes new words whole and base first
+  (#190). Every line is REVIEW.
+- Not yet gated: five main atoms whose every host the lessons write (#188), and the whole closed-first pool, which
+  waits for the track's clips (#189, #185). Both are listed in tests/test_courses.py `EXPECTED_WARNINGS`.
