@@ -208,7 +208,7 @@ def test_a_release_holds_only_what_was_signed_off(core_cli: CoreCli, course: str
     strict=True,
     reason="A unit of practice nodes alone (fa's and yue's generated number drills, reviewed by "
     "construction) is dropped: a practice node stays only while its unit keeps a lesson, though "
-    "the report counts its sentences kept. Awaiting the owner.",
+    "the report counts its sentences kept: issue #197.",
 )
 def test_drills_ship(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "fa")
