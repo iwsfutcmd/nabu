@@ -32,3 +32,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
   pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς merge their case (`nom`, `dat`, `acc`: case alone), their number their own (the owner,
   2026-12-08; REVIEW). A new grc token lists its lexemes, never `feats` on its base.
+- Phrases (#59, docs/rules/grc-phrases.md, `node scripts/grc-phrases.ts` in packages/core): a subject marks its verb's
+  person and number; the article, possessives and adjectives agree; a preposition stores the case it governs (class
+  `preposition`, which keeps the stem rules off it); an owner is genitive. ἐγώ, σύ, ἡμεῖς, ὑμεῖς store their person and
+  may be left out, never before a `postpositive` (μέν, δέ, οὖν, γε, δή). Noun subjects are not found by `nabu heads`
+  (nom.sg brings Number): state a head where a sentence needs one. REVIEW.
