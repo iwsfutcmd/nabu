@@ -133,11 +133,14 @@ phrase:
         - {leave: [Number], where: {Person: '3', Number: Plur}}
     realises: {Person: '3'}
     notes: {en: 'A name, as a noun: Bābur bardi.'}
-  # REVIEW (issue #118): which conjunctions join clauses. ammā, lekin, wali (but) do; wa (and, between words) and taqi
-  # (and, also: it may stand inside a clause) are left out, so a clause is never split where a word is coordinated.
+  # REVIEW (issue #118): which conjunctions join clauses. ammā, lekin, wali (but) do. wa and taqi join words and
+  # clauses both (Eckmann 1966 §137, §164: va, taqi "and" introduce copulative clauses; the course's män inimän wä ul
+  # siŋil·dur), and their place does not say which (nan wä čay; ini wä siŋil käldilär). They are left out, so a clause
+  # is never split where a word is coordinated: a pronoun beyond a clause-joining wa or taqi still counts, which only
+  # refuses more.
   CCONJ:
     clause: {lacks: ['lexeme:wa', 'lexeme:taqi']}
-    notes: {en: 'A conjunction joining clauses ends the clause before it: in män mundä, ammā ul anda·dur each clause has its own subject, so a pronoun of the first is no concern of the second (a reflexive stands only for a referent of its own clause).'}
+    notes: {en: 'A conjunction joining clauses ends the clause before it: in män munda, ammā ul anda·dur each clause has its own subject, so a pronoun of the first is no concern of the second (a reflexive stands only for a referent of its own clause).'}
   # REVIEW (issue #118): a subordinator (agar, agarčä, čünkä, kim; -ke bound to a verb of saying) ends the clause it
   # stands in; one opening the sentence leaves its clause and the next together, which only refuses more.
   SCONJ:
