@@ -7,7 +7,7 @@
  * - `node audio-check.ts <dir> [<bundles>]` writes it for a static site: Pages puts it beside the
  *   demo. Clips the demo's bundles already carry are not copied again: the data points at them.
  */
-import { copyFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import type { ServerResponse } from "node:http";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,6 +44,28 @@ export const dataOf = (course: string, root: string = COURSES): AudioCheckData =
   return { course, voices: source.audio?.voices ?? [], ...(quality === undefined ? {} : { quality }), index };
 };
 
+/**
+ * A course's data as the servers send it, parsed again only when course.yaml or the audio index
+ * changes. An index is megabytes of YAML: parsing it takes the server's one thread for a good part
+ * of a second, and every request waits behind it (the course files of every page the e2e tests
+ * have open too, #162).
+ */
+const served = new Map<string, { readonly stamp: string; readonly json: string }>();
+const jsonOf = (course: string, root: string): string => {
+  const stamp = ["course.yaml", join("audio", "index.yaml")]
+    .map((f) => {
+      const s = statSync(join(root, course, f));
+      return `${String(s.mtimeMs)}:${String(s.size)}`;
+    })
+    .join("|");
+  const key = join(root, course);
+  const kept = served.get(key);
+  if (kept?.stamp === stamp) return kept.json;
+  const json = JSON.stringify(dataOf(course, root));
+  served.set(key, { stamp, json });
+  return json;
+};
+
 const send = (res: ServerResponse, type: string, body: string | NodeJS.ReadableStream): void => {
   res.setHeader("Content-Type", type);
   res.setHeader("Cache-Control", "no-cache");
@@ -74,7 +96,7 @@ const middleware =
       return;
     }
     if (file === "index.json") {
-      send(res, "application/json", JSON.stringify(dataOf(course, root)));
+      send(res, "application/json", jsonOf(course, root));
       return;
     }
     const local = join(root, course, "audio", file);
