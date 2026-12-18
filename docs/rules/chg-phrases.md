@@ -100,8 +100,11 @@ what a head marks for it (core `swapsAt`; chg's personal pronouns, never kim or 
 again. A phrase with a reflexive (UD Reflex=Yes: öz) is not swapped: the reflexive agrees with its antecedent, which the
 merge does not join yet. Nor is a first or second person put in where a personal pronoun no head marks (an object, a
 postposition's complement) has its person and number: the subject would be its antecedent, which needs a reflexive
-(män sän učun kälämän never becomes sän sän učun, which would mean özüŋ učun). Each row is a course sentence, its
-subject found by the merge.
+(män sän učun kälämän never becomes sän sän učun, which would mean özüŋ učun). Only a pronoun of the subject's own
+clause counts (the PRON role's `binding`; core `clausesOf`): a conjunction joining clauses (`clause`: ammā, kim,
+-ke; not wa or taqi, which join words as well, so a clause they join is not split) ends one, so män munda, ammā ul
+anda·dur becomes män munda, ammā män anda·män. Each row is a course sentence, its subject found by the merge, swapped
+at the word named.
 
 | sentence | the swaps |
 |---|---|
@@ -112,6 +115,8 @@ subject found by the merge.
 | s.cf06.7: a postposition's pronoun: never sän (its antecedent, a reflexive's place) | <bdi lang="chg" dir="rtl">بیز سن اوچون کلامیز</bdi> biz sän učun kälämiz<br><bdi lang="chg" dir="rtl">بیزلار سن اوچون کلامیز</bdi> bizlär sän učun kälämiz<br><bdi lang="chg" dir="rtl">سیز سن اوچون کلاسیز</bdi> siz sän učun käläsiz<br><bdi lang="chg" dir="rtl">سیزلار سن اوچون کلاسیزلار</bdi> sizlär sän učun käläsizlär<br><bdi lang="chg" dir="rtl">اول سن اوچون کلادور</bdi> ul sän učun kälädur<br><bdi lang="chg" dir="rtl">اولار سن اوچون کلادورلار</bdi> ular sän učun kälädurlar |
 | s.cf05.19: an object pronoun: never biz or bizlär | <bdi lang="chg" dir="rtl">من بیزغه کلامن</bdi> män bizgä kälämän<br><bdi lang="chg" dir="rtl">سن بیزغه کلاسن</bdi> sän bizgä käläsän<br><bdi lang="chg" dir="rtl">سیز بیزغه کلاسیز</bdi> siz bizgä käläsiz<br><bdi lang="chg" dir="rtl">سیزلار بیزغه کلاسیزلار</bdi> sizlär bizgä käläsizlär<br><bdi lang="chg" dir="rtl">اول بیزغه کلادور</bdi> ul bizgä kälädur |
 | apart: an object pronoun not beside its subject: never sän | <bdi lang="chg" dir="rtl">بیز المه سنکا بیردوق</bdi> biz alma saŋa bärduq<br><bdi lang="chg" dir="rtl">بیزلار المه سنکا بیردوق</bdi> bizlär alma saŋa bärduq<br><bdi lang="chg" dir="rtl">من المه سنکا بیردیم</bdi> män alma saŋa bärdim<br><bdi lang="chg" dir="rtl">سیز المه سنکا بیردینکیز</bdi> siz alma saŋa bärdiŋiz<br><bdi lang="chg" dir="rtl">سیزلار المه سنکا بیردینکلار</bdi> sizlär alma saŋa bärdiŋlar<br><bdi lang="chg" dir="rtl">اولار المه سنکا بیردیلار</bdi> ular alma saŋa bärdilär |
+| s.cf04.26: at 4, across clauses: män in the first clause is no concern of the second, so män is put in | <bdi lang="chg" dir="rtl">من مونده اما بیز انده‌میز</bdi> män munda ammā biz anda·miz<br><bdi lang="chg" dir="rtl">من مونده اما بیزلار انده‌میز</bdi> män munda ammā bizlär anda·miz<br><bdi lang="chg" dir="rtl">من مونده اما من انده‌من</bdi> män munda ammā män anda·män<br><bdi lang="chg" dir="rtl">من مونده اما سن انده‌سن</bdi> män munda ammā sän anda·sän<br><bdi lang="chg" dir="rtl">من مونده اما سیز انده‌سیز</bdi> män munda ammā siz anda·siz<br><bdi lang="chg" dir="rtl">من مونده اما سیزلار انده‌سیزلار</bdi> män munda ammā sizlär anda·sizlär<br><bdi lang="chg" dir="rtl">من مونده اما اولار انده‌دورلار</bdi> män munda ammā ular anda·durlar |
+| clause: at 4, an object pronoun in the subject's own clause after ammā: never män | <bdi lang="chg" dir="rtl">من مونده اما بیز المه منکا بیردوق</bdi> män munda ammā biz alma maŋa bärduq<br><bdi lang="chg" dir="rtl">من مونده اما بیزلار المه منکا بیردوق</bdi> män munda ammā bizlär alma maŋa bärduq<br><bdi lang="chg" dir="rtl">من مونده اما سن المه منکا بیردینک</bdi> män munda ammā sän alma maŋa bärdiŋ<br><bdi lang="chg" dir="rtl">من مونده اما سیز المه منکا بیردینکیز</bdi> män munda ammā siz alma maŋa bärdiŋiz<br><bdi lang="chg" dir="rtl">من مونده اما سیزلار المه منکا بیردینکلار</bdi> män munda ammā sizlär alma maŋa bärdiŋlar<br><bdi lang="chg" dir="rtl">من مونده اما اولار المه منکا بیردیلار</bdi> män munda ammā ular alma maŋa bärdilär |
 
 ## A noun put in another's place
 

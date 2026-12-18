@@ -579,6 +579,33 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
   return ok({ found: found.sort(byN), unsettled: unsettled.sort(byN) });
 };
 
+/**
+ * Each word's clause, by its `n` (ADR 0171, amendment of 2026-12-17; issue #118): clauses are numbered from 0 in the
+ * order given, and a word that has a lexeme of a part of speech whose `phrase` role states `clause` (a conjunction
+ * joining clauses: chg ammā, kim, or -ke bound to a verb of saying) ends its clause, unless the role's `lacks` names a
+ * lexeme the word has or a feature that lexeme has (chg wa, and between words); the next word begins another. Read by
+ * place: the merge joins no object or complement to its verb yet. A language stating no `clause` has one clause.
+ */
+export const clausesOf = (lang: CompiledLanguage, words: readonly PhraseWord[]): ReadonlyMap<number, number> => {
+  const roles = lang.declared.phrase ?? {};
+  const out = new Map<number, number>();
+  let at = 0;
+  for (const w of words) {
+    out.set(w.n, at);
+    const ids = new Set(w.lexemes.map((l) => lexemeId(l.lexeme)));
+    const joins = w.lexemes.some((l) => {
+      const e = lang.lexemes.get(lexemeId(l.lexeme));
+      const c = e?.pos === undefined ? undefined : roles[e.pos]?.clause;
+      if (e === undefined || c === undefined) return false;
+      if (c === true) return true;
+      const own = lang.own.get(e.id) ?? e.feats ?? {};
+      return !c.lacks.some((f) => (f.startsWith("lexeme:") ? ids.has(f) : own[f] !== undefined));
+    });
+    if (joins) at++;
+  }
+  return out;
+};
+
 /** A phrase with one word's base put in place of another's: the base put in, and the phrase as the merge then makes it. */
 export interface PhraseSwap {
   readonly lexeme: string;
@@ -589,10 +616,11 @@ export interface PhraseSwap {
  * The phrases made by putting in word `n`'s place each lexeme that differs from its base only in what a head marks
  * for it (chg: man for ular as a subject, both PronType=Prs; never kim, an interrogative): the word keeps its other
  * lexemes, and the one merge across words makes the head mark the new values (kättim for män, kättilär for ular).
- * Only a word that depends on a head marking something for it, in a phrase with no reflexive (UD Reflex=Yes, whose
- * antecedent the merge does not join yet); never a first or second person of the person and number of a personal
- * pronoun that is no head's dependent there (an object: it would need a reflexive) where the base was not one already; a lexeme the merge refuses there is
- * left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
+ * Only a word that depends on a head marking something for it, in a phrase with no reflexive (a role's `binding`
+ * `reflexive`, else UD Reflex=Yes: its antecedent, perhaps in a clause above, the merge does not join yet); never a
+ * first or second person of the person and number of a personal pronoun that is no head's dependent in its clause (an
+ * object: it would need a reflexive; `clausesOf`, where a role states `binding`, else the whole phrase) where the base
+ * was not one already; a lexeme the merge refuses there is left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
  */
 export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
   const made = realisePhrase(lang, words, options);
@@ -603,9 +631,20 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
   const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
   const on = entry?.pos === undefined ? undefined : lang.declared.phrase?.[entry.pos]?.on;
   if (word === undefined || base === undefined || entry === undefined || on === undefined || mine?.host === undefined) return ok([]);
-  // A reflexive (UD Reflex=Yes: chg öz) agrees with its antecedent, which the merge does not join yet: ul öz kitābini
-  // oqudi would become biz öz kitābini oquduq. Such a phrase is not swapped.
-  const reflexive = words.some((w) => w.lexemes.some((l) => lang.lexemes.get(lexemeId(l.lexeme))?.feats?.["Reflex"] === "Yes"));
+  // Binding as the language states it (a role's `binding`, ADR 0171 amendment of 2026-12-17): the reflexive's values,
+  // and the parts of speech whose pronouns are free in their clause. Unstated: UD Reflex=Yes, every pronoun, the phrase.
+  const roles = lang.declared.phrase ?? {};
+  const binders = Object.entries(roles).flatMap(([pos, role]) => (role.binding === undefined ? [] : [{ pos, reflexive: role.binding.reflexive }]));
+  const isReflexive = (l: Lexeme | undefined): boolean => {
+    if (l === undefined) return false;
+    const feats = lang.own.get(l.id) ?? l.feats ?? {};
+    if (binders.length === 0) return feats["Reflex"] === "Yes";
+    return binders.some((b) => b.pos === l.pos && Object.entries(b.reflexive).every(([f, v]) => feats[f] === v));
+  };
+  // A reflexive (chg öz) agrees with its antecedent, which the merge does not join yet: ul öz kitābini oqudi would
+  // become biz öz kitābini oquduq. Such a phrase is not swapped, whatever clause it stands in (a Turkic reflexive may
+  // take its antecedent from a clause above).
+  const reflexive = words.some((w) => w.lexemes.some((l) => isReflexive(lang.lexemes.get(lexemeId(l.lexeme)))));
   if (reflexive) return ok([]);
   const { or, ...first } = on;
   const conditions: readonly MergeOn[] = [first, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)];
@@ -638,22 +677,24 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
       const sides = new Set([e, ...counterpartsOf(lang, e)].map((l) => { const v = valueOf(l, to); return v !== undefined && only.includes(v); }));
       return sides.size > 1;
     });
-  // Binding (issue #104): a first or second person (UD Person 1, 2: the speaker, the one spoken to) names one referent,
-  // so a subject of the same person and number as a personal pronoun that is no head's dependent in the phrase (an
-  // object, a postposition's complement: chg män sän učun kälämän) would be that pronoun's antecedent, which needs a
-  // reflexive (özüŋ učun) the merge does not make. Such a lexeme is not put in. A third person names anyone (ular ular
-  // bilä kätädurlar: they left with them). The phrase stands for the clause: a pronoun some head marks (a subject) is in
-  // its own; one no head marks in another clause is counted too (män mundä, ammā män anda·män is not made: a loss, not
-  // a wrong sentence, until language.yaml states binding and clauses).
+  // Binding (issues #104, #118): a first or second person (UD Person 1, 2: the speaker, the one spoken to) names one
+  // referent, so a subject of the same person and number as a personal pronoun that is no head's dependent in its
+  // clause (an object, a postposition's complement: chg män sän učun kälämän) would be that pronoun's antecedent, which
+  // needs a reflexive (özüŋ učun) the merge does not make. Such a lexeme is not put in. A third person names anyone
+  // (ular ular bilä kätädurlar: they left with them). Where the language states `binding`, the domain is the swapped
+  // word's clause (`clausesOf`) and the pronouns those of a binding part of speech: män mundä, ammā män anda·män is
+  // made, its first män in another clause. Unstated, the phrase stands for the clause, every pronoun counted.
   const deictic = (l: Lexeme): string | undefined => {
     const feats = lang.own.get(l.id) ?? l.feats ?? {};
     return feats["PronType"] === "Prs" && (feats["Person"] === "1" || feats["Person"] === "2") ? `${feats["Person"]}|${feats["Number"] ?? ""}` : undefined;
   };
+  const clauses = binders.length === 0 ? undefined : clausesOf(lang, words);
+  const domain = clauses === undefined ? words : words.filter((w) => clauses.get(w.n) === clauses.get(n));
   const bound = new Set(
-    words.filter((w) => w.n !== n && w.head === undefined && w.rel === undefined).flatMap((w) => {
+    domain.filter((w) => w.n !== n && w.head === undefined && w.rel === undefined).flatMap((w) => {
       const b = baseOf(w);
       const e = b === undefined ? undefined : lang.lexemes.get(lexemeId(b.lexeme));
-      const d = e === undefined ? undefined : deictic(e);
+      const d = e === undefined || (binders.length > 0 && !binders.some((x) => x.pos === e.pos)) ? undefined : deictic(e);
       return d === undefined ? [] : [d];
     }),
   );

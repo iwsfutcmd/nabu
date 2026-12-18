@@ -2256,6 +2256,33 @@ class NamedRule(BaseModel):
     ] = None
 
 
+type Lack1 = Annotated[str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$")]
+
+
+class Clause(BaseModel):
+    """
+    A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    lacks: Annotated[list[Lack1], Field(min_length=1)]
+
+
+class Binding(BaseModel):
+    """
+    A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    reflexive: UdFeatures
+
+
 class LexicalClass(BaseModel):
     """
     One class: a lexical feature a rule reads and no form gives (Spanish e-ie; the -go verbs).
@@ -3156,6 +3183,9 @@ class Logograph(BaseModel):
     )
     written: Annotated[str, Field(min_length=1)]
     reading: Annotated[dict[SchemeId, ReadingAdditionalProperty] | None, Field(min_length=1)] = None
+
+
+type Lack2 = Annotated[str, Field(min_length=1)]
 
 
 type SpelledAdditionalPropertyItem = Annotated[str, Field(min_length=1)]
@@ -5574,6 +5604,18 @@ class PhraseRole(BaseModel):
     on: MergeOn | None = None
     realises: UdFeatures | None = None
     default: UdFeatures | None = None
+    clause: Annotated[
+        Literal[True] | Clause | None,
+        Field(
+            description="A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase."
+        ),
+    ] = None
+    binding: Annotated[
+        Binding | None,
+        Field(
+            description="A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes."
+        ),
+    ] = None
     notes: Annotated[
         dict[str, NotesAdditionalProperty] | None,
         Field(description="What a reviewer should know, by support language.", min_length=1),
@@ -6656,7 +6698,7 @@ class LexemeForm(BaseModel):
     )
     feats: UdFeatures | None = None
     lacks: Annotated[
-        list[Lack] | None,
+        list[Lack2] | None,
         Field(
             description="Features the cell must have no value for, as a stem's `lacks`: a form of a cell that names no tense never stands in one that does (grc προσέρχομαι's present imperative πρόσιτε, never its aorist's).",
             min_length=1,
