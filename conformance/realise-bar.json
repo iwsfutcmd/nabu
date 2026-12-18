@@ -2513,6 +2513,129 @@
    "note": "the course: Mir hobm koan Hund."
   },
   {
+   "id": "realise/bar/ein/f-dat",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:koan",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fs"
+     },
+     {
+      "lexeme": "lexeme:dat"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "koan+er",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "PronType": "Neg",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Case": "Dat"
+     },
+     "inflected": true
+    }
+   },
+   "note": "koan's feminine dative, koaner: fs's -er after class ein, as a's ar (Moser: ar [ar], listed) and Standard German's keiner. Moser lists none: Claude's (#252). REVIEW."
+  },
+  {
+   "id": "realise/bar/poss-n/f-dat",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mei",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fs"
+     },
+     {
+      "lexeme": "lexeme:dat"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mein+er",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-poss-n",
+       "branch": "n"
+      }
+     ],
+     "feats": {
+      "Number[psor]": "Sing",
+      "Person[psor]": "1",
+      "Poss": "Yes",
+      "PronType": "Prs",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Case": "Dat"
+     },
+     "inflected": true
+    }
+   },
+   "note": "mei's feminine dative, meiner: the possessive's n comes back before -er (rule:bar-poss-n). Moser lists none: Claude's (#252). REVIEW."
+  },
+  {
+   "id": "realise/bar/poss-n/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mei",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:nom"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mein+e",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-poss-n",
+       "branch": "n"
+      }
+     ],
+     "feats": {
+      "Number[psor]": "Sing",
+      "Person[psor]": "1",
+      "Poss": "Yes",
+      "PronType": "Prs",
+      "Number": "Plur",
+      "Case": "Nom"
+     },
+     "inflected": true
+    }
+   },
+   "note": "mei's plural, meine: the n back before -e (rule:bar-poss-n), as Standard German's meine; the rules gave meie before #252. REVIEW."
+  },
+  {
    "id": "realise/bar/listed/form",
    "op": "realise-token",
    "args": {

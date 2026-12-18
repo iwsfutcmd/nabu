@@ -205,6 +205,9 @@ rules:
 - id: 'rule:bar-plural-e'
   name: {en: "a noun's final e before the plural's -n"}
   branches: {drop: {en: "gives way to -n (Tatte, Tattn)"}}
+- id: 'rule:bar-poss-n'
+  name: {en: "the n of mei, dei, sei"}
+  branches: {n: {en: "comes back before an ending's vowel (meine, meiner)"}}
 - id: 'rule:bar-degemination'
   name: {en: "n and -n at a word's end"}
   branches: {one: {en: "written as one n (koan, Keschtn)"}}
@@ -269,4 +272,5 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:bar-sibilant', branch: sch, find: sch+sch, to: +sch}  # REVIEW: Claude's, by the same
 - {id: 'rule:bar-adjective-e', branch: es, when: {pos: ADJ}, find: +s, after: ['{SIB}', sch], to: +es}  # REVIEW: -es after an s-sound (the course: groaßes, frisches; kolts, schians)
 - {id: 'rule:bar-plural-e', branch: drop, when: {pos: NOUN, feats: {Number: Plur}}, find: e+n, at: end, to: +n}  # REVIEW: a final e gives way to -n (Moser: Tatte, Tattn; Ache, Achn)
+- {id: 'rule:bar-poss-n', branch: n, when: {feats: {Poss: 'Yes'}}, find: ei+, before: '{V}', to: ein+}  # REVIEW: Claude's (#252): mei, dei, sei take their n back before an ending's vowel (meine, meiner), as before -n (mein); Standard German's mein-
 - {id: 'rule:bar-degemination', branch: one, find: n+n, at: end, to: n}  # REVIEW: n and -n at a word's end are one n (the course: koan for him, Keschtn)

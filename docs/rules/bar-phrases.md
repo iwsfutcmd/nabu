@@ -157,13 +157,25 @@ form not cited is Claude's (REVIEW).
 | koan | Tatte, dad (masculine) | dat | <bdi lang="bar-Latn-IT">koan schian Tatte</bdi> | **schian** + ind + ms + dat |
 | koan | Mamme, mum (feminine) | nom | <bdi lang="bar-Latn-IT">koane schiane Mamme</bdi> | **schian** + ind + fs + nom |
 | koan | Mamme, mum (feminine) | acc | <bdi lang="bar-Latn-IT">koane schiane Mamme</bdi> | **schian** + ind + fs + acc |
-| koan | Mamme, mum (feminine) | dat | ✗ form fs |  |
+| koan | Mamme, mum (feminine) | dat | <bdi lang="bar-Latn-IT">koaner schian Mamme</bdi> | **schian** + ind + fs + dat |
 | koan | Kind, child (neuter) | nom | <bdi lang="bar-Latn-IT">koan schians Kind</bdi> | **schian** + ind + ns + nom |
 | koan | Kind, child (neuter) | acc | <bdi lang="bar-Latn-IT">koan schians Kind</bdi> | **schian** + ind + ns + acc |
 | koan | Kind, child (neuter) | dat | <bdi lang="bar-Latn-IT">koan schian Kind</bdi> | **schian** + ind + ns + dat |
 | koan | Kinder, children | nom | <bdi lang="bar-Latn-IT">koane schiane Kinder</bdi> | **schian** + ind + pl + nom |
 | koan | Kinder, children | acc | <bdi lang="bar-Latn-IT">koane schiane Kinder</bdi> | **schian** + ind + pl + acc |
 | koan | Kinder, children | dat | <bdi lang="bar-Latn-IT">koane schiane Kinder</bdi> | **schian** + ind + pl + dat |
+| mei | Tatte, dad (masculine) | nom | <bdi lang="bar-Latn-IT">mei schianer Tatte</bdi> | **schian** + ind + ms + nom |
+| mei | Tatte, dad (masculine) | acc | <bdi lang="bar-Latn-IT">mein schian Tatte</bdi> | **schian** + ind + ms + acc |
+| mei | Tatte, dad (masculine) | dat | <bdi lang="bar-Latn-IT">mein schian Tatte</bdi> | **schian** + ind + ms + dat |
+| mei | Mamme, mum (feminine) | nom | <bdi lang="bar-Latn-IT">mei schiane Mamme</bdi> | **schian** + ind + fs + nom |
+| mei | Mamme, mum (feminine) | acc | <bdi lang="bar-Latn-IT">mei schiane Mamme</bdi> | **schian** + ind + fs + acc |
+| mei | Mamme, mum (feminine) | dat | <bdi lang="bar-Latn-IT">meiner schian Mamme</bdi> | **schian** + ind + fs + dat |
+| mei | Kind, child (neuter) | nom | <bdi lang="bar-Latn-IT">mei schians Kind</bdi> | **schian** + ind + ns + nom |
+| mei | Kind, child (neuter) | acc | <bdi lang="bar-Latn-IT">mei schians Kind</bdi> | **schian** + ind + ns + acc |
+| mei | Kind, child (neuter) | dat | <bdi lang="bar-Latn-IT">mein schian Kind</bdi> | **schian** + ind + ns + dat |
+| mei | Kinder, children | nom | <bdi lang="bar-Latn-IT">meine schiane Kinder</bdi> | **schian** + ind + pl + nom |
+| mei | Kinder, children | acc | <bdi lang="bar-Latn-IT">meine schiane Kinder</bdi> | **schian** + ind + pl + acc |
+| mei | Kinder, children | dat | <bdi lang="bar-Latn-IT">meine schiane Kinder</bdi> | **schian** + ind + pl + dat |
 | nothing | Tatte, dad (masculine) | nom | <bdi lang="bar-Latn-IT">schianer Tatte</bdi> | **schian** + ind + ms + nom |
 | nothing | Tatte, dad (masculine) | acc | <bdi lang="bar-Latn-IT">schian Tatte</bdi> | **schian** + ind + ms + acc |
 | nothing | Tatte, dad (masculine) | dat | <bdi lang="bar-Latn-IT">schian Tatte</bdi> | **schian** + ind + ms + dat |
