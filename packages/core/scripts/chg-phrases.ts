@@ -179,8 +179,10 @@ what a head marks for it (core \`swapsAt\`; chg's personal pronouns, never kim o
 again. A phrase with a reflexive (UD Reflex=Yes: öz) is not swapped: the reflexive agrees with its antecedent, which the
 merge does not join yet. Nor is a first or second person put in where a personal pronoun no head marks (an object, a
 postposition's complement) has its person and number: the subject would be its antecedent, which needs a reflexive
-(män sän učun kälämän never becomes sän sän učun, which would mean özüŋ učun). Each row is a course sentence, its
-subject found by the merge.
+(män sän učun kälämän never becomes sän sän učun, which would mean özüŋ učun). Only a pronoun of the subject's own
+clause counts (the PRON role's \`binding\`; core \`clausesOf\`): a conjunction joining clauses (\`clause\`: ammā, kim,
+-ke; never wa or taqi) ends one, so män mundä, ammā ul anda·dur becomes män mundä, ammā män anda·män. Each row is a
+course sentence, its subject found by the merge, swapped at the word named.
 
 | sentence | the swaps |
 |---|---|
@@ -193,12 +195,14 @@ const SWAPS = [
   ["s.cf06.7", "*man,nom>4:nsubj *san,nom ucun *kal,pres,p1s", "a postposition's pronoun: never sän (its antecedent, a reflexive's place)"],
   ["s.cf05.19", "*ular,nom>3:nsubj *biz,dat *kal,pres,p3.dur,p3pl", "an object pronoun: never biz or bizlär"],
   ["apart", "*ul,nom>4:nsubj *alma,nom *san,dat *bar.give,past,p3", "an object pronoun not beside its subject: never sän"],
+  ["s.cf04.26", "*man,nom *bu,loc amma *ul,nom>5:nsubj *ul,loc,dur", "at 4, across clauses: män in the first clause is no concern of the second, so män is put in", 4],
+  ["clause", "*man,nom *bu,loc amma *ul,nom>7:nsubj *alma,nom *man,dat *bar.give,past,p3", "at 4, an object pronoun in the subject's own clause after ammā: never män", 4],
 ] as const;
-for (const [id, spec, why] of SWAPS) {
+for (const [id, spec, why, at = 1] of SWAPS as readonly (readonly [string, string, string, number?])[]) {
   const words = parsePhrase(spec);
-  const r = swapsAt(lang.value, words, 1, { spellings: false });
+  const r = swapsAt(lang.value, words, at, { spellings: false });
   const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
-  vectors.push({ id: `phrase-swaps/chg/${id}`, op: "phrase-swaps", args: { lang: "chg", words, n: 1, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${id}: ${why}.` });
+  vectors.push({ id: `phrase-swaps/chg/${id}`, op: "phrase-swaps", args: { lang: "chg", words, n: at, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${id}: ${why}.` });
   const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
   out += `| ${id}: ${why} | ${text} |\n`;
 }

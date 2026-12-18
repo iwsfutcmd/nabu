@@ -53,6 +53,8 @@ PHRASE_OPS = frozenset(
 )
 #: The mechanisms a phrase role's `on` may state (language.yaml `phrase`).
 MECHANISMS = ("agrees", "as", "brings", "drop", "listed", "marks", "marksOnly", "unmarked")
+#: The mechanisms a phrase role states beside `on`.
+ROLE_MECHANISMS = ("binding", "clause", "realises")
 #: An atom's statuses that leave it on fewer than two lesson words of a track (nabu.atoms).
 SHORT = frozenset({"sentences", "one-word", "no-word", "story-only"})
 
@@ -89,8 +91,9 @@ def _mechanisms(phrase: Mapping[str, Any]) -> list[str]:
     found: set[str] = set()
     for role in phrase.values():
         role = cast(Mapping[str, Any], role)
-        if role.get("realises"):
-            found.add("realises")
+        # A role's own statements beside `on`: what it brings onto its phrase, the clauses it
+        # ends and the binding of its pronouns (ADR 0171, amendment of 2026-12-17).
+        found |= {m for m in ROLE_MECHANISMS if role.get(m) not in (None, [], {}, False)}
         if role.get("on"):
             for on in _ons(cast(Mapping[str, Any], role["on"])):
                 found |= {m for m in MECHANISMS if on.get(m) not in (None, [], {}, False)}
