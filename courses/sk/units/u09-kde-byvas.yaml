@@ -319,6 +319,47 @@ sentences:
     en: |-
       In December (I'm|I am) [at] home.
       (I'm|I am) [at] home in December.
+- id: s.u09.32
+  node: sk.u09.mesiace
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Tereza bývajú v centre.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: bývajú,
+          lexemes: [{lexeme: bývať, surface: býv, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ajú}]}, {surface: v, lexeme: v}, {surface: centre, lexemes: [{lexeme: centrum, base: true}, {lexeme: loc.sg}]}]
+      reverse: (Lucka a Tereza bývajú v centre|V centre bývajú Lucka a Tereza)
+  translations:
+    en: Lucka and Tereza live (in the centre|in the center|downtown).
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u09.33
+  node: sk.u09.mesiace
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Čo hľadáte?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: hľadáte, lexemes: [{lexeme: hľadať, surface: hľad, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: áte}]}]
+      reverse: Čo (hľadáte|vy hľadáte)
+  translations:
+    en: What are you looking for?
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u09.34
+  node: sk.u09.mesiace
+  forms:
+    sk-Latn/standard:
+      text: Bývame v našom dome.
+      tokens: [{surface: Bývame, lexemes: [{lexeme: bývať, surface: Býv, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ame}]}, {surface: v, lexeme: v}, {surface: našom, lexemes: [{lexeme: náš, surface: naš,
+              base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: loc.sg, surface: om}]}, {surface: dome, lexemes: [{lexeme: dom, base: true}, {lexeme: loc.sg}]}]
+      reverse: (Bývame|My bývame) v našom dome
+  translations:
+    en: We live in our house.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.u09
   node: sk.u09.story

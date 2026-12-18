@@ -270,7 +270,7 @@ rules:
   branches: {drop: {en: "it drops before an ending (otec, otca; deň, dňa)"}}
 - id: 'rule:sk-shortening'
   name: {en: "a long vowel shortened before an ending"}
-  branches: {o: {en: "ô becomes o (stôl, stola)"}, a: {en: "á becomes a (rád, rada)"}, ie: {en: "ie becomes e (chlieb, chleba)"}}
+  branches: {short: {en: "ô, á, ie become o, a, e (stôl, stola; rád, rada; chlieb, chleba)"}}
 - id: 'rule:sk-pronominal'
   name: {en: "the stems of the pronouns"}
   branches: {ten: {en: "ten's -en gives way to the ending (ten, toho)"}, kto: {en: "kto's -to gives way to the ending (kto, koho)"}, co: {en: "čo's -o gives way to the ending (čo, čoho)"}, short: {en: "môj's ô and náš's á are short before a vowel (moja, naša)"}, fleeting: {en: "jeden's e and všetok's o drop before an ending (jedna, všetka)"}, nom-pl-c: {en: "k becomes c before the men's -i (všetci)"}}
@@ -361,9 +361,9 @@ phonology:
 - {id: 'rule:sk-noun-dub', branch: stroj, when: {class: stroj, feats: {Case: 'Nom,Acc', Number: Plur}}, find: +y, at: end, to: +e}
 # A noun's fleeting vowel and shortened stem (Mistrík p. 29, 31, 33, 39).
 - {id: 'rule:sk-fleeting', branch: drop, when: {class: fleeting}, find: '[eo]', after: '{C}', before: '{C}+{V}', to: ''}  # otca, lístka, dňa, kaviarne
-- {id: 'rule:sk-shortening', branch: o, when: {class: shortening}, find: ô, before: '{C}+', to: o}  # stola
-- {id: 'rule:sk-shortening', branch: a, when: {class: shortening}, find: á, before: '{C}+', to: a}  # rada (rád)
-- {id: 'rule:sk-shortening', branch: ie, when: {class: shortening}, find: i, before: 'e{C}+', to: ''}  # chleba
+- {id: 'rule:sk-shortening', branch: short, when: {class: shortening}, find: ô, before: '{C}+', to: o}  # stola
+- {id: 'rule:sk-shortening', branch: short, when: {class: shortening}, find: á, before: '{C}+', to: a}  # rada (rád)
+- {id: 'rule:sk-shortening', branch: short, when: {class: shortening}, find: i, before: 'e{C}+', to: ''}  # chleba
 # The pronominal declensions (Mistrík p. 58-62): ten's en gives way to an ending (t+oho); môj's and náš's long vowel is
 # short before an ending that begins with a vowel (mojom, našom; môjho, nášmu keep it), á not before the instrumental's
 # -ím (naším, p. 60; mojím, p. 58); jeden's and všetok's e or o drops before an ending, and všetok's k is c before the

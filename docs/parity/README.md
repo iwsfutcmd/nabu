@@ -317,6 +317,18 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
+**R, sk (#84, 2026-12-18).** Short atoms 34 / 35 → 16 / 14; rules 0 → 17 named, unbranched 7 → 0. Half a day.
+- Naming branches can make atoms: sk-shortening split by vowel (o, a, ie) would have been three atoms of one word
+  each. A rule whose branches differ only by the sound they act on is one branch (`short`). Run `nabu parity` after
+  naming, before drafting lines.
+- Teaching a word on a second track opens what it alone takes there (televízia on closed-first opened sk-soft|ia; a
+  second -ia noun, lotéria, closed it; dedko opened chlap's -ami). Re-list after each batch.
+- The builder copies a spelled variant as the course first writes it (`zo` of z, from *zo Žiliny*), whatever the next
+  word, and spells a phrase lexeme whole (`sadla si` for sadnúť-si): fix both by hand and build.
+- A pronoun's case allomorph `else` counts on, ona, ono as askable: their paradigm cells without a number (they
+  `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
+- sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
