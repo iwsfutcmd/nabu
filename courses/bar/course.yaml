@@ -48,6 +48,12 @@ license: CC-BY-SA-4.0
 provenance: *id001
 iPlusOne: 2
 wordParts: true
+# Sentences composed by the rules (ADR 0171, #44): a subject swapped, its verb made again.
+composed: true
+# Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each.
+lexicalSwaps:
+  pos: [NOUN]
+  each: 1
 # Audio (ADR 0156): OmniVoice cloning two speakers of the VinKo Corpus (Rabanus et al. 2023; Universities of Verona,
 # Trento and Bozen; CC BY-NC-SA 4.0), each from about 13 s of their own dialect: a woman from Bozen (VinKo speaker
 # U0430) and a man from Meran (U1810). No model knows South Tyrolean: OmniVoice reads the text as German

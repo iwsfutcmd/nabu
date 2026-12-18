@@ -226,3 +226,31 @@ def test_a_vocalized_course_composes_from_its_source(core_cli: CoreCli) -> None:
     assert texts[("s.13", "lexeme:ishan")] == "ایشان مریم هستند."
     marked = compose(tokens, units, lexicon, orth, {}, core_cli)
     assert ("s.13", "lexeme:ishan") not in {(c.item, c.lexeme) for c in marked}
+
+
+def _bar(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
+    _diags, compiled = compiled_course(core_cli, "bar")
+    assert compiled is not None and compiled.tokens is not None
+    made = compose(
+        compiled.tokens, compiled.units, compiled.lexicon, "bar-Latn/moser", {}, core_cli
+    )
+    return {(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made}
+
+
+def test_a_word_the_course_capitalizes_only_first_is_lower_case_inside(core_cli: CoreCli) -> None:
+    # bar writes sie (they) and hattsch only to open a sentence (Sie, Hattsch): inside one, in
+    # place of a word in lower case, they are core's spelling, never the course's capital (which
+    # would make sie the polite Sie).
+    made = _bar(core_cli)
+    assert made[("s.u01.21", "sie.pl")].text == "Jo, sie hoaßn Hannes."
+    assert made[("s.u10.12", "du")].text == "Du hattsch gearn Keschtn, bitte."
+
+
+def test_a_subject_of_two_verbs_is_not_swapped(core_cli: CoreCli) -> None:
+    # bar Mir essn Brot und trinkn Milch (s.u04.4): the source states mir on essn, but trinkn
+    # would take it too and has no subject of its own. A swap would remake essn alone (Du isch
+    # Brot und trinkn Milch), so none is made.
+    made = _bar(core_cli)
+    assert not any(
+        item == "s.u04.4" and lexeme in {"du", "i", "sie.pl", "es"} for item, lexeme in made
+    )
