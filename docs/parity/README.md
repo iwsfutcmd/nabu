@@ -317,6 +317,28 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
+**R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
+- The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
+- Some short atoms were no atoms: an invariable word (`requires: []`: आजारी, नको) was asked in its category's cells
+  (आजारीए, नकोआल), a vowel letter after a vowel. nabu.atoms now asks such a word in its own form alone (general).
+- Lesson lines through the gate builder (the es tool, with `teach:` lines): a `- id: <node>` with `introduces: []`
+  needs its own case in the script. A line placed before its words are taught is refused with the unit it needs.
+- Writing a category's first oblique (an adjective's: तिसऱ्या) opens its oblique cells on every word of it, so a new
+  short atom may appear on main (the eyelash on पांढरा): re-list after each batch.
+- A masculine -ā noun's oblique singular (आंब्याचा) was never written in mr's lessons: class-chosen atoms with
+  `w: []` and many candidates are often such gaps, cheap to fill.
+
+**R, sk (#84, 2026-12-18).** Short atoms 34 / 35 → 16 / 14; rules 0 → 17 named, unbranched 7 → 0. Half a day.
+- Naming branches can make atoms: sk-shortening split by vowel (o, a, ie) would have been three atoms of one word
+  each. A rule whose branches differ only by the sound they act on is one branch (`short`). Run `nabu parity` after
+  naming, before drafting lines.
+- Teaching a word on a second track opens what it alone takes there (televízia on closed-first opened sk-soft|ia; a
+  second -ia noun, lotéria, closed it; dedko opened chlap's -ami). Re-list after each batch.
+- The builder copies a spelled variant as the course first writes it (`zo` of z, from *zo Žiliny*), whatever the next
+  word, and spells a phrase lexeme whole (`sadla si` for sadnúť-si): fix both by hand and build.
+- A pronoun's case allomorph `else` counts on, ona, ono as askable: their paradigm cells without a number (they
+  `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
+- sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
 
 **R, es (#47, 2026-12-18).** Short atoms 19 / 21 → 6 / 6; rules 0 → 17 named, unbranched 8 → 0. Half a day.
 - The gate builder writes lesson lines too: give each spec line a `unit:` (an atom no lesson writes yet is then only
@@ -328,6 +350,32 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - The builder left an opening ¡ or ¿ on reverse lines; `unpunctuated` drops it now (a quote that opens a line stays).
 - Write the accept sets by hand afterwards in the course's style (`[Yo]`, `(Nosotros|Nosotras)`, the ir a future):
   the builder's reverse is only the wordings the spec lists.
+
+**R, grc (#58, 2026-12-18).** Atoms on fewer than two lesson words 27 → 0 (class-chosen 149 → 134); rules 0 → 22
+named, unbranched 5 → 0. About three hours.
+- The builder writes lesson lines as well as gates (a `unit:` on each line; seed a new word as taught at the unit's
+  last lesson), but grc needs a pass after it: it writes no grave (ὁ πατὴρ κελεύει), no enclitic accent
+  (σοφώτερός ἐστι) and no Attic reading on a form the course never wrote (the attic scheme has no `spell`, so
+  `nabu readings` cannot fill them). Re-dump each new sentence with `nabu.yamlio` (tokens as `Flow`), not the file.
+- A one-host atom takes a new word, introduced in a form that does not write it, so the atom is `paired` and its
+  gate keeps a host. Put the new words on a lesson of their own, not on the unit's last.
+- `askable` can name a word that never writes the step: πατέρα takes `grc-accent|e-grade` without moving the accent,
+  so core records no step; μητέρα moves it.
+- After the new lines the build warned of a regularised cell spelled outside the exemplars (ὡράσαμεν,
+  `form.spelling-script`): ὡ is an Attic letter, so the profile's `exemplarsExtra` takes it (REVIEW).
+
+**P, grc (#59, 2026-12-18).** About two hours. phrase no → yes (agrees, as, drop, marks, realises, unmarked); unsettled
+0; 93 vectors (`scripts/grc-phrases.ts`).
+- A preposition storing its `Case` became a nominal to the stem rules (πρός read as an o-stem, πρ): a class
+  `preposition` and `notClass` on the stem rules keep them off it.
+- A neuter's dir.sg (Acc,Nom,Voc) failed a subject's `as: {Case: Nom}`: core `fitsGiven` now lets a lexeme's
+  multi-value fit any of its values, as a base's did. `drop.where` may be a multi-value (`Person: '1,2'`) and reads the
+  base's own values (a pronoun's Person).
+- `nabu variants --write` dropped ἐγώ before μέν and σύ before δέ, leaving the particle first: a lexeme may be
+  `postpositive` (lexicon schema), and a variant never leaves out the word one leans on. Check every added variant.
+- `findHeads` skips a word whose own lexemes bring a marked feature (nom.sg brings Number), so grc's noun subjects are
+  never found; only pronouns are. Making nouns searchable (only words of a marking host's part of speech count as
+  "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left (#249).
 
 ## 6. Landing
 

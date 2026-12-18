@@ -373,8 +373,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       for (const [f, v] of Object.entries(l?.realises ?? {})) given[f] = { value: v, by: l?.id ?? w.lexeme };
     }
     const headId = word.head === undefined ? "" : (baseOf(byN.get(word.head) as PhraseWord)?.lexeme ?? "");
-    // A value its base stores may be several (UD's multi-value: bar's in and af govern Acc,Dat): it fits any of them.
-    const fitsGiven = (g: { value: string; by: string }, value: string): boolean => g.value === value || (g.by === baseEntry.id && g.value.split(",").includes(value));
+    // A value its base stores may be several (UD's multi-value: bar's in and af govern Acc,Dat): it fits any of them. So
+    // may one a lexeme brings (a syncretic ending: grc's neuter dir.sg, Acc,Nom,Voc, is a subject's nominative too).
+    const fitsGiven = (g: { value: string; by: string }, value: string): boolean => g.value === value || g.value.split(",").includes(value);
     for (const d of agrees) {
       const g = given[d.feature];
       if (g !== undefined && !fitsGiven(g, d.value)) return err({ kind: "word", n, error: { kind: "twice", feature: d.feature, lexemes: [g.by, lexemeId(headId)] } });
@@ -845,9 +846,11 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     if (word?.head === undefined || entry === undefined || on === undefined || r.host === undefined) continue;
     const c = r.host === 0 ? on : on.or?.[r.host - 1];
     if (c?.marks === undefined) continue;
-    const values: Record<string, string> = { ...(r.realisation.feats ?? {}) };
+    // The word's values: its base's own (a personal pronoun's person), its cell's, and its phrase's.
+    const values: Record<string, string> = { ...(lang.own.get(entry.id) ?? entry.feats ?? {}), ...(r.realisation.feats ?? {}) };
     for (const d of r.phrase) values[d.feature] = d.value;
-    const fits = (where: UdFeatures | undefined): boolean => Object.entries(where ?? {}).every(([f, v]) => values[f] === v);
+    // A value of `where` may be several (UD's multi-value, grc's Person: '1,2'): the word has one of them.
+    const fits = (where: UdFeatures | undefined): boolean => Object.entries(where ?? {}).every(([f, v]) => values[f] === v || v.split(",").includes(values[f] ?? ""));
     const leaves = (c.unmarked ?? []).filter((u) => fits(u.where));
     // Said in the same speech levels too (a lexeme's own `scope`, ADR 0175): jv panjenengané is ngoko's, panjenenganipun
     // krama's, the same pronoun otherwise.
@@ -860,7 +863,10 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     // Left out anywhere, or only where the word has the values of `where` and stands on the side `at` of its host (bar:
     // du and es after their verb; never i or er, never a du before its verb, which is topic drop).
     const side = words.findIndex((w) => w.n === r.n) < words.findIndex((w) => w.n === word.head) ? "before" : "after";
-    if (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side))) {
+    // Never a word a postpositive leans on (grc ἐγὼ μὲν …, σὺ δὲ …: μέν and δέ never stand first in their clause).
+    const after = words[words.findIndex((w) => w.n === r.n) + 1];
+    const leanedOn = after !== undefined && after.lexemes.some((l) => lang.lexemes.get(lexemeId(l.lexeme))?.postpositive === true);
+    if (!leanedOn && (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side)))) {
       choices.push({ drop: true });
       for (const u of leaves) if (u.beside !== true) choices.push({ drop: true, leave: u.leave });
     }
