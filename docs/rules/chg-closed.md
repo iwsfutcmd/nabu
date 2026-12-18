@@ -11,8 +11,8 @@
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the cases, the plural, the possessives, the tense, mood and person suffixes, the converbs and
-  participles, the passive) but the derivational suffixes (-či, -čilik, -la, -liq, -ī), the ordinal -inči and the
-  collective -äw: a derived word is a lexeme of its own (the owner, 2026-11-28), and the ordinals are lexemes;
+  participles, the passive) but the derivational suffixes (-či, -čilik, -la, -liq, -ī), the ordinal -inči, the
+  collective -äw and the similative -daq: a derived word is a lexeme of its own (the owner, 2026-11-28), and the ordinals are lexemes;
 - the words counted with them as fa's and apc's are: bar and yoq, bol-, the light verbs et- and qil-, istä- and tilä-
   (want, ask for), de- (say), lāzim; the pronominal adverbs and the words of degree (qayda, qäni, qačan, nečük,
   munčä, andaq, daǧi, häm, yänä, čand, besyār, tola, köp); the ordinals ikkinči, törtünči, bäšinči; ay, āri, yaq.
@@ -92,7 +92,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | DET | barcha | بارچه barčä | all | cf11 | chg.cf11.all-every |
 | DET | hamma | همه hämmä | all | cf11 | chg.cf11.all-every |
 | DET | hech | هیچ heč | no, not any; ever | cf11 | chg.cf11.all-every |
-| DET | nachcha | نچه näččä | some, several; how many? | cf11 | chg.cf11.all-every |
+| DET | nachcha | نچه näččä | some, several; how many? (ne + -čä) | cf11 | chg.cf11.all-every |
 | DET | qancha | قانچه qančä | how much?, how many? | cf11 | chg.cf11.second |
 | DET | qandagh | قانداغ qandaǧ | what kind of?; how? | cf11 | chg.cf11.how-many |
 | DET | qaysi | قایسی qaysi | which? | cf11 | chg.cf11.second |
@@ -156,7 +156,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | ADV | ham | هم häm | also, too; and | cf04 | chg.cf04.but-also |
 | ADV | nechuk | نیچوک nečük | how?; why? | cf04 | chg.cf04.but-also |
 | ADV | qachan | قچان qačan | when? | cf04 | chg.cf04.do-you |
-| ADV | andaq | انداق andaq | so, thus, like that | cf11 | chg.cf11.more |
+| ADV | andaq | انداق andaq | so, thus, like that (ul + -daq) | cf11 | chg.cf11.more |
 | ADV | besyar | بسیار besyār | very (Persian) | cf11 | chg.cf11.more |
 | ADV | chand | چند čand | how many; some (Persian) | cf11 | chg.cf11.how-many |
 | ADV | daghi | داغی daǧi | also, too | cf11 | chg.cf11.more |

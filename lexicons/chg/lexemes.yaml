@@ -179,9 +179,10 @@ lexemes:
   form: "ana\u0329"
   readings: {schluessel: ana}
 - id: lexeme:andaq
-  pos: ADV
   feats: {PronType: Dem}
   gloss: {en: 'so, thus, like that'}
+  notes: {en: 'ul "that" (its stem an-, as in anda, anča) and -daq "like": "like that".'}
+  lexemes: [lexeme:ul, lexeme:daq]
   form: "anda\u0329q"
   readings: {schluessel: andaq}
 - id: lexeme:andijan
@@ -832,6 +833,12 @@ lexemes:
   notes: {en: jaŋgaldaqi alqat "the scrub (that is) in the wilderness"; Kučadaki ḫwājalar "the khwajas in Kucha".}
   allomorphs:
   - {form: "DAqi"}  # REVIEW: S 14.13 (p. 144): -daki/-däki, داقی
+- id: lexeme:daq
+  head: {takes: [PRON], makes: ADV}
+  gloss: {en: '-daq, -däk: like, in the way of (after a pronoun)'}
+  notes: {en: 'ul "that" gives andaq "like that, so".'}
+  allomorphs:
+  - {form: "DAq"}  # REVIEW: the similative -daq/-däk (Old Turkic -tag/-täg) on a demonstrative's oblique stem
 - id: lexeme:daqyanus
   pos: PROPN
   gloss: {en: 'Decius (Roman emperor, 249-251)'}
@@ -1827,7 +1834,8 @@ lexemes:
   pos: DET
   feats: {PronType: Ind}
   gloss: {en: 'some, several; how many?'}
-  notes: {en: näččändä kündin keyin "some days later". In the Tadhkira it is näččändä.}
+  notes: {en: 'ne "what?" and the equative -čä ("as many as what?"), its č doubled: näččä kün? "how many days?"; näččändä kündin keyin "some days later". In the Tadhkira it is näččändä.'}
+  lexemes: [lexeme:ne, lexeme:ca]
   form: "näččä"
   readings: {schluessel: näččä}
   allomorphs:

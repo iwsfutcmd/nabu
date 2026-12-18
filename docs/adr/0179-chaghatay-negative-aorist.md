@@ -1,4 +1,4 @@
-# 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw
+# 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw; andaq and näččä
 
 - Status: Proposed
 - Date: 2026-12-18
@@ -6,7 +6,7 @@
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (every value a word has is brought by one lexeme) and
   [0159](0159-learning-merged-lexemes.md) (what is learned is lexemes).
 - The owner, 2026-12-18, of `lexeme:aor-neg`: "Can this be broken down further?", and "Sure" to doing it; the same
-  question of `paytakht`, `ikkawlan` and `agarcha`, with "just throw these all in the same PR".
+  question of `paytakht`, `ikkawlan`, `agarcha`, `let`, `andaq` and `nachcha`, with "just throw these all in the same PR".
 
 ## Context
 
@@ -51,8 +51,22 @@ written as one word as -län; biräw "someone" is bir "one" and the same -äw.
   `track.closed-untaught` now passes over a lexeme that stands inside a composite the track introduces (a general
   rule, in every course: it is taught through that composite, as a function head is through its derivatives).
 
+## The similative -daq (andaq)
+
+andaq "so, like that" is ul "that" in its oblique stem an- (ADR 0167: anda, anča) and -daq "like" (Old Turkic
+-tag/-täg). `lexeme:daq` is a derivational head (`takes: [PRON], makes: ADV`), not closed; `lexeme:andaq` is
+`[ul, daq]`, its part of speech now the head's, its form stored (the composite's parts give ul+DAq: the oblique stem
+is chosen in a token, not in a composite). REVIEW.
+
+## näččä
+
+näččä "how many?; some, several" is ne "what?" and the equative -čä ("as many as what?"), its č doubled. Both are
+taught. `lexeme:nachcha` is `[ne, ca]` and stays a lexeme of its own (as biräw does: "some, several" is not its parts'
+meaning), storing its part of speech and its form. REVIEW.
+
 Not broken down: `paytakht` (pāy "foot" + taḫt "throne", a Persian compound borrowed whole, neither part a word of the
-course, its meaning not theirs) and `agarcha` (Persian agar "if" + če: agar is chg's, če is not; -čä is not the
+course, its meaning not theirs), `let` (-ali "let us": an optative -a- and a 1pl -li would each have this one use,
+and -ayin's -ay- does not match; Schluessel teaches it whole) and `agarcha` (Persian agar "if" + če: agar is chg's, če is not; -čä is not the
 equative, which takes no conjunction and would not mean "although").
 
 ## Consequences
