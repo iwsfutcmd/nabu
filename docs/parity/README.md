@@ -317,6 +317,18 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
+
+**R, es (#47, 2026-12-18).** Short atoms 19 / 21 → 6 / 6; rules 0 → 17 named, unbranched 8 → 0. Half a day.
+- The gate builder writes lesson lines too: give each spec line a `unit:` (an atom no lesson writes yet is then only
+  a warning), write, then drop `gate: true` on the lines written. A word new to a track is refused as untaught until a
+  sentence uses it: seed the builder's `Placing.first` with it at the unit's last lesson and add it to that node's
+  `introduces` (a throwaway script; nothing in the repo).
+- Teaching a word on a second track can open atoms it alone takes there (decir on closed-first: e → i and dijeron's j).
+  Read the short list again after each batch.
+- The builder left an opening ¡ or ¿ on reverse lines; `unpunctuated` drops it now (a quote that opens a line stays).
+- Write the accept sets by hand afterwards in the course's style (`[Yo]`, `(Nosotros|Nosotras)`, the ir a future):
+  the builder's reverse is only the wordings the spec lists.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

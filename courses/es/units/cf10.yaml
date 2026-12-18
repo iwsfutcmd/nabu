@@ -291,3 +291,16 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf10.17
+  node: es.cf10.would
+  forms:
+    es-Latn/standard:
+      text: Ayer yo llegué tarde.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: llegué, lexemes: [{lexeme: llegar, surface: llegu, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: tarde,
+          lexeme: tarde}]
+      reverse: '[Ayer] [yo] llegué tarde [ayer]'
+  translations:
+    en: (Yesterday I arrived late|I arrived late yesterday|I got here late yesterday).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft

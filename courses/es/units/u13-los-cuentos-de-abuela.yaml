@@ -11,7 +11,7 @@ nodes:
 - {id: es.u13.el-guateque, kind: lesson, introduces: ['lexeme:música', 'lexeme:bailar', 'lexeme:gente', 'lexeme:viejo', 'lexeme:penoso']}
 - {id: es.u13.la-maquina, kind: lesson, introduces: ['lexeme:máquina', 'lexeme:lindo', 'lexeme:lo', 'lexeme:mirar', 'lexeme:mecánico', 'lexeme:romperse', 'lexeme:arreglar', 'lexeme:mientras']}
 - {id: es.u13.el-primer-baile, kind: lesson, introduces: ['lexeme:conocer', 'lexeme:sacar', 'lexeme:primero', 'lexeme:vez', 'lexeme:decir']}
-- {id: es.u13.nos-casamos, kind: lesson, introduces: ['lexeme:novio', 'lexeme:enamorarse', 'lexeme:casarse']}
+- {id: es.u13.nos-casamos, kind: lesson, introduces: ['lexeme:novio', 'lexeme:enamorarse', 'lexeme:casarse', 'lexeme:reírse']}
 - {id: es.u13.story, kind: story}
 sentences:
 - id: s.u13.1
@@ -430,6 +430,19 @@ sentences:
     en: |-
       (Now|Today) (a cousin of Pepe's|one of Pepe's cousins) has it in Matanzas.
       (A cousin of Pepe's|One of Pepe's cousins) has it in Matanzas (now|today).
+- id: s.u13.37
+  node: es.u13.nos-casamos
+  forms:
+    es-Latn/standard:
+      text: Abuela se rio mucho.
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: rio, lexemes: [{lexeme: reírse, surface: ri, base: true}, {lexeme: pret}, {
+              lexeme: 3sg, surface: o}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: Abuela se rio mucho
+  translations:
+    en: (Grandma|Grandmother) laughed a lot.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u13
   node: es.u13.story
