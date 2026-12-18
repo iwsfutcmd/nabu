@@ -395,9 +395,6 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     // all. What it marks is tried whole, then with fewer values: a value no lexeme of it can bring is left unmarked.
     const cellOf: Record<string, string> = Object.fromEntries(Object.entries(given).filter(([f]) => own[f] === undefined).map(([f, g]) => [f, g.value]));
     for (const d of missingValues) cellOf[d.feature] = d.value;
-    // A lexeme taken away for what it marks keeps asking what else it brought (apc's perf-3ms: the past's Aspect=Perf
-    // beside its person): the lexemes found again bring that too.
-    for (const w of removed) for (const [f, v] of Object.entries(lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {})) if (!targets.has(f) && cellOf[f] === undefined && own[f] === undefined) cellOf[f] = v;
     // A lexeme it lists that brings no value (chg's question particle -mu) no merge looks for: it stays where it was written.
     const brings = (w: WrittenLexeme): boolean => Object.keys(lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {}).length > 0;
     const at0 = word.lexemes.indexOf(base);
@@ -429,6 +426,11 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         }
       }
     }
+    // Last, a lexeme taken away for what it marks asks again what else it brought (apc's perf-3ms: the past's
+    // Aspect=Perf beside its person), where no lexeme of the word brings it now.
+    const asked: Record<string, string> = {};
+    for (const w of removed) for (const [f, v] of Object.entries(lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {})) if (!targets.has(f) && cellOf[f] === undefined && own[f] === undefined) asked[f] = v;
+    if (Object.keys(asked).length > 0) for (const a of [...attempts]) attempts.push({ ...a, cell: { ...asked, ...a.cell } });
     for (const { subset, cell, open: leaves } of attempts) {
       const found = mergeFor(lang, baseEntry.id, cell, { ...options, open: leaves });
       if (found === undefined) {
