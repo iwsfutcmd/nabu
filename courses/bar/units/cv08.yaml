@@ -30,6 +30,7 @@ nodes:
   - lexeme:see
   - lexeme:hittn
   - lexeme:wondern
+  - lexeme:schwimmen
 - id: bar.cv08.fiass
   kind: lesson
   introduces:
@@ -356,6 +357,128 @@ sentences:
       reverse: I bin iatz afn Berg
   translations:
     en: I am on the mountain now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.47
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: Mir schwimmen gearn.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: schwimmen, lexemes: [{lexeme: schwimmen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: gearn, lexeme: gearn}]
+      reverse: Mir schwimmen gearn
+  translations:
+    en: We like (swimming|to swim).
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv08.48
+  node: bar.cv08.olm
+  forms:
+    bar-Latn/moser:
+      text: I schwimm heint nit.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: schwimm, lexemes: [{lexeme: schwimmen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: heint, lexeme: heint},
+        {surface: nit, lexeme: nit}]
+      reverse: |-
+        I schwimm heint nit
+        Heint schwimm i nit
+  translations:
+    en: (I'm not swimming|I am not swimming|I won't swim|I will not swim|I don't swim|I do not swim) today.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv08.49
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Er isch gschwummen.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: gschwummen, lexemes: [
+            {lexeme: schwimmen, base: true}, {lexeme: ptcp}]}]
+      reverse: Er isch gschwummen
+  translations:
+    en: He (swam|has swum|went swimming|has been swimming).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.50
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Geschter sein mir gschwummen.
+      tokens: [{surface: Geschter, lexeme: geschter}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]},
+        {surface: gschwummen, lexemes: [{lexeme: schwimmen, base: true}, {lexeme: ptcp}]}]
+      reverse: Geschter sein mir gschwummen
+  translations:
+    en: Yesterday we (swam|went swimming).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.51
+  node: bar.cv08.fiass
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Seids es gschwummen?
+      tokens: [{surface: Seids, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: gschwummen, lexemes: [
+            {lexeme: schwimmen, base: true}, {lexeme: ptcp}]}]
+      reverse: |-
+        Seids es gschwummen
+        Seids gschwummen
+  translations:
+    en: (Did you swim|Did you go swimming|Have you been swimming)?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.52
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Oma segnet 's Essn.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: segnet, lexemes: [
+            {lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Essn, lexemes: [{lexeme: essn.noun,
+              base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Di Oma segnet 's Essn
+  translations:
+    en: (Grandma|Granny) (blesses|is blessing) the (food|meal).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.53
+  node: bar.cv08.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Er segnet 's Brot.
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: segnet, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{
+              lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Er segnet 's Brot
+  translations:
+    en: He (blesses|is blessing) the bread.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv08.54
+  node: bar.cv08.fiass
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Segnets es 's Essn?
+      tokens: [{surface: Segnets, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: '''s', lexemes: [
+            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Essn, lexemes: [{lexeme: essn.noun, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: |-
+        Segnets es 's Essn
+        Segnets 's Essn
+  translations:
+    en: (Are you blessing|Do you bless) the (food|meal)?
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
