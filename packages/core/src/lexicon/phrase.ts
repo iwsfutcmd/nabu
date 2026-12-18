@@ -296,6 +296,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     // The features it marks that its dependents leave without a value (sizlär says no Polite): a lexeme bringing a value
     // it marks may bring one of these too (-siz says Polite=Form beside -lär).
     const leftOpen = new Set<string>();
+    // Of those, the ones a dependent leaves open that are lexical to its category (language.yaml `lexical`): a value it
+    // may have of itself and not store (sk ja, the speaker's gender), never one it cannot have (hbo's noun, no person).
+    const ownOpen = new Set<string>();
     for (const d of words) {
       if (d.head !== n) continue;
       // Only a dependent whose part of speech marks anything is asked its host: the others' hosts read this word.
@@ -315,6 +318,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         }
         if (v.value.value === undefined) {
           leftOpen.add(to);
+          if (dBase.value.pos !== undefined && (lang.declared.lexical?.[dBase.value.pos] ?? []).includes(from)) ownOpen.add(to);
           continue;
         }
         const other = marked.find((m) => m.feature === to);
@@ -418,10 +422,11 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     const attempts = tries.flatMap((subset) => {
       const cell: Record<string, string> = { ...cellOf };
       for (const m of subset) cell[m.feature] = m.value;
-      // A feature its dependents leave open keeps, where it can, the value the word was written with (sk: ja robil and
-      // ja robila, the speaker's gender), before any other is tried.
+      // A feature its dependents leave open of their own (`ownOpen`) keeps, where it can, the value the word was written
+      // with (sk: ja robil and ja robila, the speaker's gender), before any other is tried. So a pronoun stores every
+      // lexical value it has (es nos, Person 1), or it fits any verb.
       const written: Record<string, string> = {};
-      for (const f of open) {
+      for (const f of open.filter((o) => ownOpen.has(o))) {
         for (const w of removed) {
           const v = lang.lexemes.get(lexemeId(w.lexeme))?.realises?.[f];
           if (v !== undefined && written[f] === undefined) written[f] = v;

@@ -349,8 +349,10 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
   refused before a word whose values match `drop.notBefore` (sa, si, by: *Sa volám*); a word marked by its subject keeps
   its other values and is first tried as written (ja robila stays feminine). The second re-found chg's and uz's
   optatives after a dropped subject: `nabu variants --write` added them (8 in chg, 14 in uz, mr's तुम्ही इथे या →
-  इथे या). The third takes an unstored value to be the one written, so a pronoun must store every lexical value it has:
-  es nos stored no Person and was found as the subject of *Nos gustan los libros* (now Person 1).
+  इथे या). The third reads only a feature `lexical` to the dependent's category (a value of its own left unstored:
+  ja's gender); unlimited, hbo's nouns, which have no person, fitted any verb (62 unsettled). So a pronoun stores
+  every lexical value it has: es nos stored no Person and was found as the subject of *Nos gustan los libros* (now
+  Person 1). hbo's אָתָּה of *עַם אָתָּה* is stated (nsubj of עַם).
 - A pronoun subject is not dropped before the clitics mi, ti, ho or past som either, but notBefore cannot see those
   yet: left open (#251).
 
