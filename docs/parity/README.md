@@ -341,7 +341,7 @@ named, unbranched 5 → 0. About three hours.
   `postpositive` (lexicon schema), and a variant never leaves out the word one leans on. Check every added variant.
 - `findHeads` skips a word whose own lexemes bring a marked feature (nom.sg brings Number), so grc's noun subjects are
   never found; only pronouns are. Making nouns searchable (only words of a marking host's part of speech count as
-  "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left.
+  "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left (#249).
 
 ## 6. Landing
 

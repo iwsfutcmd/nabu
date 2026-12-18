@@ -323,7 +323,7 @@ relation of its part of speech's \`on\` only where the two, merged, are what the
 the word decides: its person and number. So a pronoun subject is found; an article, an adjective or a preposition is not
 (agreement proves no head), and a sentence that needs one states it. A noun's case and number come in one lexeme
 (nom.sg), so a noun brings Number itself and is read as marked, the head of its clause, never searched as a subject:
-grc's noun subjects are not found (#59 follow-up). A subject two verbs would take (ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ
+grc's noun subjects are not found (#249). A subject two verbs would take (ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ
 οἴομαι) is stated on its token in the source (\`n\`, \`head\`, \`rel\`), to the main clause's verb. Each row is a course
 sentence's tokens.
 
