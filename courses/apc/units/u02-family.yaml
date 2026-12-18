@@ -399,13 +399,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: جدّو كبير.
-      tokens: [{surface: جدّو, lexemes: [{lexeme: jeddo, base: true, n: 1}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: جدّو, lexemes: [{lexeme: jeddo, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true, n: 2}, {lexeme: ms}]}]
       reverse: |-
         جدّو (كبير|ختيار)
         جدّو كبير بالعمر
     apc-Latn/arabizi:
       text: jeddo kbir.
-      tokens: [{surface: jeddo, lexemes: [{lexeme: jeddo, base: true, n: 1}, {lexeme: sg}]}, {surface: kbir, lexemes: [{lexeme: kbir, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: jeddo, lexemes: [{lexeme: jeddo, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}]}, {surface: kbir, lexemes: [{lexeme: kbir, base: true, n: 2}, {lexeme: ms}]}]
       reverse: |-
         (jeddo|jiddo|jeddu) (kbir|kbeer|kebir|khetyar|khityar)
         (jeddo|jiddo|jeddu) (kbir|kbeer|kebir) (bel|bil) (3omr|3emr)

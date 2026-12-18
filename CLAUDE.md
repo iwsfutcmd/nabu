@@ -523,6 +523,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   (`lexemeSwaps`); credit misses only them (`swappedValues`).
 - Merging across words is the same merge (`realisePhrase`): a word merges onto its head's phrase by language.yaml
   `phrase` (`agrees`, `as`, `marks`, `marksOnly`, `brings`, `drop`, `unmarked`). Never a phrase rule beside `on`.
+  A head's lexeme taken away for what it marks keeps asking its other values (apc perf-3ms: Aspect=Perf beside the person).
   Heads not stated are found by `findHeads` (`nabu heads <course>`); unsettled ones are stated on tokens. Never guess a
   head in Python. A sentence's `reverse` must take every phrase variant (`grading.variant-missing`): `nabu variants
   <course> --write`, never by hand. A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`

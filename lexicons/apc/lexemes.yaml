@@ -393,7 +393,7 @@ lexemes:
   spelled: {apc-Latn/arabizi: [amerkene]}
 - id: lexeme:ana
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: I}
   form: "أَنَا"
 - id: lexeme:arb3a
@@ -768,19 +768,19 @@ lexemes:
   spelled: {apc-Arab/standard: [إنّه]}
 - id: lexeme:enta
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Gender: Masc, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: you}
   notes: {en: 'Said to a man; to a woman: إنتي, enti.'}
   form: "إِنْتَ"
 - id: lexeme:enti
   pos: PRON
-  feats: {Gender: Fem, Number: Sing, PronType: Prs}
+  feats: {Gender: Fem, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: you (to a woman)}
   form: "إِنْتِي"
   citation: {Gender: Fem, Number: Sing}  # its tokens' values: a word of its own, cited there
 - id: lexeme:ento
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '2', PronType: Prs}
   gloss: {en: you (to several people)}
   form: "إِنْتُو"
   citation: {Number: Plur}  # its tokens' values: a word of its own, cited there
@@ -975,14 +975,14 @@ lexemes:
   form: "ه\u065cيك"
 - id: lexeme:henne
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '3', PronType: Prs}
   gloss: {en: they}
   form: "هِنِّ"
   citation: {Number: Plur}  # its tokens' values: a word of its own, cited there
   spelled: {apc-Arab/standard: [هنّ]}
 - id: lexeme:hiyye
   pos: PRON
-  feats: {Gender: Fem, Number: Sing, PronType: Prs}
+  feats: {Gender: Fem, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: she}
   form: "هِيِّ"
   citation: {Gender: Fem, Number: Sing}  # its tokens' values: a word of its own, cited there
@@ -1006,7 +1006,7 @@ lexemes:
   form: "ه\u065dونِيك"
 - id: lexeme:huwwe
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Gender: Masc, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: he}
   form: "هُوِّ"
   spelled: {apc-Latn/arabizi: [huwwe]}
@@ -1713,7 +1713,7 @@ lexemes:
   form: نَار
 - id: lexeme:nehna
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: we}
   form: "نِحْنَا"
   citation: {Number: Plur}  # its tokens' values: a word of its own, cited there
@@ -1760,6 +1760,7 @@ lexemes:
   spelled: {apc-Latn/arabizi: [Nour]}
 - id: lexeme:obj-1pl
   pos: PRON
+  realises: {'Number[obj]': Plur, 'Person[obj]': '1'}
   'on': {at: after, complete: true}
   feats: {Case: Acc, Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: '-na: us (on a verb)'}
@@ -1768,6 +1769,7 @@ lexemes:
   - {form: "نَا", spelled: {apc-Arab/standard: [نا], apc-Latn/arabizi: [na]}}
 - id: lexeme:obj-1sg
   pos: PRON
+  realises: {'Number[obj]': Sing, 'Person[obj]': '1'}
   'on': {at: after, complete: true}
   feats: {Case: Acc, Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: '-ni: me (on a verb)'}
@@ -1776,6 +1778,7 @@ lexemes:
   - {form: "نِي", spelled: {apc-Arab/standard: [ني], apc-Latn/arabizi: [ni]}}
 - id: lexeme:obj-2fs
   pos: PRON
+  realises: {'Gender[obj]': Fem, 'Number[obj]': Sing, 'Person[obj]': '2'}
   'on': {at: after, complete: true}
   feats: {Case: Acc, Gender: Fem, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: '-ik: you (on a verb, to a woman)'}
@@ -1784,6 +1787,7 @@ lexemes:
   - {form: "ـِك", spelled: {apc-Arab/standard: [ك], apc-Latn/arabizi: [ik]}}
 - id: lexeme:obj-2ms
   pos: PRON
+  realises: {'Gender[obj]': Masc, 'Number[obj]': Sing, 'Person[obj]': '2'}
   'on': {at: after, complete: true}
   feats: {Case: Acc, Gender: Masc, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: '-ak: you (on a verb, to a man)'}
@@ -1792,6 +1796,7 @@ lexemes:
   - {form: "ـَك", spelled: {apc-Arab/standard: [ك], apc-Latn/arabizi: [ak]}}
 - id: lexeme:obj-2pl
   pos: PRON
+  realises: {'Number[obj]': Plur, 'Person[obj]': '2'}
   'on': {at: after, complete: true}
   feats: {Case: Acc, Number: Plur, Person: '2', PronType: Prs}
   gloss: {en: '-kon: you (on a verb, to several people)'}
@@ -1800,6 +1805,7 @@ lexemes:
   - {form: "كُن", spelled: {apc-Arab/standard: [كن], apc-Latn/arabizi: [kon]}}
 - id: lexeme:obj-3fs
   pos: PRON
+  realises: {'Gender[obj]': Fem, 'Number[obj]': Sing, 'Person[obj]': '3'}
   'on': {at: after, complete: true}
   feats: {Case: Acc, Gender: Fem, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: '-a: her; it (on a verb)'}
@@ -1808,6 +1814,7 @@ lexemes:
   - {form: "ـَه\u06dfا", spelled: {apc-Arab/standard: [ها], apc-Latn/arabizi: [a]}}
 - id: lexeme:obj-3ms
   pos: PRON
+  realises: {'Gender[obj]': Masc, 'Number[obj]': Sing, 'Person[obj]': '3'}
   'on': {at: after, complete: true}
   feats: {Case: Acc, Gender: Masc, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: '-o: him; it (on a verb)'}
@@ -1816,6 +1823,7 @@ lexemes:
   - {form: "ـُه\u06df", spelled: {apc-Arab/standard: [ه], apc-Latn/arabizi: [o]}}
 - id: lexeme:obj-3pl
   pos: PRON
+  realises: {'Number[obj]': Plur, 'Person[obj]': '3'}
   'on': {at: after, complete: true}
   feats: {Case: Acc, Number: Plur, Person: '3', PronType: Prs}
   gloss: {en: '-on: them (on a verb)'}
@@ -1917,6 +1925,7 @@ lexemes:
   - {form: "ـُوا\u06df"}
 - id: lexeme:poss-1pl
   pos: PRON
+  realises: {'Number[psor]': Plur, 'Person[psor]': '1'}
   'on': {at: after, complete: true}
   feats: {Number: Plur, Person: '1', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-na: our'}
@@ -1925,6 +1934,7 @@ lexemes:
   - {form: "نَا", spelled: {apc-Arab/standard: [نا], apc-Latn/arabizi: [na]}}
 - id: lexeme:poss-1sg
   pos: PRON
+  realises: {'Number[psor]': Sing, 'Person[psor]': '1'}
   'on': {at: after, complete: true}
   feats: {Number: Sing, Person: '1', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-i: my (ending on a noun)'}
@@ -1933,6 +1943,7 @@ lexemes:
   - {form: "ـِي", spelled: {apc-Arab/standard: [ي], apc-Latn/arabizi: [i]}}
 - id: lexeme:poss-2fs
   pos: PRON
+  realises: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}
   'on': {at: after, complete: true}
   feats: {Gender: Fem, Number: Sing, Person: '2', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-ik: your (to a woman)'}
@@ -1943,6 +1954,7 @@ lexemes:
   - {form: "ـِكِي", after: {with: ['lexeme:b']}, spelled: {apc-Arab/standard: [كي], apc-Latn/arabizi: [iki]}}  # REVIEW: after b- too (shu biki, the course), as after fi's long i (Kline p. 108-109: the kaf and its vowel change places)
 - id: lexeme:poss-2ms
   pos: PRON
+  realises: {'Gender[psor]': Masc, 'Number[psor]': Sing, 'Person[psor]': '2'}
   'on': {at: after, complete: true}
   feats: {Gender: Masc, Number: Sing, Person: '2', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-ak: your (to a man)'}
@@ -1952,6 +1964,7 @@ lexemes:
   - {form: "ك", after: {endsIn: ".*+?[اىي]"}, spelled: {apc-Arab/standard: [ك], apc-Latn/arabizi: [k]}}
 - id: lexeme:poss-2pl
   pos: PRON
+  realises: {'Number[psor]': Plur, 'Person[psor]': '2'}
   'on': {at: after, complete: true}
   feats: {Number: Plur, Person: '2', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-kon: your (to several people)'}
@@ -1960,6 +1973,7 @@ lexemes:
   - {form: "كُن", spelled: {apc-Arab/standard: [كن], apc-Latn/arabizi: [kon]}}
 - id: lexeme:poss-3fs
   pos: PRON
+  realises: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '3'}
   'on': {at: after, complete: true}
   feats: {Gender: Fem, Number: Sing, Person: '3', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-a: her'}
@@ -1969,6 +1983,7 @@ lexemes:
   - {spelled: {apc-Arab/standard: [ها], apc-Latn/arabizi: [ya]}}
 - id: lexeme:poss-3ms
   pos: PRON
+  realises: {'Gender[psor]': Masc, 'Number[psor]': Sing, 'Person[psor]': '3'}
   'on': {at: after, complete: true}
   feats: {Gender: Masc, Number: Sing, Person: '3', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-o: his'}
@@ -1977,6 +1992,7 @@ lexemes:
   - {form: "ـُه\u06df", spelled: {apc-Arab/standard: [ه], apc-Latn/arabizi: [o]}}
 - id: lexeme:poss-3pl
   pos: PRON
+  realises: {'Number[psor]': Plur, 'Person[psor]': '3'}
   'on': {at: after, complete: true}
   feats: {Number: Plur, Person: '3', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-on: their (ending on a noun)'}

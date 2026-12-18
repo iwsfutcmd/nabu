@@ -462,11 +462,15 @@ sentences:
     apc-Arab/standard:
       text: هنّ ما بيشدّوا.
       tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ}, {surface: ما, lexeme: ma}, {surface: بيشدّوا, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shadd, base: true}, {lexeme: pl.verb}]}]
-      reverse: هنّ ما بيشدّوا
+      reverse: |-
+        هنّ ما بيشدّوا
+        ما بيشدّوا
     apc-Latn/arabizi:
       text: henne ma bysheddo.
       tokens: [{surface: henne, lexeme: henne}, {surface: ma, lexeme: ma}, {surface: bysheddo, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shadd, base: true}, {lexeme: pl.verb}]}]
-      reverse: henne ma bysheddo
+      reverse: |-
+        henne ma bysheddo
+        ma bysheddo
   translations:
     en: |-
       They don't pull.
@@ -556,12 +560,16 @@ sentences:
       text: هنّ عم يرتّبوا الدفاتر.
       tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ}, {surface: عم, lexeme: 3am}, {surface: يرتّبوا, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: rattab, base: true}, {lexeme: pl.verb}]},
         {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}]
-      reverse: هنّ عم يرتّبوا الدفاتر
+      reverse: |-
+        هنّ عم يرتّبوا الدفاتر
+        عم يرتّبوا الدفاتر
     apc-Latn/arabizi:
       text: henne 3am yrattbo el dafeter.
       tokens: [{surface: henne, lexeme: henne}, {surface: 3am, lexeme: 3am}, {surface: yrattbo, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: rattab, base: true}, {lexeme: pl.verb}]}, {surface: el,
           lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
-      reverse: henne 3am yrattbo el dafeter
+      reverse: |-
+        henne 3am yrattbo el dafeter
+        3am yrattbo el dafeter
   translations:
     en: |-
       They're tidying the notebooks.

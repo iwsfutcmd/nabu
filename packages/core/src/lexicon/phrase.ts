@@ -450,6 +450,11 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         }
       }
     }
+    // Last, a lexeme taken away for what it marks asks again what else it brought (apc's perf-3ms: the past's
+    // Aspect=Perf beside its person), where no lexeme of the word brings it now.
+    const asked: Record<string, string> = {};
+    for (const w of removed) for (const [f, v] of Object.entries(lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {})) if (!targets.has(f) && cellOf[f] === undefined && own[f] === undefined) asked[f] = v;
+    if (Object.keys(asked).length > 0) for (const a of [...attempts]) attempts.push({ ...a, cell: { ...asked, ...a.cell } });
     for (const { subset, cell, open: leaves } of attempts) {
       const found = mergeFor(lang, baseEntry.id, cell, { ...options, open: leaves });
       if (found === undefined) {

@@ -72,11 +72,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: التاكسي غالي.
-      tokens: [{surface: التاكسي, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: taxi, surface: تاكسي, base: true, n: 2}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: التاكسي, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: taxi, surface: تاكسي, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true, n: 3}, {lexeme: ms}]}]
       reverse: التاكسي غالي
     apc-Latn/arabizi:
       text: el taxi ghali.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: taxi, lexemes: [{lexeme: taxi, base: true, n: 2}, {lexeme: sg}]}, {surface: ghali, lexemes: [{lexeme: ghali, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: taxi, lexemes: [{lexeme: taxi, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: ghali, lexemes: [{lexeme: ghali, base: true, n: 3}, {lexeme: ms}]}]
       reverse: (el|l|il) (taxi|taksi|taxe) (ghali|ghale)
   translations:
     en: |-
@@ -100,11 +100,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الباص أرخص من التاكسي.
-      tokens: [{surface: الباص, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bus, surface: باص, base: true, n: 2}, {lexeme: sg}]}, {surface: أرخص, lexemes: [{lexeme: arkhas, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}, {surface: من, lexeme: men.than, n: 4, head: 6, rel: case}, {surface: التاكسي, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: taxi, surface: تاكسي, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: الباص, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bus, surface: باص, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: أرخص, lexemes: [{lexeme: arkhas, base: true, n: 3}, {lexeme: ms}]}, {surface: من, lexeme: men.than, n: 4, head: 6, rel: case}, {surface: التاكسي, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: taxi, surface: تاكسي, base: true, n: 6}, {lexeme: sg}]}]
       reverse: (الباص|البص) أرخص من التاكسي
     apc-Latn/arabizi:
       text: el bus arkhas men el taxi.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bus, lexemes: [{lexeme: bus, base: true, n: 2}, {lexeme: sg}]}, {surface: arkhas, lexemes: [{lexeme: arkhas, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}, {surface: men, lexeme: men.than, n: 4, head: 6, rel: case}, {surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: taxi, lexemes: [{lexeme: taxi, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bus, lexemes: [{lexeme: bus, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: arkhas, lexemes: [{lexeme: arkhas, base: true, n: 3}, {lexeme: ms}]}, {surface: men, lexeme: men.than, n: 4, head: 6, rel: case}, {surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: taxi, lexemes: [{lexeme: taxi, base: true, n: 6}, {lexeme: sg}]}]
       reverse: (el|l|il) (bus|bas|busS) (arkhas|arkhass|arkhes) (men|min|mn) (el|l|il) (taxi|taksi|taxe)
   translations:
     en: |-

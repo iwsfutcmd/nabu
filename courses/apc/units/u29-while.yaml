@@ -37,13 +37,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: دقتلي هي و عم تستنى الباص.
-      tokens: [{surface: دقتلي, lexemes: [{lexeme: de22, surface: دقت, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: هي, lexeme: hiyye},
+      tokens: [{surface: دقتلي, lexemes: [{lexeme: de22, surface: دقت, base: true, n: 1}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: هي, lexeme: hiyye, n: 3, head: 1, rel: nsubj},
         {surface: و, lexeme: w}, {surface: عم, lexeme: 3am}, {surface: تستنى, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]}, {surface: الباص, lexemes: [{lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: bus, surface: باص, base: true, n: 8}, {lexeme: sg}]}]
       reverse: دقتلي هي و عم تستنى الباص
     apc-Latn/arabizi:
       text: da22etli hiyye w 3am testanna el bus.
-      tokens: [{surface: da22etli, lexemes: [{lexeme: de22, surface: da22et, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: hiyye,
-          lexeme: hiyye}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: testanna, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]}, {surface: el,
+      tokens: [{surface: da22etli, lexemes: [{lexeme: de22, surface: da22et, base: true, n: 1}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: hiyye, lexeme: hiyye, n: 3, head: 1, rel: nsubj}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: testanna, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]}, {surface: el,
           lexeme: el, n: 7, head: 8, rel: det}, {surface: bus, lexemes: [{lexeme: bus, base: true, n: 8}, {lexeme: sg}]}]
       reverse: da22etli hiyye w 3am testanna el bus
   translations:
@@ -53,12 +52,16 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أكلنا نحنا و عم نحكي.
-      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: نحنا, lexeme: nehna}, {surface: و, lexeme: w}, {surface: عم, lexeme: 3am}, {surface: نحكي, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 7aka, base: true}]}]
-      reverse: أكلنا نحنا و عم نحكي
+      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true, n: 1}, {lexeme: perf-1pl}]}, {surface: نحنا, lexeme: nehna, n: 2, head: 1, rel: nsubj}, {surface: و, lexeme: w}, {surface: عم, lexeme: 3am}, {surface: نحكي, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 7aka, base: true}]}]
+      reverse: |-
+        أكلنا نحنا و عم نحكي
+        أكلنا و عم نحكي
     apc-Latn/arabizi:
       text: akalna ne7na w 3am ne7ki.
-      tokens: [{surface: akalna, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: ne7na, lexeme: nehna}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: ne7ki, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 7aka, base: true}]}]
-      reverse: akalna ne7na w 3am ne7ki
+      tokens: [{surface: akalna, lexemes: [{lexeme: akal, base: true, n: 1}, {lexeme: perf-1pl}]}, {surface: ne7na, lexeme: nehna, n: 2, head: 1, rel: nsubj}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: ne7ki, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 7aka, base: true}]}]
+      reverse: |-
+        akalna ne7na w 3am ne7ki
+        akalna w 3am ne7ki
   translations:
     en: We ate while (we were|) talking.
 - id: s.while.4
@@ -66,12 +69,16 @@ sentences:
   forms:
     apc-Arab/standard:
       text: وصلت هي و تعبانة.
-      tokens: [{surface: وصلت, lexemes: [{lexeme: wesel, base: true}, {lexeme: perf-3fs}]}, {surface: هي, lexeme: hiyye}, {surface: و, lexeme: w}, {surface: تعبانة, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: fs}]}]
-      reverse: وصلت هي و تعبانة
+      tokens: [{surface: وصلت, lexemes: [{lexeme: wesel, base: true, n: 1}, {lexeme: perf-3fs}]}, {surface: هي, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: و, lexeme: w}, {surface: تعبانة, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: fs}]}]
+      reverse: |-
+        وصلت هي و تعبانة
+        وصلت و تعبانة
     apc-Latn/arabizi:
       text: weslet hiyye w ta3bane.
-      tokens: [{surface: weslet, lexemes: [{lexeme: wesel, base: true}, {lexeme: perf-3fs}]}, {surface: hiyye, lexeme: hiyye}, {surface: w, lexeme: w}, {surface: ta3bane, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: fs}]}]
-      reverse: weslet hiyye w ta3bane
+      tokens: [{surface: weslet, lexemes: [{lexeme: wesel, base: true, n: 1}, {lexeme: perf-3fs}]}, {surface: hiyye, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: w, lexeme: w}, {surface: ta3bane, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: fs}]}]
+      reverse: |-
+        weslet hiyye w ta3bane
+        weslet w ta3bane
   translations:
     en: |-
       She arrived tired.
@@ -81,11 +88,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: ضحك هو و عم يقرا الكتاب.
-      tokens: [{surface: ضحك, lexemes: [{lexeme: de7ek, base: true}, {lexeme: perf-3ms}]}, {surface: هو, lexeme: huwwe}, {surface: و, lexeme: w}, {surface: عم, lexeme: 3am}, {surface: يقرا, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: الكتاب, lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: ktab, surface: كتاب, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: ضحك, lexemes: [{lexeme: de7ek, base: true, n: 1}, {lexeme: perf-3ms}]}, {surface: هو, lexeme: huwwe, n: 2, head: 1, rel: nsubj}, {surface: و, lexeme: w}, {surface: عم, lexeme: 3am}, {surface: يقرا, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: الكتاب, lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: ktab, surface: كتاب, base: true, n: 7}, {lexeme: sg}]}]
       reverse: ضحك هو و عم يقرا الكتاب
     apc-Latn/arabizi:
       text: de7ek huwwe w 3am ye2ra el ktab.
-      tokens: [{surface: de7ek, lexemes: [{lexeme: de7ek, base: true}, {lexeme: perf-3ms}]}, {surface: huwwe, lexeme: huwwe}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: ye2ra, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: ktab, lexemes: [{lexeme: ktab, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: de7ek, lexemes: [{lexeme: de7ek, base: true, n: 1}, {lexeme: perf-3ms}]}, {surface: huwwe, lexeme: huwwe, n: 2, head: 1, rel: nsubj}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: ye2ra, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: ktab, lexemes: [{lexeme: ktab, base: true, n: 7}, {lexeme: sg}]}]
       reverse: de7ek huwwe w 3am ye2ra el ktab
   translations:
     en: He laughed while (he was|) reading the book.
@@ -317,11 +324,11 @@ stories:
       forms:
         apc-Arab/standard:
           text: يا مايا، كيف كانِت الضَّيْعَة لَمّا كِنْتي زْغيرِة؟
-          tokens: [{surface: يا, lexeme: ya}, {surface: مايا, lexeme: maya}, {surface: كيف, lexeme: kif}, {surface: كانِت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: الضَّيْعَة, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: day3a, surface: ضَّيْعَة, base: true, n: 6}, {lexeme: sg}]}, {surface: لَمّا, lexeme: lamma},
+          tokens: [{surface: يا, lexeme: ya}, {surface: مايا, lexeme: maya, n: 2, head: 4, rel: vocative}, {surface: كيف, lexeme: kif}, {surface: كانِت, lexemes: [{lexeme: kan, base: true, n: 4}, {lexeme: perf-3fs}]}, {surface: الضَّيْعَة, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: day3a, surface: ضَّيْعَة, base: true, n: 6}, {lexeme: sg}]}, {surface: لَمّا, lexeme: lamma},
             {surface: كِنْتي, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-2fs}]}, {surface: زْغيرِة, lexemes: [{lexeme: zghir, base: true}, {lexeme: fs}]}]
         apc-Latn/arabizi:
           text: ya Maya, kif kenet el day3a lamma kenti zghire?
-          tokens: [{surface: ya, lexeme: ya}, {surface: Maya, lexeme: maya}, {surface: kif, lexeme: kif}, {surface: kenet, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {
+          tokens: [{surface: ya, lexeme: ya}, {surface: Maya, lexeme: maya, n: 2, head: 4, rel: vocative}, {surface: kif, lexeme: kif}, {surface: kenet, lexemes: [{lexeme: kan, base: true, n: 4}, {lexeme: perf-3fs}]}, {
               surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: day3a, lexemes: [{lexeme: day3a, base: true, n: 6}, {lexeme: sg}]}, {surface: lamma, lexeme: lamma}, {surface: kenti, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-2fs}]}, {surface: zghire, lexemes: [{lexeme: zghir, base: true}, {lexeme: fs}]}]
       translations:
         en: Maya, what was the village like when you were little?
@@ -355,11 +362,10 @@ stories:
         apc-Arab/standard:
           text: تيتا كانِت تِطْبُخ كِلّ يوم، ونِحْنا نْزِلْنا عَالبَحِر وضْحِكْنا.
           tokens: [{surface: تيتا, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: كانِت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: تِطْبُخ, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: tabakh, base: true}]}, {surface: كِلّ, lexeme: kell}, {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: ونِحْنا, lexemes: [{
-                  lexeme: w, surface: و}, {lexeme: nehna, surface: نِحْنا, base: true}]}, {surface: نْزِلْنا, lexemes: [{lexeme: nezel, base: true}, {lexeme: perf-1pl}]}, {surface: عَالبَحِر, lexemes: [ {lexeme: 3a, surface: عَ, n: 9, head: 11, rel: case}, {lexeme: el, surface: ال, n: 10, head: 11, rel: det}, {lexeme: ba7r, surface: بَحِر, base: true, n: 11}, {lexeme: sg}]}, {surface: وضْحِكْنا, lexemes: [{lexeme: w, surface: و}, {lexeme: de7ek, surface: ضْحِكْنا, base: true}, {lexeme: perf-1pl}]}]
+                  lexeme: w, surface: و}, {lexeme: nehna, surface: نِحْنا, base: true, n: 7, head: 8, rel: nsubj}]}, {surface: نْزِلْنا, lexemes: [{lexeme: nezel, base: true, n: 8}, {lexeme: perf-1pl}]}, {surface: عَالبَحِر, lexemes: [ {lexeme: 3a, surface: عَ, n: 9, head: 11, rel: case}, {lexeme: el, surface: ال, n: 10, head: 11, rel: det}, {lexeme: ba7r, surface: بَحِر, base: true, n: 11}, {lexeme: sg}]}, {surface: وضْحِكْنا, lexemes: [{lexeme: w, surface: و}, {lexeme: de7ek, surface: ضْحِكْنا, base: true}, {lexeme: perf-1pl}]}]
         apc-Latn/arabizi:
           text: teta kenet tetbokh kell yom, w ne7na nzelna 3al ba7r w d7ekna.
-          tokens: [{surface: teta, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: kenet, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: tetbokh, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: tabakh, base: true}]}, {surface: kell, lexeme: kell}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: ne7na,
-              lexeme: nehna}, {surface: nzelna, lexemes: [{lexeme: nezel, base: true}, {lexeme: perf-1pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, n: 9, head: 11, rel: case, base: true},
+          tokens: [{surface: teta, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: kenet, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: tetbokh, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: tabakh, base: true}]}, {surface: kell, lexeme: kell}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: ne7na, lexeme: nehna, n: 7, head: 8, rel: nsubj}, {surface: nzelna, lexemes: [{lexeme: nezel, base: true, n: 8}, {lexeme: perf-1pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, n: 9, head: 11, rel: case, base: true},
                 {lexeme: el, surface: l, n: 10, head: 11, rel: det}]}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true, n: 11}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: d7ekna, lexemes: [{lexeme: de7ek, base: true}, {lexeme: perf-1pl}]}]
       translations:
         en: Grandma used to cook every day, and we went down to the sea and laughed.

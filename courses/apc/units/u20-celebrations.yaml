@@ -142,13 +142,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الهديّة حلوة كتير!
-      tokens: [{surface: الهديّة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: hdiyye, surface: هديّة, base: true, n: 2}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
+      tokens: [{surface: الهديّة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: hdiyye, surface: هديّة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
       reverse: |-
         الهديّة حلوة كتير
         الهديّة كتير حلوة
     apc-Latn/arabizi:
       text: el hdiyye 7elwe ktir!
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: hdiyye, lexemes: [{lexeme: hdiyye, base: true, n: 2}, {lexeme: sg}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: hdiyye, lexemes: [{lexeme: hdiyye, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
       reverse: |-
         (el|l|il) (hdiyye|hdiye|hadiyye|hdiyyi|hadiye) (7elwe|7elwi|7ilwe|helwe) (ktir|kteer)
         el hdiyye ktir 7elwe
@@ -392,14 +392,14 @@ sentences:
   forms:
     apc-Arab/standard:
       text: المدير معصّب اليوم.
-      tokens: [{surface: المدير, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: mudir, surface: مدير, base: true, n: 2}, {lexeme: sg}]}, {surface: معصّب, lexemes: [{lexeme: m3asseb, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: المدير, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: mudir, surface: مدير, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: معصّب, lexemes: [{lexeme: m3asseb, base: true, n: 3}, {lexeme: ms}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         المدير معصّب اليوم
         اليوم المدير معصّب
         المديرة معصّبة اليوم
     apc-Latn/arabizi:
       text: el mudir m3asseb el yom.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: mudir, lexemes: [{lexeme: mudir, base: true, n: 2}, {lexeme: sg}]}, {surface: m3asseb, lexemes: [{lexeme: m3asseb, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}, {surface: el, lexeme: el, n: 4, head: 5, rel: det}, {surface: yom, lexemes: [{lexeme: yom, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: mudir, lexemes: [{lexeme: mudir, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: m3asseb, lexemes: [{lexeme: m3asseb, base: true, n: 3}, {lexeme: ms}]}, {surface: el, lexeme: el, n: 4, head: 5, rel: det}, {surface: yom, lexemes: [{lexeme: yom, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         (el|l|il) (mudir|modir|mudeer|modeer) (m3asseb|m3aseb|me3asseb|m3asab) (el|l|il) (yom|youm)
         el yom el mudir m3asseb
@@ -496,11 +496,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: تيتا مريضة؟ يا حرام!
-      tokens: [{surface: تيتا, lexemes: [{lexeme: teta, base: true, n: 1}, {lexeme: sg}]}, {surface: مريضة, lexemes: [{lexeme: mrid, base: true, n: 2, head: 1, rel: amod}, {lexeme: fs}]}, {surface: يا, lexeme: ya-7aram}, {surface: حرام, lexeme: ya-7aram}]
+      tokens: [{surface: تيتا, lexemes: [{lexeme: teta, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}]}, {surface: مريضة, lexemes: [{lexeme: mrid, base: true, n: 2}, {lexeme: fs}]}, {surface: يا, lexeme: ya-7aram}, {surface: حرام, lexeme: ya-7aram}]
       reverse: تيتا مريضة يا حرام
     apc-Latn/arabizi:
       text: teta mrida? ya 7aram!
-      tokens: [{surface: teta, lexemes: [{lexeme: teta, base: true, n: 1}, {lexeme: sg}]}, {surface: mrida, lexemes: [{lexeme: mrid, base: true, n: 2, head: 1, rel: amod}, {lexeme: fs}]}, {surface: ya, lexeme: ya-7aram}, {surface: 7aram, lexeme: ya-7aram}]
+      tokens: [{surface: teta, lexemes: [{lexeme: teta, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}]}, {surface: mrida, lexemes: [{lexeme: mrid, base: true, n: 2}, {lexeme: fs}]}, {surface: ya, lexeme: ya-7aram}, {surface: 7aram, lexeme: ya-7aram}]
       reverse: |-
         teta (mrida|mreeda|marida|mride) ya (7aram|haram)
         tayta mrida ya 7aram
