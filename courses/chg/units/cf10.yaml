@@ -18,7 +18,6 @@ nodes:
   - lexeme:aor
   - lexeme:har
   - lexeme:kun
-  - lexeme:aor-neg
 - id: chg.cf10.they-say
   kind: lesson
   introduces:
@@ -181,8 +180,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سنکل کلماس.
-      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: کلماس, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor-neg,
-              surface: ماس}, {lexeme: p3}], readings: {schluessel: kälmäs}}]
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: کلماس, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما},
+              {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: kälmäs}}]
       reverse: سنکل کلماس
   translations:
     en: |-
@@ -196,7 +195,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: من کتماسمن.
-      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتماسمن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: aor-neg, surface: ماس},
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتماسمن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س},
             {lexeme: p1s, surface: من}], readings: {schluessel: kätmäsmän}}]
       reverse: |-
         من کتماسمن
@@ -646,7 +645,7 @@ sentences:
     chg-Arab/standard:
       text: اینی اویغه بارماس.
       tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
-          readings: {schluessel: öygä}}, {surface: بارماس, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p3}], readings: {schluessel: barmas}}]
+          readings: {schluessel: öygä}}, {surface: بارماس, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: barmas}}]
       reverse: اینی اویغه بارماس
   translations:
     en: The younger brother (does not|doesn't|will not) go home.

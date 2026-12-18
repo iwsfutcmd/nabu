@@ -237,7 +237,7 @@ sentences:
     chg-Arab/standard:
       text: بیز انی بیلماسمیز.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
-          readings: {schluessel: ani}}, {surface: بیلماسمیز, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p1p, surface: میز}], readings: {schluessel: bilmäsmiz}}]
+          readings: {schluessel: ani}}, {surface: بیلماسمیز, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p1p, surface: میز}], readings: {schluessel: bilmäsmiz}}]
       reverse: |-
         (بیز|بیزلار) انی بیلماسمیز
         انی بیلماسمیز
@@ -1002,8 +1002,10 @@ stories:
             - lexeme: bil
               surface: پل
               base: true
-            - lexeme: aor-neg
-              surface: ماس
+            - lexeme: neg
+              surface: ما
+            - lexeme: aor
+              surface: س
             - lexeme: p1p
               surface: مز
             readings:

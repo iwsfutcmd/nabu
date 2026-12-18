@@ -119,7 +119,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بیز شراب ایچماسمیز.
-      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شراب, lexemes: [{lexeme: sharab, base: true}, {lexeme: nom}], readings: {schluessel: šarāb}}, {surface: ایچماسمیز, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p1p, surface: میز}], readings: {schluessel: ičmäsmiz}}]
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شراب, lexemes: [{lexeme: sharab, base: true}, {lexeme: nom}], readings: {schluessel: šarāb}}, {surface: ایچماسمیز, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p1p, surface: میز}], readings: {schluessel: ičmäsmiz}}]
       reverse: |-
         [بیز] شراب ایچماسمیز
         بیزلار شراب ایچماسمیز
@@ -152,7 +152,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ترکی بیلماس کشی یوق.
-      tokens: [{surface: ترکی, lexemes: [{lexeme: turki, base: true}, {lexeme: nom}], readings: {schluessel: Turkī}}, {surface: بیلماس, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p3}], readings: {schluessel: bilmäs}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      tokens: [{surface: ترکی, lexemes: [{lexeme: turki, base: true}, {lexeme: nom}], readings: {schluessel: Turkī}}, {surface: بیلماس, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: bilmäs}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
       reverse: "(ترکی|تورکی) بیلماس (کشی|کیشی) یوق\n(ترکی|تورکی) بیلماس (کشی|کیشی) یوق\u200cتور"
   translations:
     en: There is no one who (does not|doesn't) know Turki.
@@ -161,7 +161,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اول اویده اولتورماس.
-      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اویده, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: öydä}}, {surface: اولتورماس, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p3}], readings: {schluessel: olturmas}}]
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اویده, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: öydä}}, {surface: اولتورماس, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: olturmas}}]
       reverse: |-
         اول (اویده|اویدا) اولتورماس
         (اویده|اویدا) اولتورماس
@@ -224,7 +224,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: من بو کتابنی اوقوی الماسمن.
-      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: اوقوی, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: cv-a, surface: ی}], readings: {schluessel: oquy}}, {surface: الماسمن, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p1s, surface: من}], readings: {schluessel: almasmän}}]
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: کتابنی, lexemes: [{lexeme: kitab, surface: کتاب, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: kitābni}}, {surface: اوقوی, lexemes: [{lexeme: oqu, surface: اوقو, base: true}, {lexeme: cv-a, surface: ی}], readings: {schluessel: oquy}}, {surface: الماسمن, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p1s, surface: من}], readings: {schluessel: almasmän}}]
       reverse: '[من] بو کتابنی اوقوی (الماسمن|آلماسمن)'
   translations:
     en: I (cannot|can't) read this book.
@@ -1040,7 +1040,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "شهری و بازاری\u200cسیدا ترکی بیلماس کیشی یوقتور."
-          tokens: [{surface: شهری, lexemes: [{lexeme: shahari, base: true}, {lexeme: nom}], readings: {schluessel: šaharī}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: "بازاری\u200cسیدا", lexemes: [{lexeme: bazari, surface: "بازاری\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: loc, surface: دا}], readings: {schluessel: bāzārī·sida}}, {surface: ترکی, lexemes: [{lexeme: turki, base: true}, {lexeme: nom}], readings: {schluessel: Turkī}}, {surface: بیلماس, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p3}], readings: {schluessel: bilmäs}}, {surface: کیشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: یوقتور, lexemes: [{lexeme: yoq, surface: یوق, base: true}, {lexeme: dur, surface: تور}], readings: {schluessel: yoqtur}}]
+          tokens: [{surface: شهری, lexemes: [{lexeme: shahari, base: true}, {lexeme: nom}], readings: {schluessel: šaharī}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: "بازاری\u200cسیدا", lexemes: [{lexeme: bazari, surface: "بازاری\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: loc, surface: دا}], readings: {schluessel: bāzārī·sida}}, {surface: ترکی, lexemes: [{lexeme: turki, base: true}, {lexeme: nom}], readings: {schluessel: Turkī}}, {surface: بیلماس, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: bilmäs}}, {surface: کیشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: یوقتور, lexemes: [{lexeme: yoq, surface: یوق, base: true}, {lexeme: dur, surface: تور}], readings: {schluessel: yoqtur}}]
       translations:
         en: There is no one in its city or its market who does not know Turki.
   - line:

@@ -198,22 +198,15 @@ lexemes:
   - {form: "ʿanūq", free: true, spelled: {chg-Arab/standard: ["عنوق"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
 - id: lexeme:aor
   realises: {Aspect: Hab, Tense: Pres, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Polarity], outside: [Voice, Polarity]}  # its negative is -mas (aor-neg), never -ma- + -ur
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
-  gloss: {en: '-ur, -ar (-r after a vowel): does, will do; is, as a rule'}
-  notes: {en: 'The aorist says what is so, or happens, as a rule or in general: üzümi yaḫši bolur "its grapes are (always) good". Babur describes his country in it.'}
+  gloss: {en: '-ur, -ar (-r after a vowel; -s after the negative -ma-): does, will do; is, as a rule'}
+  notes: {en: 'The aorist says what is so, or happens, as a rule or in general: üzümi yaḫši bolur "its grapes are (always) good". Babur describes his country in it. After the negative -ma- it is -s: yaḫširaq našpati bolmas "there are no better pears", bilmäsmän "I do not know". emäs "is not" is this form of the old verb e- "to be".'}
   allomorphs:
+  - {form: "s", after: {with: ['lexeme:neg']}}  # REVIEW: S 10.7.1 (p. 80): -mas/-mäs is the negative -ma- and the aorist's -s (ADR 0179)
   - {form: "Ar", after: {endsIn: "{VL}*"}}  # REVIEW: -ar/-är after a voiceless consonant (the course's 11 of 11)
   - {form: "\u016Cr"}  # REVIEW: -ur/-ür: the course's elsewhere
   - {form: "Ar", free: true}  # REVIEW: -ar/-är beside -ur/-ür (yazar)
-- id: lexeme:aor-neg
-  realises: {Aspect: Hab, Polarity: Neg, Tense: Pres, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
-  requires: [Person]
-  gloss: {en: '-mas, -mäs: does not, will not; is not, as a rule'}
-  notes: {en: 'The aorist''s negative: yaḫširaq našpati bolmas "there are no better pears". emäs "is not" is this form of the old verb e- "to be".'}
-  allomorphs:
-  - {form: "mAs"}  # REVIEW: S 10.7.1 (p. 80): -mas/-mäs
 - id: lexeme:aor.ptcp
   realises: {Aspect: Hab, VerbForm: Part}
   'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
@@ -1881,7 +1874,7 @@ lexemes:
   realises: {Polarity: Neg}
   'on': {at: after, pos: [VERB, AUX], outside: [Voice]}
   gloss: {en: '-ma-, -mä-: not (inside the verb)'}
-  notes: {en: 'körmädim "I did not see", kälmädi "he did not come". The present-future after it is -y: qilmaydur "he does not do", bilmäymän "I do not know".'}
+  notes: {en: 'körmädim "I did not see", kälmädi "he did not come". The present-future after it is -y: qilmaydur "he does not do", bilmäymän "I do not know"; the aorist after it is -s: bilmäs "he does not know", bolmas "there is not".'}
   allomorphs:
   - {form: "mA\u0329"}  # REVIEW: S 5.2.2: -ma-/-mä-, ما
 - id: lexeme:nema

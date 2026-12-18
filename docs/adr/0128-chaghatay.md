@@ -5,6 +5,7 @@
 - Amends: [0124](0124-script-tracks-from-the-profile.md) (a romanization scheme `forms`)
 - Amended by: [0129](0129-chaghatay-arabic-with-word-ruby.md) (one orthography, the Arabic; Schluessel's
   transliteration a reading shown as ruby over each word; Nastaliq)
+- Amended by: [0179](0179-chaghatay-negative-aorist.md) (Proposed: the aorist's negative -mas is -ma- and the aorist's -s)
 
 ## Context
 
@@ -140,4 +141,4 @@ person of the past (`past-1s` -dim, `past-1p` -duq, …), and two for the condit
   `pres-neg`. It is the negative -ma- (`neg`, as in *barmadi*) and the present-future's -y after a vowel
   (`pres`, -a/-ä after a consonant): *qil-ma-y-dur* "he does not do". Schluessel teaches it as one formula
   (5.2.2); the parts are his own -ma- and -y. Unit 5 now introduces `neg`; unit 6's past negative lesson
-  reinforces it. The aorist's negative -mas stays one lexeme, `aor-neg`: no aorist -r is in it.
+  reinforces it. The aorist's negative -mas stays one lexeme, `aor-neg`: no aorist -r is in it (until ADR 0179: its -s is the aorist's form after the negative).

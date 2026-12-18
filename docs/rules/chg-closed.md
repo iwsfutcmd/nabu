@@ -210,8 +210,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | cv-p | (unwritten) | -p, -ip, -up, -üp: and (then); having done | cf09 | chg.cf09.and-then |
 | bound | gac | (unwritten) | -ǧač, -gäč (-qač, -käč): as soon as, when | cf09 | chg.cf09.as-soon-as |
 | bound | gali | (unwritten) | -ǧali, -gäli (-qali, -käli): in order to; since | cf09 | chg.cf09.as-soon-as |
-| bound | aor | (unwritten) | -ur, -ar (-r after a vowel): does, will do; is, as a rule | cf10 | chg.cf10.does |
-| bound | aor-neg | (unwritten) | -mas, -mäs: does not, will not; is not, as a rule | cf10 | chg.cf10.does |
+| bound | aor | (unwritten) | -ur, -ar (-r after a vowel; -s after the negative -ma-): does, will do; is, as a rule | cf10 | chg.cf10.does |
 | bound | aor.ptcp | (unwritten) | -ur, -ar (-r after a vowel): who does, which does; with -da: while doing | cf10 | chg.cf10.was-washed |
 | bound | mis | (unwritten) | -miš: did, it is said; (with er-) ermiš "was, they say" | cf10 | chg.cf10.they-say |
 | bound | narr | تور | -ptur (-iptur, -uptur, -üptur): did, it is told; is (found) | cf10 | chg.cf10.they-say |

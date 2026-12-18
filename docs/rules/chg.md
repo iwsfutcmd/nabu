@@ -152,8 +152,8 @@ general number: üč kün "three days").
 plural + possessive + case"): the plural, then a possessive (`outside: [lexeme:pl]`), then a case (`outside:
 [lexeme:pl, Person[psor], Degree]`), the possessive once, onto a pronoun only as öz (özüm, özimiz), a case onto a
 nominal or a participle; the passive, then the negative (`outside: [Voice]`), then one tense, mood or non-finite form
-(`outside: [Voice, Polarity]`; one only, since each brings VerbForm and no value is brought twice; the aorist never
-with the negative, whose aorist is -mas: `lacks: [Polarity]`), then the person (its `has` names the tense it stands
+(`outside: [Voice, Polarity]`; one only, since each brings VerbForm and no value is brought twice; the aorist
+after the negative is -s, an allomorph `after: {with: [lexeme:neg]}`: bil-mä-s, ADR 0179), then the person (its `has` names the tense it stands
 outside): the present's, the future's, a reported past's and a participle's set (-män, -miz, -siz,
 -sän, -sizlär), the past's and the conditional's (-m, -q, -ŋiz, -ŋ, -ŋlar: never with a reported past, `lacks:
 [Evident]`), the present's -dur (never with the aorist's aspect, `lacks: [Aspect]`), or the zero; -lar after a third

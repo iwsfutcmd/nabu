@@ -13,7 +13,7 @@ nodes:
 - {id: chg.u03.grapes, kind: lesson, introduces: ['lexeme:uzum', 'lexeme:bol', 'lexeme:aor', 'lexeme:nashpati', 'lexeme:wafir', 'lexeme:el', 'lexeme:turk', 'lexeme:p3']}
 - {id: chg.u03.from, kind: lesson, introduces: ['lexeme:abl', 'lexeme:samarqand', 'lexeme:kal', 'lexeme:pres', 'lexeme:bazar', 'lexeme:p3.dur', 'lexeme:imp.sg']}
 - {id: chg.u03.to, kind: lesson, introduces: ['lexeme:dat', 'lexeme:bar.go']}
-- {id: chg.u03.better, kind: lesson, introduces: ['lexeme:cmp', 'lexeme:ulugh', 'lexeme:qurghan', 'lexeme:aor-neg', 'lexeme:paytakht']}
+- {id: chg.u03.better, kind: lesson, introduces: ['lexeme:cmp', 'lexeme:ulugh', 'lexeme:qurghan', 'lexeme:neg', 'lexeme:paytakht']}
 - {id: chg.u03.story, kind: story}
 sentences:
 - id: s.03.1
@@ -359,7 +359,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بو یرده قند بولماس.
-      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: قند, lexemes: [{lexeme: qand, base: true}, {lexeme: nom}], readings: {schluessel: qand}}, {surface: بولماس, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p3}], readings: {schluessel: bolmas}}]
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: یرده, lexemes: [{lexeme: yar, surface: یر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: yärdä}}, {surface: قند, lexemes: [{lexeme: qand, base: true}, {lexeme: nom}], readings: {schluessel: qand}}, {surface: بولماس, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: bolmas}}]
       reverse: بو (یرده|یردا|یارده|یاردا) قند بولماس
   translations:
     en: There is no sugar (here|in this place).
@@ -368,7 +368,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: موندین یخشیراق اوزوم بولماس.
-      tokens: [{surface: موندین, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: mundin}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}, {surface: اوزوم, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}], readings: {schluessel: üzüm}}, {surface: بولماس, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p3}], readings: {schluessel: bolmas}}]
+      tokens: [{surface: موندین, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: mundin}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}, {surface: اوزوم, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}], readings: {schluessel: üzüm}}, {surface: بولماس, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: bolmas}}]
       reverse: (موندین|موندن) یخشیراق اوزوم بولماس
   translations:
     en: There are no (better grapes than these|grapes better than these).
@@ -689,7 +689,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "اندجان\u200cنینک ناشپاتی\u200cسیدین یخشیراق ناشپاتی بولماس."
-          tokens: [{surface: "اندجان\u200cنینک", lexemes: [{lexeme: andijan, surface: "اندجان\u200c", base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Andijān·niŋ}}, {surface: "ناشپاتی\u200cسیدین", lexemes: [{lexeme: nashpati, surface: "ناشپاتی\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: abl, surface: دین}], readings: {schluessel: našpati·sidin}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}, {surface: ناشپاتی, lexemes: [{lexeme: nashpati, base: true}, {lexeme: nom}], readings: {schluessel: našpati}}, {surface: بولماس, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p3}], readings: {schluessel: bolmas}}]
+          tokens: [{surface: "اندجان\u200cنینک", lexemes: [{lexeme: andijan, surface: "اندجان\u200c", base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Andijān·niŋ}}, {surface: "ناشپاتی\u200cسیدین", lexemes: [{lexeme: nashpati, surface: "ناشپاتی\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: abl, surface: دین}], readings: {schluessel: našpati·sidin}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: yaḫširaq}}, {surface: ناشپاتی, lexemes: [{lexeme: nashpati, base: true}, {lexeme: nom}], readings: {schluessel: našpati}}, {surface: بولماس, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: neg, surface: ما}, {lexeme: aor, surface: س}, {lexeme: p3}], readings: {schluessel: bolmas}}]
       translations:
         en: There are no pears better than the pears of Andijan.
   - line:
