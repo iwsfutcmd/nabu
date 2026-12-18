@@ -60,10 +60,10 @@ same fusion, as Moser has the 2sg in -sch throughout and has no 2sg in -st or -t
 the rules give, rather than a guess (Moser's tally, fem -n, masc none, neut -er, is a default with many exceptions; the
 owner may want it).
 
-**Listed** (49, each with its statement and source): whole forms 32 (bin, bisch, isch, seids; hon; gian ×2 and tian ×2
+**Listed** (51, each with its statement and source): whole forms 34 (bin, bisch, isch, seids; hon; gian ×2 and tian ×2
 for the infinitive and the plural; kimp, gip; geton; Buabm; the article's six; the pronouns' mi, mir, di, dir, ins ×2,
-eam ×2, sie, Eana; ar; koane ×2), stems 17 (ho, hatt, wor, wes, tat, gong, holf, trunk, broch, fund, sung, verstond, siach,
-konn, muaß, will, mog: a stem the regular endings go on, ADR 0145's tuv-).
+eam ×2, sie, iar, eana, Eana; ar; koane ×2), stems 17 (ho, hatt, wor, wes, tat, gong, holf, trunk, broch, fund, sung,
+verstond, siach, konn, muaß, will, mog: a stem the regular endings go on, ADR 0145's tuv-).
 
 **Pinned with a form:** none since 2026-12-05. hoaßn's 2sg is *hoasch* by the rule, as Moser's *muasch*, *géasch*
 (Moser has no entry for heißen; his -sche gives the 2sg): u01's two sentences now write it, and their clips were made
