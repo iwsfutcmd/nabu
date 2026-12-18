@@ -376,6 +376,19 @@ named, unbranched 5 → 0. About three hours.
 - After the new lines the build warned of a regularised cell spelled outside the exemplars (ὡράσαμεν,
   `form.spelling-script`): ὡ is an Attic letter, so the profile's `exemplarsExtra` takes it (REVIEW).
 
+**P, grc (#59, 2026-12-18).** About two hours. phrase no → yes (agrees, as, drop, marks, realises, unmarked); unsettled
+0; 93 vectors (`scripts/grc-phrases.ts`).
+- A preposition storing its `Case` became a nominal to the stem rules (πρός read as an o-stem, πρ): a class
+  `preposition` and `notClass` on the stem rules keep them off it.
+- A neuter's dir.sg (Acc,Nom,Voc) failed a subject's `as: {Case: Nom}`: core `fitsGiven` now lets a lexeme's
+  multi-value fit any of its values, as a base's did. `drop.where` may be a multi-value (`Person: '1,2'`) and reads the
+  base's own values (a pronoun's Person).
+- `nabu variants --write` dropped ἐγώ before μέν and σύ before δέ, leaving the particle first: a lexeme may be
+  `postpositive` (lexicon schema), and a variant never leaves out the word one leans on. Check every added variant.
+- `findHeads` skips a word whose own lexemes bring a marked feature (nom.sg brings Number), so grc's noun subjects are
+  never found; only pronouns are. Making nouns searchable (only words of a marking host's part of speech count as
+  "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left (#249).
+
 **P, es (#48, 2026-12-18).** A subject marks its verb's person and number (PRON drops; NOUN and PROPN do not); DET and
 ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `scripts/es-phrases.ts`; 58 variants
 written; unsettled 50 → 0.
