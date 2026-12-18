@@ -238,6 +238,60 @@ notation:
     CL2: "[nrlmvdp]"
     CS: "[szkhc]"
     NLR: "[bcčdďfghjkľmnňpqsštťvwxzž]"
+# What a learner is shown for each rule and its branches (core `gateNames`, ADR 0173): every rewrite of `phonology`
+# by id and branch. Names drafted from Mistrík (1988), pages as the rewrites give them. REVIEW.
+rules:
+- id: 'rule:sk-infinitive'
+  name: {en: "a verb's infinitive -ť before an ending"}
+  branches: {theme: {en: "the theme vowel and -ť give way to the present's or the command's ending (robiť, robím)"}, ending: {en: "-ť gives way to any other ending (volať, volal)"}}
+- id: 'rule:sk-present-pracovat'
+  name: {en: "the present of verbs in -ovať"}
+  branches: {uj: {en: "-ov- becomes -uj- (pracovať, pracujem)"}}
+- id: 'rule:sk-present-cesat'
+  name: {en: "the present of verbs like písať"}
+  branches: {alternation: {en: "s, z, k, h, c become š, ž, č, ž, č (písať, píšem)"}}
+- id: 'rule:sk-present-niest'
+  name: {en: "the present of verbs like niesť"}
+  branches: {root: {en: "the root's ie becomes e (niesť, nesiem)"}}
+- id: 'rule:sk-ending'
+  name: {en: "the ending a word is cited in"}
+  branches: {lemma: {en: "it gives way to the ending of the form (žena, ženy)"}}
+- id: 'rule:sk-genitive-plural'
+  name: {en: "the genitive plural with no ending"}
+  branches: {zero: {en: "a feminine's or neuter's ending drops (žena, žien)"}, ce: {en: "a neuter in -ce drops its ending (vajce, vajec)"}, i: {en: "-ia and -ňa after a consonant take -í (televízia, televízií)"}, lengthen: {en: "the last syllable grows long (ruka, rúk; sila, síl)"}, insert-e: {en: "e comes between j and c (vajec)"}, insert-o: {en: "o comes into a cluster after a long syllable or j (rozprávka, rozprávok)"}, insert-ie: {en: "ie comes into a cluster a word cannot end in (sestra, sestier)"}}
+- id: 'rule:sk-noun-chlap'
+  name: {en: "the plural of nouns for men"}
+  branches: {nom-pl-ovia: {en: "-ovia: names and nouns in -o, and some others (dedko, dedkovia)"}, nom-pl-ia: {en: "-ia: nouns in -an and -teľ, and some others (učiteľ, učitelia)"}, nom-pl-c: {en: "k and ch become c and s before -i (žiak, žiaci)"}, ins-pl-ami: {en: "-ami for a noun in -o (dedko, dedkami)"}}
+- id: 'rule:sk-noun-dub'
+  name: {en: "the endings of masculine things"}
+  branches: {ins-pl-ami: {en: "-ami after m or a fleeting vowel (dom, domami)"}, gen-u: {en: "the genitive in -u (dom, domu)"}, loc-u: {en: "the locative in -u after k, g, h (vlak, vo vlaku)"}, loc-i: {en: "the locative in -i (hotel, v hoteli)"}, stroj: {en: "a thing in -r or -l that declines as stroj (január, v januári)"}}
+- id: 'rule:sk-fleeting'
+  name: {en: "a fleeting e or o"}
+  branches: {drop: {en: "it drops before an ending (otec, otca; deň, dňa)"}}
+- id: 'rule:sk-shortening'
+  name: {en: "a long vowel shortened before an ending"}
+  branches: {o: {en: "ô becomes o (stôl, stola)"}, a: {en: "á becomes a (rád, rada)"}, ie: {en: "ie becomes e (chlieb, chleba)"}}
+- id: 'rule:sk-pronominal'
+  name: {en: "the stems of the pronouns"}
+  branches: {ten: {en: "ten's -en gives way to the ending (ten, toho)"}, kto: {en: "kto's -to gives way to the ending (kto, koho)"}, co: {en: "čo's -o gives way to the ending (čo, čoho)"}, short: {en: "môj's ô and náš's á are short before a vowel (moja, naša)"}, fleeting: {en: "jeden's e and všetok's o drop before an ending (jedna, všetka)"}, nom-pl-c: {en: "k becomes c before the men's -i (všetci)"}}
+- id: 'rule:sk-soft'
+  name: {en: "soft endings after i and j"}
+  branches: {ia: {en: "-ia- is -á- after i (televízia, televíziám)"}, j: {en: "the i of -ia drops after j (stáť, stoja)"}}
+- id: 'rule:sk-comparative'
+  name: {en: "the comparative"}
+  branches: {k: {en: "-ký, -oký, -eký lose their k (sladký, sladší)"}, ejsi: {en: "-ejší after a cluster or a long syllable (lacný, lacnejší)"}}
+- id: 'rule:sk-past'
+  name: {en: "the past (the -l form)"}
+  branches: {nu: {en: "-nu- drops after a consonant (stretnúť, stretol)"}, iel: {en: "-iel after ísť's š (išiel)"}, ol: {en: "-o- comes before -l after a consonant (môcť, mohol)"}, ie-e: {en: "the ie of -ieť is e (vidieť, videl)"}}
+- id: 'rule:sk-imperative'
+  name: {en: "the command"}
+  branches: {i: {en: "-i after a cluster (zapnúť, zapni)"}}
+- id: 'rule:sk-rhythmic'
+  name: {en: "the rhythmic rule"}
+  branches: {long: {en: "an ending's long vowel is short after a long syllable (krásna, čítam)"}, diphthong: {en: "an ending's ia, ie, iu is a, e, u after a long syllable (práca, kaviarne)"}}
+- id: 'rule:sk-present-chytat'
+  name: {en: "the present of verbs like chytať"}
+  branches: {soft: {en: "á is ia after a soft consonant (vracať, vraciam)"}}
 # Rules in a lexicon (docs/rules-design.md; docs/rules/sk.md): sk's rewrite rules. sk merges lexemes (ADR 0158,
 # 2026-11-29): what its realisation rules added by feature value, one rule a paradigm of Mistrík's, is the affix lexemes'
 # own forms now (lexemes.yaml: a case and number's ending, by declension; the present's person endings, by paradigm; the
@@ -259,9 +313,9 @@ phonology:
 - {id: 'rule:sk-present-cesat', branch: alternation, when: {class: cesat, feats: {Mood: 'Ind,Imp'}}, find: '{CS}', before: [+, '#'], map: {s: š, z: ž, k: č, h: ž, c: č}}  # češ-e-m (Mistrík p. 81)
 - {id: 'rule:sk-present-niest', branch: root, when: {class: niest, feats: {Mood: 'Ind,Imp'}}, find: ie, after: '{C}', before: ['{C}+', '{C}#'], to: e}  # nes-ie, viez-ť: vez-ie (Mistrík p. 80)
 # A noun's or an adjective's lemma ending gives way to its cell's (žen+a+y: žen+y).
-- {id: 'rule:sk-ending', when: {endsIn: +ie}, find: +ie+, to: +}
-- {id: 'rule:sk-ending', when: {endsIn: +um}, find: +um+, to: +}
-- {id: 'rule:sk-ending', when: {endsIn: '+{V}'}, find: '+{V}+', to: +}
+- {id: 'rule:sk-ending', branch: lemma, when: {endsIn: +ie}, find: +ie+, to: +}
+- {id: 'rule:sk-ending', branch: lemma, when: {endsIn: +um}, find: +um+, to: +}
+- {id: 'rule:sk-ending', branch: lemma, when: {endsIn: '+{V}'}, find: '+{V}+', to: +}
 # The genitive plural with no ending (Mistrík p. 35-38, 42-44): the lemma's ending goes; a vowel is put into a cluster
 # that cannot end a word, or else the last syllable is lengthened.
 - {id: 'rule:sk-genitive-plural', branch: zero, when: {feats: {Case: Gen, Number: Plur}, own: {Gender: Fem}, endsIn: '+[aey]'}, find: '+[aey]', at: end, to: ''}
@@ -306,10 +360,10 @@ phonology:
 - {id: 'rule:sk-noun-dub', branch: stroj, when: {class: stroj, feats: {Case: Loc, Number: Sing}}, find: +e, at: end, to: +i}  # v januári (p. 32)
 - {id: 'rule:sk-noun-dub', branch: stroj, when: {class: stroj, feats: {Case: 'Nom,Acc', Number: Plur}}, find: +y, at: end, to: +e}
 # A noun's fleeting vowel and shortened stem (Mistrík p. 29, 31, 33, 39).
-- {id: 'rule:sk-fleeting', when: {class: fleeting}, find: '[eo]', after: '{C}', before: '{C}+{V}', to: ''}  # otca, lístka, dňa, kaviarne
-- {id: 'rule:sk-shortening', when: {class: shortening}, find: ô, before: '{C}+', to: o}  # stola
-- {id: 'rule:sk-shortening', when: {class: shortening}, find: á, before: '{C}+', to: a}  # rada (rád)
-- {id: 'rule:sk-shortening', when: {class: shortening}, find: i, before: 'e{C}+', to: ''}  # chleba
+- {id: 'rule:sk-fleeting', branch: drop, when: {class: fleeting}, find: '[eo]', after: '{C}', before: '{C}+{V}', to: ''}  # otca, lístka, dňa, kaviarne
+- {id: 'rule:sk-shortening', branch: o, when: {class: shortening}, find: ô, before: '{C}+', to: o}  # stola
+- {id: 'rule:sk-shortening', branch: a, when: {class: shortening}, find: á, before: '{C}+', to: a}  # rada (rád)
+- {id: 'rule:sk-shortening', branch: ie, when: {class: shortening}, find: i, before: 'e{C}+', to: ''}  # chleba
 # The pronominal declensions (Mistrík p. 58-62): ten's en gives way to an ending (t+oho); môj's and náš's long vowel is
 # short before an ending that begins with a vowel (mojom, našom; môjho, nášmu keep it), á not before the instrumental's
 # -ím (naším, p. 60; mojím, p. 58); jeden's and všetok's e or o drops before an ending, and všetok's k is c before the
