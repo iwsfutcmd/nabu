@@ -86,7 +86,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela quiere ir a Matanzas, y quiere que yo vaya con ella.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 5}, {surface: y, lexeme: y}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: vaya, lexemes: [{lexeme: ir, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 11, head: 12, rel: case}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}, n: 12}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 5}, {surface: y, lexeme: y}, {surface: quiere, lexemes: [{lexeme: querer, base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: vaya, lexemes: [{lexeme: ir, base: true, n: 10}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 11, head: 12, rel: case}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}, n: 12, head: 10, rel: obl}]
       reverse: (Abuela|La abuela|Mi abuela) quiere ir a Matanzas y [ella] quiere que [yo] vaya con ella
   translations:
     en: |-
@@ -147,7 +147,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Espero que sepas cocinar el congrí como yo.
-      tokens: [{surface: Espero, lexemes: [{lexeme: esperar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: sepas, lexemes: [{lexeme: saber, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: cocinar, lexemes: [{lexeme: cocinar, base: true}, {lexeme: inf}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true, n: 6}, {lexeme: sg}]}, {surface: como, lexeme: como.like}, {surface: yo, lexeme: yo}]
+      tokens: [{surface: Espero, lexemes: [{lexeme: esperar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: sepas, lexemes: [{lexeme: saber, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: cocinar, lexemes: [{lexeme: cocinar, base: true, n: 4}, {lexeme: inf}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true, n: 6}, {lexeme: sg}]}, {surface: como, lexeme: como.like, n: 7, head: 8, rel: case}, {surface: yo, lexeme: yo, n: 8, head: 4, rel: obl}]
       reverse: |-
         [Yo] espero que sepas (cocinar|hacer) el congrí como yo
         Ojalá que sepas cocinar el congrí como yo
@@ -201,7 +201,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Quiero que me digas la verdad: ¿tú tienes novia?'
-      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: me, lexeme: me}, {surface: digas, lexemes: [{lexeme: decir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: verdad, lexemes: [{lexeme: verdad, base: true, n: 6}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: novia, lexemes: [{lexeme: novio, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: me, lexeme: me}, {surface: digas, lexemes: [{lexeme: decir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: verdad, lexemes: [{lexeme: verdad, base: true, n: 6}, {lexeme: sg}]}, {surface: tú, lexeme: tú, n: 7, head: 8, rel: nsubj}, {surface: tienes, lexemes: [{lexeme: tener, base: true, n: 8}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: novia, lexemes: [{lexeme: novio, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] quiero que me digas la verdad (tú tienes novia|tienes [tú] novia)'
   translations:
     en: 'I want you to tell me the truth: (do you have|have you got) a girlfriend?'
@@ -212,7 +212,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No quiero que te cases muy joven, como yo.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: te, lexeme: te}, {surface: cases, lexemes: [{lexeme: casarse, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: muy, lexeme: muy}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: como, lexeme: como.like}, {surface: yo, lexeme: yo}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: te, lexeme: te}, {surface: cases, lexemes: [{lexeme: casarse, base: true, n: 5}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: muy, lexeme: muy}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: como, lexeme: como.like, n: 8, head: 9, rel: case}, {surface: yo, lexeme: yo, n: 9, head: 5, rel: obl}]
       reverse: '[Yo] no quiero que te cases muy joven como yo'
   translations:
     en: |-
@@ -295,7 +295,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo quiere que yo sea mecánico como él, pero yo quiero estudiar.
-      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: sea, lexemes: [{lexeme: ser, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: mecánico, lexemes: [{lexeme: mecánico, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: como, lexeme: como.like}, {surface: él, lexeme: él}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: estudiar, lexemes: [{lexeme: estudiar, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo, n: 4, head: 5, rel: nsubj}, {surface: sea, lexemes: [{lexeme: ser, base: true, n: 5}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: mecánico, lexemes: [{lexeme: mecánico, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: como, lexeme: como.like, n: 7, head: 8, rel: case}, {surface: él, lexeme: él, n: 8, head: 5, rel: obl}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo, n: 10, head: 11, rel: nsubj}, {surface: quiero, lexemes: [{lexeme: querer, base: true, n: 11}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: estudiar, lexemes: [{lexeme: estudiar, base: true}, {lexeme: inf}]}]
       reverse: (Abuelo|El abuelo|Mi abuelo) quiere que [yo] sea mecánico como él pero [yo] quiero estudiar
   translations:
     en: (Grandpa|Grandfather|Abuelo|My grandpa|My grandfather) wants me to be a mechanic like him, but I want to study.
@@ -306,7 +306,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo quiere que yo sea mecánica como él, pero yo quiero estudiar.
-      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: sea, lexemes: [{lexeme: ser, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: mecánica, lexemes: [{lexeme: mecánico, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: como, lexeme: como.like}, {surface: él, lexeme: él}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: estudiar, lexemes: [{lexeme: estudiar, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo, n: 4, head: 5, rel: nsubj}, {surface: sea, lexemes: [{lexeme: ser, base: true, n: 5}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: mecánica, lexemes: [{lexeme: mecánico, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: como, lexeme: como.like, n: 7, head: 8, rel: case}, {surface: él, lexeme: él, n: 8, head: 5, rel: obl}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo, n: 10, head: 11, rel: nsubj}, {surface: quiero, lexemes: [{lexeme: querer, base: true, n: 11}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: estudiar, lexemes: [{lexeme: estudiar, base: true}, {lexeme: inf}]}]
       reverse: (Abuelo|El abuelo|Mi abuelo) quiere que [yo] sea mecánica como él pero [yo] quiero estudiar
   translations:
     en: (Grandpa|Grandfather|Abuelo|My grandpa|My grandfather) wants me to be a mechanic like him, but I want to study.

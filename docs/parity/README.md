@@ -317,6 +317,7 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
+
 **R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
 - The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
 - Some short atoms were no atoms: an invariable word (`requires: []`: आजारी, नको) was asked in its category's cells
@@ -351,6 +352,18 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - A pronoun subject is not dropped before the clitics mi, ti, ho or past som either, but notBefore cannot see those
   yet: left open (#251).
 
+**P, mr (#80, 2026-12-18).** The phrase: subjects mark person and number (nouns gender too); a past verb with an object
+agrees with the object (`Subcat: Tran`, a lexical feature stored on 16 verbs, in `has`); adjectives and possessives agree.
+- A role with marking and non-marking alternatives (mr's subject of a past transitive, which marks nothing) cycled in core:
+  a non-marking host read the head's phrase, which waits on what the word marks. `hostFor` now reads every host off the
+  head as written once any of the relation's hosts marks (phrase.ts, general; every other course's vectors unchanged).
+- `has: {Mood: Imp}` on an alternative makes a past verb *wait* (it has no Mood), and a wait beats a refusal: give each
+  verb form an alternative that takes it, or the merge reports `incomplete Mood`.
+- `drop: true` dropped demonstratives and nouns' subjects too (124 variants like राहुल आहे.): `drop: {where: {PronType:
+  Prs}}` keeps only personal pronouns' (124 → 0 errors after `nabu variants --write`).
+- A pronoun marks no gender: मी and तू have none (the `persons` tag says it), so marking it clashed with the verb's zero.
+- 25 subjects before two verbs settled by a script stating `n`/`head`/`rel` to the first verb; the head's `n` too.
+
 **R, es (#47, 2026-12-18).** Short atoms 19 / 21 → 6 / 6; rules 0 → 17 named, unbranched 8 → 0. Half a day.
 - The gate builder writes lesson lines too: give each spec line a `unit:` (an atom no lesson writes yet is then only
   a warning), write, then drop `gate: true` on the lines written. A word new to a track is refused as untaught until a
@@ -376,6 +389,44 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - Read every form: the rules still give some wrong (listed in docs/rules/hbo.md); such a line is dropped, never the
   rule bent. Most of what is left is one word by nature (מָה, הִנֵּה, אֶת's and מִן's own allomorphs, the qere, the
   pausal forms) or a suffix allomorph whose second host the course has not taught.
+
+**R, grc (#58, 2026-12-18).** Atoms on fewer than two lesson words 27 → 0 (class-chosen 149 → 134); rules 0 → 22
+named, unbranched 5 → 0. About three hours.
+- The builder writes lesson lines as well as gates (a `unit:` on each line; seed a new word as taught at the unit's
+  last lesson), but grc needs a pass after it: it writes no grave (ὁ πατὴρ κελεύει), no enclitic accent
+  (σοφώτερός ἐστι) and no Attic reading on a form the course never wrote (the attic scheme has no `spell`, so
+  `nabu readings` cannot fill them). Re-dump each new sentence with `nabu.yamlio` (tokens as `Flow`), not the file.
+- A one-host atom takes a new word, introduced in a form that does not write it, so the atom is `paired` and its
+  gate keeps a host. Put the new words on a lesson of their own, not on the unit's last.
+- `askable` can name a word that never writes the step: πατέρα takes `grc-accent|e-grade` without moving the accent,
+  so core records no step; μητέρα moves it.
+- After the new lines the build warned of a regularised cell spelled outside the exemplars (ὡράσαμεν,
+  `form.spelling-script`): ὡ is an Attic letter, so the profile's `exemplarsExtra` takes it (REVIEW).
+
+**P, grc (#59, 2026-12-18).** About two hours. phrase no → yes (agrees, as, drop, marks, realises, unmarked); unsettled
+0; 93 vectors (`scripts/grc-phrases.ts`).
+- A preposition storing its `Case` became a nominal to the stem rules (πρός read as an o-stem, πρ): a class
+  `preposition` and `notClass` on the stem rules keep them off it.
+- A neuter's dir.sg (Acc,Nom,Voc) failed a subject's `as: {Case: Nom}`: core `fitsGiven` now lets a lexeme's
+  multi-value fit any of its values, as a base's did. `drop.where` may be a multi-value (`Person: '1,2'`) and reads the
+  base's own values (a pronoun's Person).
+- `nabu variants --write` dropped ἐγώ before μέν and σύ before δέ, leaving the particle first: a lexeme may be
+  `postpositive` (lexicon schema), and a variant never leaves out the word one leans on. Check every added variant.
+- `findHeads` skips a word whose own lexemes bring a marked feature (nom.sg brings Number), so grc's noun subjects are
+  never found; only pronouns are. Making nouns searchable (only words of a marking host's part of speech count as
+  "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left (#249).
+
+**P, es (#48, 2026-12-18).** A subject marks its verb's person and number (PRON drops; NOUN and PROPN do not); DET and
+ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `scripts/es-phrases.ts`; 58 variants
+written; unsettled 50 → 0.
+- Storing Person on the pronouns broke a story gap's form signature (`story.distractor-form`): state the pronoun's
+  Person in `lexical` (`PRON: [Person]`) and choose a gap whose options share a part of speech.
+- Core's `drop` now keeps a pronoun with words of its own (yo mismo): a general guard, in every language.
+- Not every wrong drop is a missing guard: state the clitic before a finite verb (`expl:pv`) and a pronoun after
+  comparative como or a preposition (`obl`, with its `case`) on its tokens. Read every variant before `--write`.
+- An `or` host inherits `at` from the first: a role whose alternatives stand on different sides states no side.
+- Unsettled subjects of two clauses: a throwaway script stated each on the nearest verb, its clause's; read the ones
+  in subordinate clauses and after prepositions by hand (4 of 50 were wrong).
 
 ## 6. Landing
 

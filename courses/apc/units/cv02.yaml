@@ -45,6 +45,7 @@ nodes:
   - lexeme:3asha
   - lexeme:jeye
   - lexeme:sa7n
+  - lexeme:7att
 - id: apc.cv02.story
   kind: story
 sentences:
@@ -523,6 +524,59 @@ sentences:
       The dish is really big!
   provenance:
     author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.25
+  node: apc.cv02.meals
+  forms:
+    apc-Arab/standard:
+      text: بدّي آكل.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: آكل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}]
+      reverse: '[أنا] بدّي آكل'
+    apc-Latn/arabizi:
+      text: baddi ekol.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ekol, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}]
+      reverse: '[ana] baddi ekol'
+  translations:
+    en: I want to eat.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv02.26
+  node: apc.cv02.meals
+  forms:
+    apc-Arab/standard:
+      text: هي أكلت.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: أكلت, lexemes: [{lexeme: akal, surface: أكل, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: أَكْلِت}]
+      reverse: '[هي] أكلت'
+    apc-Latn/arabizi:
+      text: hiyye aklet.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: aklet, lexemes: [{lexeme: akal, surface: akle, base: true}, {lexeme: perf-3fs, surface: t}]}]
+      reverse: '[hiyye] aklet'
+  translations:
+    en: She ate.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv02.27
+  node: apc.cv02.meals
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: حطلي مي.
+      tokens: [{surface: حطلي, lexemes: [{lexeme: 7att, surface: حط, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}], vocalized: حِطِّلّي}, {surface: مي, lexemes: [{lexeme: may,
+              base: true}, {lexeme: sg}]}]
+      reverse: حطلي مي
+    apc-Latn/arabizi:
+      text: 7ettelli may.
+      tokens: [{surface: 7ettelli, lexemes: [{lexeme: 7att, surface: 7ette, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: lli}]}, {surface: may, lexemes: [{lexeme: may, base: true},
+            {lexeme: sg}]}]
+      reverse: 7ettelli may
+  translations:
+    en: (Pour|Put) me some water.
+  provenance:
+    author: llm:claude@apc-atoms-v1
     status: draft
 stories:
 - id: apc.story.cv02

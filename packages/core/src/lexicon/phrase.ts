@@ -213,6 +213,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       if (all.length === 0) return err({ kind: "word", n: word.n, error: { kind: "attach", lexeme: base.value.id, rel: word.rel ?? "" } });
       const side = words.indexOf(word) < words.indexOf(head) ? "before" : "after";
       const judged: { readonly host: Host; readonly kind: string; readonly error?: RealiseError; readonly waits?: readonly string[] }[] = [];
+      // A word some host of whose relation marks its head reads every host of it off the head as written: the head's
+      // phrase waits on what this word marks (mr's subject of a past verb with an object, which marks nothing there).
+      const marksAny = all.some((h) => h.conditions.marks !== undefined);
       for (const host of all) {
         if (host.conditions.at !== undefined && host.conditions.at !== side) {
           judged.push({ host, kind: "refuses", error: { kind: "attach", lexeme: base.value.id, at: host.conditions.at } });
@@ -221,7 +224,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         const others: Record<string, string> = {};
         for (const f of mentioned(host.conditions)) {
           // A host the word marks is read as written: what it marks would change what its conditions read.
-          if (host.conditions.marks !== undefined) {
+          if (marksAny) {
             const v = written(head)[f];
             if (v !== undefined) others[f] = v;
             continue;
@@ -379,8 +382,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       for (const [f, v] of Object.entries(l?.realises ?? {})) if (!targets.has(f) && given[f] === undefined) given[f] = { value: v, by: l?.id ?? w.lexeme };
     }
     const headId = word.head === undefined ? "" : (baseOf(byN.get(word.head) as PhraseWord)?.lexeme ?? "");
-    // A value its base stores may be several (UD's multi-value: bar's in and af govern Acc,Dat): it fits any of them.
-    const fitsGiven = (g: { value: string; by: string }, value: string): boolean => g.value === value || (g.by === baseEntry.id && g.value.split(",").includes(value));
+    // A value its base stores may be several (UD's multi-value: bar's in and af govern Acc,Dat): it fits any of them. So
+    // may one a lexeme brings (a syncretic ending: grc's neuter dir.sg, Acc,Nom,Voc, is a subject's nominative too).
+    const fitsGiven = (g: { value: string; by: string }, value: string): boolean => g.value === value || g.value.split(",").includes(value);
     for (const d of agrees) {
       const g = given[d.feature];
       if (g !== undefined && !fitsGiven(g, d.value)) return err({ kind: "word", n, error: { kind: "twice", feature: d.feature, lexemes: [g.by, lexemeId(headId)] } });
@@ -858,9 +862,11 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     if (word?.head === undefined || entry === undefined || on === undefined || r.host === undefined) continue;
     const c = r.host === 0 ? on : on.or?.[r.host - 1];
     if (c?.marks === undefined) continue;
-    const values: Record<string, string> = { ...(r.realisation.feats ?? {}) };
+    // The word's values: its base's own (a personal pronoun's person), its cell's, and its phrase's.
+    const values: Record<string, string> = { ...(lang.own.get(entry.id) ?? entry.feats ?? {}), ...(r.realisation.feats ?? {}) };
     for (const d of r.phrase) values[d.feature] = d.value;
-    const fits = (where: UdFeatures | undefined): boolean => Object.entries(where ?? {}).every(([f, v]) => values[f] === v);
+    // A value of `where` may be several (UD's multi-value, grc's Person: '1,2'): the word has one of them.
+    const fits = (where: UdFeatures | undefined): boolean => Object.entries(where ?? {}).every(([f, v]) => values[f] === v || v.split(",").includes(values[f] ?? ""));
     const leaves = (c.unmarked ?? []).filter((u) => fits(u.where));
     // Said in the same speech levels too (a lexeme's own `scope`, ADR 0175): jv panjenengané is ngoko's, panjenenganipun
     // krama's, the same pronoun otherwise.
@@ -873,16 +879,18 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     // Left out anywhere, or only where the word has the values of `where` and stands on the side `at` of its host (bar:
     // du and es after their verb; never i or er, never a du before its verb, which is topic drop).
     const side = words.findIndex((w) => w.n === r.n) < words.findIndex((w) => w.n === word.head) ? "before" : "after";
-    // Never a word another word depends on: its dependent would be left with nothing (sk: ani ja, i ja, a focus
-    // particle on a stressed subject; ani nechcem means "I do not even want").
+    // Never a word with words of its own (es yo mismo, nosotros dos; sk ani ja, i ja, a focus particle on a stressed
+    // subject): leaving it out would strand them.
     const governs = words.some((w) => w.head === r.n);
+    // Never a word a postpositive leans on (grc ἐγὼ μὲν …, σὺ δὲ …: μέν and δέ never stand first in their clause).
+    const after = words[words.findIndex((w) => w.n === r.n) + 1];
+    const leanedOn = after !== undefined && after.lexemes.some((l) => lang.lexemes.get(lexemeId(l.lexeme))?.postpositive === true);
     // Never before a word with all of one of `notBefore`'s values (sk: the reflexive sa, si and the conditional's by
     // stand second; left first, they would open the clause).
-    const next = words[words.findIndex((w) => w.n === r.n) + 1];
-    const nextValues: Readonly<Record<string, string>> = (next === undefined ? undefined : made.value.find((w) => w.n === next.n)?.realisation.feats) ?? {};
+    const afterValues: Readonly<Record<string, string>> = (after === undefined ? undefined : made.value.find((w) => w.n === after.n)?.realisation.feats) ?? {};
     const notBefore = c.drop === undefined || c.drop === true ? undefined : c.drop.notBefore;
-    const blocked = notBefore !== undefined && notBefore.some((values) => Object.entries(values).every(([f, v]) => nextValues[f] === v));
-    if (!governs && !blocked && (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side)))) {
+    const blocked = notBefore !== undefined && notBefore.some((values) => Object.entries(values).every(([f, v]) => afterValues[f] === v));
+    if (!governs && !leanedOn && !blocked && (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side)))) {
       choices.push({ drop: true });
       for (const u of leaves) if (u.beside !== true) choices.push({ drop: true, leave: u.leave });
     }

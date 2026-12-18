@@ -404,3 +404,25 @@ def test_unwrite_keeps_a_file_s_final_newline(tmp_path: Path) -> None:
     taken = unwrite([unit], by_author("llm:test@gate-builder"))
     assert taken == {unit: ["s.u01.2"]}
     assert unit.read_text(encoding="utf-8") == "id: u01\nsentences:\n- id: s.u01.1\n  node: n1\n"
+
+
+def test_a_variant_spelling_follows_its_next_word_and_a_phrase_writes_one_word(
+    tmp_path: Path,
+) -> None:
+    """Issue #233, on sk (nothing written): z / zo is copied as the course writes it before a
+    word starting alike, else as core spells it (z obchodu, though the course first wrote zo
+    Žiliny); a phrase lexeme (sadnúť si) writes its one changed word, the reflexive its own."""
+    course = Path(__file__).parents[2] / "courses" / "sk"
+    spec = tmp_path / "spec.txt"
+    spec.write_text(
+        "track: main\nauthor: llm:test@gate-builder\n"
+        "ísť+pres+1sg z obchod+gen.sg . | I am coming from the shop.\n"
+        "ísť+pres+1sg z žilina+gen.sg . | I am coming from Žilina.\n"
+        "ona@Number=Sing+nom sadnúť-si+pst.f si.refl+dat . | She sat down.\n",
+        encoding="utf-8",
+    )
+    out = CliRunner().invoke(app, ["gates", "build", str(course), str(spec)])
+    assert out.exit_code == 0, out.output
+    assert "Idem z obchodu." in out.output
+    assert "Idem zo Žiliny." in out.output
+    assert "Ona sadla si." in out.output and "si si" not in out.output

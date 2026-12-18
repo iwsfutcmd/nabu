@@ -21470,7 +21470,8 @@
           "form": "مْ+نْ+رُوح",
           "steps": [
             {
-              "rule": "rule:apc-bn"
+              "rule": "rule:apc-bn",
+              "branch": "mn"
             },
             {
               "rule": "rule:apc-prefix-vowel",
@@ -21506,7 +21507,8 @@
           "form": "آ\u065c+كُل",
           "steps": [
             {
-              "rule": "rule:apc-madda"
+              "rule": "rule:apc-madda",
+              "branch": "madda"
             }
           ]
         }
@@ -21541,7 +21543,8 @@
           "form": "دِقُّ+و+لِي",
           "steps": [
             {
-              "rule": "rule:apc-silent-alef"
+              "rule": "rule:apc-silent-alef",
+              "branch": "dropped"
             }
           ]
         }
@@ -21779,7 +21782,8 @@
           "form": "كِ+نَّا",
           "steps": [
             {
-              "rule": "rule:apc-geminate"
+              "rule": "rule:apc-geminate",
+              "branch": "n"
             }
           ]
         }
@@ -29142,6 +29146,40 @@
         }
       },
       "note": "s.long.20: the course writes مرتين, marrten (Kline p. 134: marten); the doubling stays."
+    },
+    {
+      "id": "realise/apc/feminine-t/doubled-e",
+      "op": "realise-token",
+      "args": {
+        "lang": "apc",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:3amme",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "عَمّْتِ+ي",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:apc-feminine-t",
+              "branch": "doubled"
+            }
+          ]
+        }
+      },
+      "note": "s.num.33: 3ammti, my aunt; a doubled letter whose vowel is e keeps its doubling too (Kline p. 19-20, 152)."
     },
     {
       "id": "realise/apc/imperfect/doubled-a",
