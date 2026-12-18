@@ -134,6 +134,64 @@ labels:
 - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'the future, I: I will do (ἀκούσομαι, I will hear)'}}
 rules:
 - {id: 'rule:esti-moi', gloss: {en: 'ἔστι μοι + a noun: I have (word for word, there is to me)'}, was: 'construction:esti-moi'}
+# What a learner is shown for each rewrite and realisation rule (core gateNames), as chg's. Drafted 2026-12-18 (#58),
+# REVIEW: a rule's name says what it is for; a branch's says where it acts. CGCG sections as the rules' comments give.
+- id: 'rule:grc-accent'
+  name: {en: "where a word's accent falls"}
+  branches: {recessive: {en: "a verb: as far from the end as the last syllable allows (παιδεύω, ἐπαίδευον)"}, aorist-infinitive: {en: "the aorist infinitive in -σαι and -σθαι: on the next-to-last syllable (παιδεῦσαι)"}, second-aorist-infinitive: {en: "the thematic aorist infinitive: on its ending (λαβεῖν, εἰπεῖν)"}, participle-feminine: {en: "a feminine participle's genitive plural: on its ending"}, comparative: {en: "a comparative: as far from the end as it can (σοφώτερος)"}, vocative: {en: "a name in -ης called by name: as far from the end as it can (Σώκρατες)"}, mobile: {en: "a one-syllable stem's genitive and dative: on the ending (νυκτός, παισί)"}, e-grade: {en: "πατήρ, μήτηρ, θυγάτηρ outside the nominative singular: on the syllable before the ending (πατέρα)"}, syncopated: {en: "πατήρ, μήτηρ, θυγάτηρ in the genitive and dative singular: on the ending (πατρός)"}, genitive-dative: {en: "a word accented on its last syllable, in the genitive and dative: a circumflex there (θεοῦ, τιμῇ)"}, oxytone: {en: "a word accented on its last syllable: there in every case (ἀδελφός, ἀδελφόν)"}, persistent: {en: "a noun or adjective: where the lemma has it, as long as the ending allows (ἄνθρωπος, ἀνθρώπου)"}}
+- id: 'rule:grc-alpha'
+  name: {en: "the first declension's long α"}
+  branches: {pure: {en: "after ε, ι or ρ (χώρᾱ, χώρᾱς)"}}
+- id: 'rule:grc-attic-future'
+  name: {en: "the future of a verb in -ίζω"}
+  branches: {iz: {en: "a stem in ζ before the future's ε (νομίζω, νομιῶ)"}}
+- id: 'rule:grc-augment'
+  name: {en: "the past tenses' augment"}
+  branches: {syllabic: {en: "a verb beginning with a consonant (παιδεύω, ἐπαίδευον)"}, temporal: {en: "a verb beginning with a vowel or diphthong (ἀκούω, ἤκουον; οἰκέω, ᾤκουν)"}, elision: {en: "after a prefix ending in a vowel (καταβαίνω, κατέβην)"}}
+- id: 'rule:grc-comparative'
+  name: {en: "the comparative of an adjective in -ος"}
+  branches: {omega: {en: "after a short syllable (σοφός, σοφώτερος)"}}
+- id: 'rule:grc-contract-length'
+  name: {en: "a contract verb's stem in the future and aorist"}
+  branches: {long: {en: "before σ (ποιέω, ποιήσω; τῑμάω, τῑμήσω)"}}
+- id: 'rule:grc-contraction'
+  name: {en: "contraction: a stem's vowel meeting an ending's"}
+  branches: {a-ein: {en: "α before the infinitive's -ειν (ὁρᾶν)"}, a-o: {en: "α before ο, ου or ω (ὁρῶ, ὁρῶμεν)"}, a-ei: {en: "α before ει or ῃ (ὁρᾷς)"}, a-e: {en: "α before ε or η (ὁρᾶτε)"}, e-e: {en: "ε before ε or ει (ποιεῖτε, ποιεῖς)"}, e-o: {en: "ε before ο or ου (ποιοῦμεν)"}, e-long: {en: "ε before ω, η or ῃ (ποιῶ)"}, e-a: {en: "a σ-stem's ε before α (γένη)"}, e-i: {en: "a σ-stem's ε before ι (γένει)"}, eta: {en: "a root aorist's η in the subjunctive (βῶ, χαρῶ)"}}
+- id: 'rule:grc-final-stop'
+  name: {en: "a word's end when called by name"}
+  branches: {drop: {en: "a stem ending in a stop with no ending after it (παῖ)"}}
+- id: 'rule:grc-first-vocative'
+  name: {en: "the vocative of a masculine noun in -της"}
+  branches: {short-a: {en: "a noun in -της called by name (πολίτης, ὦ πολῖτα)"}}
+- id: 'rule:grc-liquid-aorist'
+  name: {en: "the aorist of a stem in λ, μ, ν or ρ"}
+  branches: {lengthening: {en: "its last ε before the stem's consonant (μένω, ἔμεινα)"}}
+- id: 'rule:grc-sigma'
+  name: {en: "a stem's last consonant before σ"}
+  branches: {dental: {en: "a dental: τ, δ, θ or ζ (ἐλπίς, ἐλπίσι)"}, labial: {en: "a labial: π, β or φ (πέμπω, πέμψω)"}, velar: {en: "a velar: κ, γ or χ (φύλαξ; ἄγω, ἄξω)"}, nasal: {en: "ν in a noun or adjective (δαίμοσι)"}}
+- id: 'rule:grc-third-stem'
+  name: {en: "a third-declension noun's stem"}
+  branches: {delta: {en: "a stem in δ before an ending (ἐλπίς, ἐλπίδος)"}, delta-nu: {en: "a stem in δ before the accusative's -ν (χάρις, χάριν)"}, kappa: {en: "a stem in κ before an ending (φύλαξ, φύλακος)"}, short: {en: "a stem in ν, outside the nominative (δαίμων, δαίμονος)"}, zero-grade: {en: "πατήρ, μήτηρ, θυγάτηρ in the genitive and dative singular (πατρός)"}, e-grade: {en: "πατήρ, μήτηρ, θυγάτηρ before another ending (πατέρα)"}, mat: {en: "a neuter in -μα before an ending (ὄνομα, ὀνόματος)"}, es: {en: "a neuter in -ος before an ending (γένος, γένους)"}}
+- id: 'rule:grc-verb'
+  name: {en: "a verb's stem"}
+- id: 'rule:grc-verb-middle'
+  name: {en: "the stem of a verb with middle endings"}
+- id: 'rule:grc-o-stem'
+  name: {en: "the stem of a noun or adjective in -ος"}
+- id: 'rule:grc-first'
+  name: {en: "the stem of a noun in -η or -ᾱ"}
+- id: 'rule:grc-first-short'
+  name: {en: "the stem of a noun in short -ᾰ"}
+- id: 'rule:grc-first-masculine'
+  name: {en: "the stem of a noun or adjective in -ης or -ᾱς"}
+- id: 'rule:grc-second-neuter'
+  name: {en: "the stem of a neuter in -ον"}
+- id: 'rule:grc-contracted'
+  name: {en: "the stem of a contracted adjective in -οῦς"}
+- id: 'rule:grc-third'
+  name: {en: "a third-declension noun's lemma"}
+- id: 'rule:grc-third-neuter'
+  name: {en: "a third-declension neuter's lemma"}
 # Rules in a lexicon (docs/rules-design.md; docs/rules/grc.md): what grc's lexical forms are, and the rules that realise
 # them, read by @nabu/core (`realise`, `spell`), never shipped. Every branch is REVIEW until the owner signs it off.
 # Sources: van Emde Boas et al., The Cambridge Grammar of Classical Greek (2019), by section (CGCG 4.3 is chapter 4,
@@ -298,12 +356,12 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:grc-sigma', branch: velar, find: '{VEL}+σ', to: '+ξ'}
 - {id: 'rule:grc-sigma', branch: nasal, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: 'ν+σ', to: '+σ'}
 # A contract stem's vowel is long before σ: ποιησ-, τιμησ- (CGCG 13.16, 15.16). Not written yet: ᾱ after ε, ι, ρ.
-- {id: 'rule:grc-contract-length', when: {pos: VERB, class: contract}, find: '{EA}*', before: '+σ', map: {ε: η, έ: η, ᾰ: η}}
+- {id: 'rule:grc-contract-length', branch: long, when: {pos: VERB, class: contract}, find: '{EA}*', before: '+σ', map: {ε: η, έ: η, ᾰ: η}}
 # ᾱ for η after ε, ι or ρ in a first-declension ending (CGCG 4.5, 4.9, 5.3).
-- {id: 'rule:grc-alpha', when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: '+η', after: '{ER}*', to: '+ᾱ'}
-- {id: 'rule:grc-alpha', when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: '+ῃ', after: '{ER}*', to: '+ᾳ'}
+- {id: 'rule:grc-alpha', branch: pure, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: '+η', after: '{ER}*', to: '+ᾱ'}
+- {id: 'rule:grc-alpha', branch: pure, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: '+ῃ', after: '{ER}*', to: '+ᾳ'}
 # A masculine in -της is called with -ᾰ (πολῖτᾰ: CGCG 4.12).
-- {id: 'rule:grc-first-vocative', when: {feats: {Case: Voc}, endsIn: 'τ{FA}*ς'}, find: '+η', at: end, to: '+ᾰ'}
+- {id: 'rule:grc-first-vocative', branch: short-a, when: {feats: {Case: Voc}, endsIn: 'τ{FA}*ς'}, find: '+η', at: end, to: '+ᾰ'}
 # -ώτερος after a short syllable (a short vowel and one consonant): σοφώτερος, but δεινότερος (CGCG 5.38).
 - {id: 'rule:grc-comparative', branch: omega, when: {feats: {Degree: Cmp}}, find: '+ο', after: '{SH}*{C}', before: 'τερ', to: '+ω'}
 # The accent (CGCG 24): a finite verb's is recessive (24.16-24.19), and so are comparatives (24.32); a noun's,
@@ -385,4 +443,4 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:grc-contraction', branch: eta, when: {class: root-aorist, feats: {Mood: Sub}}, find: 'η+ώ', to: '+ώ'}
 - {id: 'rule:grc-contraction', branch: eta, when: {class: root-aorist, feats: {Mood: Sub}}, find: 'η+[ωῃη]', to: '+[ωῃη]'}
 # A word ends in no stop but κ (ἐκ, οὐκ): a stem's last stop goes where nothing follows it (παῖ, ἐλπί: CGCG 1.73, 4.44).
-- {id: 'rule:grc-final-stop', when: {feats: {Case: Voc}}, find: '{STOP}', at: end, to: ''}
+- {id: 'rule:grc-final-stop', branch: drop, when: {feats: {Case: Voc}}, find: '{STOP}', at: end, to: ''}
