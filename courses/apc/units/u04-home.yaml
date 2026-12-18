@@ -97,11 +97,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: بيروت حلوة.
-      tokens: [{surface: بيروت, lexeme: beirut, n: 1}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 2, head: 1, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: بيروت, lexeme: beirut, n: 1, head: 2, rel: nsubj}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: fs}]}]
       reverse: بيروت حلوة
     apc-Latn/arabizi:
       text: Beirut 7elwe.
-      tokens: [{surface: Beirut, lexeme: beirut, n: 1}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true, n: 2, head: 1, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: Beirut, lexeme: beirut, n: 1, head: 2, rel: nsubj}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: fs}]}]
       reverse: (Beirut|Bayrut|Beyrouth) (7elwe|7ilwe|helwe|7elwi)
   translations:
     en: |-
@@ -125,11 +125,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: لبنان حلو.
-      tokens: [{surface: لبنان, lexeme: lebnen, n: 1}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: لبنان, lexeme: lebnen, n: 1, head: 2, rel: nsubj}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: ms}]}]
       reverse: لبنان حلو
     apc-Latn/arabizi:
       text: Lebnen 7elo.
-      tokens: [{surface: Lebnen, lexeme: lebnen, n: 1}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: Lebnen, lexeme: lebnen, n: 1, head: 2, rel: nsubj}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: ms}]}]
       reverse: (Lebnen|Lebnan|Libnan) (7elo|7ilo|helo|7elu)
   translations:
     en: |-
@@ -332,11 +332,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البيت قريب.
-      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 2}, {lexeme: sg}]}, {surface: قريب, lexemes: [{lexeme: 2arib, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: قريب, lexemes: [{lexeme: 2arib, base: true, n: 3}, {lexeme: ms}]}]
       reverse: البيت قريب
     apc-Latn/arabizi:
       text: el bet 2arib.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bet, lexemes: [{lexeme: bet, base: true, n: 2}, {lexeme: sg}]}, {surface: 2arib, lexemes: [{lexeme: 2arib, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bet, lexemes: [{lexeme: bet, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: 2arib, lexemes: [{lexeme: 2arib, base: true, n: 3}, {lexeme: ms}]}]
       reverse: (el|l|il) (bet|beit|bayt) (2arib|arib|2rib|2areeb|areeb)
   translations:
     en: The house is (close|near|nearby|close by).
@@ -345,11 +345,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: المدرسة بعيدة؟
-      tokens: [{surface: المدرسة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: madrase, surface: مدرسة, base: true, n: 2}, {lexeme: sg}]}, {surface: بعيدة, lexemes: [{lexeme: b3id, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: المدرسة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: madrase, surface: مدرسة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: بعيدة, lexemes: [{lexeme: b3id, base: true, n: 3}, {lexeme: fs}]}]
       reverse: المدرسة بعيدة
     apc-Latn/arabizi:
       text: el madrase b3ide?
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: madrase, lexemes: [{lexeme: madrase, base: true, n: 2}, {lexeme: sg}]}, {surface: b3ide, lexemes: [{lexeme: b3id, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: madrase, lexemes: [{lexeme: madrase, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: b3ide, lexemes: [{lexeme: b3id, base: true, n: 3}, {lexeme: fs}]}]
       reverse: (el|l|il) (madrase|madrasi|madrasse) (b3ide|ba3ide|b3eede)
   translations:
     en: |-
@@ -522,11 +522,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الصالون حلو.
-      tokens: [{surface: الصالون, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: salon, surface: صالون, base: true, n: 2}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: الصالون, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: salon, surface: صالون, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: ms}]}]
       reverse: الصالون حلو
     apc-Latn/arabizi:
       text: el salon 7elo.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: salon, lexemes: [{lexeme: salon, base: true, n: 2}, {lexeme: sg}]}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: salon, lexemes: [{lexeme: salon, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: ms}]}]
       reverse: (el|l|il) (salon|salone) (7elo|7ilo|helo|7elu)
   translations:
     en: The (living room|sitting room|lounge) is (nice|pretty|lovely|beautiful).

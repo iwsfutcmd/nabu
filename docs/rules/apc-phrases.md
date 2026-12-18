@@ -1,0 +1,138 @@
+# apc phrases: agreement across words (generated)
+Written by packages/core/scripts/apc-phrases.ts from lexicons/apc and profiles/apc-Arab.standard.yaml: never by hand.
+Merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`). One merge: a word
+merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
+`phrase`. A subject (`nsubj`) has its person, gender and number marked on its verb (`marks`): the verb takes them, by
+`mergeFor`, in place of the person lexemes it was given (Kline 2022, p. 26, 60, 95-104). A participle or an adjective that is
+its predicate takes its gender and number alone: it says no person. A subject may stand before or after its verb. A noun or a
+name heads a third person's phrase (`realises: {Person: '3'}`). Every form is REVIEW.
+
+An adjective (`amod`) follows its noun and shares its gender and number (`agrees`). An owner (`nmod:poss`) follows the
+noun it owns, which takes no article (the construct: bet Rami); a pronoun owner is a suffix (poss-1sg …), which brings
+`Person[psor]`, `Number[psor]` and `Gender[psor]` onto its noun, never the noun's own person (ADR 0166). The object
+suffixes bring `Person[obj]` and the rest likewise.
+
+Not stated yet (REVIEW): an attributive adjective after a definite noun takes the article too (el bet el kbir), a predicate
+does not (el bet kbir); with no definiteness value, a predicate after a definite noun is found as an attribute (the
+agreement is the same), and the course states such subjects on their tokens. A plural that names no person may take a
+feminine singular verb or adjective (deflected agreement); the phrase states only the plural.
+
+To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
+shorthand into its address: `#/apc/apc-Arab/standard/phrases/w=ana>2:nsubj *ra7,perf-3ms` (words apart by spaces, each
+its lexemes apart by commas, the base marked *, then `>head:rel`).
+
+## ra7, he went: the past's person endings
+
+| subject | | the phrase | the head |
+|---|---|---|---|
+| ana | I | <bdi lang="apc-Arab" dir="rtl">أنا رحت</bdi> | **ra7** + perf-1sg (in place of perf-3ms) |
+| enta | you (a man) | <bdi lang="apc-Arab" dir="rtl">إنت رحت</bdi> | **ra7** + perf-2ms (in place of perf-3ms) |
+| enti | you (a woman) | <bdi lang="apc-Arab" dir="rtl">إنتي رحتي</bdi> | **ra7** + perf-2fs (in place of perf-3ms) |
+| huwwe | he | <bdi lang="apc-Arab" dir="rtl">هو راح</bdi> | **ra7** + perf-3ms |
+| hiyye | she | <bdi lang="apc-Arab" dir="rtl">هي راحت</bdi> | **ra7** + perf-3fs (in place of perf-3ms) |
+| nehna | we | <bdi lang="apc-Arab" dir="rtl">نحنا رحنا</bdi> | **ra7** + perf-1pl (in place of perf-3ms) |
+| ento | you (several) | <bdi lang="apc-Arab" dir="rtl">إنتو رحتوا</bdi> | **ra7** + perf-2pl (in place of perf-3ms) |
+| henne | they | <bdi lang="apc-Arab" dir="rtl">هن راحوا</bdi> | **ra7** + perf-3pl (in place of perf-3ms) |
+| ebn | the son | <bdi lang="apc-Arab" dir="rtl">إبن راح</bdi> | **ra7** + perf-3ms |
+| bent | the daughter | <bdi lang="apc-Arab" dir="rtl">بنت راحت</bdi> | **ra7** + perf-3fs (in place of perf-3ms) |
+| wlad | the children | <bdi lang="apc-Arab" dir="rtl">ولاد راحوا</bdi> | **ra7** + perf-3pl (in place of perf-3ms) |
+| rami | Rami | <bdi lang="apc-Arab" dir="rtl">رامي راح</bdi> | **ra7** + perf-3ms |
+
+## byru7, he goes: the present's prefixes and endings
+
+| subject | | the phrase | the head |
+|---|---|---|---|
+| ana | I | <bdi lang="apc-Arab" dir="rtl">أنا بروح</bdi> | ind + impf-1sg + **ra7** (in place of impf-3, ms.verb) |
+| enta | you (a man) | <bdi lang="apc-Arab" dir="rtl">إنت بتروح</bdi> | ind + impf-2 + **ra7** + ms.verb (in place of impf-3) |
+| enti | you (a woman) | <bdi lang="apc-Arab" dir="rtl">إنتي بتروحي</bdi> | ind + impf-2 + **ra7** + fs.verb (in place of impf-3, ms.verb) |
+| huwwe | he | <bdi lang="apc-Arab" dir="rtl">هو بيروح</bdi> | ind + impf-3 + **ra7** + ms.verb |
+| hiyye | she | <bdi lang="apc-Arab" dir="rtl">هي بتروح</bdi> | ind + impf-3fs + **ra7** (in place of impf-3, ms.verb) |
+| nehna | we | <bdi lang="apc-Arab" dir="rtl">نحنا منروح</bdi> | ind + impf-1pl + **ra7** (in place of impf-3, ms.verb) |
+| ento | you (several) | <bdi lang="apc-Arab" dir="rtl">إنتو بتروحوا</bdi> | ind + impf-2 + **ra7** + pl.verb (in place of impf-3, ms.verb) |
+| henne | they | <bdi lang="apc-Arab" dir="rtl">هن بيروحوا</bdi> | ind + impf-3 + **ra7** + pl.verb (in place of ms.verb) |
+| ebn | the son | <bdi lang="apc-Arab" dir="rtl">إبن بيروح</bdi> | ind + impf-3 + **ra7** + ms.verb |
+| bent | the daughter | <bdi lang="apc-Arab" dir="rtl">بنت بتروح</bdi> | ind + impf-3fs + **ra7** (in place of impf-3, ms.verb) |
+| wlad | the children | <bdi lang="apc-Arab" dir="rtl">ولاد بيروحوا</bdi> | ind + impf-3 + **ra7** + pl.verb (in place of ms.verb) |
+| rami | Rami | <bdi lang="apc-Arab" dir="rtl">رامي بيروح</bdi> | ind + impf-3 + **ra7** + ms.verb |
+
+## raye7, going: a participle's gender and number
+
+| subject | | the phrase | the head |
+|---|---|---|---|
+| ana | I | <bdi lang="apc-Arab" dir="rtl">أنا رايحة</bdi> | **ra7** + ptcp + fs (in place of ms) |
+| enta | you (a man) | <bdi lang="apc-Arab" dir="rtl">إنت رايح</bdi> | **ra7** + ptcp + ms |
+| enti | you (a woman) | <bdi lang="apc-Arab" dir="rtl">إنتي رايحة</bdi> | **ra7** + ptcp + fs (in place of ms) |
+| huwwe | he | <bdi lang="apc-Arab" dir="rtl">هو رايح</bdi> | **ra7** + ptcp + ms |
+| hiyye | she | <bdi lang="apc-Arab" dir="rtl">هي رايحة</bdi> | **ra7** + ptcp + fs (in place of ms) |
+| nehna | we | <bdi lang="apc-Arab" dir="rtl">نحنا رايحين</bdi> | **ra7** + ptcp + pl (in place of ms) |
+| ento | you (several) | <bdi lang="apc-Arab" dir="rtl">إنتو رايحين</bdi> | **ra7** + ptcp + pl (in place of ms) |
+| henne | they | <bdi lang="apc-Arab" dir="rtl">هن رايحين</bdi> | **ra7** + ptcp + pl (in place of ms) |
+| ebn | the son | <bdi lang="apc-Arab" dir="rtl">إبن رايح</bdi> | **ra7** + ptcp + ms |
+| bent | the daughter | <bdi lang="apc-Arab" dir="rtl">بنت رايحة</bdi> | **ra7** + ptcp + fs (in place of ms) |
+| wlad | the children | <bdi lang="apc-Arab" dir="rtl">ولاد رايحين</bdi> | **ra7** + ptcp + pl (in place of ms) |
+| rami | Rami | <bdi lang="apc-Arab" dir="rtl">رامي رايح</bdi> | **ra7** + ptcp + ms |
+
+## mni7, well: a predicate's gender and number
+
+| subject | | the phrase | the head |
+|---|---|---|---|
+| ana | I | <bdi lang="apc-Arab" dir="rtl">أنا منيحة</bdi> | **mni7** + fs (in place of ms) |
+| enta | you (a man) | <bdi lang="apc-Arab" dir="rtl">إنت منيح</bdi> | **mni7** + ms |
+| enti | you (a woman) | <bdi lang="apc-Arab" dir="rtl">إنتي منيحة</bdi> | **mni7** + fs (in place of ms) |
+| huwwe | he | <bdi lang="apc-Arab" dir="rtl">هو منيح</bdi> | **mni7** + ms |
+| hiyye | she | <bdi lang="apc-Arab" dir="rtl">هي منيحة</bdi> | **mni7** + fs (in place of ms) |
+| nehna | we | <bdi lang="apc-Arab" dir="rtl">نحنا منيحين</bdi> | **mni7** + pl (in place of ms) |
+| ento | you (several) | <bdi lang="apc-Arab" dir="rtl">إنتو منيحين</bdi> | **mni7** + pl (in place of ms) |
+| henne | they | <bdi lang="apc-Arab" dir="rtl">هن منيحين</bdi> | **mni7** + pl (in place of ms) |
+| ebn | the son | <bdi lang="apc-Arab" dir="rtl">إبن منيح</bdi> | **mni7** + ms |
+| bent | the daughter | <bdi lang="apc-Arab" dir="rtl">بنت منيحة</bdi> | **mni7** + fs (in place of ms) |
+| wlad | the children | <bdi lang="apc-Arab" dir="rtl">ولاد منيحين</bdi> | **mni7** + pl (in place of ms) |
+| rami | Rami | <bdi lang="apc-Arab" dir="rtl">رامي منيح</bdi> | **mni7** + ms |
+
+## Adjectives and owners
+
+| | the phrase | the adjective or owner |
+|---|---|---|
+| a house, big | <bdi lang="apc-Arab" dir="rtl">بيت كبير</bdi> | **kbir** + ms |
+| a car, big: the feminine | <bdi lang="apc-Arab" dir="rtl">سيارة كبيرة</bdi> | **kbir** + fs |
+| a daughter, little: the feminine | <bdi lang="apc-Arab" dir="rtl">بنت زغيرة</bdi> | **zghir** + fs |
+| children, well: the plural | <bdi lang="apc-Arab" dir="rtl">ولاد منيحين</bdi> | **mni7** + pl |
+| Rami's house: the construct | <bdi lang="apc-Arab" dir="rtl">بيت رامي</bdi> | rami |
+
+## What the rules refuse
+
+| | |
+|---|---|
+| ✗ twice Gender (ms, siyyara) | An adjective that does not agree: a car is feminine, kbir masculine. |
+| ✗ attach kbir (at after) | An adjective before its noun: it follows it (`at: after`). |
+| ✗ twice Person (1, 2) | Two subjects marking two persons on one verb: the person is marked twice. |
+
+## Heads found by the merge
+
+A course's tokens may state no head: core `findHeads` finds them by the same merge. A word attaches onto another by a
+relation of its part of speech's `on` only where the two, merged, are what the sentence writes and the head marks a value
+the word decides. Where two heads would take a word (two predicates joined by w or aw, a subject in two clauses, a name
+called beside a pronoun: Rami, enta jou3an?), the course states it on its token (`n`, `head`, `rel`). Each row is a
+course sentence's tokens.
+
+| sentence | the words | found | unsettled |
+|---|---|---|---|
+| s.past.1: a verb with no subject: nothing to find | <bdi lang="apc-Arab" dir="rtl">رحت</bdi> | none |  |
+| ana-ra7t: the verb's ending marks its subject | <bdi lang="apc-Arab" dir="rtl">أنا رحت</bdi> | 1 → 2 nsubj |  |
+| hiyye-lebneniyye: a predicate's gender and number mark its subject | <bdi lang="apc-Arab" dir="rtl">هي لبنانية</bdi> | 1 → 2 nsubj |  |
+| bet-kbir: an attribute marks nothing on its noun: the course states it (amod) | <bdi lang="apc-Arab" dir="rtl">بيت كبير</bdi> | none |  |
+
+## Left out
+
+What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
+`phraseVariants`, language.yaml `drop`), and the one merge makes each variant. A subject pronoun may be left out before a
+verb that says its person; never beside a participle or an adjective, which say none (ana ray7a, ana fer7ane); a noun
+subject never is. `nabu variants ../courses/apc --write` adds them to the accept sets. Every row is REVIEW.
+
+| phrase | the variants |
+|---|---|
+| <bdi lang="apc-Arab" dir="rtl">أنا رحت</bdi>: the past's ending says I | <bdi lang="apc-Arab" dir="rtl">رحت</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">هي بتروح</bdi>: the present's prefix says she | <bdi lang="apc-Arab" dir="rtl">بتروح</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">أنا رايحة</bdi>: a participle says no person: the pronoun stays | none |
+| <bdi lang="apc-Arab" dir="rtl">هي لبنانية</bdi>: a predicate says no person: the pronoun stays | none |
+| <bdi lang="apc-Arab" dir="rtl">بنت راحت</bdi>: a noun subject stays | none |

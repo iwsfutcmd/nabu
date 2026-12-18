@@ -285,14 +285,14 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أيّار حلو كتير.
-      tokens: [{surface: أيّار, lexeme: ayyar, n: 1}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}]}, {surface: كتير, lexeme: ktir}]
+      tokens: [{surface: أيّار, lexeme: ayyar, n: 1, head: 2, rel: nsubj}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: ms}]}, {surface: كتير, lexeme: ktir}]
       reverse: |-
         أيّار حلو كتير
         أيّار كتير حلو
         شهر أيّار حلو كتير
     apc-Latn/arabizi:
       text: ayyar 7elo ktir.
-      tokens: [{surface: ayyar, lexeme: ayyar, n: 1}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}]}, {surface: ktir, lexeme: ktir}]
+      tokens: [{surface: ayyar, lexeme: ayyar, n: 1, head: 2, rel: nsubj}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: ms}]}, {surface: ktir, lexeme: ktir}]
       reverse: |-
         (ayyar|ayar|2ayyar) (7elo|7elu|7ilo|helo) (ktir|kteer)
         ayyar ktir 7elo
@@ -390,11 +390,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: تشرين الأوّل حلو بالجبل.
-      tokens: [{surface: تشرين, lexeme: tishrin-awwal}, {surface: الأوّل, lexeme: tishrin-awwal, n: 2}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}, {surface: بالجبل, lexemes: [{lexeme: b, surface: ب, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 6}, {lexeme: sg}]}]
+      tokens: [{surface: تشرين, lexeme: tishrin-awwal}, {surface: الأوّل, lexeme: tishrin-awwal, n: 2, head: 3, rel: nsubj}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: ms}]}, {surface: بالجبل, lexemes: [{lexeme: b, surface: ب, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 6}, {lexeme: sg}]}]
       reverse: تشرين الأوّل حلو بالجبل
     apc-Latn/arabizi:
       text: tishrin el awwal 7elo bel jabal.
-      tokens: [{surface: tishrin, lexeme: tishrin-awwal}, {surface: el, lexeme: tishrin-awwal}, {surface: awwal, lexeme: tishrin-awwal, n: 3}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 4, head: 3, rel: amod}, {lexeme: ms}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true, n: 5, head: 7, rel: case}, {lexeme: el, surface: el, n: 6, head: 7, rel: det}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: tishrin, lexeme: tishrin-awwal}, {surface: el, lexeme: tishrin-awwal}, {surface: awwal, lexeme: tishrin-awwal, n: 3, head: 4, rel: nsubj}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 4}, {lexeme: ms}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true, n: 5, head: 7, rel: case}, {lexeme: el, surface: el, n: 6, head: 7, rel: det}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         (tishrin|teshrin|tishreen) (el|l|il) (awwal|awal|2awwal) (7elo|7elu|7ilo) (bel|bil|b el) (jabal|jabel|jbal)
         tishrin el awwal helo bel jabal

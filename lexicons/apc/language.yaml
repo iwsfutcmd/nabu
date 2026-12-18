@@ -52,13 +52,16 @@ features:
   Aspect: [Imp, Part, Perf]
   Case: [Acc, Dat]
   Gender: [Fem, Masc]
-  Gender[psor]: [Fem]
+  Gender[obj]: [Fem, Masc]
+  Gender[psor]: [Fem, Masc]
   Mood: [Imp, Ind, Sub]
   NumType: [Card, Ord]
   Number: [Dual, Plur, Sing]
+  Number[obj]: [Plur, Sing]
   Number[psor]: [Plur, Sing]
   Person: ['1', '2', '3']
-  Person[psor]: ['2']
+  Person[obj]: ['1', '2', '3']
+  Person[psor]: ['1', '2', '3']
   Polarity: [Neg]
   Poss: ['Yes']
   PronType: [Dem, Ind, Int, Prs, Rel, Tot]
@@ -67,6 +70,71 @@ defaults:
 - {id: gender-ta, when: {ends: ة}, gives: {Gender: Fem}}
 - {id: gender-none, when: {pos: NOUN}, gives: {Gender: Masc}}
 - {id: gender-none-name, when: {pos: PROPN}, gives: {Gender: Masc}}
+# Merging across words (ADR 0158 carried to phrases; docs/rules/apc-phrases.md). Drafted 2026-12-18 (#37), every
+# ruling REVIEW: a subject marks its verb's person, gender and number and its predicate's gender and number; a subject
+# pronoun may be left out, since the verb says its person (Kline p. 26, 60); an adjective agrees with its noun; an
+# owner follows the noun it owns (the construct, Kline p. 44), a pronoun owner is a suffix (Person[psor]).
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      has: {Aspect: 'Imp,Perf'}
+      marks: {Person: Person, Gender: Gender, Number: Number}
+      drop: true
+      or:
+      - rel: nsubj
+        pos: [VERB]
+        has: {Aspect: Part}
+        marks: {Gender: Gender, Number: Number}
+      - rel: nsubj
+        pos: [ADJ]
+        marks: {Gender: Gender, Number: Number}
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADV, ADP, NUM, DET]
+    notes: {en: 'A subject pronoun marks its verb''s person, gender and number (ana ra7t, hiyye ra7et, henne ra7o) and its predicate''s gender and number (hiyye lebneniyye, henne lebneniyyin). It may be left out where the verb says its person (ra7t), never beside a predicate or a participle, which do not (ana fer7ane, ana ray7a; never fer7ane alone). REVIEW.'}
+  NOUN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      marks: {Person: Person, Gender: Gender, Number: Number}
+      or:
+      - rel: nsubj
+        pos: [ADJ]
+        marks: {Gender: Gender, Number: Number}
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADV, ADP, NUM, DET]
+      - rel: nmod:poss
+        pos: [NOUN]
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person, its gender and its number on its verb (el walad ra7, el bent ra7et, el wlad ra7o) and its gender and number on its predicate (el bet kbir, el siyyara kbire). An owner noun follows the noun it owns, which takes no article (bet Rami, emm Sami). REVIEW.'}
+  PROPN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      marks: {Person: Person, Gender: Gender, Number: Number}
+      or:
+      - rel: nsubj
+        pos: [ADJ]
+        marks: {Gender: Gender, Number: Number}
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADV, ADP, NUM, DET]
+      - rel: nmod:poss
+        pos: [NOUN]
+    realises: {Person: '3', Number: Sing}
+    notes: {en: 'A name, as a noun: Rami ra7, Maya ra7et; bayy Sami. REVIEW.'}
+  ADJ:
+    'on':
+      rel: amod
+      at: after
+      pos: [NOUN]
+      has: {Number: Plur}
+      agrees: [Number]
+      or:
+      - rel: amod
+        pos: [NOUN]
+        agrees: [Gender, Number]
+    notes: {en: 'An adjective follows its noun and shares its gender and number: bet kbir, siyyara kbire; after a plural its number alone, since the plural -in says no gender: wlad zghar, banet zghar. After a name it is a predicate (Maya ji3ane), so only a noun hosts it. A predicate after a definite noun (el akl mni7) differs from an attribute (el akl el mni7) only by the article, which no value states yet: such a predicate is found as an attribute, with the same agreement. REVIEW.'}
 labels:
 - {feats: {Gender: Fem, Number: Sing}, gloss: {en: 'feminine: a feminine noun (ahwe, madrase, teta), or the -e / -a ending on an adjective with one (kbir becomes kbire)'}, notes: {en: 'kbir becomes kbire, zghir becomes zghire. Arabic script: ة (كبيرة). Most nouns in -e / -a (ة) are feminine (ahwe, قهوة), not all (zalame, a man); some feminines have no ending (emm, mother; shams, the sun).'}, was: 'form:fem'}
 - {feats: {Gender: Fem}, pos: PROPN, gloss: {en: 'feminine: a feminine noun (ahwe, madrase, teta), or the -e / -a ending on an adjective with one (kbir becomes kbire)'}, notes: {en: 'kbir becomes kbire, zghir becomes zghire. Arabic script: ة (كبيرة). Most nouns in -e / -a (ة) are feminine (ahwe, قهوة), not all (zalame, a man); some feminines have no ending (emm, mother; shams, the sun).'}, was: 'form:fem'}

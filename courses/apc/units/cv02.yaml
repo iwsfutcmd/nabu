@@ -137,12 +137,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هنّ جوعانين وعطشانين.
-      tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ}, {surface: جوعانين, lexemes: [{lexeme: jou3an, base: true}, {lexeme: pl}]}, {surface: وعطشانين, lexemes: [{lexeme: w, surface: و}, {lexeme: 3atshan,
-              surface: عطشانين, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ, n: 1, head: 2, rel: nsubj}, {surface: جوعانين, lexemes: [{lexeme: jou3an, base: true, n: 2}, {lexeme: pl}]}, {surface: وعطشانين, lexemes: [{lexeme: w, surface: و}, {lexeme: 3atshan,
+              surface: عطشانين, base: true, n: 4, head: 2, rel: conj}, {lexeme: pl}]}]
       reverse: هنّ جوعانين وعطشانين
     apc-Latn/arabizi:
       text: henne jou3anin w 3atshanin.
-      tokens: [{surface: henne, lexeme: henne}, {surface: jou3anin, lexemes: [{lexeme: jou3an, base: true}, {lexeme: pl}]}, {surface: w, lexeme: w}, {surface: 3atshanin, lexemes: [{lexeme: 3atshan, base: true},
+      tokens: [{surface: henne, lexeme: henne, n: 1, head: 2, rel: nsubj}, {surface: jou3anin, lexemes: [{lexeme: jou3an, base: true, n: 2}, {lexeme: pl}]}, {surface: w, lexeme: w}, {surface: 3atshanin, lexemes: [{lexeme: 3atshan, base: true, n: 4, head: 2, rel: conj},
             {lexeme: pl}]}]
       reverse: henne jou3anin w 3atshanin
   translations:
@@ -603,10 +603,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: رامي، إنت جوعان؟
-          tokens: [{surface: رامي, lexeme: rami}, {surface: إنت, lexeme: enta}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+          tokens: [{surface: رامي, lexeme: rami, n: 1, head: 3, rel: vocative}, {surface: إنت, lexeme: enta, n: 2, head: 3, rel: nsubj}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true, n: 3}, {lexeme: ms}]}]
         apc-Latn/arabizi:
           text: Rami, enta jou3an?
-          tokens: [{surface: Rami, lexeme: rami}, {surface: enta, lexeme: enta}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+          tokens: [{surface: Rami, lexeme: rami, n: 1, head: 3, rel: vocative}, {surface: enta, lexeme: enta, n: 2, head: 3, rel: nsubj}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true, n: 3}, {lexeme: ms}]}]
       translations:
         en: Rami, are you hungry?
   - line:

@@ -83,13 +83,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي كتب إنّه هو نعسان.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: كتب, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هو, lexeme: huwwe}, {
-          surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: كتب, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هو, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {
+          surface: نعسان, lexemes: [{lexeme: na3san, base: true, n: 5}, {lexeme: ms}]}]
       reverse: رامي كتب إنّه هو نعسان
     apc-Latn/arabizi:
       text: Rami katab enno huwwe na3san.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: katab, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe}, {surface: na3san,
-          lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: katab, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {surface: na3san,
+          lexemes: [{lexeme: na3san, base: true, n: 5}, {lexeme: ms}]}]
       reverse: Rami katab enno huwwe na3san
   translations:
     en: |-
@@ -104,13 +104,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نور كتبتلي إنّه هي فرحانة.
-      tokens: [{surface: نور, lexeme: nour}, {surface: كتبتلي, lexemes: [{lexeme: katab, surface: كتبت, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: إنّه, lexeme: enno}, {
-          surface: هي, lexeme: hiyye}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: نور, lexeme: nour, n: 1, head: 2, rel: nsubj}, {surface: كتبتلي, lexemes: [{lexeme: katab, surface: كتبت, base: true, n: 2}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: إنّه, lexeme: enno}, {
+          surface: هي, lexeme: hiyye, n: 5, head: 6, rel: nsubj}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true, n: 6}, {lexeme: fs}]}]
       reverse: نور كتبتلي إنّه هي فرحانة
     apc-Latn/arabizi:
       text: Nour katbetli enno hiyye fer7ane.
-      tokens: [{surface: Nour, lexeme: nour}, {surface: katbetli, lexemes: [{lexeme: katab, surface: katbet, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: enno, lexeme: enno},
-        {surface: hiyye, lexeme: hiyye}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: Nour, lexeme: nour, n: 1, head: 2, rel: nsubj}, {surface: katbetli, lexemes: [{lexeme: katab, surface: katbet, base: true, n: 2}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: enno, lexeme: enno},
+        {surface: hiyye, lexeme: hiyye, n: 5, head: 6, rel: nsubj}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true, n: 6}, {lexeme: fs}]}]
       reverse: Nour katbetli enno hiyye fer7ane
   translations:
     en: |-
@@ -174,12 +174,16 @@ sentences:
       text: إذا ما فيكي، أنا برتّبهن.
       tokens: [{surface: إذا, lexeme: iza}, {surface: ما, lexeme: ma}, {surface: فيكي, lexemes: [{lexeme: fi.can, surface: في, base: true}, {lexeme: poss-2fs, surface: كي}]}, {surface: أنا, lexeme: ana},
         {surface: برتّبهن, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: rattab, surface: برتّب, base: true}, {lexeme: obj-3pl, surface: هن}]}]
-      reverse: إذا ما فيكي أنا برتّبهن
+      reverse: |-
+        إذا ما فيكي أنا برتّبهن
+        إذا ما فيكي، برتّبهن
     apc-Latn/arabizi:
       text: iza ma fiki, ana brattbon.
       tokens: [{surface: iza, lexeme: iza}, {surface: ma, lexeme: ma}, {surface: fiki, lexemes: [{lexeme: fi.can, surface: fi, base: true}, {lexeme: poss-2fs, surface: ki}]}, {surface: ana, lexeme: ana},
         {surface: brattbon, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: rattab, surface: brattbo, base: true}, {lexeme: obj-3pl, surface: n}]}]
-      reverse: iza ma fiki ana brattbon
+      reverse: |-
+        iza ma fiki ana brattbon
+        iza ma fiki, brattbon
   translations:
     en: If you can't, I'll tidy them.
   provenance:
@@ -312,11 +316,15 @@ sentences:
     apc-Arab/standard:
       text: قبل رامي، أنا كنت هون.
       tokens: [{surface: قبل, lexeme: 2abel}, {surface: رامي, lexeme: rami}, {surface: أنا, lexeme: ana}, {surface: كنت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: هون, lexeme: hon}]
-      reverse: قبل رامي أنا كنت هون
+      reverse: |-
+        قبل رامي أنا كنت هون
+        قبل رامي، كنت هون
     apc-Latn/arabizi:
       text: 2abel Rami, ana kent hon.
       tokens: [{surface: 2abel, lexeme: 2abel}, {surface: Rami, lexeme: rami}, {surface: ana, lexeme: ana}, {surface: kent, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: hon, lexeme: hon}]
-      reverse: 2abel Rami ana kent hon
+      reverse: |-
+        2abel Rami ana kent hon
+        2abel Rami, kent hon
   translations:
     en: |-
       Before Rami, I was here.
@@ -370,12 +378,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نور هي يلي كتبتلي.
-      tokens: [{surface: نور, lexeme: nour}, {surface: هي, lexeme: hiyye}, {surface: يلي, lexeme: yalli}, {surface: كتبتلي, lexemes: [{lexeme: katab, surface: كتبت, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg,
+      tokens: [{surface: نور, lexeme: nour, n: 1}, {surface: هي, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: يلي, lexeme: yalli, n: 3, head: 4, rel: nsubj}, {surface: كتبتلي, lexemes: [{lexeme: katab, surface: كتبت, base: true, n: 4}, {lexeme: perf-3fs}, {lexeme: la-1sg,
               surface: لي}]}]
       reverse: نور هي يلي كتبتلي
     apc-Latn/arabizi:
       text: Nour hiyye yalli katbetli.
-      tokens: [{surface: Nour, lexeme: nour}, {surface: hiyye, lexeme: hiyye}, {surface: yalli, lexeme: yalli}, {surface: katbetli, lexemes: [{lexeme: katab, surface: katbet, base: true}, {lexeme: perf-3fs},
+      tokens: [{surface: Nour, lexeme: nour, n: 1}, {surface: hiyye, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: yalli, lexeme: yalli, n: 3, head: 4, rel: nsubj}, {surface: katbetli, lexemes: [{lexeme: katab, surface: katbet, base: true, n: 4}, {lexeme: perf-3fs},
             {lexeme: la-1sg, surface: li}]}]
       reverse: Nour hiyye yalli katbetli
   translations:

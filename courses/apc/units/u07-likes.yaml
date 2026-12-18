@@ -471,11 +471,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البحر أحلى!
-      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: ba7r, surface: بحر, base: true, n: 2}, {lexeme: sg}]}, {surface: أحلى, lexemes: [{lexeme: a7la, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: ba7r, surface: بحر, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: أحلى, lexemes: [{lexeme: a7la, base: true, n: 3}, {lexeme: ms}]}]
       reverse: البحر أحلى
     apc-Latn/arabizi:
       text: el ba7r a7la!
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true, n: 2}, {lexeme: sg}]}, {surface: a7la, lexemes: [{lexeme: a7la, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: a7la, lexemes: [{lexeme: a7la, base: true, n: 3}, {lexeme: ms}]}]
       reverse: (el|l|il) (ba7r|ba7er|bahr) (a7la|ahla|a7le)
   translations:
     en: |-
@@ -680,10 +680,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: أَنا ما بْغَنّي، بَسّ بْحِبّ اِسْمَع.
-          tokens: [{surface: أَنا, lexeme: ana}, {surface: ما, lexeme: ma}, {surface: بْغَنّي, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: ghanne, base: true}]}, {surface: بَسّ, lexeme: bas}, {surface: بْحِبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: اِسْمَع, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: sama3, base: true}]}]
+          tokens: [{surface: أَنا, lexeme: ana, n: 1, head: 3, rel: nsubj}, {surface: ما, lexeme: ma}, {surface: بْغَنّي, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: ghanne, base: true, n: 3}]}, {surface: بَسّ, lexeme: bas}, {surface: بْحِبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: اِسْمَع, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: sama3, base: true}]}]
         apc-Latn/arabizi:
           text: ana ma bghanne, bas b7ebb esma3.
-          tokens: [{surface: ana, lexeme: ana}, {surface: ma, lexeme: ma}, {surface: bghanne, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: ghanne, base: true}]}, {surface: bas, lexeme: bas}, {surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: esma3, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: sama3, base: true}]}]
+          tokens: [{surface: ana, lexeme: ana, n: 1, head: 3, rel: nsubj}, {surface: ma, lexeme: ma}, {surface: bghanne, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: ghanne, base: true, n: 3}]}, {surface: bas, lexeme: bas}, {surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: esma3, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: sama3, base: true}]}]
       translations:
         en: I don't sing, but I like to listen.
   - choose:
@@ -710,10 +710,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: الجَبَل أَحْلى!
-          tokens: [{surface: الجَبَل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: jabal, surface: جَبَل, base: true, n: 2}, {lexeme: sg}]}, {surface: أَحْلى, lexemes: [{lexeme: a7la, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+          tokens: [{surface: الجَبَل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: jabal, surface: جَبَل, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: أَحْلى, lexemes: [{lexeme: a7la, base: true, n: 3}, {lexeme: ms}]}]
         apc-Latn/arabizi:
           text: el jabal a7la!
-          tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 2}, {lexeme: sg}]}, {surface: a7la, lexemes: [{lexeme: a7la, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+          tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: a7la, lexemes: [{lexeme: a7la, base: true, n: 3}, {lexeme: ms}]}]
       translations:
         en: The mountains are nicer!
 scenarios:

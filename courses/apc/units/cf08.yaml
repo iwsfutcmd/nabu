@@ -360,11 +360,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نور كانت فرحانة.
-      tokens: [{surface: نور, lexeme: nour}, {surface: كانت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: نور, lexeme: nour, n: 1, head: 2, rel: nsubj}, {surface: كانت, lexemes: [{lexeme: kan, base: true, n: 2}, {lexeme: perf-3fs}]}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
       reverse: نور كانت فرحانة
     apc-Latn/arabizi:
       text: Nour kenet fer7ane.
-      tokens: [{surface: Nour, lexeme: nour}, {surface: kenet, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: Nour, lexeme: nour, n: 1, head: 2, rel: nsubj}, {surface: kenet, lexemes: [{lexeme: kan, base: true, n: 2}, {lexeme: perf-3fs}]}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
       reverse: Nour kenet fer7ane
   translations:
     en: |-
@@ -435,12 +435,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نور كانت عم تمشي.
-      tokens: [{surface: نور, lexeme: nour}, {surface: كانت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: عم, lexeme: 3am}, {surface: تمشي, lexemes: [{lexeme: sub}, {lexeme: impf-3fs},
+      tokens: [{surface: نور, lexeme: nour, n: 1, head: 2, rel: nsubj}, {surface: كانت, lexemes: [{lexeme: kan, base: true, n: 2}, {lexeme: perf-3fs}]}, {surface: عم, lexeme: 3am}, {surface: تمشي, lexemes: [{lexeme: sub}, {lexeme: impf-3fs},
             {lexeme: mesha, base: true}]}]
       reverse: نور كانت عم تمشي
     apc-Latn/arabizi:
       text: Nour kenet 3am temshi.
-      tokens: [{surface: Nour, lexeme: nour}, {surface: kenet, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3fs}]}, {surface: 3am, lexeme: 3am}, {surface: temshi, lexemes: [{lexeme: sub}, {lexeme: impf-3fs},
+      tokens: [{surface: Nour, lexeme: nour, n: 1, head: 2, rel: nsubj}, {surface: kenet, lexemes: [{lexeme: kan, base: true, n: 2}, {lexeme: perf-3fs}]}, {surface: 3am, lexeme: 3am}, {surface: temshi, lexemes: [{lexeme: sub}, {lexeme: impf-3fs},
             {lexeme: mesha, base: true}]}]
       reverse: Nour kenet 3am temshi
   translations:
@@ -475,12 +475,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي كان يكتب بالدفتر.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: كان, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3ms}]}, {surface: يكتب, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab, base: true},
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: كان, lexemes: [{lexeme: kan, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: يكتب, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab, base: true},
             {lexeme: ms.verb}]}, {surface: بالدفتر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}]
       reverse: رامي كان يكتب بالدفتر
     apc-Latn/arabizi:
       text: Rami ken yektob bel daftar.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: ken, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3ms}]}, {surface: yektob, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab, base: true},
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: ken, lexemes: [{lexeme: kan, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: yektob, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab, base: true},
             {lexeme: ms.verb}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
       reverse: Rami ken yektob bel daftar
   translations:

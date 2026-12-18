@@ -36,13 +36,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هيدا القميص حلو.
-      tokens: [{surface: هيدا, lexeme: hayda}, {surface: القميص, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: 2amis, surface: قميص, base: true, n: 3}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 4, head: 3, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: القميص, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: 2amis, surface: قميص, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 4}, {lexeme: ms}]}]
       reverse: |-
         هيدا القميص حلو
         هالقميص حلو
     apc-Latn/arabizi:
       text: hayda el 2amis 7elo.
-      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true, n: 3}, {lexeme: sg}]}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 4, head: 3, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 4}, {lexeme: ms}]}]
       reverse: |-
         (hayda|haida|hyda) (el|l|il) (2amis|2amees|amis|2mis) (7elo|7elu|7ilo|helo)
         hal 2amis 7elo
@@ -71,14 +71,14 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هيدا الفستان كتير حلو!
-      tokens: [{surface: هيدا, lexeme: hayda}, {surface: الفستان, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: fostan, surface: فستان, base: true, n: 3}, {lexeme: sg}]}, {surface: كتير, lexeme: ktir}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 5, head: 3, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: الفستان, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: fostan, surface: فستان, base: true, n: 3, head: 5, rel: nsubj}, {lexeme: sg}]}, {surface: كتير, lexeme: ktir}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 5}, {lexeme: ms}]}]
       reverse: |-
         هيدا الفستان كتير حلو
         هالفستان كتير حلو
         هيدا الفستان حلو كتير
     apc-Latn/arabizi:
       text: hayda el fostan ktir 7elo!
-      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: fostan, lexemes: [{lexeme: fostan, base: true, n: 3}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 5, head: 3, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: fostan, lexemes: [{lexeme: fostan, base: true, n: 3, head: 5, rel: nsubj}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true, n: 5}, {lexeme: ms}]}]
       reverse: |-
         (hayda|haida|hyda) (el|l|il) (fostan|fistan|fustan|festan) (ktir|kteer) (7elo|7elu|7ilo|helo)
         hal fostan ktir 7elo
@@ -144,11 +144,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: القميص أبيض.
-      tokens: [{surface: القميص, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: 2amis, surface: قميص, base: true, n: 2}, {lexeme: sg}]}, {surface: أبيض, lexemes: [{lexeme: abyad, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: القميص, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: 2amis, surface: قميص, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: أبيض, lexemes: [{lexeme: abyad, base: true, n: 3}, {lexeme: ms}]}]
       reverse: القميص أبيض
     apc-Latn/arabizi:
       text: el 2amis abyad.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true, n: 2}, {lexeme: sg}]}, {surface: abyad, lexemes: [{lexeme: abyad, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: abyad, lexemes: [{lexeme: abyad, base: true, n: 3}, {lexeme: ms}]}]
       reverse: (el|l|il) (2amis|2amees|amis|2mis) (abyad|abiad|abyed)
   translations:
     en: |-
@@ -159,11 +159,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الشنطة بيضا.
-      tokens: [{surface: الشنطة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: shanta, surface: شنطة, base: true, n: 2}, {lexeme: sg}]}, {surface: بيضا, lexemes: [{lexeme: abyad, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: الشنطة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: shanta, surface: شنطة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: بيضا, lexemes: [{lexeme: abyad, base: true, n: 3}, {lexeme: fs}]}]
       reverse: الشنطة (بيضا|بيضاء)
     apc-Latn/arabizi:
       text: el shanta bayda.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: shanta, lexemes: [{lexeme: shanta, base: true, n: 2}, {lexeme: sg}]}, {surface: bayda, lexemes: [{lexeme: abyad, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: shanta, lexemes: [{lexeme: shanta, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: bayda, lexemes: [{lexeme: abyad, base: true, n: 3}, {lexeme: fs}]}]
       reverse: (el|l|il) (shanta|shante|shan6a) bayda
   translations:
     en: |-
@@ -191,11 +191,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البنطلون أسود.
-      tokens: [{surface: البنطلون, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bantalon, surface: بنطلون, base: true, n: 2}, {lexeme: sg}]}, {surface: أسود, lexemes: [{lexeme: aswad, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: البنطلون, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bantalon, surface: بنطلون, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: أسود, lexemes: [{lexeme: aswad, base: true, n: 3}, {lexeme: ms}]}]
       reverse: البنطلون أسود
     apc-Latn/arabizi:
       text: el bantalon aswad.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bantalon, lexemes: [{lexeme: bantalon, base: true, n: 2}, {lexeme: sg}]}, {surface: aswad, lexemes: [{lexeme: aswad, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: bantalon, lexemes: [{lexeme: bantalon, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: aswad, lexemes: [{lexeme: aswad, base: true, n: 3}, {lexeme: ms}]}]
       reverse: (el|l|il) (bantalon|bantaloun|pantalon) (aswad|aswed|aswd)
   translations:
     en: The (trousers|pants) are black.
@@ -204,11 +204,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: السيّارة سودا.
-      tokens: [{surface: السيّارة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 2}, {lexeme: sg}]}, {surface: سودا, lexemes: [{lexeme: aswad, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: السيّارة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: سودا, lexemes: [{lexeme: aswad, base: true, n: 3}, {lexeme: fs}]}]
       reverse: السيّارة (سودا|سوداء)
     apc-Latn/arabizi:
       text: el siyyara sawda.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true, n: 2}, {lexeme: sg}]}, {surface: sawda, lexemes: [{lexeme: aswad, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: sawda, lexemes: [{lexeme: aswad, base: true, n: 3}, {lexeme: fs}]}]
       reverse: (el|l|il) (siyyara|siyara|sayyara|sayara|syara) (sawda|sooda|sawde)
   translations:
     en: |-
@@ -254,11 +254,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الفستان أحمر وأسود.
-      tokens: [{surface: الفستان, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: fostan, surface: فستان, base: true, n: 2}, {lexeme: sg}]}, {surface: أحمر, lexemes: [{lexeme: a7mar, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}, {surface: وأسود, lexemes: [{lexeme: w, surface: و}, {lexeme: aswad, surface: أسود, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: الفستان, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: fostan, surface: فستان, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: أحمر, lexemes: [{lexeme: a7mar, base: true, n: 3}, {lexeme: ms}]}, {surface: وأسود, lexemes: [{lexeme: w, surface: و}, {lexeme: aswad, surface: أسود, base: true}, {lexeme: ms}]}]
       reverse: الفستان أحمر (وأسود|و أسود)
     apc-Latn/arabizi:
       text: el fostan a7mar w aswad.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: fostan, lexemes: [{lexeme: fostan, base: true, n: 2}, {lexeme: sg}]}, {surface: a7mar, lexemes: [{lexeme: a7mar, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}, {surface: w, lexeme: w}, {surface: aswad, lexemes: [{lexeme: aswad, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: fostan, lexemes: [{lexeme: fostan, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: a7mar, lexemes: [{lexeme: a7mar, base: true, n: 3}, {lexeme: ms}]}, {surface: w, lexeme: w}, {surface: aswad, lexemes: [{lexeme: aswad, base: true}, {lexeme: ms}]}]
       reverse: (el|l|il) (fostan|fistan|fustan|festan) (a7mar|ahmar|a7mer) (w|wa) (aswad|aswed|aswd)
   translations:
     en: |-
@@ -269,11 +269,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البحر أزرق.
-      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: ba7r, surface: بحر, base: true, n: 2}, {lexeme: sg}]}, {surface: أزرق, lexemes: [{lexeme: azra2, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: ba7r, surface: بحر, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: أزرق, lexemes: [{lexeme: azra2, base: true, n: 3}, {lexeme: ms}]}]
       reverse: البحر أزرق
     apc-Latn/arabizi:
       text: el ba7r azra2.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true, n: 2}, {lexeme: sg}]}, {surface: azra2, lexemes: [{lexeme: azra2, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: azra2, lexemes: [{lexeme: azra2, base: true, n: 3}, {lexeme: ms}]}]
       reverse: (el|l|il) (ba7r|ba7er|bahr) (azra2|azra|azre2|azraq)
   translations:
     en: |-
@@ -320,11 +320,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الجبل أخضر.
-      tokens: [{surface: الجبل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 2}, {lexeme: sg}]}, {surface: أخضر, lexemes: [{lexeme: akhdar, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: الجبل, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: أخضر, lexemes: [{lexeme: akhdar, base: true, n: 3}, {lexeme: ms}]}]
       reverse: الجبل أخضر
     apc-Latn/arabizi:
       text: el jabal akhdar.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 2}, {lexeme: sg}]}, {surface: akhdar, lexemes: [{lexeme: akhdar, base: true, n: 3, head: 2, rel: amod}, {lexeme: ms}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: akhdar, lexemes: [{lexeme: akhdar, base: true, n: 3}, {lexeme: ms}]}]
       reverse: (el|l|il) (jabal|jabel|jbal) (akhdar|akhder)
   translations:
     en: The (mountain is|mountains are) green.
@@ -333,11 +333,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: السيّارة خضرا.
-      tokens: [{surface: السيّارة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 2}, {lexeme: sg}]}, {surface: خضرا, lexemes: [{lexeme: akhdar, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: السيّارة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: خضرا, lexemes: [{lexeme: akhdar, base: true, n: 3}, {lexeme: fs}]}]
       reverse: السيّارة (خضرا|خضراء)
     apc-Latn/arabizi:
       text: el siyyara khadra.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true, n: 2}, {lexeme: sg}]}, {surface: khadra, lexemes: [{lexeme: akhdar, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}]}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: khadra, lexemes: [{lexeme: akhdar, base: true, n: 3}, {lexeme: fs}]}]
       reverse: (el|l|il) (siyyara|siyara|sayyara|sayara|syara) (khadra|khadra2|khadre)
   translations:
     en: |-
@@ -361,13 +361,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هيدا القميص أرخص من الأبيض.
-      tokens: [{surface: هيدا, lexeme: hayda}, {surface: القميص, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: 2amis, surface: قميص, base: true, n: 3}, {lexeme: sg}]}, {surface: أرخص, lexemes: [{lexeme: arkhas, base: true, n: 4, head: 3, rel: amod}, {lexeme: ms}]}, {surface: من, lexeme: men.than}, {surface: الأبيض, lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: abyad, surface: أبيض, base: true, n: 7}, {lexeme: ms}]}]
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: القميص, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: 2amis, surface: قميص, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: أرخص, lexemes: [{lexeme: arkhas, base: true, n: 4}, {lexeme: ms}]}, {surface: من, lexeme: men.than}, {surface: الأبيض, lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: abyad, surface: أبيض, base: true, n: 7}, {lexeme: ms}]}]
       reverse: |-
         هيدا القميص أرخص من الأبيض
         هالقميص أرخص من الأبيض
     apc-Latn/arabizi:
       text: hayda el 2amis arkhas men el abyad.
-      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true, n: 3}, {lexeme: sg}]}, {surface: arkhas, lexemes: [{lexeme: arkhas, base: true, n: 4, head: 3, rel: amod}, {lexeme: ms}]}, {surface: men, lexeme: men.than}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: abyad, lexemes: [{lexeme: abyad, base: true, n: 7}, {lexeme: ms}]}]
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: arkhas, lexemes: [{lexeme: arkhas, base: true, n: 4}, {lexeme: ms}]}, {surface: men, lexeme: men.than}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: abyad, lexemes: [{lexeme: abyad, base: true, n: 7}, {lexeme: ms}]}]
       reverse: |-
         (hayda|haida) (el|l) (2amis|2amees) (arkhas|arkhass|arkhes) (men|min|mn) (el|l|il) (abyad|abiad|abyed)
         hal 2amis arkhas men el abyad
@@ -396,11 +396,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: بيروت أكبر من الضيعة.
-      tokens: [{surface: بيروت, lexeme: beirut, n: 1}, {surface: أكبر, lexemes: [{lexeme: akbar, base: true, n: 2, head: 1, rel: amod}, {lexeme: fs}]}, {surface: من, lexeme: men.than, n: 3, head: 5, rel: case}, {surface: الضيعة, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: day3a, surface: ضيعة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: بيروت, lexeme: beirut, n: 1, head: 2, rel: nsubj}, {surface: أكبر, lexemes: [{lexeme: akbar, base: true, n: 2}, {lexeme: fs}]}, {surface: من, lexeme: men.than, n: 3, head: 5, rel: case}, {surface: الضيعة, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: day3a, surface: ضيعة, base: true, n: 5}, {lexeme: sg}]}]
       reverse: بيروت أكبر من الضيعة
     apc-Latn/arabizi:
       text: Beirut akbar men el day3a.
-      tokens: [{surface: Beirut, lexeme: beirut, n: 1}, {surface: akbar, lexemes: [{lexeme: akbar, base: true, n: 2, head: 1, rel: amod}, {lexeme: fs}]}, {surface: men, lexeme: men.than, n: 3, head: 5, rel: case}, {surface: el, lexeme: el, n: 4, head: 5, rel: det}, {surface: day3a, lexemes: [{lexeme: day3a, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: Beirut, lexeme: beirut, n: 1, head: 2, rel: nsubj}, {surface: akbar, lexemes: [{lexeme: akbar, base: true, n: 2}, {lexeme: fs}]}, {surface: men, lexeme: men.than, n: 3, head: 5, rel: case}, {surface: el, lexeme: el, n: 4, head: 5, rel: det}, {surface: day3a, lexemes: [{lexeme: day3a, base: true, n: 5}, {lexeme: sg}]}]
       reverse: (Beirut|Bayrut|Beyrouth) (akbar|akbr) (men|min|mn) (el|l|il) (day3a|dey3a|day3ah|dai3a)
   translations:
     en: |-

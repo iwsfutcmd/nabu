@@ -115,12 +115,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي بيفيق مأخّر.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: بيفيق, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: fi2, base: true}, {lexeme: ms.verb}]}, {surface: مأخّر, lexemes: [{lexeme: m2akhkhar, base: true},
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: بيفيق, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: fi2, base: true, n: 2}, {lexeme: ms.verb}]}, {surface: مأخّر, lexemes: [{lexeme: m2akhkhar, base: true},
             {lexeme: ms}]}]
       reverse: رامي بيفيق مأخّر
     apc-Latn/arabizi:
       text: Rami byfi2 m2akhkhar.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: byfi2, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: fi2, base: true}, {lexeme: ms.verb}]}, {surface: m2akhkhar, lexemes: [{lexeme: m2akhkhar,
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: byfi2, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: fi2, base: true, n: 2}, {lexeme: ms.verb}]}, {surface: m2akhkhar, lexemes: [{lexeme: m2akhkhar,
               base: true}, {lexeme: ms}]}]
       reverse: Rami byfi2 m2akhkhar
   translations:
@@ -675,10 +675,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: نور، إنتي فاضية بكرا؟
-          tokens: [{surface: نور, lexeme: nour}, {surface: إنتي, lexeme: enti}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: بكرا, lexeme: bukra}]
+          tokens: [{surface: نور, lexeme: nour, n: 1, head: 3, rel: vocative}, {surface: إنتي, lexeme: enti, n: 2, head: 3, rel: nsubj}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true, n: 3}, {lexeme: fs}]}, {surface: بكرا, lexeme: bukra}]
         apc-Latn/arabizi:
           text: Nour, enti fadye bukra?
-          tokens: [{surface: Nour, lexeme: nour}, {surface: enti, lexeme: enti}, {surface: fadye, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: bukra, lexeme: bukra}]
+          tokens: [{surface: Nour, lexeme: nour, n: 1, head: 3, rel: vocative}, {surface: enti, lexeme: enti, n: 2, head: 3, rel: nsubj}, {surface: fadye, lexemes: [{lexeme: fadi, base: true, n: 3}, {lexeme: fs}]}, {surface: bukra, lexeme: bukra}]
       translations:
         en: Nour, are you free tomorrow?
   - line:
@@ -686,12 +686,12 @@ stories:
       forms:
         apc-Arab/standard:
           text: لأ، بكرا أنا مشغولة. بشتغل بالصبح.
-          tokens: [{surface: لأ, lexeme: la2}, {surface: بكرا, lexeme: bukra}, {surface: أنا, lexeme: ana}, {surface: مشغولة, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: fs}]}, {surface: بشتغل,
+          tokens: [{surface: لأ, lexeme: la2}, {surface: بكرا, lexeme: bukra}, {surface: أنا, lexeme: ana, n: 3, head: 4, rel: nsubj}, {surface: مشغولة, lexemes: [{lexeme: mashghoul, base: true, n: 4}, {lexeme: fs}]}, {surface: بشتغل,
               lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: بالصبح, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: sob7, surface: صبح,
                   base: true}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: la2, bukra ana mashghoule. bishteghel bel sob7.
-          tokens: [{surface: la2, lexeme: la2}, {surface: bukra, lexeme: bukra}, {surface: ana, lexeme: ana}, {surface: mashghoule, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: fs}]}, {surface: bishteghel,
+          tokens: [{surface: la2, lexeme: la2}, {surface: bukra, lexeme: bukra}, {surface: ana, lexeme: ana, n: 3, head: 4, rel: nsubj}, {surface: mashghoule, lexemes: [{lexeme: mashghoul, base: true, n: 4}, {lexeme: fs}]}, {surface: bishteghel,
               lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: sob7, lexemes: [
                 {lexeme: sob7, base: true}, {lexeme: sg}]}]
       translations:
