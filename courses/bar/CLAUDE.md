@@ -34,8 +34,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - `tracks: [closed-first]`: cf01-cf08 (the closed phase) and cv01-cv09 (`phase: vocabulary`), every sentence new.
   language.yaml `closed` names the closed classes (91 lexemes; bissl is `except`, taught as a bissl).
 - Written by the generator in the library (`nabu/notes/bar/closed-first`: gen.py, one spec a unit); the specs are the
-  source: edit a spec, rerun gen.py over every spec in order (it tracks what each unit introduces), then
-  `nabu variants ../courses/bar --write` (the dropped du and es) and build.
+  source: edit a spec, rerun gen.py over every spec in order (it tracks what each unit introduces; it keeps each
+  unit's gate sentences, and a spec's `added:` holds the lesson sentences #188 wrote with their own ids), then
+  `nabu variants ../courses/bar --write` (the dropped du and es) and build. A rerun gives the units back but their
+  `reverse` sets, which variants restores (#253).
 
 ## Gates (#45, ADR 0173)
 - Main's gate pool (310 sentences, `gate: true` in u01-u10) is written from specs in the library (`nabu/notes/bar/gates`:
