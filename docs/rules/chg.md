@@ -152,8 +152,8 @@ general number: üč kün "three days").
 plural + possessive + case"): the plural, then a possessive (`outside: [lexeme:pl]`), then a case (`outside:
 [lexeme:pl, Person[psor], Degree]`), the possessive once, onto a pronoun only as öz (özüm, özimiz), a case onto a
 nominal or a participle; the passive, then the negative (`outside: [Voice]`), then one tense, mood or non-finite form
-(`outside: [Voice, Polarity]`; one only, since each brings VerbForm and no value is brought twice; the aorist never
-with the negative, whose aorist is -mas: `lacks: [Polarity]`), then the person (its `has` names the tense it stands
+(`outside: [Voice, Polarity]`; one only, since each brings VerbForm and no value is brought twice; the aorist
+after the negative is -s, an allomorph `after: {with: [lexeme:neg]}`: bil-mä-s, ADR 0179), then the person (its `has` names the tense it stands
 outside): the present's, the future's, a reported past's and a participle's set (-män, -miz, -siz,
 -sän, -sizlär), the past's and the conditional's (-m, -q, -ŋiz, -ŋ, -ŋlar: never with a reported past, `lacks:
 [Evident]`), the present's -dur (never with the aorist's aspect, `lacks: [Aspect]`), or the zero; -lar after a third
@@ -164,7 +164,8 @@ and the ezafe onto a whole word.
 -dur that means 'is/are' … It cannot be replaced with emäs"):
 
 - the present-future's -dur is its third person (`p3.dur`: baradur, baradurlar), apart from the copula -dur (`dur`:
-  čay issiqdur);
+  čay issiqdur); the narrative past's -tur is the same third person after -ip (`narr` + `p3.dur`: saliptur, S 11.5,
+  p. 93; ADR 0179), other persons taking their own ending after -ip (tapipsän, baripmän);
 - on a predicate (Türkmän, mullāsiz, ikändurlar) the person is the copula's, a word of its own (`cop.1s`, `cop.1p`,
   `cop.2`, `cop.2s`, `dur`: UD's AUX, its own features), which brings it to the word under UD's [subj] layer
   (`Person[subj]`, `Number[subj]`): the predicate's own Number is its own (inilar·durlar, "they are brothers"). On a
@@ -339,7 +340,6 @@ Since the forms became the reading (2026-11-28; the counts of 2026-11-25 are in 
 No token, spelling, lemma, reading or accept set changed. Six allomorphs keep their spellings only (maŋa and saŋa, one of the seven, now split as the rules do: م + نکا): the course
 splits a token otherwise than the rules do, the token's text the same (an eighth, yaǧačči's یغا, went with the
 derived words: yaghachchi is one lexeme now).
-- saliptur: the course سالیب + تور; the rules سال + یب+تور (the narrative past is -ip + -tur, S 11.5, p. 93).
 - šajarah-i: the course شجرهٔ + (ezafe, empty); the rules شجرە + the ezafe's hamza.
 - süyi written سُوی: the course سُو + یی; the rules سوي + ی with one ye.
 

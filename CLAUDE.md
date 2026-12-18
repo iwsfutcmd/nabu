@@ -60,6 +60,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Changes land through pull requests: push a branch, open a PR against main, leave merging to the owner. Never push to
   main. One deliverable a PR; a PR that finishes an issue says `Closes #N`. CI (.github/workflows/ci.yml) stays green.
   A pull request that changes only Markdown outside prompts/ runs no CI job but `changes` and `CI passed` (ci.yml).
+- A PR you open you watch until it is merged or closed (the owner, 2026-12-18): subscribe to its activity at once,
+  unasked, and fix every CI failure it shows by a new commit on its branch.
 - PRs that build on one another are stacked (the owner, 2026-12-17): each PR's base is the branch of the one below it
   (`gh pr create --base <branch below>`), never main with the lower PRs' commits carried along; only the lowest targets main.
 - Found something outside the issue you are working on, or something that needs the owner's input or action (a

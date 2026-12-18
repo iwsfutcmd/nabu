@@ -2422,10 +2422,18 @@ def _tracks(ctx: Ctx, course: CourseSource, doc: Doc, units: list[Unit], taught:
                     f"{track.id}'s closed phase introduces the open lexeme {teachable}",
                     where[teachable],
                 )
+        # A lexeme that stands inside a composite the track introduces (ADR 0170: chg ikkäw in
+        # ikkäwlän) is taught through it: a closed one no token writes alone needs no node.
+        inside = {
+            str(part)
+            for entry in ctx.lang.lexicon.lexemes
+            if str(entry.id) in introduced
+            for part in entry.lexemes or []
+        }
         for entry in ctx.lang.lexicon.lexemes:
             # A derivational pattern (a function head) is no token's: nothing introduces it
             # (ADR 0163).
-            if entry.head is not None:
+            if entry.head is not None or str(entry.id) in inside:
                 continue
             if ctx.lang.is_closed(entry) and str(entry.id) not in introduced:
                 diags.report(
