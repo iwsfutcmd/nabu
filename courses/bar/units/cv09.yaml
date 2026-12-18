@@ -210,3 +210,107 @@ sentences:
   provenance:
     author: llm:claude@bar-closed-first-v1
     status: draft
+- id: s.cv09.18
+  node: bar.cv09.nimp
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Du hosch 's Brot gnommen.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: '''s', lexemes: [{lexeme: der,
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gnommen, lexemes: [{lexeme: nemmen, base: true},
+            {lexeme: ptcp}]}]
+      reverse: Du hosch 's Brot gnommen
+  translations:
+    en: You took the bread.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.30
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I nimm iatz oans.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: nimm, lexemes: [{lexeme: nemmen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iatz, lexeme: iatz}, {
+          surface: oans, lexeme: oans}]
+      reverse: I nimm iatz oans
+  translations:
+    en: (I take|I'll take|I will take) one now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.31
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir derfn iatz 's Brot nemmen.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: derfn, lexemes: [{lexeme: derfn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: iatz, lexeme: iatz},
+        {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: nemmen, lexemes: [
+            {lexeme: nemmen, base: true}, {lexeme: inf}]}]
+      reverse: Mir derfn iatz 's Brot nemmen
+  translations:
+    en: We (may|can|are allowed to) take the bread now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.32
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir derfn iatz in Kas nemmen.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: derfn, lexemes: [{lexeme: derfn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: iatz, lexeme: iatz},
+        {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: nemmen, lexemes: [
+            {lexeme: nemmen, base: true}, {lexeme: inf}]}]
+      reverse: Mir derfn iatz in Kas nemmen
+  translations:
+    en: We (may|can|are allowed to) take the cheese now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.34
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Wos tian mir iatz?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: tian, lexemes: [{lexeme: tian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir,
+              base: true}, {lexeme: nom}]}, {surface: iatz, lexeme: iatz}]
+      reverse: Wos tian mir iatz
+  translations:
+    en: What are we doing now?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.35
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Sie tian des nit gearn.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: tian, lexemes: [{lexeme: tian, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: des, lexemes: [{lexeme: des,
+              base: true}, {lexeme: acc}]}, {surface: nit, lexeme: nit}, {surface: gearn, lexeme: gearn}]
+      reverse: Sie tian des nit gearn
+  translations:
+    en: They (don't|do not) like doing (that|this|it).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv09.36
+  node: bar.cv09.nimp
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Wos kinnen mir tian?
+      tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: kinnen, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{
+              lexeme: mir, base: true}, {lexeme: nom}]}, {surface: tian, lexemes: [{lexeme: tian, base: true}, {lexeme: inf}]}]
+      reverse: Wos kinnen mir tian
+  translations:
+    en: What can we do?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft

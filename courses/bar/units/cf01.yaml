@@ -360,3 +360,49 @@ sentences:
   provenance:
     author: llm:claude@bar-closed-first-v1
     status: draft
+- id: s.cf01.25
+  node: bar.cf01.mir
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Du bisch a miad.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a.auch}, {
+          surface: miad, lexeme: miad}]
+      reverse: Du bisch a miad
+  translations:
+    en: You are tired too.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cf01.26
+  node: bar.cf01.mir
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Du bisch do.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: do, lexeme: do}]
+      reverse: Du bisch do
+  translations:
+    en: You are here.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cf01.27
+  node: bar.cf01.mir
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Sie isch do.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      reverse: Sie isch do
+  translations:
+    en: She is here.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft

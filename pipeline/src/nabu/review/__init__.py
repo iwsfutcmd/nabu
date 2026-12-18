@@ -47,6 +47,7 @@ from nabu.schema.models import (
     BundleUnit,
     ComposedReview,
     ComposedSignOff,
+    CourseSource,
     SignOffs,
     TaggedText,
 )
@@ -261,6 +262,12 @@ def _edit(source: str, node: yaml.MappingNode, author: str, reviewer: str, day: 
     # A new line right after the id's, at the column of the mapping's keys.
     end = source.index("\n", value.end_mark.index)
     return Edit(end, end, "\n" + " " * key.start_mark.column + f"provenance: {text}")
+
+
+def unit_files(course: CourseSource, course_dir: Path) -> list[Path]:
+    """The unit files `apply` edits: the main track's. Units written inline in course.yaml are not
+    files to edit; their items are skipped."""
+    return [course_dir / u for u in course.units if isinstance(u, str)]
 
 
 def apply(
