@@ -1,4 +1,4 @@
-# 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw; andaq and näččä; the narrative's -tur
+# 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw; andaq, näččä and munčä; the narrative's -tur
 
 - Status: Proposed
 - Date: 2026-12-18
@@ -6,7 +6,7 @@
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (every value a word has is brought by one lexeme) and
   [0159](0159-learning-merged-lexemes.md) (what is learned is lexemes).
 - The owner, 2026-12-18, of `lexeme:aor-neg`: "Can this be broken down further?", and "Sure" to doing it; the same
-  question of `paytakht`, `ikkawlan`, `agarcha`, `let`, `andaq`, `nachcha` and `narr` (its -tur: "present-future"), with "just throw these all in the same PR".
+  question of `paytakht`, `ikkawlan`, `agarcha`, `let`, `andaq`, `nachcha`, `narr` (its -tur: "present-future") and `munca` ("Yep" to [bu, ca]), with "just throw these all in the same PR".
 
 ## Context
 
@@ -63,6 +63,11 @@ is chosen in a token, not in a composite). REVIEW.
 näččä "how many?; some, several" is ne "what?" and the equative -čä ("as many as what?"), its č doubled. Both are
 taught. `lexeme:nachcha` is `[ne, ca]` and stays a lexeme of its own (as biräw does: "some, several" is not its parts'
 meaning), storing its part of speech and its form. REVIEW.
+
+munčä "this much" is bu "this" (its stem mun-) and the same -čä, and `lexeme:munca` is `[bu, ca]`. Its tokens stay
+whole: Schluessel reads munčä (Gl. 242), where the vowels give munča (as after every other back stem: pādišāhča,
+ʿālimča), so it stores its form, as qančä and näččä do. (Splitting the tokens would need a -čä that only bu takes,
+a branch of ca with gates of its own for one word.) REVIEW.
 
 Not broken down: `paytakht` (pāy "foot" + taḫt "throne", a Persian compound borrowed whole, neither part a word of the
 course, its meaning not theirs), `let` (-ali "let us": an optative -a- and a 1pl -li would each have this one use,

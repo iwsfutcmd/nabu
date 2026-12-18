@@ -160,7 +160,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | ADV | besyar | بسیار besyār | very (Persian) | cf11 | chg.cf11.more |
 | ADV | chand | چند čand | how many; some (Persian) | cf11 | chg.cf11.how-many |
 | ADV | daghi | داغی daǧi | also, too | cf11 | chg.cf11.more |
-| ADV | munca | مونچه munčä | this much, so much | cf11 | chg.cf11.how-many |
+| ADV | munca | مونچه munčä | this much, so much ([bu, ca]: mun- + -čä, its ä as stored) | cf11 | chg.cf11.how-many |
 | ADV | yana | ینه yänä | again; another, one more | cf11 | chg.cf11.more |
 | ADJ | bar | بار bar | there is, there are; exists | cf02 | chg.cf02.there-is |
 | ADJ | yoq | یوق yoq | there is no, there are no; no | cf02 | chg.cf02.there-is |
