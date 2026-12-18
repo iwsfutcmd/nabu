@@ -534,6 +534,41 @@ sentences:
   provenance:
     author: llm:claude@apc-closed-first-v1
     status: draft
+- id: s.cv03.26
+  node: apc.cv03.live
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا رايحة.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: رايحة, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: fs}]}]
+      reverse: '[أنا] رايحة'
+    apc-Latn/arabizi:
+      text: ana ray7a.
+      tokens: [{surface: ana, lexeme: ana}, {surface: ray7a, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: fs}]}]
+      reverse: '[ana] ray7a'
+  translations:
+    en: I('m| am) (going|leaving).
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv03.27
+  node: apc.cv03.live
+  forms:
+    apc-Arab/standard:
+      text: هي جارتنا.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: جارتنا, lexemes: [{lexeme: jar, surface: جارت, base: true}, {lexeme: fs}, {lexeme: poss-1pl, surface: نا}]}]
+      reverse: هي جارتنا
+    apc-Latn/arabizi:
+      text: hiyye jaretna.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: jaretna, lexemes: [{lexeme: jar, surface: jaret, base: true}, {lexeme: fs}, {lexeme: poss-1pl, surface: na}]}]
+      reverse: hiyye jaretna
+  translations:
+    en: She's our neighbour.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.cv03
   node: apc.cv03.story

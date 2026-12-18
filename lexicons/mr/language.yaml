@@ -34,6 +34,7 @@ dimensions:
 lexical:
   NOUN: [Gender]
   PROPN: [Gender]
+  VERB: [Subcat]
 citation:
   NOUN: {Case: Nom, Number: Sing}
   PROPN: {Case: Nom, Number: Sing}
@@ -87,6 +88,7 @@ features:
   Polarity: [Neg]
   Poss: ['Yes']
   PronType: [Prs, Dem, Int, Ind, Tot, Neg]
+  Subcat: [Tran]
   Tense: [Pres, Past, Fut]
   VerbForm: [Fin, Inf, Part, Conv, Sup]
 # Classes the endings read and no form gives (ADR 0148: stated, never counted). A noun's gender and the vowel its
@@ -107,6 +109,146 @@ classes:
 # Shown after a verb's lemma (docs/rules-design.md, stage 4): the past, he (गेला, केला), where the stem changes.
 principalParts:
   VERB: [{Gender: Masc, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}]
+# Merging across words (ADR 0158 carried to phrases; docs/rules/mr-phrases.md). A subject in the direct case marks its
+# person, number and gender on its finite verb (मी जातो, ती गेली, ते आले); a verb that takes an object (`Subcat: Tran`,
+# stored on the verb) agrees in the past with its object in the direct case instead, whatever its subject (मी आंबा
+# खाल्ला, तिने पोळी खाल्ली: Dhongade & Wali 2009, pp. 91-93; Pandharipande 2007), and with neither where the object
+# takes -ला (the neuter singular: त्याने मुलाला पाहिले). An adjective, a possessive or a demonstrative before its noun
+# takes its gender, number and case (मोठा घोडा, मोठ्या घरात, माझी बहीण). REVIEW, every one.
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX]
+      lacks: [Subcat]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+      drop: {where: {PronType: Prs}}
+      or:
+      - rel: nsubj
+        pos: [VERB]
+        has: {Subcat: Tran, Tense: 'Pres,Fut'}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number}
+      - rel: nsubj
+        pos: [VERB]
+        has: {Subcat: Tran, Mood: Imp}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number}
+      - rel: nsubj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran}
+      - rel: obj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number}
+    notes: {en: 'A subject pronoun in the direct case stands before its verb and marks its person and number there (मी जातो, तू जातोस, आम्ही जातो, ते जातात); it may be left out, since the ending says the person. Its gender is not marked: मी and तू have none of their own (the speaker''s and the listener''s gender is the sentence''s `persons` tag), and a demonstrative''s is chosen on its token (ती गेली), so the verb keeps the gender it is written with. In the past of a verb with an object, the verb takes its object''s values instead (मी आंबा खाल्ला).'}
+  NOUN:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX]
+      lacks: [Subcat]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number, Gender: Gender}
+      or:
+      - rel: nsubj
+        pos: [VERB]
+        has: {Subcat: Tran, Tense: 'Pres,Fut'}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number, Gender: Gender}
+      - rel: nsubj
+        pos: [VERB]
+        has: {Subcat: Tran, Mood: Imp}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number}
+      - rel: nsubj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran}
+      - rel: obj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number, Gender: Gender}
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject in the direct case it marks the third person, its number and its gender on its verb (मुलगा आला, मुलगी आली, मुले आली); as the object of a past verb that takes one, the same (मी आंबा खाल्ला, मी पोळी खाल्ली).'}
+  PROPN:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX]
+      lacks: [Subcat]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number, Gender: Gender}
+      or:
+      - rel: nsubj
+        pos: [VERB]
+        has: {Subcat: Tran, Tense: 'Pres,Fut'}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number, Gender: Gender}
+      - rel: nsubj
+        pos: [VERB]
+        has: {Subcat: Tran, Mood: Imp}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number}
+      - rel: nsubj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran}
+      - rel: obj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran}
+        as: {Case: Nom}
+        marks: {Person: Person, Number: Number, Gender: Gender}
+    realises: {Person: '3'}
+    notes: {en: 'A name, as a noun: राहुल आला, सीमा आली.'}
+  ADJ:
+    'on':
+      rel: amod
+      at: before
+      pos: [NOUN, PROPN]
+      agrees: [Gender, Number, Case]
+    notes: {en: 'An adjective in -ā before its noun takes its gender, number and case: मोठा घोडा, मोठी शाळा, मोठे घर, मोठ्या घरात. An adjective that never changes (सुंदर, लहान) takes none.'}
+  DET:
+    'on':
+      rel: det
+      at: before
+      pos: [NOUN, PROPN]
+      agrees: [Gender, Number, Case]
+    notes: {en: 'A possessive or a determiner before its noun takes its gender, number and case: माझा भाऊ, माझी बहीण, माझे घर, माझ्या घरात.'}
+# What a learner is shown for each rewrite and realisation rule (core gateNames), as chg's. Drafted 2026-12-18 (#79),
+# every one REVIEW (the pages the rules below cite).
+rules:
+- id: 'rule:mr-shortening'
+  name: {en: "a long ī or ū made short before an ending"}
+  branches: {i: {en: "ī becomes i (बहीण, बहिणी)"}, u: {en: "ū becomes u"}}
+- id: 'rule:mr-vowels'
+  name: {en: "two vowels where a stem meets an ending"}
+  branches: {schwa: {en: "a final a dropped before a vowel (मित्र, मित्राला)"}, aa: {en: "ā and ā are one (जा + आल: जाल)"}, glide: {en: "e or i before ā is y (दे, द्या)"}, w: {en: "u before ā is v (भाऊ, भावाला)"}, vuc: {en: "u between a vowel and a consonant is v (पाऊस, पावसात)"}, participle: {en: "a stem's vowel takes the participle's a (जा, जात)"}, y: {en: "the y of -या written once after y (रुपया, रुपये)"}}
+- id: 'rule:mr-palatal'
+  name: {en: "s becoming श"}
+  branches: {s: {en: "before the oblique's -या (पैसा, पैशाला)"}, i: {en: "before -ई (कसा, कशी)"}}
+- id: 'rule:mr-helping-i'
+  name: {en: "the i of लिहिणे before an ending in a consonant"}
+  branches: {i: {en: "लिह् + तो: लिहितो"}}
+- id: 'rule:mr-eyelash'
+  name: {en: "the eyelash ra before -या"}
+  branches: {r: {en: "र before -या is ऱ (दुसरा, दुसऱ्या)"}}
+- id: 'rule:mr-invariable'
+  name: {en: "a noun that keeps its form before a postposition (बाबा, बाबांना; ऑफिसला)"}
+- id: 'rule:mr-noun-a'
+  name: {en: "a noun in -ā: its ending replaced by the case's (घोडा, घोड्याला; शाळा, शाळेत)"}
+- id: 'rule:mr-noun-e'
+  name: {en: "a noun in -e: its ending replaced by the case's (केळे, केळी)"}
+- id: 'rule:mr-noun-i'
+  name: {en: "a noun in -ī: its ending replaced by the case's (खुर्ची, खुर्च्या)"}
+- id: 'rule:mr-name-e'
+  name: {en: "a name in -e: its ending replaced by the case's (पुणे, पुण्यात)"}
+- id: 'rule:mr-adjective-a'
+  name: {en: "an adjective in -ā: its ending agrees (मोठा, मोठी, मोठे)"}
+- id: 'rule:mr-determiner-a'
+  name: {en: "a determiner in -ā: its ending agrees (दुसरा, दुसरी, दुसरे)"}
 labels:
 - {feats: {Case: Obl}, gloss: {en: 'oblique: the form before a postposition (घोड्याला, शाळेत, घरात)'}, notes: {en: 'Before -ला, -त, -ने, -चा and every other postposition a noun changes its ending: घोडा, घोड्याला (to the horse); शाळा, शाळेत (at school); घर, घरात (in the house).'}}
 - {feats: {Number: Plur}, gloss: {en: 'plural'}, notes: {en: 'घोडा, घोडे; खुर्ची, खुर्च्या; घर, घरे. A masculine noun in a consonant stays as it is: देव, देव.'}}

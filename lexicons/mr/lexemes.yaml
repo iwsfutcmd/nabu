@@ -82,6 +82,7 @@ lexemes:
   form: āī
 - id: lexeme:aik
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: 'to hear, to listen'}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: aik
@@ -142,6 +143,7 @@ lexemes:
   form: amit
 - id: lexeme:an
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to bring}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: āṇ
@@ -380,6 +382,13 @@ lexemes:
   gloss: {en: ten}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: dahā
+- id: lexeme:daktar
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [invariable]
+  gloss: {en: doctor}
+  notes: {en: 'तो डॉक्टर आहे: he is a doctor. From English, so invariable before a postposition (डॉक्टरला, डॉक्टरांना with respect), as ऑफिस. Added 2026-12-18 (#79) as a second word with ॉ after a consonant (beside कॉफी). REVIEW.'}
+  form: ḍôk_ṭar
 - id: lexeme:dar
   pos: NOUN
   feats: {Gender: Neut}
@@ -388,11 +397,18 @@ lexemes:
   form: dār
 - id: lexeme:de
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to give}
   notes: {en: 'दिला: gave. Deshpande & Salpekar (1991). REVIEW.'}
   form: de
   forms:
   - {feats: {Tense: Past}, stem: di, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:deul
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: temple}
+  notes: {en: 'The everyday word beside मंदिर. Its oblique stem is देवळ- (देवळात, देवळाला), as पाऊस, पावसात (Dhongade & Wali 2009, p. 28). Added 2026-12-18 (#79) as a second word for u becoming v between a vowel and a consonant. REVIEW.'}
+  form: deūḷ
 - id: lexeme:dhanyavad
   pos: INTJ
   gloss: {en: thank you}
@@ -569,6 +585,7 @@ lexemes:
   form: gharī
 - id: lexeme:ghe
   pos: VERB
+  feats: {Subcat: Tran}
   classes: [past-t]
   gloss: {en: to take; to buy (विकत घेणे)}
   notes: {en: 'घेतला: took. Deshpande & Salpekar (1991). REVIEW.'}
@@ -787,6 +804,7 @@ lexemes:
   form: kapḍā
 - id: lexeme:kar
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: 'to do, to make'}
   notes: {en: 'केला: did. Deshpande & Salpekar (1991). REVIEW.'}
   form: kar
@@ -817,6 +835,7 @@ lexemes:
   form: keḷe
 - id: lexeme:kha
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to eat}
   notes: {en: 'खाल्ला: ate. Deshpande & Salpekar (1991). REVIEW.'}
   form: khā
@@ -953,6 +972,7 @@ lexemes:
   form: lāṁb
 - id: lexeme:lav
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: 'to light (a lamp); to put up, to put on'}
   notes: {en: 'दिवा लावणे: to light a lamp. Deshpande & Salpekar (1991). REVIEW.'}
   form: lāv
@@ -963,6 +983,7 @@ lexemes:
   form: lavkar
 - id: lexeme:lih
   pos: VERB
+  feats: {Subcat: Tran}
   classes: [helping-i]
   gloss: {en: to write}
   notes: {en: 'लिहितो, लिहिले. Deshpande & Salpekar (1991). REVIEW.'}
@@ -1046,6 +1067,12 @@ lexemes:
   gloss: {en: Marathi (the language)}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: marāṭhī
+- id: lexeme:masa
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: fish}
+  notes: {en: 'Its oblique is माशा- (माशाला, माशाचा), as पैसा, पैशाला (Dhongade & Wali 2009, p. 53). Added 2026-12-18 (#79) on the main track as a second word for s becoming ś before the oblique. REVIEW.'}
+  form: māsā
 - id: lexeme:maza
   pos: DET
   feats: {'Number[psor]': Sing, 'Person[psor]': '1', Poss: 'Yes', PronType: Prs}
@@ -1054,6 +1081,7 @@ lexemes:
   form: mājhā
 - id: lexeme:mhan
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to say; to call}
   notes: {en: 'म्हटले: said. Deshpande & Salpekar (1991). REVIEW.'}
   form: m_haṇ
@@ -1202,6 +1230,7 @@ lexemes:
   - {form: ne}
 - id: lexeme:ne.take
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to take (away)}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: ne
@@ -1289,6 +1318,7 @@ lexemes:
   form: paḍ
 - id: lexeme:pah
   pos: VERB
+  feats: {Subcat: Tran}
   classes: [past-i]
   gloss: {en: 'to see, to watch, to look'}
   notes: {en: 'पाहिला: saw. Deshpande & Salpekar (1991). REVIEW.'}
@@ -1544,6 +1574,7 @@ lexemes:
   form: saṁdh_yākāḷī
 - id: lexeme:sang
   pos: VERB
+  feats: {Subcat: Tran}
   classes: [past-it]
   gloss: {en: 'to tell, to say'}
   notes: {en: 'सांगितला: told. Deshpande & Salpekar (1991). REVIEW.'}
@@ -1587,6 +1618,7 @@ lexemes:
   form: śik
 - id: lexeme:shikav
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to teach}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: śikav
@@ -1708,6 +1740,11 @@ lexemes:
   gloss: {en: three}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: tīn
+- id: lexeme:tisra
+  pos: ADJ
+  gloss: {en: third}
+  notes: {en: 'Agrees as मोठा (तिसरा, तिसरी, तिसरे); its oblique is तिसऱ्या, with the eyelash ra as दुसऱ्या. Added 2026-12-18 (#79) on the closed-first track as a second word for the eyelash ra. REVIEW.'}
+  form: tisrā
 - id: lexeme:tithe
   pos: ADV
   gloss: {en: there}
@@ -1772,6 +1809,7 @@ lexemes:
   form: ud_yā
 - id: lexeme:ughad
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to open}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: ughaḍ
@@ -1787,6 +1825,7 @@ lexemes:
   form: uṭh
 - id: lexeme:vac
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to read}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: vāc
@@ -1831,6 +1870,7 @@ lexemes:
   form: vid_yār_thinī
 - id: lexeme:vik
   pos: VERB
+  feats: {Subcat: Tran}
   gloss: {en: to sell}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: vik

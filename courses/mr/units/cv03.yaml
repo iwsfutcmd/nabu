@@ -40,7 +40,10 @@ nodes:
   - lexeme:khurci
 - id: mr.cv03.front-behind
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:deul
+  - lexeme:daktar
+  - lexeme:tisra
 - {id: mr.cv03.story, kind: story}
 sentences:
 - id: s.cv03.1
@@ -65,7 +68,9 @@ sentences:
       text: मी घरी आहे.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
-      reverse: मी घरी आहे.
+      reverse: |-
+        मी घरी आहे.
+        घरी आहे.
   translations:
     en: (I am|I'm) [at] home.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -109,7 +114,9 @@ sentences:
       text: मी इथे आहे.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आहे, lexemes: [{lexeme: as,
               base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
-      reverse: मी इथे आहे.
+      reverse: |-
+        मी इथे आहे.
+        इथे आहे.
   translations:
     en: (I am|I'm) here.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -122,7 +129,9 @@ sentences:
       text: मी शाळेत जातो.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
               surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
-      reverse: मी शाळेत जातो.
+      reverse: |-
+        मी शाळेत जातो.
+        शाळेत जातो.
   translations:
     en: I go to school.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -135,7 +144,9 @@ sentences:
       text: मी बाजारात जाते.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: बाजारात, lexemes: [{lexeme: bajar, surface: बाजारा, base: true}, {lexeme: obl.sg}, {lexeme: ta,
               surface: त}], readings: {marathi-transcription: bājārāt}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
-      reverse: मी बाजारात जाते.
+      reverse: |-
+        मी बाजारात जाते.
+        बाजारात जाते.
   translations:
     en: I go to the market.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -164,6 +175,7 @@ sentences:
       reverse: |-
         आम्ही घरी जातो.
         आपण घरी जातो.
+        घरी जातो.
   translations:
     en: We go home.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -204,7 +216,9 @@ sentences:
       text: मी मुंबईत राहतो.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: मुंबईत, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: ta,
               surface: त}], readings: {marathi-transcription: muṁbaīt}}, {surface: राहतो, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: rāhto}}]
-      reverse: मी मुंबईत राहतो.
+      reverse: |-
+        मी मुंबईत राहतो.
+        मुंबईत राहतो.
   translations:
     en: I live in Mumbai.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -217,7 +231,9 @@ sentences:
       text: मी पुण्यात राहते.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: पुण्यात, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: ta,
               surface: त}], readings: {marathi-transcription: puṇyāt}}, {surface: राहते, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: rāhte}}]
-      reverse: मी पुण्यात राहते.
+      reverse: |-
+        मी पुण्यात राहते.
+        पुण्यात राहते.
   translations:
     en: I live in Pune.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -270,6 +286,7 @@ sentences:
       reverse: |-
         आम्ही भारतात राहतो.
         आपण भारतात राहतो.
+        भारतात राहतो.
   translations:
     en: We live in India.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -466,7 +483,9 @@ sentences:
       text: मी शाळेतून येतो.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: शाळेतून, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: tun,
               surface: तून}], readings: {marathi-transcription: śāḷetūn}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: yeto}}]
-      reverse: मी शाळेतून येतो.
+      reverse: |-
+        मी शाळेतून येतो.
+        शाळेतून येतो.
   translations:
     en: I (come|am coming) (from school|from the school).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -494,6 +513,67 @@ sentences:
   translations:
     en: The station is behind the temple.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.38
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: त्या घरी आल्या.
+      tokens: [{surface: त्या, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: tyā}}, {surface: घरी, lexeme: ghari, readings: {
+            marathi-transcription: gharī}}, {surface: आल्या, lexemes: [{lexeme: ye, surface: आ, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3pl, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: ālyā}}]
+      reverse: |-
+        त्या घरी आल्या.
+        ते घरी आले.
+        ती घरी आली.
+  translations:
+    en: They came home.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv03.39
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: हे देऊळ सुंदर आहे.
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: देऊळ, lexemes: [{lexeme: deul, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: deūḷ}}, {surface: सुंदर, lexeme: sundar, readings: {marathi-transcription: suṁdar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {
+              lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे देऊळ सुंदर आहे.
+  translations:
+    en: This temple is beautiful.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv03.40
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: तो डॉक्टर आहे.
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: डॉक्टर, lexemes: [{lexeme: daktar,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ḍôkṭar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तो डॉक्टर आहे.
+  translations:
+    en: He is a doctor.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv03.41
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: राहुल दुसऱ्या खोलीत आहे.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: दुसऱ्या, lexemes: [{lexeme: dusra, surface: दुसऱ, base: true},
+            {lexeme: obl.sg, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: dusryā}}, {surface: खोलीत, lexemes: [{lexeme: kholi, surface: खोली, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: kholīt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: राहुल दुसऱ्या खोलीत आहे.
+  translations:
+    en: Rahul is in the other room.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv03.42
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: सीमा तिसऱ्या खोलीत आहे.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: तिसऱ्या, lexemes: [{lexeme: tisra, surface: तिसऱ, base: true},
+            {lexeme: obl.sg, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: tisryā}}, {surface: खोलीत, lexemes: [{lexeme: kholi, surface: खोली, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: kholīt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: सीमा तिसऱ्या खोलीत आहे.
+  translations:
+    en: Seema is in the third room.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
 stories:
 - id: mr.story.cv03
   node: mr.cv03.story

@@ -102,7 +102,9 @@ sentences:
       text: मी चहा प्यायले.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}},
         {surface: प्यायले, lexemes: [{lexeme: pi, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: pyāyle}}]
-      reverse: मी चहा प्यायले.
+      reverse: |-
+        मी चहा प्यायले.
+        चहा प्यायले.
   translations:
     en: I drank (|(some|the) )tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -247,6 +249,7 @@ sentences:
       reverse: |-
         आम्ही मराठी शिकलो.
         आपण मराठी शिकलो.
+        मराठी शिकलो.
   translations:
     en: We (learned|learnt) Marathi.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -393,6 +396,30 @@ sentences:
   translations:
     en: Seema (phoned|called|rang) yesterday.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.31
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: राहुल बहिणीला फोन करतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: बहिणीला, lexemes: [{lexeme: bahin, base: true}, {lexeme: obl.sg},
+            {lexeme: la}], readings: {marathi-transcription: bahiṇīlā}}, {surface: फोन, lexemes: [{lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phon}}, {surface: करतो,
+          lexemes: [{lexeme: kar, surface: कर, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: karto}}]
+      reverse: राहुल बहिणीला फोन करतो.
+  translations:
+    en: Rahul (phones|calls|rings) (his|the) sister.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.u08.32
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: राहुल बहिणींना फोन करतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: बहिणींना, lexemes: [{lexeme: bahin, base: true}, {lexeme: obl.pl},
+            {lexeme: la}], readings: {marathi-transcription: bahiṇīṁnā}}, {surface: फोन, lexemes: [{lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phon}}, {surface: करतो,
+          lexemes: [{lexeme: kar, surface: कर, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: karto}}]
+      reverse: राहुल बहिणींना फोन करतो.
+  translations:
+    en: Rahul (phones|calls|rings) (his|the) sisters.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
 stories:
 - id: mr.story.u08
   node: mr.u08.story

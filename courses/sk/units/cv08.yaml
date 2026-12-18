@@ -258,6 +258,71 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cv08.16
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: Učitelia sú unavení.
+      tokens: [{surface: Učitelia, lexemes: [{lexeme: učiteľ, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: unavení, lexemes: [
+            {lexeme: unavený, surface: unaven, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: í}]}]
+      reverse: Učitelia sú unavení
+  translations:
+    en: The teachers are tired.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv08.17
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: Lucka je dnes unavenejšia.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dnes, lexeme: dnes},
+        {surface: unavenejšia, lexemes: [{lexeme: unavený, surface: unaven, base: true}, {lexeme: cmp, surface: ejš}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}]
+      reverse: Lucka je dnes unavenejšia
+  translations:
+    en: Lucka is more tired today.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv08.18
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: V kaviarňach je teplo.
+      tokens: [{surface: V, lexeme: v}, {surface: kaviarňach, lexemes: [{lexeme: kaviareň, surface: kaviarň, base: true}, {lexeme: loc.pl, surface: ach}]}, {surface: je, lexemes: [{lexeme: byť, base: true},
+            {lexeme: pres}, {lexeme: 3sg}]}, {surface: teplo, lexeme: teplo}]
+      reverse: V kaviarňach je teplo
+  translations:
+    en: It's warm in the cafés.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv08.19
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: V hoteli je veľa izieb.
+      tokens: [{surface: V, lexeme: v}, {surface: hoteli, lexemes: [{lexeme: hotel, surface: hotel, base: true}, {lexeme: loc.sg, surface: i}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: izieb, lexemes: [{lexeme: izba, base: true}, {lexeme: gen.pl}]}]
+      reverse: (V hoteli je veľa izieb|Hotel má veľa izieb)
+  translations:
+    en: (There are|There're) (a lot of|many) rooms in the hotel.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv08.20
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: Hotel má päť kúpeľní.
+      tokens: [{surface: Hotel, lexemes: [{lexeme: hotel, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
+        {surface: kúpeľní, lexemes: [{lexeme: kúpeľňa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Hotel má päť kúpeľní
+  translations:
+    en: The hotel has five bathrooms.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.cv08
   node: sk.cv08.story

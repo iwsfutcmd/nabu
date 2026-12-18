@@ -35,6 +35,8 @@ nodes:
   - lexeme:vracať-sa
   - lexeme:smena
   - lexeme:hodina
+  - lexeme:učiteľ
+  - lexeme:budúci
 - id: sk.cv05.story
   kind: story
 sentences:
@@ -270,6 +272,165 @@ sentences:
       I sleep for eight hours.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.17
+  node: sk.cv05.late
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Vstávaj!
+      tokens: [{surface: Vstávaj, lexemes: [{lexeme: vstávať, surface: Vstáv, base: true}, {lexeme: imp.2sg, surface: aj}]}]
+      reverse: Vstávaj
+  translations:
+    en: Get up!
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.18
+  node: sk.cv05.late
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Vstávajte!
+      tokens: [{surface: Vstávajte, lexemes: [{lexeme: vstávať, surface: Vstáv, base: true}, {lexeme: imp.2pl, surface: ajte}]}]
+      reverse: Vstávajte
+  translations:
+    en: Get up!
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.19
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Vstávajme!
+      tokens: [{surface: Vstávajme, lexemes: [{lexeme: vstávať, surface: Vstáv, base: true}, {lexeme: imp.1pl, surface: ajme}]}]
+      reverse: Vstávajme
+  translations:
+    en: Let's get up!
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.20
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Otec a mama čítajú.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: čítajú,
+          lexemes: [{lexeme: čítať, surface: čít, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ajú}]}]
+      reverse: (Otec a mama čítajú|Mama a otec čítajú)
+  translations:
+    en: (Dad|Father) and (Mom|Mum|Mother) are reading.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.21
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Budúcu sobotu pôjdem domov.
+      tokens: [{surface: Budúcu, lexemes: [{lexeme: budúci, surface: Budúc, base: true}, {lexeme: fem}, {lexeme: acc.sg, surface: u}]}, {surface: sobotu, lexemes: [{lexeme: sobota, base: true}, {lexeme: acc.sg}]},
+        {surface: pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: domov, lexeme: domov}]
+      reverse: (Budúcu sobotu pôjdem domov|Pôjdem domov budúcu sobotu|Budúcu sobotu idem domov|Idem domov budúcu sobotu)
+  translations:
+    en: Next Saturday (I'm going|I'll go|I will go) home.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.22
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Moji bratia sú doma.
+      tokens: [{surface: Moji, lexemes: [{lexeme: môj, surface: Moj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat,
+              base: true}, {lexeme: nom.pl, surface: ia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: doma, lexeme: doma}]
+      reverse: Moji bratia sú doma
+  translations:
+    en: My brothers are (at home|home).
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.23
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Otec mohol ísť domov.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: mohol, lexemes: [{lexeme: môcť, surface: moho, base: true}, {lexeme: pst.m, surface: l}]}, {surface: ísť,
+          lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}, {surface: domov, lexeme: domov}]
+      reverse: Otec mohol ísť domov
+  translations:
+    en: (Dad|Father) could go home.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.24
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Brat tu bol pred dvoma týždňami.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: tu, lexeme: tu}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: pred,
+          lexeme: pred}, {surface: dvoma, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: ins.pl, surface: oma}]}, {surface: týždňami, lexemes: [{lexeme: týždeň,
+              surface: týždň, base: true}, {lexeme: ins.pl, surface: ami}]}]
+      reverse: (Brat|Môj brat) tu bol pred dvoma týždňami
+  translations:
+    en: (My|The) brother was here two weeks ago.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.25
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Brat išiel domov.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: išiel, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.m}]}, {surface: domov, lexeme: domov}]
+      reverse: (Brat|Môj brat) išiel domov
+  translations:
+    en: (My|The) brother (went|was going) home.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.26
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Otcovia sú v parku.
+      tokens: [{surface: Otcovia, lexemes: [{lexeme: otec, surface: Otc, base: true}, {lexeme: nom.pl, surface: ovia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: v, lexeme: v}, {surface: parku, lexemes: [{lexeme: park, surface: park, base: true}, {lexeme: loc.sg, surface: u}]}]
+      reverse: (Otcovia sú v parku|V parku sú otcovia)
+  translations:
+    en: The fathers are in the park.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.27
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Dedkovia sú v parku.
+      tokens: [{surface: Dedkovia, lexemes: [{lexeme: dedko, surface: Dedk, base: true}, {lexeme: nom.pl, surface: ovia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: v, lexeme: v}, {surface: parku, lexemes: [{lexeme: park, surface: park, base: true}, {lexeme: loc.sg, surface: u}]}]
+      reverse: (Dedkovia sú v parku|V parku sú dedkovia)
+  translations:
+    en: The grandfathers are in the park.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.28
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Tu je veľa lekárok.
+      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: lekárok, lexemes: [{lexeme: lekárka,
+              base: true}, {lexeme: gen.pl}]}]
+      reverse: (Tu je veľa lekárok|Je tu veľa lekárok)
+  translations:
+    en: There are (a lot of|many) (doctors|women doctors) here.
+  provenance:
+    author: llm:claude@sk-atoms-v1
     status: draft
 stories:
 - id: sk.story.cv05

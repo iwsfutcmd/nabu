@@ -93,7 +93,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú llamas a tu tía o le escribes?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: llamas, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: le, lexeme: le}, {surface: escribes, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: Tú, lexeme: tú, n: 1, head: 2, rel: nsubj}, {surface: llamas, lexemes: [{lexeme: llamar, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: le, lexeme: le}, {surface: escribes, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: (Tú llamas|Llamas [tú]) a tu tía o le escribes
   translations:
     en: Do you call your aunt or (write to her|write her|text her|message her)?
@@ -346,7 +346,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo escribo como hablo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: escribo, lexemes: [{lexeme: escribir, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] escribo como [yo] hablo'
   translations:
     en: I write (the way|like|how|as) I (speak|talk).
@@ -410,7 +410,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo hablo español, pero escribo sin tildes.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sin, lexeme: sin, n: 6, head: 7, rel: case}, {surface: tildes, lexemes: [{lexeme: tilde, base: true, n: 7}, {lexeme: pl}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: hablo, lexemes: [{lexeme: hablar, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sin, lexeme: sin, n: 6, head: 7, rel: case}, {surface: tildes, lexemes: [{lexeme: tilde, base: true, n: 7}, {lexeme: pl}]}]
       reverse: '[Yo] hablo español pero [yo] escribo sin (tildes|acentos)'
   translations:
     en: |-
@@ -555,15 +555,15 @@ stories:
       forms:
         es-Latn/standard:
           text: No, ella no puede. Pero te mandó café cubano.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Pero, lexeme: pero}, {surface: te, lexeme: te}, {surface: mandó, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 8}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}, n: 2, head: 4, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexemes: [{lexeme: poder, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Pero, lexeme: pero}, {surface: te, lexeme: te}, {surface: mandó, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 8}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: No, she can't. But she sent you Cuban coffee.
   - line:
       speaker: marisol
       ask: complete
-      gap: lexeme:yo
+      gap: lexeme:para
       distractors:
-      - lexeme:tú
+      - lexeme:sin
       forms:
         es-Latn/standard:
           text: ¿Para mí? ¡Gracias, mi vida!

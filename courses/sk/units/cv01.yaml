@@ -281,6 +281,19 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cv01.17
+  node: sk.cv01.study
+  forms:
+    sk-Latn/standard:
+      text: Brat a sestra bývajú v meste.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: bývajú,
+          lexemes: [{lexeme: bývať, surface: býv, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ajú}]}, {surface: v, lexeme: v}, {surface: meste, lexemes: [{lexeme: mesto, base: true}, {lexeme: loc.sg}]}]
+      reverse: (Brat a sestra bývajú v meste|V meste bývajú brat a sestra)
+  translations:
+    en: (My brother and sister|The brother and sister) live in the (city|town).
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.cv01
   node: sk.cv01.story
