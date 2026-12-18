@@ -106,6 +106,8 @@ def _new_token(ctx: Ctx, orth: str, c: ComposedToken) -> SourceToken:
         for w, s in zip(lexemes, surfaces, strict=True)
     ]
     readings = dict(c.readings) or None
+    marked = _vocalized(ctx, orth, c)
+    pinned = {"vocalized": marked} if marked is not None else {}
     if len(parts) == 1:
         return SourceToken.model_validate(
             {
@@ -113,6 +115,7 @@ def _new_token(ctx: Ctx, orth: str, c: ComposedToken) -> SourceToken:
                 "lexeme": parts[0].lexeme,
                 **({"feats": parts[0].feats} if parts[0].feats else {}),
                 **({"readings": readings} if readings else {}),
+                **pinned,
             }
         )
     token = SourceToken.model_validate(
@@ -120,9 +123,44 @@ def _new_token(ctx: Ctx, orth: str, c: ComposedToken) -> SourceToken:
             "surface": c.surface,
             "lexemes": [p.model_dump(exclude_none=True) for p in parts],
             **({"readings": readings} if readings else {}),
+            **pinned,
         }
     )
     return fold_token(ctx, token) or token
+
+
+def _vocalized(ctx: Ctx, orth: str, c: ComposedToken) -> str | None:
+    """A word no sentence writes, with its vowel marks, where the course keeps a vocalization
+    file (ADR 0053: apc, fa) that has no entry for it: as the orthography's vocalization layer
+    spells its form (as the gate builder pins one, `vocalized`), where those are its letters with
+    marks. Else None: the vocalization file marks it, or it stays as written (#38)."""
+    lex = ctx.vocalization.get(orth)
+    profile = ctx.profiles.get(orth)
+    if lex is None or profile is None or c.form is None:
+        return None
+    if c.surface in lex.words or lex.marks.sub("", c.surface) in lex.words:
+        return None
+    declared = ctx.lang.declared.notation
+    notation_: dict[str, Any] = (
+        {"sets": {}}
+        if declared is None
+        else declared.model_dump(mode="json", by_alias=True, exclude_none=True)
+    )
+    for layer in profile.annotations or []:
+        if layer.kind != "vocalization" or layer.spell is None:
+            continue
+        got = ctx.cli.result(
+            "spell",
+            profile=orth,
+            notation=notation_,
+            form=c.form,
+            layer=str(layer.id),
+        )
+        marked = unicodedata.normalize("NFC", str(got["spelling"]))
+        if marked != c.surface and lex.marks.sub("", marked) == lex.marks.sub("", c.surface):
+            return marked
+        return None
+    return None
 
 
 def _accept(lines: Sequence[str]) -> str:

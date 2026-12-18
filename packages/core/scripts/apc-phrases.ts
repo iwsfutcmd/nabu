@@ -186,7 +186,7 @@ out += `
 What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
 \`phraseVariants\`, language.yaml \`drop\`), and the one merge makes each variant. A subject pronoun may be left out before a
 verb that says its person; never beside a participle or an adjective, which say none (ana ray7a, ana fer7ane); a noun
-subject never is. \`nabu variants ../courses/apc --write\` adds them to the accept sets. Every row is REVIEW.
+subject never is. A composed sentence (\`open\`, ADR 0171), which no persons tag decides, takes either gender after ana. \`nabu variants ../courses/apc --write\` adds them to the accept sets. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
@@ -197,12 +197,16 @@ const VARIANTS = [
   ["participle", "ana>2:nsubj *ra7,ptcp,fs", "a participle says no person: the pronoun stays"],
   ["predicate", "hiyye>2:nsubj *lebnene,fs", "a predicate says no person: the pronoun stays"],
   ["noun", "*bent,sg>2:nsubj *ra7,perf-3fs", "a noun subject stays"],
+  // A composed sentence (ADR 0171) has no persons tag: ana leaves the speaker's gender open, so its predicate takes both.
+  ["open-predicate", "ana>2:nsubj *fer7an,fs", "composed (open): ana says no gender, so the predicate takes either", true],
+  ["open-past", "ana>2:nsubj *ra7,perf-1sg", "composed (open): the past's I says no gender, so nothing more", true],
+  ["open-she", "hiyye>2:nsubj *lebnene,fs", "composed (open): hiyye says her gender, so nothing more", true],
 ] as const;
-for (const [id, spec, why] of VARIANTS) {
+for (const [id, spec, why, open] of VARIANTS.map((v) => [v[0], v[1], v[2], v[3] === true] as const)) {
   const words = parsePhrase(spec);
-  const r = phraseVariants(lang.value, words, { spellings: false });
+  const r = phraseVariants(lang.value, words, { spellings: false, ...(open && { open: true }) });
   const shown = r.ok ? r.value.map((x) => ({ dropped: x.dropped, left: x.left, alike: x.alike, words: x.words.map((w) => ({ n: w.n, realisation: { form: w.realisation.form } })) })) : [];
-  vectors.push({ id: `phrase-variants/apc/${id}`, op: "phrase-variants", args: { lang: "apc", words, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
+  vectors.push({ id: `phrase-variants/apc/${id}`, op: "phrase-variants", args: { lang: "apc", words, spellings: false, ...(open && { open: true }) }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
   const made = realisePhrase(lang.value, words, { spellings: false });
   const self = made.ok ? spelled(made.value) : "✗";
   const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
