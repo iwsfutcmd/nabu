@@ -5,6 +5,11 @@
 id: apc-Arab/standard
 lang: apc-Arab
 segmentation: { content: hand-pinned, runtime: grapheme }
+writing:                               # how the gate builder writes a spec's marks (Arabic punctuation, as the course writes it)
+  punctuation:
+    - { marks: "?", write: "\u061F" }
+    - { marks: ",", write: "\u060C" }
+    - { marks: ";", write: "\u061B" }
 normalize:
   - nfc
   - fold-compat: arabic-presentation-forms

@@ -413,6 +413,25 @@ sentences:
     en: |-
       Every day (it's|it is) the same thing!
       The same thing every day!
+- id: s.who.27
+  node: apc.who.same
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بدقّلك بكرا.
+      tokens: [{surface: بدقّلك, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, surface: بدقّ, base: true}, {lexeme: la-2ms, surface: لك}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: بدقّلك بكرا
+    apc-Latn/arabizi:
+      text: bde22lak bukra.
+      tokens: [{surface: bde22lak, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, surface: bde22, base: true}, {lexeme: la-2ms, surface: lak}]}, {surface: bukra, lexeme: bukra}]
+      reverse: bde22lak bukra
+  translations:
+    en: (I'll call you|I'm calling you) tomorrow.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.new-neighbours
   node: apc.who.story

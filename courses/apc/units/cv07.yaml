@@ -439,6 +439,42 @@ sentences:
   provenance:
     author: llm:claude@apc-closed-first-v1
     status: draft
+- id: s.cv07.21
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: بدّي آخد شمسية.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: آخد, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akhad, base: true}]},
+        {surface: شمسية, lexemes: [{lexeme: shamsiyye, base: true}, {lexeme: sg}], vocalized: شَمْسِيِّة}]
+      reverse: '[أنا] بدّي آخد شمسية'
+    apc-Latn/arabizi:
+      text: baddi ekhod shamseyye.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ekhod, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akhad, base: true}]},
+        {surface: shamseyye, lexemes: [{lexeme: shamsiyye, base: true}, {lexeme: sg}]}]
+      reverse: '[ana] baddi ekhod shamseyye'
+  translations:
+    en: I want to take an umbrella.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv07.22
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: هي أخدت شمسية.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: أخدت, lexemes: [{lexeme: akhad, surface: أخد, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: أَخْدِت}, {surface: شمسية, lexemes: [{lexeme: shamsiyye,
+              base: true}, {lexeme: sg}], vocalized: شَمْسِيِّة}]
+      reverse: '[هي] أخدت شمسية'
+    apc-Latn/arabizi:
+      text: hiyye akhdet shamseyye.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: akhdet, lexemes: [{lexeme: akhad, surface: akhde, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: shamseyye, lexemes: [{lexeme: shamsiyye,
+              base: true}, {lexeme: sg}]}]
+      reverse: '[hiyye] akhdet shamseyye'
+  translations:
+    en: She took an umbrella.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.cv07
   node: apc.cv07.story

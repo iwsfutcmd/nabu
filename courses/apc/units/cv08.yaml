@@ -589,6 +589,27 @@ sentences:
   provenance:
     author: llm:claude@apc-closed-first-v1
     status: draft
+- id: s.cv08.27
+  node: apc.cv08.know
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بعتلي رسالة!
+      tokens: [{surface: بعتلي, lexemes: [{lexeme: b3at, surface: بعت, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}]}, {surface: رسالة, lexemes: [{lexeme: resele, base: true},
+            {lexeme: sg}]}]
+      reverse: بعتلي رسالة
+    apc-Latn/arabizi:
+      text: b3atli resele!
+      tokens: [{surface: b3atli, lexemes: [{lexeme: b3at, surface: b3at, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: li}]}, {surface: resele, lexemes: [{lexeme: resele, base: true},
+            {lexeme: sg}]}]
+      reverse: b3atli resele
+  translations:
+    en: Send me a (message|text)!
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.cv08
   node: apc.cv08.story
