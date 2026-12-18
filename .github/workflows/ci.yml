@@ -157,8 +157,10 @@ jobs:
           name: bundles
           path: apps/web/public/bundles
       # --only: the bundles are this run's (downloaded above), never built here (turbo's //#bundles).
+      # --log-order=stream: on GitHub turbo otherwise holds each package's log until it ends, hiding the
+      # progress Vitest prints per file (packages/lint/src/vitest-reporters.ts); each line is prefixed with its package.
       - name: Vitest (incl. lint-rule fixtures and CLDR data check; pytest is the pipeline job, core the core job)
-        run: pnpm turbo run test --only --filter='!@nabu/pipeline' --filter='!@nabu/core'
+        run: pnpm turbo run test --only --log-order=stream --filter='!@nabu/pipeline' --filter='!@nabu/core'
 
   # @nabu/core's tests walk and simulate every course: about 45 minutes of one core's time. Vitest shards
   # by file, so the walks (planned*.test.ts) and simulations (simulation*.test.ts) are split over files.
