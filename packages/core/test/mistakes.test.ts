@@ -9,8 +9,9 @@
 import type { LearnerEvent, PartCredit } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { askedParts } from "../src/learner/credit.ts";
-import { cardKey, emptyLearnerState, parseCardKey, plan, practicableMistakes, readingSkill, replay, type LearnerState } from "../src/learner/index.ts";
-import { cardGallery, LISTENING, lessonNodes, skillOf, type Exercise } from "../src/lesson/index.ts";
+import { cardKey, emptyLearnerState, exerciseRefOf, learnerEventOf, parseCardKey, plan, practicableMistakes, readingSkill, replay, type LearnerState } from "../src/learner/index.ts";
+import { allSentences, cardGallery, createGrader, gradeExercise, isCorrect, LISTENING, lessonNodes, seededRng, skillOf, type Exercise } from "../src/lesson/index.ts";
+import { SENTENCE_TEMPLATES } from "../src/lesson/templates.ts";
 import { eventFactory, loadCourse, manifestOf } from "./learner-fixtures.ts";
 
 const NOW = "2026-03-01T08:00:00.000Z";
@@ -167,5 +168,82 @@ describe("a mistake on one word of a sentence", () => {
     expect(practicableMistakes(es, state).some((e) => e.item === gap.item && e.template === "gap-fill")).toBe(true);
     const moved: LearnerState = { ...state, mistakes: state.mistakes.map((m) => (m.item === gap.item ? { ...m, ask: ["lexeme:no-such-word"] } : m)) };
     expect(practicableMistakes(es, moved).some((e) => e.item === gap.item && e.template === "gap-fill")).toBe(false);
+  });
+});
+
+describe("a typed sentence's mistake, answered with a word left out", () => {
+  // chg drops its subject pronoun ([سن] in the accept set). An answer leaving it out credits the pronoun as
+  // given; read as a word asked, the sentence's mistake would never close, nor would a miss that left it
+  // out ever be practised (the course page's count stuck, 2026-12-18).
+  const chg = loadCourse("chg");
+  const grader = createGrader(chg);
+  const sentence = allSentences(chg).find((s) => s.id === "s.06.20");
+  if (sentence === undefined) throw new Error("chg has s.06.20");
+  const card = SENTENCE_TEMPLATES["translate-type.l1-l2"]?.({ course: chg, rng: seededRng(1), introduced: [] }, sentence);
+  if (card?.template !== "translate-type.l1-l2") throw new Error("s.06.20 makes a typed card");
+  const surface = (tokens: readonly { readonly surface: string }[]): string => tokens.map((t) => t.surface).join("");
+  const full = surface(card.canonical.tokens);
+  // The canonical answer without its first word (the pronoun) and the space after it.
+  const dropped = surface(card.canonical.tokens.slice(2));
+  let n = 0;
+  const answer = (text: string, clientTime: string): LearnerEvent => {
+    const graded = gradeExercise(card, { tag: "text", text }, grader);
+    const meta = { id: `typed-${n++}`, clientTime, localDate: clientTime.slice(0, 10), tz: "UTC", device: "d", session: "s", bundle: manifestOf("chg").id };
+    const response = { tag: "text", text } as const;
+    const lessonEvent = { type: "answer_submitted", exercise: exerciseRefOf(card), outcome: { kind: graded.verdict, notes: graded.notes }, ex: card, graded, response } as const;
+    const event = learnerEventOf(lessonEvent, chg, meta, { mode: "lesson", seed: 1, planner: "p" }, { latencyMs: 3000 });
+    if (event === undefined) throw new Error("an answer is an event");
+    return event;
+  };
+  /** Every part of the card seen, as a lesson before it would leave it. */
+  const seenAll = (state: LearnerState): LearnerState => {
+    const stored = Object.values(state.cards)[0];
+    if (stored === undefined) throw new Error("the answer made cards");
+    return { ...state, cards: { ...state.cards, ...Object.fromEntries(card.parts.map((part) => [cardKey(part, readingSkill(part), chg.orthography), stored])) } };
+  };
+
+  it("accepts the sentence with its pronoun left out", () => {
+    expect(isCorrect(gradeExercise(card, { tag: "text", text: dropped }, grader).verdict)).toBe(true);
+  });
+
+  it("closes the mistake on a right answer that leaves the pronoun out", () => {
+    const wrong = answer(full.replace(/\S+$/u, ""), NOW);
+    expect(replay([wrong]).mistakes).toHaveLength(1);
+    expect(replay([wrong, answer(dropped, LATER)]).mistakes).toEqual([]);
+    expect(replay([wrong, answer(full, LATER)]).mistakes).toEqual([]);
+  });
+
+  it("practises a miss that left the pronoun out, and closes it", () => {
+    const wrong = answer(dropped.replace(/\S+$/u, ""), NOW);
+    const state = seenAll(replay([wrong]));
+    expect(state.mistakes).toHaveLength(1);
+    expect(practicableMistakes(chg, state).map((ex) => ex.id)).toEqual([card.id]);
+    expect(replay([wrong, answer(full, LATER)]).mistakes).toEqual([]);
+  });
+});
+
+describe("a card skipped, then answered right in a mistakes session", () => {
+  // A skip reveals the answer and logs no credit, so its mistake names no word. The mistakes session
+  // brings the card back asking its default word; a right answer about that word closes it. Matched only
+  // by word, it never closed (chg's complete-translation cards, 2026-12-18).
+  const chg = loadCourse("chg");
+  const sentence = allSentences(chg).find((s) => s.id === "s.06.20");
+  if (sentence === undefined) throw new Error("chg has s.06.20");
+  const card = SENTENCE_TEMPLATES["complete-translation"]?.({ course: chg, rng: seededRng(1), introduced: [] }, sentence);
+  if (card === undefined) throw new Error("s.06.20 makes a complete-translation card");
+
+  it("closes the skip's mistake", () => {
+    const events = eventFactory(chg, manifestOf("chg").id);
+    events.at(NOW);
+    const answer = events.answer(card, true, 1);
+    const skip = { ...answer, id: "skip", type: "exercise_skipped", exercise: exerciseRefOf(card), attempt: 1, reason: "skip" } as unknown as LearnerEvent;
+    for (const key of ["input", "outcome", "displayed", "prediction"]) delete (skip as unknown as Record<string, unknown>)[key];
+    const state = replay([skip]);
+    expect(state.mistakes).toHaveLength(1);
+    expect(state.mistakes[0]?.ask).toBeUndefined();
+    events.at(LATER);
+    const again = plan(chg, state, { mode: "mistakes" }, { now: LATER, seed: 5 }).exercises;
+    expect(again.map((ex) => ex.id)).toEqual([card.id]);
+    expect(replay([skip, ...again.map((ex) => events.answer(ex, true, 1))]).mistakes).toEqual([]);
   });
 });

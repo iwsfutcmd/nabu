@@ -160,7 +160,7 @@ const witness = (d: Draft, e: AnswerSubmitted | ExerciseSkipped, part: string, s
 };
 
 const noteMistake = (d: Draft, item: string, template: TemplateId, at: string, wrong: boolean, ask: readonly string[] | undefined, asks?: Question): void => {
-  d.mistakes = d.mistakes.filter((m) => !(m.item === item && m.template === template && sameQuestion(m, ask, asks)));
+  d.mistakes = d.mistakes.filter((m) => !(m.item === item && m.template === template && ((m.ask === undefined && m.asks === undefined) || sameQuestion(m, ask, asks))));
   if (wrong) d.mistakes = [...d.mistakes, { item, template, at, ...(ask === undefined ? {} : { ask }), ...(asks === undefined ? {} : { asks }) }].slice(-MISTAKES_KEPT);
 };
 
@@ -194,7 +194,7 @@ const answered = (d: Draft, e: AnswerSubmitted): void => {
   if (!correct) for (const id of new Set(e.outcome.correspondences ?? [])) d.letters[id] = { missed: (d.letters[id]?.missed ?? 0) + 1, last: e.clientTime };
   if (correct) addXp(d, e.localDate, XP.answer);
   if (template !== "speak.tier-0" && template !== "match-pairs" && template !== "letter-pairs" && !STORY_TEMPLATES.has(template) && !GATE_TEMPLATES.has(template) && (!correct || e.attempt === 1))
-    noteMistake(d, item, template, e.clientTime, !correct, askOf(e.outcome.parts), askOf(e.outcome.parts) === undefined ? undefined : e.exercise.asks);
+    noteMistake(d, item, template, e.clientTime, !correct, askOf(e.outcome.parts, template), askOf(e.outcome.parts, template) === undefined ? undefined : e.exercise.asks);
   if (e.attempt === 1 && e.input.selfRating === undefined) gated(d, e, correct, hinted);
 };
 

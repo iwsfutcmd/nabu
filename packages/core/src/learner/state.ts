@@ -10,7 +10,7 @@ import { createEmptyCard, fsrs, generatorParameters, Rating as FsrsRating, type 
 import type { SkillRef, TemplateId } from "../lesson/exercise.ts";
 import { kindOf, lexemeFormKey } from "../lesson/lexemes.ts";
 import { asksOf, skillOf, SPEAKING, TEMPLATES } from "../lesson/templates.ts";
-import { ratingOf, type Pace, type Rating } from "./credit.ts";
+import { ratingOf, TYPED_SENTENCE, type Pace, type Rating } from "./credit.ts";
 import { GATE } from "./gate-settings.ts";
 import { initialPerformance, learn, type Performance, type PerformanceDraft } from "./performance.ts";
 import { withRevisions } from "./revisions.ts";
@@ -51,10 +51,12 @@ export interface Mistake {
 /**
  * The word an answer was about (`Mistake.ask`): the parts credited right or wrong, where the rest of
  * the sentence was given; undefined where nothing the card could ask was given (the whole sentence
- * was asked: a part it cannot show, such as a lexeme's own gender, is always given).
+ * was asked: a part it cannot show, such as a lexeme's own gender, is always given). A typed sentence
+ * always asks the whole sentence: a word its answer left out (a dropped pronoun, accepted) is given by
+ * the answer, not the card, and read as a word asked it would keep the sentence's mistake open.
  */
-export const askOf = (credits: readonly PartCredit[]): readonly string[] | undefined =>
-  credits.some((c) => c.status === "given" && !c.part.includes("|")) ? [...new Set(credits.filter((c) => c.status !== "given").map((c) => String(c.part)))].sort() : undefined;
+export const askOf = (credits: readonly PartCredit[], template: TemplateId): readonly string[] | undefined =>
+  !TYPED_SENTENCE.has(template) && credits.some((c) => c.status === "given" && !c.part.includes("|")) ? [...new Set(credits.filter((c) => c.status !== "given").map((c) => String(c.part)))].sort() : undefined;
 
 /** Whether two mistakes ask the same thing: the same word, or both the whole sentence. */
 export const sameAsk = (a: readonly string[] | undefined, b: readonly string[] | undefined): boolean =>
@@ -381,15 +383,19 @@ const witness = (d: Draft, e: AnswerSubmitted | ExerciseSkipped, part: string, s
 
 /**
  * A first try (or a wrong retry) on a card: a mistake on the same item, template and word closes,
- * and a wrong answer opens one. A card about another word of the sentence leaves it open.
+ * and a wrong answer opens one. A card about another word of the sentence leaves it open; a
+ * mistake naming no word closes on any answer to the card.
  */
 const noteMistake = (d: Draft, item: string, template: TemplateId, at: string, wrong: boolean, ask: readonly string[] | undefined, asks?: Question): void => {
-  d.mistakes = d.mistakes.filter((m) => !(m.item === item && m.template === template && sameQuestion(m, ask, asks)));
+  // A mistake that names no word (a card skipped: its answer revealed, no credit logged) is about the card,
+  // whichever word it asks: the mistakes session brings it back asking its default word, and an answer
+  // about that word closes it. Matched only by word, it would never close.
+  d.mistakes = d.mistakes.filter((m) => !(m.item === item && m.template === template && ((m.ask === undefined && m.asks === undefined) || sameQuestion(m, ask, asks))));
   if (wrong) d.mistakes = [...d.mistakes, { item, template, at, ...(ask === undefined ? {} : { ask }), ...(asks === undefined ? {} : { asks }) }].slice(-MISTAKES_KEPT);
 };
 
 /** What a fill-in's answer asked of its word (ADR 0132), where it asked about one word. */
-const questionOf = (e: AnswerSubmitted): Question | undefined => (askOf(e.outcome.parts) === undefined ? undefined : e.exercise.asks);
+const questionOf = (e: AnswerSubmitted): Question | undefined => (askOf(e.outcome.parts, e.exercise.template) === undefined ? undefined : e.exercise.asks);
 
 /** An exercise's parts a card of its template can show, each with the skill it shows it by. */
 const shownBy = (template: TemplateId, parts: readonly string[]): readonly SkillRef[] => parts.filter((part) => asksOf(template, part)).map((part) => ({ part, skill: skillOf(template, part) }));
@@ -438,7 +444,7 @@ const answered = (d: Draft, e: AnswerSubmitted): void => {
   // Story questions are not mistakes to practice: they only make sense inside their story.
   // A gate never enters the mistakes to practise (ADR 0173 §2): it would show its sentence.
   if (template !== "speak.tier-0" && template !== "match-pairs" && template !== "letter-pairs" && !STORY_TEMPLATES.has(template) && !GATE_TEMPLATES.has(template) && (!correct || e.attempt === 1))
-    noteMistake(d, item, template, e.clientTime, !correct, askOf(e.outcome.parts), questionOf(e));
+    noteMistake(d, item, template, e.clientTime, !correct, askOf(e.outcome.parts, template), questionOf(e));
   if (e.attempt === 1 && e.input.selfRating === undefined) gated(d, e, correct, hinted);
 };
 
