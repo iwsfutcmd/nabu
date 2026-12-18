@@ -510,12 +510,29 @@ class Words:
                 return None if marked == spelled else marked
         return None
 
+    def _sides_kept(
+        self, lx: Sequence[Mapping[str, Any]], ordered: Sequence[Mapping[str, Any]]
+    ) -> bool:
+        """Whether `ordered` keeps each lexeme on the side of the base `lx` (as `sided` lists
+        them) has it on: core's token check reads a lexeme's side (`on.at`) off its place in the
+        token, so a word whose pieces would put one on the other side (an `on.at: after`
+        lexeme's piece written before its base) is not parted."""
+
+        def sides(xs: Sequence[Mapping[str, Any]]) -> dict[str, bool]:
+            at = next((i for i, x in enumerate(xs) if x.get("base")), 0)
+            return {str(x["lexeme"]): i < at for i, x in enumerate(xs) if not x.get("base")}
+
+        return sides(lx) == sides(ordered)
+
     def _pieces(
         self, orth: str, lx: list[dict[str, Any]], form: str, spelled: str, r: Mapping[str, Any]
     ) -> tuple[list[dict[str, Any]], list[str | None]]:
         """The lexemes in the order the word writes them, each with its piece of `spelled`
         (core `token-morphs`; where core cannot part it, by the spelling of each prefix of the
-        form), or none where the word is not parted."""
+        form), or, where the word is not parted, as `sided` lists them (the base first, as a
+        course writes a word whole) with no pieces. A word is not parted where a lexeme's letters
+        do not stand together (a circumfix: g + lern + t) or where its pieces would put a lexeme
+        on the other side of its base."""
         surfaces: list[str | None] = [None] * len(lx)
         if len(lx) < 2:
             return lx, surfaces
@@ -534,15 +551,22 @@ class Words:
         )
         order = [str(x["lexeme"]) for x in lx]
         if morphs and "".join(str(m["text"]) for m in morphs) == spelled:
-            mo = list(dict.fromkeys(str(m["lexeme"]) for m in morphs))
-            if sorted(mo) == sorted(order):
-                lx = sorted(lx, key=lambda x: mo.index(str(x["lexeme"])))
+            # Each lexeme's letters, in the order the word writes them; a lexeme written in two
+            # places (a circumfix's prefix and suffix) cannot be one piece.
+            runs = [
+                str(m["lexeme"])
+                for k, m in enumerate(morphs)
+                if k == 0 or str(m["lexeme"]) != str(morphs[k - 1]["lexeme"])
+            ]
+            mo = list(dict.fromkeys(runs))
+            if sorted(mo) == sorted(order) and len(runs) == len(mo):
+                ordered = sorted(lx, key=lambda x: mo.index(str(x["lexeme"])))
                 texts = {
                     i: "".join(str(m["text"]) for m in morphs if str(m["lexeme"]) == i) for i in mo
                 }
-                pieces: list[str | None] = [texts[str(x["lexeme"])] or None for x in lx]
-                if sum(p is not None for p in pieces) > 1:
-                    surfaces = pieces
+                pieces: list[str | None] = [texts[str(x["lexeme"])] or None for x in ordered]
+                if sum(p is not None for p in pieces) > 1 and self._sides_kept(lx, ordered):
+                    return ordered, pieces
             return lx, surfaces
         # Core cannot part it: part by the spelling of each prefix of the form.
         if "morphs" in r:
@@ -571,8 +595,12 @@ class Words:
             cuts.append(len(p))
         cuts.append(len(spelled))
         texts = {written[i]: spelled[cuts[i] : cuts[i + 1]] for i in range(len(written))}
-        lx = sorted(lx, key=lambda x: written.index(x["lexeme"]) if x["lexeme"] in written else 99)
-        return lx, [texts.get(str(x["lexeme"])) or None for x in lx]
+        ordered = sorted(
+            lx, key=lambda x: written.index(x["lexeme"]) if x["lexeme"] in written else 99
+        )
+        if not self._sides_kept(lx, ordered):
+            return lx, surfaces
+        return ordered, [texts.get(str(x["lexeme"])) or None for x in ordered]
 
     def sided(self, lx: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """The spec's lexemes (the base first) as a token lists them: a lexeme that merges
@@ -987,7 +1015,11 @@ def unwrite(
                 skipping = False
             if not skipping:
                 lines.append(line)
-        f.write_text("\n".join(lines), encoding="utf-8")
+        kept = "\n".join(lines)
+        # The last sentence taken out takes the file's final newline with it: give it back.
+        if text.endswith("\n") and not kept.endswith("\n"):
+            kept += "\n"
+        f.write_text(kept, encoding="utf-8")
         out[f] = sorted(drop)
     return out
 

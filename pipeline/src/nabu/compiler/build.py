@@ -3198,6 +3198,11 @@ def _glossary(
                     key = unicodedata.normalize("NFC", t["surface"])
                     analysed.setdefault(key, []).append(tk.lexemes_of(t))
         for ident, surface, _u, loc in entries:
+            # A spelling the compiler derived from the entry's form is its lemma by construction
+            # (`nabu.forms.derive_spellings`): a token of several lexemes written alike is a
+            # homograph of it (bar woschn, wosch+n: we wash), never an inflected form stored.
+            if (ident, orth) in lang.filled:
+                continue
             for written in analysed.get(unicodedata.normalize("NFC", surface), []):
                 if ident in {part["lexeme"] for part in written}:
                     parts = "+".join(str(part.get("surface", "")) for part in written)

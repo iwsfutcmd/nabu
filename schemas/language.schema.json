@@ -596,6 +596,20 @@
         "on": { "$ref": "common.schema.json#/$defs/MergeOn" },
         "realises": { "$ref": "common.schema.json#/$defs/UdFeatures" },
         "default": { "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "clause": {
+          "description": "A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase.",
+          "oneOf": [
+            { "const": true },
+            { "type": "object", "required": ["lacks"], "additionalProperties": false, "properties": { "lacks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$" } } } }
+          ]
+        },
+        "binding": {
+          "description": "A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes.",
+          "type": "object",
+          "required": ["reflexive"],
+          "additionalProperties": false,
+          "properties": { "reflexive": { "$ref": "common.schema.json#/$defs/UdFeatures" } }
+        },
         "notes": { "description": "What a reviewer should know, by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
       }
     },

@@ -135,3 +135,29 @@ and made again by the merge on the new stem.
   anda·män*). In chg's `nabu compose`, 31 noun swaps that repeated a noun took another noun, and 9 subject swaps were
   dropped (8 bindings, every one beside its subject: the course has none apart, which a vector pins; and the one
   across clauses); jv unchanged (conformance/realise-chg-phrases.json).
+
+## Amendment: clauses and binding in the phrase statement (2026-12-17, Proposed; issue #118)
+
+The fix of #104 let the phrase stand for the clause, so a first or second person was refused wherever a personal pronoun
+of its person and number stood unmarked anywhere in the sentence, other clauses included (*män mundä, ammā ul anda·dur*
+never gave *…, ammā män anda·män*). Two statements join a part of speech's `phrase` role in language.yaml, beside `on`
+and `realises` (what a word of that part of speech does in a phrase; no rule beside `on`, nothing course-specific in
+core):
+
+- `clause`: a lexeme of it joins clauses (a conjunction: chg *ammā*, *kim*; the bound *-ke* after a verb of saying),
+  so the word it stands in ends a clause and the next word begins another. `true`, or `{lacks: [...]}` (as `on.lacks`:
+  a lexeme the word must not have, a feature the lexeme must not have) for those of the part of speech that join words,
+  not clauses (chg *wa* "and, between words"; *taqi* "also"). Core `clausesOf`: a language that states none has one
+  clause a phrase. A clause is read by place, since the merge joins no object or complement to its verb yet: a
+  sentence-initial subordinator (*agar sän kälsäŋ, män kälämän*) leaves its clause and the next together, which only
+  refuses more.
+- `binding: {reflexive}`: a pronoun of it is free in its clause; where its clause's subject is its referent, the
+  reflexive stands (the word with these values: chg *öz*, UD Reflex=Yes). Core `swapsAt` then reads the binding domain
+  as the swapped word's clause: a first or second person is refused only where a personal pronoun of that part of
+  speech, unmarked, in the same clause has its person and number. Unstated, every personal pronoun of the phrase counts
+  and the reflexive is UD Reflex=Yes, as before: no other course's composed sentences move.
+
+A phrase with a reflexive anywhere is still not swapped: a Turkic reflexive may take its antecedent from a clause
+above (long-distance *öz*), which the merge does not join. chg states both (REVIEW): *män mundä, ammā män anda·män*
+composes again, the eight bindings beside their subjects stay refused (conformance/realise-chg-phrases.json, a
+vector across clauses and one with the pronoun in the second clause).
