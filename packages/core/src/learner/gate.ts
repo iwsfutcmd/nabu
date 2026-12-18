@@ -278,6 +278,76 @@ export const openGates = (course: CourseView, state: LearnerState, options: Gate
   return out;
 };
 
+/** A gate test near to opening (`nearestGates`): what it tests, on which sentence, and the skills it waits on. */
+export interface NearGate {
+  readonly target: string;
+  readonly sentence: string;
+  /** The skills (card keys) its words, the target's lexeme too, have yet to show. */
+  readonly keys: readonly string[];
+}
+
+/**
+ * The gates nearest to opening (issue #160), for the planner to aim at: of the gate tests that wait only on
+ * words being known (ADR 0100), on a node the learner has done, whose target is ready (a rule's atom) or waits
+ * on its lexeme being known (a lexeme's own), whose other targets stand as the test lets them, and that are not
+ * waiting after a miss, each target's test lacking the fewest skills (one sentence opening is enough for its
+ * target: none for a target one already can), then the `GATE.pull` targets lacking fewest, in course order on a
+ * tie. Nothing is loosened: a gate still opens only as `openGates` says; this only says which words to show their
+ * skills first.
+ */
+export const nearestGates = (course: CourseView, state: LearnerState, options: GateOptions): readonly NearGate[] => {
+  const index = gateIndex(course);
+  if (index.pool.length === 0) return [];
+  const band = options.band ?? "steady";
+  const facetsOff = options.facetsOff ?? NONE_OFF;
+  const asked = skillsAsked(course, facetsOff);
+  const done = new Set(state.completedNodes);
+  const suspended = new Set(Object.keys(state.suspended));
+  const shownOn = shownOnOf(index, state);
+  const lacking = (part: string): readonly string[] =>
+    asked(part).flatMap((skill) => {
+      const k = cardKey(part, skill, course.orthography);
+      return state.shown[k] === undefined ? [k] : [];
+    });
+  // Each target's nearest test: the fewest skills lacking, the first in course order on a tie; none where a
+  // sentence already waits on no skill (that gate can open as it stands).
+  const nearest = new Map<string, NearGate & { readonly order: number }>();
+  const openable = new Set<string>();
+  let order = 0;
+  for (const { sentence, unit } of index.pool) {
+    for (const test of sentence.tests ?? []) {
+      order++;
+      if (openable.has(test.target) || learnedOf(state, test.target) || !done.has(sentence.node) || !unit.nodes.some((n) => n.id === sentence.node)) continue;
+      if (!fresh(state, sentence, test, "production", shownOn) && !fresh(state, sentence, test, "understanding", shownOn)) continue;
+      if (sentence.parts.some((p) => suspended.has(p)) || waiting(course, state, test.target, options.today, band)) continue;
+      const kind = index.targets.get(test.target);
+      const lexeme = targetLexeme(test.target);
+      if (!lexical(kind) && !readyOf(course, state, test.target, facetsOff)) continue;
+      const atCycle = new Set(test.ready ?? []);
+      const others = new Set((sentence.atoms ?? []).map((a) => a.atom).filter((a) => a !== test.target));
+      if ([...others].some((o) => !(learnedOf(state, o) || (atCycle.has(o) && readyOf(course, state, o, facetsOff))))) continue;
+      const gated = new Set([...others, test.target].flatMap((t) => targetLexeme(t) ?? []));
+      const keys = new Set(sentence.parts.filter((p) => !gated.has(p)).flatMap(lacking));
+      if (lexical(kind) && lexeme !== undefined) for (const k of lacking(lexeme)) keys.add(k);
+      if (keys.size === 0) {
+        openable.add(test.target);
+        nearest.delete(test.target);
+        continue;
+      }
+      const best = nearest.get(test.target);
+      if (best === undefined || keys.size < best.keys.length) nearest.set(test.target, { target: test.target, sentence: sentence.id, keys: [...keys], order });
+    }
+  }
+  return [...nearest.values()]
+    .sort((a, b) => a.keys.length - b.keys.length || a.order - b.order)
+    .slice(0, GATE.pull)
+    .map(({ target, sentence, keys }) => ({ target, sentence, keys }));
+};
+
+/** The skills (card keys) standing between the learner and the gates nearest to opening (`nearestGates`). */
+export const gateNeeds = (course: CourseView, state: LearnerState, options: GateOptions): ReadonlySet<string> =>
+  new Set(nearestGates(course, state, options).flatMap((n) => n.keys));
+
 /**
  * The hint a production gate gives on the retry after a miss of what it tests (§2): another word the
  * track's sentences write the target on, which the learner knows; none before a miss, or for a test with
