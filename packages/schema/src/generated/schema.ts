@@ -3979,6 +3979,10 @@ export interface Lexeme {
    */
   readonly lexemes?: readonly LexemeId[];
   /**
+   * It never stands first in its clause: it leans on the word before it (grc δέ, μέν, γάρ, οὖν, γε: CGCG chapter 60). A phrase variant never leaves out the word it leans on (core `phraseVariants`: ἐγὼ μὲν … never μὲν …).
+   */
+  readonly postpositive?: true;
+  /**
    * The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.
    *
    * @minItems 1
