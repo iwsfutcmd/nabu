@@ -279,6 +279,52 @@ export const openGates = (course: CourseView, state: LearnerState, options: Gate
 };
 
 /**
+ * The skills (card keys) standing between the learner and the gates nearest to opening (issue #160), for the
+ * planner to aim at: of the gate tests that wait only on words being known (ADR 0100), on a node the learner has
+ * done, whose target is ready (a rule's atom) or waits on its lexeme being known (a lexeme's own), whose other
+ * targets stand as the test lets them, and that are not waiting after a miss, the `GATE.pull` that lack the
+ * fewest skills; each skill a word of theirs (the target's lexeme too) has yet to show. Nothing is loosened: a
+ * gate still opens only as `openGates` says; this only says which words to show their skills first.
+ */
+export const gateNeeds = (course: CourseView, state: LearnerState, options: GateOptions): ReadonlySet<string> => {
+  const index = gateIndex(course);
+  if (index.pool.length === 0) return new Set();
+  const band = options.band ?? "steady";
+  const facetsOff = options.facetsOff ?? NONE_OFF;
+  const asked = skillsAsked(course, facetsOff);
+  const done = new Set(state.completedNodes);
+  const suspended = new Set(Object.keys(state.suspended));
+  const shownOn = shownOnOf(index, state);
+  const lacking = (part: string): readonly string[] =>
+    asked(part).flatMap((skill) => {
+      const k = cardKey(part, skill, course.orthography);
+      return state.shown[k] === undefined ? [k] : [];
+    });
+  const near: { readonly keys: readonly string[]; readonly order: number }[] = [];
+  let order = 0;
+  for (const { sentence, unit } of index.pool) {
+    for (const test of sentence.tests ?? []) {
+      order++;
+      if (learnedOf(state, test.target) || !done.has(sentence.node) || !unit.nodes.some((n) => n.id === sentence.node)) continue;
+      if (!fresh(state, sentence, test, "production", shownOn) && !fresh(state, sentence, test, "understanding", shownOn)) continue;
+      if (sentence.parts.some((p) => suspended.has(p)) || waiting(course, state, test.target, options.today, band)) continue;
+      const kind = index.targets.get(test.target);
+      const lexeme = targetLexeme(test.target);
+      if (!lexical(kind) && !readyOf(course, state, test.target, facetsOff)) continue;
+      const atCycle = new Set(test.ready ?? []);
+      const others = new Set((sentence.atoms ?? []).map((a) => a.atom).filter((a) => a !== test.target));
+      if ([...others].some((o) => !(learnedOf(state, o) || (atCycle.has(o) && readyOf(course, state, o, facetsOff))))) continue;
+      const gated = new Set([...others, test.target].flatMap((t) => targetLexeme(t) ?? []));
+      const keys = new Set(sentence.parts.filter((p) => !gated.has(p)).flatMap(lacking));
+      if (lexical(kind) && lexeme !== undefined) for (const k of lacking(lexeme)) keys.add(k);
+      if (keys.size > 0) near.push({ keys: [...keys], order });
+    }
+  }
+  near.sort((a, b) => a.keys.length - b.keys.length || a.order - b.order);
+  return new Set(near.slice(0, GATE.pull).flatMap((n) => n.keys));
+};
+
+/**
  * The hint a production gate gives on the retry after a miss of what it tests (§2): another word the
  * track's sentences write the target on, which the learner knows; none before a miss, or for a test with
  * no host.
