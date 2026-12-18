@@ -50,6 +50,7 @@ nodes:
   - lexeme:thand
   - lexeme:modak
   - lexeme:ladu
+  - lexeme:masa
 - {id: mr.u03.story, kind: story}
 sentences:
 - id: s.u03.1
@@ -516,6 +517,17 @@ sentences:
   translations:
     en: He likes hot tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u03.39
+  node: mr.u03.sweets
+  forms:
+    mr-Deva/standard:
+      text: राहुल मासा खातो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: मासा, lexemes: [{lexeme: masa, surface: मास, base: true}, {
+              lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: māsā}}, {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
+      reverse: राहुल मासा खातो.
+  translations:
+    en: Rahul eats fish.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
 stories:
 - id: mr.story.u03
   node: mr.u03.story

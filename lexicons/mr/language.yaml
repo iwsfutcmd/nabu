@@ -107,6 +107,38 @@ classes:
 # Shown after a verb's lemma (docs/rules-design.md, stage 4): the past, he (गेला, केला), where the stem changes.
 principalParts:
   VERB: [{Gender: Masc, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}]
+# What a learner is shown for each rewrite and realisation rule (core gateNames), as chg's. Drafted 2026-12-18 (#79),
+# every one REVIEW (the pages the rules below cite).
+rules:
+- id: 'rule:mr-shortening'
+  name: {en: "a long ī or ū made short before an ending"}
+  branches: {i: {en: "ī becomes i (बहीण, बहिणी)"}, u: {en: "ū becomes u"}}
+- id: 'rule:mr-vowels'
+  name: {en: "two vowels where a stem meets an ending"}
+  branches: {schwa: {en: "a final a dropped before a vowel (मित्र, मित्राला)"}, aa: {en: "ā and ā are one (जा + आल: जाल)"}, glide: {en: "e or i before ā is y (दे, द्या)"}, w: {en: "u before ā is v (भाऊ, भावाला)"}, vuc: {en: "u between a vowel and a consonant is v (पाऊस, पावसात)"}, participle: {en: "a stem's vowel takes the participle's a (जा, जात)"}, y: {en: "the y of -या written once after y (रुपया, रुपये)"}}
+- id: 'rule:mr-palatal'
+  name: {en: "s becoming श"}
+  branches: {s: {en: "before the oblique's -या (पैसा, पैशाला)"}, i: {en: "before -ई (कसा, कशी)"}}
+- id: 'rule:mr-helping-i'
+  name: {en: "the i of लिहिणे before an ending in a consonant"}
+  branches: {i: {en: "लिह् + तो: लिहितो"}}
+- id: 'rule:mr-eyelash'
+  name: {en: "the eyelash ra before -या"}
+  branches: {r: {en: "र before -या is ऱ (दुसरा, दुसऱ्या)"}}
+- id: 'rule:mr-invariable'
+  name: {en: "a noun that keeps its form before a postposition (बाबा, बाबांना; ऑफिसला)"}
+- id: 'rule:mr-noun-a'
+  name: {en: "a noun in -ā: its ending replaced by the case's (घोडा, घोड्याला; शाळा, शाळेत)"}
+- id: 'rule:mr-noun-e'
+  name: {en: "a noun in -e: its ending replaced by the case's (केळे, केळी)"}
+- id: 'rule:mr-noun-i'
+  name: {en: "a noun in -ī: its ending replaced by the case's (खुर्ची, खुर्च्या)"}
+- id: 'rule:mr-name-e'
+  name: {en: "a name in -e: its ending replaced by the case's (पुणे, पुण्यात)"}
+- id: 'rule:mr-adjective-a'
+  name: {en: "an adjective in -ā: its ending agrees (मोठा, मोठी, मोठे)"}
+- id: 'rule:mr-determiner-a'
+  name: {en: "a determiner in -ā: its ending agrees (दुसरा, दुसरी, दुसरे)"}
 labels:
 - {feats: {Case: Obl}, gloss: {en: 'oblique: the form before a postposition (घोड्याला, शाळेत, घरात)'}, notes: {en: 'Before -ला, -त, -ने, -चा and every other postposition a noun changes its ending: घोडा, घोड्याला (to the horse); शाळा, शाळेत (at school); घर, घरात (in the house).'}}
 - {feats: {Number: Plur}, gloss: {en: 'plural'}, notes: {en: 'घोडा, घोडे; खुर्ची, खुर्च्या; घर, घरे. A masculine noun in a consonant stays as it is: देव, देव.'}}

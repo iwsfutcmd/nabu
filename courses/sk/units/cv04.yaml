@@ -38,6 +38,7 @@ nodes:
   - lexeme:mlieko
   - lexeme:cukor
   - lexeme:víno
+  - lexeme:čašník
 - id: sk.cv04.story
   kind: story
 sentences:
@@ -288,6 +289,45 @@ sentences:
       Wine is better than beer.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.18
+  node: sk.cv04.menu
+  forms:
+    sk-Latn/standard:
+      text: Brat jedol polievku.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: jedol, lexemes: [{lexeme: jesť, base: true}, {lexeme: pst.m}]}, {surface: polievku, lexemes: [{lexeme: polievka,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: (Brat|Môj brat) jedol polievku
+  translations:
+    en: (My|The) brother (ate|was eating) soup.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv04.19
+  node: sk.cv04.menu
+  forms:
+    sk-Latn/standard:
+      text: Čašníci sú tu.
+      tokens: [{surface: Čašníci, lexemes: [{lexeme: čašník, surface: Čašníc, base: true}, {lexeme: nom.pl, surface: i}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: tu, lexeme: tu}]
+      reverse: (Čašníci sú tu|Tu sú čašníci)
+  translations:
+    en: The waiters are here.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv04.20
+  node: sk.cv04.menu
+  forms:
+    sk-Latn/standard:
+      text: Pijem čaj bez cukru.
+      tokens: [{surface: Pijem, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}, {surface: bez, lexeme: bez},
+        {surface: cukru, lexemes: [{lexeme: cukor, base: true}, {lexeme: gen.sg}]}]
+      reverse: (Pijem|Ja pijem) čaj bez cukru
+  translations:
+    en: I drink tea without sugar.
+  provenance:
+    author: llm:claude@sk-atoms-v1
     status: draft
 stories:
 - id: sk.story.cv04
