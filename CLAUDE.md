@@ -61,6 +61,9 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   main. One deliverable a PR; a PR that finishes an issue says `Closes #N`. CI (.github/workflows/ci.yml) stays green.
 - PRs that build on one another are stacked (the owner, 2026-12-17): each PR's base is the branch of the one below it
   (`gh pr create --base <branch below>`), never main with the lower PRs' commits carried along; only the lowest targets main.
+- Found something outside the issue you are working on, or something that needs the owner's input or action (a
+  decision, an upload, access)? File a new GitHub issue for it (labelled, linked from your PR or issue) and carry on;
+  never stop to ask in chat (the owner, 2026-12-17).
 - Before a PR run only quick checks on what changed (compile the course, `nabu parity`, `pnpm conformance` when rules or
   vectors change, the tests you touched); leave full suites, planner walks, simulation, e2e and the visual matrix to CI.
   Golden files you expect to move: run that test with UPDATE_GOLDEN=1 first. Write long output to a file; read its tail.
