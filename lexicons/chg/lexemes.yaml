@@ -568,7 +568,8 @@ lexemes:
   pos: PRON
   feats: {PronType: Ind}
   gloss: {en: 'someone; one'}
-  notes: {en: 'Schluessel Gl. 200. REVIEW (closed-first track).'}
+  notes: {en: 'bir "one" and the collective -äw (Schluessel Gl. 200): "someone", not "one together", so a lexeme of its own. REVIEW (closed-first track).'}
+  lexemes: [lexeme:bir, lexeme:coll]
   form: "birä\u0329w"
 - id: lexeme:biz
   pos: PRON
@@ -724,6 +725,12 @@ lexemes:
   notes: {en: 'yaḫši "good", yaḫširaq "better"; čoŋ "big", čoŋraq "bigger". What it is compared with takes -din: Andijāndin čoŋraq "bigger than Andijan".'}
   allomorphs:
   - {form: "rAK"}  # REVIEW: -raq/-räk
+- id: lexeme:coll
+  head: {takes: [NUM], makes: NUM}
+  gloss: {en: '-aw, -äw: the … of them together (a collective numeral)'}
+  notes: {en: 'ikki "two" gives ikkäw "the two together"; bir "one" gives biräw "someone".'}
+  allomorphs:
+  - {form: "A\u0329w"}  # REVIEW: the collective -aw/-äw after a numeral (Schluessel Gl. 200, biräw; ikkäwlän)
 - id: lexeme:cond
   realises: {Mood: Cnd, VerbForm: Fin}
   'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
@@ -1157,9 +1164,16 @@ lexemes:
   notes: {en: 'ikän says what one has found out: musulmān ikändurlar "they were Muslims, it turned out".'}
   form: "ikä\u0329n"
   readings: {schluessel: ikän}
+- id: lexeme:ikkaw
+  gloss: {en: 'the two of them, the two together'}
+  notes: {en: 'ikki "two" and the collective -äw; with -län (bilän "with") ikkäwlän "the two of them together".'}
+  lexemes: [lexeme:ikki, lexeme:coll]
+  form: "ikkä\u0329w"
 - id: lexeme:ikkawlan
   pos: NUM
   gloss: {en: 'the two of them, both together'}
+  notes: {en: 'ikkäw "the two together" and bilän "with", written as one word as -län.'}
+  lexemes: [lexeme:ikkaw, lexeme:bila]
   form: "ikkä\u0329wlä\u0329n"
   spelled: {chg-Arab/standard: [ایکاولان, ایکولان]}
   readings: {schluessel: ikkäwlän}

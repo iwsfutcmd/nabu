@@ -11,8 +11,8 @@
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the cases, the plural, the possessives, the tense, mood and person suffixes, the converbs and
-  participles, the passive) but the derivational suffixes (-či, -čilik, -la, -liq, -ī) and the ordinal -inči: a
-  derived word is a lexeme of its own (the owner, 2026-11-28), and the ordinals are lexemes;
+  participles, the passive) but the derivational suffixes (-či, -čilik, -la, -liq, -ī), the ordinal -inči and the
+  collective -äw: a derived word is a lexeme of its own (the owner, 2026-11-28), and the ordinals are lexemes;
 - the words counted with them as fa's and apc's are: bar and yoq, bol-, the light verbs et- and qil-, istä- and tilä-
   (want, ask for), de- (say), lāzim; the pronominal adverbs and the words of degree (qayda, qäni, qačan, nečük,
   munčä, andaq, daǧi, häm, yänä, čand, besyār, tola, köp); the ordinals ikkinči, törtünči, bäšinči; ay, āri, yaq.
@@ -84,7 +84,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | PRON | nema | نمه nemä | what? | cf02 | chg.cf02.what-who |
 | PRON | shu | شو šu | this, that (just mentioned) | cf02 | chg.cf02.this-that |
 | PRON | oz | اوز öz | self; own | cf03 | chg.cf03.his-our |
-| PRON | biraw | براو biräw | someone; one | cf11 | chg.cf11.all-every |
+| PRON | biraw | براو biräw | someone; one (bir + -äw) | cf11 | chg.cf11.all-every |
 | DET | bu | بو bu | this | cf02 | chg.cf02.this-that |
 | DET | shul | شول šul | that (very) | cf02 | chg.cf02.this-that |
 | DET | ushbu | اوشبو ušbu | this (here) | cf02 | chg.cf02.this-that |
@@ -118,7 +118,8 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | NUM | allik | الیک ällik | fifty | cf11 | chg.cf11.tens |
 | NUM | alta | الته altä | six | cf11 | chg.cf11.one-to-ten |
 | NUM | bash | بش bäš | five | cf11 | chg.cf11.one-to-ten |
-| NUM | ikkawlan | ایکاولان ikkäwlän | the two of them, both together | cf11 | chg.cf11.how-many |
+| NUM | ikkawlan | ایکاولان ikkäwlän | the two of them, both together (ikkäw + bilän) | cf11 | chg.cf11.how-many |
+| NUM | ikkaw | (only in ikkäwlän) | the two together (ikki + -äw) | cf11 | taught through ikkawlan |
 | NUM | ikki | ایکی ikki | two | cf11 | chg.cf11.one-to-ten |
 | NUM | ming | مینک miŋ | thousand | cf11 | chg.cf11.tens |
 | NUM | on | اون on | ten | cf11 | chg.cf11.one-to-ten |

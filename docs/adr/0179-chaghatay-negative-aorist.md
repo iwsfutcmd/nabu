@@ -1,11 +1,12 @@
-# 0179. Chaghatay: the aorist's negative is the negative and the aorist
+# 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw
 
 - Status: Proposed
 - Date: 2026-12-18
 - Amends: [0128](0128-chaghatay.md) (its 2026-11-24 note: "The aorist's negative -mas stays one lexeme, `aor-neg`")
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (every value a word has is brought by one lexeme) and
   [0159](0159-learning-merged-lexemes.md) (what is learned is lexemes).
-- The owner, 2026-12-18, of `lexeme:aor-neg`: "Can this be broken down further?", and "Sure" to doing it.
+- The owner, 2026-12-18, of `lexeme:aor-neg`: "Can this be broken down further?", and "Sure" to doing it; the same
+  question of `paytakht`, `ikkawlan` and `agarcha`, with "just throw these all in the same PR".
 
 ## Context
 
@@ -34,6 +35,25 @@ and keeps it before a person ending (bilmäsmän, ičmäsmiz).
   takes over `aor-neg`'s gates: the gate analysis lists it over the same sentences.
 - emäs "is not" stays a lexeme of its own (the old verb e- is not taught as a stem); making it a composite of e-,
   -mä- and -s is left open.
+
+## The collective -äw (ikkäwlän, biräw)
+
+ikkäwlän "the two of them together" is ikki "two", the collective -äw (ikkäw "the two together") and bilän "with",
+written as one word as -län; biräw "someone" is bir "one" and the same -äw.
+
+- `lexeme:coll` is a derivational head (`takes: [NUM], makes: NUM`), not closed (language.yaml `closed.except`,
+  beside the ordinal -inči). REVIEW: Schluessel Gl. 200.
+- `lexeme:ikkaw` is `[ikki, coll]`; `lexeme:ikkawlan` is `[ikkaw, bila]`, a compound written as one word that stores
+  its form and part of speech (ADR 0170: no head says how its words join). A flat `[ikki, coll, bila]` cannot stand:
+  a composite's parts beside its head are the head's base, and -äw takes no postposition.
+- `lexeme:biraw` is `[bir, coll]` and keeps its own part of speech and form: "someone" is not "one together".
+- No token changes. ikkäw is written in no sentence of the course; it is taught through ikkäwlän. So
+  `track.closed-untaught` now passes over a lexeme that stands inside a composite the track introduces (a general
+  rule, in every course: it is taught through that composite, as a function head is through its derivatives).
+
+Not broken down: `paytakht` (pāy "foot" + taḫt "throne", a Persian compound borrowed whole, neither part a word of the
+course, its meaning not theirs) and `agarcha` (Persian agar "if" + če: agar is chg's, če is not; -čä is not the
+equative, which takes no conjunction and would not mean "although").
 
 ## Consequences
 
