@@ -608,8 +608,8 @@ _LINTS = [
         "lexeme.inflected-form",
         "error",
         7,
-        "An entry is spelled as a token the sentences write with several lexemes: an entry is "
-        "spelled as its lemma (ADR 0061).",
+        "An entry stores a spelling the sentences write as a token of several lexemes: an entry "
+        "is spelled as its lemma (ADR 0061). A spelling derived from its form is the lemma.",
     ),
     Lint(
         "lexeme.reading",
