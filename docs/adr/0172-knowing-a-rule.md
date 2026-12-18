@@ -301,6 +301,16 @@ comes first (question 8).
   record under a name that is gone no longer counts (gates shipped days before). apc's teens are not restated (see
   #102: the rewrite statement cannot read the next word, and a shared -ta3sh(ar) lexeme is a call on the teens'
   segmentation for the owner); grouping already makes each teen's two allomorphs one atom.
+- The teens (the owner, 2026-12-15, issue #123; replacing the lean "restated as one alternation" above): apc's
+  -3sh(ar) is a lexeme of its own (`lexeme:ta3sh`, bound after a numeral: -3sh, -3shar before a noun or a numeral), and
+  each teen a composite of its unit and it (ADR 0170: tleta3sh is `[tlete, ta3sh]`, its form, part of speech and
+  NumType from its parts; the unit stands in a stem stored for what follows it, tleta- before -3sh). A teen's token
+  lists -3sh (`{lexeme: tleta3sh, base: true}, {lexeme: ta3sh}`), so -3shar is one atom, `lexeme:ta3sh|form=عْشَر`,
+  written on the nine teens of each track. Built 2026-12-17: core composes a base before its affix head in the form it
+  stores for what follows (`forms` with `before`, conformance/compose.json `compose/stem-before-affix`), and a token
+  that lists all of a composite's parts but one realises that part merged with them (`realiseToken`,
+  conformance/realise.json `realise/token/composite-part-listed*`). The teens' forms, readings and clips are
+  unchanged. Where the -ta- goes (stem or ending: 7da3sh and tna3sh have none) is REVIEW.
 
 ## Consequences
 

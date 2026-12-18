@@ -144,9 +144,10 @@ describe("apc's statements over its lexicon", () => {
  * track's (ADR 0162: its hosts, prepositions, numerals and ordinals). Then 2 fewer (2026-12-04): the
  * colours' feminines come from their stems now, and 7abibi is 7abib with -i, my (no stored spellings).
  * Then 16 fewer (2026-12-04, f89a9774): the broken plurals are classes and kell sene a rule, so their
- * stored spellings, and those spellings' alternatives, are gone.
+ * stored spellings, and those spellings' alternatives, are gone. Then 2 fewer (issue #123): the teens are their unit
+ * and -3sh, so they store no form; -3sh and the units' stems before it are not among the stored forms counted here.
  */
-const FREE = 349;
+const FREE = 347;
 /**
  * Alternatives that took the article's forms (stated 2026-11-23 as the profile's join, `joins`: the
  * owner's answer to question 6) and grade as the same word, word by word: a statement of sounds compares
@@ -160,7 +161,8 @@ const JOINED = 125;
  * under all of them together). The article waits once: ma3 salame for ma3 essalame writes neither its
  * vowel, its l nor the doubled letter, which is the article left out (the profile says why). The helping vowel waits where the profile leaves it out: before
  * a final t (bent, benet; ekht, ikhet: the past's -t beside its she, -et), in ba3d (ba3ed would compare
- * with ba3id, far) and inside a word (khamsta3shar, a kasra of the stem the spelling cannot tell from it).
+ * with ba3id, far) and inside a word (khamsta3shar was one, a kasra of the stem the spelling cannot tell from it, until
+ * the teens stored no form: issue #123).
  * 3a 2albak waits only here: compared as one string, its albak does not begin it (graded word by word,
  * it is a variant). The two month names with an assimilated article (stage 3) add 13 that leave the
  * article out or write it neither as the spelling nor as a join takes it (kanoun tteni): compiler-only
@@ -181,7 +183,7 @@ const WAITING: Readonly<Record<string, number>> = {
   "article+u-ou": 1,
   "e-i+helping-vowel": 5,
   "e-i+q-initial": 1,
-  "helping-vowel": 23,
+  "helping-vowel": 22,
   "helping-vowel+o-u": 5,
   "helping-vowel+q-initial": 2,
   "q-initial": 1,

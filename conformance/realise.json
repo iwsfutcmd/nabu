@@ -25598,6 +25598,394 @@
       "note": "Before an ending that begins with a consonant the base takes its allomorph: kan+n (as apc's bad- before -na)."
     },
     {
+      "id": "realise/token/composite-part-listed",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@apc-teens",
+            "status": "draft"
+          },
+          "dimensions": {
+            "NUM": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@apc-teens",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:teen",
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NUM"
+                ]
+              },
+              "head": {
+                "takes": [
+                  "NUM"
+                ],
+                "makes": "NUM",
+                "sets": {
+                  "NumType": "Card"
+                }
+              },
+              "form": "teen",
+              "allomorphs": [
+                {
+                  "form": "teenar",
+                  "before": {
+                    "pos": "NOUN"
+                  }
+                }
+              ],
+              "gloss": {
+                "en": "-teen"
+              }
+            },
+            {
+              "id": "lexeme:thirteen",
+              "lexemes": [
+                "lexeme:three",
+                "lexeme:teen"
+              ],
+              "gloss": {
+                "en": "thirteen"
+              }
+            },
+            {
+              "id": "lexeme:three",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "three",
+              "forms": [
+                {
+                  "form": "thir",
+                  "before": {
+                    "starts": "t"
+                  },
+                  "status": "listed",
+                  "statement": {
+                    "author": "llm:claude@apc-teens",
+                    "status": "draft"
+                  }
+                }
+              ],
+              "gloss": {
+                "en": "three"
+              }
+            },
+            {
+              "id": "lexeme:year",
+              "pos": "NOUN",
+              "form": "year",
+              "gloss": {
+                "en": "year"
+              }
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:thirteen",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:teen"
+          }
+        ]
+      },
+      "note": "A token of a composite that lists all of its parts but one (issue #123: apc's teens list -3sh) is that one part merged with the token's lexemes: three in its stem before -teen, -teen chosen where the word stands.",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "thir+teen",
+          "status": "listed",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "realise/token/composite-part-listed-next-word",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@apc-teens",
+            "status": "draft"
+          },
+          "dimensions": {
+            "NUM": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@apc-teens",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:teen",
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NUM"
+                ]
+              },
+              "head": {
+                "takes": [
+                  "NUM"
+                ],
+                "makes": "NUM",
+                "sets": {
+                  "NumType": "Card"
+                }
+              },
+              "form": "teen",
+              "allomorphs": [
+                {
+                  "form": "teenar",
+                  "before": {
+                    "pos": "NOUN"
+                  }
+                }
+              ],
+              "gloss": {
+                "en": "-teen"
+              }
+            },
+            {
+              "id": "lexeme:thirteen",
+              "lexemes": [
+                "lexeme:three",
+                "lexeme:teen"
+              ],
+              "gloss": {
+                "en": "thirteen"
+              }
+            },
+            {
+              "id": "lexeme:three",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "three",
+              "forms": [
+                {
+                  "form": "thir",
+                  "before": {
+                    "starts": "t"
+                  },
+                  "status": "listed",
+                  "statement": {
+                    "author": "llm:claude@apc-teens",
+                    "status": "draft"
+                  }
+                }
+              ],
+              "gloss": {
+                "en": "three"
+              }
+            },
+            {
+              "id": "lexeme:year",
+              "pos": "NOUN",
+              "form": "year",
+              "gloss": {
+                "en": "year"
+              }
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:thirteen",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:teen"
+          }
+        ],
+        "next": "lexeme:year"
+      },
+      "note": "The same before a noun: the listed part's allomorph is chosen by the next word (apc's 7da3shar sene), which the composite's own form, derived once, could not be.",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "thir+teenar",
+          "status": "listed",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "realise/token/composite-alone",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@apc-teens",
+            "status": "draft"
+          },
+          "dimensions": {
+            "NUM": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@apc-teens",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:teen",
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NUM"
+                ]
+              },
+              "head": {
+                "takes": [
+                  "NUM"
+                ],
+                "makes": "NUM",
+                "sets": {
+                  "NumType": "Card"
+                }
+              },
+              "form": "teen",
+              "allomorphs": [
+                {
+                  "form": "teenar",
+                  "before": {
+                    "pos": "NOUN"
+                  }
+                }
+              ],
+              "gloss": {
+                "en": "-teen"
+              }
+            },
+            {
+              "id": "lexeme:thirteen",
+              "lexemes": [
+                "lexeme:three",
+                "lexeme:teen"
+              ],
+              "gloss": {
+                "en": "thirteen"
+              }
+            },
+            {
+              "id": "lexeme:three",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "three",
+              "forms": [
+                {
+                  "form": "thir",
+                  "before": {
+                    "starts": "t"
+                  },
+                  "status": "listed",
+                  "statement": {
+                    "author": "llm:claude@apc-teens",
+                    "status": "draft"
+                  }
+                }
+              ],
+              "gloss": {
+                "en": "three"
+              }
+            },
+            {
+              "id": "lexeme:year",
+              "pos": "NOUN",
+              "form": "year",
+              "gloss": {
+                "en": "year"
+              }
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:thirteen"
+          }
+        ],
+        "next": "lexeme:year"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "thir+teen",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "A token naming the composite alone writes its derived form, wherever it stands: the part it does not list is not chosen again."
+    },
+    {
       "id": "realise/rewrite/when",
       "op": "realise-token",
       "args": {
@@ -29654,7 +30042,11 @@
         "spellings": false,
         "lexemes": [
           {
-            "lexeme": "lexeme:7da3sh"
+            "lexeme": "lexeme:7da3sh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ta3sh"
           }
         ],
         "next": "lexeme:sene"
@@ -29662,12 +30054,12 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "حْدَعْشَر",
-          "status": "given",
+          "form": "حْدَ+عْشَر",
+          "status": "listed",
           "steps": []
         }
       },
-      "note": "s.date.2: the course writes 7da3shar. A teen before a noun says its r (the allomorph `before: {pos: NOUN}`, chosen by the next word)."
+      "note": "s.date.2: the course writes 7da3shar. A teen is its unit and -3sh (issue #123), which says its r before a noun (its allomorph `before: {pos: NOUN}`, chosen by the next word); wa7ad stands in its stem حْدَ- before it (a listed form)."
     },
     {
       "id": "realise/apc/allomorph/elli",

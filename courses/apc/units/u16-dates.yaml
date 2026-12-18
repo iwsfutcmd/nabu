@@ -9,7 +9,7 @@ title:
   en: When's your birthday?
 cefr: A2
 nodes:
-- {id: apc.date.teens, kind: lesson, introduces: ['lexeme:7da3sh', 'lexeme:tna3sh', 'lexeme:tleta3sh', 'lexeme:arba3ta3sh', 'lexeme:khamsta3sh']}
+- {id: apc.date.teens, kind: lesson, introduces: ['lexeme:ta3sh', 'lexeme:7da3sh', 'lexeme:tna3sh', 'lexeme:tleta3sh', 'lexeme:arba3ta3sh', 'lexeme:khamsta3sh']}
 - {id: apc.date.more, kind: lesson, introduces: ['lexeme:setta3sh', 'lexeme:saba3ta3sh', 'lexeme:tmenta3sh', 'lexeme:tsa3ta3sh', 'lexeme:tleten']}
 - {id: apc.date.spring, kind: lesson, introduces: ['lexeme:kanoun-tene', 'lexeme:shbat', 'lexeme:adar', 'lexeme:nisan', 'lexeme:ayyar', 'lexeme:7zeiran']}
 - {id: apc.date.autumn, kind: lesson, introduces: ['lexeme:tammouz', 'lexeme:ab', 'lexeme:aylul', 'lexeme:tishrin-awwal', 'lexeme:tishrin-tene', 'lexeme:kanoun-awwal']}
@@ -21,11 +21,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: حدعشر!
-      tokens: [{surface: حدعشر, lexeme: 7da3sh, vocalized: حْدَعْشْر, context: alone}]
+      tokens: [{surface: حدعشر, lexemes: [{lexeme: 7da3sh, surface: حد, base: true}, {lexeme: ta3sh, surface: عشر}], vocalized: حْدَعْشْر, context: alone}]
       reverse: حدعشر
     apc-Latn/arabizi:
       text: 7da3sh!
-      tokens: [{surface: 7da3sh, lexeme: 7da3sh}]
+      tokens: [{surface: 7da3sh, lexemes: [{lexeme: 7da3sh, surface: 7da, base: true}, {lexeme: ta3sh, surface: 3sh}]}]
       reverse: (7da3sh|7di3sh|hda3sh|7da3esh|7da3shar)
   translations:
     en: |-
@@ -36,11 +36,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: عمري حدعشر سنة.
-      tokens: [{surface: عمري, lexemes: [{lexeme: 3omr, surface: عمر, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: حدعشر, lexeme: 7da3sh}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: عمري, lexemes: [{lexeme: 3omr, surface: عمر, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: حدعشر, lexemes: [{lexeme: 7da3sh, surface: حد, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
       reverse: (عمري|أنا عمري) حدعشر سنة
     apc-Latn/arabizi:
       text: 3omri 7da3shar sene.
-      tokens: [{surface: 3omri, lexemes: [{lexeme: 3omr, surface: 3omr, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: 7da3shar, lexeme: 7da3sh}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: 3omri, lexemes: [{lexeme: 3omr, surface: 3omr, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: 7da3shar, lexemes: [{lexeme: 7da3sh, surface: 7da, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
       reverse: |-
         (3omri|3omore|3omori|3omre|3umre|3umri) (7da3shar|7di3shar|hda3shar|7da3sh) (sene|seni)
         ana 3omri 7da3shar sene
@@ -53,11 +53,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: تنعشر دولار.
-      tokens: [{surface: تنعشر, lexeme: tna3sh}, {surface: دولار, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: تنعشر, lexemes: [{lexeme: tna3sh, surface: تن, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: دولار, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}]
       reverse: تنعشر دولار
     apc-Latn/arabizi:
       text: tna3shar dollar.
-      tokens: [{surface: tna3shar, lexeme: tna3sh}, {surface: dollar, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: tna3shar, lexemes: [{lexeme: tna3sh, surface: tna, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: dollar, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}]
       reverse: (tna3shar|tna3sh|tne3shar|tna3esh) (dollar|dolar|dular)
   translations:
     en: |-
@@ -68,11 +68,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الساعة تنعشر.
-      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: sa3a, surface: ساعة, base: true, n: 2}, {lexeme: sg}]}, {surface: تنعشر, lexeme: tna3sh, vocalized: تْنَعْشْر, context: alone}]
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: sa3a, surface: ساعة, base: true, n: 2}, {lexeme: sg}]}, {surface: تنعشر, lexemes: [{lexeme: tna3sh, surface: تن, base: true}, {lexeme: ta3sh, surface: عشر}], vocalized: تْنَعْشْر, context: alone}]
       reverse: الساعة تنعشر
     apc-Latn/arabizi:
       text: el sa3a tna3sh.
-      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true, n: 2}, {lexeme: sg}]}, {surface: tna3sh, lexeme: tna3sh}]
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true, n: 2}, {lexeme: sg}]}, {surface: tna3sh, lexemes: [{lexeme: tna3sh, surface: tna, base: true}, {lexeme: ta3sh, surface: 3sh}]}]
       reverse: (el|l|il) (sa3a|se3a) (tna3sh|tna3shar|tne3sh)
   translations:
     en: |-
@@ -85,11 +85,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: تلاتعشر يوم.
-      tokens: [{surface: تلاتعشر, lexeme: tleta3sh}, {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: تلاتعشر, lexemes: [{lexeme: tleta3sh, surface: تلات, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
       reverse: تلاتعشر يوم
     apc-Latn/arabizi:
       text: tleta3shar yom.
-      tokens: [{surface: tleta3shar, lexeme: tleta3sh}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: tleta3shar, lexemes: [{lexeme: tleta3sh, surface: tleta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
       reverse: (tleta3shar|tlata3shar|tleta3sh|tlet3shar) (yom|youm)
   translations:
     en: |-
@@ -100,11 +100,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إبني عمره أربعتعشر سنة.
-      tokens: [{surface: إبني, lexemes: [{lexeme: ebn, surface: إبن, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: عمره, lexemes: [{lexeme: 3omr, surface: عمر, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}]}, {surface: أربعتعشر, lexeme: arba3ta3sh}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: إبني, lexemes: [{lexeme: ebn, surface: إبن, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: عمره, lexemes: [{lexeme: 3omr, surface: عمر, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}]}, {surface: أربعتعشر, lexemes: [{lexeme: arba3ta3sh, surface: أربعت, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
       reverse: إبني (عمره|عمرو) أربعتعشر سنة
     apc-Latn/arabizi:
       text: ebni 3omro arba3ta3shar sene.
-      tokens: [{surface: ebni, lexemes: [{lexeme: ebn, surface: ebn, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: 3omro, lexemes: [{lexeme: 3omr, surface: 3omr, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: o}]}, {surface: arba3ta3shar, lexeme: arba3ta3sh}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: ebni, lexemes: [{lexeme: ebn, surface: ebn, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: 3omro, lexemes: [{lexeme: 3omr, surface: 3omr, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: o}]}, {surface: arba3ta3shar, lexemes: [{lexeme: arba3ta3sh, surface: arba3ta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
       reverse: (ebni|ebne|ibni) (3omro|3omru|3emro|3umro) (arba3ta3shar|arba3ta3sh|arb3ta3shar|arba3t3shar) (sene|seni)
   translations:
     en: |-
@@ -116,11 +116,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: خمستعشر دقيقة.
-      tokens: [{surface: خمستعشر, lexeme: khamsta3sh}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: خمستعشر, lexemes: [{lexeme: khamsta3sh, surface: خمست, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
       reverse: خمستعشر دقيقة
     apc-Latn/arabizi:
       text: khamsta3shar da2i2a.
-      tokens: [{surface: khamsta3shar, lexeme: khamsta3sh}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: khamsta3shar, lexemes: [{lexeme: khamsta3sh, surface: khamsta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
       reverse: (khamsta3shar|khamsta3sh|khamst3shar) (da2i2a|d2i2a|de2i2a)
   translations:
     en: |-
@@ -131,11 +131,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: ستّعشر سنة.
-      tokens: [{surface: ستّعشر, lexeme: setta3sh}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: ستّعشر, lexemes: [{lexeme: setta3sh, surface: ستّ, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
       reverse: ستّعشر سنة
     apc-Latn/arabizi:
       text: setta3shar sene.
-      tokens: [{surface: setta3shar, lexeme: setta3sh}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: setta3shar, lexemes: [{lexeme: setta3sh, surface: setta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
       reverse: (setta3shar|setta3sh|sitta3shar|sett3shar) (sene|seni)
   translations:
     en: |-
@@ -146,11 +146,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إختي عمرها سبعتعشر سنة.
-      tokens: [{surface: إختي, lexemes: [{lexeme: ekht, surface: إخت, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: عمرها, lexemes: [{lexeme: 3omr, surface: عمر, base: true}, {lexeme: sg}, {lexeme: poss-3fs, surface: ها}]}, {surface: سبعتعشر, lexeme: saba3ta3sh}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: إختي, lexemes: [{lexeme: ekht, surface: إخت, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}, {surface: عمرها, lexemes: [{lexeme: 3omr, surface: عمر, base: true}, {lexeme: sg}, {lexeme: poss-3fs, surface: ها}]}, {surface: سبعتعشر, lexemes: [{lexeme: saba3ta3sh, surface: سبعت, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
       reverse: إختي (عمرها|عمرا) سبعتعشر سنة
     apc-Latn/arabizi:
       text: ekhti 3omra saba3ta3shar sene.
-      tokens: [{surface: ekhti, lexemes: [{lexeme: ekht, surface: ekht, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: 3omra, lexemes: [{lexeme: 3omr, surface: 3omr, base: true}, {lexeme: sg}, {lexeme: poss-3fs, surface: a}]}, {surface: saba3ta3shar, lexeme: saba3ta3sh}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: ekhti, lexemes: [{lexeme: ekht, surface: ekht, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}, {surface: 3omra, lexemes: [{lexeme: 3omr, surface: 3omr, base: true}, {lexeme: sg}, {lexeme: poss-3fs, surface: a}]}, {surface: saba3ta3shar, lexemes: [{lexeme: saba3ta3sh, surface: saba3ta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}]
       reverse: (ekhti|e5te|ikhte|ikhti) (3omra|3omora|3umra) (saba3ta3shar|saba3ta3sh|sab3ta3shar|saba3t3shar) (sene|seni)
   translations:
     en: |-
@@ -162,11 +162,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: تمانتعشر ألف ليرة.
-      tokens: [{surface: تمانتعشر, lexeme: tmenta3sh}, {surface: ألف, lexeme: alf}, {surface: ليرة, lexemes: [{lexeme: lira, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: تمانتعشر, lexemes: [{lexeme: tmenta3sh, surface: تمانت, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: ألف, lexeme: alf}, {surface: ليرة, lexemes: [{lexeme: lira, base: true}, {lexeme: sg}]}]
       reverse: تمانتعشر ألف ليرة
     apc-Latn/arabizi:
       text: tmenta3shar alf lira.
-      tokens: [{surface: tmenta3shar, lexeme: tmenta3sh}, {surface: alf, lexeme: alf}, {surface: lira, lexemes: [{lexeme: lira, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: tmenta3shar, lexemes: [{lexeme: tmenta3sh, surface: tmenta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: alf, lexeme: alf}, {surface: lira, lexemes: [{lexeme: lira, base: true}, {lexeme: sg}]}]
       reverse: (tmenta3shar|tmenta3sh|tmanta3shar|tment3shar) (alf|elf) (lira|leira|lire)
   translations:
     en: |-
@@ -177,11 +177,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: تسعتعشر دولار؟ غالي!
-      tokens: [{surface: تسعتعشر, lexeme: tsa3ta3sh}, {surface: دولار, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: تسعتعشر, lexemes: [{lexeme: tsa3ta3sh, surface: تسعت, base: true}, {lexeme: ta3sh, surface: عشر}]}, {surface: دولار, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true}, {lexeme: ms}]}]
       reverse: تسعتعشر دولار غالي
     apc-Latn/arabizi:
       text: tsa3ta3shar dollar? ghali!
-      tokens: [{surface: tsa3ta3shar, lexeme: tsa3ta3sh}, {surface: dollar, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}, {surface: ghali, lexemes: [{lexeme: ghali, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: tsa3ta3shar, lexemes: [{lexeme: tsa3ta3sh, surface: tsa3ta, base: true}, {lexeme: ta3sh, surface: 3shar}]}, {surface: dollar, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}, {surface: ghali, lexemes: [{lexeme: ghali, base: true}, {lexeme: ms}]}]
       reverse: (tsa3ta3shar|tsa3ta3sh|tis3ta3shar|tes3ta3shar) (dollar|dolar|dular) (ghali|ghale)
   translations:
     en: |-
@@ -683,10 +683,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: بَعِد بُكْرا! تْلاتَعْشْر نيسان.
-          tokens: [{surface: بَعِد, lexeme: ba3d-bukra}, {surface: بُكْرا, lexeme: ba3d-bukra}, {surface: تْلاتَعْشْر, lexeme: tleta3sh, context: alone}, {surface: نيسان, lexeme: nisan}]
+          tokens: [{surface: بَعِد, lexeme: ba3d-bukra}, {surface: بُكْرا, lexeme: ba3d-bukra}, {surface: تْلاتَعْشْر, lexemes: [{lexeme: tleta3sh, surface: تْلاتَ, base: true}, {lexeme: ta3sh, surface: عْشْر}], context: alone}, {surface: نيسان, lexeme: nisan}]
         apc-Latn/arabizi:
           text: ba3d bukra! tleta3sh nisan.
-          tokens: [{surface: ba3d, lexeme: ba3d-bukra}, {surface: bukra, lexeme: ba3d-bukra}, {surface: tleta3sh, lexeme: tleta3sh}, {surface: nisan, lexeme: nisan}]
+          tokens: [{surface: ba3d, lexeme: ba3d-bukra}, {surface: bukra, lexeme: ba3d-bukra}, {surface: tleta3sh, lexemes: [{lexeme: tleta3sh, surface: tleta, base: true}, {lexeme: ta3sh, surface: 3sh}]}, {surface: nisan, lexeme: nisan}]
       translations:
         en: The day after tomorrow! The thirteenth of April.
   - line:

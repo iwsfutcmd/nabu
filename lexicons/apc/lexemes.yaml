@@ -252,14 +252,9 @@ lexemes:
   lexemes: [lexeme:√حطط, lexeme:فعل, lexeme:فعل.present-u]
   spelled: {apc-Arab/standard: [حطّ]}
 - id: lexeme:7da3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:wa7ad, lexeme:ta3sh]
   gloss: {en: eleven}
   notes: {en: 'Before a noun the r is said: 7da3shar sene, eleven years.'}
-  form: "حْدَعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
-  allomorphs:
-  - {form: "حْدَعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [حدعشر], apc-Latn/arabizi: [7da3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "حْدَعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:7elo
   pos: ADJ
   gloss: {en: nice; pretty; sweet}
@@ -400,6 +395,8 @@ lexemes:
   feats: {NumType: Card}
   gloss: {en: four}
   form: "أَرْبْعَة"
+  forms:
+  - {form: "أَرْبَعْتَ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
   allomorphs:
   - {form: "أَرْبَع", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [أربع], apc-Latn/arabizi: [arba3]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:arb3in
@@ -409,13 +406,8 @@ lexemes:
   notes: {en: 'Kline p. 172.'}
   form: "أَرْبْعِين"
 - id: lexeme:arba3ta3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:arb3a, lexeme:ta3sh]
   gloss: {en: fourteen}
-  form: "أَرْبَعْتَعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
-  allomorphs:
-  - {form: "أَرْبَعْتَعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [أربعتعشر], apc-Latn/arabizi: [arba3ta3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "أَرْبَعْتَعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:arkhas
   pos: ADJ
   gloss: {en: cheaper; cheapest}
@@ -1236,6 +1228,8 @@ lexemes:
   feats: {NumType: Card}
   gloss: {en: five}
   form: "خَمْس\u065cة"
+  forms:
+  - {form: "خَمِسْتَ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
   allomorphs:
   - {form: "خَمْس", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [خمس], apc-Latn/arabizi: [khams]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:khamsin
@@ -1244,14 +1238,9 @@ lexemes:
   gloss: {en: fifty}
   form: "خَمْسِين"
 - id: lexeme:khamsta3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:khamse, lexeme:ta3sh]
   gloss: {en: fifteen}
-  form: "خَمِسْتَعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
   spelled: {apc-Latn/arabizi: [khamsta3sh]}
-  allomorphs:
-  - {form: "خَمِسْتَعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [خمستعشر], apc-Latn/arabizi: [khamsta3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "خَمِسْتَعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:kharif
   pos: NOUN
   gloss: {en: autumn; fall}
@@ -2106,6 +2095,8 @@ lexemes:
   feats: {NumType: Card}
   gloss: {en: seven}
   form: "سَبْعَة"
+  forms:
+  - {form: "سَبَعْتَ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
   allomorphs:
   - {form: "سَب\u065cع", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [سبع], apc-Latn/arabizi: [sabe3]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:sab3in
@@ -2115,13 +2106,8 @@ lexemes:
   notes: {en: 'Kline p. 172 (saba3een).'}
   form: "سَبْعِين"
 - id: lexeme:saba3ta3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:sab3a, lexeme:ta3sh]
   gloss: {en: seventeen}
-  form: "سَبَعْتَعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
-  allomorphs:
-  - {form: "سَبَعْتَعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [سبعتعشر], apc-Latn/arabizi: [saba3ta3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "سَبَعْتَعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:sabt
   pos: NOUN
   gloss: {en: Saturday}
@@ -2221,20 +2207,17 @@ lexemes:
   notes: {en: A red-plated car that picks up several passengers along its route for a fixed fare.}
   form: "سِرْفِيس"
 - id: lexeme:setta3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:sette, lexeme:ta3sh]
   gloss: {en: sixteen}
-  form: "سِتَّعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
   spelled: {apc-Arab/standard: [ستّعشر]}
-  allomorphs:
-  - {form: "سِتَّعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [ستّعشر], apc-Latn/arabizi: [setta3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "سِتَّعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:sette
   pos: NUM
   feats: {NumType: Card}
   gloss: {en: six}
   form: "سِتّ\u065cة"
   spelled: {apc-Arab/standard: [ستّة]}
+  forms:
+  - {form: "سِتَّ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
   allomorphs:
   - {form: "سِتّ", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [ستّ], apc-Latn/arabizi: [sett]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:sg
@@ -2418,6 +2401,15 @@ lexemes:
   pos: ADJ
   gloss: {en: tired}
   form: "تَعْبَان"
+- id: lexeme:ta3sh
+  'on': {at: after, pos: [NUM]}
+  head: {takes: [NUM], makes: NUM, sets: {NumType: Card}}
+  gloss: {en: '-3sh: -teen (eleven to nineteen)'}
+  notes: {en: 'The teens are their unit and -3sh (7da3sh, tleta3sh); before a noun the r is said: 7da3shar sene, eleven years. The unit takes a stem of its own before it (tleta-, arba3ta-, khamsta-).'}
+  form: "عْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline 2022 p. 173: 7da3sh(r) to tsa3ta3sh(r))
+  allomorphs:
+  - {form: "عْشَر", before: {pos: NOUN}}  # REVIEW: before a noun the r is said (7da3shar sene; Kline 2022 p. 176, arba3ta3shr sha5eS; Al-Masri 2015 p. 66, thalathTa3shar ktaab); the next word decides
+  - {form: "عْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:ta7t
   pos: ADV
   gloss: {en: downstairs; down; under}
@@ -2503,6 +2495,8 @@ lexemes:
   feats: {NumType: Card}
   gloss: {en: nine}
   form: "تِسْعَة"
+  forms:
+  - {form: "تْسَعْتَ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
   allomorphs:
   - {form: "تِس\u065cع", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [تسع], apc-Latn/arabizi: [tese3]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:tes3in
@@ -2547,18 +2541,15 @@ lexemes:
   form: "تِشْرِين ا\u06dfل\u06dfتّ\u065cانِي"  # the article's lam goes into the t (التّاني: the course)
   spelled: {apc-Latn/arabizi: [tishrin el tene]}
 - id: lexeme:tleta3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:tlete, lexeme:ta3sh]
   gloss: {en: thirteen}
-  form: "تْل\u065cاتَعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
-  allomorphs:
-  - {form: "تْل\u065cاتَعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [تلاتعشر], apc-Latn/arabizi: [tleta3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "تْل\u065cاتَعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:tlete
   pos: NUM
   feats: {NumType: Card}
   gloss: {en: three}
   form: "تْل\u065cات\u065cة"
+  forms:
+  - {form: "تْل\u065cاتَ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
   allomorphs:
   - {form: "تْل\u065cات", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [تلات], apc-Latn/arabizi: [tlet]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:tleten
@@ -2571,6 +2562,8 @@ lexemes:
   feats: {NumType: Card}
   gloss: {en: eight}
   form: "تْم\u065cان\u065cة"
+  forms:
+  - {form: "تْم\u065cانْتَ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
   allomorphs:
   - {form: "تْم\u065cان", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [تمان], apc-Latn/arabizi: [tmen]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:tmenin
@@ -2580,38 +2573,25 @@ lexemes:
   notes: {en: 'Kline p. 172.'}
   form: "تْم\u065cانِين"
 - id: lexeme:tmenta3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:tmene, lexeme:ta3sh]
   gloss: {en: eighteen}
-  form: "تْم\u065cانْتَعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
-  allomorphs:
-  - {form: "تْم\u065cانْتَعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [تمانتعشر], apc-Latn/arabizi: [tmenta3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "تْم\u065cانْتَعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:tna3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:tnen, lexeme:ta3sh]
   gloss: {en: twelve}
-  form: "تْنَعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
-  allomorphs:
-  - {form: "تْنَعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [تنعشر], apc-Latn/arabizi: [tna3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "تْنَعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:tnen
   pos: NUM
   feats: {NumType: Card}
   gloss: {en: two}
   form: "تْن\u065cين"
+  forms:
+  - {form: "تْنَ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
 - id: lexeme:toum
   pos: NOUN
   gloss: {en: garlic}
   form: تُوم
 - id: lexeme:tsa3ta3sh
-  pos: NUM
-  feats: {NumType: Card}
+  lexemes: [lexeme:tes3a, lexeme:ta3sh]
   gloss: {en: nineteen}
-  form: "تْسَعْتَعْشْر\u06df"  # REVIEW: alone the r is written and not said (Kline's 7da3sh(r)); the course's Arabizi
-  allomorphs:
-  - {form: "تْسَعْتَعْشَر", before: {pos: NOUN}, spelled: {apc-Arab/standard: [تسعتعشر], apc-Latn/arabizi: [tsa3ta3shar]}}  # REVIEW: before a noun the r is said (7da3shar sene); the next word decides
-  - {form: "تْسَعْتَعْشَر", before: {pos: NUM}}  # and before alf, a thousand (tmenta3shar alf: the course)
 - id: lexeme:tyeb
   pos: NOUN
   gloss: {en: clothes}
@@ -2647,6 +2627,8 @@ lexemes:
   feats: {NumType: Card}
   gloss: {en: one}
   form: "وَاحَد"
+  forms:
+  - {form: "حْدَ", before: {starts: "ع"}, status: listed, statement: {author: 'llm:claude@apc-teens', status: draft}}  # its stem before the teens' -3sh, as the course writes them (REVIEW)
 - id: lexeme:wala
   pos: DET
   gloss: {en: not a single; no (with ma)}

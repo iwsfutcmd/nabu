@@ -702,18 +702,27 @@ const composeAll = (lang: CompiledLanguage): ReadonlyMap<string, Composite> => {
         else why = `no template of ${patternId} for its root class`;
       } else why = "a pattern's templates take one base's radicals";
     } else {
-      // A base and an affix head: their forms joined, the boundary kept (chg ke̩mä+či).
+      // A base and an affix head: their forms joined, the boundary kept (chg ke̩mä+či). A base stands in the form it
+      // stores for what follows it (`forms` with `before` and no values, as in a token: apc's units before the teens'
+      // -3sh, tlēta- for tlēte), the affix read in its own form.
+      const before = head?.at === "before";
+      const lone = before ? undefined : allomorphOf(lang, pattern, [], []);
+      const stemOf = (b: Lexeme, k: number): string | undefined => {
+        const next = k + 1 < parts.length ? undefined : lone;
+        const stored = next === undefined ? undefined : (b.forms ?? []).find((f) => f.form !== undefined && f.feats === undefined && f.before !== undefined && contextHolds(lang, f.before, unitsOf(next), undefined));
+        return stored?.form ?? (typeof b.form === "string" ? b.form : undefined);
+      };
       let units: readonly Unit[] = [];
-      for (const b of parts) {
-        if (typeof b?.form !== "string") {
+      for (const [k, b] of parts.entries()) {
+        const own = b === undefined ? undefined : stemOf(b, k);
+        if (own === undefined) {
           why = `${b?.id ?? ""} has no form of letters`;
           units = [];
           break;
         }
-        units = join(lang, units, unitsOf(b.form), "suffix");
+        units = join(lang, units, unitsOf(own), "suffix");
       }
       if (why === "") {
-        const before = head?.at === "before";
         const affix = allomorphOf(lang, pattern, before ? [] : units, before ? units : []);
         if (affix === undefined) why = `${patternId} has no form there`;
         else form = textOf(before ? join(lang, unitsOf(affix), units, "prefix") : join(lang, units, unitsOf(affix), "suffix"));
@@ -2325,6 +2334,20 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   const phrase = lang.lexemes.get(lexemeId((given[baseAt] as WrittenLexeme).lexeme));
   const parts = phrase === undefined ? undefined : lang.composites.get(phrase.id)?.phrase;
   if (phrase !== undefined && parts !== undefined) return phraseOfParts(lang, given, baseAt, phrase, parts, options);
+  // A composite (ADR 0170: its parts merged) whose token lists all of its parts but one (apc's teens list -3sh, issue
+  // #123) is that one part merged with the token's lexemes: what the token lists is chosen where the word stands (-3shar
+  // before a noun), as a phrase's affixes are (`phraseOfParts`). What the realisation names is the composite's.
+  const madeOf = phrase?.lexemes?.map(lexemeId);
+  if (phrase !== undefined && madeOf !== undefined && given.length > 1) {
+    const listed = new Set(given.flatMap((w, k) => (k === baseAt ? [] : [lexemeId(w.lexeme)])));
+    const rest = madeOf.filter((id) => !listed.has(id));
+    const [part] = rest;
+    if (part !== undefined && rest.length === 1 && rest.length < madeOf.length) {
+      const got = realiseToken(lang, given.map((w, k) => (k === baseAt ? { ...w, lexeme: part } : w)), options);
+      if (!got.ok || got.value.morphs === undefined) return got;
+      return ok({ ...got.value, morphs: got.value.morphs.map((m) => (m.lexeme === part ? { ...m, lexeme: phrase.id } : m)) });
+    }
+  }
   if (lang.declared.requires !== undefined && given.length > 2) {
     const onto = ontoWordsOf(lang, given, baseAt, options);
     if (onto.size > 0) return ontoWords(lang, given, onto, options);

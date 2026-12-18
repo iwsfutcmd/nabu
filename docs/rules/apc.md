@@ -58,6 +58,16 @@ present's prefixes bring their aspect themselves; the command is the null beside
   `plural-in` -in (m3allmin, mhandsin). Only nouns whose plural is attested have a class; the other feminines in ة wait
   for a list of which take a broken plural. A feminine's ة is t inside a word by rule (3ayelti, sa3ten); no noun stores
   that stem any more (sene keeps its sint, a vowel the rule does not give).
+- **The teens** (the owner, 2026-12-15, issue #123; ADR 0170, 0172): 7da3sh to tsa3ta3sh are composites of their unit
+  and `ta3sh`, -3sh, a bound lexeme after a numeral whose r is written and not said alone and said before a noun or a
+  numeral (-3shar: 7da3shar sene, tmenta3shar alf), chosen by the next word. Each unit stores the stem it takes before
+  -3sh (`forms` with `before: {starts: ع}`, listed: 7da-, tna-, tleta-, arba3ta-, khamsta-, setta-, saba3ta-, tmenta-,
+  tsa3ta-), so a teen stores nothing its parts give (its form, NUM and NumType=Card come from them). A teen's token lists
+  -3sh, which is then one atom on nine words. Sources: Kline 2022 p. 173 (the nine teens, 7da3sh(r) to tsa3ta3sh(r)),
+  p. 176 (the r heard before a noun: arba3ta3shr sha5eS); Al-Masri 2015 p. 66 (-ar before a noun: thalathTa3shar ktaab).
+  REVIEW: the segmentation and the stems. Al-Masri teaches -Ta3ish as the ending of 13 to 19 and 11 and 12 as words to
+  memorize; the -ta- in the stem follows the -t of the unit before ten (as Arabic thalāthata ʿashara against aḥada
+  ʿashara), which is why 7da3sh and tna3sh have none.
 - **What each merges onto** says the order (ADR 0158 §2, amended 2026-12-01: read off the finished word, whatever
   order the lexemes are added in): b- needs a person, so it stands outside the prefix; -i
   and -o need the second or third person; the pronoun suffixes (`obj-*`, `poss-*`, `la-*`) and w- merge onto a
