@@ -34,7 +34,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿De dónde tú eres? ¿Eres cubano o americano?
-      tokens: [{surface: De, lexeme: de, n: 1, head: 3, rel: case}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú, n: 3}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: americano, lexemes: [{lexeme: americano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: De, lexeme: de, n: 1, head: 3, rel: case}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú, n: 3, head: 4, rel: nsubj}, {surface: eres, lexemes: [{lexeme: ser, base: true, n: 4}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: americano, lexemes: [{lexeme: americano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: (De dónde tú eres|De dónde eres) ([tú] eres|eres tú) cubano o americano
   translations:
     en: Where are you from? Are you Cuban or American?
@@ -76,7 +76,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Yo no soy ni de aquí ni de allá: soy cubanoamericana.'
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ni, lexeme: ni}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}, {surface: ni, lexeme: ni}, {surface: de, lexeme: de}, {surface: allá, lexeme: allá}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubanoamericana, lexemes: [{lexeme: cubanoamericano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ni, lexeme: ni}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}, {surface: ni, lexeme: ni}, {surface: de, lexeme: de}, {surface: allá, lexeme: allá}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubanoamericana, lexemes: [{lexeme: cubanoamericano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] no soy ni de aquí ni de allá [yo] soy cubanoamericana'
   translations:
     en: |-
@@ -146,7 +146,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yunior dice que yo soy medio yuma porque hablo espanglish.
-      tokens: [{surface: Yunior, lexeme: yunior}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: medio, lexemes: [{lexeme: medio, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yuma, lexemes: [{lexeme: yuma, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: porque, lexeme: porque}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: espanglish, lexemes: [{lexeme: espanglish, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo, n: 4, head: 5, rel: nsubj}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 5}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: medio, lexemes: [{lexeme: medio, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yuma, lexemes: [{lexeme: yuma, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: porque, lexeme: porque}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: espanglish, lexemes: [{lexeme: espanglish, base: true}, {lexeme: sg}]}]
       reverse: Yunior dice que [yo] soy medio yuma porque [yo] hablo (espanglish|spanglish)
   translations:
     en: Yunior says [that] (I'm|I am) (half|kind of|sort of|a bit|a little) (American|gringo|a gringo|a Yankee|a foreigner) because I speak Spanglish.

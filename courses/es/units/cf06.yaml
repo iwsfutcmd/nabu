@@ -100,7 +100,9 @@ sentences:
       tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem},
             {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: Ella va a la casa de su hermana
+      reverse: |-
+        Ella va a la casa de su hermana
+        va a la casa de su hermana
   translations:
     en: |-
       She's going to her sister's house.
@@ -176,7 +178,9 @@ sentences:
       text: Ellos trabajan hasta la noche.
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: trabajan, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hasta, lexeme: hasta}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}]
-      reverse: Ellos trabajan hasta la noche
+      reverse: |-
+        Ellos trabajan hasta la noche
+        trabajan hasta la noche
   translations:
     en: |-
       They work until night.
@@ -355,7 +359,9 @@ sentences:
       text: Ella trabaja durante la semana.
       tokens: [{surface: Ella, lexeme: ella}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: durante, lexeme: durante}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true}, {lexeme: sg}]}]
-      reverse: Ella trabaja durante la semana
+      reverse: |-
+        Ella trabaja durante la semana
+        trabaja durante la semana
   translations:
     en: She works during the week.
   provenance:

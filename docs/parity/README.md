@@ -340,6 +340,18 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
   `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
 - sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
 
+**P, mr (#80, 2026-12-18).** The phrase: subjects mark person and number (nouns gender too); a past verb with an object
+agrees with the object (`Subcat: Tran`, a lexical feature stored on 16 verbs, in `has`); adjectives and possessives agree.
+- A role with marking and non-marking alternatives (mr's subject of a past transitive, which marks nothing) cycled in core:
+  a non-marking host read the head's phrase, which waits on what the word marks. `hostFor` now reads every host off the
+  head as written once any of the relation's hosts marks (phrase.ts, general; every other course's vectors unchanged).
+- `has: {Mood: Imp}` on an alternative makes a past verb *wait* (it has no Mood), and a wait beats a refusal: give each
+  verb form an alternative that takes it, or the merge reports `incomplete Mood`.
+- `drop: true` dropped demonstratives and nouns' subjects too (124 variants like राहुल आहे.): `drop: {where: {PronType:
+  Prs}}` keeps only personal pronouns' (124 → 0 errors after `nabu variants --write`).
+- A pronoun marks no gender: मी and तू have none (the `persons` tag says it), so marking it clashed with the verb's zero.
+- 25 subjects before two verbs settled by a script stating `n`/`head`/`rel` to the first verb; the head's `n` too.
+
 **R, es (#47, 2026-12-18).** Short atoms 19 / 21 → 6 / 6; rules 0 → 17 named, unbranched 8 → 0. Half a day.
 - The gate builder writes lesson lines too: give each spec line a `unit:` (an atom no lesson writes yet is then only
   a warning), write, then drop `gate: true` on the lines written. A word new to a track is refused as untaught until a
@@ -376,6 +388,18 @@ named, unbranched 5 → 0. About three hours.
 - `findHeads` skips a word whose own lexemes bring a marked feature (nom.sg brings Number), so grc's noun subjects are
   never found; only pronouns are. Making nouns searchable (only words of a marking host's part of speech count as
   "marked") turned bar's copular sentences (Hannes isch Bruader) into 91 unsettled heads, so it was left (#249).
+
+**P, es (#48, 2026-12-18).** A subject marks its verb's person and number (PRON drops; NOUN and PROPN do not); DET and
+ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `scripts/es-phrases.ts`; 58 variants
+written; unsettled 50 → 0.
+- Storing Person on the pronouns broke a story gap's form signature (`story.distractor-form`): state the pronoun's
+  Person in `lexical` (`PRON: [Person]`) and choose a gap whose options share a part of speech.
+- Core's `drop` now keeps a pronoun with words of its own (yo mismo): a general guard, in every language.
+- Not every wrong drop is a missing guard: state the clitic before a finite verb (`expl:pv`) and a pronoun after
+  comparative como or a preposition (`obl`, with its `case`) on its tokens. Read every variant before `--write`.
+- An `or` host inherits `at` from the first: a role whose alternatives stand on different sides states no side.
+- Unsettled subjects of two clauses: a throwaway script stated each on the nearest verb, its clause's; read the ones
+  in subordinate clauses and after prepositions by hand (4 of 50 were wrong).
 
 ## 6. Landing
 

@@ -115,6 +115,7 @@ sentences:
       reverse: |-
         आम्ही सगळे एकत्र जेवतो.
         आपण सगळे एकत्र जेवतो.
+        सगळे एकत्र जेवतो.
   translations:
     en: We all eat together.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -216,6 +217,7 @@ sentences:
       reverse: |-
         आम्ही गणपती पाहायला जातो.
         आपण गणपती पाहायला जातो.
+        गणपती पाहायला जातो.
   translations:
     en: We go to (see|look at) (Ganpati|the Ganpati).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -229,7 +231,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: modak}},
         {surface: खायला, lexemes: [{lexeme: kha, base: true}, {lexeme: sup}], readings: {marathi-transcription: khāylā}}, {surface: आले, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {
               lexeme: 1sg}], readings: {marathi-transcription: āle}}]
-      reverse: मी मोदक खायला आले.
+      reverse: |-
+        मी मोदक खायला आले.
+        मोदक खायला आले.
   translations:
     en: I came to eat modaks.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -345,6 +349,7 @@ sentences:
       reverse: |-
         आम्ही फुले आणून मंदिरात गेलो.
         आपण फुले आणून मंदिरात गेलो.
+        फुले आणून मंदिरात गेलो.
   translations:
     en: We (brought|took) flowers [and went] to the temple.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -452,6 +457,7 @@ sentences:
         आज सण आहे, म्हणून आम्ही घरी आहोत.
         आज सण आहे, म्हणून आपण घरी आहोत.
         सण आज आहे, म्हणून आम्ही घरी आहोत.
+        आज सण आहे, म्हणून घरी आहोत.
   translations:
     en: Today is a festival, so (we are|we're) [at] home.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -462,11 +468,15 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी आलो नाही कारण मी आजारी होतो.
-      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आलो, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आलो, lexemes: [{lexeme: ye, base: true, n: 2}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {
             marathi-transcription: ālo}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: nāhī}}, {surface: कारण, lexeme: karan, readings: {
             marathi-transcription: kāraṇ}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}},
         {surface: होतो, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: hoto}}]
-      reverse: मी आलो नाही कारण मी आजारी होतो.
+      reverse: |-
+        मी आलो नाही कारण मी आजारी होतो.
+        मी आलो नाही कारण आजारी होतो.
+        आलो नाही कारण मी आजारी होतो.
+        आलो नाही कारण आजारी होतो.
   translations:
     en: (I didn't|I did not) come because I was (ill|sick).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -475,8 +485,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती आनंदी आहे कारण आज दिवाळी आहे.
-      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: आनंदी, lexeme: anandi, readings: {marathi-transcription: ānaṁdī}},
-        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}},
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, n: 1, head: 3, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: आनंदी, lexeme: anandi, readings: {marathi-transcription: ānaṁdī}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true, n: 3}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}},
         {surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: दिवाळी, lexemes: [{lexeme: divali, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: divāḷī}}, {surface: आहे,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: ती आनंदी आहे कारण आज दिवाळी आहे.
@@ -495,6 +505,7 @@ sentences:
       reverse: |-
         पाऊस पडत आहे, म्हणून आम्ही इथे थांबलो.
         पाऊस पडत आहे, म्हणून आपण इथे थांबलो.
+        पाऊस पडत आहे, म्हणून इथे थांबलो.
   translations:
     en: (It is|It's) raining, so we (stopped|stayed|waited) here.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -525,6 +536,7 @@ sentences:
         आम्ही लवकर निघालो कारण बस लवकर होती.
         आपण लवकर निघालो कारण बस लवकर होती.
         लवकर आम्ही निघालो कारण बस लवकर होती.
+        लवकर निघालो कारण बस लवकर होती.
   translations:
     en: We (set out|left|set off) early because the bus was early.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -613,9 +625,9 @@ stories:
       forms:
         mr-Deva/standard:
           text: हे मोदक तुझ्यासाठी आहेत. माझ्या आईने मोदक केले.
-          tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}],
+          tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, n: 1, head: 4, rel: nsubj, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}],
               readings: {marathi-transcription: modak}}, {surface: तुझ्यासाठी, lexemes: [{lexeme: tuza, surface: तुझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {
-                marathi-transcription: tujhyāsāṭhī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}, {surface: माझ्या, lexemes: [
+                marathi-transcription: tujhyāsāṭhī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true, n: 4}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}, {surface: माझ्या, lexemes: [
                 {lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: mājhyā}}, {surface: आईने, lexemes: [{lexeme: ai, surface: आई, base: true}, {lexeme: obl.sg},
                 {lexeme: ne, surface: ने}], readings: {marathi-transcription: āīne}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: modak}},
             {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: kele}}]
