@@ -52,7 +52,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir essn Brot und trinkn Milch.
-      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Milch, lexemes: [{lexeme: milch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Milch, lexemes: [{lexeme: milch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir essn Brot und trinkn Milch
   translations:
     en: |-
@@ -64,7 +64,9 @@ sentences:
     bar-Latn/moser:
       text: Wos trinksch du?
       tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
-      reverse: Wos trinksch du
+      reverse: |-
+        Wos trinksch du
+        Wos trinksch
   translations:
     en: |-
       What are you drinking?
@@ -172,7 +174,9 @@ sentences:
     bar-Latn/moser:
       text: Trinksch du Wein oder Bier?
       tokens: [{surface: Trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: oder, lexeme: oder}, {surface: Bier, lexemes: [{lexeme: bier, base: true}, {lexeme: sg}, {lexeme: acc}]}]
-      reverse: (Trinksch du|Du trinksch) Wein oder Bier
+      reverse: |-
+        (Trinksch du|Du trinksch) Wein oder Bier
+        Trinksch Wein oder Bier
   translations:
     en: |-
       Do you drink wine or beer?
@@ -214,7 +218,9 @@ sentences:
     bar-Latn/moser:
       text: Mogsch du Kas?
       tokens: [{surface: Mogsch, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: acc}]}]
-      reverse: (Mogsch du|Du mogsch) Kas
+      reverse: |-
+        (Mogsch du|Du mogsch) Kas
+        Mogsch Kas
   translations:
     en: Do you like cheese?
 - id: s.u04.20
@@ -252,7 +258,9 @@ sentences:
     bar-Latn/moser:
       text: Trinksch du liaber Wein oder Wosser?
       tokens: [{surface: Trinksch, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: liaber, lexeme: liaber}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: oder, lexeme: oder}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
-      reverse: (Trinksch du|Du trinksch) liaber Wein oder Wosser
+      reverse: |-
+        (Trinksch du|Du trinksch) liaber Wein oder Wosser
+        Trinksch liaber Wein oder Wosser
   translations:
     en: |-
       Would you rather drink wine or water?
@@ -285,7 +293,9 @@ sentences:
     bar-Latn/moser:
       text: Mogsch du Suppe?
       tokens: [{surface: Mogsch, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}]
-      reverse: (Mogsch du|Du mogsch) Suppe
+      reverse: |-
+        (Mogsch du|Du mogsch) Suppe
+        Mogsch Suppe
   translations:
     en: Do you like soup?
 - id: s.u04.27
@@ -305,7 +315,9 @@ sentences:
     bar-Latn/moser:
       text: Willsch du nou a Wosser?
       tokens: [{surface: Willsch, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: nou, lexeme: nou}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
-      reverse: (Willsch du|Du willsch) nou a Wosser
+      reverse: |-
+        (Willsch du|Du willsch) nou a Wosser
+        Willsch nou a Wosser
   translations:
     en: |-
       Do you want another water?
@@ -326,7 +338,9 @@ sentences:
     bar-Latn/moser:
       text: Hosch du Durscht?
       tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Durscht, lexemes: [{lexeme: durscht, base: true}, {lexeme: sg}, {lexeme: acc}]}]
-      reverse: (Hosch du|Du hosch) Durscht
+      reverse: |-
+        (Hosch du|Du hosch) Durscht
+        Hosch Durscht
   translations:
     en: Are you thirsty?
 - id: s.u04.31
@@ -344,7 +358,9 @@ sentences:
     bar-Latn/moser:
       text: Wos willsch du?
       tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: willsch, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
-      reverse: Wos willsch du
+      reverse: |-
+        Wos willsch du
+        Wos willsch
   translations:
     en: |-
       What do you want?
@@ -366,7 +382,9 @@ sentences:
     bar-Latn/moser:
       text: Wellts es nou a Brot?
       tokens: [{surface: Wellts, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: nou, lexeme: nou}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
-      reverse: (Wellts es|Es wellts) nou a Brot
+      reverse: |-
+        (Wellts es|Es wellts) nou a Brot
+        Wellts nou a Brot
   translations:
     en: |-
       Do you (all) want some more bread?

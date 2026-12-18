@@ -107,7 +107,9 @@ sentences:
     bar-Latn/moser:
       text: Hosch du Kinder?
       tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: acc}]}]
-      reverse: (Hosch du|Du hosch) Kinder
+      reverse: |-
+        (Hosch du|Du hosch) Kinder
+        Hosch Kinder
   translations:
     en: |-
       Do you have (any) children?
@@ -162,7 +164,9 @@ sentences:
     bar-Latn/moser:
       text: Hobts es Kinder?
       tokens: [{surface: Hobts, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: acc}]}]
-      reverse: (Hobts es|Es hobts) Kinder
+      reverse: |-
+        (Hobts es|Es hobts) Kinder
+        Hobts Kinder
   translations:
     en: |-
       Do you (all) have children?
@@ -205,7 +209,9 @@ sentences:
     bar-Latn/moser:
       text: Wia olt bisch du?
       tokens: [{surface: Wia, lexeme: wia}, {surface: olt, lexeme: olt}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
-      reverse: Wia olt bisch du
+      reverse: |-
+        Wia olt bisch du
+        Wia olt bisch
   translations:
     en: How old are you?
 - id: s.u03.20
@@ -383,7 +389,9 @@ sentences:
     bar-Latn/moser:
       text: Bisch du verheiratet?
       tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: verheiratet, lexeme: verheiratet}]
-      reverse: (Bisch du|Du bisch) verheiratet
+      reverse: |-
+        (Bisch du|Du bisch) verheiratet
+        Bisch verheiratet
   translations:
     en: Are you married?
 - id: s.u03.38

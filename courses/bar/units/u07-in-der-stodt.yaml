@@ -184,7 +184,9 @@ sentences:
     bar-Latn/moser:
       text: Konnsch du mitn Zug fohrn?
       tokens: [{surface: Konnsch, lexemes: [{lexeme: kinnen, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: mitn, lexemes: [{lexeme: mit, surface: mit, base: true}, {lexeme: der, surface: n}, {lexeme: ms}, {lexeme: dat}]}, {surface: Zug, lexemes: [{lexeme: zug, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: fohrn, lexemes: [{lexeme: fohrn, base: true}, {lexeme: inf}]}]
-      reverse: (Konnsch du|Du konnsch) mitn Zug fohrn
+      reverse: |-
+        (Konnsch du|Du konnsch) mitn Zug fohrn
+        Konnsch mitn Zug fohrn
   translations:
     en: |-
       Can you go by train?
@@ -204,7 +206,9 @@ sentences:
     bar-Latn/moser:
       text: Do derfsch du nit huckn.
       tokens: [{surface: Do, lexeme: do}, {surface: derfsch, lexemes: [{lexeme: derfn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: nit, lexeme: nit}, {surface: huckn, lexemes: [{lexeme: huckn, base: true}, {lexeme: inf}]}]
-      reverse: Do derfsch du (nit|net) huckn
+      reverse: |-
+        Do derfsch du (nit|net) huckn
+        Do derfsch nit huckn
   translations:
     en: You (can't|mustn't|may not) sit here.
 - id: s.u07.21
@@ -316,7 +320,9 @@ sentences:
     bar-Latn/moser:
       text: Wos suachsch du?
       tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: suachsch, lexemes: [{lexeme: suachn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
-      reverse: Wos suachsch du
+      reverse: |-
+        Wos suachsch du
+        Wos suachsch
   translations:
     en: What are you looking for?
 - id: s.u07.33

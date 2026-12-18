@@ -212,6 +212,14 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
+    "Drop": {
+      "title": "Drop",
+      "description": "In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60).",
+      "oneOf": [
+        { "const": true },
+        { "type": "object", "minProperties": 1, "additionalProperties": false, "properties": { "where": { "$ref": "#/$defs/UdFeatures" }, "at": { "enum": ["before", "after"] } } }
+      ]
+    },
     "Marks": {
       "title": "Marks",
       "description": "In a phrase, the features of its own phrase that its head word marks (head-marking agreement, ADR 0158 carried to phrases: chg's verb takes its subject's person, its predicate's copula the subject's person under UD's [subj] layer): each of its features (the key) and the head word's feature that takes its value. The head takes them where a lexeme of it brings one of those features (or its word lacks one it requires), its lexemes for them found by `mergeFor` in place of those it listed; a value no lexeme of the head can bring is left unmarked (chg's third person singular: no ending says Sing).",
@@ -285,7 +293,7 @@
               "brings": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
               "marks": { "$ref": "#/$defs/Marks" },
               "marksOnly": { "$ref": "#/$defs/MarksOnly" },
-              "drop": { "const": true },
+              "drop": { "$ref": "#/$defs/Drop" },
               "unmarked": { "$ref": "#/$defs/Unmarked" },
               "stored": { "type": "boolean" }
             }
@@ -298,7 +306,7 @@
         "brings": { "description": "Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
         "marks": { "$ref": "#/$defs/Marks" },
         "marksOnly": { "$ref": "#/$defs/MarksOnly" },
-        "drop": { "description": "In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants.", "const": true },
+        "drop": { "$ref": "#/$defs/Drop" },
         "unmarked": { "$ref": "#/$defs/Unmarked" },
         "at": { "description": "Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.", "enum": ["before", "after"] }
       }

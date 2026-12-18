@@ -205,7 +205,9 @@ sentences:
     bar-Latn/moser:
       text: Wia hoasch du?
       tokens: [{surface: Wia, lexeme: wia}, {surface: hoasch, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
-      reverse: Wia hoasch du
+      reverse: |-
+        Wia hoasch du
+        Wia hoasch
   translations:
     en: |-
       What's your name?
@@ -351,7 +353,9 @@ sentences:
     bar-Latn/moser:
       text: Wer bisch du?
       tokens: [{surface: Wer, lexemes: [{lexeme: wer, base: true}, {lexeme: nom}]}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
-      reverse: Wer bisch du
+      reverse: |-
+        Wer bisch du
+        Wer bisch
   translations:
     en: Who are you?
 - id: s.u01.32
@@ -399,7 +403,9 @@ sentences:
     bar-Latn/moser:
       text: Bisch du Hannes?
       tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}]
-      reverse: (Bisch du|Du bisch) Hannes
+      reverse: |-
+        (Bisch du|Du bisch) Hannes
+        Bisch Hannes
   translations:
     en: Are you Hannes?
 - id: s.u01.37

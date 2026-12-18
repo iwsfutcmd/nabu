@@ -49,7 +49,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir essn Keschtn und trinkn Wein.
-      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir essn Keschtn und trinkn Wein
   translations:
     en: |-
@@ -92,7 +92,9 @@ sentences:
     bar-Latn/moser:
       text: Hattsch du gearn an Krapfn?
       tokens: [{surface: Hattsch, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
-      reverse: (Hattsch du|Du hattsch) gearn an Krapfn
+      reverse: |-
+        (Hattsch du|Du hattsch) gearn an Krapfn
+        Hattsch gearn an Krapfn
   translations:
     en: Would you like a (Krapfen|doughnut)?
 - id: s.u10.9
@@ -160,7 +162,9 @@ sentences:
     bar-Latn/moser:
       text: Tatsch du a kemmen?
       tokens: [{surface: Tatsch, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: a, lexeme: a.auch}, {surface: kemmen, lexemes: [{lexeme: kemmen, base: true}, {lexeme: inf}]}]
-      reverse: (Tatsch du|Du tatsch) a kemmen
+      reverse: |-
+        (Tatsch du|Du tatsch) a kemmen
+        Tatsch a kemmen
   translations:
     en: |-
       Would you come too?
@@ -184,7 +188,9 @@ sentences:
     bar-Latn/moser:
       text: Wos tatsch du gearn essn?
       tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: tatsch, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
-      reverse: Wos tatsch du gearn essn
+      reverse: |-
+        Wos tatsch du gearn essn
+        Wos tatsch gearn essn
   translations:
     en: What would you like to eat?
 - id: s.u10.17
@@ -265,7 +271,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir singen und feiern zomm.
-      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: singen, lexemes: [{lexeme: singen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: und, lexeme: und}, {surface: feiern, lexemes: [{lexeme: feiern, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: zomm, lexeme: zomm}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: singen, lexemes: [{lexeme: singen, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: und, lexeme: und}, {surface: feiern, lexemes: [{lexeme: feiern, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: zomm, lexeme: zomm}]
       reverse: Mir singen und feiern zomm
   translations:
     en: |-
@@ -327,7 +333,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Mir essn Keschtn und trinkn Wein.
-          tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+          tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       translations:
         en: We eat chestnuts and drink wine.
   - line:

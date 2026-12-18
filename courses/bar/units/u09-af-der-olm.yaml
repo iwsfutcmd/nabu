@@ -183,7 +183,9 @@ sentences:
     bar-Latn/moser:
       text: Wondersch du gearn?
       tokens: [{surface: Wondersch, lexemes: [{lexeme: wondern, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}]
-      reverse: (Wondersch du|Du wondersch) gearn
+      reverse: |-
+        (Wondersch du|Du wondersch) gearn
+        Wondersch gearn
   translations:
     en: |-
       Do you like hiking?

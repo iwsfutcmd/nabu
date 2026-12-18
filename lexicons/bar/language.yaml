@@ -92,6 +92,63 @@ labels:
 - {feats: {Gender: Fem}, gloss: {en: 'feminine: di, a … -e'}, notes: {en: 'Di Mamme, a guate Suppe.'}}
 - {feats: {Gender: Neut}, gloss: {en: 'neuter: ''s, a … -s'}, notes: {en: '''s Haus, a schians Madl. Girls (Madl) and children (Kind) are neuter, as in German.'}}
 - {feats: {Number: Plur}, gloss: {en: 'plural'}, notes: {en: 'Kinder, Buabm, Heiser, Epfl: more than one. The article is di for every gender.'}}
+# Merging across words (ADR 0158 carried to phrases; docs/rules/bar-phrases.md). Drafted 2026-12-17, every ruling REVIEW.
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+      drop: {where: {Person: '2'}, at: after}
+    notes: {en: 'A subject pronoun is in the nominative and its verb takes its person and number: i bin, du bisch, mir sein. Du and es may be left out, since -sch and -ts say who is meant (Wia hoasch? Bisch va Brixn?): Weiß (1998) pp. 116–133 states it for Bavarian as a whole in the second person only; in the first and third person the pronoun stands. Not the topic drop of Weiß pp. 58–60.'}
+  NOUN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (der Hund bellt, di Kinder spieln).'}
+  PROPN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+    realises: {Person: '3'}
+    notes: {en: 'A name, as a noun: Hannes isch va Meran.'}
+  DET:
+    'on':
+      rel: det
+      at: before
+      pos: [NOUN, PROPN]
+      has: {Number: Plur}
+      agrees: [Number, Case]
+      or:
+      - rel: det
+        pos: [NOUN, PROPN]
+        agrees: [Gender, Number, Case]
+    notes: {en: 'An article, a possessive or koan stands before its noun and takes its gender, number and case: der Tatte, di Mamme, ''s Kind; in Tatte, mit der Mamme. In the plural it shows no gender (di Kinder). The noun marks no case: the article carries it (Weiß 1998 pp. 44–48).'}
+  ADJ:
+    'on':
+      rel: amod
+      at: before
+      pos: [NOUN, PROPN]
+      has: {Number: Plur}
+      agrees: [Number, Case]
+      or:
+      - rel: amod
+        pos: [NOUN, PROPN]
+        agrees: [Gender, Number, Case]
+    notes: {en: 'An adjective before its noun takes its gender, number and case, as the article does: a guater Wein, a guate Suppe, a schians Madl. After sein it takes none (der Wein isch guat).'}
+  ADP:
+    'on':
+      rel: case
+      at: before
+      pos: [NOUN, PROPN, PRON]
+      agrees: [Case]
+    notes: {en: 'A preposition stands before its noun or pronoun, which takes the case the preposition governs (its own Case, as UD gives one): va, mit, bei, za, noch, aus the dative; fir, ohne, um the accusative; in and af either, the dative for where something is, the accusative for where to.'}
 rules:
 - {id: 'rule:tian-would', gloss: {en: 'tat + infinitive: would …'}, notes: {en: 'I tat gearn kemmen: I would like to come. Tat is the old past of tian (to do); with another verb it is the dialect''s würde.'}}
 # The rewrites, named for a learner with their branches (ADR 0173: core gateNames). Drafted 2026-12-17, REVIEW.

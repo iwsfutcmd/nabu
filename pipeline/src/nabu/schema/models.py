@@ -735,6 +735,28 @@ type RegisterId = Annotated[
 ]
 
 
+class Drop1(BaseModel):
+    """
+    In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    where: UdFeatures | None = None
+    at: Literal["before", "after"] | None = None
+
+
+type Drop = Annotated[
+    Literal[True] | Drop1,
+    Field(
+        description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60).",
+        title="Drop",
+    ),
+]
+
+
 type MarksAdditionalProperty = Annotated[
     str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")
 ]
@@ -5012,7 +5034,7 @@ class OrItem(BaseModel):
     brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
     marks: Marks | None = None
     marksOnly: MarksOnly | None = None
-    drop: Literal[True] | None = None
+    drop: Drop | None = None
     unmarked: Unmarked | None = None
     stored: bool | None = None
 
@@ -5109,12 +5131,7 @@ class MergeOn(BaseModel):
     ] = None
     marks: Marks | None = None
     marksOnly: MarksOnly | None = None
-    drop: Annotated[
-        Literal[True] | None,
-        Field(
-            description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants."
-        ),
-    ] = None
+    drop: Drop | None = None
     unmarked: Unmarked | None = None
     at: Annotated[
         Literal["before", "after"] | None,

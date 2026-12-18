@@ -373,9 +373,11 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       for (const [f, v] of Object.entries(l?.realises ?? {})) given[f] = { value: v, by: l?.id ?? w.lexeme };
     }
     const headId = word.head === undefined ? "" : (baseOf(byN.get(word.head) as PhraseWord)?.lexeme ?? "");
+    // A value its base stores may be several (UD's multi-value: bar's in and af govern Acc,Dat): it fits any of them.
+    const fitsGiven = (g: { value: string; by: string }, value: string): boolean => g.value === value || (g.by === baseEntry.id && g.value.split(",").includes(value));
     for (const d of agrees) {
       const g = given[d.feature];
-      if (g !== undefined && g.value !== d.value) return err({ kind: "word", n, error: { kind: "twice", feature: d.feature, lexemes: [g.by, lexemeId(headId)] } });
+      if (g !== undefined && !fitsGiven(g, d.value)) return err({ kind: "word", n, error: { kind: "twice", feature: d.feature, lexemes: [g.by, lexemeId(headId)] } });
     }
     const at = words.indexOf(word);
     const next = words[at + 1];
@@ -811,7 +813,10 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
       choices.push({ drop: false, ...(alike !== undefined && { alike }) });
       for (const u of leaves) choices.push({ drop: false, leave: u.leave, ...(alike !== undefined && { alike }) });
     }
-    if (c.drop === true) {
+    // Left out anywhere, or only where the word has the values of `where` and stands on the side `at` of its host (bar:
+    // du and es after their verb; never i or er, never a du before its verb, which is topic drop).
+    const side = words.findIndex((w) => w.n === r.n) < words.findIndex((w) => w.n === word.head) ? "before" : "after";
+    if (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side))) {
       choices.push({ drop: true });
       for (const u of leaves) if (u.beside !== true) choices.push({ drop: true, leave: u.leave });
     }

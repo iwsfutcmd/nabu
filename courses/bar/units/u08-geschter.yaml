@@ -30,7 +30,9 @@ sentences:
     bar-Latn/moser:
       text: Wos hosch du geschter gmocht?
       tokens: [{surface: Wos, lexemes: [{lexeme: wos, base: true}, {lexeme: acc}]}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: geschter, lexeme: geschter}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}]
-      reverse: Wos hosch du geschter gmocht
+      reverse: |-
+        Wos hosch du geschter gmocht
+        Wos hosch geschter gmocht
   translations:
     en: What did you do yesterday?
 - id: s.u08.3
@@ -71,7 +73,9 @@ sentences:
     bar-Latn/moser:
       text: Hosch du schun gessn?
       tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: schun, lexeme: schun}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
-      reverse: (Hosch du|Du hosch) schun gessn
+      reverse: |-
+        (Hosch du|Du hosch) schun gessn
+        Hosch schun gessn
   translations:
     en: |-
       Have you eaten (yet|already)?
@@ -109,7 +113,9 @@ sentences:
     bar-Latn/moser:
       text: Bisch du geschter in Meran gwesn?
       tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: geschter, lexeme: geschter}, {surface: in, lexeme: in}, {surface: Meran, lexemes: [{lexeme: meran, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
-      reverse: (Bisch du|Du bisch) geschter in Meran gwesn
+      reverse: |-
+        (Bisch du|Du bisch) geschter in Meran gwesn
+        Bisch geschter in Meran gwesn
   translations:
     en: Were you in Meran yesterday?
 - id: s.u08.11
@@ -149,7 +155,9 @@ sentences:
     bar-Latn/moser:
       text: Wo bisch du gwesn?
       tokens: [{surface: Wo, lexeme: wo}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
-      reverse: Wo bisch du gwesn
+      reverse: |-
+        Wo bisch du gwesn
+        Wo bisch gwesn
   translations:
     en: Where (were you|have you been)?
 - id: s.u08.15
@@ -189,7 +197,9 @@ sentences:
     bar-Latn/moser:
       text: Wo worsch du?
       tokens: [{surface: Wo, lexeme: wo}, {surface: worsch, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
-      reverse: (Wo worsch du|Wo bisch du gwesn)
+      reverse: |-
+        (Wo worsch du|Wo bisch du gwesn)
+        Wo worsch
   translations:
     en: Where were you?
 - id: s.u08.19
@@ -254,7 +264,9 @@ sentences:
     bar-Latn/moser:
       text: Hosch du di Oma gsechn?
       tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gsechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: ptcp}]}]
-      reverse: (Hosch du|Du hosch) di Oma gsechn
+      reverse: |-
+        (Hosch du|Du hosch) di Oma gsechn
+        Hosch di Oma gsechn
   translations:
     en: |-
       Did you see (Grandma|your grandma)?
@@ -372,7 +384,9 @@ sentences:
     bar-Latn/moser:
       text: Hosch du dei Freindin gsechn?
       tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: dei, lexemes: [{lexeme: dei, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Freindin, lexemes: [{lexeme: freindin, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gsechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: ptcp}]}]
-      reverse: (Hosch du|Du hosch) dei Freindin gsechn
+      reverse: |-
+        (Hosch du|Du hosch) dei Freindin gsechn
+        Hosch dei Freindin gsechn
   translations:
     en: |-
       Have you seen your (friend|girlfriend)?
@@ -438,7 +452,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: I wor kronk. I bin dahoam gwesn.
-          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 1sg}]}, {surface: kronk, lexeme: kronk}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dahoam, lexeme: dahoam}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
+          tokens: [{surface: I, lexemes: [{lexeme: i, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true, n: 2}, {lexeme: past}, {lexeme: 1sg}]}, {surface: kronk, lexeme: kronk}, {surface: I, lexemes: [{lexeme: i, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true, n: 5}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dahoam, lexeme: dahoam}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
       translations:
         en: I was ill. I stayed at home.
   - choose:
