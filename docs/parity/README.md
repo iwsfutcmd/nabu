@@ -317,6 +317,40 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
+**R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
+- The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
+- Some short atoms were no atoms: an invariable word (`requires: []`: आजारी, नको) was asked in its category's cells
+  (आजारीए, नकोआल), a vowel letter after a vowel. nabu.atoms now asks such a word in its own form alone (general).
+- Lesson lines through the gate builder (the es tool, with `teach:` lines): a `- id: <node>` with `introduces: []`
+  needs its own case in the script. A line placed before its words are taught is refused with the unit it needs.
+- Writing a category's first oblique (an adjective's: तिसऱ्या) opens its oblique cells on every word of it, so a new
+  short atom may appear on main (the eyelash on पांढरा): re-list after each batch.
+- A masculine -ā noun's oblique singular (आंब्याचा) was never written in mr's lessons: class-chosen atoms with
+  `w: []` and many candidates are often such gaps, cheap to fill.
+
+**R, sk (#84, 2026-12-18).** Short atoms 34 / 35 → 16 / 14; rules 0 → 17 named, unbranched 7 → 0. Half a day.
+- Naming branches can make atoms: sk-shortening split by vowel (o, a, ie) would have been three atoms of one word
+  each. A rule whose branches differ only by the sound they act on is one branch (`short`). Run `nabu parity` after
+  naming, before drafting lines.
+- Teaching a word on a second track opens what it alone takes there (televízia on closed-first opened sk-soft|ia; a
+  second -ia noun, lotéria, closed it; dedko opened chlap's -ami). Re-list after each batch.
+- The builder copies a spelled variant as the course first writes it (`zo` of z, from *zo Žiliny*), whatever the next
+  word, and spells a phrase lexeme whole (`sadla si` for sadnúť-si): fix both by hand and build.
+- A pronoun's case allomorph `else` counts on, ona, ono as askable: their paradigm cells without a number (they
+  `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
+- sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
+
+**R, es (#47, 2026-12-18).** Short atoms 19 / 21 → 6 / 6; rules 0 → 17 named, unbranched 8 → 0. Half a day.
+- The gate builder writes lesson lines too: give each spec line a `unit:` (an atom no lesson writes yet is then only
+  a warning), write, then drop `gate: true` on the lines written. A word new to a track is refused as untaught until a
+  sentence uses it: seed the builder's `Placing.first` with it at the unit's last lesson and add it to that node's
+  `introduces` (a throwaway script; nothing in the repo).
+- Teaching a word on a second track can open atoms it alone takes there (decir on closed-first: e → i and dijeron's j).
+  Read the short list again after each batch.
+- The builder left an opening ¡ or ¿ on reverse lines; `unpunctuated` drops it now (a quote that opens a line stays).
+- Write the accept sets by hand afterwards in the course's style (`[Yo]`, `(Nosotros|Nosotras)`, the ir a future):
+  the builder's reverse is only the wordings the spec lists.
+
 **R, grc (#58, 2026-12-18).** Atoms on fewer than two lesson words 27 → 0 (class-chosen 149 → 134); rules 0 → 22
 named, unbranched 5 → 0. About three hours.
 - The builder writes lesson lines as well as gates (a `unit:` on each line; seed a new word as taught at the unit's

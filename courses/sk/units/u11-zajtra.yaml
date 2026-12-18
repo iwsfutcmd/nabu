@@ -260,6 +260,20 @@ sentences:
       reverse: (Vždy pijem kávu|Kávu pijem vždy)
   translations:
     en: I always drink coffee.
+- id: s.u11.25
+  node: sk.u11.volat
+  forms:
+    sk-Latn/standard:
+      text: Budúcu sobotu pôjdeme do Tatier.
+      tokens: [{surface: Budúcu, lexemes: [{lexeme: budúci, surface: Budúc, base: true}, {lexeme: fem}, {lexeme: acc.sg, surface: u}]}, {surface: sobotu, lexemes: [{lexeme: sobota, base: true}, {lexeme: acc.sg}]},
+        {surface: pôjdeme, lexemes: [{lexeme: ísť, surface: pôjd, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: eme}]}, {surface: do, lexeme: do}, {surface: Tatier, lexemes: [{lexeme: tatry, base: true},
+            {lexeme: gen.pl}]}]
+      reverse: (Budúcu sobotu pôjdeme do Tatier|Pôjdeme do Tatier budúcu sobotu|Budúcu sobotu ideme do Tatier|Ideme do Tatier budúcu sobotu)
+  translations:
+    en: Next Saturday (we're going|we'll go|we will go) to the Tatras.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.u11
   node: sk.u11.story

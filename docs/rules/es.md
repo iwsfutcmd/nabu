@@ -56,6 +56,21 @@ status draft) until the owner signs it off.
 - A reflexive verb's form is `levantar+se`: spelled `levantarse` (its lemma); the rules read `levantar` (engine
   change 1) and `rule:es-reflexive` drops `+se` before an ending or a joined pronoun (me levanto; mudarme).
 
+## Rules named, on two words (#47, 2026-12-18)
+
+Every rewrite has a branch (es-reflexive `apart`, es-stem `drop`, es-oy `oy`, es-short-imperative `drop`,
+es-final-vowel `gender`, es-zco `zc`; 151 steps of conformance/realise-es.json say so), and language.yaml `rules[]`
+names all 17 and their branches for the gate's feedback (core `gateNames`). REVIEW, every name.
+
+Atoms on fewer than two lesson words went from 19 to 6 on main and from 21 to 6 on closed-first (`nabu parity`). 51 lesson
+lines (`llm:claude@es-atoms-v1`, draft) write a second host. Five lexemes are new: recoger (recojo, g → j), seguir
+(sigo, gu → g), incluir (incluye, y), enviar (envío, class hiatus) and reírse (se rio, two i's are one). Closed-first
+also teaches nine of main's words in its vocabulary units: ají, sacar, decir, leer, vez, dormirse, pedir, traer, caerse.
+The six left are each one verb by nature: estar's -oy, -á and -é (dar's doy and dé are listed forms), jugar's ue,
+hacer's haz, and oír's y (oyes) on main or ver's monosyllable on closed-first. The class-chosen atoms (18 and 24) are
+untouched: most are cells the course never writes (1sg and 3sg in the imperfect, where it writes `sg.verb`) or hay's
+persons.
+
 ## Irregulars to a minimum (2026-12-08)
 
 Listed tokens (each orthography counted) 877 to **702**, none unaccounted; four classes, each REVIEW:

@@ -41,5 +41,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   gen.py → bar.txt, atoms.py → atoms.txt over dump.py's needs, extra.txt by hand, trim.py keeping three a target);
   the specs are the source. Build through the library's build.py, which writes new words whole and base first
   (#190). Every line is REVIEW.
-- Not yet gated: five main atoms whose every host the lessons write (#188), and the whole closed-first pool, which
-  waits for the track's clips (#189, #185). Both are listed in tests/test_courses.py `EXPECTED_WARNINGS`.
+- Every target is gated on both tracks. Twelve had no host the lessons leave to a gate until #188 gave them one
+  (docs/rules/bar.md, "Gate hosts"): plural classes on Buach, Gortn, Stube; new verbs betn, segnen, schwimmen (and
+  wischn, lossn on closed-first); Meis and nimp left to closed-first's gates as on main; main's lessons write Briader
+  and Stubn (two of three words), its ua gates ask Biacher. Their gates are the library's
+  `gates/hosts.txt`. A lesson writing a host's gated form (Biacher, er betet, du wisch …) takes its gates' host away.

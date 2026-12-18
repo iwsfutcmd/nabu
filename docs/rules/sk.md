@@ -322,6 +322,27 @@ veľká-noc + nom.sg, its feminine noc's). New lexemes noc (Fem, stored: its -c 
 Mistrík p. 39) and štedrý (REVIEW). Both ship a paradigm that agrees (veľkou nocou, štedrého večera). The reflexives'
 stored Aspect is the verb's, derived now (`lexeme.derivable`): taken out, and no longer a part of the phrase.
 
+## Rules named, atoms on two lesson words (2026-12-18, issue #84)
+
+Every rewrite has a branch and every rule a name (language.yaml `rules[]`, for the gate's feedback, core `gateNames`;
+REVIEW). New branches: sk-ending `lemma`, sk-fleeting `drop`, sk-shortening `short`. sk-shortening is one branch,
+not one a vowel (ô, á, ie): which vowel shortens is the stem's, so the learner carries one rule (stôl, stola; rád,
+rada; chlieb, chleba), and three branches would each have had one word.
+
+65 lesson lines (`llm:claude@sk-atoms-v1`, draft) write a second host for a short atom: the chytať present's 2pl,
+3pl and commands (hľadáte, bývajú, počkajte, hrajme, vstávaj), nouns' plurals and genitives (bratia, učitelia,
+otcovia, dedkovia, Slováci, čašníci; rozprávok, paradajok, lekárok; izieb; kúpeľní, televízií; domami, týždňami;
+lístky, chleby), the past (videla, sadla, jedol, mohol, išiel, prešiel, stálo), comparatives (unavenejšia, sladšie,
+ľahšia), náš's short a (našom), čo's stem (čom, niečom), the rhythmic diphthong (kaviarňach, budúcu) and the soft
+-ia (televíziami, lotériách). New lexeme: ľahký (light, easy), for ľahší beside sladší. Closed-first now teaches
+six of main's words: dedko, čašník, učiteľ, budúci, televízia, lotéria.
+
+Left, one word by nature or a closed word's own: the pronouns' case allomorph `else` (dat, gen, loc, ins: its only
+real hosts are sa and si; on, ona, ono are listed by paradigm cells without a number, which give no form), ten's
+-en, všetok's c, rozumieť's 3pl and commands (the one -ieť verb of its class; rozumejú, rozumej), vracať's ia (the
+one chytať verb with a soft stem), stáť's stoja, hotel's locative -i, dedko's -ami and vajce's genitive plural
+(vajec). Main 34 → 16, closed-first 35 → 14; issue #232 lists them.
+
 ## Sources
 
 Mistrík, *A Grammar of Contemporary Slovak* (1988), printed pages:

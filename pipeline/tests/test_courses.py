@@ -88,31 +88,6 @@ EXPECTED_WARNINGS = {
         # ḥaqqgä (s.18.30): Schluessel reads the dative after qq voiced; the rules give ḥaqqkä.
         ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
-    "bar": {
-        # Gate targets no gate can test yet on main (ADR 0173): the lessons write every word that
-        # takes them (er plurals: Haus, Kind; ablaut u: findn, singen, trinkn; epenthesis: regnen,
-        # tiwaggnen, kostn, orbatn; umlaut: Apfl, Tog). They wait for a host the lessons leave to
-        # a gate, or a new word (#188).
-        ("gate.missing", "lexeme:pl|after.class=pl-er (main)"),
-        ("gate.missing", "rule:bar-ablaut|u (main)"),
-        ("gate.missing", "rule:bar-epenthesis|nasal (main)"),
-        ("gate.missing", "rule:bar-epenthesis|t (main)"),
-        ("gate.missing", "rule:bar-umlaut|vowel (main)"),
-        # The same on closed-first (#189), whose lessons write every host these take; the rest of
-        # its pool landed once the track had clips (#185). They wait on #188 too.
-        ("gate.missing", "lexeme:pl|after.class=pl-er (closed-first)"),
-        ("gate.missing", "lexeme:pl|after.class=pl-n (closed-first)"),
-        ("gate.missing", "rule:bar-ablaut|u (closed-first)"),
-        ("gate.missing", "rule:bar-epenthesis|nasal (closed-first)"),
-        ("gate.missing", "rule:bar-epenthesis|t (closed-first)"),
-        ("gate.missing", "rule:bar-plural-e|drop (closed-first)"),
-        ("gate.missing", "rule:bar-sibilant|sch (closed-first)"),
-        ("gate.missing", "rule:bar-sibilant|ss (closed-first)"),
-        ("gate.missing", "rule:bar-third-fusion|m (closed-first)"),
-        ("gate.missing", "rule:bar-umlaut|au (closed-first)"),
-        ("gate.missing", "rule:bar-umlaut|ua (closed-first)"),
-        ("gate.missing", "rule:bar-umlaut|vowel (closed-first)"),
-    },
     "mnc": {
         # Gate targets no gate can test yet (ADR 0173): no noun takes -se, and -si only on the
         # two nouns the lessons write; -ke is one verb's (jeke) and -ko none; the closed-first

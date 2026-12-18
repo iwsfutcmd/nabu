@@ -231,6 +231,19 @@ sentences:
     en: |-
       I came to help you.
       I came (so that I could|in order to) help you.
+- id: s.u19.21
+  node: sk.u19.aby
+  forms:
+    sk-Latn/standard:
+      text: Nehráme v lotériách.
+      tokens: [{surface: Nehráme, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: hrať, surface: hr, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: áme}]}, {surface: v, lexeme: v}, {surface: lotériách,
+          lexemes: [{lexeme: lotéria, surface: lotéri, base: true}, {lexeme: loc.pl, surface: ách}]}]
+      reverse: (Nehráme|My nehráme) v lotériách
+  translations:
+    en: We don't play (the lottery|lotteries).
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.u19
   node: sk.u19.story
