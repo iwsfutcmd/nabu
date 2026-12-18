@@ -16,6 +16,7 @@ dimensions:
 lexical:
   NOUN: [Gender]
   PROPN: [Gender]
+  PRON: [Person]
 citation:
   NOUN: {Gender: Masc, Number: Sing}
   PROPN: {Gender: Masc}
@@ -81,6 +82,45 @@ defaults:
 - {id: gender-aje, when: {pos: NOUN, ends: aje}, gives: {Gender: Masc}}
 - {id: gender-or, when: {pos: NOUN, ends: or}, gives: {Gender: Masc}}
 # What a learner is shown for each rewrite (core gateNames), as chg's. Drafted 2026-12-18 (#47), every one REVIEW.
+# Merging across words (ADR 0158): a word merges onto its head's phrase by its part of speech's `on`, as chg's
+# (docs/rules/es-phrases.md, written by packages/core/scripts/es-phrases.ts). Drafted 2026-12-18 (#48), every ruling REVIEW.
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      has: {Person: '1,2,3'}
+      marks: {Person: Person, Number: Number}
+      drop: true
+    notes: {en: 'A subject pronoun marks its person and number on its verb: yo hablo, tú hablas, nosotros hablamos. It may be left out (hablo), since the ending says who is meant; Cuban Spanish keeps it more than most (¿Qué tú quieres?). Usted and ustedes take the third person.'}
+  NOUN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      marks: {Person: Person, Number: Number}
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject its verb takes the third person and its number (el niño juega, los niños juegan). It stands before or after its verb, so its side is not stated.'}
+  PROPN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      marks: {Person: Person, Number: Number}
+    realises: {Person: '3'}
+    default: {Number: Sing}
+    notes: {en: 'A name, as a noun: Yunior trabaja.'}
+  DET:
+    'on':
+      rel: det
+      pos: [NOUN, PROPN]
+      agrees: [Gender, Number]
+      or: [{rel: det, pos: [PRON], agrees: [Number]}]
+    notes: {en: 'An article, a possessive, a demonstrative or another determiner takes its noun''s gender and number: el carro, la casa, los carros, las casas; mi casa, mis casas; esta casa. It mostly stands before its noun, but a demonstrative may follow (la casa esta), so its side is not stated. Mismo also stands after a pronoun and takes its number (yo mismo, nosotros mismos); its gender is the speaker''s or the referent''s, which a pronoun without one (yo, tú) does not say, so it is not stated.'}
+  ADJ:
+    'on':
+      rel: amod
+      pos: [NOUN, PROPN]
+      agrees: [Gender, Number]
+    notes: {en: 'An adjective beside its noun takes its gender and number, after it (una casa blanca) or before it (una buena amiga). After ser or estar it takes the subject''s (la casa es blanca): not stated here.'}
 rules:
 - id: 'rule:es-reflexive'
   name: {en: "a reflexive verb's se"}

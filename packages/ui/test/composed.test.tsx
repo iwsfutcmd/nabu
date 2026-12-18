@@ -83,4 +83,11 @@ describe("a gloss card", () => {
     expect(slots.length).toBe(ex.glosses.length);
     slots.forEach((slot, k) => expect(slot).toContain(expected[k]));
   });
+
+  it("lets each word shown be tapped for its meaning once answered, never before", () => {
+    const listOf = (html: string): string => /<ol[^>]*data-compose-gloss=""[^>]*>[\s\S]*?<\/ol>/u.exec(html)?.[0] ?? "";
+    const answered = listOf(play(ex, stateOf(ex, { tag: "text", text: surfaceOf(ex.canonical) })));
+    expect([...answered.matchAll(/<button[^>]*data-index=/gu)].length).toBe(ex.glosses.length);
+    expect(listOf(play(ex, stateOf(ex)))).not.toContain("<button");
+  });
 });
