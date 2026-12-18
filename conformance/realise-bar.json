@@ -2625,6 +2625,107 @@
    "note": "the listed form hon, more specific than the stem ho."
   },
   {
+   "id": "realise/bar/listed/pronoun-acc",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:er",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:acc"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "eam",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:er|form:Case=Acc",
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "3",
+      "PronType": "Prs",
+      "Case": "Acc"
+     }
+    }
+   },
+   "note": "er's accusative is its dative's full form, as Weiß's Bavarian table has it (87); Moser lists no accusative (#186). Never ihn: that is Standard German. REVIEW."
+  },
+  {
+   "id": "realise/bar/listed/pronoun-dat",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:er",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dat"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "eam",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:er|form:Case=Dat",
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "3",
+      "PronType": "Prs",
+      "Case": "Dat"
+     }
+    }
+   },
+   "note": "Moser: éam, íam, im, the stressed dative of er; listed (#186). REVIEW."
+  },
+  {
+   "id": "realise/bar/listed/pronoun-1pl-acc",
+   "op": "realise-token",
+   "args": {
+    "lang": "bar",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mir",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:acc"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ins",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:mir|form:Case=Acc",
+     "feats": {
+      "Number": "Plur",
+      "Person": "1",
+      "PronType": "Prs",
+      "Case": "Acc"
+     }
+    }
+   },
+   "note": "mir's accusative is its dative, ins (the course's; Moser: uns, for the owner; Weiß 87: uns/uns) (#186). REVIEW."
+  },
+  {
    "id": "realise/bar/listed/participle-stem",
    "op": "realise-token",
    "args": {

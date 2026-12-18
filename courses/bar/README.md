@@ -73,7 +73,7 @@ innkeeper and strangers.
 - **Lexemes** (lexicons/bar): UD tags. Nouns store their gender (no defaults: the dialect drops the endings that tell
   it in German); a noun's token chooses case and number, its case its phrase's (the article shows it: der, in; di,
   der; 's, in). Articles, possessives and attributive adjectives choose case, gender and number; a predicative
-  adjective carries nothing (des isch guat). Pronouns are a lexeme each (i: mi, mir; du: di, dir; mir: ins; es: enk;
+  adjective carries nothing (des isch guat). Pronouns are a lexeme each (i: mi, mir; du: di, dir; er: eam; mir: ins; es: enk;
   Sie: Eana), their tokens choosing case.
 - **Verbs** choose Mood, Number, Person, Tense, VerbForm. The 2nd person's -sch (bisch, kimmsch) and the plural's -ts
   (seids, hobts) are endings. The past is the perfect (VerbForm=Part with hobm or sein); sein alone has a past of its
