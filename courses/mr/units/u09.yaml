@@ -301,6 +301,7 @@ sentences:
       reverse: |-
         जर पाऊस पडला तर आम्ही घरी राहू.
         जर पाऊस पडला तर आपण घरी राहू.
+        जर पाऊस पडला तर घरी राहू.
   translations:
     en: If it rains, (we will|we'll) stay [at] home.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -317,6 +318,7 @@ sentences:
       reverse: |-
         जर तू आलास तर आम्ही चित्रपट पाहू.
         जर तू आलास तर आपण चित्रपट पाहू.
+        जर आलास तर आम्ही चित्रपट पाहू.
   translations:
     en: If you come, (we will|we'll) (see|watch) a (film|movie).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -343,7 +345,9 @@ sentences:
           lexeme: ushira, readings: {marathi-transcription: uśirā}}, {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}},
         {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {
             marathi-transcription: uśirā}}, {surface: पोहोचेन, lexemes: [{lexeme: pohoc, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: pohocen}}]
-      reverse: जर बस उशिरा आली तर मी उशिरा पोहोचेन.
+      reverse: |-
+        जर बस उशिरा आली तर मी उशिरा पोहोचेन.
+        जर बस उशिरा आली तर उशिरा पोहोचेन.
   translations:
     en: If the bus (comes|is) late, (I will|I'll) (arrive|get there|be) late.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -375,6 +379,7 @@ sentences:
       reverse: |-
         जर पाऊस पडला नाही तर आम्ही बागेत जाऊ.
         जर पाऊस पडला नाही तर आपण बागेत जाऊ.
+        जर पाऊस पडला नाही तर बागेत जाऊ.
   translations:
     en: If it (doesn't|does not) rain, (we will|we'll) go to the (garden|park).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -398,8 +403,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही सकाळी निघू आणि दुपारी पोहोचू.
-      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: निघू, lexemes: [
-            {lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: दुपारी, lexeme: dupari,
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: निघू, lexemes: [
+            {lexeme: nigh, base: true, n: 3}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: दुपारी, lexeme: dupari,
           readings: {marathi-transcription: dupārī}}, {surface: पोहोचू, lexemes: [{lexeme: pohoc, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: pohocū}}]
       reverse: |-
         आम्ही सकाळी निघू आणि दुपारी पोहोचू.
@@ -517,6 +522,7 @@ sentences:
       reverse: |-
         तिथे आम्ही एक दिवस राहू.
         तिथे आपण एक दिवस राहू.
+        तिथे एक दिवस राहू.
   translations:
     en: (We will|We'll) stay there [for] (one|a) day.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -647,8 +653,8 @@ stories:
       forms:
         mr-Deva/standard:
           text: आपण सकाळी लवकर निघू आणि दुपारी पोहोचू.
-          tokens: [{surface: आपण, lexemes: [{lexeme: apan, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: लवकर,
-              lexeme: lavkar, readings: {marathi-transcription: lavkar}}, {surface: निघू, lexemes: [{lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}},
+          tokens: [{surface: आपण, lexemes: [{lexeme: apan, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: लवकर,
+              lexeme: lavkar, readings: {marathi-transcription: lavkar}}, {surface: निघू, lexemes: [{lexeme: nigh, base: true, n: 4}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}},
             {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: दुपारी, lexeme: dupari, readings: {marathi-transcription: dupārī}}, {surface: पोहोचू, lexemes: [{lexeme: pohoc,
                   base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: pohocū}}]
       translations:
