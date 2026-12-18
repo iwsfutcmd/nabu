@@ -81,6 +81,15 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
 };
 
 /**
+ * The cards that have a whole sentence typed, credited word by word: a word an accepted answer leaves out
+ * (a dropped pronoun) is credited as given, though the card asked the whole sentence (`askOf`).
+ */
+export const TYPED_SENTENCE: ReadonlySet<Exercise["template"]> = new Set<Exercise["template"]>(["translate-type.l1-l2", "listen-type", "compose-gloss", "gate-produce"]);
+
+type TypedSentence = Extract<Exercise, { readonly template: "translate-type.l1-l2" | "listen-type" | "compose-gloss" | "gate-produce" }>;
+const isTypedSentence = (ex: Exercise): ex is TypedSentence => TYPED_SENTENCE.has(ex.template);
+
+/**
  * What a typed answer shows of one word of the canonical answer, from its units' labels (ADR 0148):
  * `right` (matched, or a slip alone); `spelling` (orthographic alone: the right sound, the wrong
  * letter); `form` (grammatical or regularised without lexical: the right lexeme in another form, or in
@@ -191,7 +200,7 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
     return unique([...asked, ...ex.parts]).map((part) => credit(part, set.has(part) ? statusOf(part) : "given"));
   }
   // Typed answers are credited word by word.
-  if ((ex.template === "translate-type.l1-l2" || ex.template === "listen-type" || ex.template === "compose-gloss" || ex.template === "gate-produce") && outcome.alignment !== undefined) {
+  if (isTypedSentence(ex) && outcome.alignment !== undefined) {
     const profile = profiles.get(ex.orthography);
     if (profile !== undefined) {
       const words = new Map<PartId, "right" | "wrong">();
