@@ -1797,6 +1797,152 @@
           }
         ]
       }
+    },
+    {
+      "id": "compose/stem-before-affix",
+      "op": "composites",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@apc-teens",
+            "status": "draft"
+          },
+          "dimensions": {
+            "NUM": [
+              "NumType"
+            ]
+          },
+          "features": {
+            "NumType": [
+              "Ord",
+              "Card"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          }
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@apc-teens",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:teen",
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NUM"
+                ]
+              },
+              "head": {
+                "takes": [
+                  "NUM"
+                ],
+                "makes": "NUM",
+                "sets": {
+                  "NumType": "Card"
+                }
+              },
+              "form": "teen",
+              "allomorphs": [
+                {
+                  "form": "teenar",
+                  "before": {
+                    "pos": "NOUN"
+                  }
+                }
+              ],
+              "gloss": {
+                "en": "-teen"
+              }
+            },
+            {
+              "id": "lexeme:thirteen",
+              "lexemes": [
+                "lexeme:three",
+                "lexeme:teen"
+              ],
+              "gloss": {
+                "en": "thirteen"
+              }
+            },
+            {
+              "id": "lexeme:three",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "three",
+              "forms": [
+                {
+                  "form": "thir",
+                  "before": {
+                    "starts": "t"
+                  },
+                  "status": "listed",
+                  "statement": {
+                    "author": "llm:claude@apc-teens",
+                    "status": "draft"
+                  }
+                }
+              ],
+              "gloss": {
+                "en": "three"
+              }
+            },
+            {
+              "id": "lexeme:year",
+              "pos": "NOUN",
+              "form": "year",
+              "gloss": {
+                "en": "year"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lexemes": [
+          {},
+          {
+            "id": "lexeme:thirteen",
+            "lexemes": [
+              "lexeme:three",
+              "lexeme:teen"
+            ],
+            "gloss": {
+              "en": "thirteen"
+            },
+            "form": "thir+teen",
+            "pos": "NUM",
+            "feats": {
+              "NumType": "Card"
+            }
+          },
+          {},
+          {}
+        ],
+        "composites": [
+          {
+            "lexeme": "lexeme:thirteen",
+            "form": "thir+teen",
+            "pos": "NUM",
+            "feats": {
+              "NumType": "Card"
+            },
+            "findings": []
+          }
+        ]
+      },
+      "note": "A base stands before its affix head in the form it stores for what follows it (`forms` with `before` and no values, as in a token): apc's units before the teens' -3sh (tleta- for tlete, issue #123). Its part of speech and features come from the head."
     }
   ]
 }

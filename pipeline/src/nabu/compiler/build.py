@@ -3156,7 +3156,19 @@ def _glossary(
         def cited(parts: list[dict[str, Any]], citations: Mapping[Any, Any] = citations) -> bool:
             base = next((p for p in parts if p.get("base")), None)
             entry = lang.get(str(base["lexeme"])) if base is not None else None
-            if base is None or entry is None or entry.pos is None:
+            if base is None or entry is None:
+                return False
+
+            # A composite whose token lists its own parts writes the composite itself (ADR 0170:
+            # its parts merged; apc's teens list -3sh, issue #123).
+            def norm(i: str) -> str:
+                return i if i.startswith(LEXEME) else f"{LEXEME}{i}"
+
+            own = {norm(p) for p in made_of(lang, str(entry.id))}
+            others = [norm(str(p["lexeme"])) for p in parts if p is not base]
+            if own and others and all(o in own for o in others):
+                return True
+            if entry.pos is None:
                 return False
             cell = entry.citation or citations.get(entry.pos)
             if not cell:
