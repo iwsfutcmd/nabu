@@ -317,6 +317,19 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
+**R, grc (#58, 2026-12-18).** Atoms on fewer than two lesson words 27 → 0 (class-chosen 149 → 134); rules 0 → 22
+named, unbranched 5 → 0. About three hours.
+- The builder writes lesson lines as well as gates (a `unit:` on each line; seed a new word as taught at the unit's
+  last lesson), but grc needs a pass after it: it writes no grave (ὁ πατὴρ κελεύει), no enclitic accent
+  (σοφώτερός ἐστι) and no Attic reading on a form the course never wrote (the attic scheme has no `spell`, so
+  `nabu readings` cannot fill them). Re-dump each new sentence with `nabu.yamlio` (tokens as `Flow`), not the file.
+- A one-host atom takes a new word, introduced in a form that does not write it, so the atom is `paired` and its
+  gate keeps a host. Put the new words on a lesson of their own, not on the unit's last.
+- `askable` can name a word that never writes the step: πατέρα takes `grc-accent|e-grade` without moving the accent,
+  so core records no step; μητέρα moves it.
+- After the new lines the build warned of a regularised cell spelled outside the exemplars (ὡράσαμεν,
+  `form.spelling-script`): ὡ is an Attic letter, so the profile's `exemplarsExtra` takes it (REVIEW).
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

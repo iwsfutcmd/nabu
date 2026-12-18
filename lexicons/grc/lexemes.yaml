@@ -274,6 +274,15 @@ lexemes:
   classes: [contract]
   gloss: {en: 'to neglect, forget about'}
   form: -ᾰ̓μελέω
+- id: lexeme:anabaino
+  pos: VERB
+  classes: [future-middle, root-aorist]
+  gloss: {en: 'to go up (inland, up a mountain, up to Athens)'}
+  notes: {en: 'ἀνέβην, "I went up", is its aorist, as κατέβην is κατα-βαίνω''s; Xenophon''s Ἀνάβασις is its noun. REVIEW: a second verb whose prefix loses its vowel to the augment (#58).'}
+  form: ᾰ̓νᾰ-βαίνω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: ᾰ̓νᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-atoms-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: ᾰ̓νᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-atoms-v1', status: draft}}
 - id: lexeme:andronitis
   pos: NOUN
   classes: [delta-stem, third]
@@ -726,6 +735,13 @@ lexemes:
   form: γε
   allomorphs:
   - {spelled: {grc-Grek/polytonic: [γ’]}}
+- id: lexeme:geiton
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [long-nominative, third]
+  gloss: {en: 'neighbour (a man)'}
+  notes: {en: 'γείτων, γείτονος (CGCG 4.50-4.51). REVIEW: a second noun whose ω is long only in the nominative, beside ἀλεκτρυών (#58).'}
+  form: γείτων
 - id: lexeme:gen
   realises: {Case: Gen}
   'on': {at: after, pos: [PRON], lacks: [Gender]}
@@ -798,6 +814,12 @@ lexemes:
   pos: NOUN
   gloss: {en: tongue; language}
   form: γλῶττᾰ
+- id: lexeme:gramma
+  pos: NOUN
+  classes: [third-neuter]
+  gloss: {en: 'a letter (of the alphabet), a written mark'}
+  notes: {en: 'γράμμα, γράμματος (CGCG 4.40). REVIEW: a second neuter in -μα, beside ὄνομα (#58).'}
+  form: γρᾰ́μμᾰ
 - id: lexeme:grapho
   pos: VERB
   gloss: {en: to write}
@@ -857,6 +879,12 @@ lexemes:
   form: ἕτοιμος
   allomorphs:
   - {spelled: {grc-Grek/polytonic: [ἕτοιμός]}}
+- id: lexeme:hippokrates
+  pos: PROPN
+  classes: [sigma-name]
+  gloss: {en: 'Hippocrates (a young Athenian who wakes Socrates before dawn, in Plato''s Protagoras)'}
+  notes: {en: 'Ἱπποκράτης, ὦ Ἱππόκρατες (CGCG 4.65). REVIEW: a second name in -κράτης beside Σωκράτης (#58).'}
+  form: Ἱπποκρᾰ́της
 - id: lexeme:ho
   pos: DET
   classes: [pronominal]
@@ -1081,6 +1109,12 @@ lexemes:
   gloss: {en: (marks a first point; δέ answers it)}
   notes: {en: 'μέν and οὖν together say "indeed": πάνυ μὲν οὖν, "yes, very much so", is the strongest yes of Plato''s dialogues.'}
   form: μέν
+- id: lexeme:meno
+  pos: VERB
+  classes: [attic-future, contract, liquid-aorist]
+  gloss: {en: 'to stay, remain; to wait'}
+  notes: {en: 'μενῶ, ἔμεινα (CGCG 13.24-13.26, 15.32). REVIEW: a second verb in λ, μ, ν or ρ beside περιμένω (#58).'}
+  form: -μένω
 - id: lexeme:menon
   pos: PROPN
   feats: {Gender: Masc}
@@ -1432,6 +1466,13 @@ lexemes:
   gloss: {en: friend; (as an adjective) dear}
   notes: {en: 'ὦ φίλε, "my friend", is how Socrates greets a friend: ὦ φίλε Φαῖδρε.'}
   form: φῐ́λος
+- id: lexeme:phylax
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [kappa-stem, third]
+  gloss: {en: 'guard, watchman'}
+  notes: {en: 'φύλαξ, φύλακος (CGCG 4.35-4.37). REVIEW: a second stem in κ, beside ὀπισθοφύλαξ (#58).'}
+  form: φῠ́λᾰξ
 - id: lexeme:plen
   pos: ADP
   gloss: {en: (with the genitive) except}
@@ -1445,6 +1486,11 @@ lexemes:
   pos: PROPN
   gloss: {en: 'Polemarchus (Cephalus'' son, Lysias'' brother)'}
   form: Πολέμᾰρχος
+- id: lexeme:polites
+  pos: NOUN
+  gloss: {en: citizen}
+  notes: {en: 'πολίτης, ὦ πολῖτα (CGCG 4.8-4.12). REVIEW: a second noun in -της, beside στρατιώτης (#58).'}
+  form: πολῑ́της
 - id: lexeme:poreuomai
   pos: VERB
   classes: [root-aorist]
