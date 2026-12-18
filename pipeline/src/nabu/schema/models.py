@@ -7781,6 +7781,12 @@ class Lexeme(BaseModel):
             min_length=1,
         ),
     ] = None
+    postpositive: Annotated[
+        Literal[True] | None,
+        Field(
+            description="It never stands first in its clause: it leans on the word before it (grc δέ, μέν, γάρ, οὖν, γε: CGCG chapter 60). A phrase variant never leaves out the word it leans on (core `phraseVariants`: ἐγὼ μὲν … never μὲν …)."
+        ),
+    ] = None
     classifiers: Annotated[
         list[LexemeId] | None,
         Field(

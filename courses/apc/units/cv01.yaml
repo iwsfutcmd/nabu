@@ -39,6 +39,8 @@ nodes:
   - lexeme:bent
   - lexeme:3ayle
   - lexeme:beirut
+  - lexeme:lebnene
+  - lexeme:amerkene
 - id: apc.cv01.story
   kind: story
 sentences:
@@ -446,6 +448,88 @@ sentences:
       My family is small but lovely.
   provenance:
     author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.21
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: هي لبنانية.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: لبنانية, lexemes: [{lexeme: lebnene, base: true}, {lexeme: fs}]}]
+      reverse: هي لبنانية
+    apc-Latn/arabizi:
+      text: hiyye lebneniyye.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: lebneniyye, lexemes: [{lexeme: lebnene, base: true}, {lexeme: fs}]}]
+      reverse: hiyye lebneniyye
+  translations:
+    en: She('s| is) Lebanese.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv01.22
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: هنّ لبنانيين.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: لبنانيين, lexemes: [{lexeme: lebnene, base: true}, {lexeme: pl}]}]
+      reverse: هنّ لبنانيين
+    apc-Latn/arabizi:
+      text: henne lebneniyyin.
+      tokens: [{surface: henne, lexeme: henne}, {surface: lebneniyyin, lexemes: [{lexeme: lebnene, base: true}, {lexeme: pl}]}]
+      reverse: henne lebneniyyin
+  translations:
+    en: They('re| are) Lebanese.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv01.23
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: هي أميركانية.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: أميركانية, lexemes: [{lexeme: amerkene, base: true}, {lexeme: fs}]}]
+      reverse: هي أميركانية
+    apc-Latn/arabizi:
+      text: hiyye amerkeniyye.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: amerkeniyye, lexemes: [{lexeme: amerkene, base: true}, {lexeme: fs}]}]
+      reverse: hiyye amerkeniyye
+  translations:
+    en: She('s| is) American.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv01.24
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: هنّ أميركانيين.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: أميركانيين, lexemes: [{lexeme: amerkene, surface: أميركاني, base: true}, {lexeme: pl, surface: ين}], vocalized: أَميرْكانِيّين}]
+      reverse: هنّ أميركانيين
+    apc-Latn/arabizi:
+      text: henne amerkeniyyin.
+      tokens: [{surface: henne, lexeme: henne}, {surface: amerkeniyyin, lexemes: [{lexeme: amerkene, surface: amerkeniyy, base: true}, {lexeme: pl, surface: in}]}]
+      reverse: henne amerkeniyyin
+  translations:
+    en: They('re| are) American.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv01.25
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: عندنا نفس الاسم.
+      tokens: [{surface: عندنا, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1pl, surface: نا}]}, {surface: نفس, lexeme: nafs}, {surface: الاسم, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: esm, surface: اسم, base: true}, {lexeme: sg}]}]
+      reverse: عندنا نفس الاسم
+    apc-Latn/arabizi:
+      text: 3enna nafs el esm.
+      tokens: [{surface: 3enna, lexemes: [{lexeme: 3end, surface: 3en, base: true}, {lexeme: poss-1pl, surface: na}]}, {surface: nafs, lexeme: nafs}, {surface: el, lexeme: el}, {surface: esm, lexemes: [
+            {lexeme: esm, base: true}, {lexeme: sg}]}]
+      reverse: 3enna nafs el esm
+  translations:
+    en: We have the same name.
+  provenance:
+    author: llm:claude@apc-atoms-v1
     status: draft
 stories:
 - id: apc.story.cv01

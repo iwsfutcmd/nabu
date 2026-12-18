@@ -114,6 +114,50 @@ rules:
 - {id: 'rule:shu-excl', gloss: {en: 'shu + adjective: how …!'}, notes: {en: 'shu 7elo!: how nice!; shu 7elwe hal hdiyye!: what a lovely present! The adjective agrees with what it describes.'}, was: 'construction:shu-excl'}
 - {id: 'rule:used-to', gloss: {en: 'kent + a verb without b-: used to; would'}, notes: {en: 'kent ru7: I used to go; kenna nekol: we used to eat; ken yishteghel: he used to work. Both verbs agree with who did it.'}, was: 'construction:used-to'}
 - {id: 'rule:was-doing', gloss: {en: 'kent 3am + verb: was …ing'}, notes: {en: 'kent 3am e2ra: I was reading; keno 3am yeklo: they were eating.'}, was: 'construction:was-doing'}
+# What a learner is shown for each rewrite (core gateNames), as chg's. Drafted 2026-12-18 (#36), every one REVIEW
+# (Kline 2022, the pages the rewrites below cite).
+- id: 'rule:apc-article'
+  name: {en: "the article il- before a word"}
+  branches: {sun: {en: "before a sun letter (il-shams, ish-shams)"}, wasl: {en: "before a word that begins with a vowel written with alef (il-imti7an, l-emti7an)"}}
+- id: 'rule:apc-bn'
+  name: {en: "b- before the we-prefix n-"}
+  branches: {mn: {en: "b- + n- (mnru7, mnektob)"}}
+- id: 'rule:apc-defective'
+  name: {en: "a stem that ends in a vowel, before an ending"}
+  branches: {adjective: {en: "in an adjective (a7la, a7lin)"}, ending: {en: "before an ending that begins with a vowel (7aka, 7ako; ye7ki, ye7ko)"}, ay: {en: "before an ending that begins with a consonant (stanna, stannayt)"}}
+- id: 'rule:apc-feminine'
+  name: {en: "the feminine ending -e or -a"}
+  branches: {e: {en: "after a long i and r or S (kbir, kbire; rkhiS, rkhiSe)"}, a: {en: "after r, 3, 2, 7, gh or an emphatic (S, D, T, Z) (mni7, mni7a)"}}
+- id: 'rule:apc-feminine-t'
+  name: {en: "the feminine ending before another ending"}
+  branches: {plural: {en: "before the plural -at (siyyara, siyyarat)"}, vowel: {en: "before an ending that begins with a vowel (siyyara, siyyarte)"}, doubled: {en: "before a vowel, after a doubled letter (marra, marrten)"}, consonant: {en: "before an ending that begins with a consonant (jara, jaretna)"}}
+- id: 'rule:apc-geminate'
+  name: {en: "two like letters that meet"}
+  branches: {n: {en: "n and n of -na (kenna)"}, dative: {en: "a stem's l and the dative's (2elli)"}}
+- id: 'rule:apc-helping-vowel'
+  name: {en: "a helping vowel between consonants inside a word"}
+  branches: {glide: {en: "after a diphthong (3ayle, 3ayelti)"}, inside: {en: "before an ending that begins with a consonant (sme3t, sme3etni)"}}
+- id: 'rule:apc-madda'
+  name: {en: "the I-prefix's alef before a long e"}
+  branches: {madda: {en: "written with madda (ekol)"}}
+- id: 'rule:apc-prefix-vowel'
+  name: {en: "the vowel of a present's prefix"}
+  branches: {b: {en: "after b-, the I-prefix's alef (beshrab, bekol)"}, none: {en: "before a consonant with a vowel (bru7, btru7)"}, ayn: {en: "before 3 (ba3mel, ta3mel)"}, cluster: {en: "before two consonants (bishrab, btishrab)"}}
+- id: 'rule:apc-short-stem'
+  name: {en: "a command's long vowel before the dative"}
+  branches: {dative: {en: "before -l- (2ol, 2elli)"}}
+- id: 'rule:apc-silent-alef'
+  name: {en: "the silent alef of -o (they, you all)"}
+  branches: {dropped: {en: "before another ending (shefo, shefoha)"}}
+- id: 'rule:apc-sukun'
+  name: {en: "a doubled letter before an ending"}
+  branches: {doubled: {en: "before an ending that begins with a consonant (7abb, 7abbna)"}}
+- id: 'rule:apc-syncope'
+  name: {en: "a stem's last short vowel before an ending"}
+  branches: {vowel: {en: "before an ending that begins with a vowel (ya3mel, ya3mlo)"}, she: {en: "in the she-past (3azam, 3azmet)"}, adjective: {en: "in an adjective (m2akhkhar, m2akhkhra)"}}
+- id: 'rule:apc-wasl'
+  name: {en: "a stem's silent alef after a prefix"}
+  branches: {prefix: {en: "after a person prefix (stanna, yestanna)"}}
 # How apc writes a lexical form (docs/lexical-forms/apc.md, "The notation"; docs/rules-design.md, section 3),
 # read by @nabu/core `compileSpeller` for each profile's `spell`; never shipped. U+065C is e, U+065D o, U+06DF a
 # letter written and not said (the owner, 2026-11-20). `order`: a letter's marks as the notation names them,
@@ -237,14 +281,14 @@ stems:
 phonology:  # in order, each once over the whole form
 - {id: 'rule:apc-article', branch: sun, find: "ل+{SUN}*", after: "ا\u06DF", to: "ل\u06DF+{SUN}\u0651"}  # the article's lam goes into a sun letter: said doubled, the lam written and not said (Kline p. 8-9)
 - {id: 'rule:apc-article', branch: wasl, find: "+ا\u0650", after: "ا\u06DFل", to: "+ا\u06DF"}  # a word's first alef with its vowel is not said after the article (الامتحان: the course)
-- {id: 'rule:apc-sukun', find: "{K}ّ+", before: "{K}*", to: "{K}ّْ+"}  # the notation: a doubled letter before a suffix's consonant takes the sign of no vowel
+- {id: 'rule:apc-sukun', branch: doubled, find: "{K}ّ+", before: "{K}*", to: "{K}ّْ+"}  # the notation: a doubled letter before a suffix's consonant takes the sign of no vowel
 - {id: 'rule:apc-prefix-vowel', branch: b, find: "ب+ا+", to: "ب+"}  # REVIEW (ADR 0167): after b- the 1sg's alef, the seat of its vowel, is not written; the vowel stays (beshrab, bekol: Kline p. 100), the cluster branch puts it on b-
 - {id: 'rule:apc-prefix-vowel', branch: b, find: "ب+ا\u065c+", to: "ب\u065c+"}  # the same before a stem in long e: its vowel stays on b- (bekol)
 - {id: 'rule:apc-prefix-vowel', branch: b, find: "ب+ا\u064f+", to: "ب\u064f+"}  # and before a w-initial stem in long u: busal
-- {id: 'rule:apc-bn', find: "ب+{NUN}*+", to: "م+{NUN}+"}  # b- + n- is said and written mn- (Kline p. 100-101)
-- {id: 'rule:apc-madda', find: "ا\u065c+ا", to: "آ\u065c+"}  # the 1sg's alef before a stem in long e: آكل (the course)
+- {id: 'rule:apc-bn', branch: mn, find: "ب+{NUN}*+", to: "م+{NUN}+"}  # b- + n- is said and written mn- (Kline p. 100-101)
+- {id: 'rule:apc-madda', branch: madda, find: "ا\u065c+ا", to: "آ\u065c+"}  # the 1sg's alef before a stem in long e: آكل (the course)
 - {id: 'rule:apc-wasl', branch: prefix, when: {feats: {Aspect: Imp}}, find: "+ا\u06df", after: "{P}", to: "+"}  # REVIEW: a stem that begins with an alef written and not said (stanna's command, ا\u06dfسْتَنَّى) loses it after a person prefix, whose vowel the cluster then gives (yestanna, estanna: Kline p. 91, the course's stanna)
-- {id: 'rule:apc-silent-alef', find: "ا\u06df+", to: "+"}  # the plural's silent alef is written only last in a word (Kline p. 95, img: شافوها)
+- {id: 'rule:apc-silent-alef', branch: dropped, find: "ا\u06df+", to: "+"}  # the plural's silent alef is written only last in a word (Kline p. 95, img: شافوها)
 - {id: 'rule:apc-prefix-vowel', branch: none, find: "ا+", at: start, before: ["{K}{V}", "{GL}{V}"], to: ""}  # no vowel before a consonant that has one: the 1sg's alef goes (ru7, nem; a glide too, REVIEW: wa22ef, as Form II's 3allem)
 - {id: 'rule:apc-prefix-vowel', branch: ayn, find: "{P}+", after: ["#", "#{P}*+", "#و+", "#و+{P}*+"], before: "{AYN}ْ", to: "{P}َ+"}  # a before 3 (ba3mel, ta3mel; Kline p. 75, and a3ref for the 1sg, p. 157)
 - {id: 'rule:apc-prefix-vowel', branch: cluster, find: "{P}+", after: ["#", "#{P}*+", "#و+", "#و+{P}*+"], before: "{K}ْ", to: "{P}ِ+"}  # i before a cluster (bishrab, btishrab, eshrab)
@@ -256,7 +300,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:apc-defective', branch: ending, when: {feats: {Aspect: 'Imp,Perf'}}, find: "{K}*[اىي]{W}+", to: "{K}{W}+"}  # a defective stem's last vowel gives way to an ending's: 7ako, byi7ko, btghanne (Kline p. 98-99)
 - {id: 'rule:apc-defective', branch: ending, when: {feats: {Mood: Imp}}, find: "{K}*[اىي]{W}+", to: "{K}{W}+"}  # the same, in the command
 - {id: 'rule:apc-defective', branch: ay, when: {feats: {Aspect: Perf}}, find: "ى+", before: ["{K}", "{K}{V}"], to: "يْ+"}  # REVIEW: a stem written whole that ends in its vowel (stanna) takes -ay- before an ending that begins with a consonant, as the templates' defective-ay stem does (stannayt, stannayna; the course's eshtarayti)
-- {id: 'rule:apc-geminate', find: "نْ+نَ", to: "+نَّ"}  # no doubled letter written twice: kenna (Kline p. 60; p. 73 n2)
+- {id: 'rule:apc-geminate', branch: n, find: "نْ+نَ", to: "+نَّ"}  # no doubled letter written twice: kenna (Kline p. 60; p. 73 n2)
 - {id: 'rule:apc-short-stem', branch: dative, when: {feats: {Mood: Imp}}, find: "{K}[\u064F\u0650]{GL}{K}*+", before: "ل*", to: "{K}\u0650{K}+"}  # REVIEW: a hollow command's long vowel shortens before the dative (2elli: Kline p. 165-166; he gives it in the present too, the course has none)
 - {id: 'rule:apc-geminate', branch: dative, find: "ل\u0652+ل\u0650", to: "+ل\u0650\u0651"}  # a stem's l and the dative's: one doubled l (2elli)
 - {id: 'rule:apc-geminate', branch: dative, find: "ل\u0652+ل\u064E", to: "+ل\u064E\u0651"}
@@ -264,7 +308,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:apc-feminine', branch: a, find: "{FEMA}\u065c+ة", to: "{FEMA}َ+ة"}  # -a after the letters FEMA (Kline p. 16; REVIEW)
 - {id: 'rule:apc-feminine-t', branch: plural, find: "ة*+ا", to: "+ا"}  # REVIEW (ADR 0167): ta marbuta gives way to the plural's -at, whose vowel is then the singular's last (siyyarat, bseinet: Kline p. 18-19)
 - {id: 'rule:apc-feminine-t', branch: vowel, find: "{L}[\u064E\u065C]+?ة{V}", to: "{L}\u0652+?ت{V}"}  # ة is t before an ending that begins with a vowel, the vowel before it gone (siyyarte, jarti: Kline p. 50, 152)
-- {id: 'rule:apc-feminine-t', branch: doubled, find: "{L}\u064E\u0651+?ة{V}", to: "{L}\u0651\u0652+?ت{V}"}  # and after a doubled letter, the doubling kept (marra, marrten; 3amme, 3ammte: Kline p. 19-20, 152; REVIEW)
+- {id: 'rule:apc-feminine-t', branch: doubled, find: "{L}[{\u064E\u0651} {\u0651\u065C}]+?ة{V}", to: "{L}\u0651\u0652+?ت{V}"}  # and after a doubled letter, the doubling kept, whether its vowel is a or e (marra, marrten; 3amme, 3ammte: Kline p. 19-20, 152; REVIEW)
 - {id: 'rule:apc-feminine-t', branch: consonant, find: "ة\u0652+", to: "ت\u0652+"}  # and -et- before one that begins with a consonant (jaretna, 3ayletkon: Kline p. 44-45)
 - {id: 'rule:apc-helping-vowel', branch: glide, find: "{GL}\u0652{K}\u0652{K}*", to: "{GL}\u0650{K}\u0652{K}"}  # REVIEW: three consonants after a diphthong's glide: 3ayelti (the course)
 # The helping vowel at a word's end (رُحِت, شْرِبِت: the owner, 2026-11-21) is not a rewrite here: the form keeps the

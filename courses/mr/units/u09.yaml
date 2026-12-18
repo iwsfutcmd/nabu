@@ -301,6 +301,7 @@ sentences:
       reverse: |-
         जर पाऊस पडला तर आम्ही घरी राहू.
         जर पाऊस पडला तर आपण घरी राहू.
+        जर पाऊस पडला तर घरी राहू.
   translations:
     en: If it rains, (we will|we'll) stay [at] home.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -317,6 +318,7 @@ sentences:
       reverse: |-
         जर तू आलास तर आम्ही चित्रपट पाहू.
         जर तू आलास तर आपण चित्रपट पाहू.
+        जर आलास तर आम्ही चित्रपट पाहू.
   translations:
     en: If you come, (we will|we'll) (see|watch) a (film|movie).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -343,7 +345,9 @@ sentences:
           lexeme: ushira, readings: {marathi-transcription: uśirā}}, {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}},
         {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {
             marathi-transcription: uśirā}}, {surface: पोहोचेन, lexemes: [{lexeme: pohoc, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: pohocen}}]
-      reverse: जर बस उशिरा आली तर मी उशिरा पोहोचेन.
+      reverse: |-
+        जर बस उशिरा आली तर मी उशिरा पोहोचेन.
+        जर बस उशिरा आली तर उशिरा पोहोचेन.
   translations:
     en: If the bus (comes|is) late, (I will|I'll) (arrive|get there|be) late.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -375,6 +379,7 @@ sentences:
       reverse: |-
         जर पाऊस पडला नाही तर आम्ही बागेत जाऊ.
         जर पाऊस पडला नाही तर आपण बागेत जाऊ.
+        जर पाऊस पडला नाही तर बागेत जाऊ.
   translations:
     en: If it (doesn't|does not) rain, (we will|we'll) go to the (garden|park).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -398,8 +403,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही सकाळी निघू आणि दुपारी पोहोचू.
-      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: निघू, lexemes: [
-            {lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: दुपारी, lexeme: dupari,
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: निघू, lexemes: [
+            {lexeme: nigh, base: true, n: 3}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: दुपारी, lexeme: dupari,
           readings: {marathi-transcription: dupārī}}, {surface: पोहोचू, lexemes: [{lexeme: pohoc, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: pohocū}}]
       reverse: |-
         आम्ही सकाळी निघू आणि दुपारी पोहोचू.
@@ -517,6 +522,7 @@ sentences:
       reverse: |-
         तिथे आम्ही एक दिवस राहू.
         तिथे आपण एक दिवस राहू.
+        तिथे एक दिवस राहू.
   translations:
     en: (We will|We'll) stay there [for] (one|a) day.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -543,6 +549,61 @@ sentences:
   translations:
     en: (She will|She'll) meet us in the village.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.37
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: उद्या मी आंबा खाईन.
+      tokens: [{surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: आंबा,
+          lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खाईन, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: fut}, {lexeme: 1sg,
+              surface: ईन}], readings: {marathi-transcription: khāīn}}]
+      reverse: |-
+        उद्या मी आंबा खाईन.
+        मी उद्या आंबा खाईन.
+        उद्या आंबा खाईन.
+  translations:
+    en: (I'll eat a mango tomorrow|I will eat a mango tomorrow|Tomorrow I'll eat a mango|Tomorrow I will eat a mango).
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.u09.38
+  node: mr.u09.plans
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही उद्या जाल का?
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}},
+        {surface: जाल, lexemes: [{lexeme: ja, surface: जा, base: true}, {lexeme: fut}, {lexeme: 2pl, surface: ल}], readings: {marathi-transcription: jāl}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही उद्या जाल का?
+        उद्या जाल का?
+        उद्या तुम्ही जाल का?
+  translations:
+    en: Will you (|all )go tomorrow?
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.u09.39
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: सीमा मैत्रिणींना भेटते.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: मैत्रिणींना, lexemes: [{lexeme: maitrin, base: true}, {lexeme: obl.pl},
+            {lexeme: la}], readings: {marathi-transcription: maitriṇīṁnā}}, {surface: भेटते, lexemes: [{lexeme: bhet, surface: भेट, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}],
+          readings: {marathi-transcription: bheṭte}}]
+      reverse: सीमा मैत्रिणींना भेटते.
+  translations:
+    en: Seema meets (her|the) friends.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.u09.40
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: सीमा मैत्रिणीला भेटते.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: मैत्रिणीला, lexemes: [{lexeme: maitrin, base: true}, {lexeme: obl.sg},
+            {lexeme: la}], readings: {marathi-transcription: maitriṇīlā}}, {surface: भेटते, lexemes: [{lexeme: bhet, surface: भेट, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}],
+          readings: {marathi-transcription: bheṭte}}]
+      reverse: सीमा मैत्रिणीला भेटते.
+  translations:
+    en: Seema meets (her|a|the) friend.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
 stories:
 - id: mr.story.u09
   node: mr.u09.story
@@ -592,8 +653,8 @@ stories:
       forms:
         mr-Deva/standard:
           text: आपण सकाळी लवकर निघू आणि दुपारी पोहोचू.
-          tokens: [{surface: आपण, lexemes: [{lexeme: apan, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: लवकर,
-              lexeme: lavkar, readings: {marathi-transcription: lavkar}}, {surface: निघू, lexemes: [{lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}},
+          tokens: [{surface: आपण, lexemes: [{lexeme: apan, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: लवकर,
+              lexeme: lavkar, readings: {marathi-transcription: lavkar}}, {surface: निघू, lexemes: [{lexeme: nigh, base: true, n: 4}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}},
             {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: दुपारी, lexeme: dupari, readings: {marathi-transcription: dupārī}}, {surface: पोहोचू, lexemes: [{lexeme: pohoc,
                   base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: pohocū}}]
       translations:

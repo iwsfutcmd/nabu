@@ -274,6 +274,15 @@ lexemes:
   classes: [contract]
   gloss: {en: 'to neglect, forget about'}
   form: -ᾰ̓μελέω
+- id: lexeme:anabaino
+  pos: VERB
+  classes: [future-middle, root-aorist]
+  gloss: {en: 'to go up (inland, up a mountain, up to Athens)'}
+  notes: {en: 'ἀνέβην, "I went up", is its aorist, as κατέβην is κατα-βαίνω''s; Xenophon''s Ἀνάβασις is its noun. REVIEW: a second verb whose prefix loses its vowel to the augment (#58).'}
+  form: ᾰ̓νᾰ-βαίνω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: ᾰ̓νᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-atoms-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: ᾰ̓νᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-atoms-v1', status: draft}}
 - id: lexeme:andronitis
   pos: NOUN
   classes: [delta-stem, third]
@@ -391,7 +400,7 @@ lexemes:
   - {spelled: {grc-Grek/polytonic: [Ἀθηναῖός]}}
 - id: lexeme:autos
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Person: '3', PronType: Prs}
   classes: [pronominal]
   gloss: {en: 'him, her, it (never first in its clause); self'}
   form: αὐτός
@@ -501,6 +510,7 @@ lexemes:
   - {form: ῳ, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|dat-sg (CGCG 4.24)
 - id: lexeme:de
   pos: CCONJ
+  postpositive: true
   gloss: {en: 'and, but (second in its clause; answers μέν)'}
   notes: {en: 'μέν … δέ sets two things side by side: πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος, "Artaxerxes the elder, Cyrus the younger". Neither word comes first in its clause.'}
   form: δέ
@@ -508,6 +518,7 @@ lexemes:
   - {spelled: {grc-Grek/polytonic: [δ’]}}
 - id: lexeme:de-indeed
   pos: ADV
+  postpositive: true
   gloss: {en: 'indeed, now (gives weight to the word before it)'}
   notes: {en: 'δή leans on the word before it: ποῖ δή, "where, then?". It is not δέ, "and, but".'}
   form: δή
@@ -599,7 +610,7 @@ lexemes:
   form: ἤδη
 - id: lexeme:ego
   pos: PRON
-  feats: {Number: Sing, PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: I}
   form: ἐγώ
   forms:
@@ -637,10 +648,14 @@ lexemes:
   - {spelled: {grc-Grek/polytonic: [εἰμι]}}
 - id: lexeme:eis
   pos: ADP
+  classes: [preposition]
+  feats: {Case: Acc}
   gloss: {en: '(with the accusative) into, to'}
   form: εἰς
 - id: lexeme:ek
   pos: ADP
+  classes: [preposition]
+  feats: {Case: Gen}
   gloss: {en: '(with the genitive) out of, from'}
   notes: {en: 'ἐξ before a vowel: ἐξ ἀγορᾶς.'}
   form: ἐκ
@@ -658,6 +673,8 @@ lexemes:
   form: ἐμός
 - id: lexeme:en
   pos: ADP
+  classes: [preposition]
+  feats: {Case: Dat}
   gloss: {en: '(with the dative) in, at, on'}
   form: ἐν
 - id: lexeme:entautha
@@ -678,6 +695,8 @@ lexemes:
   form: ἐπειδή
 - id: lexeme:epi
   pos: ADP
+  classes: [preposition]
+  feats: {Case: 'Acc,Gen'}
   gloss: {en: '(with the accusative) to, onto; (with the genitive) on'}
   form: ἐπῐ́
 - id: lexeme:eti
@@ -701,6 +720,8 @@ lexemes:
   - {feats: {VerbForm: Inf}, lacks: [Tense], form: ἐξῐέναι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:exo
   pos: ADP
+  classes: [preposition]
+  feats: {Case: Gen}
   gloss: {en: (with the genitive) outside}
   form: ἔξω
 - id: lexeme:fem
@@ -721,11 +742,19 @@ lexemes:
   - {form: σ, after: {pos: VERB}}  # REVIEW: rule:grc-future|s (CGCG 15.2)
 - id: lexeme:ge
   pos: ADV
+  postpositive: true
   gloss: {en: 'at least, indeed (stresses the word before it)'}
   notes: {en: 'γε leans on the word before it. πάνυ γε, "yes, certainly", is a common answer.'}
   form: γε
   allomorphs:
   - {spelled: {grc-Grek/polytonic: [γ’]}}
+- id: lexeme:geiton
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [long-nominative, third]
+  gloss: {en: 'neighbour (a man)'}
+  notes: {en: 'γείτων, γείτονος (CGCG 4.50-4.51). REVIEW: a second noun whose ω is long only in the nominative, beside ἀλεκτρυών (#58).'}
+  form: γείτων
 - id: lexeme:gen
   realises: {Case: Gen}
   'on': {at: after, pos: [PRON], lacks: [Gender]}
@@ -798,6 +827,12 @@ lexemes:
   pos: NOUN
   gloss: {en: tongue; language}
   form: γλῶττᾰ
+- id: lexeme:gramma
+  pos: NOUN
+  classes: [third-neuter]
+  gloss: {en: 'a letter (of the alphabet), a written mark'}
+  notes: {en: 'γράμμα, γράμματος (CGCG 4.40). REVIEW: a second neuter in -μα, beside ὄνομα (#58).'}
+  form: γρᾰ́μμᾰ
 - id: lexeme:grapho
   pos: VERB
   gloss: {en: to write}
@@ -837,7 +872,7 @@ lexemes:
   form: -ἑλληνῐ́ζω
 - id: lexeme:hemeis
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: we}
   form: ἡμεῖς
   citation: {Case: 'Nom,Voc', Number: Plur}
@@ -857,6 +892,12 @@ lexemes:
   form: ἕτοιμος
   allomorphs:
   - {spelled: {grc-Grek/polytonic: [ἕτοιμός]}}
+- id: lexeme:hippokrates
+  pos: PROPN
+  classes: [sigma-name]
+  gloss: {en: 'Hippocrates (a young Athenian who wakes Socrates before dawn, in Plato''s Protagoras)'}
+  notes: {en: 'Ἱπποκράτης, ὦ Ἱππόκρατες (CGCG 4.65). REVIEW: a second name in -κράτης beside Σωκράτης (#58).'}
+  form: Ἱπποκρᾰ́της
 - id: lexeme:ho
   pos: DET
   classes: [pronominal]
@@ -872,7 +913,7 @@ lexemes:
   - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut}, stem: τ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:hode
   pos: PRON
-  feats: {PronType: Dem}
+  feats: {Person: '3', PronType: Dem}
   gloss: {en: this (one) here}
   notes: {en: 'ὅδε, ἥδε, τόδε point at what is right in front of you: ἥδε ἐξέρχεται, "here she comes out".'}
   form: ὅδε
@@ -899,7 +940,7 @@ lexemes:
   - {spelled: {grc-Grek/polytonic: [ὁρῶ]}}
 - id: lexeme:hos
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Person: '3', PronType: Prs}
   gloss: {en: 'he (only in ἦ δ’ ὅς, "said he")'}
   notes: {en: 'ἦ δ’ ὅς, "said he", is how Plato''s narrators report a speaker: ἀλλὰ περιμενοῦμεν, ἦ δ’ ὃς ὁ Γλαύκων.'}
   form: ὅς
@@ -909,7 +950,7 @@ lexemes:
   form: ὥσπερ
 - id: lexeme:houtos
   pos: PRON
-  feats: {PronType: Dem}
+  feats: {Person: '3', PronType: Dem}
   classes: [pronominal]
   gloss: {en: 'this, this one; he (here)'}
   notes: {en: 'οὗτος points: "this man here". Called out, it is "there he is!". Its feminine is αὕτη.'}
@@ -928,7 +969,7 @@ lexemes:
   form: υἱός
 - id: lexeme:hymeis
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '2', PronType: Prs}
   gloss: {en: you (several people)}
   form: ῡ̔μεῖς
   citation: {Case: 'Nom,Voc', Number: Plur}
@@ -995,6 +1036,8 @@ lexemes:
   form: Κᾰλονῑ́κη
 - id: lexeme:kata
   pos: ADP
+  classes: [preposition]
+  feats: {Case: Acc}
   gloss: {en: '(with the accusative) by, for, in'}
   form: κᾰτᾰ́
 - id: lexeme:katabaino
@@ -1078,9 +1121,16 @@ lexemes:
   form: μή
 - id: lexeme:men
   pos: ADV
+  postpositive: true
   gloss: {en: (marks a first point; δέ answers it)}
   notes: {en: 'μέν and οὖν together say "indeed": πάνυ μὲν οὖν, "yes, very much so", is the strongest yes of Plato''s dialogues.'}
   form: μέν
+- id: lexeme:meno
+  pos: VERB
+  classes: [attic-future, contract, liquid-aorist]
+  gloss: {en: 'to stay, remain; to wait'}
+  notes: {en: 'μενῶ, ἔμεινα (CGCG 13.24-13.26, 15.32). REVIEW: a second verb in λ, μ, ν or ρ beside περιμένω (#58).'}
+  form: -μένω
 - id: lexeme:menon
   pos: PROPN
   feats: {Gender: Masc}
@@ -1089,6 +1139,8 @@ lexemes:
   form: Μένων
 - id: lexeme:meta
   pos: ADP
+  classes: [preposition]
+  feats: {Case: Gen}
   gloss: {en: '(with the genitive) with, together with'}
   form: μετᾰ́
 - id: lexeme:meter
@@ -1308,7 +1360,7 @@ lexemes:
   form: οὐδέ
 - id: lexeme:oudeis
   pos: PRON
-  feats: {PronType: Neg}
+  feats: {Person: '3', PronType: Neg}
   gloss: {en: 'no one, nobody; (with a noun) no, not one'}
   notes: {en: 'οὐδείς for a man or a masculine word, οὐδεμία for a woman, οὐδέν for a thing ("nothing").'}
   form: οὐδείς
@@ -1316,6 +1368,7 @@ lexemes:
   - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: οὐδεμῐ́ᾰ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:oun
   pos: ADV
+  postpositive: true
   gloss: {en: 'so, then, therefore'}
   notes: {en: 'οὖν never comes first: it stands second in its clause (τί οὖν ἀφῖξαι;).'}
   form: οὖν
@@ -1339,6 +1392,8 @@ lexemes:
   form: πᾰ́νῠ
 - id: lexeme:para
   pos: ADP
+  classes: [preposition]
+  feats: {Case: 'Acc,Gen'}
   gloss: {en: (with the genitive) from (a person); (with the accusative) to (a person)}
   form: πᾰρᾰ́
 - id: lexeme:pareimi
@@ -1432,8 +1487,17 @@ lexemes:
   gloss: {en: friend; (as an adjective) dear}
   notes: {en: 'ὦ φίλε, "my friend", is how Socrates greets a friend: ὦ φίλε Φαῖδρε.'}
   form: φῐ́λος
+- id: lexeme:phylax
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [kappa-stem, third]
+  gloss: {en: 'guard, watchman'}
+  notes: {en: 'φύλαξ, φύλακος (CGCG 4.35-4.37). REVIEW: a second stem in κ, beside ὀπισθοφύλαξ (#58).'}
+  form: φῠ́λᾰξ
 - id: lexeme:plen
   pos: ADP
+  classes: [preposition]
+  feats: {Case: Gen}
   gloss: {en: (with the genitive) except}
   form: πλήν
 - id: lexeme:poi
@@ -1445,6 +1509,11 @@ lexemes:
   pos: PROPN
   gloss: {en: 'Polemarchus (Cephalus'' son, Lysias'' brother)'}
   form: Πολέμᾰρχος
+- id: lexeme:polites
+  pos: NOUN
+  gloss: {en: citizen}
+  notes: {en: 'πολίτης, ὦ πολῖτα (CGCG 4.8-4.12). REVIEW: a second noun in -της, beside στρατιώτης (#58).'}
+  form: πολῑ́της
 - id: lexeme:poreuomai
   pos: VERB
   classes: [root-aorist]
@@ -1483,6 +1552,8 @@ lexemes:
   form: πρῴ
 - id: lexeme:pros
   pos: ADP
+  classes: [preposition]
+  feats: {Case: Acc}
   gloss: {en: '(with the accusative) to, towards'}
   form: πρός
 - id: lexeme:proserchomai
@@ -1539,7 +1610,7 @@ lexemes:
   form: στρᾰτῐώτης
 - id: lexeme:sy
   pos: PRON
-  feats: {Number: Sing, PronType: Prs}
+  feats: {Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: you (one person)}
   form: σῠ́
   forms:
@@ -1618,7 +1689,7 @@ lexemes:
   - {feats: {Case: Voc, Number: Sing}, form: θῠ́γᾰτερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:tis
   pos: PRON
-  feats: {PronType: Int}
+  feats: {Person: '3', PronType: Int}
   gloss: {en: 'who? what? which?; τί: why?'}
   notes: {en: 'τί is its neuter, what?, and why? as well (CGCG 7.24, 38.11).'}
   form: τῐ́ς
@@ -1626,7 +1697,7 @@ lexemes:
   - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ́, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}  # CGCG 7.24: the neuter nominative and accusative, as the indefinite's τι
 - id: lexeme:tis.indef
   pos: PRON
-  feats: {PronType: Ind}
+  feats: {Person: '3', PronType: Ind}
   gloss: {en: 'someone, something; a, some (never first; it leans on the word before)'}
   notes: {en: 'τις, τι is τίς, τί without its accent: εἴ τι, "if anything".'}
   form: τῐς

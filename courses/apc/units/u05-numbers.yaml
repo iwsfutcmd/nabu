@@ -11,7 +11,7 @@ nodes:
 - {id: apc.num.money, kind: lesson, introduces: ['lexeme:dollar', 'lexeme:lira', 'lexeme:2addesh', 'lexeme:masari']}
 - {id: apc.num.big, kind: lesson, introduces: ['lexeme:3eshrin', 'lexeme:miyye', 'lexeme:alf', 'lexeme:khamsin']}
 - {id: apc.num.prices, kind: lesson, introduces: ['lexeme:ghali', 'lexeme:rkhis', 'lexeme:3mol-ma3rouf', 'lexeme:7sab', 'lexeme:law-sama7t']}
-- {id: apc.num.age, kind: lesson, introduces: ['lexeme:3omr', 'lexeme:sene', 'lexeme:ra2m', 'lexeme:sg']}
+- {id: apc.num.age, kind: lesson, introduces: ['lexeme:3omr', 'lexeme:sene', 'lexeme:ra2m', 'lexeme:sg', 'lexeme:3amme']}
 - {id: apc.num.story, kind: story}
 sentences:
 - id: s.num.1
@@ -569,6 +569,22 @@ sentences:
     en: |-
       Maya, how old are you?
       How old are you, Maya?
+- id: s.num.33
+  node: apc.num.age
+  forms:
+    apc-Arab/standard:
+      text: هيدي عمتي.
+      tokens: [{surface: هيدي, lexeme: hayde, feats: {Gender: Fem, Number: Sing}}, {surface: عمتي, lexemes: [{lexeme: 3amme, surface: عمت, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}], vocalized: عَمّْتي}]
+      reverse: هيدي عمتي
+    apc-Latn/arabizi:
+      text: hayde 3ammti.
+      tokens: [{surface: hayde, lexeme: hayde, feats: {Gender: Fem, Number: Sing}}, {surface: 3ammti, lexemes: [{lexeme: 3amme, surface: 3ammt, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      reverse: hayde 3ammti
+  translations:
+    en: This is my (aunt|paternal aunt).
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.dekkene
   node: apc.num.story

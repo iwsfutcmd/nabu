@@ -750,6 +750,50 @@ sentences:
     en: |-
       What did you buy?
       What have you bought?
+- id: s.past.40
+  node: apc.past.you-pl
+  forms:
+    apc-Arab/standard:
+      text: مبارح غنيت.
+      tokens: [{surface: مبارح, lexeme: mbere7}, {surface: غنيت, lexemes: [{lexeme: ghanne, surface: غني, base: true}, {lexeme: perf-1sg, surface: ت}], vocalized: غَنَّيْت}]
+      reverse: |-
+        مبارح [أنا] غنيت
+        [أنا] غنيت مبارح
+    apc-Latn/arabizi:
+      text: mbere7 ghannayt.
+      tokens: [{surface: mbere7, lexeme: mbere7}, {surface: ghannayt, lexemes: [{lexeme: ghanne, surface: ghannay, base: true}, {lexeme: perf-1sg, surface: t}]}]
+      reverse: |-
+        mbere7 [ana] ghannayt
+        [ana] ghannayt mbere7
+  translations:
+    en: |-
+      Yesterday I sang.
+      I sang yesterday.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.past.41
+  node: apc.past.you-pl
+  forms:
+    apc-Arab/standard:
+      text: مبارح استنيت.
+      tokens: [{surface: مبارح, lexeme: mbere7}, {surface: استنيت, lexemes: [{lexeme: stanna, surface: استني, base: true}, {lexeme: perf-1sg, surface: ت}], vocalized: اسْتَنَّيْت}]
+      reverse: |-
+        مبارح [أنا] استنيت
+        [أنا] استنيت مبارح
+    apc-Latn/arabizi:
+      text: mbere7 stannayt.
+      tokens: [{surface: mbere7, lexeme: mbere7}, {surface: stannayt, lexemes: [{lexeme: stanna, surface: stannay, base: true}, {lexeme: perf-1sg, surface: t}]}]
+      reverse: |-
+        mbere7 [ana] stannayt
+        [ana] stannayt mbere7
+  translations:
+    en: |-
+      Yesterday I waited.
+      I waited yesterday.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.weekend
   node: apc.past.story

@@ -620,6 +620,38 @@ sentences:
     en: |-
       I('m| am) going to wear the black dress.
       I('ll| will) wear the black dress.
+- id: s.shop.34
+  node: apc.shop.try
+  forms:
+    apc-Arab/standard:
+      text: هنّ أكبر.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: أكبر, lexemes: [{lexeme: akbar, base: true}, {lexeme: pl}], vocalized: أَكْبَر}]
+      reverse: هنّ أكبر
+    apc-Latn/arabizi:
+      text: henne akbar.
+      tokens: [{surface: henne, lexeme: henne}, {surface: akbar, lexemes: [{lexeme: akbar, base: true}, {lexeme: pl}]}]
+      reverse: henne akbar
+  translations:
+    en: They('re| are) older.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.shop.35
+  node: apc.shop.try
+  forms:
+    apc-Arab/standard:
+      text: هنّ بيض.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: بيض, lexemes: [{lexeme: abyad, base: true}, {lexeme: pl}]}]
+      reverse: هنّ بيض
+    apc-Latn/arabizi:
+      text: henne bid.
+      tokens: [{surface: henne, lexeme: henne}, {surface: bid, lexemes: [{lexeme: abyad, base: true}, {lexeme: pl}]}]
+      reverse: henne bid
+  translations:
+    en: They('re| are) white.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.dress
   node: apc.shop.story

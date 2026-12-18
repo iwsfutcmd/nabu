@@ -282,7 +282,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no toco el bongó, pero juego dominó.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true, n: 5}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: juego, lexemes: [{lexeme: jugar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: toco, lexemes: [{lexeme: tocar, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true, n: 5}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: juego, lexemes: [{lexeme: jugar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] no toco (el bongó|los bongós|el bongo|los bongos) pero juego [al] dominó'
   translations:
     en: |-
@@ -311,7 +311,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo canto menos que abuela, pero bailo más.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: menos, lexeme: menos}, {surface: que, lexeme: que.than}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: más, lexeme: más}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: menos, lexeme: menos}, {surface: que, lexeme: que.than}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: más, lexeme: más}]
       reverse: '[Yo] canto menos que [la|mi] abuela pero bailo más'
   translations:
     en: I sing less than (Grandma|my grandma|my grandmother), but I dance more.
@@ -375,7 +375,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo canto peor que abuelo, pero bailo mejor.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] canto peor que [el|mi] abuelo pero bailo mejor'
   translations:
     en: I sing worse than (Grandpa|my grandpa|my grandfather), but I dance better.
@@ -582,7 +582,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Compay Segundo canta muy bien. ¡Y yo canto como él!
-          tokens: [{surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like}, {surface: él, lexeme: él}]
+          tokens: [{surface: Compay, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: sg}]}, {surface: Segundo, lexemes: [{lexeme: compay-segundo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true, n: 8}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like, n: 9, head: 10, rel: case}, {surface: él, lexeme: él, n: 10, head: 8, rel: obl}]
       translations:
         en: Compay Segundo sings really well. And I sing like him!
   - line:

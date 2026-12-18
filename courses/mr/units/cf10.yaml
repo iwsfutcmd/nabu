@@ -139,6 +139,7 @@ sentences:
       reverse: |-
         मी आता पुस्तक वाचत आहे.
         आता मी पुस्तक वाचत आहे.
+        आता पुस्तक वाचत आहे.
   translations:
     en: (I am|I'm) reading a book (|right )now.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -240,3 +241,14 @@ sentences:
   translations:
     en: I like (reading|to read).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.18
+  node: mr.cf10.become
+  forms:
+    mr-Deva/standard:
+      text: शिक्षिकांना चहा पाहिजे.
+      tokens: [{surface: शिक्षिकांना, lexemes: [{lexeme: shikshika, base: true}, {lexeme: obl.pl}, {lexeme: la}], readings: {marathi-transcription: śikṣikāṁnā}}, {surface: चहा, lexemes: [{lexeme: caha,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
+      reverse: शिक्षिकांना चहा पाहिजे.
+  translations:
+    en: The (teachers|women teachers) want tea.
+  provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}

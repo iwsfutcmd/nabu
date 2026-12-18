@@ -75,6 +75,23 @@ def test_a_bound_lexeme_on_closed_hosts_alone_is_theirs(core_cli: CoreCli) -> No
         assert not any(x.atom == "lexeme:pl" for x in t.rules)
 
 
+def test_a_word_that_never_changes_is_asked_in_its_own_form_alone(core_cli: CoreCli) -> None:
+    """mr's आजारी and नको say `requires: []`: no case or person merges onto them, so their
+    category's cells (आजारीए, नकोआल) are no forms of theirs and host no atom (#79)."""
+    _diags, compiled = compiled_course(core_cli, "mr")
+    assert compiled is not None and compiled.tokens is not None
+    r = report("mr", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
+    never = {"lexeme:ajari", "lexeme:anandi", "lexeme:nako"}
+    for kind, by in r.atoms.items():
+        for atom, tracks in by.items():
+            # Their own forms (आजारी) still spell what they spell: only a vowel letter after a
+            # vowel, which a cell's ending alone would write, is checked among the spellings.
+            if kind == "spell" and "after=[a" not in atom:
+                continue
+            for h in tracks.values():
+                assert not never & h.askable, atom
+
+
 def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
     """A voice prefix has no form before a verb with no voice (lunga, turu: the allomorph
     `none`): a gap, which no word writes and no gate asks for. Every other allomorph and the

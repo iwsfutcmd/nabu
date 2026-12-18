@@ -8,6 +8,9 @@
 id: apc-Latn/arabizi
 lang: apc-Latn
 segmentation: { content: hand-pinned, runtime: grapheme }
+# For a tool that writes new sentences (`nabu gates build`): sentences in lower case, as the course writes them
+# (names keep their capital: the builder copies a word as the course writes it).
+writing: { capitalise: false }
 normalize:
   - nfc
   - map: { "'": "2", "\u2019": "2", "\u2018": "2" }   # REVIEW: an apostrophe written for the hamza

@@ -527,6 +527,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   head in Python. A sentence's `reverse` must take every phrase variant (`grading.variant-missing`): `nabu variants
   <course> --write`, never by hand. A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`
   (`reflexive`) bound where `swapsAt` looks for a pronoun a subject swap would bind (ADR 0171, 2026-12-17).
+  A `postpositive` lexeme (grc μέν, δέ) leans on the word before it: a variant never leaves that word out.
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings (UD layered: `Person[psor]`, `Person[obj]`), never a key
   of its own; a clitic may have `pos` and `realises` both, read by the merge alone. A clitic's join (=) is a word edge.
 

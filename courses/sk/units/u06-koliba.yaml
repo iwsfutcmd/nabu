@@ -411,6 +411,19 @@ sentences:
     en: |-
       Behind the house (is|there's|there is) a park.
       (There's|There is) a park behind the house.
+- id: s.u06.41
+  node: sk.u06.pozvat
+  forms:
+    sk-Latn/standard:
+      text: Čašníci sú tu.
+      tokens: [{surface: Čašníci, lexemes: [{lexeme: čašník, surface: Čašníc, base: true}, {lexeme: nom.pl, surface: i}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: tu, lexeme: tu}]
+      reverse: (Čašníci sú tu|Tu sú čašníci)
+  translations:
+    en: The waiters are here.
+  provenance:
+    author: llm:claude@sk-atoms-v1
+    status: draft
 stories:
 - id: sk.story.u06
   node: sk.u06.story
