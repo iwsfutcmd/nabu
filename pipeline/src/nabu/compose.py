@@ -369,6 +369,8 @@ def compose(
             continue
         words = phrase_words(f)
         for r in f.found:
+            if r.n in f.shared:
+                continue
             ask = {"op": "phrase-swaps", **source, "words": words, "n": r.n, "spellings": False}
             asks.append((f, r.n, ask))
         if not swap_pos:
@@ -447,10 +449,24 @@ def compose(
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
             writes = course.get(lexeme_key(w["lexemes"]))
             if writes:
-                (surface, pinned), _ = _cased(writes, f.sites[int(w["n"]) - 1].surface)
-                readings = {**readings, **dict(pinned)}
-                if spells_orth and surface not in ways:
-                    differs.append((surface, sorted(ways)))
+                old = f.sites[int(w["n"]) - 1].surface
+                (way, pinned), _ = _cased(writes, old)
+                capital = way[:1] != way[:1].lower()
+                # The course writes it only capitalized, as a sentence's first word, where core
+                # spells it in lower case: in place of a word in lower case it is core's spelling
+                # (bar hattsch, sie for they inside a sentence; never a case changed in code).
+                if (
+                    spells_orth
+                    and capital
+                    and old[:1] == old[:1].lower()
+                    and not any(x[:1] != x[:1].lower() for x in ways)
+                ):
+                    pass
+                else:
+                    surface = way
+                    readings = {**readings, **dict(pinned)}
+                    if spells_orth and surface not in ways:
+                        differs.append((surface, sorted(ways)))
             if surface is None:
                 unwritten = True
                 continue

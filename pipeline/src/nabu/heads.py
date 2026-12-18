@@ -10,7 +10,7 @@ list a composed sentence (a subject swapped) will stand on. Never matched or rea
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -42,6 +42,10 @@ class FormHeads:
     found: list[Relation] = field(default_factory=lambda: [])
     unsettled: list[tuple[int, list[Relation]]] = field(default_factory=lambda: [])
     error: str | None = None
+    #: Words whose head the source states, that could also take another head with no word of
+    #: theirs by that relation: one subject of two verbs (bar Mir essn Brot und trinkn Milch). A
+    #: swap of such a word would remake one head and leave the other as it was, so none is made.
+    shared: frozenset[int] = frozenset()
     #: Its tokens, word by word (word n is `sites[n - 1]`).
     sites: list[Site] = field(default_factory=lambda: [], compare=False, repr=False)
 
@@ -122,8 +126,22 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
         }
         for sites in forms
     ]
+    # Where the source states a head, the heads core would find without it: a stated word another
+    # head could take as well, which has no word of its own by that relation, is shared.
+    unstated = [
+        {
+            "op": "find-heads",
+            **source,
+            "words": [word_of(n, s) for n, s in enumerate(sites, 1)],
+            "spellings": False,
+        }
+        for sites in forms
+        if stated_heads(sites)
+    ]
+    alone: Iterator[dict[str, Any]] = iter(cli.batch(unstated) if unstated else [])
     out: list[FormHeads] = []
     for sites, result in zip(forms, cli.batch(requests), strict=True):
+        without: dict[str, Any] | None = next(alone) if stated_heads(sites) else None
         first = sites[0]
         where = (first.item, first.orth, first.file, first.line, [s.surface for s in sites])
         if not result["ok"]:
@@ -142,7 +160,26 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
             )
             for u in heads["unsettled"]
         ]
-        out.append(FormHeads(*where, found=found, unsettled=unsettled, sites=sites))
+        stated = stated_heads(sites)
+        shared: set[int] = set()
+        if without is not None and without["ok"]:
+            for u in without["value"]["unsettled"]:
+                n = int(u["n"])
+                if n not in stated:
+                    continue
+                own, rel = stated[n]
+                others = [
+                    int(h["head"])
+                    for h in u["heads"]
+                    if str(h["rel"]) == rel and int(h["head"]) != own
+                ]
+                if any(not any(r.head == h and r.rel == rel for r in found) for h in others):
+                    shared.add(n)
+        out.append(
+            FormHeads(
+                *where, found=found, unsettled=unsettled, shared=frozenset(shared), sites=sites
+            )
+        )
     return out
 
 
