@@ -3386,6 +3386,12 @@ class WordJoin(BaseModel):
     insert: Annotated[
         str, Field(description="What is written at the end of the word before.", min_length=1)
     ]
+    bound: Annotated[
+        bool | None,
+        Field(
+            description="The insert binds the two words into one written unit: no word mark or space follows it (hbo's maqaf). Default false: the word mark follows it (jv's ZWNJ)."
+        ),
+    ] = None
 
 
 type Policy = Annotated[
