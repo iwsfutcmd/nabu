@@ -57,13 +57,22 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm check:catalogs              # every UI catalog in packages/i18n/messages passes the catalog check (ADR 0070)
 
 ## Working in this repo
-- Changes land through pull requests: push a branch, open a PR against main, leave merging to the owner. Never push to
-  main. One deliverable a PR; a PR that finishes an issue says `Closes #N`. CI (.github/workflows/ci.yml) stays green.
+- Changes land through pull requests: push a branch, open a PR on top of the open stack (below), leave merging to the
+  owner. Never push to main. One deliverable a PR; a PR that finishes an issue says `Closes #N`. CI
+  (.github/workflows/ci.yml) stays green.
   A pull request that changes only Markdown outside prompts/ runs no CI job but `changes` and `CI passed` (ci.yml).
 - A PR you open you watch until it is merged or closed (the owner, 2026-12-18): subscribe to its activity at once,
   unasked, and fix every CI failure it shows by a new commit on its branch.
-- PRs that build on one another are stacked (the owner, 2026-12-17): each PR's base is the branch of the one below it
-  (`gh pr create --base <branch below>`), never main with the lower PRs' commits carried along; only the lowest targets main.
+- Stack PRs by default (the owner, 2026-12-17, 2026-12-18), dependent or not: a new PR's base is the head branch of the
+  top PR of the open stack, never main; only a stack's lowest PR targets main. Stacks are GitHub's own (REST only):
+  find the open one (`gh api repos/iwsfutcmd/nabu/stacks`), merge its top branch into yours, open your PR on it, then
+  append it (`echo '{"pull_requests":[<n>]}' | gh api -X POST repos/iwsfutcmd/nabu/stacks/<stack>/add --input -`).
+  With no open stack, base on the newest open PR and create one (`POST …/stacks`, at least two PRs, bottom first).
+  A PR in a stack cannot change its base (`POST …/stacks/<stack>/unstack` first). When a lower branch moves, merge it
+  upward branch by branch; never rebase or force-push a pushed branch. Parallel sessions all append to the one stack.
+  Target main directly only for a good reason, said in the PR body: an urgent fix the owner wants alone, or work that
+  must not wait on the stack. A stack merges into main whole, but `Closes #N` fires only for the lowest PR: close the
+  rest's issues by hand, with a comment naming the PR.
 - Found something outside the issue you are working on, or something that needs the owner's input or action (a
   decision, an upload, access)? File a new GitHub issue for it (labelled, linked from your PR or issue) and carry on;
   never stop to ask in chat. Work this session cannot do but another can later (the library relay, Kaggle, the owner's
