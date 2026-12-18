@@ -59,6 +59,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 ## Working in this repo
 - Changes land through pull requests: push a branch, open a PR against main, leave merging to the owner. Never push to
   main. One deliverable a PR; a PR that finishes an issue says `Closes #N`. CI (.github/workflows/ci.yml) stays green.
+- PRs that build on one another are stacked (the owner, 2026-12-17): each PR's base is the branch of the one below it
+  (`gh pr create --base <branch below>`), never main with the lower PRs' commits carried along; only the lowest targets main.
 - Before a PR run only quick checks on what changed (compile the course, `nabu parity`, `pnpm conformance` when rules or
   vectors change, the tests you touched); leave full suites, planner walks, simulation, e2e and the visual matrix to CI.
   Golden files you expect to move: run that test with UPDATE_GOLDEN=1 first. Write long output to a file; read its tail.
