@@ -1703,6 +1703,44 @@
         "lang": "chg",
         "lexemes": [
           {
+            "lexeme": "lexeme:kal",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:neg"
+          },
+          {
+            "lexeme": "lexeme:aor"
+          },
+          {
+            "lexeme": "lexeme:p3"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "käl+mA̩+s",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "kel+mA̩+s",
+              "steps": []
+            }
+          ]
+        }
+      },
+      "note": "lexeme:aor's allomorph 0 ('s'; after with [\"lexeme:neg\"]), in کلماس kälmäs (s.cf10.10). S 10.7 (p. 79): -r after a vowel (der-); S 10.7 (p. 79): -ar/-är beside -ur/-ür (yazar)"
+    },
+    {
+      "id": "realise/chg/aor/1",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
             "lexeme": "lexeme:ach",
             "base": true
           },
@@ -1729,60 +1767,7 @@
           ]
         }
       },
-      "note": "lexeme:aor's allomorph 0 ('Ar'; after endsIn {VL}*), in اچارمن ačarmän (s.cf10.8). S 10.7 (p. 79): -r after a vowel (der-); S 10.7 (p. 79): -ar/-är beside -ur/-ür (yazar)"
-    },
-    {
-      "id": "realise/chg/aor/1",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:kal",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:aor"
-          },
-          {
-            "lexeme": "lexeme:p3"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "käl+Ur",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:chg-linking-vowel",
-              "branch": "stays"
-            }
-          ],
-          "alternatives": [
-            {
-              "form": "käl+Ar",
-              "steps": []
-            },
-            {
-              "form": "kel+Ur",
-              "steps": [
-                {
-                  "rule": "rule:chg-linking-vowel",
-                  "branch": "stays"
-                }
-              ]
-            },
-            {
-              "form": "kel+Ar",
-              "steps": []
-            }
-          ]
-        }
-      },
-      "note": "lexeme:aor's allomorph 1 ('Ŭr'), in کلور kälür (s.cf10.6). S 10.7 (p. 79): -r after a vowel (der-); S 10.7 (p. 79): -ar/-är beside -ur/-ür (yazar)"
+      "note": "lexeme:aor's allomorph 1 ('Ar'; after endsIn {VL}*), in اچارمن ačarmän (s.cf10.8). S 10.7 (p. 79): -r after a vowel (der-); S 10.7 (p. 79): -ar/-är beside -ur/-ür (yazar)"
     },
     {
       "id": "realise/chg/aor/2",
@@ -1835,10 +1820,10 @@
           ]
         }
       },
-      "note": "lexeme:aor's allomorph 2 ('Ar', free: an alternative), in کلور kälür (s.cf10.6). S 10.7 (p. 79): -r after a vowel (der-); S 10.7 (p. 79): -ar/-är beside -ur/-ür (yazar)"
+      "note": "lexeme:aor's allomorph 2 ('Ŭr'), in کلور kälür (s.cf10.6). S 10.7 (p. 79): -r after a vowel (der-); S 10.7 (p. 79): -ar/-är beside -ur/-ür (yazar)"
     },
     {
-      "id": "realise/chg/aor-neg/0",
+      "id": "realise/chg/aor/3",
       "op": "realise-token",
       "args": {
         "lang": "chg",
@@ -1848,7 +1833,7 @@
             "base": true
           },
           {
-            "lexeme": "lexeme:aor-neg"
+            "lexeme": "lexeme:aor"
           },
           {
             "lexeme": "lexeme:p3"
@@ -1859,18 +1844,36 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "käl+mAs",
+          "form": "käl+Ur",
           "status": "given",
-          "steps": [],
+          "steps": [
+            {
+              "rule": "rule:chg-linking-vowel",
+              "branch": "stays"
+            }
+          ],
           "alternatives": [
             {
-              "form": "kel+mAs",
+              "form": "käl+Ar",
+              "steps": []
+            },
+            {
+              "form": "kel+Ur",
+              "steps": [
+                {
+                  "rule": "rule:chg-linking-vowel",
+                  "branch": "stays"
+                }
+              ]
+            },
+            {
+              "form": "kel+Ar",
               "steps": []
             }
           ]
         }
       },
-      "note": "lexeme:aor-neg's allomorph 0 ('mAs'), in کلماس kälmäs (s.cf10.10). S 10.7.1 (p. 80): -mas/-mäs, one spelling"
+      "note": "lexeme:aor's allomorph 3 ('Ar', free: an alternative; after notWith [\"lexeme:neg\"]), in کلور kälür (s.cf10.6). S 10.7 (p. 79): -r after a vowel (der-); S 10.7 (p. 79): -ar/-är beside -ur/-ür (yazar)"
     },
     {
       "id": "realise/chg/aor.ptcp/0",
@@ -8048,6 +8051,9 @@
           },
           {
             "lexeme": "lexeme:mis"
+          },
+          {
+            "lexeme": "lexeme:p3"
           }
         ],
         "spellings": false
@@ -17286,35 +17292,6 @@
         }
       },
       "note": "lexeme:shahar's allomorph 1 ('šahar', free: an alternative), in شهر šahar (s.cv07.1)."
-    },
-    {
-      "id": "realise/chg/shajara/1",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:shajara",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:nom"
-          },
-          {
-            "lexeme": "lexeme:ezafe"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "šajarahʾ̸+-i̦",
-          "status": "given",
-          "steps": []
-        }
-      },
-      "note": "lexeme:shajara's allomorph 1 ('šajarahʾ̸'; before startsIn +?-*), in شجرهٔ šajarah-i (s.09.38)."
     },
     {
       "id": "realise/chg/songra/0",

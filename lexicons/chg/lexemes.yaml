@@ -206,7 +206,7 @@ lexemes:
   - {form: "s", after: {with: ['lexeme:neg']}}  # REVIEW: S 10.7.1 (p. 80): -mas/-mäs is the negative -ma- and the aorist's -s (ADR 0179)
   - {form: "Ar", after: {endsIn: "{VL}*"}}  # REVIEW: -ar/-är after a voiceless consonant (the course's 11 of 11)
   - {form: "\u016Cr"}  # REVIEW: -ur/-ür: the course's elsewhere
-  - {form: "Ar", free: true}  # REVIEW: -ar/-är beside -ur/-ür (yazar)
+  - {form: "Ar", free: true, after: {notWith: ['lexeme:neg']}}  # REVIEW: -ar/-är beside -ur/-ür (yazar), never after the negative (-mas)
 - id: lexeme:aor.ptcp
   realises: {Aspect: Hab, VerbForm: Part}
   'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
