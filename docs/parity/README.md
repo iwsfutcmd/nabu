@@ -442,6 +442,17 @@ dual's taking the plural (`as`). The personal pronouns now store their person as
 - Give an attributive adjective bare in a vector (`tov>1:amod`): given `ms`, it clashes with a feminine noun's
   gender. Nouns whose plural is stored as two spellings (נָשִׁים) tie with spellings on; left out of the tables.
 
+**C, grc (#60, 2026-12-18).** composed no → yes, shipped 0 → 84; one general mechanism.
+- Greek's accents are sandhi: a final acute is grave before another word, an enclitic's accent is chosen by the word
+  before it, οὐ is οὐκ or οὐχ by the next word. The composer copied a word as the course most often writes it (ὁ πατὴρ.
+  before a full stop) or as core spells it alone (ὁ υἱός καὶ, οὐχ νύξ, νύξ ἐστίν): 350 would have shipped, many wrong.
+- A spell alternative may be `beside` (profile schema, codegen): chosen by the words beside it, not free. Where a
+  profile marks one, a changed word and each word beside it are written only as the course writes them side by side,
+  else the sentence is not composed (compose.py `beside_choice`, tests in tests/test_compose.py). grc marks grave,
+  accented, enclitic, ouk, ek, esti, elision and nu (REVIEW); no other profile marks any, so no other course moved.
+- What this drops (350 → 84) waits for sandhi stated as data, which the gate builder needs too (#226): conditions on
+  the neighbour, so the composer can write a pair the course never wrote.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
