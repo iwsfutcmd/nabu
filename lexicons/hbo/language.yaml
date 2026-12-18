@@ -110,6 +110,67 @@ labels:
 - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and they (f.) did: the narrative past, they (women)'}, was: 'form:wayyiqtol-3fp'}
 - {feats: {Gender: Fem, Number: Sing, VerbForm: Part, Voice: Pass}, gloss: {en: 'passive participle, feminine singular: done, -ed, of a woman (בְּרוּכָה ''blessed'')'}, was: 'form:ptc-pass-fs'}
 - {feats: {Definite: Cons}, gloss: {en: 'construct state: ''X of …'', the noun bound to the next (בְּתוֹךְ הַגָּן ''in the middle of the garden''; דְּבַר יְהוָה ''the word of the LORD'')'}, was: 'form:cstr'}
+# Merging across words (ADR 0158; docs/rules/hbo-phrases.md; issue #64). Every role and note is REVIEW, drafted
+# 2026-12-18 from JM §§ 148-154 (the subject and the verb's agreement), 148a (adjectives), 129 (the construct).
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      has: {VerbForm: Fin}
+      marks: {Person: Person, Gender: Gender, Number: Number}
+      drop: true
+      or:
+      - rel: nsubj
+        pos: [VERB, ADJ, NUM]
+        marks: {Gender: Gender, Number: Number}
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADV, ADP, DET, PART, VERB]
+    notes: {en: 'A subject pronoun, before or after its verb, gives the finite verb its person, gender and number: אַתָּה שָׁמַרְתָּ, הִיא אָמְרָה. It may be left out, since the verb says who (שָׁמַרְתָּ; JM § 146a). Onto a participle or an adjective it gives its gender and number (אֲנִי יֹשֵׁב, הִיא טוֹבָה); a noun, a name or an adverb as predicate takes none (הוּא אָחִי, אַתָּה הָאִישׁ, JM § 154).'}
+  NOUN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      has: {VerbForm: Fin}
+      marks: {Person: Person, Gender: Gender, Number: Number}
+      or:
+      - rel: nsubj
+        pos: [VERB, ADJ, NUM]
+        marks: {Gender: Gender, Number: Number}
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADV, ADP, DET, PART, VERB]
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject its verb takes the third person and its gender and number (הָאִשָּׁה אָמְרָה, הָאֲנָשִׁים הָלְכוּ; JM § 150); a participle or adjective its gender and number (הָאוֹר טוֹב).'}
+  PROPN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      has: {VerbForm: Fin}
+      marks: {Person: Person, Gender: Gender, Number: Number}
+      or:
+      - rel: nsubj
+        pos: [VERB, ADJ, NUM]
+        marks: {Gender: Gender, Number: Number}
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADV, ADP, DET, PART, VERB]
+    realises: {Person: '3'}
+    notes: {en: 'A name, as a noun: וַיֹּאמֶר מֹשֶׁה, שָׂרָה אָמְרָה.'}
+  SCONJ:
+    clause: true
+    notes: {en: 'A subordinating conjunction (כִּי, אֲשֶׁר, אִם) ends a clause and begins another: in וָאִירָא כִּי־עֵירֹם אָנֹכִי the pronoun is the second clause''s subject, never the verb''s before it.'}
+  ADJ:
+    'on':
+      rel: amod
+      at: after
+      pos: [NOUN, PROPN]
+      has: {Number: Dual}
+      agrees: [Gender]
+      as: {Number: Plur}
+      or:
+      - rel: amod
+        pos: [NOUN, PROPN]
+        agrees: [Gender, Number]
+    notes: {en: 'An adjective stands after its noun and takes its gender and number (אִישׁ טוֹב, אִשָּׁה טוֹבָה, אֲנָשִׁים טוֹבִים); a dual takes the plural (עֵינַיִם רָמוֹת, JM § 148a).'}
 rules:
 - {id: 'rule:nominal', gloss: {en: 'a noun sentence: no verb ''to be'' (הָאוֹר טוֹב ''the light is good'')'}, was: 'construction:nominal'}
 - {id: 'rule:yesh-le', gloss: {en: 'יֵשׁ לְ…: … has (there is to …); אֵין לְ…: … has no'}, was: 'construction:yesh-le'}
