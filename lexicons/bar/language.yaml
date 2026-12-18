@@ -261,7 +261,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:bar-epenthesis', branch: nasal, when: {feats: {VerbForm: 'Fin,Part'}}, find: '{OBS}n+t', to: '{OBS}n+et'}  # REVIEW: and after a plosive and n (the course: regnet); not after r, l, h or n (lernt, wohnt)
 - {id: 'rule:bar-scht', branch: scht, find: st+, before: '{V}', to: scht+}  # REVIEW: st is scht inside a word (Moser: Buchstaben und Lauten; the course: koschtet beside kostn)
 - {id: 'rule:bar-sibilant', branch: sz, find: ß+sch, to: +sch}  # REVIEW: -sch takes in the stem's s-sound (Moser: muasch(e) [-sche])
-- {id: 'rule:bar-sibilant', branch: ss, find: ss+sch, to: +sch}  # REVIEW: Claude's, by the same
+- {id: 'rule:bar-sibilant', branch: ss, find: ss+sch, to: +sch}  # REVIEW: Claude's, by the same: du isch (essn), as muasch from muaß- (#187)
 - {id: 'rule:bar-sibilant', branch: sch, find: sch+sch, to: +sch}  # REVIEW: Claude's, by the same
 - {id: 'rule:bar-adjective-e', branch: es, when: {pos: ADJ}, find: +s, after: ['{SIB}', sch], to: +es}  # REVIEW: -es after an s-sound (the course: groaßes, frisches; kolts, schians)
 - {id: 'rule:bar-plural-e', branch: drop, when: {pos: NOUN, feats: {Number: Plur}}, find: e+n, at: end, to: +n}  # REVIEW: a final e gives way to -n (Moser: Tatte, Tattn; Ache, Achn)
