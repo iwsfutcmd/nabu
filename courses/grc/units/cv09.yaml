@@ -1,0 +1,462 @@
+# The closed-first track's vocabulary phase (ADR 0162; docs/rules/grc-closed.md): the main track's u09-my-little-house's
+# lessons and story, ids renamed, each node introducing only what the track has not met by then. Written
+# by the track's generator (library: nabu/notes/grc/closed-first, cv.py) from the main track's unit.
+# Ancient Greek (grc), unit 9: My little house (Lysias 1.9).
+# A house and its rooms; "I have" as ἔστι μοι; upstairs and downstairs; the dative plural; a baby is born (the
+# aorist ἐγένετο); αὐτός for him, her, it; "I lived" (the imperfect of a middle verb).
+# The passage is Lamb's text of Lysias (Loeb, 1930), as the Perseus Digital Library has it; the rest was drafted
+# by an LLM (provenance llm:…, status draft) and awaits a reviewer.
+id: cv09
+title:
+  en: My little house
+cefr: A2
+nodes:
+- {id: grc.cv09.my-house, kind: lesson, introduces: ['lexeme:oikidion', 'lexeme:diplous']}
+- {id: grc.cv09.upstairs, kind: lesson, introduces: ['lexeme:isos']}
+- {id: grc.cv09.the-rooms, kind: lesson, introduces: ['lexeme:gynaikonitis', 'lexeme:andronitis']}
+- {id: grc.cv09.the-baby, kind: lesson, introduces: ['lexeme:paidion', 'lexeme:thelazo']}
+- {id: grc.cv09.i-lived, kind: lesson, introduces: ['lexeme:diaitaomai']}
+- {id: grc.cv09.story, kind: story}
+sentences:
+- id: s.cv09.1
+  node: grc.cv09.my-house
+  forms:
+    grc-Grek/polytonic:
+      text: οἰκίδιον.
+      tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}]
+      reverse: οἰκίδιον
+  translations:
+    en: A (little|small) house.
+- id: s.cv09.2
+  node: grc.cv09.my-house
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ οἰκίδιον.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}]
+      reverse: τὸ οἰκίδιον
+  translations:
+    en: The (little|small) house.
+- id: s.cv09.3
+  node: grc.cv09.my-house
+  uses: ['rule:esti-moi']
+  forms:
+    grc-Grek/polytonic:
+      text: οἰκίδιον ἔστι μοι.
+      tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}]
+      reverse: |-
+        οἰκίδιον ἔστι μοι
+        ἔστι μοι οἰκίδιον
+        οἰκίδιον ἔχω
+        ἔχω οἰκίδιον
+  translations:
+    en: I have a (little|small) house.
+- id: s.cv09.4
+  node: grc.cv09.my-house
+  uses: ['rule:esti-moi']
+  forms:
+    grc-Grek/polytonic:
+      text: ἀδελφὸς ἔστι μοι.
+      tokens: [{surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὸς}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}]
+      reverse: |-
+        ἀδελφὸς ἔστι μοι
+        ἔστι μοι ἀδελφός
+        ἀδελφὸν ἔχω
+        ἔχω ἀδελφόν
+  translations:
+    en: I have a brother.
+- id: s.cv09.5
+  node: grc.cv09.my-house
+  tags:
+  - {persons: {addressee: sg}}
+  uses: ['rule:esti-moi']
+  forms:
+    grc-Grek/polytonic:
+      text: ἔστι σοι ἀδελφή;
+      tokens: [{surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: σοι, lexemes: [{lexeme: sy, base: true}, {lexeme: dat}], readings: {attic: σοι}}, {surface: ἀδελφή, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφή}}]
+      reverse: |-
+        ἔστι σοι ἀδελφή
+        ἀδελφὴν ἔχεις
+        ἔχεις ἀδελφήν
+  translations:
+    en: (Do you have|Have you got|Have you) a sister?
+- id: s.cv09.6
+  node: grc.cv09.my-house
+  forms:
+    grc-Grek/polytonic:
+      text: οἰκίδιον διπλοῦν.
+      tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true, n: 1}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: διπλοῦν, lexemes: [{lexeme: diplous, base: true, n: 2, head: 1, rel: amod}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: δῐπλοῦν}}]
+      reverse: οἰκίδιον διπλοῦν
+  translations:
+    en: A (little|small) (two-storey|two-story|two-floored) house.
+- id: s.cv09.7
+  node: grc.cv09.my-house
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ οἰκία διπλῆ ἐστιν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}, {surface: διπλῆ, lexemes: [{lexeme: diplous, base: true, n: 3, head: 2, rel: amod}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: δῐπλῆ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ἡ οἰκία διπλῆ ἐστιν
+        διπλῆ ἐστιν ἡ οἰκία
+        ἡ οἰκία διπλῆ ἐστι
+  translations:
+    en: The house (has two (floors|storeys|stories)|is on two floors|is (two-storey|two-story|two-floored)).
+- id: s.cv09.8
+  node: grc.cv09.upstairs
+  forms:
+    grc-Grek/polytonic:
+      text: ἄνω.
+      tokens: [{surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}]
+      reverse: ἄνω
+  translations:
+    en: (Upstairs|Up).
+- id: s.cv09.9
+  node: grc.cv09.upstairs
+  forms:
+    grc-Grek/polytonic:
+      text: κάτω.
+      tokens: [{surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      reverse: κάτω
+  translations:
+    en: (Downstairs|Down).
+- id: s.cv09.10
+  node: grc.cv09.upstairs
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ πατὴρ ἄνω ἐστίν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        ὁ πατὴρ ἄνω ἐστίν
+        ἄνω ἐστὶ[ν] ὁ πατήρ
+        ὁ πατὴρ ἄνω ἐστί
+  translations:
+    en: (The|My) father is upstairs.
+- id: s.cv09.11
+  node: grc.cv09.upstairs
+  forms:
+    grc-Grek/polytonic:
+      text: αἱ γυναῖκες κάτω εἰσίν.
+      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: εἰσίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐ́ν}}]
+      reverse: |-
+        αἱ γυναῖκες κάτω εἰσίν
+        κάτω εἰσὶ[ν] αἱ γυναῖκες
+        αἱ γυναῖκες κάτω εἰσί
+  translations:
+    en: The women are downstairs.
+- id: s.cv09.12
+  node: grc.cv09.upstairs
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγὼ μὲν ἄνω εἰμί, σὺ δὲ κάτω.
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}, {surface: σὺ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      reverse: |-
+        ἐγὼ μὲν ἄνω εἰμί σὺ δὲ κάτω
+        ἐγὼ μὲν ἄνω εἰμί σὺ δὲ κάτω εἶ
+        ἄνω μὲν ἐγώ εἰμι σὺ δὲ κάτω
+  translations:
+    en: (I am|I'm) upstairs, (and|but) you (are |)downstairs.
+- id: s.cv09.13
+  node: grc.cv09.upstairs
+  forms:
+    grc-Grek/polytonic:
+      text: τὰ ἄνω καὶ τὰ κάτω.
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      reverse: τὰ ἄνω καὶ τὰ κάτω
+  translations:
+    en: (The upstairs|Upstairs) and (the downstairs|downstairs).
+- id: s.cv09.14
+  node: grc.cv09.upstairs
+  forms:
+    grc-Grek/polytonic:
+      text: τὰ ἄνω ἴσα ἐστὶ τοῖς κάτω.
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἴσα, lexemes: [{lexeme: isos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ῐ̓́σᾰ}}, {surface: ἐστὶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ̀}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.pl}], readings: {attic: τοῖς}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      reverse: |-
+        τὰ ἄνω ἴσα ἐστὶ τοῖς κάτω
+        τὰ ἄνω τοῖς κάτω ἴσα ἐστί[ν]
+        ἴσα ἐστὶ τὰ ἄνω τοῖς κάτω
+  translations:
+    en: The upstairs (is|are) (the same as|equal to|like) the downstairs.
+- id: s.cv09.15
+  node: grc.cv09.the-rooms
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ γυναικωνῖτις.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γυναικωνῖτις, lexemes: [{lexeme: gynaikonitis, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γῠναικωνῖτῐς}}]
+      reverse: ἡ γυναικωνῖτις
+  translations:
+    en: The women's (rooms|quarters).
+- id: s.cv09.16
+  node: grc.cv09.the-rooms
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἀνδρωνῖτις.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἀνδρωνῖτις, lexemes: [{lexeme: andronitis, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓νδρωνῖτῐς}}]
+      reverse: ἡ ἀνδρωνῖτις
+  translations:
+    en: The men's (rooms|quarters).
+- id: s.cv09.17
+  node: grc.cv09.the-rooms
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῇ γυναικωνίτιδι.
+      tokens: [{surface: ἐν, lexeme: en, n: 1, head: 3, rel: case, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: γυναικωνίτιδι, lexemes: [{lexeme: gynaikonitis, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: γῠναικωνῑ́τῐδῐ}}]
+      reverse: ἐν τῇ γυναικωνίτιδι
+  translations:
+    en: In the women's (rooms|quarters).
+- id: s.cv09.18
+  node: grc.cv09.the-rooms
+  forms:
+    grc-Grek/polytonic:
+      text: κατὰ τὴν γυναικωνῖτιν.
+      tokens: [{surface: κατὰ, lexeme: kata, n: 1, head: 3, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: γυναικωνῖτιν, lexemes: [{lexeme: gynaikonitis, base: true, n: 3}, {lexeme: acc.sg}], readings: {attic: γῠναικωνῖτῐν}}]
+      reverse: κατὰ τὴν γυναικωνῖτιν
+  translations:
+    en: (In|For) the women's (rooms|quarters).
+- id: s.cv09.19
+  node: grc.cv09.the-rooms
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ γυνὴ ἐν τῇ γυναικωνίτιδί ἐστιν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γυνὴ, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γῠνὴ}}, {surface: ἐν, lexeme: en, n: 3, head: 5, rel: case, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: γυναικωνίτιδί, lexemes: [{lexeme: gynaikonitis, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: γῠναικωνῑ́τῐδῐ́}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ἡ γυνὴ ἐν τῇ γυναικωνίτιδί ἐστιν
+        ἡ γυνή ἐστιν ἐν τῇ γυναικωνίτιδι
+        ἐν τῇ γυναικωνίτιδί ἐστιν ἡ γυνή
+        ἡ γυνὴ ἐν τῇ γυναικωνίτιδί ἐστι
+  translations:
+    en: The (woman|wife) is in the women's (rooms|quarters).
+- id: s.cv09.20
+  node: grc.cv09.the-rooms
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ φίλοι ἐν τῇ ἀνδρωνίτιδί εἰσιν.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: φίλοι, lexemes: [{lexeme: philos, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: φῐ́λοι}}, {surface: ἐν, lexeme: en, n: 3, head: 5, rel: case, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: ἀνδρωνίτιδί, lexemes: [{lexeme: andronitis, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: ᾰ̓νδρωνῑ́τῐδῐ́}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        οἱ φίλοι ἐν τῇ ἀνδρωνίτιδί εἰσιν
+        οἱ φίλοι εἰσὶν ἐν τῇ ἀνδρωνίτιδι
+        ἐν τῇ ἀνδρωνίτιδί εἰσιν οἱ φίλοι
+        οἱ φίλοι ἐν τῇ ἀνδρωνίτιδί εἰσι
+  translations:
+    en: The friends are in the men's (rooms|quarters).
+- id: s.cv09.21
+  node: grc.cv09.the-baby
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ παιδίον.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}]
+      reverse: τὸ παιδίον
+  translations:
+    en: The (baby|little child).
+- id: s.cv09.22
+  node: grc.cv09.the-baby
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγένετο.
+      tokens: [{surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}]
+      reverse: ἐγένετο
+  translations:
+    en: |-
+      (He|She|It) was born.
+      It happened
+- id: s.cv09.23
+  node: grc.cv09.the-baby
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ παιδίον ἐγένετο.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}]
+      reverse: |-
+        τὸ παιδίον ἐγένετο
+        ἐγένετο τὸ παιδίον
+  translations:
+    en: The baby was born.
+- id: s.cv09.24
+  node: grc.cv09.the-baby
+  forms:
+    grc-Grek/polytonic:
+      text: ἐπειδὴ τὸ παιδίον ἐγένετο ἡμῖν.
+      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 3}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}, {surface: ἡμῖν, lexemes: [{lexeme: hemeis, base: true}, {lexeme: dat}], readings: {attic: ἡμῖν}}]
+      reverse: ἐπειδὴ τὸ παιδίον ἐγένετο ἡμῖν
+  translations:
+    en: When (the|our) baby was born (to us|).
+- id: s.cv09.25
+  node: grc.cv09.the-baby
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ μήτηρ αὐτὸ θηλάζει.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: αὐτὸ}}, {surface: θηλάζει, lexemes: [{lexeme: thelazo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: θηλᾰ́ζει}}]
+      reverse: |-
+        ἡ μήτηρ αὐτὸ θηλάζει
+        ἡ μήτηρ θηλάζει αὐτό
+        θηλάζει αὐτὸ ἡ μήτηρ
+  translations:
+    en: The mother (is nursing|nurses|feeds) (it|the baby|him|her).
+- id: s.cv09.26
+  node: grc.cv09.the-baby
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ μήτηρ αὐτὸ ἐθήλαζεν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: αὐτὸ}}, {surface: ἐθήλαζεν, lexemes: [{lexeme: thelazo, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἐθήλᾰζεν}}]
+      reverse: |-
+        ἡ μήτηρ αὐτὸ ἐθήλαζεν
+        ἡ μήτηρ ἐθήλαζεν αὐτό
+        ἐθήλαζεν αὐτὸ ἡ μήτηρ
+        ἡ μήτηρ αὐτὸ ἐθήλαζε
+  translations:
+    en: (The|Its|Her|His) mother (nursed|was nursing|used to nurse|fed) (it|the baby|him|her).
+- id: s.cv09.27
+  node: grc.cv09.the-baby
+  forms:
+    grc-Grek/polytonic:
+      text: αὐτὸν ὁρῶ.
+      tokens: [{surface: αὐτὸν, lexemes: [{lexeme: autos, base: true}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: αὐτὸν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: |-
+        αὐτὸν ὁρῶ
+        ὁρῶ αὐτόν
+  translations:
+    en: I (see|can see) him.
+- id: s.cv09.28
+  node: grc.cv09.the-baby
+  forms:
+    grc-Grek/polytonic:
+      text: αὐτὴν ὁρῶ.
+      tokens: [{surface: αὐτὴν, lexemes: [{lexeme: autos, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: αὐτὴν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: |-
+        αὐτὴν ὁρῶ
+        ὁρῶ αὐτήν
+  translations:
+    en: I (see|can see) her.
+- id: s.cv09.29
+  node: grc.cv09.i-lived
+  forms:
+    grc-Grek/polytonic:
+      text: διῃτώμην.
+      tokens: [{surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}]
+      reverse: διῃτώμην
+  translations:
+    en: I (lived|was living|used to live).
+- id: s.cv09.30
+  node: grc.cv09.i-lived
+  forms:
+    grc-Grek/polytonic:
+      text: ἄνω διῃτώμην.
+      tokens: [{surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}]
+      reverse: |-
+        ἄνω διῃτώμην
+        διῃτώμην ἄνω
+  translations:
+    en: I (lived|was living|used to live) upstairs.
+- id: s.cv09.31
+  node: grc.cv09.i-lived
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγὼ μὲν ἄνω διῃτώμην, αἱ δὲ γυναῖκες κάτω.
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}, {surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 5, head: 7, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 7}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      reverse: |-
+        ἐγὼ μὲν ἄνω διῃτώμην αἱ δὲ γυναῖκες κάτω
+        ἄνω μὲν ἐγὼ διῃτώμην αἱ δὲ γυναῖκες κάτω
+  translations:
+    en: I (lived|was living) upstairs, (and|but|while) the women (lived |)downstairs.
+- id: s.cv09.32
+  node: grc.cv09.i-lived
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῷ ἄστει διῃτώμην.
+      tokens: [{surface: ἐν, lexeme: en, n: 1, head: 3, rel: case, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: neut}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: ἄστει, lexemes: [{lexeme: astu, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: ᾰ̓́στει}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}]
+      reverse: |-
+        ἐν τῷ ἄστει διῃτώμην
+        διῃτώμην ἐν τῷ ἄστει
+  translations:
+    en: I (lived|was living|used to live) in (the city|the town|town).
+stories:
+- id: grc.story.cv09.my-little-house
+  node: grc.cv09.story
+  provenance:
+    author: text:perseus
+    status: draft
+  license: LicenseRef-PublicDomain
+  source:
+    work: "Lysias, On the Murder of Eratosthenes"
+    edition: "W. R. M. Lamb, Lysias (Loeb, 1930), as the Perseus Digital Library has it"
+    passage: "1.9"
+    url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0540/tlg001"
+  title:
+    en: My little house (Lysias 1.9)
+  characters:
+  - id: euphiletos
+    name:
+      grc-Grek/polytonic: Εὐφίλητος
+  steps:
+  - line:
+      speaker: euphiletos
+      ask: complete
+      gap: lexeme:oikidion
+      distractors:
+      - lexeme:oros
+      - lexeme:teknon
+      forms:
+        grc-Grek/polytonic:
+          text: οἰκίδιον ἔστι μοι διπλοῦν,
+          tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}, {surface: διπλοῦν, lexemes: [{lexeme: diplous, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: δῐπλοῦν}}]
+      translations:
+        en: I have a little house on two floors,
+  - line:
+      speaker: euphiletos
+      forms:
+        grc-Grek/polytonic:
+          text: ἴσα ἔχον τὰ ἄνω τοῖς κάτω κατὰ τὴν γυναικωνῖτιν καὶ κατὰ τὴν ἀνδρωνῖτιν.
+          tokens: [{surface: ἴσα, lexemes: [{lexeme: isos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ῐ̓́σᾰ}}, {surface: ἔχον, lexemes: [{lexeme: echo, base: true}, {lexeme: ptcp}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ἔχον}}, {surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.pl}], readings: {attic: τοῖς}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: κατὰ, lexeme: kata, n: 7, head: 9, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: γυναικωνῖτιν, lexemes: [{lexeme: gynaikonitis, base: true, n: 9}, {lexeme: acc.sg}], readings: {attic: γῠναικωνῖτῐν}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: κατὰ, lexeme: kata, n: 11, head: 13, rel: case, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀνδρωνῖτιν, lexemes: [{lexeme: andronitis, base: true, n: 13}, {lexeme: acc.sg}], readings: {attic: ᾰ̓νδρωνῖτῐν}}]
+      translations:
+        en: the upstairs the same as the downstairs, for the women's rooms and for the men's.
+  - choose:
+      prompt:
+        en: What is the speaker's house like?
+      options:
+      - en: Small, on two floors
+      - en: A large farm
+      - en: A tent
+      answer: 0
+  - line:
+      speaker: euphiletos
+      ask: arrange
+      forms:
+        grc-Grek/polytonic:
+          text: ἐπειδὴ δὲ τὸ παιδίον ἐγένετο ἡμῖν,
+          tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true, n: 4}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἐγένετο, lexemes: [{lexeme: gignomai, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: ἐγένετο}}, {surface: ἡμῖν, lexemes: [{lexeme: hemeis, base: true}, {lexeme: dat}], readings: {attic: ἡμῖν}}]
+      translations:
+        en: When our baby was born,
+  - line:
+      speaker: euphiletos
+      forms:
+        grc-Grek/polytonic:
+          text: ἡ μήτηρ αὐτὸ ἐθήλαζεν·
+          tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: αὐτὸ, lexemes: [{lexeme: autos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: αὐτὸ}}, {surface: ἐθήλαζεν, lexemes: [{lexeme: thelazo, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἐθήλᾰζεν}}]
+      translations:
+        en: its mother nursed it;
+  - line:
+      speaker: euphiletos
+      forms:
+        grc-Grek/polytonic:
+          text: ἐγὼ μὲν ἄνω διῃτώμην, αἱ δὲ γυναῖκες κάτω.
+          tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf}, {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}, {surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 5, head: 7, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 7}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
+      translations:
+        en: I lived upstairs, and the women downstairs.
+  - choose:
+      prompt:
+        en: Where did the women live after the baby was born?
+      options:
+      - en: Downstairs
+      - en: Upstairs
+      - en: In another house
+      answer: 0
+scenarios:
+- id: grc.cv09.a-new-house
+  after: grc.cv09.i-lived
+  title:
+    en: A house to rent
+  setting:
+    en: 'An Athenian street, about 400 BCE: you are looking for a house to rent, and a man is standing at the door of a small two-storey house.'
+  character:
+    en: The owner of the house, a polite, careful Athenian, who speaks only Attic Greek.
+  goal:
+    en: Ask him whether the house has two floors, where the women's rooms are, and tell him who lives with you.

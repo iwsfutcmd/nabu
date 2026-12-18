@@ -1,0 +1,564 @@
+# The closed-first track's vocabulary phase (ADR 0162; docs/rules/grc-closed.md): the main track's u06-not-one-woman's
+# lessons and story, ids renamed, each node introducing only what the track has not met by then. Written
+# by the track's generator (library: nabu/notes/grc/closed-first, cv.py) from the main track's unit.
+# Ancient Greek (grc), unit 6: Not one woman is here (Aristophanes, Lysistrata 5-8).
+# Women and neighbours; being here (πάρειμι); no one (οὐδείς, οὐδεμία); my (ἐμός); this one here (ὅδε);
+# "don't!" (μή and the imperative); ready, said by a woman and by a man.
+# The passage is Hall and Geldart's text of Aristophanes (public domain), as the Perseus Digital Library has it;
+# the rest was drafted by an LLM (provenance llm:…, status draft) and awaits a reviewer.
+id: cv06
+title:
+  en: Not one woman is here
+cefr: A2
+nodes:
+- {id: grc.cv06.women, kind: lesson, introduces: ['lexeme:gyne', 'lexeme:pareimi']}
+- {id: grc.cv06.my-neighbour, kind: lesson, introduces: ['lexeme:kometis']}
+- {id: grc.cv06.she-comes-out, kind: lesson, introduces: ['lexeme:exerchomai', 'lexeme:kalonike', 'lexeme:lysistrate']}
+- {id: grc.cv06.dont-scowl, kind: lesson, introduces: ['lexeme:skythropazo', 'lexeme:syntaratto']}
+- {id: grc.cv06.ready, kind: lesson, introduces: ['lexeme:hetoimos']}
+- {id: grc.cv06.story, kind: story}
+sentences:
+- id: s.cv06.1
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ γυνή.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γυνή, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γῠνή}}]
+      reverse: ἡ γυνή
+  translations:
+    en: The (woman|wife).
+- id: s.cv06.2
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: αἱ γυναῖκες.
+      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}]
+      reverse: αἱ γυναῖκες
+  translations:
+    en: The (women|wives).
+- id: s.cv06.3
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: γυνὴ πάρεστιν.
+      tokens: [{surface: γυνὴ, lexemes: [{lexeme: gyne, base: true}, {lexeme: nom.sg}], readings: {attic: γῠνὴ}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πᾰ́ρεστῐν}}]
+      reverse: |-
+        γυνὴ πάρεστιν
+        πάρεστι[ν] γυνή
+        γυνὴ πάρεστι
+  translations:
+    en: A woman is (here|present).
+- id: s.cv06.4
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: οὐδεμία γυνὴ πάρεστιν.
+      tokens: [{surface: οὐδεμία, lexemes: [{lexeme: oudeis, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: οὐδεμῐ́ᾰ}}, {surface: γυνὴ, lexemes: [{lexeme: gyne, base: true}, {lexeme: nom.sg}], readings: {attic: γῠνὴ}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πᾰ́ρεστῐν}}]
+      reverse: |-
+        οὐδεμία γυνὴ πάρεστιν
+        οὐδεμία πάρεστι[ν] γυνή
+        πάρεστι[ν] οὐδεμία γυνή
+        γυνὴ οὐδεμία πάρεστι[ν]
+        οὐδεμία γυνὴ πάρεστι
+  translations:
+    en: (No woman is|Not one woman is|Not a single woman is) (here|present).
+- id: s.cv06.5
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: οὐδεὶς πάρεστιν.
+      tokens: [{surface: οὐδεὶς, lexemes: [{lexeme: oudeis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὐδεὶς}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πᾰ́ρεστῐν}}]
+      reverse: |-
+        οὐδεὶς πάρεστιν
+        πάρεστι[ν] οὐδείς
+        οὐδεὶς πάρεστι
+  translations:
+    en: (No one|Nobody) is (here|present).
+- id: s.cv06.6
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: ἐνταῦθα πάρειμι.
+      tokens: [{surface: ἐνταῦθα, lexeme: entautha, readings: {attic: ἐνταῦθᾰ}}, {surface: πάρειμι, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πᾰ́ρειμῐ}}]
+      reverse: |-
+        ἐνταῦθα πάρειμι
+        πάρειμι ἐνταῦθα
+        πάρειμι
+  translations:
+    en: (I am|I'm) here.
+- id: s.cv06.7
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: ποῦ εἰσιν αἱ γυναῖκες;
+      tokens: [{surface: ποῦ, lexeme: pou, readings: {attic: ποῦ}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}, {surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 4}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}]
+      reverse: |-
+        ποῦ εἰσιν αἱ γυναῖκες
+        ποῦ αἱ γυναῖκές εἰσι[ν]
+        ποῦ εἰσι αἱ γυναῖκες
+  translations:
+    en: Where are the (women|wives)?
+- id: s.cv06.8
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: αἱ γυναῖκες οὐ πάρεισιν.
+      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: πάρεισιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πᾰ́ρεισῐν}}]
+      reverse: |-
+        αἱ γυναῖκες οὐ πάρεισιν
+        οὐ πάρεισι[ν] αἱ γυναῖκες
+        αἱ γυναῖκες οὐ πάρεισι
+  translations:
+    en: The (women|wives) are not (here|present).
+- id: s.cv06.9
+  node: grc.cv06.women
+  forms:
+    grc-Grek/polytonic:
+      text: πάρει, ὦ Ξανθίππη;
+      tokens: [{surface: πάρει, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πᾰ́ρει}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
+      reverse: |-
+        πάρει ὦ Ξανθίππη
+        πάρει Ξανθίππη
+        [ὦ] Ξανθίππη πάρει
+  translations:
+    en: Are you (here|there), Xanthippe?
+- id: s.cv06.10
+  node: grc.cv06.my-neighbour
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἐμὴ μήτηρ.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἐμὴ, lexemes: [{lexeme: emos, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἐμὴ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}]
+      reverse: |-
+        ἡ ἐμὴ μήτηρ
+        ἡ μήτηρ ἡ ἐμή
+  translations:
+    en: My mother.
+- id: s.cv06.11
+  node: grc.cv06.my-neighbour
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἐμὸς πατήρ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἐμὸς, lexemes: [{lexeme: emos, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ἐμὸς}}, {surface: πατήρ, lexemes: [{lexeme: pater, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: πᾰτήρ}}]
+      reverse: |-
+        ὁ ἐμὸς πατήρ
+        ὁ πατὴρ ὁ ἐμός
+  translations:
+    en: My father.
+- id: s.cv06.12
+  node: grc.cv06.my-neighbour
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ κωμῆτις.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: κωμῆτις, lexemes: [{lexeme: kometis, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: κωμῆτῐς}}]
+      reverse: ἡ κωμῆτις
+  translations:
+    en: The (neighbour|neighbor).
+- id: s.cv06.13
+  node: grc.cv06.my-neighbour
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἐμὴ κωμῆτις.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἐμὴ, lexemes: [{lexeme: emos, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἐμὴ}}, {surface: κωμῆτις, lexemes: [{lexeme: kometis, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: κωμῆτῐς}}]
+      reverse: |-
+        ἡ ἐμὴ κωμῆτις
+        ἡ κωμῆτις ἡ ἐμή
+  translations:
+    en: My (neighbour|neighbor).
+- id: s.cv06.14
+  node: grc.cv06.my-neighbour
+  forms:
+    grc-Grek/polytonic:
+      text: ἥδε ἡ γυνή.
+      tokens: [{surface: ἥδε, lexemes: [{lexeme: hode, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἥδε}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γυνή, lexemes: [{lexeme: gyne, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: γῠνή}}]
+      reverse: |-
+        ἥδε ἡ γυνή
+        ἡ γυνὴ ἥδε
+  translations:
+    en: This woman (here|).
+- id: s.cv06.15
+  node: grc.cv06.my-neighbour
+  forms:
+    grc-Grek/polytonic:
+      text: πλὴν τῆς κωμήτιδος.
+      tokens: [{surface: πλὴν, lexeme: plen, n: 1, head: 3, rel: case, readings: {attic: πλὴν}}, {surface: τῆς, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: gen.sg}], readings: {attic: τῆς}}, {surface: κωμήτιδος, lexemes: [{lexeme: kometis, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: κωμήτῐδος}}]
+      reverse: πλὴν τῆς κωμήτιδος
+  translations:
+    en: Except (the|my) (neighbour|neighbor).
+- id: s.cv06.16
+  node: grc.cv06.my-neighbour
+  forms:
+    grc-Grek/polytonic:
+      text: οὐδεμία πάρεστιν πλὴν τῆς ἐμῆς κωμήτιδος.
+      tokens: [{surface: οὐδεμία, lexemes: [{lexeme: oudeis, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: οὐδεμῐ́ᾰ}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πᾰ́ρεστῐν}}, {surface: πλὴν, lexeme: plen, n: 3, head: 6, rel: case, readings: {attic: πλὴν}}, {surface: τῆς, lexemes: [{lexeme: ho, base: true, n: 4, head: 6, rel: det}, {lexeme: fem}, {lexeme: gen.sg}], readings: {attic: τῆς}}, {surface: ἐμῆς, lexemes: [{lexeme: emos, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: gen.sg}], readings: {attic: ἐμῆς}}, {surface: κωμήτιδος, lexemes: [{lexeme: kometis, base: true, n: 6}, {lexeme: gen.sg}], readings: {attic: κωμήτῐδος}}]
+      reverse: |-
+        οὐδεμία πάρεστιν πλὴν τῆς ἐμῆς κωμήτιδος
+        πλὴν τῆς ἐμῆς κωμήτιδος οὐδεμία πάρεστι[ν]
+        οὐδεμία πάρεστι πλὴν τῆς ἐμῆς κωμήτιδος
+  translations:
+    en: (No woman is|Not one woman is) here except my (neighbour|neighbor).
+- id: s.cv06.17
+  node: grc.cv06.she-comes-out
+  forms:
+    grc-Grek/polytonic:
+      text: ἐξέρχομαι.
+      tokens: [{surface: ἐξέρχομαι, lexemes: [{lexeme: exerchomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἐξέρχομαι}}]
+      reverse: ἐξέρχομαι
+  translations:
+    en: (I am|I'm) (coming|going) out.
+- id: s.cv06.18
+  node: grc.cv06.she-comes-out
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ γυνὴ ἐξέρχεται.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γυνὴ, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γῠνὴ}}, {surface: ἐξέρχεται, lexemes: [{lexeme: exerchomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐξέρχεται}}]
+      reverse: |-
+        ἡ γυνὴ ἐξέρχεται
+        ἐξέρχεται ἡ γυνή
+  translations:
+    en: The (woman|wife) is (coming|going) out.
+- id: s.cv06.19
+  node: grc.cv06.she-comes-out
+  forms:
+    grc-Grek/polytonic:
+      text: ἥδε ἐξέρχεται.
+      tokens: [{surface: ἥδε, lexemes: [{lexeme: hode, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἥδε}}, {surface: ἐξέρχεται, lexemes: [{lexeme: exerchomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐξέρχεται}}]
+      reverse: |-
+        ἥδε ἐξέρχεται
+        ἐξέρχεται ἥδε
+  translations:
+    en: |-
+      Here she comes (out|).
+      (She|This woman) is coming out
+- id: s.cv06.20
+  node: grc.cv06.she-comes-out
+  forms:
+    grc-Grek/polytonic:
+      text: Καλονίκη.
+      tokens: [{surface: Καλονίκη, lexemes: [{lexeme: kalonike, base: true}, {lexeme: nom.sg}], readings: {attic: Κᾰλονῑ́κη}}]
+      reverse: Καλονίκη
+  translations:
+    en: Calonice.
+- id: s.cv06.21
+  node: grc.cv06.she-comes-out
+  forms:
+    grc-Grek/polytonic:
+      text: χαῖρε, ὦ Καλονίκη.
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Καλονίκη, lexemes: [{lexeme: kalonike, base: true}, {lexeme: voc.sg}], readings: {attic: Κᾰλονῑ́κη}}]
+      reverse: |-
+        χαῖρε ὦ Καλονίκη
+        χαῖρε Καλονίκη
+        [ὦ] Καλονίκη χαῖρε
+  translations:
+    en: (Hello|Hi|Greetings|Good day|Good morning|Goodbye|Farewell), Calonice!
+- id: s.cv06.22
+  node: grc.cv06.she-comes-out
+  forms:
+    grc-Grek/polytonic:
+      text: χαῖρε, ὦ Λυσιστράτη.
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Λυσιστράτη, lexemes: [{lexeme: lysistrate, base: true}, {lexeme: voc.sg}], readings: {attic: Λῡσῐστρᾰ́τη}}]
+      reverse: |-
+        χαῖρε ὦ Λυσιστράτη
+        χαῖρε Λυσιστράτη
+        [ὦ] Λυσιστράτη χαῖρε
+  translations:
+    en: (Hello|Hi|Greetings|Good day|Good morning|Goodbye|Farewell), Lysistrata!
+- id: s.cv06.23
+  node: grc.cv06.she-comes-out
+  forms:
+    grc-Grek/polytonic:
+      text: καὶ σύ γε, ὦ Λυσιστράτη.
+      tokens: [{surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ́}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Λυσιστράτη, lexemes: [{lexeme: lysistrate, base: true}, {lexeme: voc.sg}], readings: {attic: Λῡσῐστρᾰ́τη}}]
+      reverse: |-
+        καὶ σύ γε ὦ Λυσιστράτη
+        καὶ σύ γε Λυσιστράτη
+        καὶ σύ [ὦ] Λυσιστράτη
+  translations:
+    en: (And you too|You too|And to you|Same to you|Hello to you too), Lysistrata.
+- id: s.cv06.24
+  node: grc.cv06.she-comes-out
+  forms:
+    grc-Grek/polytonic:
+      text: ἐκ τῆς οἰκίας ἐξέρχεται ἡ Καλονίκη.
+      tokens: [{surface: ἐκ, lexeme: ek, n: 1, head: 3, rel: case, readings: {attic: ἐκ}}, {surface: τῆς, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: gen.sg}], readings: {attic: τῆς}}, {surface: οἰκίας, lexemes: [{lexeme: oikia, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: οἰκῐ́ᾱς}}, {surface: ἐξέρχεται, lexemes: [{lexeme: exerchomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐξέρχεται}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: Καλονίκη, lexemes: [{lexeme: kalonike, base: true, n: 6}, {lexeme: nom.sg}], readings: {attic: Κᾰλονῑ́κη}}]
+      reverse: |-
+        ἐκ τῆς οἰκίας ἐξέρχεται ἡ Καλονίκη
+        ἡ Καλονίκη ἐξέρχεται ἐκ τῆς οἰκίας
+        [ἡ] Καλονίκη ἐκ τῆς οἰκίας ἐξέρχεται
+        ἐξέρχεται ἐκ τῆς οἰκίας [ἡ] Καλονίκη
+        ἐξέρχεται [ἡ] Καλονίκη ἐκ τῆς οἰκίας
+        ἐκ τῆς οἰκίας [ἡ] Καλονίκη ἐξέρχεται
+        ἐκ τῆς οἰκίας ἐξέρχεται Καλονίκη
+  translations:
+    en: Calonice is (coming|going) out of the house.
+- id: s.cv06.25
+  node: grc.cv06.dont-scowl
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ σκυθρώπαζε.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: σκυθρώπαζε, lexemes: [{lexeme: skythropazo, base: true}, {lexeme: imp.2sg}], readings: {attic: σκῠθρώπᾰζε}}]
+      reverse: μὴ σκυθρώπαζε
+  translations:
+    en: (Don't|Do not) (scowl|frown|look so sullen|look so gloomy)!
+- id: s.cv06.26
+  node: grc.cv06.dont-scowl
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ σκυθρωπάζετε.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: σκυθρωπάζετε, lexemes: [{lexeme: skythropazo, base: true}, {lexeme: imp.2pl}], readings: {attic: σκῠθρωπᾰ́ζετε}}]
+      reverse: μὴ σκυθρωπάζετε
+  translations:
+    en: (Don't|Do not) (scowl|frown|look so sullen|look so gloomy)!
+- id: s.cv06.27
+  node: grc.cv06.dont-scowl
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί σκυθρωπάζεις;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: σκυθρωπάζεις, lexemes: [{lexeme: skythropazo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: σκῠθρωπᾰ́ζεις}}]
+      reverse: τί σκυθρωπάζεις
+  translations:
+    en: Why are you (scowling|frowning|looking so sullen|looking so gloomy)?
+- id: s.cv06.28
+  node: grc.cv06.dont-scowl
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί συντετάραξαι;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: συντετάραξαι, lexemes: [{lexeme: syntaratto, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: σῠντετᾰ́ρᾰξαι}}]
+      reverse: τί συντετάραξαι
+  translations:
+    en: (Why are you so upset|Why are you upset|What has upset you|What's upset you|Why are you troubled)?
+- id: s.cv06.29
+  node: grc.cv06.dont-scowl
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ σκυθρώπαζε, ὦ τέκνον.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: σκυθρώπαζε, lexemes: [{lexeme: skythropazo, base: true}, {lexeme: imp.2sg}], readings: {attic: σκῠθρώπᾰζε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true}, {lexeme: dir.sg}], readings: {attic: τέκνον}}]
+      reverse: |-
+        μὴ σκυθρώπαζε ὦ τέκνον
+        [ὦ] τέκνον μὴ σκυ^θρώπαζε
+        μὴ σκυ^θρώπαζε τέκνον
+  translations:
+    en: (Don't|Do not) (scowl|frown|look so sullen|look so gloomy), (child|my child|dear)!
+- id: s.cv06.30
+  node: grc.cv06.dont-scowl
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ περιμένετε.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: περιμένετε, lexemes: [{lexeme: perimeno, base: true}, {lexeme: imp.2pl}], readings: {attic: περῐμένετε}}]
+      reverse: μὴ περιμένετε
+  translations:
+    en: (Don't|Do not) wait!
+- id: s.cv06.31
+  node: grc.cv06.dont-scowl
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ λέγε.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
+      reverse: μὴ λέγε
+  translations:
+    en: (Don't|Do not) (say it|say that|speak|talk)!
+- id: s.cv06.32
+  node: grc.cv06.ready
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἑτοίμη εἰμί.
+      tokens: [{surface: ἑτοίμη, lexemes: [{lexeme: hetoimos, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἑτοίμη}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      reverse: |-
+        ἑτοίμη εἰμί
+        εἰμὶ ἑτοίμη
+        ἐγὼ ἑτοίμη εἰμί
+  translations:
+    en: (I am|I'm) ready.
+- id: s.cv06.33
+  node: grc.cv06.ready
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἕτοιμός εἰμι.
+      tokens: [{surface: ἕτοιμός, lexemes: [{lexeme: hetoimos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ἕτοιμός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+      reverse: |-
+        ἕτοιμός εἰμι
+        εἰμὶ ἕτοιμος
+        ἐγὼ ἕτοιμός εἰμι
+  translations:
+    en: (I am|I'm) ready.
+- id: s.cv06.34
+  node: grc.cv06.ready
+  tags:
+  - {persons: {addressee: f}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἑτοίμη εἶ;
+      tokens: [{surface: ἑτοίμη, lexemes: [{lexeme: hetoimos, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἑτοίμη}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: |-
+        ἑτοίμη εἶ
+        ἆρα ἑτοίμη εἶ
+        σὺ ἑτοίμη εἶ
+  translations:
+    en: Are you ready?
+- id: s.cv06.35
+  node: grc.cv06.ready
+  tags:
+  - {persons: {addressee: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἕτοιμος εἶ;
+      tokens: [{surface: ἕτοιμος, lexemes: [{lexeme: hetoimos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ἕτοιμος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: |-
+        ἕτοιμος εἶ
+        ἆρα ἕτοιμος εἶ
+        σὺ ἕτοιμος εἶ
+  translations:
+    en: Are you ready?
+- id: s.cv06.36
+  node: grc.cv06.ready
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἕτοιμαί ἐσμεν.
+      tokens: [{surface: ἕτοιμαί, lexemes: [{lexeme: hetoimos, base: true}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: ἕτοιμαί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      reverse: |-
+        ἕτοιμαί ἐσμεν
+        ἐσμὲν ἕτοιμαι
+        ἡμεῖς ἕτοιμαί ἐσμεν
+  translations:
+    en: We are ready.
+- id: s.cv06.37
+  node: grc.cv06.ready
+  forms:
+    grc-Grek/polytonic:
+      text: αἱ γυναῖκες ἕτοιμαί εἰσιν.
+      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: γυναῖκες, lexemes: [{lexeme: gyne, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: γῠναῖκες}}, {surface: ἕτοιμαί, lexemes: [{lexeme: hetoimos, base: true, n: 3, head: 2, rel: amod}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: ἕτοιμαί}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        αἱ γυναῖκες ἕτοιμαί εἰσιν
+        ἕτοιμαί εἰσι[ν] αἱ γυναῖκες
+        αἱ γυναῖκες ἕτοιμαί εἰσι
+  translations:
+    en: The (women|wives) are ready.
+- id: s.cv06.38
+  node: grc.cv06.ready
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἕτοιμοί ἐστε;
+      tokens: [{surface: ἕτοιμοί, lexemes: [{lexeme: hetoimos, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: ἕτοιμοί}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
+      reverse: |-
+        ἕτοιμοί ἐστε
+        ἕτοιμαί ἐστε
+        ἆρα ἕτοιμοί ἐστε
+        ἆρα ἕτοιμαί ἐστε
+        ὑμεῖς ἕτοιμοί ἐστε
+        ὑμεῖς ἕτοιμαί ἐστε
+  translations:
+    en: Are you ready?
+stories:
+- id: grc.story.cv06.not-one-woman
+  node: grc.cv06.story
+  provenance:
+    author: text:perseus
+    status: draft
+  license: LicenseRef-PublicDomain
+  source:
+    work: "Aristophanes, Lysistrata"
+    edition: "F. W. Hall and W. M. Geldart, Aristophanis Comoediae II (Oxford, 1907), as the Perseus Digital Library has it"
+    passage: "5–8"
+    url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0019/tlg007"
+  title:
+    en: Not one woman is here (Aristophanes, Lysistrata 5-8)
+  characters:
+  - id: lysistrate
+    name:
+      grc-Grek/polytonic: Λυσιστράτη
+  - id: kalonike
+    name:
+      grc-Grek/polytonic: Καλονίκη
+  steps:
+  - line:
+      speaker: lysistrate
+      ask: complete
+      gap: lexeme:gyne
+      distractors:
+      - lexeme:glotta
+      - lexeme:nyx
+      forms:
+        grc-Grek/polytonic:
+          text: νῦν δ’ οὐδεμία πάρεστιν ἐνταυθοῖ γυνή·
+          tokens: [{surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: δ’, lexeme: de, readings: {attic: δ’}}, {surface: οὐδεμία, lexemes: [{lexeme: oudeis, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: οὐδεμῐ́ᾰ}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πᾰ́ρεστῐν}}, {surface: ἐνταυθοῖ, lexeme: entautha, readings: {attic: ἐνταυθοῖ}}, {surface: γυνή, lexemes: [{lexeme: gyne, base: true}, {lexeme: nom.sg}], readings: {attic: γῠνή}}]
+      translations:
+        en: “But now there is not one woman here,
+  - line:
+      speaker: lysistrate
+      forms:
+        grc-Grek/polytonic:
+          text: πλὴν ἥ γ’ ἐμὴ κωμῆτις ἥδ’ ἐξέρχεται.
+          tokens: [{surface: πλὴν, lexeme: plen, n: 1, head: 5, rel: case, readings: {attic: πλὴν}}, {surface: ἥ, lexemes: [{lexeme: ho, base: true, n: 2, head: 5, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἥ}}, {surface: γ’, lexeme: ge, readings: {attic: γ’}}, {surface: ἐμὴ, lexemes: [{lexeme: emos, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἐμὴ}}, {surface: κωμῆτις, lexemes: [{lexeme: kometis, base: true, n: 5}, {lexeme: nom.sg}], readings: {attic: κωμῆτῐς}}, {surface: ἥδ’, lexemes: [{lexeme: hode, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἥδ’}}, {surface: ἐξέρχεται, lexemes: [{lexeme: exerchomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐξέρχεται}}]
+      translations:
+        en: 'except my neighbour: here she comes out.'
+  - choose:
+      prompt:
+        en: Who has come to Lysistrata's meeting?
+      options:
+      - en: No one, except her neighbour
+      - en: All the women of Athens
+      - en: Her mother
+      answer: 0
+  - line:
+      speaker: lysistrate
+      forms:
+        grc-Grek/polytonic:
+          text: χαῖρ’ ὦ Καλονίκη.
+          tokens: [{surface: χαῖρ’, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρ’}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Καλονίκη, lexemes: [{lexeme: kalonike, base: true}, {lexeme: voc.sg}], readings: {attic: Κᾰλονῑ́κη}}]
+      translations:
+        en: Hello, Calonice.”
+  - line:
+      speaker: kalonike
+      ask: arrange
+      forms:
+        grc-Grek/polytonic:
+          text: καὶ σύ γ’ ὦ Λυσιστράτη.
+          tokens: [{surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ́}}, {surface: γ’, lexeme: ge, readings: {attic: γ’}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Λυσιστράτη, lexemes: [{lexeme: lysistrate, base: true}, {lexeme: voc.sg}], readings: {attic: Λῡσῐστρᾰ́τη}}]
+      translations:
+        en: “Hello to you too, Lysistrata.
+  - line:
+      speaker: kalonike
+      forms:
+        grc-Grek/polytonic:
+          text: τί συντετάραξαι; μὴ σκυθρώπαζ’ ὦ τέκνον.
+          tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: συντετάραξαι, lexemes: [{lexeme: syntaratto, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: σῠντετᾰ́ρᾰξαι}}, {surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: σκυθρώπαζ’, lexemes: [{lexeme: skythropazo, base: true}, {lexeme: imp.2sg}], readings: {attic: σκῠθρώπᾰζ’}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true}, {lexeme: dir.sg}], readings: {attic: τέκνον}}]
+      translations:
+        en: What has upset you? Don't scowl, child.”
+  - choose:
+      prompt:
+        en: How does Lysistrata look?
+      options:
+      - en: Upset and scowling
+      - en: Happy
+      - en: Sleepy
+      answer: 0
+scenarios:
+- id: grc.cv06.at-the-meeting
+  after: grc.cv06.ready
+  title:
+    en: The women's meeting
+  setting:
+    en: 'Athens, 411 BCE, early morning in a street below the Acropolis: Lysistrata has called the women of Greece to a meeting, and almost no one has come.'
+  character:
+    en: Calonice, Lysistrata's neighbour, warm and teasing, who speaks only Attic Greek.
+  goal:
+    en: Greet her, ask her where the other women are, and tell her that you are ready.

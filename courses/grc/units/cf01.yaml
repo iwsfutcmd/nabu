@@ -1,0 +1,451 @@
+# Ancient Greek (grc), the closed-first track (ADR 0162), unit 1: ναί and οὔ, ὦ with a name called, καί;
+# εἰμί in the present with every person and the personal pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς (CGCG 7.1, 12.36), τίς,
+# ἆρα; the nominative and the vocative. Hosts: Σωκράτης, Κρίτων, Ξανθίππη, χαίρω, σοφός. docs/rules/grc-closed.md.
+# Written by the track's generator (library: nabu/notes/grc/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits a reviewer.
+id: cf01
+title:
+  en: 'Ναί, οὔ: I am, you are'
+cefr: A1
+nodes:
+- {id: grc.cf01.hello, kind: lesson, introduces: ['lexeme:nai', 'lexeme:ou', 'lexeme:chairo', 'lexeme:imp.2sg', 'lexeme:sokrates', 'lexeme:nom.sg', 'lexeme:o', 'lexeme:voc.sg', 'lexeme:kai', 'lexeme:kriton',
+    'lexeme:imp.2pl', 'lexeme:xanthippe']}
+- {id: grc.cf01.i-am, kind: lesson, introduces: ['lexeme:eimi', 'lexeme:pres', 'lexeme:1sg', 'lexeme:ego', 'lexeme:nom', 'lexeme:sy', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:tis', 'lexeme:masc', 'lexeme:ara']}
+- {id: grc.cf01.we-are, kind: lesson, introduces: ['lexeme:sophos', 'lexeme:nom.pl', 'lexeme:1pl', 'lexeme:hemeis', 'lexeme:hymeis', 'lexeme:2pl', 'lexeme:3pl', 'lexeme:fem']}
+sentences:
+- id: s.cf01.1
+  node: grc.cf01.hello
+  forms:
+    grc-Grek/polytonic:
+      text: ναί.
+      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}]
+      reverse: ναί
+  translations:
+    en: Yes.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.2
+  node: grc.cf01.hello
+  forms:
+    grc-Grek/polytonic:
+      text: οὔ.
+      tokens: [{surface: οὔ, lexeme: ou, readings: {attic: οὔ}}]
+      reverse: οὔ
+  translations:
+    en: No.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.3
+  node: grc.cf01.hello
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: χαῖρε.
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}]
+      reverse: χαῖρε
+  translations:
+    en: (Hello|Hi|Greetings|Good day|Good morning|Goodbye|Farewell)!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.4
+  node: grc.cf01.hello
+  forms:
+    grc-Grek/polytonic:
+      text: Σωκράτης.
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}]
+      reverse: Σωκράτης
+  translations:
+    en: Socrates.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.5
+  node: grc.cf01.hello
+  forms:
+    grc-Grek/polytonic:
+      text: ὦ Σώκρατες.
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates, base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}]
+      reverse: |-
+        ὦ Σώκρατες
+        Σώκρατες
+  translations:
+    en: (Socrates|O Socrates)!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.6
+  node: grc.cf01.hello
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: χαῖρε, ὦ Σώκρατες.
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates,
+              base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}]
+      reverse: |-
+        χαῖρε ὦ Σώκρατες
+        χαῖρε Σώκρατες
+        [ὦ] Σώκρατες χαῖρε
+  translations:
+    en: (Hello|Hi|Greetings|Good day|Good morning|Goodbye|Farewell), Socrates!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.7
+  node: grc.cf01.hello
+  forms:
+    grc-Grek/polytonic:
+      text: Σωκράτης καὶ Κρίτων.
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexemes: [
+            {lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
+      reverse: |-
+        Σωκράτης καὶ Κρίτων
+        Κρίτων καὶ Σωκράτης
+  translations:
+    en: Socrates and Crito.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.8
+  node: grc.cf01.hello
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: χαίρετε, ὦ Σώκρατες καὶ Κρίτων.
+      tokens: [{surface: χαίρετε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2pl}], readings: {attic: χαίρετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{
+              lexeme: sokrates, base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true},
+            {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
+      reverse: |-
+        χαίρετε ὦ Σώκρατες καὶ Κρίτων
+        χαίρετε Σώκρατες καὶ Κρίτων
+        [ὦ] Σώκρατες καὶ Κρίτων χαίρετε
+  translations:
+    en: (Hello|Hi|Greetings|Good day|Good morning|Goodbye|Farewell), Socrates and Crito!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.9
+  node: grc.cf01.hello
+  forms:
+    grc-Grek/polytonic:
+      text: Ξανθίππη καὶ Κρίτων.
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexemes: [
+            {lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
+      reverse: |-
+        Ξανθίππη καὶ Κρίτων
+        Κρίτων καὶ Ξανθίππη
+  translations:
+    en: Xanthippe and Crito.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.10
+  node: grc.cf01.i-am
+  forms:
+    grc-Grek/polytonic:
+      text: Σωκράτης εἰμί.
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}],
+          readings: {attic: εἰμῐ́}}]
+      reverse: |-
+        Σωκράτης εἰμί
+        εἰμὶ Σωκράτης
+  translations:
+    en: |-
+      I am Socrates.
+      I'm Socrates.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.11
+  node: grc.cf01.i-am
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγώ εἰμι Κρίτων.
+      tokens: [{surface: ἐγώ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγώ}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {
+            attic: εἰμῐ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
+      reverse: |-
+        ἐγώ εἰμι Κρίτων
+        ἐγὼ Κρίτων εἰμί
+        Κρίτων εἰμὶ ἐγώ
+        εἰμι Κρίτων
+  translations:
+    en: |-
+      I am Crito.
+      I'm Crito.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.12
+  node: grc.cf01.i-am
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: σὺ εἶ Σωκράτης.
+      tokens: [{surface: σὺ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {
+            attic: εἶ}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}]
+      reverse: |-
+        σὺ εἶ Σωκράτης
+        σὺ Σωκράτης εἶ
+        Σωκράτης εἶ σύ
+        εἶ Σωκράτης
+  translations:
+    en: |-
+      You are Socrates.
+      You're Socrates.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.13
+  node: grc.cf01.i-am
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: Σωκράτης εἶ;
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}],
+          readings: {attic: εἶ}}]
+      reverse: |-
+        Σωκράτης εἶ
+        εἶ Σωκράτης
+  translations:
+    en: Are you Socrates?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.14
+  node: grc.cf01.i-am
+  forms:
+    grc-Grek/polytonic:
+      text: ναί, Σωκράτης εἰμί.
+      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἰμί, lexemes: [
+            {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      reverse: |-
+        ναί Σωκράτης εἰμί
+        ναί εἰμι Σωκράτης
+  translations:
+    en: |-
+      Yes, I am Socrates.
+      Yes, I'm Socrates.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.15
+  node: grc.cf01.i-am
+  forms:
+    grc-Grek/polytonic:
+      text: οὐ Κρίτων εἰμί.
+      tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: εἰμί, lexemes: [{lexeme: eimi,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      reverse: |-
+        οὐ Κρίτων εἰμί
+        οὔκ εἰμι Κρίτων
+  translations:
+    en: |-
+      I am not Crito.
+      I'm not Crito.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.16
+  node: grc.cf01.i-am
+  forms:
+    grc-Grek/polytonic:
+      text: Κρίτων ἐστίν.
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}],
+          readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        Κρίτων ἐστίν
+        Κρίτων ἐστί
+        ἔστι Κρίτων
+        ἔστιν Κρίτων
+  translations:
+    en: (It is|It's|That is|That's|This is|He is|He's) Crito.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.17
+  node: grc.cf01.i-am
+  forms:
+    grc-Grek/polytonic:
+      text: τίς ἐστιν;
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}],
+          readings: {attic: ἐστῐν}}]
+      reverse: |-
+        τίς ἐστιν
+        τίς ἐστι
+  translations:
+    en: |-
+      Who is (it|he|that|this)?
+      Who's (that|this)?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.18
+  node: grc.cf01.i-am
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τίς εἶ σύ;
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}],
+          readings: {attic: εἶ}}, {surface: σύ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ́}}]
+      reverse: |-
+        τίς εἶ σύ
+        σὺ τίς εἶ
+        τίς σὺ εἶ
+        τίς εἶ
+  translations:
+    en: Who are you?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.19
+  node: grc.cf01.i-am
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἆρα σὺ Κρίτων εἶ;
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: σὺ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: Κρίτων, lexemes: [{lexeme: kriton,
+              base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: |-
+        ἆρα σὺ Κρίτων εἶ
+        ἆρα Κρίτων εἶ σύ
+        ἆρα σὺ εἶ Κρίτων
+        ἆρα Κρίτων εἶ
+  translations:
+    en: Are you Crito?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.20
+  node: grc.cf01.we-are
+  forms:
+    grc-Grek/polytonic:
+      text: Σωκράτης σοφός ἐστιν.
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {
+              lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        Σωκράτης σοφός ἐστιν
+        Σωκράτης σοφός ἐστι
+        σοφός ἐστι Σωκράτης
+        σοφός ἐστιν Σωκράτης
+        Σωκράτης ἐστὶ σοφός
+        Σωκράτης ἐστὶν σοφός
+  translations:
+    en: Socrates is wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.21
+  node: grc.cf01.we-are
+  forms:
+    grc-Grek/polytonic:
+      text: σοφοί ἐσμεν.
+      tokens: [{surface: σοφοί, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: σοφοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      reverse: σοφοί ἐσμεν
+  translations:
+    en: |-
+      We are wise.
+      We're wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.22
+  node: grc.cf01.we-are
+  forms:
+    grc-Grek/polytonic:
+      text: ἡμεῖς σοφοί ἐσμεν.
+      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.pl}],
+          readings: {attic: σοφοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      reverse: |-
+        ἡμεῖς σοφοί ἐσμεν
+        σοφοί ἐσμεν ἡμεῖς
+        σοφοί ἐσμεν
+  translations:
+    en: |-
+      We are wise.
+      We're wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.23
+  node: grc.cf01.we-are
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: ὑμεῖς σοφοί ἐστε.
+      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.pl}],
+          readings: {attic: σοφοί}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
+      reverse: |-
+        ὑμεῖς σοφοί ἐστε
+        σοφοί ἐστε ὑμεῖς
+        σοφοί ἐστε
+  translations:
+    en: |-
+      You are wise.
+      You're wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.24
+  node: grc.cf01.we-are
+  forms:
+    grc-Grek/polytonic:
+      text: Σωκράτης καὶ Κρίτων σοφοί εἰσιν.
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexemes: [
+            {lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: σοφοί}},
+        {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        Σωκράτης καὶ Κρίτων σοφοί εἰσιν
+        Σωκράτης καὶ Κρίτων σοφοί εἰσι
+        Κρίτων καὶ Σωκράτης σοφοί εἰσιν
+        Κρίτων καὶ Σωκράτης σοφοί εἰσι
+  translations:
+    en: Socrates and Crito are wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.25
+  node: grc.cf01.we-are
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἆρα σοφὸς εἶ, ὦ Κρίτων;
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ, lexemes: [
+            {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {
+              lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
+      reverse: |-
+        ἆρα σοφὸς εἶ ὦ Κρίτων
+        ἆρα σοφὸς εἶ Κρίτων
+  translations:
+    en: Are you wise, Crito?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf01.26
+  node: grc.cf01.we-are
+  forms:
+    grc-Grek/polytonic:
+      text: Ξανθίππη σοφή ἐστιν.
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: σοφή, lexemes: [{lexeme: sophos, base: true}, {lexeme: fem}, {lexeme: nom.sg}],
+          readings: {attic: σοφή}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        Ξανθίππη σοφή ἐστιν
+        Ξανθίππη σοφή ἐστι
+        σοφή ἐστι Ξανθίππη
+        σοφή ἐστιν Ξανθίππη
+  translations:
+    en: Xanthippe is wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft

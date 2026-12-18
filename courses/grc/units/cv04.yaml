@@ -1,0 +1,599 @@
+# The closed-first track's vocabulary phase (ADR 0162; docs/rules/grc-closed.md): the main track's u04-does-he-speak-greek's
+# lessons and story, ids renamed, each node introducing only what the track has not met by then. Written
+# by the track's generator (library: nabu/notes/grc/closed-first, cv.py) from the main track's unit.
+# Ancient Greek (grc), unit 4: Does he speak Greek? (Plato, Meno 82b).
+# Greeks and foreigners; speaking, hearing, learning; the present plural (we, you, they) and ἡμεῖς, ὑμεῖς; yes-or-no
+# questions with ἆρα; πάνυ γε; a command, πρόσελθε.
+# The passage is Burnet's text of Plato (public domain), as the Perseus Digital Library has it; the rest was drafted
+# by an LLM (provenance llm:…, status draft) and awaits a reviewer.
+id: cv04
+title:
+  en: Does he speak Greek?
+cefr: A1
+nodes:
+- {id: grc.cv04.come-here, kind: lesson, introduces: ['lexeme:proserchomai', 'lexeme:menon']}
+- {id: grc.cv04.a-greek, kind: lesson, introduces: ['lexeme:hellen', 'lexeme:hellenizo', 'lexeme:athenaios', 'lexeme:barbaros']}
+- {id: grc.cv04.we-speak-greek, kind: lesson, introduces: ['lexeme:glotta']}
+- {id: grc.cv04.hear-and-learn, kind: lesson, introduces: ['lexeme:manthano', 'lexeme:grapho']}
+- {id: grc.cv04.born-in-the-house, kind: lesson, introduces: ['lexeme:oikogenes']}
+- {id: grc.cv04.story, kind: story}
+sentences:
+- id: s.cv04.1
+  node: grc.cv04.come-here
+  forms:
+    grc-Grek/polytonic:
+      text: πάνυ γε.
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
+      reverse: πάνυ γε
+  translations:
+    en: (Certainly|Yes, certainly|Of course|Yes, indeed|Very much so).
+- id: s.cv04.2
+  node: grc.cv04.come-here
+  forms:
+    grc-Grek/polytonic:
+      text: δεῦρο.
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}]
+      reverse: δεῦρο
+  translations:
+    en: (Over here|This way|Here|Come here)!
+- id: s.cv04.3
+  node: grc.cv04.come-here
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: δεῦρο πρόσελθε.
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
+      reverse: |-
+        δεῦρο πρόσελθε
+        πρόσελθε δεῦρο
+  translations:
+    en: (come here|come over here|come this way)!
+- id: s.cv04.4
+  node: grc.cv04.come-here
+  forms:
+    grc-Grek/polytonic:
+      text: πρόσελθε, ὦ παῖ.
+      tokens: [{surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖ, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: voc.sg}], readings: {attic: παῖ}}]
+      reverse: |-
+        πρόσελθε ὦ παῖ
+        [ὦ] παῖ πρόσελθε
+        πρόσελθε παῖ
+  translations:
+    en: (Come here|Come over here|Come closer), (boy|child|my boy)!
+- id: s.cv04.5
+  node: grc.cv04.come-here
+  forms:
+    grc-Grek/polytonic:
+      text: ὦ Μένων, δεῦρο πρόσελθε.
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Μένων, lexemes: [{lexeme: menon, base: true}, {lexeme: voc.sg}], readings: {attic: Μένων}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
+      reverse: |-
+        ὦ Μένων δεῦρο πρόσελθε
+        δεῦρο πρόσελθε [ὦ] Μένων
+        Μένων δεῦρο πρόσελθε
+        [ὦ] Μένων πρόσελθε δεῦρο
+        πρόσελθε δεῦρο [ὦ] Μένων
+  translations:
+    en: Meno, (come here|come over here|come this way)!
+- id: s.cv04.6
+  node: grc.cv04.come-here
+  forms:
+    grc-Grek/polytonic:
+      text: δεῦρο πρόσελθε, ὦ Ξανθίππη.
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
+      reverse: |-
+        δεῦρο πρόσελθε ὦ Ξανθίππη
+        [ὦ] Ξανθίππη δεῦρο πρόσελθε
+        δεῦρο πρόσελθε Ξανθίππη
+        πρόσελθε δεῦρο [ὦ] Ξανθίππη
+  translations:
+    en: (Come here|come over here|come this way), Xanthippe!
+- id: s.cv04.7
+  node: grc.cv04.come-here
+  forms:
+    grc-Grek/polytonic:
+      text: χαίρετε, ὦ παῖδες.
+      tokens: [{surface: χαίρετε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2pl}], readings: {attic: χαίρετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}]
+      reverse: |-
+        χαίρετε ὦ παῖδες
+        χαίρετε παῖδες
+        [ὦ] παῖδες χαίρετε
+  translations:
+    en: (Hello|Hi|Greetings|Good day|Good morning|Goodbye|Farewell), (children|boys)!
+- id: s.cv04.8
+  node: grc.cv04.a-greek
+  forms:
+    grc-Grek/polytonic:
+      text: Ἕλλην εἰμί.
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      reverse: |-
+        Ἕλλην εἰμί
+        εἰμὶ Ἕλλην
+        ἐγὼ Ἕλλην εἰμί
+        Ἕλλην ἐγώ εἰμι
+  translations:
+    en: (I am|I'm) (a Greek|Greek).
+- id: s.cv04.9
+  node: grc.cv04.a-greek
+  tags:
+  - {persons: {addressee: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: Ἕλλην εἶ;
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: |-
+        Ἕλλην εἶ
+        σὺ Ἕλλην εἶ
+        Ἕλλην εἶ σύ
+        ἆρα Ἕλλην εἶ
+  translations:
+    en: Are you (a Greek|Greek)?
+- id: s.cv04.10
+  node: grc.cv04.a-greek
+  forms:
+    grc-Grek/polytonic:
+      text: ἑλληνίζω.
+      tokens: [{surface: ἑλληνίζω, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἑλληνῐ́ζω}}]
+      reverse: ἑλληνίζω
+  translations:
+    en: I (speak|can speak) Greek.
+- id: s.cv04.11
+  node: grc.cv04.a-greek
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἑλληνίζεις;
+      tokens: [{surface: ἑλληνίζεις, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ἑλληνῐ́ζεις}}]
+      reverse: |-
+        ἑλληνίζεις
+        ἆρα ἑλληνίζεις
+        σὺ ἑλληνίζεις
+        ἑλληνίζεις σύ
+  translations:
+    en: (Do you speak|Can you speak) Greek?
+- id: s.cv04.12
+  node: grc.cv04.a-greek
+  forms:
+    grc-Grek/polytonic:
+      text: Ἕλλην μέν ἐστι καὶ ἑλληνίζει;
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἑλληνῐ́ζει}}]
+      reverse: |-
+        Ἕλλην μέν ἐστι καὶ ἑλληνίζει
+        Ἕλλην ἐστὶ[ν] καὶ ἑλληνίζει
+        ἆρα Ἕλλην ἐστὶ[ν] καὶ ἑλληνίζει
+  translations:
+    en: Is he (a Greek|Greek), and does he speak Greek?
+- id: s.cv04.13
+  node: grc.cv04.a-greek
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: Ἀθηναῖος εἰμί.
+      tokens: [{surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      reverse: |-
+        Ἀθηναῖος εἰμί
+        εἰμὶ Ἀθηναῖος
+        ἐγὼ Ἀθηναῖός εἰμι
+        Ἀθηναῖος ἐγώ εἰμι
+  translations:
+    en: (I am|I'm) (an Athenian|Athenian|from Athens).
+- id: s.cv04.14
+  node: grc.cv04.a-greek
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    grc-Grek/polytonic:
+      text: Ἀθηναία εἰμί.
+      tokens: [{surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      reverse: |-
+        Ἀθηναία εἰμί
+        εἰμὶ Ἀθηναία
+        ἐγὼ Ἀθηναία εἰμί
+        Ἀθηναία ἐγώ εἰμι
+  translations:
+    en: (I am|I'm) (an Athenian|Athenian|from Athens).
+- id: s.cv04.15
+  node: grc.cv04.a-greek
+  tags:
+  - {persons: {addressee: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἆρα βάρβαρος εἶ;
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: |-
+        ἆρα βάρβαρος εἶ
+        βάρβαρος εἶ
+        ἆρα σὺ βάρβαρος εἶ
+        σὺ βάρβαρος εἶ
+        ἆρα βάρβαρος εἶ σύ
+  translations:
+    en: Are you (a foreigner|a barbarian|not Greek|a non-Greek)?
+- id: s.cv04.16
+  node: grc.cv04.a-greek
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: οὐκ εἰμὶ βάρβαρος.
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰμὶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ̀}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}]
+      reverse: |-
+        οὐκ εἰμὶ βάρβαρος
+        βάρβαρος οὐκ εἰμί
+        ἐγὼ οὐκ εἰμὶ βάρβαρος
+  translations:
+    en: (I am not|I'm not) (a foreigner|a barbarian|a non-Greek).
+- id: s.cv04.17
+  node: grc.cv04.a-greek
+  tags:
+  - {persons: {addressee: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἆρα Ἀθηναῖος εἶ;
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: |-
+        ἆρα Ἀθηναῖος εἶ
+        Ἀθηναῖος εἶ
+        σὺ Ἀθηναῖος εἶ
+        ἆρα σὺ Ἀθηναῖος εἶ
+  translations:
+    en: Are you (an Athenian|Athenian|from Athens)?
+- id: s.cv04.18
+  node: grc.cv04.a-greek
+  tags:
+  - {persons: {addressee: f}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἆρα Ἀθηναία εἶ;
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: |-
+        ἆρα Ἀθηναία εἶ
+        Ἀθηναία εἶ
+        σὺ Ἀθηναία εἶ
+        ἆρα σὺ Ἀθηναία εἶ
+  translations:
+    en: Are you (an Athenian|Athenian|from Athens)?
+- id: s.cv04.19
+  node: grc.cv04.a-greek
+  forms:
+    grc-Grek/polytonic:
+      text: Κρίτων Ἀθηναῖός ἐστιν.
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: Ἀθηναῖός, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        Κρίτων Ἀθηναῖός ἐστιν
+        ὁ Κρίτων Ἀθηναῖός ἐστι[ν]
+        Ἀθηναῖός ἐστι[ν] [ὁ] Κρίτων
+        Κρίτων Ἀθηναῖός ἐστι
+  translations:
+    en: Crito is (an Athenian|Athenian|from Athens).
+- id: s.cv04.20
+  node: grc.cv04.we-speak-greek
+  forms:
+    grc-Grek/polytonic:
+      text: ἡμεῖς ἑλληνίζομεν.
+      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: ἑλληνίζομεν, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἑλληνῐ́ζομεν}}]
+      reverse: |-
+        ἡμεῖς ἑλληνίζομεν
+        ἑλληνίζομεν
+        ἑλληνίζομεν ἡμεῖς
+  translations:
+    en: We speak Greek.
+- id: s.cv04.21
+  node: grc.cv04.we-speak-greek
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: ὑμεῖς ἑλληνίζετε;
+      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: ἑλληνίζετε, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἑλληνῐ́ζετε}}]
+      reverse: |-
+        ὑμεῖς ἑλληνίζετε
+        ἑλληνίζετε
+        ἑλληνίζετε ὑμεῖς
+        ἆρα ἑλληνίζετε
+        ἆρα ὑμεῖς ἑλληνίζετε
+  translations:
+    en: (Do you speak|Can you speak) Greek?
+- id: s.cv04.22
+  node: grc.cv04.we-speak-greek
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί λέγεις;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+      reverse: |-
+        τί λέγεις
+        τί σὺ λέγεις
+        τί λέγεις σύ
+  translations:
+    en: (What are you saying|What do you mean|What do you say)?
+- id: s.cv04.23
+  node: grc.cv04.we-speak-greek
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί λέγετε;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: λέγετε, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: λέγετε}}]
+      reverse: |-
+        τί λέγετε
+        τί ὑμεῖς λέγετε
+        τί λέγετε ὑμεῖς
+  translations:
+    en: (What are you saying|What do you mean|What do you say)?
+- id: s.cv04.24
+  node: grc.cv04.we-speak-greek
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ Ἀθηναῖοι ἑλληνίζουσιν.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: Ἀθηναῖοι, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοι}}, {surface: ἑλληνίζουσιν, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ἑλληνῐ́ζουσῐν}}]
+      reverse: |-
+        οἱ Ἀθηναῖοι ἑλληνίζουσιν
+        ἑλληνίζουσι[ν] οἱ Ἀθηναῖοι
+        οἱ Ἀθηναῖοι ἑλληνίζουσι
+  translations:
+    en: The Athenians speak Greek.
+- id: s.cv04.25
+  node: grc.cv04.we-speak-greek
+  forms:
+    grc-Grek/polytonic:
+      text: ἡμεῖς Ἀθηναῖοί ἐσμεν.
+      tokens: [{surface: ἡμεῖς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: nom}], readings: {attic: ἡμεῖς}}, {surface: Ἀθηναῖοί, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      reverse: |-
+        ἡμεῖς Ἀθηναῖοί ἐσμεν
+        Ἀθηναῖοί ἐσμεν
+        ἐσμὲν Ἀθηναῖοι
+        ἡμεῖς ἐσμεν Ἀθηναῖοι
+  translations:
+    en: We are (Athenians|from Athens).
+- id: s.cv04.26
+  node: grc.cv04.we-speak-greek
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: ὑμεῖς Ἕλληνές ἐστε.
+      tokens: [{surface: ὑμεῖς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: nom}], readings: {attic: ῡ̔μεῖς}}, {surface: Ἕλληνές, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.pl}], readings: {attic: Ἕλληνές}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
+      reverse: |-
+        ὑμεῖς Ἕλληνές ἐστε
+        Ἕλληνές ἐστε
+        ἐστὲ Ἕλληνες
+        ὑμεῖς ἐστε Ἕλληνες
+  translations:
+    en: You are (Greeks|Greek).
+- id: s.cv04.27
+  node: grc.cv04.we-speak-greek
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ γλῶττα.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γλῶττα, lexemes: [{lexeme: glotta, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γλῶττᾰ}}]
+      reverse: ἡ γλῶττα
+  translations:
+    en: The (tongue|language).
+- id: s.cv04.28
+  node: grc.cv04.we-speak-greek
+  forms:
+    grc-Grek/polytonic:
+      text: τί λέγει ὁ παῖς;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 4}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
+      reverse: |-
+        τί λέγει ὁ παῖς
+        τί ὁ παῖς λέγει
+  translations:
+    en: What is the (boy|child) saying?
+- id: s.cv04.29
+  node: grc.cv04.hear-and-learn
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούω.
+      tokens: [{surface: ἀκούω, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ᾰ̓κούω}}]
+      reverse: ἀκούω
+  translations:
+    en: I (hear|am listening|'m listening).
+- id: s.cv04.30
+  node: grc.cv04.hear-and-learn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούεις;
+      tokens: [{surface: ἀκούεις, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ᾰ̓κούεις}}]
+      reverse: ἀκούεις
+  translations:
+    en: (Do you hear|Can you hear|Are you listening)?
+- id: s.cv04.31
+  node: grc.cv04.hear-and-learn
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούετε, ὦ παῖδες;
+      tokens: [{surface: ἀκούετε, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ᾰ̓κούετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}]
+      reverse: |-
+        ἀκούετε ὦ παῖδες
+        ἀκούετε παῖδες
+        [ὦ] παῖδες ἀκούετε
+  translations:
+    en: (Do you hear|Can you hear|Are you listening), (children|boys)?
+- id: s.cv04.32
+  node: grc.cv04.hear-and-learn
+  forms:
+    grc-Grek/polytonic:
+      text: μανθάνω.
+      tokens: [{surface: μανθάνω, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: μᾰνθᾰ́νω}}]
+      reverse: μανθάνω
+  translations:
+    en: I (understand|see|am learning).
+- id: s.cv04.33
+  node: grc.cv04.hear-and-learn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: μανθάνεις;
+      tokens: [{surface: μανθάνεις, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: μᾰνθᾰ́νεις}}]
+      reverse: μανθάνεις
+  translations:
+    en: (Do you understand|Do you see|Are you learning)?
+- id: s.cv04.34
+  node: grc.cv04.hear-and-learn
+  forms:
+    grc-Grek/polytonic:
+      text: οὐ μανθάνω.
+      tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: μανθάνω, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: μᾰνθᾰ́νω}}]
+      reverse: οὐ μανθάνω
+  translations:
+    en: (I do not|I don't) understand.
+- id: s.cv04.35
+  node: grc.cv04.hear-and-learn
+  forms:
+    grc-Grek/polytonic:
+      text: τὴν γλῶτταν μανθάνομεν.
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: γλῶτταν, lexemes: [{lexeme: glotta, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: γλῶττᾰν}}, {surface: μανθάνομεν, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: μᾰνθᾰ́νομεν}}]
+      reverse: |-
+        τὴν γλῶτταν μανθάνομεν
+        μανθάνομεν τὴν γλῶτταν
+  translations:
+    en: We are learning the language.
+- id: s.cv04.36
+  node: grc.cv04.hear-and-learn
+  forms:
+    grc-Grek/polytonic:
+      text: γράφω.
+      tokens: [{surface: γράφω, lexemes: [{lexeme: grapho, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: γρᾰ́φω}}]
+      reverse: γράφω
+  translations:
+    en: I (am writing|'m writing|write).
+- id: s.cv04.37
+  node: grc.cv04.hear-and-learn
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς γράφει.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: γράφει, lexemes: [{lexeme: grapho, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: γρᾰ́φει}}]
+      reverse: |-
+        ὁ παῖς γράφει
+        γράφει ὁ παῖς
+  translations:
+    en: The (boy|child) (is writing|writes).
+- id: s.cv04.38
+  node: grc.cv04.hear-and-learn
+  forms:
+    grc-Grek/polytonic:
+      text: σφόδρα γε.
+      tokens: [{surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
+      reverse: σφόδρα γε
+  translations:
+    en: (Very much so|Yes, very much|Very much indeed).
+- id: s.cv04.39
+  node: grc.cv04.born-in-the-house
+  forms:
+    grc-Grek/polytonic:
+      text: οἰκογενής ἐστιν.
+      tokens: [{surface: οἰκογενής, lexemes: [{lexeme: oikogenes, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οἰκογενής}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        οἰκογενής ἐστιν
+        οἰκογενής ἐστι
+        ἐστὶν οἰκογενής
+  translations:
+    en: He (was born in the house|was born in the household|is house-born).
+- id: s.cv04.40
+  node: grc.cv04.born-in-the-house
+  forms:
+    grc-Grek/polytonic:
+      text: πάνυ γε σφόδρα.
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}]
+      reverse: πάνυ γε σφόδρα
+  translations:
+    en: (Yes, very much so|Very much so|Very much indeed|Absolutely).
+- id: s.cv04.41
+  node: grc.cv04.born-in-the-house
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς Ἕλλην ἐστίν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        ὁ παῖς Ἕλλην ἐστίν
+        Ἕλλην ἐστὶ[ν] ὁ παῖς
+        ὁ παῖς Ἕλλην ἐστί
+  translations:
+    en: The (boy|child) is (a Greek|Greek).
+stories:
+- id: grc.story.cv04.a-greek-boy
+  node: grc.cv04.story
+  provenance:
+    author: text:perseus
+    status: draft
+  license: LicenseRef-PublicDomain
+  source:
+    work: "Plato, Meno"
+    edition: "John Burnet, Platonis Opera III (Oxford, 1903), as the Perseus Digital Library has it"
+    passage: "82b"
+    url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0059/tlg024"
+  title:
+    en: Does he speak Greek? (Plato, Meno 82b)
+  characters:
+  - id: socrates
+    name:
+      grc-Grek/polytonic: Σωκράτης
+  - id: menon
+    name:
+      grc-Grek/polytonic: Μένων
+  steps:
+  - line:
+      speaker: menon
+      forms:
+        grc-Grek/polytonic:
+          text: πάνυ γε. δεῦρο πρόσελθε.
+          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
+      translations:
+        en: “Certainly. Come here, you.”
+  - line:
+      speaker: socrates
+      ask: complete
+      gap: lexeme:hellenizo
+      asks: form
+      distractors:
+      - {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}
+      - {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}
+      forms:
+        grc-Grek/polytonic:
+          text: Ἕλλην μέν ἐστι καὶ ἑλληνίζει;
+          tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἑλληνῐ́ζει}}]
+      translations:
+        en: “He is Greek, and speaks Greek?”
+  - line:
+      speaker: menon
+      ask: arrange
+      forms:
+        grc-Grek/polytonic:
+          text: πάνυ γε σφόδρα, οἰκογενής γε.
+          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: οἰκογενής, lexemes: [{lexeme: oikogenes, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οἰκογενής}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
+      translations:
+        en: '“Very much so: he was born in my house.”'
+  - choose:
+      prompt:
+        en: What does Socrates want to know about the boy?
+      options:
+      - en: Whether he speaks Greek
+      - en: Whether he can write
+      - en: Where his father is
+      answer: 0
+  - choose:
+      prompt:
+        en: Why does the boy speak Greek well?
+      options:
+      - en: He was born in Meno's household
+      - en: He is an Athenian
+      - en: He learned it in the agora
+      answer: 0
+scenarios:
+- id: grc.cv04.in-the-agora
+  after: grc.cv04.hear-and-learn
+  title:
+    en: In the agora
+  setting:
+    en: The agora at midday, crowded and loud; a traveller who has just arrived in Athens is looking about him.
+  character:
+    en: A young traveller from Thessaly, friendly and talkative, who speaks only Attic Greek.
+  goal:
+    en: Ask him where he comes from and whether he speaks Greek, tell him that you are learning Greek, and ask whether he understands you.
