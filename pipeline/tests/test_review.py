@@ -9,13 +9,14 @@ import json
 import re
 import shutil
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 import yaml
 from typer.testing import CliRunner
 
 from nabu.cli import app
+from nabu.compiler.build import Compiled
 from nabu.corecli import CoreCli
 from nabu.review import (
     COMPOSED_REVIEW,
@@ -28,11 +29,19 @@ from nabu.review import (
     sentence_text,
     shown_of,
     story_text,
+    unit_files,
 )
 from nabu.review.cli import _reviewer_of  # pyright: ignore[reportPrivateUsage]
-from nabu.schema.models import BundleComposed, BundleSentence, BundleTag1, BundleUnit, SignOffs
+from nabu.schema.models import (
+    BundleComposed,
+    BundleSentence,
+    BundleTag1,
+    BundleUnit,
+    Provenance,
+    SignOffs,
+)
 
-from .conftest import compiled_course
+from .conftest import compiled_course, trimmed_copy
 
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLES = ROOT / "apps" / "web" / "public" / "bundles"
@@ -169,49 +178,185 @@ def _sentence_block(unit_file: str, sentence: str) -> str:
     return unit_file.split(f"\n- id: {sentence}\n", 1)[1].split("\n- id: ", 1)[0]
 
 
-def test_apply_signs_off_what_was_seen_and_skips_the_rest(
-    course: Path, tmp_path: Path, apc_compiled: list[BundleUnit]
-) -> None:
-    shown = shown_of(apc_compiled)
-    story = next(s.id for u in apc_compiled for s in u.stories or [])
-    signoffs = {
-        "course": "apc",
-        "signoffs": [
-            {
-                "item": "s.1",
-                "kind": "sentence",
-                "shown": shown[("sentence", "s.1")],
-                "at": "2026-11-06T23:30:00-05:00",
-            },
-            {
-                "item": story,
-                "kind": "story",
-                "shown": shown[("story", story)],
-                "at": "2026-11-06T10:00:00Z",
-            },
-            {
-                "item": "s.2",
-                "kind": "sentence",
-                "shown": fingerprint("not what s.2 says"),
-                "at": "2026-11-06T10:00:00Z",
-            },
-            {"item": "s.nope", "kind": "sentence", "shown": "0" * 64, "at": "2026-11-06T10:00:00Z"},
-        ],
-    }
-    file = tmp_path / "signoffs.json"
-    file.write_text(json.dumps(signoffs), encoding="utf-8")
-    intro = course / "units" / "intro.yaml"
-    before = intro.read_text(encoding="utf-8")
+#: Every course in courses/: sign-offs are edits to its own files, laid out its own way.
+COURSES = sorted(p.parent.name for p in (ROOT / "courses").glob("*/course.yaml"))
+#: A line a sign-off may take out of a unit file: a provenance written a key a line.
+PROVENANCE_LINE = re.compile(r"\s*(provenance|author|status|reviewedBy|reviewedAt):")
 
-    result = CliRunner().invoke(
-        app, ["review", "apply", str(course), str(file), "--reviewer", "human:ben"]
+
+def _signoffs(course: str, entries: list[tuple[str, str, str]]) -> SignOffs:
+    """Sign-offs of (kind, item, shown), all on 2026-11-06."""
+    return SignOffs.model_validate(
+        {
+            "course": course,
+            "signoffs": [
+                {"item": item, "kind": kind, "shown": shown, "at": "2026-11-06T10:00:00Z"}
+                for kind, item, shown in entries
+            ],
+        }
     )
-    assert result.exit_code == 0, result.output
-    assert "signed off 2, already reviewed 0, skipped 2" in result.output
-    assert "s.2: changed since it was signed off" in result.output
-    assert "s.nope: no sentence with this id" in result.output
 
-    after = intro.read_text(encoding="utf-8")
+
+#: libyaml where PyYAML has it: the test reads whole unit files, and pure-Python YAML is slow.
+LOADER: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+UNIT_ID = re.compile(r"^id: (\S+)$", re.MULTILINE)
+
+
+def _spread(files: list[Path]) -> list[Path]:
+    """The first, middle and last unit files `apply` edits: `apply` reads every file it is given
+    (pure-Python YAML), so the test signs off in a spread of them rather than in all."""
+    return sorted({files[0], files[len(files) // 2], files[-1]}, key=files.index)
+
+
+def _sample(compiled: Compiled, files: list[Path]) -> list[tuple[str, str]]:
+    """(kind, id) of a sample `apply` must sign off: the first sentence of each unit file given,
+    the first story among them and the course's first composed sentence of each kind."""
+    edited = {m.group(1) for f in files if (m := UNIT_ID.search(f.read_text(encoding="utf-8")))}
+    units = [u for u in compiled.units if u.id in edited]
+    sample = [("sentence", u.sentences[0].id) for u in units if u.sentences]
+    sample += [("story", s.id) for s in [s for u in units for s in u.stories or []][:1]]
+    composed = {c.swap.kind: c.id for u in reversed(compiled.units) for c in u.composed or []}
+    sample += [("composed", composed[k]) for k in sorted(composed)]
+    return sample
+
+
+def _items(doc: object) -> dict[str, dict[str, Any]]:
+    """Every mapping with an id in a unit file, by id (the unit, its sentences and stories)."""
+    found: dict[str, dict[str, Any]] = {}
+    if isinstance(doc, dict):
+        mapping = cast(dict[str, Any], doc)
+        if isinstance(mapping.get("id"), str):
+            found[mapping["id"]] = mapping
+        for value in mapping.values():
+            found |= _items(value)
+    elif isinstance(doc, list):
+        for value in cast(list[object], doc):
+            found |= _items(value)
+    return found
+
+
+@pytest.mark.parametrize("course", COURSES)
+def test_apply_signs_off_a_sample_of_every_course(core_cli: CoreCli, course: str) -> None:
+    """`apply` over each course as the repo has it: what was seen is signed off, by an edit that
+    adds a provenance and changes nothing else; what changed since, or is not there, is skipped;
+    what is already signed off is left as it is."""
+    _diags, compiled = compiled_course(core_cli, course)
+    assert compiled is not None
+    course_dir = ROOT / "courses" / course
+    files = _spread(unit_files(compiled.course, course_dir))
+    author = compiled.course.provenance.author if compiled.course.provenance else ""
+    shown = shown_of(compiled.units)
+    sample = _sample(compiled, files)
+    assert any(kind == "sentence" for kind, _ in sample), "nothing to sign off"
+    stale = next(
+        s.id for u in compiled.units for s in u.sentences if ("sentence", s.id) not in sample
+    )
+    entries = [(kind, item, shown[(kind, item)]) for kind, item in sample]
+    entries += [
+        ("sentence", stale, fingerprint("not what it says")),
+        ("sentence", "s.nope", "0" * 64),
+    ]
+    out = apply(_signoffs(course, entries), course_dir, files, compiled.units, author, "human:ben")
+
+    assert sorted([*out.signed, *out.already]) == sorted(item for _, item in sample)
+    assert {(s.item, s.reason) for s in out.skipped} == {
+        (stale, "changed since it was signed off: read it again"),
+        ("s.nope", "no sentence with this id in the course"),
+    }
+    signed = set(out.signed)
+    for path, after in out.files.items():
+        if path.name == COMPOSED_REVIEW:
+            review = load_composed_review(course_dir)
+            path_review = yaml.load(after, LOADER)
+            composed = {item for kind, item in sample if kind == "composed"}
+            assert {e["item"] for e in path_review["signoffs"]} >= composed
+            assert review is None or review.course == path_review["course"]
+            continue
+        before = path.read_text(encoding="utf-8")
+        # Only provenance lines go; the rest of the file is as it was, line for line.
+        removed = [line for line in before.splitlines() if line not in after.splitlines()]
+        assert all(PROVENANCE_LINE.match(line) for line in removed), (path, removed)
+        old_doc, new_doc = yaml.load(before, LOADER), yaml.load(after, LOADER)
+        old, new = _items(old_doc), _items(new_doc)
+        assert old.keys() == new.keys(), path
+        for item in signed & new.keys():
+            provenance = Provenance.model_validate(new[item].pop("provenance"))
+            own = cast(dict[str, Any], old[item].pop("provenance", None) or {})
+            assert (provenance.status, provenance.reviewedBy, provenance.reviewedAt) == (
+                "reviewed",
+                "human:ben",
+                "2026-11-06",
+            )
+            assert provenance.author == own.get("author", author), (path, item)
+        # With the signed items' provenance taken out of both, the file says what it said.
+        assert new_doc == old_doc, path
+
+    # Once signed off, the same file has nothing more to do.
+    def reviewed(x: Any) -> Any:
+        if x.id not in signed:  # already signed off, or not in the sample
+            return x
+        p = x.provenance or Provenance(author=author, status="draft")
+        return x.model_copy(update={"provenance": p.model_copy(update={"status": "reviewed"})})
+
+    units = [
+        u.model_copy(
+            update={
+                "sentences": [reviewed(s) for s in u.sentences],
+                **({"stories": [reviewed(s) for s in u.stories]} if u.stories else {}),
+            }
+        )
+        for u in compiled.units
+    ]
+    again = apply(
+        _signoffs(course, [e for e in entries if e[0] != "composed"]),
+        course_dir,
+        files,
+        units,
+        author,
+        "human:ben",
+    )
+    assert not again.signed and not again.files
+    composed = {item for kind, item in sample if kind == "composed"}
+    assert set(again.already) == (signed | set(out.already)) - composed
+
+
+def test_a_signoff_is_written_where_its_item_keeps_its_keys(core_cli: CoreCli) -> None:
+    # Dates are the day in UTC: s.1 was signed off at 23:30 in New York, the 7th in UTC.
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None
+    course_dir = ROOT / "courses" / "apc"
+    shown = shown_of(compiled.units)
+    story = next(s.id for u in compiled.units for s in u.stories or [])
+    signoffs = SignOffs.model_validate(
+        {
+            "course": "apc",
+            "signoffs": [
+                {
+                    "item": "s.1",
+                    "kind": "sentence",
+                    "shown": shown[("sentence", "s.1")],
+                    "at": "2026-11-06T23:30:00-05:00",
+                },
+                {
+                    "item": story,
+                    "kind": "story",
+                    "shown": shown[("story", story)],
+                    "at": "2026-11-06T10:00:00Z",
+                },
+                {
+                    "item": "s.2",
+                    "kind": "sentence",
+                    "shown": fingerprint("not what s.2 says"),
+                    "at": "2026-11-06T10:00:00Z",
+                },
+            ],
+        }
+    )
+    files = unit_files(compiled.course, course_dir)
+    author = compiled.course.provenance.author if compiled.course.provenance else ""
+    out = apply(signoffs, course_dir, files, compiled.units, author, "human:ben")
+    intro = course_dir / "units" / "intro.yaml"
+    before, after = intro.read_text(encoding="utf-8"), out.files[intro]
     # s.1 had no provenance: it gets one (the course's author) after its id, at its keys' column.
     assert (
         "- id: s.1\n  provenance: {author: 'llm:claude@6914f241714e', status: reviewed, "
@@ -222,20 +367,31 @@ def test_apply_signs_off_what_was_seen_and_skips_the_rest(
         "  provenance: {author: 'llm:claude@ec206a97f12b', status: reviewed, "
         "reviewedBy: 'human:ben', reviewedAt: '2026-11-06'}\n  characters:" in after
     )
-    # Everything else is as it was, line for line (only additions and the story's provenance).
-    removed = [line for line in before.splitlines() if line not in after.splitlines()]
-    assert all(re.match(r"\s*(provenance|author|status):", line) for line in removed), removed
-
-    # s.2 changed since it was signed off: it stays a draft (apply compiled the edited source again,
-    # with no errors, before it reported).
+    # s.2 changed since it was signed off: it stays a draft.
     s2 = _sentence_block(after, "s.2")
     assert s2 == _sentence_block(before, "s.2") and "provenance" not in s2
 
-    # Again: nothing more to do.
-    result = CliRunner().invoke(
-        app, ["review", "apply", str(course), str(file), "--reviewer", "human:ben"]
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="`nabu review apply` edits only the main track's unit files (review.unit_files): an "
+    "item of another track (ADR 0162) is skipped as not in the unit files. Awaiting the owner.",
+)
+def test_an_item_of_another_track_is_signed_off(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None
+    course_dir = ROOT / "courses" / "apc"
+    sentence = next(s for u in compiled.units if u.track is not None for s in u.sentences)
+    shown = shown_of(compiled.units)[("sentence", sentence.id)]
+    out = apply(
+        _signoffs("apc", [("sentence", sentence.id, shown)]),
+        course_dir,
+        unit_files(compiled.course, course_dir),
+        compiled.units,
+        "llm:x@y",
+        "human:ben",
     )
-    assert "signed off 0, already reviewed 2" in result.output
+    assert out.signed == [sentence.id], out.skipped
 
 
 def test_apply_wants_a_person(course: Path, tmp_path: Path) -> None:
@@ -265,10 +421,21 @@ def test_the_file_can_say_who_signed_off(course: Path, tmp_path: Path) -> None:
     assert CliRunner().invoke(app, ["review", "apply", str(course), str(nobody)]).exit_code == 2
 
 
-def test_the_admin_export_applies_each_reviewers_file(
-    course: Path, tmp_path: Path, apc_compiled: list[BundleUnit]
+@pytest.fixture
+def intro_only(core_cli: CoreCli, tmp_path: Path) -> Path:
+    """apc with its intro unit alone, compiled clean: the command compiles it, twice a file."""
+    return trimmed_copy("apc", tmp_path, ["units/intro.yaml"], audio=False, cli=core_cli)
+
+
+def test_the_command_applies_each_reviewers_file_and_compiles_the_result(
+    core_cli: CoreCli, intro_only: Path, tmp_path: Path
 ) -> None:
-    shown = shown_of(apc_compiled)
+    """`nabu review apply` end to end, on a course of one unit: each reviewer's file of an admin
+    export (another course's skipped), the source written, compiled again, and a second run with
+    nothing more to do."""
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None
+    shown = shown_of(compiled.units)
     one = {"item": "s.1", "kind": "sentence", "shown": shown[("sentence", "s.1")]}
     two = {"item": "s.2", "kind": "sentence", "shown": shown[("sentence", "s.2")]}
     export: dict[str, list[dict[str, Any]]] = {
@@ -288,13 +455,18 @@ def test_the_admin_export_applies_each_reviewers_file(
     }
     file = tmp_path / "export.json"
     file.write_text(json.dumps(export), encoding="utf-8")
-    result = CliRunner().invoke(app, ["review", "apply", str(course), str(file)])
+    result = CliRunner().invoke(app, ["review", "apply", str(intro_only), str(file)])
     assert result.exit_code == 0, result.output
     assert "apc (human:mei): signed off 1" in result.output
     assert "apc (human:wing): signed off 1" in result.output
-    intro = (course / "units" / "intro.yaml").read_text(encoding="utf-8")
+    intro = (intro_only / "units" / "intro.yaml").read_text(encoding="utf-8")
     assert "reviewedBy: 'human:mei', reviewedAt: '2026-11-06'" in intro
     assert "reviewedBy: 'human:wing', reviewedAt: '2026-11-05'" in intro
+    # Again: the command compiled what it wrote, and finds both signed off.
+    result = CliRunner().invoke(app, ["review", "apply", str(intro_only), str(file)])
+    assert result.exit_code == 0, result.output
+    assert "apc (human:mei): signed off 0, already reviewed 1" in result.output
+    assert "apc (human:wing): signed off 0, already reviewed 1" in result.output
 
 
 def _chg_composed(kind: str) -> BundleComposed:

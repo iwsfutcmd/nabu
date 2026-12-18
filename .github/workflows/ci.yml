@@ -104,6 +104,15 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 1
+      # Each course's compile (compiler/saved.py), for the pipeline job's tests alone: they read it
+      # instead of compiling every course again. Never part of the bundles the other jobs download.
+      - uses: actions/upload-artifact@v5
+        with:
+          name: compiled
+          path: pipeline/.compiled
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
 
   # The derived fonts (ADR 0151), for the jobs that build the UI in the Playwright image, which has no
   # Python: they download them, and the packages' font step finds them built (their sha256 pinned).
@@ -214,6 +223,11 @@ jobs:
         with:
           name: bundles
           path: apps/web/public/bundles
+      - name: Each course's compile (the bundles job's; tests read it instead of compiling again)
+        uses: actions/download-artifact@v5
+        with:
+          name: compiled
+          path: pipeline/.compiled
       - name: uv sync (all groups but speech, tts and omnivoice; committed audio needs no speech model)
         run: uv sync --frozen --all-groups --no-group speech --no-group tts --no-group omnivoice
         working-directory: pipeline
@@ -222,6 +236,9 @@ jobs:
         env:
           # Tests that need PyCantonese, hazm or PyICU fail instead of skipping.
           NABU_REQUIRE_TOOLS: "1"
+          # Nightly, every course is compiled here afresh rather than read from the bundles job's
+          # kept compiles: an input the digest leaves out (compiler/stamp.py) shows there.
+          NABU_FRESH_COMPILES: ${{ github.event_name == 'schedule' && '1' || '' }}
 
   deploy:
     name: Self-hosted instance (deploy/compose.yaml over HTTPS, smoke test)
