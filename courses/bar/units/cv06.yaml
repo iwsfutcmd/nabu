@@ -22,6 +22,8 @@ nodes:
   - lexeme:nohent
   - lexeme:plotz
   - lexeme:bar
+  - lexeme:betn
+  - lexeme:segnen
 - id: bar.cv06.fohrn
   kind: lesson
   introduces:
@@ -1037,6 +1039,103 @@ sentences:
         Wiaviel Euro hobts
   translations:
     en: How many euros do you have?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv06.128
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Mir betn in der Kirch.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: betn, lexemes: [{lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexeme: in}, {surface: der,
+          lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Kirch, lexemes: [{lexeme: kirch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
+      reverse: Mir betn in der Kirch
+  translations:
+    en: (We pray|We're praying|We are praying) in the church.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv06.129
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Di Leit betn.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Leit, lexemes: [{lexeme: leit, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: betn, lexemes: [
+            {lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: Di Leit betn
+  translations:
+    en: (The )?people (pray|are praying).
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv06.130
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: Mir segnen 's Brot.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: segnen, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: '''s', lexemes: [
+            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Mir segnen 's Brot
+  translations:
+    en: (We bless|We're blessing|We are blessing) the bread.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv06.131
+  node: bar.cv06.stodt
+  forms:
+    bar-Latn/moser:
+      text: I segn 's Essn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: segn, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: '''s', lexemes: [{lexeme: der,
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Essn, lexemes: [{lexeme: essn.noun, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I segn 's Essn
+  translations:
+    en: (I bless|I'm blessing|I am blessing) the (food|meal).
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv06.132
+  node: bar.cv06.findn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Opa betet.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: betet, lexemes: [
+            {lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Der Opa betet
+  translations:
+    en: (Grandpa|Granddad) (prays|is praying).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv06.133
+  node: bar.cv06.findn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Sie betet iatz.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: betet, lexemes: [{lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iatz, lexeme: iatz}]
+      reverse: Sie betet iatz
+  translations:
+    en: (She's praying|She is praying|She prays) now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv06.134
+  node: bar.cv06.findn
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Betets es?
+      tokens: [{surface: Betets, lexemes: [{lexeme: betn, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Betets es
+        Betets
+  translations:
+    en: (Are you praying|Do you pray)?
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft

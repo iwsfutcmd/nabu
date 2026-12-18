@@ -456,6 +456,34 @@ sentences:
         Yunior me dio muela por teléfono (dos horas|por dos horas|durante dos horas)
   translations:
     en: Yunior (talked my ear off|chatted my ear off|talked and talked) (for two hours on the phone|on the phone for two hours).
+- id: s.u23.37
+  node: es.u23.en-talla
+  forms:
+    es-Latn/standard:
+      text: Yo tengo dos exámenes mañana.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dos, lexeme: dos}, {surface: exámenes, lexemes: [{lexeme: examen,
+              surface: exámen, base: true}, {lexeme: pl, surface: es}]}, {surface: mañana, lexeme: mañana}]
+      reverse: |-
+        [Yo] tengo dos exámenes mañana
+        Mañana [yo] tengo dos exámenes
+  translations:
+    en: I have two (exams|tests) tomorrow.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u23.38
+  node: es.u23.en-talla
+  forms:
+    es-Latn/standard:
+      text: Los jóvenes trabajan mucho.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: jóvenes, lexemes: [{lexeme: joven, surface: jóven, base: true}, {lexeme: masc}, {lexeme: pl, surface: es}]},
+        {surface: trabajan, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: Los jóvenes trabajan mucho
+  translations:
+    en: (The young people|Young people) work (a lot|hard).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u23
   node: es.u23.story

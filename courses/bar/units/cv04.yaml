@@ -35,6 +35,8 @@ nodes:
   introduces:
   - lexeme:woschn
   - lexeme:maus
+  - lexeme:wischn
+  - lexeme:lossn
 sentences:
 - id: s.cv04.1
   node: bar.cv04.haus
@@ -303,14 +305,15 @@ sentences:
   node: bar.cv04.maus
   forms:
     bar-Latn/moser:
-      text: In der Kuchl sein Meis.
+      text: In der Kuchl isch a Maus.
       tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: dat}]},
-        {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Meis, lexemes: [{lexeme: maus, base: true}, {lexeme: pl}, {lexeme: nom}]}]
-      reverse: In der Kuchl sein Meis
+        {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Maus, lexemes: [{
+              lexeme: maus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      reverse: In der Kuchl isch a Maus
   translations:
-    en: There are mice in the kitchen.
+    en: There('s| is) a mouse in the kitchen.
   provenance:
-    author: llm:claude@bar-closed-first-v1
+    author: llm:claude@bar-hosts-v1
     status: draft
 - id: s.cv04.21
   node: bar.cv04.maus
@@ -446,6 +449,317 @@ sentences:
       reverse: Du hosch vier Zimmer
   translations:
     en: You have four rooms.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.49
+  node: bar.cv04.maus
+  forms:
+    bar-Latn/moser:
+      text: I wisch in Tisch.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: wisch, lexemes: [{lexeme: wischn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: I wisch in Tisch
+  translations:
+    en: (I wipe|I'm wiping|I am wiping) the table.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv04.50
+  node: bar.cv04.maus
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    bar-Latn/moser:
+      text: Wisch in Tisch!
+      tokens: [{surface: Wisch, lexemes: [{lexeme: wischn, base: true}, {lexeme: imp.sg}]}, {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Tisch, lexemes: [
+            {lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Wisch in Tisch
+  translations:
+    en: Wipe the table!
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv04.51
+  node: bar.cv04.maus
+  forms:
+    bar-Latn/moser:
+      text: I loss in Hund dahoam.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: loss, lexemes: [{lexeme: lossn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: dahoam, lexeme: dahoam}]
+      reverse: I loss in Hund dahoam
+  translations:
+    en: (I leave|I'm leaving|I am leaving) the dog at home.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv04.52
+  node: bar.cv04.maus
+  forms:
+    bar-Latn/moser:
+      text: Sie lossn in Hund dahoam.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie.pl, base: true}, {lexeme: nom}]}, {surface: lossn, lexemes: [{lexeme: lossn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: in, lexemes: [{
+              lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: dahoam, lexeme: dahoam}]
+      reverse: Sie lossn in Hund dahoam
+  translations:
+    en: (They leave|They're leaving|They are leaving) the dog at home.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.cv04.56
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Stubn sein obm.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Stubn, lexemes: [{lexeme: stube, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: obm, lexeme: obm}]
+      reverse: Di Stubn sein obm
+  translations:
+    en: The living rooms are upstairs.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.57
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Wo sein di Stubn?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]},
+        {surface: Stubn, lexemes: [{lexeme: stube, base: true}, {lexeme: pl}, {lexeme: nom}]}]
+      reverse: Wo sein di Stubn
+  translations:
+    en: Where are the living rooms?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.58
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm zwoa Stubn.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: zwoa, lexeme: zwoa},
+        {surface: Stubn, lexemes: [{lexeme: stube, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: Mir hobm zwoa Stubn
+  translations:
+    en: We have two living rooms.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.59
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Stubn sein schian.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Stubn, lexemes: [{lexeme: stube, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: schian, lexeme: schian}]
+      reverse: Di Stubn sein schian
+  translations:
+    en: The living rooms are (beautiful|lovely|nice).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.60
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Stubn sein untn.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Stubn, lexemes: [{lexeme: stube, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: untn, lexeme: untn}]
+      reverse: Di Stubn sein untn
+  translations:
+    en: The living rooms are downstairs.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.61
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I hon drei Stubn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drei, lexeme: drei}, {surface: Stubn,
+          lexemes: [{lexeme: stube, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I hon drei Stubn
+  translations:
+    en: I have three living rooms.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.63
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: In der Kuchl sein Meis.
+      tokens: [{surface: In, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: dat}]},
+        {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Meis, lexemes: [{lexeme: maus, base: true}, {lexeme: pl}, {lexeme: nom}]}]
+      reverse: In der Kuchl sein Meis
+  translations:
+    en: There are mice in the kitchen.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.65
+  node: bar.cv04.maus
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Du wisch in Tisch.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: wisch, lexemes: [{lexeme: wischn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Du wisch in Tisch
+  translations:
+    en: You (wipe|are wiping) the table.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.66
+  node: bar.cv04.maus
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Wisch du in Tisch?
+      tokens: [{surface: Wisch, lexemes: [{lexeme: wischn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: |-
+        Wisch du in Tisch
+        Wisch in Tisch
+  translations:
+    en: (Are you wiping|Do you wipe) the table?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.67
+  node: bar.cv04.maus
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Du wisch iatz in Tisch.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: wisch, lexemes: [{lexeme: wischn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: iatz, lexeme: iatz},
+        {surface: in, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Du wisch iatz in Tisch
+  translations:
+    en: (You're wiping|You are wiping|You wipe) the table now.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.68
+  node: bar.cv04.maus
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Du losch in Hund dahoam.
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: losch, lexemes: [{lexeme: lossn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: dahoam, lexeme: dahoam}]
+      reverse: Du losch in Hund dahoam
+  translations:
+    en: (You leave|You're leaving|You are leaving) the dog at home.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.69
+  node: bar.cv04.maus
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Losch du in Hund dahoam?
+      tokens: [{surface: Losch, lexemes: [{lexeme: lossn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: in, lexemes: [{lexeme: der,
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: dahoam, lexeme: dahoam}]
+      reverse: |-
+        Losch du in Hund dahoam
+        Losch in Hund dahoam
+  translations:
+    en: (Are you leaving|Do you leave) the dog at home?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.70
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Gertn sein nui.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Gertn, lexemes: [{lexeme: gortn, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nui, lexeme: nui}]
+      reverse: Di Gertn sein nui
+  translations:
+    en: The gardens are new.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.71
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Do sein zwoa Gertn.
+      tokens: [{surface: Do, lexeme: do}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: zwoa, lexeme: zwoa}, {surface: Gertn, lexemes: [{lexeme: gortn,
+              base: true}, {lexeme: pl}, {lexeme: nom}]}]
+      reverse: Do sein zwoa Gertn
+  translations:
+    en: There are two gardens here.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.72
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I hon drei Gertn.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drei, lexeme: drei}, {surface: Gertn,
+          lexemes: [{lexeme: gortn, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I hon drei Gertn
+  translations:
+    en: I have three gardens.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.73
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Meis sein untn.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Meis, lexemes: [{lexeme: maus, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: untn, lexeme: untn}]
+      reverse: Di Meis sein untn
+  translations:
+    en: The mice are downstairs.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv04.74
+  node: bar.cv04.maus
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Do sein zwoa Meis.
+      tokens: [{surface: Do, lexeme: do}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: zwoa, lexeme: zwoa}, {surface: Meis, lexemes: [{lexeme: maus, base: true},
+            {lexeme: pl}, {lexeme: nom}]}]
+      reverse: Do sein zwoa Meis
+  translations:
+    en: There are two mice here.
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft

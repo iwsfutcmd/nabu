@@ -457,6 +457,58 @@ sentences:
       (Day-old|Overnight) black beans are (delicious|really good|very good|so good|really tasty).
       Black beans (left|rested) overnight are (delicious|really good|very good|so good|really tasty).
       Frijoles negros dormidos are (delicious|really good|very good|so good|really tasty).
+- id: s.u14.36
+  node: es.u14.no-abras
+  forms:
+    es-Latn/standard:
+      text: Yo piqué la cebolla.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: piqué, lexemes: [{lexeme: picar, surface: piqu, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] piqué la cebolla'
+  translations:
+    en: I (chopped|cut) the onion.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u14.37
+  node: es.u14.no-abras
+  forms:
+    es-Latn/standard:
+      text: Me gustan los ajíes.
+      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
+              lexeme: pl}]}, {surface: ajíes, lexemes: [{lexeme: ají, surface: ají, base: true}, {lexeme: pl, surface: es}]}]
+      reverse: '[A mí] me gustan [los] ajíes'
+  translations:
+    en: I like (the|) (peppers|ajíes).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u14.38
+  node: es.u14.no-abras
+  forms:
+    es-Latn/standard:
+      text: Yo quiero dos congríes.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dos, lexeme: dos}, {surface: congríes, lexemes: [{lexeme: congrí,
+              surface: congrí, base: true}, {lexeme: pl, surface: es}]}]
+      reverse: '[Yo] quiero dos congríes'
+  translations:
+    en: I (want|'d like) two (congrís|orders of congrí).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u14.39
+  node: es.u14.no-abras
+  forms:
+    es-Latn/standard:
+      text: Abuela frio los plátanos.
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: frio, lexemes: [{lexeme: freír, surface: fri, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]},
+        {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: plátanos, lexemes: [{lexeme: plátano, base: true}, {lexeme: pl}]}]
+      reverse: Abuela frio los plátanos
+  translations:
+    en: (Grandma|Grandmother) fried the plantains.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u14
   node: es.u14.story

@@ -346,3 +346,16 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf12.21
+  node: es.cf12.but-so
+  forms:
+    es-Latn/standard:
+      text: Mis amigos están viniendo.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: amigos, lexemes: [{lexeme: amigo, base: true}, {lexeme: pl}]}, {surface: están, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: viniendo, lexemes: [{lexeme: venir, surface: vin, base: true}, {lexeme: ger, surface: iendo}]}]
+      reverse: '(Mis amigos|Mis amigas) (están viniendo|vienen|ya vienen)'
+  translations:
+    en: My friends are (coming|on their way).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft

@@ -89,30 +89,6 @@ EXPECTED_WARNINGS = {
         ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
     "bar": {
-        # Gate targets no gate can test yet on main (ADR 0173): the lessons write every word that
-        # takes them (er plurals: Haus, Kind; ablaut u: findn, singen, trinkn; epenthesis: regnen,
-        # tiwaggnen, kostn, orbatn; umlaut: Apfl, Tog). They wait for a host the lessons leave to
-        # a gate, or a new word (#188).
-        ("gate.missing", "lexeme:pl|after.class=pl-er (main)"),
-        ("gate.missing", "rule:bar-ablaut|u (main)"),
-        ("gate.missing", "rule:bar-epenthesis|nasal (main)"),
-        ("gate.missing", "rule:bar-epenthesis|t (main)"),
-        ("gate.missing", "rule:bar-umlaut|vowel (main)"),
-        # The same on closed-first (#189), whose lessons write every host these take; the rest of
-        # its pool landed once the track had clips (#185). They wait on #188 too.
-        ("gate.missing", "lexeme:pl|after.class=pl-er (closed-first)"),
-        # pl-n's -n (Tattn, Keschtn), one atom with an adjective's plural -n after di since #179.
-        ("gate.missing", "lexeme:pl|form=n (closed-first)"),
-        ("gate.missing", "rule:bar-ablaut|u (closed-first)"),
-        ("gate.missing", "rule:bar-epenthesis|nasal (closed-first)"),
-        ("gate.missing", "rule:bar-epenthesis|t (closed-first)"),
-        ("gate.missing", "rule:bar-plural-e|drop (closed-first)"),
-        ("gate.missing", "rule:bar-sibilant|sch (closed-first)"),
-        ("gate.missing", "rule:bar-sibilant|ss (closed-first)"),
-        ("gate.missing", "rule:bar-third-fusion|m (closed-first)"),
-        ("gate.missing", "rule:bar-umlaut|au (closed-first)"),
-        ("gate.missing", "rule:bar-umlaut|ua (closed-first)"),
-        ("gate.missing", "rule:bar-umlaut|vowel (closed-first)"),
         # An adjective's weak endings after der and 's and its feminine dative (#179): the
         # lexicon has them, but no lesson writes an adjective after der or in the dative yet, so
         # no gate can test them; nor does any sentence use def, the zero that brings der's
