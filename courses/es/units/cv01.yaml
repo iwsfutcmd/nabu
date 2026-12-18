@@ -40,6 +40,7 @@ nodes:
   introduces:
   - lexeme:yasiel
   - lexeme:holguín
+  - lexeme:decir
 - id: es.cv01.story
   kind: story
 sentences:
@@ -369,6 +370,31 @@ sentences:
       And your family? Where do they live?
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.23
+  node: es.cv01.friend
+  forms:
+    es-Latn/standard:
+      text: Yo no digo nada.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: digo, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nada, lexeme: nada}]
+      reverse: '[Yo] no digo nada'
+  translations:
+    en: I('m not saying| am not saying| don't say| do not say) anything.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv01.24
+  node: es.cv01.friend
+  forms:
+    es-Latn/standard:
+      text: Yo hago el café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: hago, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] (hago|voy a hacer) el café'
+  translations:
+    en: I (make|'m making|am making|'ll make) the coffee.
+  provenance:
+    author: llm:claude@es-atoms-v1
     status: draft
 stories:
 - id: es.story.cv01

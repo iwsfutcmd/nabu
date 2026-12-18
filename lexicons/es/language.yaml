@@ -80,6 +80,59 @@ defaults:
 - {id: gender-umbre, when: {pos: NOUN, ends: umbre}, gives: {Gender: Fem}}
 - {id: gender-aje, when: {pos: NOUN, ends: aje}, gives: {Gender: Masc}}
 - {id: gender-or, when: {pos: NOUN, ends: or}, gives: {Gender: Masc}}
+# What a learner is shown for each rewrite (core gateNames), as chg's. Drafted 2026-12-18 (#47), every one REVIEW.
+rules:
+- id: 'rule:es-reflexive'
+  name: {en: "a reflexive verb's se"}
+  branches: {apart: {en: "se is its own word beside the verb's forms (levantarse, me levanto)"}}
+- id: 'rule:es-participle'
+  name: {en: "the past participle"}
+  branches: {ad: {en: "-ar becomes -ad- (hablar, hablado)"}, id: {en: "-er and -ir become -id- (comer, comido; vivir, vivido)"}}
+- id: 'rule:es-stem'
+  name: {en: "a verb's stem"}
+  branches: {drop: {en: "the infinitive without -ar, -er or -ir (hablar, habl-o)"}, future: {en: "-ír loses its accent before the future's endings (oír, oiré)"}}
+- id: 'rule:es-future-stem'
+  name: {en: "the short future and conditional stems"}
+  branches: {dr: {en: "-er or -ir becomes -dr- (tener, tendré; salir, saldría)"}, syncope: {en: "-er loses its e (poder, podré; querer, querría)"}}
+- id: 'rule:es-oy'
+  name: {en: "-oy for I in the present"}
+  branches: {oy: {en: "estar, estoy; dar, doy"}}
+- id: 'rule:es-end-stress'
+  name: {en: "the stressed ending of estar"}
+  branches: {a: {en: "-á (estás, está, están)"}, e: {en: "-é (esté, estés, estén)"}}
+- id: 'rule:es-short-imperative'
+  name: {en: "the short tú commands"}
+  branches: {drop: {en: "the -e dropped (tener, ten; salir, sal)"}, z: {en: "a final c written z (hacer, haz)"}}
+- id: 'rule:es-go'
+  name: {en: "the -go verbs"}
+  branches: {g: {en: "g after l or n (tener, tengo; salir, salga)"}, c: {en: "c becomes g (hacer, hago; decir, diga)"}, ig: {en: "-ig- after a vowel (traer, traigo; oír, oigo)"}}
+- id: 'rule:es-stem-change'
+  name: {en: "the stem's vowel under stress"}
+  branches: {e-ie: {en: "e becomes ie (pensar, pienso)"}, o-ue: {en: "o becomes ue (poder, puedo)"}, u-ue: {en: "u becomes ue (jugar, juego)"}, e-i: {en: "e becomes i (pedir, pido)"}, hiatus: {en: "i or u takes an accent (reunir, reúne; enviar, envío)"}}
+- id: 'rule:es-raising'
+  name: {en: "the stem's vowel in -ir verbs before an unstressed ending"}
+  branches: {e-i: {en: "e becomes i (pedir, pidió; sentir, sintiendo)"}, o-u: {en: "o becomes u (dormir, durmió)"}}
+- id: 'rule:es-zco'
+  name: {en: "the -zco verbs"}
+  branches: {zc: {en: "c becomes zc before a or o (conocer, conozco)"}}
+- id: 'rule:es-plural'
+  name: {en: "the plural"}
+  branches: {same: {en: "a word in unstressed -s stays as it is (el lunes, los lunes)"}, es: {en: "-es after a consonant (mujer, mujeres)"}, ies: {en: "-es after a stressed í or ú (ají, ajíes)"}, accent-gain: {en: "an accent written on the stress (joven, jóvenes)"}, accent-loss: {en: "the accent no longer written (canción, canciones)"}}
+- id: 'rule:es-final-vowel'
+  name: {en: "the gender's last vowel"}
+  branches: {gender: {en: "the last vowel gives way to its gender's (bueno, buena; este, esta)"}}
+- id: 'rule:es-spelling'
+  name: {en: "spelling that keeps the sound"}
+  branches: {c-qu: {en: "c becomes qu before e (buscar, busqué)"}, g-gu: {en: "g becomes gu before e (llegar, llegué)"}, g-j: {en: "g becomes j before a or o (coger, cojo)"}, gu-g: {en: "gu becomes g before a or o (seguir, sigo)"}, z-c: {en: "z becomes c before e or i (feliz, felices; hacer, hice)"}}
+- id: 'rule:es-y'
+  name: {en: "y between vowels"}
+  branches: {uir: {en: "y after the u of -uir (construir, construyo)"}, oir: {en: "y in oír before e (oyes)"}, i-y: {en: "an ending's i becomes y between vowels (leer, leyó; oír, oyendo)"}}
+- id: 'rule:es-merge'
+  name: {en: "two letters written as one"}
+  branches: {ii: {en: "two i's are one (freír, frió)"}, j: {en: "no i after j (decir, dijeron)"}}
+- id: 'rule:es-accent'
+  name: {en: "the written accent"}
+  branches: {hiatus: {en: "í after a vowel (leer, leímos)"}, monosyllable: {en: "no accent on a word of one syllable (ver, vi, vio)"}, enclitic: {en: "an accent once a pronoun is joined on (echa, échale)"}}
 labels:
 - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present tense: I (yo)'}, notes: {en: 'Estoy, soy, me llamo: I am, I''m called.'}, was: 'form:pres-1s'}
 - {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present tense: you (tú)'}, notes: {en: '¿Cómo estás? ¿Tú eres de Cuba?'}, was: 'form:pres-2s'}
@@ -119,7 +172,7 @@ classes:
 - {id: o-ue, pos: VERB, gloss: {en: 'o becomes ue when stressed (poder: puedo, puede)'}, notes: {en: 'REVIEW: the boot verbs, by the course''s forms (poder, volver, contar, dormir, morir).'}}
 - {id: u-ue, pos: VERB, gloss: {en: 'u becomes ue when stressed (jugar: juego, juega)'}, notes: {en: 'REVIEW: jugar alone.'}}
 - {id: e-i, pos: VERB, gloss: {en: 'e becomes i (pedir: pido, pidió)'}, notes: {en: 'REVIEW: -ir verbs only (pedir, conseguir, decir, freír).'}}
-- {id: hiatus, pos: VERB, gloss: {en: 'a stressed i or u is written with its accent (reunirse: se reúne)'}, notes: {en: 'REVIEW: the -iar, -uar and -unir verbs that split the vowels (enviar: envío; reunir: reúne), against those that do not (cambiar: cambio, estudiar: estudio). The course has reunirse only.'}}
+- {id: hiatus, pos: VERB, gloss: {en: 'a stressed i or u is written with its accent (reunirse: se reúne)'}, notes: {en: 'REVIEW: the -iar, -uar and -unir verbs that split the vowels (enviar: envío; reunir: reúne), against those that do not (cambiar: cambio, estudiar: estudio). The course has reunirse and enviar.'}}
 - {id: go, pos: VERB, gloss: {en: '-go: tengo, salgo, hago, digo, traigo (and tenga, salga)'}, notes: {en: 'REVIEW: a g before an ending that begins with a or o: after l or n (tengo, salgo), in place of c (hago, digo), ig after a vowel (traigo, caigo, oigo).'}}
 - {id: zco, pos: VERB, gloss: {en: '-zco: conozco, agradezco (and conozca)'}, notes: {en: 'REVIEW: -cer and -cir verbs with a vowel before the c: zc before an ending that begins with a or o.'}}
 - {id: strong, pos: VERB, gloss: {en: 'a strong past: tuve, tuvo; dije, dijo (no accent on I and he/she)'}, notes: {en: 'REVIEW: the past on a stem of its own (a listed stem, lexeme:tener|stem:tuv), with -e, -iste, -o, -imos, -isteis, -ieron; its imperfect subjunctive on the same stem (tuviera). After j the i of -ieron and -iera goes (dijeron, trajera).'}}
@@ -158,13 +211,13 @@ notation:
 # three consonants and an ending of one syllable (-o, -a, -e, -as, -es, -an, -en): Spanish stresses a word that ends
 # in a vowel, n or s on its next-to-last syllable (the RAE's rule; profiles/es-Latn.standard.yaml `stress`).
 phonology:
-- {id: 'rule:es-reflexive', find: "+se+", to: "+"}  # a verb cited with se writes it as a word of its own beside its forms (me levanto; mudarme)
+- {id: 'rule:es-reflexive', branch: apart, find: "+se+", to: "+"}  # a verb cited with se writes it as a word of its own beside its forms (me levanto; mudarme)
 - {id: 'rule:es-participle', branch: id, when: {feats: {VerbForm: Part}}, find: "[eií]r+", to: "+id+"}  # comido, vivido, oído (first: -ad- would leave esperar's er+ for it)
 - {id: 'rule:es-participle', branch: ad, when: {feats: {VerbForm: Part}}, find: "ar+", to: "+ad+"}  # hablado
 # The infinitive's -ar, -er or -ir gives way to the ending, but where the future and the conditional stand on it.
-- {id: 'rule:es-stem', when: {feats: {Mood: 'Ind,Sub', Tense: 'Imp,Past,Pres'}}, find: "[aeií]r+", to: "+"}
-- {id: 'rule:es-stem', when: {feats: {Mood: Imp}}, find: "[aeií]r+", to: "+"}
-- {id: 'rule:es-stem', when: {feats: {VerbForm: Ger}}, find: "[aeií]r+", to: "+"}
+- {id: 'rule:es-stem', branch: drop, when: {feats: {Mood: 'Ind,Sub', Tense: 'Imp,Past,Pres'}}, find: "[aeií]r+", to: "+"}
+- {id: 'rule:es-stem', branch: drop, when: {feats: {Mood: Imp}}, find: "[aeií]r+", to: "+"}
+- {id: 'rule:es-stem', branch: drop, when: {feats: {VerbForm: Ger}}, find: "[aeií]r+", to: "+"}
 - {id: 'rule:es-stem', branch: future, when: {feats: {Tense: Fut}}, find: "ír+", to: "ir+"}  # oír, oiré: the infinitive's accent goes
 - {id: 'rule:es-stem', branch: future, when: {feats: {Mood: Cnd}}, find: "ír+", to: "ir+"}  # oiría
 # The future's and the conditional's stems of two classes (the NGLE): the infinitive's e or i is d (tener+é,
@@ -174,12 +227,12 @@ phonology:
 - {id: 'rule:es-future-stem', branch: syncope, when: {class: fut-syncope, feats: {Tense: Fut}}, find: "er+", to: "r+"}  # podré, querré
 - {id: 'rule:es-future-stem', branch: syncope, when: {class: fut-syncope, feats: {Mood: Cnd}}, find: "er+", to: "r+"}  # podría
 # estar: -oy for I, and the ending stressed (an ending of one vowel, alone or before s or n, takes its accent).
-- {id: 'rule:es-oy', when: {class: oy, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing}}, find: "+o", at: end, to: "+oy"}  # estoy
+- {id: 'rule:es-oy', branch: oy, when: {class: oy, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing}}, find: "+o", at: end, to: "+oy"}  # estoy
 - {id: 'rule:es-end-stress', branch: a, when: {class: end-stress, feats: {Tense: Pres}}, find: "+a", before: ["#", "s#", "n#"], to: "+á"}  # estás, está, están
 - {id: 'rule:es-end-stress', branch: e, when: {class: end-stress, feats: {Tense: Pres}}, find: "+e", before: ["#", "s#", "n#"], to: "+é"}  # esté, estés, estén
 - {id: 'rule:es-end-stress', branch: a, when: {class: end-stress, feats: {Mood: Imp}}, find: "+a", before: ["#", "s#", "n#"], to: "+á"}  # ¡está quieto!
 - {id: 'rule:es-end-stress', branch: e, when: {class: end-stress, feats: {Mood: Imp}}, find: "+e", before: ["#", "s#", "n#"], to: "+é"}  # no estés, esté usted
-- {id: 'rule:es-short-imperative', when: {class: short-imperative, feats: {Mood: Imp, Person: '2', Number: Sing}}, find: "+e", before: ["#", "+"], to: ""}  # ten, pon, ven, sal
+- {id: 'rule:es-short-imperative', branch: drop, when: {class: short-imperative, feats: {Mood: Imp, Person: '2', Number: Sing}}, find: "+e", before: ["#", "+"], to: ""}  # ten, pon, ven, sal
 - {id: 'rule:es-short-imperative', branch: z, when: {class: short-imperative, feats: {Mood: Imp, Person: '2', Number: Sing}}, find: "c", at: end, to: "z"}  # haz: a final c's sound is written z
 # -go: in the present (indicative and subjunctive) and the commands, before an ending in a or o (not the strong past's vino).
 - {id: 'rule:es-go', branch: g, when: {class: go, feats: {Tense: Pres}}, find: "+", after: "[ln]", before: "[aoá]", to: "+g"}  # tengo, salgo, tenga
@@ -198,7 +251,7 @@ phonology:
 - {id: 'rule:es-raising', branch: e-i, when: {class: e-i}, find: "e", before: ["+am", "+á", "+ie", "+ió", "{C}+am", "{C}+á", "{C}+ie", "{C}+ió", "{C}{C}+am", "{C}{C}+á", "{C}{C}+ie", "{C}{C}+ió", "{C}u+am", "{C}u+á", "{C}u+ie", "{C}u+ió", "+ié", "{C}+ié", "{C}{C}+ié", "{C}u+ié"], to: "i"}
 - {id: 'rule:es-raising', branch: e-i, when: {class: e-ie, endsIn: "[ií]r"}, find: "e", before: ["{C}+am", "{C}+á", "{C}+ie", "{C}+ió", "{C}{C}+am", "{C}{C}+á", "{C}{C}+ie", "{C}{C}+ió", "{C}+ié", "{C}{C}+ié"], to: "i"}
 - {id: 'rule:es-raising', branch: o-u, when: {class: o-ue, endsIn: "[ií]r"}, find: "o", before: ["{C}+am", "{C}+á", "{C}+ie", "{C}+ió", "{C}{C}+am", "{C}{C}+á", "{C}{C}+ie", "{C}{C}+ió", "{C}+ié", "{C}{C}+ié"], to: "u"}
-- {id: 'rule:es-zco', when: {class: zco}, find: "c+", before: "[aoá]", to: "zc+"}  # conozco, agradezca
+- {id: 'rule:es-zco', branch: zc, when: {class: zco}, find: "c+", before: "[aoá]", to: "zc+"}  # conozco, agradezca
 # The plural: -s after a vowel and after a consonant other than d l j n r s x y z ch (a loan: shoppings); -es after those; nothing on a word whose last syllable is unstressed and ends in s
 # or x (los jueves); -es after a stressed í or ú (ajíes: the RAE also takes ajís; REVIEW). With it the stress stays where
 # it was: an accent is written where it now falls on the third syllable from the end (jóvenes) and goes where the
@@ -209,7 +262,7 @@ phonology:
 - {id: 'rule:es-plural', branch: accent-gain, when: {feats: {Number: Plur}}, find: "{U}", before: ["{C}{U}n+es#", "{C}{C}{U}n+es#"], map: {a: "á", e: "é", i: "í", o: "ó", u: "ú"}}
 - {id: 'rule:es-plural', branch: accent-loss, when: {feats: {Number: Plur}}, find: "[áéó]", before: ["n+es#", "s+es#"], map: {"á": a, "é": e, "ó": o}}
 - {id: 'rule:es-plural', branch: accent-loss, when: {feats: {Number: Plur}}, find: "[íú]", after: "{C}", before: ["n+es#", "s+es#"], map: {"í": i, "ú": u}}
-- {id: 'rule:es-final-vowel', when: {feats: {Gender: 'Fem,Masc,Neut'}}, find: "[aeo]+", before: ["[aeo]#", "[aeo]+"], to: "+"}  # a word's last vowel gives way to its gender's: buena, esta, la
+- {id: 'rule:es-final-vowel', branch: gender, when: {feats: {Gender: 'Fem,Masc,Neut'}}, find: "[aeo]+", before: ["[aeo]#", "[aeo]+"], to: "+"}  # a word's last vowel gives way to its gender's: buena, esta, la
 # Spelling: the stem's last consonant keeps its sound before the ending's vowel (the Ortografía's c/qu, g/gu, g/j, z/c).
 - {id: 'rule:es-spelling', branch: c-qu, when: {ends: car}, find: "c+", before: "[eé]", to: "qu+"}  # busqué, apliqué
 - {id: 'rule:es-spelling', branch: g-gu, when: {ends: gar}, find: "g+", before: "[eé]", to: "gu+"}  # llegué, juegue, cuelgues
