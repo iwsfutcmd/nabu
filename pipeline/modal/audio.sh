@@ -43,10 +43,21 @@ case $cmd in
     every=${3:-120} last=""
     while :; do
       if out=$(call "$url/status/$course?lines=1" 2>&1); then
-        line=$(python3 -c '
+        # A reply that is not a JSON object (e.g. just after start, before status.json exists)
+        # is like no answer: say so and poll again (issue #195).
+        if ! line=$(python3 -c '
 import json, sys
-r = json.loads(sys.argv[1]); s = r.get("status") or {}; c = r.get("call") or {}
-print(s.get("state"), s.get("clips"), c.get("state"), sep="\t")' "$out")
+try:
+    r = json.loads(sys.argv[1])
+except json.JSONDecodeError:
+    sys.exit(1)
+if not isinstance(r, dict):
+    sys.exit(1)
+s = r.get("status") or {}; c = r.get("call") or {}
+print(s.get("state"), s.get("clips"), c.get("state"), sep="\t")' "$out"); then
+          echo "$(date -u +%H:%M) not JSON: $(head -c 200 <<<"$out" | tr '\n' ' ')"
+          sleep "$every"; continue
+        fi
         if [ "$line" != "$last" ]; then echo "$(date -u +%H:%M) $line"; last=$line; fi
         state=$(cut -f1 <<<"$line") callstate=$(cut -f3 <<<"$line")
         case $state in done|failed|stopped) exit 0 ;; esac
