@@ -79,7 +79,9 @@ sentences:
     es-Latn/standard:
       text: Ella me llama.
       tokens: [{surface: Ella, lexeme: ella}, {surface: me, lexeme: me}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
-      reverse: Ella me llama
+      reverse: |-
+        Ella me llama
+        me llama
   translations:
     en: |-
       She calls me.
@@ -418,7 +420,9 @@ sentences:
       text: Ella va con nosotros.
       tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con}, {surface: nosotros, lexeme: nosotros, feats: {
             Number: Plur}}]
-      reverse: Ella va con nosotros
+      reverse: |-
+        Ella va con nosotros
+        va con nosotros
   translations:
     en: |-
       She is going with us.

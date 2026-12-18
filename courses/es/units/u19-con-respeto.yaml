@@ -33,7 +33,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es doña Ofelia. Vive al lado.
-      tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: lado, lexemes: [{lexeme: lado, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: nsubj}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: lado, lexemes: [{lexeme: lado, base: true, n: 7}, {lexeme: sg}]}]
       reverse: '[Ella] es doña Ofelia [y] (vive|ella vive) (al lado|aquí al lado)'
   translations:
     en: (She's|She is|This is) (Doña|Miss|Mrs.) Ofelia. She lives next door.
@@ -190,7 +190,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Perdone, señora, ¿usted vive en este barrio?
-      tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: usted, lexeme: usted}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: este, lexemes: [{lexeme: este, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: usted, lexeme: usted, n: 3, head: 4, rel: nsubj}, {surface: vive, lexemes: [{lexeme: vivir, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: este, lexemes: [{lexeme: este, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 7}, {lexeme: sg}]}]
       reverse: (Perdone|Disculpe|Perdón) señora (usted vive|vive [usted]) en este barrio
   translations:
     en: (Excuse me|Sorry|Pardon me), (ma'am|madam), do you live in this (neighbourhood|neighborhood)?
@@ -448,7 +448,9 @@ sentences:
     es-Latn/standard:
       text: Muchas gracias, es usted muy amable.
       tokens: [{surface: Muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: gracias, lexeme: gracias}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable, base: true}, {lexeme: masc}, {lexeme: sg}]}]
-      reverse: '[Muchas] gracias (es usted muy amable|usted es muy amable|muy amable)'
+      reverse: |-
+        [Muchas] gracias (es usted muy amable|usted es muy amable|muy amable)
+        Muchas gracias, es muy amable
   translations:
     en: |-
       Thank you (very much|so much), (you're very kind|that's very kind of you|very kind of you).
@@ -521,7 +523,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Qué bolá? Mi'jo, yo no soy tu asere. ¡Soy doña Ofelia!
-          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: Mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: asere, lexemes: [{lexeme: asere, base: true, n: 8}, {lexeme: sg}]}, {surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
+          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: Mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yo, lexeme: yo, n: 4, head: 6, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 6}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: asere, lexemes: [{lexeme: asere, base: true, n: 8}, {lexeme: sg}]}, {surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
       translations:
         en: '"What''s up"? Son, I''m not your buddy. I''m Doña Ofelia!'
   - choose:
@@ -538,7 +540,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Perdone, doña Ofelia. ¿Cómo está usted?
-          tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
+          tokens: [{surface: Perdone, lexemes: [{lexeme: perdonar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted, n: 6, head: 5, rel: nsubj}]
       translations:
         en: Sorry, Doña Ofelia. How are you?
   - line:

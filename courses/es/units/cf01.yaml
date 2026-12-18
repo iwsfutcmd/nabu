@@ -79,7 +79,9 @@ sentences:
     es-Latn/standard:
       text: Soy yo.
       tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: yo, lexeme: yo}]
-      reverse: Soy yo
+      reverse: |-
+        Soy yo
+        Soy
   translations:
     en: |-
       It's me.
@@ -169,7 +171,9 @@ sentences:
       text: Él es cubano.
       tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {
               lexeme: sg}]}]
-      reverse: Él es cubano
+      reverse: |-
+        Él es cubano
+        es cubano
   translations:
     en: |-
       He is Cuban.
@@ -184,7 +188,9 @@ sentences:
       text: Ella es cubana.
       tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem},
             {lexeme: sg}]}]
-      reverse: Ella es cubana
+      reverse: |-
+        Ella es cubana
+        es cubana
   translations:
     en: |-
       She is Cuban.
@@ -199,7 +205,9 @@ sentences:
       text: Él es mi hermano.
       tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
         {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
-      reverse: Él es mi hermano
+      reverse: |-
+        Él es mi hermano
+        es mi hermano
   translations:
     en: |-
       He is my brother.
@@ -214,7 +222,9 @@ sentences:
       text: Ella es mi hermana.
       tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]},
         {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: Ella es mi hermana
+      reverse: |-
+        Ella es mi hermana
+        es mi hermana
   translations:
     en: |-
       She is my sister.
@@ -236,6 +246,7 @@ sentences:
       reverse: |-
         Usted es cubano
         Es usted cubano
+        ¿es cubano
   translations:
     en: Are you Cuban?
   provenance:
@@ -255,6 +266,7 @@ sentences:
       reverse: |-
         Usted es cubana
         Es usted cubana
+        ¿es cubana
   translations:
     en: Are you Cuban?
   provenance:
@@ -296,7 +308,9 @@ sentences:
       text: Ellos son mis hermanos.
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true},
             {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
-      reverse: Ellos son mis hermanos
+      reverse: |-
+        Ellos son mis hermanos
+        son mis hermanos
   translations:
     en: |-
       They are my brothers.
@@ -382,7 +396,9 @@ sentences:
       text: Ella no es mi hermana.
       tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: Ella no es mi hermana
+      reverse: |-
+        Ella no es mi hermana
+        no es mi hermana
   translations:
     en: |-
       She is not my sister.

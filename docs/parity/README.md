@@ -329,6 +329,18 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
 - Write the accept sets by hand afterwards in the course's style (`[Yo]`, `(Nosotros|Nosotras)`, the ir a future):
   the builder's reverse is only the wordings the spec lists.
 
+**P, es (#48, 2026-12-18).** A subject marks its verb's person and number (PRON drops; NOUN and PROPN do not); DET and
+ADJ agree in gender and number; mismo agrees with a pronoun in number. 71 vectors, `scripts/es-phrases.ts`; 58 variants
+written; unsettled 50 → 0.
+- Storing Person on the pronouns broke a story gap's form signature (`story.distractor-form`): state the pronoun's
+  Person in `lexical` (`PRON: [Person]`) and choose a gap whose options share a part of speech.
+- Core's `drop` now keeps a pronoun with words of its own (yo mismo): a general guard, in every language.
+- Not every wrong drop is a missing guard: state the clitic before a finite verb (`expl:pv`) and a pronoun after
+  comparative como or a preposition (`obl`, with its `case`) on its tokens. Read every variant before `--write`.
+- An `or` host inherits `at` from the first: a role whose alternatives stand on different sides states no side.
+- Unsettled subjects of two clauses: a throwaway script stated each on the nearest verb, its clause's; read the ones
+  in subordinate clauses and after prepositions by hand (4 of 50 were wrong).
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
