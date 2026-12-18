@@ -11,7 +11,7 @@ nodes:
 - {id: es.u12.en-hialeah, kind: lesson, introduces: ['lexeme:todo', 'lexeme:amigo', 'lexeme:montar', 'lexeme:bicicleta']}
 - {id: es.u12.en-matanzas, kind: lesson, introduces: ['lexeme:campo', 'lexeme:pobre', 'lexeme:bohío', 'lexeme:pueblo', 'lexeme:luz', 'lexeme:gallina', 'lexeme:caballo', 'lexeme:río']}
 - {id: es.u12.los-juegos, kind: lesson, introduces: ['lexeme:quimbumbia', 'lexeme:papalote', 'lexeme:empinar', 'lexeme:nos']}
-- {id: es.u12.antes, kind: lesson, introduces: ['lexeme:antes', 'lexeme:contestar', 'lexeme:inglés']}
+- {id: es.u12.antes, kind: lesson, introduces: ['lexeme:antes', 'lexeme:contestar', 'lexeme:inglés', 'lexeme:recoger']}
 - {id: es.u12.story, kind: story}
 sentences:
 - id: s.u12.1
@@ -449,6 +449,19 @@ sentences:
     en: |-
       We (went|used to go|would go) to bed with the (chickens|hens)[, very early].
       We (went|used to go|would go) to bed (very|really) early.
+- id: s.u12.35
+  node: es.u12.antes
+  forms:
+    es-Latn/standard:
+      text: Yo recojo a los niños.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: recojo, lexemes: [{lexeme: recoger, surface: recoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: los,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: '[Yo] recojo a los niños'
+  translations:
+    en: I pick up the (children|kids).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u12
   node: es.u12.story

@@ -1003,6 +1003,61 @@ sentences:
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
+- id: s.u05.121
+  node: bar.u05.woschn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Gertn sein schian.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Gertn, lexemes: [{lexeme: gortn, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: schian, lexeme: schian}]
+      reverse: Di Gertn sein schian
+  translations:
+    en: The gardens are (beautiful|lovely|nice).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u05.122
+  node: bar.u05.woschn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Wo sein di Gertn?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]},
+        {surface: Gertn, lexemes: [{lexeme: gortn, base: true}, {lexeme: pl}, {lexeme: nom}]}]
+      reverse: Wo sein di Gertn
+  translations:
+    en: Where are the gardens?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u05.123
+  node: bar.u05.woschn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir hobm zwoa Gertn.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: zwoa, lexeme: zwoa},
+        {surface: Gertn, lexemes: [{lexeme: gortn, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: Mir hobm zwoa Gertn
+  translations:
+    en: We have two gardens.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u05.124
+  node: bar.u05.haus
+  forms:
+    bar-Latn/moser:
+      text: Di Stubn sein groaß.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Stubn, lexemes: [{lexeme: stube, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: groaß, lexeme: groaß}]
+      reverse: Di Stubn sein groaß
+  translations:
+    en: The living rooms are (big|large).
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
 stories:
 - id: bar.story.u05
   node: bar.u05.story

@@ -7,7 +7,7 @@ title:
 cefr: A2
 nodes:
 - {id: bar.u09.wetter, kind: lesson, introduces: ['lexeme:wetter', 'lexeme:sunn', 'lexeme:regn', 'lexeme:schnee', 'lexeme:regnen', 'lexeme:schneibm', 'lexeme:olm']}
-- {id: bar.u09.olm, kind: lesson, introduces: ['lexeme:berg', 'lexeme:wold', 'lexeme:see', 'lexeme:hittn', 'lexeme:weg', 'lexeme:hoach']}
+- {id: bar.u09.olm, kind: lesson, introduces: ['lexeme:berg', 'lexeme:wold', 'lexeme:see', 'lexeme:hittn', 'lexeme:weg', 'lexeme:hoach', 'lexeme:schwimmen']}
 - {id: bar.u09.wondern, kind: lesson, introduces: ['lexeme:wondern', 'lexeme:steil', 'lexeme:gach']}
 - {id: bar.u09.fiass, kind: lesson, introduces: ['lexeme:fuass', 'lexeme:schelle', 'lexeme:stian']}
 - {id: bar.u09.story, kind: story}
@@ -319,62 +319,6 @@ sentences:
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft
-- id: s.u09.33
-  node: bar.u09.fiass
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: Di Briader sein do.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Briader, lexemes: [{lexeme: bruader, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein,
-          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: do, lexeme: do}]
-      reverse: Di Briader sein do
-  translations:
-    en: The brothers are here.
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
-- id: s.u09.34
-  node: bar.u09.fiass
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: I hon drei Briader.
-      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drei, lexeme: drei}, {surface: Briader,
-          lexemes: [{lexeme: bruader, base: true}, {lexeme: pl}, {lexeme: acc}]}]
-      reverse: I hon drei Briader
-  translations:
-    en: I have three brothers.
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
-- id: s.u09.35
-  node: bar.u09.fiass
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: Mir hobm vier Briader.
-      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: vier, lexeme: vier},
-        {surface: Briader, lexemes: [{lexeme: bruader, base: true}, {lexeme: pl}, {lexeme: acc}]}]
-      reverse: Mir hobm vier Briader
-  translations:
-    en: We have four brothers.
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
-- id: s.u09.36
-  node: bar.u09.fiass
-  gate: true
-  forms:
-    bar-Latn/moser:
-      text: Wo sein di Briader?
-      tokens: [{surface: Wo, lexeme: wo}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]},
-        {surface: Briader, lexemes: [{lexeme: bruader, base: true}, {lexeme: pl}, {lexeme: nom}]}]
-      reverse: Wo sein di Briader
-  translations:
-    en: Where are the brothers?
-  provenance:
-    author: llm:claude@bar-gates-v1
-    status: draft
 - id: s.u09.37
   node: bar.u09.fiass
   gate: true
@@ -595,6 +539,168 @@ sentences:
       reverse: Olle Tattn sein miad
   translations:
     en: All the (dads|fathers) are tired.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.73
+  node: bar.u09.olm
+  forms:
+    bar-Latn/moser:
+      text: Mir schwimmen gearn.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: schwimmen, lexemes: [{lexeme: schwimmen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: gearn, lexeme: gearn}]
+      reverse: Mir schwimmen gearn
+  translations:
+    en: We like (swimming|to swim).
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.u09.74
+  node: bar.u09.olm
+  forms:
+    bar-Latn/moser:
+      text: I schwimm heint nit.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: schwimm, lexemes: [{lexeme: schwimmen, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: heint, lexeme: heint},
+        {surface: nit, lexeme: nit}]
+      reverse: |-
+        I schwimm heint nit
+        Heint schwimm i nit
+  translations:
+    en: (I'm not swimming|I am not swimming|I won't swim|I will not swim|I don't swim|I do not swim) today.
+  provenance:
+    author: llm:claude@bar-hosts-v1
+    status: draft
+- id: s.u09.75
+  node: bar.u09.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Biacher sein do.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Biacher, lexemes: [{lexeme: buach, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein,
+          lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: do, lexeme: do}]
+      reverse: Di Biacher sein do
+  translations:
+    en: The books are here.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.76
+  node: bar.u09.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Wo sein di Biacher?
+      tokens: [{surface: Wo, lexeme: wo}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]},
+        {surface: Biacher, lexemes: [{lexeme: buach, base: true}, {lexeme: pl}, {lexeme: nom}]}]
+      reverse: Wo sein di Biacher
+  translations:
+    en: Where are the books?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.77
+  node: bar.u09.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I hon drei Biacher.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: drei, lexeme: drei}, {surface: Biacher,
+          lexemes: [{lexeme: buach, base: true}, {lexeme: pl}, {lexeme: acc}]}]
+      reverse: I hon drei Biacher
+  translations:
+    en: I have three books.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.78
+  node: bar.u09.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: I bin gschwummen.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: gschwummen, lexemes: [{lexeme: schwimmen,
+              base: true}, {lexeme: ptcp}]}]
+      reverse: I bin gschwummen
+  translations:
+    en: I (swam|have swum|went swimming|have been swimming).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.79
+  node: bar.u09.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mir sein heint gschwummen.
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: heint, lexeme: heint},
+        {surface: gschwummen, lexemes: [{lexeme: schwimmen, base: true}, {lexeme: ptcp}]}]
+      reverse: Mir sein heint gschwummen
+  translations:
+    en: We (swam|went swimming|have been swimming) today.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.80
+  node: bar.u09.fiass
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    bar-Latn/moser:
+      text: Bisch du gschwummen?
+      tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gschwummen, lexemes: [
+            {lexeme: schwimmen, base: true}, {lexeme: ptcp}]}]
+      reverse: |-
+        Bisch du gschwummen
+        Bisch gschwummen
+  translations:
+    en: (Did you swim|Did you go swimming|Have you been swimming)?
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.81
+  node: bar.u09.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Opa segnet 's Brot.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: segnet, lexemes: [
+            {lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true},
+            {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Der Opa segnet 's Brot
+  translations:
+    en: (Grandpa|Granddad) (blesses|is blessing) the bread.
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.82
+  node: bar.u09.fiass
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Sie segnet 's Essn.
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: segnet, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: '''s', lexemes: [
+            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Essn, lexemes: [{lexeme: essn.noun, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Sie segnet 's Essn
+  translations:
+    en: She (blesses|is blessing) the (food|meal).
+  provenance:
+    author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u09.83
+  node: bar.u09.fiass
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    bar-Latn/moser:
+      text: Es segnets 's Brot.
+      tokens: [{surface: Es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}, {surface: segnets, lexemes: [{lexeme: segnen, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: '''s', lexemes: [
+            {lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      reverse: Es segnets 's Brot
+  translations:
+    en: You (bless|are blessing) the bread.
   provenance:
     author: llm:claude@bar-gates-v1
     status: draft

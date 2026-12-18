@@ -432,6 +432,75 @@ sentences:
       If I (were|was) you, (cousin|cuz|primo), (I'd|I would) study English.
       (Cousin|Cuz|Primo), if I (were|was) you, (I'd|I would) study English.
       I'd study English if I were you, cousin.
+- id: s.u28.34
+  node: es.u28.el-futuro
+  forms:
+    es-Latn/standard:
+      text: Yo traigo el café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: traigo, lexemes: [{lexeme: traer, surface: tra, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: igo}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] (traigo|voy a traer) el café'
+  translations:
+    en: I('m bringing| am bringing|'ll bring| bring) the coffee.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u28.35
+  node: es.u28.el-futuro
+  forms:
+    es-Latn/standard:
+      text: Yunior consiguió la visa.
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: consiguió, lexemes: [{lexeme: conseguir, surface: consigu, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true}, {lexeme: sg}]}]
+      reverse: Yunior consiguió la visa
+  translations:
+    en: Yunior got the visa.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u28.36
+  node: es.u28.el-futuro
+  forms:
+    es-Latn/standard:
+      text: Mis tíos trajeron el café.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: tíos, lexemes: [{lexeme: tío, surface: tío, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]},
+        {surface: trajeron, lexemes: [{lexeme: traer, surface: traj, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '(Mis tíos|Mis tías) trajeron el café'
+  translations:
+    en: My (uncles|aunts|aunts and uncles) brought the coffee.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u28.37
+  node: es.u28.el-futuro
+  forms:
+    es-Latn/standard:
+      text: Ellos no dijeron nada.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: 'no', lexeme: 'no'}, {surface: dijeron, lexemes: [{lexeme: decir, surface: dij, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: nada,
+          lexeme: nada}]
+      reverse: '[(Ellos|Ellas)] no dijeron nada'
+  translations:
+    en: They (didn't|did not) say anything.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u28.38
+  node: es.u28.el-futuro
+  forms:
+    es-Latn/standard:
+      text: Si yo consigo la visa, voy a Miami.
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: consigo, lexemes: [{lexeme: conseguir, surface: consig, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true}, {lexeme: sg}]}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres},
+            {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Si [yo] consigo la visa (voy|iré|voy a ir) a Miami
+        (Voy|Iré|Voy a ir) a Miami si [yo] consigo la visa
+  translations:
+    en: If I get the visa, I('ll| will) go to Miami.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u28
   node: es.u28.story

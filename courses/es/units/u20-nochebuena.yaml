@@ -463,6 +463,33 @@ sentences:
     en: |-
       (Aunt|Auntie|Tía) Marisol will (throw|have|prepare|organize|plan) a big party in Havana.
       Aunt Marisol is going to throw a big party in Havana.
+- id: s.u20.36
+  node: es.u20.los-quince
+  forms:
+    es-Latn/standard:
+      text: Mañana lo sabremos.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: lo, lexeme: lo}, {surface: sabremos, lexemes: [{lexeme: saber, surface: sabr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}]
+      reverse: '[Mañana] [(nosotros|nosotras)] lo (sabremos|vamos a saber) [mañana]'
+  translations:
+    en: (We'll|We will|We're going to|We are going to) know (tomorrow|it tomorrow).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u20.37
+  node: es.u20.los-quince
+  forms:
+    es-Latn/standard:
+      text: Abuela freirá los plátanos.
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: freirá, lexemes: [{lexeme: freír, surface: freir, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: á}]},
+        {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: plátanos, lexemes: [{lexeme: plátano, base: true}, {lexeme: pl}]}]
+      reverse: |-
+        Abuela freirá los plátanos
+        Abuela va a freír los plátanos
+  translations:
+    en: (Grandma|Grandmother) (will fry|is going to fry) the plantains.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
 stories:
 - id: es.story.u20
   node: es.u20.story
