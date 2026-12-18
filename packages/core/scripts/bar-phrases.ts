@@ -103,6 +103,10 @@ merges onto its head's phrase as a lexeme merges onto its word, by its part of s
 - An article (\`det\`) and an adjective before its noun (\`amod\`) take the noun's gender, number and case (\`agrees\`);
   in the plural, number and case alone (di Kinder: the plural shows no gender). The noun marks no case: the article
   does (Weiß 1998, pp. 44–48, for Bavarian as a whole). A predicative adjective (der Wein isch guat) takes none.
+- The article brings its definiteness onto its noun's phrase (\`brings\`), and an adjective agrees in it as in the rest:
+  the article sets the adjective's strong or weak ending (Weiß 1998, p. 84: roude Haisa, de roudn Haisa). A noun's
+  phrase with no article, or with koan or a possessive, is indefinite (\`default\`). The adjective's definiteness is a
+  zero it merges (\`def\`, \`ind\`), as UD's Scandinavian adjectives carry Definite.
 - A preposition (\`case\`) governs its noun's case: its own \`Case\` (UD's convention for a preposition), which its noun's
   phrase must have (\`agrees\`). in and af store both (Acc,Dat: where something is, where it goes); a word fits any of a
   value its base stores.
@@ -142,14 +146,21 @@ for (const [noun, number, gloss] of NOUNS.filter(([, number]) => number === "sg"
     out += `| ${gloss}, a | ${c} | ${r.text} | ${how(r.words?.[0])} |\n`;
   }
 }
-out += `\n## The adjective before its noun\n\nGiven bare, as the article. The lexicon gives an adjective its ending after a, koan and mei, in the nominative and the
-accusative singular (a guater Wein, a guate Suppe, a schians Madl: the course's own forms, REVIEW). It gives none yet after
-der, in the dative or in the plural: the course writes no adjective there, and a sentence that did would stop on the
-missing form (\`form\`, below), never be guessed.\n\n| noun | case | the phrase | the adjective |\n|---|---|---|---|\n`;
-for (const [noun, number, gloss] of NOUNS.filter(([, number]) => number === "sg")) {
-  for (const c of ["nom", "acc"] as const) {
-    const r = phrase(`np/adj/${noun}/${c}`, `a>3:det schian>3:amod *${noun},${number},${c}`);
-    out += `| ${gloss} | ${c} | ${r.text} | ${how(r.words?.[1])} |\n`;
+out += `\n## The adjective before its noun\n\nGiven bare, as the article. After der, di and 's an adjective takes the weak endings: -e in the nominative singular
+and the feminine and neuter accusative, -n elsewhere (Moser 2015: di hålbe Årbit, in eigenen Såck, di gånzn Lehrer). After
+a, koan or a possessive it takes the strong ones in the nominative and accusative singular (a guater Wein, a guate Suppe, a
+schians Madl: the course's own; Moser: a guater Daggl, an guatn Riacher), -n in the dative; with no article, the strong
+plural -e (Weiß 1998, p. 84: roude Haisa). The course writes none after der, in the dative or in the plural yet. Every
+form not cited is Claude's (REVIEW).\n\n| before it | noun | case | the phrase | the adjective |\n|---|---|---|---|---|\n`;
+const ADJ_NOUNS = [...NOUNS.filter(([, number]) => number === "sg"), NOUNS[5]] as const;
+for (const det of ["der", "a", "koan", ""] as const) {
+  for (const [noun, number, gloss] of ADJ_NOUNS) {
+    if (det === "a" && number === "pl") continue;
+    for (const c of ["nom", "acc", "dat"] as const) {
+      const spec = det === "" ? `schian>2:amod *${noun},${number},${c}` : `${det}>3:det schian>3:amod *${noun},${number},${c}`;
+      const r = phrase(`np/adj/${det === "" ? "bare" : det}/${noun}/${number}/${c}`, spec);
+      out += `| ${det === "" ? "nothing" : det} | ${gloss} | ${c} | ${r.text} | ${how(r.words?.[det === "" ? 0 : 1])} |\n`;
+    }
   }
 }
 
@@ -178,7 +189,7 @@ const refused = [
   ["number", "*der,ms,nom>2:det *tatte,pl,nom", "A singular article before a plural noun."],
   ["subject-case", "*i,acc>2:nsubj *sein,pres,1sg", "A subject in the accusative: a subject is nominative."],
   ["two-subjects", "*i,nom>3:nsubj *du,nom>3:nsubj *sein,pres,1sg", "Two subjects marking two persons on one verb: the person is marked twice."],
-  ["adj-dat", "a>3:det schian>3:amod *mamme,sg,dat", "An adjective in the dative: the lexicon gives it no ending yet (REVIEW), so it stops."],
+  ["a-pl", "a>3:det schian>3:amod *kind,pl,nom", "a before a plural noun: a has no plural."],
 ] as const;
 for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
 

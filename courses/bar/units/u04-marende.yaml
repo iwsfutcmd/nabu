@@ -441,7 +441,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: A frisches Brot isch fein.
-      tokens: [{surface: A, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: frisches, lexemes: [{lexeme: frisch, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fein, lexeme: fein}]
+      tokens: [{surface: A, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: frisches, lexemes: [{lexeme: frisch, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fein, lexeme: fein}]
       reverse: A frisches Brot isch fein
   translations:
     en: |-
@@ -461,7 +461,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir trinkn a kolts Bier.
-      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: kolts, lexemes: [{lexeme: kolt, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Bier, lexemes: [{lexeme: bier, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: kolts, lexemes: [{lexeme: kolt, base: true}, {lexeme: ns}, {lexeme: acc}, {lexeme: ind}]}, {surface: Bier, lexemes: [{lexeme: bier, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir trinkn a kolts Bier
   translations:
     en: (We're having|We drink) a cold beer.
@@ -470,7 +470,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I will a worme Suppe.
-      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: worme, lexemes: [{lexeme: worm, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: worme, lexemes: [{lexeme: worm, base: true}, {lexeme: fs}, {lexeme: acc}, {lexeme: ind}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I will a worme Suppe
   translations:
     en: |-
@@ -1255,7 +1255,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a feiner Wein.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: feiner, lexemes: [{lexeme: fein, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg},
+              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: feiner, lexemes: [{lexeme: fein, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg},
             {lexeme: nom}]}]
       reverse: Des isch a feiner Wein
   translations:
@@ -1269,7 +1269,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der feiner Wein isch do.
-      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: feiner, lexemes: [{lexeme: fein, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wein, lexemes: [
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: feiner, lexemes: [{lexeme: fein, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Wein, lexemes: [
             {lexeme: wein, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Der feiner Wein isch do
   translations:
@@ -1283,7 +1283,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di feine Suppe isch do.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Suppe, lexemes: [
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fs}, {lexeme: nom}, {lexeme: ind}]}, {surface: Suppe, lexemes: [
             {lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Di feine Suppe isch do
   translations:
@@ -1298,7 +1298,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm koane feine Suppe.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: koane, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {
+              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: feine, lexemes: [{lexeme: fein, base: true}, {lexeme: fs}, {lexeme: acc}, {lexeme: ind}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {
               lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm koane feine Suppe
   translations:
@@ -1312,7 +1312,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s feins Brot isch do.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: feins, lexemes: [{lexeme: fein, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Brot,
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: feins, lexemes: [{lexeme: fein, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Brot,
           lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: '''s feins Brot isch do'
   translations:
@@ -1327,7 +1327,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a feiner Kas.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: feiner, lexemes: [{lexeme: fein, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg},
+              base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: feiner, lexemes: [{lexeme: fein, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg},
             {lexeme: nom}]}]
       reverse: Des isch a feiner Kas
   translations:
@@ -1342,7 +1342,7 @@ sentences:
     bar-Latn/moser:
       text: I hon an hoaßn Kaffee.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: an, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: hoaßn, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true},
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: hoaßn, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ms}, {lexeme: acc}, {lexeme: ind}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true},
             {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hon an hoaßn Kaffee
   translations:
@@ -1357,7 +1357,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm koan hoaßn Kaffee.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: koan, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: hoaßn, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true},
+              base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: hoaßn, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ms}, {lexeme: acc}, {lexeme: ind}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true},
             {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm koan hoaßn Kaffee
   translations:
@@ -1371,7 +1371,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di hoaße Suppe isch do.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: hoaße, lexemes: [{lexeme: hoaß, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Suppe, lexemes: [
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: hoaße, lexemes: [{lexeme: hoaß, base: true}, {lexeme: fs}, {lexeme: nom}, {lexeme: ind}]}, {surface: Suppe, lexemes: [
             {lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Di hoaße Suppe isch do
   translations:
@@ -1385,7 +1385,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s hoaßes Wosser isch do.'
-      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: hoaßes, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Wosser,
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: hoaßes, lexemes: [{lexeme: hoaß, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Wosser,
           lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: '''s hoaßes Wosser isch do'
   translations:

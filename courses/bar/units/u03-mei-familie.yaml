@@ -10,7 +10,7 @@ nodes:
 - {id: bar.u03.familie, kind: lesson, introduces: ['lexeme:familie', 'lexeme:mamme', 'lexeme:tatte', 'lexeme:bruader', 'lexeme:schwester', 'lexeme:mei', 'lexeme:dei']}
 - {id: bar.u03.hobm, kind: lesson, introduces: ['lexeme:hobm', 'lexeme:kind', 'lexeme:koan', 'lexeme:zwoa', 'lexeme:drei', 'lexeme:ns']}
 - {id: bar.u03.oma, kind: lesson, introduces: ['lexeme:oma', 'lexeme:opa', 'lexeme:olt', 'lexeme:jung', 'lexeme:johr', 'lexeme:nein', 'lexeme:zehn', 'lexeme:nou']}
-- {id: bar.u03.bua, kind: lesson, introduces: ['lexeme:bua', 'lexeme:madl', 'lexeme:flori', 'lexeme:sei', 'lexeme:ihr.poss', 'lexeme:groaß', 'lexeme:liab']}
+- {id: bar.u03.bua, kind: lesson, introduces: ['lexeme:bua', 'lexeme:madl', 'lexeme:flori', 'lexeme:sei', 'lexeme:ihr.poss', 'lexeme:groaß', 'lexeme:liab', 'lexeme:ind']}
 - {id: bar.u03.leit, kind: lesson, introduces: ['lexeme:leit', 'lexeme:verheiratet', 'lexeme:kloan']}
 - {id: bar.u03.story, kind: story}
 sentences:
@@ -310,7 +310,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sei Schwester isch a liabs Madl.
-      tokens: [{surface: Sei, lexemes: [{lexeme: sei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Schwester, lexemes: [{lexeme: schwester, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Madl, lexemes: [{lexeme: madl, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Sei, lexemes: [{lexeme: sei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Schwester, lexemes: [{lexeme: schwester, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Madl, lexemes: [{lexeme: madl, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Sei Schwester isch a liabs Madl
   translations:
     en: |-
@@ -321,7 +321,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Ihr Bruader isch a groaßer Bua.
-      tokens: [{surface: Ihr, lexemes: [{lexeme: ihr.poss, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Bruader, lexemes: [{lexeme: bruader, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: groaßer, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Bua, lexemes: [{lexeme: bua, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Ihr, lexemes: [{lexeme: ihr.poss, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Bruader, lexemes: [{lexeme: bruader, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: groaßer, lexemes: [{lexeme: groaß, base: true}, {lexeme: ms}, {lexeme: nom}, {lexeme: ind}]}, {surface: Bua, lexemes: [{lexeme: bua, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Ihr Bruader isch a groaßer Bua
   translations:
     en: Her brother is a big boy.
@@ -408,7 +408,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Oma isch a liabe Frau.
-      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs}, {lexeme: nom}, {lexeme: ind}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Mei Oma isch a liabe Frau
   translations:
     en: My (grandma|grandmother) is a (kind|lovely|sweet) woman.
@@ -629,7 +629,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a liabe Oma.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg},
+              base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs}, {lexeme: nom}, {lexeme: ind}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg},
             {lexeme: nom}]}]
       reverse: Des isch a liabe Oma
   translations:
@@ -644,7 +644,7 @@ sentences:
     bar-Latn/moser:
       text: I hon a liabe Oma.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true},
-            {lexeme: fs}, {lexeme: acc}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+            {lexeme: fs}, {lexeme: acc}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs}, {lexeme: acc}, {lexeme: ind}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hon a liabe Oma
   translations:
     en: I have (a|an) (kind|sweet|nice) grandmother.
@@ -658,7 +658,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm koane liabe Oma.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: koane, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg},
+              base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: liabe, lexemes: [{lexeme: liab, base: true}, {lexeme: fs}, {lexeme: acc}, {lexeme: ind}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg},
             {lexeme: acc}]}]
       reverse: Mir hobm koane liabe Oma
   translations:
@@ -673,7 +673,7 @@ sentences:
     bar-Latn/moser:
       text: Des isch a liabs Kind.
       tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a,
-              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg},
+              base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: nom}, {lexeme: ind}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg},
             {lexeme: nom}]}]
       reverse: Des isch a liabs Kind
   translations:
@@ -688,7 +688,7 @@ sentences:
     bar-Latn/moser:
       text: I hon a liabs Kind.
       tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexemes: [{lexeme: a, base: true},
-            {lexeme: ns}, {lexeme: acc}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: acc}]}]
+            {lexeme: ns}, {lexeme: acc}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: acc}, {lexeme: ind}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hon a liabs Kind
   translations:
     en: I have (a|an) (kind|sweet|nice) child.
@@ -702,7 +702,7 @@ sentences:
     bar-Latn/moser:
       text: Mir hobm koan liabs Kind.
       tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: koan, lexemes: [{lexeme: koan,
-              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg},
+              base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: liabs, lexemes: [{lexeme: liab, base: true}, {lexeme: ns}, {lexeme: acc}, {lexeme: ind}]}, {surface: Kind, lexemes: [{lexeme: kind, base: true}, {lexeme: sg},
             {lexeme: acc}]}]
       reverse: Mir hobm koan liabs Kind
   translations:
@@ -844,7 +844,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Und wer isch di olte Frau?
-          tokens: [{surface: Und, lexeme: und}, {surface: wer, lexemes: [{lexeme: wer, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: olte, lexemes: [{lexeme: olt, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Und, lexeme: und}, {surface: wer, lexemes: [{lexeme: wer, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: olte, lexemes: [{lexeme: olt, base: true}, {lexeme: fs}, {lexeme: nom}, {lexeme: ind}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: And who is the old woman?
   - line:

@@ -119,6 +119,7 @@ phrase:
       as: {Case: Nom}
       marks: {Person: Person, Number: Number}
     realises: {Person: '3'}
+    default: {Definite: Ind}
     notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (der Hund bellt, di Kinder spieln).'}
   PROPN:
     'on':
@@ -127,6 +128,7 @@ phrase:
       as: {Case: Nom}
       marks: {Person: Person, Number: Number}
     realises: {Person: '3'}
+    default: {Definite: Ind}
     notes: {en: 'A name, as a noun: Hannes isch va Meran.'}
   DET:
     'on':
@@ -135,10 +137,12 @@ phrase:
       pos: [NOUN, PROPN]
       has: {Number: Plur}
       agrees: [Number, Case]
+      brings: [Definite]
       or:
       - rel: det
         pos: [NOUN, PROPN]
         agrees: [Gender, Number, Case]
+        brings: [Definite]
     notes: {en: 'An article, a possessive or koan stands before its noun and takes its gender, number and case: der Tatte, di Mamme, ''s Kind; in Tatte, mit der Mamme. In the plural it shows no gender (di Kinder). The noun marks no case: the article carries it (Weiß 1998 pp. 44–48).'}
   ADJ:
     'on':
@@ -146,11 +150,11 @@ phrase:
       at: before
       pos: [NOUN, PROPN]
       has: {Number: Plur}
-      agrees: [Number, Case]
+      agrees: [Number, Case, Definite]
       or:
       - rel: amod
         pos: [NOUN, PROPN]
-        agrees: [Gender, Number, Case]
+        agrees: [Gender, Number, Case, Definite]
     notes: {en: 'An adjective before its noun takes its gender, number and case, as the article does: a guater Wein, a guate Suppe, a schians Madl. After sein it takes none (der Wein isch guat).'}
   ADP:
     'on':

@@ -101,7 +101,8 @@ EXPECTED_WARNINGS = {
         # The same on closed-first (#189), whose lessons write every host these take; the rest of
         # its pool landed once the track had clips (#185). They wait on #188 too.
         ("gate.missing", "lexeme:pl|after.class=pl-er (closed-first)"),
-        ("gate.missing", "lexeme:pl|after.class=pl-n (closed-first)"),
+        # pl-n's -n (Tattn, Keschtn), one atom with an adjective's plural -n after di since #179.
+        ("gate.missing", "lexeme:pl|form=n (closed-first)"),
         ("gate.missing", "rule:bar-ablaut|u (closed-first)"),
         ("gate.missing", "rule:bar-epenthesis|nasal (closed-first)"),
         ("gate.missing", "rule:bar-epenthesis|t (closed-first)"),
@@ -112,6 +113,17 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "rule:bar-umlaut|au (closed-first)"),
         ("gate.missing", "rule:bar-umlaut|ua (closed-first)"),
         ("gate.missing", "rule:bar-umlaut|vowel (closed-first)"),
+        # An adjective's weak endings after der and 's and its feminine dative (#179): the
+        # lexicon has them, but no lesson writes an adjective after der or in the dative yet, so
+        # no gate can test them; nor does any sentence use def, the zero that brings der's
+        # definiteness onto an adjective.
+        ("gate.missing", "lexeme:fs|after.feats.Case=Dat;after.pos=ADJ (main)"),
+        ("gate.missing", "lexeme:fs|after.feats.Case=Dat;after.pos=ADJ (closed-first)"),
+        ("gate.missing", "lexeme:ms|after.feats.Case=Nom;after.feats.Definite=Def;after.pos=ADJ (main)"),
+        ("gate.missing", "lexeme:ms|after.feats.Case=Nom;after.feats.Definite=Def;after.pos=ADJ (closed-first)"),
+        ("gate.missing", "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ (main)"),
+        ("gate.missing", "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ (closed-first)"),
+        ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
     },
     "mnc": {
         # Gate targets no gate can test yet (ADR 0173): no noun takes -se, and -si only on the
