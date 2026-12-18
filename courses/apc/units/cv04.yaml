@@ -612,6 +612,44 @@ sentences:
   provenance:
     author: llm:claude@apc-closed-first-v1
     status: draft
+- id: s.cv04.29
+  node: apc.cv04.noon
+  forms:
+    apc-Arab/standard:
+      text: هي فايقة.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: فايقة, lexemes: [{lexeme: fi2, surface: فايق, base: true}, {lexeme: ptcp}, {lexeme: fs, surface: ة}], vocalized: فايْقَة}]
+      reverse: هي فايقة
+    apc-Latn/arabizi:
+      text: hiyye fey2a.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: fey2a, lexemes: [{lexeme: fi2, surface: fey2a, base: true}, {lexeme: fs}, {lexeme: ptcp}]}]
+      reverse: hiyye fey2a
+  translations:
+    en: She('s| is) awake.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv04.30
+  node: apc.cv04.noon
+  forms:
+    apc-Arab/standard:
+      text: مبارح استنيت.
+      tokens: [{surface: مبارح, lexeme: mbere7}, {surface: استنيت, lexemes: [{lexeme: stanna, surface: استني, base: true}, {lexeme: perf-1sg, surface: ت}], vocalized: اسْتَنَّيْت}]
+      reverse: |-
+        مبارح [أنا] استنيت
+        [أنا] استنيت مبارح
+    apc-Latn/arabizi:
+      text: mbere7 stannayt.
+      tokens: [{surface: mbere7, lexeme: mbere7}, {surface: stannayt, lexemes: [{lexeme: stanna, surface: stannay, base: true}, {lexeme: perf-1sg, surface: t}]}]
+      reverse: |-
+        mbere7 [ana] stannayt
+        [ana] stannayt mbere7
+  translations:
+    en: |-
+      Yesterday I waited.
+      I waited yesterday.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.cv04
   node: apc.cv04.story

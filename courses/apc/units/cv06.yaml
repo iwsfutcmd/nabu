@@ -529,6 +529,38 @@ sentences:
   provenance:
     author: llm:claude@apc-closed-first-v1
     status: draft
+- id: s.cv06.26
+  node: apc.cv06.market
+  forms:
+    apc-Arab/standard:
+      text: هنّ أكبر.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: أكبر, lexemes: [{lexeme: akbar, base: true}, {lexeme: pl}], vocalized: أَكْبَر}]
+      reverse: هنّ أكبر
+    apc-Latn/arabizi:
+      text: henne akbar.
+      tokens: [{surface: henne, lexeme: henne}, {surface: akbar, lexemes: [{lexeme: akbar, base: true}, {lexeme: pl}]}]
+      reverse: henne akbar
+  translations:
+    en: They('re| are) older.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv06.27
+  node: apc.cv06.market
+  forms:
+    apc-Arab/standard:
+      text: هنّ بيض.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: بيض, lexemes: [{lexeme: abyad, base: true}, {lexeme: pl}]}]
+      reverse: هنّ بيض
+    apc-Latn/arabizi:
+      text: henne bid.
+      tokens: [{surface: henne, lexeme: henne}, {surface: bid, lexemes: [{lexeme: abyad, base: true}, {lexeme: pl}]}]
+      reverse: henne bid
+  translations:
+    en: They('re| are) white.
+  provenance:
+    author: llm:claude@apc-atoms-v1
+    status: draft
 stories:
 - id: apc.story.cv06
   node: apc.cv06.story
