@@ -106,7 +106,7 @@ lexemes:
   form: אֲמִתַּי
 - id: lexeme:anachnu
   pos: PRON
-  feats: {Number: Plur, PronType: Prs}
+  feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: we}
   notes: {en: 'JM § 39; in pause אֲנָחְנוּ. REVIEW (closed-first track).'}
   form: "אֲנַ\u05ABחְנוּ"
@@ -117,13 +117,13 @@ lexemes:
 - id: lexeme:ani
   pos: PRON
   classes: [pause-retract]
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: I}
   form: אֲנִי
 - id: lexeme:anokhi
   pos: PRON
   classes: [pause-retract]
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: I}
   form: אָנֹכִי
 - id: lexeme:aqar
@@ -153,7 +153,7 @@ lexemes:
   form: אֲשֶׁר
 - id: lexeme:at
   pos: PRON
-  feats: {Gender: Fem, Number: Sing, PronType: Prs}
+  feats: {Gender: Fem, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: you (to a woman)}
   notes: {en: 'אַתְּ ʾatt, at a pause אָתְּ ʾātt: ''you'' said to a woman. To a man: אַתָּה ʾattâ.'}
   form: אַתְּ
@@ -161,7 +161,7 @@ lexemes:
 - id: lexeme:atta
   pos: PRON
   classes: [pause-retract]
-  feats: {PronType: Prs}
+  feats: {Gender: Masc, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: you (to a man)}
   form: אַתָּה
 - id: lexeme:attah
@@ -171,7 +171,7 @@ lexemes:
   form: עַתָּה
 - id: lexeme:attem
   pos: PRON
-  feats: {Gender: Masc, Number: Plur, PronType: Prs}
+  feats: {Gender: Masc, Number: Plur, Person: '2', PronType: Prs}
   gloss: {en: you (to several people)}
   notes: {en: 'JM § 39. REVIEW (closed-first track).'}
   form: אַתֶּם
@@ -688,7 +688,7 @@ lexemes:
   lexemes: [lexeme:√אור, lexeme:הפעיל]
 - id: lexeme:hem
   pos: PRON
-  feats: {Gender: Masc, Number: Plur, PronType: Prs}
+  feats: {Gender: Masc, Number: Plur, Person: '3', PronType: Prs}
   gloss: {en: they (m.)}
   form: הֵם
   citation: {Gender: Masc, Number: Plur}
@@ -727,7 +727,7 @@ lexemes:
   form: חֶבְרוֹן
 - id: lexeme:hi
   pos: PRON
-  feats: {Gender: Fem, Number: Sing, PronType: Prs}
+  feats: {Gender: Fem, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: she; it}
   notes: {en: In the five books of Moses it is usually written הִוא and read hîʾ.}
   form: הִיא
@@ -800,7 +800,7 @@ lexemes:
   lexemes: [lexeme:√יצא, lexeme:הפעיל]
 - id: lexeme:hu
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Gender: Masc, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: he; it}
   form: הוּא
 - id: lexeme:im

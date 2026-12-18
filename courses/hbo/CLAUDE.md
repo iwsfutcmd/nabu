@@ -65,5 +65,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   shape is named apart from the wayyiqtol's: its endings and dagesh lene onto Aspect=Perf with no tense or Tense=Fut
   (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`; the prefixes likewise onto the
   yiqtol or the wayyiqtol only (`has: {Aspect: Imp, Mood: Ind}`, no tense, or Tense=Past), whose vav states `outside:
-  [Person]`. `jus`, `coh` stand for whole stored forms (no person named); a pronoun's gender and number are its
-  own (stored); demonstratives still choose values (REVIEW).
+  [Person]`. `jus`, `coh` stand for whole stored forms (no person named); a pronoun's person, gender and number
+  are its own (stored); demonstratives still choose values (REVIEW).
+- Phrases (issue #64, docs/rules/hbo-phrases.md from packages/core/scripts/hbo-phrases.ts, REVIEW): language.yaml
+  `phrase`. Noun subjects are not found (#249): state `n`, `head`, `rel` where two verbs could take one.
