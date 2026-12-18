@@ -34,6 +34,8 @@ nodes:
   - lexeme:mijo
   - lexeme:hialeah
   - lexeme:ciudad
+  - lexeme:vez
+  - lexeme:recoger
 - id: es.cv04.story
   kind: story
 sentences:
@@ -283,6 +285,64 @@ sentences:
     en: Hialeah is a Cuban city.
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.17
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: Los lunes yo trabajo.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: trabajo,
+          lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: |-
+        Los lunes [yo] trabajo
+        [Yo] trabajo los lunes
+  translations:
+    en: (On Mondays|Mondays) I work.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv04.18
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: Los viernes yo no trabajo.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: viernes, lexemes: [{lexeme: viernes, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {
+          surface: 'no', lexeme: 'no'}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: |-
+        Los viernes [yo] no trabajo
+        [Yo] no trabajo los viernes
+  translations:
+    en: (On Fridays|Fridays) I (don't|do not) work.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv04.19
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: A veces yo trabajo los lunes.
+      tokens: [{surface: A, lexeme: a}, {surface: veces, lexemes: [{lexeme: vez, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres},
+            {lexeme: 1sg}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: pl}]}]
+      reverse: |-
+        A veces [yo] trabajo los lunes
+        [Yo] a veces trabajo los lunes
+  translations:
+    en: (Sometimes I work on Mondays|Sometimes I work Mondays|I sometimes work on Mondays).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv04.20
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: Yo recojo a los niños.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: recojo, lexemes: [{lexeme: recoger, surface: recoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: los,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: '[Yo] recojo a los niños'
+  translations:
+    en: I pick up the (children|kids).
+  provenance:
+    author: llm:claude@es-atoms-v1
     status: draft
 stories:
 - id: es.story.cv04

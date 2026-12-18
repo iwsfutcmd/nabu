@@ -140,6 +140,10 @@ def test_aksara_drops_a_comma_after_a_pangkon_and_keeps_a_third_tier() -> None:
     )
     assert assemble(java, _words("", "."), [benik, klambi]).text == f"{benik}{ZWSP}{klambi}{LUNGSI}"
     assert unpunctuated(f"ꦲꦏꦸ{LUNGSI}") == "ꦲꦏꦸ"
+    # Spanish opening marks go too, as the course's reverse sets write none; a quote stays.
+    assert unpunctuated("¡No te caigas!") == "No te caigas"
+    assert unpunctuated("¿Qué tú quieres?") == "Qué tú quieres"
+    assert unpunctuated("«Sí»") == "«Sí"
 
 
 def test_aksara_writes_a_colon_and_quotation_marks_as_pada_pangkat() -> None:

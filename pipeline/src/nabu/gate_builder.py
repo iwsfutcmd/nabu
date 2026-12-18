@@ -335,7 +335,10 @@ def assemble(
 
 
 def unpunctuated(text: str) -> str:
-    """A text with its final punctuation left off, as reverse sets write it."""
+    """A text with its final punctuation left off, as reverse sets write it, and an opening mark
+    (Spanish ¡ ¿, category Po) too; quotes and brackets that open it stay."""
+    while text and unicodedata.category(text[0]) == "Po":
+        text = text[1:]
     while text and (
         unicodedata.category(text[-1]).startswith("P") or text[-1].isspace() or text[-1] == "\u200b"
     ):

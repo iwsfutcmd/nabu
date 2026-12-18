@@ -317,6 +317,17 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
+**R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
+- The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
+- Some short atoms were no atoms: an invariable word (`requires: []`: आजारी, नको) was asked in its category's cells
+  (आजारीए, नकोआल), a vowel letter after a vowel. nabu.atoms now asks such a word in its own form alone (general).
+- Lesson lines through the gate builder (the es tool, with `teach:` lines): a `- id: <node>` with `introduces: []`
+  needs its own case in the script. A line placed before its words are taught is refused with the unit it needs.
+- Writing a category's first oblique (an adjective's: तिसऱ्या) opens its oblique cells on every word of it, so a new
+  short atom may appear on main (the eyelash on पांढरा): re-list after each batch.
+- A masculine -ā noun's oblique singular (आंब्याचा) was never written in mr's lessons: class-chosen atoms with
+  `w: []` and many candidates are often such gaps, cheap to fill.
+
 **R, sk (#84, 2026-12-18).** Short atoms 34 / 35 → 16 / 14; rules 0 → 17 named, unbranched 7 → 0. Half a day.
 - Naming branches can make atoms: sk-shortening split by vowel (o, a, ie) would have been three atoms of one word
   each. A rule whose branches differ only by the sound they act on is one branch (`short`). Run `nabu parity` after
@@ -339,6 +350,17 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
   optatives after a dropped subject: `nabu variants --write` added them (8 in chg, 14 in uz).
 - A pronoun subject is not dropped before the clitics mi, ti, ho or past som either, but notBefore cannot see those
   yet: left open (#251).
+
+**R, es (#47, 2026-12-18).** Short atoms 19 / 21 → 6 / 6; rules 0 → 17 named, unbranched 8 → 0. Half a day.
+- The gate builder writes lesson lines too: give each spec line a `unit:` (an atom no lesson writes yet is then only
+  a warning), write, then drop `gate: true` on the lines written. A word new to a track is refused as untaught until a
+  sentence uses it: seed the builder's `Placing.first` with it at the unit's last lesson and add it to that node's
+  `introduces` (a throwaway script; nothing in the repo).
+- Teaching a word on a second track can open atoms it alone takes there (decir on closed-first: e → i and dijeron's j).
+  Read the short list again after each batch.
+- The builder left an opening ¡ or ¿ on reverse lines; `unpunctuated` drops it now (a quote that opens a line stays).
+- Write the accept sets by hand afterwards in the course's style (`[Yo]`, `(Nosotros|Nosotras)`, the ir a future):
+  the builder's reverse is only the wordings the spec lists.
 
 ## 6. Landing
 

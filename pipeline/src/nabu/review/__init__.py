@@ -265,9 +265,11 @@ def _edit(source: str, node: yaml.MappingNode, author: str, reviewer: str, day: 
 
 
 def unit_files(course: CourseSource, course_dir: Path) -> list[Path]:
-    """The unit files `apply` edits: the main track's. Units written inline in course.yaml are not
-    files to edit; their items are skipped."""
-    return [course_dir / u for u in course.units if isinstance(u, str)]
+    """The unit files `apply` edits: every track's (ADR 0162; a release keeps reviewed content on
+    any track, issue #196). Units written inline in course.yaml are not files to edit; their items
+    are skipped."""
+    units = [*course.units, *(u for t in course.tracks or [] for u in t.units)]
+    return [course_dir / u for u in units if isinstance(u, str)]
 
 
 def apply(

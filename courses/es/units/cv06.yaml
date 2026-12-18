@@ -29,6 +29,7 @@ nodes:
   - lexeme:cumpleaños
   - lexeme:regalo
   - lexeme:flor
+  - lexeme:sacar
 - id: es.cv06.story
   kind: story
 sentences:
@@ -252,6 +253,61 @@ sentences:
       The flowers are cheap.
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: El café ya está comprado.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: está,
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comprado, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: part, surface: ad}, {lexeme: masc,
+              surface: o}, {lexeme: sg}]}]
+      reverse: |-
+        El café ya está comprado
+        Ya está comprado el café
+  translations:
+    en: The coffee (is already bought|has already been bought).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv06.17
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: Yo pagué el café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pagué, lexemes: [{lexeme: pagar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] pagué el café'
+  translations:
+    en: I paid for the coffee.
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv06.18
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: Ayer yo saqué dinero.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: saqué, lexemes: [{lexeme: sacar, surface: saqu, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: dinero,
+          lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
+      reverse: '[Ayer] [yo] saqué dinero [ayer]'
+  translations:
+    en: (Yesterday I took out money|I took out money yesterday|Yesterday I got money out|I got money out yesterday).
+  provenance:
+    author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv06.19
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: Ayer yo busqué a mi hijo.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: busqué, lexemes: [{lexeme: buscar, surface: busqu, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: '[Ayer] [yo] busqué a mi hijo [ayer]'
+  translations:
+    en: (Yesterday I looked for my son|I looked for my son yesterday).
+  provenance:
+    author: llm:claude@es-atoms-v1
     status: draft
 stories:
 - id: es.story.cv06
