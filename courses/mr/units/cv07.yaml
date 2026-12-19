@@ -129,8 +129,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी उद्या काम करेन.
-      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: काम, lexemes: [{lexeme: kam,
-              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: करेन, lexemes: [{lexeme: kar, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: karen}}]
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: काम, lexemes: [{lexeme: kam-kar,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: करेन, lexemes: [{lexeme: kam-kar, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: karen}}]
       reverse: |-
         मी उद्या काम करेन.
         उद्या काम करेन.
@@ -214,8 +214,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: उद्या पाऊस पडेल.
-      tokens: [{surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
-        {surface: पडेल, lexemes: [{lexeme: pad, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: paḍel}}]
+      tokens: [{surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
+        {surface: पडेल, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: paḍel}}]
       reverse: |-
         उद्या पाऊस पडेल.
         पाऊस उद्या पडेल.
@@ -277,8 +277,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: रात्री पाऊस पडेल का?
-      tokens: [{surface: रात्री, lexeme: ratri, readings: {marathi-transcription: rātrī}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
-        {surface: पडेल, lexemes: [{lexeme: pad, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: paḍel}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      tokens: [{surface: रात्री, lexeme: ratri, readings: {marathi-transcription: rātrī}}, {surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
+        {surface: पडेल, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: paḍel}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: |-
         रात्री पाऊस पडेल का?
         पाऊस रात्री पडेल का?
@@ -290,8 +290,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: जर पाऊस पडला तर आम्ही घरी राहू.
-      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला,
-          lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}},
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला,
+          lexemes: [{lexeme: paus-pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}},
         {surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: राहू, lexemes: [{
               lexeme: rah, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: rāhū}}]
       reverse: |-
@@ -325,9 +325,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: जर तुम्हाला भूक लागली तर जेवण करा.
-      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तुम्हाला, lexemes: [{lexeme: tumhi, surface: तुम्हा, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tumhālā}}, {surface: भूक, lexemes: [{lexeme: bhuk, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhūk}}, {surface: लागली, lexemes: [{lexeme: lag,
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तुम्हाला, lexemes: [{lexeme: tumhi, surface: तुम्हा, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tumhālā}}, {surface: भूक, lexemes: [{lexeme: bhuk-lag, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhūk}}, {surface: लागली, lexemes: [{lexeme: bhuk-lag,
               base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: lāglī}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: जेवण, lexemes: [
-            {lexeme: jevan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}}, {surface: करा, lexemes: [{lexeme: kar, base: true}, {lexeme: imp.pl}], readings: {marathi-transcription: karā}}]
+            {lexeme: jevan-kar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}}, {surface: करा, lexemes: [{lexeme: jevan-kar, base: true}, {lexeme: imp.pl}], readings: {marathi-transcription: karā}}]
       reverse: जर तुम्हाला भूक लागली तर जेवण करा.
   translations:
     en: If (you are|you're) hungry, (have a meal|eat|have something to eat).
@@ -367,8 +367,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: जर पाऊस पडला नाही तर आम्ही बागेत जाऊ.
-      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला,
-          lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs},
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला,
+          lexemes: [{lexeme: paus-pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs},
             {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}},
         {surface: बागेत, lexemes: [{lexeme: bag, surface: बागे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: bāget}}, {surface: जाऊ, lexemes: [{lexeme: ja,
               base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jāū}}]
@@ -629,8 +629,8 @@ stories:
       forms:
         mr-Deva/standard:
           text: जर पाऊस पडला तर?
-          tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
-            {surface: पडला, lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}]
+          tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
+            {surface: पडला, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}]
       translations:
         en: And if it rains?
   - line:
@@ -638,8 +638,8 @@ stories:
       forms:
         mr-Deva/standard:
           text: जर पाऊस पडला तर आपण गाडीने जाऊ.
-          tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
-            {surface: पडला, lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}},
+          tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
+            {surface: पडला, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}},
             {surface: आपण, lexemes: [{lexeme: apan, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: गाडीने, lexemes: [{lexeme: gadi, surface: गाडी, base: true}, {lexeme: obl.sg}, {lexeme: ne,
                   surface: ने}], readings: {marathi-transcription: gāḍīne}}, {surface: जाऊ, lexemes: [{lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jāū}}]
       translations:

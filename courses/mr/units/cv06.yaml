@@ -26,7 +26,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:paus
-  - lexeme:pad
+  - lexeme:paus-pad
   - lexeme:samudra
   - lexeme:bas.bus
 - id: mr.cv06.happened
@@ -46,7 +46,8 @@ nodes:
   - lexeme:aik
 - id: mr.cv06.did
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:jevan-kar
 - id: mr.cv06.brought
   kind: lesson
   introduces: []
@@ -404,8 +405,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: काल पाऊस पडला.
-      tokens: [{surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला,
-          lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}]
+      tokens: [{surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला,
+          lexemes: [{lexeme: paus-pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}]
       reverse: |-
         काल पाऊस पडला.
         पाऊस काल पडला.
@@ -417,8 +418,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आज खूप पाऊस पडला.
-      tokens: [{surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true},
-            {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला, lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}]
+      tokens: [{surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: पाऊस, lexemes: [{lexeme: paus-pad, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला, lexemes: [{lexeme: paus-pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}]
       reverse: आज खूप पाऊस पडला.
   translations:
     en: It rained (a lot|heavily|hard) today.
@@ -699,8 +700,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी काम केले.
-      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: काम, lexemes: [{lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}},
-        {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: काम, lexemes: [{lexeme: kam-kar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}},
+        {surface: केले, lexemes: [{lexeme: kam-kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
       reverse: मी काम केले.
   translations:
     en: I (did the work|did my work|worked).
@@ -743,8 +744,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही जेवण केले.
-      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: जेवण, lexemes: [{lexeme: jevan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}},
-        {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: जेवण, lexemes: [{lexeme: jevan-kar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}},
+        {surface: केले, lexemes: [{lexeme: jevan-kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
       reverse: |-
         आम्ही जेवण केले.
         आपण जेवण केले.
