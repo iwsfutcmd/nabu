@@ -588,6 +588,34 @@ the library (`nabu/notes/sk/gates/`). `gate.missing` went from 516 to 118: those
 - Left on #366: endings the track's lessons write on no word (47); every host already written (17); no host taught
   (32); a closed word's own form no lesson writes (4); and 18 that a hand-written line could still reach.
 
+**G, apc (#39, 2026-12-19).** Gate sentences went from 0 to 382 on main (minimum 386) and from 0 to 438 on
+closed-first (minimum 440). They are drafted by `llm:claude@apc-gates-v1` and marked REVIEW. Six new words have 21
+lesson sentences (`llm:claude@apc-39-hosts-v1`) and clips from Kaggle. The generator, `select.py` and the specs are in
+the library (`nabu/notes/apc/gates/`). `gate.missing` is 3, all in `EXPECTED_WARNINGS`:
+- the Arabizi hamza on both tracks, pending the owner's spelling ruling (#345);
+- Arabizi q on main. Its only site no lesson writes is 2a3ed's passive participle, which an intransitive verb lacks (#373).
+
+What I learned:
+- One general fix, in gates.py `measure`. A bound lexeme's allomorph that only one lexeme takes is that lexeme's own,
+  as a rule branch of one word already was (#247: the owner, 2026-12-19). apc's -ki of `biki` is the case that
+  prompted it. The same fix took targets off other courses' pools: grc 2 (`gate.missing` 167 → 165), mnc 2 (jeke's
+  -ke, 9 → 7), sk 17 (names' endings, 118 → 101), hbo 4. Their stale `EXPECTED_WARNINGS` are gone.
+- A target with no fresh host needs a new lexeme. Six were added, each introduced on both tracks with lessons of its own
+  (REVIEW): souri, 2asir, m3attal, khalla, ejtime3 and bayda. The pools then test the forms the lessons leave out
+  (sureyye, 2sire, m3attle, khallayt, bayedti).
+- `gate.seen` reaches across tracks. Main and closed-first need different lines for the same target, so drop the
+  second with `nabu gates unwrite` (or `drop.py`).
+- `select.py` keeps a maximum matching of sentences to slots, since one sentence serves one slot. It unwrites the rest
+  of a round's lines, so each batch can be generous: 820 lines were kept across the rounds.
+- The builder has three faults, worked around in the specs (#374):
+  - An Arabizi plural verb with an object or la- comes out mixed-script, and the whole compile fails.
+  - wesel's command is written with its joining carrier (ـوصلوا).
+  - A token written alone (tna3sh) is copied where the noun-bound form is needed.
+- `nabu heads` found 15 words unsettled in the gates: a pronoun beside a verb and an adjective, or in a cleft.
+  Their heads are now stated on the tokens, as the lessons state them; `n` counts lexemes, not tokens.
+- The gate simulation passes on both tracks. Every bound lexeme's
+  label already had its `gloss.abbr.*` message.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
