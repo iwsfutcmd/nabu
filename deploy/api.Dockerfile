@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.7
 # The API (apps/api). Node runs its TypeScript, and the workspace packages' (ADR 0013), as source,
 # and refuses TypeScript inside node_modules: so the image keeps the workspace's layout, where
 # pnpm links the packages from outside node_modules.
