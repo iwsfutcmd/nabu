@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { exportedPackages, holdsOnlyFonts, licenseOfText, mayShip, parseSpdx, pythonLicense, refused, refusedFonts, refusedManifest, refusedPython } from "../src/licenses.ts";
+import { exportedPackages, fetchRetrying, holdsOnlyFonts, licenseOfText, mapLimited, mayShip, parseSpdx, pythonLicense, refused, refusedFonts, refusedManifest, refusedPython } from "../src/licenses.ts";
 
 const OFL = readFileSync(new URL("../fixtures/licenses/OFL.txt", import.meta.url), "utf8");
 
@@ -159,5 +159,62 @@ describe("the shipped fonts", () => {
     expect(refusedFonts([{ path: "built/a.woff2", licenseFile: "built/OFL.txt", licenseText: OFL, declared: "Apache-2.0" }])).toEqual([
       { name: "built/a.woff2", version: "", license: "OFL-1.1 beside it, Apache-2.0 in the font manifest" },
     ]);
+  });
+});
+
+describe("fetchRetrying (#321)", () => {
+  /** A fetch answering from `script` in turn: a status, or "reset" for a dropped connection. */
+  const scripted = (script: readonly (number | "reset")[]) => {
+    const calls: string[] = [];
+    const waits: number[] = [];
+    let i = 0;
+    const io = {
+      fetch: (url: string): Promise<Response> => {
+        calls.push(url);
+        const step = script[Math.min(i++, script.length - 1)] ?? 200;
+        return step === "reset" ? Promise.reject(new TypeError("fetch failed")) : Promise.resolve(new Response("{}", { status: step }));
+      },
+      sleep: (ms: number): Promise<void> => {
+        waits.push(ms);
+        return Promise.resolve();
+      },
+    };
+    return { io, calls, waits };
+  };
+
+  it("tries a dropped connection and a 5xx again, waiting longer each time", async () => {
+    const { io, calls, waits } = scripted(["reset", 503, 200]);
+    expect((await fetchRetrying("u", io, 4, 10)).status).toBe(200);
+    expect(calls).toHaveLength(3);
+    expect(waits).toEqual([10, 20]);
+  });
+
+  it("returns a 404 at once: PyPI's real answer, never retried", async () => {
+    const { io, calls } = scripted([404]);
+    expect((await fetchRetrying("u", io, 4, 10)).status).toBe(404);
+    expect(calls).toHaveLength(1);
+  });
+
+  it("gives up after its attempts: the last error, or the last 5xx", async () => {
+    await expect(fetchRetrying("u", scripted(["reset"]).io, 3, 1)).rejects.toThrow("fetch failed");
+    const { io, calls } = scripted([502]);
+    expect((await fetchRetrying("u", io, 3, 1)).status).toBe(502);
+    expect(calls).toHaveLength(3);
+  });
+});
+
+describe("mapLimited", () => {
+  it("keeps the items' order and never runs more than the limit at once", async () => {
+    let running = 0;
+    let most = 0;
+    const out = await mapLimited([5, 1, 4, 2, 3], 2, async (n) => {
+      running++;
+      most = Math.max(most, running);
+      await new Promise((r) => setTimeout(r, n));
+      running--;
+      return n * 10;
+    });
+    expect(out).toEqual([50, 10, 40, 20, 30]);
+    expect(most).toBe(2);
   });
 });
