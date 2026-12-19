@@ -1318,6 +1318,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.ppl.335
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: إختهن بالبيت.
+      tokens: [{surface: إختهن, lexemes: [{lexeme: ekht, surface: إخت, base: true}, {lexeme: sg}, {lexeme: poss-3pl, surface: هن}], vocalized: إِخْتْهُن}, {surface: بالبيت, lexemes: [{lexeme: b, surface: ب},
+            {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}]
+      reverse: إختهن بالبيت
+    apc-Latn/arabizi:
+      text: ekhton bel bet.
+      tokens: [{surface: ekhton, lexemes: [{lexeme: ekht, surface: ekhto, base: true}, {lexeme: sg}, {lexeme: poss-3pl, surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el,
+              surface: el}]}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}]
+      reverse: ekhton bel bet
+  translations:
+    en: Their sister is (at home|home).
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
 stories:
 - id: apc.story.neighbours
   node: apc.ppl.story
