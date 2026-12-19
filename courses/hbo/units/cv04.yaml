@@ -23,7 +23,8 @@ nodes:
   - lexeme:shatah
 - id: hbo.cv04.give
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:goral
 - id: hbo.cv04.story
   kind: story
 sentences:
@@ -256,6 +257,19 @@ sentences:
     en: The camels are in the field.
   provenance:
     author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv04.17
+  node: hbo.cv04.give
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן גּוֹרָלוֹת׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: גּוֹרָלוֹת, lexemes: [{lexeme: goral, base: true}, {
+              lexeme: pl}], readings: {tiberian: gôrālôṯ}}]
+      reverse: נתן גורלות
+  translations:
+    en: He cast lots.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
     status: draft
 stories:
 - id: hbo.story.cv04

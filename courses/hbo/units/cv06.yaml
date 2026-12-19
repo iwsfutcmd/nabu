@@ -273,6 +273,22 @@ sentences:
   provenance:
     author: llm:claude@hbo-atoms-v1
     status: draft
+- id: s.cv06.18
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵמָּה יֹאכְלוּם׃
+      tokens: [{surface: הֵמָּה, lexeme: hem, readings: {tiberian: hḗmmâ}}, {surface: יֹאכְלוּם, lexemes: [{lexeme: impf-3, surface: יֹ}, {lexeme: akhal, surface: אכְל, base: true}, {lexeme: yiqtol}, {
+              lexeme: mp.verb, surface: וּ}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: yōʾḵəlûm}}]
+      reverse: |-
+        המה יאכלום
+        הם יאכלום
+        יֹאכְלוּם
+  translations:
+    en: They will eat them.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
 stories:
 - id: hbo.story.cv06
   node: hbo.cv06.story
