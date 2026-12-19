@@ -6,7 +6,7 @@
  * placement test it also notes each first try, and reports where the learner
  * placed when the test ends (§9.5), or when the learner stops it (S5).
  */
-import { learnerEventOf, PERFORMANCE_MODEL, placementOf, progressResetOf, type SessionMeta, type SessionPlan } from "@nabu/core/learner";
+import { learnerEventOf, PERFORMANCE_MODEL, placementEvidence, placementOf, progressResetOf, type SessionMeta, type SessionPlan } from "@nabu/core/learner";
 import { isCorrect, type CourseView, type LessonEvent } from "@nabu/core/lesson";
 import type { LearnerEvent, Prediction } from "@nabu/schema";
 import { localDate, localIso, timeZone, uuidv7 } from "./clock.ts";
@@ -119,7 +119,8 @@ const eventRecorder = ({
       {
         ...(e.type === "answer_submitted" ? { latencyMs: performance.now() - presentedAt } : {}),
         ...(prediction === undefined ? {} : { prediction }),
-        ...(placed === undefined ? {} : { placed }),
+        // What its right answers wrote: the fold seeds the rest of what it placed for an early check (ADR 0180 #282).
+        ...(placed === undefined || test === undefined ? {} : { placed, evidenced: placementEvidence(test, firstTry) }),
       },
     );
     if (event !== undefined) record(event);
