@@ -919,6 +919,36 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v2
     status: draft
+- id: s.11.69
+  node: hbo.u11.false-witness
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין עֶבֶד כָּמוֹךָ׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: עֶבֶד, lexemes: [{lexeme: eved, base: true}, {lexeme: sg}], readings: {tiberian: ʿéḇeḏ}}, {surface: כָּמוֹךָ, lexemes: [
+            {lexeme: kemo, surface: כָּמוֹ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kāmốḵā}}]
+      reverse: אין עבד כמוך
+  translations:
+    en: There is no servant like you.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.11.70
+  node: hbo.u11.false-witness
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִיא אִמִּי׃
+      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִמִּי, lexemes: [{lexeme: em, surface: אִמִּ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾimmî}}]
+      reverse: היא אמי
+  translations:
+    en: She is my mother.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.the-ten-words
   node: hbo.u11.story

@@ -797,3 +797,67 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.cf11.63
+  node: hbo.cf11.pairs
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲמַרְתֶּן׃
+      tokens: [{surface: אֲמַרְתֶּן, lexemes: [{lexeme: amar, surface: אֲמַרְ, base: true}, {lexeme: qatal}, {lexeme: perf-2fp, surface: תֶּן}], readings: {tiberian: ʾămarten}}]
+      reverse: אמרתן
+  translations:
+    en: You said (women).
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf11.64
+  node: hbo.cf11.pairs
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמַעְתֶּן׃
+      tokens: [{surface: שְׁמַעְתֶּן, lexemes: [{lexeme: shama, surface: שְׁמַעְ, base: true}, {lexeme: qatal}, {lexeme: perf-2fp, surface: תֶּן}], readings: {tiberian: šəmaʿten}}]
+      reverse: שמעתן
+  translations:
+    en: You heard (women).
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf11.65
+  node: hbo.cf11.pairs
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָלַךְ הַבַּיְתָה׃
+      tokens: [{surface: הָלַךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hālaḵ}}, {surface: הַבַּיְתָה, lexemes: [{lexeme: ha, surface: הַ}, {
+              lexeme: bayit, surface: בַּיְתָ, base: true}, {lexeme: sg}, {lexeme: dir, surface: ה}], readings: {tiberian: habbáyṯâ}}]
+      reverse: |-
+        הלך הביתה
+        הוא הלך הביתה
+  translations:
+    en: He went home.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf11.66
+  node: hbo.cf11.pairs
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה בֵּיתֶךָ׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: בֵּיתֶךָ, lexemes: [{lexeme: bayit, surface: בֵּיתֶ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: bêṯéḵā}, context: pause}]
+      reverse: זה ביתך
+  translations:
+    en: This is your house.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft

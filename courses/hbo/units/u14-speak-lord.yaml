@@ -485,6 +485,23 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v2
     status: draft
+- id: s.14.39
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין נָבִיא כָּמוֹךָ׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: נָבִיא, lexemes: [{lexeme: navi, base: true}, {lexeme: sg}], readings: {tiberian: nāḇîʾ}}, {surface: כָּמוֹךָ, lexemes: [
+            {lexeme: kemo, surface: כָּמוֹ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kāmốḵā}}]
+      reverse: אין נביא כמוך
+  translations:
+    en: There is no prophet like you.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.speak-lord
   node: hbo.u14.story

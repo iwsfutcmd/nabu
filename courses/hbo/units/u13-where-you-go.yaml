@@ -733,6 +733,84 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v2
     status: draft
+- id: s.13.57
+  node: hbo.u13.where-you-die
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שׁוּבוּ הֲלֹם׃
+      tokens: [{surface: שׁוּבוּ, lexemes: [{lexeme: shuv, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: šû́ḇû}}, {surface: הֲלֹם, lexeme: halom, readings: {tiberian: hălōm}}]
+      reverse: שובו הלם
+  translations:
+    en: Come back here!
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.13.58
+  node: hbo.u13.where-you-die
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שׁוּבָה׃
+      tokens: [{surface: שׁוּבָה, lexemes: [{lexeme: shuv, surface: שׁוּבָ, base: true}, {lexeme: impv}, {lexeme: ms.verb}, {lexeme: impv.long, surface: ה}], readings: {tiberian: šûḇâ}}]
+      reverse: שובה
+  translations:
+    en: Return!
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.13.59
+  node: hbo.u13.where-you-die
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁב הַבַּיְתָה׃
+      tokens: [{surface: שָׁב, lexemes: [{lexeme: shuv, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāḇ}}, {surface: הַבַּיְתָה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: bayit,
+              surface: בַּיְתָ, base: true}, {lexeme: sg}, {lexeme: dir, surface: ה}], readings: {tiberian: habbáyṯâ}}]
+      reverse: |-
+        שב הביתה
+        הוא שב הביתה
+  translations:
+    en: He returned home.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.13.60
+  node: hbo.u13.where-you-die
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם עַמֶּךָ׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: עַמֶּךָ, lexemes: [{lexeme: am, surface: עַמֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿamméḵā}, context: pause}]
+      reverse: הם עמך
+  translations:
+    en: They are your people.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.13.61
+  node: hbo.u13.where-you-die
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין לֶחֶם בַּבַּיִת׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: לֶחֶם, lexemes: [{lexeme: lechem, base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}, {surface: בַּבַּיִת, lexemes: [
+            {lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
+      reverse: אין לחם בבית
+  translations:
+    en: There is no bread in the house.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.where-you-go
   node: hbo.u13.story

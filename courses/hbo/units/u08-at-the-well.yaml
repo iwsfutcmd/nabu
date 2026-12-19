@@ -819,6 +819,49 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v2
     status: draft
+- id: s.08.66
+  node: hbo.u08.to-the-well
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָלְכוּ יַחַד׃
+      tokens: [{surface: הָלְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: hāləḵû}}, {surface: יַחַד, lexeme: yahdav, readings: {tiberian: yáḥaḏ}}]
+      reverse: |-
+        הלכו יחד
+        הם הלכו יחד
+  translations:
+    en: They walked together.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.08.67
+  node: hbo.u08.to-the-well
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֶה עָשׂוּ׃
+      tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: עָשׂוּ, lexemes: [{lexeme: asah, surface: עָשׂ, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {
+            tiberian: ʿāśû}}]
+      reverse: מה עשו
+  translations:
+    en: What did they do?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.08.68
+  node: hbo.u08.to-the-well
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הַגָּמָל׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הַגָּמָל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {
+            tiberian: haggāmāl}}]
+      reverse: הנה הגמל
+  translations:
+    en: Here is the camel.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.at-the-well
   node: hbo.u08.story
