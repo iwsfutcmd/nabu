@@ -580,7 +580,7 @@ describe("placement (§9.5, ADR 0077)", () => {
       expect(b.exercises.every((e) => unitOf.get(e.item) === b.id)).toBe(true);
       // Into the target (tiles or typed) and out of it.
       expect(b.exercises.some((e) => e.template.endsWith("l1-l2") || e.template === "complete-translation")).toBe(true);
-      expect(b.exercises.some((e) => e.template === "choose-translation" || e.template === "translate-tap.l2-l1")).toBe(true);
+      expect(b.exercises.some((e) => e.template === "gap-fill" || e.template === "choose-translation" || e.template === "translate-tap.l2-l1")).toBe(true);
       expect(b.steps.map((s) => s.id)).toEqual(lessonNodes(fa).filter((n) => n.unit.id === b.id).map((n) => n.node.id));
     }
     const all = placement.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)]);
@@ -590,13 +590,14 @@ describe("placement (§9.5, ADR 0077)", () => {
     expect(plan(fa, emptyLearnerState(), { mode: "placement" }, { now, seed: 4 })).toEqual(test);
   });
 
-  it("places a learner after the units they know, asking far fewer questions than it has", () => {
+  it("places a learner after the units they know, asking fewer questions than it has", () => {
     const total = placement.test.blocks.reduce((n, b) => n + b.exercises.length, 0);
     for (let k = 0; k <= units.length; k++) {
       const { placed, asked } = take(knowsUnits(k));
       // A unit passed places out of its lessons and its story.
       expect(placed).toEqual(pathNodes(fa).filter((n) => units.indexOf(n.unit.id) < k).map((n) => n.node.id));
-      expect(asked).toBeLessThan(total / 2);
+      // Units the search skips are checked (ADR 0180 #278): more than half only on a short course.
+      expect(asked).toBeLessThan(0.6 * total);
     }
     // Misses fail the first unit as soon as its pass is out of reach, and its first lesson's probe ends the test.
     const first = placement.test.blocks[0]?.exercises.length ?? 0;
