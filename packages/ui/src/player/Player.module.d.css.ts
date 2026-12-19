@@ -19,6 +19,9 @@ declare const styles: {
   readonly debugLink: string;
   readonly dialog: string;
   readonly dialogBody: string;
+  readonly dragGhost: string;
+  readonly dragGhostTile: string;
+  readonly dragOverlay: string;
   readonly endFooter: string;
   readonly endHead: string;
   readonly endHeading: string;
@@ -118,6 +121,8 @@ declare const styles: {
   readonly textButton: string;
   readonly tile: string;
   readonly tileNumber: string;
+  readonly tilePlaceholder: string;
+  readonly tilePlaceholderInner: string;
   readonly tileSlot: string;
   readonly track: string;
   readonly transcript: string;
