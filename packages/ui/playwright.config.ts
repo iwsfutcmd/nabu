@@ -17,8 +17,15 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env["CI"]),
   retries: 0,
+  // A screenshot can take most of the default 30 s on a loaded runner (below): room for the rest of a test.
+  timeout: 60_000,
   reporter: process.env["CI"] ? [["list"], ["html", { open: "never" }]] : "list",
   expect: {
+    // 20 s, not the 5 s default (#305), for toHaveScreenshot above all (its config takes no timeout of its
+    // own): it takes at least two captures, and the tallest stories (data--language: fa's language file,
+    // 1248 x 17,489 px) take about 8 s a capture at 8x CPU throttling, against 0.5 s at 1x to 4x. A shared
+    // CI runner timed out there with nothing moving.
+    timeout: 20_000,
     toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled", caret: "hide", scale: "css" },
   },
   use: {
