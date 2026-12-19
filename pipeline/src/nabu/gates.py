@@ -134,6 +134,12 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                 if kind == "rule" and (len(every) == 1 or (every and every <= derived)):
                     t.own.append(atom)
                     continue
+                # So is a bound lexeme's allomorph that one lexeme alone takes (apc's -ki after
+                # the b of shu biki?, #247: the owner, 2026-12-19, an atom Lebanese writes on one
+                # word stays that word's own), set aside with it as a rule of one word is.
+                if kind == "allomorph" and len(every) == 1:
+                    t.own.append(atom)
+                    continue
                 h = by_atom[atom].get(track) or Hosts()
                 # A spelling or reading atom's new site is a form of a known word the track
                 # never writes, where the atom falls on a place no written form had.
