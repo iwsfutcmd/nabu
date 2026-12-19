@@ -171,8 +171,11 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     if (!Array.isArray(lexemes) || !lexemes.every((l): l is string => typeof l === "string")) throw new Error('"lexemes" must be an array of lexeme ids');
     return putsAt(languageOf(a), phraseWords(a), a["n"], lexemes, options(a));
   },
-  /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning), each as the merge makes it (`words` with their relations). */
-  "phrase-variants": (a) => phraseVariants(languageOf(a), phraseWords(a), options(a)),
+  /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning; with `open: true`, each value of one a word leaves open that its host marks: a composed sentence's), each as the merge makes it (`words` with their relations). */
+  "phrase-variants": (a) => {
+    if (a["open"] !== undefined && typeof a["open"] !== "boolean") throw new Error('"open" must be true or false');
+    return phraseVariants(languageOf(a), phraseWords(a), { ...options(a), ...(a["open"] === true && { open: true }) });
+  },
   /** The lexicon as the language reads it (ADR 0170): every lexeme in its order, a composite's derived fields filled in where its entry stores none, and each composite with what its parts give and the checks' findings. */
   composites: (a) => {
     const lang = languageOf(a);

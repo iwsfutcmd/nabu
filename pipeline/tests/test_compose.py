@@ -366,6 +366,35 @@ def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) ->
                     assert t.readings and "tiberian" in t.readings, (c.id, t.surface)
 
 
+def _apc(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None and compiled.tokens is not None
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "apc-Latn/arabizi",
+        {},
+        core_cli,
+        lexical=compiled.course.lexicalSwaps,
+    )
+    return {(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made}
+
+
+def test_a_speaker_left_open_takes_either_gender(core_cli: CoreCli) -> None:
+    # apc enta fer7an? (s.cf01.3) with ana: ana says no gender (the speaker's), and a composed
+    # sentence has no persons tag to say it, so its accept set takes both (ADR 0085, #38).
+    ana = _apc(core_cli)[("s.cf01.3", "ana")]
+    assert {ana.text, *ana.variants} == {"ana fer7ane?", "ana fer7an?"}
+
+
+def test_only_a_closed_class_word_is_swapped_for_its_grammar(core_cli: CoreCli) -> None:
+    # apc teta mrida? (s.party.27): teta's gender is her own, so another noun of another gender
+    # (2amis mrid?) is another meaning, never a grammatical swap: only `lexicalSwaps` puts one.
+    made = _apc(core_cli)
+    assert not any(c.item == "s.party.27" and c.kind == "grammatical" for c in made.values())
+
+
 def _sk(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
     _diags, compiled = compiled_course(core_cli, "sk")
     assert compiled is not None and compiled.tokens is not None
