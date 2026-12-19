@@ -70,8 +70,10 @@ correspondences: []
 # lexical form never says: a final acute written grave (CGCG 24.2), an enclitic's or a proclitic's accent written
 # (24.33-24.39), a word before an enclitic taking a second accent (24.38), a final short vowel elided (24.40, 1.34-1.38),
 # the movable ν left out (1.39), and words of the course written otherwise before a vowel or in a clause of their own
-# (οὐκ, οὐχ; ἐξ; ἔστι: 24.34 n.1; ἐνταυθοῖ). Every rule and alternative is REVIEW. Grading never reads them: the profile's
-# `equivalences` (the grave) and `marks` policy are what it reads.
+# (οὐκ, οὐχ; ἐξ; ἔστι: 24.34 n.1; ἐνταυθοῖ). Each but ἐνταυθοῖ is `beside`, chosen by the words beside it: a composed
+# sentence writes a changed word and its neighbours only as the course writes them side by side (ADR 0171). Every rule
+# and alternative is REVIEW. Grading never reads them: the profile's `equivalences` (the grave) and `marks` policy are
+# what it reads.
 spell:
   from: lexical
   decompose: true
@@ -91,25 +93,25 @@ spell:
     # Words of the course written otherwise before what follows them (CGCG 24.34-24.36): οὐ as οὐκ before a smooth
     # breathing, οὐχ before a rough one; ἐκ as ἐξ before a vowel; ἐστι(ν) as ἔστι(ν) where it begins its clause or
     # means "there is" (24.34 n.1); ἐνταῦθα and ἐνταυθοῖ (thither) are one lexeme of the course (REVIEW: two words).
-    - {find: "^οὒ$", to: "οὒ", alternatives: [{id: ouk, to: "οὐκ"}, {id: ouk, to: "οὐχ"}]}
-    - {find: "^ἐκ$", to: "ἐκ", alternatives: [{id: ek, to: "ἐξ"}]}
-    - {find: "^ἐστῐ̀\\(ν\\)$", to: "ἐστῐ̀(ν)", alternatives: [{id: esti, to: "ἔστῐ(ν)"}]}
+    - {find: "^οὒ$", to: "οὒ", alternatives: [{id: ouk, to: "οὐκ", beside: true}, {id: ouk, to: "οὐχ", beside: true}]}
+    - {find: "^ἐκ$", to: "ἐκ", alternatives: [{id: ek, to: "ἐξ", beside: true}]}
+    - {find: "^ἐστῐ̀\\(ν\\)$", to: "ἐστῐ̀(ν)", alternatives: [{id: esti, to: "ἔστῐ(ν)", beside: true}]}
     - {find: "^ἐνταῦθᾰ$", to: "ἐνταῦθᾰ", alternatives: [{id: entauthoi, to: "ἐνταυθοῖ"}]}
     # The accent an enclitic or a proclitic has only where the sentence calls for it (the notation's grave) is not
     # written, or written as an acute.
-    - {find: "\u0300", to: "", alternatives: [{id: accented, to: "\u0301"}]}
+    - {find: "\u0300", to: "", alternatives: [{id: accented, to: "\u0301", beside: true}]}
     # A final short vowel (ε, ο, ᾰ, ῐ) may be elided before a vowel, with its accent (CGCG 24.40): ’.
-    - {find: "{EO}{ACU}?$", to: "{EO}{ACU}", alternatives: [{id: elision, to: "’"}]}
-    - {find: "{AI}\u0306{ACU}?$", to: "{AI}\u0306{ACU}", alternatives: [{id: elision, to: "’"}]}
+    - {find: "{EO}{ACU}?$", to: "{EO}{ACU}", alternatives: [{id: elision, to: "’", beside: true}]}
+    - {find: "{AI}\u0306{ACU}?$", to: "{AI}\u0306{ACU}", alternatives: [{id: elision, to: "’", beside: true}]}
     # The movable ν is written, or not.
-    - {find: "\\(ν\\)", to: "ν", alternatives: [{id: nu, to: ""}]}
+    - {find: "\\(ν\\)", to: "ν", alternatives: [{id: nu, to: "", beside: true}]}
     # A vowel's length is not written.
     - {find: "[\u0304\u0306]", to: ""}
     # Before an enclitic, a word with an acute on its third syllable from the end, or a circumflex on its second, takes
     # an acute on its last too (CGCG 24.38).
-    - {find: "{V}", after: "(\u0301{M}*{C}*{V}{M}*({V}{M}*)?{C}{C}*({V}{M}*)?|\u0342{M}*{C}*({V}{M}*)?)", before: "{NV}*$", to: "{V}", alternatives: [{id: enclitic, to: "{V}\u0301"}]}
+    - {find: "{V}", after: "(\u0301{M}*{C}*{V}{M}*({V}{M}*)?{C}{C}*({V}{M}*)?|\u0342{M}*{C}*({V}{M}*)?)", before: "{NV}*$", to: "{V}", alternatives: [{id: enclitic, to: "{V}\u0301", beside: true}]}
     # A final acute is written grave before another word (CGCG 24.2).
-    - {find: "\u0301", before: "{NV}*$", to: "\u0301", alternatives: [{id: grave, to: "\u0300"}]}
+    - {find: "\u0301", before: "{NV}*$", to: "\u0301", alternatives: [{id: grave, to: "\u0300", beside: true}]}
 input:
   keyboard: cldr-kbd:el
 layout: { vertical: none }

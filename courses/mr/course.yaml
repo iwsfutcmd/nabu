@@ -73,6 +73,12 @@ iPlusOne: 2
 wordParts: true
 # Every reading is fixed by its word's spelling, sense, form and morphs (ADR 0135): one read otherwise is an error.
 consistentReadings: true
+# Sentences composed by the rules (ADR 0171): a subject swapped, its verb or predicate made again.
+composed: true
+# Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each.
+lexicalSwaps:
+  pos: [NOUN]
+  each: 1
 # Audio (ADR 0169, the owner, 2026-12-03): OmniVoice's own checkpoint reading the Devanagari, two voices it designed
 # from speaker attributes (`nabu audio cast --instruct`), a woman's and a man's, each cloned for every clip. Chosen by
 # ear over MMS-TTS's Marathi voice and eSpeak NG, and over clones of OpenSLR 64 speakers, in a listening test of

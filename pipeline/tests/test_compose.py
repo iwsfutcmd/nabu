@@ -8,9 +8,18 @@ from typing import cast
 
 import yaml
 
+from nabu.compiler.build import load_profiles
 from nabu.compiler.gates import gate_texts, says
-from nabu.compose import Composed, add_to_reverse, candidates, compose, respell
+from nabu.compose import (
+    Composed,
+    add_to_reverse,
+    beside_choice,
+    candidates,
+    compose,
+    respell,
+)
 from nabu.lexicon import load_language
+from nabu.schema.models import LexicalSwaps
 
 from .conftest import CoreCli, compiled_course
 
@@ -287,6 +296,42 @@ def test_a_clitic_never_stands_for_a_free_pronoun(core_cli: CoreCli) -> None:
     }
     assert "lexeme:nosotros" in swapped
     assert not swapped & {"lexeme:nos", "lexeme:me", "lexeme:te", "lexeme:se"}
+
+
+def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> None:
+    # grc writes a final acute grave before another word and an enclitic's accent by the word
+    # before it (`beside` alternatives): each two tokens beside a change, one of whose spelling
+    # its neighbour chooses, must be two the course writes side by side, or nothing is composed.
+    stream: list[int | str] = [1, 2, "."]
+    pairs = {(None, "ὁ"), ("ὁ", "υἱός"), ("υἱός", "."), ("ὁ", "υἱὸς"), ("υἱὸς", "καὶ")}
+    surfaces = ["ὁ", "πατήρ"]
+    options = {2: ["υἱὸς", "υἱός"]}
+    varies = {2: True}
+    assert beside_choice(stream, options, varies, surfaces, pairs) == {2: "υἱός"}
+    assert beside_choice([1, 2, 3], options, varies, ["ὁ", "πατὴρ", "ἐστι"], pairs) is None
+    # A word whose spelling nothing beside it chooses needs no such evidence.
+    assert beside_choice(stream, {2: ["νύξ"]}, {2: False}, surfaces, set()) == {2: "νύξ"}
+
+
+def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "grc")
+    assert compiled is not None and compiled.tokens is not None
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "grc-Grek/polytonic",
+        load_profiles(),
+        core_cli,
+        lexical=LexicalSwaps(pos=["NOUN"], each=1),
+    )
+    texts = {(c.item, c.lexeme.removeprefix("lexeme:")): c.text for c in made}
+    # ὁ πατὴρ καὶ ἡ μήτηρ: υἱός in πατήρ's place before καί takes the grave.
+    assert texts[("s.02.3", "hyios")] == "ὁ υἱὸς καὶ ἡ μήτηρ."
+    # νῦν νὺξ ἐστιν: ἡμέρα, a paroxytone, keeps the enclitic's accent (ἡμέρα ἐστίν).
+    assert texts[("s.01.30", "hemera")] == "νῦν ἡμέρα ἐστίν."
+    # οὐχ ἡμέρα ἐστίν: νύξ would need οὐ, which no sentence writes before it: not composed.
+    assert ("s.01.29", "nyx") not in texts
 
 
 def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:

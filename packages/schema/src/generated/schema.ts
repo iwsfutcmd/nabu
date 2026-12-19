@@ -7049,6 +7049,10 @@ export interface SpellRule {
 export interface SpellAlternative {
   readonly id: string;
   readonly to: string;
+  /**
+   * Chosen by the words beside it in a sentence (sandhi: grc's grave before another word), not free: the composer writes a word that takes or could take it only as the course writes it beside the same neighbour (ADR 0171).
+   */
+  readonly beside?: boolean;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
