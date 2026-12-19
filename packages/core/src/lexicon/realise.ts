@@ -2336,9 +2336,12 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   if (phrase !== undefined && parts !== undefined) return phraseOfParts(lang, given, baseAt, phrase, parts, options);
   // A composite (ADR 0170: its parts merged) whose token lists all of its parts but one (apc's teens list -3sh, issue
   // #123) is that one part merged with the token's lexemes: what the token lists is chosen where the word stands (-3shar
-  // before a noun), as a phrase's affixes are (`phraseOfParts`). What the realisation names is the composite's.
+  // before a noun), as a phrase's affixes are (`phraseOfParts`). What the realisation names is the composite's. Not a
+  // composite that stores a form its parts do not give (chg näččä, ne + -čä, its č doubled: issue #263): its parts no
+  // longer make it, so it merges as any lexeme with a form does.
   const madeOf = phrase?.lexemes?.map(lexemeId);
-  if (phrase !== undefined && madeOf !== undefined && given.length > 1) {
+  const storesForm = phrase !== undefined && (lang.composites.get(phrase.id)?.findings ?? []).some((f) => f.kind === "override" && f.field === "form");
+  if (phrase !== undefined && madeOf !== undefined && given.length > 1 && !storesForm) {
     const listed = new Set(given.flatMap((w, k) => (k === baseAt ? [] : [lexemeId(w.lexeme)])));
     const rest = madeOf.filter((id) => !listed.has(id));
     const [part] = rest;
