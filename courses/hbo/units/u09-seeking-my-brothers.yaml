@@ -1164,6 +1164,22 @@ sentences:
   provenance:
     author: llm:claude@hbo-second-words-v2
     status: draft
+- id: s.09.89
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹב שֵׁם מִכֶּסֶף׃
+      tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: שֵׁם, lexemes: [{lexeme: shem, base: true}, {lexeme: sg}], readings: {tiberian: šēm}},
+        {surface: מִכֶּסֶף, lexemes: [{lexeme: min, surface: מִ}, {lexeme: kesef, surface: כֶּסֶף, base: true}, {lexeme: sg}], readings: {tiberian: mikkésep̄}}]
+      reverse: |-
+        טוב שם מכסף
+        שם טוב מכסף
+  translations:
+    en: A name is better than silver.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
 stories:
 - id: hbo.story.seeking-my-brothers
   node: hbo.u09.story

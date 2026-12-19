@@ -501,6 +501,38 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.15.42
+  node: hbo.u15.the-battle-is-the-lords
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַמִּצְרִים בָּאוּ׃
+      tokens: [{surface: הַמִּצְרִים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: mitsri, surface: מִּצְרִי, base: true}, {lexeme: pl, surface: ם}], readings: {tiberian: hammiṣrîm}}, {surface: בָּאוּ,
+          lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bā́ʾû}}]
+      reverse: |-
+        המצרים באו
+        באו המצרים
+  translations:
+    en: The Egyptians have come.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.15.43
+  node: hbo.u15.the-battle-is-the-lords
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי אֶת־הַמִּצְרִים׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַמִּצְרִים,
+          lexemes: [{lexeme: ha, surface: הַ}, {lexeme: mitsri, surface: מִּצְרִי, base: true}, {lexeme: pl, surface: ם}], readings: {tiberian: hammiṣrîm}}]
+      reverse: |-
+        ראיתי את המצרים
+        (אני|אנכי) ראיתי את המצרים
+  translations:
+    en: I saw the Egyptians.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
 stories:
 - id: hbo.story.in-the-name-of-the-lord
   node: hbo.u15.story

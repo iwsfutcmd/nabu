@@ -781,6 +781,23 @@ sentences:
   provenance:
     author: llm:claude@hbo-second-words-v2
     status: draft
+- id: s.20.60
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֱלֹהִים שָׂמַנִי לְמֶלֶךְ׃
+      tokens: [{surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: שָׂמַנִי, lexemes: [{lexeme: sim, surface: שָׂמַ, base: true}, {lexeme: qatal},
+            {lexeme: perf-3ms}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: śāmánî}}, {surface: לְמֶלֶךְ, lexemes: [{lexeme: le, surface: לְ}, {lexeme: melekh, surface: מֶלֶךְ, base: true}, {
+              lexeme: sg}], readings: {tiberian: ləméleḵ}}]
+      reverse: |-
+        אלהים שמני למלך
+        שמני אלהים למלך
+  translations:
+    en: God has made me king.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
 stories:
 - id: hbo.story.a-time-for-everything
   node: hbo.u20.story

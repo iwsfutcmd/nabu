@@ -803,6 +803,22 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.08.65
+  node: hbo.u08.to-the-well
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָלַךְ לִקְרָאתָהּ׃
+      tokens: [{surface: הָלַךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hālaḵ}}, {surface: לִקְרָאתָהּ, lexemes: [{lexeme: le, surface: לִ}, {
+              lexeme: liqrat, surface: קְרָאתָ, base: true}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: liqrāʾṯāh}}]
+      reverse: |-
+        הלך לקראתה
+        הוא הלך לקראתה
+  translations:
+    en: He went to meet her.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
 stories:
 - id: hbo.story.at-the-well
   node: hbo.u08.story
