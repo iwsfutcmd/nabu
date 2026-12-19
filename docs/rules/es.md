@@ -71,6 +71,29 @@ hacer's haz, and oír's y (oyes) on main or ver's monosyllable on closed-first. 
 untouched: most are cells the course never writes (1sg and 3sg in the imperfect, where it writes `sg.verb`) or hay's
 persons.
 
+## A second word for every atom (#213, 2026-12-19)
+
+The owner's ruling: an atom written on one lesson word by nature gets a second word where the language has one. Atoms
+on fewer than two lesson words went from 2 (and 12 class-chosen) to 2 (and 0) on main and from 2 (and 18) to 1 (and 0)
+on closed-first (`nabu parity`). About 70 lesson lines (`llm:claude@es-gates-v1`, draft) write them.
+
+- **oy**: dar joins estar's class (`classes: [oy]`), and its listed doy is gone (#213's option 2, chosen over a new
+  verb: it lists one form less, as "Irregulars to a minimum" asks). voy stays listed (ir's stem is not its
+  infinitive's), and so does dé (its accent is diacritic, not end stress).
+- **monosyllable**: criar's crie and crio (the Ortografía 2010) take the rule's new é branch beside í and ó
+  (conformance/realise-es.json `monosyllable-ie`, `-io`).
+- New lexemes, each a second host: caer, criar, deshacer (haz's short imperative, beside hacer: deshaz), distinguir,
+  ducharse, escoger, imagen, maní, servir, sonreír, traducir (zco beside conocer). Closed-first also teaches pensar,
+  secar, morir, enviar and conocer, and writes hacer's haz ("Haz la maleta.").
+- The class-chosen cells no lesson wrote (the imperfect subjunctive's 1pl, 2sg and 3pl; on closed-first the
+  imperfect's and future's 3pl and 1pl) have lines of their own. 1sg and 3sg lose the allomorphs no word can take:
+  where I and he or she are said alike (imperfect, conditional, both subjunctives but 3sg's present, which Dios te
+  bendiga writes) the verb takes `sg.verb`.
+
+What stays its lexeme's own, asked by the gate on that word as fa's budan is: estar's end stress (`|a`, `|e`; closed,
+no other verb stresses its endings so), jugar's u → ue (the only u-stem verb), and oír's y (oyes: on main no other -oír
+verb is taught; desoír is not a learner's word). REVIEW, each.
+
 ## Irregulars to a minimum (2026-12-08)
 
 Listed tokens (each orthography counted) 877 to **702**, none unaccounted; four classes, each REVIEW:
@@ -79,8 +102,8 @@ Listed tokens (each orthography counted) 877 to **702**, none unaccounted; four 
   conditional's endings (`rule:es-future-stem|dr`: tendré, vendría, saldrán); **fut-syncope** (poder, querer,
   saber, haber): its e drops (`|syncope`: podré, querría, sabrá, habrá). These are the NGLE's two kinds of short
   future; hacer and decir (haré, diré) stay listed: no rule gives them. Their listed stems (18 lines) are gone.
-- **oy** (estar): the present's -o for I is -oy (`rule:es-oy`: estoy). doy, voy, soy are still listed: their stems
-  are not their infinitives'.
+- **oy** (estar): the present's -o for I is -oy (`rule:es-oy`: estoy; dar's doy since #213). voy and soy are still
+  listed: their stems are not their infinitives'.
 - **end-stress** (estar): the present, the subjunctive and the commands stress the ending, so an ending of one vowel,
   alone or before s or n, is written with its accent (`rule:es-end-stress|a`, `|e`: estás, está, están, esté, estés,
   estén; estamos and estemos as any -ar verb). estar's twelve listed forms are gone; its listed tú negative (estés)
@@ -140,11 +163,11 @@ Rewrites, in order, each once over the whole form (`phonology`):
 - `rule:es-y`: `|uir` (construyo), `|oir` (oyes), `|i-y` (an unstressed i between vowels: leyó, cayó, oyendo,
   construyó).
 - `rule:es-merge`: `|ii` (frió, frieron, friendo), `|j` (strong: dijeron, trajera, dijéramos).
-- `rule:es-accent`: `|hiatus` (leímos, oído, freímos; fríe), `|monosyllable` (vi, vio, frio: the Ortografía
+- `rule:es-accent`: `|hiatus` (leímos, oído, freímos; fríe), `|monosyllable` (vi, vio, frio, crie: the Ortografía
   2010), `|enclitic` (a command's stressed vowel where a pronoun is joined: échale, díganme).
 
 Listed (the language has no rule): ser, ir and irse (the same forms: irse is its own lexeme), haber's present,
-dar (doy, its past, dé, des), saber's sé, hay's había and habrá, the strong stems and hacer's and decir's futures
+dar (its past, dé, des; doy by `rule:es-oy` since #213), saber's sé, hay's había and habrá, the strong stems and hacer's and decir's futures
 (har-, dir-; the other short futures are two classes since 2026-12-08, below), the
 irregular participles (abiert-, dich-, escrit-, hech-, muert-, puest-, rot-, vist-, vuelt-, devuelt-, revuelt-),
 decir's di, poder's pudiendo, ir's yendo, don's doña. Where a listed tú command (di, ve, sé,

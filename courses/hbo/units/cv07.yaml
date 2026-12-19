@@ -20,6 +20,8 @@ nodes:
 - id: hbo.cv07.road
   kind: lesson
   introduces:
+  - lexeme:hotsi
+  - lexeme:naal
   - lexeme:ruts
 - id: hbo.cv07.story
   kind: story
@@ -306,6 +308,80 @@ sentences:
     en: They will (get up|arise|stand up).
   provenance:
     author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv07.20
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוֹצִיא אֶת־הָעָם׃
+      tokens: [{surface: הוֹצִיא, lexemes: [{lexeme: hotsi, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hôṣîʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעָם,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}]
+      reverse: הוציא את העם
+  translations:
+    en: He brought out the people.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv07.21
+  node: hbo.cv07.road
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַדּוּעַ הוֹצֵאתָנוּ׃
+      tokens: [{surface: מַדּוּעַ, lexeme: maddua, readings: {tiberian: maddûaʿ}}, {surface: הוֹצֵאתָנוּ, lexemes: [{lexeme: hotsi, surface: הוֹצֵא, base: true}, {lexeme: qatal}, {lexeme: perf-2ms, surface: תָ},
+            {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: hôṣēʾṯā́nû}}]
+      reverse: מדוע הוצאתנו
+  translations:
+    en: Why did you bring us out?
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv07.22
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנִי הוֹצֵאתִים׃
+      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: הוֹצֵאתִים, lexemes: [{lexeme: hotsi, surface: הוֹצֵא, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִי},
+            {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: hôṣēʾṯîm}}]
+      reverse: |-
+        אני הוצאתים
+        הוצאתים
+        אנכי הוצאתים
+  translations:
+    en: I brought them out.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv07.23
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנִי הוֹצֵאתִיו׃
+      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: הוֹצֵאתִיו, lexemes: [{lexeme: hotsi, surface: הוֹצֵא, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִי},
+            {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: hôṣēʾṯîw}}]
+      reverse: |-
+        אני הוצאתיו
+        הוצאתיו
+        אנכי הוצאתיו
+  translations:
+    en: I brought him out.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv07.24
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: נַעֲלֵיהֶם בְּרַגְלֵיהֶם׃
+      tokens: [{surface: נַעֲלֵיהֶם, lexemes: [{lexeme: naal, surface: נַעֲלֵ, base: true}, {lexeme: pl, surface: י}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: naʿălêhem}}, {surface: בְּרַגְלֵיהֶם,
+          lexemes: [{lexeme: be, surface: בְּ}, {lexeme: regel, surface: רַגְלֵ, base: true}, {lexeme: du, surface: י}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: bəraḡlêhem}}]
+      reverse: נעליהם ברגליהם
+  translations:
+    en: Their sandals are on their feet.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
     status: draft
 stories:
 - id: hbo.story.cv07

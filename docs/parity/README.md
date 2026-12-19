@@ -548,6 +548,46 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   findHeads never finds it (agreement is no evidence), so it is stated. Every course has this gap (es somos
   estudiante): no course states predicates yet.
 
+**G, grc (#61, 2026-12-19).** gate sentences 228 → 934 (main) and 228 → 931 (closed-first), each against at least
+646; `llm:claude@grc-gates-v1`, REVIEW. It took about three hours, after #225's second words (u10's the-king,
+golden, i-received, more-forms) had given the class-chosen cells their hosts.
+- The spec generator is in the library (`nabu/notes/grc/gates`: gen.py, tables.py, closed.py, the specs and a note),
+  on uz's model. It frames lines per target kind:
+  - a verb by tense, imperative, μή + subjunctive, or the infinitive after κελεύω;
+  - a noun's case by a frame: πάρεστιν, ὁρῶ, the house of, ἐκ/ἔξω, λέγω/ἐν, χαῖρε ὦ;
+  - an adjective attributive, predicative or comparative.
+
+  The first pass wrote 1,541 lines across the tracks. Then came six lines for each closed lexeme, alternated between
+  the tracks (288), and about 60 by hand for what `gate.missing` still listed.
+- `gate.seen` reaches across tracks and between gates. A main batch written after a closed-first one can make an
+  earlier closed-first gate fail the next compile. Delete the newer line by hand.
+- Every bound lexeme's label already had its `gloss.abbr.*` message: none was added.
+- `gate.missing` is 167, every one with no gate of its own because no lesson writes it:
+  - #225's (b) cells: a neuter's nom/acc/voc is `dir.*`; participle, subjunctive and aorist-2pl endings; adjective
+    cells no adjective is written in;
+  - τάς on main;
+  - πατήρ's Acc,Nom Plur accent cell.
+
+  `measure` counts an allomorph as a target whenever its lexeme is introduced, even though the builder refuses every
+  line that takes an atom no lesson writes (#359). The gate simulation passes on both tracks: the first gate is tried
+  on day 10 (main) and day 22 (closed-first).
+
+**G, sk (#87, 2026-12-19).** Gate sentences went from 0 to 1094 on main (minimum 748) and from 0 to 1002 on closed-first
+(minimum 770). They are drafted by `llm:claude@sk-gates-v1` and marked REVIEW. The generator, frames and specs are in
+the library (`nabu/notes/sk/gates/`). `gate.missing` went from 516 to 118: those are on #366 and in `EXPECTED_WARNINGS`.
+- The pool needs a sentence of its own for each target and direction (`_unmatched`: one sentence serves one gate). So
+  a line that also tests another target does not count for both. Closed lexemes take the largest share: 109 on main,
+  124 on closed-first.
+- The compiler's `cells` list only the cells the course writes. So the measure found no host for endings that no
+  lesson writes yet, such as the adjective dative. The spec's dump asks core for every case, number and gender cell
+  of each adjective, determiner, numeral and pronoun, and the gates found hosts there.
+- A track's own words matter: closed-first never writes `pije`, `je` or `vie` (third singular). Lines with those
+  words, or with a lexeme the track does not teach, were dropped for it (`BLOCK`, `refused.json`).
+- The rules do not yet make pronouns after prepositions (`k nemu`, `pre ňu`, `ku mne`, `so mnou`), so the builder wrote
+  `k mu` and `s mnou`. Those lines are left out until that lands (#363).
+- Left on #366: endings the track's lessons write on no word (47); every host already written (17); no host taught
+  (32); a closed word's own form no lesson writes (4); and 18 that a hand-written line could still reach.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

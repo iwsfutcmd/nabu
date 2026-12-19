@@ -22,7 +22,9 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:goy
+  - lexeme:ivri
   - lexeme:malakh
+  - lexeme:pelishti
 - id: hbo.cv03.story
   kind: story
 sentences:
@@ -353,6 +355,46 @@ sentences:
     en: (The angel|The messenger) of God is in the field.
   provenance:
     author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv03.23
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ עִבְרִי, וְהָאִשָּׁה עִבְרִיָּה׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: עִבְרִי, lexemes: [{lexeme: ivri,
+              base: true}, {lexeme: ms}], readings: {tiberian: ʿiḇrî}}, {surface: וְהָאִשָּׁה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true},
+            {lexeme: sg}], readings: {tiberian: wəhāʾiššâ}}, {surface: עִבְרִיָּה, lexemes: [{lexeme: ivri, base: true}, {lexeme: fs}], readings: {tiberian: ʿiḇriyyâ}}]
+      reverse: האיש עברי, והאשה עבריה
+  translations:
+    en: The man is a Hebrew, and the woman is a Hebrew.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv03.24
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעִבְרִים בָּאוּ׃
+      tokens: [{surface: הָעִבְרִים, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ivri, surface: עִבְרִי, base: true}, {lexeme: pl, surface: ם}], readings: {tiberian: hāʿiḇrîm}}, {surface: בָּאוּ, lexemes: [
+            {lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bā́ʾû}}]
+      reverse: העברים באו
+  translations:
+    en: The Hebrews have come.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv03.25
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: פְּלִשְׁתִּים יָשְׁבוּ שָׁם׃
+      tokens: [{surface: פְּלִשְׁתִּים, lexemes: [{lexeme: pelishti, base: true}, {lexeme: pl}], readings: {tiberian: pəlištîm}}, {surface: יָשְׁבוּ, lexemes: [{lexeme: yashav, surface: יָשְׁב, base: true},
+            {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {tiberian: yāšəḇû}}, {surface: שָׁם, lexeme: sham, readings: {tiberian: šām}}]
+      reverse: פלשתים ישבו שם
+  translations:
+    en: Philistines lived there.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
     status: draft
 stories:
 - id: hbo.story.cv03

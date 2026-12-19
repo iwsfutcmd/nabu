@@ -149,6 +149,98 @@
       "note": "s.u09.21: the course writes vi."
     },
     {
+      "id": "realise/es/accent/monosyllable-ie",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "criar",
+            "base": true
+          },
+          {
+            "lexeme": "pret"
+          },
+          {
+            "lexeme": "1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "cri+e",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem",
+              "branch": "drop"
+            },
+            {
+              "rule": "rule:es-accent",
+              "branch": "monosyllable"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Past",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "1"
+          },
+          "inflected": true
+        }
+      },
+      "note": "No token of the course takes this cell: lexeme:criar's crie, one syllable, written without an accent (the Ortografía, 2010)."
+    },
+    {
+      "id": "realise/es/accent/monosyllable-io",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "criar",
+            "base": true
+          },
+          {
+            "lexeme": "pret"
+          },
+          {
+            "lexeme": "3sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "cri+o",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem",
+              "branch": "drop"
+            },
+            {
+              "rule": "rule:es-accent",
+              "branch": "monosyllable"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Past",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "No token of the course takes this cell: lexeme:criar's crio (the gate asks it), one syllable, written without an accent."
+    },
+    {
       "id": "realise/es/ar/cond-1pl",
       "op": "realise-token",
       "args": {
