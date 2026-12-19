@@ -10,9 +10,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import type { AudioVerdicts, BundleAudio, BundleManifest } from "@nabu/schema";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { parse } from "yaml";
 import { writeAudioCheck, type AudioCheckData } from "../../audio-check.ts";
+import { ROWS_AT_ONCE } from "../../src/audio-check-rows.ts";
 
 interface IndexClip {
   readonly item: string;
@@ -34,6 +35,27 @@ const bundledAudioOf = (course: string): Readonly<Record<string, unknown>> => {
   return file === undefined ? {} : (JSON.parse(readFileSync(new URL(file.path, bundle), "utf8")) as BundleAudio).items;
 };
 
+/**
+ * How many rows the filter shows, as the check reports it (#406). The rows themselves render a few at a
+ * time (`ROWS_AT_ONCE`, #402): counting them would wait on every row of a course with a thousand clips,
+ * a wait that grows with the course.
+ */
+const shownCount = (page: Page, count: number): Promise<void> => expect(page.locator("[data-shown]")).toHaveAttribute("data-shown", String(count));
+
+test("rows render a few at a time: the first at once, the page busy until the last (#402)", { tag: "@keyboard-only" }, async ({ page }) => {
+  const items = new Set(indexOf("uz").clips.map((c) => c.item)).size;
+  expect(items).toBeGreaterThan(ROWS_AT_ONCE);
+  await page.goto("/#/uz/uz-Latn.standard/audio");
+  const check = page.locator("[data-audio-check=uz]");
+  await expect(page.locator("[data-audio-item]").first()).toBeVisible();
+  // Read at one moment: as many rows as it says it has rendered, at least the first batch, and busy
+  // exactly while some are still to come.
+  const now = await check.evaluate((el) => ({ busy: el.getAttribute("aria-busy"), rendered: Number(el.getAttribute("data-rendered")), rows: el.querySelectorAll("[data-audio-item]").length }));
+  expect(now.rows).toBe(now.rendered);
+  expect(now.rendered).toBeGreaterThanOrEqual(ROWS_AT_ONCE);
+  expect(now.busy).toBe(String(now.rendered < items));
+});
+
 test("every item with a clip can be heard and judged, and the verdicts download", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -47,15 +69,16 @@ test("every item with a clip can be heard and judged, and the verdicts download"
   await page.goto("/?sound=off&debug=1#/fa/fa-Arab.standard");
   await page.locator("[data-audio-check-link]").click();
   await expect(page.locator("[data-audio-check=fa]")).toBeVisible();
-  await expect(page.locator("[data-audio-item]")).toHaveCount(items.size);
+  await shownCount(page, items.size);
   await expect(page.locator("[data-count=fail] dd")).toHaveText(String(failed));
 
   // Held-back items are listed too: the filter shows exactly those, each saying so. fa ships its
   // clips: none says it is not shipped.
   await expect(page.locator("[data-count=held] dd")).toHaveText(String(held));
   await page.locator("[data-filter=status]").selectOption("held");
-  await expect(page.locator("[data-audio-item]")).toHaveCount(held);
-  await expect(page.locator("[data-audio-item] [data-badge=held]")).toHaveCount(held);
+  await shownCount(page, held);
+  await expect(page.locator("[data-audio-item] [data-badge=held]").first()).toBeVisible();
+  await expect(page.locator("[data-audio-item]:not(:has([data-badge=held]))")).toHaveCount(0);
   await expect(page.locator("[data-badge=not-shipped], [data-count=not-shipped]")).toHaveCount(0);
   await page.locator("[data-filter=status]").selectOption("all");
 
@@ -74,10 +97,10 @@ test("every item with a clip can be heard and judged, and the verdicts download"
 
   // Kept on the device across a reload.
   await page.reload();
-  // A reload starts the app cold (the store, the course, then the audio index and every row) and
-  // shows the list all at once, verdicts read with it: wait for each as on the first visit (#162).
+  // A reload starts the app cold (the store, the course, then the audio index and the first rows),
+  // verdicts read with them: wait for each as on the first visit (#162).
   await expect(page.locator("[data-audio-check=fa]")).toBeVisible();
-  await expect(page.locator("[data-audio-item]")).toHaveCount(items.size);
+  await shownCount(page, items.size);
   await expect(page.locator("[data-audio-item]").nth(1).locator("[data-action=sounds-right]")).toHaveAttribute("aria-pressed", "true");
   await page.locator("[data-filter=mine]").selectOption("wrong");
   await expect(page.locator("[data-audio-item]")).toHaveCount(1);
@@ -106,9 +129,9 @@ test("a course whose voice is rated bad says its clips are not shipped, not held
 
   await page.goto("/#/grc/grc-Grek.polytonic/audio");
   await expect(page.locator("[data-audio-check=grc]")).toBeVisible();
-  await expect(page.locator("[data-audio-item]")).toHaveCount(items);
+  await shownCount(page, items);
   const badges = page.locator("[data-audio-item] [data-badge=not-shipped]");
-  await expect(badges).toHaveCount(items);
+  await expect(page.locator("[data-audio-item]:not(:has([data-badge=not-shipped]))")).toHaveCount(0);
   await expect(badges.first()).toHaveText("Not shipped: this course's voice is rated bad");
   await expect(page.locator("[data-badge=held], [data-count=held]")).toHaveCount(0);
   await expect(page.locator("[data-count=not-shipped] dt")).toHaveText("Not shipped: this course's voice is rated bad");
@@ -129,25 +152,25 @@ test("a course still keeping an older voice opens on its own voice; the voice fi
 
   // Straight to the check, as the landing page links to it: it needs no debug mode.
   await page.goto("/#/uz/uz-Latn.standard/audio");
-  // The check renders every item at once (uz: over a thousand since closed-first's clips, #289):
-  // on a busy CI runner the first row can take longer than the default 5 s to appear.
-  await expect(page.locator("[data-audio-item]").first()).toBeVisible({ timeout: 20_000 });
+  // uz has over a thousand clips since closed-first's (#289): the first rows show at once, the rest
+  // follow (#402), so no wait here grows with the course (#406).
+  await expect(page.locator("[data-audio-item]").first()).toBeVisible();
   await expect(page.locator("[data-debug-notice]")).toHaveCount(0);
   if (made.size < 2) {
     await expect(page.locator("[data-filter=voice]")).toHaveCount(0);
-    await expect(page.locator("[data-audio-item]")).toHaveCount(byItem.size);
+    await shownCount(page, byItem.size);
     return;
   }
   const own = cast.find((v) => made.has(v)) ?? "";
   await expect(page.locator("[data-filter=voice]")).toHaveValue(own);
-  await expect(page.locator("[data-audio-item]")).toHaveCount(count(own));
+  await shownCount(page, count(own));
   await expect(page.locator(`[data-audio-item]:not([data-voice="${own}"])`)).toHaveCount(0);
   for (const voice of made) {
     await page.locator("[data-filter=voice]").selectOption(voice);
-    await expect(page.locator("[data-audio-item]")).toHaveCount(count(voice));
+    await shownCount(page, count(voice));
   }
   await page.locator("[data-filter=voice]").selectOption("all");
-  await expect(page.locator("[data-audio-item]")).toHaveCount(byItem.size);
+  await shownCount(page, byItem.size);
 });
 
 test("slow plays the same clip, slowed with its pitch kept (ADR 0062)", { tag: "@keyboard-only" }, async ({ page }) => {

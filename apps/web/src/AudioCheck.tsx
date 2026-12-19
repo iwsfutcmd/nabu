@@ -20,6 +20,7 @@ import { Button, Label, TextField, TextArea, ToggleButton } from "react-aria-com
 import type { AudioCheckData } from "../audio-check.ts";
 import styles from "./AudioCheck.module.css";
 import app from "./App.module.css";
+import { ROWS_AT_ONCE } from "./audio-check-rows.ts";
 import { storedReading } from "./readings.ts";
 
 type Kind = "word" | "sentence" | "line" | "other";
@@ -90,6 +91,16 @@ const rowsOf = (course: CourseView, clips: readonly AudioClip[]): readonly Row[]
   });
   for (const key of [...byItem.keys()].sort()) take(key, "other", -1, undefined);
   return rows;
+};
+
+/** Calls `next` in the browser's next idle moment (or soon, where there is no idle callback); returns a cancel. */
+const whenIdle = (next: () => void): (() => void) => {
+  if (typeof requestIdleCallback === "function") {
+    const id = requestIdleCallback(next, { timeout: 200 });
+    return () => cancelIdleCallback(id);
+  }
+  const id = setTimeout(next, 0);
+  return () => clearTimeout(id);
 };
 
 const bundleClip = (clip: AudioClip): BundleClip => ({
@@ -348,6 +359,16 @@ export const AudioCheckPage = ({ loaded, back, base }: PageProps): JSX.Element =
   const at = Math.max(0, shown.findIndex((r) => r.key === focus));
   const focused = shown[at];
 
+  // Rendered so far: the first rows at once (again whenever the filter changes, never on a verdict, which
+  // would fold the list under the reviewer), then more in each idle moment, and always as far as the row
+  // in focus, so J never moves to a row not yet there.
+  const [rendering, setRendering] = useState(ROWS_AT_ONCE);
+  useEffect(() => setRendering(ROWS_AT_ONCE), [rows, filter, voiceShown]);
+  const limit = Math.max(rendering, at + ROWS_AT_ONCE);
+  const complete = limit >= shown.length;
+  useEffect(() => (complete ? undefined : whenIdle(() => setRendering(limit + ROWS_AT_ONCE))), [complete, limit]);
+  const rendered = useMemo(() => shown.slice(0, limit), [shown, limit]);
+
   const verdicts: readonly AudioVerdict[] = useMemo(
     () =>
       rows.flatMap((row) => {
@@ -428,7 +449,7 @@ export const AudioCheckPage = ({ loaded, back, base }: PageProps): JSX.Element =
 
   const units = correctablesByUnit(course).map((u) => u.unit);
   return (
-    <main className={app.page} data-audio-check={course.id}>
+    <main className={app.page} data-audio-check={course.id} aria-busy={data === undefined || !complete} data-rendered={data === undefined ? undefined : rendered.length}>
       <p>
         <a className={app.back} href={back}>
           {t.format("audio.check.back")}
@@ -507,9 +528,9 @@ export const AudioCheckPage = ({ loaded, back, base }: PageProps): JSX.Element =
             )}
           </p>
           {filter.order === "worst"
-            ? list(shown)
+            ? list(rendered)
             : [...units.map((_, u) => u), -1].map((u) => {
-                const items = shown.filter((r) => r.unit === u);
+                const items = rendered.filter((r) => r.unit === u);
                 if (items.length === 0) return null;
                 const unit = units[u];
                 const title = unit?.title?.[course.supportKey];
