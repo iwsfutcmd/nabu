@@ -3,7 +3,7 @@
  * written forms as units, its context as sets, and its id. Shared by the writing side (sound.ts) and
  * the reading side (reading.ts).
  */
-import type { Correspondence } from "@nabu/schema";
+import type { Correspondence, FormCondition } from "@nabu/schema";
 import { err, ok, type Result } from "../result.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { parseExemplarSet } from "../text/unicode-set.ts";
@@ -52,6 +52,8 @@ export interface Rule {
   readonly says: string;
   readonly written: readonly Written[];
   readonly kind: "fixed" | "free";
+  /** A fixed one's `freeIn`: the words, by their forms, in which it is free all the same (names). */
+  readonly freeIn?: FormCondition | undefined;
   readonly note?: string | undefined;
   readonly loses: readonly string[];
   readonly at?: "start" | "end" | undefined;
@@ -106,6 +108,7 @@ export const compileRules = (list: readonly Correspondence[], options: RuleOptio
             .map((text): Written => ({ text, units: options.units(text), rare: true })),
         ],
         kind: c.kind,
+        freeIn: c.freeIn,
         note: c.note,
         loses: (c.loses ?? []).map((l) => options.says(l.normalize("NFC"))).filter((l) => l !== says),
         at: c.when?.at,

@@ -5500,6 +5500,10 @@ export interface SessionCompleted {
    * Placement only (ADR 0111): the parts the placed nodes introduce. The projection gives each that has no card yet a recognize card, as if recalled with ease at the end of the session, so the planner counts them as seen, review brings them back at long intervals and the word list shows them.
    */
   readonly seeded?: readonly PartId[];
+  /**
+   * Placement only (ADR 0180 #282): the seeded parts a question of the test wrote and the learner got right the first time. Where present, the projection seeds these as recalled with ease and the other seeded parts as recalled (Good), so review checks them sooner. Absent (events before #282): every seeded part as recalled with ease.
+   */
+  readonly evidenced?: readonly PartId[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -7222,6 +7226,7 @@ export interface Correspondence {
    */
   readonly kind: "fixed" | "free";
   readonly when?: CorrespondenceContext;
+  readonly freeIn?: FormCondition1;
   /**
    * Ways the sound is also written that the norm keeps for a few words or never uses where `written` stands (Spanish k for the sound of c and qu; Uzbek Cyrillic йа for я). They are read as the same sound, so one typed for the usual spelling is an orthographic miss; but none is offered in place of a usual spelling, and a word written the usual way has no leftover from them. A word the norm does write with one (kilo) has its leftover: its usual spellings are what a card offers. A profile's statement only.
    *
@@ -7259,6 +7264,22 @@ export interface CorrespondenceContext {
     readonly min?: number;
     readonly max?: number;
   }[];
+}
+/**
+ * A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). Every feature `lacks` names must have no value. The perfect of a Hebrew verb, not the wayyiqtol (perfective too, and past): {feats: {Aspect: Perf, VerbForm: Fin}, lacks: [Tense]}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
+ */
+export interface FormCondition1 {
+  /**
+   * @minItems 1
+   */
+  readonly pos?: readonly PartOfSpeech[];
+  readonly feats?: UdFeatures1;
+  /**
+   * Features the form has no value for.
+   *
+   * @minItems 1
+   */
+  readonly lacks?: readonly string[];
 }
 export interface SoundFromSpelling {
   readonly from: "spelling";

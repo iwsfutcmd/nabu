@@ -237,9 +237,11 @@ const comparer = (set: CompiledAcceptSet) => (expected: string, actual: string):
 };
 
 /** Spelling-projection sound comparisons of an accept set, memoized. */
-const sounder = (set: CompiledAcceptSet) => (expected: string, actual: string): SoundComparison | undefined => {
+const sounder = (set: CompiledAcceptSet) => (expected: string, actual: string, forms?: readonly WordForm[]): SoundComparison | undefined => {
   const projection = set.profile.projection;
   if (projection === undefined || projection.from === "reading") return undefined;
+  // The expected word's forms matter only where a correspondence is free by form (`freeIn`).
+  if (projection.byForm && forms !== undefined) return projection.compare(expected, actual, forms);
   const k = `${expected}\u0000${actual}`;
   let c = set.sounds.get(k);
   if (c === undefined) {
@@ -643,7 +645,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
       const readings = options.readings?.get(keyOf(expected));
       return scheme === undefined || readings === undefined || readings.length === 0 ? undefined : compareByReading(scheme, readings, expected, actual);
     }
-    return spelled(expected, actual);
+    return spelled(expected, actual, options.forms?.get(keyOf(expected)));
   };
 
   const correspondences: string[] = [];

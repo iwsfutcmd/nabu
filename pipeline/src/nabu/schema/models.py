@@ -5970,6 +5970,12 @@ class SessionCompleted(BaseModel):
             description="Placement only (ADR 0111): the parts the placed nodes introduce. The projection gives each that has no card yet a recognize card, as if recalled with ease at the end of the session, so the planner counts them as seen, review brings them back at long intervals and the word list shows them."
         ),
     ] = None
+    evidenced: Annotated[
+        list[PartId] | None,
+        Field(
+            description="Placement only (ADR 0180 #282): the seeded parts a question of the test wrote and the learner got right the first time. Where present, the projection seeds these as recalled with ease and the other seeded parts as recalled (Good), so review checks them sooner. Absent (events before #282): every seeded part as recalled with ease."
+        ),
+    ] = None
 
 
 class OutcomeRevised(BaseModel):
@@ -7136,6 +7142,12 @@ class CorrespondenceModel(BaseModel):
         ),
     ]
     when: CorrespondenceContext | None = None
+    freeIn: Annotated[
+        FormCondition | None,
+        Field(
+            description="Fixed, but free in the words that stand in this form: no norm picks their spelling, so each is right and none is a leftover (Marathi names: अमित or अमीत, {pos: [PROPN]}). A word is free where every form the course stands it in is one this names. A profile's statement only."
+        ),
+    ] = None
     rare: Annotated[
         list[RareItem] | None,
         Field(

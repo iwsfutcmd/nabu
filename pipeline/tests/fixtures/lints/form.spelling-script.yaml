@@ -431,6 +431,7 @@ own:
       after: "ا\u06dfل"
       to: "+ا\u06df"
     - id: rule:apc-sukun
+      branch: doubled
       find: '{K}ّ+'
       before: '{K}*'
       to: '{K}ّْ+'
@@ -447,9 +448,11 @@ own:
       find: ب+اُ+
       to: بُ+
     - id: rule:apc-bn
+      branch: mn
       find: ب+{NUN}*+
       to: م+{NUN}+
     - id: rule:apc-madda
+      branch: madda
       find: "ا\u065c+ا"
       to: "آ\u065c+"
     - id: rule:apc-wasl
@@ -461,6 +464,7 @@ own:
       after: '{P}'
       to: +
     - id: rule:apc-silent-alef
+      branch: dropped
       find: "ا\u06df+"
       to: +
     - id: rule:apc-prefix-vowel
@@ -548,6 +552,7 @@ own:
       - '{K}{V}'
       to: يْ+
     - id: rule:apc-geminate
+      branch: n
       find: نْ+نَ
       to: +نَّ
     - id: rule:apc-short-stem
@@ -584,7 +589,7 @@ own:
       to: '{L}ْ+?ت{V}'
     - id: rule:apc-feminine-t
       branch: doubled
-      find: '{L}َّ+?ة{V}'
+      find: "{L}[{َّ} {ّ\u065c}]+?ة{V}"
       to: '{L}ّْ+?ت{V}'
     - id: rule:apc-feminine-t
       branch: consonant

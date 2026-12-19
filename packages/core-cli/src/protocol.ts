@@ -92,6 +92,14 @@ const wordForm = (given: unknown): WordForm => {
 };
 
 /** A profile's writing side (ADR 0148): only where its sound is read off its spelling. */
+/** A word's forms (`forms`: each a part of speech and feature values), where given. */
+const wordForms = (args: Args, key = "forms"): readonly WordForm[] | undefined => {
+  const forms = args[key];
+  if (forms === undefined) return undefined;
+  if (!Array.isArray(forms)) throw new Error(`"${key}" must be an array of forms`);
+  return forms as WordForm[];
+};
+
 const spellingProjection = (args: Args): SpellingProjection => {
   const p = profile(args);
   const projection = p.projection;
@@ -323,13 +331,13 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   "unicode-set": (a) => parseExemplarSet(text(a, "set")),
   /** What a word's spelling says, site by site, with its syllables and stress where the profile states them (ADR 0148). */
   "sound-read": (a) => spellingProjection(a).read(text(a)),
-  /** Two spellings compared by what they say, and where they differ. */
-  "sound-compare": (a) => spellingProjection(a).compare(text(a, "expected"), text(a, "typed")),
-  /** A word's other spellings of its sound, one place traded for another fixed way of writing it. */
-  "sound-spellings": (a) => spellingProjection(a).spellings(text(a)),
+  /** Two spellings compared by what they say, and where they differ; `forms`, the expected word's (a correspondence's `freeIn`). */
+  "sound-compare": (a) => spellingProjection(a).compare(text(a, "expected"), text(a, "typed"), wordForms(a)),
+  /** A word's other spellings of its sound, one place traded for another fixed way of writing it; `forms`, the word's. */
+  "sound-spellings": (a) => spellingProjection(a).spellings(text(a), wordForms(a)),
   /**
    * Each word's other spellings a spelling card may offer (ADR 0142, 0148: `otherSpellings`), as the
-   * card finds them: `words` are tokens (surface, variants, ruby); `tokens` the course's tokens in the
+   * card finds them: `words` are tokens (surface, variants, ruby), `forms` (optional) each word's forms; `tokens` the course's tokens in the
    * orthography, whose ruby gives the homophone characters where the profile knows them.
    */
   "spelling-others": (a) => {
@@ -340,7 +348,10 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     const tokens = a["tokens"];
     if (scheme !== undefined && !Array.isArray(tokens)) throw new Error(`"tokens" must be the course's tokens: ${p.id} knows homophones`);
     const homophones = scheme === undefined ? undefined : homophoneTable(tokens as Token[], scheme);
-    return (words as Token[]).map((w) => otherSpellings(p, w, homophones));
+    // `forms`, where given: each word's forms, in order (a correspondence's `freeIn`: names).
+    const forms = a["forms"];
+    if (forms !== undefined && (!Array.isArray(forms) || forms.length !== words.length)) throw new Error('"forms" must give each word its forms');
+    return (words as Token[]).map((w, i) => otherSpellings(p, w, homophones, (forms as (readonly WordForm[])[] | undefined)?.[i]));
   },
   /**
    * A lexical form spelled by an orthography's `spell` statement (or its layer's): the spelling and

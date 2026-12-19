@@ -14,7 +14,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { exportedPackages, FONT_FILE, holdsOnlyFonts, LICENSE_FILES, type Listed, type PythonMetadata, refused, refusedFonts, refusedManifest, refusedPython, type Shipped, type ShippedFont } from "../src/licenses.ts";
+import { exportedPackages, fetchRetrying, FONT_FILE, holdsOnlyFonts, LICENSE_FILES, type Listed, mapLimited, type PythonMetadata, refused, refusedFonts, refusedManifest, refusedPython, type Shipped, type ShippedFont } from "../src/licenses.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const CACHE = join(ROOT, "node_modules/.cache/nabu-license-check");
@@ -49,32 +49,15 @@ report(
 );
 
 // --- Python: the speech image (deploy/speech.Dockerfile installs the pipeline with its speech group).
-/** PyPI over a CI runner's network drops a connection now and then (#321): a refused, reset or timed-out
- * connection, or a 5xx, is tried again after a pause; a 4xx is PyPI's answer and is returned at once. */
-const ATTEMPTS = 4;
-const fetchWithRetry = async (url: string): Promise<Response> => {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const response = await fetch(url);
-      if (response.status < 500 || attempt === ATTEMPTS) return response;
-    } catch (error) {
-      if (attempt === ATTEMPTS) throw error;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** (attempt - 1)));
-  }
-};
-/** At most this many PyPI requests at once: a burst of every package together is what times out. */
-const PYPI_AT_ONCE = 8;
-const inBatches = async <T, R>(items: readonly T[], size: number, each: (item: T) => Promise<R>): Promise<R[]> => {
-  const out: R[] = [];
-  for (let i = 0; i < items.length; i += size) out.push(...(await Promise.all(items.slice(i, i + size).map(each))));
-  return out;
-};
+const PYPI_IO = { fetch: (url: string) => fetch(url), sleep: (ms: number) => new Promise<void>((r) => setTimeout(r, ms)) };
+/** PyPI requests at once: about 40 packages, never all in one burst (#321). */
+const PYPI_CONCURRENCY = 8;
 const metadataOf = async (name: string, version: string): Promise<PythonMetadata> => {
   const file = join(CACHE, "pypi", `${name}@${version}.json`);
   if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")) as PythonMetadata;
   // PyPI knows a release by its public version: torch's +cpu build is the same release.
-  const response = await fetchWithRetry(`https://pypi.org/pypi/${name}/${version.replace(/\+.*$/u, "")}/json`);
+  // Retried on a dropped connection or a 5xx (#321); a 404 is a real answer.
+  const response = await fetchRetrying(`https://pypi.org/pypi/${name}/${version.replace(/\+.*$/u, "")}/json`, PYPI_IO);
   if (!response.ok) throw new Error(`PyPI has no metadata for ${name} ${version} (HTTP ${response.status})`);
   const info = ((await response.json()) as { info: PythonMetadata }).info;
   const kept: PythonMetadata = { license_expression: info.license_expression ?? null, license: info.license ?? null, classifiers: (info.classifiers ?? []).filter((c) => c.startsWith("License ::")) };
@@ -88,7 +71,7 @@ const exported = execFileSync("uv", ["export", "--frozen", "--no-default-groups"
   stdio: ["ignore", "pipe", "inherit"],
 });
 const python = exportedPackages(exported);
-const withMetadata = await inBatches(python, PYPI_AT_ONCE, async (p) => ({ ...p, metadata: await metadataOf(p.name, p.version) }));
+const withMetadata = await mapLimited(python, PYPI_CONCURRENCY, async (p) => ({ ...p, metadata: await metadataOf(p.name, p.version) }));
 const verdict = refusedPython(withMetadata);
 for (const p of verdict.pending) console.warn(`! ${p.name}@${p.version}: ${p.license}, pending the owner's decision (${p.why})`);
 report(
