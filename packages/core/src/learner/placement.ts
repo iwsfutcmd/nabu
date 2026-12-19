@@ -234,3 +234,12 @@ export const placementTest = (course: CourseView, seed: number, exclude: Readonl
 
 /** The lesson nodes a placement test's first-try answers (exercise id → right) place the learner out of. */
 export const placementOf = (test: PlacementTest, firstTry: ReadonlyMap<string, boolean>): readonly string[] => placedBy(test.test, firstTry);
+
+/**
+ * The parts a placement test's right first-try answers wrote (ADR 0180 #282): its evidence. The fold seeds a placed part
+ * it holds with ease, any other placed part as recalled.
+ */
+export const placementEvidence = (test: PlacementTest, firstTry: ReadonlyMap<string, boolean>): readonly string[] => {
+  const asked = new Map(test.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)]).map((ex) => [ex.id, ex]));
+  return [...new Set([...firstTry].flatMap(([id, right]) => (right ? (asked.get(id)?.parts ?? []) : [])))];
+};
