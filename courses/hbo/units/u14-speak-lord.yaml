@@ -441,6 +441,50 @@ sentences:
   provenance:
     author: llm:claude@hbo-second-words-v2
     status: draft
+- id: s.14.36
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה נְבִיאֵי יְהוָה׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: נְבִיאֵי, lexemes: [{lexeme: navi, surface: נְבִיאֵ, base: true}, {lexeme: pl, surface: י}, {lexeme: cons}], readings: {
+            tiberian: nəḇîʾê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: הנה נביאי יהוה
+  translations:
+    en: Here are the prophets of the LORD.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.14.37
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה נְבִיאָיו׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: נְבִיאָיו, lexemes: [{lexeme: navi, surface: נְבִיאָ, base: true}, {lexeme: pl, surface: י}, {lexeme: sfx-3ms, surface: ו}],
+          readings: {tiberian: nəḇîʾāyw}}]
+      reverse: הנה נביאיו
+  translations:
+    en: Here are his prophets.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.14.38
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: דִּבֶּר לַנָּבִיא׃
+      tokens: [{surface: דִּבֶּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: dibber}}, {surface: לַנָּבִיא, lexemes: [{lexeme: le, surface: לַ}, {
+              lexeme: ha}, {lexeme: navi, surface: נָּבִיא, base: true}, {lexeme: sg}], readings: {tiberian: lannāḇîʾ}}]
+      reverse: |-
+        דבר לנביא
+        הוא דבר לנביא
+  translations:
+    en: He spoke to the prophet.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
 stories:
 - id: hbo.story.speak-lord
   node: hbo.u14.story

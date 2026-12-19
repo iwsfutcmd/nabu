@@ -54,7 +54,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Gate pools (#66): `llm:claude@hbo-gates-v1`, specs and generator in the library at nabu/notes/hbo/gates-v1/ (its README
   says how to rerun it). Closed-first's gates must differ from main's, because gate.seen looks across tracks. The
   reverse is the text's letters. A one-verb wayyiqtol line also takes (vav-)pronoun + qatal, and a weqatal line takes
-  vav + (pronoun) yiqtol. What no pool can fill yet is in test_courses `EXPECTED_WARNINGS`.
+  vav + (pronoun) yiqtol. A second pass (`llm:claude@hbo-gates-v2`, nabu/notes/hbo/gates-v2/) asks #357's new
+  hosts. What no pool can fill yet is in test_courses `EXPECTED_WARNINGS`.
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the

@@ -902,6 +902,23 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.11.68
+  node: hbo.u11.false-witness
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּצֵא לִקְרָאתָהּ׃
+      tokens: [{surface: וַיֵּצֵא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: yatsa, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyēṣēʾ}}, {surface: לִקְרָאתָהּ, lexemes: [{lexeme: le,
+              surface: לִ}, {lexeme: liqrat, surface: קְרָאתָ, base: true}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: liqrāʾṯāh}}]
+      reverse: |-
+        ויצא לקראתה
+        יצא לקראתה
+        הוא יצא לקראתה
+  translations:
+    en: He went out to meet her.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
 stories:
 - id: hbo.story.the-ten-words
   node: hbo.u11.story

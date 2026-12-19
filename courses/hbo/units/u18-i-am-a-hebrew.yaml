@@ -669,6 +669,37 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.18.52
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִיא מוֹאֲבִיָּה׃
+      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: מוֹאֲבִיָּה, lexemes: [{lexeme: moavi, surface: מוֹאֲבִיָּ, base: true}, {lexeme: fs, surface: ה}], readings: {tiberian: môʾăḇiyyâ}}]
+      reverse: |-
+        היא מואביה
+        מואביה היא
+  translations:
+    en: She is a Moabite.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.18.53
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רוּת הַמּוֹאֲבִיָּה בָּאָה׃
+      tokens: [{surface: רוּת, lexeme: rut, readings: {tiberian: rûṯ}}, {surface: הַמּוֹאֲבִיָּה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: moavi, surface: מּוֹאֲבִיָּ, base: true}, {lexeme: fs, surface: ה}],
+          readings: {tiberian: hammôʾăḇiyyâ}}, {surface: בָּאָה, lexemes: [{lexeme: bo, surface: בָּאָ, base: true}, {lexeme: qatal}, {lexeme: perf-3fs, surface: ה}], readings: {tiberian: bā́ʾâ}}]
+      reverse: |-
+        רות המואביה באה
+        באה רות המואביה
+  translations:
+    en: Ruth the Moabite has come.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
 stories:
 - id: hbo.story.i-am-a-hebrew
   node: hbo.u18.story
