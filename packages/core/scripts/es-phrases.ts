@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/es/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -209,13 +209,38 @@ for (const [id, spec, why] of VARIANTS) {
   out += `| ${self}: ${why} | ${text} |\n`;
 }
 
+out += `
+## Swapped
+
+Sentences composed by the rules (ADR 0171, core \`swapsAt\`): a subject put in another's place, its verb made again by
+the one merge. Only a pronoun differing in what the verb marks (person, number) stands in; never a clitic (me, te, nos,
+se: a lexeme that merges onto a verb, \`on\`), though nos stores the values nosotros does.
+
+| phrase | swapped |
+|---|---|
+`;
+const SWAPS = [
+  ["yo", "yo>2:nsubj *volver,pret,1sg", "yo before its verb"],
+  ["nosotros", "nosotros>2:nsubj *hablar,pres,1pl", "nosotros: never nos"],
+] as const;
+for (const [id, spec, why] of SWAPS) {
+  const words = parsePhrase(spec);
+  const r = swapsAt(lang.value, words, 1, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-swaps/es/${id}`, op: "phrase-swaps", args: { lang: "es", words, n: 1, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
+  const made = realisePhrase(lang.value, words, { spellings: false });
+  const self = made.ok ? spelled(made.value) : "✗";
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
+  out += `| ${self}: ${why} | ${text} |\n`;
+}
+
 writeFileSync(`${ROOT}/docs/rules/es-phrases.md`, out);
 writeFileSync(
   `${ROOT}/conformance/realise-es-phrases.json`,
   `${JSON.stringify(
     {
       $comment:
-        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
+        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

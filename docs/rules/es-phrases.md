@@ -144,3 +144,14 @@ adds the variants to the accept sets.
 | <bdi lang="es-Latn-CU">ella es</bdi>: ella: left out | <bdi lang="es-Latn-CU">es</bdi> |
 | <bdi lang="es-Latn-CU">el niño habla</bdi>: a noun subject: stays | none |
 | <bdi lang="es-Latn-CU">yo mismo hice</bdi>: yo with mismo of its own: stays | none |
+
+## Swapped
+
+Sentences composed by the rules (ADR 0171, core `swapsAt`): a subject put in another's place, its verb made again by
+the one merge. Only a pronoun differing in what the verb marks (person, number) stands in; never a clitic (me, te, nos,
+se: a lexeme that merges onto a verb, `on`), though nos stores the values nosotros does.
+
+| phrase | swapped |
+|---|---|
+| <bdi lang="es-Latn-CU">yo volví</bdi>: yo before its verb | <bdi lang="es-Latn-CU">ellos volvieron</bdi><br><bdi lang="es-Latn-CU">nosotros volvimos</bdi><br><bdi lang="es-Latn-CU">tú volviste</bdi><br><bdi lang="es-Latn-CU">usted volvió</bdi><br><bdi lang="es-Latn-CU">ustedes volvieron</bdi><br><bdi lang="es-Latn-CU">él volvió</bdi> |
+| <bdi lang="es-Latn-CU">nosotros hablamos</bdi>: nosotros: never nos | <bdi lang="es-Latn-CU">ellos hablan</bdi><br><bdi lang="es-Latn-CU">tú hablas</bdi><br><bdi lang="es-Latn-CU">usted habla</bdi><br><bdi lang="es-Latn-CU">ustedes hablan</bdi><br><bdi lang="es-Latn-CU">yo hablo</bdi><br><bdi lang="es-Latn-CU">él habla</bdi> |

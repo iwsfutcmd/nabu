@@ -254,3 +254,36 @@ def test_a_subject_of_two_verbs_is_not_swapped(core_cli: CoreCli) -> None:
     assert not any(
         item == "s.u04.4" and lexeme in {"du", "i", "sie.pl", "es"} for item, lexeme in made
     )
+
+
+def test_a_word_its_next_word_chooses_is_made_again(core_cli: CoreCli) -> None:
+    # es Hay una casa allá (s.cf02.30) with agua: un agua, never una agua (fem's allomorph before
+    # a stressed a-). The article's lexemes are unchanged, but the rules realise it otherwise
+    # beside the noun put in, so it is spelled again, and as the course writes that form.
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None
+    composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
+    texts = {
+        "".join(t.surface for t in f.text.tokens)
+        for c in composed.values()
+        for f in c.forms.values()
+    }
+    assert "Hay un agua allá." in texts
+    assert not any(t.startswith(("Una agua", "La agua")) or " una agua" in t for t in texts)
+    assert not any(" la agua" in t for t in texts)
+
+
+def test_a_clitic_never_stands_for_a_free_pronoun(core_cli: CoreCli) -> None:
+    # es nos, me and te merge onto a verb (`on`, ADR 0166): never a subject in yo's or usted's
+    # place (Nos volvimos el domingo, ¿Cómo estamos nos?), though nos stores the values nosotros
+    # does.
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None
+    swapped = {
+        str(c.swap.lexeme)
+        for unit in compiled.units
+        for c in unit.composed or []
+        if c.swap.kind == "grammatical"
+    }
+    assert "lexeme:nosotros" in swapped
+    assert not swapped & {"lexeme:nos", "lexeme:me", "lexeme:te", "lexeme:se"}
