@@ -169,12 +169,32 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
    * the pieces do not part what is written.
    */
   "token-morphs": (a) => {
-    const realised = (REALISE_OPS["realise-token"] as (args: Args) => unknown)(a) as Result<Realisation, RealiseError>;
-    if (!realised.ok || realised.value.morphs === undefined) return null;
-    const texts = segmentSpelling(spellerFor(a).speller, realised.value.form, text(a, "surface"));
-    if (texts === undefined) return null;
-    let at = 0;
-    return realised.value.morphs.map((m) => ({ lexeme: m.lexeme, text: m.written ? (texts[at++] as string) : "", ...(m.clitic === true && { clitic: true }) }));
+    const realiseToken = REALISE_OPS["realise-token"] as (args: Args) => unknown;
+    const speller = spellerFor(a).speller;
+    const surface = text(a, "surface");
+    const parted = (realised: Result<Realisation, RealiseError>) => {
+      if (!realised.ok || realised.value.morphs === undefined) return null;
+      const texts = segmentSpelling(speller, realised.value.form, surface);
+      if (texts === undefined) return null;
+      let at = 0;
+      return realised.value.morphs.map((m) => ({ lexeme: m.lexeme, text: m.written ? (texts[at++] as string) : "", ...(m.clitic === true && { clitic: true }) }));
+    };
+    const whole = realiseToken(a) as Result<Realisation, RealiseError>;
+    if (!whole.ok || whole.value.morphs !== undefined || typeof a["word"] === "number") return parted(whole);
+    // A phrase realised whole (ADR 0170: words apart, no morphs): the token is the word of it that spells as the
+    // course writes it, its pieces that word's (कर-ते-स of काम करतेस, कर glossed by the phrase).
+    const words = whole.value.form.split(" ").length;
+    // Compared by letters, as segmentSpelling does: marks and joiners are the writer's or the vocalization's.
+    const bare = (x: string): string => caseFold(x.normalize("NFD").replace(/[\p{M}\p{Cf}]/gu, ""), "und");
+    const written = bare(surface);
+    for (let k = 0; k < words; k++) {
+      const one = realiseToken({ ...a, word: k }) as Result<Realisation, RealiseError>;
+      if (!one.ok) continue;
+      const spelled = spell(speller, one.value.form);
+      if (![spelled.spelling, ...spelled.alternatives.map((x) => x.spelling)].some((x) => bare(x) === written)) continue;
+      return parted(one);
+    }
+    return null;
   },
   graphemes: (a) => graphemes(text(a), typeof a["locale"] === "string" ? a["locale"] : undefined),
   normalize: (a) => profile(a).normalize(text(a)),

@@ -169,15 +169,19 @@ describe("leipzigLine (ADR 0164)", () => {
     const texts = (o: unknown): TaggedText[] =>
       typeof o !== "object" || o === null ? [] : "tokens" in o && "lang" in o ? [o as TaggedText] : Object.values(o).flatMap(texts);
     const all = mr.units.flatMap(texts);
-    const lineOf = (surface: string): readonly string[] | undefined => {
-      const text = all.find((t) => t.tokens.some((k) => k.surface === surface));
+    /** The line of the course's first token written so, of lexeme `of` where given (कर alone or in काम करणे). */
+    const lineOf = (surface: string, of?: string): readonly string[] | undefined => {
+      const is = (k: TaggedText["tokens"][number]): boolean => k.surface === surface && (of === undefined || (k.lexemes ?? []).some((l) => l.lexeme === of));
+      const text = all.find((t) => t.tokens.some(is));
       if (text === undefined) return undefined;
-      const line = leipzigLine(mr, text, text.tokens.findIndex((t) => t.surface === surface));
+      const line = leipzigLine(mr, text, text.tokens.findIndex(is));
       return line?.cells.map((c) => `${c.text?.tokens.map((t) => t.surface).join("") ?? "∅"} ${c.gloss.map((g) => ("label" in g ? g.label : g.meaning.tokens.map((t) => t.surface).join(""))).join(".")}`);
     };
     expect(lineOf("आहेस")).toEqual(["आहेस to be.PRS.2SG"]);
     expect(lineOf("होतास")).toEqual(["होता to be.PST", "स M.2SG"]);
-    expect(lineOf("करतेस")).toEqual(["कर to do, to make", "ते PRS.F", "स 2SG"]);
+    expect(lineOf("करतेस", "lexeme:kar")).toEqual(["कर to do, to make", "ते PRS.F", "स 2SG"]);
+    // A phrase's word (ADR 0170: काम करणे, kam-kar) is parted as its inflecting word is, the verb glossed by the phrase.
+    expect(lineOf("करतेस", "lexeme:kam-kar")).toEqual(["कर to work", "ते PRS.F", "स 2SG"]);
     expect(lineOf("जाईन")).toEqual(["जा to go", "ईन FUT.1SG"]);
     expect(lineOf("मुंबईत")?.[0]).toBe("मुंबई Mumbai.OBL.SG");
   });
