@@ -309,6 +309,96 @@ sentences:
   provenance:
     author: llm:claude@hbo-second-words-v1
     status: draft
+- id: s.cv08.20
+  node: hbo.cv08.bless
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַאָהֲבוּ׃
+      tokens: [{surface: הַאָהֲבוּ, lexemes: [{lexeme: ha.q, surface: הַ}, {lexeme: ahav, surface: אָהֲב, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {tiberian: haʾāhăḇû}}]
+      reverse: האהבו
+  translations:
+    en: Did they love?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv08.21
+  node: hbo.cv08.bless
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לָמָּה אָהַבְתָּ׃
+      tokens: [{surface: לָמָּה, lexeme: lammah, readings: {tiberian: lā́mmâ}}, {surface: אָהַבְתָּ, lexemes: [{lexeme: ahav, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: ʾāháḇtā}}]
+      reverse: למה אהבת
+  translations:
+    en: Why did you love?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv08.22
+  node: hbo.cv08.bless
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַדּוּעַ הוֹשַׁעְתָּ׃
+      tokens: [{surface: מַדּוּעַ, lexeme: maddua, readings: {tiberian: maddûaʿ}}, {surface: הוֹשַׁעְתָּ, lexemes: [{lexeme: hoshia, surface: הוֹשַׁעְ, base: true}, {lexeme: qatal}, {lexeme: perf-2ms, surface: תָּ}],
+          readings: {tiberian: hôšáʿtā}}]
+      reverse: מדוע הושעת
+  translations:
+    en: Why did you save?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv08.23
+  node: hbo.cv08.bless
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָהַבְתְּ׃
+      tokens: [{surface: אָהַבְתְּ, lexemes: [{lexeme: ahav, surface: אָהַבְ, base: true}, {lexeme: qatal}, {lexeme: perf-2fs, surface: תְּ}], readings: {tiberian: ʾāhaḇt}}]
+      reverse: אהבת
+  translations:
+    en: You loved.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv08.24
+  node: hbo.cv08.bless
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה צְבַא יְהוָה׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: צְבַא, lexemes: [{lexeme: tsava, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ṣəḇaʾ}}, {surface: יְהוָה,
+          lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: הנה צבא יהוה
+  translations:
+    en: Here is the host of the LORD.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv08.25
+  node: hbo.cv08.bless
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֹאת בִּרְכַּת אָבִי׃
+      tokens: [{surface: זֹאת, lexeme: zot, readings: {tiberian: zōʾṯ}}, {surface: בִּרְכַּת, lexemes: [{lexeme: berakhah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: birkaṯ}}, {surface: אָבִי,
+          lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
+      reverse: זאת ברכת אבי
+  translations:
+    en: This is my father's blessing.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
 stories:
 - id: hbo.story.cv08
   node: hbo.cv08.story
