@@ -241,6 +241,12 @@ lexemes:
   form: ᾰ̓δελφός
   forms:
   - {feats: {Case: Voc, Number: Sing}, form: ᾰ̓́δελφε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:adikos
+  pos: ADJ
+  classes: [comparable, two-ending]
+  gloss: {en: 'unjust, wrong; a wrongdoer'}
+  notes: {en: 'REVIEW (#225): a second adjective of two endings beside βάρβαρος (ὁ, ἡ ἄδικος, τὸ ἄδικον: CGCG 5.11).'}
+  form: ᾰ̓́δῐκος
 - id: lexeme:agora
   pos: NOUN
   gloss: {en: 'the agora, the market place'}
@@ -258,6 +264,12 @@ lexemes:
   classes: [long-nominative, third]
   gloss: {en: 'rooster, cock'}
   form: ᾰ̓λεκτρῠών
+- id: lexeme:alethes
+  pos: ADJ
+  classes: [sigma-stem]
+  gloss: {en: 'true'}
+  notes: {en: 'REVIEW (#225): a second σ-stem adjective beside οἰκογενής (ἀληθής, ἀληθές, ἀληθοῦς: CGCG 5.25-5.27).'}
+  form: ᾰ̓ληθής
 - id: lexeme:alla
   pos: CCONJ
   gloss: {en: 'but; (opening a reply or a command) well, then'}
@@ -415,6 +427,17 @@ lexemes:
   gloss: {en: 'foreign, not Greek; a foreigner'}
   notes: {en: 'To a Greek a βάρβαρος was anyone whose speech was not Greek ("bar-bar"), Persians and Egyptians included; not yet "savage".'}
   form: βᾰ́ρβᾰρος
+- id: lexeme:basileus
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: king}
+  notes: {en: 'REVIEW (#225): a second noun in -εύς beside Πειραιεύς (βασιλεύς, βασιλέως: CGCG 4.84-4.86); the Persian king is βασιλεύς with no article.'}
+  form: βᾰσῐλεύς
+  forms:
+  - {feats: {Case: Gen, Number: Sing}, form: βᾰσῐλέως, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: βᾰσῐλεῖ, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+  - {feats: {Case: Acc, Number: Sing}, form: βᾰσῐλέᾱ, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+  - {feats: {Case: Voc, Number: Sing}, form: βᾰσῐλεῦ, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
 - id: lexeme:bathys
   pos: ADJ
   gloss: {en: deep}
@@ -435,6 +458,12 @@ lexemes:
   forms:
   - {feats: {Aspect: Perf, Tense: Past}, stem: -χᾰρη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Tense: Fut}, stem: -χαιρη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:chrysous
+  pos: ADJ
+  classes: [contracted]
+  gloss: {en: 'golden, of gold'}
+  notes: {en: 'REVIEW (#225): a second contracted adjective beside διπλοῦς (χρυσοῦς, χρυσῆ, χρυσοῦν: CGCG 5.5-5.6).'}
+  form: χρῡσοῦς
 - id: lexeme:chthes
   pos: ADV
   gloss: {en: yesterday}
@@ -522,6 +551,11 @@ lexemes:
   gloss: {en: 'indeed, now (gives weight to the word before it)'}
   notes: {en: 'δή leans on the word before it: ποῖ δή, "where, then?". It is not δέ, "and, but".'}
   form: δή
+- id: lexeme:dechomai
+  pos: VERB
+  gloss: {en: 'to receive, accept; to welcome'}
+  notes: {en: 'REVIEW (#225): a second middle verb with a -σ- aorist beside διαιτάομαι (ἐδεξάμην, I received: CGCG 13.5).'}
+  form: -δέχομαι
 - id: lexeme:deuro
   pos: ADV
   feats: {PronType: Dem}
@@ -1588,6 +1622,16 @@ lexemes:
   allomorphs:
   - {form: '', after: {pos: VERB}, base: {ends: ω}}  # REVIEW: a zero; the endings after it read it
   - {none: true}  # REVIEW: no rule writes another participle yet (a stored form stands for it: εἰδώς)
+- id: lexeme:pyr
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: fire}
+  notes: {en: 'REVIEW (#225): a second neuter that is its own stem beside ἄστυ (τὸ πῦρ, τοῦ πυρός: CGCG 4.40).'}
+  form: πῦρ
+  citation: {Case: 'Acc,Nom,Voc', Number: Sing}
+  forms:
+  - {feats: {Case: Gen, Number: Sing}, form: πῠρός, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: πῠρί, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
 - id: lexeme:skythropazo
   pos: VERB
   gloss: {en: 'to look sullen, scowl'}
