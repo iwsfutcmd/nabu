@@ -594,6 +594,21 @@ sentences:
       Yasiel is Cuban. (Me too|So am I|I am too|I'm Cuban too|I'm also Cuban).
       Yasiel is Cuban and (so am I|I am too|I'm Cuban too|I'm also Cuban).
       Yasiel's Cuban. Me too.
+- id: s.u01.47
+  node: es.u01.mi-abuela
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo soy de Miami.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Yo soy de Miami
+        soy de Miami
+  translations:
+    en: I('m| am) from Miami.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u01
   node: es.u01.story

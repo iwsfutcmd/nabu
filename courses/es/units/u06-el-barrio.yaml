@@ -410,6 +410,95 @@ sentences:
       reverse: '[Yo] (trabajo y vivo|vivo y trabajo) en Hialeah'
   translations:
     en: I (work and live|live and work) in Hialeah.
+- id: s.u06.37
+  node: es.u06.trabajo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo voy a la bodega.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+              lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo voy a la bodega
+        voy a la bodega
+  translations:
+    en: (I'm going|I go) to the bodega.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u06.39
+  node: es.u06.trabajo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi tío vive cerca.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vive, lexemes: [
+            {lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
+      reverse: Mi tío vive cerca
+  translations:
+    en: My uncle lives (near|nearby|close by).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u06.40
+  node: es.u06.trabajo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi familia vive lejos.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [{lexeme: vivir,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lejos, lexeme: lejos}]
+      reverse: Mi familia vive lejos
+  translations:
+    en: My family lives far (away|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u06.41
+  node: es.u06.trabajo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros caminamos mucho.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Nosotros caminamos mucho
+        caminamos mucho
+  translations:
+    en: We walk a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u06.42
+  node: es.u06.trabajo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros vamos a la bodega.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros vamos a la bodega
+        vamos a la bodega
+  translations:
+    en: (We're going|We go) to the bodega.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u06.43
+  node: es.u06.trabajo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi papi también trabaja aquí.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: también, lexeme: también},
+        {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: Mi papi también trabaja aquí
+  translations:
+    en: My (dad|father) works here too.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u06
   node: es.u06.story

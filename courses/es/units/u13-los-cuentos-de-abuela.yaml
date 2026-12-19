@@ -443,6 +443,374 @@ sentences:
   provenance:
     author: llm:claude@es-atoms-v1
     status: draft
+- id: s.u13.38
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes nosotros arreglábamos el ventilador.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: arreglábamos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes nosotros arreglábamos el ventilador
+        Antes arreglábamos el ventilador
+  translations:
+    en: We used to fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.39
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros arreglamos el ventilador.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: arreglamos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: el, lexemes: [
+            {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros arreglamos el ventilador
+        arreglamos el ventilador
+  translations:
+    en: We fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.40
+  node: es.u13.nos-casamos
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Antes tú arreglabas el ventilador.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: tú, lexeme: tú}, {surface: arreglabas, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: 2sg, surface: abas}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes tú arreglabas el ventilador
+        Antes arreglabas el ventilador
+  translations:
+    en: You used to fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.41
+  node: es.u13.nos-casamos
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayer tú arreglaste el ventilador.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: arreglaste, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: aste}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer tú arreglaste el ventilador
+        Ayer arreglaste el ventilador
+  translations:
+    en: You fixed the fan yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.42
+  node: es.u13.nos-casamos
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú arreglas el ventilador.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: arreglas, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: as}]}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú arreglas el ventilador
+        arreglas el ventilador
+  translations:
+    en: You fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.43
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes ellos arreglaban el ventilador.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: arreglaban, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes ellos arreglaban el ventilador
+        Antes arreglaban el ventilador
+  translations:
+    en: They used to fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.44
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él está arreglando el ventilador.
+      tokens: [{surface: Él, lexeme: él}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: arreglando, lexemes: [{lexeme: arreglar, surface: arregl, base: true},
+            {lexeme: ger, surface: ando}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él está arreglando el ventilador
+        está arreglando el ventilador
+  translations:
+    en: He is fixing the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.45
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes él arreglaba el ventilador.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: él, lexeme: él}, {surface: arreglaba, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: sg.verb, surface: aba}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: Antes él arreglaba el ventilador
+  translations:
+    en: He used to fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.46
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los viernes nosotros bailamos.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: viernes, lexemes: [{lexeme: viernes, base: true}, {lexeme: pl}]}, {surface: nosotros, lexeme: nosotros},
+        {surface: bailamos, lexemes: [{lexeme: bailar, surface: bail, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}]
+      reverse: |-
+        Los viernes nosotros bailamos
+        Los viernes bailamos
+  translations:
+    en: On Fridays we dance.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.47
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Anoche nosotros bailamos mucho.
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: nosotros, lexeme: nosotros}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Anoche nosotros bailamos mucho
+        Anoche bailamos mucho
+  translations:
+    en: Last night we danced a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.48
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella baila como una cubana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: baila, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: como, lexeme: como.like}, {surface: una, lexemes: [{lexeme: un,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Ella baila como una cubana
+        baila como una cubana
+  translations:
+    en: She dances like a Cuban (woman|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.49
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella baila con su primo.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: baila, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con}, {surface: su, lexemes: [{lexeme: su,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Ella baila con su primo
+        baila con su primo
+  translations:
+    en: She('s dancing| is dancing| dances) with her cousin.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.50
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La casa donde yo vivo es vieja.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: yo,
+          lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vieja,
+          lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        La casa donde yo vivo es vieja
+        La casa donde vivo es vieja
+  translations:
+    en: The house where I live is old.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.51
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Las playas son lindas.
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: playas, lexemes: [{lexeme: playa, surface: playa, base: true}, {lexeme: pl, surface: s}]}, {surface: son,
+          lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: lindas, lexemes: [{lexeme: lindo, surface: lind, base: true}, {lexeme: fem, surface: a}, {lexeme: pl, surface: s}]}]
+      reverse: Las playas son lindas
+  translations:
+    en: The beaches are (pretty|beautiful|lovely).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.52
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Esta casa es muy vieja.
+      tokens: [{surface: Esta, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: vieja, lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Esta casa es muy vieja
+  translations:
+    en: This house is very old.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.53
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo lo llamo mañana.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: lo, lexeme: lo}, {surface: llamo, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mañana, lexeme: mañana}]
+      reverse: |-
+        Yo lo llamo mañana
+        lo llamo mañana
+  translations:
+    en: I('ll call| will call| call) him tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.54
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella lo compra.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: lo, lexeme: lo}, {surface: compra, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: |-
+        Ella lo compra
+        lo compra
+  translations:
+    en: She('s buying| is buying| buys) it.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.55
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La playa es muy linda.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: linda, lexemes: [{lexeme: lindo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La playa es muy linda
+  translations:
+    en: The beach is very (pretty|beautiful|lovely).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.56
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La casa es vieja, pero linda.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: linda, lexemes: [
+            {lexeme: lindo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La casa es vieja, pero linda
+  translations:
+    en: The house is old, but (pretty|beautiful|lovely).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.57
+  node: es.u13.nos-casamos
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tu casa es muy linda.
+      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: linda, lexemes: [{lexeme: lindo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Tu casa es muy linda
+  translations:
+    en: Your house is very (pretty|beautiful|lovely).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.58
+  node: es.u13.nos-casamos
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú estás muy linda hoy.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: muy, lexeme: muy}, {surface: linda, lexemes: [{lexeme: lindo,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}]
+      reverse: |-
+        Tú estás muy linda hoy
+        estás muy linda hoy
+  translations:
+    en: You look very (pretty|beautiful) today.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.59
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi tía es muy joven.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Mi tía es muy joven
+  translations:
+    en: My aunt is very young.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u13.60
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Toda la noche nosotros bailamos.
+      tokens: [{surface: Toda, lexemes: [{lexeme: todo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [
+            {lexeme: noche, base: true}, {lexeme: sg}]}, {surface: nosotros, lexeme: nosotros}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}]
+      reverse: |-
+        Toda la noche nosotros bailamos
+        Toda la noche bailamos
+  translations:
+    en: We danced all night.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u13
   node: es.u13.story

@@ -411,3 +411,252 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf08.23
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros comemos aunque no tenemos hambre.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: aunque, lexeme: aunque}, {surface: 'no', lexeme: 'no'},
+        {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
+      reverse: Nosotros comemos aunque no tenemos hambre
+  translations:
+    en: We eat even though we (aren't|are not) hungry.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.24
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi familia está bien.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bien, lexeme: bien}]
+      reverse: Mi familia está bien
+  translations:
+    en: My family is (well|fine|good).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.25
+  node: es.cf08.who-which
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú hablas como mi abuelo.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: hablas, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: como, lexeme: como.like}, {surface: mi, lexemes: [{lexeme: mi,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú hablas como mi abuelo
+        hablas como mi abuelo
+  translations:
+    en: You (talk|speak) like my grandfather.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.26
+  node: es.cf08.who-which
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cuál es tu libro?
+      tokens: [{surface: Cuál, lexeme: cuál}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Cuál es tu libro
+  translations:
+    en: Which (one|) is your book?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.27
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Cuántos hermanos tiene ella?
+      tokens: [{surface: Cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: tiene,
+          lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ella, lexeme: ella}]
+      reverse: |-
+        Cuántos hermanos tiene ella
+        Cuántos hermanos tiene
+  translations:
+    en: How many (brothers|siblings) does she have?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.28
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él estudia mientras ella trabaja.
+      tokens: [{surface: Él, lexeme: él}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mientras, lexeme: mientras}, {surface: ella, lexeme: ella},
+        {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Él estudia mientras ella trabaja
+  translations:
+    en: He studies while she works.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.29
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros hablamos mientras caminamos.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mientras, lexeme: mientras}, {surface: caminamos,
+          lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: Nosotros hablamos mientras caminamos
+  translations:
+    en: We talk while we walk.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.30
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros no tenemos dinero.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: 'no', lexeme: 'no'}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dinero, lexemes: [
+            {lexeme: dinero, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros no tenemos dinero
+        no tenemos dinero
+  translations:
+    en: We (don't|do not) have (money|any money).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.31
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella quiere comer, pero no tiene dinero.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]},
+        {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{lexeme: dinero,
+              base: true}, {lexeme: sg}]}]
+      reverse: Ella quiere comer, pero no tiene dinero
+  translations:
+    en: She wants to eat, but she (doesn't|does not) have (money|any money).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.32
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros tenemos poco dinero.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: poco, lexemes: [{lexeme: poco, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros tenemos poco dinero
+        tenemos poco dinero
+  translations:
+    en: We have (little|not much) money.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.33
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él sabe que ella está aquí.
+      tokens: [{surface: Él, lexeme: él}, {surface: sabe, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella}, {surface: está,
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: Él sabe que ella está aquí
+  translations:
+    en: He knows (that|) she('s| is) here.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.34
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella tampoco tiene dinero.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tampoco, lexeme: tampoco}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{
+              lexeme: dinero, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella tampoco tiene dinero
+        tampoco tiene dinero
+  translations:
+    en: She (doesn't|does not) have (money|any money) either.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.35
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros tenemos que estudiar.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: que, lexeme: tener-que}, {surface: estudiar, lexemes: [
+            {lexeme: estudiar, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Nosotros tenemos que estudiar
+        tenemos que estudiar
+  translations:
+    en: We (have to|need to|must) study.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.36
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él tiene que trabajar mañana.
+      tokens: [{surface: Él, lexeme: él}, {surface: tiene, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: tener-que}, {surface: trabajar, lexemes: [{lexeme: trabajar,
+              base: true}, {lexeme: inf}]}, {surface: mañana, lexeme: mañana}]
+      reverse: |-
+        Él tiene que trabajar mañana
+        tiene que trabajar mañana
+  translations:
+    en: He (has to|needs to|must) work tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.37
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Lo que nosotros queremos es comer.
+      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: nosotros, lexeme: nosotros}, {surface: queremos, lexemes: [{lexeme: querer, surface: quer, base: true}, {lexeme: pres}, {
+              lexeme: 1pl, surface: emos}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Lo que nosotros queremos es comer
+        Lo que queremos es comer
+  translations:
+    en: What we want is to eat.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf08.38
+  node: es.cf08.who-which
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Lo que yo quiero es arroz.
+      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: es,
+          lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Lo que yo quiero es arroz
+        Lo que quiero es arroz
+  translations:
+    en: What I want is rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft

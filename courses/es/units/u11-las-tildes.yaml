@@ -459,6 +459,392 @@ sentences:
       (Aunt|Auntie|Tía), did you get my (message|text)? I sent you a (photo|picture|pic).
       (Aunt|Auntie|Tía), did my (message|text) (reach you|get to you|arrive)? I sent you a (photo|picture|pic).
       Aunt, did you get my message? I've sent you a photo.
+- id: s.u11.37
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tengo cien fotos de Cuba.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cien, lexeme: cien}, {surface: fotos, lexemes: [{lexeme: foto,
+              base: true}, {lexeme: pl}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
+      reverse: |-
+        Yo tengo cien fotos de Cuba
+        tengo cien fotos de Cuba
+  translations:
+    en: I have a hundred photos of Cuba.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.38
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella llama a su abuela.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: su, lexemes: [{lexeme: su, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella llama a su abuela
+        llama a su abuela
+  translations:
+    en: She (calls|is calling) her grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.39
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Anoche ella llegó tarde.
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: ella, lexeme: ella}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: tarde, lexeme: tarde}]
+      reverse: |-
+        Anoche ella llegó tarde
+        Anoche llegó tarde
+  translations:
+    en: Last night she (arrived|got here|got in) late.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.40
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer mi primo llegó.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+      reverse: Ayer mi primo llegó
+  translations:
+    en: Yesterday my cousin (arrived|came|got here).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.41
+  node: es.u11.hablo-hablo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cuando yo llego, yo te llamo.
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: llego, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: yo, lexeme: yo}, {surface: te,
+          lexeme: te}, {surface: llamo, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Cuando yo llego, yo te llamo
+  translations:
+    en: When I (arrive|get there|get in), I('ll call| call| will call) you.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.42
+  node: es.u11.hablo-hablo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cuál es tu maleta?
+      tokens: [{surface: Cuál, lexeme: cuál}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: Cuál es tu maleta
+  translations:
+    en: Which (one|) is your suitcase?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.44
+  node: es.u11.hablo-hablo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cuándo llega tu primo?
+      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Cuándo llega tu primo
+  translations:
+    en: When (does your cousin arrive|is your cousin arriving|does your cousin get here)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.45
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: A ella le gustan las playas.
+      tokens: [{surface: A, lexeme: a}, {surface: ella, lexeme: ella}, {surface: le, lexeme: le}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: playas, lexemes: [{lexeme: playa, surface: playa, base: true}, {lexeme: pl, surface: s}]}]
+      reverse: A ella le gustan las playas
+  translations:
+    en: She likes (the|) beaches.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.46
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo le escribo a mi abuela.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo le escribo a mi abuela
+        le escribo a mi abuela
+  translations:
+    en: I('m writing| am writing| write) to my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.47
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo llega mañana.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: llega,
+          lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mañana, lexeme: mañana}]
+      reverse: Mi primo llega mañana
+  translations:
+    en: My cousin (arrives|is arriving|gets here) tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.48
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela me llama.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: llama,
+          lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Mi abuela me llama
+  translations:
+    en: My grandmother (calls|is calling) me.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.49
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo quiero más café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: más, lexeme: más}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo quiero más café
+        quiero más café
+  translations:
+    en: I want more coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.50
+  node: es.u11.hablo-hablo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú quieres café o cerveza?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]},
+        {surface: o, lexeme: o}, {surface: cerveza, lexemes: [{lexeme: cerveza, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú quieres café o cerveza
+        quieres café o cerveza
+  translations:
+    en: Do you want coffee or beer?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.51
+  node: es.u11.hablo-hablo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú puedes llamar a tu abuela.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: puedes, lexemes: [{lexeme: poder, surface: pued, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: es}]}, {surface: llamar, lexemes: [{lexeme: llamar,
+              base: true}, {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true},
+            {lexeme: sg}]}]
+      reverse: |-
+        Tú puedes llamar a tu abuela
+        puedes llamar a tu abuela
+  translations:
+    en: You can call your grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.52
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo no como porque no tengo hambre.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: porque, lexeme: porque}, {surface: 'no',
+          lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
+      reverse: Yo no como porque no tengo hambre
+  translations:
+    en: I('m not eating| am not eating| don't eat) because I('m not| am not) hungry.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.53
+  node: es.u11.hablo-hablo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Yo sé que tú estás en la casa.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: tú, lexeme: tú}, {surface: estás, lexemes: [
+            {lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [
+            {lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo sé que tú estás en la casa
+        Yo sé que estás en la casa
+        sé que tú estás en la casa
+        sé que estás en la casa
+  translations:
+    en: I know (that|) you('re| are) at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.55
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Si llueve, nosotros comemos en la casa.
+      tokens: [{surface: Si, lexeme: si}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [
+            {lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [
+            {lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Si llueve, nosotros comemos en la casa
+        Si llueve, comemos en la casa
+  translations:
+    en: If it rains, we('ll eat| eat| will eat) at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.56
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo siempre llego temprano.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: siempre, lexeme: siempre}, {surface: llego, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
+      reverse: |-
+        Yo siempre llego temprano
+        siempre llego temprano
+  translations:
+    en: I always (arrive|get there|come) early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.57
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella viaja sin su familia.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: sin, lexeme: sin}, {surface: su,
+          lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella viaja sin su familia
+        viaja sin su familia
+  translations:
+    en: She('s traveling| is traveling| travels) without her family.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.58
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella llama a sus primos.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: sus, lexemes: [{lexeme: su, base: true},
+            {lexeme: masc}, {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: |-
+        Ella llama a sus primos
+        llama a sus primos
+  translations:
+    en: She calls her cousins.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.59
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo llega tarde.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: llega,
+          lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tarde, lexeme: tarde}]
+      reverse: Mi primo llega tarde
+  translations:
+    en: My cousin (arrives|is arriving|gets here|comes) late.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.61
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros llegamos temprano.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: llegamos, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: temprano, lexeme: temprano}]
+      reverse: |-
+        Nosotros llegamos temprano
+        llegamos temprano
+  translations:
+    en: We (arrive|get there|come) early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.62
+  node: es.u11.hablo-hablo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cuál es tu pasaporte?
+      tokens: [{surface: Cuál, lexeme: cuál}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: pasaporte, lexemes: [{lexeme: pasaporte, base: true}, {lexeme: sg}]}]
+      reverse: Cuál es tu pasaporte
+  translations:
+    en: Which (one|) is your passport?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u11.63
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: A mi primo le gusta el dominó.
+      tokens: [{surface: A, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: le, lexeme: le}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
+      reverse: A mi primo le gusta el dominó
+  translations:
+    en: My cousin likes dominoes.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u11
   node: es.u11.story
