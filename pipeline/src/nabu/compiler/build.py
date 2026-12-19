@@ -134,6 +134,9 @@ class Compiled:
     audio_items: dict[str, dict[str, ShippedClip]] = field(default_factory=lambda: {})
     # (item, orthography) → token surfaces as written, where vowel marks were added (ADR 0053)
     written: dict[tuple[str, str], list[str]] = field(default_factory=lambda: {})
+    #: Orthography → the vocalization layer its text is written in, where the course writes the
+    #: marks in its own text (`pointed_layer`: hbo's points). A word made for it is spelled there.
+    pointed: dict[str, str] = field(default_factory=lambda: {})
     # Each lexeme's lexical form against what the course writes (`nabu forms`; stage 1 of rules)
     forms: lexical_forms.Report | None = None
     #: The course's tokens against the language's rules (stage 2), where it has rules.
@@ -1037,6 +1040,9 @@ def compile_course(
     ]
     lexicon = BundleLexicon.model_validate(_bundle_lexicon(ctx, course, used, image_paths))
     compiled.written = ctx.written
+    compiled.pointed = {
+        o: layer for o in course.orthographies if (layer := pointed_layer(ctx, o)) is not None
+    }
     # Every word of an entry's spellings takes one reading per scheme, which word cards show,
     # voices read and minimal pairs compare (ADR 0117); an entry may choose its first
     # spelling's (`readings`).
@@ -1188,16 +1194,27 @@ def _forms(ctx: Ctx, compiled: Compiled) -> None:
             )
 
 
-def _pointed(ctx: Ctx, orth: str) -> bool:
-    """Whether the course writes an orthography's marks in its own text (hbo's points): it has no
-    vocalization file, and its profile has a vocalization layer that states `spell`. Its text is
-    then its own marked text, which that layer's spelling is checked against."""
+def pointed_layer(ctx: Ctx, orth: str) -> str | None:
+    """The vocalization layer an orthography's text is written in, where the course writes its
+    marks in its own text (hbo's points): it has no vocalization file, and its profile has a
+    vocalization layer that states `spell`. Its text is then its own marked text, which that
+    layer's spelling is checked against. None elsewhere."""
     profile = ctx.profiles.get(orth)
-    return (
-        orth not in ctx.vocalization
-        and profile is not None
-        and any(a.kind == "vocalization" and a.spell is not None for a in profile.annotations or [])
+    if orth in ctx.vocalization or profile is None:
+        return None
+    return next(
+        (
+            str(a.id)
+            for a in profile.annotations or []
+            if a.kind == "vocalization" and a.spell is not None
+        ),
+        None,
     )
+
+
+def _pointed(ctx: Ctx, orth: str) -> bool:
+    """Whether the course writes an orthography's marks in its own text (`pointed_layer`)."""
+    return pointed_layer(ctx, orth) is not None
 
 
 def _marked_of(ctx: Ctx, orth: str, surface: str, own: str | None) -> str | None:

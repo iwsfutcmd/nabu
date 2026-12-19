@@ -56,7 +56,7 @@ describe("composed sentences in chg's bundle", () => {
   });
 
   it("are left out of every course that has not switched them on", () => {
-    for (const id of ["apc", "es", "hbo", "sk"]) {
+    for (const id of ["apc", "es", "sk"]) {
       const course = loadCourse(id);
       expect(course.composed, id).toBeUndefined();
       const out = courseExclusions(course);
@@ -225,6 +225,22 @@ describe("composed sentences in mnc's bundle: a noun each, nothing marked (#76)"
       expect(c.forms["mnc-Latn/mollendorff"]?.text.tokens.length, c.id).toBeGreaterThan(0);
       for (const t of c.forms["mnc-Mong/standard"]?.text.tokens ?? []) {
         if (t.kind === "lexical") expect(t.readings?.["mollendorff" as SchemeId], `${c.id} ${t.surface}`).toBeTruthy();
+      }
+    }
+  });
+});
+
+describe("composed sentences in hbo's bundle: pointed, each word with its tiberian reading (#65)", () => {
+  const hbo = loadCourse("hbo");
+  const composed = [hbo, onTrack(hbo, "closed-first")].flatMap((view) => allSentences(view).flatMap((s) => composedFrom(view, s.id)));
+
+  it("ships subject and noun swaps, every word with the reading the course pins on it", () => {
+    expect(composed.length).toBeGreaterThan(300);
+    expect(composed.some((c) => c.swap.kind === "grammatical")).toBe(true);
+    expect(composed.some((c) => c.swap.kind === "lexical")).toBe(true);
+    for (const c of composed) {
+      for (const t of c.forms["hbo-Hebr/tiberian"]?.text.tokens ?? []) {
+        if (t.kind === "lexical") expect(t.readings?.["tiberian" as SchemeId], `${c.id} ${t.surface}`).toBeTruthy();
       }
     }
   });
