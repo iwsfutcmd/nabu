@@ -9,8 +9,9 @@ falls; meteg says where a shewa after qamets is vocal), then `nabu tiberian <wor
   ă ĕ ŏ, matres ê î ô û â, qamets qatan o, a doubled letter for dagesh forte; an acute marks a
   stressed vowel that is not the word's last; a final "-" marks a word joined by maqaf.
 - Stress comes from the main accent; without one, from rules (segolates, -áyim, the suffixes
-  -ḵā -nû -hû -hā -nî after a full vowel, the perfect's -tî and -tā). The rules are a draft's
-  guess: an accented form is the evidence.
+  -ḵā -nû -hû -hā -nî after a full vowel, the perfect's -tî and -tā but the weqatal's, a hollow
+  verb's -û, the -nâ after -ê-; the heavy suffixes -êhem, -êḵem and the perfect's -tem final).
+  The rules are a draft's guess: an accented form is the evidence.
 - Vocal shewa: at the start of a word, under dagesh forte, the second of two, under the first
   of two like letters, after a long vowel; silent after a short vowel, at the end, before a
   dagesh lene, and after a stressed syllable.
@@ -415,6 +416,11 @@ def _rules(us: list[_Unit], full: list[int], furtive: bool) -> int:
     last = us[full[-1]]
     closed = full[-1] < n - 1 and all(us[k].role == "C" for k in range(full[-1] + 1, n))
     before = us[full[-2]].vowel
+    previous = us[full[-1] - 1]
+    if last.vowel == "e" and closed and previous.role == "M" and before == "ê":
+        return 0  # the plural noun's heavy suffixes: diḇrêhém, ʾălêḵém (JM § 94)
+    if last.vowel == "e" and closed and previous.role == "C" and previous.vowel == "":
+        return 0  # a closed syllable before it, no segolate: the perfect's -tem (šəmartém)
     if last.vowel == "e" and closed:
         return 1  # segolates, and the narrative past with segol (wayyṓʾmer)
     if last.vowel == "i" and closed and last.letter == "י" and before in ("a", "ā"):
@@ -428,6 +434,22 @@ def _rules(us: list[_Unit], full: list[int], furtive: bool) -> int:
         and (last.letter in gutturals or us[n - 1].letter in gutturals)
     ):
         return 1  # náʿar, zéraʿ
+    if (
+        us[-1].role == "V"
+        and us[-1].vowel == "û"
+        and full[-2] == n - 3
+        and before in ("û", "ô", "ō")
+    ):
+        return 1  # a hollow verb's -û after its long vowel: qū́mû, yāḇṓʾû (JM § 80)
+    if (
+        n >= 4
+        and us[-1].role == "M"
+        and us[-2].letter == "נ"
+        and us[-2].vowel == "â"
+        and us[-3].role == "M"
+        and before == "ê"
+    ):
+        return 1  # the feminine plural's -nâ after -ê-: təšûḇénâ (JM § 80)
     if us[-1].letter == "ך" and us[-1].vowel == "ā" and us[-2].vowel in FULL:
         return 1  # -ḵā after a full vowel
     if (
@@ -449,12 +471,15 @@ def _rules(us: list[_Unit], full: list[int], furtive: bool) -> int:
         and us[-3].vowel in ("a", "e", "ē", "ā")
     ):
         return 1  # -nî after a full vowel
+    # The weqatal's -tî and -tā take the stress (JM § 43): a vav before the perfect.
+    weqatal = us[0].letter == "ו" and us[0].vowel in ("ə", "û")
     if (
         n >= 3
         and us[-2].letter == "ת"
         and us[-1].role == "M"
         and us[-2].vowel == "î"
         and (us[-3].vowel == "" or us[-3].role == "M")
+        and not weqatal
     ):
         return 1  # the perfect's -tî
     if (
@@ -462,6 +487,7 @@ def _rules(us: list[_Unit], full: list[int], furtive: bool) -> int:
         and us[-1].vowel == "ā"
         and n >= 2
         and (us[-2].vowel == "" or us[-2].role == "M")
+        and not weqatal
     ):
         return 1  # the perfect's -tā
     return 0
