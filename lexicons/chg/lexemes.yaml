@@ -655,10 +655,10 @@ lexemes:
 - id: lexeme:ca
   realises: {Case: Equ}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], outside: ['lexeme:pl', 'Person[psor]', Degree], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
-  gloss: {en: '-čä: in the manner of; in a language'}
-  notes: {en: Musulmānčä "as Muslims do"; Türkčä "in Turkic".}
+  gloss: {en: '-čä: in the manner of; to the extent of; in a language'}
+  notes: {en: 'Musulmānčä "as Muslims do"; Türkčä "in Turkic"; on bu and šu, munčä "this much, to this degree" and šunčä "that much". It keeps its ä after a back vowel too (Musulmānčä, qatišičä).'}
   allomorphs:
-  - {form: "čA"}  # REVIEW: S 16.5: -čä
+  - {form: "čä"}  # REVIEW (ADR 0179): S 14.12 (p. 143), 16.5: -čä, whatever the stem's vowels (Musulmānčä, qatišičä, alǧaničä)
 - id: lexeme:chand
   pos: ADV
   feats: {PronType: Int}
@@ -1799,12 +1799,6 @@ lexemes:
   gloss: {en: 'fitting, suitable'}
   form: "mu\u0326nāsib"
   readings: {schluessel: munāsib}
-- id: lexeme:munca
-  pos: ADV
-  gloss: {en: 'this much, so much'}
-  notes: {en: 'bu "this" (its stem mun-) and the equative -čä: "as much as this". Read munčä, not the munča the vowels would give (Schluessel Gl. 242), as qančä and näččä are. REVIEW (closed-first track).'}
-  lexemes: [lexeme:bu, lexeme:ca]
-  form: "munčä"
 - id: lexeme:murataba
   pos: NOUN
   gloss: {en: 'time, occasion (Arabic marātib)'}

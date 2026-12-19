@@ -15,7 +15,7 @@
   collective -äw and the similative -daq: a derived word is a lexeme of its own (the owner, 2026-11-28), and the ordinals are lexemes;
 - the words counted with them as fa's and apc's are: bar and yoq, bol-, the light verbs et- and qil-, istä- and tilä-
   (want, ask for), de- (say), lāzim; the pronominal adverbs and the words of degree (qayda, qäni, qačan, nečük,
-  munčä, andaq, daǧi, häm, yänä, čand, besyār, tola, köp); the ordinals ikkinči, törtünči, bäšinči; ay, āri, yaq.
+  andaq, daǧi, häm, yänä, čand, besyār, tola, köp); the ordinals ikkinči, törtünči, bäšinči; ay, āri, yaq.
 
 ## The track
 
@@ -37,7 +37,7 @@ its Schluessel reading, the main track's reading where it writes the same word (
 | cf08 | the commands (-∅, -iŋ, -sun, -ali, -ayin), -ǧay; -a al- (can); istä-, tilä-; bol-; lāzim; qil-, et- | 6.6, 10.9-10.12, 15.4 |
 | cf09 | -p, -may, -ǧač, -ǧali; the conditional -sa and ägär; čūnke, ägärčä, wali, lekin, taqi | 8.2, 9.6-9.8, 10.6, 12.11, 13.4 |
 | cf10 | the participle -ǧan before a noun; the aorist and -mas; -miš, -ptur, ikän, turur; the passive -il-; -ur as a participle | 8.4-8.5, 10.7, 11.3-11.8, 12.14 |
-| cf11 | the numbers bir to miŋ; the ordinals; här, hämmä, barčä, tamām, heč, näččä, čand, biräw; köp, tola, besyār, munčä, andaq; -raq … -din; daǧi, yänä; qaysi, qandaǧ, qančä; tārīḫ-i (the ezafe) | ch. 12, appendix A (p. 108-123, 175-176) |
+| cf11 | the numbers bir to miŋ; the ordinals; här, hämmä, barčä, tamām, heč, näččä, čand, biräw; köp, tola, besyār, munčä (bu + -čä), andaq; -raq … -din; daǧi, yänä; qaysi, qandaǧ, qančä; tārīḫ-i (the ezafe) | ch. 12, appendix A (p. 108-123, 175-176) |
 
 Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 24 lessons and 124 new
 sentences over the course's vocabulary, each with one of the course's passages for its story, as Schluessel types
@@ -160,7 +160,6 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | ADV | besyar | بسیار besyār | very (Persian) | cf11 | chg.cf11.more |
 | ADV | chand | چند čand | how many; some (Persian) | cf11 | chg.cf11.how-many |
 | ADV | daghi | داغی daǧi | also, too | cf11 | chg.cf11.more |
-| ADV | munca | مونچه munčä | this much, so much ([bu, ca]: mun- + -čä, its ä as stored) | cf11 | chg.cf11.how-many |
 | ADV | yana | ینه yänä | again; another, one more | cf11 | chg.cf11.more |
 | ADJ | bar | بار bar | there is, there are; exists | cf02 | chg.cf02.there-is |
 | ADJ | yoq | یوق yoq | there is no, there are no; no | cf02 | chg.cf02.there-is |
@@ -192,7 +191,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | abl | (unwritten) | -din (-dan, -tin): from; than | cf05 | chg.cf05.from |
 | bound | acc | (unwritten) | -ni: the object, when it is definite | cf05 | chg.cf05.the-object |
 | bound | dat | نکا | -ǧa, -gä (-qa, -kä): to, for | cf05 | chg.cf05.to |
-| bound | ca | (unwritten) | -čä: in the manner of; in a language | cf06 | chg.cf06.in-the-manner |
+| bound | ca | (unwritten) | -čä: in the manner of; to the extent of (munčä, bu + -čä); in a language | cf06 | chg.cf06.in-the-manner |
 | bound | daki | (unwritten) | -daki, -däki: that is in, of (a place) | cf06 | chg.cf06.in-the-manner |
 | bound | p3 | (unwritten) | he, she, it, they: no ending (the third person of a finite verb: bardi "went") | cf07 | chg.cf07.he-they |
 | bound | past | (unwritten) | -di, -du, -dü (-ti, -tu after a voiceless consonant): the past; alone, he, she, it did, or they did | cf07 | chg.cf07.i-left |
