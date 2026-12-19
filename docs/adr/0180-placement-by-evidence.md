@@ -83,7 +83,18 @@ Placement places what it has evidence for. Each part below is a mechanism read o
    11 tracks of 29. The cost is questions: a perfect run now asks 48–96 (36–48 before), about two more for each unit
    the search skips. Fewer checks (one probe, or checking only where the next unit's sentences write little of the
    unit) are the owner's call.
-5. **Seeding follows evidence (#282).** _To be written with #282._
+5. **Seeding follows evidence (#282).** ADR 0111 seeds every part the placed nodes introduce as recalled with ease,
+   whether or not a question asked it. Now the placement's `session_completed` also lists `evidenced`: the seeded
+   parts that a question the learner got right the first time wrote (`placementEvidence`). The fold seeds those with
+   ease, as before, and every other seeded part as recalled (Good): it still has its card, so the planner counts it
+   as seen and the word list shows it, but its recall falls below target within days, so the first reviews check it.
+   An event without `evidenced` (every placement logged before #282) folds as before.
+
+   Gate readiness, measured (gate.test.ts, `NABU_GATE_PLACED=<file>`, simulator `placed`): a learner who knows the
+   first half of a closed-first track, placed by the test, is first given a gate that tests a placed part after 10
+   (chg, uz), 12 (jv), 18–24 (bar, lzh, mnc), 36 (fa) and 75 (yue) days, with 6–24 of the 88–145 placed targets ready
+   by then. Placement supplies nothing (`state.supplied`), so a placed atom waits on reviews and later lessons.
+   Whether a placement should count toward readiness, or test from the gate pools itself, is #283 (the owner's call).
 
 ## Consequences
 
