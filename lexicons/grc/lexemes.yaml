@@ -614,9 +614,9 @@ lexemes:
   gloss: {en: I}
   form: ἐγώ
   forms:
-  - {feats: {Case: Acc, Number: Sing}, form: με, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Number: Sing}, form: μοι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Number: Sing}, form: μου, status: listed, statement: {author: 'llm:claude@grc-closed-first-v1', status: draft}}  # CGCG 7.1, the enclitic form
+  - {feats: {Case: Acc, Number: Sing}, form: με, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: μοι, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Number: Sing}, form: μου, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-closed-first-v1', status: draft}}  # CGCG 7.1, the enclitic form
 - id: lexeme:ei
   pos: SCONJ
   gloss: {en: 'if; (after see, ask) whether'}
@@ -633,16 +633,16 @@ lexemes:
   # ἐσμέν, ἐστέ, εἰσί(ν)), and beside each, free, the form whose accent the sentence decides (the notation's grave).
   forms:
   - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: εἰμῐ́, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: εἰμῐ̀, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: εἰμῐ̀, status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, form: εἶ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: ἐστῐ́(ν), status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: ἐστῐ̀(ν), status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: ἐστῐ̀(ν), status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, form: ἐσμέν, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, form: ἐσμὲν, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, form: ἐσμὲν, status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, form: ἐστέ, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, form: ἐστὲ, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, form: ἐστὲ, status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: εἰσῐ́(ν), status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: εἰσῐ̀(ν), status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: εἰσῐ̀(ν), status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: ἦν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: ἔσται, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   allomorphs:
@@ -744,6 +744,7 @@ lexemes:
 - id: lexeme:ge
   pos: ADV
   postpositive: true
+  enclitic: true
   gloss: {en: 'at least, indeed (stresses the word before it)'}
   notes: {en: 'γε leans on the word before it. πάνυ γε, "yes, certainly", is a common answer.'}
   form: γε
@@ -1616,9 +1617,9 @@ lexemes:
   gloss: {en: you (one person)}
   form: σῠ́
   forms:
-  - {feats: {Case: Acc, Number: Sing}, form: σε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Number: Sing}, form: σοι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Number: Sing}, form: σου, status: listed, statement: {author: 'llm:claude@grc-closed-first-v1', status: draft}}  # CGCG 7.1, the enclitic form
+  - {feats: {Case: Acc, Number: Sing}, form: σε, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: σοι, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Number: Sing}, form: σου, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-closed-first-v1', status: draft}}  # CGCG 7.1, the enclitic form
 - id: lexeme:syntaratto
   pos: VERB
   gloss: {en: 'to throw into confusion, upset'}
@@ -1700,6 +1701,7 @@ lexemes:
   - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ́, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}  # CGCG 7.24: the neuter nominative and accusative, as the indefinite's τι
 - id: lexeme:tis.indef
   pos: PRON
+  enclitic: true
   feats: {Person: '3', PronType: Ind}
   gloss: {en: 'someone, something; a, some (never first; it leans on the word before)'}
   notes: {en: 'τις, τι is τίς, τί without its accent: εἴ τι, "if anything".'}

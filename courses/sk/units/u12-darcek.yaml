@@ -8,7 +8,7 @@ cefr: A2
 nodes:
 - {id: sk.u12.pacit, kind: lesson, introduces: ['lexeme:páčiť-sa', 'lexeme:dat.sg', 'lexeme:my']}
 - {id: sk.u12.chutit, kind: lesson, introduces: ['lexeme:chutiť']}
-- {id: sk.u12.dat, kind: lesson, introduces: ['lexeme:dať', 'lexeme:kvet', 'lexeme:k', 'lexeme:dedko']}
+- {id: sk.u12.dat, kind: lesson, introduces: ['lexeme:dať', 'lexeme:kvet', 'lexeme:k', 'lexeme:dedko', 'lexeme:strýko']}
 - {id: sk.u12.pomoct, kind: lesson, introduces: ['lexeme:pomôcť', 'lexeme:pomáhať', 'lexeme:záhrada', 'lexeme:vnučka', 'lexeme:sliepka', 'lexeme:vajce', 'lexeme:čerstvý']}
 - {id: sk.u12.story, kind: story}
 sentences:
@@ -220,6 +220,32 @@ sentences:
       reverse: (Ďakujem ti babka|Ďakujem vám babka)
   translations:
     en: Thank you, Grandma!
+- id: s.u12.23
+  node: sk.u12.dat
+  forms:
+    sk-Latn/standard:
+      text: To je môj strýko.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: môj, lexemes: [
+            {lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: strýko, lexemes: [{lexeme: strýko, base: true}, {lexeme: nom.sg}]}]
+      reverse: (To je môj strýko|Je to môj strýko)
+  translations:
+    en: (That's|That is|This is|It's|It is) my uncle.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.u12.24
+  node: sk.u12.dat
+  forms:
+    sk-Latn/standard:
+      text: Strýko má narodeniny.
+      tokens: [{surface: Strýko, lexemes: [{lexeme: strýko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: narodeniny, lexemes: [
+            {lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
+      reverse: Strýko má narodeniny
+  translations:
+    en: (It's|It is) (my|the) uncle's birthday.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
 stories:
 - id: sk.story.u12
   node: sk.u12.story

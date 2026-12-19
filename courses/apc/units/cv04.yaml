@@ -650,6 +650,24 @@ sentences:
   provenance:
     author: llm:claude@apc-atoms-v1
     status: draft
+- id: s.cv04.31
+  node: apc.cv04.morning
+  forms:
+    apc-Arab/standard:
+      text: هي مأخّرة.
+      tokens: [{surface: هي, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: مأخّرة, lexemes: [{lexeme: m2akhkhar, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: هي (مأخّرة|متأخّرة)
+    apc-Latn/arabizi:
+      text: hiyye m2akhkhra.
+      tokens: [{surface: hiyye, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: m2akhkhra, lexemes: [{lexeme: m2akhkhar, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: (hiyye|hiye|hiya) m2akhkhra
+  translations:
+    en: |-
+      She's late.
+      She is late.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.cv04
   node: apc.cv04.story

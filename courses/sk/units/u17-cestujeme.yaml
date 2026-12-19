@@ -14,7 +14,7 @@ title:
 cefr: B1
 nodes:
 - {id: sk.u17.pohyb, kind: lesson, introduces: ['lexeme:chodiť', 'lexeme:každý', 'lexeme:voziť', 'lexeme:viezť', 'lexeme:nosiť', 'lexeme:cestovať']}
-- {id: sk.u17.prist, kind: lesson, introduces: ['lexeme:kedy', 'lexeme:prísť', 'lexeme:odísť', 'lexeme:cesta', 'lexeme:dlhý', 'lexeme:poprad']}
+- {id: sk.u17.prist, kind: lesson, introduces: ['lexeme:kedy', 'lexeme:prísť', 'lexeme:odísť', 'lexeme:cesta', 'lexeme:dlhý', 'lexeme:poprad', 'lexeme:tunel']}
 - {id: sk.u17.rozpravka, kind: lesson, introduces: ['lexeme:rozprávka', 'lexeme:vandrovka', 'lexeme:rak', 'lexeme:ono', 'lexeme:kačica', 'lexeme:riecť', 'lexeme:teda']}
 - {id: sk.u17.slova, kind: lesson, introduces: ['lexeme:veď', 'lexeme:ani', 'lexeme:zlý', 'lexeme:i', 'lexeme:hneď', 'lexeme:smelo', 'lexeme:opytovať-sa', 'lexeme:pristať', 'lexeme:tretica', 'lexeme:že.part']}
 - {id: sk.u17.story, kind: story}
@@ -291,6 +291,32 @@ sentences:
       reverse: A ty že kam
   translations:
     en: And where are you (going|off to)?
+- id: s.u17.29
+  node: sk.u17.prist
+  forms:
+    sk-Latn/standard:
+      text: To je dlhý tunel.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dlhý,
+          lexemes: [{lexeme: dlhý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: tunel, lexemes: [{lexeme: tunel, base: true}, {lexeme: nom.sg}]}]
+      reverse: (To je dlhý tunel|Je to dlhý tunel)
+  translations:
+    en: (That's|That is|This is|It's|It is) a long tunnel.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.u17.30
+  node: sk.u17.prist
+  forms:
+    sk-Latn/standard:
+      text: Vlak ide cez tunel.
+      tokens: [{surface: Vlak, lexemes: [{lexeme: vlak, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cez, lexeme: cez},
+        {surface: tunel, lexemes: [{lexeme: tunel, base: true}, {lexeme: acc.sg}]}]
+      reverse: (Vlak ide cez tunel|Cez tunel ide vlak)
+  translations:
+    en: The train (is going|goes) through (the|a) tunnel.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
 stories:
 - id: sk.story.u17
   node: sk.u17.story

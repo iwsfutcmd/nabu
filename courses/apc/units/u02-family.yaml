@@ -6,7 +6,7 @@ title:
   en: My family
 cefr: A1
 nodes:
-- {id: apc.fam.this, kind: lesson, introduces: ['lexeme:hayda', 'lexeme:meen', 'lexeme:maya', 'lexeme:hayde']}
+- {id: apc.fam.this, kind: lesson, introduces: ['lexeme:hayda', 'lexeme:meen', 'lexeme:maya', 'lexeme:hayde', 'lexeme:adam']}
 - {id: apc.fam.parents, kind: lesson, introduces: ['lexeme:bayy', 'lexeme:emm']}
 - {id: apc.fam.siblings, kind: lesson, introduces: ['lexeme:khayy', 'lexeme:ekht', 'lexeme:3end', 'lexeme:ma']}
 - {id: apc.fam.his-her, kind: lesson, introduces: ['lexeme:poss-3ms', 'lexeme:poss-3fs', 'lexeme:poss-2fs']}
@@ -671,6 +671,22 @@ sentences:
     en: |-
       Your daughter is (lovely|pretty|cute|sweet|beautiful)!
       Your daughter's (lovely|pretty|cute|sweet|beautiful)!
+- id: s.fam.40
+  node: apc.fam.this
+  forms:
+    apc-Arab/standard:
+      text: هيدا آدم.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: آدم, lexeme: adam}]
+      reverse: هيدا آدم
+    apc-Latn/arabizi:
+      text: hayda Adam.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: Adam, lexeme: adam}]
+      reverse: (hayda|haida) Adam
+  translations:
+    en: This is Adam.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.family
   node: apc.fam.story
