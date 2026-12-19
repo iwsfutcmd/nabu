@@ -496,7 +496,7 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
 - v/vo, k/ku, s/so, z/zo are spelled variants chosen by the next word's sound, which no rule states: the composer
   kept the source's (v farbe, K káve, so izbou). A word before a changed one that the course writes several ways now
   stays only as the course writes it before the new word's first letter, and only where that letter differs from the
-  old word's (`_before_written`). It also dropped 9 chg, 10 jv (aksara joins the next word) and 1 fa lines; their
+  old word's (`_before_written`). It also dropped 9 chg, 10 jv (aksara joins the next word), 2 hbo and 1 fa lines; their
   records moved.
 - My sme brat: a predicate noun keeps its number. sk's NOUN role gained `xcomp` of AUX with `agrees: [Number]`,
   stated on the tokens of pronoun + byť + noun lines, so the merge refuses a number swap (polite vy ste brat too).
