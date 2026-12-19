@@ -704,6 +704,298 @@ sentences:
   provenance:
     author: llm:claude@apc-247-v1
     status: draft
+- id: s.health.44
+  node: apc.health.must
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: حكيمي زغير.
+      tokens: [{surface: حكيمي, lexemes: [{lexeme: 7akim, surface: حكيم, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}], vocalized: حَكيمي}, {surface: زغير, lexemes: [{lexeme: zghir, base: true},
+            {lexeme: ms}]}]
+      reverse: حكيمي زغير
+    apc-Latn/arabizi:
+      text: 7akimi zghir.
+      tokens: [{surface: 7akimi, lexemes: [{lexeme: 7akim, surface: 7akim, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: zghir, lexemes: [{lexeme: zghir, base: true}, {lexeme: ms}]}]
+      reverse: 7akimi zghir
+  translations:
+    en: My doctor is (little|young|small).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.45
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: تيتاك حلوة!
+      tokens: [{surface: تيتاك, lexemes: [{lexeme: teta, surface: تيتا, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: تيتاك حلوة
+    apc-Latn/arabizi:
+      text: tetak 7elwe!
+      tokens: [{surface: tetak, lexemes: [{lexeme: teta, surface: teta, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: k}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: tetak 7elwe
+  translations:
+    en: Your (grandma|grandmother) is (lovely|pretty|cute|sweet|beautiful)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.47
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شو اسم تيتاك؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: اسم, lexemes: [{lexeme: esm, base: true}, {lexeme: sg}]}, {surface: تيتاك, lexemes: [{lexeme: teta, surface: تيتا, base: true}, {lexeme: sg}, {lexeme: poss-2ms,
+              surface: ك}]}]
+      reverse: شو اسم تيتاك
+    apc-Latn/arabizi:
+      text: shu esm tetak?
+      tokens: [{surface: shu, lexeme: shu}, {surface: esm, lexemes: [{lexeme: esm, base: true}, {lexeme: sg}]}, {surface: tetak, lexemes: [{lexeme: teta, surface: teta, base: true}, {lexeme: sg}, {lexeme: poss-2ms,
+              surface: k}]}]
+      reverse: shu esm tetak
+  translations:
+    en: What is your (grandma|grandmother)'s name?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.53
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: مريضين؟
+      tokens: [{surface: مريضين, lexemes: [{lexeme: mrid, surface: مريض, base: true}, {lexeme: pl, surface: ين}], vocalized: مْريضين}]
+      reverse: مريضين
+    apc-Latn/arabizi:
+      text: mridin?
+      tokens: [{surface: mridin, lexemes: [{lexeme: mrid, surface: mrid, base: true}, {lexeme: pl, surface: in}]}]
+      reverse: mridin
+  translations:
+    en: Are you (sick|ill)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.102
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: ما فيّي اشتغل، أنا تعبانة.
+      tokens: [{surface: ما, lexeme: ma}, {surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اشتغل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg},
+            {lexeme: eshteghel, base: true}]}, {surface: أنا, lexeme: ana, n: 5, head: 6, rel: nsubj}, {surface: تعبانة, lexemes: [{lexeme: ta3ban, base: true, n: 6}, {lexeme: fs}]}]
+      reverse: ما فيّي اشتغل، أنا تعبانة
+    apc-Latn/arabizi:
+      text: ma fiyyi eshteghel, ana ta3bane.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: eshteghel, lexemes: [{lexeme: sub}, {lexeme: impf-1sg},
+            {lexeme: eshteghel, base: true}]}, {surface: ana, lexeme: ana, n: 5, head: 6, rel: nsubj}, {surface: ta3bane, lexemes: [{lexeme: ta3ban, base: true, n: 6}, {lexeme: fs}]}]
+      reverse: ma fiyyi eshteghel, ana ta3bane
+  translations:
+    en: I can't work, I('m| am) tired.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.117
+  node: apc.health.must
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: لازم اقرا كتاب.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: اقرا, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 2ara, base: true}]}, {surface: كتاب, lexemes: [{lexeme: ktab, base: true}, {lexeme: sg}]}]
+      reverse: لازم اقرا كتاب
+    apc-Latn/arabizi:
+      text: lezem e2ra ktab.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: e2ra, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 2ara, base: true}]}, {surface: ktab, lexemes: [{lexeme: ktab, base: true}, {lexeme: sg}]}]
+      reverse: lezem e2ra ktab
+  translations:
+    en: I (have to|must) read a book.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.118
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: لازم تقرا كتاب.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: تقرا, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: كتاب, lexemes: [{lexeme: ktab, base: true},
+            {lexeme: sg}]}]
+      reverse: لازم تقرا كتاب
+    apc-Latn/arabizi:
+      text: lezem te2ra ktab.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: te2ra, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: ktab, lexemes: [{lexeme: ktab, base: true},
+            {lexeme: sg}]}]
+      reverse: lezem te2ra ktab
+  translations:
+    en: You (have to|must) read a book.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.175
+  node: apc.health.must
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: لازم ارتاح شوي.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: ارتاح, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: rte7, base: true}], vocalized: اِرْتاح}, {surface: شوي, lexeme: shway}]
+      reverse: لازم ارتاح شوي
+    apc-Latn/arabizi:
+      text: lezem erte7 shway.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: erte7, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: rte7, base: true}]}, {surface: shway, lexeme: shway}]
+      reverse: lezem erte7 shway
+  translations:
+    en: I (have to|must) rest a (little|bit).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.176
+  node: apc.health.must
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رح ارتاح شوي.
+      tokens: [{surface: رح, lexeme: ra7.fut}, {surface: ارتاح, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: rte7, base: true}], vocalized: اِرْتاح}, {surface: شوي, lexeme: shway}]
+      reverse: رح ارتاح شوي
+    apc-Latn/arabizi:
+      text: ra7 erte7 shway.
+      tokens: [{surface: ra7, lexeme: ra7.fut}, {surface: erte7, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: rte7, base: true}]}, {surface: shway, lexeme: shway}]
+      reverse: ra7 erte7 shway
+  translations:
+    en: (I will|I'm going to|I am going to) rest a (little|bit).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.319
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: وين تيتاكي؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: تيتاكي, lexemes: [{lexeme: teta, surface: تيتا, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: كي}]}]
+      reverse: وين تيتاكي
+    apc-Latn/arabizi:
+      text: wen tetaki?
+      tokens: [{surface: wen, lexeme: wen}, {surface: tetaki, lexemes: [{lexeme: teta, surface: teta, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ki}]}]
+      reverse: wen tetaki
+  translations:
+    en: Where('s| is) your (grandma|granny)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.320
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: تيتاكي هون.
+      tokens: [{surface: تيتاكي, lexemes: [{lexeme: teta, surface: تيتا, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: كي}]}, {surface: هون, lexeme: hon}]
+      reverse: تيتاكي هون
+    apc-Latn/arabizi:
+      text: tetaki hon.
+      tokens: [{surface: tetaki, lexemes: [{lexeme: teta, surface: teta, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ki}]}, {surface: hon, lexeme: hon}]
+      reverse: tetaki hon
+  translations:
+    en: Your (grandma|granny) is here.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.345
+  node: apc.health.must
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أخد الدوا.
+      tokens: [{surface: أخد, lexemes: [{lexeme: akhad, base: true}, {lexeme: perf-3ms}], vocalized: أَخَد}, {surface: الدوا, lexemes: [{lexeme: el, surface: ال}, {lexeme: dawa, surface: دوا, base: true},
+            {lexeme: sg}]}]
+      reverse: أخد الدوا
+    apc-Latn/arabizi:
+      text: akhad el dawa.
+      tokens: [{surface: akhad, lexemes: [{lexeme: akhad, base: true}, {lexeme: perf-3ms}]}, {surface: el, lexeme: el}, {surface: dawa, lexemes: [{lexeme: dawa, base: true}, {lexeme: sg}]}]
+      reverse: akhad el dawa
+  translations:
+    en: He took the medicine.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.347
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي مريضة؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: مريضة, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
+      reverse: إنتي مريضة
+    apc-Latn/arabizi:
+      text: enti mrida?
+      tokens: [{surface: enti, lexeme: enti}, {surface: mrida, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}]
+      reverse: enti mrida
+  translations:
+    en: Are you (sick|ill)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.351
+  node: apc.health.must
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: رتاح شوي!
+      tokens: [{surface: رتاح, lexemes: [{lexeme: rte7, base: true}, {lexeme: imp}, {lexeme: ms.verb}], vocalized: رْتاح}, {surface: شوي, lexeme: shway}]
+      reverse: رتاح شوي
+    apc-Latn/arabizi:
+      text: rte7 shway!
+      tokens: [{surface: rte7, lexemes: [{lexeme: rte7, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: shway, lexeme: shway}]
+      reverse: rte7 shway
+  translations:
+    en: Rest a (little|bit)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.355
+  node: apc.health.must
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: فيّي استنى.
+      tokens: [{surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: استنى, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: ا}, {lexeme: stanna,
+              surface: ستنى, base: true}], vocalized: اِسْتَنّى}]
+      reverse: فيّي استنى
+    apc-Latn/arabizi:
+      text: fiyyi estanna.
+      tokens: [{surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: estanna, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: e}, {lexeme: stanna,
+              surface: stanna, base: true}]}]
+      reverse: fiyyi estanna
+  translations:
+    en: I can wait.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.sick-day
   node: apc.health.story

@@ -430,6 +430,10 @@ class Course:
     following: dict[tuple[str, tuple[str, ...]], list[str | None]] = field(
         default_factory=lambda: {}
     )
+    #: (orthography, lexeme) for each lexeme a token of the course writes alone (with nothing
+    #: but zeros beside it), and for each it writes before its token's base.
+    alone: set[tuple[str, str]] = field(default_factory=lambda: set())
+    before: set[tuple[str, str]] = field(default_factory=lambda: set())
 
 
 def unit_files(path: Path) -> list[tuple[str, Path]]:
@@ -448,6 +452,8 @@ def read_course(
     tracks: dict[str, str] = {}
     known: dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]] = {}
     following: dict[tuple[str, tuple[str, ...]], list[str | None]] = {}
+    alone: set[tuple[str, str]] = set()
+    before: set[tuple[str, str]] = set()
     marks: dict[str, Counter[bool]] = {}
     orths = list(compiled.orthographies)
     for track, f in unit_files(path):
@@ -481,6 +487,13 @@ def read_course(
                         ]
                     )
                     known.setdefault((orth, key), []).append(t)
+                    ids = [LEXEME + str(x["lexeme"]).removeprefix(LEXEME) for x in written]
+                    at = next((k for k, x in enumerate(written) if x.get("base")), None)
+                    said = [x for x in ids if not _zero(compiled, x)]
+                    if len(set(said)) == 1:
+                        alone.add((orth, said[0]))
+                    for x in ids[: at or 0]:
+                        before.add((orth, x))
                     after = next(
                         (
                             str(n["surface"])
@@ -492,7 +505,13 @@ def read_course(
                     following.setdefault((orth, key), []).append(after)
     support = profiles[compiled.support[0]].lang.split("-")[0] if compiled.support else "en"
     keeps = {o for o, c in marks.items() if c[True] > c[False]}
-    return Course(path, files, tracks, orths, support, known, keeps, following)
+    return Course(path, files, tracks, orths, support, known, keeps, following, alone, before)
+
+
+def _zero(compiled: Compiled, lexeme: str) -> bool:
+    lang = compiled.lang
+    e = None if lang is None else lang.get(lexeme)
+    return e is not None and is_zero(e)
 
 
 class Words:
@@ -741,6 +760,110 @@ class Words:
 
         return [x for x in lx if before(x)] + [x for x in lx if not before(x)]
 
+    def bound(self, orth: str, lexeme: str) -> bool:
+        """Whether the orthography writes the lexeme onto the next word, never alone: its entry
+        spells it nowhere alone there (`spelled: {orth: []}`: apc's proclitics in Arabic
+        script), or the course's tokens write it before their base and never as a token alone
+        (عالجبل, never ع)."""
+        e = self.lang.get(lexeme)
+        if e is not None and e.spelled is not None and orth in e.spelled and not e.spelled[orth]:
+            return True
+        return (orth, lexeme) in self.course.before and (orth, lexeme) not in self.course.alone
+
+    def _said(self, w: Word) -> list[str]:
+        return [
+            str(x["lexeme"])
+            for x in w.lexemes
+            if not ((e := self.lang.get(str(x["lexeme"]))) is not None and is_zero(e))
+        ]
+
+    def groups(self, orth: str, words: Sequence[Word]) -> list[list[int]]:
+        """The spec's words as the orthography writes them, by index: a word whose lexemes it
+        writes onto the next word (`bound`) in that word's token, and words whose lexemes the
+        course writes as one token (Arabizi's bel, b + el) in one; else one word a token (apc:
+        بالضيعة, one token, is bel day3a, two)."""
+        out: list[list[int]] = []
+        pending: list[int] = []
+        for i, w in enumerate(words):
+            pending.append(i)
+            said = self._said(w)
+            joins = (
+                i + 1 < len(words)
+                and bool(said)
+                and all(self.bound(orth, x) for x in said)
+                and not w.closing
+                and not words[i + 1].opening
+            )
+            if not joins:
+                out.append(pending)
+                pending = []
+        if pending:
+            out.append(pending)
+        merged: list[list[int]] = []
+        for g in out:
+            if (
+                merged
+                and not words[merged[-1][-1]].closing
+                and not words[g[0]].opening
+                and (orth, self._key(self.merged(words, merged[-1] + g, orth).lexemes))
+                in self.course.known
+            ):
+                merged[-1] = merged[-1] + g
+            else:
+                merged.append(g)
+        return merged
+
+    def _key(self, lexemes: list[dict[str, Any]]) -> tuple[str, ...]:
+        return lexeme_key(self.sided(copy.deepcopy(lexemes)))
+
+    def merged(self, words: Sequence[Word], group: Sequence[int], orth: str) -> Word:
+        """The words of a group as one word: their lexemes in order, one base, the host's (the
+        last word's), or the one the course's token of those lexemes has; the first word's
+        opening marks and the last one's closing."""
+        if len(group) == 1:
+            return words[group[0]]
+        lx = [dict(x) for i in group for x in words[i].lexemes]
+        known = self.course.known.get((orth, self._key(lx)))
+        base: str | None = None
+        if known:
+            parts = cast(list[dict[str, Any]], known[0].get("lexemes") or [])
+            base = next(
+                (LEXEME + str(x["lexeme"]).removeprefix(LEXEME) for x in parts if x.get("base")),
+                None,
+            )
+        if base is None:
+            base = next(str(x["lexeme"]) for x in words[group[-1]].lexemes if x.get("base"))
+        for x in lx:
+            x.pop("base", None)
+        next(x for x in lx if str(x["lexeme"]) == base)["base"] = True
+        return Word(lx, words[group[0]].opening, words[group[-1]].closing)
+
+    def written(
+        self, words: Sequence[Word], cache: dict[tuple[str, ...], tuple[Token | None, list[str]]]
+    ) -> tuple[dict[str, list[tuple[Word, Token]]], list[str]]:
+        """Each orthography's words of a wording, as `groups` writes them, with their tokens;
+        what is wrong with any."""
+        out: dict[str, list[tuple[Word, Token]]] = {}
+        problems: list[str] = []
+        for orth in self.course.orthographies:
+            row: list[tuple[Word, Token]] = []
+            for g in self.groups(orth, words):
+                w = self.merged(words, g, orth)
+                k = tuple(
+                    f"{x['lexeme']}{'*' if x.get('base') else ''}@{x.get('feats')}"
+                    for x in w.lexemes
+                )
+                if k not in cache:
+                    cache[k] = self.word(w)
+                t, p = cache[k]
+                for q in p:
+                    if q not in problems:
+                        problems.append(q)
+                if t is not None:
+                    row.append((w, t))
+            out[orth] = row
+        return out, problems
+
     def word(self, w: Word) -> tuple[Token | None, list[str]]:
         """The word's token in every orthography and the atoms it takes, or what is wrong."""
         lx = self.sided(copy.deepcopy(w.lexemes))
@@ -805,13 +928,19 @@ class Words:
                 # a token read in a context (hbo's pause: שְׁמֶךָ is not שִׁמְךָ), which core was
                 # not asked for, and first one written as core spells it (not with a mark the word
                 # before gave it: hbo's dagesh after מַה־).
+                # Where the orthography capitalises no sentence (Arabizi), a capital the course
+                # writes is the word's own (Beirut, Adam), and the word is copied with it.
+                own_case = case_locale(self.profiles[orth]) is None
                 same = sorted(
                     (
                         t
                         for t in known
                         if not t.get("context")
-                        and (str(t["surface"])[:1] != str(t["surface"])[:1].lower())
-                        == (spelled[:1] != spelled[:1].lower())
+                        and (
+                            own_case
+                            or (str(t["surface"])[:1] != str(t["surface"])[:1].lower())
+                            == (spelled[:1] != spelled[:1].lower())
+                        )
                     ),
                     key=lambda t: str(t["surface"]) != spelled,
                 )
@@ -902,7 +1031,7 @@ class Words:
         changed = [w for w, c in zip(words, cited, strict=True) if w != c]
         return changed[0] if len(changed) == 1 else form
 
-    def in_context(self, tokens: list[Token]) -> None:
+    def in_context(self, tokens: list[Token], only: str | None = None) -> None:
         """Each copied word the course writes more than one way (sk z, zo; v, vo) given the
         spelling the course writes before a word that starts as this one's next word does, else
         the one core spells (issue #233: never zo obchodu because the course first wrote zo
@@ -910,6 +1039,8 @@ class Words:
         for i, t in enumerate(tokens):
             nxt = tokens[i + 1] if i + 1 < len(tokens) else None
             for orth, was in t.by_orth.items():
+                if only is not None and orth != only:
+                    continue
                 if not t.copied.get(orth) or self.beside(orth):
                     continue
                 known = self.course.known.get((orth, t.key)) or []
@@ -936,6 +1067,15 @@ class Words:
                 c = copy.deepcopy(pick)
                 _strip(c, trailing_joins(self.profiles[orth]))
                 t.by_orth[orth] = c
+
+    def in_row(self, orth: str, row: Sequence[tuple[Word, Token]]) -> None:
+        """One orthography's row written in context: `in_context`, then `sandhi`'s variations
+        where the orthography states `writing.beside`. In place."""
+        tokens = [tk for _, tk in row]
+        self.in_context(tokens, orth)
+        entries = self.beside(orth)
+        if entries and tokens:
+            self._sandhi(orth, entries, [w for w, _ in row], tokens)
 
     def beside(self, orth: str) -> list[BesideWriting]:
         """The orthography's `writing.beside` entries, where it spells (else none)."""
@@ -1219,25 +1359,20 @@ def build(
         who = spec.author or author
         if who is None:
             problems.append("no author (a spec's `author:` or --author)")
-        tokens: list[Token] = []
-        for w in spec.words:
-            t, p = words.word(w)
-            problems += p
-            if t is not None:
-                tokens.append(t)
-        words.in_context(tokens)
-        words.sandhi(spec.words, tokens)
-        others: list[list[Token]] = []
+        cache: dict[tuple[str, ...], tuple[Token | None, list[str]]] = {}
+        rows, p = words.written(spec.words, cache)
+        problems += p
+        for orth, row in rows.items():
+            words.in_row(orth, row)
+        others: list[dict[str, list[tuple[Word, Token]]]] = []
         for wording in spec.others:
-            ts: list[Token] = []
-            for w in wording:
-                t, p = words.word(w)
-                problems += p
-                if t is not None:
-                    ts.append(t)
-            words.in_context(ts)
-            words.sandhi(wording, ts)
-            others.append(ts)
+            other, p = words.written(wording, cache)
+            problems += [q for q in p if q not in problems]
+            for orth, row in other.items():
+                words.in_row(orth, row)
+            others.append(other)
+        # Every token any orthography writes, once: what places the sentence.
+        tokens = list({id(tk): tk for row in rows.values() for _, tk in row}.values())
         if problems:
             refused.append((spec, problems))
             continue
@@ -1310,21 +1445,24 @@ def build(
         texts: dict[str, str] = {}
         for orth in course.orthographies:
             profile = words.profiles[orth]
-            written = assemble(
-                profile, spec.words, [str(t.by_orth[orth]["surface"]) for t in tokens]
-            )
+            row = rows[orth]
+            ws = [w for w, _ in row]
+            ts_here = [tk for _, tk in row]
+            written = assemble(profile, ws, [str(t.by_orth[orth]["surface"]) for t in ts_here])
             locale = case_locale(profile)
             toks = FlowList(
                 flow(_cased_token(t.by_orth[orth], s, c, tail, locale))
                 for t, s, c, tail in zip(
-                    tokens, written.surfaces, written.capitalised, written.tails, strict=True
+                    ts_here, written.surfaces, written.capitalised, written.tails, strict=True
                 )
             )
             keep = orth in course.keeps_marks
-            first = reversed_line(profile, orth, spec.words, tokens)
+            first = reversed_line(profile, orth, ws, ts_here)
             reverse = [first if keep else unpunctuated(first)]
-            for wording, ts in zip(spec.others, others, strict=True):
-                alt = reversed_line(profile, orth, wording, ts)
+            for other in others:
+                alt = reversed_line(
+                    profile, orth, [w for w, _ in other[orth]], [tk for _, tk in other[orth]]
+                )
                 line = alt if keep else unpunctuated(alt)
                 if line not in reverse:
                     reverse.append(line)

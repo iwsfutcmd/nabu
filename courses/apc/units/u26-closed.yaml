@@ -387,6 +387,47 @@ sentences:
       reverse: el kahraba kenet ma2tu3a kell el nhar
   translations:
     en: The (power|electricity) was (out|off|cut off) all day.
+- id: s.closed.26
+  node: apc.closed.was
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: قبلما تنام، سكّر الباب.
+      tokens: [{surface: قبلما, lexeme: 2abelma}, {surface: تنام, lexemes: [{lexeme: sub}, {lexeme: impf-2, surface: ت}, {lexeme: nem, surface: نام, base: true}, {lexeme: ms.verb}], vocalized: تْنام}, {
+          surface: سكّر, lexemes: [{lexeme: sakkar, base: true}, {lexeme: imp}, {lexeme: ms.verb}], vocalized: سَكِّر}, {surface: الباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: beb, surface: باب,
+              base: true}, {lexeme: sg}]}]
+      reverse: قبلما تنام، سكّر الباب
+    apc-Latn/arabizi:
+      text: 2abelma tnem, sakker el beb.
+      tokens: [{surface: 2abelma, lexeme: 2abelma}, {surface: tnem, lexemes: [{lexeme: sub}, {lexeme: impf-2, surface: t}, {lexeme: nem, surface: nem, base: true}, {lexeme: ms.verb}]}, {surface: sakker,
+          lexemes: [{lexeme: sakkar, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: beb, lexemes: [{lexeme: beb, base: true}, {lexeme: sg}]}]
+      reverse: 2abelma tnem, sakker el beb
+  translations:
+    en: Before you (sleep|go to bed), (close|shut) the door.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.closed.27
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الكهربا معطلة.
+      tokens: [{surface: الكهربا, lexemes: [{lexeme: el, surface: ال}, {lexeme: kahraba, surface: كهربا, base: true}, {lexeme: sg}]}, {surface: معطلة, lexemes: [{lexeme: m3attal, surface: معطل, base: true},
+            {lexeme: fs, surface: ة}], vocalized: مْعَطّْلِة}]
+      reverse: الكهربا معطلة
+    apc-Latn/arabizi:
+      text: el kahraba m3attle.
+      tokens: [{surface: el, lexeme: el}, {surface: kahraba, lexemes: [{lexeme: kahraba, base: true}, {lexeme: sg}]}, {surface: m3attle, lexemes: [{lexeme: m3attal, surface: m3attle, base: true}, {lexeme: fs}]}]
+      reverse: el kahraba m3attle
+  translations:
+    en: The (power|electricity) is (out|off|out of order).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.closed
   node: apc.closed.story

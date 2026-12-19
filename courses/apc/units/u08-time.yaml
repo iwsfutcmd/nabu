@@ -641,6 +641,242 @@ sentences:
     en: |-
       What do you do on (holiday|vacation)?
       What are you doing (on|for) the holiday?
+- id: s.time.39
+  node: apc.time.calendar
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: مشغولين؟
+      tokens: [{surface: مشغولين, lexemes: [{lexeme: mashghoul, surface: مشغول, base: true}, {lexeme: pl, surface: ين}], vocalized: مَشْغولين}]
+      reverse: مشغولين
+    apc-Latn/arabizi:
+      text: mashghulin?
+      tokens: [{surface: mashghulin, lexemes: [{lexeme: mashghoul, surface: mashghul, base: true}, {lexeme: pl, surface: in}]}]
+      reverse: mashghulin
+  translations:
+    en: Are you busy?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.60
+  node: apc.time.calendar
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: هالجمعة أنا جوعان.
+      tokens: [{surface: هالجمعة, lexemes: [{lexeme: hal, surface: هال}, {lexeme: jem3a, surface: جمعة, base: true}, {lexeme: sg}]}, {surface: أنا, lexeme: ana}, {surface: جوعان, lexemes: [{lexeme: jou3an,
+              base: true}, {lexeme: ms}]}]
+      reverse: هالجمعة أنا جوعان
+    apc-Latn/arabizi:
+      text: hal jem3a ana jou3an.
+      tokens: [{surface: hal, lexeme: hal}, {surface: jem3a, lexemes: [{lexeme: jem3a, base: true}, {lexeme: sg}]}, {surface: ana, lexeme: ana}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true},
+            {lexeme: ms}]}]
+      reverse: hal jem3a ana jou3an
+  translations:
+    en: This week I('m| am) hungry.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.64
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الساعة أربعة.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: أربعة, lexeme: arb3a}]
+      reverse: الساعة أربعة
+    apc-Latn/arabizi:
+      text: el sa3a arb3a.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: arb3a, lexeme: arb3a}]
+      reverse: el sa3a arb3a
+  translations:
+    en: It's four o'clock.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.65
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الساعة خمسة.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: خمسة, lexeme: khamse}]
+      reverse: الساعة خمسة
+    apc-Latn/arabizi:
+      text: el sa3a khamse.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: khamse, lexeme: khamse}]
+      reverse: el sa3a khamse
+  translations:
+    en: It's five o'clock.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.66
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الساعة ستّة.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: ستّة, lexeme: sette}]
+      reverse: الساعة ستّة
+    apc-Latn/arabizi:
+      text: el sa3a sette.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: sette, lexeme: sette}]
+      reverse: el sa3a sette
+  translations:
+    en: It's six o'clock.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.67
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الساعة سبعة.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: سبعة, lexeme: sab3a}]
+      reverse: الساعة سبعة
+    apc-Latn/arabizi:
+      text: el sa3a sab3a.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: sab3a, lexeme: sab3a}]
+      reverse: el sa3a sab3a
+  translations:
+    en: It's seven o'clock.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.69
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الساعة تسعة.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: تسعة, lexeme: tes3a}]
+      reverse: الساعة تسعة
+    apc-Latn/arabizi:
+      text: el sa3a tes3a.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: tes3a, lexeme: tes3a}]
+      reverse: el sa3a tes3a
+  translations:
+    en: It's nine o'clock.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.84
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: قبل الشغل بشرب مي.
+      tokens: [{surface: قبل, lexeme: 2abel}, {surface: الشغل, lexemes: [{lexeme: el, surface: ال}, {lexeme: shoghl, surface: شغل, base: true}, {lexeme: sg}]}, {surface: بشرب, lexemes: [{lexeme: ind}, {
+              lexeme: impf-1sg}, {lexeme: shereb, base: true}]}, {surface: مي, lexemes: [{lexeme: may, base: true}, {lexeme: sg}]}]
+      reverse: قبل الشغل بشرب مي
+    apc-Latn/arabizi:
+      text: 2abel el shoghl bishrab may.
+      tokens: [{surface: 2abel, lexeme: 2abel}, {surface: el, lexeme: el}, {surface: shoghl, lexemes: [{lexeme: shoghl, base: true}, {lexeme: sg}]}, {surface: bishrab, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: shereb, base: true}]}, {surface: may, lexemes: [{lexeme: may, base: true}, {lexeme: sg}]}]
+      reverse: 2abel el shoghl bishrab may
+  translations:
+    en: Before work I drink water.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.85
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: قبل المدرسة باكل منقوشة.
+      tokens: [{surface: قبل, lexeme: 2abel}, {surface: المدرسة, lexemes: [{lexeme: el, surface: ال}, {lexeme: madrase, surface: مدرسة, base: true}, {lexeme: sg}]}, {surface: باكل, lexemes: [{lexeme: ind},
+            {lexeme: impf-1sg}, {lexeme: akal, base: true}]}, {surface: منقوشة, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}]
+      reverse: قبل المدرسة باكل منقوشة
+    apc-Latn/arabizi:
+      text: 2abel el madrase bekol man2oushe.
+      tokens: [{surface: 2abel, lexeme: 2abel}, {surface: el, lexeme: el}, {surface: madrase, lexemes: [{lexeme: madrase, base: true}, {lexeme: sg}]}, {surface: bekol, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: akal, base: true}]}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}]
+      reverse: 2abel el madrase bekol man2oushe
+  translations:
+    en: Before school I eat a (man'oushe|manakish).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.86
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الساعة عشرة.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: عشرة, lexeme: 3ashra}]
+      reverse: الساعة عشرة
+    apc-Latn/arabizi:
+      text: el sa3a 3ashra.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: 3ashra, lexeme: 3ashra}]
+      reverse: el sa3a 3ashra
+  translations:
+    en: It's ten o'clock.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.87
+  node: apc.time.calendar
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إمتى بتفيق؟
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: بتفيق, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-2, surface: ت}, {lexeme: fi2, surface: فيق, base: true}, {lexeme: ms.verb}], vocalized: بْتْفيق}]
+      reverse: إمتى بتفيق
+    apc-Latn/arabizi:
+      text: emta btfi2?
+      tokens: [{surface: emta, lexeme: emta}, {surface: btfi2, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-2, surface: t}, {lexeme: fi2, surface: fi2, base: true}, {lexeme: ms.verb}]}]
+      reverse: emta btfi2
+  translations:
+    en: When do you wake up?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.105
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: كم فنجان قهوة؟
+      tokens: [{surface: كم, lexeme: kam}, {surface: فنجان, lexemes: [{lexeme: fenjen, base: true}, {lexeme: sg}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: كم فنجان قهوة
+    apc-Latn/arabizi:
+      text: kam fenjen ahwe?
+      tokens: [{surface: kam, lexeme: kam}, {surface: fenjen, lexemes: [{lexeme: fenjen, base: true}, {lexeme: sg}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: kam fenjen ahwe
+  translations:
+    en: How many cups of coffee?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.time.106
+  node: apc.time.calendar
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: كم دقيقة؟
+      tokens: [{surface: كم, lexeme: kam}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: كم دقيقة
+    apc-Latn/arabizi:
+      text: kam da2i2a?
+      tokens: [{surface: kam, lexeme: kam}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: kam da2i2a
+  translations:
+    en: How many minutes?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.free-on-saturday
   node: apc.time.story

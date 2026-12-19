@@ -9,7 +9,7 @@ title:
 cefr: A2
 nodes:
 - {id: apc.trip.will, kind: lesson, introduces: ['lexeme:ra7.fut', 'lexeme:nezel', 'lexeme:day3a']}
-- {id: apc.trip.he-she, kind: lesson, introduces: ['lexeme:siyyara']}
+- {id: apc.trip.he-she, kind: lesson, introduces: ['lexeme:siyyara', 'lexeme:khalla']}
 - {id: apc.trip.when, kind: lesson, introduces: ['lexeme:jeye', 'lexeme:ba3d-bukra', 'lexeme:dual', 'lexeme:sayfiyye']}
 - {id: apc.trip.pack, kind: lesson, introduces: ['lexeme:shanta', 'lexeme:akhad']}
 - {id: apc.trip.you-they, kind: lesson}
@@ -734,6 +734,269 @@ sentences:
       My village is far away.
   provenance:
     author: llm:claude@apc-247-v1
+    status: draft
+- id: s.trip.76
+  node: apc.trip.you-they
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بيّك رح يشتغل بكرا.
+      tokens: [{surface: بيّك, lexemes: [{lexeme: bayy, surface: بيّ, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}, {surface: رح, lexeme: ra7.fut}, {surface: يشتغل, lexemes: [{lexeme: sub},
+            {lexeme: impf-3}, {lexeme: eshteghel, base: true}, {lexeme: ms.verb}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: بيّك رح يشتغل بكرا
+    apc-Latn/arabizi:
+      text: bayyak ra7 yishteghel bukra.
+      tokens: [{surface: bayyak, lexemes: [{lexeme: bayy, surface: bayy, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}, {surface: ra7, lexeme: ra7.fut}, {surface: yishteghel, lexemes: [{
+              lexeme: sub}, {lexeme: impf-3}, {lexeme: eshteghel, base: true}, {lexeme: ms.verb}]}, {surface: bukra, lexeme: bukra}]
+      reverse: bayyak ra7 yishteghel bukra
+  translations:
+    en: Your (dad|father) (will|is going to) work tomorrow.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.78
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بيّه رح يشتغل بكرا.
+      tokens: [{surface: بيّه, lexemes: [{lexeme: bayy, surface: بيّ, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}]}, {surface: رح, lexeme: ra7.fut}, {surface: يشتغل, lexemes: [{lexeme: sub},
+            {lexeme: impf-3}, {lexeme: eshteghel, base: true}, {lexeme: ms.verb}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: بيّه رح يشتغل بكرا
+    apc-Latn/arabizi:
+      text: bayyo ra7 yishteghel bukra.
+      tokens: [{surface: bayyo, lexemes: [{lexeme: bayy, surface: bayy, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: o}]}, {surface: ra7, lexeme: ra7.fut}, {surface: yishteghel, lexemes: [{lexeme: sub},
+            {lexeme: impf-3}, {lexeme: eshteghel, base: true}, {lexeme: ms.verb}]}, {surface: bukra, lexeme: bukra}]
+      reverse: bayyo ra7 yishteghel bukra
+  translations:
+    en: His (dad|father) (will|is going to) work tomorrow.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.118
+  node: apc.trip.you-they
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: خود سيارته!
+      tokens: [{surface: خود, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: سيارته, lexemes: [{lexeme: siyyara, surface: سيارت, base: true}, {lexeme: sg}, {lexeme: poss-3ms,
+              surface: ه}], vocalized: سِيّارْتُه}]
+      reverse: خود سيارته
+    apc-Latn/arabizi:
+      text: khod seyyarto!
+      tokens: [{surface: khod, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: seyyarto, lexemes: [{lexeme: siyyara, surface: seyyarto, base: true}, {lexeme: poss-3ms},
+            {lexeme: sg}]}]
+      reverse: khod seyyarto
+  translations:
+    en: Take his car!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.119
+  node: apc.trip.you-they
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: خود سيارتها!
+      tokens: [{surface: خود, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: سيارتها, lexemes: [{lexeme: siyyara, surface: سيارت, base: true}, {lexeme: sg}, {lexeme: poss-3fs,
+              surface: ها}], vocalized: سِيّارْتها}]
+      reverse: خود سيارتها
+    apc-Latn/arabizi:
+      text: khod seyyarta!
+      tokens: [{surface: khod, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: seyyarta, lexemes: [{lexeme: siyyara, surface: seyyarta, base: true}, {lexeme: poss-3fs},
+            {lexeme: sg}]}]
+      reverse: khod seyyarta
+  translations:
+    en: Take her car!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.161
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ضيعتي قريبة.
+      tokens: [{surface: ضيعتي, lexemes: [{lexeme: day3a, surface: ضيعت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: قريبة, lexemes: [{lexeme: 2arib, base: true}, {lexeme: fs}]}]
+      reverse: ضيعتي قريبة
+    apc-Latn/arabizi:
+      text: daye3ti 2aribe.
+      tokens: [{surface: daye3ti, lexemes: [{lexeme: day3a, surface: daye3t, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: 2aribe, lexemes: [{lexeme: 2arib, base: true}, {lexeme: fs}]}]
+      reverse: daye3ti 2aribe
+  translations:
+    en: My village is (near|close).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.163
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: السيارة هونيك.
+      tokens: [{surface: السيارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: siyyara, surface: سيارة, base: true}, {lexeme: sg}]}, {surface: هونيك, lexeme: honik}]
+      reverse: السيارة هونيك
+    apc-Latn/arabizi:
+      text: el siyyara honik.
+      tokens: [{surface: el, lexeme: el}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true}, {lexeme: sg}]}, {surface: honik, lexeme: honik}]
+      reverse: el siyyara honik
+  translations:
+    en: The car is (there|over there).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.169
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رح نقرا كتاب.
+      tokens: [{surface: رح, lexeme: ra7.fut}, {surface: نقرا, lexemes: [{lexeme: sub}, {lexeme: impf-1pl, surface: ن}, {lexeme: 2ara, surface: قرا, base: true}], vocalized: نِقْرا}, {surface: كتاب, lexemes: [
+            {lexeme: ktab, base: true}, {lexeme: sg}]}]
+      reverse: رح نقرا كتاب
+    apc-Latn/arabizi:
+      text: ra7 ne2ra ktab.
+      tokens: [{surface: ra7, lexeme: ra7.fut}, {surface: ne2ra, lexemes: [{lexeme: sub}, {lexeme: impf-1pl, surface: ne}, {lexeme: 2ara, surface: 2ra, base: true}]}, {surface: ktab, lexemes: [{lexeme: ktab,
+              base: true}, {lexeme: sg}]}]
+      reverse: ra7 ne2ra ktab
+  translations:
+    en: (We will|We're going to|We are going to) read a book.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.352
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: كتابين بسّ.
+      tokens: [{surface: كتابين, lexemes: [{lexeme: ktab, surface: كتاب, base: true}, {lexeme: dual, surface: ين}], vocalized: كْتابين}, {surface: بسّ, lexeme: bas}]
+      reverse: كتابين بسّ
+    apc-Latn/arabizi:
+      text: ktaben bas.
+      tokens: [{surface: ktaben, lexemes: [{lexeme: ktab, surface: ktabe, base: true}, {lexeme: dual, surface: n}]}, {surface: bas, lexeme: bas}]
+      reverse: ktaben bas
+  translations:
+    en: (Just|Only) two books.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.354
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: فنجانين بسّ.
+      tokens: [{surface: فنجانين, lexemes: [{lexeme: fenjen, surface: فنجان, base: true}, {lexeme: dual, surface: ين}], vocalized: فِنْجانين}, {surface: بسّ, lexeme: bas}]
+      reverse: فنجانين بسّ
+    apc-Latn/arabizi:
+      text: fenjenen bas.
+      tokens: [{surface: fenjenen, lexemes: [{lexeme: fenjen, surface: fenjene, base: true}, {lexeme: dual, surface: n}]}, {surface: bas, lexeme: bas}]
+      reverse: fenjenen bas
+  translations:
+    en: (Just|Only) two cups.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.358
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ساعتين بسّ.
+      tokens: [{surface: ساعتين, lexemes: [{lexeme: sa3a, surface: ساعت, base: true}, {lexeme: dual, surface: ين}], vocalized: ساعْتين}, {surface: بسّ, lexeme: bas}]
+      reverse: ساعتين بسّ
+    apc-Latn/arabizi:
+      text: sa3ten bas.
+      tokens: [{surface: sa3ten, lexemes: [{lexeme: sa3a, surface: sa3te, base: true}, {lexeme: dual, surface: n}]}, {surface: bas, lexeme: bas}]
+      reverse: sa3ten bas
+  translations:
+    en: (Just|Only) two hours.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.362
+  node: apc.trip.he-she
+  forms:
+    apc-Arab/standard:
+      text: خلى السيارة هون.
+      tokens: [{surface: خلى, lexemes: [{lexeme: khalla, base: true}, {lexeme: perf-3ms}], vocalized: خَلّى}, {surface: السيارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: siyyara, surface: سيارة, base: true},
+            {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: خلى السيارة هون
+    apc-Latn/arabizi:
+      text: khalla el siyyara hon.
+      tokens: [{surface: khalla, lexemes: [{lexeme: khalla, base: true}, {lexeme: perf-3ms}]}, {surface: el, lexeme: el}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true}, {lexeme: sg}]}, {surface: hon,
+          lexeme: hon}]
+      reverse: khalla el siyyara hon
+  translations:
+    en: He left the car here.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.trip.363
+  node: apc.trip.he-she
+  forms:
+    apc-Arab/standard:
+      text: خلت السيارة بالضيعة.
+      tokens: [{surface: خلت, lexemes: [{lexeme: khalla, surface: خل, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: خَلِّت}, {surface: السيارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: siyyara,
+              surface: سيارة, base: true}, {lexeme: sg}]}, {surface: بالضيعة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: خلت السيارة بالضيعة
+    apc-Latn/arabizi:
+      text: khallet el siyyara bel day3a.
+      tokens: [{surface: khallet, lexemes: [{lexeme: khalla, surface: khalle, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: el, lexeme: el}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true},
+            {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: khallet el siyyara bel day3a
+  translations:
+    en: She left the car in the village.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.trip.364
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: خليت الشنطة هون.
+      tokens: [{surface: خليت, lexemes: [{lexeme: khalla, surface: خلي, base: true}, {lexeme: perf-1sg, surface: ت}], vocalized: خَلَّيْت}, {surface: الشنطة, lexemes: [{lexeme: el, surface: ال}, {lexeme: shanta,
+              surface: شنطة, base: true}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: خليت الشنطة هون
+    apc-Latn/arabizi:
+      text: khallayt el shanta hon.
+      tokens: [{surface: khallayt, lexemes: [{lexeme: khalla, surface: khallay, base: true}, {lexeme: perf-1sg, surface: t}]}, {surface: el, lexeme: el}, {surface: shanta, lexemes: [{lexeme: shanta, base: true},
+            {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: khallayt el shanta hon
+  translations:
+    en: I left the bag here.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.trip.365
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: خلينا السيارة بالضيعة.
+      tokens: [{surface: خلينا, lexemes: [{lexeme: khalla, surface: خلي, base: true}, {lexeme: perf-1pl, surface: نا}], vocalized: خَلَّيْنا}, {surface: السيارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: siyyara,
+              surface: سيارة, base: true}, {lexeme: sg}]}, {surface: بالضيعة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: خلينا السيارة بالضيعة
+    apc-Latn/arabizi:
+      text: khallayna el siyyara bel day3a.
+      tokens: [{surface: khallayna, lexemes: [{lexeme: khalla, surface: khallay, base: true}, {lexeme: perf-1pl, surface: na}]}, {surface: el, lexeme: el}, {surface: siyyara, lexemes: [{lexeme: siyyara,
+              base: true}, {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: khallayna el siyyara bel day3a
+  translations:
+    en: We left the car in the village.
+  provenance:
+    author: llm:claude@apc-gates-v1
     status: draft
 stories:
 - id: apc.story.village

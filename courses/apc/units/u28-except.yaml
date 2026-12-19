@@ -349,6 +349,133 @@ sentences:
     en: |-
       How hot the coffee is!
       The coffee is so hot!
+- id: s.except.22
+  node: apc.except.how
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: ما أكلت شي إلّا رز.
+      tokens: [{surface: ما, lexeme: ma}, {surface: أكلت, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: شي, lexeme: shi}, {surface: إلّا, lexeme: illa}, {surface: رز, lexemes: [
+            {lexeme: ruz, base: true}, {lexeme: sg}]}]
+      reverse: ما أكلت شي إلّا رز
+    apc-Latn/arabizi:
+      text: ma akalt shi ella rozz.
+      tokens: [{surface: ma, lexeme: ma}, {surface: akalt, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: shi, lexeme: shi}, {surface: ella, lexeme: illa}, {surface: rozz, lexemes: [
+            {lexeme: ruz, base: true}, {lexeme: sg}]}]
+      reverse: ma akalt shi ella rozz
+  translations:
+    en: I (didn't|did not) eat anything (except|but) rice.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.except.23
+  node: apc.except.how
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: ما أكلت شي إلّا حمّص.
+      tokens: [{surface: ما, lexeme: ma}, {surface: أكلت, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: شي, lexeme: shi}, {surface: إلّا, lexeme: illa}, {surface: حمّص, lexemes: [
+            {lexeme: 7ummus, base: true}, {lexeme: sg}]}]
+      reverse: ما أكلت شي إلّا حمّص
+    apc-Latn/arabizi:
+      text: ma akalt shi ella 7ummus.
+      tokens: [{surface: ma, lexeme: ma}, {surface: akalt, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: shi, lexeme: shi}, {surface: ella, lexeme: illa}, {surface: 7ummus, lexemes: [
+            {lexeme: 7ummus, base: true}, {lexeme: sg}]}]
+      reverse: ma akalt shi ella 7ummus
+  translations:
+    en: I (didn't|did not) eat anything (except|but) hummus.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.except.33
+  node: apc.except.how
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: عندكن شي غير المي؟
+      tokens: [{surface: عندكن, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-2pl, surface: كن}]}, {surface: شي, lexeme: shi}, {surface: غير, lexeme: ghayr}, {surface: المي, lexemes: [
+            {lexeme: el, surface: ال}, {lexeme: may, surface: مي, base: true}, {lexeme: sg}], vocalized: المَي}]
+      reverse: عندكن شي غير المي
+    apc-Latn/arabizi:
+      text: 3endkon shi ghayr el may?
+      tokens: [{surface: 3endkon, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-2pl, surface: kon}]}, {surface: shi, lexeme: shi}, {surface: ghayr, lexeme: ghayr}, {surface: el, lexeme: el},
+        {surface: may, lexemes: [{lexeme: may, base: true}, {lexeme: sg}]}]
+      reverse: 3endkon shi ghayr el may
+  translations:
+    en: Do you have anything other than (the|) water?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.except.34
+  node: apc.except.how
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: بدي جبنة بدون بصل.
+      tokens: [{surface: بدي, lexemes: [{lexeme: badd, surface: بد, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: جبنة, lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}, {surface: بدون,
+          lexeme: bidoun}, {surface: بصل, lexemes: [{lexeme: basal, base: true}, {lexeme: sg}]}]
+      reverse: بدي جبنة بدون بصل
+    apc-Latn/arabizi:
+      text: baddi jebne bedun basal.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: jebne, lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}, {surface: bedun,
+          lexeme: bidoun}, {surface: basal, lexemes: [{lexeme: basal, base: true}, {lexeme: sg}]}]
+      reverse: baddi jebne bedun basal
+  translations:
+    en: I want cheese without onion(s|).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.except.35
+  node: apc.except.how
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: بدّي كبة بدون بصل.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: كبة, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}, {surface: بدون,
+          lexeme: bidoun}, {surface: بصل, lexemes: [{lexeme: basal, base: true}, {lexeme: sg}]}]
+      reverse: بدّي كبة بدون بصل
+    apc-Latn/arabizi:
+      text: baddi kebbe bedun basal.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: kebbe, lexemes: [{lexeme: kebbe, base: true}, {lexeme: sg}]}, {surface: bedun,
+          lexeme: bidoun}, {surface: basal, lexemes: [{lexeme: basal, base: true}, {lexeme: sg}]}]
+      reverse: baddi kebbe bedun basal
+  translations:
+    en: I want kibbeh without onion(s|).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.except.37
+  node: apc.except.how
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: في شي غير الشاي؟
+      tokens: [{surface: في, lexeme: fi}, {surface: شي, lexeme: shi}, {surface: غير, lexeme: ghayr}, {surface: الشاي, lexemes: [{lexeme: el, surface: ال}, {lexeme: shay, surface: شاي, base: true}, {lexeme: sg}]}]
+      reverse: في شي غير الشاي
+    apc-Latn/arabizi:
+      text: fi shi ghayr el shay?
+      tokens: [{surface: fi, lexeme: fi}, {surface: shi, lexeme: shi}, {surface: ghayr, lexeme: ghayr}, {surface: el, lexeme: el}, {surface: shay, lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}]
+      reverse: fi shi ghayr el shay
+  translations:
+    en: Is there anything other than (the|) tea?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.order
   node: apc.except.story
