@@ -650,7 +650,8 @@ export interface PhraseSwap {
  * `reflexive`, else UD Reflex=Yes: its antecedent, perhaps in a clause above, the merge does not join yet); never a
  * first or second person of the person and number of a personal pronoun that is no head's dependent in its clause (an
  * object: it would need a reflexive; `clausesOf`, where a role states `binding`, else the whole phrase) where the base
- * was not one already; a lexeme the merge refuses there is left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
+ * was not one already; never a clitic (a lexeme with `on`) for a free word or a free word for a clitic; a lexeme the
+ * merge refuses there is left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
  */
 export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
   const made = realisePhrase(lang, words, options);
@@ -731,6 +732,9 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
   const out: PhraseSwap[] = [];
   for (const [id, other] of [...lang.lexemes].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (id === lexemeId(base.lexeme) || other.pos !== entry.pos || own(other.feats, false) !== rest || own(other.feats, true) === values) continue;
+    // A clitic is no free word's stand-in, nor a free word a clitic's: a lexeme that merges onto a host (`on`: es nos,
+    // me, te) never takes the place of one that does not (nosotros, yo), nor the other way (es #49: Nos volvimos).
+    if ((other.on === undefined) !== (entry.on === undefined)) continue;
     // Only a swap that makes the coreference: one the sentence has already (jv kula … rencang kula, my friend) is its
     // author's, kept with a subject of the same person and number (kula → aku).
     const referent = deictic(other);
