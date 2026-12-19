@@ -39,3 +39,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   `neg` ne- before it (no rewrite); by `cnd`. A defective class is `none` (plural-only, no-degree, no-imperative; poď
   is `imperative-only`). A pronoun merges its case (`nom` … `ins`, case alone: its number is its own, stored or
   in `chooses`: on, ona, ono; the owner, 2026-12-08). A new sk token lists its lexemes, never `feats` on its base.
+
+## Composed sentences (#86)
+- `composed: true`, `lexicalSwaps: {pos: [NOUN], each: 1}`. Only overt subject pronouns are swapped (a dropped subject
+  is not), so most composed lines are noun swaps. A common noun said of a pronoun subject after byť is stated on its
+  token (`n`, `head`, `rel: xcomp`; language.yaml NOUN `or`, `agrees: [Number]`): the merge refuses my sme brat.
+  A polite vy with a singular (vy ste brat) is refused too, since vy has no Polite (REVIEW). Names are not stated.
