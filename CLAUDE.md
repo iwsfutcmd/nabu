@@ -198,8 +198,9 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   seeds what the placed nodes introduce (`seeded`, `placedParts`), with ease only what its right answers wrote
   (`evidenced`). It is adaptive (a block per unit, its probes covering what the unit introduces, gallop then bisect,
   skipped units confirmed by evidence or a check, then node steps); `placement: {production: typed}` types production.
-  The test is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners: its golden
-  pins only which bounds each track meets (UPDATE_GOLDEN=1); NABU_PLACEMENT_REPORT=<file> writes the numbers.
+  The test is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners: every track
+  meets #277's bounds (`BOUNDS`, properties, never pinned numbers; `UNMET` excuses with a reason, #404);
+  NABU_PLACEMENT_REPORT=<file> writes the numbers.
 - e2e sessions: fix the clock (page.clock.setFixedTime), seed history through window.nabu, plan with the solver's
   `planned()`. Seeded history that gets uploaded needs `freshIds()`.
 - The API (apps/api) runs on PGlite unless DATABASE_URL is set; migrations are SQL in src/db/migrations.ts (append,
