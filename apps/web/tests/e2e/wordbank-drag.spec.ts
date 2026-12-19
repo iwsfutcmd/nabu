@@ -118,7 +118,9 @@ test("reorders placed word tiles, inserts from bank, returns to bank, and suppor
   await expect(page.locator("[data-feedback]")).toHaveAttribute("data-verdict", /^CORRECT/u);
 });
 
-test("reorders placed word tiles in RTL and vertical-rl word banks", { tag: "@keyboard-only" }, async ({ page }) => {
+// RTL and vertical-rl run as separate tests: each needs a fresh page, as the app plans a lesson over
+// the whole log, and a lesson answered in one course first would make it plan another than `planned`.
+test("reorders placed word tiles in an RTL word bank", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   // RTL (Persian)
   const faEx = await advanceToWordBank(page, "fa", "fa-Arab/standard", "fa.book");
@@ -135,7 +137,10 @@ test("reorders placed word tiles in RTL and vertical-rl word banks", { tag: "@ke
     y: rtlFirst.y + rtlFirst.height / 2,
   });
   expect(await placedOrder(page)).toEqual([faSol[0], faSol[1]]);
+});
 
+test("reorders placed word tiles in a vertical-rl word bank", { tag: "@keyboard-only" }, async ({ page }) => {
+  await page.clock.setFixedTime(NOW);
   // Vertical-RL (Cantonese)
   const yueEx = await advanceToWordBank(page, "yue", "yue-Hant-HK/standard", "yue.yum-cha");
   const player = page.locator("[data-lesson-player]");
