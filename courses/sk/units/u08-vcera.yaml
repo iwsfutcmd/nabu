@@ -7,7 +7,7 @@ title:
 cefr: A2
 nodes:
 - {id: sk.u08.vcera, kind: lesson, introduces: ['lexeme:pst.f', 'lexeme:pst.m', 'lexeme:pst.pl', 'lexeme:včera']}
-- {id: sk.u08.robit, kind: lesson, introduces: ['lexeme:robiť', 'lexeme:variť', 'lexeme:čítať', 'lexeme:pozerať', 'lexeme:film', 'lexeme:televízia']}
+- {id: sk.u08.robit, kind: lesson, introduces: ['lexeme:robiť', 'lexeme:variť', 'lexeme:čítať', 'lexeme:pozerať', 'lexeme:film', 'lexeme:televízia', 'lexeme:ochorieť', 'lexeme:vešať']}
 - {id: sk.u08.nie, kind: lesson, introduces: ['lexeme:nič']}
 - {id: sk.u08.uz, kind: lesson, introduces: ['lexeme:už', 'lexeme:ešte', 'lexeme:cez', 'lexeme:víkend', 'lexeme:minulý', 'lexeme:týždeň']}
 - {id: sk.u08.minule, kind: lesson, introduces: ['lexeme:dostať', 'lexeme:povedať', 'lexeme:že', 'lexeme:unavený']}
@@ -330,6 +330,56 @@ sentences:
     en: Lucka (saw|watched) a film.
   provenance:
     author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.u08.31
+  node: sk.u08.robit
+  forms:
+    sk-Latn/standard:
+      text: Lucka ochorela.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ochorela, lexemes: [{lexeme: ochorieť, base: true}, {lexeme: pst.f}]}]
+      reverse: Lucka ochorela
+  translations:
+    en: Lucka (got sick|fell ill|got ill|has fallen ill).
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.u08.32
+  node: sk.u08.robit
+  forms:
+    sk-Latn/standard:
+      text: Dominik včera ochorel.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: včera, lexeme: včera}, {surface: ochorel, lexemes: [{lexeme: ochorieť, base: true}, {lexeme: pst.m}]}]
+      reverse: (Dominik včera ochorel|Včera Dominik ochorel|Dominik ochorel včera)
+  translations:
+    en: Dominik (got sick|fell ill|got ill) yesterday.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.u08.33
+  node: sk.u08.robit
+  forms:
+    sk-Latn/standard:
+      text: Dominik vešal lampu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vešal, lexemes: [{lexeme: vešať, base: true}, {lexeme: pst.m}]}, {surface: lampu, lexemes: [{lexeme: lampa,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik vešal lampu
+  translations:
+    en: Dominik (was hanging|hung) (the|a) lamp.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.u08.34
+  node: sk.u08.robit
+  forms:
+    sk-Latn/standard:
+      text: Včera sme vešali lampu.
+      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: vešali, lexemes: [{lexeme: vešať, base: true}, {lexeme: pst.pl}]},
+        {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
+      reverse: (Včera sme vešali lampu|Lampu sme vešali včera|Vešali sme lampu včera)
+  translations:
+    en: Yesterday we (were hanging|hung) (the|a) lamp.
+  provenance:
+    author: llm:claude@sk-second-words-v1
     status: draft
 stories:
 - id: sk.story.u08

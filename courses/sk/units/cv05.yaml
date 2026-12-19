@@ -37,6 +37,7 @@ nodes:
   - lexeme:hodina
   - lexeme:učiteľ
   - lexeme:budúci
+  - lexeme:báť-sa
 - id: sk.cv05.story
   kind: story
 sentences:
@@ -431,6 +432,31 @@ sentences:
     en: There are (a lot of|many) (doctors|women doctors) here.
   provenance:
     author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.29
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Nebojím sa.
+      tokens: [{surface: Nebojím, lexemes: [{lexeme: neg}, {lexeme: báť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Nebojím sa
+  translations:
+    en: (I'm not|I am not) (afraid|scared).
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv05.30
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Neboj sa, Samko!
+      tokens: [{surface: Neboj, lexemes: [{lexeme: neg}, {lexeme: báť-sa, base: true}, {lexeme: imp.2sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: Samko, lexemes: [
+            {lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Neboj sa Samko
+  translations:
+    en: Don't be (afraid|scared), Samko!
+  provenance:
+    author: llm:claude@sk-second-words-v1
     status: draft
 stories:
 - id: sk.story.cv05
