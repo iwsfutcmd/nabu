@@ -68,3 +68,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   follows its noun and agrees (its number alone after a plural). Personal pronouns store Person, Gender, Number; the
   possessive and object suffixes bring `Person[psor]`/`Person[obj]` and the rest. A predicate after a definite noun
   (el akl tayyeb) is stated on its token as the noun's head (`nsubj`), since no value tells it from an attribute.
+
+## Composed sentences (#38, ADR 0171)
+- `composed: true`, `lexicalSwaps: {pos: [NOUN], each: 1}`. Subject swaps are pronouns only (closed class); a noun or
+  name for another is a lexical swap. ana and nehna say no gender: a composed sentence's accept set takes both
+  (`phrase-variants` `open`). A composed word vocalization.yaml lacks is marked by the layer's `spell` (#313).
+- A predicate the merge could give the wrong subject states it (`n`, `head`, `rel: nsubj`, as s.cv07.15); la7al is
+  `Reflex=Yes` (its ending is its subject's).
