@@ -446,3 +446,69 @@ def test_a_variant_spelling_follows_its_next_word_and_a_phrase_writes_one_word(
     assert "Idem z obchodu." in out.output
     assert "Idem zo Žiliny." in out.output
     assert "Ona sadla si." in out.output and "si si" not in out.output
+
+
+def test_a_word_takes_the_variations_its_neighbours_ask_for_earlier_first() -> None:
+    from nabu.gate_builder import _choose  # pyright: ignore[reportPrivateUsage]
+
+    spelled = {
+        "spelling": "ἐστιν",
+        "alternatives": [
+            {"spelling": "ἐστι", "by": ["nu"]},
+            {"spelling": "ἐστὶ", "by": ["accented", "grave", "nu"]},
+            {"spelling": "ἔστι", "by": ["esti", "nu"]},
+            {"spelling": "ἐστίν’", "by": ["accented", "elision"]},
+        ],
+    }
+    ids = {"nu", "accented", "grave", "esti", "elision"}
+    assert _choose(spelled, [], ids) == ("ἐστιν", [])
+    assert _choose(spelled, ["nu"], ids) == ("ἐστι", ["nu"])
+    # ἔστι's entry comes first: it outweighs the accent and grave the later entries ask for.
+    assert _choose(spelled, ["esti", "grave", "accented", "nu"], ids) == ("ἔστι", ["esti", "nu"])
+    assert _choose(spelled, ["grave", "accented", "nu"], ids)[0] == "ἐστὶ"  # type: ignore[index]
+    # A variation not asked for (elision) is never taken.
+    assert _choose(spelled, ["accented"], ids) == ("ἐστιν", [])
+
+
+GRC_UNITS = ["units/u01-is-it-early.yaml", "units/u02-two-sons.yaml"]
+
+GRC_SPEC = """\
+author: llm:test@gate-builder
+ou eimi+pres+3sg . | It is not.
+hemera+nom.sg ou eimi+pres+3sg . | It is not day.
+nyx+nom.sg eimi+pres+3sg kai hemera+nom.sg . | There is night and day.
+eimi+pres+3sg nyx+nom.sg . | It is night.
+kai ou hemera+nom.sg . | And not day.
+"""
+
+
+def test_grc_lines_take_graves_enclitic_accents_and_attic_readings(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """grc's `writing.beside` (#226): a final acute grave before another word, an enclitic's
+    accent as its neighbours call for, ἔστι first and after οὐκ, οὐκ/οὐχ by the next breathing,
+    the movable ν before a consonant left out; each new word's reading spelled by the attic
+    scheme's `spell`, with its lengths."""
+    from nabu import gate_builder as gb
+    from nabu.atoms import report, scheme_relations
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("grc", tmp_path, GRC_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("grc", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    res = gb.build(gb.parse_spec(GRC_SPEC), src, words, gb.placing(c, atoms), c.lang, None)
+    assert not res.refused, res.refused
+    forms = [b.sentence["forms"]["grc-Grek/polytonic"] for b in res.built]
+    assert [f["text"] for f in forms] == [
+        "οὐκ ἔστιν.",
+        "ἡμέρα οὐκ ἔστιν.",
+        "νύξ ἐστι καὶ ἡμέρα.",
+        "ἔστι νύξ.",
+        "καὶ οὐχ ἡμέρα.",
+    ]
+    readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
+    assert readings[2] == ["νῠ́ξ", "ἐστῐ", "καὶ", "ἡμέρᾱ"]
+    assert readings[3] == ["ἔστῐ", "νῠ́ξ"]

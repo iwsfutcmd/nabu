@@ -10,7 +10,7 @@ nodes:
 - {id: sk.u07.cas, kind: lesson, introduces: ['lexeme:hodina', 'lexeme:o', 'lexeme:šiesty', 'lexeme:práca', 'lexeme:siedmy', 'lexeme:ôsmy']}
 - {id: sk.u07.dni, kind: lesson, introduces: ['lexeme:dnes', 'lexeme:pondelok', 'lexeme:pracovať', 'lexeme:utorok', 'lexeme:streda', 'lexeme:štvrtok', 'lexeme:piatok', 'lexeme:sobota', 'lexeme:spať', 'lexeme:nedeľa',
     'lexeme:deň']}
-- {id: sk.u07.videt, kind: lesson, introduces: ['lexeme:vidieť', 'lexeme:stretnúť', 'lexeme:smena', 'lexeme:večer', 'lexeme:vracať-sa', 'lexeme:domov', 'lexeme:ponáhľať-sa']}
+- {id: sk.u07.videt, kind: lesson, introduces: ['lexeme:vidieť', 'lexeme:stretnúť', 'lexeme:smena', 'lexeme:večer', 'lexeme:vracať-sa', 'lexeme:domov', 'lexeme:ponáhľať-sa', 'lexeme:báť-sa']}
 - {id: sk.u07.story, kind: story}
 sentences:
 - id: s.u07.1
@@ -282,6 +282,31 @@ sentences:
       reverse: (Ponáhľam sa|Ja sa ponáhľam)
   translations:
     en: (I'm|I am) in a hurry!
+- id: s.u07.27
+  node: sk.u07.videt
+  forms:
+    sk-Latn/standard:
+      text: Bojím sa.
+      tokens: [{surface: Bojím, lexemes: [{lexeme: báť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Bojím sa
+  translations:
+    en: (I'm|I am) (afraid|scared).
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.u07.28
+  node: sk.u07.videt
+  forms:
+    sk-Latn/standard:
+      text: Samko sa nebojí.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: nebojí, lexemes: [{lexeme: neg}, {
+              lexeme: báť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Samko sa nebojí
+  translations:
+    en: Samko (isn't|is not) (afraid|scared).
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
 stories:
 - id: sk.story.u07
   node: sk.u07.story

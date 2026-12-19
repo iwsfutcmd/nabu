@@ -294,6 +294,19 @@ sentences:
   provenance:
     author: llm:claude@sk-atoms-v1
     status: draft
+- id: s.cv01.18
+  node: sk.cv01.study
+  forms:
+    sk-Latn/standard:
+      text: Liam a Dominik si dobre rozumejú.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: si,
+          lexemes: [{lexeme: si.refl, base: true}, {lexeme: dat}]}, {surface: dobre, lexeme: dobre}, {surface: rozumejú, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: (Liam a Dominik|Dominik a Liam) si dobre rozumejú
+  translations:
+    en: (Liam and Dominik|Dominik and Liam) (get on|get along|understand each other) well.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
 stories:
 - id: sk.story.cv01
   node: sk.cv01.story

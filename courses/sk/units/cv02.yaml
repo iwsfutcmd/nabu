@@ -31,6 +31,7 @@ nodes:
   - lexeme:kreslo
   - lexeme:krásny
   - lexeme:televízia
+  - lexeme:vešať
 - id: sk.cv02.story
   kind: story
 sentences:
@@ -259,6 +260,35 @@ sentences:
     en: The old house is bigger than the new one.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.16
+  node: sk.cv02.cosy
+  forms:
+    sk-Latn/standard:
+      text: Lucka vešala lampu.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vešala, lexemes: [{lexeme: vešať, base: true}, {lexeme: pst.f}]}, {surface: lampu, lexemes: [{lexeme: lampa,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka vešala lampu
+  translations:
+    en: Lucka (was hanging|hung) (the|a) lamp.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv02.17
+  node: sk.cv02.cosy
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    sk-Latn/standard:
+      text: Vešala som lampu nad posteľ.
+      tokens: [{surface: Vešala, lexemes: [{lexeme: vešať, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lampu, lexemes: [
+            {lexeme: lampa, base: true}, {lexeme: acc.sg}]}, {surface: nad, lexeme: nad}, {surface: posteľ, lexemes: [{lexeme: posteľ, base: true}, {lexeme: acc.sg}]}]
+      reverse: (Vešala som lampu nad posteľ|Lampu som vešala nad posteľ)
+  translations:
+    en: I (was hanging|hung) (the|a) lamp over the bed.
+  provenance:
+    author: llm:claude@sk-second-words-v1
     status: draft
 stories:
 - id: sk.story.cv02

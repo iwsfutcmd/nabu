@@ -26,6 +26,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - The units and lexicon were first written by a generator (library: `nabu/notes/sk/generator`); they are sources
   now, edited directly. Draft sentences: every case form a reviewer should check is on the Data page.
 
+- One-word atoms have a second word (the owner, 2026-12-19, #232): the lessons write the atom on one, the gate asks
+  the other (`paired`). ochorieť (rozumieť's 3pl, commands), vešať (vraciam), báť sa (stoja), tunel (v hoteli), strýko
+  (dedkami), srdce (vajec's -ce, main); vajec's inserted e stays vajce's own (no other neuter in -jce). REVIEW.
+
 ## Closed-first track
 - sk's closed-first track: units/cf01-cf12 and cv01-cv08; docs/rules/sk-closed.md lists every closed lexeme with
   Mistrík's pages.

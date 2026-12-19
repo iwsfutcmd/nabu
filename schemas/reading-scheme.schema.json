@@ -28,6 +28,10 @@
       "description": "The orthography its readings are in where a card offers them as options or asks for one (char-read, reading-disambiguation, transcribe; ADR 0098). A scheme without one is shown, never asked. Where an orthography has several such schemes, each is a reading tradition the learner may read in (ADR 0138: Pinyin, Jyutping and Baxter in Classical Chinese).",
       "$ref": "common.schema.json#/$defs/OrthographyId"
     },
+    "spell": {
+      "description": "How a reading is written from a lexical form, where the scheme writes the form with what the orthography leaves out (attic: the spelling with its vowel lengths): its `rules` run over the form as a profile's `spell` does (core-cli `spell` with `scheme`). Its `beside` alternatives are chosen as the orthography's are (`writing.beside`). Read by the pipeline, which pins a token's reading in it (`nabu gates build`).",
+      "$ref": "orthography-profile.schema.json#/$defs/Spell"
+    },
     "latin": {
       "description": "The orthography its readings are written in for a learner who cannot read the script yet (ADR 0133): an alphabet track's letters and words (a profile's `scriptTrack`) are tagged with it, and its profile grades them and ships in the bundle beside the course's own. A scheme whose own text is not Latin has a plug-in that writes a reading in it (nabu.schemes `latin`: Attic's χώρᾱ is chōrā); otherwise a reading is its own Latin (Schluessel).",
       "$ref": "common.schema.json#/$defs/OrthographyId"

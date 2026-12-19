@@ -57,6 +57,9 @@ nodes:
   - lexeme:mhan
   - lexeme:tayar
   - lexeme:phon
+  - lexeme:auto
+  - lexeme:shetkari
+  - lexeme:dahi
 - {id: mr.cv06.story, kind: story}
 sentences:
 - id: s.cv06.1
@@ -959,6 +962,81 @@ sentences:
   translations:
     en: Rahul (phones|calls|rings) (his|the) sisters.
   provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv06.71
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: ऑटो स्टेशनसमोर आहे.
+      tokens: [{surface: ऑटो, lexemes: [{lexeme: auto, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ôṭo}}, {surface: स्टेशनसमोर, lexemes: [{lexeme: station, surface: स्टेशन, base: true},
+            {lexeme: obl.sg}, {lexeme: samor, surface: समोर}], readings: {marathi-transcription: sṭeśansamor}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: ऑटो स्टेशनसमोर आहे.
+  translations:
+    en: The (auto|autorickshaw) is in front of the station.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv06.72
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: राहुल ऑटोमध्ये बसला.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: ऑटोमध्ये, lexemes: [{lexeme: auto, surface: ऑटो, base: true},
+            {lexeme: obl.sg}, {lexeme: madhye, surface: मध्ये}], readings: {marathi-transcription: ôṭomadhye}}, {surface: बसला, lexemes: [{lexeme: bas, surface: बस, base: true}, {lexeme: pst, surface: ल},
+            {lexeme: 3sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: baslā}}]
+      reverse: राहुल ऑटोमध्ये बसला.
+  translations:
+    en: Rahul sat in the (auto|autorickshaw).
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv06.73
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: गावात शेतकरी राहतात.
+      tokens: [{surface: गावात, lexemes: [{lexeme: gav, surface: गावा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gāvāt}}, {surface: शेतकरी, lexemes: [{
+              lexeme: shetkari, surface: शेतकर, base: true}, {lexeme: dir.pl, surface: ी}], readings: {marathi-transcription: śetkarī}}, {surface: राहतात, lexemes: [{lexeme: rah, surface: राह, base: true},
+            {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: rāhtāt}}]
+      reverse: |-
+        गावात शेतकरी राहतात.
+        शेतकरी गावात राहतात.
+  translations:
+    en: (The |)(farmers|Farmers) live in the village.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv06.74
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: दोन शेतकरी आले.
+      tokens: [{surface: दोन, lexeme: don, readings: {marathi-transcription: don}}, {surface: शेतकरी, lexemes: [{lexeme: shetkari, surface: शेतकर, base: true}, {lexeme: dir.pl, surface: ी}], readings: {
+            marathi-transcription: śetkarī}}, {surface: आले, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: āle}}]
+      reverse: दोन शेतकरी आले.
+  translations:
+    en: Two farmers came.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv06.75
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: दह्याचा रंग पांढरा आहे.
+      tokens: [{surface: दह्याचा, lexemes: [{lexeme: dahi, base: true}, {lexeme: obl.sg}, {lexeme: ca}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: dahyācā}}, {surface: रंग, lexemes: [
+            {lexeme: rang, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: raṁg}}, {surface: पांढरा, lexemes: [{lexeme: pandhra, surface: पांढर, base: true}, {lexeme: dir.sg, surface: ा},
+            {lexeme: m}], readings: {marathi-transcription: pāṁḍhrā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: दह्याचा रंग पांढरा आहे.
+  translations:
+    en: The colour of (yogurt|curd) is white.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv06.76
+  node: mr.cv06.said
+  forms:
+    mr-Deva/standard:
+      text: मला दह्याबरोबर पोळी आवडते.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: दह्याबरोबर, lexemes: [{lexeme: dahi,
+              base: true}, {lexeme: obl.sg}, {lexeme: barobar}], readings: {marathi-transcription: dahyābarobar}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}},
+        {surface: आवडते, lexemes: [{lexeme: avad, surface: आवड, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}], readings: {marathi-transcription: āvaḍte}}]
+      reverse: |-
+        मला दह्याबरोबर पोळी आवडते.
+        मला पोळी दह्याबरोबर आवडते.
+  translations:
+    en: I like chapati with (yogurt|curd).
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
 stories:
 - id: mr.story.cv06
   node: mr.cv06.story
