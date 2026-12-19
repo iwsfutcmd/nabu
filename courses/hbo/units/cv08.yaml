@@ -20,6 +20,8 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:berakhah
+  - lexeme:hoshia
+  - lexeme:tsava
   - lexeme:yisrael
 - id: hbo.cv08.story
   kind: story
@@ -250,6 +252,62 @@ sentences:
       The LORD will guard the people.
   provenance:
     author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.16
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה צְבָאוֹת שְׁמוֹ׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: צְבָאוֹת, lexemes: [{lexeme: tsava, base: true}, {lexeme: pl}], readings: {tiberian: ṣəḇāʾôṯ}}, {surface: שְׁמוֹ,
+          lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
+      reverse: יהוה צבאות שמו
+  translations:
+    en: The LORD of hosts is his name.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv08.17
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה הוֹשִׁיעַ אֶת־יִשְׂרָאֵל׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: הוֹשִׁיעַ, lexemes: [{lexeme: hoshia, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hôšîaʿ}},
+        {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: יִשְׂרָאֵל, lexeme: yisrael, readings: {tiberian: yiśrāʾēl}}]
+      reverse: יהוה הושיע את ישראל
+  translations:
+    en: The LORD saved Israel.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv08.18
+  node: hbo.cv08.bless
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה, הוֹשַׁעְתָּנוּ׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: הוֹשַׁעְתָּנוּ, lexemes: [{lexeme: hoshia, surface: הוֹשַׁעְ, base: true}, {lexeme: qatal}, {lexeme: perf-2ms, surface: תָּ},
+            {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: hôšaʿtā́nû}}]
+      reverse: יהוה, הושעתנו
+  translations:
+    en: LORD, you have saved us.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv08.19
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: בִּרְכַּת אָבִיו עָלָיו׃
+      tokens: [{surface: בִּרְכַּת, lexemes: [{lexeme: berakhah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: birkaṯ}}, {surface: אָבִיו, lexemes: [{lexeme: av, surface: אָבִי, base: true},
+            {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḇîw}}, {surface: עָלָיו, lexemes: [{lexeme: al, surface: עָלָי, base: true}, {lexeme: sfx-3ms, surface: ו}], readings: {
+            tiberian: ʿālāyw}}]
+      reverse: ברכת אביו עליו
+  translations:
+    en: His father's blessing is on him.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
     status: draft
 stories:
 - id: hbo.story.cv08
