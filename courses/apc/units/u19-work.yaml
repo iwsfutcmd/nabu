@@ -8,7 +8,7 @@ title:
   en: Work and study
 cefr: A2
 nodes:
-- {id: apc.work.study, kind: lesson, introduces: ['lexeme:jem3a.uni', 'lexeme:tilmiz', 'lexeme:daras', 'lexeme:dars', 'lexeme:emte7an']}
+- {id: apc.work.study, kind: lesson, introduces: ['lexeme:jem3a.uni', 'lexeme:tilmiz', 'lexeme:daras', 'lexeme:dars', 'lexeme:emte7an', 'lexeme:ejtime3']}
 - {id: apc.work.job, kind: lesson, introduces: ['lexeme:mhandes', 'lexeme:sherke', 'lexeme:mudir', 'lexeme:sar', 'lexeme:la-2ms']}
 - {id: apc.work.if-because, kind: lesson, introduces: ['lexeme:iza', 'lexeme:la2anno']}
 - {id: apc.work.that, kind: lesson, introduces: ['lexeme:enno', 'lexeme:fakkar']}
@@ -606,6 +606,279 @@ sentences:
         ento bta3rfo enno el mudir hon
   translations:
     en: Do you know (that|) the (boss|manager|director) is here?
+- id: s.work.136
+  node: apc.work.that
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: سامي بعتلك رسالة مبارح.
+      tokens: [{surface: سامي, lexeme: sami}, {surface: بعتلك, lexemes: [{lexeme: b3at, surface: بعت, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: لك}], vocalized: بْعَتْلَك}, {surface: رسالة,
+          lexemes: [{lexeme: resele, base: true}, {lexeme: sg}]}, {surface: مبارح, lexeme: mbere7}]
+      reverse: سامي بعتلك رسالة مبارح
+    apc-Latn/arabizi:
+      text: Sami b3atlak resele mbere7.
+      tokens: [{surface: Sami, lexeme: sami}, {surface: b3atlak, lexemes: [{lexeme: b3at, surface: b3at, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: lak}]}, {surface: resele, lexemes: [{
+              lexeme: resele, base: true}, {lexeme: sg}]}, {surface: mbere7, lexeme: mbere7}]
+      reverse: Sami b3atlak resele mbere7
+  translations:
+    en: Sami sent you a message yesterday.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.212
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: صار عمري عشرين.
+      tokens: [{surface: صار, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: عمري, lexemes: [{lexeme: 3omr, surface: عمر, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]},
+        {surface: عشرين, lexeme: 3eshrin}]
+      reverse: صار عمري عشرين
+    apc-Latn/arabizi:
+      text: sar 3omri 3eshrin.
+      tokens: [{surface: sar, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: 3omri, lexemes: [{lexeme: 3omr, surface: 3omr, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]},
+        {surface: 3eshrin, lexeme: 3eshrin}]
+      reverse: sar 3omri 3eshrin
+  translations:
+    en: I('ve| have) turned twenty.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.213
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: صار عمري خمسين.
+      tokens: [{surface: صار, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: عمري, lexemes: [{lexeme: 3omr, surface: عمر, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]},
+        {surface: خمسين, lexeme: khamsin}]
+      reverse: صار عمري خمسين
+    apc-Latn/arabizi:
+      text: sar 3omri khamsin.
+      tokens: [{surface: sar, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: 3omri, lexemes: [{lexeme: 3omr, surface: 3omr, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]},
+        {surface: khamsin, lexeme: khamsin}]
+      reverse: sar 3omri khamsin
+  translations:
+    en: I('ve| have) turned fifty.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.220
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بحب لبنان لأنّه حلوة.
+      tokens: [{surface: بحب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: لبنان, lexeme: lebnen}, {surface: لأنّه, lexeme: la2anno}, {surface: حلوة, lexemes: [{
+              lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: بحب لبنان لأنّه حلوة
+    apc-Latn/arabizi:
+      text: b7ebb Lebnen la2anno 7elwe.
+      tokens: [{surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: Lebnen, lexeme: lebnen}, {surface: la2anno, lexeme: la2anno}, {surface: 7elwe, lexemes: [
+            {lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: b7ebb Lebnen la2anno 7elwe
+  translations:
+    en: I (love|like) Lebanon because (it's|it is) (beautiful|lovely|pretty|nice).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.221
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بحبّ بيروت لأنّه منيحة.
+      tokens: [{surface: بحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: بيروت, lexeme: beirut}, {surface: لأنّه, lexeme: la2anno}, {surface: منيحة, lexemes: [
+            {lexeme: mni7, surface: منيح, base: true}, {lexeme: fs, surface: ة}], vocalized: مْنيحَة}]
+      reverse: بحبّ بيروت لأنّه منيحة
+    apc-Latn/arabizi:
+      text: b7ebb Beirut la2anno mni7a.
+      tokens: [{surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: Beirut, lexeme: beirut}, {surface: la2anno, lexeme: la2anno}, {surface: mni7a, lexemes: [
+            {lexeme: mni7, surface: mni7a, base: true}, {lexeme: fs}]}]
+      reverse: b7ebb Beirut la2anno mni7a
+  translations:
+    en: I (love|like) Beirut because (it's|it is) good.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.222
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بعرف إنّه آدم مشغول.
+      tokens: [{surface: بعرف, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 3eref, base: true}]}, {surface: إنّه, lexeme: enno}, {surface: آدم, lexeme: adam}, {surface: مشغول, lexemes: [{lexeme: mashghoul,
+              base: true}, {lexeme: ms}]}]
+      reverse: بعرف إنّه آدم مشغول
+    apc-Latn/arabizi:
+      text: ba3ref enno Adam mashghoul.
+      tokens: [{surface: ba3ref, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 3eref, base: true}]}, {surface: enno, lexeme: enno}, {surface: Adam, lexeme: adam}, {surface: mashghoul, lexemes: [
+            {lexeme: mashghoul, base: true}, {lexeme: ms}]}]
+      reverse: ba3ref enno Adam mashghoul
+  translations:
+    en: I know (that|) Adam('s| is) busy.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.223
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بعرف إنّه سامي مبسوط.
+      tokens: [{surface: بعرف, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 3eref, base: true}]}, {surface: إنّه, lexeme: enno}, {surface: سامي, lexeme: sami}, {surface: مبسوط, lexemes: [{lexeme: mabsout,
+              base: true}, {lexeme: ms}]}]
+      reverse: بعرف إنّه سامي مبسوط
+    apc-Latn/arabizi:
+      text: ba3ref enno Sami mabsout.
+      tokens: [{surface: ba3ref, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 3eref, base: true}]}, {surface: enno, lexeme: enno}, {surface: Sami, lexeme: sami}, {surface: mabsout, lexemes: [{
+              lexeme: mabsout, base: true}, {lexeme: ms}]}]
+      reverse: ba3ref enno Sami mabsout
+  translations:
+    en: I know (that|) Sami('s| is) happy.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.267
+  node: apc.work.that
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: قدّيش صارلك بلبنان؟
+      tokens: [{surface: قدّيش, lexeme: 2addesh}, {surface: صارلك, lexemes: [{lexeme: sar, surface: صار, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: لك}], vocalized: صارْلَك}, {surface: بلبنان,
+          lexemes: [{lexeme: b, surface: ب}, {lexeme: lebnen, surface: لبنان, base: true}]}]
+      reverse: قدّيش صارلك بلبنان
+    apc-Latn/arabizi:
+      text: 2addesh sarlak b Lebnen?
+      tokens: [{surface: 2addesh, lexeme: 2addesh}, {surface: sarlak, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: lak}]}, {surface: b, lexeme: b}, {
+          surface: Lebnen, lexeme: lebnen}]
+      reverse: 2addesh sarlak b Lebnen
+  translations:
+    en: How long have you been in Lebanon?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.277
+  node: apc.work.that
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: رجعت دقتلك.
+      tokens: [{surface: رجعت, lexemes: [{lexeme: rje3, base: true}, {lexeme: perf-3fs}], vocalized: رِجْعِت}, {surface: دقتلك, lexemes: [{lexeme: de22, surface: دق, base: true}, {lexeme: perf-3fs, surface: ت},
+            {lexeme: la-2ms, surface: لك}], vocalized: دَقِّتْلَك}]
+      reverse: رجعت دقتلك
+    apc-Latn/arabizi:
+      text: rej3et da22etlak.
+      tokens: [{surface: rej3et, lexemes: [{lexeme: rje3, base: true}, {lexeme: perf-3fs}]}, {surface: da22etlak, lexemes: [{lexeme: de22, surface: da22e, base: true}, {lexeme: perf-3fs, surface: t}, {
+              lexeme: la-2ms, surface: lak}]}]
+      reverse: rej3et da22etlak
+  translations:
+    en: She called you again.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.278
+  node: apc.work.that
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: دقتلك هي وعم تستنى الباص.
+      tokens: [{surface: دقتلك, lexemes: [{lexeme: de22, surface: دق, base: true}, {lexeme: perf-3fs, surface: ت}, {lexeme: la-2ms, surface: لك}], vocalized: دَقِّتْلَك}, {surface: هي, lexeme: hiyye}, {
+          surface: وعم, lexemes: [{lexeme: w, surface: و}, {lexeme: 3am, surface: عم, base: true}], vocalized: وعَم}, {surface: تستنى, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]},
+        {surface: الباص, lexemes: [{lexeme: el, surface: ال}, {lexeme: bus, surface: باص, base: true}, {lexeme: sg}]}]
+      reverse: دقتلك هي وعم تستنى الباص
+    apc-Latn/arabizi:
+      text: da22etlak hiyye w 3am testanna el bus.
+      tokens: [{surface: da22etlak, lexemes: [{lexeme: de22, surface: da22e, base: true}, {lexeme: perf-3fs, surface: t}, {lexeme: la-2ms, surface: lak}]}, {surface: hiyye, lexeme: hiyye}, {surface: w,
+          lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: testanna, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]}, {surface: el, lexeme: el}, {surface: bus, lexemes: [{
+              lexeme: bus, base: true}, {lexeme: sg}]}]
+      reverse: da22etlak hiyye w 3am testanna el bus
+  translations:
+    en: She called you while she was waiting for the bus.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.279
+  node: apc.work.study
+  forms:
+    apc-Arab/standard:
+      text: عندي اجتماع بكرا.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اجتماع, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}], vocalized: اِجْتِماع},
+        {surface: بكرا, lexeme: bukra}]
+      reverse: عندي اجتماع بكرا
+    apc-Latn/arabizi:
+      text: 3endi ejtema3 bukra.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ejtema3, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}]}, {surface: bukra,
+          lexeme: bukra}]
+      reverse: 3endi ejtema3 bukra
+  translations:
+    en: I have a meeting tomorrow.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.work.280
+  node: apc.work.study
+  forms:
+    apc-Arab/standard:
+      text: في اجتماع اليوم.
+      tokens: [{surface: في, lexeme: fi}, {surface: اجتماع, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}], vocalized: اِجْتِماع}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال}, {lexeme: yom,
+              surface: يوم, base: true}, {lexeme: sg}]}]
+      reverse: في اجتماع اليوم
+    apc-Latn/arabizi:
+      text: fi ejtema3 el yom.
+      tokens: [{surface: fi, lexeme: fi}, {surface: ejtema3, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
+      reverse: fi ejtema3 el yom
+  translations:
+    en: There('s| is) a meeting today.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.work.281
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الاجتماع بكرا.
+      tokens: [{surface: الاجتماع, lexemes: [{lexeme: el, surface: ال}, {lexeme: ejtime3, surface: اجتماع, base: true}, {lexeme: sg}], vocalized: الاجْتِماع}, {surface: بكرا, lexeme: bukra}]
+      reverse: الاجتماع بكرا
+    apc-Latn/arabizi:
+      text: el ejtema3 bukra.
+      tokens: [{surface: el, lexeme: el}, {surface: ejtema3, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}]}, {surface: bukra, lexeme: bukra}]
+      reverse: el ejtema3 bukra
+  translations:
+    en: The meeting is tomorrow.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.work.282
+  node: apc.work.that
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: إمتى الاجتماع؟
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: الاجتماع, lexemes: [{lexeme: el, surface: ال}, {lexeme: ejtime3, surface: اجتماع, base: true}, {lexeme: sg}], vocalized: الاجْتِماع}]
+      reverse: إمتى الاجتماع
+    apc-Latn/arabizi:
+      text: emta el ejtema3?
+      tokens: [{surface: emta, lexeme: emta}, {surface: el, lexeme: el}, {surface: ejtema3, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}]}]
+      reverse: emta el ejtema3
+  translations:
+    en: When is the meeting?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.new-job
   node: apc.work.story

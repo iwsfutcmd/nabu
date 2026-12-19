@@ -564,6 +564,355 @@ sentences:
       reverse: ((btil3abo|btel3abo|btil3abu)|(ento|into) (btil3abo|btel3abo|btil3abu)) (football|futbol|foot)
   translations:
     en: Do you play (football|soccer)?
+- id: s.like.59
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتحبّ اللبن؟
+      tokens: [{surface: بتحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: اللبن, lexemes: [{lexeme: el, surface: ال}, {lexeme: laban, surface: لبن,
+              base: true}, {lexeme: sg}], vocalized: اللَّبَن}]
+      reverse: بتحبّ اللبن
+    apc-Latn/arabizi:
+      text: bt7ebb el laban?
+      tokens: [{surface: bt7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: laban, lexemes: [{lexeme: laban, base: true},
+            {lexeme: sg}]}]
+      reverse: bt7ebb el laban
+  translations:
+    en: Do you (like|love) (yogurt|yoghurt)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.88
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتحبّ الجبل أكتر.
+      tokens: [{surface: بتحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: الجبل, lexemes: [{lexeme: el, surface: ال}, {lexeme: jabal, surface: جبل,
+              base: true}, {lexeme: sg}]}, {surface: أكتر, lexeme: aktar}]
+      reverse: بتحبّ الجبل أكتر
+    apc-Latn/arabizi:
+      text: bt7ebb el jabal aktar.
+      tokens: [{surface: bt7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: jabal, lexemes: [{lexeme: jabal, base: true},
+            {lexeme: sg}]}, {surface: aktar, lexeme: aktar}]
+      reverse: bt7ebb el jabal aktar
+  translations:
+    en: You like the (mountains|mountain) (more|better).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.89
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بتحبّي الجبل أكتر.
+      tokens: [{surface: بتحبّي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}]}, {surface: الجبل, lexemes: [{lexeme: el, surface: ال}, {lexeme: jabal, surface: جبل,
+              base: true}, {lexeme: sg}]}, {surface: أكتر, lexeme: aktar}]
+      reverse: بتحبّي الجبل أكتر
+    apc-Latn/arabizi:
+      text: bt7ebbi el jabal aktar.
+      tokens: [{surface: bt7ebbi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}]}, {surface: el, lexeme: el}, {surface: jabal, lexemes: [{lexeme: jabal, base: true},
+            {lexeme: sg}]}, {surface: aktar, lexeme: aktar}]
+      reverse: bt7ebbi el jabal aktar
+  translations:
+    en: You like the (mountains|mountain) (more|better).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.100
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: ما بتحبّ البحر أبدا.
+      tokens: [{surface: ما, lexeme: ma}, {surface: بتحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: البحر, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}, {surface: أبدا, lexeme: abadan}]
+      reverse: ما بتحبّ البحر أبدا
+    apc-Latn/arabizi:
+      text: ma bt7ebb el ba7r abadan.
+      tokens: [{surface: ma, lexeme: ma}, {surface: bt7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: ba7r, lexemes: [
+            {lexeme: ba7r, base: true}, {lexeme: sg}]}, {surface: abadan, lexeme: abadan}]
+      reverse: ma bt7ebb el ba7r abadan
+  translations:
+    en: You (don't|do not) like the (sea|beach) at all.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.101
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: ما بتحبّي البحر أبدا.
+      tokens: [{surface: ما, lexeme: ma}, {surface: بتحبّي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}]}, {surface: البحر, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}, {surface: أبدا, lexeme: abadan}]
+      reverse: ما بتحبّي البحر أبدا
+    apc-Latn/arabizi:
+      text: ma bt7ebbi el ba7r abadan.
+      tokens: [{surface: ma, lexeme: ma}, {surface: bt7ebbi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}]}, {surface: el, lexeme: el}, {surface: ba7r, lexemes: [
+            {lexeme: ba7r, base: true}, {lexeme: sg}]}, {surface: abadan, lexeme: abadan}]
+      reverse: ma bt7ebbi el ba7r abadan
+  translations:
+    en: You (don't|do not) like the (sea|beach) at all.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.162
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إنتو بتحبّوا البحر.
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: بتحبّوا, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: pl.verb}]}, {surface: البحر, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        إنتو بتحبّوا البحر
+        بتحبّوا البحر
+    apc-Latn/arabizi:
+      text: ento bt7ebbo el ba7r.
+      tokens: [{surface: ento, lexeme: ento}, {surface: bt7ebbo, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: pl.verb}]}, {surface: el, lexeme: el}, {surface: ba7r, lexemes: [
+            {lexeme: ba7r, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        ento bt7ebbo el ba7r
+        bt7ebbo el ba7r
+  translations:
+    en: You (love|like) the (sea|beach).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.163
+  node: apc.like.right-now
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: قهوة أو شاي؟
+      tokens: [{surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}, {surface: أو, lexeme: aw}, {surface: شاي, lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}]
+      reverse: قهوة أو شاي
+    apc-Latn/arabizi:
+      text: ahwe aw shay?
+      tokens: [{surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}, {surface: aw, lexeme: aw}, {surface: shay, lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}]
+      reverse: ahwe aw shay
+  translations:
+    en: (Coffee|A coffee) or (tea|a tea)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.175
+  node: apc.like.right-now
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: منقرا كتاب.
+      tokens: [{surface: منقرا, lexemes: [{lexeme: ind, surface: م}, {lexeme: impf-1pl, surface: ن}, {lexeme: 2ara, surface: قرا, base: true}], vocalized: مْنِقْرا}, {surface: كتاب, lexemes: [{lexeme: ktab,
+              base: true}, {lexeme: sg}]}]
+      reverse: منقرا كتاب
+    apc-Latn/arabizi:
+      text: mne2ra ktab.
+      tokens: [{surface: mne2ra, lexemes: [{lexeme: ind, surface: m}, {lexeme: impf-1pl, surface: ne}, {lexeme: 2ara, surface: 2ra, base: true}]}, {surface: ktab, lexemes: [{lexeme: ktab, base: true}, {
+              lexeme: sg}]}]
+      reverse: mne2ra ktab
+  translations:
+    en: We read a book.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.197
+  node: apc.like.right-now
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بشوف فيلم.
+      tokens: [{surface: بشوف, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shef, base: true}], vocalized: بْشوف}, {surface: فيلم, lexemes: [{lexeme: film, base: true}, {lexeme: sg}]}]
+      reverse: بشوف فيلم
+    apc-Latn/arabizi:
+      text: bshuf film.
+      tokens: [{surface: bshuf, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shef, base: true}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}]}]
+      reverse: bshuf film
+  translations:
+    en: I see a (film|movie).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.199
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتشوف فيلم.
+      tokens: [{surface: بتشوف, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-2, surface: ت}, {lexeme: shef, surface: شوف, base: true}, {lexeme: ms.verb}], vocalized: بْتْشوف}, {surface: فيلم, lexemes: [
+            {lexeme: film, base: true}, {lexeme: sg}]}]
+      reverse: بتشوف فيلم
+    apc-Latn/arabizi:
+      text: btshuf film.
+      tokens: [{surface: btshuf, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-2, surface: t}, {lexeme: shef, surface: shuf, base: true}, {lexeme: ms.verb}]}, {surface: film, lexemes: [{lexeme: film,
+              base: true}, {lexeme: sg}]}]
+      reverse: btshuf film
+  translations:
+    en: You see a (film|movie).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.205
+  node: apc.like.right-now
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بتشوف فيلم.
+      tokens: [{surface: بتشوف, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3fs, surface: ت}, {lexeme: shef, surface: شوف, base: true}], vocalized: بْتْشوف}, {surface: فيلم, lexemes: [{lexeme: film,
+              base: true}, {lexeme: sg}]}]
+      reverse: بتشوف فيلم
+    apc-Latn/arabizi:
+      text: btshuf film.
+      tokens: [{surface: btshuf, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3fs, surface: t}, {lexeme: shef, surface: shuf, base: true}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {
+              lexeme: sg}]}]
+      reverse: btshuf film
+  translations:
+    en: She sees a (film|movie).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.229
+  node: apc.like.right-now
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بلعب فوتبول.
+      tokens: [{surface: بلعب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: le3eb, base: true}], vocalized: بِلْعَب}, {surface: فوتبول, lexemes: [{lexeme: football, base: true}, {lexeme: sg}]}]
+      reverse: بلعب فوتبول
+    apc-Latn/arabizi:
+      text: bel3ab football.
+      tokens: [{surface: bel3ab, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: le3eb, base: true}]}, {surface: football, lexemes: [{lexeme: football, base: true}, {lexeme: sg}]}]
+      reverse: bel3ab football
+  translations:
+    en: I play (football|soccer).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.233
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بتلعبي فوتبول.
+      tokens: [{surface: بتلعبي, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-2, surface: ت}, {lexeme: le3eb, surface: لعب, base: true}, {lexeme: fs.verb, surface: ي}], vocalized: بْتِلْعَبي}, {surface: فوتبول,
+          lexemes: [{lexeme: football, base: true}, {lexeme: sg}]}]
+      reverse: بتلعبي فوتبول
+    apc-Latn/arabizi:
+      text: btel3abi football.
+      tokens: [{surface: btel3abi, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-2, surface: te}, {lexeme: le3eb, surface: l3ab, base: true}, {lexeme: fs.verb, surface: i}]}, {surface: football, lexemes: [
+            {lexeme: football, base: true}, {lexeme: sg}]}]
+      reverse: btel3abi football
+  translations:
+    en: You play (football|soccer).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.247
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتشوف مايا.
+      tokens: [{surface: بتشوف, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-2, surface: ت}, {lexeme: shef, surface: شوف, base: true}, {lexeme: ms.verb}], vocalized: بْتْشوف}, {surface: مايا, lexeme: maya}]
+      reverse: بتشوف مايا
+    apc-Latn/arabizi:
+      text: btshuf Maya.
+      tokens: [{surface: btshuf, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-2, surface: t}, {lexeme: shef, surface: shuf, base: true}, {lexeme: ms.verb}]}, {surface: Maya, lexeme: maya}]
+      reverse: btshuf Maya
+  translations:
+    en: You see Maya.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.268
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: شوفي مايا!
+      tokens: [{surface: شوفي, lexemes: [{lexeme: shef, surface: شوف, base: true}, {lexeme: imp}, {lexeme: fs.verb, surface: ي}]}, {surface: مايا, lexeme: maya}]
+      reverse: شوفي مايا
+    apc-Latn/arabizi:
+      text: shufi Maya!
+      tokens: [{surface: shufi, lexemes: [{lexeme: shef, surface: shuf, base: true}, {lexeme: fs.verb, surface: i}, {lexeme: imp}]}, {surface: Maya, lexeme: maya}]
+      reverse: shufi Maya
+  translations:
+    en: See Maya!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.269
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: شوفوا مايا!
+      tokens: [{surface: شوفوا, lexemes: [{lexeme: shef, surface: شوف, base: true}, {lexeme: imp}, {lexeme: pl.verb, surface: وا}]}, {surface: مايا, lexeme: maya}]
+      reverse: شوفوا مايا
+    apc-Latn/arabizi:
+      text: shufo Maya!
+      tokens: [{surface: shufo, lexemes: [{lexeme: shef, surface: shufo, base: true}, {lexeme: pl.verb}, {lexeme: imp}]}, {surface: Maya, lexeme: maya}]
+      reverse: shufo Maya
+  translations:
+    en: See Maya!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.like.272
+  node: apc.like.right-now
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: شوفوا فيلم!
+      tokens: [{surface: شوفوا, lexemes: [{lexeme: shef, surface: شوف, base: true}, {lexeme: imp}, {lexeme: pl.verb, surface: وا}]}, {surface: فيلم, lexemes: [{lexeme: film, base: true}, {lexeme: sg}]}]
+      reverse: شوفوا فيلم
+    apc-Latn/arabizi:
+      text: shufo film!
+      tokens: [{surface: shufo, lexemes: [{lexeme: shef, surface: shufo, base: true}, {lexeme: pl.verb}, {lexeme: imp}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}]}]
+      reverse: shufo film
+  translations:
+    en: See a (film|movie)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.sea-or-mountain
   node: apc.like.story

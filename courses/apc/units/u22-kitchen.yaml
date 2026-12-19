@@ -496,6 +496,99 @@ sentences:
   provenance:
     author: llm:claude@apc-atoms-v1
     status: draft
+- id: s.cook.56
+  node: apc.cook.tabbouleh
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: لأ، منقوشة بندورة.
+      tokens: [{surface: لأ, lexeme: la2}, {surface: منقوشة, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}, {surface: بندورة, lexemes: [{lexeme: bandoura, base: true}, {lexeme: sg}], vocalized: بَنَدورَة}]
+      reverse: لأ، منقوشة بندورة
+    apc-Latn/arabizi:
+      text: la2, man2oushe banadura.
+      tokens: [{surface: la2, lexeme: la2}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}, {surface: banadura, lexemes: [{lexeme: bandoura, base: true}, {lexeme: sg}]}]
+      reverse: la2, man2oushe banadura
+  translations:
+    en: No, a tomatoes (man'oushe|manakish).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cook.187
+  node: apc.cook.tabbouleh
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: زيدي شوي ملح.
+      tokens: [{surface: زيدي, lexemes: [{lexeme: zad, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: شوي, lexeme: shway}, {surface: ملح, lexemes: [{lexeme: mele7, base: true}, {lexeme: sg}]}]
+      reverse: زيدي شوي ملح
+    apc-Latn/arabizi:
+      text: zidi shway mel7.
+      tokens: [{surface: zidi, lexemes: [{lexeme: zad, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: shway, lexeme: shway}, {surface: mel7, lexemes: [{lexeme: mele7, base: true}, {lexeme: sg}]}]
+      reverse: zidi shway mel7
+  translations:
+    en: Add a little salt.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cook.268
+  node: apc.cook.tabbouleh
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: حطلي قهوة.
+      tokens: [{surface: حطلي, lexemes: [{lexeme: 7att, surface: حط, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}], vocalized: حِطِّلّي}, {surface: قهوة, lexemes: [{lexeme: ahwe,
+              base: true}, {lexeme: sg}]}]
+      reverse: حطلي قهوة
+    apc-Latn/arabizi:
+      text: 7ettelli ahwe.
+      tokens: [{surface: 7ettelli, lexemes: [{lexeme: 7att, surface: 7ette, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: lli}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true},
+            {lexeme: sg}]}]
+      reverse: 7ettelli ahwe
+  translations:
+    en: (Pour|Put) me some coffee.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cook.270
+  node: apc.cook.tabbouleh
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: خبز أو رز؟
+      tokens: [{surface: خبز, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}, {surface: أو, lexeme: aw}, {surface: رز, lexemes: [{lexeme: ruz, base: true}, {lexeme: sg}]}]
+      reverse: خبز أو رز
+    apc-Latn/arabizi:
+      text: khebz aw rozz?
+      tokens: [{surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}, {surface: aw, lexeme: aw}, {surface: rozz, lexemes: [{lexeme: ruz, base: true}, {lexeme: sg}]}]
+      reverse: khebz aw rozz
+  translations:
+    en: Bread or rice?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cook.527
+  node: apc.cook.tabbouleh
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: نسيني.
+      tokens: [{surface: نسيني, lexemes: [{lexeme: nisi, surface: نسي, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ني}], vocalized: نِسيني}]
+      reverse: نسيني
+    apc-Latn/arabizi:
+      text: nesini.
+      tokens: [{surface: nesini, lexemes: [{lexeme: nisi, surface: nesi, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: nesini
+  translations:
+    en: He forgot me.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.tabbouleh
   node: apc.cook.story

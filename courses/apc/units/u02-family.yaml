@@ -687,6 +687,63 @@ sentences:
   provenance:
     author: llm:claude@apc-247-v1
     status: draft
+- id: s.fam.42
+  node: apc.fam.you-pl
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا حلو.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: أنا حلو
+    apc-Latn/arabizi:
+      text: ana 7elo.
+      tokens: [{surface: ana, lexeme: ana}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: ana 7elo
+  translations:
+    en: I('m| am) (nice|pretty).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.fam.43
+  node: apc.fam.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت حلو؟
+      tokens: [{surface: إنت, lexeme: enta}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: إنت حلو
+    apc-Latn/arabizi:
+      text: enta 7elo?
+      tokens: [{surface: enta, lexeme: enta}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: enta 7elo
+  translations:
+    en: Are you (nice|pretty)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.fam.44
+  node: apc.fam.you-pl
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أنا آدم.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: آدم, lexeme: adam}]
+      reverse: أنا آدم
+    apc-Latn/arabizi:
+      text: ana Adam.
+      tokens: [{surface: ana, lexeme: ana}, {surface: Adam, lexeme: adam}]
+      reverse: ana Adam
+  translations:
+    en: I('m| am) Adam.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.family
   node: apc.fam.story

@@ -44,6 +44,7 @@ nodes:
   - lexeme:siyyara
   - lexeme:safar
   - lexeme:tishrin-awwal
+  - lexeme:khalla
 - id: apc.cv07.story
   kind: story
 sentences:
@@ -568,6 +569,305 @@ sentences:
       October's (lovely|nice|beautiful) in the village.
   provenance:
     author: llm:claude@apc-247-v1
+    status: draft
+- id: s.cv07.41
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: البحر سخن، مش دافي.
+      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}, {surface: سخن, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}], vocalized: سُخُن},
+        {surface: مش, lexeme: mish}, {surface: دافي, lexemes: [{lexeme: dafi, base: true}, {lexeme: ms}]}]
+      reverse: البحر سخن، مش دافي
+    apc-Latn/arabizi:
+      text: el ba7r sokhn, mish dafi.
+      tokens: [{surface: el, lexeme: el}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}, {surface: sokhn, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}]}, {surface: mish, lexeme: mish},
+        {surface: dafi, lexemes: [{lexeme: dafi, base: true}, {lexeme: ms}]}]
+      reverse: el ba7r sokhn, mish dafi
+  translations:
+    en: The sea is hot, not warm.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.52
+  node: apc.cv07.village
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: خود شمسيتنا!
+      tokens: [{surface: خود, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: شمسيتنا, lexemes: [{lexeme: shamsiyye, surface: شمسيت, base: true}, {lexeme: sg}, {lexeme: poss-1pl,
+              surface: نا}], vocalized: شَمْسِيِّتْنا}]
+      reverse: خود شمسيتنا
+    apc-Latn/arabizi:
+      text: khod shamseyyetna!
+      tokens: [{surface: khod, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: shamseyyetna, lexemes: [{lexeme: shamsiyye, surface: shamseyyet, base: true}, {lexeme: sg},
+            {lexeme: poss-1pl, surface: na}]}]
+      reverse: khod shamseyyetna
+  translations:
+    en: Take our umbrella!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.53
+  node: apc.cv07.village
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتحبّ الربيع أكتر.
+      tokens: [{surface: بتحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: الربيع, lexemes: [{lexeme: el, surface: ال}, {lexeme: rabi3, surface: ربيع,
+              base: true}, {lexeme: sg}]}, {surface: أكتر, lexeme: aktar}]
+      reverse: بتحبّ الربيع أكتر
+    apc-Latn/arabizi:
+      text: bt7ebb el rabi3 aktar.
+      tokens: [{surface: bt7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: rabi3, lexemes: [{lexeme: rabi3, base: true},
+            {lexeme: sg}]}, {surface: aktar, lexeme: aktar}]
+      reverse: bt7ebb el rabi3 aktar
+  translations:
+    en: You like spring more.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.54
+  node: apc.cv07.village
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بتحبّي الربيع أكتر.
+      tokens: [{surface: بتحبّي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}]}, {surface: الربيع, lexemes: [{lexeme: el, surface: ال}, {lexeme: rabi3, surface: ربيع,
+              base: true}, {lexeme: sg}]}, {surface: أكتر, lexeme: aktar}]
+      reverse: بتحبّي الربيع أكتر
+    apc-Latn/arabizi:
+      text: bt7ebbi el rabi3 aktar.
+      tokens: [{surface: bt7ebbi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}]}, {surface: el, lexeme: el}, {surface: rabi3, lexemes: [{lexeme: rabi3, base: true},
+            {lexeme: sg}]}, {surface: aktar, lexeme: aktar}]
+      reverse: bt7ebbi el rabi3 aktar
+  translations:
+    en: You like spring more.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.88
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أنا أخدت شمسية.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: أخدت, lexemes: [{lexeme: akhad, base: true}, {lexeme: perf-1sg}]}, {surface: شمسية, lexemes: [{lexeme: shamsiyye, base: true}, {lexeme: sg}], vocalized: شَمْسِيِّة}]
+      reverse: |-
+        أنا أخدت شمسية
+        أخدت شمسية
+    apc-Latn/arabizi:
+      text: ana akhadt shamseyye.
+      tokens: [{surface: ana, lexeme: ana}, {surface: akhadt, lexemes: [{lexeme: akhad, base: true}, {lexeme: perf-1sg}]}, {surface: shamseyye, lexemes: [{lexeme: shamsiyye, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        ana akhadt shamseyye
+        akhadt shamseyye
+  translations:
+    en: I took an umbrella.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.92
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: نحنا أخدنا شمسية.
+      tokens: [{surface: نحنا, lexeme: nehna}, {surface: أخدنا, lexemes: [{lexeme: akhad, surface: أخد, base: true}, {lexeme: perf-1pl, surface: نا}], vocalized: أَخَدْنا}, {surface: شمسية, lexemes: [{
+              lexeme: shamsiyye, base: true}, {lexeme: sg}], vocalized: شَمْسِيِّة}]
+      reverse: |-
+        نحنا أخدنا شمسية
+        أخدنا شمسية
+    apc-Latn/arabizi:
+      text: ne7na akhadna shamseyye.
+      tokens: [{surface: ne7na, lexeme: nehna}, {surface: akhadna, lexemes: [{lexeme: akhad, surface: akhad, base: true}, {lexeme: perf-1pl, surface: na}]}, {surface: shamseyye, lexemes: [{lexeme: shamsiyye,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        ne7na akhadna shamseyye
+        akhadna shamseyye
+  translations:
+    en: We took an umbrella.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.93
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: باخد المفتاح.
+      tokens: [{surface: باخد, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: akhad, base: true}], vocalized: باخُد}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح,
+              base: true}, {lexeme: sg}]}]
+      reverse: باخد المفتاح
+    apc-Latn/arabizi:
+      text: bekhod el mefte7.
+      tokens: [{surface: bekhod, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: akhad, base: true}]}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: bekhod el mefte7
+  translations:
+    en: I take the key.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.125
+  node: apc.cv07.village
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: غداك بارد.
+      tokens: [{surface: غداك, lexemes: [{lexeme: ghada, surface: غدا, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}], vocalized: غَداك}, {surface: بارد, lexemes: [{lexeme: bared, base: true},
+            {lexeme: ms}]}]
+      reverse: غداك بارد
+    apc-Latn/arabizi:
+      text: ghadak bared.
+      tokens: [{surface: ghadak, lexemes: [{lexeme: ghada, surface: ghada, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: k}]}, {surface: bared, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}]
+      reverse: ghadak bared
+  translations:
+    en: Your lunch is cold.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.126
+  node: apc.cv07.village
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: عشاكي بارد.
+      tokens: [{surface: عشاكي, lexemes: [{lexeme: 3asha, surface: عشا, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: كي}], vocalized: عَشاكي}, {surface: بارد, lexemes: [{lexeme: bared, base: true},
+            {lexeme: ms}]}]
+      reverse: عشاكي بارد
+    apc-Latn/arabizi:
+      text: 3ashaki bared.
+      tokens: [{surface: 3ashaki, lexemes: [{lexeme: 3asha, surface: 3asha, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ki}]}, {surface: bared, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}]
+      reverse: 3ashaki bared
+  translations:
+    en: Your dinner is cold.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.127
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: خلى المفتاح هون.
+      tokens: [{surface: خلى, lexemes: [{lexeme: khalla, base: true}, {lexeme: perf-3ms}], vocalized: خَلّى}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true},
+            {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: خلى المفتاح هون
+    apc-Latn/arabizi:
+      text: khalla el mefte7 hon.
+      tokens: [{surface: khalla, lexemes: [{lexeme: khalla, base: true}, {lexeme: perf-3ms}]}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: hon,
+          lexeme: hon}]
+      reverse: khalla el mefte7 hon
+  translations:
+    en: He left the key here.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.cv07.128
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: خلت السيارة بالضيعة.
+      tokens: [{surface: خلت, lexemes: [{lexeme: khalla, surface: خل, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: خَلِّت}, {surface: السيارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: siyyara,
+              surface: سيارة, base: true}, {lexeme: sg}]}, {surface: بالضيعة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: خلت السيارة بالضيعة
+    apc-Latn/arabizi:
+      text: khallet el siyyara bel day3a.
+      tokens: [{surface: khallet, lexemes: [{lexeme: khalla, surface: khalle, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: el, lexeme: el}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true},
+            {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: khallet el siyyara bel day3a
+  translations:
+    en: She left the car in the village.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.cv07.129
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: خليت المفتاح هون.
+      tokens: [{surface: خليت, lexemes: [{lexeme: khalla, surface: خلي, base: true}, {lexeme: perf-1sg, surface: ت}], vocalized: خَلَّيْت}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7,
+              surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: خليت المفتاح هون
+    apc-Latn/arabizi:
+      text: khallayt el mefte7 hon.
+      tokens: [{surface: khallayt, lexemes: [{lexeme: khalla, surface: khallay, base: true}, {lexeme: perf-1sg, surface: t}]}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true},
+            {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: khallayt el mefte7 hon
+  translations:
+    en: I left the key here.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.131
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: خلينا العلبة هونيك.
+      tokens: [{surface: خلينا, lexemes: [{lexeme: khalla, surface: خلي, base: true}, {lexeme: perf-1pl, surface: نا}], vocalized: خَلَّيْنا}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe,
+              surface: علبة, base: true}, {lexeme: sg}]}, {surface: هونيك, lexeme: honik}]
+      reverse: خلينا العلبة هونيك
+    apc-Latn/arabizi:
+      text: khallayna el 3elbe honik.
+      tokens: [{surface: khallayna, lexemes: [{lexeme: khalla, surface: khallay, base: true}, {lexeme: perf-1pl, surface: na}]}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true},
+            {lexeme: sg}]}, {surface: honik, lexeme: honik}]
+      reverse: khallayna el 3elbe honik
+  translations:
+    en: We left the box there.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.132
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: قهوتي سخنة.
+      tokens: [{surface: قهوتي, lexemes: [{lexeme: ahwe, surface: قهوت, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}], vocalized: قَهْوْتي}, {surface: سخنة, lexemes: [{lexeme: sokhn, base: true},
+            {lexeme: fs}]}]
+      reverse: قهوتي سخنة
+    apc-Latn/arabizi:
+      text: 2ahwti sokhne.
+      tokens: [{surface: 2ahwti, lexemes: [{lexeme: ahwe, surface: 2ahwt, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: sokhne, lexemes: [{lexeme: sokhn, base: true}, {lexeme: fs}]}]
+      reverse: 2ahwti sokhne
+  translations:
+    en: My coffee is hot.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv07.133
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: قهوتها سخنة.
+      tokens: [{surface: قهوتها, lexemes: [{lexeme: ahwe, surface: قهوت, base: true}, {lexeme: sg}, {lexeme: poss-3fs, surface: ها}], vocalized: قَهْوْتها}, {surface: سخنة, lexemes: [{lexeme: sokhn, base: true},
+            {lexeme: fs}]}]
+      reverse: قهوتها سخنة
+    apc-Latn/arabizi:
+      text: 2ahwta sokhne.
+      tokens: [{surface: 2ahwta, lexemes: [{lexeme: ahwe, surface: 2ahwta, base: true}, {lexeme: poss-3fs}, {lexeme: sg}]}, {surface: sokhne, lexemes: [{lexeme: sokhn, base: true}, {lexeme: fs}]}]
+      reverse: 2ahwta sokhne
+  translations:
+    en: Her coffee is hot.
+  provenance:
+    author: llm:claude@apc-gates-v1
     status: draft
 stories:
 - id: apc.story.cv07
