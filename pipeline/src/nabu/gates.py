@@ -114,11 +114,6 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
     derived = {str(lx.id) for lx in lexicon.lexemes if lx.madeOf}
     # So is a bound lexeme's allomorph whose every host is closed-class (uz's -ni and -ning after
     # men and sen: meni, mening), gated with those lexemes.
-    hosts_of: dict[str, set[str]] = defaultdict(set)
-    for kind in ("rule", "allomorph"):
-        for atom, by_track in r.atoms.get(kind, {}).items():
-            for h in by_track.values():
-                hosts_of[atom] |= h.askable | set(h.written) | set(h.stories)
     out: list[Track] = []
     for track in r.tracks:
         t = Track(track)
@@ -131,10 +126,8 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                     continue
                 if not r.reachable(kind, atom, track):
                     continue
-                every: set[str] = (
-                    hosts_of.get(atom, set()) if kind in ("rule", "allomorph") else set()
-                )
-                if every and every <= r.closed:
+                every = r.hosts_of(kind, atom) if kind in ("rule", "allomorph") else set[str]()
+                if r.closed_own(kind, atom):
                     if every & r.introduced.get(track, set()):
                         t.closed_own.append(atom)
                     continue
