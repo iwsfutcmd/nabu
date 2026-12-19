@@ -1,7 +1,7 @@
 import type { LearnerEvent, PartCredit } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { DESIRED_RETENTION, dueFacets, emptyLearnerState, learnedWords, orderWords, parseCardKey, plan, readingsShown, replay, retrievability, skillsAsked, wordCounts, wordMatcher, type LearnerState } from "../src/learner/index.ts";
-import { kindOf, lessonNodes, lexemesById, lexemesInOrder, skillOf, type Exercise, type Facet, type TemplateId } from "../src/lesson/index.ts";
+import { kindOf, lessonNodes, lexemesById, lexemesInOrder, onTrack, skillOf, type CourseView, type Exercise, type Facet, type TemplateId } from "../src/lesson/index.ts";
 import { eventFactory, loadCourse, manifestOf } from "./learner-fixtures.ts";
 
 const NOW = "2026-03-01T08:00:00.000Z";
@@ -320,6 +320,33 @@ describe("known words (ADR 0100)", () => {
       expect(lexemes.some((k) => ask(k.id).includes("produce")), id).toBe(true);
       expect(lexemes.some((k) => ask(k.id).includes("listen")), id).toBe(false);
     }
+  });
+
+  it("asks a word to be heard only where the learner's own track can play it (#205)", () => {
+    // A track's view (ADR 0162) has its own units: a clip on another track's sentence makes no
+    // listening card here, so it asks no listening of the words it says. A word's own clip any track plays.
+    const bar = loadCourse("bar");
+    const heardOn = (view: CourseView): Set<string> => {
+      const heard = new Set(Object.keys(view.audio));
+      for (const s of view.units.flatMap((u) => u.sentences)) if (view.audio[s.id] !== undefined) for (const part of s.parts) heard.add(part);
+      return heard;
+    };
+    for (const track of ["main", ...(bar.tracks ?? []).map((t) => t.id)]) {
+      const view = onTrack(bar, track);
+      const ask = skillsAsked(view);
+      const heard = heardOn(view);
+      // A zero is asked nothing of its own (ADR 0159).
+      for (const lexeme of lexemesInOrder(view)) if (lexeme.zero !== true) expect(ask(lexeme.id).includes("listen"), `${track} ${lexeme.id}`).toBe(heard.has(lexeme.id));
+    }
+    // Clips on main's sentences alone: closed-first, which has none, asks no word to be heard; main still does.
+    const mainIds = new Set(onTrack(bar, "main").units.flatMap((u) => u.sentences.map((s) => s.id)));
+    const mainClipsOnly: CourseView = { ...bar, audio: Object.fromEntries(Object.entries(bar.audio).filter(([id]) => mainIds.has(id))) };
+    const listened = (track: string): number => {
+      const view = onTrack(mainClipsOnly, track);
+      return lexemesInOrder(view).filter((l) => skillsAsked(view)(l.id).includes("listen")).length;
+    };
+    expect(listened("main")).toBeGreaterThan(0);
+    expect(listened("closed-first")).toBe(0);
   });
 
   it("knows a word once it has shown every skill asked of it", () => {
