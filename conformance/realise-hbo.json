@@ -13217,10 +13217,6 @@
             {
               "rule": "rule:hbo-pause",
               "branch": "alef-verb"
-            },
-            {
-              "rule": "rule:hbo-stress",
-              "branch": "stress"
             }
           ]
         }
@@ -15383,6 +15379,517 @@
         }
       },
       "note": "הָעִבְרִים (17 of 18 in the Codex); הָעִבְרִיִּים (Ex 3:18) free."
+    },
+    {
+      "id": "realise/hbo/construct/guttural-tsere",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ets",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עֲץֵ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "pretonic"
+            }
+          ]
+        }
+      },
+      "note": "עֲצֵי ʿăṣê: the construct's pretonic tsere under a guttural is hataf patah, not a bare shewa (JM § 96Ab; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/construct/feminine-dagesh",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:berakhah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בִרְכַּ֫ת",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "feminine"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "pretonic"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "shewa"
+            },
+            {
+              "rule": "rule:hbo-dagesh-lene",
+              "branch": "closed"
+            }
+          ]
+        }
+      },
+      "note": "בִּרְכַּת birkaṯ (Gn 28:4): a feminine's construct singular, its first syllable closed, takes dagesh lene after it (JM § 97A; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/reduction/shewa",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:berakhah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בִרְכָת+וֹ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-feminine-suffix",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "shewa"
+            }
+          ]
+        }
+      },
+      "note": "בִּרְכָתוֹ birḵāṯô (Gn 49:28): before a suffix the two shewas the reduction leaves at the start are hireq and a medial shewa, no dagesh after it (JM § 22, 97A; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/reduction/segolate",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:melekh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מַלְךֵ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "pretonic"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "segolate"
+            }
+          ]
+        }
+      },
+      "note": "מַלְכֵי malḵê: a segolate's plural construct takes its old patah (JM § 96A; Lambdin § 92; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/reduction/segolate-heavy",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:melekh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מַלְךֵ+י+הֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "segolate"
+            }
+          ]
+        }
+      },
+      "note": "מַלְכֵיהֶם malḵêhem: before a heavy suffix the stem is the construct's (JM § 96A; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/reduction/heavy",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:davar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "דִבְרֵ+י+הֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "heavy"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "shewa"
+            }
+          ]
+        }
+      },
+      "note": "דִּבְרֵיהֶם diḇrêhem: before the heavy suffixes -êḵem, -êhem the stem is the construct's, the vowel three syllables before the stress reduced (JM §§ 94, 96; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/reduction/heavy-listed",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ben",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בְנֵי+הֶ֫ם",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "בְּנֵיהֶם bənêhem: a listed plural's qamets reduces before a heavy suffix as in the construct (JM § 98, no. 4; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/preposition/reduced",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:be"
+          },
+          {
+            "lexeme": "lexeme:berakhah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בְ+בִרְכַּ֫ת",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-preposition",
+              "branch": "shewa"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "feminine"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "pretonic"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "shewa"
+            },
+            {
+              "rule": "rule:hbo-dagesh-lene",
+              "branch": "closed"
+            },
+            {
+              "rule": "rule:hbo-preposition",
+              "branch": "reduced"
+            }
+          ]
+        }
+      },
+      "note": "בְּבִרְכַּת: the preposition took hireq before בְּרָכָה's shewa, and has its shewa again once the construct closes the syllable (JM § 103b; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/stated-class/halakh/yiqtol-fp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:fp.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תֵ+לַ֫כְ+נָה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "תֵּלַכְנָה tēláḵnâ: a I-yod imperfect's ē is a before the feminine plural's -nâ (JM § 75; P16; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/stated-class/halakh/wayyiqtol-fp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fp.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+תֵּ+לַ֫כְ+נָה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַתֵּלַכְנָה wattēláḵnâ (Ru 1:7), no longer listed (JM § 75; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/wayyiqtol/1cs-alef",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:amar",
+            "base": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וָ+אֹ+מַ֫ר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-quiescent-alef",
+              "branch": "holem"
+            },
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וָאֹמַר wāʾōmar (Dt 1:9): the 1cs wayyiqtol of a I-alef verb is not shortened, its stress not drawn back (JM § 47, 73b; REVIEW). Issue #241."
     }
   ]
 }

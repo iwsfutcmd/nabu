@@ -185,6 +185,26 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
         == "\u05d4\u05b8\u05d0\u05b8\u05d3\u05b8\u05dd \u05e9\u05b8\u05c1\u05de\u05b7\u05e2\u05c3"
     )
     assert form["reverse"] == "\u05d4\u05d0\u05d3\u05dd \u05e9\u05de\u05e2"
+    # A word the course writes only in a context (pause) is not copied: core spells the word
+    # out of it (issue #241: a pausal שְּׁמֶךָ was copied for שִׁמְךָ).
+    import copy
+
+    written = "\u05d4\u05b8\u05d0\u05b8\u05d3\u05b8\u05dd"  # the course writes it
+    for key, ts in src.known.items():
+        if any(t.get("surface") == written for t in ts):
+            pausal = copy.deepcopy(next(t for t in ts if t.get("surface") == written))
+            pausal["surface"], pausal["context"] = (
+                "\u05d4\u05b8\u05d0\u05b8\u05d3\u05b6\u05dd",
+                "pause",
+            )
+            # Nor one in a context written as core spells it (its reading is the context's).
+            same = copy.deepcopy(pausal) | {"surface": written, "readings": {"tiberian": "x"}}
+            ts[:0] = [pausal, same]
+            src.following[key][:0] = [None, None]
+    again = gb.build(spec, src, words, gb.placing(c, atoms), c.lang, None)
+    out = again.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
+    assert out["text"] == form["text"]
+    assert all(t.get("readings", {}).get("tiberian") != "x" for t in out["tokens"])
 
 
 HBO_UNITS = [

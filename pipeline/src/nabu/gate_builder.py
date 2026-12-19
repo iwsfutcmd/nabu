@@ -801,13 +801,20 @@ class Words:
             core[orth] = spelled
             if known:
                 # As the course writes it, in the case core spells it (a sentence's first word is
-                # capitalised by the sentence) and without a join its next word gave it there.
-                same = [
-                    t
-                    for t in known
-                    if (str(t["surface"])[:1] != str(t["surface"])[:1].lower())
-                    == (spelled[:1] != spelled[:1].lower())
-                ]
+                # capitalised by the sentence) and without a join its next word gave it there; never
+                # a token read in a context (hbo's pause: שְׁמֶךָ is not שִׁמְךָ), which core was
+                # not asked for, and first one written as core spells it (not with a mark the word
+                # before gave it: hbo's dagesh after מַה־).
+                same = sorted(
+                    (
+                        t
+                        for t in known
+                        if not t.get("context")
+                        and (str(t["surface"])[:1] != str(t["surface"])[:1].lower())
+                        == (spelled[:1] != spelled[:1].lower())
+                    ),
+                    key=lambda t: str(t["surface"]) != spelled,
+                )
                 if same:
                     t = copy.deepcopy(same[0])
                     _strip(t, trailing_joins(self.profiles[orth]))

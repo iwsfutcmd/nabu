@@ -662,6 +662,48 @@ sentences:
     en: |-
       I can't work, I('m| am) (sick|ill).
       I cannot work, I('m| am) (sick|ill).
+- id: s.health.34
+  node: apc.health.must
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: وين دواك؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: دواك, lexemes: [{lexeme: dawa, surface: دوا, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}]
+      reverse: وين دواك
+    apc-Latn/arabizi:
+      text: wen dawak?
+      tokens: [{surface: wen, lexeme: wen}, {surface: dawak, lexemes: [{lexeme: dawa, surface: dawa, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: k}]}]
+      reverse: (wen|wein|wayn) dawak
+  translations:
+    en: |-
+      Where's your medicine?
+      Where is your medicine?
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.health.35
+  node: apc.health.must
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: وين دواكي؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: دواكي, lexemes: [{lexeme: dawa, surface: دوا, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: كي}]}]
+      reverse: وين دواكي
+    apc-Latn/arabizi:
+      text: wen dawaki?
+      tokens: [{surface: wen, lexeme: wen}, {surface: dawaki, lexemes: [{lexeme: dawa, surface: dawa, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ki}]}]
+      reverse: (wen|wein|wayn) dawaki
+  translations:
+    en: |-
+      Where's your medicine?
+      Where is your medicine?
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.sick-day
   node: apc.health.story
