@@ -731,6 +731,7 @@ def compose_command(
             cli,
             lexical=compiled.course.lexicalSwaps,
             written=compiled.written,
+            pointed=compiled.pointed,
         )
     for line in format_report(made):
         typer.echo(line)

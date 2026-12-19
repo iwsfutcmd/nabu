@@ -60,6 +60,21 @@ def _authored_tokens(
     return out
 
 
+def _pinned(units: Sequence[Unit], orth: str) -> set[str]:
+    """The reading schemes every word of the course's sentences pins in `orth` (hbo's tiberian, from
+    the Codex): a word composed there needs each, else its sentence is not composed (a reading the
+    rules do not make is never guessed). Empty where some word goes without one."""
+    out: set[str] | None = None
+    for unit in units:
+        for s in unit.source.sentences:
+            form = s.forms.get(orth)
+            for t in form.tokens or [] if form is not None else []:
+                if tk.written(t):
+                    have = set((t.readings or {}).keys())
+                    out = have if out is None else out & have
+    return out or set()
+
+
 def _new_token(ctx: Ctx, orth: str, c: ComposedToken) -> SourceToken:
     """A source token for a word no sentence of the course writes, folded as an authored token is:
     its lexemes in the order it writes them, each with the piece core parts its surface into
@@ -197,6 +212,7 @@ def compose_into(
             forms=compiled.heads if orth == compiled.orthographies[0] else None,
             lexical=course.lexicalSwaps,
             written=compiled.written,
+            pointed=compiled.pointed,
         )
         for orth in orthographies
     }
@@ -214,6 +230,7 @@ def compose_into(
         for si, s in enumerate(unit.source.sentences)
     }
     authored = {orth: _authored_tokens(ctx, units, orth) for orth in orthographies}
+    pinned = {orth: _pinned(units, orth) for orth in orthographies}
     # Compiled as an authored form is, on a copy of what it records: its diagnostics say only
     # whether the composed form compiles, and nothing it observes reaches the course's.
     # Folded tokens are known by id() (`Ctx.merged`): the scratch keeps its own record, and every
@@ -259,6 +276,11 @@ def compose_into(
                     continue
                 new = changed[n]
                 same = authored[orth].get(lexeme_key(new.lexemes), {}).get(new.surface)
+                if same is None and not pinned[orth] <= set(new.readings):
+                    # A word the course never writes, with no reading the rules make for a scheme
+                    # every word of the course pins (hbo's tiberian): not composed.
+                    ok = False
+                    break
                 made = same if same is not None else _new_token(scratch, orth, new)
                 built_tokens.append(made)
                 tokens.append(made)

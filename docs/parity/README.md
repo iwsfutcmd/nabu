@@ -442,6 +442,52 @@ dual's taking the plural (`as`). The personal pronouns now store their person as
 - Give an attributive adjective bare in a vector (`tov>1:amod`): given `ms`, it clashes with a feminine noun's
   gender. Nouns whose plural is stored as two spellings (נָשִׁים) tie with spellings on; left out of the tables.
 
+**C, grc (#60, 2026-12-18).** composed no → yes, shipped 0 → 60; one general mechanism.
+- Greek's accents are sandhi: a final acute is grave before another word, an enclitic's accent is chosen by the word
+  before it, οὐ is οὐκ or οὐχ by the next word. The composer copied a word as the course most often writes it (ὁ πατὴρ.
+  before a full stop) or as core spells it alone (ὁ υἱός καὶ, οὐχ νύξ, νύξ ἐστίν): 350 would have shipped, many wrong.
+- A spell alternative may be `beside` (profile schema, codegen): chosen by the words beside it, not free. Where a
+  profile marks one, a changed word and each word beside it are written only as the course writes them side by side,
+  else the sentence is not composed (compose.py `beside_choice`, tests in tests/test_compose.py). grc marks grave,
+  accented, enclitic, ouk, ek, esti, elision and nu (REVIEW); no other profile marks any, so no other course moved.
+- What the check drops (350 → 84 composed; 60 ship, since a word the course never writes has no Attic reading:
+  #65's `_pinned`) waits for sandhi stated as data, which the gate builder needs too (#226): conditions on the
+  neighbour, so the composer can write a pair the course never wrote, and a `spell` for the attic layer.
+
+**C, hbo (#65, 2026-12-18).** composed no → yes, shipped 0 → 376 (107 subject swaps, 269 lexical); two general fixes,
+some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main, 41 and 47 on closed-first.
+- The composer spelled a changed word without its points (הטובה beside הָאִישׁ): core spelled the plain orthography. A
+  course that writes its marks in its text (no vocalization file, a vocalization layer that `spell`s: the compiler's
+  `pointed_layer`, now `Compiled.pointed`) has its changed words spelled in that layer (compose.py). `nabu compose`'s
+  "the course writes" lines went from 705 to 5.
+- The rules make no tiberian reading (no `latin` orthography spells one), so a word the course never writes would ship
+  with none. A composed word not written by the course now needs every scheme that all the course's words pin in that
+  orthography, else the sentence is not composed (compiler/composed.py `_pinned`). No other course moved (bar, chg,
+  fa, jv, lzh, mnc, tok, uz, yue shipped as recorded). What ships is the course's own words, readings and all.
+- Read the swaps by sentence: four subjects were found wrongly, a name in a construct or after אֶת taken as the verb's
+  subject (וַיִּשְׁמְעוּ אֶת־קוֹל יְהוָה, נִסָּה אֶת־אַבְרָהָם, בְּשֵׁם יְהוָה twice) since noun subjects are not found
+  (#249); they state `nmod`, `obj` and the noun subject now. וְאָנֹכִי בָא is a participle (it was qatal 3ms, which
+  the merge refused with אָנֹכִי). Twelve construct nouns whose form is the absolute (קוֹל יְהוָה, אֶרֶץ מִצְרַיִם, עֵד
+  שֶׁקֶר) did not list `cons`, so a swap put an absolute in (אֱלֹהִים שֶׁקֶר): they list it now.
+- Open: accept sets of composed sentences take only the text (and subject variants), never the plene or defective
+  spellings the authored `reverse` lists (אנכי|אנוכי); a copied word keeps the context it was written in (בָאת's
+  spirant after אַתְּ, a pausal form).
+
+**C, mr (#81, 2026-12-18).** composed no → yes, shipped 0 → 717; one general fix, five phrase lexemes, two issues.
+- Read by base lexeme (`uniq -c`, as fa's note says): काम, जेवण (with करणे), भूक, तहान (with लागणे) and पाऊस (with पडणे)
+  swapped into nonsense (*मला पोळी लागली आहे*, *आजोबा पडत आहे*). They are phrase lexemes now (ADR 0170: kam-kar,
+  jevan-kar, bhuk-lag, tahan-lag, paus-pad; REVIEW), both tokens naming the phrase, the noun keeping its case lexeme
+  and the verb its agreement; the nodes introduce the phrase (lag and pad live only in phrases now). The verb still
+  agrees with the noun: the phrase's word realises with the token's lexemes as any word does.
+- A phrase's token is first tried as the whole phrase spelled as one word of it, and that realisation carried no
+  `allomorphs`, so its atoms vanished from `nabu atoms` (mr's main R line 4 → 5). Core's whole-phrase realisation now
+  carries the atoms of its inflecting word (realise.ts `phraseOfParts`; two vectors in realise-mr.json); every other
+  course's parity record unchanged.
+- Left open: स्टेशनत, -त straight onto an invariable loanword (#306), and *तुम्ही तुला सांगाल*, a subject swap onto the
+  object's person in the other number, which the binding guard keys on person and number (#307: a proposal to key it
+  on person alone, which moves chg's vectors).
+- Walk: main 28 transform, 39 compose-gloss; closed-first 29, 103.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

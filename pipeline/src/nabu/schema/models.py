@@ -3969,6 +3969,12 @@ class SpellAlternative(BaseModel):
     )
     id: Annotated[str, Field(pattern="^[a-z0-9][a-z0-9-]*$")]
     to: str
+    beside: Annotated[
+        bool | None,
+        Field(
+            description="Chosen by the words beside it in a sentence (sandhi: grc's grave before another word), not free: the composer writes a word that takes or could take it only as the course writes it beside the same neighbour (ADR 0171)."
+        ),
+    ] = None
 
 
 class RestItem(BaseModel):
