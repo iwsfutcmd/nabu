@@ -325,7 +325,6 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
-
 **R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
 - The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
 - Some short atoms were no atoms: an invariable word (`requires: []`: आजारी, नको) was asked in its category's cells
@@ -571,6 +570,25 @@ golden, i-received, more-forms) had given the class-chosen cells their hosts.
   `measure` counts an allomorph as a target whenever its lexeme is introduced, even though the builder refuses every
   line that takes an atom no lesson writes (#359). The gate simulation passes on both tracks: the first gate is tried
   on day 10 (main) and day 22 (closed-first).
+
+**G, mr (#82, 2026-12-19).** gate sentences 0 → 475 (main, at least 320) and 0 → 497 (closed-first, at least 354),
+`llm:claude@mr-gates-v1`, REVIEW; `gate.missing` 0. It came after #228's second words (#350).
+- New hosts first: seven lexemes taught in one form and asked in another: अंडे, लोणी, पीठ, माळी, पाया, पळणे,
+  मांजर. 28 lesson lines carry them. Their clips and #350's were made on Kaggle.
+- The library's generator (`nabu/notes/mr/gates`: gen.py, the specs, select.py) frames subject, verb, object and
+  place. It wrote about 5,300 candidates. Some 180 lines by hand covered what `gate.missing` still listed: closed
+  lexemes, numbers, possessives, व्हा (ā + ā on होणे), पाया's y.
+- A pool that large is not kept. select.py runs the compiler's own matching over each target's slots (rarest
+  targets first, then earliest unit, then shortest sentence) and keeps one spare per target. `nabu gates unwrite`'s
+  function took out the other 4,630. Matching leaves some targets short where candidates are shared (jar … tar, a
+  closed lexeme beside a spelling atom). Each such target got three or four more lines.
+- Every vowel sign is a spelling atom, so every sentence holds six to twelve gated atoms. A gate waits until every
+  part of its sentence is known, and the abc script unit takes the first two weeks of the walk. By day 18 a main
+  learner knows only राहुल, सीमा, प्रिया, विद्यार्थी, मी, हा, तो, आहे and नाही. So 38 starters went on u01–u02 (22 on cf01–cf04) with
+  `--at node`, made of those words alone (हा राहुल नाही, मी प्रिया नाही). Main's first gate moved from day 55 to day 14.
+  Closed-first's is on day 59: its walk knows no open word by day 48, so no starter can open (#375).
+- Every bound lexeme's label already had its `gloss.abbr.*` message. `gate.circular` is 337 infos: nearly every
+  target's gates hold another's spelling atom, so those stand at ready.
 
 **G, sk (#87, 2026-12-19).** Gate sentences went from 0 to 1094 on main (minimum 748) and from 0 to 1002 on closed-first
 (minimum 770). They are drafted by `llm:claude@sk-gates-v1` and marked REVIEW. The generator, frames and specs are in

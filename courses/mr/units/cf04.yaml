@@ -219,3 +219,17 @@ sentences:
   translations:
     en: (These are|They are|They're) my brother's friends.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf04.17
+  node: mr.cf04.names
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हे राहुलचे घर आहे का?
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: राहुलचे, lexemes: [{lexeme: rahul,
+              surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhulce}}, {surface: घर, lexemes: [{lexeme: ghar,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}},
+        {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: हे राहुलचे घर आहे का?
+  translations:
+    en: Is this Rahul's house?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

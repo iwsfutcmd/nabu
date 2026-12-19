@@ -329,3 +329,319 @@ sentences:
   translations:
     en: Will you (|all )go tomorrow?
   provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cf08.21
+  node: mr.cf08.always
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही पुण्याला जाल.
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: जाल, lexemes: [{lexeme: ja, surface: जा, base: true}, {lexeme: fut}, {lexeme: 2pl, surface: ल}],
+          readings: {marathi-transcription: jāl}}]
+      reverse: |-
+        तुम्ही पुण्याला जाल.
+        पुण्याला जाल.
+  translations:
+    en: (You will go to Pune|You'll go to Pune).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.22
+  node: mr.cf08.always
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही शाळेतून आलात.
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: शाळेतून, lexemes: [{lexeme: shala, surface: शाळे, base: true},
+            {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: śāḷetūn}}, {surface: आलात, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: 2pl}], readings: {marathi-transcription: ālāt}}]
+      reverse: |-
+        तुम्ही शाळेतून आलात.
+        शाळेतून आलात.
+  translations:
+    en: You came from school.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.24
+  node: mr.cf08.always
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू पुण्याला जाशील.
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg},
+            {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: जाशील, lexemes: [{lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 2sg}], readings: {marathi-transcription: jāśīl}}]
+      reverse: |-
+        तू पुण्याला जाशील.
+        पुण्याला जाशील.
+  translations:
+    en: (You will go to Pune|You'll go to Pune).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.25
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझी बहीण पुण्याला गेली.
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: bahīṇ}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}},
+        {surface: गेली, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: gelī}}]
+      reverse: माझी बहीण पुण्याला गेली.
+  translations:
+    en: My sister went to Pune.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.26
+  node: mr.cf08.always
+  gate: true
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी शाळेतून आलो.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: शाळेतून, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg},
+            {lexeme: tun, surface: तून}], readings: {marathi-transcription: śāḷetūn}}, {surface: आलो, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: ālo}}]
+      reverse: |-
+        मी शाळेतून आलो.
+        शाळेतून आलो.
+  translations:
+    en: I came from school.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.27
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आम्ही शाळेतून येऊ.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: शाळेतून, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {
+              lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: śāḷetūn}}, {surface: येऊ, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: yeū}}]
+      reverse: |-
+        आम्ही शाळेतून येऊ.
+        शाळेतून येऊ.
+  translations:
+    en: (We will come from school|We'll come from school).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.28
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सीमा पुण्याला गेली.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: गेली, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {
+            marathi-transcription: gelī}}]
+      reverse: सीमा पुण्याला गेली.
+  translations:
+    en: Seema went to Pune.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.29
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: विद्यार्थी शाळेत गेले.
+      tokens: [{surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: vidyārthī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे,
+              base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: गेले, lexemes: [{lexeme: ja, surface: गे, base: true}, {lexeme: pst, surface: ल},
+            {lexeme: 3pl, surface: े}, {lexeme: m}], readings: {marathi-transcription: gele}}]
+      reverse: विद्यार्थी शाळेत गेले.
+  translations:
+    en: The students went to school.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.30
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आम्ही इथे आलो.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आलो,
+          lexemes: [{lexeme: ye, surface: आ, base: true}, {lexeme: pst, surface: ल}, {lexeme: 1pl, surface: ो}], readings: {marathi-transcription: ālo}}]
+      reverse: |-
+        आम्ही इथे आलो.
+        इथे आलो.
+  translations:
+    en: We came here.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.31
+  node: mr.cf08.always
+  gate: true
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी इथे आले.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आले,
+          lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: āle}}]
+      reverse: |-
+        मी इथे आले.
+        इथे आले.
+  translations:
+    en: I came here.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.32
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आम्ही मुंबईला जाऊ.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: जाऊ, lexemes: [{lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jāū}}]
+      reverse: |-
+        आम्ही मुंबईला जाऊ.
+        मुंबईला जाऊ.
+  translations:
+    en: (We will go to Mumbai|We'll go to Mumbai).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.34
+  node: mr.cf08.always
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही पुण्याला गेलात.
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: गेलात, lexemes: [{lexeme: ja, surface: गे, base: true}, {lexeme: pst, surface: ला}, {lexeme: 2pl,
+              surface: त}], readings: {marathi-transcription: gelāt}}]
+      reverse: |-
+        तुम्ही पुण्याला गेलात.
+        पुण्याला गेलात.
+  translations:
+    en: You went to Pune.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.35
+  node: mr.cf08.always
+  gate: true
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी पुण्याला गेले.
+      tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg},
+            {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: गेले, lexemes: [{lexeme: ja, surface: गे, base: true}, {lexeme: pst, surface: ल}, {lexeme: 1sg, surface: े},
+            {lexeme: f}], readings: {marathi-transcription: gele}}]
+      reverse: |-
+        मी पुण्याला गेले.
+        पुण्याला गेले.
+  translations:
+    en: I went to Pune.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.36
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझी मैत्रीण शाळेतून आली.
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: शाळेतून, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {
+            marathi-transcription: śāḷetūn}}, {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}}]
+      reverse: माझी मैत्रीण शाळेतून आली.
+  translations:
+    en: My friend came from school.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.37
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: शिक्षिका शाळेत गेली.
+      tokens: [{surface: शिक्षिका, lexemes: [{lexeme: shikshika, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣikā}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true},
+            {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: गेली, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {
+            marathi-transcription: gelī}}]
+      reverse: शिक्षिका शाळेत गेली.
+  translations:
+    en: The teacher went to school.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.39
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आज सीमा शाळेत नाही.
+      tokens: [{surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: शाळेत,
+          lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true},
+            {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
+      reverse: आज सीमा शाळेत नाही.
+  translations:
+    en: (Today Seema is not|Seema is not|Seema isn't|Today Seema isn't) at school(| today)
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.40
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आम्ही काल पुण्यात होतो.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: पुण्यात,
+          lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: puṇyāt}}, {surface: होतो, lexemes: [{lexeme: as, base: true},
+            {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: hoto}}]
+      reverse: |-
+        आम्ही काल पुण्यात होतो.
+        काल पुण्यात होतो.
+  translations:
+    en: We were in Pune yesterday
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.41
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल अजून शाळेत आहे.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: अजून, lexeme: ajun, readings: {marathi-transcription: ajūn}},
+        {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: राहुल अजून शाळेत आहे.
+  translations:
+    en: Rahul is still at school
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.42
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आम्ही अजून इथे आहोत.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: अजून, lexeme: ajun, readings: {marathi-transcription: ajūn}}, {
+          surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
+      reverse: |-
+        आम्ही अजून इथे आहोत.
+        अजून इथे आहोत.
+  translations:
+    en: (We are|We're) still here
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.43
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल नेहमी इथे येतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: नेहमी, lexeme: nehmi, readings: {marathi-transcription: nehmī}},
+        {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: yeto}}]
+      reverse: राहुल नेहमी इथे येतो.
+  translations:
+    en: Rahul always comes here
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.44
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आम्ही पुण्यापासून मुंबईपर्यंत गेलो.
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: पुण्यापासून, lexemes: [{lexeme: pune, base: true}, {lexeme: obl.sg},
+            {lexeme: pasun}], readings: {marathi-transcription: puṇyāpāsūn}}, {surface: मुंबईपर्यंत, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: paryant, surface: पर्यंत}],
+          readings: {marathi-transcription: muṁbaīparyaṁt}}, {surface: गेलो, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: gelo}}]
+      reverse: |-
+        आम्ही पुण्यापासून मुंबईपर्यंत गेलो.
+        पुण्यापासून मुंबईपर्यंत गेलो.
+  translations:
+    en: We went from Pune (to|as far as) Mumbai
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf08.45
+  node: mr.cf08.always
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: शाळा कधी आहे?
+      tokens: [{surface: शाळा, lexemes: [{lexeme: shala, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: शाळा कधी आहे?
+  translations:
+    en: When is school?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

@@ -289,6 +289,65 @@ sentences:
   provenance:
     author: llm:claude@hbo-second-words-v1
     status: draft
+- id: s.cv06.19
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָכְלָה׃
+      tokens: [{surface: אָכְלָה, lexemes: [{lexeme: akhal, surface: אָכְלָ, base: true}, {lexeme: qatal}, {lexeme: perf-3fs, surface: ה}], readings: {tiberian: ʾā́ḵlâ}}]
+      reverse: אכלה
+  translations:
+    en: She ate.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv06.20
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֹכְלָה׃
+      tokens: [{surface: אֹכְלָה, lexemes: [{lexeme: impf-1cs, surface: אֹ}, {lexeme: akhal, surface: כְלָ, base: true}, {lexeme: coh, surface: ה}], readings: {tiberian: ʾōḵəlâ}}]
+      reverse: אכלה
+  translations:
+    en: Let me eat.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv06.21
+  node: hbo.cv06.snake
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְאָכַלְתָּ׃
+      tokens: [{surface: וְאָכַלְתָּ, lexemes: [{lexeme: weqatal, surface: וְ}, {lexeme: akhal, surface: אָכַלְ, base: true}, {lexeme: perf-2ms, surface: תָּ}], readings: {tiberian: wəʾāḵaltā}}]
+      reverse: |-
+        ואכלת
+        ותאכל
+        ואתה תאכל
+  translations:
+    en: And you will eat.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv06.22
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִיא אִשַּׁת אָחִי׃
+      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אִשַּׁת, lexemes: [{lexeme: ishah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾiššaṯ}}, {surface: אָחִי,
+          lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
+      reverse: היא אשת אחי
+  translations:
+    en: She is my brother's wife.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
 stories:
 - id: hbo.story.cv06
   node: hbo.cv06.story

@@ -388,3 +388,51 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf03.24
+  node: es.cf03.with-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El café es para ella.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: ella, lexeme: ella}]
+      reverse: |-
+        El café es para ella
+        El café es para
+  translations:
+    en: The coffee is for her.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf03.25
+  node: es.cf03.with-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros tenemos una casa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem},
+            {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros tenemos una casa
+        tenemos una casa
+  translations:
+    en: We have a house.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf03.26
+  node: es.cf03.with-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él tiene un libro.
+      tokens: [{surface: Él, lexeme: él}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él tiene un libro
+        tiene un libro
+  translations:
+    en: He has a book.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft

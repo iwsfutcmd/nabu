@@ -364,3 +364,281 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf11.21
+  node: es.cf11.doing
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ojalá tú comieras arroz.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: comieras, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: ieras}]},
+        {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ojalá tú comieras arroz
+        Ojalá comieras arroz
+  translations:
+    en: I wish you ate rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.22
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá él coma arroz.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: coma, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: a}]}, {surface: arroz,
+          lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá él coma arroz
+  translations:
+    en: I hope he eats rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.23
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá ella comiera arroz.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: comiera, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb, surface: iera}]},
+        {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá ella comiera arroz
+  translations:
+    en: I wish she ate rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.24
+  node: es.cf11.doing
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ten el café.
+      tokens: [{surface: Ten, lexemes: [{lexeme: tener, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [
+            {lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: Ten el café
+  translations:
+    en: Here, take the coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.25
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella viaja mucho.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Ella viaja mucho
+        viaja mucho
+  translations:
+    en: She travels a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.26
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él viaja aunque no tiene dinero.
+      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: aunque, lexeme: aunque}, {surface: 'no',
+          lexeme: 'no'}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
+      reverse: Él viaja aunque no tiene dinero
+  translations:
+    en: He travels even though he (doesn't|does not) have money.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.27
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él viaja con su familia.
+      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: con, lexeme: con}, {surface: su,
+          lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él viaja con su familia
+        viaja con su familia
+  translations:
+    en: He('s traveling| is traveling| travels) with his family.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.28
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Cuando llueve, nosotros comemos en la casa.
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [
+            {lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [
+            {lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Cuando llueve, nosotros comemos en la casa
+        Cuando llueve, comemos en la casa
+  translations:
+    en: When it rains, we eat at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.29
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros hemos comido arroz.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: comido, lexemes: [{lexeme: comer, base: true}, {
+              lexeme: part}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros hemos comido arroz
+        hemos comido arroz
+  translations:
+    en: We('ve| have) eaten rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.30
+  node: es.cf11.doing
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú has estudiado mucho.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: has, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: estudiado, lexemes: [{lexeme: estudiar, surface: estudi, base: true},
+            {lexeme: part, surface: ado}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Tú has estudiado mucho
+        has estudiado mucho
+  translations:
+    en: You('ve| have) studied a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.31
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella viaja mañana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: mañana, lexeme: mañana}]
+      reverse: |-
+        Ella viaja mañana
+        viaja mañana
+  translations:
+    en: She('s traveling| is traveling| travels) tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.32
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él estudia porque quiere viajar.
+      tokens: [{surface: Él, lexeme: él}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: porque, lexeme: porque}, {surface: quiere, lexemes: [{lexeme: querer,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}]
+      reverse: Él estudia porque quiere viajar
+  translations:
+    en: He studies because he wants to travel.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.33
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella viaja pronto.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: pronto, lexeme: pronto}]
+      reverse: |-
+        Ella viaja pronto
+        viaja pronto
+  translations:
+    en: She('s traveling| is traveling| travels| will travel|'ll travel) soon.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.35
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Si él tiene dinero, él viaja.
+      tokens: [{surface: Si, lexeme: si}, {surface: él, lexeme: él}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{lexeme: dinero,
+              base: true}, {lexeme: sg}]}, {surface: él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+      reverse: Si él tiene dinero, él viaja
+  translations:
+    en: If he has money, he('ll travel| travels| will travel).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.36
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él viaja sin dinero.
+      tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: sin, lexeme: sin}, {surface: dinero,
+          lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él viaja sin dinero
+        viaja sin dinero
+  translations:
+    en: He travels without (money|any money).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.37
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá él esté en la casa.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: esté, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá él esté en la casa
+  translations:
+    en: I hope he('s| is) at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.38
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá ellos estén bien.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: estén, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 3pl}]}, {surface: bien, lexeme: bien}]
+      reverse: |-
+        Ojalá ellos estén bien
+        Ojalá estén bien
+  translations:
+    en: I hope they('re| are) (well|fine|okay).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf11.39
+  node: es.cf11.doing
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él habla mejor que ella.
+      tokens: [{surface: Él, lexeme: él}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: ella, lexeme: ella}]
+      reverse: Él habla mejor que ella
+  translations:
+    en: He speaks better than (she does|her|she).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
