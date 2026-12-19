@@ -291,3 +291,18 @@ sentences:
   translations:
     en: (Those are|They are|They're) books.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf01.20
+  node: mr.cf01.we-they
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आम्ही मित्र आहोत का?
+      tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}],
+          readings: {marathi-transcription: mitra}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}, {surface: का, lexeme: ka.q,
+          readings: {marathi-transcription: kā}}]
+      reverse: |-
+        आम्ही मित्र आहोत का?
+        मित्र आहोत का?
+  translations:
+    en: Are we friends?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

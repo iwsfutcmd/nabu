@@ -5,7 +5,7 @@
  */
 import type { TaggedText, Token } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
-import { courseHomophones, createGrader, gradeExercise, isCorrect, lessonNodes, otherSpellings, profileOf, seededRng, TEMPLATES, allSentences, type CourseView, type Exercise, type GapFill, type TemplateId } from "../src/lesson/index.ts";
+import { baseOf, courseHomophones, createGrader, gradeExercise, isCorrect, lessonNodes, lexemesById, otherSpellings, profileOf, seededRng, TEMPLATES, allSentences, type CourseView, type Exercise, type GapFill, type TemplateId } from "../src/lesson/index.ts";
 import { lessonCandidates } from "../src/lesson/candidates.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
@@ -81,5 +81,29 @@ describe("a spelling card where the word has one other spelling (ADR 0142 amendm
         for (const ex of candidates(course, template)) if ("options" in ex) expect(ex.options.length, ex.id).toBeGreaterThanOrEqual(3);
       }
     }
+  });
+});
+
+describe("names spell freely where the profile says so (a correspondence's freeIn: mr, PROPN)", () => {
+  const mr = loadCourse("mr");
+  const lexemes = lexemesById(mr);
+  const names = new Set(
+    allSentences(mr)
+      .flatMap((s) => s.forms[mr.orthography]?.text.tokens ?? [])
+      .filter((t) => lexemes.get(baseOf(t)?.lexeme ?? "")?.pos === "PROPN")
+      .map((t) => t.surface),
+  );
+
+  it("no spelling card asks a name, though common words are still asked", () => {
+    expect(names.has("अमित")).toBe(true);
+    const cards = spellingCards(mr);
+    expect(cards.length).toBeGreaterThan(0);
+    for (const ex of cards) expect(names.has(text(ex.options[ex.answer] as TaggedText)), ex.item).toBe(false);
+  });
+
+  it("a name typed with the other vowel length is right; a common word's is not", () => {
+    const grader = createGrader(mr);
+    expect(isCorrect(grader.grade(mr.orthography, "माझ्या मित्राचे नाव अमित आहे.", "माझ्या मित्राचे नाव अमीत आहे.").verdict)).toBe(true);
+    expect(isCorrect(grader.grade(mr.orthography, "हे पाणी आहे.", "हे पाणि आहे.").verdict)).toBe(false);
   });
 });
