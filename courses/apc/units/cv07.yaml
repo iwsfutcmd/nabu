@@ -33,6 +33,8 @@ nodes:
   - lexeme:shob
   - lexeme:kharif
   - lexeme:sokhn
+  - lexeme:kanoun-tene
+  - lexeme:kanoun-awwal
 - id: apc.cv07.village
   kind: lesson
   introduces:
@@ -41,6 +43,7 @@ nodes:
   - lexeme:nezel
   - lexeme:siyyara
   - lexeme:safar
+  - lexeme:tishrin-awwal
 - id: apc.cv07.story
   kind: story
 sentences:
@@ -474,6 +477,97 @@ sentences:
     en: She took an umbrella.
   provenance:
     author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv07.23
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: ضيعتي حلوة كتير.
+      tokens: [{surface: ضيعتي, lexemes: [{lexeme: day3a, surface: ضيعت, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo,
+              base: true, n: 3}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
+      reverse: ضيعتي حلوة كتير
+    apc-Latn/arabizi:
+      text: daye3ti 7elwe ktir.
+      tokens: [{surface: daye3ti, lexemes: [{lexeme: day3a, surface: daye3t, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo,
+              base: true, n: 3}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
+      reverse: (daye3ti|day3ti) 7elwe ktir
+  translations:
+    en: |-
+      My village is very pretty.
+      My village is really nice.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.cv07.24
+  node: apc.cv07.seasons
+  forms:
+    apc-Arab/standard:
+      text: بكانون التاني في تلج كتير.
+      tokens: [{surface: بكانون, lexemes: [{lexeme: b, surface: ب, n: 1, head: 2, rel: case}, {lexeme: kanoun-tene, surface: كانون, base: true, n: 2}]}, {surface: التاني, lexeme: kanoun-tene}, {surface: في,
+          lexeme: fi}, {surface: تلج, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}, {surface: كتير, lexeme: ktir}]
+      reverse: |-
+        بكانون التاني في (تلج|ثلج) كتير
+        في (تلج|ثلج) كتير بكانون التاني
+    apc-Latn/arabizi:
+      text: b kanoun el tene fi talj ktir.
+      tokens: [{surface: b, lexeme: b, n: 1, head: 2, rel: case}, {surface: kanoun, lexeme: kanoun-tene, n: 2}, {surface: el, lexeme: kanoun-tene}, {surface: tene, lexeme: kanoun-tene}, {surface: fi, lexeme: fi},
+        {surface: talj, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}]
+      reverse: |-
+        (b|bi) kanoun el tene fi talj ktir
+        fi talj ktir b kanoun el tene
+  translations:
+    en: |-
+      In January there's a lot of snow.
+      There's a lot of snow in January.
+      It snows a lot in January.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.cv07.25
+  node: apc.cv07.seasons
+  forms:
+    apc-Arab/standard:
+      text: بكانون الأوّل الطقس بارد.
+      tokens: [{surface: بكانون, lexemes: [{lexeme: b, surface: ب, n: 1, head: 2, rel: case}, {lexeme: kanoun-awwal, surface: كانون, base: true, n: 2}]}, {surface: الأوّل, lexeme: kanoun-awwal}, {surface: الطقس,
+          lexemes: [{lexeme: el, surface: ال}, {lexeme: ta2s, surface: طقس, base: true}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}]
+      reverse: |-
+        بكانون الأوّل الطقس بارد
+        الطقس بارد بكانون الأوّل
+    apc-Latn/arabizi:
+      text: b kanoun el awwal el ta2s bared.
+      tokens: [{surface: b, lexeme: b, n: 1, head: 2, rel: case}, {surface: kanoun, lexeme: kanoun-awwal, n: 2}, {surface: el, lexeme: kanoun-awwal}, {surface: awwal, lexeme: kanoun-awwal}, {surface: el,
+          lexeme: el}, {surface: ta2s, lexemes: [{lexeme: ta2s, base: true}, {lexeme: sg}]}, {surface: bared, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}]
+      reverse: |-
+        (b|bi) kanoun el awwal el ta2s bared
+        el ta2s bared b kanoun el awwal
+  translations:
+    en: |-
+      In December the weather is cold.
+      In December it's cold.
+      It's cold in December.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.cv07.26
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: تشرين الأوّل حلو بالضيعة.
+      tokens: [{surface: تشرين, lexeme: tishrin-awwal}, {surface: الأوّل, lexeme: tishrin-awwal, n: 2, head: 3, rel: nsubj}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: ms}]}, {
+          surface: بالضيعة, lexemes: [{lexeme: b, surface: ب, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: day3a, surface: ضيعة, base: true, n: 6}, {lexeme: sg}]}]
+      reverse: تشرين الأوّل حلو بالضيعة
+    apc-Latn/arabizi:
+      text: tishrin el awwal 7elo bel day3a.
+      tokens: [{surface: tishrin, lexeme: tishrin-awwal}, {surface: el, lexeme: tishrin-awwal}, {surface: awwal, lexeme: tishrin-awwal, n: 3, head: 4, rel: nsubj}, {surface: 7elo, lexemes: [{lexeme: 7elo,
+              base: true, n: 4}, {lexeme: ms}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true, n: 5, head: 7, rel: case}, {lexeme: el, surface: el, n: 6, head: 7, rel: det}]}, {surface: day3a,
+          lexemes: [{lexeme: day3a, base: true, n: 7}, {lexeme: sg}]}]
+      reverse: tishrin el awwal 7elo bel day3a
+  translations:
+    en: |-
+      October is (lovely|nice|beautiful) in the village.
+      October's (lovely|nice|beautiful) in the village.
+  provenance:
+    author: llm:claude@apc-247-v1
     status: draft
 stories:
 - id: apc.story.cv07

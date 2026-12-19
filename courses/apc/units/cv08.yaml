@@ -610,6 +610,44 @@ sentences:
   provenance:
     author: llm:claude@apc-atoms-v1
     status: draft
+- id: s.cv08.28
+  node: apc.cv08.doctor
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: هيدا دواك.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: دواك, lexemes: [{lexeme: dawa, surface: دوا, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}]
+      reverse: هيدا دواك
+    apc-Latn/arabizi:
+      text: hayda dawak.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: dawak, lexemes: [{lexeme: dawa, surface: dawa, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: k}]}]
+      reverse: hayda dawak
+  translations:
+    en: This is your medicine.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.cv08.29
+  node: apc.cv08.doctor
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: هيدا دواكي.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: دواكي, lexemes: [{lexeme: dawa, surface: دوا, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: كي}]}]
+      reverse: هيدا دواكي
+    apc-Latn/arabizi:
+      text: hayda dawaki.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: dawaki, lexemes: [{lexeme: dawa, surface: dawa, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ki}]}]
+      reverse: hayda dawaki
+  translations:
+    en: This is your medicine.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.cv08
   node: apc.cv08.story
