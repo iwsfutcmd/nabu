@@ -520,13 +520,42 @@ jobs:
   # The one check branch protection requires: green only when every job above is (or, on a prose-only pull
   # request, when `changes` is and the rest were skipped), so jobs can be renamed, sharded or added without
   # touching the repository's settings.
+  #
+  # A pull request's push cancels its running CI (concurrency, above), and a stack's merges push often. A run
+  # cancelled because a newer run of the same pull request started is superseded, not failed (#407): this job
+  # says so and passes, on a commit that is no longer the pull request's head. Only a newer run of this
+  # workflow for the same branch counts, so a run cancelled by hand with no newer one, or a job cancelled by
+  # its timeout in a run that went on, still fails: the newest run's own check is the one that gates a merge.
   ci-passed:
     name: CI passed
     if: always()
     needs: [changes, checks, bundles, fonts, unit, core, pipeline, deploy, api-postgres, visual, e2e]
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
     steps:
+      - name: Cancelled because a newer run of this pull request started? (#407)
+        id: superseded
+        # always(): in a cancelled run a step's implicit success() is false.
+        if: always() && github.event_name == 'pull_request' && contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          workflow=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .workflow_id)
+          newer=$(gh api -X GET "repos/$REPO/actions/workflows/$workflow/runs" \
+            -f branch="$HEAD_REF" -f event=pull_request -F per_page=50 \
+            --jq "[.workflow_runs[] | select(.id > $RUN_ID)] | length")
+          echo "newer runs: $newer"
+          if [ "$newer" -gt 0 ]; then
+            echo "::notice title=Superseded::A newer CI run of this pull request cancelled this one; its result is the one that counts."
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Every job succeeded (on a prose-only pull request, every job but `changes` is skipped)
+        if: always() && steps.superseded.outputs.superseded != 'true'
         env:
           FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
           SKIPPED: ${{ contains(needs.*.result, 'skipped') }}
