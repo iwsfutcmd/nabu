@@ -13,7 +13,7 @@ nodes:
 - {id: hbo.u09.go-and-see, kind: lesson, introduces: ['lexeme:shalom', 'lexeme:sfx-2mp', 'lexeme:shalach', 'lexeme:heshiv']}
 - {id: hbo.u09.he-came-to-shechem, kind: lesson, introduces: ['lexeme:bo', 'lexeme:hevron', 'lexeme:emeq', 'lexeme:shekhem', 'lexeme:dir']}
 - {id: hbo.u09.a-man-found-him, kind: lesson, introduces: ['lexeme:ish', 'lexeme:matsa', 'lexeme:taah', 'lexeme:shaal']}
-- {id: hbo.u09.what-are-you-seeking, kind: lesson, introduces: ['lexeme:biqqesh', 'lexeme:eifoh', 'lexeme:impf-2', 'lexeme:impv.long']}
+- {id: hbo.u09.what-are-you-seeking, kind: lesson, introduces: ['lexeme:biqqesh', 'lexeme:eifoh', 'lexeme:impf-2', 'lexeme:impv.long', 'lexeme:kesef', 'lexeme:mitsri']}
 - {id: hbo.u09.story, kind: story}
 sentences:
 - id: s.09.1
@@ -1138,6 +1138,31 @@ sentences:
     en: And they came.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.87
+  node: hbo.u09.what-are-you-seeking
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה כֶּסֶף׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: כֶּסֶף, lexemes: [{lexeme: kesef, base: true}, {lexeme: sg}], readings: {tiberian: késep̄}}]
+      reverse: הנה כסף
+  translations:
+    en: Here is silver.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.09.88
+  node: hbo.u09.what-are-you-seeking
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אִישׁ מִצְרִי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: מִצְרִי, lexemes: [
+            {lexeme: mitsri, base: true}, {lexeme: ms}], readings: {tiberian: miṣrî}}]
+      reverse: הנה איש מצרי
+  translations:
+    en: Here is an Egyptian man.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.seeking-my-brothers

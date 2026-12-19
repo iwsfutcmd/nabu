@@ -23,6 +23,18 @@ nodes:
   - lexeme:hotsi
   - lexeme:naal
   - lexeme:ruts
+  - lexeme:sus
+  - lexeme:kesef
+  - lexeme:lechem
+  - lexeme:devash
+  - lexeme:kerem
+  - lexeme:shevet
+  - lexeme:kad
+  - lexeme:nafal
+  - lexeme:hevi
+  - lexeme:banah
+  - lexeme:parats
+  - lexeme:liqrat
 - id: hbo.cv07.story
   kind: story
 sentences:
@@ -805,6 +817,168 @@ sentences:
     en: Return to me!
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv07.57
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה סוּס׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: סוּס, lexemes: [{lexeme: sus, base: true}, {lexeme: sg}], readings: {tiberian: sûs}}]
+      reverse: הנה סוס
+  translations:
+    en: Here is a horse.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.58
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין כֶּסֶף׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: כֶּסֶף, lexemes: [{lexeme: kesef, base: true}, {lexeme: sg}], readings: {tiberian: késep̄}}]
+      reverse: אין כסף
+  translations:
+    en: There is no silver.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.59
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין לֶחֶם׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: לֶחֶם, lexemes: [{lexeme: lechem, base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}]
+      reverse: אין לחם
+  translations:
+    en: There is no bread.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.60
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה דְּבַשׁ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: דְּבַשׁ, lexemes: [{lexeme: devash, base: true}, {lexeme: sg}], readings: {tiberian: dəḇaš}}]
+      reverse: הנה דבש
+  translations:
+    en: Here is honey.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.61
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה כֶּרֶם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: כֶּרֶם, lexemes: [{lexeme: kerem, base: true}, {lexeme: sg}], readings: {tiberian: kérem}}]
+      reverse: הנה כרם
+  translations:
+    en: Here is a vineyard.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.62
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה שֵׁבֶט׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: שֵׁבֶט, lexemes: [{lexeme: shevet, base: true}, {lexeme: sg}], readings: {tiberian: šḗḇeṭ}}]
+      reverse: הנה שבט
+  translations:
+    en: Here is a rod.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.63
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הַכַּד׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הַכַּד, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: kad, surface: כַּד, base: true}, {lexeme: sg}], readings: {
+            tiberian: hakkaḏ}}]
+      reverse: הנה הכד
+  translations:
+    en: Here is the jar.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.64
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּפֹּל הָאִישׁ׃
+      tokens: [{surface: וַיִּפֹּל, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: nafal, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyippōl}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: |-
+        ויפל האיש
+        האיש נפל
+  translations:
+    en: The man fell.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.65
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיָּבִאוּ לֶחֶם׃
+      tokens: [{surface: וַיָּבִאוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hevi, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyāḇíʾû}}, {surface: לֶחֶם, lexemes: [{lexeme: lechem,
+              base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}]
+      reverse: |-
+        ויבאו לחם
+        הביאו לחם
+        (הם|המה) הביאו לחם
+  translations:
+    en: They brought bread.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.66
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּבֶן בַּיִת׃
+      tokens: [{surface: וַיִּבֶן, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: banah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyíḇen}}, {surface: בַּיִת, lexemes: [{lexeme: bayit,
+              base: true}, {lexeme: sg}], readings: {tiberian: báyiṯ}}]
+      reverse: |-
+        ויבן בית
+        בנה בית
+        הוא בנה בית
+  translations:
+    en: He built a house.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.67
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא פָּרַץ׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: פָּרַץ, lexemes: [{lexeme: parats, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: pāraṣ}}]
+      reverse: |-
+        הוא פרץ
+        פרץ
+  translations:
+    en: He broke through.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv07.68
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיָּרָץ לִקְרָאתָהּ׃
+      tokens: [{surface: וַיָּרָץ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: ruts, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyā́roṣ}}, {surface: לִקְרָאתָהּ, lexemes: [{lexeme: le,
+              surface: לִ}, {lexeme: liqrat, surface: קְרָאתָ, base: true}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: liqrāʾṯāh}}]
+      reverse: |-
+        וירץ לקראתה
+        רץ לקראתה
+        הוא רץ לקראתה
+  translations:
+    en: He ran to meet her.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.cv07

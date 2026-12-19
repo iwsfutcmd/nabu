@@ -12,7 +12,7 @@ nodes:
 - {id: hbo.u07.here-i-am, kind: lesson, introduces: ['lexeme:hinneh', 'lexeme:ben']}
 - {id: hbo.u07.take-your-son, kind: lesson, introduces: ['lexeme:laqach', 'lexeme:na', 'lexeme:yahid', 'lexeme:ahav', 'lexeme:yitshaq']}
 - {id: hbo.u07.the-mountain, kind: lesson, introduces: ['lexeme:har', 'lexeme:sham', 'lexeme:olah', 'lexeme:heelah', 'lexeme:moriyyah']}
-- {id: hbo.u07.the-fire-and-the-wood, kind: lesson, introduces: ['lexeme:esh', 'lexeme:seh', 'lexeme:ayyeh', 'lexeme:shnayim', 'lexeme:yahdav']}
+- {id: hbo.u07.the-fire-and-the-wood, kind: lesson, introduces: ['lexeme:esh', 'lexeme:seh', 'lexeme:ayyeh', 'lexeme:shnayim', 'lexeme:yahdav', 'lexeme:ayil', 'lexeme:chamor']}
 - {id: hbo.u07.story, kind: story}
 sentences:
 - id: s.07.1
@@ -821,6 +821,30 @@ sentences:
     en: And she took.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.70
+  node: hbo.u07.the-fire-and-the-wood
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אַיִל׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אַיִל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg}], readings: {tiberian: ʾáyil}}]
+      reverse: הנה איל
+  translations:
+    en: Here is a ram.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.07.71
+  node: hbo.u07.the-fire-and-the-wood
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה חֲמוֹר׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: חֲמוֹר, lexemes: [{lexeme: chamor, base: true}, {lexeme: sg}], readings: {tiberian: ḥămôr}}]
+      reverse: הנה חמור
+  translations:
+    en: Here is a donkey.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.here-i-am

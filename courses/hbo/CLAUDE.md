@@ -49,6 +49,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - The gate builder writes hbo's words pointed and its reverse sets plain, sof pasuq at the end, maqaf after אֶת, אֶל, עַל,
   כָּל, מִן (the profile's `writing`); it pins no reading: fill them from nabu.audio.pointing and read each one's stress.
   Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
+  Second words of #357 (`llm:claude@hbo-second-words-v2`): new nouns taught bare (no article, prefix or plural) so
+  the gates have hosts for those atoms; keep them so in lessons.
 - Gate pools (#66): `llm:claude@hbo-gates-v1`, specs and generator in the library at nabu/notes/hbo/gates-v1/ (its README
   says how to rerun it). Closed-first's gates must differ from main's, because gate.seen looks across tracks. The
   reverse is the text's letters. A one-verb wayyiqtol line also takes (vav-)pronoun + qatal, and a weqatal line takes
