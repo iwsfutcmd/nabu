@@ -700,6 +700,111 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v2
     status: draft
+- id: s.18.54
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֵאַיִן הָאִישׁ׃
+      tokens: [{surface: מֵאַיִן, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ayin.whence, surface: אַיִן, base: true}], readings: {tiberian: mēʾáyin}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: מאין האיש
+  translations:
+    en: Where is the man from?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.18.55
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֵאַיִן בָּאָה׃
+      tokens: [{surface: מֵאַיִן, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ayin.whence, surface: אַיִן, base: true}], readings: {tiberian: mēʾáyin}}, {surface: בָּאָה, lexemes: [{lexeme: bo, surface: בָּאָ,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3fs, surface: ה}], readings: {tiberian: bā́ʾâ}}]
+      reverse: מאין באה
+  translations:
+    en: Where did she come from?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.18.56
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָפַל אַרְצָה׃
+      tokens: [{surface: נָפַל, lexemes: [{lexeme: nafal, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāp̄al}}, {surface: אַרְצָה, lexemes: [{lexeme: erets, surface: אַרְצָ,
+              base: true}, {lexeme: sg}, {lexeme: dir, surface: ה}], readings: {tiberian: ʾárṣâ}}]
+      reverse: |-
+        נפל ארצה
+        הוא נפל ארצה
+  translations:
+    en: He fell to the ground.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.18.57
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָפְלוּ אַרְצָה׃
+      tokens: [{surface: נָפְלוּ, lexemes: [{lexeme: nafal, surface: נָפְל, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {tiberian: nāp̄əlû}}, {surface: אַרְצָה, lexemes: [
+            {lexeme: erets, surface: אַרְצָ, base: true}, {lexeme: sg}, {lexeme: dir, surface: ה}], readings: {tiberian: ʾárṣâ}}]
+      reverse: |-
+        נפלו ארצה
+        הם נפלו ארצה
+  translations:
+    en: They fell to the ground.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.18.58
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ נָפָל׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: נָפָל, lexemes: [{lexeme: nafal,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāp̄āl}, context: pause}]
+      reverse: האיש נפל
+  translations:
+    en: The man fell.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.18.59
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: גַּם אֲנִי הָלַכְתִּי׃
+      tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: הָלַכְתִּי, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal},
+            {lexeme: perf-1cs}], readings: {tiberian: hāláḵtî}}]
+      reverse: |-
+        גם אני הלכתי
+        גם אנכי הלכתי
+        גם הלכתי
+  translations:
+    en: I too went.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.18.60
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנִי יֹשֵׁב שָׁם׃
+      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: יֹשֵׁב, lexemes: [{lexeme: yashav, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: yōšēḇ}}, {surface: שָׁם,
+          lexeme: sham, readings: {tiberian: šām}}]
+      reverse: אני ישב שם
+  translations:
+    en: I am sitting there.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.i-am-a-hebrew
   node: hbo.u18.story

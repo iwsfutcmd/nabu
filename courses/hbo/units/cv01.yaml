@@ -474,6 +474,34 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.cv01.31
+  node: hbo.cv01.children
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: עוֹד הָאִישׁ בַּשָּׂדֶה׃
+      tokens: [{surface: עוֹד, lexeme: od, readings: {tiberian: ʿôḏ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}},
+        {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: עוד האיש בשדה
+  translations:
+    en: The man is still in the field.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv01.32
+  node: hbo.cv01.children
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנְנִי בַּשָּׂדֶה׃
+      tokens: [{surface: הִנְנִי, lexemes: [{lexeme: hinneh, surface: הִנְ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinənî}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ},
+            {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: הנני בשדה
+  translations:
+    en: Here I am in the field.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.cv01
   node: hbo.cv01.story

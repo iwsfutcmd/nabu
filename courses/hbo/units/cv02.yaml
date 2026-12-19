@@ -1010,6 +1010,72 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.cv02.69
+  node: hbo.cv02.mountain-sea
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: עָלוּ הָהָרָה׃
+      tokens: [{surface: עָלוּ, lexemes: [{lexeme: alah, surface: עָל, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {tiberian: ʿālû}}, {surface: הָהָרָה, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: har, surface: הָרָ, base: true}, {lexeme: sg}, {lexeme: dir, surface: ה}], readings: {tiberian: hāhā́râ}}]
+      reverse: |-
+        עלו ההרה
+        הם עלו ההרה
+  translations:
+    en: They went up the mountain.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv02.70
+  node: hbo.cv02.mountain-sea
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹבָה הָאִשָּׁה בְּעֵינֵי הַמֶּלֶךְ׃
+      tokens: [{surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}, {surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה,
+              base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: בְּעֵינֵי, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du, surface: י},
+            {lexeme: cons}], readings: {tiberian: bəʿênê}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        טובה האשה בעיני המלך
+        האשה טובה בעיני המלך
+  translations:
+    en: The woman is good in the eyes of the king.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv02.71
+  node: hbo.cv02.mountain-sea
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַתִּי לָכֶם מַיִם׃
+      tokens: [{surface: נָתַתִּי, lexemes: [{lexeme: natan, surface: נָתַ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: nāṯáttî}}, {surface: לָכֶם, lexemes: [
+            {lexeme: le, surface: לָ, base: true}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: lāḵem}}, {surface: מַיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}], readings: {tiberian: máyim}}]
+      reverse: |-
+        נתתי לכם מים
+        (אני|אנכי) נתתי לכם מים
+  translations:
+    en: I gave you water.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv02.72
+  node: hbo.cv02.mountain-sea
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנְנִי בַּדֶּרֶךְ׃
+      tokens: [{surface: הִנְנִי, lexemes: [{lexeme: hinneh, surface: הִנְ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinənî}}, {surface: בַּדֶּרֶךְ, lexemes: [{lexeme: be, surface: בַּ},
+            {lexeme: ha, surface: ''}, {lexeme: derekh, surface: דֶּרֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: baddéreḵ}}]
+      reverse: הנני בדרך
+  translations:
+    en: Here I am on the road.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.cv02
   node: hbo.cv02.story
