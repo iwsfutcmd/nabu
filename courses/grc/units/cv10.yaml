@@ -16,6 +16,10 @@ nodes:
 - {id: grc.cv10.i-think, kind: lesson, introduces: ['lexeme:oiomai']}
 - {id: grc.cv10.just-as, kind: lesson, introduces: []}
 - {id: grc.cv10.up-and-down, kind: lesson, introduces: ['lexeme:hippokrates', 'lexeme:anabaino', 'lexeme:phylax', 'lexeme:geiton', 'lexeme:polites', 'lexeme:gramma']}
+- {id: grc.cv10.the-king, kind: lesson, introduces: ['lexeme:basileus', 'lexeme:pyr']}
+- {id: grc.cv10.golden, kind: lesson, introduces: ['lexeme:chrysous', 'lexeme:alethes', 'lexeme:adikos']}
+- {id: grc.cv10.i-received, kind: lesson, introduces: ['lexeme:dechomai']}
+- {id: grc.cv10.more-forms, kind: lesson, introduces: []}
 - {id: grc.cv10.story, kind: story}
 sentences:
 - id: s.cv10.1
@@ -831,6 +835,1011 @@ sentences:
     en: I (am writing|write) the names.
   provenance:
     author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.63
+  node: grc.cv10.the-king
+  forms:
+    grc-Grek/polytonic:
+      text: Ἀρταξέρξης βασιλεύς ἐστιν.
+      tokens: [{surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: βασιλεύς, lexemes: [{lexeme: basileus, base: true}, {lexeme: nom.sg}],
+          readings: {attic: βᾰσῐλεύς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        Ἀρταξέρξης βασιλεύς ἐστιν
+        βασιλεύς ἐστιν Ἀρταξέρξης
+        Ἀρταξέρξης ἐστὶ βασιλεύς
+  translations:
+    en: Artaxerxes is (the |)king.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.64
+  node: grc.cv10.the-king
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ βασιλεὺς σοφός ἐστιν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: βασιλεὺς, lexemes: [{lexeme: basileus, base: true}, {lexeme: nom.sg}],
+          readings: {attic: βᾰσῐλεὺς}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true},
+            {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ὁ βασιλεὺς σοφός ἐστιν
+        σοφός ἐστιν ὁ βασιλεύς
+        ὁ βασιλεύς ἐστι σοφός
+  translations:
+    en: The king is (wise|clever).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.65
+  node: grc.cv10.the-king
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρᾷς τὸ πῦρ;
+      tokens: [{surface: ὁρᾷς, lexemes: [{lexeme: horao, surface: ὁρ, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ᾷς}], readings: {attic: ὁρᾷς}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true},
+            {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: πῦρ, lexemes: [{lexeme: pyr, base: true}, {lexeme: dir.sg}], readings: {attic: πῦρ}}]
+      reverse: |-
+        ὁρᾷς τὸ πῦρ
+        τὸ πῦρ ὁρᾷς
+  translations:
+    en: Do you see the fire?
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.66
+  node: grc.cv10.the-king
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ πῦρ ἐν τῇ οἰκίᾳ ἐστίν.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: πῦρ, lexemes: [{lexeme: pyr, base: true}, {lexeme: dir.sg}], readings: {
+            attic: πῦρ}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: οἰκίᾳ, lexemes: [
+            {lexeme: oikia, base: true}, {lexeme: dat.sg}], readings: {attic: οἰκῐ́ᾳ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        τὸ πῦρ ἐν τῇ οἰκίᾳ ἐστίν
+        τὸ πῦρ ἐστιν ἐν τῇ οἰκίᾳ
+        ἐν τῇ οἰκίᾳ ἐστὶ τὸ πῦρ
+  translations:
+    en: The fire is in the house.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.67
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀλεκτρυὼν χρυσοῦς ἐστιν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀλεκτρυὼν, lexemes: [{lexeme: alektryon, base: true}, {lexeme: nom.sg}],
+          readings: {attic: ᾰ̓λεκτρῠὼν}}, {surface: χρυσοῦς, lexemes: [{lexeme: chrysous, surface: χρυσ, base: true}, {lexeme: masc}, {lexeme: nom.sg, surface: οῦς}], readings: {attic: χρῡσοῦς}}, {surface: ἐστιν,
+          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ὁ ἀλεκτρυὼν χρυσοῦς ἐστιν
+        χρυσοῦς ἐστιν ὁ ἀλεκτρυών
+        ὁ ἀλεκτρυών ἐστι χρυσοῦς
+  translations:
+    en: The (rooster|cock) is (golden|made of gold|of gold).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.68
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: τὰ γράμματα χρυσᾶ ἐστιν.
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: γράμματα, lexemes: [{lexeme: gramma, surface: γράμματ, base: true},
+            {lexeme: dir.pl, surface: α}], readings: {attic: γρᾰ́μμᾰτᾰ}}, {surface: χρυσᾶ, lexemes: [{lexeme: chrysous, surface: χρυσ, base: true}, {lexeme: neut}, {lexeme: dir.pl, surface: ᾶ}], readings: {
+            attic: χρῡσᾶ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        τὰ γράμματα χρυσᾶ ἐστιν
+        χρυσᾶ ἐστι τὰ γράμματα
+        τὰ γράμματά ἐστι χρυσᾶ
+  translations:
+    en: The letters are (golden|made of gold|of gold).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.69
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ βασιλεὺς ἐν τῇ χρυσῇ οἰκίᾳ ἐστίν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: βασιλεὺς, lexemes: [{lexeme: basileus, base: true}, {lexeme: nom.sg}],
+          readings: {attic: βᾰσῐλεὺς}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: χρυσῇ,
+          lexemes: [{lexeme: chrysous, surface: χρυσ, base: true}, {lexeme: fem}, {lexeme: dat.sg, surface: ῇ}], readings: {attic: χρῡσῇ}}, {surface: οἰκίᾳ, lexemes: [{lexeme: oikia, base: true}, {lexeme: dat.sg}],
+          readings: {attic: οἰκῐ́ᾳ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        ὁ βασιλεὺς ἐν τῇ χρυσῇ οἰκίᾳ ἐστίν
+        ὁ βασιλεύς ἐστιν ἐν τῇ χρυσῇ οἰκίᾳ
+        ἐν τῇ χρυσῇ οἰκίᾳ ἐστὶν ὁ βασιλεύς
+  translations:
+    en: The king is in the (golden house|house of gold).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.70
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ θεοὶ χρυσοῖ εἰσιν.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: θεοὶ, lexemes: [{lexeme: theos, surface: θε, base: true}, {lexeme: nom.pl,
+              surface: οὶ}], readings: {attic: θεοὶ}}, {surface: χρυσοῖ, lexemes: [{lexeme: chrysous, surface: χρυσ, base: true}, {lexeme: masc}, {lexeme: nom.pl, surface: οῖ}], readings: {attic: χρῡσοῖ}},
+        {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        οἱ θεοὶ χρυσοῖ εἰσιν
+        χρυσοῖ εἰσιν οἱ θεοί
+        οἱ θεοί εἰσι χρυσοῖ
+  translations:
+    en: The gods are (golden|made of gold|of gold).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.71
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: αἱ οἰκίαι διπλαῖ εἰσιν.
+      tokens: [{surface: αἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.pl}], readings: {attic: αἱ}}, {surface: οἰκίαι, lexemes: [{lexeme: oikia, surface: οἰκί, base: true}, {lexeme: nom.pl,
+              surface: αι}], readings: {attic: οἰκῐ́αι}}, {surface: διπλαῖ, lexemes: [{lexeme: diplous, surface: διπλ, base: true}, {lexeme: fem}, {lexeme: nom.pl, surface: αῖ}], readings: {attic: δῐπλαῖ}},
+        {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        αἱ οἰκίαι διπλαῖ εἰσιν
+        διπλαῖ εἰσιν αἱ οἰκίαι
+        αἱ οἰκίαι εἰσὶ διπλαῖ
+  translations:
+    en: The houses (are double|have two floors|are on two floors).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.72
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: ταῦτα ἀληθῆ ἐστιν.
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: ἀληθῆ, lexemes: [{lexeme: alethes, surface: ἀληθ, base: true},
+            {lexeme: neut}, {lexeme: dir.pl, surface: ῆ}], readings: {attic: ᾰ̓ληθῆ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ταῦτα ἀληθῆ ἐστιν
+        ἀληθῆ ἐστι ταῦτα
+        ταῦτά ἐστιν ἀληθῆ
+  translations:
+    en: (These|Those) things are true.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.73
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: τοῦτο ἀληθές ἐστιν.
+      tokens: [{surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}, {surface: ἀληθές, lexemes: [{lexeme: alethes, surface: ἀληθ, base: true},
+            {lexeme: neut}, {lexeme: dir.sg, surface: ές}], readings: {attic: ᾰ̓ληθές}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        τοῦτο ἀληθές ἐστιν
+        ἀληθές ἐστι τοῦτο
+        τοῦτό ἐστιν ἀληθές
+  translations:
+    en: (This|That) is true.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.74
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ πολῖται ἀληθεῖς εἰσιν.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: πολῖται, lexemes: [{lexeme: polites, surface: πολῖτ, base: true}, {
+              lexeme: nom.pl, surface: αι}], readings: {attic: πολῖται}}, {surface: ἀληθεῖς, lexemes: [{lexeme: alethes, surface: ἀληθ, base: true}, {lexeme: masc}, {lexeme: nom.pl, surface: εῖς}], readings: {
+            attic: ᾰ̓ληθεῖς}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        οἱ πολῖται ἀληθεῖς εἰσιν
+        ἀληθεῖς εἰσιν οἱ πολῖται
+        οἱ πολῖταί εἰσιν ἀληθεῖς
+  translations:
+    en: The citizens are (truthful|honest).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.75
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: λέγω τῷ οἰκογενεῖ.
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: dat.sg}],
+          readings: {attic: τῷ}}, {surface: οἰκογενεῖ, lexemes: [{lexeme: oikogenes, surface: οἰκογεν, base: true}, {lexeme: masc}, {lexeme: dat.sg, surface: εῖ}], readings: {attic: οἰκογενεῖ}}]
+      reverse: |-
+        λέγω τῷ οἰκογενεῖ
+        τῷ οἰκογενεῖ λέγω
+  translations:
+    en: I am (speaking|talking) to the (slave|boy) born in the house.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.76
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀνὴρ ἄδικός ἐστιν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀνὴρ, lexemes: [{lexeme: aner, base: true}, {lexeme: nom.sg}], readings: {
+            attic: ᾰ̓νὴρ}}, {surface: ἄδικός, lexemes: [{lexeme: adikos, surface: ἄδικ, base: true}, {lexeme: masc}, {lexeme: nom.sg, surface: ός}], readings: {attic: ᾰ̓́δῐκός}}, {surface: ἐστιν, lexemes: [
+            {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ὁ ἀνὴρ ἄδικός ἐστιν
+        ἄδικός ἐστιν ὁ ἀνήρ
+        ὁ ἀνήρ ἐστιν ἄδικος
+  translations:
+    en: The man is unjust.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.77
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: οὐκ ἄδικοί ἐσμεν.
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἄδικοί, lexemes: [{lexeme: adikos, surface: ἄδικ, base: true}, {lexeme: masc}, {lexeme: nom.pl, surface: οί}], readings: {attic: ᾰ̓́δῐκοί}},
+        {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      reverse: |-
+        οὐκ ἄδικοί ἐσμεν
+        οὐκ ἐσμὲν ἄδικοι
+  translations:
+    en: We are not unjust.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.78
+  node: grc.cv10.golden
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀνὴρ ἀδικώτερός ἐστι τοῦ φίλου.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀνὴρ, lexemes: [{lexeme: aner, base: true}, {lexeme: nom.sg}], readings: {
+            attic: ᾰ̓νὴρ}}, {surface: ἀδικώτερός, lexemes: [{lexeme: adikos, surface: ἀδικ, base: true}, {lexeme: cmp, surface: ώτερ}, {lexeme: masc}, {lexeme: nom.sg, surface: ός}], readings: {attic: ᾰ̓δῐκώτερός}},
+        {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: gen.sg}],
+          readings: {attic: τοῦ}}, {surface: φίλου, lexemes: [{lexeme: philos, surface: φίλ, base: true}, {lexeme: gen.sg, surface: ου}], readings: {attic: φῐ́λου}}]
+      reverse: |-
+        ὁ ἀνὴρ ἀδικώτερός ἐστι τοῦ φίλου
+        ὁ ἀνήρ ἐστιν ἀδικώτερος τοῦ φίλου
+  translations:
+    en: The man is more unjust than (the|his) friend.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.79
+  node: grc.cv10.i-received
+  forms:
+    grc-Grek/polytonic:
+      text: ἐδεξάμην τὸ γράμμα.
+      tokens: [{surface: ἐδεξάμην, lexemes: [{lexeme: dechomai, surface: ἐδε, base: true}, {lexeme: aor, surface: ξ}, {lexeme: 1sg, surface: άμην}], readings: {attic: ἐδεξᾰ́μην}}, {surface: τὸ, lexemes: [
+            {lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: γράμμα, lexemes: [{lexeme: gramma, base: true}, {lexeme: dir.sg}], readings: {attic: γρᾰ́μμᾰ}}]
+      reverse: |-
+        ἐδεξάμην τὸ γράμμα
+        τὸ γράμμα ἐδεξάμην
+  translations:
+    en: I received the (letter|writing).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.80
+  node: grc.cv10.i-received
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ἐδέξω αὐτόν;
+      tokens: [{surface: ἐδέξω, lexemes: [{lexeme: dechomai, surface: ἐδέ, base: true}, {lexeme: aor, surface: ξ}, {lexeme: 2sg, surface: ω}], readings: {attic: ἐδέξω}}, {surface: αὐτόν, lexemes: [{lexeme: autos,
+              surface: αὐτ, base: true}, {lexeme: masc}, {lexeme: acc.sg, surface: όν}], readings: {attic: αὐτόν}}]
+      reverse: ἐδέξω αὐτόν
+  translations:
+    en: Did you (welcome|receive) him?
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.81
+  node: grc.cv10.i-received
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ βασιλεὺς ἐδέξατο τοὺς στρατιώτας.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: βασιλεὺς, lexemes: [{lexeme: basileus, base: true}, {lexeme: nom.sg}],
+          readings: {attic: βᾰσῐλεὺς}}, {surface: ἐδέξατο, lexemes: [{lexeme: dechomai, surface: ἐδέ, base: true}, {lexeme: aor, surface: ξ}, {lexeme: 3sg, surface: ατο}], readings: {attic: ἐδέξᾰτο}}, {
+          surface: τοὺς, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: acc.pl}], readings: {attic: τοὺς}}, {surface: στρατιώτας, lexemes: [{lexeme: stratiotes, surface: στρατιώτ, base: true},
+            {lexeme: acc.pl, surface: ας}], readings: {attic: στρᾰτῐώτᾱς}}]
+      reverse: |-
+        ὁ βασιλεὺς ἐδέξατο τοὺς στρατιώτας
+        ὁ βασιλεὺς τοὺς στρατιώτας ἐδέξατο
+        ἐδέξατο ὁ βασιλεὺς τοὺς στρατιώτας
+  translations:
+    en: The king (received|welcomed) the soldiers.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.82
+  node: grc.cv10.i-received
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ πολῖται ἐδέξαντο τὸν βασιλέα.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: πολῖται, lexemes: [{lexeme: polites, surface: πολῖτ, base: true}, {
+              lexeme: nom.pl, surface: αι}], readings: {attic: πολῖται}}, {surface: ἐδέξαντο, lexemes: [{lexeme: dechomai, surface: ἐδέ, base: true}, {lexeme: aor, surface: ξ}, {lexeme: 3pl, surface: αντο}],
+          readings: {attic: ἐδέξᾰντο}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: βασιλέα, lexemes: [{lexeme: basileus, base: true},
+            {lexeme: acc.sg}], readings: {attic: βᾰσῐλέᾱ}}]
+      reverse: |-
+        οἱ πολῖται ἐδέξαντο τὸν βασιλέα
+        οἱ πολῖται τὸν βασιλέα ἐδέξαντο
+  translations:
+    en: The citizens (received|welcomed) the king.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.83
+  node: grc.cv10.i-received
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῷ ἄστει διῃτησάμεθα.
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: ἄστει, lexemes: [
+            {lexeme: astu, base: true}, {lexeme: dat.sg}], readings: {attic: ᾰ̓́στει}}, {surface: διῃτησάμεθα, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: aor}, {lexeme: 1pl}], readings: {attic: δῐῃτησᾰ́μεθᾰ}}]
+      reverse: |-
+        ἐν τῷ ἄστει διῃτησάμεθα
+        διῃτησάμεθα ἐν τῷ ἄστει
+  translations:
+    en: We lived in the (town|city).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.84
+  node: grc.cv10.i-received
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύει ἡμᾶς δέξασθαι τὸν φίλον.
+      tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ἡμᾶς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: acc}],
+          readings: {attic: ἡμᾶς}}, {surface: δέξασθαι, lexemes: [{lexeme: dechomai, surface: δέ, base: true}, {lexeme: aor.stem, surface: ξ}, {lexeme: inf, surface: ασθαι}], readings: {attic: δέξᾰσθαι}},
+        {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: φίλον, lexemes: [{lexeme: philos, base: true}, {lexeme: acc.sg}], readings: {
+            attic: φῐ́λον}}]
+      reverse: |-
+        κελεύει ἡμᾶς δέξασθαι τὸν φίλον
+        κελεύει ἡμᾶς τὸν φίλον δέξασθαι
+  translations:
+    en: (He|She) tells us to (welcome|receive) the friend.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.85
+  node: grc.cv10.i-received
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: δέξαι τὸ γράμμα.
+      tokens: [{surface: δέξαι, lexemes: [{lexeme: dechomai, surface: δέ, base: true}, {lexeme: aor.stem, surface: ξ}, {lexeme: imp.2sg, surface: αι}], readings: {attic: δέξαι}}, {surface: τὸ, lexemes: [
+            {lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: γράμμα, lexemes: [{lexeme: gramma, base: true}, {lexeme: dir.sg}], readings: {attic: γρᾰ́μμᾰ}}]
+      reverse: |-
+        δέξαι τὸ γράμμα
+        τὸ γράμμα δέξαι
+  translations:
+    en: (Take|Receive|Accept) the letter!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.86
+  node: grc.cv10.i-received
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: δέξασθε τὸν φίλον.
+      tokens: [{surface: δέξασθε, lexemes: [{lexeme: dechomai, surface: δέ, base: true}, {lexeme: aor.stem, surface: ξ}, {lexeme: imp.2pl, surface: ασθε}], readings: {attic: δέξᾰσθε}}, {surface: τὸν, lexemes: [
+            {lexeme: ho, base: true}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: φίλον, lexemes: [{lexeme: philos, base: true}, {lexeme: acc.sg}], readings: {attic: φῐ́λον}}]
+      reverse: |-
+        δέξασθε τὸν φίλον
+        τὸν φίλον δέξασθε
+  translations:
+    en: (Welcome|Receive) the friend!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.87
+  node: grc.cv10.i-received
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ θεὸς ἐν τῷ χρυσῷ οἰκιδίῳ ἐστίν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: θεὸς, lexemes: [{lexeme: theos, surface: θε, base: true}, {lexeme: nom.sg,
+              surface: ὸς}], readings: {attic: θεὸς}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.sg}], readings: {
+            attic: τῷ}}, {surface: χρυσῷ, lexemes: [{lexeme: chrysous, surface: χρυσ, base: true}, {lexeme: neut}, {lexeme: dat.sg, surface: ῷ}], readings: {attic: χρῡσῷ}}, {surface: οἰκιδίῳ, lexemes: [
+            {lexeme: oikidion, surface: οἰκιδί, base: true}, {lexeme: dat.sg, surface: ῳ}], readings: {attic: οἰκῐδῐ́ῳ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}],
+          readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        ὁ θεὸς ἐν τῷ χρυσῷ οἰκιδίῳ ἐστίν
+        ὁ θεός ἐστιν ἐν τῷ χρυσῷ οἰκιδίῳ
+  translations:
+    en: The god is in the (golden little house|little house of gold).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.88
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: χθὲς εἰς Πειραιᾶ κατέβημεν.
+      tokens: [{surface: χθὲς, lexeme: chthes, readings: {attic: χθὲς}}, {surface: εἰς, lexeme: eis, readings: {attic: εἰς}}, {surface: Πειραιᾶ, lexemes: [{lexeme: peiraieus, base: true}, {lexeme: acc.sg}],
+          readings: {attic: Πειραιᾶ}}, {surface: κατέβημεν, lexemes: [{lexeme: katabaino, surface: κατ, base: true}, {lexeme: aor, surface: έβη}, {lexeme: 1pl, surface: μεν}], readings: {attic: κᾰτέβημεν}}]
+      reverse: |-
+        χθὲς εἰς Πειραιᾶ κατέβημεν
+        κατέβημεν χθὲς εἰς Πειραιᾶ
+        εἰς Πειραιᾶ κατέβημεν χθές
+  translations:
+    en: Yesterday we went down to the Piraeus.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.89
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ἐπὶ τὸ ὄρος ἀνέβης;
+      tokens: [{surface: ἐπὶ, lexeme: epi, readings: {attic: ἐπῐ̀}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [
+            {lexeme: oros, base: true}, {lexeme: dir.sg}], readings: {attic: ὄρος}}, {surface: ἀνέβης, lexemes: [{lexeme: anabaino, surface: ἀν, base: true}, {lexeme: aor, surface: έβη}, {lexeme: 2sg, surface: ς}],
+          readings: {attic: ᾰ̓νέβης}}]
+      reverse: |-
+        ἐπὶ τὸ ὄρος ἀνέβης
+        ἀνέβης ἐπὶ τὸ ὄρος
+  translations:
+    en: Did you go up (the|onto the) mountain?
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.90
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ Ἱπποκράτης ἐπὶ τὸ ὄρος ἀνέβη.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Ἱπποκράτης, lexemes: [{lexeme: hippokrates, surface: Ἱπποκράτ, base: true},
+            {lexeme: nom.sg, surface: ης}], readings: {attic: Ῐ̔πποκρᾰ́της}}, {surface: ἐπὶ, lexeme: epi, readings: {attic: ἐπῐ̀}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}],
+          readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true}, {lexeme: dir.sg}], readings: {attic: ὄρος}}, {surface: ἀνέβη, lexemes: [{lexeme: anabaino, base: true}, {lexeme: aor},
+            {lexeme: 3sg}], readings: {attic: ᾰ̓νέβη}}]
+      reverse: |-
+        ὁ Ἱπποκράτης ἐπὶ τὸ ὄρος ἀνέβη
+        ὁ Ἱπποκράτης ἀνέβη ἐπὶ τὸ ὄρος
+  translations:
+    en: Hippocrates went up (the|onto the) mountain.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.91
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ στρατιῶται ἐπὶ τὸ ὄρος ἀνέβησαν.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: στρατιῶται, lexemes: [{lexeme: stratiotes, base: true}, {lexeme: nom.pl}],
+          readings: {attic: στρᾰτῐῶται}}, {surface: ἐπὶ, lexeme: epi, readings: {attic: ἐπῐ̀}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}},
+        {surface: ὄρος, lexemes: [{lexeme: oros, base: true}, {lexeme: dir.sg}], readings: {attic: ὄρος}}, {surface: ἀνέβησαν, lexemes: [{lexeme: anabaino, surface: ἀν, base: true}, {lexeme: aor, surface: έβη},
+            {lexeme: 3pl, surface: σαν}], readings: {attic: ᾰ̓νέβησᾰν}}]
+      reverse: |-
+        οἱ στρατιῶται ἐπὶ τὸ ὄρος ἀνέβησαν
+        οἱ στρατιῶται ἀνέβησαν ἐπὶ τὸ ὄρος
+  translations:
+    en: The soldiers went up (the|onto the) mountain.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.92
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ἀνάβηθι, ὦ Ἱππόκρατες.
+      tokens: [{surface: ἀνάβηθι, lexemes: [{lexeme: anabaino, surface: ἀνάβη, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg, surface: θι}], readings: {attic: ᾰ̓νᾰ́βηθῐ}}, {surface: ὦ, lexeme: o, readings: {
+            attic: ὦ}}, {surface: Ἱππόκρατες, lexemes: [{lexeme: hippokrates, surface: Ἱππόκρατ, base: true}, {lexeme: voc.sg, surface: ες}], readings: {attic: Ῐ̔ππόκρᾰτες}}]
+      reverse: |-
+        ἀνάβηθι, ὦ Ἱππόκρατες
+        ὦ Ἱππόκρατες, ἀνάβηθι
+  translations:
+    en: Go up, Hippocrates!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.93
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: ἀνάβητε ἐπὶ τὸ ὄρος.
+      tokens: [{surface: ἀνάβητε, lexemes: [{lexeme: anabaino, surface: ἀνάβη, base: true}, {lexeme: aor.stem}, {lexeme: imp.2pl, surface: τε}], readings: {attic: ᾰ̓νᾰ́βητε}}, {surface: ἐπὶ, lexeme: epi,
+          readings: {attic: ἐπῐ̀}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true}, {lexeme: dir.sg}],
+          readings: {attic: ὄρος}}]
+      reverse: |-
+        ἀνάβητε ἐπὶ τὸ ὄρος
+        ἐπὶ τὸ ὄρος ἀνάβητε
+  translations:
+    en: Go up (the|onto the) mountain!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.94
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύει ἡμᾶς ἀναβῆναι.
+      tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ἡμᾶς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: acc}],
+          readings: {attic: ἡμᾶς}}, {surface: ἀναβῆναι, lexemes: [{lexeme: anabaino, surface: ἀναβῆ, base: true}, {lexeme: aor.stem}, {lexeme: inf, surface: ναι}], readings: {attic: ᾰ̓νᾰβῆναι}}]
+      reverse: |-
+        κελεύει ἡμᾶς ἀναβῆναι
+        ἡμᾶς κελεύει ἀναβῆναι
+  translations:
+    en: (He|She) tells us to go up.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.95
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: εἰς τὴν ἀγορὰν πορευόμεθα.
+      tokens: [{surface: εἰς, lexeme: eis, readings: {attic: εἰς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [
+            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορευόμεθα, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: πορευόμεθᾰ}}]
+      reverse: |-
+        εἰς τὴν ἀγορὰν πορευόμεθα
+        πορευόμεθα εἰς τὴν ἀγοράν
+  translations:
+    en: We are going to the (agora|market place|marketplace).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.96
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ταῦτα ἔλεγον.
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: ἔλεγον, lexemes: [{lexeme: lego, surface: ἔλεγ, base: true},
+            {lexeme: impf}, {lexeme: 1sg, surface: ον}], readings: {attic: ἔλεγον}}]
+      reverse: |-
+        ταῦτα ἔλεγον
+        ἔλεγον ταῦτα
+  translations:
+    en: I was saying (this|these things).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.97
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: τί ἔλεγες;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: ἔλεγες, lexemes: [{lexeme: lego, surface: ἔλεγ, base: true}, {lexeme: impf},
+            {lexeme: 2sg, surface: ες}], readings: {attic: ἔλεγες}}]
+      reverse: τί ἔλεγες
+  translations:
+    en: What were you saying?
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.98
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ποῖ ἐπορεύου;
+      tokens: [{surface: ποῖ, lexeme: poi, readings: {attic: ποῖ}}, {surface: ἐπορεύου, lexemes: [{lexeme: poreuomai, surface: ἐπορεύ, base: true}, {lexeme: impf}, {lexeme: 2sg, surface: ου}], readings: {
+            attic: ἐπορεύου}}]
+      reverse: ποῖ ἐπορεύου
+  translations:
+    en: Where were you going?
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.99
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ἤκουσας;
+      tokens: [{surface: ἤκουσας, lexemes: [{lexeme: akouo, surface: ἤκου, base: true}, {lexeme: aor, surface: σ}, {lexeme: 2sg, surface: ας}], readings: {attic: ἤκουσᾰς}}]
+      reverse: ἤκουσας
+  translations:
+    en: Did you hear (it|that|)?
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.100
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ γείτονες ἤκουσαν.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: γείτονες, lexemes: [{lexeme: geiton, surface: γείτον, base: true}, {
+              lexeme: nom.pl, surface: ες}], readings: {attic: γείτονες}}, {surface: ἤκουσαν, lexemes: [{lexeme: akouo, surface: ἤκου, base: true}, {lexeme: aor, surface: σ}, {lexeme: 3pl, surface: αν}],
+          readings: {attic: ἤκουσᾰν}}]
+      reverse: |-
+        οἱ γείτονες ἤκουσαν
+        ἤκουσαν οἱ γείτονες
+  translations:
+    en: The neighbours heard (it|that).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.101
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ στρατιῶται ἐπὶ τὴν θάλατταν ἀφίκοντο.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: στρατιῶται, lexemes: [{lexeme: stratiotes, base: true}, {lexeme: nom.pl}],
+          readings: {attic: στρᾰτῐῶται}}, {surface: ἐπὶ, lexeme: epi, readings: {attic: ἐπῐ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}},
+        {surface: θάλατταν, lexemes: [{lexeme: thalatta, base: true}, {lexeme: acc.sg}], readings: {attic: θᾰ́λᾰττᾰν}}, {surface: ἀφίκοντο, lexemes: [{lexeme: aphikneomai, surface: ἀφ, base: true}, {lexeme: aor,
+              surface: ίκ}, {lexeme: 3pl, surface: οντο}], readings: {attic: ᾰ̓φῑ́κοντο}}]
+      reverse: |-
+        οἱ στρατιῶται ἐπὶ τὴν θάλατταν ἀφίκοντο
+        οἱ στρατιῶται ἀφίκοντο ἐπὶ τὴν θάλατταν
+  translations:
+    en: The soldiers (arrived at|came to|reached) the sea.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.102
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ Ἱπποκράτης ἀφίκετο.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Ἱπποκράτης, lexemes: [{lexeme: hippokrates, surface: Ἱπποκράτ, base: true},
+            {lexeme: nom.sg, surface: ης}], readings: {attic: Ῐ̔πποκρᾰ́της}}, {surface: ἀφίκετο, lexemes: [{lexeme: aphikneomai, surface: ἀφ, base: true}, {lexeme: aor, surface: ίκ}, {lexeme: 3sg, surface: ετο}],
+          readings: {attic: ᾰ̓φῑ́κετο}}]
+      reverse: |-
+        ὁ Ἱπποκράτης ἀφίκετο
+        ἀφίκετο ὁ Ἱπποκράτης
+  translations:
+    en: Hippocrates (arrived|came).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.103
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: ποῖ πορεύεσθε;
+      tokens: [{surface: ποῖ, lexeme: poi, readings: {attic: ποῖ}}, {surface: πορεύεσθε, lexemes: [{lexeme: poreuomai, surface: πορεύ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: εσθε}], readings: {
+            attic: πορεύεσθε}}]
+      reverse: ποῖ πορεύεσθε
+  translations:
+    en: Where are you going?
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.104
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: πορεύεσθε εἰς τὴν ἀγοράν.
+      tokens: [{surface: πορεύεσθε, lexemes: [{lexeme: poreuomai, surface: πορεύ, base: true}, {lexeme: imp.2pl, surface: εσθε}], readings: {attic: πορεύεσθε}}, {surface: εἰς, lexeme: eis, readings: {attic: εἰς}},
+        {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀγοράν, lexemes: [{lexeme: agora, surface: ἀγορ, base: true}, {lexeme: acc.sg,
+              surface: άν}], readings: {attic: ᾰ̓γορᾱ́ν}}]
+      reverse: |-
+        πορεύεσθε εἰς τὴν ἀγοράν
+        εἰς τὴν ἀγορὰν πορεύεσθε
+  translations:
+    en: (Go|You are going) to the (agora|market place|marketplace).
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.105
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ γένησθε ἄδικοι.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: γένησθε, lexemes: [{lexeme: gignomai, surface: γέν, base: true}, {lexeme: aor.sub}, {lexeme: 2pl, surface: ησθε}], readings: {
+            attic: γένησθε}}, {surface: ἄδικοι, lexemes: [{lexeme: adikos, surface: ἄδικ, base: true}, {lexeme: masc}, {lexeme: nom.pl, surface: οι}], readings: {attic: ᾰ̓́δῐκοι}}]
+      reverse: |-
+        μὴ γένησθε ἄδικοι
+        μὴ ἄδικοι γένησθε
+  translations:
+    en: Don't become unjust!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.106
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύει ἡμᾶς πορεύεσθαι.
+      tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ἡμᾶς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: acc}],
+          readings: {attic: ἡμᾶς}}, {surface: πορεύεσθαι, lexemes: [{lexeme: poreuomai, surface: πορεύ, base: true}, {lexeme: inf, surface: εσθαι}], readings: {attic: πορεύεσθαι}}]
+      reverse: |-
+        κελεύει ἡμᾶς πορεύεσθαι
+        ἡμᾶς κελεύει πορεύεσθαι
+  translations:
+    en: (He|She) tells us to go.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.107
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: πορεύου εἰς τὴν ἀγοράν.
+      tokens: [{surface: πορεύου, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πορεύου}}, {surface: εἰς, lexeme: eis, readings: {attic: εἰς}}, {surface: τὴν, lexemes: [
+            {lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀγοράν, lexemes: [{lexeme: agora, surface: ἀγορ, base: true}, {lexeme: acc.sg, surface: άν}], readings: {
+            attic: ᾰ̓γορᾱ́ν}}]
+      reverse: |-
+        πορεύου εἰς τὴν ἀγοράν
+        εἰς τὴν ἀγορὰν πορεύου
+  translations:
+    en: Go to the (agora|market place|marketplace)!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.108
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: γράψον τοῦτο.
+      tokens: [{surface: γράψον, lexemes: [{lexeme: grapho, surface: γρά, base: true}, {lexeme: aor.stem, surface: ψ}, {lexeme: imp.2sg, surface: ον}], readings: {attic: γρᾰ́ψον}}, {surface: τοῦτο, lexemes: [
+            {lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}]
+      reverse: |-
+        γράψον τοῦτο
+        τοῦτο γράψον
+  translations:
+    en: Write (this|that)!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.109
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούσατε.
+      tokens: [{surface: ἀκούσατε, lexemes: [{lexeme: akouo, surface: ἀκού, base: true}, {lexeme: aor.stem, surface: σ}, {lexeme: imp.2pl, surface: ατε}], readings: {attic: ᾰ̓κούσᾰτε}}]
+      reverse: ἀκούσατε
+  translations:
+    en: Listen!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.110
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    grc-Grek/polytonic:
+      text: γράψατε τοῦτο.
+      tokens: [{surface: γράψατε, lexemes: [{lexeme: grapho, surface: γρά, base: true}, {lexeme: aor.stem, surface: ψ}, {lexeme: imp.2pl, surface: ατε}], readings: {attic: γρᾰ́ψᾰτε}}, {surface: τοῦτο, lexemes: [
+            {lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}]
+      reverse: |-
+        γράψατε τοῦτο
+        τοῦτο γράψατε
+  translations:
+    en: Write (this|that)!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.111
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: Ξανθίππη ἡ Σωκράτους γυνή ἐστιν.
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}],
+          readings: {attic: ἡ}}, {surface: Σωκράτους, lexemes: [{lexeme: sokrates, surface: Σωκράτ, base: true}, {lexeme: gen.sg, surface: ους}], readings: {attic: Σωκρᾰ́τους}}, {surface: γυνή, lexemes: [
+            {lexeme: gyne, base: true}, {lexeme: nom.sg}], readings: {attic: γῠνή}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        Ξανθίππη ἡ Σωκράτους γυνή ἐστιν
+        Ξανθίππη ἐστὶν ἡ Σωκράτους γυνή
+  translations:
+    en: Xanthippe is Socrates' wife.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.112
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: λέγω Σωκράτει.
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: Σωκράτει, lexemes: [{lexeme: sokrates, surface: Σωκράτ, base: true},
+            {lexeme: dat.sg, surface: ει}], readings: {attic: Σωκρᾰ́τει}}]
+      reverse: |-
+        λέγω Σωκράτει
+        Σωκράτει λέγω
+  translations:
+    en: I am (speaking|talking) to Socrates.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.113
+  node: grc.cv10.more-forms
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρᾷς Σωκράτη;
+      tokens: [{surface: ὁρᾷς, lexemes: [{lexeme: horao, surface: ὁρ, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ᾷς}], readings: {attic: ὁρᾷς}}, {surface: Σωκράτη, lexemes: [{lexeme: sokrates,
+              surface: Σωκράτ, base: true}, {lexeme: acc.sg, surface: η}], readings: {attic: Σωκρᾰ́τη}}]
+      reverse: |-
+        ὁρᾷς Σωκράτη
+        Σωκράτη ὁρᾷς
+  translations:
+    en: Do you see Socrates?
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.114
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῷ οἰκιδίῳ διῃτώμην.
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: οἰκιδίῳ, lexemes: [
+            {lexeme: oikidion, surface: οἰκιδί, base: true}, {lexeme: dat.sg, surface: ῳ}], readings: {attic: οἰκῐδῐ́ῳ}}, {surface: διῃτώμην, lexemes: [{lexeme: diaitaomai, base: true}, {lexeme: impf},
+            {lexeme: 1sg}], readings: {attic: δῐῃτώμην}}]
+      reverse: |-
+        ἐν τῷ οἰκιδίῳ διῃτώμην
+        διῃτώμην ἐν τῷ οἰκιδίῳ
+  translations:
+    en: I (lived|was living|used to live) in the little house.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.115
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: λέγει τοῖς τέκνοις.
+      tokens: [{surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.pl}],
+          readings: {attic: τοῖς}}, {surface: τέκνοις, lexemes: [{lexeme: teknon, surface: τέκν, base: true}, {lexeme: dat.pl, surface: οις}], readings: {attic: τέκνοις}}]
+      reverse: |-
+        λέγει τοῖς τέκνοις
+        τοῖς τέκνοις λέγει
+  translations:
+    en: (He|She) is (speaking|talking) to the children.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.116
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: λέγω ταῖς ἀδελφαῖς.
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: ταῖς, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: fem},
+            {lexeme: dat.pl, surface: αῖς}], readings: {attic: ταῖς}}, {surface: ἀδελφαῖς, lexemes: [{lexeme: adelphe, surface: ἀδελφ, base: true}, {lexeme: dat.pl, surface: αῖς}], readings: {attic: ᾰ̓δελφαῖς}}]
+      reverse: |-
+        λέγω ταῖς ἀδελφαῖς
+        ταῖς ἀδελφαῖς λέγω
+  translations:
+    en: I am (speaking|talking) to the sisters.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.117
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: λέγω τοῖς ἀδελφοῖς.
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: dat.pl}],
+          readings: {attic: τοῖς}}, {surface: ἀδελφοῖς, lexemes: [{lexeme: adelphos, surface: ἀδελφ, base: true}, {lexeme: dat.pl, surface: οῖς}], readings: {attic: ᾰ̓δελφοῖς}}]
+      reverse: |-
+        λέγω τοῖς ἀδελφοῖς
+        τοῖς ἀδελφοῖς λέγω
+  translations:
+    en: I am (speaking|talking) to the brothers.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.118
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: λέγω τοῖς γείτοσιν.
+      tokens: [{surface: λέγω, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: λέγω}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: dat.pl}],
+          readings: {attic: τοῖς}}, {surface: γείτοσιν, lexemes: [{lexeme: geiton, surface: γείτο, base: true}, {lexeme: dat.pl, surface: σιν}], readings: {attic: γείτοσῐν}}]
+      reverse: |-
+        λέγω τοῖς γείτοσιν
+        τοῖς γείτοσι λέγω
+  translations:
+    en: I am (speaking|talking) to the neighbours.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.119
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ οἰκία τῶν ἀδελφῶν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true}, {lexeme: nom.sg}], readings: {
+            attic: οἰκῐ́ᾱ}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: gen.pl}], readings: {attic: τῶν}}, {surface: ἀδελφῶν, lexemes: [{lexeme: adelphos, surface: ἀδελφ,
+              base: true}, {lexeme: gen.pl, surface: ῶν}], readings: {attic: ᾰ̓δελφῶν}}]
+      reverse: |-
+        ἡ οἰκία τῶν ἀδελφῶν
+        ἡ τῶν ἀδελφῶν οἰκία
+  translations:
+    en: The brothers' house.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.120
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ τοὺς ἀδελφούς.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}, {surface: τοὺς, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: acc.pl}],
+          readings: {attic: τοὺς}}, {surface: ἀδελφούς, lexemes: [{lexeme: adelphos, surface: ἀδελφ, base: true}, {lexeme: acc.pl, surface: ούς}], readings: {attic: ᾰ̓δελφούς}}]
+      reverse: |-
+        ὁρῶ τοὺς ἀδελφούς
+        τοὺς ἀδελφοὺς ὁρῶ
+  translations:
+    en: I see the brothers.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.121
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ οἰκίδιον ἕτοιμόν ἐστιν.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true}, {lexeme: dir.sg}],
+          readings: {attic: οἰκῐ́δῐον}}, {surface: ἕτοιμόν, lexemes: [{lexeme: hetoimos, surface: ἕτοιμ, base: true}, {lexeme: neut}, {lexeme: dir.sg, surface: όν}], readings: {attic: ἕτοιμόν}}, {surface: ἐστιν,
+          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        τὸ οἰκίδιον ἕτοιμόν ἐστιν
+        ἕτοιμόν ἐστι τὸ οἰκίδιον
+        τὸ οἰκίδιόν ἐστιν ἕτοιμον
+  translations:
+    en: The little house is ready.
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.122
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: χαῖρε, ὦ θάλαττα.
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: θάλαττα, lexemes: [{lexeme: thalatta,
+              surface: θάλαττ, base: true}, {lexeme: voc.sg, surface: α}], readings: {attic: θᾰ́λᾰττᾰ}}]
+      reverse: |-
+        χαῖρε, ὦ θάλαττα
+        ὦ θάλαττα, χαῖρε
+  translations:
+    en: (Greetings|Hail|Hello), (sea|O sea)!
+  provenance:
+    author: llm:claude@grc-225-v1
+    status: draft
+- id: s.cv10.123
+  node: grc.cv10.more-forms
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούω τῶν στρατιωτῶν λεγόντων.
+      tokens: [{surface: ἀκούω, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ᾰ̓κούω}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: gen.pl}],
+          readings: {attic: τῶν}}, {surface: στρατιωτῶν, lexemes: [{lexeme: stratiotes, base: true}, {lexeme: gen.pl}], readings: {attic: στρᾰτῐωτῶν}}, {surface: λεγόντων, lexemes: [{lexeme: lego, surface: λεγ,
+              base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: gen.pl, surface: όντων}], readings: {attic: λεγόντων}}]
+      reverse: |-
+        ἀκούω τῶν στρατιωτῶν λεγόντων
+        τῶν στρατιωτῶν λεγόντων ἀκούω
+  translations:
+    en: I hear the soldiers (talking|speaking).
+  provenance:
+    author: llm:claude@grc-225-v1
     status: draft
 stories:
 - id: grc.story.cv10.wiser
