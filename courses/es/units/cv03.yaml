@@ -35,6 +35,8 @@ nodes:
   - lexeme:ají
   - lexeme:pedir
   - lexeme:traer
+  - lexeme:maní
+  - lexeme:servir
 - id: es.cv03.story
   kind: story
 sentences:
@@ -381,6 +383,62 @@ sentences:
     en: I('m bringing| am bringing|'ll bring| bring) the coffee.
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv03.24
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: El maní es rico.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: maní, lexemes: [{lexeme: maní, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        El maní es rico
+        Los maníes son ricos
+  translations:
+    en: (The) peanuts are (good|tasty|delicious).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.25
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Yo quiero maní.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: maní, lexemes: [{lexeme: maní, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] quiero maní'
+  translations:
+    en: I want (some) peanuts.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.26
+  node: es.cv03.drink
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: ¿Puedes servir el café?
+      tokens: [{surface: Puedes, lexemes: [{lexeme: poder, surface: Pued, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: es}]}, {surface: servir, lexemes: [{lexeme: servir, base: true}, {lexeme: inf}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '[Tú] puedes servir el café'
+  translations:
+    en: Can you (serve|pour) the coffee?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.27
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Ellos van a servir el congrí.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: a, lexeme: a}, {surface: servir, lexemes: [{lexeme: servir,
+              base: true}, {lexeme: inf}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}]
+      reverse: '[(Ellos|Ellas)] van a servir el congrí'
+  translations:
+    en: They're going to serve the congrí.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.cv03

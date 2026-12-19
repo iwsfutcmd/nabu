@@ -30,6 +30,8 @@ nodes:
   - lexeme:dominó
   - lexeme:dormirse
   - lexeme:caerse
+  - lexeme:caer
+  - lexeme:morir
 - id: es.cv07.story
   kind: story
 sentences:
@@ -337,6 +339,65 @@ sentences:
     en: (Don't|Do not) fall( down|)!
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv07.20
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Tu primo me cae bien.
+      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: me, lexeme: me},
+        {surface: cae, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: bien, lexeme: bien}]
+      reverse: |-
+        Tu primo me cae bien
+        Me cae bien tu primo
+        Tu primo me gusta
+        Me gusta tu primo
+  translations:
+    en: I like your cousin.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv07.21
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Ese doctor me cae mal.
+      tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: doctor, lexemes: [{lexeme: doctor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: me,
+          lexeme: me}, {surface: cae, lexemes: [{lexeme: caer, surface: ca, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: mal, lexeme: mal}]
+      reverse: |-
+        (Ese|Este) (doctor|médico) me cae mal
+        Me cae mal (ese|este) (doctor|médico)
+        No me gusta (ese|este) (doctor|médico)
+        (Ese|Este) (doctor|médico) no me gusta
+  translations:
+    en: I don't like that doctor.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv07.22
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Las flores mueren sin agua.
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}, {surface: mueren, lexemes: [{lexeme: morir,
+              surface: muer, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: sin, lexeme: sin}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: Las flores (mueren|se mueren) sin agua
+  translations:
+    en: (The) flowers die without water.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv07.23
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Nadie quiere morir.
+      tokens: [{surface: Nadie, lexeme: nadie}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: morir, lexemes: [{lexeme: morir, base: true}, {lexeme: inf}]}]
+      reverse: Nadie quiere (morir|morirse)
+  translations:
+    en: Nobody wants to die.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.cv07
