@@ -1,0 +1,313 @@
+# Ancient Greek (grc), the closed-first track (ADR 0162), unit 6: the command, one person or several (CGCG
+# 11.29, 38.25-38.30), and with the aorist stem; μή with the present command and with the aorist subjunctive
+# (38.26, 38.30, 56.1); the infinitive after κελεύω (51.8); εἰ (49.1-49.2), ἐπειδή (47.2), ὥσπερ (50.37).
+# Hosts: μένω, κελεύω. docs/rules/grc-closed.md.
+# Written by the track's generator (library: nabu/notes/grc/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits a reviewer.
+id: cf06
+title:
+  en: 'Λέγε, μὴ λέγε: do it, don''t'
+cefr: A1
+nodes:
+- {id: grc.cf06.do, kind: lesson, introduces: ['lexeme:meno', 'lexeme:me']}
+- {id: grc.cf06.dont, kind: lesson, introduces: ['lexeme:aor.sub', 'lexeme:aor.stem']}
+- {id: grc.cf06.to-do, kind: lesson, introduces: ['lexeme:keleuo', 'lexeme:inf']}
+- {id: grc.cf06.if-when, kind: lesson, introduces: ['lexeme:ei', 'lexeme:epeide', 'lexeme:hosper']}
+sentences:
+- id: s.cf06.1
+  node: grc.cf06.do
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: λέγε.
+      tokens: [{surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
+      reverse: λέγε
+  translations:
+    en: |-
+      Speak!
+      Tell me!
+      Say it!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: grc.cf06.do
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούετε.
+      tokens: [{surface: ἀκούετε, lexemes: [{lexeme: akouo, base: true}, {lexeme: imp.2pl}], readings: {attic: ᾰ̓κούετε}}]
+      reverse: |-
+        ἀκούετε
+        ἀκούσατε
+  translations:
+    en: Listen!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: grc.cf06.do
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: μένε ἐνταῦθα.
+      tokens: [{surface: μένε, lexemes: [{lexeme: meno, base: true}, {lexeme: imp.2sg}], readings: {attic: μένε}}, {surface: ἐνταῦθα, lexeme: entautha, readings: {attic: ἐνταῦθᾰ}}]
+      reverse: |-
+        μένε ἐνταῦθα
+        ἐνταῦθα μένε
+  translations:
+    en: (Stay|Wait) here!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: grc.cf06.do
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: μένετε, ὦ φίλοι.
+      tokens: [{surface: μένετε, lexemes: [{lexeme: meno, base: true}, {lexeme: imp.2pl}], readings: {attic: μένετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: φίλοι, lexemes: [{lexeme: philos,
+              base: true}, {lexeme: nom.pl}], readings: {attic: φῐ́λοι}}]
+      reverse: |-
+        μένετε ὦ φίλοι
+        μένετε φίλοι
+        μείνατε ὦ φίλοι
+        μείνατε φίλοι
+  translations:
+    en: (Stay|Wait), (friends|my friends)!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: grc.cf06.do
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ λέγε τοῦτο.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}, {surface: τοῦτο, lexemes: [{lexeme: houtos,
+              base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}]
+      reverse: |-
+        μὴ λέγε τοῦτο
+        τοῦτο μὴ λέγε
+        μὴ εἴπῃς τοῦτο
+  translations:
+    en: |-
+      Don't say (that|this)!
+      Stop saying (that|this)!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: grc.cf06.do
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ μένετε.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: μένετε, lexemes: [{lexeme: meno, base: true}, {lexeme: imp.2pl}], readings: {attic: μένετε}}]
+      reverse: μὴ μένετε
+  translations:
+    en: Don't (stay|wait)!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: grc.cf06.dont
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ εἴπῃς τοῦτο.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: εἴπῃς, lexemes: [{lexeme: lego, base: true}, {lexeme: aor.sub}, {lexeme: 2sg}], readings: {attic: εἴπῃς}}, {surface: τοῦτο, lexemes: [
+            {lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}]
+      reverse: |-
+        μὴ εἴπῃς τοῦτο
+        τοῦτο μὴ εἴπῃς
+        μὴ λέγε τοῦτο
+  translations:
+    en: Don't say (that|this)!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: grc.cf06.dont
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ εἴπητε.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: εἴπητε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor.sub}, {lexeme: 2pl}], readings: {attic: εἴπητε}}]
+      reverse: |-
+        μὴ εἴπητε
+        μὴ λέγετε
+  translations:
+    en: Don't say (it|that)!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: grc.cf06.dont
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἄκουσον.
+      tokens: [{surface: ἄκουσον, lexemes: [{lexeme: akouo, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: ᾰ̓́κουσον}}]
+      reverse: |-
+        ἄκουσον
+        ἄκουε
+  translations:
+    en: |-
+      Listen!
+      Hear (me|this)!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: grc.cf06.dont
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: μείνατε.
+      tokens: [{surface: μείνατε, lexemes: [{lexeme: meno, base: true}, {lexeme: aor.stem}, {lexeme: imp.2pl}], readings: {attic: μείνᾰτε}}]
+      reverse: |-
+        μείνατε
+        μένετε
+  translations:
+    en: |-
+      Wait!
+      Stay!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: grc.cf06.to-do
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύω σε λέγειν.
+      tokens: [{surface: κελεύω, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: κελεύω}}, {surface: σε, lexemes: [{lexeme: sy, base: true}, {lexeme: acc}], readings: {
+            attic: σε}}, {surface: λέγειν, lexemes: [{lexeme: lego, base: true}, {lexeme: inf}], readings: {attic: λέγειν}}]
+      reverse: |-
+        κελεύω σε λέγειν
+        κελεύω σε εἰπεῖν
+  translations:
+    en: |-
+      I('m| am) telling you to speak.
+      I tell you to speak.
+      I order you to speak.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: grc.cf06.to-do
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύει ἡμᾶς μένειν.
+      tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ἡμᾶς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: acc}],
+          readings: {attic: ἡμᾶς}}, {surface: μένειν, lexemes: [{lexeme: meno, base: true}, {lexeme: inf}], readings: {attic: μένειν}}]
+      reverse: |-
+        κελεύει ἡμᾶς μένειν
+        κελεύει ἡμᾶς μεῖναι
+  translations:
+    en: |-
+      (He|She) tells us to (wait|stay).
+      (He|She)'s telling us to (wait|stay).
+      (He|She) orders us to (wait|stay).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: grc.cf06.to-do
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύω σε εἰπεῖν τοῦτο.
+      tokens: [{surface: κελεύω, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: κελεύω}}, {surface: σε, lexemes: [{lexeme: sy, base: true}, {lexeme: acc}], readings: {
+            attic: σε}}, {surface: εἰπεῖν, lexemes: [{lexeme: lego, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: εἰπεῖν}}, {surface: τοῦτο, lexemes: [{lexeme: houtos, base: true},
+            {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}]
+      reverse: |-
+        κελεύω σε εἰπεῖν τοῦτο
+        κελεύω σε τοῦτο εἰπεῖν
+        κελεύω σε λέγειν τοῦτο
+  translations:
+    en: |-
+      I('m| am) telling you to say (this|that).
+      I tell you to say (this|that).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: grc.cf06.if-when
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: εἰ σοφὸς εἶ, λέγε.
+      tokens: [{surface: εἰ, lexeme: ei, readings: {attic: εἰ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ, lexemes: [
+            {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
+      reverse: εἰ σοφὸς εἶ λέγε
+  translations:
+    en: |-
+      If you are wise, speak.
+      If you're wise, speak.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: grc.cf06.if-when
+  forms:
+    grc-Grek/polytonic:
+      text: εἴ τι λέγει, ἀκούω.
+      tokens: [{surface: εἴ, lexeme: ei, readings: {attic: εἴ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: λέγει, lexemes: [
+            {lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}, {surface: ἀκούω, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ᾰ̓κούω}}]
+      reverse: εἴ τι λέγει ἀκούω
+  translations:
+    en: |-
+      If (he|she) says anything, I listen.
+      If (he|she) says something, I listen.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: grc.cf06.if-when
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἐπειδὴ σοφὸς εἶ, λέγε.
+      tokens: [{surface: ἐπειδὴ, lexeme: epeide, readings: {attic: ἐπειδὴ}}, {surface: σοφὸς, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφὸς}}, {surface: εἶ,
+          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: λέγε, lexemes: [{lexeme: lego, base: true}, {lexeme: imp.2sg}], readings: {attic: λέγε}}]
+      reverse: ἐπειδὴ σοφὸς εἶ λέγε
+  translations:
+    en: |-
+      Since you are wise, speak.
+      Since you're wise, speak.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: grc.cf06.if-when
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ὥσπερ λέγεις, ὦ Σώκρατες.
+      tokens: [{surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}, {surface: ὦ,
+          lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates, base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}]
+      reverse: |-
+        ὥσπερ λέγεις ὦ Σώκρατες
+        ὥσπερ λέγεις Σώκρατες
+  translations:
+    en: (Just|It is just) as you say, Socrates.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft

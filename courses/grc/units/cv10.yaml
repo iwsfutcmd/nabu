@@ -1,0 +1,901 @@
+# The closed-first track's vocabulary phase (ADR 0162; docs/rules/grc-closed.md): the main track's u10-wiser's
+# lessons and story, ids renamed, each node introducing only what the track has not met by then. Written
+# by the track's generator (library: nabu/notes/grc/closed-first, cv.py) from the main track's unit.
+# Ancient Greek (grc), unit 10: Wiser than this man (Plato, Apology 21d).
+# Knowing and thinking: οἶδα (I know) and its infinitive and participle; οἴομαι (I think); wiser (the comparative,
+# with the genitive of the one compared); "men of Athens"; nor (οὐδέ), just as (ὥσπερ).
+# The passage is Burnet's text of Plato (public domain), as the Perseus Digital Library has it; the rest was drafted
+# by an LLM (provenance llm:…, status draft) and awaits a reviewer.
+id: cv10
+title:
+  en: Wiser than this man
+cefr: A2
+nodes:
+- {id: grc.cv10.this-man, kind: lesson, introduces: ['lexeme:anthropos', 'lexeme:aner']}
+- {id: grc.cv10.i-know, kind: lesson, introduces: []}
+- {id: grc.cv10.i-think, kind: lesson, introduces: ['lexeme:oiomai']}
+- {id: grc.cv10.just-as, kind: lesson, introduces: []}
+- {id: grc.cv10.up-and-down, kind: lesson, introduces: ['lexeme:hippokrates', 'lexeme:anabaino', 'lexeme:phylax', 'lexeme:geiton', 'lexeme:polites', 'lexeme:gramma']}
+- {id: grc.cv10.story, kind: story}
+sentences:
+- id: s.cv10.1
+  node: grc.cv10.this-man
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἄνθρωπος.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἄνθρωπος, lexemes: [{lexeme: anthropos, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓́νθρωπος}}]
+      reverse: ὁ ἄνθρωπος
+  translations:
+    en: The (man|person|human being).
+- id: s.cv10.2
+  node: grc.cv10.this-man
+  forms:
+    grc-Grek/polytonic:
+      text: οὗτος ὁ ἄνθρωπος.
+      tokens: [{surface: οὗτος, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἄνθρωπος, lexemes: [{lexeme: anthropos, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: ᾰ̓́νθρωπος}}]
+      reverse: |-
+        οὗτος ὁ ἄνθρωπος
+        ὁ ἄνθρωπος οὗτος
+  translations:
+    en: This (man|person).
+- id: s.cv10.3
+  node: grc.cv10.this-man
+  forms:
+    grc-Grek/polytonic:
+      text: σοφός.
+      tokens: [{surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}]
+      reverse: σοφός
+  translations:
+    en: (Wise|Clever).
+- id: s.cv10.4
+  node: grc.cv10.this-man
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ Σωκράτης σοφός ἐστιν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true, n: 3, head: 2, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ὁ Σωκράτης σοφός ἐστιν
+        σοφός ἐστι[ν] [ὁ] Σωκράτης
+        Σωκράτης σοφός ἐστι[ν]
+        [ὁ] Σωκράτης ἐστὶ[ν] σοφός
+        ὁ Σωκράτης σοφός ἐστι
+  translations:
+    en: Socrates is (wise|clever).
+- id: s.cv10.5
+  node: grc.cv10.this-man
+  forms:
+    grc-Grek/polytonic:
+      text: σοφώτερος.
+      tokens: [{surface: σοφώτερος, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερος}}]
+      reverse: σοφώτερος
+  translations:
+    en: (Wiser|Cleverer).
+- id: s.cv10.6
+  node: grc.cv10.this-man
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγὼ σοφώτερός εἰμι.
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+      reverse: |-
+        ἐγὼ σοφώτερός εἰμι
+        σοφώτερός εἰμι
+        εἰμὶ σοφώτερος
+        σοφώτερος ἐγώ εἰμι
+  translations:
+    en: (I am|I'm) (wiser|cleverer).
+- id: s.cv10.7
+  node: grc.cv10.this-man
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγὼ σοφωτέρα εἰμί.
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφωτέρα, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: σοφωτέρᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
+      reverse: |-
+        ἐγὼ σοφωτέρα εἰμί
+        σοφωτέρα εἰμί
+        εἰμὶ σοφωτέρα
+        σοφωτέρα ἐγώ εἰμι
+  translations:
+    en: (I am|I'm) (wiser|cleverer).
+- id: s.cv10.8
+  node: grc.cv10.this-man
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: τούτου τοῦ ἀνθρώπου σοφώτερός εἰμι.
+      tokens: [{surface: τούτου, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τούτου}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexemes: [{lexeme: anthropos, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: ᾰ̓νθρώπου}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+      reverse: |-
+        τούτου τοῦ ἀνθρώπου σοφώτερός εἰμι
+        σοφώτερός εἰμι τούτου τοῦ ἀνθρώπου
+        ἐγὼ τούτου τοῦ ἀνθρώπου σοφώτερός εἰμι
+        τούτου τοῦ ἀνθρώπου ἐγὼ σοφώτερός εἰμι
+  translations:
+    en: (I am|I'm) (wiser|cleverer) than this (man|person).
+- id: s.cv10.9
+  node: grc.cv10.this-man
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀνήρ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀνήρ, lexemes: [{lexeme: aner, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓νήρ}}]
+      reverse: ὁ ἀνήρ
+  translations:
+    en: The (man|husband).
+- id: s.cv10.10
+  node: grc.cv10.this-man
+  forms:
+    grc-Grek/polytonic:
+      text: ὦ ἄνδρες Ἀθηναῖοι.
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: ἄνδρες, lexemes: [{lexeme: aner, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: ᾰ̓́νδρες}}, {surface: Ἀθηναῖοι, lexemes: [{lexeme: athenaios, base: true, n: 3, head: 2, rel: amod}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοι}}]
+      reverse: |-
+        ὦ ἄνδρες Ἀθηναῖοι
+        ἄνδρες Ἀθηναῖοι
+  translations:
+    en: (Men of Athens|Athenians|Gentlemen of Athens)!
+- id: s.cv10.11
+  node: grc.cv10.this-man
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς σοφώτερός ἐστι τοῦ πατρός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true, n: 3, head: 2, rel: amod}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: πατρός, lexemes: [{lexeme: pater, base: true, n: 6}, {lexeme: gen.sg}], readings: {attic: πᾰτρός}}]
+      reverse: |-
+        ὁ παῖς σοφώτερός ἐστι τοῦ πατρός
+        ὁ παῖς τοῦ πατρὸς σοφώτερός ἐστι[ν]
+        σοφώτερός ἐστιν ὁ παῖς τοῦ πατρός
+        ὁ παῖς σοφώτερός ἐστιν τοῦ πατρός
+  translations:
+    en: The (child|boy|son) is (wiser|cleverer) than (his|the) father.
+- id: s.cv10.12
+  node: grc.cv10.i-know
+  forms:
+    grc-Grek/polytonic:
+      text: οἶδα.
+      tokens: [{surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
+      reverse: οἶδα
+  translations:
+    en: I know.
+- id: s.cv10.13
+  node: grc.cv10.i-know
+  forms:
+    grc-Grek/polytonic:
+      text: οὐκ οἶδα.
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
+      reverse: οὐκ οἶδα
+  translations:
+    en: (I do not|I don't) know.
+- id: s.cv10.14
+  node: grc.cv10.i-know
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: οἶσθα;
+      tokens: [{surface: οἶσθα, lexemes: [{lexeme: oida, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: οἶσθᾰ}}]
+      reverse: οἶσθα
+  translations:
+    en: Do you know?
+- id: s.cv10.15
+  node: grc.cv10.i-know
+  forms:
+    grc-Grek/polytonic:
+      text: οὐδὲ οἶδα.
+      tokens: [{surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
+      reverse: οὐδὲ οἶδα
+  translations:
+    en: (Nor do I know|(I do not|I don't) know either|Neither do I know).
+- id: s.cv10.16
+  node: grc.cv10.i-know
+  forms:
+    grc-Grek/polytonic:
+      text: τοῦτο οὐκ οἶδα.
+      tokens: [{surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
+      reverse: |-
+        τοῦτο οὐκ οἶδα
+        οὐκ οἶδα τοῦτο
+  translations:
+    en: (I do not|I don't) know (this|that).
+- id: s.cv10.17
+  node: grc.cv10.i-know
+  forms:
+    grc-Grek/polytonic:
+      text: οὐκ οἶδα, ὦ Σώκρατες.
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates, base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}]
+      reverse: |-
+        οὐκ οἶδα ὦ Σώκρατες
+        οὐκ οἶδα Σώκρατες
+        [ὦ] Σώκρατες οὐκ οἶδα
+  translations:
+    en: (I do not|I don't) know, Socrates.
+- id: s.cv10.18
+  node: grc.cv10.i-think
+  forms:
+    grc-Grek/polytonic:
+      text: οἴομαι.
+      tokens: [{surface: οἴομαι, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἴομαι}}]
+      reverse: οἴομαι
+  translations:
+    en: I (think|suppose|believe) (so|).
+- id: s.cv10.19
+  node: grc.cv10.i-think
+  forms:
+    grc-Grek/polytonic:
+      text: οὐκ οἴομαι.
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἴομαι, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἴομαι}}]
+      reverse: οὐκ οἴομαι
+  translations:
+    en: (I do not|I don't) (think|suppose|believe) so.
+- id: s.cv10.20
+  node: grc.cv10.i-think
+  forms:
+    grc-Grek/polytonic:
+      text: εἰδέναι.
+      tokens: [{surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}]
+      reverse: εἰδέναι
+  translations:
+    en: To know.
+- id: s.cv10.21
+  node: grc.cv10.i-think
+  forms:
+    grc-Grek/polytonic:
+      text: οὗτος οἴεταί τι εἰδέναι.
+      tokens: [{surface: οὗτος, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}]
+      reverse: |-
+        οὗτος οἴεταί τι εἰδέναι
+        οὗτος οἴεται εἰδέναι τι
+  translations:
+    en: (This man|He) thinks (that |)he knows something.
+- id: s.cv10.22
+  node: grc.cv10.i-think
+  forms:
+    grc-Grek/polytonic:
+      text: οὐκ εἰδώς.
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: εἰδώς}}]
+      reverse: οὐκ εἰδώς
+  translations:
+    en: (Not knowing|Without knowing).
+- id: s.cv10.23
+  node: grc.cv10.i-think
+  forms:
+    grc-Grek/polytonic:
+      text: οἴεταί τι εἰδέναι οὐκ εἰδώς.
+      tokens: [{surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: εἰδώς}}]
+      reverse: οἴεταί τι εἰδέναι οὐκ εἰδώς
+  translations:
+    en: |-
+      He thinks he knows something when he does not.
+      He thinks (that |)he knows something (though|although) he (does not|doesn't)
+      He thinks (that |)he knows something when he doesn't
+      He thinks that he knows something when he does not
+      He thinks (that |)he knows something without knowing (it|anything)
+- id: s.cv10.24
+  node: grc.cv10.just-as
+  forms:
+    grc-Grek/polytonic:
+      text: ὥσπερ.
+      tokens: [{surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}]
+      reverse: ὥσπερ
+  translations:
+    en: (Just as|As|Just like).
+- id: s.cv10.25
+  node: grc.cv10.just-as
+  forms:
+    grc-Grek/polytonic:
+      text: ὥσπερ ὁ πατήρ.
+      tokens: [{surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατήρ, lexemes: [{lexeme: pater, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: πᾰτήρ}}]
+      reverse: ὥσπερ ὁ πατήρ
+  translations:
+    en: (Just like|Like|Just as) (the|my|his|her) father.
+- id: s.cv10.26
+  node: grc.cv10.just-as
+  forms:
+    grc-Grek/polytonic:
+      text: ὥσπερ οὐκ οἶδα.
+      tokens: [{surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
+      reverse: ὥσπερ οὐκ οἶδα
+  translations:
+    en: (Just as|As) (I do not|I don't) know.
+- id: s.cv10.27
+  node: grc.cv10.just-as
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ οἴομαι.
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true, n: 1, head: 8, rel: nsubj}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: δέ, lexeme: de, readings: {attic: δέ}}, {surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}, {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἴομαι, lexemes: [{lexeme: oiomai, base: true, n: 8}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἴομαι}}]
+      reverse: |-
+        ἐγὼ δέ ὥσπερ οὖν οὐκ οἶδα οὐδὲ οἴομαι
+        ἐγὼ δέ ὥσπερ οὐκ οἶδα οὐδὲ οἴομαι
+  translations:
+    en: (But|And) I, (as|just as|since) (I do not|I don't) know, (do not|don't) think (I do|I know|that I know) either.
+- id: s.cv10.28
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: Ἱπποκράτης πάρεστιν.
+      tokens: [{surface: Ἱπποκράτης, lexemes: [{lexeme: hippokrates, surface: Ἱπποκράτ, base: true}, {lexeme: nom.sg, surface: ης}], readings: {attic: Ῐ̔πποκρᾰ́της}}, {surface: πάρεστιν, lexemes: [{lexeme: pareimi,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πᾰ́ρεστῐν}}]
+      reverse: |-
+        Ἱπποκράτης πάρεστιν
+        πάρεστιν Ἱπποκράτης
+  translations:
+    en: Hippocrates is here.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.29
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: τὸν πατέρα ὁρῶ.
+      tokens: [{surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: πατέρα, lexemes: [{lexeme: pater, surface: πατέρ, base: true}, {lexeme: acc.sg,
+              surface: α}], readings: {attic: πᾰτέρᾰ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: |-
+        τὸν πατέρα ὁρῶ
+        ὁρῶ τὸν πατέρα
+  translations:
+    en: I (see|can see) (the|my) father.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.30
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: χαῖρε, ὦ Παρύσατι.
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Παρύσατι, lexemes: [{lexeme: parysatis,
+              base: true}, {lexeme: voc.sg}], readings: {attic: Πᾰρῠ́σᾰτῐ}}]
+      reverse: χαῖρε, ὦ Παρύσατι
+  translations:
+    en: (Hello|Hi|Greetings|Goodbye|Farewell), Parysatis!
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.31
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ἀναβαίνομεν εἰς τὸ ὄρος.
+      tokens: [{surface: ἀναβαίνομεν, lexemes: [{lexeme: anabaino, surface: ἀναβαίν, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ομεν}], readings: {attic: ᾰ̓νᾰβαίνομεν}}, {surface: εἰς, lexeme: eis,
+          readings: {attic: εἰς}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true}, {lexeme: dir.sg}],
+          readings: {attic: ὄρος}}]
+      reverse: |-
+        ἀναβαίνομεν εἰς τὸ ὄρος
+        εἰς τὸ ὄρος ἀναβαίνομεν
+  translations:
+    en: We are going up (into|onto|up) the mountain.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.32
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: μένω οἴκοι.
+      tokens: [{surface: μένω, lexemes: [{lexeme: meno, surface: μέν, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ω}], readings: {attic: μένω}}, {surface: οἴκοι, lexeme: oikoi, readings: {attic: οἴκοι}}]
+      reverse: |-
+        μένω οἴκοι
+        οἴκοι μένω
+  translations:
+    en: I('m staying| am staying| stay) (at home|home).
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.33
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύει σε ἀκοῦσαι.
+      tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: σε, lexemes: [{lexeme: sy, base: true}, {lexeme: acc}], readings: {
+            attic: σε}}, {surface: ἀκοῦσαι, lexemes: [{lexeme: akouo, surface: ἀκοῦ, base: true}, {lexeme: aor.stem, surface: σ}, {lexeme: inf, surface: αι}], readings: {attic: ᾰ̓κοῦσαι}}]
+      reverse: κελεύει σε ἀκοῦσαι
+  translations:
+    en: (He|She) (tells|is telling) you to listen.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.34
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύω σε γράψαι.
+      tokens: [{surface: κελεύω, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: κελεύω}}, {surface: σε, lexemes: [{lexeme: sy, base: true}, {lexeme: acc}], readings: {
+            attic: σε}}, {surface: γράψαι, lexemes: [{lexeme: grapho, surface: γρά, base: true}, {lexeme: aor.stem, surface: ψ}, {lexeme: inf, surface: αι}], readings: {attic: γρᾰ́ψαι}}]
+      reverse: κελεύω σε γράψαι
+  translations:
+    en: I (tell|am telling) you to write.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.35
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ φύλαξ ἐν τῷ τείχει μένει.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: φύλαξ, lexemes: [{lexeme: phylax, base: true}, {lexeme: nom.sg}], readings: {
+            attic: φῠ́λᾰξ}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: τείχει,
+          lexemes: [{lexeme: teichos, surface: τείχ, base: true}, {lexeme: dat.sg, surface: ει}], readings: {attic: τείχει}}, {surface: μένει, lexemes: [{lexeme: meno, surface: μέν, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: ει}], readings: {attic: μένει}}]
+      reverse: |-
+        ὁ φύλαξ ἐν τῷ τείχει μένει
+        ὁ φύλαξ μένει ἐν τῷ τείχει
+        ἐν τῷ τείχει μένει ὁ φύλαξ
+  translations:
+    en: The guard (stays|is staying|waits|is waiting) (on|at) the wall.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.36
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ γείτων βοᾷ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: γείτων, lexemes: [{lexeme: geiton, base: true}, {lexeme: nom.sg}], readings: {
+            attic: γείτων}}, {surface: βοᾷ, lexemes: [{lexeme: boao, surface: βο, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ᾷ}], readings: {attic: βοᾷ}}]
+      reverse: |-
+        ὁ γείτων βοᾷ
+        βοᾷ ὁ γείτων
+  translations:
+    en: The neighbour (is shouting|shouts).
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.37
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ἐβόησεν ὁ παῖς.
+      tokens: [{surface: ἐβόησεν, lexemes: [{lexeme: boao, surface: ἐβόη, base: true}, {lexeme: aor, surface: σ}, {lexeme: 3sg, surface: εν}], readings: {attic: ἐβόησεν}}, {surface: ὁ, lexemes: [{lexeme: ho,
+              base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
+      reverse: |-
+        ἐβόησεν ὁ παῖς
+        ὁ παῖς ἐβόησε[ν]
+  translations:
+    en: The (boy|child) (shouted|cried out).
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.38
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς ἐβόα.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+          readings: {attic: παῖς}}, {surface: ἐβόα, lexemes: [{lexeme: boao, surface: ἐβό, base: true}, {lexeme: impf}, {lexeme: 3sg, surface: α}], readings: {attic: ἐβόᾱ}}]
+      reverse: |-
+        ὁ παῖς ἐβόα
+        ἐβόα ὁ παῖς
+  translations:
+    en: The (boy|child) was shouting.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.39
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: τὴν Παρύσατιν ὁρῶ.
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: Παρύσατιν, lexemes: [{lexeme: parysatis, surface: Παρύσατι, base: true},
+            {lexeme: acc.sg, surface: ν}], readings: {attic: Πᾰρῠ́σᾰτῐν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: |-
+        τὴν Παρύσατιν ὁρῶ
+        ὁρῶ τὴν Παρύσατιν
+  translations:
+    en: I (see|can see) Parysatis.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.40
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ἠκούσαμεν τοῦ παιδός.
+      tokens: [{surface: ἠκούσαμεν, lexemes: [{lexeme: akouo, surface: ἠκού, base: true}, {lexeme: aor, surface: σ}, {lexeme: 1pl, surface: αμεν}], readings: {attic: ἠκούσᾰμεν}}, {surface: τοῦ, lexemes: [
+            {lexeme: ho, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: παιδός, lexemes: [{lexeme: pais, surface: παιδ, base: true}, {lexeme: masc}, {lexeme: gen.sg,
+              surface: ός}], readings: {attic: παιδός}}]
+      reverse: |-
+        ἠκούσαμεν τοῦ παιδός
+        τοῦ παιδὸς ἠκούσαμεν
+  translations:
+    en: We heard the (boy|child).
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.41
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀδελφὸς ἑτοιμότερός ἐστι τοῦ φίλου.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}],
+          readings: {attic: ᾰ̓δελφὸς}}, {surface: ἑτοιμότερός, lexemes: [{lexeme: hetoimos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ἑτοιμότερός}}, {surface: ἐστι,
+          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {
+            attic: τοῦ}}, {surface: φίλου, lexemes: [{lexeme: philos, surface: φίλ, base: true}, {lexeme: gen.sg, surface: ου}], readings: {attic: φῐ́λου}}]
+      reverse: |-
+        ὁ ἀδελφὸς ἑτοιμότερός ἐστι τοῦ φίλου
+        ὁ ἀδελφὸς τοῦ φίλου ἑτοιμότερός ἐστι[ν]
+  translations:
+    en: (The|My) brother is (readier|more ready) than (the|his) friend.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.42
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ἐβάδισα οἴκαδε.
+      tokens: [{surface: ἐβάδισα, lexemes: [{lexeme: badizo, surface: ἐβάδι, base: true}, {lexeme: aor, surface: σ}, {lexeme: 1sg, surface: α}], readings: {attic: ἐβᾰ́δῐσᾰ}}, {surface: οἴκαδε, lexeme: oikade,
+          readings: {attic: οἴκᾰδε}}]
+      reverse: |-
+        ἐβάδισα οἴκαδε
+        οἴκαδε ἐβάδισα
+  translations:
+    en: I (walked|went) home.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.43
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ μήτηρ τὸ παιδίον ἐθήλασεν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {
+            attic: μήτηρ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true}, {lexeme: dir.sg}],
+          readings: {attic: παιδῐ́ον}}, {surface: ἐθήλασεν, lexemes: [{lexeme: thelazo, surface: ἐθήλα, base: true}, {lexeme: aor, surface: σ}, {lexeme: 3sg, surface: εν}], readings: {attic: ἐθήλᾰσεν}}]
+      reverse: |-
+        ἡ μήτηρ τὸ παιδίον ἐθήλασεν
+        ἡ μήτηρ τὸ παιδίον ἐθήλασε
+        ἡ μήτηρ ἐθήλασε[ν] τὸ παιδίον
+  translations:
+    en: The mother (nursed|fed) the baby.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.44
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: οἴκαδε βαδιοῦμαι.
+      tokens: [{surface: οἴκαδε, lexeme: oikade, readings: {attic: οἴκᾰδε}}, {surface: βαδιοῦμαι, lexemes: [{lexeme: badizo, surface: βαδι, base: true}, {lexeme: fut}, {lexeme: 1sg, surface: οῦμαι}], readings: {
+            attic: βᾰδῐοῦμαι}}]
+      reverse: |-
+        οἴκαδε βαδιοῦμαι
+        βαδιοῦμαι οἴκαδε
+  translations:
+    en: I (will|'ll|shall) (walk|go) home.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.45
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: νυκτὸς ἀφικνεῖται ὁ στρατιώτης.
+      tokens: [{surface: νυκτὸς, lexemes: [{lexeme: nyx, base: true}, {lexeme: gen.sg}], readings: {attic: νῠκτὸς}}, {surface: ἀφικνεῖται, lexemes: [{lexeme: aphikneomai, surface: ἀφικν, base: true}, {
+              lexeme: pres}, {lexeme: 3sg, surface: εῖται}], readings: {attic: ᾰ̓φῑκνεῖται}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {
+          surface: στρατιώτης, lexemes: [{lexeme: stratiotes, base: true}, {lexeme: nom.sg}], readings: {attic: στρᾰτῐώτης}}]
+      reverse: |-
+        νυκτὸς ἀφικνεῖται ὁ στρατιώτης
+        ὁ στρατιώτης νυκτὸς ἀφικνεῖται
+        ὁ στρατιώτης ἀφικνεῖται νυκτός
+  translations:
+    en: The soldier (arrives|comes) (at|by) night.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.46
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: τάχα ἀφίξομαι.
+      tokens: [{surface: τάχα, lexeme: tacha, readings: {attic: τᾰ́χᾰ}}, {surface: ἀφίξομαι, lexemes: [{lexeme: aphikneomai, surface: ἀφί, base: true}, {lexeme: fut, surface: ξ}, {lexeme: 1sg, surface: ομαι}],
+          readings: {attic: ᾰ̓φῑ́ξομαι}}]
+      reverse: |-
+        τάχα ἀφίξομαι
+        ἀφίξομαι τάχα
+  translations:
+    en: I (will|'ll|shall) (arrive|come) soon.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.47
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ θυγάτηρ παιδίον ἕξει.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: θυγάτηρ, lexemes: [{lexeme: thygater, base: true}, {lexeme: nom.sg}], readings: {
+            attic: θῠγᾰ́τηρ}}, {surface: παιδίον, lexemes: [{lexeme: paidion, base: true}, {lexeme: dir.sg}], readings: {attic: παιδῐ́ον}}, {surface: ἕξει, lexemes: [{lexeme: echo, surface: ἕ, base: true},
+            {lexeme: fut, surface: ξ}, {lexeme: 3sg, surface: ει}], readings: {attic: ἕξει}}]
+      reverse: |-
+        ἡ θυγάτηρ παιδίον ἕξει
+        ἡ θυγάτηρ ἕξει παιδίον
+  translations:
+    en: (The|My) daughter will have a baby.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.48
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ πατὴρ κελεύει με εἰπεῖν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {
+            attic: πᾰτὴρ}}, {surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: με, lexemes: [{lexeme: ego, base: true}, {lexeme: acc}],
+          readings: {attic: με}}, {surface: εἰπεῖν, lexemes: [{lexeme: lego, surface: εἰπ, base: true}, {lexeme: aor.stem}, {lexeme: inf, surface: εῖν}], readings: {attic: εἰπεῖν}}]
+      reverse: ὁ πατὴρ κελεύει με εἰπεῖν
+  translations:
+    en: (The|My) father (tells|is telling) me to (speak|say it).
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.49
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ μήτηρ κελεύει τὸν παῖδα μαθεῖν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {
+            attic: μήτηρ}}, {surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc},
+            {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: παῖδα, lexemes: [{lexeme: pais, surface: παῖδ, base: true}, {lexeme: masc}, {lexeme: acc.sg, surface: α}], readings: {attic: παῖδᾰ}}, {
+          surface: μαθεῖν, lexemes: [{lexeme: manthano, surface: μαθ, base: true}, {lexeme: aor.stem}, {lexeme: inf, surface: εῖν}], readings: {attic: μᾰθεῖν}}]
+      reverse: |-
+        ἡ μήτηρ κελεύει τὸν παῖδα μαθεῖν
+        ἡ μήτηρ τὸν παῖδα κελεύει μαθεῖν
+  translations:
+    en: (The|His) mother (tells|is telling) the (child|boy) to learn.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.50
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ἑλληνιῶ.
+      tokens: [{surface: ἑλληνιῶ, lexemes: [{lexeme: hellenizo, surface: ἑλληνι, base: true}, {lexeme: fut}, {lexeme: 1sg, surface: ῶ}], readings: {attic: ἑλληνῐῶ}}]
+      reverse: ἑλληνιῶ
+  translations:
+    en: I (will|'ll|shall) speak Greek.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.51
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: περιμενῶ σε.
+      tokens: [{surface: περιμενῶ, lexemes: [{lexeme: perimeno, surface: περιμεν, base: true}, {lexeme: fut}, {lexeme: 1sg, surface: ῶ}], readings: {attic: περῐμενῶ}}, {surface: σε, lexemes: [{lexeme: sy,
+              base: true}, {lexeme: acc}], readings: {attic: σε}}]
+      reverse: περιμενῶ σε
+  translations:
+    en: I (will|'ll|shall) wait for you.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.52
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ πολίτης ἀκούει.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πολίτης, lexemes: [{lexeme: polites, surface: πολίτ, base: true}, {lexeme: nom.sg,
+              surface: ης}], readings: {attic: πολῑ́της}}, {surface: ἀκούει, lexemes: [{lexeme: akouo, surface: ἀκού, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {attic: ᾰ̓κούει}}]
+      reverse: |-
+        ὁ πολίτης ἀκούει
+        ἀκούει ὁ πολίτης
+  translations:
+    en: The citizen (hears|is listening|listens).
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.53
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς θεῖ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+          readings: {attic: παῖς}}, {surface: θεῖ, lexemes: [{lexeme: theo, surface: θ, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: εῖ}], readings: {attic: θεῖ}}]
+      reverse: |-
+        ὁ παῖς θεῖ
+        θεῖ ὁ παῖς
+  translations:
+    en: The (boy|child) (runs|is running).
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.54
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ καταβῆτε, ὦ παῖδες.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: καταβῆτε, lexemes: [{lexeme: katabaino, surface: καταβ, base: true}, {lexeme: aor.sub}, {lexeme: 2pl, surface: ῆτε}], readings: {
+            attic: κᾰτᾰβῆτε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}]
+      reverse: μὴ καταβῆτε, ὦ παῖδες
+  translations:
+    en: (Don't|Do not) go down, (children|boys)!
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.55
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ πορευθῇς οἴκαδε.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: πορευθῇς, lexemes: [{lexeme: poreuomai, surface: πορευθ, base: true}, {lexeme: aor.sub}, {lexeme: 2sg, surface: ῇς}], readings: {
+            attic: πορευθῇς}}, {surface: οἴκαδε, lexeme: oikade, readings: {attic: οἴκᾰδε}}]
+      reverse: |-
+        μὴ πορευθῇς οἴκαδε
+        οἴκαδε μὴ πορευθῇς
+  translations:
+    en: (Don't|Do not) go home.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.56
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: τὰ ὄρη ὁρῶ.
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ὄρη, lexemes: [{lexeme: oros, surface: ὄρ, base: true}, {lexeme: dir.pl,
+              surface: η}], readings: {attic: ὄρη}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: |-
+        τὰ ὄρη ὁρῶ
+        ὁρῶ τὰ ὄρη
+  translations:
+    en: I (see|can see) the mountains.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.57
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: κελεύει ἡμᾶς βοᾶν.
+      tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ἡμᾶς, lexemes: [{lexeme: hemeis, base: true}, {lexeme: acc}],
+          readings: {attic: ἡμᾶς}}, {surface: βοᾶν, lexemes: [{lexeme: boao, surface: βο, base: true}, {lexeme: inf, surface: ᾶν}], readings: {attic: βοᾶν}}]
+      reverse: |-
+        κελεύει ἡμᾶς βοᾶν
+        ἡμᾶς κελεύει βοᾶν
+  translations:
+    en: (He|She) (tells|is telling) us to shout.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.58
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρᾷς τὴν θάλατταν;
+      tokens: [{surface: ὁρᾷς, lexemes: [{lexeme: horao, surface: ὁρ, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ᾷς}], readings: {attic: ὁρᾷς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true},
+            {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: θάλατταν, lexemes: [{lexeme: thalatta, base: true}, {lexeme: acc.sg}], readings: {attic: θᾰ́λᾰττᾰν}}]
+      reverse: |-
+        ὁρᾷς τὴν θάλατταν
+        τὴν θάλατταν ὁρᾷς
+  translations:
+    en: (Do you see|Can you see) the sea?
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.59
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς γράμμα γράφει.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+          readings: {attic: παῖς}}, {surface: γράμμα, lexemes: [{lexeme: gramma, base: true}, {lexeme: dir.sg}], readings: {attic: γρᾰ́μμᾰ}}, {surface: γράφει, lexemes: [{lexeme: grapho, base: true}, {
+              lexeme: pres}, {lexeme: 3sg}], readings: {attic: γρᾰ́φει}}]
+      reverse: |-
+        ὁ παῖς γράμμα γράφει
+        ὁ παῖς γράφει γράμμα
+        γράμμα γράφει ὁ παῖς
+  translations:
+    en: The (boy|child) is writing a letter.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.60
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: τὴν μητέρα ὁρῶ.
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg,
+              surface: α}], readings: {attic: μητέρᾰ}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: |-
+        τὴν μητέρα ὁρῶ
+        ὁρῶ τὴν μητέρα
+  translations:
+    en: I (see|can see) (the|my) mother.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.61
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: χαῖρε, ὦ στρατιῶτα.
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: στρατιῶτα, lexemes: [{lexeme: stratiotes,
+              surface: στρατιῶτ, base: true}, {lexeme: voc.sg, surface: α}], readings: {attic: στρᾰτῐῶτᾰ}}]
+      reverse: χαῖρε, ὦ στρατιῶτα
+  translations:
+    en: (Hello|Hi|Greetings|Goodbye|Farewell), soldier!
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+- id: s.cv10.62
+  node: grc.cv10.up-and-down
+  forms:
+    grc-Grek/polytonic:
+      text: τὰ ὀνόματα γράφω.
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ὀνόματα, lexemes: [{lexeme: onoma, surface: ὀνόματ, base: true}, {
+              lexeme: dir.pl, surface: α}], readings: {attic: ὀνόμᾰτᾰ}}, {surface: γράφω, lexemes: [{lexeme: grapho, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: γρᾰ́φω}}]
+      reverse: |-
+        τὰ ὀνόματα γράφω
+        γράφω τὰ ὀνόματα
+  translations:
+    en: I (am writing|write) the names.
+  provenance:
+    author: llm:claude@grc-atoms-v1
+    status: draft
+stories:
+- id: grc.story.cv10.wiser
+  node: grc.cv10.story
+  provenance:
+    author: text:perseus
+    status: draft
+  license: LicenseRef-PublicDomain
+  source:
+    work: "Plato, Apology"
+    edition: "John Burnet, Platonis Opera I (Oxford, 1905), as the Perseus Digital Library has it"
+    passage: "21d"
+    url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0059/tlg002"
+  title:
+    en: Wiser than this man (Plato, Apology 21d)
+  characters:
+  - id: socrates
+    speaker: m
+    name:
+      grc-Grek/polytonic: Σωκράτης
+  steps:
+  - line:
+      speaker: socrates
+      ask: complete
+      gap: lexeme:eimi
+      asks: form
+      distractors:
+      - {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}
+      - {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}
+      forms:
+        grc-Grek/polytonic:
+          text: τούτου μὲν τοῦ ἀνθρώπου ἐγὼ σοφώτερός εἰμι·
+          tokens: [{surface: τούτου, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τούτου}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexemes: [{lexeme: anthropos, base: true, n: 4}, {lexeme: gen.sg}], readings: {attic: ᾰ̓νθρώπου}}, {surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+      translations:
+        en: '“I am wiser than this man:'
+  - line:
+      speaker: socrates
+      forms:
+        grc-Grek/polytonic:
+          text: ἀλλ’ οὗτος μὲν οἴεταί τι εἰδέναι οὐκ εἰδώς,
+          tokens: [{surface: ἀλλ’, lexeme: alla, readings: {attic: ᾰ̓λλ’}}, {surface: οὗτος, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: εἰδώς}}]
+      translations:
+        en: he thinks he knows something when he does not,
+  - line:
+      speaker: socrates
+      ask: arrange
+      forms:
+        grc-Grek/polytonic:
+          text: ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ οἴομαι.
+          tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true, n: 1, head: 8, rel: nsubj}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: δέ, lexeme: de, readings: {attic: δέ}}, {surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}, {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἴομαι, lexemes: [{lexeme: oiomai, base: true, n: 8}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἴομαι}}]
+      translations:
+        en: but I, as I do not know, do not think I know either.”
+  - choose:
+      prompt:
+        en: What does the other man think?
+      options:
+      - en: That he knows something
+      - en: That he knows nothing
+      - en: That Socrates is wise
+      answer: 0
+  - choose:
+      prompt:
+        en: Why is Socrates the wiser?
+      options:
+      - en: He does not think he knows what he does not know
+      - en: He knows everything
+      - en: He is older
+      answer: 0

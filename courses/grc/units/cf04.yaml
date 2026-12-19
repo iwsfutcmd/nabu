@@ -1,0 +1,427 @@
+# Ancient Greek (grc), the closed-first track (ADR 0162), unit 4: the questions ποῦ, ποῖ, πόθεν and their
+# answers ἐνταῦθα, δεῦρο (CGCG 8.2), ἄνω, κάτω, ὄπισθεν, ἔξω (6.9-6.13); the prepositions and the case each takes
+# here: ἐν (dative), εἰς, πρός, κατά, ἐπί (accusative), ἐκ, μετά, ἔξω, πλήν (genitive), παρά (31.8-31.9); πάντες
+# (29.47). Hosts: ἀγορά, ὁδός, πορεύομαι. docs/rules/grc-closed.md.
+# Written by the track's generator (library: nabu/notes/grc/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits a reviewer.
+id: cf04
+title:
+  en: Ποῦ; ποῖ; πόθεν; Where?
+cefr: A1
+nodes:
+- {id: grc.cf04.where, kind: lesson, introduces: ['lexeme:pou', 'lexeme:en', 'lexeme:agora', 'lexeme:entautha', 'lexeme:ano', 'lexeme:kato']}
+- {id: grc.cf04.where-to, kind: lesson, introduces: ['lexeme:poi', 'lexeme:poreuomai', 'lexeme:eis', 'lexeme:pros', 'lexeme:deuro', 'lexeme:para']}
+- {id: grc.cf04.where-from, kind: lesson, introduces: ['lexeme:pothen', 'lexeme:ek', 'lexeme:meta', 'lexeme:exo', 'lexeme:opisthen']}
+- {id: grc.cf04.road, kind: lesson, introduces: ['lexeme:hodos', 'lexeme:kata', 'lexeme:epi', 'lexeme:pas', 'lexeme:plen']}
+sentences:
+- id: s.cf04.1
+  node: grc.cf04.where
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ποῦ εἶ;
+      tokens: [{surface: ποῦ, lexeme: pou, readings: {attic: ποῦ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: ποῦ εἶ
+  translations:
+    en: Where are you?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: grc.cf04.where
+  forms:
+    grc-Grek/polytonic:
+      text: ποῦ ἐστι Σωκράτης;
+      tokens: [{surface: ποῦ, lexeme: pou, readings: {attic: ποῦ}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: Σωκράτης, lexemes: [
+            {lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}]
+      reverse: |-
+        ποῦ ἐστι Σωκράτης
+        ποῦ ἐστιν Σωκράτης
+        ποῦ Σωκράτης ἐστίν
+        ποῦ Σωκράτης ἐστί
+  translations:
+    en: |-
+      Where is Socrates?
+      Where's Socrates?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: grc.cf04.where
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῇ ἀγορᾷ ἐστιν.
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: ἀγορᾷ, lexemes: [{
+              lexeme: agora, base: true}, {lexeme: dat.sg}], readings: {attic: ᾰ̓γορᾷ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ἐν τῇ ἀγορᾷ ἐστιν
+        ἐν τῇ ἀγορᾷ ἐστι
+  translations:
+    en: |-
+      (He|She) is in the agora.
+      (He|She)'s in the agora.
+      (He|She) is in the market(place| place).
+      (He|She)'s in the market(place| place).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: grc.cf04.where
+  forms:
+    grc-Grek/polytonic:
+      text: ἐνταῦθά εἰμι.
+      tokens: [{surface: ἐνταῦθά, lexeme: entautha, readings: {attic: ἐνταῦθᾰ́}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
+      reverse: ἐνταῦθά εἰμι
+  translations:
+    en: |-
+      I am here.
+      I'm here.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: grc.cf04.where
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῇ οἰκίᾳ ἐσμέν.
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: οἰκίᾳ, lexemes: [{
+              lexeme: oikia, base: true}, {lexeme: dat.sg}], readings: {attic: οἰκῐ́ᾳ}}, {surface: ἐσμέν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμέν}}]
+      reverse: ἐν τῇ οἰκίᾳ ἐσμέν
+  translations:
+    en: |-
+      We are in the house.
+      We're in the house.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: grc.cf04.where
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ πατὴρ ἐν τῇ οἰκίᾳ ἐστίν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {
+            attic: πᾰτὴρ}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: οἰκίᾳ,
+          lexemes: [{lexeme: oikia, base: true}, {lexeme: dat.sg}], readings: {attic: οἰκῐ́ᾳ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        ὁ πατὴρ ἐν τῇ οἰκίᾳ ἐστίν
+        ὁ πατὴρ ἐν τῇ οἰκίᾳ ἐστί
+  translations:
+    en: (The|My) father is in the house.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: grc.cf04.where
+  forms:
+    grc-Grek/polytonic:
+      text: ἄνω ἐστίν.
+      tokens: [{surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        ἄνω ἐστίν
+        ἄνω ἐστί
+  translations:
+    en: |-
+      (He|She) is (up|upstairs).
+      (He|She)'s (up|upstairs).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: grc.cf04.where
+  forms:
+    grc-Grek/polytonic:
+      text: κάτω εἰσίν.
+      tokens: [{surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}, {surface: εἰσίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐ́ν}}]
+      reverse: |-
+        κάτω εἰσίν
+        κάτω εἰσί
+  translations:
+    en: |-
+      They are (down|downstairs).
+      They're (down|downstairs).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: grc.cf04.where-to
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ποῖ πορεύῃ;
+      tokens: [{surface: ποῖ, lexeme: poi, readings: {attic: ποῖ}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πορεύῃ}}]
+      reverse: ποῖ πορεύῃ
+  translations:
+    en: |-
+      Where are you going?
+      Where are you off to?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: grc.cf04.where-to
+  forms:
+    grc-Grek/polytonic:
+      text: εἰς τὴν ἀγορὰν πορεύομαι.
+      tokens: [{surface: εἰς, lexeme: eis, readings: {attic: εἰς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [
+            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      reverse: |-
+        εἰς τὴν ἀγορὰν πορεύομαι
+        πορεύομαι εἰς τὴν ἀγοράν
+  translations:
+    en: |-
+      I('m| am) going to the agora.
+      I('m| am) going to the market(place| place).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: grc.cf04.where-to
+  forms:
+    grc-Grek/polytonic:
+      text: πρὸς τὴν οἰκίαν πορεύεται.
+      tokens: [{surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: οἰκίαν, lexemes: [
+            {lexeme: oikia, base: true}, {lexeme: acc.sg}], readings: {attic: οἰκῐ́ᾱν}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
+      reverse: |-
+        πρὸς τὴν οἰκίαν πορεύεται
+        πορεύεται πρὸς τὴν οἰκίαν
+  translations:
+    en: |-
+      (He|She) is going (to|towards) the house.
+      (He|She)'s going (to|towards) the house.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: grc.cf04.where-to
+  forms:
+    grc-Grek/polytonic:
+      text: δεῦρο, ὦ Κρίτων.
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {
+            attic: Κρῐ́των}}]
+      reverse: |-
+        δεῦρο ὦ Κρίτων
+        δεῦρο Κρίτων
+  translations:
+    en: (Over|Come) here, Crito!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: grc.cf04.where-to
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: πορεύου δεῦρο.
+      tokens: [{surface: πορεύου, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πορεύου}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}]
+      reverse: |-
+        πορεύου δεῦρο
+        δεῦρο πορεύου
+  translations:
+    en: |-
+      Come here!
+      Come over here!
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: grc.cf04.where-to
+  forms:
+    grc-Grek/polytonic:
+      text: παρὰ τὸν φίλον πορευόμεθα.
+      tokens: [{surface: παρὰ, lexeme: para, readings: {attic: πᾰρᾰ̀}}, {surface: τὸν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: φίλον, lexemes: [
+            {lexeme: philos, base: true}, {lexeme: acc.sg}], readings: {attic: φῐ́λον}}, {surface: πορευόμεθα, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: πορευόμεθᾰ}}]
+      reverse: |-
+        παρὰ τὸν φίλον πορευόμεθα
+        πορευόμεθα παρὰ τὸν φίλον
+  translations:
+    en: |-
+      We('re| are) going to (the|our) friend.
+      We('re| are) going to (the|our) friend's.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: grc.cf04.where-from
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: πόθεν πορεύῃ;
+      tokens: [{surface: πόθεν, lexeme: pothen, readings: {attic: πόθεν}}, {surface: πορεύῃ, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: πορεύῃ}}]
+      reverse: πόθεν πορεύῃ
+  translations:
+    en: |-
+      Where are you coming from?
+      Where have you come from?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: grc.cf04.where-from
+  forms:
+    grc-Grek/polytonic:
+      text: ἐκ τῆς ἀγορᾶς.
+      tokens: [{surface: ἐκ, lexeme: ek, readings: {attic: ἐκ}}, {surface: τῆς, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: gen.sg}], readings: {attic: τῆς}}, {surface: ἀγορᾶς, lexemes: [
+            {lexeme: agora, base: true}, {lexeme: gen.sg}], readings: {attic: ᾰ̓γορᾶς}}]
+      reverse: ἐκ τῆς ἀγορᾶς
+  translations:
+    en: |-
+      From the agora.
+      Out of the agora.
+      From the market(place| place).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: grc.cf04.where-from
+  forms:
+    grc-Grek/polytonic:
+      text: ἐκ τῆς οἰκίας πορεύεται.
+      tokens: [{surface: ἐκ, lexeme: ek, readings: {attic: ἐκ}}, {surface: τῆς, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: gen.sg}], readings: {attic: τῆς}}, {surface: οἰκίας, lexemes: [
+            {lexeme: oikia, base: true}, {lexeme: gen.sg}], readings: {attic: οἰκῐ́ᾱς}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
+      reverse: |-
+        ἐκ τῆς οἰκίας πορεύεται
+        πορεύεται ἐκ τῆς οἰκίας
+  translations:
+    en: |-
+      (He|She) is coming (out of|from) the house.
+      (He|She)'s coming (out of|from) the house.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: grc.cf04.where-from
+  forms:
+    grc-Grek/polytonic:
+      text: παρὰ τοῦ πατρός.
+      tokens: [{surface: παρὰ, lexeme: para, readings: {attic: πᾰρᾰ̀}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: πατρός, lexemes: [
+            {lexeme: pater, base: true}, {lexeme: gen.sg}], readings: {attic: πᾰτρός}}]
+      reverse: παρὰ τοῦ πατρός
+  translations:
+    en: From (the|my) father.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: grc.cf04.where-from
+  forms:
+    grc-Grek/polytonic:
+      text: μετὰ τῶν φίλων πορεύομαι.
+      tokens: [{surface: μετὰ, lexeme: meta, readings: {attic: μετᾰ̀}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: gen.pl}], readings: {attic: τῶν}}, {surface: φίλων, lexemes: [
+            {lexeme: philos, base: true}, {lexeme: gen.pl}], readings: {attic: φῐ́λων}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
+      reverse: |-
+        μετὰ τῶν φίλων πορεύομαι
+        πορεύομαι μετὰ τῶν φίλων
+  translations:
+    en: |-
+      I('m| am) going with (the|my) friends.
+      I('m| am) travelling with (the|my) friends.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: grc.cf04.where-from
+  forms:
+    grc-Grek/polytonic:
+      text: ἔξω τῆς οἰκίας εἰσίν.
+      tokens: [{surface: ἔξω, lexeme: exo, readings: {attic: ἔξω}}, {surface: τῆς, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: gen.sg}], readings: {attic: τῆς}}, {surface: οἰκίας, lexemes: [
+            {lexeme: oikia, base: true}, {lexeme: gen.sg}], readings: {attic: οἰκῐ́ᾱς}}, {surface: εἰσίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐ́ν}}]
+      reverse: |-
+        ἔξω τῆς οἰκίας εἰσίν
+        ἔξω τῆς οἰκίας εἰσί
+  translations:
+    en: |-
+      They are outside the house.
+      They're outside the house.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: grc.cf04.where-from
+  forms:
+    grc-Grek/polytonic:
+      text: ὄπισθέν ἐστιν.
+      tokens: [{surface: ὄπισθέν, lexeme: opisthen, readings: {attic: ὄπῐσθέν}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ὄπισθέν ἐστιν
+        ὄπισθέν ἐστι
+  translations:
+    en: |-
+      (He|She) is behind.
+      (He|She)'s behind.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: grc.cf04.road
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῇ ὁδῷ ἐσμεν.
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: ὁδῷ, lexemes: [{lexeme: hodos,
+              base: true}, {lexeme: dat.sg}], readings: {attic: ὁδῷ}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      reverse: ἐν τῇ ὁδῷ ἐσμεν
+  translations:
+    en: |-
+      We are on the (road|way).
+      We're on the (road|way).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: grc.cf04.road
+  forms:
+    grc-Grek/polytonic:
+      text: κατὰ τὴν ὁδὸν πορευόμεθα.
+      tokens: [{surface: κατὰ, lexeme: kata, readings: {attic: κᾰτᾰ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ὁδὸν, lexemes: [
+            {lexeme: hodos, base: true}, {lexeme: acc.sg}], readings: {attic: ὁδὸν}}, {surface: πορευόμεθα, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: πορευόμεθᾰ}}]
+      reverse: |-
+        κατὰ τὴν ὁδὸν πορευόμεθα
+        πορευόμεθα κατὰ τὴν ὁδόν
+  translations:
+    en: |-
+      We('re| are) going along the road.
+      We('re| are) walking along the road.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.24
+  node: grc.cf04.road
+  forms:
+    grc-Grek/polytonic:
+      text: ἐπὶ τὴν ἀγορὰν πορεύονται.
+      tokens: [{surface: ἐπὶ, lexeme: epi, readings: {attic: ἐπῐ̀}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀγορὰν, lexemes: [
+            {lexeme: agora, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓γορᾱ̀ν}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πορεύονται}}]
+      reverse: |-
+        ἐπὶ τὴν ἀγορὰν πορεύονται
+        πορεύονται ἐπὶ τὴν ἀγοράν
+  translations:
+    en: |-
+      They('re| are) going to the agora.
+      They('re| are) going to the market(place| place).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf04.25
+  node: grc.cf04.road
+  forms:
+    grc-Grek/polytonic:
+      text: πάντες εἰσὶν ἐνταῦθα πλὴν Κρίτωνος.
+      tokens: [{surface: πάντες, lexemes: [{lexeme: pas, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: πᾰ́ντες}}, {surface: εἰσὶν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 3pl}], readings: {attic: εἰσῐ̀ν}}, {surface: ἐνταῦθα, lexeme: entautha, readings: {attic: ἐνταῦθᾰ}}, {surface: πλὴν, lexeme: plen, readings: {attic: πλὴν}}, {surface: Κρίτωνος, lexemes: [
+            {lexeme: kriton, base: true}, {lexeme: gen.sg}], readings: {attic: Κρῐ́τωνος}}]
+      reverse: |-
+        πάντες εἰσὶν ἐνταῦθα πλὴν Κρίτωνος
+        πάντες εἰσὶ ἐνταῦθα πλὴν Κρίτωνος
+        πάντες ἐνταῦθά εἰσι πλὴν Κρίτωνος
+        πάντες ἐνταῦθά εἰσιν πλὴν Κρίτωνος
+  translations:
+    en: |-
+      Everyone is here except Crito.
+      Everybody is here except Crito.
+      They are all here except Crito.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft

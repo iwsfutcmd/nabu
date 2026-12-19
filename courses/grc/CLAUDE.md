@@ -21,6 +21,15 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   Acc,Nom,Voc). A new sentence's tokens need them; ἐγώ, σύ, ἡμεῖς, ὑμεῖς choose case and number (their number is
   their own).
 
+## Closed-first track (#57, docs/rules/grc-closed.md)
+- `tracks: [closed-first]`: cf01-cf07 (the closed phase, 160 sentences) and cv01-cv10 (`phase: vocabulary`: the main
+  track's u01-u10, ids renamed, each node introducing only what the track has not met). language.yaml `closed` names
+  the closed classes (106 lexemes); docs/rules/grc-closed.md lists each with CGCG's section and page.
+- Written by the generator in the library (`nabu/notes/grc/closed-first`: gen.py, one spec a unit; cv.py for the cv
+  units); the specs are the source: edit a spec, rerun gen.py over every cf spec in order, then cv.py (also after any
+  change to a main-track unit), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
+  accent sandhi (graves, enclitics, ἔστι, movable ν, οὐκ/οὐχ/ἐξ) and pins readings from the forms' lengths.
+
 ## Merging
 - grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
   the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its

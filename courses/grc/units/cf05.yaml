@@ -1,0 +1,349 @@
+# Ancient Greek (grc), the closed-first track (ADR 0162), unit 5: πηνίκα and τηνικάδε (CGCG 8.2), νῦν, ἤδη, ἔτι;
+# πάνυ, σφόδρα, μάλιστα; the particles οὖν, δή, γε (59.34, 59.44, 59.53); the numbers εἷς to πέντε (9.1-9.5);
+# οὐδείς (9.3), τις, τι (7.24), οὐδέ (59.31). docs/rules/grc-closed.md.
+# Written by the track's generator (library: nabu/notes/grc/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits a reviewer.
+id: cf05
+title:
+  en: 'Νῦν, ἤδη, ἔτι: when, how much, how many'
+cefr: A1
+nodes:
+- {id: grc.cf05.when, kind: lesson, introduces: ['lexeme:penika', 'lexeme:nyn', 'lexeme:ede', 'lexeme:eti', 'lexeme:tenikade']}
+- {id: grc.cf05.how-much, kind: lesson, introduces: ['lexeme:pany', 'lexeme:sphodra', 'lexeme:malista', 'lexeme:ge', 'lexeme:oun', 'lexeme:de-indeed']}
+- {id: grc.cf05.numbers, kind: lesson, introduces: ['lexeme:heis', 'lexeme:dyo', 'lexeme:treis', 'lexeme:tettares', 'lexeme:pente']}
+- {id: grc.cf05.nobody, kind: lesson, introduces: ['lexeme:oudeis', 'lexeme:tis.indef', 'lexeme:oude']}
+sentences:
+- id: s.cf05.1
+  node: grc.cf05.when
+  forms:
+    grc-Grek/polytonic:
+      text: πηνίκα ἐστίν;
+      tokens: [{surface: πηνίκα, lexeme: penika, readings: {attic: πηνῐ́κᾰ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        πηνίκα ἐστίν
+        πηνίκα ἐστί
+  translations:
+    en: What time is it?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: grc.cf05.when
+  forms:
+    grc-Grek/polytonic:
+      text: νῦν ἐνταῦθά ἐσμεν.
+      tokens: [{surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: ἐνταῦθά, lexeme: entautha, readings: {attic: ἐνταῦθᾰ́}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      reverse: |-
+        νῦν ἐνταῦθά ἐσμεν
+        ἐνταῦθά ἐσμεν νῦν
+  translations:
+    en: |-
+      We are here now.
+      We're here now.
+      Now we are here.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: grc.cf05.when
+  forms:
+    grc-Grek/polytonic:
+      text: ἤδη ἐν τῇ ἀγορᾷ ἐστιν.
+      tokens: [{surface: ἤδη, lexeme: ede, readings: {attic: ἤδη}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}],
+          readings: {attic: τῇ}}, {surface: ἀγορᾷ, lexemes: [{lexeme: agora, base: true}, {lexeme: dat.sg}], readings: {attic: ᾰ̓γορᾷ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ἤδη ἐν τῇ ἀγορᾷ ἐστιν
+        ἤδη ἐν τῇ ἀγορᾷ ἐστι
+  translations:
+    en: |-
+      (He|She) is already in the agora.
+      (He|She)'s already in the agora.
+      (He|She) is already in the market(place| place).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: grc.cf05.when
+  forms:
+    grc-Grek/polytonic:
+      text: ἔτι ἐν τῇ οἰκίᾳ εἰσίν.
+      tokens: [{surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}],
+          readings: {attic: τῇ}}, {surface: οἰκίᾳ, lexemes: [{lexeme: oikia, base: true}, {lexeme: dat.sg}], readings: {attic: οἰκῐ́ᾳ}}, {surface: εἰσίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 3pl}], readings: {attic: εἰσῐ́ν}}]
+      reverse: |-
+        ἔτι ἐν τῇ οἰκίᾳ εἰσίν
+        ἔτι ἐν τῇ οἰκίᾳ εἰσί
+  translations:
+    en: |-
+      They are still in the house.
+      They're still in the house.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: grc.cf05.when
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί τηνικάδε ἐνταῦθα εἶ;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἐνταῦθα,
+          lexeme: entautha, readings: {attic: ἐνταῦθᾰ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: τί τηνικάδε ἐνταῦθα εἶ
+  translations:
+    en: |-
+      Why are you here at this hour?
+      Why are you here so early?
+      Why are you here so late?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: grc.cf05.how-much
+  forms:
+    grc-Grek/polytonic:
+      text: πάνυ σοφός ἐστιν.
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν,
+          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        πάνυ σοφός ἐστιν
+        πάνυ σοφός ἐστι
+  translations:
+    en: |-
+      (He|She) is very wise.
+      (He|She)'s very wise.
+      (He|She) is quite wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: grc.cf05.how-much
+  forms:
+    grc-Grek/polytonic:
+      text: σφόδρα σοφή ἐστιν ἡ μήτηρ.
+      tokens: [{surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: σοφή, lexemes: [{lexeme: sophos, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: σοφή}}, {surface: ἐστιν,
+          lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {
+            attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}]
+      reverse: |-
+        σφόδρα σοφή ἐστιν ἡ μήτηρ
+        σφόδρα σοφή ἐστι ἡ μήτηρ
+  translations:
+    en: (The|My) mother is very wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: grc.cf05.how-much
+  forms:
+    grc-Grek/polytonic:
+      text: ναί, μάλιστα.
+      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: μάλιστα, lexeme: malista, readings: {attic: μᾰ́λῐστᾰ}}]
+      reverse: ναί μάλιστα
+  translations:
+    en: |-
+      Yes, certainly.
+      Yes, very much so.
+      Yes, of course.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: grc.cf05.how-much
+  forms:
+    grc-Grek/polytonic:
+      text: πάνυ γε.
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
+      reverse: πάνυ γε
+  translations:
+    en: |-
+      Certainly.
+      Very much so.
+      Of course.
+      Quite so.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: grc.cf05.how-much
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί οὖν λέγεις;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: λέγεις, lexemes: [
+            {lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+      reverse: τί οὖν λέγεις
+  translations:
+    en: |-
+      So what (are you saying|do you say)?
+      What (are you saying|do you say), then?
+      What do you mean, then?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: grc.cf05.how-much
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί δὴ λέγεις;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: δὴ, lexeme: de-indeed, readings: {attic: δὴ}}, {surface: λέγεις, lexemes: [
+            {lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+      reverse: τί δὴ λέγεις
+  translations:
+    en: What (ever|on earth) (are you saying|do you mean)?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: grc.cf05.numbers
+  forms:
+    grc-Grek/polytonic:
+      text: εἷς.
+      tokens: [{surface: εἷς, lexeme: heis, readings: {attic: εἷς}}]
+      reverse: εἷς
+  translations:
+    en: One.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: grc.cf05.numbers
+  forms:
+    grc-Grek/polytonic:
+      text: δύο ἀδελφοὺς ἔχω.
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: ἀδελφοὺς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.pl}], readings: {attic: ᾰ̓δελφοὺς}}, {surface: ἔχω, lexemes: [
+            {lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}]
+      reverse: |-
+        δύο ἀδελφοὺς ἔχω
+        ἔχω δύο ἀδελφούς
+  translations:
+    en: |-
+      I have two brothers.
+      I've got two brothers.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: grc.cf05.numbers
+  forms:
+    grc-Grek/polytonic:
+      text: τρεῖς ἀδελφὰς ἔχει.
+      tokens: [{surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: ἀδελφὰς, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.pl}], readings: {attic: ᾰ̓δελφᾱ̀ς}}, {surface: ἔχει, lexemes: [
+            {lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
+      reverse: |-
+        τρεῖς ἀδελφὰς ἔχει
+        ἔχει τρεῖς ἀδελφάς
+  translations:
+    en: |-
+      (He|She) has three sisters.
+      (He|She)'s got three sisters.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: grc.cf05.numbers
+  forms:
+    grc-Grek/polytonic:
+      text: τέτταρές ἐσμεν.
+      tokens: [{surface: τέτταρές, lexeme: tettares, readings: {attic: τέττᾰρές}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
+      reverse: τέτταρές ἐσμεν
+  translations:
+    en: |-
+      We are four.
+      There are four of us.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: grc.cf05.numbers
+  forms:
+    grc-Grek/polytonic:
+      text: πέντε τέκνα ἔχουσιν.
+      tokens: [{surface: πέντε, lexeme: pente, readings: {attic: πέντε}}, {surface: τέκνα, lexemes: [{lexeme: teknon, base: true}, {lexeme: dir.pl}], readings: {attic: τέκνᾰ}}, {surface: ἔχουσιν, lexemes: [
+            {lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ἔχουσῐν}}]
+      reverse: |-
+        πέντε τέκνα ἔχουσιν
+        πέντε τέκνα ἔχουσι
+        ἔχουσι πέντε τέκνα
+        ἔχουσιν πέντε τέκνα
+  translations:
+    en: |-
+      They have five children.
+      They've got five children.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: grc.cf05.nobody
+  forms:
+    grc-Grek/polytonic:
+      text: οὐδεὶς ἐνταῦθά ἐστιν.
+      tokens: [{surface: οὐδεὶς, lexemes: [{lexeme: oudeis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὐδεὶς}}, {surface: ἐνταῦθά, lexeme: entautha, readings: {attic: ἐνταῦθᾰ́}},
+        {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        οὐδεὶς ἐνταῦθά ἐστιν
+        οὐδεὶς ἐνταῦθά ἐστι
+  translations:
+    en: |-
+      Nobody is here.
+      No one is here.
+      There's nobody here.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: grc.cf05.nobody
+  forms:
+    grc-Grek/polytonic:
+      text: πάντες σοφοί εἰσιν;
+      tokens: [{surface: πάντες, lexemes: [{lexeme: pas, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: πᾰ́ντες}}, {surface: σοφοί, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc},
+            {lexeme: nom.pl}], readings: {attic: σοφοί}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        πάντες σοφοί εἰσιν
+        πάντες σοφοί εἰσι
+  translations:
+    en: |-
+      Is everyone wise?
+      Is everybody wise?
+      Are they all wise?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: grc.cf05.nobody
+  forms:
+    grc-Grek/polytonic:
+      text: λέγει τι.
+      tokens: [{surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut},
+            {lexeme: dir.sg}], readings: {attic: τῐ}}]
+      reverse: λέγει τι
+  translations:
+    en: |-
+      (He|She) is saying something.
+      (He|She)'s saying something.
+      (He|She) says something.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf05.20
+  node: grc.cf05.nobody
+  forms:
+    grc-Grek/polytonic:
+      text: οὐ σοφός ἐστιν, οὐδὲ ὁ ἀδελφός.
+      tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [
+            {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true},
+            {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφός, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφός}}]
+      reverse: |-
+        οὐ σοφός ἐστιν οὐδὲ ὁ ἀδελφός
+        οὐ σοφός ἐστι οὐδὲ ὁ ἀδελφός
+  translations:
+    en: |-
+      He is not wise, nor is (the|his) brother.
+      He isn't wise, and neither is (the|his) brother.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft

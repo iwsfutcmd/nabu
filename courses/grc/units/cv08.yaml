@@ -1,0 +1,415 @@
+# The closed-first track's vocabulary phase (ADR 0162; docs/rules/grc-closed.md): the main track's u08-a-rooster's
+# lessons and story, ids renamed, each node introducing only what the track has not met by then. Written
+# by the track's generator (library: nabu/notes/grc/closed-first, cv.py) from the main track's unit.
+# Ancient Greek (grc), unit 8: We owe a rooster (Plato, Phaedo 118a).
+# Owing and paying: the dative of the one you owe; "pay!" to several people, and "don't forget!" (μή and the
+# subjunctive); ταῦτα, "these things"; the future ἔσται; seeing (ὁράω); something else (τι, ἄλλος).
+# The passage is Burnet's text of Plato (public domain), as the Perseus Digital Library has it; the rest was drafted
+# by an LLM (provenance llm:…, status draft) and awaits a reviewer.
+id: cv08
+title:
+  en: We owe a rooster
+cefr: A2
+nodes:
+- {id: grc.cv08.we-owe, kind: lesson, introduces: ['lexeme:asklepios', 'lexeme:alektryon', 'lexeme:opheilo']}
+- {id: grc.cv08.pay-it, kind: lesson, introduces: ['lexeme:apodidomi', 'lexeme:ameleo']}
+- {id: grc.cv08.it-shall-be-done, kind: lesson, introduces: []}
+- {id: grc.cv08.see-whether, kind: lesson, introduces: ['lexeme:theos']}
+- {id: grc.cv08.story, kind: story}
+sentences:
+- id: s.cv08.1
+  node: grc.cv08.we-owe
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ Ἀσκληπιός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Ἀσκληπιός, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓σκληπῐός}}]
+      reverse: ὁ Ἀσκληπιός
+  translations:
+    en: Asclepius.
+- id: s.cv08.2
+  node: grc.cv08.we-owe
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀλεκτρυών.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀλεκτρυών, lexemes: [{lexeme: alektryon, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓λεκτρῠών}}]
+      reverse: ὁ ἀλεκτρυών
+  translations:
+    en: The (rooster|cock).
+- id: s.cv08.3
+  node: grc.cv08.we-owe
+  forms:
+    grc-Grek/polytonic:
+      text: ἀλεκτρυόνα ἔχω.
+      tokens: [{surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}]
+      reverse: |-
+        ἀλεκτρυόνα ἔχω
+        ἔχω ἀλεκτρυόνα
+  translations:
+    en: I have (a rooster|a cock).
+- id: s.cv08.4
+  node: grc.cv08.we-owe
+  forms:
+    grc-Grek/polytonic:
+      text: ὀφείλω.
+      tokens: [{surface: ὀφείλω, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὀφείλω}}]
+      reverse: ὀφείλω
+  translations:
+    en: I owe (it|).
+- id: s.cv08.5
+  node: grc.cv08.we-owe
+  forms:
+    grc-Grek/polytonic:
+      text: ὀφείλομεν ἀλεκτρυόνα.
+      tokens: [{surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
+      reverse: |-
+        ὀφείλομεν ἀλεκτρυόνα
+        ἀλεκτρυόνα ὀφείλομεν
+  translations:
+    en: We owe (a rooster|a cock).
+- id: s.cv08.6
+  node: grc.cv08.we-owe
+  forms:
+    grc-Grek/polytonic:
+      text: τῷ Ἀσκληπιῷ ὀφείλομεν ἀλεκτρυόνα.
+      tokens: [{surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}, {surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
+      reverse: |-
+        τῷ Ἀσκληπιῷ ὀφείλομεν ἀλεκτρυόνα
+        ὀφείλομεν τῷ Ἀσκληπιῷ ἀλεκτρυόνα
+        ἀλεκτρυόνα ὀφείλομεν τῷ Ἀσκληπιῷ
+        τῷ Ἀσκληπιῷ ἀλεκτρυόνα ὀφείλομεν
+        ὀφείλομεν ἀλεκτρυόνα τῷ Ἀσκληπιῷ
+        ἀλεκτρυόνα τῷ Ἀσκληπιῷ ὀφείλομεν
+  translations:
+    en: |-
+      We owe (a rooster|a cock) to Asclepius.
+      We owe Asclepius (a rooster|a cock)
+- id: s.cv08.7
+  node: grc.cv08.we-owe
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί ὀφείλεις;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: ὀφείλεις, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ὀφείλεις}}]
+      reverse: τί ὀφείλεις
+  translations:
+    en: What do you owe?
+- id: s.cv08.8
+  node: grc.cv08.we-owe
+  forms:
+    grc-Grek/polytonic:
+      text: τῷ Κρίτωνι ὀφείλω.
+      tokens: [{surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: Κρίτωνι, lexemes: [{lexeme: kriton, base: true, n: 2}, {lexeme: dat.sg}], readings: {attic: Κρῐ́τωνῐ}}, {surface: ὀφείλω, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὀφείλω}}]
+      reverse: |-
+        τῷ Κρίτωνι ὀφείλω
+        ὀφείλω τῷ Κρίτωνι
+  translations:
+    en: I owe (Crito|it to Crito).
+- id: s.cv08.9
+  node: grc.cv08.pay-it
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἀπόδοτε.
+      tokens: [{surface: ἀπόδοτε, lexemes: [{lexeme: apodidomi, base: true}, {lexeme: aor.stem}, {lexeme: imp.2pl}], readings: {attic: ᾰ̓πόδοτε}}]
+      reverse: ἀπόδοτε
+  translations:
+    en: (Pay it|Pay it back|Give it back)!
+- id: s.cv08.10
+  node: grc.cv08.pay-it
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἀπόδος.
+      tokens: [{surface: ἀπόδος, lexemes: [{lexeme: apodidomi, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: ᾰ̓πόδος}}]
+      reverse: ἀπόδος
+  translations:
+    en: (Pay it|Pay it back|Give it back)!
+- id: s.cv08.11
+  node: grc.cv08.pay-it
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ ἀμελήσητε.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: ἀμελήσητε, lexemes: [{lexeme: ameleo, base: true}, {lexeme: aor.sub}, {lexeme: 2pl}], readings: {attic: ᾰ̓μελήσητε}}]
+      reverse: μὴ ἀμελήσητε
+  translations:
+    en: (Don't|Do not) (forget|forget it|neglect it)!
+- id: s.cv08.12
+  node: grc.cv08.pay-it
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἀλλὰ ἀπόδοτε καὶ μὴ ἀμελήσητε.
+      tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ἀπόδοτε, lexemes: [{lexeme: apodidomi, base: true}, {lexeme: aor.stem}, {lexeme: imp.2pl}], readings: {attic: ᾰ̓πόδοτε}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: ἀμελήσητε, lexemes: [{lexeme: ameleo, base: true}, {lexeme: aor.sub}, {lexeme: 2pl}], readings: {attic: ᾰ̓μελήσητε}}]
+      reverse: |-
+        ἀλλὰ ἀπόδοτε καὶ μὴ ἀμελήσητε
+        ἀπόδοτε καὶ μὴ ἀμελήσητε
+        ἀλλ’ ἀπόδοτε καὶ μὴ ἀμελήσητε
+  translations:
+    en: |-
+      (Pay it|Pay it back|Give it back), and (don't|do not) (forget|forget it|neglect it)!
+      (Well|Now), (pay it|pay it back|give it back), and (don't|do not) (forget|forget it|neglect it)
+- id: s.cv08.13
+  node: grc.cv08.pay-it
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: τὸν ἀλεκτρυόνα ἀπόδοτε τῷ Ἀσκληπιῷ.
+      tokens: [{surface: τὸν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: acc.sg}], readings: {attic: τὸν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}, {surface: ἀπόδοτε, lexemes: [{lexeme: apodidomi, base: true}, {lexeme: aor.stem}, {lexeme: imp.2pl}], readings: {attic: ᾰ̓πόδοτε}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}]
+      reverse: |-
+        τὸν ἀλεκτρυόνα ἀπόδοτε τῷ Ἀσκληπιῷ
+        ἀπόδοτε τῷ Ἀσκληπιῷ τὸν ἀλεκτρυόνα
+        τῷ Ἀσκληπιῷ ἀπόδοτε τὸν ἀλεκτρυόνα
+        ἀπόδοτε τὸν ἀλεκτρυόνα τῷ Ἀσκληπιῷ
+        τὸν ἀλεκτρυόνα τῷ Ἀσκληπιῷ ἀπόδοτε
+        τῷ Ἀσκληπιῷ τὸν ἀλεκτρυόνα ἀπόδοτε
+  translations:
+    en: |-
+      Give the (rooster|cock) to Asclepius!
+      (Give|Pay) Asclepius the (rooster|cock)
+      Pay the (rooster|cock) to Asclepius
+- id: s.cv08.14
+  node: grc.cv08.pay-it
+  forms:
+    grc-Grek/polytonic:
+      text: μὴ ἀμελήσητε, ὦ παῖδες.
+      tokens: [{surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: ἀμελήσητε, lexemes: [{lexeme: ameleo, base: true}, {lexeme: aor.sub}, {lexeme: 2pl}], readings: {attic: ᾰ̓μελήσητε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}]
+      reverse: |-
+        μὴ ἀμελήσητε ὦ παῖδες
+        [ὦ] παῖδες μὴ ἀμελήσητε
+        μὴ ἀμελήσητε παῖδες
+  translations:
+    en: (Don't|Do not) (forget|forget it|neglect it), (children|boys)!
+- id: s.cv08.15
+  node: grc.cv08.it-shall-be-done
+  forms:
+    grc-Grek/polytonic:
+      text: ταῦτα.
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}]
+      reverse: ταῦτα
+  translations:
+    en: (These things|This|That).
+- id: s.cv08.16
+  node: grc.cv08.it-shall-be-done
+  forms:
+    grc-Grek/polytonic:
+      text: ἔσται.
+      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      reverse: ἔσται
+  translations:
+    en: (It will be|It shall be|It will be done|It shall be done).
+- id: s.cv08.17
+  node: grc.cv08.it-shall-be-done
+  forms:
+    grc-Grek/polytonic:
+      text: ταῦτα ἔσται.
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      reverse: |-
+        ταῦτα ἔσται
+        ἔσται ταῦτα
+  translations:
+    en: (It shall be done|It will be done|So it shall be|So it will be).
+- id: s.cv08.18
+  node: grc.cv08.it-shall-be-done
+  forms:
+    grc-Grek/polytonic:
+      text: ἀλλὰ ταῦτα ἔσται.
+      tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}]
+      reverse: ἀλλὰ ταῦτα ἔσται
+  translations:
+    en: (Well|Yes|All right), (it shall be done|it will be done|so it shall be).
+- id: s.cv08.19
+  node: grc.cv08.it-shall-be-done
+  forms:
+    grc-Grek/polytonic:
+      text: ταῦτα λέγει.
+      tokens: [{surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}]
+      reverse: |-
+        ταῦτα λέγει
+        λέγει ταῦτα
+  translations:
+    en: (He|She) (says|is saying) (this|these things|that).
+- id: s.cv08.20
+  node: grc.cv08.it-shall-be-done
+  forms:
+    grc-Grek/polytonic:
+      text: ἔσται ἡμέρα.
+      tokens: [{surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}]
+      reverse: |-
+        ἔσται ἡμέρα
+        ἡμέρα ἔσται
+  translations:
+    en: (It will be|It'll be) (day|daytime).
+- id: s.cv08.21
+  node: grc.cv08.see-whether
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ὅρα.
+      tokens: [{surface: ὅρα, lexemes: [{lexeme: horao, base: true}, {lexeme: imp.2sg}], readings: {attic: ὅρᾱ}}]
+      reverse: ὅρα
+  translations:
+    en: (Look|See|Mind)!
+- id: s.cv08.22
+  node: grc.cv08.see-whether
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶ.
+      tokens: [{surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: ὁρῶ
+  translations:
+    en: I (see|can see).
+- id: s.cv08.23
+  node: grc.cv08.see-whether
+  forms:
+    grc-Grek/polytonic:
+      text: τὴν θάλατταν ὁρῶ.
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: θάλατταν, lexemes: [{lexeme: thalatta, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: θᾰ́λᾰττᾰν}}, {surface: ὁρῶ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ὁρῶ}}]
+      reverse: |-
+        τὴν θάλατταν ὁρῶ
+        ὁρῶ τὴν θάλατταν
+  translations:
+    en: I (see|can see) the sea.
+- id: s.cv08.24
+  node: grc.cv08.see-whether
+  forms:
+    grc-Grek/polytonic:
+      text: ἄλλο τι.
+      tokens: [{surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́λλο}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}]
+      reverse: ἄλλο τι
+  translations:
+    en: (Something|Anything) else.
+- id: s.cv08.25
+  node: grc.cv08.see-whether
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ὅρα εἴ τι ἄλλο λέγεις.
+      tokens: [{surface: ὅρα, lexemes: [{lexeme: horao, base: true}, {lexeme: imp.2sg}], readings: {attic: ὅρᾱ}}, {surface: εἴ, lexeme: ei, readings: {attic: εἴ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́λλο}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+      reverse: ὅρα εἴ τι ἄλλο λέγεις
+  translations:
+    en: (See|Look|Consider) (if|whether) you (say|are saying|have to say|want to say) anything else.
+- id: s.cv08.26
+  node: grc.cv08.see-whether
+  forms:
+    grc-Grek/polytonic:
+      text: ἄλλος στρατιώτης.
+      tokens: [{surface: ἄλλος, lexemes: [{lexeme: allos, base: true, n: 1, head: 2, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ᾰ̓́λλος}}, {surface: στρατιώτης, lexemes: [{lexeme: stratiotes, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: στρᾰτῐώτης}}]
+      reverse: ἄλλος στρατιώτης
+  translations:
+    en: Another soldier.
+- id: s.cv08.27
+  node: grc.cv08.see-whether
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ θεός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: θεός, lexemes: [{lexeme: theos, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: θεός}}]
+      reverse: ὁ θεός
+  translations:
+    en: The god.
+- id: s.cv08.28
+  node: grc.cv08.see-whether
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ Ἀσκληπιὸς θεός ἐστιν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Ἀσκληπιὸς, lexemes: [{lexeme: asklepios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓σκληπῐὸς}}, {surface: θεός, lexemes: [{lexeme: theos, base: true}, {lexeme: nom.sg}], readings: {attic: θεός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ὁ Ἀσκληπιὸς θεός ἐστιν
+        θεός ἐστι[ν] [ὁ] Ἀσκληπιός
+        [ὁ] Ἀσκληπιὸς θεός ἐστι
+        Ἀσκληπιὸς θεός ἐστιν
+  translations:
+    en: Asclepius is a god.
+- id: s.cv08.29
+  node: grc.cv08.see-whether
+  forms:
+    grc-Grek/polytonic:
+      text: ἔστιν ἄλλο τι;
+      tokens: [{surface: ἔστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐν}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́λλο}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}]
+      reverse: ἔστιν ἄλλο τι
+  translations:
+    en: Is there anything else?
+stories:
+- id: grc.story.cv08.a-rooster
+  node: grc.cv08.story
+  provenance:
+    author: text:perseus
+    status: draft
+  license: LicenseRef-PublicDomain
+  source:
+    work: "Plato, Phaedo"
+    edition: "John Burnet, Platonis Opera I (Oxford, 1905), as the Perseus Digital Library has it"
+    passage: "118a"
+    url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0059/tlg004"
+  title:
+    en: We owe a rooster (Plato, Phaedo 118a)
+  characters:
+  - id: socrates
+    name:
+      grc-Grek/polytonic: Σωκράτης
+  - id: kriton
+    name:
+      grc-Grek/polytonic: Κρίτων
+  steps:
+  - line:
+      speaker: socrates
+      ask: complete
+      gap: lexeme:alektryon
+      distractors:
+      - lexeme:peripatos
+      - lexeme:adelphos
+      forms:
+        grc-Grek/polytonic:
+          text: ὦ Κρίτων, ἔφη, τῷ Ἀσκληπιῷ ὀφείλομεν ἀλεκτρυόνα·
+          tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: Ἀσκληπιῷ, lexemes: [{lexeme: asklepios, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: Ᾰ̓σκληπῐῷ}}, {surface: ὀφείλομεν, lexemes: [{lexeme: opheilo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὀφείλομεν}}, {surface: ἀλεκτρυόνα, lexemes: [{lexeme: alektryon, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓λεκτρῠόνᾰ}}]
+      translations:
+        en: “Crito,” he said, “we owe a rooster to Asclepius.
+  - line:
+      speaker: socrates
+      forms:
+        grc-Grek/polytonic:
+          text: ἀλλὰ ἀπόδοτε καὶ μὴ ἀμελήσητε.
+          tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ἀπόδοτε, lexemes: [{lexeme: apodidomi, base: true}, {lexeme: aor.stem}, {lexeme: imp.2pl}], readings: {attic: ᾰ̓πόδοτε}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: μὴ, lexeme: me, readings: {attic: μὴ}}, {surface: ἀμελήσητε, lexemes: [{lexeme: ameleo, base: true}, {lexeme: aor.sub}, {lexeme: 2pl}], readings: {attic: ᾰ̓μελήσητε}}]
+      translations:
+        en: Pay it, and don't forget.”
+  - choose:
+      prompt:
+        en: What does Socrates ask his friends to do?
+      options:
+      - en: Give Asclepius the rooster they owe him
+      - en: Buy a rooster in the agora
+      - en: Go home
+      answer: 0
+  - line:
+      speaker: kriton
+      ask: arrange
+      forms:
+        grc-Grek/polytonic:
+          text: ἀλλὰ ταῦτα, ἔφη, ἔσται, ὁ Κρίτων·
+          tokens: [{surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: ταῦτα, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ταῦτᾰ}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: ἔσται, lexemes: [{lexeme: eimi, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {attic: ἔσται}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 6}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
+      translations:
+        en: “It shall be done,” said Crito,
+  - line:
+      speaker: kriton
+      forms:
+        grc-Grek/polytonic:
+          text: ἀλλ’ ὅρα εἴ τι ἄλλο λέγεις.
+          tokens: [{surface: ἀλλ’, lexeme: alla, readings: {attic: ᾰ̓λλ’}}, {surface: ὅρα, lexemes: [{lexeme: horao, base: true}, {lexeme: imp.2sg}], readings: {attic: ὅρᾱ}}, {surface: εἴ, lexeme: ei, readings: {attic: εἴ}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́λλο}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
+      translations:
+        en: “but see whether there is anything else you want to say.”
+  - choose:
+      prompt:
+        en: What does Crito answer?
+      options:
+      - en: That it will be done, and is there anything else
+      - en: That they have no rooster
+      - en: That Asclepius is not a god
+      answer: 0

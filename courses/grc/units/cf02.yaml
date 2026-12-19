@@ -1,0 +1,433 @@
+# Ancient Greek (grc), the closed-first track (ADR 0162), unit 2: the article ὁ, ἡ, τό in the nominative, its
+# gender and number (CGCG 3.1, 28.1-28.5), the neuter's one form for subject and object; δέ, μέν ... δέ, ἀλλά, ἤ
+# (59.14-59.24); ἐμός (7.7), ὅδε and οὗτος (7.13-7.14), αὐτός (7.10), ἄλλος (29.48). Hosts: ἀδελφός, ἀδελφή,
+# πατήρ, μήτηρ, τέκνον, φίλος. docs/rules/grc-closed.md.
+# Written by the track's generator (library: nabu/notes/grc/closed-first) from its spec; drafted by an LLM: every
+# sentence awaits a reviewer.
+id: cf02
+title:
+  en: 'Ὁ, ἡ, τό: the, my, this'
+cefr: A1
+nodes:
+- {id: grc.cf02.the, kind: lesson, introduces: ['lexeme:ho', 'lexeme:adelphos', 'lexeme:adelphe', 'lexeme:pater', 'lexeme:meter', 'lexeme:neut', 'lexeme:dir.sg', 'lexeme:teknon', 'lexeme:dir.pl']}
+- {id: grc.cf02.and-but, kind: lesson, introduces: ['lexeme:de', 'lexeme:men', 'lexeme:alla', 'lexeme:e']}
+- {id: grc.cf02.my, kind: lesson, introduces: ['lexeme:emos', 'lexeme:houtos', 'lexeme:hode', 'lexeme:philos']}
+- {id: grc.cf02.other, kind: lesson, introduces: ['lexeme:autos', 'lexeme:allos']}
+sentences:
+- id: s.cf02.1
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀδελφός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφός, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}],
+          readings: {attic: ᾰ̓δελφός}}]
+      reverse: ὁ ἀδελφός
+  translations:
+    en: The brother.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἀδελφή.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἀδελφή, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {
+            attic: ᾰ̓δελφή}}]
+      reverse: ἡ ἀδελφή
+  translations:
+    en: The sister.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀδελφὸς σοφός ἐστιν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}],
+          readings: {attic: ᾰ̓δελφὸς}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true},
+            {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ὁ ἀδελφὸς σοφός ἐστιν
+        ὁ ἀδελφὸς σοφός ἐστι
+        σοφός ἐστιν ὁ ἀδελφός
+        σοφός ἐστι ὁ ἀδελφός
+  translations:
+    en: The brother is wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἀδελφὴ καὶ ὁ ἀδελφός.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἀδελφὴ, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {
+            attic: ᾰ̓δελφὴ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφός,
+          lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφός}}]
+      reverse: ἡ ἀδελφὴ καὶ ὁ ἀδελφός
+  translations:
+    en: The sister and the brother.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ πατὴρ καὶ ἡ μήτηρ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {
+            attic: πᾰτὴρ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ,
+          lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}]
+      reverse: ὁ πατὴρ καὶ ἡ μήτηρ
+  translations:
+    en: |-
+      The father and the mother.
+      Father and Mother.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ τέκνον.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true}, {lexeme: dir.sg}], readings: {
+            attic: τέκνον}}]
+      reverse: τὸ τέκνον
+  translations:
+    en: The child.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ τέκνον σοφόν ἐστιν.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true}, {lexeme: dir.sg}], readings: {
+            attic: τέκνον}}, {surface: σοφόν, lexemes: [{lexeme: sophos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: σοφόν}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true},
+            {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        τὸ τέκνον σοφόν ἐστιν
+        τὸ τέκνον σοφόν ἐστι
+        σοφόν ἐστι τὸ τέκνον
+        σοφόν ἐστιν τὸ τέκνον
+  translations:
+    en: The child is wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: τὰ τέκνα.
+      tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: τέκνα, lexemes: [{lexeme: teknon, base: true}, {lexeme: dir.pl}], readings: {
+            attic: τέκνᾰ}}]
+      reverse: τὰ τέκνα
+  translations:
+    en: The children.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: grc.cf02.the
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ ἀδελφοί.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: ἀδελφοί, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.pl}],
+          readings: {attic: ᾰ̓δελφοί}}]
+      reverse: οἱ ἀδελφοί
+  translations:
+    en: The brothers.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: grc.cf02.and-but
+  forms:
+    grc-Grek/polytonic:
+      text: Κρίτων σοφός ἐστιν, Σωκράτης δὲ οὔ.
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+          readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true},
+            {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: οὔ, lexeme: ou, readings: {attic: οὔ}}]
+      reverse: |-
+        Κρίτων σοφός ἐστιν Σωκράτης δὲ οὔ
+        Κρίτων σοφός ἐστι Σωκράτης δὲ οὔ
+  translations:
+    en: |-
+      Crito is wise, but Socrates is not.
+      Crito is wise, but Socrates isn't.
+      Crito is wise, and Socrates is not.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: grc.cf02.and-but
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ μὲν ἀδελφὸς σοφός ἐστιν, ἡ δὲ ἀδελφὴ οὔ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἀδελφὸς, lexemes: [
+            {lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὸς}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}},
+        {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}],
+          readings: {attic: ἡ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ἀδελφὴ, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὴ}}, {surface: οὔ,
+          lexeme: ou, readings: {attic: οὔ}}]
+      reverse: |-
+        ὁ μὲν ἀδελφὸς σοφός ἐστιν ἡ δὲ ἀδελφὴ οὔ
+        ὁ μὲν ἀδελφὸς σοφός ἐστι ἡ δὲ ἀδελφὴ οὔ
+  translations:
+    en: |-
+      The brother is wise, but the sister is not.
+      The brother is wise, but the sister isn't.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: grc.cf02.and-but
+  forms:
+    grc-Grek/polytonic:
+      text: οὐ σοφός εἰμι, ἀλλὰ Κρίτων σοφός ἐστιν.
+      tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: εἰμι, lexemes: [
+            {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}, {surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true},
+            {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [
+            {lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        οὐ σοφός εἰμι ἀλλὰ Κρίτων σοφός ἐστιν
+        οὐ σοφός εἰμι ἀλλὰ Κρίτων σοφός ἐστι
+  translations:
+    en: |-
+      I am not wise, but Crito is (wise).
+      I'm not wise, but Crito is (wise).
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: grc.cf02.and-but
+  forms:
+    grc-Grek/polytonic:
+      text: Κρίτων ἢ Σωκράτης;
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates,
+              base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}]
+      reverse: Κρίτων ἢ Σωκράτης
+  translations:
+    en: Crito or Socrates?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: grc.cf02.and-but
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἆρα σὺ Σωκράτης εἶ ἢ Κρίτων;
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: σὺ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates,
+              base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: ἢ, lexeme: e,
+          readings: {attic: ἢ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
+      reverse: |-
+        ἆρα σὺ Σωκράτης εἶ ἢ Κρίτων
+        ἆρα Σωκράτης εἶ ἢ Κρίτων
+        Σωκράτης εἶ ἢ Κρίτων
+  translations:
+    en: Are you Socrates or Crito?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: grc.cf02.my
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἐμὸς ἀδελφός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἐμὸς, lexemes: [{lexeme: emos, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+          readings: {attic: ἐμὸς}}, {surface: ἀδελφός, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφός}}]
+      reverse: ὁ ἐμὸς ἀδελφός
+  translations:
+    en: My brother.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: grc.cf02.my
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἐμὴ μήτηρ σοφή ἐστιν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἐμὴ, lexemes: [{lexeme: emos, base: true}, {lexeme: fem}, {lexeme: nom.sg}],
+          readings: {attic: ἐμὴ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: σοφή, lexemes: [{lexeme: sophos, base: true}, {lexeme: fem},
+            {lexeme: nom.sg}], readings: {attic: σοφή}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ἡ ἐμὴ μήτηρ σοφή ἐστιν
+        ἡ ἐμὴ μήτηρ σοφή ἐστι
+  translations:
+    en: My mother is wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: grc.cf02.my
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ ἐμὸν τέκνον.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ἐμὸν, lexemes: [{lexeme: emos, base: true}, {lexeme: neut}, {lexeme: dir.sg}],
+          readings: {attic: ἐμὸν}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true}, {lexeme: dir.sg}], readings: {attic: τέκνον}}]
+      reverse: τὸ ἐμὸν τέκνον
+  translations:
+    en: My child.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: grc.cf02.my
+  forms:
+    grc-Grek/polytonic:
+      text: οὗτός ἐστιν ὁ ἐμὸς πατήρ.
+      tokens: [{surface: οὗτός, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἐμὸς, lexemes: [{lexeme: emos,
+              base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ἐμὸς}}, {surface: πατήρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {attic: πᾰτήρ}}]
+      reverse: |-
+        οὗτός ἐστιν ὁ ἐμὸς πατήρ
+        οὗτός ἐστι ὁ ἐμὸς πατήρ
+  translations:
+    en: |-
+      This is my father.
+      That is my father.
+      That's my father.
+      He is my father.
+      He's my father.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: grc.cf02.my
+  forms:
+    grc-Grek/polytonic:
+      text: αὕτη ἐστὶν ἡ ἐμὴ ἀδελφή.
+      tokens: [{surface: αὕτη, lexemes: [{lexeme: houtos, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: αὕτη}}, {surface: ἐστὶν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 3sg}], readings: {attic: ἐστῐ̀ν}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἐμὴ, lexemes: [{lexeme: emos,
+              base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἐμὴ}}, {surface: ἀδελφή, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφή}}]
+      reverse: |-
+        αὕτη ἐστὶν ἡ ἐμὴ ἀδελφή
+        αὕτη ἐστὶ ἡ ἐμὴ ἀδελφή
+  translations:
+    en: |-
+      This is my sister.
+      That is my sister.
+      That's my sister.
+      She is my sister.
+      She's my sister.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: grc.cf02.my
+  forms:
+    grc-Grek/polytonic:
+      text: ἥδε ἐστὶν ἡ ἐμὴ μήτηρ.
+      tokens: [{surface: ἥδε, lexemes: [{lexeme: hode, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἥδε}}, {surface: ἐστὶν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}],
+          readings: {attic: ἐστῐ̀ν}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἐμὴ, lexemes: [{lexeme: emos, base: true}, {lexeme: fem},
+            {lexeme: nom.sg}], readings: {attic: ἐμὴ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}]
+      reverse: |-
+        ἥδε ἐστὶν ἡ ἐμὴ μήτηρ
+        ἥδε ἐστὶ ἡ ἐμὴ μήτηρ
+  translations:
+    en: |-
+      This (here) is my mother.
+      This is my mother here.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: grc.cf02.my
+  forms:
+    grc-Grek/polytonic:
+      text: ὅδε ἐστὶν ὁ ἐμὸς φίλος.
+      tokens: [{surface: ὅδε, lexemes: [{lexeme: hode, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὅδε}}, {surface: ἐστὶν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}],
+          readings: {attic: ἐστῐ̀ν}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἐμὸς, lexemes: [{lexeme: emos, base: true}, {lexeme: masc},
+            {lexeme: nom.sg}], readings: {attic: ἐμὸς}}, {surface: φίλος, lexemes: [{lexeme: philos, base: true}, {lexeme: nom.sg}], readings: {attic: φῐ́λος}}]
+      reverse: |-
+        ὅδε ἐστὶν ὁ ἐμὸς φίλος
+        ὅδε ἐστὶ ὁ ἐμὸς φίλος
+  translations:
+    en: |-
+      This (here) is my friend.
+      This is my friend here.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: grc.cf02.other
+  forms:
+    grc-Grek/polytonic:
+      text: αὐτός ἐστι Σωκράτης.
+      tokens: [{surface: αὐτός, lexemes: [{lexeme: autos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: αὐτός}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}]
+      reverse: |-
+        αὐτός ἐστι Σωκράτης
+        αὐτός ἐστιν Σωκράτης
+        Σωκράτης αὐτός ἐστιν
+        Σωκράτης αὐτός ἐστι
+  translations:
+    en: (It is|It's) Socrates himself.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: grc.cf02.other
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἄλλος ἀδελφὸς σοφός ἐστιν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἄλλος, lexemes: [{lexeme: allos, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+          readings: {attic: ᾰ̓́λλος}}, {surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὸς}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true},
+            {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ὁ ἄλλος ἀδελφὸς σοφός ἐστιν
+        ὁ ἄλλος ἀδελφὸς σοφός ἐστι
+  translations:
+    en: The other brother is wise.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: grc.cf02.other
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ ἄλλο τέκνον.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ἄλλο, lexemes: [{lexeme: allos, base: true}, {lexeme: neut}, {lexeme: dir.sg}],
+          readings: {attic: ᾰ̓́λλο}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true}, {lexeme: dir.sg}], readings: {attic: τέκνον}}]
+      reverse: τὸ ἄλλο τέκνον
+  translations:
+    en: The other child.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.25
+  node: grc.cf02.other
+  forms:
+    grc-Grek/polytonic:
+      text: φίλοι ἐσμέν.
+      tokens: [{surface: φίλοι, lexemes: [{lexeme: philos, base: true}, {lexeme: nom.pl}], readings: {attic: φῐ́λοι}}, {surface: ἐσμέν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}],
+          readings: {attic: ἐσμέν}}]
+      reverse: φίλοι ἐσμέν
+  translations:
+    en: |-
+      We are friends.
+      We're friends.
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft
+- id: s.cf02.26
+  node: grc.cf02.other
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἆρα φίλοι ἐστέ;
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: φίλοι, lexemes: [{lexeme: philos, base: true}, {lexeme: nom.pl}], readings: {attic: φῐ́λοι}}, {surface: ἐστέ, lexemes: [{lexeme: eimi,
+              base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστέ}}]
+      reverse: ἆρα φίλοι ἐστέ
+  translations:
+    en: Are you friends?
+  provenance:
+    author: llm:claude@grc-closed-first-v1
+    status: draft

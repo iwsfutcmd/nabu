@@ -328,9 +328,14 @@
     "G": {
       "gateMissing": 0,
       "tracks": {
+        "closed-first": {
+          "deferred": 216,
+          "minimum": 646,
+          "sentences": 0
+        },
         "main": {
-          "deferred": 352,
-          "minimum": 508,
+          "deferred": 216,
+          "minimum": 646,
           "sentences": 0
         }
       }
@@ -351,9 +356,13 @@
     },
     "R": {
       "atomsOnFewerThanTwoWords": {
+        "closed-first": {
+          "classChosen": 119,
+          "short": 1
+        },
         "main": {
           "classChosen": 134,
-          "short": 0
+          "short": 1
         }
       },
       "realisationIds": 10,
@@ -364,8 +373,9 @@
       "unnamed": []
     },
     "T": {
-      "closedFirst": false,
+      "closedFirst": true,
       "tracks": {
+        "closed-first": "closed-first",
         "main": "main"
       }
     }

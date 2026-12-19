@@ -1,0 +1,485 @@
+# The closed-first track's vocabulary phase (ADR 0162; docs/rules/grc-closed.md): the main track's u07-the-sea's
+# lessons and story, ids renamed, each node introducing only what the track has not met by then. Written
+# by the track's generator (library: nabu/notes/grc/closed-first, cv.py) from the main track's unit.
+# Ancient Greek (grc), unit 7: The sea! The sea! (Xenophon, Anabasis 4.7.21, 24).
+# Mountains, days and numbers; "was" (ἦν) and the imperfect plural (ἔθεον); a name with the dative (ὄνομά μοι);
+# the genitive plural; a first participle (βοώντων, shouting).
+# The passage is Marchant's text of Xenophon (public domain), as the Perseus Digital Library has it; the rest was
+# drafted by an LLM (provenance llm:…, status draft) and awaits a reviewer.
+id: cv07
+title:
+  en: The sea! The sea!
+cefr: A2
+nodes:
+- {id: grc.cv07.the-mountain, kind: lesson, introduces: ['lexeme:oros', 'lexeme:pemptos', 'lexeme:protos']}
+- {id: grc.cv07.the-name, kind: lesson, introduces: ['lexeme:onoma', 'lexeme:theches']}
+- {id: grc.cv07.soldiers, kind: lesson, introduces: ['lexeme:stratiotes', 'lexeme:thalatta', 'lexeme:boao']}
+- {id: grc.cv07.they-ran, kind: lesson, introduces: ['lexeme:theo', 'lexeme:opisthophylax']}
+- {id: grc.cv07.counting, kind: lesson, introduces: ['lexeme:deuteros', 'lexeme:tritos']}
+- {id: grc.cv07.story, kind: story}
+sentences:
+- id: s.cv07.1
+  node: grc.cv07.the-mountain
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ ὄρος.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: ὄρος}}]
+      reverse: τὸ ὄρος
+  translations:
+    en: The mountain.
+- id: s.cv07.2
+  node: grc.cv07.the-mountain
+  forms:
+    grc-Grek/polytonic:
+      text: ἐπὶ τὸ ὄρος.
+      tokens: [{surface: ἐπὶ, lexeme: epi, n: 1, head: 3, rel: case, readings: {attic: ἐπῐ̀}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true, n: 3}, {lexeme: dir.sg}], readings: {attic: ὄρος}}]
+      reverse: ἐπὶ τὸ ὄρος
+  translations:
+    en: (To|Onto|Up) the mountain.
+- id: s.cv07.3
+  node: grc.cv07.the-mountain
+  forms:
+    grc-Grek/polytonic:
+      text: ἐπὶ τὸ ὄρος πορεύονται.
+      tokens: [{surface: ἐπὶ, lexeme: epi, n: 1, head: 3, rel: case, readings: {attic: ἐπῐ̀}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true, n: 3}, {lexeme: dir.sg}], readings: {attic: ὄρος}}, {surface: πορεύονται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: mid}, {lexeme: 3pl}], readings: {attic: πορεύονται}}]
+      reverse: |-
+        ἐπὶ τὸ ὄρος πορεύονται
+        πορεύονται ἐπὶ τὸ ὄρος
+  translations:
+    en: They are (going|marching|making their way) (to|towards) the mountain.
+- id: s.cv07.4
+  node: grc.cv07.the-mountain
+  forms:
+    grc-Grek/polytonic:
+      text: ἀφικνοῦνται ἐπὶ τὸ ὄρος.
+      tokens: [{surface: ἀφικνοῦνται, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: pres}, {lexeme: mid}, {lexeme: 3pl}], readings: {attic: ᾰ̓φῑκνοῦνται}}, {surface: ἐπὶ, lexeme: epi, n: 2, head: 4, rel: case, readings: {attic: ἐπῐ̀}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true, n: 4}, {lexeme: dir.sg}], readings: {attic: ὄρος}}]
+      reverse: |-
+        ἀφικνοῦνται ἐπὶ τὸ ὄρος
+        ἐπὶ τὸ ὄρος ἀφικνοῦνται
+  translations:
+    en: They (reach|come to|arrive at) the mountain.
+- id: s.cv07.5
+  node: grc.cv07.the-mountain
+  forms:
+    grc-Grek/polytonic:
+      text: τῇ πέμπτῃ ἡμέρᾳ.
+      tokens: [{surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: πέμπτῃ, lexemes: [{lexeme: pemptos, base: true, n: 2, head: 3, rel: amod}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: πέμπτῃ}}, {surface: ἡμέρᾳ, lexemes: [{lexeme: hemera, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: ἡμέρᾳ}}]
+      reverse: τῇ πέμπτῃ ἡμέρᾳ
+  translations:
+    en: On the fifth day.
+- id: s.cv07.6
+  node: grc.cv07.the-mountain
+  forms:
+    grc-Grek/polytonic:
+      text: τῇ πρώτῃ ἡμέρᾳ.
+      tokens: [{surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: πρώτῃ, lexemes: [{lexeme: protos, base: true, n: 2, head: 3, rel: amod}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: πρώτῃ}}, {surface: ἡμέρᾳ, lexemes: [{lexeme: hemera, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: ἡμέρᾳ}}]
+      reverse: τῇ πρώτῃ ἡμέρᾳ
+  translations:
+    en: On the first day.
+- id: s.cv07.7
+  node: grc.cv07.the-mountain
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ πρώτη ἡμέρα.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: πρώτη, lexemes: [{lexeme: protos, base: true, n: 2, head: 3, rel: amod}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: πρώτη}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}]
+      reverse: ἡ πρώτη ἡμέρα
+  translations:
+    en: The first day.
+- id: s.cv07.8
+  node: grc.cv07.the-mountain
+  forms:
+    grc-Grek/polytonic:
+      text: τῇ πέμπτῃ ἡμέρᾳ ἀφικνοῦνται.
+      tokens: [{surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: πέμπτῃ, lexemes: [{lexeme: pemptos, base: true, n: 2, head: 3, rel: amod}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: πέμπτῃ}}, {surface: ἡμέρᾳ, lexemes: [{lexeme: hemera, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: ἡμέρᾳ}}, {surface: ἀφικνοῦνται, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: pres}, {lexeme: mid}, {lexeme: 3pl}], readings: {attic: ᾰ̓φῑκνοῦνται}}]
+      reverse: |-
+        τῇ πέμπτῃ ἡμέρᾳ ἀφικνοῦνται
+        ἀφικνοῦνται τῇ πέμπτῃ ἡμέρᾳ
+  translations:
+    en: They (arrive|come) on the fifth day.
+- id: s.cv07.9
+  node: grc.cv07.the-name
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ ὄνομα.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄνομα, lexemes: [{lexeme: onoma, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: ὄνομᾰ}}]
+      reverse: τὸ ὄνομα
+  translations:
+    en: The name.
+- id: s.cv07.10
+  node: grc.cv07.the-name
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: τί ὄνομά σοι;
+      tokens: [{surface: τί, lexemes: [{lexeme: tis, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ́}}, {surface: ὄνομά, lexemes: [{lexeme: onoma, base: true}, {lexeme: dir.sg}], readings: {attic: ὄνομᾰ́}}, {surface: σοι, lexemes: [{lexeme: sy, base: true}, {lexeme: dat}], readings: {attic: σοι}}]
+      reverse: |-
+        τί ὄνομά σοι
+        τί σοι ὄνομα
+        τί ὄνομά σοί ἐστι[ν]
+        τί σοι ὄνομά ἐστι[ν]
+  translations:
+    en: (What is|What's) your name?
+- id: s.cv07.11
+  node: grc.cv07.the-name
+  forms:
+    grc-Grek/polytonic:
+      text: ὄνομά μοι Κρίτων.
+      tokens: [{surface: ὄνομά, lexemes: [{lexeme: onoma, base: true}, {lexeme: dir.sg}], readings: {attic: ὄνομᾰ́}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
+      reverse: |-
+        ὄνομά μοι Κρίτων
+        Κρίτων ὄνομά μοι
+        ὄνομά μοί ἐστι Κρίτων
+        ὄνομά μοι Κρίτων ἐστί[ν]
+  translations:
+    en: My name is Crito.
+- id: s.cv07.12
+  node: grc.cv07.the-name
+  forms:
+    grc-Grek/polytonic:
+      text: ὄνομά μοι Ξανθίππη.
+      tokens: [{surface: ὄνομά, lexemes: [{lexeme: onoma, base: true}, {lexeme: dir.sg}], readings: {attic: ὄνομᾰ́}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
+      reverse: |-
+        ὄνομά μοι Ξανθίππη
+        Ξανθίππη ὄνομά μοι
+        ὄνομά μοί ἐστι Ξανθίππη
+        ὄνομά μοι Ξανθίππη ἐστί[ν]
+  translations:
+    en: My name is Xanthippe.
+- id: s.cv07.13
+  node: grc.cv07.the-name
+  forms:
+    grc-Grek/polytonic:
+      text: ἦν.
+      tokens: [{surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦν}}]
+      reverse: ἦν
+  translations:
+    en: (It|He|She) was.
+- id: s.cv07.14
+  node: grc.cv07.the-name
+  forms:
+    grc-Grek/polytonic:
+      text: ὄνομα δὲ τῷ ὄρει ἦν Θήχης.
+      tokens: [{surface: ὄνομα, lexemes: [{lexeme: onoma, base: true}, {lexeme: dir.sg}], readings: {attic: ὄνομᾰ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: neut}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: ὄρει, lexemes: [{lexeme: oros, base: true, n: 4}, {lexeme: dat.sg}], readings: {attic: ὄρει}}, {surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦν}}, {surface: Θήχης, lexemes: [{lexeme: theches, base: true}, {lexeme: nom.sg}], readings: {attic: Θήχης}}]
+      reverse: |-
+        ὄνομα δὲ τῷ ὄρει ἦν Θήχης
+        τῷ δὲ ὄρει ὄνομα ἦν Θήχης
+        ὄνομα δ’ ἦν τῷ ὄρει Θήχης
+        ὄνομα δὲ ἦν τῷ ὄρει Θήχης
+  translations:
+    en: (The mountain's name|The name of the mountain) was Theches.
+- id: s.cv07.15
+  node: grc.cv07.the-name
+  forms:
+    grc-Grek/polytonic:
+      text: νὺξ ἦν.
+      tokens: [{surface: νὺξ, lexemes: [{lexeme: nyx, base: true}, {lexeme: nom.sg}], readings: {attic: νῠ̀ξ}}, {surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦν}}]
+      reverse: |-
+        νὺξ ἦν
+        ἦν νύξ
+  translations:
+    en: It was night.
+- id: s.cv07.16
+  node: grc.cv07.the-name
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς οἴκοι ἦν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: οἴκοι, lexeme: oikoi, readings: {attic: οἴκοι}}, {surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦν}}]
+      reverse: |-
+        ὁ παῖς οἴκοι ἦν
+        οἴκοι ἦν ὁ παῖς
+        ὁ παῖς ἦν οἴκοι
+        ἦν οἴκοι ὁ παῖς
+  translations:
+    en: The (boy|child) was at home.
+- id: s.cv07.17
+  node: grc.cv07.soldiers
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ στρατιώτης.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: στρατιώτης, lexemes: [{lexeme: stratiotes, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: στρᾰτῐώτης}}]
+      reverse: ὁ στρατιώτης
+  translations:
+    en: The soldier.
+- id: s.cv07.18
+  node: grc.cv07.soldiers
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ στρατιῶται.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: στρατιῶται, lexemes: [{lexeme: stratiotes, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: στρᾰτῐῶται}}]
+      reverse: οἱ στρατιῶται
+  translations:
+    en: The soldiers.
+- id: s.cv07.19
+  node: grc.cv07.soldiers
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ θάλαττα.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: θάλαττα, lexemes: [{lexeme: thalatta, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: θᾰ́λᾰττᾰ}}]
+      reverse: ἡ θάλαττα
+  translations:
+    en: The sea.
+- id: s.cv07.20
+  node: grc.cv07.soldiers
+  forms:
+    grc-Grek/polytonic:
+      text: θάλαττα θάλαττα.
+      tokens: [{surface: θάλαττα, lexemes: [{lexeme: thalatta, base: true}, {lexeme: nom.sg}], readings: {attic: θᾰ́λᾰττᾰ}}, {surface: θάλαττα, lexemes: [{lexeme: thalatta, base: true}, {lexeme: nom.sg}], readings: {attic: θᾰ́λᾰττᾰ}}]
+      reverse: θάλαττα θάλαττα
+  translations:
+    en: The sea! The sea!
+- id: s.cv07.21
+  node: grc.cv07.soldiers
+  forms:
+    grc-Grek/polytonic:
+      text: βοῶσιν οἱ στρατιῶται.
+      tokens: [{surface: βοῶσιν, lexemes: [{lexeme: boao, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: βοῶσῐν}}, {surface: οἱ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: στρατιῶται, lexemes: [{lexeme: stratiotes, base: true, n: 3}, {lexeme: nom.pl}], readings: {attic: στρᾰτῐῶται}}]
+      reverse: |-
+        βοῶσιν οἱ στρατιῶται
+        οἱ στρατιῶται βοῶσι[ν]
+  translations:
+    en: The soldiers are shouting.
+- id: s.cv07.22
+  node: grc.cv07.soldiers
+  forms:
+    grc-Grek/polytonic:
+      text: τάχα ἀκούουσιν.
+      tokens: [{surface: τάχα, lexeme: tacha, readings: {attic: τᾰ́χᾰ}}, {surface: ἀκούουσιν, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ᾰ̓κούουσῐν}}]
+      reverse: |-
+        τάχα ἀκούουσιν
+        ἀκούουσι[ν] τάχα
+        τάχα ἀκούουσι
+  translations:
+    en: (Soon|Quickly) they hear.
+- id: s.cv07.23
+  node: grc.cv07.soldiers
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούουσι τῶν στρατιωτῶν.
+      tokens: [{surface: ἀκούουσι, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ᾰ̓κούουσῐ}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: gen.pl}], readings: {attic: τῶν}}, {surface: στρατιωτῶν, lexemes: [{lexeme: stratiotes, base: true, n: 3}, {lexeme: gen.pl}], readings: {attic: στρᾰτῐωτῶν}}]
+      reverse: |-
+        ἀκούουσι τῶν στρατιωτῶν
+        τῶν στρατιωτῶν ἀκούουσι[ν]
+        ἀκούουσιν τῶν στρατιωτῶν
+  translations:
+    en: They hear the soldiers.
+- id: s.cv07.24
+  node: grc.cv07.soldiers
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούουσι βοώντων τῶν στρατιωτῶν.
+      tokens: [{surface: ἀκούουσι, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ᾰ̓κούουσῐ}}, {surface: βοώντων, lexemes: [{lexeme: boao, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: gen.pl}], readings: {attic: βοώντων}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: gen.pl}], readings: {attic: τῶν}}, {surface: στρατιωτῶν, lexemes: [{lexeme: stratiotes, base: true, n: 4}, {lexeme: gen.pl}], readings: {attic: στρᾰτῐωτῶν}}]
+      reverse: |-
+        ἀκούουσι βοώντων τῶν στρατιωτῶν
+        ἀκούουσι[ν] τῶν στρατιωτῶν βοώντων
+        βοώντων τῶν στρατιωτῶν ἀκούουσι[ν]
+        ἀκούουσιν βοώντων τῶν στρατιωτῶν
+  translations:
+    en: They hear the soldiers shouting.
+- id: s.cv07.25
+  node: grc.cv07.they-ran
+  forms:
+    grc-Grek/polytonic:
+      text: ἔνθα.
+      tokens: [{surface: ἔνθα, lexeme: entha, readings: {attic: ἔνθᾰ}}]
+      reverse: ἔνθα
+  translations:
+    en: (There|Then).
+- id: s.cv07.26
+  node: grc.cv07.they-ran
+  forms:
+    grc-Grek/polytonic:
+      text: ἔθεον.
+      tokens: [{surface: ἔθεον, lexemes: [{lexeme: theo, base: true}, {lexeme: impf}, {lexeme: 3pl}], readings: {attic: ἔθεον}}]
+      reverse: ἔθεον
+  translations:
+    en: They (ran|were running).
+- id: s.cv07.27
+  node: grc.cv07.they-ran
+  forms:
+    grc-Grek/polytonic:
+      text: πάντες.
+      tokens: [{surface: πάντες, lexemes: [{lexeme: pas, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: πᾰ́ντες}}]
+      reverse: πάντες
+  translations:
+    en: (Everyone|Everybody|All of them|All).
+- id: s.cv07.28
+  node: grc.cv07.they-ran
+  forms:
+    grc-Grek/polytonic:
+      text: ἔνθα δὴ ἔθεον πάντες.
+      tokens: [{surface: ἔνθα, lexeme: entha, readings: {attic: ἔνθᾰ}}, {surface: δὴ, lexeme: de-indeed, readings: {attic: δὴ}}, {surface: ἔθεον, lexemes: [{lexeme: theo, base: true}, {lexeme: impf}, {lexeme: 3pl}], readings: {attic: ἔθεον}}, {surface: πάντες, lexemes: [{lexeme: pas, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: πᾰ́ντες}}]
+      reverse: |-
+        ἔνθα δὴ ἔθεον πάντες
+        ἔνθα δὴ πάντες ἔθεον
+  translations:
+    en: Then (everyone|everybody|they all|all of them) ran.
+- id: s.cv07.29
+  node: grc.cv07.they-ran
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ στρατιῶται ἔθεον.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: στρατιῶται, lexemes: [{lexeme: stratiotes, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: στρᾰτῐῶται}}, {surface: ἔθεον, lexemes: [{lexeme: theo, base: true}, {lexeme: impf}, {lexeme: 3pl}], readings: {attic: ἔθεον}}]
+      reverse: |-
+        οἱ στρατιῶται ἔθεον
+        ἔθεον οἱ στρατιῶται
+  translations:
+    en: The soldiers (ran|were running).
+- id: s.cv07.30
+  node: grc.cv07.they-ran
+  forms:
+    grc-Grek/polytonic:
+      text: οἱ ὀπισθοφύλακες.
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: ὀπισθοφύλακες, lexemes: [{lexeme: opisthophylax, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: ὀπῐσθοφῠ́λᾰκες}}]
+      reverse: οἱ ὀπισθοφύλακες
+  translations:
+    en: The (rearguard|men of the rearguard).
+- id: s.cv07.31
+  node: grc.cv07.they-ran
+  forms:
+    grc-Grek/polytonic:
+      text: πάντες ἔθεον καὶ οἱ ὀπισθοφύλακες.
+      tokens: [{surface: πάντες, lexemes: [{lexeme: pas, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: πᾰ́ντες}}, {surface: ἔθεον, lexemes: [{lexeme: theo, base: true}, {lexeme: impf}, {lexeme: 3pl}], readings: {attic: ἔθεον}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: οἱ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: ὀπισθοφύλακες, lexemes: [{lexeme: opisthophylax, base: true, n: 5}, {lexeme: nom.pl}], readings: {attic: ὀπῐσθοφῠ́λᾰκες}}]
+      reverse: |-
+        πάντες ἔθεον καὶ οἱ ὀπισθοφύλακες
+        ἔθεον πάντες καὶ οἱ ὀπισθοφύλακες
+  translations:
+    en: (Everyone|everybody|they all|all of them) ran, (the rearguard too|even the rearguard|the rearguard as well).
+- id: s.cv07.32
+  node: grc.cv07.counting
+  forms:
+    grc-Grek/polytonic:
+      text: εἷς.
+      tokens: [{surface: εἷς, lexeme: heis, readings: {attic: εἷς}}]
+      reverse: εἷς
+  translations:
+    en: One.
+- id: s.cv07.33
+  node: grc.cv07.counting
+  forms:
+    grc-Grek/polytonic:
+      text: τέτταρες.
+      tokens: [{surface: τέτταρες, lexeme: tettares, readings: {attic: τέττᾰρες}}]
+      reverse: τέτταρες
+  translations:
+    en: Four.
+- id: s.cv07.34
+  node: grc.cv07.counting
+  forms:
+    grc-Grek/polytonic:
+      text: πέντε ἡμέραι.
+      tokens: [{surface: πέντε, lexeme: pente, readings: {attic: πέντε}}, {surface: ἡμέραι, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.pl}], readings: {attic: ἡμέραι}}]
+      reverse: πέντε ἡμέραι
+  translations:
+    en: Five days.
+- id: s.cv07.35
+  node: grc.cv07.counting
+  forms:
+    grc-Grek/polytonic:
+      text: τέτταρες στρατιῶται.
+      tokens: [{surface: τέτταρες, lexeme: tettares, readings: {attic: τέττᾰρες}}, {surface: στρατιῶται, lexemes: [{lexeme: stratiotes, base: true}, {lexeme: nom.pl}], readings: {attic: στρᾰτῐῶται}}]
+      reverse: τέτταρες στρατιῶται
+  translations:
+    en: Four soldiers.
+- id: s.cv07.36
+  node: grc.cv07.counting
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ δευτέρα ἡμέρα.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: δευτέρα, lexemes: [{lexeme: deuteros, base: true, n: 2, head: 3, rel: amod}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: δευτέρᾱ}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}]
+      reverse: ἡ δευτέρα ἡμέρα
+  translations:
+    en: The second day.
+- id: s.cv07.37
+  node: grc.cv07.counting
+  forms:
+    grc-Grek/polytonic:
+      text: τῇ τρίτῃ ἡμέρᾳ.
+      tokens: [{surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: τρίτῃ, lexemes: [{lexeme: tritos, base: true, n: 2, head: 3, rel: amod}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τρῐ́τῃ}}, {surface: ἡμέρᾳ, lexemes: [{lexeme: hemera, base: true, n: 3}, {lexeme: dat.sg}], readings: {attic: ἡμέρᾳ}}]
+      reverse: τῇ τρίτῃ ἡμέρᾳ
+  translations:
+    en: On the third day.
+stories:
+- id: grc.story.cv07.the-sea
+  node: grc.cv07.story
+  provenance:
+    author: text:perseus
+    status: draft
+  license: LicenseRef-PublicDomain
+  source:
+    work: "Xenophon, Anabasis"
+    edition: "E. C. Marchant, Xenophontis Opera Omnia III (Oxford, 1904), as the Perseus Digital Library has it"
+    passage: "4.7.21, 24"
+    url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0032/tlg006"
+  title:
+    en: The sea! The sea! (Xenophon, Anabasis 4.7.21, 24)
+  steps:
+  - line:
+      ask: complete
+      gap: lexeme:hemera
+      distractors:
+      - lexeme:oikia
+      - lexeme:agora
+      forms:
+        grc-Grek/polytonic:
+          text: καὶ ἀφικνοῦνται ἐπὶ τὸ ὄρος τῇ πέμπτῃ ἡμέρᾳ·
+          tokens: [{surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἀφικνοῦνται, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: pres}, {lexeme: mid}, {lexeme: 3pl}], readings: {attic: ᾰ̓φῑκνοῦνται}}, {surface: ἐπὶ, lexeme: epi, n: 3, head: 5, rel: case, readings: {attic: ἐπῐ̀}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ὄρος, lexemes: [{lexeme: oros, base: true, n: 5}, {lexeme: dir.sg}], readings: {attic: ὄρος}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 6, head: 8, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: πέμπτῃ, lexemes: [{lexeme: pemptos, base: true, n: 7, head: 8, rel: amod}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: πέμπτῃ}}, {surface: ἡμέρᾳ, lexemes: [{lexeme: hemera, base: true, n: 8}, {lexeme: dat.sg}], readings: {attic: ἡμέρᾳ}}]
+      translations:
+        en: And on the fifth day they come to the mountain;
+  - line:
+      forms:
+        grc-Grek/polytonic:
+          text: ὄνομα δὲ τῷ ὄρει ἦν Θήχης.
+          tokens: [{surface: ὄνομα, lexemes: [{lexeme: onoma, base: true}, {lexeme: dir.sg}], readings: {attic: ὄνομᾰ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: τῷ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: neut}, {lexeme: dat.sg}], readings: {attic: τῷ}}, {surface: ὄρει, lexemes: [{lexeme: oros, base: true, n: 4}, {lexeme: dat.sg}], readings: {attic: ὄρει}}, {surface: ἦν, lexemes: [{lexeme: eimi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἦν}}, {surface: Θήχης, lexemes: [{lexeme: theches, base: true}, {lexeme: nom.sg}], readings: {attic: Θήχης}}]
+      translations:
+        en: the name of the mountain was Theches.
+  - choose:
+      prompt:
+        en: On which day do they reach the mountain?
+      options:
+      - en: The fifth
+      - en: The first
+      - en: The second
+      answer: 0
+  - line:
+      ask: arrange
+      forms:
+        grc-Grek/polytonic:
+          text: καὶ τάχα δὴ ἀκούουσι βοώντων τῶν στρατιωτῶν θάλαττα θάλαττα
+          tokens: [{surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: τάχα, lexeme: tacha, readings: {attic: τᾰ́χᾰ}}, {surface: δὴ, lexeme: de-indeed, readings: {attic: δὴ}}, {surface: ἀκούουσι, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ᾰ̓κούουσῐ}}, {surface: βοώντων, lexemes: [{lexeme: boao, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: gen.pl}], readings: {attic: βοώντων}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: gen.pl}], readings: {attic: τῶν}}, {surface: στρατιωτῶν, lexemes: [{lexeme: stratiotes, base: true, n: 7}, {lexeme: gen.pl}], readings: {attic: στρᾰτῐωτῶν}}, {surface: θάλαττα, lexemes: [{lexeme: thalatta, base: true}, {lexeme: nom.sg}], readings: {attic: θᾰ́λᾰττᾰ}}, {surface: θάλαττα, lexemes: [{lexeme: thalatta, base: true}, {lexeme: nom.sg}], readings: {attic: θᾰ́λᾰττᾰ}}]
+      translations:
+        en: And soon they hear the soldiers shouting “The sea! The sea!”
+  - line:
+      forms:
+        grc-Grek/polytonic:
+          text: ἔνθα δὴ ἔθεον πάντες καὶ οἱ ὀπισθοφύλακες,
+          tokens: [{surface: ἔνθα, lexeme: entha, readings: {attic: ἔνθᾰ}}, {surface: δὴ, lexeme: de-indeed, readings: {attic: δὴ}}, {surface: ἔθεον, lexemes: [{lexeme: theo, base: true}, {lexeme: impf}, {lexeme: 3pl}], readings: {attic: ἔθεον}}, {surface: πάντες, lexemes: [{lexeme: pas, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: πᾰ́ντες}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: οἱ, lexemes: [{lexeme: ho, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: ὀπισθοφύλακες, lexemes: [{lexeme: opisthophylax, base: true, n: 7}, {lexeme: nom.pl}], readings: {attic: ὀπῐσθοφῠ́λᾰκες}}]
+      translations:
+        en: Then everyone ran, the rearguard too,
+  - choose:
+      prompt:
+        en: What have the soldiers in front seen?
+      options:
+      - en: The sea
+      - en: A city
+      - en: Their homes
+      answer: 0
+  - choose:
+      prompt:
+        en: What does everyone do?
+      options:
+      - en: They run to look
+      - en: They go to sleep
+      - en: They turn back
+      answer: 0
+scenarios:
+- id: grc.cv07.on-the-march
+  after: grc.cv07.they-ran
+  title:
+    en: On the march
+  setting:
+    en: 'Spring of 400 BCE, in the mountains of north-eastern Anatolia: the Greek army has marched for months, and today it is climbing Mount Theches.'
+  character:
+    en: A tired, cheerful hoplite from Arcadia, who speaks only Attic Greek.
+  goal:
+    en: Ask him his name, ask on which day the army reached the mountain, and tell him what the soldiers in front are shouting.

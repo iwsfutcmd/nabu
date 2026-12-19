@@ -1,0 +1,596 @@
+# The closed-first track's vocabulary phase (ADR 0162; docs/rules/grc-closed.md): the main track's u02-two-sons's
+# lessons and story, ids renamed, each node introducing only what the track has not met by then. Written
+# by the track's generator (library: nabu/notes/grc/closed-first, cv.py) from the main track's unit.
+# Ancient Greek (grc), unit 2: Two sons (Xenophon, Anabasis 1.1.1).
+# The article; family words; the accusative (an object) and the genitive (of, 's); the plural; μέν … δέ; ἔχω.
+# The passage is Marchant's text of Xenophon (public domain), as the Perseus Digital Library has it; the rest was
+# drafted by an LLM (provenance llm:…, status draft) and awaits a reviewer.
+id: cv02
+title:
+  en: Two sons
+cefr: A1
+nodes:
+- {id: grc.cv02.the-family, kind: lesson, introduces: ['lexeme:pais', 'lexeme:hyios', 'lexeme:thygater']}
+- {id: grc.cv02.brothers-and-sisters, kind: lesson, introduces: []}
+- {id: grc.cv02.two-children, kind: lesson, introduces: ['lexeme:gignomai']}
+- {id: grc.cv02.son-of-darius, kind: lesson, introduces: ['lexeme:dareios', 'lexeme:kyros', 'lexeme:parysatis', 'lexeme:artaxerxes']}
+- {id: grc.cv02.older-and-younger, kind: lesson, introduces: ['lexeme:presbyteros', 'lexeme:neoteros']}
+- {id: grc.cv02.story, kind: story}
+sentences:
+- id: s.cv02.1
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ πατήρ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατήρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτήρ}}]
+      reverse: ὁ πατήρ
+  translations:
+    en: The father.
+- id: s.cv02.2
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ μήτηρ.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}]
+      reverse: ἡ μήτηρ
+  translations:
+    en: The mother.
+- id: s.cv02.3
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ πατὴρ καὶ ἡ μήτηρ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 5}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}]
+      reverse: ὁ πατὴρ καὶ ἡ μήτηρ
+  translations:
+    en: The father and (the|) mother.
+- id: s.cv02.4
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
+      reverse: ὁ παῖς
+  translations:
+    en: The (boy|child|son).
+- id: s.cv02.5
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ παῖς.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
+      reverse: ἡ παῖς
+  translations:
+    en: The (girl|daughter|child).
+- id: s.cv02.6
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ υἱός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: υἱός, lexemes: [{lexeme: hyios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: υἱός}}]
+      reverse: ὁ υἱός
+  translations:
+    en: The son.
+- id: s.cv02.7
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ θυγάτηρ.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: θυγάτηρ, lexemes: [{lexeme: thygater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: θῠγᾰ́τηρ}}]
+      reverse: ἡ θυγάτηρ
+  translations:
+    en: The daughter.
+- id: s.cv02.8
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ υἱὸς καὶ ἡ θυγάτηρ.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: υἱὸς, lexemes: [{lexeme: hyios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: υἱὸς}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: θυγάτηρ, lexemes: [{lexeme: thygater, base: true, n: 5}, {lexeme: nom.sg}], readings: {attic: θῠγᾰ́τηρ}}]
+      reverse: ὁ υἱὸς καὶ ἡ θυγάτηρ
+  translations:
+    en: The son and (the|) daughter.
+- id: s.cv02.9
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ τέκνον.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: τέκνον}}]
+      reverse: τὸ τέκνον
+  translations:
+    en: The child.
+- id: s.cv02.10
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ μήτηρ καὶ τὸ τέκνον.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true, n: 5}, {lexeme: dir.sg}], readings: {attic: τέκνον}}]
+      reverse: ἡ μήτηρ καὶ τὸ τέκνον
+  translations:
+    en: The mother and (the|her) child.
+- id: s.cv02.11
+  node: grc.cv02.the-family
+  forms:
+    grc-Grek/polytonic:
+      text: Ξανθίππη μήτηρ ἐστίν.
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        Ξανθίππη μήτηρ ἐστίν
+        ἡ Ξανθίππη μήτηρ ἐστί[ν]
+        Ξανθίππη μήτηρ ἐστί
+        μήτηρ ἐστὶ[ν] [ἡ] Ξανθίππη
+  translations:
+    en: Xanthippe is a mother.
+- id: s.cv02.12
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀδελφός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφός, lexemes: [{lexeme: adelphos, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφός}}]
+      reverse: ὁ ἀδελφός
+  translations:
+    en: The brother.
+- id: s.cv02.13
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἀδελφή.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἀδελφή, lexemes: [{lexeme: adelphe, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφή}}]
+      reverse: ἡ ἀδελφή
+  translations:
+    en: The sister.
+- id: s.cv02.14
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: ἀδελφὸν ἔχω.
+      tokens: [{surface: ἀδελφὸν, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὸν}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}]
+      reverse: |-
+        ἀδελφὸν ἔχω
+        ἔχω ἀδελφόν
+  translations:
+    en: I have a brother.
+- id: s.cv02.15
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: ἀδελφὴν ἔχω.
+      tokens: [{surface: ἀδελφὴν, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὴν}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}]
+      reverse: |-
+        ἀδελφὴν ἔχω
+        ἔχω ἀδελφήν
+  translations:
+    en: I have a sister.
+- id: s.cv02.16
+  node: grc.cv02.brothers-and-sisters
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἀδελφὸν ἔχεις;
+      tokens: [{surface: ἀδελφὸν, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὸν}}, {surface: ἔχεις, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ἔχεις}}]
+      reverse: |-
+        ἀδελφὸν ἔχεις
+        ἔχεις ἀδελφόν
+  translations:
+    en: (Do you have|Have you got|Have you) a brother?
+- id: s.cv02.17
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: ἀδελφὴν ἔχει.
+      tokens: [{surface: ἀδελφὴν, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὴν}}, {surface: ἔχει, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
+      reverse: |-
+        ἀδελφὴν ἔχει
+        ἔχει ἀδελφήν
+  translations:
+    en: (He|She) has a sister.
+- id: s.cv02.18
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: ἔχω ἀδελφὸν καὶ ἀδελφήν.
+      tokens: [{surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}, {surface: ἀδελφὸν, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὸν}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἀδελφήν, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφήν}}]
+      reverse: |-
+        ἔχω ἀδελφὸν καὶ ἀδελφήν
+        ἀδελφὸν καὶ ἀδελφὴν ἔχω
+  translations:
+    en: I have a brother and a sister.
+- id: s.cv02.19
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: οὐκ ἔχω ἀδελφόν.
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}, {surface: ἀδελφόν, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφόν}}]
+      reverse: |-
+        οὐκ ἔχω ἀδελφόν
+        ἀδελφὸν οὐκ ἔχω
+  translations:
+    en: (I do not have|I don't have|I have no|I haven't got) a brother.
+- id: s.cv02.20
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ πατὴρ υἱὸν ἔχει.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: υἱὸν, lexemes: [{lexeme: hyios, base: true}, {lexeme: acc.sg}], readings: {attic: υἱὸν}}, {surface: ἔχει, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
+      reverse: |-
+        ὁ πατὴρ υἱὸν ἔχει
+        υἱὸν ἔχει ὁ πατήρ
+        ὁ πατὴρ ἔχει υἱόν
+        ἔχει υἱὸν ὁ πατήρ
+        υἱὸν ὁ πατὴρ ἔχει
+        ἔχει ὁ πατὴρ υἱόν
+  translations:
+    en: The father has a son.
+- id: s.cv02.21
+  node: grc.cv02.brothers-and-sisters
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ μήτηρ θυγατέρα ἔχει.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: θυγατέρα, lexemes: [{lexeme: thygater, base: true}, {lexeme: acc.sg}], readings: {attic: θῠγᾰτέρᾰ}}, {surface: ἔχει, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
+      reverse: |-
+        ἡ μήτηρ θυγατέρα ἔχει
+        θυγατέρα ἔχει ἡ μήτηρ
+        ἡ μήτηρ ἔχει θυγατέρα
+        ἔχει θυγατέρα ἡ μήτηρ
+        θυγατέρα ἡ μήτηρ ἔχει
+        ἔχει ἡ μήτηρ θυγατέρα
+  translations:
+    en: The mother has a daughter.
+- id: s.cv02.22
+  node: grc.cv02.two-children
+  forms:
+    grc-Grek/polytonic:
+      text: δύο παῖδες.
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}]
+      reverse: δύο παῖδες
+  translations:
+    en: Two (children|boys|sons).
+- id: s.cv02.23
+  node: grc.cv02.two-children
+  forms:
+    grc-Grek/polytonic:
+      text: τρεῖς ἀδελφοί.
+      tokens: [{surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: ἀδελφοί, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.pl}], readings: {attic: ᾰ̓δελφοί}}]
+      reverse: τρεῖς ἀδελφοί
+  translations:
+    en: Three brothers.
+- id: s.cv02.24
+  node: grc.cv02.two-children
+  forms:
+    grc-Grek/polytonic:
+      text: τρεῖς παῖδας ἔχω.
+      tokens: [{surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: παῖδας, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: acc.pl}], readings: {attic: παῖδᾰς}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}]
+      reverse: |-
+        τρεῖς παῖδας ἔχω
+        ἔχω τρεῖς παῖδας
+  translations:
+    en: I have three (children|sons|boys).
+- id: s.cv02.25
+  node: grc.cv02.two-children
+  forms:
+    grc-Grek/polytonic:
+      text: Σωκράτης τρεῖς παῖδας ἔχει.
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: παῖδας, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: acc.pl}], readings: {attic: παῖδᾰς}}, {surface: ἔχει, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
+      reverse: |-
+        Σωκράτης τρεῖς παῖδας ἔχει
+        [ὁ] Σωκράτης ἔχει τρεῖς παῖδας
+        τρεῖς παῖδας ἔχει [ὁ] Σωκράτης
+        ἔχει τρεῖς παῖδας [ὁ] Σωκράτης
+        ἔχει [ὁ] Σωκράτης τρεῖς παῖδας
+        τρεῖς παῖδας [ὁ] Σωκράτης ἔχει
+        ὁ Σωκράτης τρεῖς παῖδας ἔχει
+  translations:
+    en: Socrates has three (children|sons).
+- id: s.cv02.26
+  node: grc.cv02.two-children
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: δύο ἀδελφὰς ἔχεις;
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: ἀδελφὰς, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.pl}], readings: {attic: ᾰ̓δελφᾱ̀ς}}, {surface: ἔχεις, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ἔχεις}}]
+      reverse: |-
+        δύο ἀδελφὰς ἔχεις
+        ἔχεις δύο ἀδελφάς
+  translations:
+    en: (Do you have|Have you got|Have you) two sisters?
+- id: s.cv02.27
+  node: grc.cv02.two-children
+  forms:
+    grc-Grek/polytonic:
+      text: παῖδες γίγνονται.
+      tokens: [{surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}]
+      reverse: |-
+        παῖδες γίγνονται
+        γίγνονται παῖδες
+  translations:
+    en: Children are born.
+- id: s.cv02.28
+  node: grc.cv02.two-children
+  forms:
+    grc-Grek/polytonic:
+      text: δύο παῖδες γίγνονται.
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}]
+      reverse: |-
+        δύο παῖδες γίγνονται
+        γίγνονται παῖδες δύο
+        γίγνονται δύο παῖδες
+        παῖδες δύο γίγνονται
+  translations:
+    en: Two (children|sons) are born.
+- id: s.cv02.29
+  node: grc.cv02.two-children
+  forms:
+    grc-Grek/polytonic:
+      text: ἀδελφοί εἰσιν.
+      tokens: [{surface: ἀδελφοί, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.pl}], readings: {attic: ᾰ̓δελφοί}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        ἀδελφοί εἰσιν
+        ἀδελφοί εἰσι
+        εἰσὶ[ν] ἀδελφοί
+  translations:
+    en: (They are|They're) brothers.
+- id: s.cv02.30
+  node: grc.cv02.son-of-darius
+  forms:
+    grc-Grek/polytonic:
+      text: Δαρεῖος.
+      tokens: [{surface: Δαρεῖος, lexemes: [{lexeme: dareios, base: true}, {lexeme: nom.sg}], readings: {attic: Δᾱρεῖος}}]
+      reverse: Δαρεῖος
+  translations:
+    en: Darius.
+- id: s.cv02.31
+  node: grc.cv02.son-of-darius
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ Δαρείου υἱός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: υἱός, lexemes: [{lexeme: hyios, base: true}, {lexeme: nom.sg}], readings: {attic: υἱός}}]
+      reverse: |-
+        ὁ Δαρείου υἱός
+        ὁ υἱὸς ὁ Δαρείου
+        ὁ υἱὸς Δαρείου
+  translations:
+    en: (Darius's son|The son of Darius).
+- id: s.cv02.32
+  node: grc.cv02.son-of-darius
+  forms:
+    grc-Grek/polytonic:
+      text: Κῦρος ὁ Δαρείου.
+      tokens: [{surface: Κῦρος, lexemes: [{lexeme: kyros, base: true}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}]
+      reverse: Κῦρος ὁ Δαρείου
+  translations:
+    en: Cyrus, (son of Darius|Darius's son|the son of Darius).
+- id: s.cv02.33
+  node: grc.cv02.son-of-darius
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ Κύρου μήτηρ Παρύσατίς ἐστιν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: Κύρου, lexemes: [{lexeme: kyros, base: true}, {lexeme: gen.sg}], readings: {attic: Κῡ́ρου}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: Παρύσατίς, lexemes: [{lexeme: parysatis, base: true}, {lexeme: nom.sg}], readings: {attic: Πᾰρῠ́σᾰτῐ́ς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        ἡ Κύρου μήτηρ Παρύσατίς ἐστιν
+        ἡ μήτηρ ἡ Κύρου Παρύσατίς ἐστι[ν]
+        ἡ Κύρου μήτηρ ἐστὶ[ν] Παρύσατις
+        ἡ Κύρου μήτηρ Παρύσατίς ἐστι
+  translations:
+    en: (Cyrus's mother|The mother of Cyrus) is Parysatis.
+- id: s.cv02.34
+  node: grc.cv02.son-of-darius
+  forms:
+    grc-Grek/polytonic:
+      text: Ἀρταξέρξης καὶ Κῦρος ἀδελφοί εἰσιν.
+      tokens: [{surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κῦρος, lexemes: [{lexeme: kyros, base: true}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}, {surface: ἀδελφοί, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.pl}], readings: {attic: ᾰ̓δελφοί}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
+      reverse: |-
+        Ἀρταξέρξης καὶ Κῦρος ἀδελφοί εἰσιν
+        Ἀρταξέρξης καὶ Κῦρος ἀδελφοί εἰσι
+        ἀδελφοί εἰσι[ν] Ἀρταξέρξης καὶ Κῦρος
+  translations:
+    en: Artaxerxes and Cyrus are brothers.
+- id: s.cv02.35
+  node: grc.cv02.son-of-darius
+  forms:
+    grc-Grek/polytonic:
+      text: Δαρείου καὶ Παρυσάτιδος παῖδες δύο.
+      tokens: [{surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexemes: [{lexeme: parysatis, base: true}, {lexeme: gen.sg}], readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
+      reverse: |-
+        Δαρείου καὶ Παρυσάτιδος παῖδες δύο
+        δύο παῖδες Δαρείου καὶ Παρυσάτιδος
+        Δαρείου καὶ Παρυσάτιδος δύο παῖδες
+        παῖδες δύο Δαρείου καὶ Παρυσάτιδος
+  translations:
+    en: |-
+      Two (children|sons) of Darius and Parysatis.
+      Darius and Parysatis's two (children|sons)
+- id: s.cv02.36
+  node: grc.cv02.son-of-darius
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ τοῦ Κρίτωνος υἱός.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: Κρίτωνος, lexemes: [{lexeme: kriton, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: Κρῐ́τωνος}}, {surface: υἱός, lexemes: [{lexeme: hyios, base: true}, {lexeme: nom.sg}], readings: {attic: υἱός}}]
+      reverse: |-
+        ὁ τοῦ Κρίτωνος υἱός
+        ὁ υἱὸς ὁ τοῦ Κρίτωνος
+        ὁ υἱὸς τοῦ Κρίτωνος
+        ὁ Κρίτωνος υἱός
+  translations:
+    en: (Crito's son|The son of Crito).
+- id: s.cv02.37
+  node: grc.cv02.older-and-younger
+  forms:
+    grc-Grek/polytonic:
+      text: πρεσβύτερος.
+      tokens: [{surface: πρεσβύτερος, lexemes: [{lexeme: presbyteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερος}}]
+      reverse: πρεσβύτερος
+  translations:
+    en: (Older|The elder).
+- id: s.cv02.38
+  node: grc.cv02.older-and-younger
+  forms:
+    grc-Grek/polytonic:
+      text: νεώτερος.
+      tokens: [{surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}]
+      reverse: νεώτερος
+  translations:
+    en: (Younger|The younger).
+- id: s.cv02.39
+  node: grc.cv02.older-and-younger
+  forms:
+    grc-Grek/polytonic:
+      text: Ἀρταξέρξης πρεσβύτερός ἐστιν.
+      tokens: [{surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: πρεσβύτερός, lexemes: [{lexeme: presbyteros, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        Ἀρταξέρξης πρεσβύτερός ἐστιν
+        Ἀρταξέρξης πρεσβύτερός ἐστι
+        πρεσβύτερός ἐστι[ν] Ἀρταξέρξης
+        Ἀρταξέρξης ἐστὶ[ν] πρεσβύτερος
+  translations:
+    en: Artaxerxes is (older|the elder|the older).
+- id: s.cv02.40
+  node: grc.cv02.older-and-younger
+  forms:
+    grc-Grek/polytonic:
+      text: Κῦρος νεώτερός ἐστιν.
+      tokens: [{surface: Κῦρος, lexemes: [{lexeme: kyros, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}, {surface: νεώτερός, lexemes: [{lexeme: neoteros, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: |-
+        Κῦρος νεώτερός ἐστιν
+        Κῦρος νεώτερός ἐστι
+        νεώτερός ἐστι[ν] Κῦρος
+        Κῦρός ἐστι[ν] νεώτερος
+  translations:
+    en: Cyrus is (younger|the younger).
+- id: s.cv02.41
+  node: grc.cv02.older-and-younger
+  forms:
+    grc-Grek/polytonic:
+      text: πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος.
+      tokens: [{surface: πρεσβύτερος, lexemes: [{lexeme: presbyteros, base: true, n: 1, head: 3, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true, n: 4, head: 6, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: Κῦρος, lexemes: [{lexeme: kyros, base: true, n: 6}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}]
+      reverse: |-
+        πρεσβύτερος μὲν Ἀρταξέρξης νεώτερος δὲ Κῦρος
+        Ἀρταξέρξης μὲν πρεσβύτερος Κῦρος δὲ νεώτερος
+  translations:
+    en: |-
+      Artaxerxes (is|was) the (elder|older), (and|but) Cyrus the younger.
+      The (elder|older) (is|was) Artaxerxes, (and|but) the younger (is|was) Cyrus
+- id: s.cv02.42
+  node: grc.cv02.older-and-younger
+  tags:
+  - {persons: {speaker: m, addressee: m}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγὼ μὲν πρεσβύτερός εἰμι, σὺ δὲ νεώτερος.
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβύτερός, lexemes: [{lexeme: presbyteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}, {surface: σὺ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}]
+      reverse: |-
+        ἐγὼ μὲν πρεσβύτερός εἰμι σὺ δὲ νεώτερος
+        πρεσβύτερος μὲν ἐγώ εἰμι σὺ δὲ νεώτερος
+        ἐγὼ μὲν πρεσβύτερός εἰμι σὺ δὲ νεώτερος εἶ
+        πρεσβύτερος μέν εἰμι σὺ δὲ νεώτερος
+  translations:
+    en: (I am|I'm) (older|the elder), (and|but) you (are|are the) younger.
+- id: s.cv02.43
+  node: grc.cv02.older-and-younger
+  tags:
+  - {persons: {speaker: f, addressee: f}}
+  forms:
+    grc-Grek/polytonic:
+      text: ἐγὼ μὲν πρεσβυτέρα εἰμί, σὺ δὲ νεωτέρα.
+      tokens: [{surface: ἐγὼ, lexemes: [{lexeme: ego, base: true}, {lexeme: nom}], readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβυτέρα, lexemes: [{lexeme: presbyteros, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: πρεσβῠτέρᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}, {surface: σὺ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεωτέρα, lexemes: [{lexeme: neoteros, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: νεωτέρᾱ}}]
+      reverse: |-
+        ἐγὼ μὲν πρεσβυτέρα εἰμί σὺ δὲ νεωτέρα
+        πρεσβυτέρα μὲν ἐγώ εἰμι σὺ δὲ νεωτέρα
+        ἐγὼ μὲν πρεσβυτέρα εἰμί σὺ δὲ νεωτέρα εἶ
+        πρεσβυτέρα μέν εἰμι σὺ δὲ νεωτέρα
+  translations:
+    en: (I am|I'm) (older|the elder), (and|but) you (are|are the) younger.
+- id: s.cv02.44
+  node: grc.cv02.older-and-younger
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ἀδελφὴ νεωτέρα ἐστίν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἀδελφὴ, lexemes: [{lexeme: adelphe, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὴ}}, {surface: νεωτέρα, lexemes: [{lexeme: neoteros, base: true, n: 3, head: 2, rel: amod}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: νεωτέρᾱ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+      reverse: |-
+        ἡ ἀδελφὴ νεωτέρα ἐστίν
+        ἡ ἀδελφὴ νεωτέρα ἐστί
+        νεωτέρα ἐστὶ[ν] ἡ ἀδελφή
+  translations:
+    en: The sister is younger.
+- id: s.cv02.45
+  node: grc.cv02.older-and-younger
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ μὲν πρεσβύτερος, ὁ δὲ νεώτερος.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβύτερος, lexemes: [{lexeme: presbyteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερος}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}]
+      reverse: ὁ μὲν πρεσβύτερος ὁ δὲ νεώτερος
+  translations:
+    en: One (is|was) older, the other younger.
+- id: s.cv02.46
+  node: grc.cv02.older-and-younger
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    grc-Grek/polytonic:
+      text: σὺ δὲ τίς εἶ;
+      tokens: [{surface: σὺ, lexemes: [{lexeme: sy, base: true}, {lexeme: nom}], readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
+      reverse: |-
+        σὺ δὲ τίς εἶ
+        τίς δὲ σὺ εἶ
+        τίς δ’ εἶ σύ
+  translations:
+    en: (And|But) who are you?
+stories:
+- id: grc.story.cv02.two-sons
+  node: grc.cv02.story
+  provenance:
+    author: text:perseus
+    status: draft
+  license: LicenseRef-PublicDomain
+  source:
+    work: "Xenophon, Anabasis"
+    edition: "E. C. Marchant, Xenophontis Opera Omnia III (Oxford, 1904), as the Perseus Digital Library has it"
+    passage: "1.1.1"
+    url: "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0032/tlg006"
+  title:
+    en: Two sons (Xenophon, Anabasis 1.1.1)
+  steps:
+  - line:
+      ask: arrange
+      forms:
+        grc-Grek/polytonic:
+          text: Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο,
+          tokens: [{surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexemes: [{lexeme: parysatis, base: true}, {lexeme: gen.sg}], readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
+      translations:
+        en: Darius and Parysatis had two sons,
+  - line:
+      ask: complete
+      gap: lexeme:neoteros
+      distractors:
+      - lexeme:presbyteros
+      - lexeme:bathys
+      forms:
+        grc-Grek/polytonic:
+          text: πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος.
+          tokens: [{surface: πρεσβύτερος, lexemes: [{lexeme: presbyteros, base: true, n: 1, head: 3, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true, n: 4, head: 6, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: Κῦρος, lexemes: [{lexeme: kyros, base: true, n: 6}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}]
+      translations:
+        en: Artaxerxes the elder, and Cyrus the younger.
+  - choose:
+      prompt:
+        en: Who are Darius and Parysatis?
+      options:
+      - en: The father and mother of the two sons
+      - en: Two brothers
+      - en: The sons of Cyrus
+      answer: 0
+  - choose:
+      prompt:
+        en: Who is the younger son?
+      options:
+      - en: Cyrus
+      - en: Artaxerxes
+      - en: Darius
+      answer: 0
+  - choose:
+      prompt:
+        en: How many sons are there?
+      options:
+      - en: Two
+      - en: Three
+      - en: One
+      answer: 0
