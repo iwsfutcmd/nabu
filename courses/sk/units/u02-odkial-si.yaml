@@ -241,7 +241,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ty nie si Slovák?
-      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Slovák, lexemes: [{lexeme: slovák, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Slovák, lexemes: [{lexeme: slovák, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: (Ty nie si|Nie si|Vy nie ste|Nie ste) Slovák
   translations:
     en: |-

@@ -481,6 +481,72 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   spellings the authored `reverse` lists (אנכי|אנוכי); a copied word keeps the context it was written in (בָאת's
   spirant after אַתְּ, a pausal form).
 
+**C, mr (#81, 2026-12-18).** composed no → yes, shipped 0 → 717; one general fix, five phrase lexemes, two issues.
+- Read by base lexeme (`uniq -c`, as fa's note says): काम, जेवण (with करणे), भूक, तहान (with लागणे) and पाऊस (with पडणे)
+  swapped into nonsense (*मला पोळी लागली आहे*, *आजोबा पडत आहे*). They are phrase lexemes now (ADR 0170: kam-kar,
+  jevan-kar, bhuk-lag, tahan-lag, paus-pad; REVIEW), both tokens naming the phrase, the noun keeping its case lexeme
+  and the verb its agreement; the nodes introduce the phrase (lag and pad live only in phrases now). The verb still
+  agrees with the noun: the phrase's word realises with the token's lexemes as any word does.
+- A phrase's token is first tried as the whole phrase spelled as one word of it, and that realisation carried no
+  `allomorphs`, so its atoms vanished from `nabu atoms` (mr's main R line 4 → 5). Core's whole-phrase realisation now
+  carries the atoms of its inflecting word (realise.ts `phraseOfParts`; two vectors in realise-mr.json); every other
+  course's parity record unchanged.
+- Left open: स्टेशनत, -त straight onto an invariable loanword (#306), and *तुम्ही तुला सांगाल*, a subject swap onto the
+  object's person in the other number, which the binding guard keys on person and number (#307: a proposal to key it
+  on person alone, which moves chg's vectors).
+- Walk: main 28 transform, 39 compose-gloss; closed-first 29, 103.
+
+**C, es (#49, 2026-12-18).** composed no → yes, shipped 0 → 1,632; two general fixes. A walk plans 64 transform and
+107 compose-gloss cards on main, 68 and 69 on closed-first.
+- Clitics stood in as subjects (*Nos volvimos el domingo*, *¿Cómo estamos nos?*, *¿Qué hacían me…?*): nos stores
+  the values nosotros does, and me and te store none the verb marks. Core `swapsAt` now never puts a lexeme with
+  `on` (a clitic) in place of one without, or the other way round. es lost about 230 sentences this way. No other
+  course moved (bar, chg, fa, grc, hbo, jv, lzh, mnc, mr, tok, uz, yue shipped as recorded).
+- An article was kept as the course wrote it beside a noun put in (*La agua de Pepe*, *Una agua*): its lexemes were
+  unchanged, but its allomorph is chosen by the next word (`before: {class: stressed-a}`). The composer now realises
+  each form unchanged (`realise-phrase`) and respells a word the rules now realise otherwise (*Hay un agua allá*, *entre
+  la casa y el agua*). It also looks up how the course writes a word by its lexemes and that form (`written_key`), or
+  the course's *la* would come back for el + fem + sg. A capitalized article that core spells in lower case drops the
+  sentence, as before.
+- Lexical swaps are often absurd (*Yo volví el ventilador*, vocatives: *¿Qué haría usted, ropa?*). Release builds hold
+  them until the read sample is signed off. maduro is a NOUN used as an adjective in *plátanos maduros*, so it is
+  swapped as a noun (*plátanos padres*): #293.
+- ella never stands in for él: its stored Gender is no value the verb marks, so `swapsAt` reads it as another word.
+
+**C, apc (#38, 2026-12-19).** composed no → yes, shipped 0 → 714 (355 subject swaps, 359 lexical); three general fixes.
+- A noun or a name that stores its gender (teta, Nour, Beirut) differed from every other noun only in what its verb
+  marks, so core offered all of them as subject swaps (*2amis mrid?* for *teta mrida?*, *Beirut 2alet*). A grammatical
+  swap now puts only a closed-class word for another (a pronoun; compose.py): an open-class word of another gender is
+  another meaning, for `lexicalSwaps`. hbo's 13 such (*הַבְּאֵר יָדְעָה*, *כֹּה אָמְרָה חֶבְרוֹן*) went too: 376 → 363; every
+  other course's record unchanged.
+- ana says no gender (the speaker's), and a composed sentence has no persons tag, so the merge chose *ana fer7ane* and
+  graded *ana fer7an* wrong. Core `phraseVariants` takes `open` (core-cli `phrase-variants`), which only the composer
+  passes: a word that leaves open a value its host marks and its category has (`dimensions`, `lexical`) gives its host
+  each value, and the accept set takes them all (3 vectors in realise-apc-phrases.json). Authored sentences say the
+  speaker with their tag.
+- A course with a vocalization file (apc, fa) showed a composed word it lacks unmarked (مريضين beside مْنيح): a word no
+  sentence writes now pins `vocalized` as the layer spells its form, as the gate builder does (composed.py
+  `_vocalized`), where those are its letters. Two of the layer's spellings are wrong (#313).
+- Heads and binding: one predicate after a comma took the subject of the next clause (s.cv07.15, stated now); la7al
+  is a reflexive (`Reflex=Yes`), so *ento seknin la7alo* is not made. A swap away from the addressee another clause
+  still addresses (*hiyye mrida? salemtak!*) is left for the owner (#314).
+- Walk (Arabic, Arabizi): main 37/41 transform, 52/55 compose-gloss; closed-first 42/28, 62/62.
+
+**C, sk (#86, 2026-12-19).** composed no → yes, shipped 0 → 517; two general composer fixes, one of sk's own.
+- sk drops its subjects, so only overt pronouns are swapped (68 forms); most composed lines are noun swaps.
+- A nationality is capitalized inside a sentence (Tereza je tiež Slovenka), and the composer gave pani the capital
+  (Pani). A capital inside a sentence on a word the course never writes in lower case is the word's own: the word put
+  in its place is written as the course writes it inside a sentence (compose.py `own_capital`).
+- v/vo, k/ku, s/so, z/zo are spelled variants chosen by the next word's sound, which no rule states: the composer
+  kept the source's (v farbe, K káve, so izbou). A word before a changed one that the course writes several ways now
+  stays only as the course writes it before the new word's first letter, and only where that letter differs from the
+  old word's (`_before_written`). It also drops a few lines elsewhere (jv's aksara joins the next word):
+  with es's composer in, chg 2425 → 2413, jv 976 → 967, fa 1432 → 1431, hbo 376 → 374.
+- My sme brat: a predicate noun keeps its number. sk's NOUN role gained `xcomp` of AUX with `agrees: [Number]`,
+  stated on the tokens of pronoun + byť + noun lines, so the merge refuses a number swap (polite vy ste brat too).
+  findHeads never finds it (agreement is no evidence), so it is stated. Every course has this gap (es somos
+  estudiante): no course states predicates yet.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

@@ -1560,10 +1560,15 @@ const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], 
   // a stem with its form unsaid), never as its words' categories would.
   const required = new Set(baseRequires(lang, phrase));
   const missing = (inflecting.missing ?? []).filter((f) => required.has(f));
+  // The atoms the cell's lexemes take on the word that inflects (ADR 0172: a phrase's word takes its endings as any word
+  // does; the other words' are their own tokens' where each is written apart).
+  const { allomorphs, patterns } = inflecting;
   return ok({
     form: words.map((w) => w.form).join(" "),
     status,
     steps: words.flatMap((w) => w.steps),
+    ...(allomorphs !== undefined && allomorphs.length > 0 && { allomorphs }),
+    ...(patterns !== undefined && patterns.length > 0 && { patterns }),
     ...(listed !== undefined && { listed }),
     ...(missing.length > 0 && { missing }),
     ...(inflecting.inflected !== undefined && { inflected: inflecting.inflected }),
@@ -2564,8 +2569,8 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
   });
   const made: Realisation = {
     ...realisation(built.value, chosen.units, chosen.steps),
-    ...(allomorphs.length > 0 && { allomorphs }),
-    ...(patterns.length > 0 && { patterns }),
+    ...(allomorphs !== undefined && allomorphs.length > 0 && { allomorphs }),
+    ...(patterns !== undefined && patterns.length > 0 && { patterns }),
     ...(morphs !== undefined && { morphs }),
     ...(merging.value.missing !== undefined && { missing: merging.value.missing }),
     ...(lang.declared.requires !== undefined && { feats: cell }),

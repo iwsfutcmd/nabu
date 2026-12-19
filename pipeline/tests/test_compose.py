@@ -265,6 +265,39 @@ def test_a_subject_of_two_verbs_is_not_swapped(core_cli: CoreCli) -> None:
     )
 
 
+def test_a_word_its_next_word_chooses_is_made_again(core_cli: CoreCli) -> None:
+    # es Hay una casa allá (s.cf02.30) with agua: un agua, never una agua (fem's allomorph before
+    # a stressed a-). The article's lexemes are unchanged, but the rules realise it otherwise
+    # beside the noun put in, so it is spelled again, and as the course writes that form.
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None
+    composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
+    texts = {
+        "".join(t.surface for t in f.text.tokens)
+        for c in composed.values()
+        for f in c.forms.values()
+    }
+    assert "Hay un agua allá." in texts
+    assert not any(t.startswith(("Una agua", "La agua")) or " una agua" in t for t in texts)
+    assert not any(" la agua" in t for t in texts)
+
+
+def test_a_clitic_never_stands_for_a_free_pronoun(core_cli: CoreCli) -> None:
+    # es nos, me and te merge onto a verb (`on`, ADR 0166): never a subject in yo's or usted's
+    # place (Nos volvimos el domingo, ¿Cómo estamos nos?), though nos stores the values nosotros
+    # does.
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None
+    swapped = {
+        str(c.swap.lexeme)
+        for unit in compiled.units
+        for c in unit.composed or []
+        if c.swap.kind == "grammatical"
+    }
+    assert "lexeme:nosotros" in swapped
+    assert not swapped & {"lexeme:nos", "lexeme:me", "lexeme:te", "lexeme:se"}
+
+
 def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> None:
     # grc writes a final acute grave before another word and an enclitic's accent by the word
     # before it (`beside` alternatives): each two tokens beside a change, one of whose spelling
@@ -331,3 +364,72 @@ def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) ->
             for t in form.text.tokens:
                 if t.lexemes:
                     assert t.readings and "tiberian" in t.readings, (c.id, t.surface)
+
+
+def _apc(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None and compiled.tokens is not None
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "apc-Latn/arabizi",
+        {},
+        core_cli,
+        lexical=compiled.course.lexicalSwaps,
+    )
+    return {(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made}
+
+
+def test_a_speaker_left_open_takes_either_gender(core_cli: CoreCli) -> None:
+    # apc enta fer7an? (s.cf01.3) with ana: ana says no gender (the speaker's), and a composed
+    # sentence has no persons tag to say it, so its accept set takes both (ADR 0085, #38).
+    ana = _apc(core_cli)[("s.cf01.3", "ana")]
+    assert {ana.text, *ana.variants} == {"ana fer7ane?", "ana fer7an?"}
+
+
+def test_only_a_closed_class_word_is_swapped_for_its_grammar(core_cli: CoreCli) -> None:
+    # apc teta mrida? (s.party.27): teta's gender is her own, so another noun of another gender
+    # (2amis mrid?) is another meaning, never a grammatical swap: only `lexicalSwaps` puts one.
+    made = _apc(core_cli)
+    assert not any(c.item == "s.party.27" and c.kind == "grammatical" for c in made.values())
+
+
+def _sk(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
+    _diags, compiled = compiled_course(core_cli, "sk")
+    assert compiled is not None and compiled.tokens is not None
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "sk-Latn/standard",
+        {},
+        core_cli,
+        lexical=LexicalSwaps.model_validate({"pos": ["NOUN"], "each": 1}),
+    )
+    return {(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made}
+
+
+def test_a_capital_of_the_word_itself_is_not_given_to_another(core_cli: CoreCli) -> None:
+    # sk Tereza je tiež Slovenka (s.u02.12): a nationality is capitalized inside a sentence too,
+    # so pani in its place is written as the course writes it inside one, never Pani.
+    made = _sk(core_cli)
+    assert made[("s.u02.12", "pani")].text == "Tereza je tiež pani."
+
+
+def test_a_word_written_by_the_next_is_not_guessed(core_cli: CoreCli) -> None:
+    # sk v, vo; k, ku; s, so stand as the course writes them before the new word's letter: no
+    # vo mobil (s.u16.2), K káve (s.cf07.12), so izbou (s.cf07.19) or v farbe (s.cv08.10).
+    made = _sk(core_cli)
+    texts = {c.text for c in made.values()}
+    assert not any(t.startswith("Vo mobil") or t.startswith("K káve") for t in texts)
+    assert ("s.cf07.19", "izba") not in made
+    assert ("s.cv08.10", "farba") not in made
+
+
+def test_a_noun_said_of_the_subject_keeps_its_number(core_cli: CoreCli) -> None:
+    # sk Ja som brat (s.cf01.3): brat is stated as byť's xcomp, agreeing in number, so the merge
+    # refuses my sme brat; ty si brat is made.
+    made = _sk(core_cli)
+    assert made[("s.cf01.3", "ty")].text == "Ty si brat."
+    assert ("s.cf01.3", "my") not in made

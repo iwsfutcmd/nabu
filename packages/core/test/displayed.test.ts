@@ -34,7 +34,7 @@ const cardsOf = (id: string, orthography?: string): { readonly course: CourseVie
 };
 
 const ESTAR_2S = "lexeme:estar|form:Mood=Ind;Number=Sing;Person=2;Tense=Pres;VerbForm=Fin";
-const SER_2S = "lexeme:ser|form:Mood=Ind;Number=Sing;Person=2;Tense=Pres;VerbForm=Fin";
+const SER_3S = "lexeme:ser|form:Mood=Ind;Number=Sing;Person=3;Tense=Pres;VerbForm=Fin";
 const SER_1S = "lexeme:ser|form:Mood=Ind;Number=Sing;Person=1;Tense=Pres;VerbForm=Fin";
 
 /** Named cards, one per family, each with what it displays before its answer and what the answer adds. */
@@ -46,10 +46,10 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   ["es", undefined, "gap-fill:s.u01.22", ["lexeme:yo", SER_1S, "lexeme:daniel", "lexeme:sí", "lexeme:gracias", "lexeme:hola"], []],
   // A spelling card: only the right spelling is a form of the word (Muy bien.).
   ["es", undefined, "spelling-choice:s.u01.12:bien", ["lexeme:muy", "lexeme:bien"], []],
-  // Hola, yo soy Daniel., and the parts offered as the lexicon spells them.
-  ["es", undefined, "whole-parts:s.u01.22", ["lexeme:hola", "lexeme:yo", SER_1S, "lexeme:daniel", "lexeme:ser", "lexeme:estar"], []],
-  // ¿Tú eres de Cuba? with "tú" left out: the word comes with the answer.
-  ["es", undefined, "complete-translation:s.u01.24", [SER_2S, "lexeme:de", "lexeme:cuba"], ["lexeme:tú"]],
+  // Soy Daniel., and the parts offered as the lexicon spells them.
+  ["es", undefined, "whole-parts:s.u01.21", [SER_1S, "lexeme:daniel", "lexeme:estar", "lexeme:ser"], []],
+  // Él es de Cuba. with "es" left out: the word comes with the answer.
+  ["es", undefined, "complete-translation:s.u01.33", ["lexeme:él", "lexeme:de", "lexeme:cuba"], [SER_3S]],
   // Typed into Spanish: nothing before the answer, the sentence with it (¡Buenas tardes!).
   ["es", undefined, "translate-type.l1-l2:s.u01.3", [], ["lexeme:buenas-tardes|form:Gender=Fem;Number=Plur"]],
   // نه، ممنون. without its marks: the vocalized option is the word, the others no form of it.

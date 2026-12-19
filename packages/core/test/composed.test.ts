@@ -56,12 +56,10 @@ describe("composed sentences in chg's bundle", () => {
   });
 
   it("are left out of every course that has not switched them on", () => {
-    for (const id of ["apc", "es", "sk"]) {
-      const course = loadCourse(id);
-      expect(course.composed, id).toBeUndefined();
-      const out = courseExclusions(course);
-      for (const t of COMPOSED) expect(out.has(t), `${id} ${t}`).toBe(true);
-    }
+    // Every course composes now (sk, #86, was the last): chg with composition switched off stands in.
+    const { composed: _composed, ...off } = chg;
+    const out = courseExclusions(off);
+    for (const t of COMPOSED) expect(out.has(t), t).toBe(true);
     for (const t of COMPOSED) expect(courseExclusions(chg).has(t), t).toBe(false);
   });
 });

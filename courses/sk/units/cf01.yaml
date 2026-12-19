@@ -80,8 +80,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja som brat.
-      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brat, lexemes: [{lexeme: brat,
-              base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brat, lexemes: [{lexeme: brat,
+              base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: '[Ja] som brat'
   translations:
     en: |-
@@ -99,7 +99,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ty si brat?
-      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
+      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: si, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true, n: 3, head: 2, rel: xcomp},
             {lexeme: nom.sg}]}]
       reverse: '[Ty] si brat'
   translations:
@@ -112,8 +112,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja som sestra.
-      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra, lexemes: [{lexeme: sestra,
-              base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra, lexemes: [{lexeme: sestra,
+              base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: '[Ja] som sestra'
   translations:
     en: |-
@@ -139,8 +139,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nie, ja som sestra.
-      tokens: [{surface: Nie, lexeme: nie}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra,
-          lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Nie, lexeme: nie}, {surface: ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sestra,
+          lexemes: [{lexeme: sestra, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: |-
         Nie ja som sestra
         Nie, som sestra
@@ -173,8 +173,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ona je sestra.
-      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sestra, lexemes: [
-            {lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ona, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sestra, lexemes: [
+            {lexeme: sestra, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: |-
         Ona je sestra
         Je sestra
@@ -314,8 +314,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ja nie som brat.
-      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nie, lexeme: nie}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brat,
-          lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: nie, lexeme: nie}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brat,
+          lexemes: [{lexeme: brat, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: '[Ja] nie som brat'
   translations:
     en: |-
