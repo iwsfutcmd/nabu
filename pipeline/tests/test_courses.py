@@ -137,9 +137,9 @@ EXPECTED_WARNINGS = {
     },
     "hbo": {
         # Gate targets the pools cannot fill yet (#66, ADR 0173): atoms with no new host (every
-        # word the paradigms take them on is written with them already), atoms closed-first's lessons
-        # never write (energic, light-prep and pausal suffixes), suffix allomorphs no host the
-        # course has takes, and one or two short of their own sentences. Listed per track on #66.
+        # word the paradigms take them on is written with them already), atoms closed-first's
+        # lessons never write (energic, light-prep and pausal suffixes), suffix allomorphs no host
+        # the course has takes, and one or two short of their own sentences. Listed on #66.
         ("gate.missing", "lexeme:ayin.whence (main)"),
         ("gate.missing", "lexeme:dir (closed-first)"),
         ("gate.missing", "lexeme:dir (main)"),
@@ -190,7 +190,10 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:sfx-1cs|form=נִי (main)"),
         ("gate.missing", "lexeme:sfx-1cs|form=ـַנִ֤י (closed-first)"),
         ("gate.missing", "lexeme:sfx-1cs|form=ـַנִ֤י (main)"),
-        ("gate.missing", "lexeme:sfx-2fs|after.class=construct-i;after.feats.Number=Sing (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:sfx-2fs|after.class=construct-i;after.feats.Number=Sing (closed-first)",
+        ),
         ("gate.missing", "lexeme:sfx-2fs|after.class=light-prep (closed-first)"),
         ("gate.missing", "lexeme:sfx-2fs|else (closed-first)"),
         ("gate.missing", "lexeme:sfx-2fs|else (main)"),
@@ -198,7 +201,10 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:sfx-2mp|after.class=light-prep (main)"),
         ("gate.missing", "lexeme:sfx-2mp|form=כֶם (closed-first)"),
         ("gate.missing", "lexeme:sfx-2mp|form=כֶם (main)"),
-        ("gate.missing", "lexeme:sfx-2ms|after.class=construct-i;after.feats.Number=Sing (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:sfx-2ms|after.class=construct-i;after.feats.Number=Sing (closed-first)",
+        ),
         ("gate.missing", "lexeme:sfx-2ms|after.class=suffix-plene (closed-first)"),
         ("gate.missing", "lexeme:sfx-2ms|after.class=suffix-plene (main)"),
         ("gate.missing", "lexeme:sfx-2ms|after.endsIn=.{QAM} (closed-first)"),
@@ -212,7 +218,10 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{TSE}י (closed-first)"),
         ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{TSE}י (main)"),
         ("gate.missing", "lexeme:sfx-3mp|else (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3ms|after.class=construct-i;after.feats.Number=Sing (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:sfx-3ms|after.class=construct-i;after.feats.Number=Sing (closed-first)",
+        ),
         ("gate.missing", "lexeme:sfx-3ms|after.endsIn=.{SEG} (closed-first)"),
         ("gate.missing", "lexeme:sfx-3ms|after.endsIn=.{SEG} (main)"),
         ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (closed-first)"),
