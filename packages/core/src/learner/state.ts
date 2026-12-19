@@ -563,10 +563,14 @@ const completed = (d: Draft, e: SessionCompleted): void => {
   if (e.mode === "placement") {
     for (const node of e.placed ?? []) if (!d.completedNodes.includes(node)) d.completedNodes.push(node);
     const at = new Date(e.clientTime);
+    // A part no question of the test wrote and the learner got right is seeded as recalled, not with ease, so review
+    // checks it sooner (ADR 0180 #282). A placement logged before #282 says nothing of evidence: all with ease.
+    const evidenced = e.evidenced === undefined ? undefined : new Set(e.evidenced);
     for (const part of e.seeded ?? []) {
       d.met[part] ??= e.localDate;
       const key = cardKey(part, readingSkill(part), e.orthography);
-      if (d.cards[key] === undefined) d.cards[key] = fromCard(scheduler.next(createEmptyCard(at), at, GRADES.easy).card);
+      const grade = evidenced === undefined || evidenced.has(part) ? GRADES.easy : GRADES.good;
+      if (d.cards[key] === undefined) d.cards[key] = fromCard(scheduler.next(createEmptyCard(at), at, grade).card);
     }
   }
   if (!e.summary.completed) return;

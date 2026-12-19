@@ -261,10 +261,12 @@ const completed = (d: Draft, e: SessionCompleted): void => {
   if (e.mode === "placement") {
     for (const node of e.placed ?? []) if (!d.completedNodes.includes(node)) d.completedNodes.push(node);
     const at = new Date(e.clientTime);
+    const evidenced = e.evidenced === undefined ? undefined : new Set(e.evidenced);
     for (const part of e.seeded ?? []) {
       d.met[part] ??= e.localDate;
       const key = cardKey(part, readingSkill(part), e.orthography);
-      if (d.cards[key] === undefined) d.cards[key] = fromCard(scheduler.next(createEmptyCard(at), at, GRADES.easy).card);
+      const grade = evidenced === undefined || evidenced.has(part) ? GRADES.easy : GRADES.good;
+      if (d.cards[key] === undefined) d.cards[key] = fromCard(scheduler.next(createEmptyCard(at), at, grade).card);
     }
   }
   if (!e.summary.completed) return;
