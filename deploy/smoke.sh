@@ -4,7 +4,7 @@
 # signs up, uploads events (a 10 MB one is refused), syncs them back, exports the account and deletes
 # it (gameplan §14.4–14.5).
 #
-#   deploy/smoke.sh [https://localhost]
+#   deploy/smoke.sh [https://localhost[:port]]   (CI: Caddy on a free port, deploy/compose.ci.yaml)
 #
 # For "localhost", Caddy's certificate comes from its own CA: curl skips verification then.
 set -euo pipefail

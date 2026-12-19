@@ -1,0 +1,7 @@
+# CI only (ci.yml's deploy job), over deploy/compose.yaml: Caddy is published on a free port of the
+# runner's loopback, which Docker picks, instead of 80 and 443. A shared hosted runner may already hold
+# 443 (#272); `docker compose port web 443` says where it is. Self-hosters never use this file.
+services:
+  web:
+    ports: !override
+      - "127.0.0.1::443"
