@@ -20,7 +20,8 @@ nodes:
   introduces: []
 - id: hbo.cv05.know
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:rea
 - id: hbo.cv05.story
   kind: story
 sentences:
@@ -404,6 +405,20 @@ sentences:
     en: You knew the (word|thing).
   provenance:
     author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.cv05.25
+  node: hbo.cv05.know
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֹּאמְרוּ אִישׁ אֶל־רֵעֵהוּ׃
+      tokens: [{surface: וַיֹּאמְרוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyōʾmərû}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
+              base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: רֵעֵהוּ, lexemes: [{lexeme: rea, surface: רֵעֵ, base: true}, {lexeme: sg},
+            {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: rēʿḗhû}}]
+      reverse: ויאמרו איש אל רעהו
+  translations:
+    en: And they said to one another.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
     status: draft
 stories:
 - id: hbo.story.cv05
