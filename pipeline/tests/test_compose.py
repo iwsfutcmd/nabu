@@ -8,8 +8,16 @@ from typing import cast
 
 import yaml
 
+from nabu.compiler.build import load_profiles
 from nabu.compiler.gates import gate_texts, says
-from nabu.compose import Composed, add_to_reverse, candidates, compose, respell
+from nabu.compose import (
+    Composed,
+    add_to_reverse,
+    beside_choice,
+    candidates,
+    compose,
+    respell,
+)
 from nabu.lexicon import load_language
 from nabu.schema.models import LexicalSwaps
 
@@ -257,6 +265,74 @@ def test_a_subject_of_two_verbs_is_not_swapped(core_cli: CoreCli) -> None:
     )
 
 
+def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> None:
+    # grc writes a final acute grave before another word and an enclitic's accent by the word
+    # before it (`beside` alternatives): each two tokens beside a change, one of whose spelling
+    # its neighbour chooses, must be two the course writes side by side, or nothing is composed.
+    stream: list[int | str] = [1, 2, "."]
+    pairs = {(None, "ὁ"), ("ὁ", "υἱός"), ("υἱός", "."), ("ὁ", "υἱὸς"), ("υἱὸς", "καὶ")}
+    surfaces = ["ὁ", "πατήρ"]
+    options = {2: ["υἱὸς", "υἱός"]}
+    varies = {2: True}
+    assert beside_choice(stream, options, varies, surfaces, pairs) == {2: "υἱός"}
+    assert beside_choice([1, 2, 3], options, varies, ["ὁ", "πατὴρ", "ἐστι"], pairs) is None
+    # A word whose spelling nothing beside it chooses needs no such evidence.
+    assert beside_choice(stream, {2: ["νύξ"]}, {2: False}, surfaces, set()) == {2: "νύξ"}
+
+
+def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "grc")
+    assert compiled is not None and compiled.tokens is not None
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "grc-Grek/polytonic",
+        load_profiles(),
+        core_cli,
+        lexical=LexicalSwaps(pos=["NOUN"], each=1),
+    )
+    texts = {(c.item, c.lexeme.removeprefix("lexeme:")): c.text for c in made}
+    # ὁ πατὴρ καὶ ἡ μήτηρ: υἱός in πατήρ's place before καί takes the grave.
+    assert texts[("s.02.3", "hyios")] == "ὁ υἱὸς καὶ ἡ μήτηρ."
+    # νῦν νὺξ ἐστιν: ἡμέρα, a paroxytone, keeps the enclitic's accent (ἡμέρα ἐστίν).
+    assert texts[("s.01.30", "hemera")] == "νῦν ἡμέρα ἐστίν."
+    # οὐχ ἡμέρα ἐστίν: νύξ would need οὐ, which no sentence writes before it: not composed.
+    assert ("s.01.29", "nyx") not in texts
+
+
+def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
+    # hbo writes its points in its text (no vocalization file; the profile's `vocalized` layer
+    # spells): a changed word is spelled in that layer, as the text is (הֲטוֹבָה, never הטובה).
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None and compiled.tokens is not None
+    orth = "hbo-Hebr/tiberian"
+    assert compiled.pointed == {orth: "vocalized"}
+    tokens, units, lexicon = compiled.tokens, compiled.units, compiled.lexicon
+    pointed = compose(tokens, units, lexicon, orth, {}, core_cli, pointed=compiled.pointed)
+    made = {(c.item, c.lexeme): c for c in pointed}
+    assert made[("s.cf01.23", "lexeme:ani")].text == "הֲטוֹבָה אֲנִי׃"
+    plain = {(c.item, c.lexeme): c for c in compose(tokens, units, lexicon, orth, {}, core_cli)}
+    assert plain[("s.cf01.23", "lexeme:ani")].text == "הטובה אֲנִי׃"
+
+
+def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) -> None:
+    # Every hbo word pins its tiberian reading (from the Codex); the rules make none, so a word
+    # the course never writes (הֲטוֹבָה, s.cf01.23 with אֲנִי) leaves its sentence uncomposed,
+    # and one it writes (טוֹבָה, s.cf01.24) ships with the course's reading.
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None
+    composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
+    assert composed
+    assert "s.cf01.23.c2-ani" not in composed
+    assert "s.cf01.24.c3-ani" in composed
+    for c in composed.values():
+        for form in c.forms.values():
+            for t in form.text.tokens:
+                if t.lexemes:
+                    assert t.readings and "tiberian" in t.readings, (c.id, t.surface)
+
+
 def _sk(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
     _diags, compiled = compiled_course(core_cli, "sk")
     assert compiled is not None and compiled.tokens is not None
@@ -295,35 +371,3 @@ def test_a_noun_said_of_the_subject_keeps_its_number(core_cli: CoreCli) -> None:
     made = _sk(core_cli)
     assert made[("s.cf01.3", "ty")].text == "Ty si brat."
     assert ("s.cf01.3", "my") not in made
-
-
-def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
-    # hbo writes its points in its text (no vocalization file; the profile's `vocalized` layer
-    # spells): a changed word is spelled in that layer, as the text is (הֲטוֹבָה, never הטובה).
-    _diags, compiled = compiled_course(core_cli, "hbo")
-    assert compiled is not None and compiled.tokens is not None
-    orth = "hbo-Hebr/tiberian"
-    assert compiled.pointed == {orth: "vocalized"}
-    tokens, units, lexicon = compiled.tokens, compiled.units, compiled.lexicon
-    pointed = compose(tokens, units, lexicon, orth, {}, core_cli, pointed=compiled.pointed)
-    made = {(c.item, c.lexeme): c for c in pointed}
-    assert made[("s.cf01.23", "lexeme:ani")].text == "הֲטוֹבָה אֲנִי׃"
-    plain = {(c.item, c.lexeme): c for c in compose(tokens, units, lexicon, orth, {}, core_cli)}
-    assert plain[("s.cf01.23", "lexeme:ani")].text == "הטובה אֲנִי׃"
-
-
-def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) -> None:
-    # Every hbo word pins its tiberian reading (from the Codex); the rules make none, so a word
-    # the course never writes (הֲטוֹבָה, s.cf01.23 with אֲנִי) leaves its sentence uncomposed,
-    # and one it writes (טוֹבָה, s.cf01.24) ships with the course's reading.
-    _diags, compiled = compiled_course(core_cli, "hbo")
-    assert compiled is not None
-    composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
-    assert composed
-    assert "s.cf01.23.c2-ani" not in composed
-    assert "s.cf01.24.c3-ani" in composed
-    for c in composed.values():
-        for form in c.forms.values():
-            for t in form.text.tokens:
-                if t.lexemes:
-                    assert t.readings and "tiberian" in t.readings, (c.id, t.surface)

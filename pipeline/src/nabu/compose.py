@@ -23,6 +23,7 @@ import unicodedata
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
+from itertools import pairwise
 from typing import Any, Literal, cast
 
 import yaml
@@ -359,6 +360,111 @@ def candidates(
     return sorted(out, key=lambda x: hashlib.sha256(f"{item}|{n}|{x}".encode()).hexdigest())
 
 
+def beside_ids(profile: OrthographyProfile | None) -> set[str]:
+    """The ids of the profile's spelling alternatives a sentence chooses (`beside`: grc's grave
+    before another word, an enclitic's accent), not free."""
+    spell = None if profile is None else profile.spell
+    if spell is None:
+        return set()
+    return {str(a.id) for rule in spell.rules for a in rule.alternatives or [] if a.beside}
+
+
+def course_pairs(
+    texts: Mapping[str, Sequence[tuple[str, str]]],
+) -> set[tuple[str | None, str | None]]:
+    """Each two tokens the course writes side by side (spaces aside; None before the first and
+    after the last): where a word's spelling is chosen by its neighbour, the course's own say."""
+    out: set[tuple[str | None, str | None]] = set()
+    for tokens in texts.values():
+        stream: list[str | None] = [None, *(t for k, t in tokens if k != "space"), None]
+        out.update(pairwise(stream))
+    return out
+
+
+def _stream(tokens: Sequence[tuple[str, str]], sites: int) -> list[int | str] | None:
+    """A sentence's tokens, spaces aside, each word as its number (1-based) and anything else as
+    its text; None where its words are not the form's `sites`."""
+    out: list[int | str] = []
+    n = 0
+    for kind, surface in tokens:
+        if kind == "space":
+            continue
+        if kind in ("punct", "symbol"):
+            out.append(surface)
+        else:
+            n += 1
+            out.append(n)
+    return out if n == sites else None
+
+
+def _by(beside: set[str], alternative: Mapping[str, Any]) -> bool:
+    """Whether a spelling alternative took a variation its sentence chooses (`beside`)."""
+    return bool(beside & {str(b) for b in cast(Sequence[Any], alternative["by"])})
+
+
+def _unique(ways: Iterable[tuple[str, dict[str, str]]]) -> list[tuple[str, dict[str, str]]]:
+    """Each surface once, its first readings kept, in order."""
+    out: dict[str, dict[str, str]] = {}
+    for surface, readings in ways:
+        out.setdefault(surface, readings)
+    return list(out.items())
+
+
+def beside_choice(
+    stream: Sequence[int | str],
+    options: Mapping[int, Sequence[str]],
+    varies: Mapping[int, bool],
+    surfaces: Sequence[str],
+    pairs: Collection[tuple[str | None, str | None]],
+) -> dict[int, str] | None:
+    """The words in `options` written so that each two tokens side by side, one of them a word
+    given there and one a word whose spelling its neighbour chooses (`varies`), are two the course
+    writes side by side (`pairs`): the first such choice, options tried in order; None if none is.
+    Words not in `options` stay as `surfaces` has them."""
+    touched = sorted(options)
+    at = {x: i for i, x in enumerate(stream) if isinstance(x, int)}
+    checks: list[tuple[int | str | None, int | str | None]] = []
+    for n in touched:
+        i = at[n]
+        left = stream[i - 1] if i > 0 else None
+        right = stream[i + 1] if i + 1 < len(stream) else None
+        for pair in ((left, n), (n, right)):
+            if pair not in checks:
+                checks.append(pair)
+
+    def text(x: int | str | None, chosen: Mapping[int, str]) -> str | None:
+        if isinstance(x, int):
+            return chosen.get(x, surfaces[x - 1])
+        return x
+
+    def moves(x: int | str | None) -> bool:
+        return isinstance(x, int) and varies.get(x, False)
+
+    tried = 0
+
+    # Depth first over the words in order: few words touch a change, each with a few spellings.
+    def walk(k: int, chosen: dict[int, str]) -> dict[int, str] | None:
+        nonlocal tried
+        if k == len(touched):
+            tried += 1
+            ok = all(
+                not (moves(a) or moves(b)) or (text(a, chosen), text(b, chosen)) in pairs
+                for a, b in checks
+            )
+            return dict(chosen) if ok else None
+        for option in options[touched[k]]:
+            if tried > 512:
+                return None
+            chosen[touched[k]] = option
+            got = walk(k + 1, chosen)
+            if got is not None:
+                return got
+        chosen.pop(touched[k], None)
+        return None
+
+    return walk(0, {})
+
+
 def compose(
     report: TokenReport,
     units: Sequence[BundleUnit],
@@ -469,10 +575,23 @@ def compose(
     # An orthography that states no `spell` (sitelen pona: a logograph is lexical) writes a changed
     # word only as the course writes the same lexemes; a sentence needing another is not composed.
     spells_orth = profiles[orth].spell is not None if orth in profiles else True
+    # Where a sentence chooses a spelling (`beside`: grc's grave before another word), a changed
+    # word and the words beside it are written only as the course writes them side by side.
+    beside: set[str] = beside_ids(profiles.get(orth)) if spells_orth else set()
+    pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
     layer = (pointed or {}).get(orth)
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
     pending: list[
-        tuple[FormHeads, int, str, str, list[dict[str, Any]], list[dict[str, Any]], SwapKind]
+        tuple[
+            FormHeads,
+            int,
+            str,
+            str,
+            list[dict[str, Any]],
+            list[dict[str, Any]],
+            SwapKind,
+            list[dict[str, Any]] | None,
+        ]
     ] = []
     spells: list[dict[str, Any]] = []
     for (f, n, ask), result in zip(asks, swapped, strict=True):
@@ -486,7 +605,28 @@ def compose(
         found = result["value"] if kind == "grammatical" else result["value"][:each]
         for swap in found:
             changed = [w for w in swap["words"] if w["n"] == n or w["added"] or w["removed"]]
-            pending.append((f, n, base, str(swap["lexeme"]), changed, swap["words"], kind))
+            # The words beside a changed one, whose spelling it may choose (None: the sentence's
+            # words are not its form's, so nothing is known of them).
+            beside_words: list[dict[str, Any]] | None = []
+            if beside:
+                stream = _stream(texts[f.item], len(f.sites))
+                ns = {int(w["n"]) for w in changed}
+                if stream is None:
+                    beside_words = None
+                else:
+                    adjacent = {
+                        x
+                        for i, x in enumerate(stream)
+                        if isinstance(x, int)
+                        and x not in ns
+                        and any(
+                            isinstance(y, int) and y in ns for y in stream[max(0, i - 1) : i + 2]
+                        )
+                    }
+                    beside_words = [w for w in swap["words"] if int(w["n"]) in adjacent]
+            pending.append(
+                (f, n, base, str(swap["lexeme"]), changed, swap["words"], kind, beside_words)
+            )
             for w in changed:
                 for profile in [orth, *latin] if spells_orth else latin:
                     spells.append(
@@ -498,21 +638,43 @@ def compose(
                             **({"layer": layer} if profile == orth and layer else {}),
                         }
                     )
+            for w in beside_words or []:
+                spells.append(
+                    {
+                        "op": "spell",
+                        "profile": orth,
+                        "notation": notation,
+                        "form": w["realisation"]["form"],
+                        **({"layer": layer} if layer else {}),
+                    }
+                )
     spelled = iter(cli.batch(spells))
     out: list[Composed] = []
     phrases: list[tuple[str, list[str], list[dict[str, Any]]]] = []
-    for f, n, base, lexeme, changed, whole, kind in pending:
+    for f, n, base, lexeme, changed, whole, kind, beside_words in pending:
         tokens: list[ComposedToken] = []
         differs: list[tuple[str, list[str]]] = []
         unwritten = False
         inside: set[int] = set()
+        # Each changed word's other spellings, where a sentence chooses its spelling: the course's
+        # other writings of it, then core's (`beside`), with its readings.
+        others: dict[int, list[tuple[str, dict[str, str]]]] = {}
+        moves: dict[int, bool] = {}
         for w in changed:
             surface: str | None = None
             ways: set[str] = set()
+            took: list[tuple[str, dict[str, str]]] = []
             if spells_orth:
                 got = next(spelled)
                 ways = {str(got["spelling"]), *(str(x["spelling"]) for x in got["alternatives"])}
                 surface = str(got["spelling"])
+                moves[int(w["n"])] = any(_by(beside, x) for x in got["alternatives"])
+                if not latin:
+                    took = [(surface, dict[str, str]())] + [
+                        (str(x["spelling"]), dict[str, str]())
+                        for x in got["alternatives"]
+                        if _by(beside, x)
+                    ]
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
             writes = course.get(lexeme_key(w["lexemes"]))
             k = int(w["n"])
@@ -552,10 +714,33 @@ def compose(
                     readings = {**readings, **dict(pinned)}
                     if spells_orth and surface not in ways:
                         differs.append((surface, sorted(ways)))
+                    took = [
+                        (x, dict(r))
+                        for (x, r), _c in writes.most_common()
+                        if (x[:1] != x[:1].lower()) == (way[:1] != way[:1].lower())
+                    ] + took
             if surface is None:
                 unwritten = True
                 continue
+            others[int(w["n"])] = _unique([(surface, readings), *took])
             tokens.append(ComposedToken(int(w["n"]), surface, list(w["lexemes"]), readings))
+        # The words beside a changed one, spelled (each consumed here, whatever is composed).
+        near: dict[int, tuple[dict[str, Any], list[tuple[str, dict[str, str]]]]] = {}
+        for w in beside_words or []:
+            got = next(spelled)
+            k = int(w["n"])
+            moves[k] = any(_by(beside, x) for x in got["alternatives"])
+            ways = {str(got["spelling"]), *(str(x["spelling"]) for x in got["alternatives"])}
+            old = f.sites[k - 1].surface
+            mine: tuple[str, dict[str, str]] = (old, {})
+            alike = [
+                (x, dict(r))
+                for (x, r), _c in course.get(lexeme_key(w["lexemes"]), Counter()).most_common()
+                if x in ways
+                and x != old
+                and (x[:1] != x[:1].lower()) == (old[:1] != old[:1].lower())
+            ]
+            near[k] = (w, _unique([mine, *alike]))
         if unwritten:
             continue
         # A word that replaces a capitalized one (a sentence's first word, in a cased script) and
@@ -569,6 +754,34 @@ def compose(
             for t in tokens
         ):
             continue
+        if beside:
+            # Where its neighbour chooses a word's spelling (grc's grave, an enclitic's accent),
+            # the changed words and the words beside them are written as the course writes them
+            # side by side, or the sentence is not composed: never guessed.
+            if beside_words is None:
+                continue
+            stream = _stream(texts[f.item], len(f.sites))
+            assert stream is not None
+            options = {k: [x for x, _ in v] for k, v in others.items()}
+            options.update({k: [x for x, _ in v] for k, (_w, v) in near.items()})
+            chosen = beside_choice(stream, options, moves, [x.surface for x in f.sites], pairs)
+            if chosen is None:
+                continue
+            tokens = [
+                ComposedToken(
+                    t.n,
+                    chosen[t.n],
+                    t.lexemes,
+                    dict(others[t.n])[chosen[t.n]] if chosen[t.n] != t.surface else t.readings,
+                )
+                for t in tokens
+            ]
+            for k, (w, v) in near.items():
+                if chosen[k] != f.sites[k - 1].surface:
+                    tokens.append(
+                        ComposedToken(k, chosen[k], list(w["lexemes"]), dict(v)[chosen[k]])
+                    )
+            tokens.sort(key=lambda t: t.n)
         put: dict[int, str | None] = {t.n: t.surface for t in tokens}
         # The word before a changed one, where the course writes it in more than one way (sk v,
         # vo), only as the course writes it before that letter (vo vlaku; never v farbe).

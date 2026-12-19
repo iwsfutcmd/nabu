@@ -28,6 +28,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   object stores `Subcat: Tran`; a past one agrees with its `obj`, any other finite verb with its `nsubj` (a pronoun its
   person and number only, a noun its gender too); adjectives and possessives `agrees` with their noun. Only a personal
   pronoun subject drops (`nabu variants ../courses/mr --write`).
+- Composed sentences (ADR 0171, #81): `composed: true`, noun swaps one each. Idioms whose noun a swap would make
+  nonsense are phrase lexemes (ADR 0170): काम करणे, जेवण करणे, भूक लागणे, तहान लागणे, पाऊस पडणे (kam-kar, jevan-kar,
+  bhuk-lag, tahan-lag, paus-pad), both tokens naming the phrase; a new idiom of a noun and a verb joins them, never a
+  bare noun beside its verb. Read `nabu compose ../courses/mr` by base lexeme after adding sentences.
 - Every unit, the lexicon and conformance/realise-mr.json, spell-mr.json were first the generator's (library:
   `nabu/notes/mr/generator`), which is superseded: the YAML is the source since 2026-12-15 (#17, #112). Edit it
   directly; never rerun the generator (its README says what it would undo).
