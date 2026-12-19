@@ -183,7 +183,7 @@ rules:
   branches: {nun: {en: "after a prefix"}}
 - id: 'rule:hbo-conjunction'
   name: {en: "the conjunction wə- (and)"}
-  branches: {he: {en: "before hĕ or a he with shewa"}, yod: {en: "before yə"}, shureq: {en: "before b, m, p or a shewa"}, hataf: {en: "before a guttural with a short vowel"}}
+  branches: {he: {en: "before hĕ or a he with shewa"}, yod: {en: "before yə"}, shureq: {en: "before b, m, p or a shewa"}, hataf: {en: "before a guttural with a short vowel"}, reduced: {en: "before a syllable a reduction closed"}}
 - id: 'rule:hbo-construct'
   name: {en: "a noun bound to the next (the construct)"}
   branches: {plural: {en: "in the masculine plural"}, dual: {en: "in the dual"}, feminine: {en: "in the feminine singular in -â"}, diphthong: {en: "in a noun with -ay- or -āwe-"}, closed: {en: "in its last syllable"}, pretonic: {en: "before its last syllable"}, shewa: {en: "where two shewas would begin it"}, hataf: {en: "after a guttural at its start"}, same: {en: "in a noun whose bound form is its own"}}
@@ -240,7 +240,7 @@ rules:
   branches: {qal: {en: "before a closed syllable"}, shewa: {en: "before a shewa"}}
 - id: 'rule:hbo-preposition'
   name: {en: "the prepositions bə-, kə-, lə-"}
-  branches: {article: {en: "before the article"}, yod: {en: "before yə"}, shewa: {en: "before a shewa"}, hataf: {en: "before a guttural with a short vowel"}, pretonic: {en: "before a stressed syllable"}}
+  branches: {article: {en: "before the article"}, yod: {en: "before yə"}, shewa: {en: "before a shewa"}, hataf: {en: "before a guttural with a short vowel"}, pretonic: {en: "before a stressed syllable"}, reduced: {en: "before a syllable a reduction closed"}}
 - id: 'rule:hbo-pretonic'
   name: {en: "the syllable before the stress"}
   branches: {lengthening: {en: "in an open syllable"}}
@@ -252,7 +252,7 @@ rules:
   branches: {holem: {en: "after the prefix for 'I'"}, prefix: {en: "after a prefix"}}
 - id: 'rule:hbo-reduction'
   name: {en: "vowels far from the stress"}
-  branches: {propretonic: {en: "two syllables before the stress"}, prefix: {en: "in a verb's prefix"}, hataf: {en: "at the start of a word, before a shewa"}}
+  branches: {propretonic: {en: "two syllables before the stress"}, heavy: {en: "three syllables before the stress"}, prefix: {en: "in a verb's prefix"}, hataf: {en: "at the start of a word, before a shewa"}, shewa: {en: "where two shewas would begin a word"}, segolate: {en: "where two shewas would begin a segolate"}}
 - id: 'rule:hbo-relative'
   name: {en: "the relative še- (that, who)"}
   branches: {double: {en: "before most letters"}}
@@ -313,6 +313,8 @@ notation:
     NGU: "[בגדוזטיכלמנסעפצקרשתךםןףץ]"
     BGD: "[בגדכפת]"
     LAB: "[במפ]"
+    # Every letter but the labials.
+    NLAB: "[אגדהוזחטיכךלםןנסעףצץקרשת]"
     BKL: "[בכל]"
     TN: "[תנ]"
     Y: "[י]"
@@ -367,7 +369,7 @@ classes:
 - {id: geminate-prep, pos: ADP, notes: {en: 'REVIEW: a preposition of a root whose last two radicals are alike (עִם < עמם): its last letter doubled before a suffix (עִמִּי, עִמְּךָ, עִמָּהֶם: JM § 103i).'}}
 - {id: plural-im, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -îm on its stem, the stem''s vowels reduced before the stress (דְּבָרִים, קוֹלוֹת is plural-ot): stated per noun, as a singular cannot say which ending its plural takes, nor whether its stem changes otherwise (JM §§ 90, 96-97).'}}
 - {id: plural-ot, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -ôṯ on its stem, a feminine''s -â giving way to it (מִלְחָמוֹת, אָבוֹת): stated per noun (JM §§ 90, 96-97).'}}
-- {id: qamets-kept, pos: NOUN, notes: {en: 'REVIEW: a noun whose qamets reduction leaves: one of a root whose last two radicals are alike, lengthened where the doubling was (רָעָה < *raʿʿat-; רָעָתָם, Jon 1:2), and the plurals whose qamets is long of old (יָמִים, יָמֶיךָ; בָּנִים, בָּנֶיךָ: JM §§ 96, 98): stated per lexeme.'}}
+- {id: qamets-kept, pos: NOUN, notes: {en: 'REVIEW: a noun whose qamets reduction leaves: one of a root whose last two radicals are alike, lengthened where the doubling was (רָעָה < *raʿʿat-; רָעָתָם, Jon 1:2): stated per lexeme. The plurals יָמִים, בָּנִים are not: their qamets reduces in the construct and before the heavy suffixes (יְמֵי, בְּנֵיהֶם: JM § 98, issue #241).'}}
 - {id: pause-retract, pos: PRON, notes: {en: 'REVIEW: a pronoun whose stress is drawn back in pause (אָ֫תָּה, אָנֹ֫כִי, אָ֫נִי: JM § 32c): stated per lexeme.'}}
 - {id: nun-assimilating, pos: VERB, notes: {en: 'REVIEW: a III-nun verb whose last nun goes into the perfect''s ת (נָתַתָּ: JM § 72): נָתַן alone.'}}
 - {id: gentilic, pos: NOUN, notes: {en: 'A gentilic in -î (עִבְרִי, מִצְרִי, פְּלִשְׁתִּי): its feminine -iyyâ, the yod doubled (עִבְרִיָּה); its plural -îm, the -î contracted with it (עִבְרִים, פְּלִשְׁתִּים), -iyyîm free beside it (הָעִבְרִיִּים, Ex 3:18: 1 of 18 in the Codex, פְּלִשְׁתִּיִּים 2 of about 250; JM § 88Mg).'}}
@@ -435,6 +437,11 @@ stems:
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: hollow, template: "ـ\u05B81{long impf}3"}  # יָקוּם, אָמוּת, יָבוֹא, אָלִין (JM § 80)
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, template: "ـ\u05B52{impf}3"}  # יֵשֵׁב, יֵדַע, יֵצֵא (JM § 75)
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412{impf}3"}  # יִירָא (JM § 75d)
+# Before the feminine plural's -nâ a I-yod imperfect's ē is a (תֵּשַׁבְנָה, וַתֵּלַכְנָה, Ru 1:7), and a III-alef one's segol before
+# its quiescent alef (תֵּצֶאנָה, תִּירֶאנָה: JM § 75, 78; P16). REVIEW.
+- {id: impf, feats: {Mood: 'Ind,Jus,Opt', Gender: Fem, Number: Plur}, form: qal, class: i-yod, template: "ـ\u05B52\u05B73"}  # תֵּשַׁבְנָה, תֵּלַכְנָה
+- {id: impf, feats: {Mood: 'Ind,Jus,Opt', Gender: Fem, Number: Plur}, form: qal, class: i-yod, radical: 3, in: "{A}", template: "ـ\u05B52\u05B63"}  # תֵּצֶאנָה
+- {id: impf, feats: {Mood: 'Ind,Jus,Opt', Gender: Fem, Number: Plur}, form: qal, class: i-yod, vowels: {pfx: i}, radical: 3, in: "{A}", template: "ـ\u05B412\u05B63"}  # תִּירֶאנָה
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05BC{impf}3"}  # יִתֵּן, יִפֹּל, יִטַּע (JM § 72)
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, radical: 2, in: "{GR}", template: "ـ\u05B41\u05B02{impf}3"}  # תִּנְאַף: no assimilation before a guttural (JM § 72)
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: geminate, template: "ـ\u05B81\u05B92"}  # יָסֹב, יָחֹן: the geminate's two like radicals one (JM § 82).
@@ -468,6 +475,7 @@ stems:
 - {id: impf-c, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, class: iii-he, radical: 1, in: "{G}", template: "ـ\u05B71\u05B22\u05B0"}  # יַעַשְׂךָ, אֶעֶשְׂךָ (the hataf full before the shewa: rule:hbo-reduction, hataf)
 - {id: impf-c, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt', Person: '1', Number: Sing}, lacks: [Tense], form: qal, class: iii-he, radical: 1, in: "{G}", template: "ـ\u05B61\u05B12\u05B0"}  # אֶעֶשְׂךָ (JM § 68). REVIEW
 - {id: wayy, feats: {Tense: Past}, form: qal, radical: 1, in: "{A}", template: "ـ\u05B9\u05AB12\u05B63"}  # וַיֹּאמֶר: its stress drawn back (JM § 47, 73b)
+- {id: wayy, feats: {Tense: Past, Person: '1', Number: Sing}, form: qal, radical: 1, in: "{A}", template: "ـ\u05B912{impf}3"}  # וָאֹמַר: the 1cs wayyiqtol is not shortened, its stress not drawn back (JM § 47, 73b). REVIEW
 - {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, template: "ـ\u05B4\u05AB1\u05B62"}  # stress drawn back to the prefix (JM § 47; REVIEW): וַיִּבֶן: apocopated (JM § 79i)
 - {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B7\u05AB1\u05B72"}  # stress drawn back to the prefix (JM § 47; REVIEW): וַיַּעַל, וַיַּעַן (JM § 79i)
 - {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, radical: 2, in: "{Y}", template: "ـ\u05B01\u05B42"}  # וַיְהִי, וַיְחִי: the second radical a vowel, not segholised (JM § 79i, p. 191).
@@ -480,6 +488,8 @@ stems:
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {impf: a}, template: "ـ\u05B52\u05B73"}  # וַיֵּדַע
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412{impf}3"}  # וָאִירָא (JM § 75d)
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {pfx: i}, radical: 3, in: "{A}", template: "ـ\u05B412{impf}3"}  # וָאִירָא: a III-alef verb's prefix i kept (JM § 75d, 78)
+- {id: wayy, feats: {Tense: Past, Gender: Fem, Number: Plur}, form: qal, class: i-yod, template: "ـ\u05B52\u05B73"}  # וַתֵּלַכְנָה (Ru 1:7), as the imperfect: the -nâ keeps the stress on the stem. REVIEW
+- {id: wayy, feats: {Tense: Past, Gender: Fem, Number: Plur}, form: qal, class: i-yod, radical: 3, in: "{A}", template: "ـ\u05B52\u05B63"}  # וַתֵּצֶאנָה
 # The jussive's short form (JM § 46, p. 127; § 79i, p. 191; § 80): where a verb has none, the imperfect's.
 - {id: jus, feats: {Mood: Jus}, form: qal, class: iii-he, template: "ـ\u05B4\u05AB1\u05B62"}  # יִ֫בֶן: apocopated, the stress on the prefix (JM § 79i)
 - {id: jus, feats: {Mood: Jus}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B7\u05AB1\u05B72"}  # יַ֫עַל (JM § 79i)
@@ -854,6 +864,12 @@ phonology:
 # patah before it, now open and pretonic, lengthens (וְאֶשְׁלָחֲךָ: JM § 22b, 69).
 - {id: 'rule:hbo-heavy-suffix', branch: segol, when: {pos: VERB}, find: "{L}{TSE}{L}*+", before: "[ךכ]*", to: "{L}\u05B6{L}+"}
 - {id: 'rule:hbo-heavy-suffix', branch: guttural, when: {pos: VERB}, find: "{L}{PAT}{G}*+", before: "[ךכ]*", to: "{L}\u05B8{G}\u05B2+"}
+# Three syllables before the stress (the plural noun's heavy suffixes -êḵem, -êhem: the stem the construct's, JM § 94, 96;
+# Lambdin § 74), an open qamets or tsere reduces too, before the propretonic does: דִּבְרֵיהֶם, בְּנֵיהֶם. REVIEW.
+- {id: 'rule:hbo-reduction', branch: heavy, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 3, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
+- {id: 'rule:hbo-reduction', branch: heavy, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 3, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: heavy, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 3, find: "{G}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
+- {id: 'rule:hbo-reduction', branch: heavy, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 3, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 2, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: ADJ, notClass: qamets-kept}, beforeStress: 2, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 2, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
@@ -881,9 +897,24 @@ phonology:
 - {id: 'rule:hbo-construct', branch: closed, when: {pos: NOUN, feats: {Definite: Cons}}, beforeStress: 0, find: "{L}{QAM}{L}", at: end, to: "{L}\u05B7{L}"}
 - {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{NGU}\u05B0"}
+- {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{G}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{G}\u05B2"}  # עֲצֵי (JM § 96Ab; a guttural takes hataf patah, as the plural-series prepositions do)
 - {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{NGU}\u05B0"}
+# Two shewas at a word's start that a reduction left (the construct's, the heavy suffixes', a feminine's before a
+# suffix): a segolate's first is its old patah (מַלְכֵי, מַלְכֵיהֶם, נַעֲלֵי: JM § 96A, Lambdin § 92), elsewhere hireq
+# (בִּרְכָתוֹ, דִּבְרֵיהֶם: JM § 22, 97A). REVIEW.
+- {id: 'rule:hbo-reduction', branch: segolate, when: {pos: NOUN, class: segolate}, find: "{L}{SHV}{L}{SHV}", after: ["#", "#{L}*+"], to: "{L}\u05B7{L}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: segolate, when: {pos: NOUN, class: segolate}, find: "{L}{SHV}{G}{HPA}", after: ["#", "#{L}*+"], to: "{L}\u05B7{G}\u05B2"}
 - {id: 'rule:hbo-construct', branch: shewa, when: {pos: NOUN, feats: {Definite: Cons}}, find: "{L}{SHV}{L}{SHV}", at: start, to: "{L}\u05B4{L}\u05B0"}
 - {id: 'rule:hbo-construct', branch: hataf, when: {pos: NOUN, feats: {Definite: Cons}}, find: "{G}{HPA}{L}{SHV}", to: "{G}\u05B7{L}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: shewa, when: {pos: NOUN}, find: "{L}{SHV}{L}{SHV}", after: ["#", "#{L}*+"], to: "{L}\u05B4{L}\u05B0"}
+# A feminine's construct singular, its first syllable closed, has a begadkefat after it with dagesh lene (בִּרְכַּת, Gn 28:4;
+# JM § 97A); the plural's and a suffix's shewa after it is medial, no dagesh (דִּבְרֵי, בִּרְכָתוֹ, מַלְכֵי: JM § 19, 96A). REVIEW.
+- {id: 'rule:hbo-dagesh-lene', branch: closed, when: {pos: NOUN, feats: {Definite: Cons, Number: Sing, Gender: Fem}}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
+# A prefix that took hireq or shureq before a stem's first shewa, where a reduction has since made that shewa hireq and
+# closed the syllable, has its shewa again (בְּבִרְכַּת, וְצִדְקַת, beside בִּבְרָכָה: JM § 103b, 104c); the conjunction
+# keeps its shureq before a labial (וּבִרְכַּת). REVIEW.
+- {id: 'rule:hbo-preposition', branch: reduced, find: "{BKL}\u05B4+", before: "{L}\u05B4{L}{SHVND}", to: "{BKL}\u05B0+"}
+- {id: 'rule:hbo-conjunction', branch: reduced, find: "ו\u05BC+", before: "{NLAB}\u05B4{L}{SHVND}", to: "ו\u05B0+"}
 # A prefix before the shewa the construct's or a verb prefix's reduction left (לִפְנֵי, וּפְנֵי, וִיחֻנֶּךָּ): its rule
 # again, after it.
 - {id: 'rule:hbo-conjunction', branch: yod, find: "ו\u05B0+י\u05B0", to: "ו\u05B4+י"}
