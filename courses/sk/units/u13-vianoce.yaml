@@ -8,7 +8,7 @@ cefr: A2
 nodes:
 - {id: sk.u13.vianoce, kind: lesson, introduces: ['lexeme:vianoce', 'lexeme:veselý', 'lexeme:štedrý-večer', 'lexeme:kapor', 'lexeme:med', 'lexeme:oblátka', 'lexeme:stromček']}
 - {id: sk.u13.genpl, kind: lesson, introduces: ['lexeme:veľa', 'lexeme:človek', 'lexeme:málo', 'lexeme:čas', 'lexeme:rok', 'lexeme:sedemdesiat']}
-- {id: sk.u13.rodina, kind: lesson, introduces: ['lexeme:rodina', 'lexeme:dieťa', 'lexeme:spievať', 'lexeme:koleda']}
+- {id: sk.u13.rodina, kind: lesson, introduces: ['lexeme:rodina', 'lexeme:dieťa', 'lexeme:spievať', 'lexeme:koleda', 'lexeme:srdce']}
 - {id: sk.u13.sto, kind: lesson, introduces: ['lexeme:dvadsať', 'lexeme:tridsať', 'lexeme:päťdesiat', 'lexeme:sto']}
 - {id: sk.u13.story, kind: story}
 sentences:
@@ -220,6 +220,31 @@ sentences:
     en: |-
       Fifty (and|plus) fifty (is|makes) a hundred.
       Fifty (and|plus) fifty (is|makes) one hundred.
+- id: s.u13.23
+  node: sk.u13.genpl
+  forms:
+    sk-Latn/standard:
+      text: Kúpim desať vajec.
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: desať, lexeme: desať}, {surface: vajec, lexemes: [{lexeme: vajce, base: true}, {lexeme: gen.pl}]}]
+      reverse: Kúpim desať vajec
+  translations:
+    en: (I'll|I will) buy ten eggs.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.u13.24
+  node: sk.u13.rodina
+  forms:
+    sk-Latn/standard:
+      text: Babka má dobré srdce.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobré, lexemes: [
+            {lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: srdce, lexemes: [{lexeme: srdce, base: true}, {lexeme: acc.sg}]}]
+      reverse: Babka má dobré srdce
+  translations:
+    en: (Grandma|Granny) has a (good|kind) heart.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
 stories:
 - id: sk.story.u13
   node: sk.u13.story

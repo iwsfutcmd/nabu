@@ -38,6 +38,7 @@ nodes:
   - lexeme:dlhý
   - lexeme:blízko
   - lexeme:lotéria
+  - lexeme:tunel
 - id: sk.cv07.story
   kind: story
 sentences:
@@ -391,6 +392,32 @@ sentences:
     en: The (shop|store) with (televisions|TVs) is on the square.
   provenance:
     author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv07.25
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Autobus ide cez tunel.
+      tokens: [{surface: Autobus, lexemes: [{lexeme: autobus, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cez, lexeme: cez},
+        {surface: tunel, lexemes: [{lexeme: tunel, base: true}, {lexeme: acc.sg}]}]
+      reverse: (Autobus ide cez tunel|Cez tunel ide autobus)
+  translations:
+    en: The bus (is going|goes) through (the|a) tunnel.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv07.26
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Tunel je dlhý.
+      tokens: [{surface: Tunel, lexemes: [{lexeme: tunel, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dlhý, lexemes: [
+            {lexeme: dlhý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Tunel je dlhý
+  translations:
+    en: The tunnel is long.
+  provenance:
+    author: llm:claude@sk-second-words-v1
     status: draft
 stories:
 - id: sk.story.cv07

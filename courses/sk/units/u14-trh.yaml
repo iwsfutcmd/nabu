@@ -316,6 +316,19 @@ sentences:
   provenance:
     author: llm:claude@sk-atoms-v1
     status: draft
+- id: s.u14.29
+  node: sk.u14.plural
+  forms:
+    sk-Latn/standard:
+      text: Samko je doma so strýkami.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: so, lexeme: s}, {surface: strýkami, lexemes: [{lexeme: strýko, base: true}, {lexeme: ins.pl}]}]
+      reverse: (Samko je doma so strýkami|Samko je so strýkami doma)
+  translations:
+    en: Samko is (at home|home) with (his|the) uncles.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
 stories:
 - id: sk.story.u14
   node: sk.u14.story

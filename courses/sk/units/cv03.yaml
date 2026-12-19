@@ -33,6 +33,7 @@ nodes:
   - lexeme:biely
   - lexeme:zelený
   - lexeme:dedko
+  - lexeme:strýko
 - id: sk.cv03.story
   kind: story
 sentences:
@@ -264,6 +265,19 @@ sentences:
       Green is my favourite colour.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.16
+  node: sk.cv03.colours
+  forms:
+    sk-Latn/standard:
+      text: Môj strýko je lekár.
+      tokens: [{surface: Môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: strýko, lexemes: [{lexeme: strýko, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lekár, lexemes: [{lexeme: lekár, base: true}, {lexeme: nom.sg}]}]
+      reverse: Môj strýko je lekár
+  translations:
+    en: My uncle is a doctor.
+  provenance:
+    author: llm:claude@sk-second-words-v1
     status: draft
 stories:
 - id: sk.story.cv03
