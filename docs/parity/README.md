@@ -43,7 +43,7 @@ If you stop without finishing, remove the label and leave a comment saying where
 
 ## 3. The waves
 
-Labels `wave 2` … `wave 6` give the order (`docs/parity/next.sh` sorts by them). *Blocked by* links enforce what
+Labels `wave 1` … `wave 11` give the order (`docs/parity/next.sh` sorts by them). *Blocked by* links enforce what
 must come first; the waves are the recommended order among what is ready.
 
 | Wave | Issues | Why this order |
@@ -54,6 +54,14 @@ must come first; the waves are the recommended order among what is ready.
 | 4 | yue, lzh, tok | no inflection: mostly the phrase merge and composition |
 | 5 | fa, mnc, bar (bar's closed-first track #41 first) | sound-chosen or simpler |
 | 6 | es, mr, apc, hbo, grc, sk (grc's closed-first track #57) | class-chosen endings (#102); sk has the largest pool |
+| 7 | what is in flight (#57, #65, #81, #86, #160), the CI fixes (#257, #258, #265, #272), the clips (#212, #220, #229, #243) | flaky CI taxes every PR; every clip's lesson lines are on main |
+| 8 | shared tool fixes: #249, #260, #251 before C; #231, #263, #226, #254, #241 before G; bar #252, #253 | fix a tool once, before the stages that would trip over it |
+| 9 | the owner's rulings, batched by question (epic #30 lists them) | one ruling can settle several courses |
+| 10 | the remaining C stages: #38 apc, #49 es, #60 grc | after #249, and best after a ruling on #161 |
+| 11 | the remaining G stages (#39, #50, #61, #66, #82, #87), then the course parents | each waits on its course's ruling, clips and tool fixes |
+
+Waves 7–11 (2026-12-18) regroup what was left of wave 6 and every other open issue by what it waits on. The
+ones outside milestone 1 (CI, clips, rulings) carry a wave label too but `next.sh` does not list them.
 
 The pilot (uz) is how the stages are learned. Whoever works a uz stage adds what they learned to section 5 below:
 commands that were missing, traps, what took longest. Later agents read it.
@@ -450,13 +458,14 @@ dual's taking the plural (`as`). The personal pronouns now store their person as
    courses must stay green.
 2. Commit with conventional commits. Every commit message ends with the attribution lines the session gives you.
    No model names in commits, code or docs.
-3. `git fetch origin main && git rebase origin/main`. Records conflict often: re-run the parity record's update
-   after the rebase, then `pnpm bundles` and the tests (bundles are built, never committed: ADR 0178). Push your branch and open a pull request against main (`gh api repos/iwsfutcmd/nabu/pulls -f head=<branch>
-   -f base=main -f title=… -f body=…`), its body saying `Closes #N`, the parity line before and after, and what is left
-   open. Never push to main (the owner, 2026-12-16): the owner merges.
-   Stages that build on one another are stacked (the owner, 2026-12-17): a stage branched from another stage's
-   branch opens its PR against that branch (`-f base=<that branch>`), so each PR shows only its own commits; only the
-   lowest PR of a stack targets main. Say in the body what it stacks on.
+3. Stack it (the owner, 2026-12-17, 2026-12-18; CLAUDE.md "Working in this repo" has the commands): merge the top
+   branch of the open stack into yours (or `git rebase` onto it if you have not pushed yet). Records conflict often:
+   re-run the parity record's update after, then `pnpm bundles` and the tests (bundles are built, never committed: ADR
+   0178). Push your branch, open a pull request whose base is that top branch (`gh api repos/iwsfutcmd/nabu/pulls
+   -f head=<branch> -f base=<top branch> -f title=… -f body=…`) and append it to the stack. Its body says `Closes #N`,
+   what it stacks on, the parity line before and after, and what is left open. Target main only for a reason the body
+   gives. Never push to main (the owner, 2026-12-16): the owner merges. Once the stack has merged, close the issues of
+   every PR above its lowest by hand (their `Closes #N` does not fire).
    Anything you find outside the stage, or that needs the owner (a ruling, an upload to the library, a run you cannot
    make), goes in a new issue in the milestone, labelled and linked, not in chat: a step another session or the owner's
    personal Claude account can take later says exactly what to run (the owner, 2026-12-17).

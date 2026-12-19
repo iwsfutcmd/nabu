@@ -68,8 +68,10 @@ export interface FirstAnswerResult {
   readonly name: string;
   /** A session's first answer on a course just loaded, its lexicon not built yet: each sample. */
   readonly cold: readonly number[];
-  /** A session's first answer (a new grader) once the app has prepared the course. */
+  /** A session's first answer (a new grader) once the app has prepared the course: the round with the lowest p95. */
   readonly warm: Omit<BenchResult, "name">;
+  /** Each round's p95, in the order run. */
+  readonly roundsP95: readonly number[];
 }
 
 /**
@@ -77,8 +79,17 @@ export interface FirstAnswerResult {
  * lexicon (every word it writes, for WRONG_WORD) is built on its first answer unless the app has
  * prepared it (`prepareGrading`, while the learner looks at the course). The answer is the first
  * sentence's text, typed as shown; the accept set is compiled in the timed call, as in the app.
+ *
+ * The prepared answers are measured in `rounds` rounds of `iterations` samples and the round with
+ * the lowest p95 is kept: a shared CI machine's hiccups (GC, a noisy neighbour) land in one round,
+ * while a real regression is slow in every round (#265).
  */
-const firstAnswers = (numberingSystems: Readonly<Record<string, string>>, cases: readonly CourseCase[], iterations: number): FirstAnswerResult[] =>
+const firstAnswers = (
+  numberingSystems: Readonly<Record<string, string>>,
+  cases: readonly CourseCase[],
+  iterations: number,
+  rounds = 1,
+): FirstAnswerResult[] =>
   cases.map((c) => {
     const files = new Map(c.files);
     // Each assembly is a course just loaded: new units, so no lexicon yet.
@@ -100,9 +111,13 @@ const firstAnswers = (numberingSystems: Readonly<Record<string, string>>, cases:
     const prepared = assemble();
     prepareGrading(prepared);
     for (let i = 0; i < WARMUP; i++) first(prepared);
-    const times = Array.from({ length: iterations }, () => first(prepared)).sort((x, y) => x - y);
-    const at = (q: number): number => times[Math.min(times.length - 1, Math.floor(q * times.length))] as number;
-    return { name: c.name, cold, warm: { samples: times.length, p50: at(0.5), p95: at(0.95), max: at(1) } };
+    const measured = Array.from({ length: Math.max(1, rounds) }, () => {
+      const times = Array.from({ length: iterations }, () => first(prepared)).sort((x, y) => x - y);
+      const at = (q: number): number => times[Math.min(times.length - 1, Math.floor(q * times.length))] as number;
+      return { samples: times.length, p50: at(0.5), p95: at(0.95), max: at(1) };
+    });
+    const warm = measured.reduce((best, r) => (r.p95 < best.p95 ? r : best));
+    return { name: c.name, cold, warm, roundsP95: measured.map((r) => r.p95) };
   });
 
 (globalThis as unknown as { nabuFirstAnswers: typeof firstAnswers }).nabuFirstAnswers = firstAnswers;

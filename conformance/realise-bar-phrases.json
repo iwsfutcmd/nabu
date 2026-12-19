@@ -6312,17 +6312,42 @@
     ]
    },
    "expected": {
-    "ok": false,
-    "error": {
-     "kind": "word",
-     "n": 1,
-     "error": {
-      "kind": "form",
-      "lexeme": "lexeme:fs"
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fs",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "koan+er"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:fs",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Mamme"
+      }
      }
-    }
+    ]
    },
-   "note": "koan>3:det schian>3:amod *mamme,sg,dat: word."
+   "note": "koan>3:det schian>3:amod *mamme,sg,dat."
   },
   {
    "id": "realise/bar/phrase/np/adj/koan/kind/sg/nom",
@@ -6809,6 +6834,978 @@
     ]
    },
    "note": "koan>3:det schian>3:amod *kind,pl,dat."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/tatte/sg/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tatte",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:ms",
+       "lexeme:nom"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mei"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:ms",
+       "lexeme:nom"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian+er"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Tatte"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *tatte,sg,nom."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/tatte/sg/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tatte",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:ms",
+       "lexeme:acc"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mei+n"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:ms",
+       "lexeme:acc"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Tatte"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *tatte,sg,acc."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/tatte/sg/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tatte",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:dat"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:ms",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mei+n"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:ms",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Tatte"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *tatte,sg,dat."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/mamme/sg/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mamme",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fs",
+       "lexeme:nom"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mei"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:fs",
+       "lexeme:nom"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian+e"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Mamme"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *mamme,sg,nom."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/mamme/sg/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mamme",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fs",
+       "lexeme:acc"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mei"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:fs",
+       "lexeme:acc"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian+e"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Mamme"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *mamme,sg,acc."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/mamme/sg/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mamme",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:dat"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fs",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mein+er"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:fs",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Mamme"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *mamme,sg,dat."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/kind/sg/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kind",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:ns",
+       "lexeme:nom"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mei"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:ns",
+       "lexeme:nom"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian+s"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Kind"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *kind,sg,nom."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/kind/sg/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kind",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:ns",
+       "lexeme:acc"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mei"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:ns",
+       "lexeme:acc"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian+s"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Kind"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *kind,sg,acc."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/kind/sg/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kind",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:dat"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:ns",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mei+n"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:ns",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Kind"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *kind,sg,dat."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/kind/pl/nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kind",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:pl",
+       "lexeme:nom"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mein+e"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:pl",
+       "lexeme:nom"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian+e"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Kind+er"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *kind,pl,nom."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/kind/pl/acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kind",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:pl",
+       "lexeme:acc"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mein+e"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:pl",
+       "lexeme:acc"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian+e"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Kind+er"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *kind,pl,acc."
+  },
+  {
+   "id": "realise/bar/phrase/np/adj/mei/kind/pl/dat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:schian"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kind",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:dat"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:pl",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "mein+e"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:ind",
+       "lexeme:pl",
+       "lexeme:dat"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "schian+e"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Kind+er"
+      }
+     }
+    ]
+   },
+   "note": "mei>3:det schian>3:amod *kind,pl,dat."
   },
   {
    "id": "realise/bar/phrase/np/adj/bare/tatte/sg/nom",

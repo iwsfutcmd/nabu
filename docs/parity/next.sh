@@ -8,10 +8,10 @@ issues=$(for page in 1 2 3; do
     --jq '.[] | select(.pull_request == null)
       | select((.sub_issues_summary.total // 0) == 0)
       | select([.labels[].name] | (index("needs owner") or index("in progress")) | not)
-      | [.number, ([.labels[].name | select(startswith("wave "))][0] // "wave 9"), .title] | @tsv'
+      | [.number, ([.labels[].name | select(startswith("wave "))][0] // "wave 99"), .title] | @tsv'
 done)
 [ -z "$issues" ] && { echo "No open parity issues."; exit 0; }
 while IFS=$'\t' read -r number wave title; do
   open=$(gh api "repos/$repo/issues/$number/dependencies/blocked_by" --jq '[.[] | select(.state == "open") | .number] | map("#\(.)") | join(" ")')
   if [ -z "$open" ]; then printf '%s\t#%s\t%s\n' "$wave" "$number" "$title"; fi
-done <<< "$issues" | sort -t$'\t' -k1,1 -k2,2V
+done <<< "$issues" | sort -t$'\t' -k1,1V -k2,2V

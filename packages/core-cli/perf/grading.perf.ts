@@ -15,6 +15,9 @@ import type { BenchCase, BenchResult, CourseCase, FirstAnswerResult } from "./be
 
 const THROTTLE = 4;
 const BUDGET_MS = 5;
+/** A session's first answer: samples a round, and rounds, the best round's p95 asserted (#265). */
+const FIRST_ANSWER_SAMPLES = 200;
+const FIRST_ANSWER_ROUNDS = 3;
 const ZWNJ = "\u200c";
 /** The word mark an aksara Jawa accept set keeps between words (jv-Java's `segmentation.wordMark`, ADR 0174). */
 const MARK = "\u200b";
@@ -103,17 +106,20 @@ const courseCase = (course: string, orthography: string): CourseCase => {
  * first Check half a second at 4× before they were built once per course. Once the app has
  * prepared the course (while it is shown), a new session's first answer is within the budget; a
  * course just loaded is reported, not asserted (it depends on the machine more than the rest).
+ * At 50 samples p95 was the third slowest, so two or three runner hiccups failed it (#265): it now
+ * takes 200 samples a round and the best of three rounds, every round's p95 reported.
  */
 test(`a session's first answer p95 < ${BUDGET_MS} ms with ${THROTTLE}× CPU throttling, once the course is prepared`, async ({ page }) => {
   const courses = [courseCase("es", "es-Latn/standard"), courseCase("apc", "apc-Latn/arabizi")];
   await benchPage(page);
   const results = await page.evaluate(
-    ([n, c]) => (globalThis as unknown as { nabuFirstAnswers: (...a: unknown[]) => FirstAnswerResult[] }).nabuFirstAnswers(n, c, 50),
-    [numberingSystems, courses] as const,
+    ([n, c, samples, rounds]) =>
+      (globalThis as unknown as { nabuFirstAnswers: (...a: unknown[]) => FirstAnswerResult[] }).nabuFirstAnswers(n, c, samples, rounds),
+    [numberingSystems, courses, FIRST_ANSWER_SAMPLES, FIRST_ANSWER_ROUNDS] as const,
   );
   const table = results.map(
     (r) =>
-      `${r.name.padEnd(28)} just loaded: ${r.cold.map((t) => t.toFixed(0)).join(" / ")} ms   prepared: n=${r.warm.samples}  p50=${r.warm.p50.toFixed(2)}  p95=${r.warm.p95.toFixed(2)}  max=${r.warm.max.toFixed(2)} ms`,
+      `${r.name.padEnd(28)} just loaded: ${r.cold.map((t) => t.toFixed(0)).join(" / ")} ms   prepared (best of ${r.roundsP95.length}): n=${r.warm.samples}  p50=${r.warm.p50.toFixed(2)}  p95=${r.warm.p95.toFixed(2)}  max=${r.warm.max.toFixed(2)} ms   rounds' p95: ${r.roundsP95.map((t) => t.toFixed(2)).join(" / ")} ms`,
   );
   console.log(table.join("\n"));
   await test.info().attach("first-answer-bench.txt", { body: table.join("\n"), contentType: "text/plain" });

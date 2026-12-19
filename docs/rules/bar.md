@@ -45,14 +45,15 @@ never fired: each irregular got its listed form before the check ran.
 - `rule:bar-ein` [m-acc, n-dat, nom, acc], class `ein` (a, koan, mei, dei, sei, ihr): -n for him and to or for him or
   it (Moser: an); the rest bare.
 
-**Rewrites** (17, in order): `bar-e-i` (the stem's first e is i in the singular and the command: kimm, iss, gib, class
+**Rewrites** (18, in order): `bar-e-i` (the stem's first e is i in the singular and the command: kimm, iss, gib, class
 `e-i`); `bar-umlaut` [au, ua, vowel] (Heiser, Briader, Epfl, Teg; class `umlaut`, plural only); `bar-ge` [plosive, ver]
 (no g- before b d g k p t z: Moser's ge-; none before ver-: Claude's); `bar-nasal` (-en after a nasal, verbs: kemmen,
 lernen, singen); `bar-assimilation` (-n is -m after b: Moser, Fachausdrücke: hobm); `bar-epenthesis` [t, nasal]
 (orbatet, koschtet, regnet; not lernt, wohnt); `bar-scht` (st is scht before a vowel: koschtet beside kostn);
 `bar-sibilant` [sz, ss, sch] (-sch takes in the stem's s: Moser's muasch, from muaß-; ss and sch are Claude's by the
 same fusion, as Moser has the 2sg in -sch throughout and has no 2sg in -st or -t: *du isch* for essn, #187); `bar-adjective-e`
-(groaßes, frisches); `bar-plural-e` (Tatte, Tattn); `bar-degemination` (koan for him; Keschtn).
+(groaßes, frisches); `bar-plural-e` (Tatte, Tattn); `bar-poss-n` (mei, dei, sei take their n back before an ending's vowel:
+meine, meiner, as before -n in mein; Claude's, #252: the rules gave meie); `bar-degemination` (koan for him; Keschtn).
 
 **Classes** (14, declared in language.yaml, stored on 56 lexemes): strong 21, pl-zero 13, umlaut 8, ein 6, modal 5,
 e-i 5, ablaut-iii 5, pl-n 4, pl-er 3, ian 3, subjunctive 2, plural-only 1, plural-det 1, past 1. A noun has a plural
@@ -172,8 +173,10 @@ choices).
 - **Adjectives and articles**: their gender and number are a lexeme (the owner, ADR 0158 §1: an adjective is
   underspecified for gender): `ms` (-er for the subject and -n otherwise on an adjective, -e for the subject after
   der; -n for him and to him on a, koan, mei; ∅ on an article for the subject), `fs` (-e on an adjective, -n in the
-  dative; ∅ on a, koan, mei), `ns` (-s on an adjective, -es after an s-sound by the rewrite, -e after 's, -n in the
-  dative; -n to or for it on a, koan, mei), and `pl` (an article's plural, its listed di and koane; an adjective's -n
+  dative; ∅ on a, koan, mei, and -er to or for her: koaner, meiner, ihrer, beside a's listed ar; #252,
+  Claude's), `ns` (-s on an adjective, -es after an s-sound by the rewrite, -e after 's, -n in the
+  dative; -n to or for it on a, koan, mei), and `pl` (an article's plural, its listed di and koane, -e on
+  koan and the possessives: meine, ihre; an adjective's -n
   after di and -e elsewhere). der's forms are listed and hold the lexemes whose values they have (a form stored for
   the merged word).
 - **Strong and weak** (#179): the article brings its definiteness onto its noun's phrase (language.yaml `phrase`,
