@@ -41,7 +41,7 @@ const index = JSON.parse(
 
 /** Tests built per track (one a seed) and the trials each learner takes over them. */
 const SEEDS = 3;
-const TRIALS = 200;
+const TRIALS = 1000;
 /** The holes learner's share of parts known. */
 const HOLES = 0.85;
 /** Units whose closed lexemes the open-words learner knows. */
