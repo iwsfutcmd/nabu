@@ -9,8 +9,9 @@
  *   sentence credits it. A block is passed with three quarters right the first time, or more where a guesser would get
  *   three quarters right one time in twenty (`needOf`, #281), and with one of its production probes right.
  * - **The search** (lesson/adaptive.ts): units 1, 2, 4, 8, 16, … until one is not passed, then
- *   bisection between the last passed and the first not passed. Every unit up to the last one
- *   passed counts as known: its lessons and its story.
+ *   bisection between the last passed and the first not passed. A unit up to the last one passed
+ *   counts as known, its lessons and its story, where right answers wrote half of what it introduces
+ *   or it passes a check of two probes (#278); the first failing its check is the first not passed.
  * - **Inside the first unit not passed**, one production probe per lesson node, in order, until
  *   one is missed: the learner also places out of the nodes before it.
  *
@@ -43,6 +44,13 @@ export const PASS_SHARE = 0.75;
 
 /** A block a learner who knows nothing would pass by guessing at most this often (ADR 0180 #281). */
 export const GUESS_PASS = 0.05;
+
+/**
+ * A unit the search skips counts as known only where right answers wrote this share of what it introduces, or its
+ * check is passed: its first `CHECK` probes, all right (ADR 0180 #278).
+ */
+export const EVIDENCED = 0.5;
+export const CHECK = 2;
 
 /** Sentences a slot weighs, best first, before it settles on a probe. */
 const SCAN = 4;
@@ -149,7 +157,8 @@ export const placementTest = (course: CourseView, seed: number, exclude: Readonl
   for (const n of lessonNodes(course)) byUnit.set(n.unit.id, [...(byUnit.get(n.unit.id) ?? []), n]);
   const blocks: TestBlock[] = [];
   for (const [unit, nodes] of byUnit) {
-    const uncovered = new Set(nodes.flatMap((n) => n.node.introduces).filter((p) => lexemes.get(p)?.zero !== true));
+    const covers = [...new Set(nodes.flatMap((n) => n.node.introduces).filter((p) => lexemes.get(p)?.zero !== true))];
+    const uncovered = new Set(covers);
     const gain = (parts: readonly string[]): number => parts.filter((p) => uncovered.has(p)).reduce((a, p) => a + weight(p), 0);
     // Each sentence once, with the node it is taught at, later nodes first.
     const seen = new Set<string>();
@@ -218,9 +227,9 @@ export const placementTest = (course: CourseView, seed: number, exclude: Readonl
     // passed by ruling options out (ADR 0180 #281).
     const need = needOf(exercises, PASS_SHARE);
     const productions = exercises.filter((ex) => produce.includes(ex.template)).map((ex) => ex.id);
-    if (exercises.length > 0) blocks.push({ id: unit, exercises, places, steps, need, produce: productions });
+    if (exercises.length > 0) blocks.push({ id: unit, exercises, places, steps, need, produce: productions, covers });
   }
-  return { test: { blocks, pass: PASS_SHARE } };
+  return { test: { blocks, pass: PASS_SHARE, check: CHECK, evidenced: EVIDENCED } };
 };
 
 /** The lesson nodes a placement test's first-try answers (exercise id → right) place the learner out of. */

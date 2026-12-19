@@ -81,6 +81,55 @@ describe("adaptive tests (ADR 0077)", () => {
     expect(late.placed).toEqual(base.places);
   });
 
+  describe("confirms the blocks the search skipped (ADR 0180 #278)", () => {
+    // Each block claims its own part `p<b>`; its exercises write it, so only a block's own answers evidence it.
+    const confirmed = (n: number, writes: (b: number, i: number) => readonly string[] = (b) => [`p${b}`]): AdaptiveTest => {
+      const base = blocks(n);
+      return {
+        ...base,
+        check: 2,
+        evidenced: 0.5,
+        blocks: base.blocks.map((b, i) => ({
+          ...b,
+          covers: [`p${i}`],
+          exercises: b.exercises.map((e, j) => ({ ...e, parts: writes(i, j) })),
+        })),
+      };
+    };
+    const probedBlocks = (asked: readonly string[]): readonly number[] => [...new Set(asked.filter((id) => id.includes(".e")).map(blockOf))];
+
+    it("checks every skipped block, first to last, with its first two exercises", () => {
+      const test = confirmed(8);
+      const { placed, asked } = take(test, () => true);
+      expect(placed).toEqual(test.blocks.flatMap((b) => b.places));
+      // The gallop (0, 1, 3, 7), then the blocks it skipped, two questions each.
+      expect(probedBlocks(asked)).toEqual([0, 1, 3, 7, 2, 4, 5, 6]);
+      for (const b of [2, 4, 5, 6]) expect(asked.filter((id) => blockOf(id) === b && id.includes(".e"))).toEqual([`u${b}.e0`, `u${b}.e1`]);
+    });
+
+    it("makes the first block failing its check the first not passed, and steps through it", () => {
+      const test = confirmed(8);
+      const { placed } = take(test, (id) => id !== "u4.e1");
+      expect(placed).toEqual([...test.blocks.slice(0, 4).flatMap((b) => b.places), "u4.n0", "u4.n1", "u4.n2"]);
+    });
+
+    it("takes a skipped block on the evidence of right answers that wrote what it claims", () => {
+      // Every exercise writes every part: the gallop's answers evidence the blocks it skips.
+      const test = confirmed(8, () => Array.from({ length: 8 }, (_, b) => `p${b}`));
+      const { placed, asked } = take(test, () => true);
+      expect(placed).toEqual(test.blocks.flatMap((b) => b.places));
+      expect(probedBlocks(asked)).toEqual([0, 1, 3, 7]);
+    });
+
+    it("places only the blocks confirmed when stopped while confirming", () => {
+      const test = confirmed(8);
+      const answers = new Map<string, boolean>();
+      for (const b of [0, 1, 3, 7]) for (const e of test.blocks[b]?.exercises ?? []) answers.set(e.id, true);
+      expect(runTest(test, answers)).toMatchObject({ next: [{ id: "u2.e0" }], passed: 1, done: false });
+      expect(placedBy(test, answers)).toEqual(test.blocks.slice(0, 2).flatMap((b) => b.places));
+    });
+  });
+
   it("steps through the first block not passed until a step is missed, reusing a block's answer", () => {
     const test = blocks(3);
     const { placed } = take(test, (id) => blockOf(id) === 0 || id === "u1.s0" || id === "u1.s1");
