@@ -129,7 +129,9 @@ test("a course still keeping an older voice opens on its own voice; the voice fi
 
   // Straight to the check, as the landing page links to it: it needs no debug mode.
   await page.goto("/#/uz/uz-Latn.standard/audio");
-  await expect(page.locator("[data-audio-item]").first()).toBeVisible();
+  // The check renders every item at once (uz: over a thousand since closed-first's clips, #289):
+  // on a busy CI runner the first row can take longer than the default 5 s to appear.
+  await expect(page.locator("[data-audio-item]").first()).toBeVisible({ timeout: 20_000 });
   await expect(page.locator("[data-debug-notice]")).toHaveCount(0);
   if (made.size < 2) {
     await expect(page.locator("[data-filter=voice]")).toHaveCount(0);
