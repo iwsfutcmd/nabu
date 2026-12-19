@@ -14,7 +14,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { exportedPackages, FONT_FILE, holdsOnlyFonts, LICENSE_FILES, type Listed, type PythonMetadata, refused, refusedFonts, refusedManifest, refusedPython, type Shipped, type ShippedFont } from "../src/licenses.ts";
+import { exportedPackages, fetchRetrying, FONT_FILE, holdsOnlyFonts, LICENSE_FILES, type Listed, mapLimited, type PythonMetadata, refused, refusedFonts, refusedManifest, refusedPython, type Shipped, type ShippedFont } from "../src/licenses.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const CACHE = join(ROOT, "node_modules/.cache/nabu-license-check");
@@ -49,11 +49,15 @@ report(
 );
 
 // --- Python: the speech image (deploy/speech.Dockerfile installs the pipeline with its speech group).
+const PYPI_IO = { fetch: (url: string) => fetch(url), sleep: (ms: number) => new Promise<void>((r) => setTimeout(r, ms)) };
+/** PyPI requests at once: about 40 packages, never all in one burst (#321). */
+const PYPI_CONCURRENCY = 8;
 const metadataOf = async (name: string, version: string): Promise<PythonMetadata> => {
   const file = join(CACHE, "pypi", `${name}@${version}.json`);
   if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")) as PythonMetadata;
   // PyPI knows a release by its public version: torch's +cpu build is the same release.
-  const response = await fetch(`https://pypi.org/pypi/${name}/${version.replace(/\+.*$/u, "")}/json`);
+  // Retried on a dropped connection or a 5xx (#321); a 404 is a real answer.
+  const response = await fetchRetrying(`https://pypi.org/pypi/${name}/${version.replace(/\+.*$/u, "")}/json`, PYPI_IO);
   if (!response.ok) throw new Error(`PyPI has no metadata for ${name} ${version} (HTTP ${response.status})`);
   const info = ((await response.json()) as { info: PythonMetadata }).info;
   const kept: PythonMetadata = { license_expression: info.license_expression ?? null, license: info.license ?? null, classifiers: (info.classifiers ?? []).filter((c) => c.startsWith("License ::")) };
@@ -67,7 +71,7 @@ const exported = execFileSync("uv", ["export", "--frozen", "--no-default-groups"
   stdio: ["ignore", "pipe", "inherit"],
 });
 const python = exportedPackages(exported);
-const withMetadata = await Promise.all(python.map(async (p) => ({ ...p, metadata: await metadataOf(p.name, p.version) })));
+const withMetadata = await mapLimited(python, PYPI_CONCURRENCY, async (p) => ({ ...p, metadata: await metadataOf(p.name, p.version) }));
 const verdict = refusedPython(withMetadata);
 for (const p of verdict.pending) console.warn(`! ${p.name}@${p.version}: ${p.license}, pending the owner's decision (${p.why})`);
 report(
