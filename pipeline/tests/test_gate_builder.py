@@ -446,3 +446,24 @@ def test_a_variant_spelling_follows_its_next_word_and_a_phrase_writes_one_word(
     assert "Idem z obchodu." in out.output
     assert "Idem zo Žiliny." in out.output
     assert "Ona sadla si." in out.output and "si si" not in out.output
+
+
+def test_a_proclitic_joins_its_word_where_the_orthography_writes_it_so(tmp_path: Path) -> None:
+    """apc (nothing written): b- and the article are written onto the next word in Arabic script
+    (the entry spells them nowhere alone; 3a is never alone in the course's tokens), one token,
+    and in Arabizi b + el is one word as the course writes it (bel), the noun another; a name's
+    capital in Arabizi, which capitalises no sentence, is the word's own (Beirut)."""
+    course = Path(__file__).parents[2] / "courses" / "apc"
+    spec = tmp_path / "spec.txt"
+    spec.write_text(
+        "track: main\nauthor: llm:test@gate-builder\n"
+        "b el day3a+sg fi talj+sg | There's snow in the village.\n"
+        "fi talj+sg 3a el jabal+sg | There's snow on the mountain.\n"
+        "b beirut fi talj+sg | There's snow in Beirut.\n",
+        encoding="utf-8",
+    )
+    out = CliRunner().invoke(app, ["gates", "build", str(course), str(spec)])
+    assert out.exit_code == 0, out.output
+    assert "بالضيعة في تلج. | bel day3a fi talj." in out.output
+    assert "في تلج عالجبل. | fi talj 3al jabal." in out.output
+    assert "ببيروت في تلج. | b Beirut fi talj." in out.output
