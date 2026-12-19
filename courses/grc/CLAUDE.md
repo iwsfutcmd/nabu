@@ -27,10 +27,22 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   the closed classes (106 lexemes); docs/rules/grc-closed.md lists each with CGCG's section and page.
 - Written by the generator in the library (`nabu/notes/grc/closed-first`: gen.py, one spec a unit; cv.py for the cv
   units); the specs are the source: edit a spec, rerun gen.py over every cf spec in order, then cv.py (also after any
-  change to a main-track unit), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
+  change to a main-track unit; it leaves main's gates out and keeps each cv unit's own), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
   accent sandhi (graves, enclitics, ἔστι, movable ν, οὐκ/οὐχ/ἐξ) and pins readings from the forms' lengths.
 
+## Second words (#225)
+- Class-chosen cells the lessons wrote on one word got a second member (the owner, 2026-12-19): βασιλεύς beside
+  Πειραιεύς, πῦρ beside ἄστυ, χρυσοῦς beside διπλοῦς, ἀληθής beside οἰκογενής, ἄδικος beside βάρβαρος, δέχομαι
+  (a -σ- aorist middle) beside διαιτάομαι, in u10's nodes the-king, golden, i-received; u10.more-forms writes the other
+  cells on words already taught. Written by teach.py from a builder spec (library: nabu/notes/grc/gates). What is left
+  short is cells no merge the course makes reaches (a neuter's nominative, accusative and vocative are dir.sg/dir.pl)
+  or that no word of its part of speech is written in (#225 lists them).
+
 ## Gates (#61)
+- Pools: main 934, closed-first 931 (`llm:claude@grc-gates-v1`), from the generator and specs in the library
+  (`nabu/notes/grc/gates`: gen.py over `nabu gates` measure's targets, closed.py for the closed lexemes; its note gives
+  the order). `gate.missing` is only for atoms no lesson writes (#359). A new main unit line can collide with a gate
+  (`gate.seen` crosses tracks): rewrite the gate.
 - `nabu gates build` writes the same sandhi as data (#226): the polytonic profile's `writing.beside` says which of its
   `spell` statement's `beside` variations a word takes beside its neighbours (grave, enclitic, accented, esti, ouk,
   oukh, ek, nu; REVIEW), reading the lexicon's `enclitic` (τις, γε; ἐγώ's and σύ's με μοι μου, σε σοι σου; εἰμί's

@@ -312,3 +312,41 @@ export const refusedFonts = (fonts: readonly ShippedFont[]): Shipped[] =>
       return f.declared === undefined || f.declared === license ? [] : [{ name: f.path, version: "", license: `${license} beside it, ${f.declared} in the font manifest` }];
     })
     .sort(byName);
+
+/** What `fetchRetrying` needs: a fetch, and a wait between attempts (injected, so tests stub both). */
+export interface RetryIo {
+  readonly fetch: (url: string) => Promise<Response>;
+  readonly sleep: (ms: number) => Promise<void>;
+}
+
+/**
+ * A GET that survives a dropped connection (#321): a network error or a 5xx is tried again, up to
+ * `attempts` in all, waiting `baseMs`, then twice as long each time. Any other answer, a 404 included
+ * (PyPI's real "no such release"), is returned at once for the caller to judge.
+ */
+export const fetchRetrying = async (url: string, io: RetryIo, attempts = 4, baseMs = 1000): Promise<Response> => {
+  for (let attempt = 1; ; attempt++) {
+    const last = attempt >= attempts;
+    try {
+      const response = await io.fetch(url);
+      if (response.status < 500 || last) return response;
+    } catch (error) {
+      if (last) throw error;
+    }
+    await io.sleep(baseMs * 2 ** (attempt - 1));
+  }
+};
+
+/** `f` over `items`, at most `limit` at once, results in the items' order. */
+export const mapLimited = async <T, R>(items: readonly T[], limit: number, f: (item: T) => Promise<R>): Promise<R[]> => {
+  const results: R[] = new Array<R>(items.length);
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await f(items[i] as T);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+};

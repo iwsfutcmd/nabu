@@ -217,6 +217,12 @@ export interface MakeContext {
    * the orthography has several: reading cards ask it. Absent or not one of them: the first.
    */
   readonly reading?: SchemeId | undefined;
+  /**
+   * A tile card's distractors compete with its answer (placement, ADR 0180 #280): tiles writing one of
+   * the answer's tiles' lexemes in another form come first, so the tiles do not give the form away.
+   * Lessons leave it unset.
+   */
+  readonly compete?: boolean | undefined;
 }
 
 const partSets = new WeakMap<BundleSentence, ReadonlySet<PartId>>();
@@ -390,6 +396,20 @@ const pickDistinct = (ctx: MakeContext, pool: readonly TaggedText[], taken: read
     out.push(candidate);
   }
   return out;
+};
+
+/** The base lexemes of a tile's words. */
+const tileBases = (tile: TaggedText): readonly string[] => tile.tokens.flatMap((t) => (t.kind === "lexical" ? (baseIdOf(t) ?? []) : []));
+
+/**
+ * Up to `n` distractors from `pool` as `pickDistinct` picks them, but those writing the base of one of
+ * `taken`'s words in another form first (ADR 0180 #280): another form of the answer's own word.
+ */
+const pickCompeting = (ctx: MakeContext, pool: readonly TaggedText[], taken: readonly TaggedText[], n: number, admit: (key: string) => boolean): readonly TaggedText[] => {
+  const answer = new Set(taken.flatMap(tileBases));
+  const competes = (t: TaggedText): boolean => tileBases(t).some((l) => answer.has(l));
+  const competing = pickDistinct(ctx, pool.filter(competes), taken, n, admit);
+  return [...competing, ...pickDistinct(ctx, pool, [...taken, ...competing], n - competing.length, admit)];
 };
 
 /**
@@ -681,7 +701,8 @@ const makeTap = (
   const accepted = acceptedWordsOf(ctx.course, accept, answer.orthography);
   const bank = pool.flatMap((t) => tilesOf(ctx.course, t));
   const count = Math.min(4, Math.max(3, tiles.length));
-  const distractors = pickDistinct(ctx, bank, tiles, count, (key) => !key.split(" ").every((u) => accepted.has(u)));
+  const admit = (key: string): boolean => !key.split(" ").every((u) => accepted.has(u));
+  const distractors = ctx.compete === true ? pickCompeting(ctx, bank, tiles, count, admit) : pickDistinct(ctx, bank, tiles, count, admit);
   const all = [...tiles, ...distractors];
   const order = ctx.rng.shuffle(all.map((_, i) => i));
   return {
