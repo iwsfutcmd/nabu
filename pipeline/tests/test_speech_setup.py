@@ -108,12 +108,19 @@ def test_the_audio_commands_take_the_recognizer_and_phonemes_from_the_profile(
         return {}
 
     monkeypatch.setattr(qa, "round_trip", round_trip)
+
+    def hears(_by: Recognizer) -> bool:
+        return True
+
+    monkeypatch.setattr(qa, "hears", hears)
     monkeypatch.setattr(espeak, "has_voice", {"ar", "fa", "yue"}.__contains__)
     clip = Clip(b"", 16_000, None, None)
     for orthography in ("yue-Hant-HK/standard", "apc-Arab/standard"):
         voice = SimpleNamespace(orthography=orthography)
         source = SimpleNamespace(audio=SimpleNamespace(voices=[voice]), orthographies=[])
-        audio_cli.round_trip_of(source)(Item("s.1", "", (), ""), clip)
+        check = audio_cli.round_trip_of(source)
+        assert check is not None
+        check(Item("s.1", "", (), ""), clip)
     assert heard == [Recognizer("yue", CANTONESE, "zh"), Recognizer("apc")]
     assert audio_cli.phonemes_of("apc-Arab/standard") == "ar"
     assert audio_cli.phonemes_of("fa-Arab/standard") == "fa"

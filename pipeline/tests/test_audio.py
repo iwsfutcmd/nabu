@@ -871,3 +871,22 @@ def test_the_clip_of_a_form_ships_in_no_bundle(core_cli: CoreCli, tmp_path: Path
     assert compiled.audio_items  # the course's other clips ship
     unknown = [d.message for d in diags.items if d.lint == "audio.unknown-item"]
     assert not [m for m in unknown if any(m.startswith(f"{f}:") for f in forms)]
+
+
+def test_the_round_trip_is_skipped_where_whisper_cannot_hear_the_language(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """#360: Whisper has no Ancient Greek (grc) and no macrolanguage for it, so `generate
+    --check` makes grc's clips unchecked instead of failing. A language heard as its
+    macrolanguage (apc as ar) and a fine-tune are heard."""
+    from nabu.audio import qa
+    from nabu.speech.setup import Recognizer
+
+    class Whisper:
+        supported_languages: ClassVar[list[str]] = ["ar", "el", "en"]
+
+    monkeypatch.setattr(qa, "recognizer", Whisper)
+    assert not qa.hears(Recognizer("grc"))
+    assert qa.hears(Recognizer("el"))
+    assert qa.hears(Recognizer("apc"))
+    assert qa.hears(Recognizer("grc", "someone/whisper-grc@" + "0" * 40, "el"))

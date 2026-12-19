@@ -121,6 +121,14 @@ def whisper_language(language: str) -> str:
     return heard_as(language, known.__contains__)
 
 
+def hears(by: Recognizer) -> bool:
+    """Whether the recognizer can hear the language at all: a fine-tune always, Whisper's own
+    where it has the language or a macrolanguage that encompasses it (grc: neither, #360)."""
+    if by.model is not None:
+        return True
+    return whisper_language(by.language) in frozenset(recognizer().supported_languages)
+
+
 def graphemes(text: str) -> list[str]:
     """Letters and digits only, as grapheme clusters, NFC (punctuation and spaces dropped)."""
     clusters: list[str] = regex.findall(r"\X", unicodedata.normalize("NFC", text))
