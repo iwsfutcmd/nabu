@@ -152,6 +152,50 @@ def _cased(
     return ranked[0]
 
 
+def _capital(word: str) -> bool:
+    """Whether a word begins with a capital (a letter whose lower case differs)."""
+    return word[:1] != word[:1].lower()
+
+
+def _uncased(word: str) -> str:
+    """A word with its first letter in lower case, as the course's case tests read it (a word
+    opening a sentence beside the same word inside one)."""
+    return word[:1].lower() + word[1:]
+
+
+def _key(site: Site) -> tuple[str, ...]:
+    """A token's lexemes as `lexeme_key` reads them (its merged lexemes where it has them)."""
+    return lexeme_key(site.merged or site.written)
+
+
+def _before_written(
+    f: FormHeads,
+    put: Mapping[int, str | None],
+    n: int,
+    course: Mapping[tuple[str, ...], Counter[tuple[str, tuple[tuple[str, str], ...]]]],
+    before: Mapping[tuple[tuple[str, ...], str], set[str]],
+) -> bool:
+    """Whether the word before changed word n may stand there as its source writes it: there is
+    none, or it changed too, or the course writes it in one way only (the first letter's case
+    aside), or the changed word begins with the letter its source began with, or, before a word
+    beginning with the changed word's letter, the course writes it in that way and no other (sk
+    v aute, vo vlaku: a free word's way is chosen by the next word, as an allomorph's `before`
+    reads it; a letter the course writes it both ways before, as v škole and vo štvrtok, or
+    neither, is not guessed: jv's aksara, whose words join the next, lose a few too)."""
+    k = n - 1
+    if k < 1 or k in put:
+        return True
+    site = f.sites[k - 1]
+    ways = {_uncased(x) for (x, _), _n in course.get(_key(site), Counter()).items()}
+    if len(ways) <= 1:
+        return True
+    word = put.get(n) or f.sites[n - 1].surface
+    if _uncased(word)[:1] == _uncased(f.sites[n - 1].surface)[:1]:
+        # It begins as the word it replaces: what chose the way before it still holds.
+        return True
+    return before.get((_key(site), _uncased(word)[:1]), set()) == {_uncased(site.surface)}
+
+
 def respell(text: str, surfaces: Sequence[str], words: Mapping[int, str | None]) -> str | None:
     """`text` with word n (its lexical tokens are `surfaces`, in order) written as `words[n]`, or
     left out where that is None, with the space beside it (None where the surfaces are not found
@@ -347,6 +391,23 @@ def compose(
             course.setdefault(lexeme_key(site.merged or site.written), Counter())[
                 (site.surface, readings)
             ] += 1
+    # How the course writes each word inside a sentence (never its first word), and each word's
+    # ways before a word beginning with each letter (the first letter's case aside): a word the
+    # course writes in more than one way (sk v, vo; k, ku) stands before a changed word only as
+    # the course writes it there, since what chooses its way is not stated (the next word's sound).
+    inner: dict[tuple[str, ...], Counter[tuple[str, tuple[tuple[str, str], ...]]]] = {}
+    before: dict[tuple[tuple[str, ...], str], set[str]] = {}
+    for f in heads:
+        if f.orth != orth:
+            continue
+        for k, site in enumerate(f.sites, 1):
+            if k > 1:
+                readings = tuple(sorted((latin[x], r) for x, r in site.readings if x in latin))
+                inner.setdefault(_key(site), Counter())[(site.surface, readings)] += 1
+                prev = f.sites[k - 2]
+                before.setdefault((_key(prev), _uncased(site.surface)[:1]), set()).add(
+                    _uncased(prev.surface)
+                )
     pos_of = {str(x.id): str(x.pos) for x in lexicon.lexemes if x.pos is not None}
     swap_pos: set[str] = {str(p) for p in lexical.pos} if lexical is not None else set()
     each = (lexical.each or 1) if lexical is not None else 0
@@ -439,6 +500,7 @@ def compose(
         tokens: list[ComposedToken] = []
         differs: list[tuple[str, list[str]]] = []
         unwritten = False
+        inside: set[int] = set()
         for w in changed:
             surface: str | None = None
             ways: set[str] = set()
@@ -448,8 +510,26 @@ def compose(
                 surface = str(got["spelling"])
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
             writes = course.get(lexeme_key(w["lexemes"]))
+            k = int(w["n"])
+            was = f.sites[k - 1]
+            old = was.surface
+            # A capital inside a sentence on a word the course never writes in lower case is the
+            # word's own (sk Slovenka, a nationality), not the sentence's: the word put in its
+            # place is written as the course most often writes it inside a sentence (pani), else
+            # as core spells it, and may open with a small letter.
+            own_capital = (
+                k > 1
+                and _capital(old)
+                and all(_capital(x) for (x, _), _n in course.get(_key(was), Counter()).items())
+            )
+            if own_capital:
+                inside.add(k)
+                within = inner.get(lexeme_key(w["lexemes"]))
+                if within:
+                    writes = Counter({within.most_common(1)[0][0]: 1})
+                elif surface is not None:
+                    old = surface
             if writes:
-                old = f.sites[int(w["n"]) - 1].surface
                 (way, pinned), _ = _cased(writes, old)
                 capital = way[:1] != way[:1].lower()
                 # The course writes it only capitalized, as a sentence's first word, where core
@@ -477,13 +557,18 @@ def compose(
         # that the course never writes capitalized would leave the sentence in the wrong case: no
         # case is changed in code, so no such sentence is composed (uz ism for Kitob, #94).
         if any(
-            (old := f.sites[t.n - 1].surface)[:1] != old[:1].lower()
+            t.n not in inside
+            and _capital(f.sites[t.n - 1].surface)
             and t.surface[:1] == t.surface[:1].lower()
             and t.surface[:1] != t.surface[:1].upper()
             for t in tokens
         ):
             continue
         put: dict[int, str | None] = {t.n: t.surface for t in tokens}
+        # The word before a changed one, where the course writes it in more than one way (sk v,
+        # vo), only as the course writes it before that letter (vo vlaku; never v farbe).
+        if not all(_before_written(f, put, t.n, course, before) for t in tokens):
+            continue
         surfaces = [s.surface for s in f.sites]
         text = respell("".join(t for _, t in texts[f.item]), surfaces, put)
         if text is None:

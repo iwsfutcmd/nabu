@@ -575,6 +575,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   (`PART_TYPED`): never a sentence's typing slot.
 - A word the composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`);
   never fix one in the composer.
+- The composer takes no case or neighbour's way it cannot see (compose.py): a word put in place of one capitalized
+  inside a sentence that the course never writes in lower case (sk Slovenka) is written as the course writes it inside
+  one; a word before a changed one that the course writes several ways (sk v, vo) stays only as the course writes it
+  before the new word's first letter, else no sentence. A noun said of a subject is stated `xcomp` of byť (sk).
 - `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). Never list verbs until rules
   state valency. The composer drops a sentence that says what a gate says.
 

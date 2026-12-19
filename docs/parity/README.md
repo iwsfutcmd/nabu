@@ -442,6 +442,21 @@ dual's taking the plural (`as`). The personal pronouns now store their person as
 - Give an attributive adjective bare in a vector (`tov>1:amod`): given `ms`, it clashes with a feminine noun's
   gender. Nouns whose plural is stored as two spellings (נָשִׁים) tie with spellings on; left out of the tables.
 
+**C, sk (#86, 2026-12-19).** composed no → yes, shipped 0 → 517; two general composer fixes, one of sk's own.
+- sk drops its subjects, so only overt pronouns are swapped (68 forms); most composed lines are noun swaps.
+- A nationality is capitalized inside a sentence (Tereza je tiež Slovenka), and the composer gave pani the capital
+  (Pani). A capital inside a sentence on a word the course never writes in lower case is the word's own: the word put
+  in its place is written as the course writes it inside a sentence (compose.py `own_capital`).
+- v/vo, k/ku, s/so, z/zo are spelled variants chosen by the next word's sound, which no rule states: the composer
+  kept the source's (v farbe, K káve, so izbou). A word before a changed one that the course writes several ways now
+  stays only as the course writes it before the new word's first letter, and only where that letter differs from the
+  old word's (`_before_written`). It also dropped 9 chg, 10 jv (aksara joins the next word) and 1 fa lines; their
+  records moved.
+- My sme brat: a predicate noun keeps its number. sk's NOUN role gained `xcomp` of AUX with `agrees: [Number]`,
+  stated on the tokens of pronoun + byť + noun lines, so the merge refuses a number swap (polite vy ste brat too).
+  findHeads never finds it (agreement is no evidence), so it is stated. Every course has this gap (es somos
+  estudiante): no course states predicates yet.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
