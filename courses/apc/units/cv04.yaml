@@ -728,12 +728,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي فرحانة أو مشغولة؟
-      tokens: [{surface: إنتي, lexeme: enti}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}, {surface: أو, lexeme: aw}, {surface: مشغولة, lexemes: [{lexeme: mashghoul, base: true},
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true, n: 2}, {lexeme: fs}]}, {surface: أو, lexeme: aw}, {surface: مشغولة, lexemes: [{lexeme: mashghoul, base: true, n: 4, head: 2, rel: conj},
             {lexeme: fs}]}]
       reverse: إنتي فرحانة أو مشغولة
     apc-Latn/arabizi:
       text: enti fer7ane aw mashghoule?
-      tokens: [{surface: enti, lexeme: enti}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}, {surface: aw, lexeme: aw}, {surface: mashghoule, lexemes: [{lexeme: mashghoul, base: true},
+      tokens: [{surface: enti, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true, n: 2}, {lexeme: fs}]}, {surface: aw, lexeme: aw}, {surface: mashghoule, lexemes: [{lexeme: mashghoul, base: true, n: 4, head: 2, rel: conj},
             {lexeme: fs}]}]
       reverse: enti fer7ane aw mashghoule
   translations:

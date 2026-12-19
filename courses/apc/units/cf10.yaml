@@ -646,12 +646,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نور هي يلي كتبتله.
-      tokens: [{surface: نور, lexeme: nour}, {surface: هي, lexeme: hiyye}, {surface: يلي, lexeme: yalli}, {surface: كتبتله, lexemes: [{lexeme: katab, surface: كتبت, base: true}, {lexeme: perf-3fs}, {lexeme: la-3ms,
+      tokens: [{surface: نور, lexeme: nour, n: 1}, {surface: هي, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: يلي, lexeme: yalli, n: 3, head: 4, rel: nsubj}, {surface: كتبتله, lexemes: [{lexeme: katab, surface: كتبت, base: true, n: 4}, {lexeme: perf-3fs}, {lexeme: la-3ms,
               surface: له}]}]
       reverse: نور هي يلي كتبتله
     apc-Latn/arabizi:
       text: Nour hiyye yalli katbetlo.
-      tokens: [{surface: Nour, lexeme: nour}, {surface: hiyye, lexeme: hiyye}, {surface: yalli, lexeme: yalli}, {surface: katbetlo, lexemes: [{lexeme: katab, surface: katbet, base: true}, {lexeme: perf-3fs},
+      tokens: [{surface: Nour, lexeme: nour, n: 1}, {surface: hiyye, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: yalli, lexeme: yalli, n: 3, head: 4, rel: nsubj}, {surface: katbetlo, lexemes: [{lexeme: katab, surface: katbet, base: true, n: 4}, {lexeme: perf-3fs},
             {lexeme: la-3ms, surface: lo}]}]
       reverse: Nour hiyye yalli katbetlo
   translations:
@@ -665,12 +665,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: نور هي يلي كتبتلهن.
-      tokens: [{surface: نور, lexeme: nour}, {surface: هي, lexeme: hiyye}, {surface: يلي, lexeme: yalli}, {surface: كتبتلهن, lexemes: [{lexeme: katab, surface: كتب, base: true}, {lexeme: perf-3fs, surface: ت},
+      tokens: [{surface: نور, lexeme: nour, n: 1}, {surface: هي, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: يلي, lexeme: yalli, n: 3, head: 4, rel: nsubj}, {surface: كتبتلهن, lexemes: [{lexeme: katab, surface: كتب, base: true, n: 4}, {lexeme: perf-3fs, surface: ت},
             {lexeme: la-3pl, surface: لهن}], vocalized: كَتْبِتْلْهُن}]
       reverse: نور هي يلي كتبتلهن
     apc-Latn/arabizi:
       text: Nour hiyye yalli katbetlon.
-      tokens: [{surface: Nour, lexeme: nour}, {surface: hiyye, lexeme: hiyye}, {surface: yalli, lexeme: yalli}, {surface: katbetlon, lexemes: [{lexeme: katab, surface: katbe, base: true}, {lexeme: perf-3fs,
+      tokens: [{surface: Nour, lexeme: nour, n: 1}, {surface: hiyye, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: yalli, lexeme: yalli, n: 3, head: 4, rel: nsubj}, {surface: katbetlon, lexemes: [{lexeme: katab, surface: katbe, base: true, n: 4}, {lexeme: perf-3fs,
               surface: t}, {lexeme: la-3pl, surface: lon}]}]
       reverse: Nour hiyye yalli katbetlon
   translations:

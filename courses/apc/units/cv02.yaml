@@ -659,12 +659,12 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي فرحانة أو عطشانة؟
-      tokens: [{surface: إنتي, lexeme: enti}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}, {surface: أو, lexeme: aw}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true},
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true, n: 2}, {lexeme: fs}]}, {surface: أو, lexeme: aw}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true, n: 4, head: 2, rel: conj},
             {lexeme: fs}]}]
       reverse: إنتي فرحانة أو عطشانة
     apc-Latn/arabizi:
       text: enti fer7ane aw 3atshane?
-      tokens: [{surface: enti, lexeme: enti}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}, {surface: aw, lexeme: aw}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true},
+      tokens: [{surface: enti, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true, n: 2}, {lexeme: fs}]}, {surface: aw, lexeme: aw}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true, n: 4, head: 2, rel: conj},
             {lexeme: fs}]}]
       reverse: enti fer7ane aw 3atshane
   translations:
@@ -762,13 +762,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي كتب إنّه هو جوعان.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: كتب, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هو, lexeme: huwwe}, {
-          surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: كتب, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هو, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {
+          surface: جوعان, lexemes: [{lexeme: jou3an, base: true, n: 5}, {lexeme: ms}]}]
       reverse: رامي كتب إنّه هو جوعان
     apc-Latn/arabizi:
       text: Rami katab enno huwwe jou3an.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: katab, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe}, {surface: jou3an,
-          lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: katab, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {surface: jou3an,
+          lexemes: [{lexeme: jou3an, base: true, n: 5}, {lexeme: ms}]}]
       reverse: Rami katab enno huwwe jou3an
   translations:
     en: Rami wrote that he's hungry.
@@ -781,13 +781,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي كتب إنّه هو عطشان.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: كتب, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هو, lexeme: huwwe}, {
-          surface: عطشان, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: كتب, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هو, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {
+          surface: عطشان, lexemes: [{lexeme: 3atshan, base: true, n: 5}, {lexeme: ms}]}]
       reverse: رامي كتب إنّه هو عطشان
     apc-Latn/arabizi:
       text: Rami katab enno huwwe 3atshan.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: katab, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe}, {surface: 3atshan,
-          lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: katab, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {surface: 3atshan,
+          lexemes: [{lexeme: 3atshan, base: true, n: 5}, {lexeme: ms}]}]
       reverse: Rami katab enno huwwe 3atshan
   translations:
     en: Rami wrote that he's thirsty.
@@ -800,11 +800,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي صار جوعان.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: صار, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: صار, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
       reverse: رامي صار جوعان
     apc-Latn/arabizi:
       text: Rami sar jou3an.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: sar, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: sar, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
       reverse: Rami sar jou3an
   translations:
     en: Rami got hungry.
@@ -817,11 +817,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي صار عطشان.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: صار, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: عطشان, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: صار, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: عطشان, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
       reverse: رامي صار عطشان
     apc-Latn/arabizi:
       text: Rami sar 3atshan.
-      tokens: [{surface: Rami, lexeme: rami}, {surface: sar, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: 3atshan, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: sar, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: 3atshan, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
       reverse: Rami sar 3atshan
   translations:
     en: Rami got thirsty.

@@ -784,28 +784,6 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
-- id: s.health.101
-  node: apc.health.must
-  gate: true
-  tags:
-  - persons:
-      speaker: f
-  forms:
-    apc-Arab/standard:
-      text: ما فيّي اشتغل، أنا مبسوطة.
-      tokens: [{surface: ما, lexeme: ma}, {surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اشتغل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg},
-            {lexeme: eshteghel, base: true}]}, {surface: أنا, lexeme: ana}, {surface: مبسوطة, lexemes: [{lexeme: mabsout, base: true}, {lexeme: fs}]}]
-      reverse: ما فيّي اشتغل، أنا مبسوطة
-    apc-Latn/arabizi:
-      text: ma fiyyi eshteghel, ana mabsouta.
-      tokens: [{surface: ma, lexeme: ma}, {surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: eshteghel, lexemes: [{lexeme: sub}, {lexeme: impf-1sg},
-            {lexeme: eshteghel, base: true}]}, {surface: ana, lexeme: ana}, {surface: mabsouta, lexemes: [{lexeme: mabsout, base: true}, {lexeme: fs}]}]
-      reverse: ma fiyyi eshteghel, ana mabsouta
-  translations:
-    en: I can't work, I('m| am) happy.
-  provenance:
-    author: llm:claude@apc-gates-v1
-    status: draft
 - id: s.health.102
   node: apc.health.must
   gate: true
@@ -816,12 +794,12 @@ sentences:
     apc-Arab/standard:
       text: ما فيّي اشتغل، أنا تعبانة.
       tokens: [{surface: ما, lexeme: ma}, {surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اشتغل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg},
-            {lexeme: eshteghel, base: true}]}, {surface: أنا, lexeme: ana}, {surface: تعبانة, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: fs}]}]
+            {lexeme: eshteghel, base: true}]}, {surface: أنا, lexeme: ana, n: 5, head: 6, rel: nsubj}, {surface: تعبانة, lexemes: [{lexeme: ta3ban, base: true, n: 6}, {lexeme: fs}]}]
       reverse: ما فيّي اشتغل، أنا تعبانة
     apc-Latn/arabizi:
       text: ma fiyyi eshteghel, ana ta3bane.
       tokens: [{surface: ma, lexeme: ma}, {surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: eshteghel, lexemes: [{lexeme: sub}, {lexeme: impf-1sg},
-            {lexeme: eshteghel, base: true}]}, {surface: ana, lexeme: ana}, {surface: ta3bane, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: fs}]}]
+            {lexeme: eshteghel, base: true}]}, {surface: ana, lexeme: ana, n: 5, head: 6, rel: nsubj}, {surface: ta3bane, lexemes: [{lexeme: ta3ban, base: true, n: 6}, {lexeme: fs}]}]
       reverse: ma fiyyi eshteghel, ana ta3bane
   translations:
     en: I can't work, I('m| am) tired.
@@ -996,6 +974,25 @@ sentences:
       reverse: rte7 shway
   translations:
     en: Rest a (little|bit)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.health.355
+  node: apc.health.must
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: فيّي استنى.
+      tokens: [{surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: استنى, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: ا}, {lexeme: stanna,
+              surface: ستنى, base: true}], vocalized: اِسْتَنّى}]
+      reverse: فيّي استنى
+    apc-Latn/arabizi:
+      text: fiyyi estanna.
+      tokens: [{surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: estanna, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: e}, {lexeme: stanna,
+              surface: stanna, base: true}]}]
+      reverse: fiyyi estanna
+  translations:
+    en: I can wait.
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
