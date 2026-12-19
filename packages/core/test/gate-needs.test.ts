@@ -1,36 +1,107 @@
 /**
- * The skills the gates nearest to opening wait on (issue #160, `gateNeeds`): none before any node is done, and
- * after a short walk only skills not yet shown, of words of the track's gate sentences, from at most `GATE.pull`
- * of them.
+ * The gates nearest to opening and the skills they wait on (issue #160, `nearestGates`, `gateNeeds`): none before
+ * any node is done; after a short walk at most `GATE.pull` targets, one sentence each, nearest first, on a node the
+ * learner has done, waiting only on skills not yet shown; a target learned, waiting after a miss or on a bumped part
+ * is left out, and the next nearest takes its place.
  */
 import type { LearnerEvent } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { GATE } from "../src/learner/gate-settings.ts";
-import { emptyLearnerState, gateIndex, gateNeeds, replay } from "../src/learner/index.ts";
-import { parseCardKey } from "../src/learner/state.ts";
+import { emptyLearnerState, gateIndex, gateNeeds, nearestGates, PACE, replay, type LearnerState, type NearGate } from "../src/learner/index.ts";
 import { onTrack } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
 
-describe("gateNeeds", () => {
+describe("nearestGates", () => {
   const course = onTrack(loadCourse("jv", undefined), "closed-first");
+  const log: LearnerEvent[] = [];
+  simulate("jv", undefined, 41, 1.3, (e) => log.push(e), { days: 8, gates: true, track: "closed-first" });
+  const state = replay(log);
+  const today = log.at(-1)?.localDate ?? "2026-01-08";
+  const near = nearestGates(course, state, { today });
+  const pool = new Map(gateIndex(course).pool.map((g) => [g.sentence.id, g.sentence]));
 
   it("asks nothing of a learner who has done no node", () => {
+    expect(nearestGates(course, emptyLearnerState(), { today: "2026-01-01" })).toEqual([]);
     expect(gateNeeds(course, emptyLearnerState(), { today: "2026-01-01" }).size).toBe(0);
   });
 
-  it("names only skills not yet shown, of words of at most GATE.pull gate sentences", () => {
-    const log: LearnerEvent[] = [];
-    simulate("jv", undefined, 41, 1.3, (e) => log.push(e), { days: 5, gates: true, track: "closed-first" });
-    const state = replay(log);
-    const needs = gateNeeds(course, state, { today: log.at(-1)?.localDate ?? "2026-01-05" });
-    expect(needs.size).toBeGreaterThan(0);
-    for (const k of needs) expect(state.shown[k], k).toBeUndefined();
-    const parts = new Set([...needs].map((k) => parseCardKey(k).part));
-    const holding = gateIndex(course).pool.filter(({ sentence }) =>
-      [...sentence.parts, ...(sentence.tests ?? []).flatMap((t) => (t.target.startsWith("lexeme:") ? [t.target.split("|")[0] as string] : []))].some((p) => parts.has(p)),
-    );
-    expect(holding.length).toBeGreaterThan(0);
-    expect(GATE.pull).toBeGreaterThan(0);
+  it("names at most GATE.pull targets, each once, nearest first", () => {
+    // This walk is chosen to have more near targets than it takes, so the cut-off is exercised.
+    expect(near.length).toBe(GATE.pull);
+    expect(new Set(near.map((n) => n.target)).size).toBe(near.length);
+    for (let i = 1; i < near.length; i++) expect((near[i] as (typeof near)[number]).keys.length).toBeGreaterThanOrEqual((near[i - 1] as (typeof near)[number]).keys.length);
+  });
+
+  it("puts each on a gate sentence that tests it, on a node done, waiting only on skills not shown", () => {
+    const done = new Set(state.completedNodes);
+    for (const n of near) {
+      const sentence = pool.get(n.sentence);
+      expect(sentence, n.sentence).toBeDefined();
+      expect(sentence?.tests?.some((t) => t.target === n.target), n.target).toBe(true);
+      expect(done.has(sentence?.node as string), n.sentence).toBe(true);
+      expect(n.keys.length).toBeGreaterThan(0);
+      for (const k of n.keys) expect(state.shown[k], k).toBeUndefined();
+    }
+  });
+
+  it("is what gateNeeds asks for", () => {
+    expect(gateNeeds(course, state, { today })).toEqual(new Set(near.flatMap((n) => n.keys)));
+  });
+
+  const without = (changed: LearnerState): readonly string[] => nearestGates(course, changed, { today }).map((n) => n.target);
+  const first = near[0] as (typeof near)[number];
+
+  it("leaves out a target learned", () => {
+    const passes = Array.from({ length: GATE.passes }, () => today);
+    expect(without({ ...state, gates: { ...state.gates, [first.target]: { production: passes, understanding: passes } } })).not.toContain(first.target);
+  });
+
+  it("leaves out a target waiting after a miss today, and takes the next nearest", () => {
+    expect(PACE.steady.gateRetry).toBeGreaterThan(0);
+    const record = state.gates[first.target] ?? { production: [], understanding: [] };
+    const targets = without({ ...state, gates: { ...state.gates, [first.target]: { ...record, missed: { date: today, at: `${today}T23:59:59Z` } } } });
+    expect(targets).not.toContain(first.target);
+    expect(targets).toEqual(expect.arrayContaining(near.slice(1).map((n) => n.target)));
+  });
+
+  it("leaves out a sentence with a part a gate bumped", () => {
+    const sentence = pool.get(first.sentence);
+    const part = sentence?.parts[0] as string;
+    const changed = nearestGates(course, { ...state, suspended: { ...state.suspended, [part]: 0 } }, { today });
+    expect(changed.map((n) => n.sentence)).not.toContain(first.sentence);
+    for (const n of changed) expect(pool.get(n.sentence)?.parts, n.sentence).not.toContain(part);
+  });
+});
+
+describe("nearestGates on a target several sentences could open", () => {
+  // fa's main track on day 6 (seed 41): lexeme:kist is near on three sentences at once; one opening is enough.
+  const course = loadCourse("fa", undefined);
+  const log: LearnerEvent[] = [];
+  simulate("fa", undefined, 41, 1.3, (e) => log.push(e), { days: 6, gates: true });
+  const state = replay(log);
+  const near = nearestGates(course, state, { today: log.at(-1)?.localDate ?? "2026-01-06" });
+
+  it("takes the target once", () => {
+    expect(near.map((n) => n.target)).toContain("lexeme:kist");
+    expect(new Set(near.map((n) => n.target)).size).toBe(near.length);
+  });
+});
+
+describe("nearestGates on a target that can open now", () => {
+  // fa's main track on day 6 (seed 41): lexeme:kist is near on three sentences. Once the one taken waits on no
+  // skill, that gate can open as it stands, and the target is asked of neither other sentence.
+  const course = loadCourse("fa", undefined);
+  const log: LearnerEvent[] = [];
+  simulate("fa", undefined, 41, 1.3, (e) => log.push(e), { days: 6, gates: true });
+  const state = replay(log);
+  const today = log.at(-1)?.localDate ?? "2026-01-06";
+  const kist = nearestGates(course, state, { today }).find((n) => n.target === "lexeme:kist") as NearGate;
+
+  it("is left out", () => {
+    expect(kist).toBeDefined();
+    const shown = Object.fromEntries(kist.keys.map((k) => [k, today]));
+    const after = nearestGates(course, { ...state, shown: { ...state.shown, ...shown } }, { today });
+    expect(after.map((n) => n.target)).not.toContain("lexeme:kist");
   });
 });
