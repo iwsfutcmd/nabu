@@ -22,7 +22,7 @@ from typing import Any
 from nabu.corecli import CoreCli
 from nabu.items import Content, iter_items
 from nabu.schema import OrthographyProfile
-from nabu.schema.models import BundleLexicon, BundleUnit, Leftovers, TokenModel
+from nabu.schema.models import BundleLexeme, BundleLexicon, BundleUnit, Leftovers, TokenModel
 from nabu.schemes import schemes
 
 #: How many words with other spellings a report shows, per orthography.
@@ -120,16 +120,31 @@ def _course_tokens(units: Sequence[BundleUnit], orth: str) -> list[dict[str, Any
     ]
 
 
+def _lexeme_form(lexeme: BundleLexeme) -> dict[str, Any]:
+    """A lexeme's own form as core reads one (`WordForm`): its part of speech and its own values,
+    for a correspondence free in some words (`freeIn`: names)."""
+    return {
+        **({"pos": lexeme.pos} if lexeme.pos is not None else {}),
+        "feats": dict(lexeme.feats or {}),
+    }
+
+
 def _other_spellings(
-    cli: CoreCli, orth: str, words: Sequence[TokenModel], tokens: list[dict[str, Any]]
+    cli: CoreCli,
+    orth: str,
+    words: Sequence[TokenModel],
+    tokens: list[dict[str, Any]],
+    forms: Sequence[dict[str, Any]] | None = None,
 ) -> list[list[str]]:
     """For each word, the other spellings a spelling card may offer for it (`spelling-others`:
-    core's `otherSpellings`, as the card finds them), in one round trip."""
+    core's `otherSpellings`, as the card finds them), in one round trip; `forms`, each word's
+    lexeme's own form, where given."""
     found = cli.result(
         "spelling-others",
         profile=orth,
         words=[_token(w, "surface", "variants", "ruby") for w in words],
         tokens=tokens,
+        **({"forms": [[f] for f in forms]} if forms is not None else {}),
     )
     return [[str(x) for x in f] for f in found]
 
@@ -174,16 +189,23 @@ def leftovers(
     spelling: dict[str, list[str]] = {}
     reading: dict[str, list[dict[str, str]]] = {}
     for orth in orths:
-        firsts = [(str(lx.id), (lx.forms or {}).get(orth, [None])[0]) for lx in lexicon.lexemes]
-        words = [
-            (ident, t)
-            for ident, form in firsts
+        firsts = [(lx, (lx.forms or {}).get(orth, [None])[0]) for lx in lexicon.lexemes]
+        entries = [
+            (lx, t)
+            for lx, form in firsts
             if form is not None
             for t in form.tokens
             if t.kind == "lexical"
         ]
+        words = [(str(lx.id), t) for lx, t in entries]
         if _spells_otherwise(profiles.get(orth)):
-            others = _other_spellings(cli, orth, [t for _, t in words], _course_tokens(units, orth))
+            others = _other_spellings(
+                cli,
+                orth,
+                [t for _, t in words],
+                _course_tokens(units, orth),
+                [_lexeme_form(lx) for lx, _ in entries],
+            )
             for (ident, _), traded in zip(words, others, strict=True):
                 if traded and orth not in spelling.setdefault(ident, []):
                     spelling[ident].append(orth)

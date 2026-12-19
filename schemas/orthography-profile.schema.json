@@ -1343,6 +1343,10 @@
           "enum": ["fixed", "free"]
         },
         "when": { "$ref": "#/$defs/CorrespondenceContext" },
+        "freeIn": {
+          "description": "Fixed, but free in the words that stand in this form: no norm picks their spelling, so each is right and none is a leftover (Marathi names: \u0905\u092e\u093f\u0924 or \u0905\u092e\u0940\u0924, {pos: [PROPN]}). A word is free where every form the course stands it in is one this names. A profile's statement only.",
+          "$ref": "#/$defs/FormCondition"
+        },
         "rare": {
           "description": "Ways the sound is also written that the norm keeps for a few words or never uses where `written` stands (Spanish k for the sound of c and qu; Uzbek Cyrillic \u0439\u0430 for \u044f). They are read as the same sound, so one typed for the usual spelling is an orthographic miss; but none is offered in place of a usual spelling, and a word written the usual way has no leftover from them. A word the norm does write with one (kilo) has its leftover: its usual spellings are what a card offers. A profile's statement only.",
           "type": "array",

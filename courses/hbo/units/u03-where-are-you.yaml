@@ -455,6 +455,36 @@ sentences:
       reverse: ואחבא
   translations:
     en: '[(And|So|Then)] I hid [myself].'
+- id: s.03.39
+  node: hbo.u03.where-are-you
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּקְרְאוּ׃
+      tokens: [{surface: וַיִּקְרְאוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: qara, surface: קְרְא, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyiqrəʾû}}]
+      reverse: |-
+        ויקראו
+        הם קראו
+        והם קראו
+  translations:
+    en: And they called.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.03.40
+  node: hbo.u03.where-are-you
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָמַרְתִּי׃
+      tokens: [{surface: אָמַרְתִּי, lexemes: [{lexeme: amar, surface: אָמַרְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: ʾāmártî}}]
+      reverse: אמרתי
+  translations:
+    en: I said.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
 stories:
 - id: hbo.story.where-are-you
   node: hbo.u03.story
