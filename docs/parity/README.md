@@ -548,6 +548,30 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   findHeads never finds it (agreement is no evidence), so it is stated. Every course has this gap (es somos
   estudiante): no course states predicates yet.
 
+**G, grc (#61, 2026-12-19).** gate sentences 228 → 934 (main) and 228 → 931 (closed-first), each against at least
+646; `llm:claude@grc-gates-v1`, REVIEW. It took about three hours, after #225's second words (u10's the-king,
+golden, i-received, more-forms) had given the class-chosen cells their hosts.
+- The spec generator is in the library (`nabu/notes/grc/gates`: gen.py, tables.py, closed.py, the specs and a note),
+  on uz's model. It frames lines per target kind:
+  - a verb by tense, imperative, μή + subjunctive, or the infinitive after κελεύω;
+  - a noun's case by a frame: πάρεστιν, ὁρῶ, the house of, ἐκ/ἔξω, λέγω/ἐν, χαῖρε ὦ;
+  - an adjective attributive, predicative or comparative.
+
+  The first pass wrote 1,541 lines across the tracks. Then came six lines for each closed lexeme, alternated between
+  the tracks (288), and about 60 by hand for what `gate.missing` still listed.
+- `gate.seen` reaches across tracks and between gates. A main batch written after a closed-first one can make an
+  earlier closed-first gate fail the next compile. Delete the newer line by hand.
+- Every bound lexeme's label already had its `gloss.abbr.*` message: none was added.
+- `gate.missing` is 167, every one with no gate of its own because no lesson writes it:
+  - #225's (b) cells: a neuter's nom/acc/voc is `dir.*`; participle, subjunctive and aorist-2pl endings; adjective
+    cells no adjective is written in;
+  - τάς on main;
+  - πατήρ's Acc,Nom Plur accent cell.
+
+  `measure` counts an allomorph as a target whenever its lexeme is introduced, even though the builder refuses every
+  line that takes an atom no lesson writes (#359). The gate simulation passes on both tracks: the first gate is tried
+  on day 10 (main) and day 22 (closed-first).
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
