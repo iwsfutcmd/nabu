@@ -7226,6 +7226,7 @@ export interface Correspondence {
    */
   readonly kind: "fixed" | "free";
   readonly when?: CorrespondenceContext;
+  readonly freeIn?: FormCondition1;
   /**
    * Ways the sound is also written that the norm keeps for a few words or never uses where `written` stands (Spanish k for the sound of c and qu; Uzbek Cyrillic йа for я). They are read as the same sound, so one typed for the usual spelling is an orthographic miss; but none is offered in place of a usual spelling, and a word written the usual way has no leftover from them. A word the norm does write with one (kilo) has its leftover: its usual spellings are what a card offers. A profile's statement only.
    *
@@ -7263,6 +7264,22 @@ export interface CorrespondenceContext {
     readonly min?: number;
     readonly max?: number;
   }[];
+}
+/**
+ * A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). Every feature `lacks` names must have no value. The perfect of a Hebrew verb, not the wayyiqtol (perfective too, and past): {feats: {Aspect: Perf, VerbForm: Fin}, lacks: [Tense]}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
+ */
+export interface FormCondition1 {
+  /**
+   * @minItems 1
+   */
+  readonly pos?: readonly PartOfSpeech[];
+  readonly feats?: UdFeatures1;
+  /**
+   * Features the form has no value for.
+   *
+   * @minItems 1
+   */
+  readonly lacks?: readonly string[];
 }
 export interface SoundFromSpelling {
   readonly from: "spelling";
