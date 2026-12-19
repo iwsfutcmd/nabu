@@ -10,7 +10,7 @@ cefr: A2
 nodes:
 - {id: apc.phone.call, kind: lesson, introduces: ['lexeme:alo', 'lexeme:telefon', 'lexeme:de22', 'lexeme:la-1sg', 'lexeme:7ada']}
 - {id: apc.phone.me-you, kind: lesson, introduces: ['lexeme:obj-1sg', 'lexeme:fehem', 'lexeme:obj-2ms', 'lexeme:obj-2fs']}
-- {id: apc.phone.him-her, kind: lesson, introduces: ['lexeme:obj-3ms', 'lexeme:obj-3fs', 'lexeme:2al', 'lexeme:wa2t']}
+- {id: apc.phone.him-her, kind: lesson, introduces: ['lexeme:obj-3ms', 'lexeme:obj-3fs', 'lexeme:2al', 'lexeme:wa2t', 'lexeme:shal']}
 - {id: apc.phone.send, kind: lesson, introduces: ['lexeme:resele', 'lexeme:b3at']}
 - {id: apc.phone.story, kind: story}
 sentences:
@@ -638,6 +638,31 @@ sentences:
     en: |-
       I('m| am) busy, call me later.
       I('m| am) busy, give me a call later.
+- id: s.phone.33
+  node: apc.phone.him-her
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شلّي الشنطة!
+      tokens: [{surface: شلّي, lexemes: [{lexeme: shal, surface: ش, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لّي}]}, {surface: الشنطة, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: shanta, surface: شنطة, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        شلّي الشنطة
+        شيلّي الشنطة
+    apc-Latn/arabizi:
+      text: shelli el shanta!
+      tokens: [{surface: shelli, lexemes: [{lexeme: shal, surface: sh, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: elli}]}, {surface: el, lexeme: el}, {surface: shanta, lexemes: [
+            {lexeme: shanta, base: true}, {lexeme: sg}]}]
+      reverse: (shelli|shilli) el shanta
+  translations:
+    en: |-
+      Carry the bag for me!
+      Take the bag for me!
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.teta-calls
   node: apc.phone.story

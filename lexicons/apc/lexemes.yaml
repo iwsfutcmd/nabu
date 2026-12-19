@@ -310,6 +310,12 @@ lexemes:
   gloss: {en: white}
   notes: {en: 'Colours have their own feminine: abyad becomes bayda (بيضا).'}
   lexemes: [lexeme:√بيض, lexeme:أفعل]
+- id: lexeme:adam
+  pos: PROPN
+  gloss: {en: Adam (a man's name)}
+  notes: {en: 'REVIEW (#247: a second word that begins with آ, written a- in Arabizi, beside ab).'}
+  form: "آدَم"
+  spelled: {apc-Latn/arabizi: [Adam]}
 - id: lexeme:adar
   pos: PROPN
   gloss: {en: March}
@@ -1661,6 +1667,11 @@ lexemes:
   form: "مِي\u06dfةْ"  # REVIEW: mit, as the course spells the lemma (before a noun; Kline: miyye alone): its ي written and not said
   notes: {en: 'mit before a noun (mit dollar, mit sene); miyye on its own.'}
   spelled: {apc-Latn/arabizi: [mit]}
+- id: lexeme:mjawwaz
+  pos: ADJ
+  gloss: {en: married}
+  notes: {en: 'A woman: مجوّزة, mjawwze; several people: mjawwzin. enta mjawwaz? Are you married? REVIEW (#247: a second adjective in -aC whose a drops before an ending, beside m2akhkhar).'}
+  form: "مْجَوَّز"
 - id: lexeme:mni7
   pos: ADJ
   gloss: {en: good; fine}
@@ -2208,10 +2219,10 @@ lexemes:
   notes: {en: 'Kline does not list it (p. 171); REVIEW.'}
   form: "صِفْر"
 - id: lexeme:seken
-  gloss: {en: 'living (somewhere): I live, you live'}
-  notes: {en: 'An active participle: it agrees like an adjective. seken (a man), sekne (a woman), seknin (several people). wen seken? Where do you live?'}
-  lexemes: [lexeme:√سكن, lexeme:فعل]
-  basis: 'The verb is cited sakan / yeskon: its radicals are the participle''s own, and its vowels are cited as those of 2a3ad / ye23od (Kline, p. 75), by analogy. No form of the course depends on them.'
+  gloss: {en: 'living (somewhere): I live, you live; (in the past) lived'}
+  notes: {en: 'sakanna: we lived. An active participle: it agrees like an adjective. seken (a man), sekne (a woman), seknin (several people). wen seken? Where do you live?'}
+  lexemes: [lexeme:√سكن, lexeme:فعل, lexeme:فعل.past-a.present-u]
+  basis: 'The verb is cited sakan / yeskon: its radicals are the participle''s own, and its vowels are cited as those of 2a3ad / ye23od (Kline, p. 75), by analogy. The past sakanna (we lived) is the course''s only form that depends on them (#247: a second verb whose stem ends in n, beside kan: kenna). REVIEW.'
   citation: {Aspect: Part, Gender: Masc, Number: Sing}
 - id: lexeme:sekkine
   pos: NOUN
@@ -2775,6 +2786,9 @@ lexemes:
 - id: lexeme:فعل.past-a.present-a
   gloss: {en: 'Form I vowels: past a, present a'}
   form: {form: I, vowels: {past: a, present: a}}
+- id: lexeme:فعل.past-a.present-u
+  gloss: {en: 'Form I vowels: past a, present u'}
+  form: {form: I, vowels: {past: a, present: u}}
 - id: lexeme:فعل.past-e.present-a
   gloss: {en: 'Form I vowels: past e, present a'}
   form: {form: I, vowels: {past: e, present: a}}

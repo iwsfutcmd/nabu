@@ -16,7 +16,35 @@ exemplars: cldr:el
 exemplarsExtra: ["\u00b7", "\u2019", "ὀ", "ὁ", "ὅ", "ὡ", "ᾳ", "ᾷ", "ῃ", "ῇ", "ῲ", "ῴ", "ῷ", "ῳ", "ὠ", "ᾠ", "ᾤ", "ῄ"]
 segmentation: { content: hand-pinned, runtime: grapheme }
 # How the gate builder writes a line: lower case as editions print it, a capital only for a name (REVIEW).
-writing: { capitalise: false, punctuation: [{ marks: "?", write: ";" }] }
+writing:
+  capitalise: false
+  punctuation: [{ marks: "?", write: ";" }]
+  # REVIEW: which of the spelling's `beside` variations (below) a word takes beside its neighbours, as editions print
+  # Attic (CGCG 24.33-24.39, 1.39, 1.42): patterns read the words decomposed (a breathing or an accent apart).
+  #  - grave: a final acute before another word, not an enclitic and with no mark between (24.2).
+  #  - enclitic: a word with an acute on its third syllable from the end, or a circumflex on its second, takes a second
+  #    acute before an enclitic (24.38).
+  #  - accented: a proclitic or an enclitic takes its acute before an enclitic (εἴ τις, ἐστί τις: 24.37); an enclitic
+  #    first in its clause, or after a word with an acute on its second syllable from the end (λόγου ἐστίν, 24.38:
+  #    every enclitic the course writes with the notation's grave has two syllables); a proclitic at a pause (οὔ).
+  #  - esti: ἔστι(ν) first in its clause, or after οὐ(κ), μή, καί, ἀλλά, εἰ (24.34 n.1), no enclitic then
+  #    (`orthotone`). Entries stated first win where two take variations of one place (ἔστι over ἐστί, οὐκ over οὔ).
+  #  - ouk, oukh: οὐκ before a smooth breathing, οὐχ before a rough one; ek: ἐξ before a vowel (1.42).
+  #  - nu: the movable ν left out before a consonant (1.39); written before a vowel and at a pause.
+  # Elision is left as the course writes it: the builder never elides.
+  beside:
+    - { take: esti, orthotone: true, previous: { word: false } }
+    - { take: esti, orthotone: true, previous: { matches: "^(ου\u0313|μη\u0301|και\u0301|α\u0313λλα\u0301|ει\u0313)$" } }
+    - { take: ouk, next: { matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0313" } }
+    - { take: oukh, next: { matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0314" } }
+    - { take: ek, next: { matches: "^[αεηιουωΑΕΗΙΟΥΩ]" } }
+    - { take: grave, next: { word: true, enclitic: false }, matches: "^(?!τι\u0301ς?$)" }
+    - { take: enclitic, next: { enclitic: true } }
+    - { take: accented, next: { enclitic: true } }
+    - { take: accented, enclitic: true, previous: { word: false } }
+    - { take: accented, enclitic: true, previous: { matches: "\u0301[^αεηιουω]*[αεηιουω][\u0300-\u036f]*([ιυ][\u0300-\u036f]*)?[^αεηιουω\u0300-\u036f]*$" } }
+    - { take: accented, enclitic: false, next: { word: false } }
+    - { take: nu, next: { word: true, matches: "^[βγδζθκλμνξπρσςτφχψΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ]" } }
 normalize:
   - nfc
   # The elision mark (ἀλλ’, δ’) as editions and keyboards have it: modifier apostrophe, koronis, psili, the
@@ -93,7 +121,7 @@ spell:
     # Words of the course written otherwise before what follows them (CGCG 24.34-24.36): οὐ as οὐκ before a smooth
     # breathing, οὐχ before a rough one; ἐκ as ἐξ before a vowel; ἐστι(ν) as ἔστι(ν) where it begins its clause or
     # means "there is" (24.34 n.1); ἐνταῦθα and ἐνταυθοῖ (thither) are one lexeme of the course (REVIEW: two words).
-    - {find: "^οὒ$", to: "οὒ", alternatives: [{id: ouk, to: "οὐκ", beside: true}, {id: ouk, to: "οὐχ", beside: true}]}
+    - {find: "^οὒ$", to: "οὒ", alternatives: [{id: ouk, to: "οὐκ", beside: true}, {id: oukh, to: "οὐχ", beside: true}]}
     - {find: "^ἐκ$", to: "ἐκ", alternatives: [{id: ek, to: "ἐξ", beside: true}]}
     - {find: "^ἐστῐ̀\\(ν\\)$", to: "ἐστῐ̀(ν)", alternatives: [{id: esti, to: "ἔστῐ(ν)", beside: true}]}
     - {find: "^ἐνταῦθᾰ$", to: "ἐνταῦθᾰ", alternatives: [{id: entauthoi, to: "ἐνταυθοῖ"}]}
@@ -112,6 +140,8 @@ spell:
     - {find: "{V}", after: "(\u0301{M}*{C}*{V}{M}*({V}{M}*)?{C}{C}*({V}{M}*)?|\u0342{M}*{C}*({V}{M}*)?)", before: "{NV}*$", to: "{V}", alternatives: [{id: enclitic, to: "{V}\u0301", beside: true}]}
     # A final acute is written grave before another word (CGCG 24.2).
     - {find: "\u0301", before: "{NV}*$", to: "\u0301", alternatives: [{id: grave, to: "\u0300", beside: true}]}
+    # A σ that ends a word is written ς, wherever the σ came from: an affix's (the aorist's σ) as a stored one.
+    - {find: "σ", at: end, to: "ς"}
 input:
   keyboard: cldr-kbd:el
 layout: { vertical: none }
