@@ -196,7 +196,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Placement (ADR 0039, 0077, 0108, 0111, 0180) says what it does before and what it placed after; stopped part-way it still
   places what the answers placed (D9). Offered until every node is done; it only adds nodes. A finished placement seeds
   what the placed nodes introduce (`seeded`, `placedParts`). It is adaptive (a block per unit, its probes covering what
-  the unit introduces, gallop then bisect, then node steps); `placement: {production: typed}` types production. The test
+  the unit introduces, gallop then bisect, skipped units confirmed by evidence or a check, then node steps); `placement: {production: typed}` types production. The test
   is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners: its golden pins only
   which bounds each track meets (UPDATE_GOLDEN=1); NABU_PLACEMENT_REPORT=<file> writes the numbers.
 - e2e sessions: fix the clock (page.clock.setFixedTime), seed history through window.nabu, plan with the solver's

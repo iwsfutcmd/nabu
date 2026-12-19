@@ -65,7 +65,24 @@ Placement places what it has evidence for. Each part below is a mechanism read o
 
    Measured before #281, a guesser passed a block of fa or yue 7.6% of the time, of jv 2.9%. After #281 the most is
    2.9% (jv), and under 1% elsewhere. The simulation pins it under 5% for every track.
-4. **The search places only what it saw (#278).** _To be written with #278._
+4. **The search places only what it saw (#278).** ADR 0077's search takes every unit before the last one passed on
+   trust, which holds only where a path gets harder in order. A closed phase does not: knowing the numerals says
+   nothing of the possessive clitics two units before. So once the search ends, each unit it skipped is confirmed,
+   first to last (`runTest`; a block's `covers`, the test's `check` and `evidenced`):
+   - by evidence, where right answers so far (the search's, and the checks' before it) wrote at least half of what
+     the unit introduces (`EVIDENCED`); or
+   - by a check: its block's first two probes (`CHECK`; a production probe, then a recognition one), both right.
+
+   The first unit failing its check is the first not passed, and the node steps run in it. Stopped while confirming,
+   the test places only the units confirmed (D9). The order of a path is read from the data, not from its kind: a
+   main track whose later sentences write earlier units' words is confirmed by evidence; a closed phase is checked.
+   A test without `covers` or `check` searches as before.
+
+   Measured: a learner with holes (85% of parts known) places out of a whole track in 0% of runs on every track (up
+   to 2% before); the share of placed parts some question wrote rose from 0.20–0.50 to 0.31–0.66, at least half on
+   11 tracks of 29. The cost is questions: a perfect run now asks 48–96 (36–48 before), about two more for each unit
+   the search skips. Fewer checks (one probe, or checking only where the next unit's sentences write little of the
+   unit) are the owner's call.
 5. **Seeding follows evidence (#282).** _To be written with #282._
 
 ## Consequences
