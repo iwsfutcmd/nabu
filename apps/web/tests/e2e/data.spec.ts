@@ -171,9 +171,16 @@ test("the lexicon is filtered by what each lexeme is, on top of the search, each
   const found = browser.locator("[data-data-found]");
   const filters = browser.locator("[data-lexicon-filters]");
   await expect(found).toHaveAttribute("data-data-found", String(lexicon.lexemes.length));
+  // The lexicon's files have arrived: apc's bundle alone lists as many lexemes, so the count does not
+  // say so, and their section then opens above the filters, moving the Filter button under a click
+  // already aimed at it (#257).
+  await expect(browser.locator("[data-lexicon-file]")).toBeVisible();
   // Closed until opened; then every facet the lexicon has, each value with what choosing it shows.
   await expect(filters.locator("[data-facet]").first()).toBeHidden();
-  await filters.locator("[data-action=lexicon-filter]").click();
+  const toggle = filters.locator("[data-action=lexicon-filter]");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(filters.locator("[data-facet]").first()).toBeVisible();
   const chip = (facet: string, value: string) => filters.locator(`[data-facet=${facet}] [data-facet-value="${value}"]`);
   await expect(chip("kind", "bound")).toHaveAttribute("data-count", String(countOf({}, "kind", "bound")));
