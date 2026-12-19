@@ -6,7 +6,8 @@
  *   recognition, chosen to cover what the unit introduces (#279, ADR 0180): each probe the one deciding
  *   most of the unit's parts no probe has decided yet (`decidedParts`, #280), closed-class lexemes
  *   counting double: fill-ins, typed gaps and tiles with rival forms of the answer's words. At least four probes, more (up to eight) while some part is left uncovered and a
- *   sentence credits it. A block is passed with three quarters right the first time.
+ *   sentence credits it. A block is passed with three quarters right the first time, or more where a guesser would get
+ *   three quarters right one time in twenty (`needOf`, #281), and with one of its production probes right.
  * - **The search** (lesson/adaptive.ts): units 1, 2, 4, 8, 16, … until one is not passed, then
  *   bisection between the last passed and the first not passed. Every unit up to the last one
  *   passed counts as known: its lessons and its story.
@@ -40,8 +41,39 @@ export const BLOCK_SIZE = 4;
 export const BLOCK_MAX = 8;
 export const PASS_SHARE = 0.75;
 
+/** A block a learner who knows nothing would pass by guessing at most this often (ADR 0180 #281). */
+export const GUESS_PASS = 0.05;
+
 /** Sentences a slot weighs, best first, before it settles on a probe. */
 const SCAN = 4;
+
+/** k-permutations of n: the orders an answer of k tiles could be built in from n. */
+const orders = (n: number, k: number): number => Array.from({ length: k }, (_, i) => n - i).reduce((a, b) => a * b, 1);
+
+/** The chance of getting a probe right knowing nothing of it: a choice one in its options, tiles one in their orders, typing none. */
+export const chanceOf = (ex: Exercise): number => {
+  if ("tiles" in ex) return 1 / orders(ex.tiles.length, ex.solution.length);
+  if ("options" in ex && ex.options.length > 0) return 1 / ex.options.length;
+  return 0;
+};
+
+/**
+ * The right answers a block of these probes needs (ADR 0180 #281): the `share` of them, or more while a learner who
+ * knows nothing, guessing each at its chance (`chanceOf`), would get that many right `GUESS_PASS` of the time or more.
+ */
+export const needOf = (probes: readonly Exercise[], share: number): number => {
+  const n = probes.length;
+  // dist[r]: the chance a guesser gets exactly r right (Poisson binomial).
+  let dist = [1];
+  for (const ex of probes) {
+    const p = chanceOf(ex);
+    dist = Array.from({ length: dist.length + 1 }, (_, r) => (dist[r] ?? 0) * (1 - p) + (dist[r - 1] ?? 0) * p);
+  }
+  let need = Math.min(n, Math.max(1, Math.ceil(share * n - 1e-9)));
+  const atLeast = (r: number): number => dist.slice(r).reduce((a, b) => a + b, 0);
+  while (need < n && atLeast(need) >= GUESS_PASS) need++;
+  return need;
+};
 
 const wordsOf = (t: TaggedText | undefined): readonly Token[] => (t?.tokens ?? []).filter((k) => k.kind === "lexical");
 
@@ -182,7 +214,11 @@ export const placementTest = (course: CourseView, seed: number, exclude: Readonl
     });
     // A unit passed places out of its whole path: its lessons and its story, so the next unit opens.
     const places = pathNodes(course).filter((p) => p.unit.id === unit).map((p) => p.node.id);
-    if (exercises.length > 0) blocks.push({ id: unit, exercises, places, steps });
+    // Enough right that guessing seldom gets there, and one production probe right: a block of choices alone is not
+    // passed by ruling options out (ADR 0180 #281).
+    const need = needOf(exercises, PASS_SHARE);
+    const productions = exercises.filter((ex) => produce.includes(ex.template)).map((ex) => ex.id);
+    if (exercises.length > 0) blocks.push({ id: unit, exercises, places, steps, need, produce: productions });
   }
   return { test: { blocks, pass: PASS_SHARE } };
 };

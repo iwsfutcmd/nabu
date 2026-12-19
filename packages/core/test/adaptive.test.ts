@@ -65,6 +65,22 @@ describe("adaptive tests (ADR 0077)", () => {
     expect(take(test, (id) => id !== "u0.e1").placed).toEqual(["u0.n0", "u0.n1", "u0.n2"]);
   });
 
+  it("needs a block's own `need` right and one of its production probes (ADR 0180 #281)", () => {
+    const base = blocks(1).blocks[0] as TestBlock;
+    const strict: AdaptiveTest = { pass: 0.75, blocks: [{ ...base, need: 4, produce: ["u0.e0", "u0.e3"] }] };
+    // Three of four is no longer enough.
+    expect(take(strict, (id) => id.includes(".e") && id !== "u0.e2").placed).toEqual([]);
+    // Every choice right but no production probe: not passed, and decided once both production probes are missed.
+    const loose: AdaptiveTest = { pass: 0.5, blocks: [{ ...base, need: 2, produce: ["u0.e0", "u0.e3"] }] };
+    const choices = take(loose, (id) => id === "u0.e1" || id === "u0.e2");
+    expect(choices.placed).toEqual([]);
+    expect(choices.asked.filter((id) => id.includes(".e"))).toEqual(["u0.e0", "u0.e1", "u0.e2", "u0.e3"]);
+    // Enough right before any production probe is right: only the production probes left are asked.
+    const late = take(loose, (id) => id !== "u0.e0");
+    expect(late.asked.filter((id) => id.includes(".e"))).toEqual(["u0.e0", "u0.e1", "u0.e2", "u0.e3"]);
+    expect(late.placed).toEqual(base.places);
+  });
+
   it("steps through the first block not passed until a step is missed, reusing a block's answer", () => {
     const test = blocks(3);
     const { placed } = take(test, (id) => blockOf(id) === 0 || id === "u1.s0" || id === "u1.s1");
