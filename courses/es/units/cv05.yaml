@@ -28,6 +28,9 @@ nodes:
   - lexeme:fin-de-semana
   - lexeme:visitar
   - lexeme:leer
+  - lexeme:ducharse
+  - lexeme:pensar
+  - lexeme:secar
 - id: es.cv05.story
   kind: story
 sentences:
@@ -329,6 +332,63 @@ sentences:
     en: We (didn't|did not) believe it.
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv05.22
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Nosotros pensamos ir a la playa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pensamos, lexemes: [{lexeme: pensar, surface: pens, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: ir, lexemes: [
+            {lexeme: ir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa,
+              base: true}, {lexeme: sg}]}]
+      reverse: '[(Nosotros|Nosotras)] pensamos ir a la playa'
+  translations:
+    en: We're thinking of going to the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.23
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Ella seca la ropa.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: seca, lexemes: [{lexeme: secar, surface: sec, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}]
+      reverse: '[Ella] (seca|está secando) la ropa'
+  translations:
+    en: She (dries|is drying) the clothes.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.24
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Ella va a ducharse.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: ducharse, lexemes: [{lexeme: ducharse,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        [Ella] va a (ducharse|bañarse)
+        [Ella] se va a (duchar|bañar)
+  translations:
+    en: She's going to (take a shower|shower).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.25
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Él no quiere ducharse.
+      tokens: [{surface: Él, lexeme: él}, {surface: 'no', lexeme: 'no'}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ducharse, lexemes: [{lexeme: ducharse,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        [Él] no quiere (ducharse|bañarse)
+        [Él] no se quiere (duchar|bañar)
+  translations:
+    en: He doesn't want to (take a shower|shower).
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.cv05

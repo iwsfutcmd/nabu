@@ -24,7 +24,13 @@ nodes:
   - lexeme:foto
 - id: es.cv08.back
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:deshacer
+  - lexeme:traducir
+  - lexeme:enviar
+  - lexeme:criar
+  - lexeme:escoger
+  - lexeme:conocer
 - id: es.cv08.story
   kind: story
 sentences:
@@ -245,6 +251,203 @@ sentences:
     en: The (planes|airplanes) (arrive|are arriving) late.
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv08.16
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Voy a deshacer la maleta.
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: deshacer, lexemes: [{lexeme: deshacer, base: true}, {lexeme: inf}]},
+        {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] voy a deshacer (la|mi) maleta'
+  translations:
+    en: I'm going to unpack (the|my) suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.17
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Ella deshizo la maleta.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: deshizo, lexemes: [{lexeme: deshacer, surface: deshiz, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: '[Ella] deshizo (la|su) maleta'
+  translations:
+    en: She unpacked (the|her) suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.18
+  node: es.cv08.back
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Haz la maleta.
+      tokens: [{surface: Haz, lexemes: [{lexeme: hacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [
+            {lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: Haz (la|tu) maleta
+  translations:
+    en: Pack (the|your) suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.19
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Lili traduce para su abuela.
+      tokens: [{surface: Lili, lexeme: lili}, {surface: traduce, lexemes: [{lexeme: traducir, surface: traduc, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: para, lexeme: para}, {
+          surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Lili traduce para su abuela
+  translations:
+    en: Lili translates for her grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.20
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Yo traduje para mi abuelo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: traduje, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: para, lexeme: para}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] traduje para mi abuelo'
+  translations:
+    en: I translated for my grandfather.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.21
+  node: es.cv08.back
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Te envío una foto.
+      tokens: [{surface: Te, lexeme: te}, {surface: envío, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: una, lexemes: [{lexeme: un, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Yo] te (envío|mando) una foto
+        [Yo] te estoy (enviando|mandando) una foto
+  translations:
+    en: I'm sending you a (photo|picture).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.22
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Ella envía fotos del viaje.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: envía, lexemes: [{lexeme: enviar, surface: enví, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: fotos, lexemes: [{lexeme: foto,
+              base: true}, {lexeme: pl}]}, {surface: del, lexeme: del}, {surface: viaje, lexemes: [{lexeme: viaje, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Ella] (envía|manda) fotos del viaje
+        [Ella] está (enviando|mandando) fotos del viaje
+  translations:
+    en: She (sends|is sending) (photos|pictures) of the trip.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.23
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Criar niños cuesta mucho.
+      tokens: [{surface: Criar, lexemes: [{lexeme: criar, base: true}, {lexeme: inf}]}, {surface: niños, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: cuesta, lexemes: [
+            {lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: Criar (niños|a los niños|hijos) cuesta mucho
+  translations:
+    en: (Raising|Bringing up) (children|kids) costs a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.24
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Mis abuelos criaron a mi papi.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}, {surface: criaron, lexemes: [
+            {lexeme: criar, surface: cri, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}]
+      reverse: Mis abuelos criaron a mi papi
+  translations:
+    en: My grandparents (raised|brought up) my (dad|father).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.25
+  node: es.cv08.back
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: ¿Qué foto escoges?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: foto, lexemes: [{lexeme: foto, base: true}, {lexeme: sg}]}, {surface: escoges, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: es}]}]
+      reverse: (Qué|Cuál) foto [tú] escoges
+  translations:
+    en: Which (photo|picture) (do you choose|are you choosing|do you pick|are you picking)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.26
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Ella escogió una maleta roja.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: escogió, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: una, lexemes: [{lexeme: un,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}, {surface: roja, lexemes: [{lexeme: rojo, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}]
+      reverse: '[Ella] escogió una maleta roja'
+  translations:
+    en: She (chose|picked) a red suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.27
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Ayer yo vi el mar.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: vi, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true}, {lexeme: sg}]}]
+      reverse: '[Ayer] [yo] vi el mar [ayer]'
+  translations:
+    en: Yesterday I saw the sea.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.28
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Ella vio el avión.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vio, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: avión, lexemes: [{lexeme: avión, base: true}, {lexeme: sg}]}]
+      reverse: '[Ella] vio el avión'
+  translations:
+    en: She saw the (plane|airplane).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv08.29
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Yo conozco a tu abuela.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: conozco, lexemes: [{lexeme: conocer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: tu, lexemes: [{lexeme: tu, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] conozco a tu abuela'
+  translations:
+    en: I know your grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.cv08
