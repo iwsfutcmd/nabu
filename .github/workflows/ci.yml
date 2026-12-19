@@ -140,6 +140,18 @@ jobs:
         working-directory: pipeline
       - name: Generated code is up to date (schemas → TS + Pydantic, CSS module types)
         run: pnpm codegen:check
+      # The lint fixtures embed the course lexicons they mutate: a lexicon change leaves them stale, and the
+      # next PR that runs the generator carries the diff (#295).
+      - name: Lint fixtures are as make_lint_fixtures.py writes them
+        working-directory: pipeline
+        run: |
+          uv run --frozen python tests/fixtures/make_lint_fixtures.py
+          changed=$(git status --porcelain -- tests/fixtures/lints)
+          if [ -n "$changed" ]; then
+            printf '%s\n' "$changed"
+            echo "::error::Lint fixtures are stale: run 'cd pipeline && uv run python tests/fixtures/make_lint_fixtures.py' and commit them."
+            exit 1
+          fi
       - name: Lint (ESLint incl. nabu rules, stylelint strict logical properties, ruff)
         run: pnpm lint
       - name: Typecheck (tsc, pyright)

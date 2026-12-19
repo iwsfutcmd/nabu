@@ -495,3 +495,37 @@ sentences:
   provenance:
     author: llm:claude@apc-closed-first-v1
     status: draft
+- id: s.cf02.27
+  node: apc.cf02.here-there
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الدفتر هونيك.
+      tokens: [{surface: الدفتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}, {surface: هونيك, lexeme: honik}]
+      reverse: الدفتر هونيك
+    apc-Latn/arabizi:
+      text: el daftar honik.
+      tokens: [{surface: el, lexeme: el}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: honik, lexeme: honik}]
+      reverse: el daftar honik
+  translations:
+    en: The notebook is there.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cf02.28
+  node: apc.cf02.here-there
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: نور هونيك.
+      tokens: [{surface: نور, lexeme: nour}, {surface: هونيك, lexeme: honik}]
+      reverse: نور هونيك
+    apc-Latn/arabizi:
+      text: Nour honik.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: honik, lexeme: honik}]
+      reverse: Nour honik
+  translations:
+    en: Nour is (there|over there).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft

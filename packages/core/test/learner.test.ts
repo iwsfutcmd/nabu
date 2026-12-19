@@ -20,6 +20,8 @@ import {
   progressResetOf,
   pathNodes,
   pathOf,
+  BLOCK_MAX,
+  PASS_SHARE,
   placementOf,
   ratingOf,
   replay,
@@ -570,15 +572,15 @@ describe("placement (§9.5, ADR 0077)", () => {
   };
   const knowsUnits = (k: number) => (ex: Exercise) => units.indexOf(unitOf.get(ex.item) ?? "") < k;
 
-  it("has a block of at most four probes per unit, production and recognition, without speaking", () => {
+  it("has a block of four to eight probes per unit (ADR 0180), production and recognition, without speaking", () => {
     expect(placement.test.blocks.map((b) => b.id)).toEqual(units);
     for (const b of placement.test.blocks) {
       expect(b.exercises.length).toBeGreaterThan(0);
-      expect(b.exercises.length).toBeLessThanOrEqual(4);
+      expect(b.exercises.length).toBeLessThanOrEqual(BLOCK_MAX);
       expect(b.exercises.every((e) => unitOf.get(e.item) === b.id)).toBe(true);
       // Into the target (tiles or typed) and out of it.
       expect(b.exercises.some((e) => e.template.endsWith("l1-l2") || e.template === "complete-translation")).toBe(true);
-      expect(b.exercises.some((e) => e.template === "choose-translation" || e.template === "translate-tap.l2-l1")).toBe(true);
+      expect(b.exercises.some((e) => e.template === "gap-fill" || e.template === "choose-translation" || e.template === "translate-tap.l2-l1")).toBe(true);
       expect(b.steps.map((s) => s.id)).toEqual(lessonNodes(fa).filter((n) => n.unit.id === b.id).map((n) => n.node.id));
     }
     const all = placement.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)]);
@@ -588,16 +590,20 @@ describe("placement (§9.5, ADR 0077)", () => {
     expect(plan(fa, emptyLearnerState(), { mode: "placement" }, { now, seed: 4 })).toEqual(test);
   });
 
-  it("places a learner after the units they know, asking far fewer questions than it has", () => {
+  it("places a learner after the units they know, asking fewer questions than it has", () => {
     const total = placement.test.blocks.reduce((n, b) => n + b.exercises.length, 0);
     for (let k = 0; k <= units.length; k++) {
       const { placed, asked } = take(knowsUnits(k));
       // A unit passed places out of its lessons and its story.
       expect(placed).toEqual(pathNodes(fa).filter((n) => units.indexOf(n.unit.id) < k).map((n) => n.node.id));
-      expect(asked).toBeLessThan(total / 2);
+      // Units the search skips are checked (ADR 0180 #278): more than half only on a short course.
+      expect(asked).toBeLessThan(0.6 * total);
     }
-    // Two misses fail the first unit, and its first lesson's probe ends the test.
-    expect(take(() => false)).toEqual({ placed: [], asked: 3 });
+    // Misses fail the first unit as soon as its pass is out of reach, and its first lesson's probe ends the test.
+    const first = placement.test.blocks[0]?.exercises.length ?? 0;
+    const fails = first - Math.ceil(PASS_SHARE * first) + 1;
+    expect(take(() => false).placed).toEqual([]);
+    expect(take(() => false).asked).toBeLessThanOrEqual(fails + 1);
   });
 
   it("places inside the first unit not passed, up to the first node missed", () => {

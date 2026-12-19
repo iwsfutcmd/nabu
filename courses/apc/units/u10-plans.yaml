@@ -639,6 +639,74 @@ sentences:
       reverse: (mar7aba|marhaba|mar7ba) (7abibti|habibti|7abibte|7bibti)
   translations:
     en: (Hi|Hello), (my dear|dear|habibti)!
+- id: s.plans.63
+  node: apc.plans.expressions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ممكن السبت.
+      tokens: [{surface: ممكن, lexeme: mumken}, {surface: السبت, lexemes: [{lexeme: el, surface: ال}, {lexeme: sabt, surface: سبت, base: true}, {lexeme: sg}]}]
+      reverse: ممكن السبت
+    apc-Latn/arabizi:
+      text: mumken el sabt.
+      tokens: [{surface: mumken, lexeme: mumken}, {surface: el, lexeme: el}, {surface: sabt, lexemes: [{lexeme: sabt, base: true}, {lexeme: sg}]}]
+      reverse: mumken el sabt
+  translations:
+    en: Maybe (on|) Saturday.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.plans.64
+  node: apc.plans.expressions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ممكن الجمعة.
+      tokens: [{surface: ممكن, lexeme: mumken}, {surface: الجمعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: jem3a, surface: جمعة, base: true}, {lexeme: sg}]}]
+      reverse: ممكن الجمعة
+    apc-Latn/arabizi:
+      text: mumken el jem3a.
+      tokens: [{surface: mumken, lexeme: mumken}, {surface: el, lexeme: el}, {surface: jem3a, lexemes: [{lexeme: jem3a, base: true}, {lexeme: sg}]}]
+      reverse: mumken el jem3a
+  translations:
+    en: Maybe (on|) Friday.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.plans.65
+  node: apc.plans.expressions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: يلّا تا ناكل!
+      tokens: [{surface: يلّا, lexeme: yalla}, {surface: تا, lexeme: ta}, {surface: ناكل, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: akal, base: true}]}]
+      reverse: يلّا تا ناكل
+    apc-Latn/arabizi:
+      text: yalla ta nekol!
+      tokens: [{surface: yalla, lexeme: yalla}, {surface: ta, lexeme: ta}, {surface: nekol, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: akal, base: true}]}]
+      reverse: yalla ta nekol
+  translations:
+    en: Come on, let's eat!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.plans.66
+  node: apc.plans.expressions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: يلّا تا نطلع!
+      tokens: [{surface: يلّا, lexeme: yalla}, {surface: تا, lexeme: ta}, {surface: نطلع, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: tele3, base: true}]}]
+      reverse: يلّا تا نطلع
+    apc-Latn/arabizi:
+      text: yalla ta netla3!
+      tokens: [{surface: yalla, lexeme: yalla}, {surface: ta, lexeme: ta}, {surface: netla3, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: tele3, base: true}]}]
+      reverse: yalla ta netla3
+  translations:
+    en: Come on, let's go out!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.saturday-night
   node: apc.plans.story

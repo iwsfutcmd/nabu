@@ -463,3 +463,19 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf01.26
+  node: es.cf01.not
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos son cubanos.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc},
+            {lexeme: pl}]}]
+      reverse: |-
+        Ellos son cubanos
+        son cubanos
+  translations:
+    en: They('re| are) Cuban.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft

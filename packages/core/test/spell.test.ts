@@ -146,8 +146,9 @@ describe("apc's statements over its lexicon", () => {
  * Then 16 fewer (2026-12-04, f89a9774): the broken plurals are classes and kell sene a rule, so their
  * stored spellings, and those spellings' alternatives, are gone. Then 2 fewer (issue #123): the teens are their unit
  * and -3sh, so they store no form; -3sh and the units' stems before it are not among the stored forms counted here.
+ * Then 7 more (#39): the words apc's gate pools needed (souri, 2asir, m3attal, khalla, ejtime3, bayda).
  */
-const FREE = 347;
+const FREE = 354;
 /**
  * Alternatives that took the article's forms (stated 2026-11-23 as the profile's join, `joins`: the
  * owner's answer to question 6) and grade as the same word, word by word: a statement of sounds compares
@@ -168,7 +169,8 @@ const JOINED = 125;
  * article out or write it neither as the spelling nor as a join takes it (kanoun tteni): compiler-only
  * alternatives, never graded. apc's units 21 to 30 add 14 more: final clusters no line of the profile states yet (mel7,
  * forn, sokhn, nafs, dakhl: each waits until a line for it is proved to merge no two forms), ba3d.some's ba3ed, and
- * 2abelma's cluster inside the word.
+ * 2abelma's cluster inside the word. 2asir (#39) adds 2: its initial ق left out before the consonant that
+ * follows (sir, seer), which the statement's initial ق (before a vowel) does not take.
  */
 const WAITING: Readonly<Record<string, number>> = {
   "article": 4,
@@ -186,5 +188,6 @@ const WAITING: Readonly<Record<string, number>> = {
   "helping-vowel": 22,
   "helping-vowel+o-u": 5,
   "helping-vowel+q-initial": 2,
-  "q-initial": 1,
+  "i-ee+q-initial": 1,
+  "q-initial": 2,
 };

@@ -455,6 +455,65 @@ sentences:
       reverse: ואחבא
   translations:
     en: '[(And|So|Then)] I hid [myself].'
+- id: s.03.39
+  node: hbo.u03.where-are-you
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּקְרְאוּ׃
+      tokens: [{surface: וַיִּקְרְאוּ, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: qara, surface: קְרְא, base: true}, {lexeme: mp.verb, surface: וּ}], readings: {
+            tiberian: wayyiqrəʾû}}]
+      reverse: |-
+        ויקראו
+        הם קראו
+        והם קראו
+  translations:
+    en: And they called.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.03.40
+  node: hbo.u03.where-are-you
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָמַרְתִּי׃
+      tokens: [{surface: אָמַרְתִּי, lexemes: [{lexeme: amar, surface: אָמַרְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: ʾāmártî}}]
+      reverse: אמרתי
+  translations:
+    en: I said.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.03.41
+  node: hbo.u03.where-are-you
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי כִּי טוֹב׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: טוֹב,
+          lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: |-
+        ראיתי כי טוב
+        (אני|אנכי) ראיתי כי טוב
+  translations:
+    en: I saw that it was good.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.03.42
+  node: hbo.u03.where-are-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּרָא אֹתוֹ׃
+      tokens: [{surface: בָּרָא, lexemes: [{lexeme: bara, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bārāʾ}}, {surface: אֹתוֹ, lexemes: [{lexeme: et, surface: אֹת, base: true},
+            {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾōṯô}}]
+      reverse: ברא אתו
+  translations:
+    en: He created him.
+  provenance:
+    author: llm:claude@hbo-second-words-v3
+    status: draft
 stories:
 - id: hbo.story.where-are-you
   node: hbo.u03.story

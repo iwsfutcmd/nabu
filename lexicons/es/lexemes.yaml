@@ -31,23 +31,13 @@ lexemes:
   realises: {Number: Sing, Person: '1'}
   'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Polarity]}
   gloss: {en: 'I (yo): the verb''s ending'}
-  notes: {en: 'Hablo, hablé, hablaré, hablaría: the ending says the tense too.'}
+  notes: {en: 'Hablo, hablé, hablaré: the ending says the tense too. Where I and he or she are said alike (hablaba, hablaría, que hable, hablara) the verb takes sg.verb.'}
   allomorphs:
   - {form: o, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|pres-1sg, rule:es-er|pres-1sg, rule:es-ir|pres-1sg
-  - {form: aba, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-sg
-  - {form: ía, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-sg, rule:es-ir|impf-sg
   - {form: e, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite|1sg
   - {form: é, after: {feats: {Mood: Ind, Tense: Past}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pret-1sg
   - {form: í, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-1sg, rule:es-ir|pret-1sg
   - {form: é, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-1sg, rule:es-er|fut-1sg, rule:es-ir|fut-1sg
-  - {form: ía, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-sg, rule:es-er|cond-sg, rule:es-ir|cond-sg
-  - {form: e, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-sg
-  - {form: a, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-sg, rule:es-ir|subj-sg
-  - {form: iera, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|sg
-  - {form: ara, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-sg
-  - {form: iera, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-sg, rule:es-ir|subj-impf-sg
-  - {form: e, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-neg
-  - {form: a, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-neg, rule:es-ir|imp-neg
   - {none: true, after: {feats: {Mood: Imp}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
   - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:2pl
@@ -131,18 +121,12 @@ lexemes:
   allomorphs:
   - {form: a, after: {feats: {Mood: Ind, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pres-3sg
   - {form: e, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pres-3sg, rule:es-ir|pres-3sg
-  - {form: aba, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-sg
-  - {form: ía, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-sg, rule:es-ir|impf-sg
   - {form: o, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite|3sg
   - {form: ó, after: {feats: {Mood: Ind, Tense: Past}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pret-3sg
   - {form: ió, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-3sg, rule:es-ir|pret-3sg
   - {form: á, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-3sg, rule:es-er|fut-3sg, rule:es-ir|fut-3sg
-  - {form: ía, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-sg, rule:es-er|cond-sg, rule:es-ir|cond-sg
   - {form: e, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-sg
   - {form: a, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-sg, rule:es-ir|subj-sg
-  - {form: iera, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|sg
-  - {form: ara, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-sg
-  - {form: iera, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-sg, rule:es-ir|subj-impf-sg
   - {form: e, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-3sg
   - {form: a, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-3sg, rule:es-ir|imp-3sg
   - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
@@ -740,6 +724,12 @@ lexemes:
   gloss: {en: each; every}
   notes: {en: 'It never changes: cada día, cada semana, cada uno (each one).'}
   form: cada
+- id: lexeme:caer
+  pos: VERB
+  classes: [go]
+  gloss: {en: 'to fall; caer bien, caer mal: to be liked, not to be liked'}
+  notes: {en: 'Caigo, with ig, as traigo: caes, cae. Me cae bien: I like him or her (he or she sits well with me). Caerse is to fall down: se cayó.'}
+  form: caer
 - id: lexeme:caerse
   pos: VERB
   classes: [go]
@@ -1192,6 +1182,12 @@ lexemes:
   gloss: {en: to believe; to think}
   notes: {en: 'Creo que viene, with the indicative, but no creo que venga, with the subjunctive: doubt takes the subjunctive. Heritage speakers often say no creo que viene. Creyó and creyeron are written with y.'}
   form: creer
+- id: lexeme:criar
+  pos: VERB
+  classes: [hiatus]
+  gloss: {en: 'to raise (children, animals); to bring up'}
+  notes: {en: 'Crío, crías, cría: the í is stressed and written with its accent. In the past crie and crio are one syllable, written without an accent since 2010 (many still write crió). Me crie en Hialeah: I grew up in Hialeah. Criar puercos: to raise pigs.'}
+  form: criar
 - id: lexeme:cruel
   pos: ADJ
   gloss: {en: cruel}
@@ -1316,11 +1312,11 @@ lexemes:
   form: danzón
 - id: lexeme:dar
   pos: VERB
+  classes: [oy]
   gloss: {en: to give}
   notes: {en: 'Doy, das, da; di, dio, without accents. Dé, with one, is the subjunctive: que te dé. ¡Dale!: OK, go ahead, let''s go (Cuba and Miami). Dar muela: to talk someone''s ear off.'}
   form: dar
   forms:
-  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres}, form: doy, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past}, form: di, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past}, form: diste, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
   - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past}, form: dio, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
@@ -1400,6 +1396,18 @@ lexemes:
   gloss: {en: from; since}
   notes: {en: 'Desde el balcón se ve el mar: from the balcony you can see the sea. Desde… hasta: from… to. Desde ayer: since yesterday. Desde hace un año: for a year (and still).'}
   form: desde
+- id: lexeme:deshacer
+  pos: VERB
+  classes: [go, strong, short-imperative]
+  gloss: {en: 'to undo; to unpack (a suitcase)'}
+  notes: {en: 'Conjugated as hacer: deshago, deshaces; deshice, deshizo; desharé; deshecho. Deshaz la maleta: unpack your suitcase.'}
+  form: deshacer
+  forms:
+  - {feats: {Mood: Ind, Tense: Past}, stem: deshiz, status: listed, statement: {author: 'llm:claude@es-gates-v1', status: draft}}
+  - {feats: {Mood: Sub, Tense: Imp}, stem: deshiz, status: listed, statement: {author: 'llm:claude@es-gates-v1', status: draft}}
+  - {feats: {Mood: Ind, Tense: Fut}, stem: deshar, status: listed, statement: {author: 'llm:claude@es-gates-v1', status: draft}}
+  - {feats: {Mood: Cnd}, stem: deshar, status: listed, statement: {author: 'llm:claude@es-gates-v1', status: draft}}
+  - {feats: {Tense: Past, VerbForm: Part}, stem: deshech, status: listed, statement: {author: 'llm:claude@es-gates-v1', status: draft}}
 - id: lexeme:después
   pos: ADV
   gloss: {en: after; afterwards; then; later}
@@ -1468,6 +1476,11 @@ lexemes:
   gloss: {en: 'to excuse; disculpe: excuse me, sorry (usted)'}
   notes: {en: 'Disculpe to get someone''s attention or to say sorry; disculpa to a friend. Heritage speakers often say excúseme, after English; Cubans say disculpe, perdone or con permiso.'}
   form: disculpar
+- id: lexeme:distinguir
+  pos: VERB
+  gloss: {en: to tell apart; to make out}
+  notes: {en: 'Before a or o the u goes: distingo, distinga; distingues, distingue keep it. No distingo los colores: I can''t tell the colours apart.'}
+  form: distinguir
 - id: lexeme:doble
   pos: NOUN
   feats: {Gender: Masc}
@@ -1539,6 +1552,11 @@ lexemes:
   gloss: {en: two}
   notes: {en: 'In Cuban speech a final s is often softened or dropped (do'' cafecito''), but it is always written: dos.'}
   form: dos
+- id: lexeme:ducharse
+  pos: VERB
+  gloss: {en: to take a shower}
+  notes: {en: 'Reflexive: me ducho, te duchas, se ducha. Cubans more often say bañarse for a shower; ducharse is understood everywhere.'}
+  form: duchar+se
 - id: lexeme:dudar
   pos: VERB
   gloss: {en: to doubt}
@@ -1686,6 +1704,11 @@ lexemes:
   gloss: {en: to send}
   notes: {en: 'Envío, envías, envía, envían: the í is stressed and written with its accent. Cubans more often say mandar (te mando un mensaje); enviar is the written word.'}
   form: enviar
+- id: lexeme:escoger
+  pos: VERB
+  gloss: {en: to choose; to pick}
+  notes: {en: 'Escojo is spelled with j, as cojo and recojo: escoges, escoge, but escojo, escoja.'}
+  form: escoger
 - id: lexeme:escribir
   pos: VERB
   gloss: {en: to write; to text}
@@ -2150,6 +2173,12 @@ lexemes:
   gloss: {en: language}
   notes: {en: 'Masculine though it ends in -a: el idioma, like el día and el problema. La lengua says the same (and is also the tongue). Languages take no capital: el inglés, el español.'}
   form: idioma
+- id: lexeme:imagen
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: image; picture}
+  notes: {en: 'Feminine: la imagen. No accent in the singular, but the plural has one: imágenes, as exámenes and jóvenes, because the stress stays on the a.'}
+  form: imagen
 - id: lexeme:imp
   realises: {Mood: Imp, VerbForm: Fin}
   'on': {at: after, pos: [VERB, AUX]}
@@ -2578,6 +2607,12 @@ lexemes:
   gloss: {en: chamomile; chamomile tea}
   notes: {en: For the stomach and for sleep. In Spain it is also a dry sherry.}
   form: manzanilla
+- id: lexeme:maní
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: peanut; peanuts}
+  notes: {en: 'Cuba''s word (cacahuate in Mexico, cacahuete in Spain), as in El manisero, the peanut vendor''s song: ¡Maní, maní! Plural maníes (manís is heard too). Write the accent: ma-NÍ.'}
+  form: maní
 - id: lexeme:mar
   pos: NOUN
   feats: {Gender: Masc}
@@ -3963,6 +3998,12 @@ lexemes:
   gloss: {en: 'serious; reliable, responsible'}
   notes: {en: 'Un muchacho serio, una muchacha seria: high praise from a Cuban abuela. Seria (serious) has no accent; sería, with one, is would be (ser).'}
   form: serio
+- id: lexeme:servir
+  pos: VERB
+  classes: [e-i]
+  gloss: {en: 'to serve; to pour (a drink); to be good for'}
+  notes: {en: 'Sirvo, sirves, sirve: the e becomes i, and in the past sirvió, sirvieron. ¿Me sirves un cafecito?: will you pour me a little coffee? No sirve: it''s no good, it doesn''t work.'}
+  form: servir
 - id: lexeme:sesenta
   pos: NUM
   feats: {NumType: Card}
@@ -4097,6 +4138,12 @@ lexemes:
   gloss: {en: son (Cuban music)}
   notes: {en: 'Born in eastern Cuba (el Oriente), the root of salsa: guitar and tres, bongó, maracas, clave and voices. Plural sones. Son is also ser: ellos son, they are.'}
   form: son
+- id: lexeme:sonreír
+  pos: VERB
+  classes: [e-i]
+  gloss: {en: to smile}
+  notes: {en: 'Conjugated as reír: sonrío, sonríes, sonríe; sonrió, sonrieron. Una sonrisa: a smile.'}
+  form: sonreír
 - id: lexeme:soñar
   pos: VERB
   classes: [o-ue]
@@ -4324,6 +4371,15 @@ lexemes:
   gloss: {en: work; job}
   notes: {en: 'En el trabajo: at work. Trabajo is also I work, from trabajar.'}
   form: trabajo
+- id: lexeme:traducir
+  pos: VERB
+  classes: [zco, strong]
+  gloss: {en: to translate}
+  notes: {en: 'Traduzco, with zc, as conozco; the past is traduje, tradujo, tradujeron (never traducí), and so tradujera.'}
+  form: traducir
+  forms:
+  - {feats: {Mood: Ind, Tense: Past}, stem: traduj, status: listed, statement: {author: 'llm:claude@es-gates-v1', status: draft}}
+  - {feats: {Mood: Sub, Tense: Imp}, stem: traduj, status: listed, statement: {author: 'llm:claude@es-gates-v1', status: draft}}
 - id: lexeme:traer
   pos: VERB
   classes: [go, strong]

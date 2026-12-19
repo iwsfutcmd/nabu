@@ -3630,6 +3630,92 @@
       "note": "Both places listed, each against the u statement."
     },
     {
+      "id": "projection/mr/name-free",
+      "op": "sound-compare",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "expected": "अमित",
+        "typed": "अमीत",
+        "forms": [
+          {
+            "pos": "PROPN",
+            "feats": {}
+          }
+        ]
+      },
+      "expected": {
+        "same": true,
+        "free": true,
+        "differs": [
+          {
+            "expected": "ि",
+            "typed": "ी",
+            "rule": "i",
+            "kind": "free",
+            "note": "sound-alike"
+          }
+        ]
+      },
+      "note": "A name's spelling is not fixed by the standard (freeIn: {pos: [PROPN]}): अमीत for अमित is a free variant, no orthographic miss."
+    },
+    {
+      "id": "projection/mr/noun-not-free",
+      "op": "sound-compare",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "expected": "पाणी",
+        "typed": "पाणि",
+        "forms": [
+          {
+            "pos": "NOUN",
+            "feats": {}
+          }
+        ]
+      },
+      "expected": {
+        "same": true,
+        "free": false,
+        "differs": [
+          {
+            "expected": "ी",
+            "typed": "ि",
+            "rule": "i",
+            "kind": "fixed",
+            "note": "sound-alike"
+          }
+        ]
+      },
+      "note": "A common noun's vowel length stays fixed: freeIn names only proper nouns."
+    },
+    {
+      "id": "projection/mr/spellings/name",
+      "op": "sound-spellings",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "text": "अमित",
+        "forms": [
+          {
+            "pos": "PROPN",
+            "feats": {}
+          }
+        ]
+      },
+      "expected": [],
+      "note": "A name has no other spelling to offer: each length is right, so no spelling card asks it."
+    },
+    {
+      "id": "projection/mr/spellings/no-forms",
+      "op": "sound-spellings",
+      "args": {
+        "profile": "mr-Deva/standard",
+        "text": "अमित"
+      },
+      "expected": [
+        "अमीत"
+      ],
+      "note": "Without the word's forms the correspondence is fixed as stated."
+    },
+    {
       "id": "projection/mr/vowel-letter",
       "op": "sound-compare",
       "args": {

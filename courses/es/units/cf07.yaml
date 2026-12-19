@@ -431,3 +431,64 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf07.25
+  node: es.cf07.self-with
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cómo está tu abuelo?
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
+      reverse: Cómo está tu abuelo
+  translations:
+    en: How is your grandfather?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf07.27
+  node: es.cf07.self-with
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros lo vemos.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: lo, lexeme: lo}, {surface: vemos, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: |-
+        Nosotros lo vemos
+        lo vemos
+  translations:
+    en: We (see|can see) (him|it).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf07.28
+  node: es.cf07.self-with
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana nosotros comemos en la casa.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en},
+        {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana nosotros comemos en la casa
+        Mañana comemos en la casa
+  translations:
+    en: Tomorrow we('re eating| are eating| eat) at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf07.29
+  node: es.cf07.self-with
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Quién llama?
+      tokens: [{surface: Quién, lexeme: quién}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Quién llama
+  translations:
+    en: Who('s calling| is calling)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft

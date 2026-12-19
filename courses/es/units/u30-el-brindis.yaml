@@ -414,6 +414,216 @@ sentences:
       reverse: (Felicidades|Muchas felicidades|Feliz cumpleaños) (abuela|abuelita) que (cumplas|cumpla) muchos (más|años más)
   translations:
     en: (Happy birthday|Congratulations), (Grandma|Grandmother|Abuela)! (Many happy returns|Here's to many more|May you have many more)!
+- id: s.u30.37
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo puse la mesa.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: puse, lexemes: [{lexeme: poner, surface: pus, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo puse la mesa
+        Ayer puse la mesa
+  translations:
+    en: Yesterday I set the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.38
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay diez fotos en la mesa.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: diez, lexeme: diez}, {surface: fotos, lexemes: [{lexeme: foto, base: true}, {lexeme: pl}]},
+        {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: Hay diez fotos en la mesa
+  translations:
+    en: There are ten photos on the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.39
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El hombre es fuerte.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hombre, lexemes: [{lexeme: hombre, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: fuerte, lexemes: [{lexeme: fuerte, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: El hombre es fuerte
+  translations:
+    en: The man is strong.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.40
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana yo pondré la mesa.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: yo, lexeme: yo}, {surface: pondré, lexemes: [{lexeme: poner, surface: pondr, base: true}, {lexeme: fut}, {lexeme: 1sg, surface: é}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana yo pondré la mesa
+        Mañana pondré la mesa
+  translations:
+    en: Tomorrow I'll set the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.41
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo pongo el café en la mesa.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pongo, lexemes: [{lexeme: poner, surface: pon, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: go}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem},
+            {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo pongo el café en la mesa
+        pongo el café en la mesa
+  translations:
+    en: I put the coffee on the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.42
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Las mujeres están en la cocina.
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: mujeres, lexemes: [{lexeme: mujer, surface: mujer, base: true}, {lexeme: pl, surface: es}]}, {
+          surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: cocina, lexemes: [{lexeme: cocina, base: true}, {lexeme: sg}]}]
+      reverse: Las mujeres están en la cocina
+  translations:
+    en: The women are in the kitchen.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.43
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo traduzco para mi abuela.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: traduzco, lexemes: [{lexeme: traducir, surface: traduzc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: para, lexeme: para}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo traduzco para mi abuela
+        traduzco para mi abuela
+  translations:
+    en: I translate for my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.44
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá los mangos crezcan.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]},
+        {surface: crezcan, lexemes: [{lexeme: crecer, surface: crezc, base: true}, {lexeme: subj}, {lexeme: 3pl, surface: an}]}]
+      reverse: Ojalá los mangos crezcan
+  translations:
+    en: I hope the mangoes grow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.45
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo trabajo aunque estoy mal.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aunque, lexeme: aunque}, {surface: estoy, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mal, lexeme: mal}]
+      reverse: Yo trabajo aunque estoy mal
+  translations:
+    en: I('m working| am working| work) even though I('m not| am not) well.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.46
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella camina aunque llueve.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: aunque, lexeme: aunque}, {
+          surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Ella camina aunque llueve
+  translations:
+    en: She walks even though it('s raining| is raining| rains).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.47
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nuestra casa es chiquita.
+      tokens: [{surface: Nuestra, lexemes: [{lexeme: nuestro, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{
+              lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: chiquita, lexemes: [{lexeme: chiquito, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Nuestra casa es chiquita
+  translations:
+    en: Our house is (small|little).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.48
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nuestros primos viven lejos.
+      tokens: [{surface: Nuestros, lexemes: [{lexeme: nuestro, surface: Nuestro, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc},
+            {lexeme: pl}]}, {surface: viven, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: lejos, lexeme: lejos}]
+      reverse: Nuestros primos viven lejos
+  translations:
+    en: Our cousins live far (away|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.49
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: A pesar de la hora, ella trabaja.
+      tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hora, lexemes: [{lexeme: hora, base: true},
+            {lexeme: sg}]}, {surface: ella, lexeme: ella}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: |-
+        A pesar de la hora, ella trabaja
+        A pesar de la hora, trabaja
+  translations:
+    en: (In spite of|Despite) the hour, she('s working| is working| works).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u30.50
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: A pesar de la fiesta, nosotros estudiamos.
+      tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true},
+            {lexeme: sg}]}, {surface: nosotros, lexeme: nosotros}, {surface: estudiamos, lexemes: [{lexeme: estudiar, surface: estudi, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}]
+      reverse: |-
+        A pesar de la fiesta, nosotros estudiamos
+        A pesar de la fiesta, estudiamos
+  translations:
+    en: (In spite of|Despite) the party, we('re studying| are studying| study).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u30
   node: es.u30.story

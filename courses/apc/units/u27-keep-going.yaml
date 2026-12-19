@@ -363,6 +363,65 @@ sentences:
     en: |-
       The (shop|store) turned out to be open.
       It turned out the (shop|store) was open.
+- id: s.keep.26
+  node: apc.keep.no-longer
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: ضلي هون!
+      tokens: [{surface: ضلي, lexemes: [{lexeme: dall, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: هون, lexeme: hon}]
+      reverse: ضلي هون
+    apc-Latn/arabizi:
+      text: dalli hon!
+      tokens: [{surface: dalli, lexemes: [{lexeme: dall, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: hon, lexeme: hon}]
+      reverse: dalli hon
+  translations:
+    en: Stay here!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.keep.28
+  node: apc.keep.no-longer
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: ضل معي!
+      tokens: [{surface: ضل, lexemes: [{lexeme: dall, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: معي, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-1sg, surface: ي}]}]
+      reverse: ضل معي
+    apc-Latn/arabizi:
+      text: dall ma3i!
+      tokens: [{surface: dall, lexemes: [{lexeme: dall, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: ma3i, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-1sg, surface: i}]}]
+      reverse: dall ma3i
+  translations:
+    en: Stay with me!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.keep.30
+  node: apc.keep.no-longer
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بعدما خلصنا الغدا، نمنا.
+      tokens: [{surface: بعدما, lexeme: ba3dma}, {surface: خلصنا, lexemes: [{lexeme: khallas, base: true}, {lexeme: perf-1pl}]}, {surface: الغدا, lexemes: [{lexeme: el, surface: ال}, {lexeme: ghada, surface: غدا,
+              base: true}, {lexeme: sg}]}, {surface: نمنا, lexemes: [{lexeme: nem, base: true}, {lexeme: perf-1pl}]}]
+      reverse: بعدما خلصنا الغدا، نمنا
+    apc-Latn/arabizi:
+      text: ba3dma khallasna el ghada, nemna.
+      tokens: [{surface: ba3dma, lexeme: ba3dma}, {surface: khallasna, lexemes: [{lexeme: khallas, base: true}, {lexeme: perf-1pl}]}, {surface: el, lexeme: el}, {surface: ghada, lexemes: [{lexeme: ghada,
+              base: true}, {lexeme: sg}]}, {surface: nemna, lexemes: [{lexeme: nem, base: true}, {lexeme: perf-1pl}]}]
+      reverse: ba3dma khallasna el ghada, nemna
+  translations:
+    en: After we finished (the|) lunch, we (went to sleep|went to bed|slept).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.all-night
   node: apc.keep.story

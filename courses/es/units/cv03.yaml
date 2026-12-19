@@ -35,6 +35,8 @@ nodes:
   - lexeme:ají
   - lexeme:pedir
   - lexeme:traer
+  - lexeme:maní
+  - lexeme:servir
 - id: es.cv03.story
   kind: story
 sentences:
@@ -381,6 +383,1057 @@ sentences:
     en: I('m bringing| am bringing|'ll bring| bring) the coffee.
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv03.24
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: El maní es rico.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: maní, lexemes: [{lexeme: maní, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        El maní es rico
+        Los maníes son ricos
+  translations:
+    en: (The) peanuts are (good|tasty|delicious).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.25
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Yo quiero maní.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: maní, lexemes: [{lexeme: maní, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] quiero maní'
+  translations:
+    en: I want (some) peanuts.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.26
+  node: es.cv03.drink
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: ¿Puedes servir el café?
+      tokens: [{surface: Puedes, lexemes: [{lexeme: poder, surface: Pued, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: es}]}, {surface: servir, lexemes: [{lexeme: servir, base: true}, {lexeme: inf}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '[Tú] puedes servir el café'
+  translations:
+    en: Can you (serve|pour) the coffee?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.27
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Ellos van a servir el congrí.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: a, lexeme: a}, {surface: servir, lexemes: [{lexeme: servir,
+              base: true}, {lexeme: inf}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}]
+      reverse: '[(Ellos|Ellas)] van a servir el congrí'
+  translations:
+    en: They're going to serve the congrí.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.28
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros cocinamos el arroz.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: cocinamos, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: el, lexemes: [
+            {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros cocinamos el arroz
+        cocinamos el arroz
+  translations:
+    en: We cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.29
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana nosotros cocinaremos el arroz.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: cocinaremos, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana nosotros cocinaremos el arroz
+        Mañana cocinaremos el arroz
+  translations:
+    en: We will cook the rice tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.30
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros cocinaríamos el arroz.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: cocinaríamos, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: el, lexemes: [
+            {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros cocinaríamos el arroz
+        cocinaríamos el arroz
+  translations:
+    en: We would cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.31
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo cocino el arroz.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: cocino, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo cocino el arroz
+        cocino el arroz
+  translations:
+    en: I cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.32
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo cociné el arroz.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: cociné, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo cociné el arroz
+        Ayer cociné el arroz
+  translations:
+    en: I cooked the rice yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.33
+  node: es.cv03.drink
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cocina el arroz.
+      tokens: [{surface: Cocina, lexemes: [{lexeme: cocinar, surface: Cocin, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: a}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: Cocina el arroz
+  translations:
+    en: Cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.34
+  node: es.cv03.drink
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Mañana tú cocinarás el arroz.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: tú, lexeme: tú}, {surface: cocinarás, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: fut}, {lexeme: 2sg, surface: ás}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana tú cocinarás el arroz
+        Mañana cocinarás el arroz
+  translations:
+    en: You will cook the rice tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.35
+  node: es.cv03.drink
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Antes tú cocinabas el arroz.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: tú, lexeme: tú}, {surface: cocinabas, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: impf}, {lexeme: 2sg, surface: abas}]}, {
+          surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes tú cocinabas el arroz
+        Antes cocinabas el arroz
+  translations:
+    en: You used to cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.36
+  node: es.cv03.drink
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú cocinas el arroz.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: cocinas, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: as}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú cocinas el arroz
+        cocinas el arroz
+  translations:
+    en: You cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.37
+  node: es.cv03.drink
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ojalá tú cocines el arroz.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: cocines, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj}, {lexeme: 2sg, surface: es}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ojalá tú cocines el arroz
+        Ojalá cocines el arroz
+  translations:
+    en: I hope you cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.38
+  node: es.cv03.drink
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú cocinarías el arroz.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: cocinarías, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú cocinarías el arroz
+        cocinarías el arroz
+  translations:
+    en: You would cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.39
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes ellos cocinaban el arroz.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: cocinaban, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes ellos cocinaban el arroz
+        Antes cocinaban el arroz
+  translations:
+    en: They used to cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.40
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ellos cocinaron el arroz.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: cocinaron, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer ellos cocinaron el arroz
+        Ayer cocinaron el arroz
+  translations:
+    en: They cooked the rice yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.41
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos cocinan el arroz.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: cocinan, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ellos cocinan el arroz
+        cocinan el arroz
+  translations:
+    en: They cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.42
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá ellos cocinen el arroz.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: cocinen, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj}, {lexeme: 3pl, surface: en}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ojalá ellos cocinen el arroz
+        Ojalá cocinen el arroz
+  translations:
+    en: I hope they cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.43
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ellos comieron arroz.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: comieron, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: arroz, lexemes: [{lexeme: arroz,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer ellos comieron arroz
+        Ayer comieron arroz
+  translations:
+    en: They ate rice yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.44
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi tío trajo el arroz.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: trajo, lexemes: [
+            {lexeme: traer, surface: traj, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [
+            {lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: Mi tío trajo el arroz
+  translations:
+    en: My uncle brought the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.45
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana él cocinará el arroz.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: él, lexeme: él}, {surface: cocinará, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: á}]}, {
+          surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana él cocinará el arroz
+        Mañana cocinará el arroz
+  translations:
+    en: He will cook the rice tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.46
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer él cocinó el arroz.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: cocinó, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer él cocinó el arroz
+        Ayer cocinó el arroz
+  translations:
+    en: He cooked the rice yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.47
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá él cocine el arroz.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: cocine, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá él cocine el arroz
+  translations:
+    en: I hope he cooks the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.48
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La cerveza es buena.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cerveza, lexemes: [{lexeme: cerveza, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: buena, lexemes: [{lexeme: bueno, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La cerveza es buena
+  translations:
+    en: The beer is good.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.49
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La yuca es rica.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La yuca es rica
+  translations:
+    en: The cassava is delicious.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.50
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él está cocinando el arroz.
+      tokens: [{surface: Él, lexeme: él}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinando, lexemes: [{lexeme: cocinar, surface: cocin, base: true},
+            {lexeme: ger, surface: ando}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él está cocinando el arroz
+        está cocinando el arroz
+  translations:
+    en: He is cooking the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.51
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Este café es rico.
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Este café es rico
+  translations:
+    en: This coffee is delicious.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.52
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La ropa está tendida.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tendida, lexemes: [{lexeme: tender, surface: tend, base: true}, {lexeme: part, surface: id}, {lexeme: fem, surface: a}, {lexeme: sg}]}]
+      reverse: La ropa está tendida
+  translations:
+    en: The clothes are hung out.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.53
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El pollo está cocinado.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinado, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: part, surface: ad}, {lexeme: masc, surface: o}, {lexeme: sg}]}]
+      reverse: El pollo está cocinado
+  translations:
+    en: The chicken is cooked.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.54
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo he cocinado el arroz.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cocinado, lexemes: [{lexeme: cocinar, surface: cocin, base: true},
+            {lexeme: part, surface: ado}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo he cocinado el arroz
+        he cocinado el arroz
+  translations:
+    en: I have cooked the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.55
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él cocinaría el arroz.
+      tokens: [{surface: Él, lexeme: él}, {surface: cocinaría, lexemes: [{lexeme: cocinar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: Él cocinaría el arroz
+  translations:
+    en: He would cook the rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.56
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los maníes son ricos.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: maníes, lexemes: [{lexeme: maní, surface: maní, base: true}, {lexeme: pl, surface: es}]}, {surface: son,
+          lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: ricos, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: Los maníes son ricos
+  translations:
+    en: The peanuts are delicious.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.57
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él pidió un café.
+      tokens: [{surface: Él, lexeme: él}, {surface: pidió, lexemes: [{lexeme: pedir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él pidió un café
+        pidió un café
+  translations:
+    en: He ordered a coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.58
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella sirvió el congrí.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: sirvió, lexemes: [{lexeme: servir, surface: sirv, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella sirvió el congrí
+        sirvió el congrí
+  translations:
+    en: She served the congrí.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.59
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella sirve el café.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: sirve, lexemes: [{lexeme: servir, surface: sirv, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella sirve el café
+        sirve el café
+  translations:
+    en: She serves the coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.60
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo sirvo el congrí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sirvo, lexemes: [{lexeme: servir, surface: sirv, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo sirvo el congrí
+        sirvo el congrí
+  translations:
+    en: I serve the congrí.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.61
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella sirve el agua.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: sirve, lexemes: [{lexeme: servir, surface: sirv, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella sirve el agua
+        sirve el agua
+  translations:
+    en: She serves the water.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.62
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Cada día yo tomo café.
+      tokens: [{surface: Cada, lexeme: cada}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres},
+            {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Cada día yo tomo café
+        Cada día tomo café
+  translations:
+    en: Every day I drink coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.63
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El plátano cuesta cuatro pesos.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: plátano, lexemes: [{lexeme: plátano, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [
+            {lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cuatro, lexeme: cuatro}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
+      reverse: El plátano cuesta cuatro pesos
+  translations:
+    en: The plantain costs four pesos.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.64
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El mango cuesta dos pesos.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mango, lexemes: [{lexeme: mango, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dos, lexeme: dos}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
+      reverse: El mango cuesta dos pesos
+  translations:
+    en: The mango costs two pesos.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.65
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El arroz está rico.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: El arroz está rico
+  translations:
+    en: The rice is (good|delicious|tasty).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.66
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: A él le gusta cocinar.
+      tokens: [{surface: A, lexeme: a}, {surface: él, lexeme: él}, {surface: le, lexeme: le}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinar,
+          lexemes: [{lexeme: cocinar, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        A él le gusta cocinar
+        A le gusta cocinar
+  translations:
+    en: He likes (to cook|cooking).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.67
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hoy nosotros comemos pollo.
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: pollo, lexemes: [
+            {lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Hoy nosotros comemos pollo
+        Hoy comemos pollo
+  translations:
+    en: Today we('re eating| are eating| eat) chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.68
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella cocina muy mal.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: cocina, lexemes: [{lexeme: cocinar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: mal, lexeme: mal}]
+      reverse: |-
+        Ella cocina muy mal
+        cocina muy mal
+  translations:
+    en: She cooks very (badly|poorly).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.69
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él toma menos café.
+      tokens: [{surface: Él, lexeme: él}, {surface: toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: menos, lexeme: menos}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él toma menos café
+        toma menos café
+  translations:
+    en: He drinks less coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.70
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo mismo cocino.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: mismo, lexemes: [{lexeme: mismo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cocino, lexemes: [{lexeme: cocinar, surface: cocin, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: o}]}]
+      reverse: |-
+        Yo mismo cocino
+        mismo cocino
+  translations:
+    en: I cook (myself|by myself|it myself).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.71
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él come más pollo.
+      tokens: [{surface: Él, lexeme: él}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: pollo, lexemes: [{lexeme: pollo,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él come más pollo
+        come más pollo
+  translations:
+    en: He eats more chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.72
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros no comemos arroz ni pollo.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: 'no', lexeme: 'no'}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: arroz, lexemes: [
+            {lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: ni, lexeme: ni}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros no comemos arroz ni pollo
+        no comemos arroz ni pollo
+  translations:
+    en: We (don't|do not) eat rice or chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.73
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él no come pollo.
+      tokens: [{surface: Él, lexeme: él}, {surface: 'no', lexeme: 'no'}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pollo, lexemes: [{lexeme: pollo,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él no come pollo
+        no come pollo
+  translations:
+    en: He (doesn't|does not) eat chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.74
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros nunca comemos pollo.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nunca, lexeme: nunca}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: pollo, lexemes: [
+            {lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros nunca comemos pollo
+        nunca comemos pollo
+  translations:
+    en: We never eat chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.75
+  node: es.cv03.drink
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú quieres arroz o yuca?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]},
+        {surface: o, lexeme: o}, {surface: yuca, lexemes: [{lexeme: yuca, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú quieres arroz o yuca
+        quieres arroz o yuca
+  translations:
+    en: Do you want rice or (cassava|yuca)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.76
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El pollo cuesta quince dólares.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: quince, lexeme: quince}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: El pollo cuesta quince dólares
+  translations:
+    en: The chicken costs fifteen dollars.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.77
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él no sabe cocinar.
+      tokens: [{surface: Él, lexeme: él}, {surface: 'no', lexeme: 'no'}, {surface: sabe, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinar, lexemes: [{lexeme: cocinar,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Él no sabe cocinar
+        no sabe cocinar
+  translations:
+    en: He (doesn't|does not) know how to cook.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.78
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él siempre toma café.
+      tokens: [{surface: Él, lexeme: él}, {surface: siempre, lexeme: siempre}, {surface: toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él siempre toma café
+        siempre toma café
+  translations:
+    en: He always drinks coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.79
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros comemos pollo sin arroz.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {
+              lexeme: sg}]}, {surface: sin, lexeme: sin}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros comemos pollo sin arroz
+        comemos pollo sin arroz
+  translations:
+    en: We eat chicken without rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.80
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tampoco tomo café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tampoco, lexeme: tampoco}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo tampoco tomo café
+        tampoco tomo café
+  translations:
+    en: I (don't|do not) drink coffee either.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.81
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El café está tan rico.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: El café está tan rico
+  translations:
+    en: The coffee is so (good|tasty|delicious).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.82
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Todos los días yo tomo café.
+      tokens: [{surface: Todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [
+            {lexeme: día, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Todos los días yo tomo café
+        Todos los días tomo café
+  translations:
+    en: Every day I drink coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.83
+  node: es.cv03.drink
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tu abuela cocina muy bien.
+      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocinar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
+      reverse: Tu abuela cocina muy bien
+  translations:
+    en: Your grandmother cooks very well.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.84
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él quiere un mango.
+      tokens: [{surface: Él, lexeme: él}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: mango, lexemes: [{lexeme: mango, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él quiere un mango
+        quiere un mango
+  translations:
+    en: He wants a mango.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.85
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros comemos arroz y pollo.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {
+              lexeme: sg}]}, {surface: y, lexeme: y}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros comemos arroz y pollo
+        comemos arroz y pollo
+  translations:
+    en: We eat rice and chicken.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.86
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Esto es muy rico.
+      tokens: [{surface: Esto, lexemes: [{lexeme: este, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy},
+        {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Esto es muy rico
+  translations:
+    en: This is very (good|tasty|delicious).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.88
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los frijoles ya están cocinados.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true}, {lexeme: pl}]}, {surface: ya, lexeme: ya}, {
+          surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cocinados, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: part, surface: ad},
+            {lexeme: masc, surface: o}, {lexeme: pl, surface: s}]}]
+      reverse: Los frijoles ya están cocinados
+  translations:
+    en: The beans are already cooked.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.89
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La yuca ya está cocinada.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: está,
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinada, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: part, surface: ad}, {lexeme: fem,
+              surface: a}, {lexeme: sg}]}]
+      reverse: La yuca ya está cocinada
+  translations:
+    en: The cassava is already cooked.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.90
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El café ya está servido.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: está,
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: servido, lexemes: [{lexeme: servir, surface: serv, base: true}, {lexeme: part, surface: id}, {lexeme: masc, surface: o},
+            {lexeme: sg}]}]
+      reverse: El café ya está servido
+  translations:
+    en: The coffee is already served.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv03.91
+  node: es.cv03.drink
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El pollo ya está cocinado.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: está,
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cocinado, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: part, surface: ad}, {lexeme: masc,
+              surface: o}, {lexeme: sg}]}]
+      reverse: El pollo ya está cocinado
+  translations:
+    en: The chicken is already cooked.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.cv03

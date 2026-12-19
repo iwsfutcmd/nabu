@@ -225,7 +225,7 @@ rules:
   branches: {i: {en: "ī becomes i (बहीण, बहिणी)"}, u: {en: "ū becomes u"}}
 - id: 'rule:mr-vowels'
   name: {en: "two vowels where a stem meets an ending"}
-  branches: {schwa: {en: "a final a dropped before a vowel (मित्र, मित्राला)"}, aa: {en: "ā and ā are one (जा + आल: जाल)"}, glide: {en: "e or i before ā is y (दे, द्या)"}, w: {en: "u before ā is v (भाऊ, भावाला)"}, vuc: {en: "u between a vowel and a consonant is v (पाऊस, पावसात)"}, participle: {en: "a stem's vowel takes the participle's a (जा, जात)"}, y: {en: "the y of -या written once after y (रुपया, रुपये)"}}
+  branches: {schwa: {en: "a final a dropped before a vowel (मित्र, मित्राला)"}, aa: {en: "ā and ā are one (जा + आल: जाल)"}, glide: {en: "e or i before ā is y (दे, द्या)"}, w: {en: "u before ā is v (भाऊ, भावाला)"}, uv: {en: "a verb's u keeps itself and takes v before ā (धुणे, धुवा)"}, vuc: {en: "u between a vowel and a consonant is v (पाऊस, पावसात)"}, participle: {en: "a stem's vowel takes the participle's a (जा, जात)"}, y: {en: "the y of -या written once after y (रुपया, रुपये)"}}
 - id: 'rule:mr-palatal'
   name: {en: "s becoming श"}
   branches: {s: {en: "before the oblique's -या (पैसा, पैशाला)"}, i: {en: "before -ई (कसा, कशी)"}}
@@ -348,7 +348,9 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:mr-vowels', branch: glide, find: '[ei]+ā', to: '+_yā'}
 # u is v before ā (Dhongade & Wali 2009, pp. 27-28: भाऊ, भावाला; लाडू, लाडवाचा), and so is u between a vowel and a
 # consonant before ā (p. 28: पाऊस, पावसात). words from English keep it (गाऊन).
-- {id: 'rule:mr-vowels', branch: w, find: '[uū]+ā', to: 'v+ā'}
+- {id: 'rule:mr-vowels', branch: w, when: {pos: NOUN}, find: '[uū]+ā', to: 'v+ā'}
+# A verb's stem in u keeps it and takes v before ā (धुणे: धुवा, धुवायला, धुवाल). REVIEW.
+- {id: 'rule:mr-vowels', branch: uv, when: {pos: VERB}, find: 'u+ā', to: 'uv+ā'}
 - {id: 'rule:mr-vowels', branch: vuc, find: '[uū]', after: '{V}', before: '{C}+ā', to: 'v'}
 - {id: 'rule:mr-vowels', branch: participle, find: '{V}+a', to: '{V}+'}
 - {id: 'rule:mr-vowels', branch: y, find: 'y+_y', to: 'y+'}

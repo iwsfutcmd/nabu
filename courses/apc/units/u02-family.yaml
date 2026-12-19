@@ -6,7 +6,7 @@ title:
   en: My family
 cefr: A1
 nodes:
-- {id: apc.fam.this, kind: lesson, introduces: ['lexeme:hayda', 'lexeme:meen', 'lexeme:maya', 'lexeme:hayde']}
+- {id: apc.fam.this, kind: lesson, introduces: ['lexeme:hayda', 'lexeme:meen', 'lexeme:maya', 'lexeme:hayde', 'lexeme:adam']}
 - {id: apc.fam.parents, kind: lesson, introduces: ['lexeme:bayy', 'lexeme:emm']}
 - {id: apc.fam.siblings, kind: lesson, introduces: ['lexeme:khayy', 'lexeme:ekht', 'lexeme:3end', 'lexeme:ma']}
 - {id: apc.fam.his-her, kind: lesson, introduces: ['lexeme:poss-3ms', 'lexeme:poss-3fs', 'lexeme:poss-2fs']}
@@ -671,6 +671,79 @@ sentences:
     en: |-
       Your daughter is (lovely|pretty|cute|sweet|beautiful)!
       Your daughter's (lovely|pretty|cute|sweet|beautiful)!
+- id: s.fam.40
+  node: apc.fam.this
+  forms:
+    apc-Arab/standard:
+      text: هيدا آدم.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: آدم, lexeme: adam}]
+      reverse: هيدا آدم
+    apc-Latn/arabizi:
+      text: hayda Adam.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: Adam, lexeme: adam}]
+      reverse: (hayda|haida) Adam
+  translations:
+    en: This is Adam.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.fam.42
+  node: apc.fam.you-pl
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا حلو.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: أنا حلو
+    apc-Latn/arabizi:
+      text: ana 7elo.
+      tokens: [{surface: ana, lexeme: ana}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: ana 7elo
+  translations:
+    en: I('m| am) (nice|pretty).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.fam.43
+  node: apc.fam.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت حلو؟
+      tokens: [{surface: إنت, lexeme: enta}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: إنت حلو
+    apc-Latn/arabizi:
+      text: enta 7elo?
+      tokens: [{surface: enta, lexeme: enta}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: enta 7elo
+  translations:
+    en: Are you (nice|pretty)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.fam.44
+  node: apc.fam.you-pl
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أنا آدم.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: آدم, lexeme: adam}]
+      reverse: أنا آدم
+    apc-Latn/arabizi:
+      text: ana Adam.
+      tokens: [{surface: ana, lexeme: ana}, {surface: Adam, lexeme: adam}]
+      reverse: ana Adam
+  translations:
+    en: I('m| am) Adam.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.family
   node: apc.fam.story

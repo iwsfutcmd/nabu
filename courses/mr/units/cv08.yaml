@@ -38,7 +38,8 @@ nodes:
   introduces: []
 - id: mr.cv08.because
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:gavayya
 - {id: mr.cv08.story, kind: story}
 sentences:
 - id: s.cv08.1
@@ -545,6 +546,221 @@ sentences:
   translations:
     en: The lamp's (colour|color) is yellow.
   provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.cv08.38
+  node: mr.cv08.because
+  forms:
+    mr-Deva/standard:
+      text: मुले पाण्यात खेळतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: पाण्यात, lexemes: [{lexeme: pani, base: true}, {lexeme: obl.sg},
+            {lexeme: ta}], readings: {marathi-transcription: pāṇyāt}}, {surface: खेळतात, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {
+            marathi-transcription: kheḷtāt}}]
+      reverse: मुले पाण्यात खेळतात.
+  translations:
+    en: (The |)children (play|are playing) in the water.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv08.39
+  node: mr.cv08.because
+  forms:
+    mr-Deva/standard:
+      text: गवय्याचे गाणे चांगले आहे.
+      tokens: [{surface: गवय्याचे, lexemes: [{lexeme: gavayya, base: true}, {lexeme: obl.sg}, {lexeme: ca}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: gavayyāce}}, {surface: गाणे,
+          lexemes: [{lexeme: gane, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāṇe}}, {surface: चांगले, lexemes: [{lexeme: cangla, surface: चांगल, base: true}, {lexeme: dir.sg, surface: े},
+            {lexeme: n}], readings: {marathi-transcription: cāṁgle}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: गवय्याचे गाणे चांगले आहे.
+  translations:
+    en: The singer's song is good.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv08.40
+  node: mr.cv08.because
+  forms:
+    mr-Deva/standard:
+      text: राहुल गवय्याला भेटला.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: गवय्याला, lexemes: [{lexeme: gavayya, base: true}, {lexeme: obl.sg},
+            {lexeme: la}], readings: {marathi-transcription: gavayyālā}}, {surface: भेटला, lexemes: [{lexeme: bhet, surface: भेट, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: ा}, {lexeme: m}],
+          readings: {marathi-transcription: bheṭlā}}]
+      reverse: राहुल गवय्याला भेटला.
+  translations:
+    en: Rahul met the singer.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv08.41
+  node: mr.cv08.because
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: कपडे धुवा.
+      tokens: [{surface: कपडे, lexemes: [{lexeme: kapda, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: kapḍe}}, {surface: धुवा, lexemes: [{lexeme: dhu, surface: धुव, base: true}, {lexeme: imp.pl,
+              surface: ा}], readings: {marathi-transcription: dhuvā}}]
+      reverse: कपडे धुवा.
+  translations:
+    en: (|Please )(Wash|wash) the clothes(|, please).
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv08.102
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: तो दिवा लावेल.
+      tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: दिवा, lexemes: [{lexeme: diva, surface: दिव,
+              base: true}, {lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: divā}}, {surface: लावेल, lexemes: [{lexeme: lav, surface: लावे, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ल}],
+          readings: {marathi-transcription: lāvel}}]
+      reverse: तो दिवा लावेल.
+  translations:
+    en: (He will light (the lamp|a lamp)|He'll light (the lamp|a lamp)).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.136
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल दार धुऊन घरी आला.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: दार, lexemes: [{lexeme: dar, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: dār}}, {surface: धुऊन, lexemes: [{lexeme: dhu, surface: धु, base: true}, {lexeme: cvb, surface: ऊन}], readings: {marathi-transcription: dhuūn}}, {surface: घरी,
+          lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: आला, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
+      reverse: राहुल दार धुऊन घरी आला.
+  translations:
+    en: Rahul washed (the door|a door) and came home.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.139
+  node: mr.cv08.because
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: दिवा लाव.
+      tokens: [{surface: दिवा, lexemes: [{lexeme: diva, surface: दिव, base: true}, {lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: divā}}, {surface: लाव, lexemes: [{lexeme: lav, base: true},
+            {lexeme: imp.sg}], readings: {marathi-transcription: lāv}}]
+      reverse: दिवा लाव.
+  translations:
+    en: Light (the lamp|a lamp).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.208
+  node: mr.cv08.because
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: दिवा लावा.
+      tokens: [{surface: दिवा, lexemes: [{lexeme: diva, surface: दिव, base: true}, {lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: divā}}, {surface: लावा, lexemes: [{lexeme: lav, surface: लाव,
+              base: true}, {lexeme: imp.pl, surface: ा}], readings: {marathi-transcription: lāvā}}]
+      reverse: दिवा लावा.
+  translations:
+    en: (Light (the lamp|a lamp)|Please light (the lamp|a lamp)|Light (the lamp|a lamp), please).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.222
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मुले पांढऱ्या घरांजवळ खेळतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: पांढऱ्या, lexemes: [{lexeme: pandhra, surface: पांढऱ, base: true},
+            {lexeme: obl.pl, surface: ्या}, {lexeme: n}], readings: {marathi-transcription: pāṁḍhryā}}, {surface: घरांजवळ, lexemes: [{lexeme: ghar, base: true}, {lexeme: obl.pl}, {lexeme: javal}], readings: {
+            marathi-transcription: gharāṁjavaḷ}}, {surface: खेळतात, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: kheḷtāt}}]
+      reverse: मुले पांढऱ्या घरांजवळ खेळतात.
+  translations:
+    en: (The children play near the white houses|The children are playing near the white houses).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.361
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मुले हिरव्या घरांजवळ खेळतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: हिरव्या, lexemes: [{lexeme: hirva, surface: हिरव, base: true},
+            {lexeme: obl.pl, surface: ्या}, {lexeme: n}], readings: {marathi-transcription: hirvyā}}, {surface: घरांजवळ, lexemes: [{lexeme: ghar, base: true}, {lexeme: obl.pl}, {lexeme: javal}], readings: {
+            marathi-transcription: gharāṁjavaḷ}}, {surface: खेळतात, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: kheḷtāt}}]
+      reverse: मुले हिरव्या घरांजवळ खेळतात.
+  translations:
+    en: (The children play near the green houses|The children are playing near the green houses).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.378
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: मुले पिवळ्या घरांजवळ खेळतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: पिवळ्या, lexemes: [{lexeme: pivla, surface: पिवळ, base: true},
+            {lexeme: obl.pl, surface: ्या}, {lexeme: n}], readings: {marathi-transcription: pivḷyā}}, {surface: घरांजवळ, lexemes: [{lexeme: ghar, base: true}, {lexeme: obl.pl}, {lexeme: javal}], readings: {
+            marathi-transcription: gharāṁjavaḷ}}, {surface: खेळतात, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: kheḷtāt}}]
+      reverse: मुले पिवळ्या घरांजवळ खेळतात.
+  translations:
+    en: (The children play near the yellow houses|The children are playing near the yellow houses).
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.438
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सीमा आणि प्रिया बागेत खेळतात.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: प्रिया,
+          lexemes: [{lexeme: priya, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: priyā}}, {surface: बागेत, lexemes: [{lexeme: bag, surface: बागे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: bāget}}, {surface: खेळतात, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {
+            marathi-transcription: kheḷtāt}}]
+      reverse: सीमा आणि प्रिया बागेत खेळतात.
+  translations:
+    en: (Seema and Priya play|Seema and Priya are playing) in the garden
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.439
+  node: mr.cv08.because
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: जर तुम्ही आलात तर आम्ही खेळू.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: आलात,
+          lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: 2pl}], readings: {marathi-transcription: ālāt}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: आम्ही,
+          lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: खेळू, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: 1pl, surface: ू}, {
+              lexeme: fut}], readings: {marathi-transcription: kheḷū}}]
+      reverse: |-
+        जर तुम्ही आलात तर आम्ही खेळू.
+        जर तुम्ही आलात तर खेळू.
+        जर आलात तर आम्ही खेळू.
+        जर आलात तर खेळू.
+  translations:
+    en: If you come, (we will|we'll) play
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.440
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आज सण आहे, म्हणून शाळा नाही.
+      tokens: [{surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: सण, lexemes: [{lexeme: san, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: saṇ}}, {surface: आहे,
+          lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: म्हणून, lexeme: mhanun, readings: {marathi-transcription: mhaṇūn}}, {surface: शाळा,
+          lexemes: [{lexeme: shala, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: nāhī}}]
+      reverse: आज सण आहे, म्हणून शाळा नाही.
+  translations:
+    en: Today is a festival, so there is no school
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.441
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: पूजांसाठी मोदक आहेत.
+      tokens: [{surface: पूजांसाठी, lexemes: [{lexeme: puja, base: true}, {lexeme: obl.pl}, {lexeme: sathi}], readings: {marathi-transcription: pūjāṁsāṭhī}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true},
+            {lexeme: dir.pl}], readings: {marathi-transcription: modak}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: पूजांसाठी मोदक आहेत.
+  translations:
+    en: The modaks are for the pujas
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv08.443
+  node: mr.cv08.because
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: बागेत कोण खेळतो?
+      tokens: [{surface: बागेत, lexemes: [{lexeme: bag, surface: बागे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: bāget}}, {surface: कोण, lexemes: [{lexeme: kon,
+              base: true}, {lexeme: dir}], readings: {marathi-transcription: koṇ}}, {surface: खेळतो, lexemes: [{lexeme: khel, surface: खेळ, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: ो},
+            {lexeme: m}], readings: {marathi-transcription: kheḷto}}]
+      reverse: बागेत कोण खेळतो?
+  translations:
+    en: Who (plays|is playing) in the garden?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
 stories:
 - id: mr.story.cv08
   node: mr.cv08.story

@@ -8,8 +8,8 @@ title:
   en: Friends and neighbours
 cefr: A2
 nodes:
-- {id: apc.ppl.he-she, kind: lesson, introduces: ['lexeme:huwwe', 'lexeme:hiyye', 'lexeme:jar', 'lexeme:zalame', 'lexeme:mara']}
-- {id: apc.ppl.live, kind: lesson, introduces: ['lexeme:seken', 'lexeme:bineye', 'lexeme:lebnene', 'lexeme:amerkene']}
+- {id: apc.ppl.he-she, kind: lesson, introduces: ['lexeme:huwwe', 'lexeme:hiyye', 'lexeme:jar', 'lexeme:zalame', 'lexeme:mara', 'lexeme:mjawwaz', 'lexeme:2asir']}
+- {id: apc.ppl.live, kind: lesson, introduces: ['lexeme:seken', 'lexeme:bineye', 'lexeme:lebnene', 'lexeme:amerkene', 'lexeme:souri']}
 - {id: apc.ppl.they, kind: lesson, introduces: ['lexeme:henne', 'lexeme:rfi2']}
 - {id: apc.ppl.their, kind: lesson, introduces: ['lexeme:poss-3pl', 'lexeme:ahl', 'lexeme:jiren']}
 - {id: apc.ppl.they-did, kind: lesson, introduces: ['lexeme:perf-3pl']}
@@ -724,6 +724,619 @@ sentences:
       They visited their (parents|family).
       They went to see their (parents|family).
       They visited their folks.
+- id: s.ppl.44
+  node: apc.ppl.live
+  forms:
+    apc-Arab/standard:
+      text: سكنّا ببيروت.
+      tokens: [{surface: سكنّا, lexemes: [{lexeme: seken, base: true}, {lexeme: perf-1pl}]}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب, n: 2, head: 3, rel: case}, {lexeme: beirut, surface: بيروت,
+              base: true, n: 3}]}]
+      reverse: |-
+        سكنّا ببيروت
+        سكنا ببيروت
+    apc-Latn/arabizi:
+      text: sakanna b Beirut.
+      tokens: [{surface: sakanna, lexemes: [{lexeme: seken, base: true}, {lexeme: perf-1pl}]}, {surface: b, lexeme: b, n: 2, head: 3, rel: case}, {surface: Beirut, lexeme: beirut, n: 3}]
+      reverse: sakanna b Beirut
+  translations:
+    en: We lived in Beirut.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.ppl.45
+  node: apc.ppl.he-she
+  forms:
+    apc-Arab/standard:
+      text: هي مجوّزة.
+      tokens: [{surface: هي, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: هي مجوّزة
+    apc-Latn/arabizi:
+      text: hiyye mjawwze.
+      tokens: [{surface: hiyye, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: mjawwze, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: (hiyye|hiye|hiya) mjawwze
+  translations:
+    en: |-
+      She's married.
+      She is married.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.ppl.46
+  node: apc.ppl.he-she
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي مجوّزة؟
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: إنتي مجوّزة
+    apc-Latn/arabizi:
+      text: enti mjawwze?
+      tokens: [{surface: enti, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: mjawwze, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: (enti|inti) mjawwze
+  translations:
+    en: Are you married?
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.ppl.48
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: اسمهن سامي.
+      tokens: [{surface: اسمهن, lexemes: [{lexeme: esm, surface: اسم, base: true}, {lexeme: sg}, {lexeme: poss-3pl, surface: هن}], vocalized: اِسْمْهُن}, {surface: سامي, lexeme: sami}]
+      reverse: اسمهن سامي
+    apc-Latn/arabizi:
+      text: esmon Sami.
+      tokens: [{surface: esmon, lexemes: [{lexeme: esm, surface: esmo, base: true}, {lexeme: sg}, {lexeme: poss-3pl, surface: n}]}, {surface: Sami, lexeme: sami}]
+      reverse: esmon Sami
+  translations:
+    en: Their name('s| is) Sami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.74
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: خيهن زغير.
+      tokens: [{surface: خيهن, lexemes: [{lexeme: khayy, surface: خي, base: true}, {lexeme: sg}, {lexeme: poss-3pl, surface: هن}], vocalized: خَيّْهُن}, {surface: زغير, lexemes: [{lexeme: zghir, base: true},
+            {lexeme: ms}]}]
+      reverse: خيهن زغير
+    apc-Latn/arabizi:
+      text: khayyon zghir.
+      tokens: [{surface: khayyon, lexemes: [{lexeme: khayy, surface: khayyo, base: true}, {lexeme: sg}, {lexeme: poss-3pl, surface: n}]}, {surface: zghir, lexemes: [{lexeme: zghir, base: true}, {lexeme: ms}]}]
+      reverse: khayyon zghir
+  translations:
+    en: Their brother is (little|young|small).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.86
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: عمتكن حلوة!
+      tokens: [{surface: عمتكن, lexemes: [{lexeme: 3amme, surface: عمت, base: true}, {lexeme: sg}, {lexeme: poss-2pl, surface: كن}], vocalized: عَمِّتْكُن}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true},
+            {lexeme: fs}]}]
+      reverse: عمتكن حلوة
+    apc-Latn/arabizi:
+      text: 3ammetkon 7elwe!
+      tokens: [{surface: 3ammetkon, lexemes: [{lexeme: 3amme, surface: 3ammet, base: true}, {lexeme: sg}, {lexeme: poss-2pl, surface: kon}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: 3ammetkon 7elwe
+  translations:
+    en: Your aunt is (lovely|pretty|cute|sweet|beautiful)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.132
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: سافروا مبارح.
+      tokens: [{surface: سافروا, lexemes: [{lexeme: safar, surface: سافر, base: true}, {lexeme: perf-3pl, surface: وا}], vocalized: سافَروا}, {surface: مبارح, lexeme: mbere7}]
+      reverse: سافروا مبارح
+    apc-Latn/arabizi:
+      text: sefaro mbere7.
+      tokens: [{surface: sefaro, lexemes: [{lexeme: safar, surface: sefaro, base: true}, {lexeme: perf-3pl}]}, {surface: mbere7, lexeme: mbere7}]
+      reverse: sefaro mbere7
+  translations:
+    en: They (travelled|traveled) yesterday.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.135
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هنّ بيحبّوا البحر.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: بيحبّوا, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: 7abb, base: true}, {lexeme: pl.verb}]}, {surface: البحر, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        هنّ بيحبّوا البحر
+        بيحبّوا البحر
+    apc-Latn/arabizi:
+      text: henne by7ebbo el ba7r.
+      tokens: [{surface: henne, lexeme: henne}, {surface: by7ebbo, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: 7abb, base: true}, {lexeme: pl.verb}]}, {surface: el, lexeme: el}, {surface: ba7r,
+          lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        henne by7ebbo el ba7r
+        by7ebbo el ba7r
+  translations:
+    en: They (love|like) the (sea|beach).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.136
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هو آدم.
+      tokens: [{surface: هو, lexeme: huwwe}, {surface: آدم, lexeme: adam}]
+      reverse: هو آدم
+    apc-Latn/arabizi:
+      text: huwwe Adam.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: Adam, lexeme: adam}]
+      reverse: huwwe Adam
+  translations:
+    en: He('s| is) Adam.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.151
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هي رفيقتي.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: رفيقتي, lexemes: [{lexeme: rfi2, surface: رفيقت, base: true}, {lexeme: fs}, {lexeme: poss-1sg, surface: ي}]}]
+      reverse: هي رفيقتي
+    apc-Latn/arabizi:
+      text: hiyye rfi2ti.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: rfi2ti, lexemes: [{lexeme: rfi2, surface: rfi2t, base: true}, {lexeme: fs}, {lexeme: poss-1sg, surface: i}]}]
+      reverse: hiyye rfi2ti
+  translations:
+    en: She('s| is) my friend.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.169
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا ساكنة حدّ المطعم.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: ساكنة, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: حدّ, lexeme: 7add}, {surface: المطعم, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: mat3am, surface: مطعم, base: true}, {lexeme: sg}]}]
+      reverse: أنا ساكنة حدّ المطعم
+    apc-Latn/arabizi:
+      text: ana sekne 7add el mat3am.
+      tokens: [{surface: ana, lexeme: ana}, {surface: sekne, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: 7add, lexeme: 7add}, {surface: el, lexeme: el}, {surface: mat3am,
+          lexemes: [{lexeme: mat3am, base: true}, {lexeme: sg}]}]
+      reverse: ana sekne 7add el mat3am
+  translations:
+    en: I live (next to|by|near) the restaurant.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.170
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا ساكنة حدّ السوق.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: ساكنة, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: حدّ, lexeme: 7add}, {surface: السوق, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: sou2, surface: سوق, base: true}, {lexeme: sg}]}]
+      reverse: أنا ساكنة حدّ السوق
+    apc-Latn/arabizi:
+      text: ana sekne 7add el sou2.
+      tokens: [{surface: ana, lexeme: ana}, {surface: sekne, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: 7add, lexeme: 7add}, {surface: el, lexeme: el}, {surface: sou2,
+          lexemes: [{lexeme: sou2, base: true}, {lexeme: sg}]}]
+      reverse: ana sekne 7add el sou2
+  translations:
+    en: I live (next to|by|near) the market.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.254
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: زرتي أهلهن.
+      tokens: [{surface: زرتي, lexemes: [{lexeme: zar, surface: زر, base: true}, {lexeme: perf-2fs, surface: تي}], vocalized: زِرْتي}, {surface: أهلهن, lexemes: [{lexeme: ahl, surface: أهل, base: true},
+            {lexeme: pl.noun}, {lexeme: poss-3pl, surface: هن}]}]
+      reverse: زرتي أهلهن
+    apc-Latn/arabizi:
+      text: zerti ahlon.
+      tokens: [{surface: zerti, lexemes: [{lexeme: zar, surface: zer, base: true}, {lexeme: perf-2fs, surface: ti}]}, {surface: ahlon, lexemes: [{lexeme: ahl, surface: ahl, base: true}, {lexeme: pl.noun},
+            {lexeme: poss-3pl, surface: 'on'}]}]
+      reverse: zerti ahlon
+  translations:
+    en: You visited their (parents|family).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.256
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: زارت أهلهن.
+      tokens: [{surface: زارت, lexemes: [{lexeme: zar, surface: زار, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: زارِت}, {surface: أهلهن, lexemes: [{lexeme: ahl, surface: أهل, base: true},
+            {lexeme: pl.noun}, {lexeme: poss-3pl, surface: هن}]}]
+      reverse: زارت أهلهن
+    apc-Latn/arabizi:
+      text: zaret ahlon.
+      tokens: [{surface: zaret, lexemes: [{lexeme: zar, surface: zare, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: ahlon, lexemes: [{lexeme: ahl, surface: ahl, base: true}, {lexeme: pl.noun},
+            {lexeme: poss-3pl, surface: 'on'}]}]
+      reverse: zaret ahlon
+  translations:
+    en: She visited their (parents|family).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.257
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: زرنا أهلهن.
+      tokens: [{surface: زرنا, lexemes: [{lexeme: zar, surface: زر, base: true}, {lexeme: perf-1pl, surface: نا}], vocalized: زِرْنا}, {surface: أهلهن, lexemes: [{lexeme: ahl, surface: أهل, base: true},
+            {lexeme: pl.noun}, {lexeme: poss-3pl, surface: هن}]}]
+      reverse: زرنا أهلهن
+    apc-Latn/arabizi:
+      text: zerna ahlon.
+      tokens: [{surface: zerna, lexemes: [{lexeme: zar, surface: zer, base: true}, {lexeme: perf-1pl, surface: na}]}, {surface: ahlon, lexemes: [{lexeme: ahl, surface: ahl, base: true}, {lexeme: pl.noun},
+            {lexeme: poss-3pl, surface: 'on'}]}]
+      reverse: zerna ahlon
+  translations:
+    en: We visited their (parents|family).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.258
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: زرتوا أهلهن.
+      tokens: [{surface: زرتوا, lexemes: [{lexeme: zar, surface: زر, base: true}, {lexeme: perf-2pl, surface: توا}], vocalized: زِرْتوا}, {surface: أهلهن, lexemes: [{lexeme: ahl, surface: أهل, base: true},
+            {lexeme: pl.noun}, {lexeme: poss-3pl, surface: هن}]}]
+      reverse: زرتوا أهلهن
+    apc-Latn/arabizi:
+      text: zerto ahlon.
+      tokens: [{surface: zerto, lexemes: [{lexeme: zar, surface: zer, base: true}, {lexeme: perf-2pl, surface: to}]}, {surface: ahlon, lexemes: [{lexeme: ahl, surface: ahl, base: true}, {lexeme: pl.noun},
+            {lexeme: poss-3pl, surface: 'on'}]}]
+      reverse: zerto ahlon
+  translations:
+    en: You visited their (parents|family).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.266
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: سكنت ببيروت.
+      tokens: [{surface: سكنت, lexemes: [{lexeme: seken, surface: سكن, base: true}, {lexeme: perf-1sg, surface: ت}], vocalized: سَكَنِت}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب}, {lexeme: beirut,
+              surface: بيروت, base: true}]}]
+      reverse: سكنت ببيروت
+    apc-Latn/arabizi:
+      text: sakant b Beirut.
+      tokens: [{surface: sakant, lexemes: [{lexeme: seken, surface: sakan, base: true}, {lexeme: perf-1sg, surface: t}]}, {surface: b, lexeme: b}, {surface: Beirut, lexeme: beirut}]
+      reverse: sakant b Beirut
+  translations:
+    en: I lived in Beirut.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.267
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: سكنت ببيروت.
+      tokens: [{surface: سكنت, lexemes: [{lexeme: seken, surface: سكن, base: true}, {lexeme: perf-2ms, surface: ت}], vocalized: سَكَنِت}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب}, {lexeme: beirut,
+              surface: بيروت, base: true}]}]
+      reverse: سكنت ببيروت
+    apc-Latn/arabizi:
+      text: sakant b Beirut.
+      tokens: [{surface: sakant, lexemes: [{lexeme: seken, surface: sakan, base: true}, {lexeme: perf-2ms, surface: t}]}, {surface: b, lexeme: b}, {surface: Beirut, lexeme: beirut}]
+      reverse: sakant b Beirut
+  translations:
+    en: You lived in Beirut.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.275
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هو مجوز.
+      tokens: [{surface: هو, lexeme: huwwe}, {surface: مجوز, lexemes: [{lexeme: mjawwaz, base: true}, {lexeme: ms}], vocalized: مْجَوَّز}]
+      reverse: هو مجوز
+    apc-Latn/arabizi:
+      text: huwwe mjawwaz.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: mjawwaz, lexemes: [{lexeme: mjawwaz, base: true}, {lexeme: ms}]}]
+      reverse: huwwe mjawwaz
+  translations:
+    en: He is married.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.303
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي رفيقة؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: رفيقة, lexemes: [{lexeme: rfi2, surface: رفيق, base: true}, {lexeme: fs, surface: ة}], vocalized: رْفيقَة}]
+      reverse: إنتي رفيقة
+    apc-Latn/arabizi:
+      text: enti rfi2a?
+      tokens: [{surface: enti, lexeme: enti}, {surface: rfi2a, lexemes: [{lexeme: rfi2, surface: rfi2a, base: true}, {lexeme: fs}]}]
+      reverse: enti rfi2a
+  translations:
+    en: Are you a friend?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.304
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي جارة؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: جارة, lexemes: [{lexeme: jar, surface: جار, base: true}, {lexeme: fs, surface: ة}], vocalized: جارَة}]
+      reverse: إنتي جارة
+    apc-Latn/arabizi:
+      text: enti jara?
+      tokens: [{surface: enti, lexeme: enti}, {surface: jara, lexemes: [{lexeme: jar, surface: jara, base: true}, {lexeme: fs}]}]
+      reverse: enti jara
+  translations:
+    en: Are you a (neighbour|neighbor)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.323
+  node: apc.ppl.they-did
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إنتو أميركانيين؟
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: أميركانيين, lexemes: [{lexeme: amerkene, surface: أميركاني, base: true}, {lexeme: pl, surface: ين}], vocalized: أَميرْكانِيّين}]
+      reverse: إنتو أميركانيين
+    apc-Latn/arabizi:
+      text: ento amerkeniyyin?
+      tokens: [{surface: ento, lexeme: ento}, {surface: amerkeniyyin, lexemes: [{lexeme: amerkene, surface: amerkeniyy, base: true}, {lexeme: pl, surface: in}]}]
+      reverse: ento amerkeniyyin
+  translations:
+    en: Are you American?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.324
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: نحنا أميركانيين.
+      tokens: [{surface: نحنا, lexeme: nehna}, {surface: أميركانيين, lexemes: [{lexeme: amerkene, surface: أميركاني, base: true}, {lexeme: pl, surface: ين}], vocalized: أَميرْكانِيّين}]
+      reverse: نحنا أميركانيين
+    apc-Latn/arabizi:
+      text: ne7na amerkeniyyin.
+      tokens: [{surface: ne7na, lexeme: nehna}, {surface: amerkeniyyin, lexemes: [{lexeme: amerkene, surface: amerkeniyy, base: true}, {lexeme: pl, surface: in}]}]
+      reverse: ne7na amerkeniyyin
+  translations:
+    en: We('re| are) American.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.325
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هي مشغولة.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: مشغولة, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: fs}]}]
+      reverse: هي مشغولة
+    apc-Latn/arabizi:
+      text: hiyye mashghoule.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: mashghoule, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: fs}]}]
+      reverse: hiyye mashghoule
+  translations:
+    en: She('s| is) busy.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.326
+  node: apc.ppl.live
+  forms:
+    apc-Arab/standard:
+      text: سامي سوري.
+      tokens: [{surface: سامي, lexeme: sami}, {surface: سوري, lexemes: [{lexeme: souri, base: true}, {lexeme: ms}]}]
+      reverse: سامي سوري
+    apc-Latn/arabizi:
+      text: Sami suri.
+      tokens: [{surface: Sami, lexeme: sami}, {surface: suri, lexemes: [{lexeme: souri, base: true}, {lexeme: ms}]}]
+      reverse: Sami suri
+  translations:
+    en: Sami is Syrian.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.ppl.327
+  node: apc.ppl.live
+  forms:
+    apc-Arab/standard:
+      text: هو سوري؟
+      tokens: [{surface: هو, lexeme: huwwe}, {surface: سوري, lexemes: [{lexeme: souri, base: true}, {lexeme: ms}]}]
+      reverse: هو سوري
+    apc-Latn/arabizi:
+      text: huwwe suri?
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: suri, lexemes: [{lexeme: souri, base: true}, {lexeme: ms}]}]
+      reverse: huwwe suri
+  translations:
+    en: Is he Syrian?
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.ppl.328
+  node: apc.ppl.he-she
+  forms:
+    apc-Arab/standard:
+      text: هو قصير.
+      tokens: [{surface: هو, lexeme: huwwe}, {surface: قصير, lexemes: [{lexeme: 2asir, base: true}, {lexeme: ms}], vocalized: قْصير}]
+      reverse: هو قصير
+    apc-Latn/arabizi:
+      text: huwwe 2sir.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: 2sir, lexemes: [{lexeme: 2asir, base: true}, {lexeme: ms}]}]
+      reverse: huwwe 2sir
+  translations:
+    en: He('s| is) short.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.ppl.329
+  node: apc.ppl.he-she
+  forms:
+    apc-Arab/standard:
+      text: سامي قصير.
+      tokens: [{surface: سامي, lexeme: sami}, {surface: قصير, lexemes: [{lexeme: 2asir, base: true}, {lexeme: ms}], vocalized: قْصير}]
+      reverse: سامي قصير
+    apc-Latn/arabizi:
+      text: Sami 2sir.
+      tokens: [{surface: Sami, lexeme: sami}, {surface: 2sir, lexemes: [{lexeme: 2asir, base: true}, {lexeme: ms}]}]
+      reverse: Sami 2sir
+  translations:
+    en: Sami is short.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.ppl.330
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هي سورية.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: سورية, lexemes: [{lexeme: souri, surface: سوري, base: true}, {lexeme: fs, surface: ة}], vocalized: سورِيِّة}]
+      reverse: هي سورية
+    apc-Latn/arabizi:
+      text: hiyye sureyye.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: sureyye, lexemes: [{lexeme: souri, surface: sureyye, base: true}, {lexeme: fs}]}]
+      reverse: hiyye sureyye
+  translations:
+    en: She('s| is) Syrian.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.331
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: مايا سورية؟
+      tokens: [{surface: مايا, lexeme: maya}, {surface: سورية, lexemes: [{lexeme: souri, surface: سوري, base: true}, {lexeme: fs, surface: ة}], vocalized: سورِيِّة}]
+      reverse: مايا سورية
+    apc-Latn/arabizi:
+      text: Maya sureyye?
+      tokens: [{surface: Maya, lexeme: maya}, {surface: sureyye, lexemes: [{lexeme: souri, surface: sureyye, base: true}, {lexeme: fs}]}]
+      reverse: Maya sureyye
+  translations:
+    en: Is Maya Syrian?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.333
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هي قصيرة.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: قصيرة, lexemes: [{lexeme: 2asir, surface: قصير, base: true}, {lexeme: fs, surface: ة}], vocalized: قْصيرِة}]
+      reverse: هي قصيرة
+    apc-Latn/arabizi:
+      text: hiyye 2sire.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: 2sire, lexemes: [{lexeme: 2asir, surface: 2sire, base: true}, {lexeme: fs}]}]
+      reverse: hiyye 2sire
+  translations:
+    en: She('s| is) short.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.334
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: مايا قصيرة.
+      tokens: [{surface: مايا, lexeme: maya}, {surface: قصيرة, lexemes: [{lexeme: 2asir, surface: قصير, base: true}, {lexeme: fs, surface: ة}], vocalized: قْصيرِة}]
+      reverse: مايا قصيرة
+    apc-Latn/arabizi:
+      text: Maya 2sire.
+      tokens: [{surface: Maya, lexeme: maya}, {surface: 2sire, lexemes: [{lexeme: 2asir, surface: 2sire, base: true}, {lexeme: fs}]}]
+      reverse: Maya 2sire
+  translations:
+    en: Maya is short.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.ppl.335
+  node: apc.ppl.they-did
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: إختهن بالبيت.
+      tokens: [{surface: إختهن, lexemes: [{lexeme: ekht, surface: إخت, base: true}, {lexeme: sg}, {lexeme: poss-3pl, surface: هن}], vocalized: إِخْتْهُن}, {surface: بالبيت, lexemes: [{lexeme: b, surface: ب},
+            {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}]
+      reverse: إختهن بالبيت
+    apc-Latn/arabizi:
+      text: ekhton bel bet.
+      tokens: [{surface: ekhton, lexemes: [{lexeme: ekht, surface: ekhto, base: true}, {lexeme: sg}, {lexeme: poss-3pl, surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el,
+              surface: el}]}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}]
+      reverse: ekhton bel bet
+  translations:
+    en: Their sister is (at home|home).
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
 stories:
 - id: apc.story.neighbours
   node: apc.ppl.story

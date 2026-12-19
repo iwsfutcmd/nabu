@@ -295,6 +295,50 @@ sentences:
     en: |-
       I wish we could stay here all year.
       If only we could stay here all year.
+- id: s.mountains.49
+  node: apc.mountains.night
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: يا عسول، إنت مبسوط؟
+      tokens: [{surface: يا, lexeme: ya}, {surface: عسول, lexemes: [{lexeme: 3assoul, base: true}, {lexeme: sg}]}, {surface: إنت, lexeme: enta}, {surface: مبسوط, lexemes: [{lexeme: mabsout, base: true},
+            {lexeme: ms}]}]
+      reverse: يا عسول، إنت مبسوط
+    apc-Latn/arabizi:
+      text: ya 3assul, enta mabsout?
+      tokens: [{surface: ya, lexeme: ya}, {surface: 3assul, lexemes: [{lexeme: 3assoul, base: true}, {lexeme: sg}]}, {surface: enta, lexeme: enta}, {surface: mabsout, lexemes: [{lexeme: mabsout, base: true},
+            {lexeme: ms}]}]
+      reverse: ya 3assul, enta mabsout
+  translations:
+    en: (Sweetheart|Honey|Sweetie), are you happy?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.mountains.50
+  node: apc.mountains.night
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: يا عسول، إنت جوعان؟
+      tokens: [{surface: يا, lexeme: ya}, {surface: عسول, lexemes: [{lexeme: 3assoul, base: true}, {lexeme: sg}]}, {surface: إنت, lexeme: enta}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true},
+            {lexeme: ms}]}]
+      reverse: يا عسول، إنت جوعان
+    apc-Latn/arabizi:
+      text: ya 3assul, enta jou3an?
+      tokens: [{surface: ya, lexeme: ya}, {surface: 3assul, lexemes: [{lexeme: 3assoul, base: true}, {lexeme: sg}]}, {surface: enta, lexeme: enta}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true},
+            {lexeme: ms}]}]
+      reverse: ya 3assul, enta jou3an
+  translations:
+    en: (Sweetheart|Honey|Sweetie), are you hungry?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.mountains
   node: apc.mountains.story

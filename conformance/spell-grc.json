@@ -255,7 +255,7 @@
      {
       "spelling": "οὐχ",
       "by": [
-       "ouk"
+       "oukh"
       ]
      }
     ],
@@ -296,7 +296,7 @@
      {
       "spelling": "οὐχ",
       "by": [
-       "ouk"
+       "oukh"
       ]
      }
     ],
@@ -337,13 +337,13 @@
      {
       "spelling": "οὐχ",
       "by": [
-       "ouk"
+       "oukh"
       ]
      }
     ],
     "expected": "alternative"
    },
-   "note": "Rule 2's alternative ouk: s.01.29 writes οὐχ before a rough breathing."
+   "note": "Rule 2's alternative oukh: s.01.29 writes οὐχ before a rough breathing."
   },
   {
    "id": "spell/grc/rule-03/ek",
@@ -982,6 +982,119 @@
     "expected": null
    },
    "note": "No rule moves an accent: σόφος is neither the spelling of σοφός nor an alternative (null)."
+  },
+  {
+   "id": "spell/grc/scheme-attic/length-kept",
+   "op": "spell",
+   "args": {
+    "scheme": "attic",
+    "form": "ὄνομᾰ",
+    "expected": "ὄνομᾰ\u0301"
+   },
+   "expected": {
+    "spelling": "ὄνομᾰ",
+    "alternatives": [
+     {
+      "spelling": "ὄνομᾰ\u0301",
+      "by": [
+       "enclitic"
+      ]
+     },
+     {
+      "spelling": "ὄνομᾰ\u0300",
+      "by": [
+       "enclitic",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ὄνομ’",
+      "by": [
+       "elision"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "The attic scheme's own `spell` (core-cli `spell` with `scheme`): a reading keeps the form's vowel lengths, the enclitic's second acute after the breve (ὄνομᾰ\u0301 ἐστι, CGCG 24.38)."
+  },
+  {
+   "id": "spell/grc/scheme-attic/length-settled",
+   "op": "spell",
+   "args": {
+    "scheme": "attic",
+    "form": "ᾰ\u0313γορᾱ\u0342ς",
+    "expected": "ᾰ\u0313γορᾶς"
+   },
+   "expected": {
+    "spelling": "ᾰ\u0313γορᾶς",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A length a circumflex settles is not written in the attic reading (ᾶ, never ᾱ\u0342)."
+  },
+  {
+   "id": "spell/grc/scheme-attic/esti",
+   "op": "spell",
+   "args": {
+    "scheme": "attic",
+    "form": "ἐστῐ\u0300(ν)",
+    "expected": "ἔστῐν"
+   },
+   "expected": {
+    "spelling": "ἐστῐν",
+    "alternatives": [
+     {
+      "spelling": "ἐστῐ",
+      "by": [
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστῐ\u0301ν",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "ἐστῐ\u0300ν",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ἐστῐ\u0301",
+      "by": [
+       "accented",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστῐ\u0300",
+      "by": [
+       "accented",
+       "grave",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἔστῐν",
+      "by": [
+       "esti"
+      ]
+     },
+     {
+      "spelling": "ἔστῐ",
+      "by": [
+       "esti",
+       "nu"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "The attic reading takes the polytonic spelling's `beside` variations under the same ids (esti: ἔστῐν), so `writing.beside` chooses both alike."
   }
  ]
 }

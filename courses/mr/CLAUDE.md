@@ -11,7 +11,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   two (mr-f, mr-m: `nabu audio cast --instruct`), cloned for every clip, CC-BY-NC-4.0; clips are made on a GPU
   (Kaggle, or Modal through pipeline/modal/audio.sh when Kaggle's queue stalls), then `nabu audio align`.
 - One orthography, mr-Deva/standard, in Noto Sans Devanagari (@nabu/ui fonts.css). Vowel length is not contrastive
-  (the owner, 2026-12-13): ि/ी and ु/ू are fixed correspondences, the vowel signs read as units of their own
+  (the owner, 2026-12-13): ि/ी and ु/ू are fixed correspondences, free in proper nouns (`freeIn`, 2026-12-19: अमित or
+  अमीत, never a spelling card), the vowel signs read as units of their own
   (`sound.splits`); श/ष are not stated. A transcription (scheme
   `marathi-transcription`, ISO 15919 as said: mulgā, karto) is ruby, never typed or graded; `cd pipeline && uv run nabu
   readings ../courses/mr --scheme marathi-transcription` pins it from each token's form, never by hand.

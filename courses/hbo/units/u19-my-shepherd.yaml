@@ -12,7 +12,7 @@ nodes:
 - {id: hbo.u19.my-shepherd, kind: lesson, introduces: ['lexeme:mizmor', 'lexeme:hasar']}
 - {id: hbo.u19.green-pastures, kind: lesson, introduces: ['lexeme:naah', 'lexeme:deshe', 'lexeme:hirbits', 'lexeme:menuchah', 'lexeme:nihel']}
 - {id: hbo.u19.paths-of-righteousness, kind: lesson, introduces: ['lexeme:shovev', 'lexeme:hinchah', 'lexeme:magal', 'lexeme:tsedeq']}
-- {id: hbo.u19.the-valley, kind: lesson, introduces: ['lexeme:gay', 'lexeme:tsalmawet', 'lexeme:shevet', 'lexeme:mishenet', 'lexeme:nicham']}
+- {id: hbo.u19.the-valley, kind: lesson, introduces: ['lexeme:gay', 'lexeme:tsalmawet', 'lexeme:shevet', 'lexeme:mishenet', 'lexeme:nicham', 'lexeme:par.bull', 'lexeme:behemah']}
 - {id: hbo.u19.story, kind: story}
 sentences:
 - id: s.19.1
@@ -328,6 +328,189 @@ sentences:
     en: |-
       Comfort, comfort my people!
       Comfort my people, comfort them!
+- id: s.19.29
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַשֵּׁבֶט טוֹב מְאֹד׃
+      tokens: [{surface: הַשֵּׁבֶט, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: shevet, surface: שֵּׁבֶט, base: true}, {lexeme: sg}], readings: {tiberian: haššḗḇeṭ}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: מְאֹד, lexeme: meod, readings: {tiberian: məʾōḏ}}]
+      reverse: השבט טוב מאד
+  translations:
+    en: The staff is very good.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.19.30
+  node: hbo.u19.the-valley
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה פַּר׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: פַּר, lexemes: [{lexeme: par.bull, base: true}, {lexeme: sg}], readings: {tiberian: par}}]
+      reverse: זה פר
+  translations:
+    en: This is a bull.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.19.31
+  node: hbo.u19.the-valley
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה בְּהֵמָה׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בְּהֵמָה, lexemes: [{lexeme: behemah, base: true}, {lexeme: sg}], readings: {tiberian: bəhēmâ}}]
+      reverse: הנה בהמה
+  translations:
+    en: Here is an animal.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.19.32
+  node: hbo.u19.the-valley
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה פָּרִים׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: פָּרִים, lexemes: [{lexeme: par.bull, surface: פָּרִ, base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: pārîm}}]
+      reverse: הנה פרים
+  translations:
+    en: Here are bulls.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.19.33
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַפָּר גָּדוֹל׃
+      tokens: [{surface: הַפָּר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: par.bull, surface: פָּר, base: true}, {lexeme: sg}], readings: {tiberian: happār}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        הפר גדול
+        גדול הפר
+  translations:
+    en: The bull is big.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.19.34
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה הַפָּר׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: הַפָּר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: par.bull, surface: פָּר, base: true}, {lexeme: sg}], readings: {tiberian: happār}}]
+      reverse: זה הפר
+  translations:
+    en: This is the bull.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.19.35
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן מַיִם לַפָּר׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: מַיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}],
+          readings: {tiberian: máyim}}, {surface: לַפָּר, lexemes: [{lexeme: le, surface: לַ}, {lexeme: ha}, {lexeme: par.bull, surface: פָּר, base: true}, {lexeme: sg}], readings: {tiberian: lappār}}]
+      reverse: |-
+        נתן מים לפר
+        הוא נתן מים לפר
+  translations:
+    en: He gave water to the bull.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.19.36
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן מַיִם לִבְהֵמָה׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: מַיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}],
+          readings: {tiberian: máyim}}, {surface: לִבְהֵמָה, lexemes: [{lexeme: le, surface: לִ}, {lexeme: behemah, surface: בְהֵמָה, base: true}, {lexeme: sg}], readings: {tiberian: liḇhēmâ}}]
+      reverse: |-
+        נתן מים לבהמה
+        הוא נתן מים לבהמה
+  translations:
+    en: He gave water to an animal.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.19.37
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה בְּהֵמוֹת׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בְּהֵמוֹת, lexemes: [{lexeme: behemah, surface: בְּהֵמ, base: true}, {lexeme: pl, surface: וֹת}], readings: {tiberian: bəhēmôṯ}}]
+      reverse: הנה בהמות
+  translations:
+    en: Here are animals.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.19.38
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֵשׁ בְּהֵמוֹת׃
+      tokens: [{surface: יֵשׁ, lexeme: yesh, readings: {tiberian: yēš}}, {surface: בְּהֵמוֹת, lexemes: [{lexeme: behemah, surface: בְּהֵמ, base: true}, {lexeme: pl, surface: וֹת}], readings: {tiberian: bəhēmôṯ}}]
+      reverse: יש בהמות
+  translations:
+    en: There are animals.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.19.39
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין בְּהֵמוֹת׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: בְּהֵמוֹת, lexemes: [{lexeme: behemah, surface: בְּהֵמ, base: true}, {lexeme: pl, surface: וֹת}], readings: {tiberian: bəhēmôṯ}}]
+      reverse: אין בהמות
+  translations:
+    en: There are no animals.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.19.40
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי בְּהֵמוֹת׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: בְּהֵמוֹת, lexemes: [{lexeme: behemah, surface: בְּהֵמ,
+              base: true}, {lexeme: pl, surface: וֹת}], readings: {tiberian: bəhēmôṯ}}]
+      reverse: |-
+        ראיתי בהמות
+        (אני|אנכי) ראיתי בהמות
+  translations:
+    en: I saw animals.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.19.41
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַתִּי לֶחֶם לִבְהֵמָה׃
+      tokens: [{surface: נָתַתִּי, lexemes: [{lexeme: natan, surface: נָתַ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: nāṯáttî}}, {surface: לֶחֶם, lexemes: [
+            {lexeme: lechem, base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}, {surface: לִבְהֵמָה, lexemes: [{lexeme: le, surface: לִ}, {lexeme: behemah, surface: בְהֵמָה, base: true}, {lexeme: sg}],
+          readings: {tiberian: liḇhēmâ}}]
+      reverse: |-
+        נתתי לחם לבהמה
+        (אני|אנכי) נתתי לחם לבהמה
+  translations:
+    en: I gave bread to an animal.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
 stories:
 - id: hbo.story.my-shepherd
   node: hbo.u19.story

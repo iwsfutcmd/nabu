@@ -513,6 +513,28 @@ sentences:
       reverse: (wa22fo|wa22efo|wa22fu|wa2fo)
   translations:
     en: Stop!
+- id: s.road.40
+  node: apc.road.directions
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بعد الإشارة، لفّي عاليمين.
+      tokens: [{surface: بعد, lexeme: ba3d}, {surface: الإشارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: ishara, surface: إشارة, base: true}, {lexeme: sg}]}, {surface: لفّي, lexemes: [{lexeme: laff,
+              base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: عاليمين, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: yamin, surface: يمين, base: true}, {lexeme: sg}]}]
+      reverse: بعد الإشارة، لفّي عاليمين
+    apc-Latn/arabizi:
+      text: ba3d el ishara, liffi 3al yamin.
+      tokens: [{surface: ba3d, lexeme: ba3d}, {surface: el, lexeme: el}, {surface: ishara, lexemes: [{lexeme: ishara, base: true}, {lexeme: sg}]}, {surface: liffi, lexemes: [{lexeme: laff, base: true},
+            {lexeme: imp}, {lexeme: fs.verb}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: yamin, lexemes: [{lexeme: yamin, base: true}, {lexeme: sg}]}]
+      reverse: ba3d el ishara, liffi 3al yamin
+  translations:
+    en: After the (traffic light|traffic lights|lights), turn right.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.service
   node: apc.road.story

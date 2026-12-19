@@ -3264,6 +3264,55 @@
     }
    ],
    "note": "u05: तू काय काम करतेस? A phrase's token (ADR 0170) is parted as the word of it that spells as written, कर glossed by the phrase (ADR 0164; issue #81)."
+  },
+  {
+   "id": "realise/mr/verb/imp-pl/u-stem",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dhu",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dhuv+ā",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-vowels",
+       "branch": "uv"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:dhu",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Subcat": "Tran",
+      "Mood": "Imp",
+      "Number": "Plur",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "A verb's stem in u keeps it and takes v before -आ: धुणे, धुवा (REVIEW); a noun's u is v (लाडू, लाडवा)."
   }
  ]
 }

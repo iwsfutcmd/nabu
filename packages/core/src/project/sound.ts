@@ -11,6 +11,7 @@
  * correspondence on a tie; where none matches, the letter is itself and says itself.
  */
 import type { OrthographyProfile } from "@nabu/schema";
+import { inForm, type WordForm } from "../match/compare.ts";
 import { err, ok, type Result } from "../result.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { parseExemplarSet } from "../text/unicode-set.ts";
@@ -64,8 +65,15 @@ export interface SoundComparison {
 export interface SpellingProjection {
   readonly from: "spelling";
   readonly read: (word: string) => SoundReading;
-  readonly compare: (expected: string, typed: string) => SoundComparison;
-  readonly spellings: (word: string) => readonly string[];
+  /**
+   * Two spellings by sound. `forms`, the forms the course stands the expected word in: a fixed
+   * correspondence whose `freeIn` every one of them is (a name) is free in it.
+   */
+  readonly compare: (expected: string, typed: string, forms?: readonly WordForm[]) => SoundComparison;
+  /** A word's other spellings of its sound; none by a correspondence free in it (`forms`, as for `compare`). */
+  readonly spellings: (word: string, forms?: readonly WordForm[]) => readonly string[];
+  /** Whether any correspondence is free in some words (`freeIn`): only then do a word's forms matter. */
+  readonly byForm: boolean;
 }
 
 /** A profile whose sound is a token's pinned reading: grading compares readings, not spellings. */
@@ -155,6 +163,12 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
   if (!compiled.ok) errors.push(...compiled.error);
   if (errors.length > 0 || !compiled.ok) return err(errors);
   const rules: readonly Rule[] = compiled.value;
+  const freeIn = new Map(rules.flatMap((r) => (r.kind === "fixed" && r.freeIn !== undefined ? [[r.id, r.freeIn] as const] : [])));
+  /** Whether a fixed correspondence is free in a word standing in these forms: every one is one its `freeIn` names. */
+  const freeFor = (rule: string | undefined, forms: readonly WordForm[] | undefined): boolean => {
+    const condition = rule === undefined ? undefined : freeIn.get(rule);
+    return condition !== undefined && forms !== undefined && forms.length > 0 && forms.every((f) => inForm(f, condition));
+  };
   const fixedBySays = new Map<string, Rule[]>();
   for (const r of rules) if (r.kind === "fixed") fixedBySays.set(r.says, [...(fixedBySays.get(r.says) ?? []), r]);
 
@@ -244,7 +258,7 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
 
   const NOT_SAME: SoundComparison = { same: false, sounds: false, free: false, differs: [] };
 
-  const compare = (expected: string, typed: string): SoundComparison => {
+  const compare = (expected: string, typed: string, forms?: readonly WordForm[]): SoundComparison => {
     const e = readWord(expected);
     const t = readWord(typed);
     const eSaid = e.sites.filter((s) => s.says !== "");
@@ -270,7 +284,7 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
       if (xw !== yw) {
         const rule = x?.rule ?? y?.rule;
         const note = x?.note ?? y?.note;
-        const kind = x?.kind === "free" && y?.kind === "free" ? "free" : "fixed";
+        const kind = (x?.kind === "free" && y?.kind === "free") || freeFor(rule, forms) ? "free" : "fixed";
         differs.push({ expected: xw, typed: yw, ...(rule !== undefined && { rule }), kind, ...(note !== undefined && { note }) });
       }
       if (same && stress !== undefined && (x?.marked ?? false) !== (y?.marked ?? false)) {
@@ -286,7 +300,7 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
     return first === undefined ? text : `${locale === undefined ? first : first.toLocaleUpperCase(locale)}${rest.join("")}`;
   };
 
-  const spellings = memo((word: string): readonly string[] => {
+  const spellingsOf = (word: string, forms: readonly WordForm[] | undefined): readonly string[] => {
     const original = word.normalize("NFC");
     const r = readWord(original);
     const out: string[] = [];
@@ -305,7 +319,7 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
     const consider = (candidate: string): void => {
       if (seen.has(candidate)) return;
       seen.add(candidate);
-      const c = compare(original, candidate);
+      const c = compare(original, candidate, forms);
       if (c.same && !c.free) out.push(candidate);
     };
     for (const site of r.sites) {
@@ -316,7 +330,10 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
       }
     }
     return out;
-  });
+  };
+  const plain = memo((word: string) => spellingsOf(word, undefined));
+  // A word's forms matter only where some correspondence is free by form; then they are not memoized.
+  const spellings = (word: string, forms?: readonly WordForm[]): readonly string[] => (freeIn.size === 0 || forms === undefined ? plain(word) : spellingsOf(word, forms));
 
-  return ok({ from: "spelling", read, compare, spellings });
+  return ok({ from: "spelling", read, compare, spellings, byForm: freeIn.size > 0 });
 };
