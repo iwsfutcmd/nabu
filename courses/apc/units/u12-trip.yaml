@@ -998,6 +998,44 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.trip.366
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: خينا بالضيعة.
+      tokens: [{surface: خينا, lexemes: [{lexeme: khayy, surface: خي, base: true}, {lexeme: sg}, {lexeme: poss-1pl, surface: نا}], vocalized: خَيّنا}, {surface: بالضيعة, lexemes: [{lexeme: b, surface: ب},
+            {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: خينا بالضيعة
+    apc-Latn/arabizi:
+      text: khayyna bel day3a.
+      tokens: [{surface: khayyna, lexemes: [{lexeme: khayy, surface: khayy, base: true}, {lexeme: sg}, {lexeme: poss-1pl, surface: na}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {
+              lexeme: el, surface: el}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: khayyna bel day3a
+  translations:
+    en: Our brother is in the village.
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
+- id: s.trip.367
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بينا بالضيعة.
+      tokens: [{surface: بينا, lexemes: [{lexeme: bayy, surface: بي, base: true}, {lexeme: sg}, {lexeme: poss-1pl, surface: نا}], vocalized: بَيّنا}, {surface: بالضيعة, lexemes: [{lexeme: b, surface: ب},
+            {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: بينا بالضيعة
+    apc-Latn/arabizi:
+      text: bayyna bel day3a.
+      tokens: [{surface: bayyna, lexemes: [{lexeme: bayy, surface: bayy, base: true}, {lexeme: sg}, {lexeme: poss-1pl, surface: na}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el,
+              surface: el}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: bayyna bel day3a
+  translations:
+    en: Our (father|dad) is in the village.
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
 stories:
 - id: apc.story.village
   node: apc.trip.story

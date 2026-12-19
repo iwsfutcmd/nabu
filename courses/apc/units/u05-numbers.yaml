@@ -1925,6 +1925,100 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.num.545
+  node: apc.num.age
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: إخته هونيك.
+      tokens: [{surface: إخته, lexemes: [{lexeme: ekht, surface: إخت, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}, {surface: هونيك, lexeme: honik}]
+      reverse: إخته هونيك
+    apc-Latn/arabizi:
+      text: ekhto honik.
+      tokens: [{surface: ekhto, lexemes: [{lexeme: ekht, surface: ekhto, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]}, {surface: honik, lexeme: honik}]
+      reverse: ekhto honik
+  translations:
+    en: His sister is (there|over there).
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
+- id: s.num.546
+  node: apc.num.age
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بيّها بالبيت.
+      tokens: [{surface: بيّها, lexemes: [{lexeme: bayy, surface: بيّ, base: true}, {lexeme: poss-3fs, surface: ها}, {lexeme: sg}]}, {surface: بالبيت, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال},
+            {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}]
+      reverse: بيّها بالبيت
+    apc-Latn/arabizi:
+      text: bayya bel bet.
+      tokens: [{surface: bayya, lexemes: [{lexeme: bayy, surface: bay, base: true}, {lexeme: poss-3fs, surface: ya}, {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el,
+              surface: el}]}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}]
+      reverse: bayya bel bet
+  translations:
+    en: Her (father|dad) is (at home|home).
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
+- id: s.num.547
+  node: apc.num.age
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: إمه كبيرة.
+      tokens: [{surface: إمه, lexemes: [{lexeme: emm, surface: إم, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}], vocalized: إِمُّه}, {surface: كبيرة, lexemes: [{lexeme: kbir, base: true},
+            {lexeme: fs}]}]
+      reverse: إمه كبيرة
+    apc-Latn/arabizi:
+      text: emmo kbire.
+      tokens: [{surface: emmo, lexemes: [{lexeme: emm, surface: emmo, base: true}, {lexeme: poss-3ms}, {lexeme: sg}]}, {surface: kbire, lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: emmo kbire
+  translations:
+    en: His (mother|mom|mum) is old.
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
+- id: s.num.548
+  node: apc.num.age
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: وين خيك؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: خيك, lexemes: [{lexeme: khayy, surface: خي, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}], vocalized: خَيَّك}]
+      reverse: وين خيك
+    apc-Latn/arabizi:
+      text: wen khayyak?
+      tokens: [{surface: wen, lexeme: wen}, {surface: khayyak, lexemes: [{lexeme: khayy, surface: khayya, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: k}]}]
+      reverse: wen khayyak
+  translations:
+    en: Where('s| is) your brother?
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
+- id: s.num.549
+  node: apc.num.age
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: وين إختك؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: إختك, lexemes: [{lexeme: ekht, surface: إخت, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ك}], vocalized: إِخْتِك}]
+      reverse: وين إختك
+    apc-Latn/arabizi:
+      text: wen ekhtek?
+      tokens: [{surface: wen, lexeme: wen}, {surface: ekhtek, lexemes: [{lexeme: ekht, surface: ekhte, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: k}]}]
+      reverse: wen ekhtek
+  translations:
+    en: Where('s| is) your sister?
+  provenance:
+    author: llm:claude@apc-gates-v3
+    status: draft
 stories:
 - id: apc.story.dekkene
   node: apc.num.story
