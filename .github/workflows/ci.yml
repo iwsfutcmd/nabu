@@ -15,7 +15,11 @@ permissions:
 concurrency:
   # The nightly run has a group of its own, so a push never cancels it, nor it a push's run.
   group: ci-${{ github.ref }}-${{ github.event_name == 'schedule' && 'nightly' || 'push' }}
-  cancel-in-progress: true
+  # A pull request's new push cancels its running CI. Main's runs are never cancelled (#325): a stack's
+  # merge pushes several commits at once, and cancelled runs left main's bundles cache behind, so every
+  # pull request rebuilt what main had changed since. GitHub keeps the running one and the newest
+  # pending one, so main runs at most two at a time and always its newest commit.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   FORCE_COLOR: "1"
