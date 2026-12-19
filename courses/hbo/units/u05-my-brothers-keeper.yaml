@@ -591,6 +591,51 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.05.50
+  node: hbo.u05.the-blood-cries
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַיֶּכָּה, אָחִי׃
+      tokens: [{surface: אַיֶּכָּה, lexemes: [{lexeme: ay, surface: אַיֶּ, base: true}, {lexeme: sfx-2ms, surface: כָּה}], readings: {tiberian: ʾayyekkâ}}, {surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ,
+              base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
+      reverse: איכה אחי
+  translations:
+    en: Where are you, my brother?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.05.51
+  node: hbo.u05.the-blood-cries
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָדַעְתִּי אֹתוֹ׃
+      tokens: [{surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {surface: אֹתוֹ, lexemes: [{lexeme: et, surface: אֹת, base: true},
+            {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾōṯô}}]
+      reverse: |-
+        ידעתי אתו
+        (אני|אנכי) ידעתי אתו
+  translations:
+    en: I knew him.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.05.52
+  node: hbo.u05.the-blood-cries
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא שָׁמַע׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: שָׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāmaʿ}}]
+      reverse: |-
+        לא שמע
+        הוא לא שמע
+  translations:
+    en: He did not hear.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.my-brothers-keeper
   node: hbo.u05.story

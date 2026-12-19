@@ -922,6 +922,35 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.12.70
+  node: hbo.u12.sitting-and-walking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה בְּתוֹכֵנוּ׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: בְּתוֹכֵנוּ, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: tokh, surface: תוֹכֵ, base: true}, {lexeme: sg}, {lexeme: sfx-1cp,
+              surface: נוּ}], readings: {tiberian: bəṯôḵḗnû}}]
+      reverse: |-
+        יהוה בתוכנו
+        בתוכנו יהוה
+  translations:
+    en: The LORD is in our midst.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.12.71
+  node: hbo.u12.sitting-and-walking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין דָּרֶךְ׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: דָּרֶךְ, lexemes: [{lexeme: derekh, base: true}, {lexeme: sg}], readings: {tiberian: dā́reḵ}, context: pause}]
+      reverse: אין דרך
+  translations:
+    en: There is no way.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.hear-o-israel
   node: hbo.u12.story

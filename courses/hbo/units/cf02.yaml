@@ -419,3 +419,51 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.cf02.32
+  node: hbo.cf02.there-is
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַתֶּם אֲנָשִׁים טוֹבִים׃
+      tokens: [{surface: אַתֶּם, lexeme: attem, readings: {tiberian: ʾattem}}, {surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}], readings: {tiberian: ʾănāšîm}}, {surface: טוֹבִים,
+          lexemes: [{lexeme: tov, base: true}, {lexeme: mp}], readings: {tiberian: ṭôḇîm}}]
+      reverse: |-
+        אתם אנשים טובים
+        אנשים טובים אתם
+  translations:
+    en: You are good men.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf02.33
+  node: hbo.cf02.there-is
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם פֹּה׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: |-
+        הם פה
+        פה הם
+  translations:
+    en: They are here.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf02.34
+  node: hbo.cf02.there-is
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיפֹה הָאִישׁ׃
+      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾîš}}]
+      reverse: איפה האיש
+  translations:
+    en: Where is the man?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft

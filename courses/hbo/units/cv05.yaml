@@ -692,6 +692,40 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
+- id: s.cv05.48
+  node: hbo.cv05.know
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹב הַדָּבָר בְּעֵינֵי יְהוָה׃
+      tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true},
+            {lexeme: sg}], readings: {tiberian: haddāḇār}}, {surface: בְּעֵינֵי, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du, surface: י}, {lexeme: cons}],
+          readings: {tiberian: bəʿênê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: |-
+        טוב הדבר בעיני יהוה
+        הדבר טוב בעיני יהוה
+  translations:
+    en: The thing is good in the eyes of the LORD.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv05.49
+  node: hbo.cv05.know
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַה־דִּבַּרְתָּ׃
+      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: דִּבַּרְתָּ, lexemes: [{lexeme: dibber, surface: דִּבַּרְ, base: true}, {lexeme: qatal}, {lexeme: perf-2ms, surface: תָּ}],
+          readings: {tiberian: dibbártā}}]
+      reverse: מה דברת
+  translations:
+    en: What did you say?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.cv05
   node: hbo.cv05.story

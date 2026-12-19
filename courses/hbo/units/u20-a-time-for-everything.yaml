@@ -798,6 +798,39 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v2
     status: draft
+- id: s.20.61
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹב הַדָּבָר בְּעֵינֵי הַמֶּלֶךְ׃
+      tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true},
+            {lexeme: sg}], readings: {tiberian: haddāḇār}}, {surface: בְּעֵינֵי, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du, surface: י}, {lexeme: cons}],
+          readings: {tiberian: bəʿênê}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        טוב הדבר בעיני המלך
+        הדבר טוב בעיני המלך
+  translations:
+    en: The thing is good in the eyes of the king.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.20.62
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: עֵינֵי יְהוָה אֶל־יִשְׂרָאֵל׃
+      tokens: [{surface: עֵינֵי, lexemes: [{lexeme: ayin.eye, surface: עֵינֵ, base: true}, {lexeme: du, surface: י}, {lexeme: cons}], readings: {tiberian: ʿênê}}, {surface: יְהוָה, lexeme: yhwh, readings: {
+            tiberian: ʾăḏōnāy}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: יִשְׂרָאֵל, lexeme: yisrael, readings: {tiberian: yiśrāʾēl}}]
+      reverse: |-
+        עיני יהוה אל ישראל
+        אל ישראל עיני יהוה
+  translations:
+    en: The eyes of the LORD are on Israel.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.a-time-for-everything
   node: hbo.u20.story

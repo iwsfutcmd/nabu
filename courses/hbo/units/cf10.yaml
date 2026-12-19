@@ -479,23 +479,6 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v1
     status: draft
-- id: s.cf10.36
-  node: hbo.cf10.why
-  gate: true
-  tags:
-  - persons:
-      addressee: pl
-  forms:
-    hbo-Hebr/tiberian:
-      text: מֵאַיִן בְּוָאתֶם׃
-      tokens: [{surface: מֵאַיִן, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ayin.whence, surface: אַיִן, base: true}], readings: {tiberian: mēʾáyin}}, {surface: בְּוָאתֶם, lexemes: [{lexeme: bo, surface: בְּוָא,
-              base: true}, {lexeme: qatal}, {lexeme: perf-2mp, surface: תֶם}], readings: {tiberian: bəwā́ʾṯem}}]
-      reverse: מאין בואתם
-  translations:
-    en: Where have you come from?
-  provenance:
-    author: llm:claude@hbo-gates-v1
-    status: draft
 - id: s.cf10.40
   node: hbo.cf10.why
   gate: true
@@ -740,4 +723,127 @@ sentences:
     en: I said to them.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cf10.65
+  node: hbo.cf10.why
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָשְׁבוּ שָׁם אֲנָשִׁים שְׁנַיִם׃
+      tokens: [{surface: יָשְׁבוּ, lexemes: [{lexeme: yashav, surface: יָשְׁב, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {tiberian: yāšəḇû}}, {surface: שָׁם, lexeme: sham,
+          readings: {tiberian: šām}}, {surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}], readings: {tiberian: ʾănāšîm}}, {surface: שְׁנַיִם, lexeme: shnayim, readings: {tiberian: šənáyim}}]
+      reverse: ישבו שם אנשים שנים
+  translations:
+    en: Two men sat there.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf10.66
+  node: hbo.cf10.why
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאוּ אֲנָשִׁים שְׁנַיִם׃
+      tokens: [{surface: בָּאוּ, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bā́ʾû}}, {surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}],
+          readings: {tiberian: ʾănāšîm}}, {surface: שְׁנַיִם, lexeme: shnayim, readings: {tiberian: šənáyim}}]
+      reverse: באו אנשים שנים
+  translations:
+    en: Two men came.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf10.67
+  node: hbo.cf10.why
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לָמָּה בָּאתָ׃
+      tokens: [{surface: לָמָּה, lexeme: lammah, readings: {tiberian: lā́mmâ}}, {surface: בָּאתָ, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: bā́ʾṯā}}]
+      reverse: למה באת
+  translations:
+    en: Why did you come?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf10.69
+  node: hbo.cf10.why
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיךְ אֵדַע׃
+      tokens: [{surface: אֵיךְ, lexeme: ekh, readings: {tiberian: ʾêḵ}}, {surface: אֵדַע, lexemes: [{lexeme: impf-1cs}, {lexeme: yada, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēḏaʿ}}]
+      reverse: איך אדע
+  translations:
+    en: How will I know?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf10.70
+  node: hbo.cf10.why
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁלֹשָׁה יָמִים׃
+      tokens: [{surface: שְׁלֹשָׁה, lexeme: shloshah, readings: {tiberian: šəlōšâ}}, {surface: יָמִים, lexemes: [{lexeme: yom, base: true}, {lexeme: pl}], readings: {tiberian: yāmîm}}]
+      reverse: שלשה ימים
+  translations:
+    en: Three days.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf10.72
+  node: hbo.cf10.why
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: חֲמִשָּׁה יָמִים׃
+      tokens: [{surface: חֲמִשָּׁה, lexeme: hamishah, readings: {tiberian: ḥămiššâ}}, {surface: יָמִים, lexemes: [{lexeme: yom, base: true}, {lexeme: pl}], readings: {tiberian: yāmîm}}]
+      reverse: חמשה ימים
+  translations:
+    en: Five days.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf10.73
+  node: hbo.cf10.why
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: עֲשָׂרָה יָמִים׃
+      tokens: [{surface: עֲשָׂרָה, lexeme: asarah, readings: {tiberian: ʿăśārâ}}, {surface: יָמִים, lexemes: [{lexeme: yom, base: true}, {lexeme: pl}], readings: {tiberian: yāmîm}}]
+      reverse: עשרה ימים
+  translations:
+    en: Ten days.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf10.74
+  node: hbo.cf10.why
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לָמָּה הָלַךְ׃
+      tokens: [{surface: לָמָּה, lexeme: lammah, readings: {tiberian: lā́mmâ}}, {surface: הָלַךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hālaḵ}}]
+      reverse: למה הלך
+  translations:
+    en: Why did he go?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cf10.75
+  node: hbo.cf10.why
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיךְ אָבוֹא׃
+      tokens: [{surface: אֵיךְ, lexeme: ekh, readings: {tiberian: ʾêḵ}}, {surface: אָבוֹא, lexemes: [{lexeme: impf-1cs, surface: אָ}, {lexeme: bo, surface: בוֹא, base: true}, {lexeme: yiqtol}], readings: {
+            tiberian: ʾāḇôʾ}}]
+      reverse: איך אבוא
+  translations:
+    en: How shall I come?
+  provenance:
+    author: llm:claude@hbo-gates-v3
     status: draft

@@ -553,6 +553,54 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v2
     status: draft
+- id: s.cv06.38
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ בְּתוֹכֵנוּ׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: בְּתוֹכֵנוּ, lexemes: [{lexeme: be,
+              surface: בְּ}, {lexeme: tokh, surface: תוֹכֵ, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: bəṯôḵḗnû}}]
+      reverse: |-
+        האיש בתוכנו
+        בתוכנו האיש
+  translations:
+    en: The man is among us.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv06.39
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה בְּתוֹכָם׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: בְּתוֹכָם, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: tokh, surface: תוֹכָ, base: true}, {lexeme: sg}, {lexeme: sfx-3mp,
+              surface: ם}], readings: {tiberian: bəṯôḵām}}]
+      reverse: |-
+        יהוה בתוכם
+        בתוכם יהוה
+  translations:
+    en: The LORD is among them.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv06.40
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי פָּרִים׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: פָּרִים, lexemes: [{lexeme: par.bull, surface: פָּרִ,
+              base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: pārîm}}]
+      reverse: |-
+        ראיתי פרים
+        (אני|אנכי) ראיתי פרים
+  translations:
+    en: I saw bulls.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.cv06
   node: hbo.cv06.story
