@@ -191,3 +191,32 @@ def test_an_atom_of_two_words_teaches_on_one_and_gates_on_the_other() -> None:
     assert r.status("rule", ah, MAIN) == "paired"
     h.askable.add("lexeme:third")
     assert r.status("rule", ah, MAIN) == "sentences"
+
+
+def test_closed_words_own_atom_is_not_short() -> None:
+    """#231: a rule or allomorph whose every host is closed-class (uz's -ni after men and sen; sk's
+    pronoun cases on sa and si) is those words' own, gated with them: `closed`, not short."""
+    from nabu.atoms import SHORT, Hosts, Report
+
+    dat = "lexeme:dat|else"
+    h = Hosts()
+    h.written["lexeme:si"].add("s.1")
+    r = Report("zz", [MAIN], {"allomorph": {dat: {MAIN: h}}}, {}, [], [], {MAIN: {"lexeme:dat"}})
+    assert r.status("allomorph", dat, MAIN) == "one-word"
+    r.closed = {"lexeme:si"}
+    assert r.status("allomorph", dat, MAIN) == "closed"
+    assert "closed" not in SHORT
+    # Open hosts among them make it a rule a learner carries: counted as before.
+    h.askable |= {"lexeme:kniha", "lexeme:skola"}
+    assert r.status("allomorph", dat, MAIN) == "sentences"
+
+
+def test_a_cell_leaving_a_chosen_value_open_is_no_cell_of_the_lexeme(core_cli: CoreCli) -> None:
+    """#231: sk's on chooses its number, so `Case=Dat` (no number) is no form of it (core would
+    give the bare on with the case's `else`): it hosts no pronoun case's `else`, sa and si do."""
+    _diags, compiled = compiled_course(core_cli, "sk")
+    assert compiled is not None and compiled.tokens is not None
+    r = report("sk", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
+    for case in ("gen", "dat", "loc", "ins"):
+        for h in r.atoms["allomorph"][f"lexeme:{case}|else"].values():
+            assert not {"lexeme:on", "lexeme:ona", "lexeme:ono"} & h.askable, case
