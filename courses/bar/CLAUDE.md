@@ -27,6 +27,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   `prefix`). A noun takes `sg`/`pl` (by class), then a case zero (`nom`, `acc`, `dat`: the noun marks none); an
   adjective or article its gender and number (`ms`, `fs`, `ns`; an article's `pl`), then the case; a pronoun the case.
   An attributive adjective also merges its article's definiteness (`ind`, or `def` after der, di, 's: the weak endings, #179).
+  The possessives mei, dei, sei take their n back before an ending's vowel (`rule:bar-poss-n`: meine, meiner; #252),
+  and the feminine dative after koan and the possessives is -er (koaner, meiner; REVIEW, Moser lists none).
   Leit's singular and olle's (class `plural-det`) are `none`. The clitic 's in a fused token (geat's) is `es.it` + `nom`,
   the article's n (afn, mitn) `der` + `ms` + the case; PRON requires a case (wos, nix `acc`). A new bar token lists its lexemes, never `feats` on its base.
 
@@ -34,8 +36,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - `tracks: [closed-first]`: cf01-cf08 (the closed phase) and cv01-cv09 (`phase: vocabulary`), every sentence new.
   language.yaml `closed` names the closed classes (91 lexemes; bissl is `except`, taught as a bissl).
 - Written by the generator in the library (`nabu/notes/bar/closed-first`: gen.py, one spec a unit); the specs are the
-  source: edit a spec, rerun gen.py over every spec in order (it tracks what each unit introduces), then
-  `nabu variants ../courses/bar --write` (the dropped du and es) and build.
+  source: edit a spec, rerun gen.py over every spec in order (it tracks what each unit introduces; it keeps each
+  unit's gate sentences, and a spec's `added:` holds the lesson sentences #188 wrote with their own ids), then
+  `nabu variants ../courses/bar --write` (the dropped du and es) and build. A rerun gives the units back but their
+  `reverse` sets, which variants restores (#253).
 
 ## Gates (#45, ADR 0173)
 - Main's gate pool (310 sentences, `gate: true` in u01-u10) is written from specs in the library (`nabu/notes/bar/gates`:
