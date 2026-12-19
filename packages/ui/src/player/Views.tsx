@@ -103,10 +103,11 @@ import {
   type ViewProps,
 } from "./shared.ts";
 import {
-  DRAG_THRESHOLD_PX,
   dropZone,
+  HOLD_MS,
   insertionIndex,
   moveTile,
+  pressStep,
   previewOrderOf,
   reorderStep,
   type DragSource,
@@ -718,6 +719,7 @@ interface ActiveDrag {
 
 interface DragSession {
   readonly pointerId: number;
+  readonly pointerType: string;
   readonly tile: number;
   readonly source: DragSource;
   readonly startX: number;
@@ -726,6 +728,9 @@ interface DragSession {
   readonly grabFracY: number;
   x: number;
   y: number;
+  /** A finger has rested on the tile for `HOLD_MS` (touch only): it may drag. */
+  held: boolean;
+  holdTimer: ReturnType<typeof setTimeout> | undefined;
   active: boolean;
   targetIndex: number | null;
   returning: boolean;
@@ -757,6 +762,7 @@ const WordBank = ({
   const t = useTranslator();
   const number = new Intl.NumberFormat(t.formattingLocale);
   const removeHint = useId();
+  const reorderHint = useId();
   const region = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
@@ -765,6 +771,8 @@ const WordBank = ({
   const dragCleanup = useRef<(() => void) | null>(null);
   const suppressClick = useRef(false);
   const [drag, setDrag] = useState<ActiveDrag | null>(null);
+  // A tile moved by Shift+Arrow, said by the status line (a screen reader hears the move).
+  const [moved, setMoved] = useState<{ readonly n: number; readonly position: number } | null>(null);
   const order = props.draft.tag === "tiles" ? props.draft.order : [];
   const placed = new Set(order);
   const answerProfile = useOrthography(ex.canonical.orthography);
@@ -830,11 +838,27 @@ const WordBank = ({
     ghost.style.setProperty("--nabu-drag-y", `${String(ty)}px`);
   };
   const cancelDrag = (): void => {
+    clearTimeout(dragSession.current?.holdTimer);
     dragCleanup.current?.();
     dragCleanup.current = null;
     dragSession.current = null;
     setDrag(null);
   };
+  // A finger resting on a tile would open the context menu (Android) where it lifts the tile.
+  const holdMenu = (e: { preventDefault: () => void }): void => {
+    if (dragSession.current !== null) e.preventDefault();
+  };
+  // A lifted tile follows the finger, not the page: once a drag is under way its touchmoves never
+  // scroll. Registered up front and not passive, so the browser waits for it before it pans.
+  useEffect(() => {
+    const root = region.current;
+    if (root === null) return;
+    const onTouchMove = (e: TouchEvent): void => {
+      if (dragSession.current?.active === true) e.preventDefault();
+    };
+    root.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => root.removeEventListener("touchmove", onTouchMove);
+  }, []);
   // Cancel any in-progress drag if the card locks, changes, or unmounts.
   useEffect(() => {
     cancelDrag();
@@ -843,6 +867,7 @@ const WordBank = ({
     if (locked) cancelDrag();
   }, [locked]);
   useEffect(() => () => {
+    clearTimeout(dragSession.current?.holdTimer);
     dragCleanup.current?.();
     dragCleanup.current = null;
     dragSession.current = null;
@@ -863,6 +888,7 @@ const WordBank = ({
     const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
     const session: DragSession = {
       pointerId: e.pointerId,
+      pointerType: e.pointerType,
       tile,
       source,
       startX: e.clientX,
@@ -871,6 +897,8 @@ const WordBank = ({
       grabFracY: rect.height > 0 ? clamp01((e.clientY - rect.top) / rect.height) : 0.5,
       x: e.clientX,
       y: e.clientY,
+      held: false,
+      holdTimer: undefined,
       active: false,
       targetIndex: source === "placed" ? position : null,
       returning: false,
@@ -936,6 +964,7 @@ const WordBank = ({
     };
 
     const detach = (): void => {
+      clearTimeout(session.holdTimer);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
@@ -956,7 +985,15 @@ const WordBank = ({
       s.y = ev.clientY;
       let justActivated = false;
       if (!s.active) {
-        if (Math.hypot(ev.clientX - s.startX, ev.clientY - s.startY) < DRAG_THRESHOLD_PX) return;
+        const step = pressStep(s.pointerType, s.held, Math.hypot(ev.clientX - s.startX, ev.clientY - s.startY));
+        if (step === "wait") return;
+        if (step === "abandon") {
+          // A swipe that started on a tile: the page scrolls, and the tile was never dragged.
+          detach();
+          dragCleanup.current = null;
+          dragSession.current = null;
+          return;
+        }
         s.active = true;
         justActivated = true;
       }
@@ -1004,6 +1041,14 @@ const WordBank = ({
       setDrag(null);
     };
 
+    if (session.pointerType === "touch")
+      session.holdTimer = setTimeout(() => {
+        if (dragSession.current !== session) return;
+        // Held: the tile lifts where the finger rests, before it moves.
+        session.held = true;
+        session.active = true;
+        updateTarget(session.x, session.y, true);
+      }, HOLD_MS);
     dragCleanup.current = detach;
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
@@ -1046,10 +1091,13 @@ const WordBank = ({
   useShortcuts(
     props,
     (k) => {
+      // A number key or Backspace mid-drag would change the order under the drag: ignored.
+      if (dragSession.current !== null) return;
       const tile = keys.indexOf(k);
       if (tile >= 0) add(tile, "check");
     },
-    () =>
+    () => {
+      if (dragSession.current !== null) return;
       remove(
         order.length - 1,
         has(
@@ -1057,7 +1105,8 @@ const WordBank = ({
             ? "[data-spelled-word]"
             : `[data-placed-tile="${order.at(-1) ?? -1}"]`,
         ),
-      ),
+      );
+    },
   );
   const tileRuby = intoTarget ? props.ruby : false;
   // Once answered, a tile of the language being learned is a word to look up (P1): a tap opens its
@@ -1094,6 +1143,9 @@ const WordBank = ({
             {t.format(
               spelling ? "player.wordbank.remove-last" : "player.wordbank.remove",
             )}
+          </span>
+          <span id={reorderHint} hidden>
+            {t.format("player.wordbank.reorder")}
           </span>
           {spelling && order.length > 0 && (
             <button
@@ -1140,12 +1192,13 @@ const WordBank = ({
                   type="button"
                   className={styles.tile}
                   disabled={locked && !glossable}
-                  aria-describedby={locked ? undefined : removeHint}
+                  aria-describedby={locked ? undefined : `${removeHint} ${reorderHint}`}
                   aria-pressed={looked(tileIndex)}
                   data-ink-container="tile"
                   data-placed-tile={tileIndex}
                   data-draggable={!locked ? "" : undefined}
                   onPointerDown={(e) => startDrag(e, tileIndex, "placed", position)}
+                  onContextMenu={holdMenu}
                   onKeyDown={(e) => {
                     if (locked || !e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
                     const delta = reorderStep(e.key, targetDir, mode);
@@ -1155,6 +1208,7 @@ const WordBank = ({
                     e.preventDefault();
                     focusNext.current = { kind: "placed", position: dest };
                     set(moveTile(order, position, dest));
+                    setMoved((m) => ({ n: (m?.n ?? 0) + 1, position: dest }));
                   }}
                   onClick={() => {
                     if (suppressClick.current) {
@@ -1214,6 +1268,7 @@ const WordBank = ({
                 onPointerDown={(e) => {
                   if (!out) startDrag(e, i, "bank", -1);
                 }}
+                onContextMenu={holdMenu}
                 onClick={() => {
                   if (suppressClick.current) {
                     suppressClick.current = false;
@@ -1242,6 +1297,16 @@ const WordBank = ({
             </div>
           </div>
         )}
+        <p className={styles.spokenName} role="status" data-wordbank-moved="">
+          {moved !== null && (
+            <span key={moved.n}>
+              {t.format("player.wordbank.moved", {
+                position: moved.position + 1,
+                count: order.length,
+              })}
+            </span>
+          )}
+        </p>
       </div>
     </ChoiceWords>
   );

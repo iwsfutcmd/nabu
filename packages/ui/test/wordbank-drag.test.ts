@@ -4,11 +4,13 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  DRAG_THRESHOLD_PX,
   dropZone,
   insertionIndex,
   insertTile,
   logicalRect,
   moveTile,
+  pressStep,
   previewOrderOf,
   removeTile,
   reorderStep,
@@ -233,5 +235,21 @@ describe("reorderStep", () => {
     expect(reorderStep("ArrowLeft", "ltr", "vertical-rl")).toBe(0);
     expect(reorderStep("ArrowUp", "ltr", "vertical-lr")).toBe(-1);
     expect(reorderStep("ArrowDown", "ltr", "vertical-lr")).toBe(1);
+  });
+});
+
+describe("a press becomes a drag", () => {
+  it("drags a mouse or pen once it travels the threshold", () => {
+    for (const type of ["mouse", "pen"]) {
+      expect(pressStep(type, false, DRAG_THRESHOLD_PX - 1)).toBe("wait");
+      expect(pressStep(type, false, DRAG_THRESHOLD_PX)).toBe("drag");
+    }
+  });
+
+  it("leaves a finger's swipe to the page until it has rested on the tile", () => {
+    expect(pressStep("touch", false, 0)).toBe("wait");
+    expect(pressStep("touch", false, DRAG_THRESHOLD_PX)).toBe("abandon");
+    expect(pressStep("touch", true, 0)).toBe("drag");
+    expect(pressStep("touch", true, 40)).toBe("drag");
   });
 });

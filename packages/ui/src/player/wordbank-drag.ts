@@ -10,6 +10,25 @@ import type { WritingMode } from "./shared.ts";
 /** Minimum pointer travel before a press becomes a drag rather than a click/tap. */
 export const DRAG_THRESHOLD_PX = 6;
 
+/**
+ * How long a finger rests on a tile before it can drag it (touch only). Until then a tile leaves the
+ * page's own gestures alone: a swipe that starts on a tile scrolls the page, as on any button.
+ */
+export const HOLD_MS = 250;
+
+/** What a press that has not yet become a drag does next: keep waiting, start dragging, or let go. */
+export type PressStep = "wait" | "drag" | "abandon";
+
+/**
+ * The next step of a press. A mouse or pen drags once it travels the threshold. A finger drags only
+ * after resting `HOLD_MS` (`held`); travelling the threshold before that is a swipe, left to the page.
+ */
+export const pressStep = (pointerType: string, held: boolean, distance: number): PressStep => {
+  if (pointerType !== "touch") return distance >= DRAG_THRESHOLD_PX ? "drag" : "wait";
+  if (held) return "drag";
+  return distance >= DRAG_THRESHOLD_PX ? "abandon" : "wait";
+};
+
 /** Forgiving hit padding (CSS px) around the answer row on its non-bank sides. */
 const ANSWER_PAD_PX = 24;
 

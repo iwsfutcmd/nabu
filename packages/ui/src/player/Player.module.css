@@ -585,8 +585,10 @@
 
 .tile[data-draggable] {
   cursor: grab;
-  touch-action: none;
+  /* No touch-action: a swipe that starts on a tile still scrolls the page; a finger lifts a tile
+     only after resting on it (HOLD_MS), and the drag then stops the page panning itself. */
   user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .target[data-dragging] {
