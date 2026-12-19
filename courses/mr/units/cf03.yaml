@@ -245,3 +245,85 @@ sentences:
   translations:
     en: Which (house|home) is yours?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.17
+  node: mr.cf03.my
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: राहुल माझा मित्र आहे.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {
+              lexeme: dir.sg}], readings: {marathi-transcription: mājhā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: आहे,
+          lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: राहुल माझा मित्र आहे.
+  translations:
+    en: Rahul is my friend
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf03.18
+  node: mr.cf03.my
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: सीमा माझी मैत्रीण आहे.
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: सीमा माझी मैत्रीण आहे.
+  translations:
+    en: Seema is my friend
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf03.19
+  node: mr.cf03.your
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: सीमा तुमची मैत्रीण आहे का?
+      tokens: [{surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: तुमची, lexemes: [{lexeme: tumca, base: true}, {lexeme: f}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: tumcī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: सीमा तुमची मैत्रीण आहे का?
+  translations:
+    en: Is Seema your friend?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf03.20
+  node: mr.cf03.my
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: माझे नाव सीमा आहे.
+      tokens: [{surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhe}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: nāv}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: माझे नाव सीमा आहे.
+  translations:
+    en: My name is Seema
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf03.21
+  node: mr.cf03.your
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुमचे नाव राहुल आहे का?
+      tokens: [{surface: तुमचे, lexemes: [{lexeme: tumca, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tumce}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: nāv}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: तुमचे नाव राहुल आहे का?
+  translations:
+    en: Is your name Rahul?
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf03.22
+  node: mr.cf03.our
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: आमचा मित्र शिक्षक आहे.
+      tokens: [{surface: आमचा, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: āmcā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: mitra}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: आमचा मित्र शिक्षक आहे.
+  translations:
+    en: Our friend is a teacher
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
