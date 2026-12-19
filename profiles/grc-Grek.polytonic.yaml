@@ -112,6 +112,8 @@ spell:
     - {find: "{V}", after: "(\u0301{M}*{C}*{V}{M}*({V}{M}*)?{C}{C}*({V}{M}*)?|\u0342{M}*{C}*({V}{M}*)?)", before: "{NV}*$", to: "{V}", alternatives: [{id: enclitic, to: "{V}\u0301", beside: true}]}
     # A final acute is written grave before another word (CGCG 24.2).
     - {find: "\u0301", before: "{NV}*$", to: "\u0301", alternatives: [{id: grave, to: "\u0300", beside: true}]}
+    # A σ that ends a word is written ς, wherever the σ came from: an affix's (the aorist's σ) as a stored one.
+    - {find: "σ", at: end, to: "ς"}
 input:
   keyboard: cldr-kbd:el
 layout: { vertical: none }
