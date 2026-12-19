@@ -393,3 +393,43 @@ def test_only_a_closed_class_word_is_swapped_for_its_grammar(core_cli: CoreCli) 
     # (2amis mrid?) is another meaning, never a grammatical swap: only `lexicalSwaps` puts one.
     made = _apc(core_cli)
     assert not any(c.item == "s.party.27" and c.kind == "grammatical" for c in made.values())
+
+
+def _sk(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
+    _diags, compiled = compiled_course(core_cli, "sk")
+    assert compiled is not None and compiled.tokens is not None
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        "sk-Latn/standard",
+        {},
+        core_cli,
+        lexical=LexicalSwaps.model_validate({"pos": ["NOUN"], "each": 1}),
+    )
+    return {(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made}
+
+
+def test_a_capital_of_the_word_itself_is_not_given_to_another(core_cli: CoreCli) -> None:
+    # sk Tereza je tiež Slovenka (s.u02.12): a nationality is capitalized inside a sentence too,
+    # so pani in its place is written as the course writes it inside one, never Pani.
+    made = _sk(core_cli)
+    assert made[("s.u02.12", "pani")].text == "Tereza je tiež pani."
+
+
+def test_a_word_written_by_the_next_is_not_guessed(core_cli: CoreCli) -> None:
+    # sk v, vo; k, ku; s, so stand as the course writes them before the new word's letter: no
+    # vo mobil (s.u16.2), K káve (s.cf07.12), so izbou (s.cf07.19) or v farbe (s.cv08.10).
+    made = _sk(core_cli)
+    texts = {c.text for c in made.values()}
+    assert not any(t.startswith("Vo mobil") or t.startswith("K káve") for t in texts)
+    assert ("s.cf07.19", "izba") not in made
+    assert ("s.cv08.10", "farba") not in made
+
+
+def test_a_noun_said_of_the_subject_keeps_its_number(core_cli: CoreCli) -> None:
+    # sk Ja som brat (s.cf01.3): brat is stated as byť's xcomp, agreeing in number, so the merge
+    # refuses my sme brat; ty si brat is made.
+    made = _sk(core_cli)
+    assert made[("s.cf01.3", "ty")].text == "Ty si brat."
+    assert ("s.cf01.3", "my") not in made

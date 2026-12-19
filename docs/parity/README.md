@@ -532,6 +532,21 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   still addresses (*hiyye mrida? salemtak!*) is left for the owner (#314).
 - Walk (Arabic, Arabizi): main 37/41 transform, 52/55 compose-gloss; closed-first 42/28, 62/62.
 
+**C, sk (#86, 2026-12-19).** composed no → yes, shipped 0 → 517; two general composer fixes, one of sk's own.
+- sk drops its subjects, so only overt pronouns are swapped (68 forms); most composed lines are noun swaps.
+- A nationality is capitalized inside a sentence (Tereza je tiež Slovenka), and the composer gave pani the capital
+  (Pani). A capital inside a sentence on a word the course never writes in lower case is the word's own: the word put
+  in its place is written as the course writes it inside a sentence (compose.py `own_capital`).
+- v/vo, k/ku, s/so, z/zo are spelled variants chosen by the next word's sound, which no rule states: the composer
+  kept the source's (v farbe, K káve, so izbou). A word before a changed one that the course writes several ways now
+  stays only as the course writes it before the new word's first letter, and only where that letter differs from the
+  old word's (`_before_written`). It also drops a few lines elsewhere (jv's aksara joins the next word):
+  with es's composer in, chg 2425 → 2413, jv 976 → 967, fa 1432 → 1431, hbo 376 → 374.
+- My sme brat: a predicate noun keeps its number. sk's NOUN role gained `xcomp` of AUX with `agrees: [Number]`,
+  stated on the tokens of pronoun + byť + noun lines, so the merge refuses a number swap (polite vy ste brat too).
+  findHeads never finds it (agreement is no evidence), so it is stated. Every course has this gap (es somos
+  estudiante): no course states predicates yet.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
