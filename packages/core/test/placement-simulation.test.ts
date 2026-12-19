@@ -24,7 +24,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { placementTest } from "../src/learner/placement.ts";
+import { decidedParts, placementTest } from "../src/learner/placement.ts";
 import { runTest, type AdaptiveTest } from "../src/lesson/adaptive.ts";
 import type { Exercise } from "../src/lesson/exercise.ts";
 import { lessonNodes, onTrack, type CourseView } from "../src/lesson/index.ts";
@@ -167,6 +167,8 @@ const measure = (view: CourseView) => {
   let probed = 0;
   let closedIntroduced = 0;
   let closedProbed = 0;
+  let decided = 0;
+  let closedDecided = 0;
   for (const block of test.blocks) {
     const intro = [
       ...new Set(
@@ -180,6 +182,10 @@ const measure = (view: CourseView) => {
     probed += intro.filter((p) => carried.has(p)).length;
     closedIntroduced += intro.filter((p) => closed.has(p)).length;
     closedProbed += intro.filter((p) => closed.has(p) && carried.has(p)).length;
+    // What the probes decide of it (ADR 0180 #280): an answer cannot be right without knowing it.
+    const decides = new Set(block.exercises.flatMap(decidedParts));
+    decided += intro.filter((p) => decides.has(p)).length;
+    closedDecided += intro.filter((p) => closed.has(p) && decides.has(p)).length;
   }
 
   const openWords: Learner = (ex, rng) => {
@@ -252,6 +258,8 @@ const measure = (view: CourseView) => {
     coverage: {
       probed: share(probed, introduced),
       closed: share(closedProbed, closedIntroduced),
+      decided: share(decided, introduced),
+      closedDecided: share(closedDecided, closedIntroduced),
     },
     templates: Object.fromEntries(
       [

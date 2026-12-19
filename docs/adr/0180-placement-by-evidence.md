@@ -38,7 +38,22 @@ Placement places what it has evidence for. Each part below is a mechanism read o
    double, and zeros not at all (ADR 0159: never asked alone). A block asks at least four probes (`BLOCK_SIZE`) and up
    to eight (`BLOCK_MAX`) while a sentence would credit something still uncovered. Production and recognition still
    alternate.
-2. **Probes decide what they credit (#280).** _To be written with #280._
+2. **Probes decide what they credit (#280).** A probe counts toward covering its unit only by what it decides
+   (`decidedParts`): what an answer cannot get right without knowing it.
+   - A typed translation decides what it credits.
+   - Tiles in the language taught decide a word only where a distractor tile is another form of it (a word with its
+     base), and then only the parts that tell the two apart. Placement asks tile cards to bring such rivals
+     (`MakeContext.compete`: other forms of the answer's own words come first among the distractors). Lessons do not.
+   - A fill-in (`gap-fill`, asking one thing, ADR 0132) and a typed gap (`complete-translation`) decide what they ask.
+     Both aim at a part still uncovered (`focus`).
+   - A choice of translations and tiles in the support language decide nothing of the language taught: one known
+     word settles them. They remain only as a fallback.
+
+   Recognition probes are fill-ins first, then translation choices. Production with tiles (the default) is competing
+   tiles or a typed gap, never a typed sentence: a whole sentence typed through an IME is too slow for a placement. A
+   course with `placement: {production: typed}` (es) still types sentences. A block asks a sentence at most once.
+   Making a test costs about what it did before #279 (fa about 300 ms a seed): probes made for a slot are reused by the
+   next, and a sentence that cannot beat the best probe so far is not tried.
 3. **The pass rule discounts chance (#281).** _To be written with #281._
 4. **The search places only what it saw (#278).** _To be written with #278._
 5. **Seeding follows evidence (#282).** _To be written with #282._
