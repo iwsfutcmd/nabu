@@ -617,7 +617,7 @@ What I learned:
 - One general fix, in gates.py `measure`. A bound lexeme's allomorph that only one lexeme takes is that lexeme's own,
   as a rule branch of one word already was (#247: the owner, 2026-12-19). apc's -ki of `biki` is the case that
   prompted it. The same fix took targets off other courses' pools: grc 2 (`gate.missing` 167 → 165), mnc 2 (jeke's
-  -ke, 9 → 7), sk 17 (names' endings, 118 → 101), hbo 4. Their stale `EXPECTED_WARNINGS` are gone.
+  -ke, 9 → 7), sk 17 (names' endings, 118 → 101), hbo 4 (fem-et and gentilic -t, 154 → 150). Their stale `EXPECTED_WARNINGS` are gone.
 - A target with no fresh host needs a new lexeme. Six were added, each introduced on both tracks with lessons of its own
   (REVIEW): souri, 2asir, m3attal, khalla, ejtime3 and bayda. The pools then test the forms the lessons leave out
   (sureyye, 2sire, m3attle, khallayt, bayedti).
