@@ -601,6 +601,80 @@ sentences:
   provenance:
     author: llm:claude@apc-247-v1
     status: draft
+- id: s.home.39
+  node: apc.home.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: آدم هون.
+      tokens: [{surface: آدم, lexeme: adam}, {surface: هون, lexeme: hon}]
+      reverse: آدم هون
+    apc-Latn/arabizi:
+      text: Adam hon.
+      tokens: [{surface: Adam, lexeme: adam}, {surface: hon, lexeme: hon}]
+      reverse: Adam hon
+  translations:
+    en: Adam is here.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.home.44
+  node: apc.home.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أنا من بيروت.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: من, lexeme: men}, {surface: بيروت, lexeme: beirut}]
+      reverse: أنا من بيروت
+    apc-Latn/arabizi:
+      text: ana men Beirut.
+      tokens: [{surface: ana, lexeme: ana}, {surface: men, lexeme: men}, {surface: Beirut, lexeme: beirut}]
+      reverse: ana men Beirut
+  translations:
+    en: I('m| am) from Beirut.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.home.47
+  node: apc.home.directions
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا مش جوعانة!
+      tokens: [{surface: أنا, lexeme: ana}, {surface: مش, lexeme: mish}, {surface: جوعانة, lexemes: [{lexeme: jou3an, base: true}, {lexeme: fs}]}]
+      reverse: أنا مش جوعانة
+    apc-Latn/arabizi:
+      text: ana mish jou3ane!
+      tokens: [{surface: ana, lexeme: ana}, {surface: mish, lexeme: mish}, {surface: jou3ane, lexemes: [{lexeme: jou3an, base: true}, {lexeme: fs}]}]
+      reverse: ana mish jou3ane
+  translations:
+    en: I('m| am) not hungry!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.home.48
+  node: apc.home.directions
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا مش عطشانة!
+      tokens: [{surface: أنا, lexeme: ana}, {surface: مش, lexeme: mish}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: أنا مش عطشانة
+    apc-Latn/arabizi:
+      text: ana mish 3atshane!
+      tokens: [{surface: ana, lexeme: ana}, {surface: mish, lexeme: mish}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: ana mish 3atshane
+  translations:
+    en: I('m| am) not thirsty!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.new-house
   node: apc.home.story

@@ -37,6 +37,12 @@ EXPECTED_WARNINGS = {
         ("form.spelling-script", "\u0640وصل"),
         ("form.spelling-script", "\u0640وصلي"),
         ("form.spelling-script", "\u0640وصلوا"),
+        # The hamza (#345: how Arabizi writes it is the owner's spelling ruling) and q, whose one
+        # site no lesson writes is 2a3ed's passive participle, a form the intransitive verb lacks
+        # (#373): gates the pools leave out.
+        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0621 (main)"),
+        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0621 (closed-first)"),
+        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0642 (main)"),
     },
     "yue": {
         ("enrich.reading-mismatch", "呀"),
@@ -123,16 +129,15 @@ EXPECTED_WARNINGS = {
     },
     "mnc": {
         # Gate targets no gate can test yet (ADR 0173): no noun takes -se, and -si only on the
-        # two nouns the lessons write; -ke is one verb's (jeke) and -ko none; the closed-first
-        # lessons write the -ro of ombi nowhere. They wait for lexicon entries or lessons.
+        # two nouns the lessons write; -ko on no verb (-ke, jeke's alone, is its own: gates.py
+        # `measure`, #247); the closed-first lessons write the -ro of ombi nowhere. They wait
+        # for lexicon entries or lessons.
         ("gate.missing", "lexeme:pl|after.class=pl-se (main)"),
         ("gate.missing", "lexeme:pl|after.class=pl-si (main)"),
-        ("gate.missing", "lexeme:prf|after.class=ke (main)"),
         ("gate.missing", "lexeme:prf|after.class=ko (main)"),
         ("gate.missing", "lexeme:ipt|after.class=o (closed-first)"),
         ("gate.missing", "lexeme:pl|after.class=pl-se (closed-first)"),
         ("gate.missing", "lexeme:pl|after.class=pl-si (closed-first)"),
-        ("gate.missing", "lexeme:prf|after.class=ke (closed-first)"),
         ("gate.missing", "lexeme:prf|after.class=ko (closed-first)"),
     },
     "hbo": {
@@ -150,10 +155,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:et|before.with=lexeme:sfx-2mp (closed-first)"),
         ("gate.missing", "lexeme:et|form=אֹת (main)"),
         ("gate.missing", "lexeme:fp (closed-first)"),
-        ("gate.missing", "lexeme:fs|after.class=fem-et (closed-first)"),
-        ("gate.missing", "lexeme:fs|after.class=fem-et (main)"),
-        ("gate.missing", "lexeme:fs|after.class=gentilic (closed-first)"),
-        ("gate.missing", "lexeme:fs|after.class=gentilic (main)"),
         ("gate.missing", "lexeme:fs|form=ـָה (closed-first)"),
         ("gate.missing", "lexeme:fs|form=ـָה (main)"),
         ("gate.missing", "lexeme:halom (main)"),
@@ -324,7 +325,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:acc.pl|after.class=dva;after.feats.Gender=Masc (main)"),
         ("gate.missing", "lexeme:acc.pl|after.class=kost;after.own.Gender=Fem (closed-first)"),
         ("gate.missing", "lexeme:acc.pl|after.class=tri (closed-first)"),
-        ("gate.missing", "lexeme:acc.pl|after.ends=+ý;after.pos=PROPN (closed-first)"),
         ("gate.missing", "lexeme:acc.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:acc.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
         ("gate.missing", "lexeme:acc.pl|form=e;Gender=Fem (closed-first)"),
@@ -336,8 +336,6 @@ EXPECTED_WARNINGS = {
             "lexeme:acc.sg|after.class=pronominal-soft;after.feats.Animacy=Anim;"
             "after.feats.Gender=Masc (main)",
         ),
-        ("gate.missing", "lexeme:acc.sg|after.ends=+á;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:acc.sg|after.ends=+ý;after.pos=PROPN (closed-first)"),
         ("gate.missing", "lexeme:acc.sg|form=í;Gender=Masc (closed-first)"),
         ("gate.missing", "lexeme:cmp|after.pos=ADV (closed-first)"),
         ("gate.missing", "lexeme:dat.pl|after.class=pronominal-soft (main)"),
@@ -351,9 +349,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:dat.pl|form=ím (closed-first)"),
         ("gate.missing", "lexeme:dat.pl|form=ím (main)"),
         ("gate.missing", "lexeme:dat.sg|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
-        ("gate.missing", "lexeme:dat.sg|after.ends=+á;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:dat.sg|after.ends=+ý;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:dat.sg|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:dat.sg|form=i;Gender=Fem (closed-first)"),
         ("gate.missing", "lexeme:dat.sg|form=iemu;Gender=Masc,Neut (closed-first)"),
         ("gate.missing", "lexeme:dat.sg|form=u;Gender=Neut (closed-first)"),
@@ -364,9 +359,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:gen.pl|form=í;Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:gen.sg|after.class=kost;after.own.Gender=Fem (closed-first)"),
         ("gate.missing", "lexeme:gen.sg|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
-        ("gate.missing", "lexeme:gen.sg|after.ends=+á;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:gen.sg|after.ends=+ý;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:gen.sg|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:imp.1pl|after.ends=+ie+ť (closed-first)"),
         ("gate.missing", "lexeme:imp.1pl|after.ends=+ie+ť (main)"),
         ("gate.missing", "lexeme:imp.2pl|after.ends=+ie+ť (closed-first)"),
@@ -378,17 +370,11 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:ins.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
         ("gate.missing", "lexeme:ins.pl|form=ími (closed-first)"),
         ("gate.missing", "lexeme:ins.sg|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
-        ("gate.missing", "lexeme:ins.sg|after.ends=+á;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:ins.sg|after.ends=+ý;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:ins.sg|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:ins.sg|form=om;Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:loc.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:loc.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
         ("gate.missing", "lexeme:loc.sg|after.ends=+e;after.own.Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:loc.sg|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
-        ("gate.missing", "lexeme:loc.sg|after.ends=+á;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:loc.sg|after.ends=+ý;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:loc.sg|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
         (
             "gate.missing",
             "lexeme:loc.sg|after.endsIn={SOFT};after.own.Animacy=Inan;"
@@ -398,8 +384,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:loc.sg|form=om;Gender=Masc,Neut (closed-first)"),
         ("gate.missing", "lexeme:nom.pl|after.class=kost;after.own.Gender=Fem (closed-first)"),
         ("gate.missing", "lexeme:nom.pl|after.class=kost;after.own.Gender=Fem (main)"),
-        ("gate.missing", "lexeme:nom.pl|after.ends=+ý;after.pos=PROPN (closed-first)"),
-        ("gate.missing", "lexeme:nom.pl|after.ends=+ý;after.pos=PROPN (main)"),
         ("gate.missing", "lexeme:nom.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
         ("gate.missing", "lexeme:nom.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
         (
@@ -596,11 +580,6 @@ EXPECTED_WARNINGS = {
         (
             "gate.missing",
             "lexeme:nom.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
-            ";base.ends=ω (main)",
-        ),
-        (
-            "gate.missing",
-            "lexeme:nom.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
             ";base.ends=ω (main)",
         ),
         ("gate.missing", "lexeme:nom.sg|base.ends=ᾰ (main)"),
@@ -829,11 +808,6 @@ EXPECTED_WARNINGS = {
         (
             "gate.missing",
             "lexeme:nom.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
-            ";base.ends=ω (closed-first)",
-        ),
-        (
-            "gate.missing",
-            "lexeme:nom.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
             ";base.ends=ω (closed-first)",
         ),
         ("gate.missing", "lexeme:nom.sg|base.ends=ᾰ (closed-first)"),

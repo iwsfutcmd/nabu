@@ -572,3 +572,57 @@ sentences:
   provenance:
     author: llm:claude@apc-closed-first-v1
     status: draft
+- id: s.cf01.32
+  node: apc.cf01.and-or-but
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هنّ فرحانين.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: هنّ فرحانين
+    apc-Latn/arabizi:
+      text: henne fer7anin.
+      tokens: [{surface: henne, lexeme: henne}, {surface: fer7anin, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: henne fer7anin
+  translations:
+    en: They are glad.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cf01.33
+  node: apc.cf01.and-or-but
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت نعسان.
+      tokens: [{surface: إنت, lexeme: enta}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: إنت نعسان
+    apc-Latn/arabizi:
+      text: enta na3san.
+      tokens: [{surface: enta, lexeme: enta}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: enta na3san
+  translations:
+    en: You are sleepy.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cf01.35
+  node: apc.cf01.and-or-but
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هو نعسان.
+      tokens: [{surface: هو, lexeme: huwwe}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: هو نعسان
+    apc-Latn/arabizi:
+      text: huwwe na3san.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: huwwe na3san
+  translations:
+    en: He is sleepy.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft

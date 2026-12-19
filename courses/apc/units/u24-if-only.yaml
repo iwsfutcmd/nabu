@@ -453,6 +453,98 @@ sentences:
       reverse: law berba7 el yanasib bsefer
   translations:
     en: If I won the lottery, I('d| would) (travel|go travelling|go traveling).
+- id: s.if.69
+  node: apc.if.for
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: لو عندي مصاري كتير، بشتري شنطة جديدة.
+      tokens: [{surface: لو, lexeme: law}, {surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: مصاري, lexemes: [{lexeme: masari, base: true},
+            {lexeme: pl.noun}]}, {surface: كتير, lexeme: ktir}, {surface: بشتري, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshtara, base: true}]}, {surface: شنطة, lexemes: [{lexeme: shanta,
+              base: true}, {lexeme: sg}]}, {surface: جديدة, lexemes: [{lexeme: jdid, base: true}, {lexeme: fs}]}]
+      reverse: لو عندي مصاري كتير، بشتري شنطة جديدة
+    apc-Latn/arabizi:
+      text: law 3endi masari ktir, beshteri shanta jdide.
+      tokens: [{surface: law, lexeme: law}, {surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: masari, lexemes: [{lexeme: masari, base: true},
+            {lexeme: pl.noun}]}, {surface: ktir, lexeme: ktir}, {surface: beshteri, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshtara, base: true}]}, {surface: shanta, lexemes: [{lexeme: shanta,
+              base: true}, {lexeme: sg}]}, {surface: jdide, lexemes: [{lexeme: jdid, base: true}, {lexeme: fs}]}]
+      reverse: law 3endi masari ktir, beshteri shanta jdide
+  translations:
+    en: If I had (a lot of|lots of) money, I('d| would) buy a new bag.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.if.70
+  node: apc.if.for
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: لو عندي مصاري كتير، بشتري شمسية جديدة.
+      tokens: [{surface: لو, lexeme: law}, {surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: مصاري, lexemes: [{lexeme: masari, base: true},
+            {lexeme: pl.noun}]}, {surface: كتير, lexeme: ktir}, {surface: بشتري, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshtara, base: true}]}, {surface: شمسية, lexemes: [{lexeme: shamsiyye,
+              base: true}, {lexeme: sg}], vocalized: شَمْسِيِّة}, {surface: جديدة, lexemes: [{lexeme: jdid, base: true}, {lexeme: fs}]}]
+      reverse: لو عندي مصاري كتير، بشتري شمسية جديدة
+    apc-Latn/arabizi:
+      text: law 3endi masari ktir, beshteri shamseyye jdide.
+      tokens: [{surface: law, lexeme: law}, {surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: masari, lexemes: [{lexeme: masari, base: true},
+            {lexeme: pl.noun}]}, {surface: ktir, lexeme: ktir}, {surface: beshteri, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshtara, base: true}]}, {surface: shamseyye, lexemes: [{lexeme: shamsiyye,
+              base: true}, {lexeme: sg}]}, {surface: jdide, lexemes: [{lexeme: jdid, base: true}, {lexeme: fs}]}]
+      reverse: law 3endi masari ktir, beshteri shamseyye jdide
+  translations:
+    en: If I had (a lot of|lots of) money, I('d| would) buy a new umbrella.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.if.74
+  node: apc.if.for
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: هيدي الشنطة لإمي.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: الشنطة, lexemes: [{lexeme: el, surface: ال}, {lexeme: shanta, surface: شنطة, base: true}, {lexeme: sg}]}, {surface: لإمي, lexemes: [{lexeme: la,
+              surface: ل}, {lexeme: emm, surface: إم, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}]
+      reverse: هيدي الشنطة لإمي
+    apc-Latn/arabizi:
+      text: hayde el shanta la emmi.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: el, lexeme: el}, {surface: shanta, lexemes: [{lexeme: shanta, base: true}, {lexeme: sg}]}, {surface: la, lexeme: la}, {surface: emmi, lexemes: [
+            {lexeme: emm, surface: emm, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}]
+      reverse: hayde el shanta la emmi
+  translations:
+    en: (This|That)('s| is) (the|a) bag for my (mother|mom|mum).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.if.75
+  node: apc.if.for
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: هيدي السيارة لإمي.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: السيارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: siyyara, surface: سيارة, base: true}, {lexeme: sg}]}, {surface: لإمي, lexemes: [{lexeme: la,
+              surface: ل}, {lexeme: emm, surface: إم, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}]}]
+      reverse: هيدي السيارة لإمي
+    apc-Latn/arabizi:
+      text: hayde el siyyara la emmi.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: el, lexeme: el}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true}, {lexeme: sg}]}, {surface: la, lexeme: la}, {surface: emmi, lexemes: [
+            {lexeme: emm, surface: emm, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: i}]}]
+      reverse: hayde el siyyara la emmi
+  translations:
+    en: (This|That)('s| is) (the|a) car for my (mother|mom|mum).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.lottery
   node: apc.if.story
