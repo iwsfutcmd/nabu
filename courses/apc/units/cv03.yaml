@@ -569,6 +569,24 @@ sentences:
   provenance:
     author: llm:claude@apc-atoms-v1
     status: draft
+- id: s.cv03.28
+  node: apc.cv03.live
+  forms:
+    apc-Arab/standard:
+      text: سكنّا هون.
+      tokens: [{surface: سكنّا, lexemes: [{lexeme: seken, base: true}, {lexeme: perf-1pl}]}, {surface: هون, lexeme: hon}]
+      reverse: |-
+        سكنّا هون
+        سكنا هون
+    apc-Latn/arabizi:
+      text: sakanna hon.
+      tokens: [{surface: sakanna, lexemes: [{lexeme: seken, base: true}, {lexeme: perf-1pl}]}, {surface: hon, lexeme: hon}]
+      reverse: sakanna hon
+  translations:
+    en: We lived here.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.cv03
   node: apc.cv03.story

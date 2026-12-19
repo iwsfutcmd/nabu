@@ -715,6 +715,26 @@ sentences:
     en: |-
       I('m| am) tired, I('m| am) not going out tonight.
       I('m| am) tired, I (won't|will not) go out tonight.
+- id: s.trip.36
+  node: apc.trip.will
+  forms:
+    apc-Arab/standard:
+      text: ضيعتي بعيدة.
+      tokens: [{surface: ضيعتي, lexemes: [{lexeme: day3a, surface: ضيعت, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: بعيدة, lexemes: [{lexeme: b3id,
+              base: true, n: 3}, {lexeme: fs}]}]
+      reverse: ضيعتي بعيدة
+    apc-Latn/arabizi:
+      text: daye3ti b3ide.
+      tokens: [{surface: daye3ti, lexemes: [{lexeme: day3a, surface: daye3t, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: b3ide, lexemes: [{lexeme: b3id,
+              base: true, n: 3}, {lexeme: fs}]}]
+      reverse: (daye3ti|day3ti) b3ide
+  translations:
+    en: |-
+      My village is far.
+      My village is far away.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.village
   node: apc.trip.story
