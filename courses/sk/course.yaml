@@ -66,6 +66,12 @@ iPlusOne: 2
 # carries (parts-whole), and a word's parts picked out (whole-parts). REVIEW: the forms its tokens
 # carry have not been checked for this by a reader.
 wordParts: true
+# Sentences composed by the rules (ADR 0171, #86): a subject swapped, its verb or predicate made again.
+composed: true
+# Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each.
+lexicalSwaps:
+  pos: [NOUN]
+  each: 1
 # Audio (ADR 0155): Piper's Slovak voice, sk_SK-lili-medium, pinned at a commit of rhasspy/piper-voices. One
 # woman's CC0 Slovak recordings (OHF-Voice's voice datasets), fine-tuned from Piper's en_US hifi_tts_92 voice,
 # itself trained on NVIDIA's Hi-Fi TTS (CC BY 4.0, from LibriVox): the clips are CC-BY-4.0, crediting both.
