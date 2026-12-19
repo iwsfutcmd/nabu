@@ -311,8 +311,9 @@ def _with_composed(
     compiled: Compiled, kinds: tuple[str, ...]
 ) -> tuple[Compiled, list[BundleComposed]]:
     """apc compiled, its first sentence reviewed, and for each kind a composed sentence of it and
-    one of its second sentence, a draft."""
-    first, *rest = compiled.units
+    one of its second sentence, a draft; the course's own composed sentences set aside."""
+    first, *others = compiled.units
+    rest = [u.model_copy(update={"composed": None}) for u in others]
     reviewed = Provenance(author="human:ben", status="reviewed")
     kept, dropped = first.sentences[0], first.sentences[1]
     signed = kept.model_copy(update={"provenance": reviewed})
