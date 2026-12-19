@@ -488,6 +488,23 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   on person alone, which moves chg's vectors).
 - Walk: main 28 transform, 39 compose-gloss; closed-first 29, 103.
 
+**C, es (#49, 2026-12-18).** composed no → yes, shipped 0 → 1,632; two general fixes. A walk plans 64 transform and
+107 compose-gloss cards on main, 68 and 69 on closed-first.
+- Clitics stood in as subjects (*Nos volvimos el domingo*, *¿Cómo estamos nos?*, *¿Qué hacían me…?*): nos stores
+  the values nosotros does, and me and te store none the verb marks. Core `swapsAt` now never puts a lexeme with
+  `on` (a clitic) in place of one without, or the other way round. es lost about 230 sentences this way. No other
+  course moved (bar, chg, fa, grc, hbo, jv, lzh, mnc, mr, tok, uz, yue shipped as recorded).
+- An article was kept as the course wrote it beside a noun put in (*La agua de Pepe*, *Una agua*): its lexemes were
+  unchanged, but its allomorph is chosen by the next word (`before: {class: stressed-a}`). The composer now realises
+  each form unchanged (`realise-phrase`) and respells a word the rules now realise otherwise (*Hay un agua allá*, *entre
+  la casa y el agua*). It also looks up how the course writes a word by its lexemes and that form (`written_key`), or
+  the course's *la* would come back for el + fem + sg. A capitalized article that core spells in lower case drops the
+  sentence, as before.
+- Lexical swaps are often absurd (*Yo volví el ventilador*, vocatives: *¿Qué haría usted, ropa?*). Release builds hold
+  them until the read sample is signed off. maduro is a NOUN used as an adjective in *plátanos maduros*, so it is
+  swapped as a noun (*plátanos padres*): #293.
+- ella never stands in for él: its stored Gender is no value the verb marks, so `swapsAt` reads it as another word.
+
 **C, sk (#86, 2026-12-19).** composed no → yes, shipped 0 → 517; two general composer fixes, one of sk's own.
 - sk drops its subjects, so only overt pronouns are swapped (68 forms); most composed lines are noun swaps.
 - A nationality is capitalized inside a sentence (Tereza je tiež Slovenka), and the composer gave pani the capital
