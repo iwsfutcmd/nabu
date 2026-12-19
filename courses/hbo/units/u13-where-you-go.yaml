@@ -11,7 +11,7 @@ nodes:
 - {id: hbo.u13.return, kind: lesson, introduces: ['lexeme:shuv', 'lexeme:am', 'lexeme:naomi', 'lexeme:rut', 'lexeme:yevemet', 'lexeme:bat']}
 - {id: hbo.u13.do-not-urge-me, kind: lesson, introduces: ['lexeme:paga', 'lexeme:azav']}
 - {id: hbo.u13.where-you-go, kind: lesson, introduces: ['lexeme:lun']}
-- {id: hbo.u13.where-you-die, kind: lesson, introduces: ['lexeme:mut', 'lexeme:mawet', 'lexeme:nikbar', 'lexeme:koh', 'lexeme:hosif', 'lexeme:hifrid']}
+- {id: hbo.u13.where-you-die, kind: lesson, introduces: ['lexeme:mut', 'lexeme:mawet', 'lexeme:nikbar', 'lexeme:koh', 'lexeme:hosif', 'lexeme:hifrid', 'lexeme:lechem', 'lexeme:moavi']}
 - {id: hbo.u13.story, kind: story}
 sentences:
 - id: s.13.1
@@ -642,6 +642,32 @@ sentences:
     en: This is my daughter.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.13.51
+  node: hbo.u13.where-you-die
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין לֶחֶם׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: לֶחֶם, lexemes: [{lexeme: lechem, base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}]
+      reverse: אין לחם
+  translations:
+    en: There is no bread.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.13.52
+  node: hbo.u13.where-you-die
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא מוֹאָבִי׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: מוֹאָבִי, lexemes: [{lexeme: moavi, base: true}, {lexeme: ms}], readings: {tiberian: môʾāḇî}}]
+      reverse: |-
+        הוא מואבי
+        מואבי הוא
+  translations:
+    en: He is a Moabite.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.where-you-go

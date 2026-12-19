@@ -11,7 +11,7 @@ nodes:
 - {id: hbo.u16.the-king, kind: lesson, introduces: ['lexeme:melekh', 'lexeme:chai', 'lexeme:yeled']}
 - {id: hbo.u16.two-women, kind: lesson, introduces: ['lexeme:fp.verb']}
 - {id: hbo.u16.bring-a-sword, kind: lesson, introduces: ['lexeme:hevi', 'lexeme:gazar', 'lexeme:hatsi']}
-- {id: hbo.u16.her-compassion, kind: lesson, introduces: ['lexeme:yalad', 'lexeme:nikhmar', 'lexeme:rahamim', 'lexeme:bi', 'lexeme:hemit']}
+- {id: hbo.u16.her-compassion, kind: lesson, introduces: ['lexeme:yalad', 'lexeme:nikhmar', 'lexeme:rahamim', 'lexeme:bi', 'lexeme:hemit', 'lexeme:chakham', 'lexeme:kerem', 'lexeme:minchah']}
 - {id: hbo.u16.story, kind: story}
 sentences:
 - id: s.16.1
@@ -775,6 +775,45 @@ sentences:
     en: Here is the sword of the king.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.16.60
+  node: hbo.u16.her-compassion
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַמֶּלֶךְ חָכָם׃
+      tokens: [{surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: חָכָם, lexemes: [{lexeme: chakham,
+              base: true}, {lexeme: ms}], readings: {tiberian: ḥāḵām}}]
+      reverse: |-
+        המלך חכם
+        חכם המלך
+  translations:
+    en: The king is wise.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.16.61
+  node: hbo.u16.her-compassion
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה כֶּרֶם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: כֶּרֶם, lexemes: [{lexeme: kerem, base: true}, {lexeme: sg}], readings: {tiberian: kérem}}]
+      reverse: הנה כרם
+  translations:
+    en: Here is a vineyard.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.16.62
+  node: hbo.u16.her-compassion
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֹאת מִנְחָה׃
+      tokens: [{surface: זֹאת, lexeme: zot, readings: {tiberian: zōʾṯ}}, {surface: מִנְחָה, lexemes: [{lexeme: minchah, base: true}, {lexeme: sg}], readings: {tiberian: minḥâ}}]
+      reverse: זאת מנחה
+  translations:
+    en: This is an offering.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.the-wise-king

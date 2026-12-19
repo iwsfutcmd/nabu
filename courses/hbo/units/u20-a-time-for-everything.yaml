@@ -12,7 +12,7 @@ nodes:
 - {id: hbo.u20.to-plant-and-to-uproot, kind: lesson, introduces: ['lexeme:nata', 'lexeme:aqar']}
 - {id: hbo.u20.to-heal-and-to-build, kind: lesson, introduces: ['lexeme:rafa', 'lexeme:parats', 'lexeme:banah']}
 - {id: hbo.u20.to-weep-and-to-laugh, kind: lesson, introduces: ['lexeme:bakhah', 'lexeme:sachaq', 'lexeme:safad', 'lexeme:raqad']}
-- {id: hbo.u20.the-blessing, kind: lesson, introduces: ['lexeme:barukh', 'lexeme:heir', 'lexeme:hanan', 'lexeme:nasa', 'lexeme:sim', 'lexeme:ayin.eye']}
+- {id: hbo.u20.the-blessing, kind: lesson, introduces: ['lexeme:barukh', 'lexeme:heir', 'lexeme:hanan', 'lexeme:nasa', 'lexeme:sim', 'lexeme:ayin.eye', 'lexeme:kaf']}
 - {id: hbo.u20.story, kind: story}
 sentences:
 - id: s.20.1
@@ -741,6 +741,45 @@ sentences:
     en: I stood under the tree.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.20.57
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה כַּפַּי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: כַּפַּי, lexemes: [{lexeme: kaf, surface: כַּפַּ, base: true}, {lexeme: du}, {lexeme: sfx-1cs, surface: י}], readings: {
+            tiberian: kappay}}]
+      reverse: הנה כפי
+  translations:
+    en: Here are my palms.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.20.58
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה יָדַי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָדַי, lexemes: [{lexeme: yad, surface: יָדַ, base: true}, {lexeme: du}, {lexeme: sfx-1cs, surface: י}], readings: {
+            tiberian: yāḏay}}]
+      reverse: הנה ידי
+  translations:
+    en: Here are my hands.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.20.59
+  node: hbo.u20.the-blessing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה רַגְלֵי הַנַּעַר׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: רַגְלֵי, lexemes: [{lexeme: regel, surface: רַגְלֵ, base: true}, {lexeme: du, surface: י}, {lexeme: cons}], readings: {
+            tiberian: raḡlê}}, {surface: הַנַּעַר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: naar, surface: נַּעַר, base: true}, {lexeme: sg}], readings: {tiberian: hannáʿar}}]
+      reverse: הנה רגלי הנער
+  translations:
+    en: Here are the feet of the boy.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.a-time-for-everything

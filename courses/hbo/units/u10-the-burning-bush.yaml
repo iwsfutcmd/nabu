@@ -12,7 +12,7 @@ nodes:
 - {id: hbo.u10.burning, kind: lesson, introduces: ['lexeme:baar', 'lexeme:eyn', 'lexeme:pass', 'lexeme:moshe']}
 - {id: hbo.u10.this-great-sight, kind: lesson, introduces: ['lexeme:sur', 'lexeme:marah', 'lexeme:zeh', 'lexeme:maddua']}
 - {id: hbo.u10.do-not-come-near, kind: lesson, introduces: ['lexeme:al.neg', 'lexeme:qarav', 'lexeme:halom', 'lexeme:nashal', 'lexeme:naal', 'lexeme:regel', 'lexeme:du']}
-- {id: hbo.u10.holy-ground, kind: lesson, introduces: ['lexeme:maqom', 'lexeme:amad', 'lexeme:qodesh', 'lexeme:yaaqov', 'lexeme:histir', 'lexeme:hibbit']}
+- {id: hbo.u10.holy-ground, kind: lesson, introduces: ['lexeme:maqom', 'lexeme:amad', 'lexeme:qodesh', 'lexeme:yaaqov', 'lexeme:histir', 'lexeme:hibbit', 'lexeme:sus', 'lexeme:devash']}
 - {id: hbo.u10.story, kind: story}
 sentences:
 - id: s.10.1
@@ -857,6 +857,30 @@ sentences:
     en: They are standing.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.10.69
+  node: hbo.u10.holy-ground
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה סוּס׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: סוּס, lexemes: [{lexeme: sus, base: true}, {lexeme: sg}], readings: {tiberian: sûs}}]
+      reverse: הנה סוס
+  translations:
+    en: Here is a horse.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.10.70
+  node: hbo.u10.holy-ground
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה דְּבַשׁ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: דְּבַשׁ, lexemes: [{lexeme: devash, base: true}, {lexeme: sg}], readings: {tiberian: dəḇaš}}]
+      reverse: הנה דבש
+  translations:
+    en: Here is honey.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.the-burning-bush

@@ -22,6 +22,12 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:nahash
+  - lexeme:ayil
+  - lexeme:chamor
+  - lexeme:par.bull
+  - lexeme:nata
+  - lexeme:nasha
+  - lexeme:harag
 - id: hbo.cv06.story
   kind: story
 sentences:
@@ -347,6 +353,87 @@ sentences:
     en: She is my brother's wife.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.cv06.23
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֵשׁ אַיִל׃
+      tokens: [{surface: יֵשׁ, lexeme: yesh, readings: {tiberian: yēš}}, {surface: אַיִל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg}], readings: {tiberian: ʾáyil}}]
+      reverse: יש איל
+  translations:
+    en: There is a ram.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.24
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה חֲמוֹר׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: חֲמוֹר, lexemes: [{lexeme: chamor, base: true}, {lexeme: sg}], readings: {tiberian: ḥămôr}}]
+      reverse: הנה חמור
+  translations:
+    en: Here is a donkey.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.26
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה פַּר׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: פַּר, lexemes: [{lexeme: par.bull, base: true}, {lexeme: sg}], readings: {tiberian: par}}]
+      reverse: זה פר
+  translations:
+    en: This is a bull.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.27
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּטַּע גַּן׃
+      tokens: [{surface: וַיִּטַּע, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: nata, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiṭṭaʿ}}, {surface: גַּן, lexemes: [{lexeme: gan,
+              base: true}, {lexeme: sg}], readings: {tiberian: gan}}]
+      reverse: |-
+        ויטע גן
+        נטע גן
+        הוא נטע גן
+  translations:
+    en: He planted a garden.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.28
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנָּחָשׁ הִשִּׁיאַנִי׃
+      tokens: [{surface: הַנָּחָשׁ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: nahash, surface: נָּחָשׁ, base: true}, {lexeme: sg}], readings: {tiberian: hannāḥāš}}, {surface: הִשִּׁיאַנִי, lexemes: [
+            {lexeme: nasha, surface: הִשִּׁיאַ, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hiššîʾánî}}]
+      reverse: |-
+        הנחש השיאני
+        השיאני הנחש
+  translations:
+    en: The snake deceived me.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.cv06.29
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ הָרַג אֶת־הַנָּחָשׁ׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הָרַג, lexemes: [{lexeme: harag,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāraḡ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַנָּחָשׁ, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: nahash, surface: נָּחָשׁ, base: true}, {lexeme: sg}], readings: {tiberian: hannāḥāš}}]
+      reverse: האיש הרג את הנחש
+  translations:
+    en: The man killed the snake.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.cv06

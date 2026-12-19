@@ -12,7 +12,7 @@ nodes:
 - {id: hbo.u19.my-shepherd, kind: lesson, introduces: ['lexeme:mizmor', 'lexeme:hasar']}
 - {id: hbo.u19.green-pastures, kind: lesson, introduces: ['lexeme:naah', 'lexeme:deshe', 'lexeme:hirbits', 'lexeme:menuchah', 'lexeme:nihel']}
 - {id: hbo.u19.paths-of-righteousness, kind: lesson, introduces: ['lexeme:shovev', 'lexeme:hinchah', 'lexeme:magal', 'lexeme:tsedeq']}
-- {id: hbo.u19.the-valley, kind: lesson, introduces: ['lexeme:gay', 'lexeme:tsalmawet', 'lexeme:shevet', 'lexeme:mishenet', 'lexeme:nicham']}
+- {id: hbo.u19.the-valley, kind: lesson, introduces: ['lexeme:gay', 'lexeme:tsalmawet', 'lexeme:shevet', 'lexeme:mishenet', 'lexeme:nicham', 'lexeme:par.bull', 'lexeme:behemah']}
 - {id: hbo.u19.story, kind: story}
 sentences:
 - id: s.19.1
@@ -341,6 +341,42 @@ sentences:
     en: The staff is very good.
   provenance:
     author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.19.30
+  node: hbo.u19.the-valley
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה פַּר׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: פַּר, lexemes: [{lexeme: par.bull, base: true}, {lexeme: sg}], readings: {tiberian: par}}]
+      reverse: זה פר
+  translations:
+    en: This is a bull.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.19.31
+  node: hbo.u19.the-valley
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה בְּהֵמָה׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בְּהֵמָה, lexemes: [{lexeme: behemah, base: true}, {lexeme: sg}], readings: {tiberian: bəhēmâ}}]
+      reverse: הנה בהמה
+  translations:
+    en: Here is an animal.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.19.32
+  node: hbo.u19.the-valley
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה פָּרִים׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: פָּרִים, lexemes: [{lexeme: par.bull, surface: פָּרִ, base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: pārîm}}]
+      reverse: הנה פרים
+  translations:
+    en: Here are bulls.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
     status: draft
 stories:
 - id: hbo.story.my-shepherd
