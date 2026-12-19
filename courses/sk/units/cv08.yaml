@@ -25,6 +25,7 @@ nodes:
   - lexeme:pršať
   - lexeme:snežiť
   - lexeme:zima
+  - lexeme:ochorieť
 - id: sk.cv08.seasons
   kind: lesson
   introduces:
@@ -322,6 +323,71 @@ sentences:
     en: The hotel has five bathrooms.
   provenance:
     author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv08.21
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: Dedko v zime ochorel.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: zime, lexemes: [{lexeme: zima, base: true}, {lexeme: loc.sg}]}, {surface: ochorel,
+          lexemes: [{lexeme: ochorieť, base: true}, {lexeme: pst.m}]}]
+      reverse: (Dedko v zime ochorel|V zime dedko ochorel|Dedko ochorel v zime)
+  translations:
+    en: (Grandpa|Grandad) (got sick|fell ill|got ill) in (the )?winter.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv08.22
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: Neochorej, Lucka!
+      tokens: [{surface: Neochorej, lexemes: [{lexeme: neg}, {lexeme: ochorieť, base: true}, {lexeme: imp.2sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Neochorej Lucka
+  translations:
+    en: Don't get sick, Lucka!
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv08.23
+  node: sk.cv08.weather
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Neochorejte, prosím!
+      tokens: [{surface: Neochorejte, lexemes: [{lexeme: neg}, {lexeme: ochorieť, base: true}, {lexeme: imp.2pl}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: (Neochorejte prosím|Prosím neochorejte)
+  translations:
+    en: Please don't get sick!
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv08.24
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: Neochorejme v zime!
+      tokens: [{surface: Neochorejme, lexemes: [{lexeme: neg}, {lexeme: ochorieť, base: true}, {lexeme: imp.1pl}]}, {surface: v, lexeme: v}, {surface: zime, lexemes: [{lexeme: zima, base: true}, {lexeme: loc.sg}]}]
+      reverse: (Neochorejme v zime|V zime neochorejme)
+  translations:
+    en: Let's not get sick in (the )?winter!
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv08.25
+  node: sk.cv08.trip
+  forms:
+    sk-Latn/standard:
+      text: Lucka je na výlete so strýkami.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na},
+        {surface: výlete, lexemes: [{lexeme: výlet, base: true}, {lexeme: loc.sg}]}, {surface: so, lexeme: s}, {surface: strýkami, lexemes: [{lexeme: strýko, base: true}, {lexeme: ins.pl}]}]
+      reverse: (Lucka je na výlete so strýkami|Lucka je so strýkami na výlete)
+  translations:
+    en: Lucka is on a trip with (her|the) uncles.
+  provenance:
+    author: llm:claude@sk-second-words-v1
     status: draft
 stories:
 - id: sk.story.cv08
