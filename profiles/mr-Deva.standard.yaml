@@ -41,12 +41,14 @@ match:
 # stated apart (says #i), so a letter is never offered for a sign. Left out, for a reviewer: श and ष (one sound for
 # most speakers, but the owner is not sure: a retroflex ष in careful speech); the inherent a a word does not say
 # (मुलगा); च ज, which say ts dz before a back vowel and tsh dzh before a front one.
+# Names are written either way (अमित, अमीत): the standard's rules fix a common word's vowel, never a name's, so in a
+# proper noun each length is right and none is a leftover (`freeIn`; reported to the owner, 2026-12-19).
 sound: { from: spelling, splits: "[\u093E-\u094C]" }
 correspondences:
-  - { says: i, written: ["\u093F", "\u0940"], kind: fixed, note: sound-alike }
-  - { says: u, written: ["\u0941", "\u0942"], kind: fixed, note: sound-alike }
-  - { says: "#i", written: ["\u0907", "\u0908"], kind: fixed, note: sound-alike }
-  - { says: "#u", written: ["\u0909", "\u090A"], kind: fixed, note: sound-alike }
+  - { says: i, written: ["\u093F", "\u0940"], kind: fixed, freeIn: { pos: [PROPN] }, note: sound-alike }
+  - { says: u, written: ["\u0941", "\u0942"], kind: fixed, freeIn: { pos: [PROPN] }, note: sound-alike }
+  - { says: "#i", written: ["\u0907", "\u0908"], kind: fixed, freeIn: { pos: [PROPN] }, note: sound-alike }
+  - { says: "#u", written: ["\u0909", "\u090A"], kind: fixed, freeIn: { pos: [PROPN] }, note: sound-alike }
 # How the course writes a lexical form (lexicons/mr/language.yaml, `notation`; docs/rules/mr.md): its Latin letters as
 # Devanagari. A vowel at a word's start or after another vowel is its letter (आई, पाऊस); a consonant its letter, a
 # vowel after it its sign (मु, गा), an a after it nothing (its inherent a), _ a virama (त्र). A consonant before another

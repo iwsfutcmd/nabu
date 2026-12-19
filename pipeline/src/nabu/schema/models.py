@@ -7142,6 +7142,12 @@ class CorrespondenceModel(BaseModel):
         ),
     ]
     when: CorrespondenceContext | None = None
+    freeIn: Annotated[
+        FormCondition | None,
+        Field(
+            description="Fixed, but free in the words that stand in this form: no norm picks their spelling, so each is right and none is a leftover (Marathi names: अमित or अमीत, {pos: [PROPN]}). A word is free where every form the course stands it in is one this names. A profile's statement only."
+        ),
+    ] = None
     rare: Annotated[
         list[RareItem] | None,
         Field(
