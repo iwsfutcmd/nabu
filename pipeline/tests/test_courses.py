@@ -112,6 +112,13 @@ EXPECTED_WARNINGS = {
             "lexeme:ns|after.feats.Case=Acc,Nom;after.feats.Definite=Def;after.pos=ADJ"
             " (closed-first)",
         ),
+        # The feminine dative of koan and the possessives (koaner, meiner) and the possessive's n
+        # before an ending (meine, #252): no lesson writes either, and only one gate sentence a
+        # track (Meine Kinder) writes the rule.
+        ("gate.missing", "lexeme:fs|after.class=ein;after.feats.Case=Dat (main)"),
+        ("gate.missing", "lexeme:fs|after.class=ein;after.feats.Case=Dat (closed-first)"),
+        ("gate.missing", "rule:bar-poss-n|n (main)"),
+        ("gate.missing", "rule:bar-poss-n|n (closed-first)"),
         ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
     },
     "mnc": {

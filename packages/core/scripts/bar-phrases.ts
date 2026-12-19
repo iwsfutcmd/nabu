@@ -153,7 +153,7 @@ schians Madl: the course's own; Moser: a guater Daggl, an guatn Riacher), -n in 
 plural -e (Weiß 1998, p. 84: roude Haisa). The course writes none after der, in the dative or in the plural yet. Every
 form not cited is Claude's (REVIEW).\n\n| before it | noun | case | the phrase | the adjective |\n|---|---|---|---|---|\n`;
 const ADJ_NOUNS = [...NOUNS.filter(([, number]) => number === "sg"), NOUNS[5]] as const;
-for (const det of ["der", "a", "koan", ""] as const) {
+for (const det of ["der", "a", "koan", "mei", ""] as const) {
   for (const [noun, number, gloss] of ADJ_NOUNS) {
     if (det === "a" && number === "pl") continue;
     for (const c of ["nom", "acc", "dat"] as const) {
