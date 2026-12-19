@@ -6,7 +6,7 @@
  *
  * Request: { id, op, ...args }. Response: { id, ok: true, result } or { id, ok: false, error }.
  */
-import { caseFold, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
+import { caseFold, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, readingScheme, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
 import { TONE_SYSTEMS } from "@nabu/core/speech";
 import { directionOf, scriptOf } from "@nabu/i18n";
 import { formKey, homophoneScheme, homophoneTable, otherSpellings, paradigmWords, parseFormKey } from "@nabu/core/lesson";
@@ -112,12 +112,22 @@ const schemeProjection = (args: Args): ReadingProjection => {
  * A profile's `spell` statement (docs/rules-design.md, section 4), compiled with its language's
  * notation (lexicons/<language>/language.yaml): `profile` an id, or a profile object of the vector's
  * own; `notation` the vector's own in place of the language's; `layer` an annotation's statement.
+ * With `scheme` (an id) in place of `profile`: a reading scheme's own `spell` (attic: the spelling
+ * with its vowel lengths), its readings compared exactly.
  */
 const spellers = new Map<string, { readonly speller: Speller; readonly key: (text: string) => string }>();
+/** A reading scheme's `spell` statement as a profile's, for compileSpeller (it reads `id`, `lang` and `spell`). */
+const schemeSource = (id: string): OrthographyProfile => {
+  const scheme = readingScheme(id);
+  if (scheme === undefined) throw new Error(`unknown scheme "${id}"`);
+  if (scheme.spell === undefined) throw new Error(`the scheme ${id} states no spell`);
+  return { id: `scheme:${id}`, lang: scheme.lang ?? scheme.language, spell: scheme.spell } as unknown as OrthographyProfile;
+};
 const spellerFor = (args: Args): { readonly speller: Speller; readonly key: (text: string) => string } => {
-  const given = args["profile"];
+  const scheme = optionalText(args, "scheme");
+  const given = scheme === undefined ? args["profile"] : schemeSource(scheme);
   const layer = optionalText(args, "layer");
-  const cacheKey = JSON.stringify([given, args["notation"] ?? null, layer ?? null]);
+  const cacheKey = JSON.stringify([scheme ?? given, args["notation"] ?? null, layer ?? null]);
   let found = spellers.get(cacheKey);
   if (found === undefined) {
     const compiled = typeof given === "object" && given !== null ? undefined : profile(args);
