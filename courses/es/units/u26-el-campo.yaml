@@ -12,7 +12,7 @@ nodes:
 - {id: es.u26.el-tabaco, kind: lesson, introduces: ['lexeme:tabaco', 'lexeme:cultivar', 'lexeme:mundo', 'lexeme:vega', 'lexeme:sembrar', 'lexeme:cosechar', 'lexeme:hoja', 'lexeme:secar']}
 - {id: es.u26.la-cana, kind: lesson, introduces: ['lexeme:caña', 'lexeme:central', 'lexeme:bisabuelo', 'lexeme:cortar', 'lexeme:machete', 'lexeme:construir']}
 - {id: es.u26.los-simbolos, kind: lesson, introduces: ['lexeme:palma-real', 'lexeme:árbol', 'lexeme:nacional', 'lexeme:tocororo', 'lexeme:ave', 'lexeme:flor', 'lexeme:mariposa']}
-- {id: es.u26.el-guajiro, kind: lesson, introduces: ['lexeme:sombrero', 'lexeme:yarey', 'lexeme:arroyo']}
+- {id: es.u26.el-guajiro, kind: lesson, introduces: ['lexeme:sombrero', 'lexeme:yarey', 'lexeme:arroyo', 'lexeme:criar', 'lexeme:maní', 'lexeme:escoger']}
 - {id: es.u26.story, kind: story}
 sentences:
 - id: s.u26.1
@@ -383,6 +383,94 @@ sentences:
     en: My great-grandfather built the house.
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.u26.34
+  node: es.u26.el-guajiro
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo criaba gallinas en el campo.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: criaba, lexemes: [{lexeme: criar,
+              surface: cri, base: true}, {lexeme: impf}, {lexeme: sg.verb, surface: aba}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true}, {lexeme: sg}]}]
+      reverse: Mi abuelo criaba gallinas en el campo
+  translations:
+    en: My grandfather (raised|used to raise|kept) (chickens|hens) (in|on) the (countryside|farm).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u26.35
+  node: es.u26.el-guajiro
+  forms:
+    es-Latn/standard:
+      text: Mis abuelos criaron cinco hijos.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}, {surface: criaron, lexemes: [
+            {lexeme: criar, surface: cri, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]}, {surface: cinco, lexeme: cinco}, {surface: hijos, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc},
+            {lexeme: pl}]}]
+      reverse: Mis abuelos criaron cinco hijos
+  translations:
+    en: My grandparents (raised|brought up) five children.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u26.36
+  node: es.u26.el-guajiro
+  forms:
+    es-Latn/standard:
+      text: El maní de Cuba es muy rico.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: maní, lexemes: [{lexeme: maní, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: Cuba,
+          lexeme: cuba}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc},
+            {lexeme: sg}]}]
+      reverse: |-
+        El maní (de Cuba|cubano) es muy rico
+        Los maníes (de Cuba|cubanos) son muy ricos
+  translations:
+    en: (The) (Cuban peanuts are|peanuts from Cuba are) very (good|tasty|delicious).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u26.37
+  node: es.u26.el-guajiro
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo vendía maní en la calle.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: vendía, lexemes: [{lexeme: vender,
+              surface: vend, base: true}, {lexeme: impf}, {lexeme: sg.verb, surface: ía}]}, {surface: maní, lexemes: [{lexeme: maní, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}]
+      reverse: Mi abuelo vendía maní en la calle
+  translations:
+    en: My grandfather (sold|used to sell|would sell) peanuts (in|on) the street.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u26.38
+  node: es.u26.el-guajiro
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: ¿Qué mango escoges?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: mango, lexemes: [{lexeme: mango, base: true}, {lexeme: sg}]}, {surface: escoges, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: es}]}]
+      reverse: (Qué|Cuál) mango [tú] escoges
+  translations:
+    en: Which mango (do you choose|are you choosing|do you pick|are you picking)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u26.39
+  node: es.u26.el-guajiro
+  forms:
+    es-Latn/standard:
+      text: Ella escogió el mango más grande.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: escogió, lexemes: [{lexeme: escoger, surface: escog, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mango, lexemes: [{lexeme: mango, base: true}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: grande, lexemes: [{lexeme: grande,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: '[Ella] escogió el mango más grande'
+  translations:
+    en: She (chose|picked) the biggest mango.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.u26
