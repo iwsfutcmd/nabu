@@ -587,6 +587,9 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   course never writes needs every reading scheme all its words pin (hbo's tiberian), else no sentence: never guessed.
 - `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). Never list verbs until rules
   state valency. The composer drops a sentence that says what a gate says.
+- A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words
+  beside it: a changed word and its neighbours are written only as the course writes them side by side, else the
+  sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
 
 ## Losses and labels (ADR 0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md):
