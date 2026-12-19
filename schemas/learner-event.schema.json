@@ -579,6 +579,12 @@
           "type": "array",
           "items": { "$ref": "common.schema.json#/$defs/PartId" },
           "uniqueItems": true
+        },
+        "evidenced": {
+          "description": "Placement only (ADR 0180 #282): the seeded parts a question of the test wrote and the learner got right the first time. Where present, the projection seeds these as recalled with ease and the other seeded parts as recalled (Good), so review checks them sooner. Absent (events before #282): every seeded part as recalled with ease.",
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/PartId" },
+          "uniqueItems": true
         }
       }
     },

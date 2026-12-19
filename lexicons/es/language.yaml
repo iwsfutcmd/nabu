@@ -318,8 +318,8 @@ phonology:
 - {id: 'rule:es-merge', branch: ii, find: "i+i", before: "[eéó]", to: "i+"}  # frió, frieron, friendo: two i's are one
 - {id: 'rule:es-merge', branch: j, when: {class: strong}, find: "j+i", before: "[eé]", to: "j+"}  # dijeron, trajera, dijéramos
 # Accents (the Ortografía, chapter 3): an i stressed beside a vowel (leímos, oído, freímos, fríe); a monosyllable none
-# (vi, vio, frio); an imperative's stressed vowel where a pronoun is joined to it (échale).
+# (vi, vio, frio, crie); an imperative's stressed vowel where a pronoun is joined to it (échale).
 - {id: 'rule:es-accent', branch: hiatus, find: "+i", after: "[aeo]", before: ["mos", "ste", "d", "s#"], to: "+í"}
 - {id: 'rule:es-accent', branch: hiatus, when: {class: e-i}, find: "i", before: ["+{V}#", "+{V}s#", "+{V}n#"], map: {i: "í"}}
-- {id: 'rule:es-accent', branch: monosyllable, find: "[íó]", at: end, after: ["#{C}+", "#{C}+i", "#{C}i+", "#{C}{C}i+"], map: {"í": i, "ó": o}}
+- {id: 'rule:es-accent', branch: monosyllable, find: "[íóé]", at: end, after: ["#{C}+", "#{C}+i", "#{C}i+", "#{C}{C}i+"], map: {"í": i, "ó": o, "é": e}}
 - {id: 'rule:es-accent', branch: enclitic, when: {feats: {Mood: Imp}}, find: "{U}", before: ["{C}+{V}+.", "{C}{C}+{V}+.", "{C}{C}{C}+{V}+.", "{C}+{V}n+.", "{C}{C}+{V}n+.", "{C}{C}{C}+{V}n+."], map: {a: "á", e: "é", i: "í", o: "ó", u: "ú"}}

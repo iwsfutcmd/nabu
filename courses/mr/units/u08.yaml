@@ -34,6 +34,7 @@ nodes:
   - lexeme:ki
   - lexeme:tayar
   - lexeme:phon
+  - lexeme:dahi
 - {id: mr.u08.story, kind: story}
 sentences:
 - id: s.u08.1
@@ -421,6 +422,32 @@ sentences:
   translations:
     en: Rahul (phones|calls|rings) (his|the) sisters.
   provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.u08.33
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: दह्याचा रंग पांढरा आहे.
+      tokens: [{surface: दह्याचा, lexemes: [{lexeme: dahi, base: true}, {lexeme: obl.sg}, {lexeme: ca}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: dahyācā}}, {surface: रंग, lexemes: [
+            {lexeme: rang, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: raṁg}}, {surface: पांढरा, lexemes: [{lexeme: pandhra, surface: पांढर, base: true}, {lexeme: dir.sg, surface: ा},
+            {lexeme: m}], readings: {marathi-transcription: pāṁḍhrā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: दह्याचा रंग पांढरा आहे.
+  translations:
+    en: The colour of (yogurt|curd) is white.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u08.34
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: मला दह्याबरोबर पोळी आवडते.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: दह्याबरोबर, lexemes: [{lexeme: dahi,
+              base: true}, {lexeme: obl.sg}, {lexeme: barobar}], readings: {marathi-transcription: dahyābarobar}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}},
+        {surface: आवडते, lexemes: [{lexeme: avad, surface: आवड, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}], readings: {marathi-transcription: āvaḍte}}]
+      reverse: |-
+        मला दह्याबरोबर पोळी आवडते.
+        मला पोळी दह्याबरोबर आवडते.
+  translations:
+    en: I like chapati with (yogurt|curd).
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
 stories:
 - id: mr.story.u08
   node: mr.u08.story

@@ -1199,6 +1199,8 @@ export interface NabuSchemaIndex {
   readonly CatalogMessage: CatalogMessage;
   readonly OrthographyProfile: OrthographyProfile;
   readonly Writing: Writing;
+  readonly BesideWriting: BesideWriting;
+  readonly BesideWord: BesideWord;
   readonly PunctuationWriting: PunctuationWriting;
   readonly WordJoin: WordJoin;
   readonly Policy: Policy;
@@ -3987,6 +3989,10 @@ export interface Lexeme {
    */
   readonly postpositive?: true;
   /**
+   * It has no accent of its own: it leans on the word before it, whose accent it may change, and takes one only where the sentence calls for it (grc τις, γε: CGCG 24.33-24.39). A form of it may be enclitic alone (`LexemeForm.enclitic`). Read only by the pipeline: a profile's `writing.beside` writes a word, and the words beside it, by it (`nabu gates build`). REVIEW.
+   */
+  readonly enclitic?: true;
+  /**
    * The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.
    *
    * @minItems 1
@@ -4114,6 +4120,10 @@ export interface LexemeForm {
    * @minItems 1
    */
   readonly lacks?: readonly string[];
+  /**
+   * This form is enclitic, where its lexeme is not (grc εἰμί's present but εἶ; ἐγώ's με, μοι, μου): as the lexeme's `enclitic`. REVIEW.
+   */
+  readonly enclitic?: true;
   /**
    * The whole form, in the language's lexical-form notation (fue).
    */
@@ -5490,6 +5500,10 @@ export interface SessionCompleted {
    * Placement only (ADR 0111): the parts the placed nodes introduce. The projection gives each that has no card yet a recognize card, as if recalled with ease at the end of the session, so the planner counts them as seen, review brings them back at long intervals and the word list shows them.
    */
   readonly seeded?: readonly PartId[];
+  /**
+   * Placement only (ADR 0180 #282): the seeded parts a question of the test wrote and the learner got right the first time. Where present, the projection seeds these as recalled with ease and the other seeded parts as recalled (Good), so review checks them sooner. Absent (events before #282): every seeded part as recalled with ease.
+   */
+  readonly evidenced?: readonly PartId[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -7212,6 +7226,7 @@ export interface Correspondence {
    */
   readonly kind: "fixed" | "free";
   readonly when?: CorrespondenceContext;
+  readonly freeIn?: FormCondition1;
   /**
    * Ways the sound is also written that the norm keeps for a few words or never uses where `written` stands (Spanish k for the sound of c and qu; Uzbek Cyrillic йа for я). They are read as the same sound, so one typed for the usual spelling is an orthographic miss; but none is offered in place of a usual spelling, and a word written the usual way has no leftover from them. A word the norm does write with one (kilo) has its leftover: its usual spellings are what a card offers. A profile's statement only.
    *
@@ -7249,6 +7264,22 @@ export interface CorrespondenceContext {
     readonly min?: number;
     readonly max?: number;
   }[];
+}
+/**
+ * A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). Every feature `lacks` names must have no value. The perfect of a Hebrew verb, not the wayyiqtol (perfective too, and past): {feats: {Aspect: Perf, VerbForm: Fin}, lacks: [Tense]}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
+ */
+export interface FormCondition1 {
+  /**
+   * @minItems 1
+   */
+  readonly pos?: readonly PartOfSpeech[];
+  readonly feats?: UdFeatures1;
+  /**
+   * Features the form has no value for.
+   *
+   * @minItems 1
+   */
+  readonly lacks?: readonly string[];
 }
 export interface SoundFromSpelling {
   readonly from: "spelling";
@@ -7346,6 +7377,12 @@ export interface Writing {
    * What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches.
    */
   readonly joins?: readonly WordJoin[];
+  /**
+   * Which of the `spell` statement's `beside` alternatives (sandhi) a word takes in a sentence, by itself and the words beside it: every entry whose conditions hold takes its variation (`take`) where the word's spelling has it, and the word is written as the spelling that takes those variations, an earlier entry's before every later one's where no spelling takes them all, and no other (grc: a final acute grave before another word, an enclitic's accent, οὐκ before a smooth breathing). The same variations choose the word's readings in a scheme that states `spell`. A variation no entry takes is never written. REVIEW.
+   *
+   * @minItems 1
+   */
+  readonly beside?: readonly BesideWriting[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -7392,6 +7429,52 @@ export interface WordJoin {
   readonly bound?: boolean;
 }
 /**
+ * Where a word takes a `beside` variation of its spelling. Every key given must hold.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BesideWriting".
+ */
+export interface BesideWriting {
+  /**
+   * The variation: a `beside` alternative's id.
+   */
+  readonly take: string;
+  /**
+   * Whether the word itself is enclitic (the lexicon's `enclitic`, on its lexeme or the form it takes), and has taken no `orthotone` variation.
+   */
+  readonly enclitic?: boolean;
+  /**
+   * Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`.
+   */
+  readonly orthotone?: boolean;
+  /**
+   * A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).
+   */
+  readonly matches?: string;
+  readonly previous?: BesideWord;
+  readonly next?: BesideWord;
+}
+/**
+ * What stands before the word (`previous`) or after it (`next`) in its sentence, a word with no mark between or not. Every key given must hold; a key other than `word` holds only of a word.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BesideWord".
+ */
+export interface BesideWord {
+  /**
+   * true: a word stands there with no mark between; false: a mark, or the sentence's start or end.
+   */
+  readonly word?: boolean;
+  /**
+   * Whether that word is enclitic (the lexicon's `enclitic`).
+   */
+  readonly enclitic?: boolean;
+  /**
+   * A regular expression that word's spelling (its own, before the sentence chooses its variations) matches: searched, both decomposed (NFD).
+   */
+  readonly matches?: string;
+}
+/**
  * A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -7408,6 +7491,7 @@ export interface ReadingScheme {
   readonly language: LangTag3;
   readonly lang?: ScriptedLangTag2;
   readonly answer?: OrthographyId2;
+  readonly spell?: Spell2;
   readonly latin?: OrthographyId3;
   /**
    * How a reading marks a word bound to the next, where the text binds it with a mark of its own (the Tiberian reading's final hyphen where a maqaf follows, ADR 0135): a reading ends with `mark` exactly where the next token holds `before` (`reading.bound`). A bound word is compared and filled in apart from a free one: it can read otherwise (unstressed: saʿar- before a maqaf, sáʿar free).
@@ -7494,6 +7578,33 @@ export interface Provenance6 {
   readonly status: "draft" | "reviewed" | "published";
   readonly reviewedBy?: string;
   readonly reviewedAt?: string;
+}
+/**
+ * How this orthography writes a lexical form (docs/rules-design.md, section 3): the other direction of its sound statement. `rules` rewrite the form, in order, into the spelling; a rule's `alternatives` are the free spellings, each named by the variation it is. Read by @nabu/core (`compileSpeller`, `spell`) in the compiler only: a bundle never carries it. Patterns are written in the language's notation (its `order` of marks); {name} is a set of the notation's `sets` or of this statement's.
+ */
+export interface Spell2 {
+  /**
+   * What is spelled: a lexeme's lexical form, in its language's notation.
+   */
+  readonly from: "lexical";
+  /**
+   * true: a realised form's boundaries (+) stay for the rules to name, and are dropped after them: an orthography that writes where a suffix joins (chg's half-space). Without it they are dropped first.
+   */
+  readonly boundaries?: boolean;
+  /**
+   * true: the rules read the form decomposed (NFD), each letter's marks apart from it and in the notation's `order`, so a rule can find a mark that NFC composes into its letter (Greek ά: α and an acute); the spelling is NFC again.
+   */
+  readonly decompose?: boolean;
+  /**
+   * Named sets of this statement's own, beside the notation's.
+   */
+  readonly sets?: {
+    readonly [k: string]: UnicodeSetPattern;
+  };
+  /**
+   * None where the orthography writes the form as it is (its boundaries dropped).
+   */
+  readonly rules: readonly SpellRule[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema

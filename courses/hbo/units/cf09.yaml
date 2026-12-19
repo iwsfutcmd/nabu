@@ -414,3 +414,49 @@ sentences:
   provenance:
     author: llm:claude@hbo-closed-first-v1
     status: draft
+- id: s.cf09.26
+  node: hbo.cf09.together
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא יִקְרָאֵנִי׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: יִקְרָאֵנִי, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: qara, surface: קְרָאֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb},
+            {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yiqrāʾḗnî}}]
+      reverse: |-
+        הוא יקראני
+        יקראני
+  translations:
+    en: He will call me.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cf09.27
+  node: hbo.cf09.together
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא יִקְרָאֵהוּ׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: יִקְרָאֵהוּ, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: qara, surface: קְרָאֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb},
+            {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: yiqrāʾḗhû}}]
+      reverse: |-
+        הוא יקראהו
+        יקראהו
+  translations:
+    en: He will call him.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cf09.28
+  node: hbo.cf09.together
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה יָדַע לֶכְתְּךָ׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: יָדַע, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: yāḏaʿ}},
+        {surface: לֶכְתְּךָ, lexemes: [{lexeme: halakh, surface: לֶכְתְּ, base: true}, {lexeme: inf}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: leḵtəḵā}}]
+      reverse: יהוה ידע לכתך
+  translations:
+    en: The LORD has known your going.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft

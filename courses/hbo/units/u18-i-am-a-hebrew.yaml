@@ -378,6 +378,35 @@ sentences:
   provenance:
     author: llm:claude@hbo-atoms-v1
     status: draft
+- id: s.18.32
+  node: hbo.u18.i-am-a-hebrew
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנִי יְהוָה אֱלֹהֵיכֶם׃
+      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֱלֹהֵיכֶם, lexemes: [{lexeme: elohim, surface: אֱלֹהֵי,
+              base: true}, {lexeme: sg}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: ʾĕlōhêḵem}}]
+      reverse: אני יהוה אלהיכם
+  translations:
+    en: I am the LORD your God.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.18.33
+  node: hbo.u18.i-am-a-hebrew
+  forms:
+    hbo-Hebr/tiberian:
+      text: בְּשֶׁלִּי הַסַּעַר׃
+      tokens: [{surface: בְּשֶׁלִּי, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: she, surface: שֶׁ}, {lexeme: le, surface: לִּ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bəšellî}},
+        {surface: הַסַּעַר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: saar, surface: סַּעַר, base: true}, {lexeme: sg}], readings: {tiberian: hassáʿar}}]
+      reverse: בשלי הסער
+  translations:
+    en: The storm is because of me.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
 stories:
 - id: hbo.story.i-am-a-hebrew
   node: hbo.u18.story
