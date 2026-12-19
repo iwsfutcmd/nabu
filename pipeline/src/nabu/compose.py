@@ -49,6 +49,8 @@ class ComposedToken:
     surface: str
     lexemes: list[dict[str, Any]]
     readings: dict[str, str] = field(default_factory=lambda: {})
+    #: Its lexical form, as the merge makes it (what a vocalization layer spells its marks from).
+    form: str | None = None
 
 
 @dataclass(frozen=True)
@@ -229,8 +231,12 @@ def variants(
     cli: CoreCli,
     phrases: Sequence[tuple[str, Sequence[str], Sequence[Mapping[str, Any]]]],
     writes: Mapping[tuple[str, ...], str],
+    *,
+    open_values: bool = False,
 ) -> list[list[str]]:
-    """Each phrase's other texts by its words' hosts (core-cli `phrase-variants`): a phrase is its
+    """Each phrase's other texts by its words' hosts (core-cli `phrase-variants`; with
+    `open_values`, a composed sentence's, also each value a word leaves open that its host marks:
+    apc ana fer7an, ana fer7ane, which no tag of its own decides): a phrase is its
     text, its words' surfaces in order and its words (core-cli's phrase words, with relations). A
     word the variant leaves as it was keeps its surface; a changed one is written as `writes` has
     the same lexemes (`course_writes`), else as core spells its form, but only where core spells
@@ -241,7 +247,15 @@ def variants(
     known = writes
     asks: list[dict[str, Any]] = []
     for _, _, words in phrases:
-        asks.append({"op": "phrase-variants", **source, "words": list(words), "spellings": False})
+        asks.append(
+            {
+                "op": "phrase-variants",
+                **source,
+                "words": list(words),
+                "spellings": False,
+                **({"open": True} if open_values else {}),
+            }
+        )
         asks.append({"op": "realise-phrase", **source, "words": list(words), "spellings": False})
     found = cli.batch(asks)
     spells: list[dict[str, Any]] = []
@@ -449,6 +463,7 @@ def compose(
     by_text = {"".join(t for _, t in tokens): sid for sid, tokens in texts.items()}
     taught = _taught(units)
     zeros = {str(x.id) for x in lexicon.lexemes if x.zero}
+    closed = {_id(str(x.id)) for x in lexicon.lexemes if x.closed}
     source = language_args(report.lang)
     notation = notation_of(report)
     latin = _latin((s for f in heads for s in f.sites), profiles)
@@ -563,7 +578,15 @@ def compose(
             str(word_of(n, f.sites[n - 1])["lexemes"][0]["lexeme"]),
         )
         kind: SwapKind = "lexical" if ask["op"] == "phrase-puts" else "grammatical"
-        found = result["value"] if kind == "grammatical" else result["value"][:each]
+        # A grammatical swap puts a closed-class word for another (a pronoun: ana for enta, ular for
+        # män). An open-class word differing only in what its head marks is another meaning (apc's
+        # teta and every masculine noun, Nour and Beirut: their gender is their own): a lexical
+        # swap, which `lexicalSwaps` asks for, never a grammatical one (#38).
+        found = (
+            [s for s in result["value"] if _id(base) in closed and _id(str(s["lexeme"])) in closed]
+            if kind == "grammatical"
+            else result["value"][:each]
+        )
         for swap in found:
             # The word put in, the words the merge remade, and a word the rules now realise
             # otherwise beside them (an allomorph chosen by the next word: es la casa, el agua).
@@ -675,7 +698,15 @@ def compose(
                 unwritten = True
                 continue
             others[int(w["n"])] = _unique([(surface, readings), *took])
-            tokens.append(ComposedToken(int(w["n"]), surface, list(w["lexemes"]), readings))
+            tokens.append(
+                ComposedToken(
+                    int(w["n"]),
+                    surface,
+                    list(w["lexemes"]),
+                    readings,
+                    str(w["realisation"]["form"]),
+                )
+            )
         # The words beside a changed one, spelled (each consumed here, whatever is composed).
         near: dict[int, tuple[dict[str, Any], list[tuple[str, dict[str, str]]]]] = {}
         for w in beside_words or []:
@@ -726,13 +757,20 @@ def compose(
                     chosen[t.n],
                     t.lexemes,
                     dict(others[t.n])[chosen[t.n]] if chosen[t.n] != t.surface else t.readings,
+                    t.form,
                 )
                 for t in tokens
             ]
             for k, (w, v) in near.items():
                 if chosen[k] != f.sites[k - 1].surface:
                     tokens.append(
-                        ComposedToken(k, chosen[k], list(w["lexemes"]), dict(v)[chosen[k]])
+                        ComposedToken(
+                            k,
+                            chosen[k],
+                            list(w["lexemes"]),
+                            dict(v)[chosen[k]],
+                            str(w["realisation"]["form"]) if "realisation" in w else None,
+                        )
                     )
             tokens.sort(key=lambda t: t.n)
         put: dict[int, str | None] = {t.n: t.surface for t in tokens}
@@ -785,7 +823,9 @@ def compose(
         for (surface, _), count in c.items():
             by_lexemes.setdefault(k[:-1], Counter())[surface] += count
     writes = {k: c.most_common(1)[0][0] for k, c in by_lexemes.items()}
-    for c, texts_ in zip(out, variants(report, orth, cli, phrases, writes), strict=True):
+    for c, texts_ in zip(
+        out, variants(report, orth, cli, phrases, writes, open_values=True), strict=True
+    ):
         c.variants.extend(texts_)
     return out
 

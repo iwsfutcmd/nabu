@@ -127,7 +127,7 @@ course sentence's tokens.
 What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
 `phraseVariants`, language.yaml `drop`), and the one merge makes each variant. A subject pronoun may be left out before a
 verb that says its person; never beside a participle or an adjective, which say none (ana ray7a, ana fer7ane); a noun
-subject never is. `nabu variants ../courses/apc --write` adds them to the accept sets. Every row is REVIEW.
+subject never is. A composed sentence (`open`, ADR 0171), which no persons tag decides, takes either gender after ana. `nabu variants ../courses/apc --write` adds them to the accept sets. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
@@ -136,3 +136,6 @@ subject never is. `nabu variants ../courses/apc --write` adds them to the accept
 | <bdi lang="apc-Arab" dir="rtl">أنا رايحة</bdi>: a participle says no person: the pronoun stays | none |
 | <bdi lang="apc-Arab" dir="rtl">هي لبنانية</bdi>: a predicate says no person: the pronoun stays | none |
 | <bdi lang="apc-Arab" dir="rtl">بنت راحت</bdi>: a noun subject stays | none |
+| <bdi lang="apc-Arab" dir="rtl">أنا فرحانة</bdi>: composed (open): ana says no gender, so the predicate takes either | <bdi lang="apc-Arab" dir="rtl">أنا فرحان</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">أنا رحت</bdi>: composed (open): the past's I says no gender, so nothing more | <bdi lang="apc-Arab" dir="rtl">رحت</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">هي لبنانية</bdi>: composed (open): hiyye says her gender, so nothing more | none |

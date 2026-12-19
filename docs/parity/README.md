@@ -513,6 +513,25 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   swapped as a noun (*plátanos padres*): #293.
 - ella never stands in for él: its stored Gender is no value the verb marks, so `swapsAt` reads it as another word.
 
+**C, apc (#38, 2026-12-19).** composed no → yes, shipped 0 → 714 (355 subject swaps, 359 lexical); three general fixes.
+- A noun or a name that stores its gender (teta, Nour, Beirut) differed from every other noun only in what its verb
+  marks, so core offered all of them as subject swaps (*2amis mrid?* for *teta mrida?*, *Beirut 2alet*). A grammatical
+  swap now puts only a closed-class word for another (a pronoun; compose.py): an open-class word of another gender is
+  another meaning, for `lexicalSwaps`. hbo's 13 such (*הַבְּאֵר יָדְעָה*, *כֹּה אָמְרָה חֶבְרוֹן*) went too: 376 → 363; every
+  other course's record unchanged.
+- ana says no gender (the speaker's), and a composed sentence has no persons tag, so the merge chose *ana fer7ane* and
+  graded *ana fer7an* wrong. Core `phraseVariants` takes `open` (core-cli `phrase-variants`), which only the composer
+  passes: a word that leaves open a value its host marks and its category has (`dimensions`, `lexical`) gives its host
+  each value, and the accept set takes them all (3 vectors in realise-apc-phrases.json). Authored sentences say the
+  speaker with their tag.
+- A course with a vocalization file (apc, fa) showed a composed word it lacks unmarked (مريضين beside مْنيح): a word no
+  sentence writes now pins `vocalized` as the layer spells its form, as the gate builder does (composed.py
+  `_vocalized`), where those are its letters. Two of the layer's spellings are wrong (#313).
+- Heads and binding: one predicate after a comma took the subject of the next clause (s.cv07.15, stated now); la7al
+  is a reflexive (`Reflex=Yes`), so *ento seknin la7alo* is not made. A swap away from the addressee another clause
+  still addresses (*hiyye mrida? salemtak!*) is left for the owner (#314).
+- Walk (Arabic, Arabizi): main 37/41 transform, 52/55 compose-gloss; closed-first 42/28, 62/62.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,

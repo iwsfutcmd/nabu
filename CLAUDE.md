@@ -587,6 +587,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   course never writes needs every reading scheme all its words pin (hbo's tiberian), else no sentence: never guessed.
 - `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). Never list verbs until rules
   state valency. The composer drops a sentence that says what a gate says.
+- A grammatical swap puts a closed-class word for another (a pronoun); an open-class one is a lexical swap. A composed
+  sentence's variants take every value its new subject leaves open (`phraseVariants` `open`: apc ana, either gender).
 - A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words
   beside it: a changed word and its neighbours are written only as the course writes them side by side, else the
   sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
