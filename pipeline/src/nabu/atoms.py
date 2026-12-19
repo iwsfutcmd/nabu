@@ -33,8 +33,10 @@ from nabu.lexicon import Language
 from nabu.schema.models import BundleLexicon, BundleUnit
 
 MAIN = "main"
+#: The statuses that leave an atom on fewer than two lesson words of a track.
+SHORT = frozenset({"sentences", "one-word", "no-word", "story-only"})
 #: An atom's statuses on a track, the worst last (`Report.status`).
-STATUSES = ("ok", "paired", "gap", "sentences", "one-word", "story-only", "no-word", "-")
+STATUSES = ("ok", "paired", "closed", "gap", "sentences", "one-word", "story-only", "no-word", "-")
 
 
 @dataclass
@@ -121,7 +123,32 @@ class Report:
             return atom.split("|", 1)[0] in self.introduced.get(track, set())
         return h is not None and bool(h.written or h.stories or h.askable)
 
+    def hosts_of(self, kind: str, atom: str) -> set[str]:
+        """Every lexeme that takes the atom or could, on any track: written, in stories or
+        askable."""
+        out: set[str] = set()
+        for h in self.atoms.get(kind, {}).get(atom, {}).values():
+            out |= h.askable | set(h.written) | set(h.stories)
+        return out
+
+    def closed_own(self, kind: str, atom: str) -> bool:
+        """Whether a rule's or allomorph's every host in the course is closed-class (uz's -ni
+        and -ning after men and sen; sk's pronoun cases on sa and si): those lexemes' own, gated
+        with them (`nabu gates`), never short of words (#231)."""
+        if kind not in ("rule", "allomorph"):
+            return False
+        every = self.hosts_of(kind, atom)
+        return bool(every) and every <= self.closed
+
     def status(self, kind: str, atom: str, track: str) -> str:
+        """What the track lacks for the atom (`_status`), or `closed` where it would be short
+        and is closed words' own (`closed_own`), which is not short."""
+        got = self._status(kind, atom, track)
+        if got in SHORT and self.closed_own(kind, atom):
+            return "closed"
+        return got
+
+    def _status(self, kind: str, atom: str, track: str) -> str:
         """What the track lacks for the atom (ADR 0172 §1a: two words a track): `-` not the
         track's, `no-word` no word it introduces could host it, `one-word` one could,
         `sentences` it has the words and writes fewer than two of them, `ok` (or, chosen by class,
@@ -156,6 +183,19 @@ def _invariable(lang: Language, ident: str) -> bool:
     changes, whatever its category's cells."""
     entry = lang.get(ident)
     return entry is not None and entry.requires is not None and len(entry.requires) == 0
+
+
+def _cells_of(lang: Language, ident: str, cells: Iterable[Any]) -> list[dict[str, str]]:
+    """A lexeme's cells of its category, less those that leave open a value it `chooses` where
+    other cells of the category state it (#231): sk's on chooses its number, so `Case=Dat` with
+    no number is no form of its (core would give the bare lemma with the case's `else`); its
+    forms stand in `Case=Dat;Number=Sing` and the like."""
+    parsed = [dict(kv.split("=", 1) for kv in str(c).split(";") if kv) for c in cells]
+    entry = lang.get(ident)
+    stated = {name for cell in parsed for name in cell}
+    open_ = [str(c) for c in (entry.chooses or [])] if entry is not None else []
+    needed = [name for name in open_ if name in stated]
+    return [cell for cell in parsed if all(name in cell for name in needed)]
 
 
 def step_id(step: Mapping[str, Any]) -> str:
@@ -402,9 +442,7 @@ def report(
             "op": "paradigm",
             **source,
             "lexeme": x,
-            "cells": [
-                dict(kv.split("=", 1) for kv in str(c).split(";") if kv) for c in cells[pos_of[x]]
-            ],
+            "cells": _cells_of(lang, x, cells[pos_of[x]]),
             "spellings": False,
             "strict": False,
         }
@@ -730,7 +768,7 @@ def format_report(r: Report) -> list[str]:
                     cols.append(f"{track} -")
                     continue
                 cols.append(f"{track} {len(h.written)}/{len(h.stories)}s/{len(h.askable)}a")
-            covered = {"-", "ok", "paired", "gap"}
+            covered = {"-", "ok", "paired", "closed", "gap"}
             short = sorted({r.status(kind, atom, t) for t in r.tracks} - covered)
             flag = f" ! {','.join(short)}" if short else ""
             lines.append(f"  {atom}: {', '.join(cols)}{flag}")
