@@ -265,3 +265,19 @@ sentences:
   translations:
     en: (This is|This's|It is|It's) tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.21
+  node: mr.cf02.what
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही विद्यार्थी नाही.
+      tokens: [{surface: तुम्ही, lexemes: [{lexeme: tumhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: tumhī}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: vidyārthī}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: nāhī}}]
+      reverse: |-
+        तुम्ही विद्यार्थी नाही.
+        विद्यार्थी नाही.
+  translations:
+    en: (You are not|You're not|You aren't) a student
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

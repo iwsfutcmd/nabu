@@ -513,6 +513,49 @@ sentences:
   translations:
     en: My (mother's|mom's|mum's) name is Seema.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u02.38
+  node: mr.u02.whose
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुमचा मुलगा हुशार आहे.
+      tokens: [{surface: तुमचा, lexemes: [{lexeme: tumca, surface: तुमच, base: true}, {lexeme: dir.sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: tumcā}}, {surface: मुलगा, lexemes: [{
+              lexeme: mulga, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mulgā}}, {surface: हुशार, lexeme: hushar, readings: {marathi-transcription: huśār}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुमचा मुलगा हुशार आहे.
+  translations:
+    en: Your son is clever
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.39
+  node: mr.u02.whose
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हे घर खूप मोठे आहे.
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: घर, lexemes: [{lexeme: ghar, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: मोठे, lexemes: [{lexeme: motha, base: true}, {lexeme: n},
+            {lexeme: dir.sg}], readings: {marathi-transcription: moṭhe}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे घर खूप मोठे आहे.
+  translations:
+    en: This house is (very|really) big
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.40
+  node: mr.u02.whose
+  gate: true
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुमची बहीण शिक्षिका आहे.
+      tokens: [{surface: तुमची, lexemes: [{lexeme: tumca, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: tumcī}}, {surface: बहीण, lexemes: [{lexeme: bahin, base: true}, {
+              lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: शिक्षिका, lexemes: [{lexeme: shikshika, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣikā}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुमची बहीण शिक्षिका आहे.
+  translations:
+    en: Your sister is a teacher
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
 stories:
 - id: mr.story.u02
   node: mr.u02.story
