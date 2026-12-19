@@ -46,6 +46,16 @@ def nfc(s: str) -> str:
         ("רוּחַ", False, "rûaḥ", "rules"),
         ("לָהּ", False, "lāh", "rules"),
         ("אִשָּׁה", False, "ʾiššâ", "rules"),
+        # Stress by rule where no accent says (issue #241): the heavy suffixes and -tem final, the
+        # weqatal's -tî final, a hollow verb's -û and the -nâ after -ê- not.
+        ("דִּבְרֵיהֶם", False, "diḇrêhem", "rules"),
+        ("וּשְׁמַרְתֶּם", False, "ûšəmartem", "rules"),
+        ("וְשָׁמַרְתִּי", False, "wəšāmartî", "rules"),
+        ("שָׁמַרְתִּי", False, "šāmártî", "rules"),
+        ("קוּמוּ", False, "qû́mû", "rules"),
+        ("יָבֹאוּ", False, "yāḇṓʾû", "rules"),
+        ("תְּשׁוּבֶינָה", False, "təšûḇếnâ", "rules"),
+        ("מֶלֶךְ", False, "méleḵ", "rules"),
         # Read otherwise than written: the divine name and the Pentateuch's הִוא.
         ("יְהוָה", False, "ʾăḏōnāy", "special"),
         ("לַיהוָה", False, "laʾḏōnāy", "special"),
