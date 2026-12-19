@@ -37,6 +37,7 @@ nodes:
   - lexeme:hodina
   - lexeme:učiteľ
   - lexeme:budúci
+  - lexeme:báť-sa
 - id: sk.cv05.story
   kind: story
 sentences:
@@ -431,6 +432,2120 @@ sentences:
     en: There are (a lot of|many) (doctors|women doctors) here.
   provenance:
     author: llm:claude@sk-atoms-v1
+    status: draft
+- id: s.cv05.29
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Nebojím sa.
+      tokens: [{surface: Nebojím, lexemes: [{lexeme: neg}, {lexeme: báť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Nebojím sa
+  translations:
+    en: (I'm not|I am not) (afraid|scared).
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv05.30
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Neboj sa, Samko!
+      tokens: [{surface: Neboj, lexemes: [{lexeme: neg}, {lexeme: báť-sa, base: true}, {lexeme: imp.2sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: Samko, lexemes: [
+            {lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Neboj sa Samko
+  translations:
+    en: Don't be (afraid|scared), Samko!
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv05.31
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ponáhľame sa.
+      tokens: [{surface: Ponáhľame, lexemes: [{lexeme: ponáhľať-sa, surface: Ponáhľ, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ame}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Ponáhľame sa
+  translations:
+    en: (We hurry|We are hurrying).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.32
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Umývame sa.
+      tokens: [{surface: Umývame, lexemes: [{lexeme: umývať-sa, surface: Umýv, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ame}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Umývame sa
+  translations:
+    en: (We wash|We are washing).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.33
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Pracujeme.
+      tokens: [{surface: Pracujeme, lexemes: [{lexeme: pracovať, surface: Pracuj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: eme}]}]
+      reverse: Pracujeme
+  translations:
+    en: (We work|We are working).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.34
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ponáhľam sa.
+      tokens: [{surface: Ponáhľam, lexemes: [{lexeme: ponáhľať-sa, surface: Ponáhľ, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: am}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Ponáhľam sa
+  translations:
+    en: (I hurry|(I'm|I am) hurrying).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.35
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vešiam lampu.
+      tokens: [{surface: Vešiam, lexemes: [{lexeme: vešať, surface: Veš, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: iam}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vešiam lampu
+  translations:
+    en: (I hang|(I'm|I am) hanging) the lamp.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.36
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Neponáhľam sa.
+      tokens: [{surface: Neponáhľam, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: ponáhľať-sa, surface: ponáhľ, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: am}]}, {surface: sa, lexemes: [{lexeme: sa,
+              base: true}, {lexeme: acc}]}]
+      reverse: Neponáhľam sa
+  translations:
+    en: (I (don't|do not) hurry|I am not hurrying).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.37
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Ponáhľate sa.
+      tokens: [{surface: Ponáhľate, lexemes: [{lexeme: ponáhľať-sa, surface: Ponáhľ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ate}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Ponáhľate sa
+  translations:
+    en: (You hurry|You are hurrying).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.38
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Umývate sa.
+      tokens: [{surface: Umývate, lexemes: [{lexeme: umývať-sa, surface: Umýv, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ate}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Umývate sa
+  translations:
+    en: (You wash|You are washing).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.39
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Pracujete.
+      tokens: [{surface: Pracujete, lexemes: [{lexeme: pracovať, surface: Pracuj, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ete}]}]
+      reverse: Pracujete
+  translations:
+    en: (You work|You are working).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.40
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Bojíte sa.
+      tokens: [{surface: Bojíte, lexemes: [{lexeme: báť-sa, surface: Boj, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: íte}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Bojíte sa
+  translations:
+    en: You are afraid.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.41
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Ponáhľaš sa.
+      tokens: [{surface: Ponáhľaš, lexemes: [{lexeme: ponáhľať-sa, surface: Ponáhľ, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: aš}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Ponáhľaš sa
+  translations:
+    en: (You hurry|You are hurrying).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.42
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Raňajkuješ.
+      tokens: [{surface: Raňajkuješ, lexemes: [{lexeme: raňajkovať, surface: Raňajkuj, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: eš}]}]
+      reverse: Raňajkuješ
+  translations:
+    en: (You have breakfast|You are having breakfast).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.43
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Spíš.
+      tokens: [{surface: Spíš, lexemes: [{lexeme: spať, surface: Sp, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: íš}]}]
+      reverse: Spíš
+  translations:
+    en: (You sleep|You are sleeping).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.44
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik sa ponáhľajú.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: sa,
+          lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: ponáhľajú, lexemes: [{lexeme: ponáhľať-sa, surface: ponáhľ, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ajú}]}]
+      reverse: Lucka a Dominik sa ponáhľajú
+  translations:
+    en: (Lucka and Dominik hurry|Lucka and Dominik are hurrying).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.45
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik sa umývajú.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: sa,
+          lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: umývajú, lexemes: [{lexeme: umývať-sa, surface: umýv, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ajú}]}]
+      reverse: Lucka a Dominik sa umývajú
+  translations:
+    en: (Lucka and Dominik wash|Lucka and Dominik are washing).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.46
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik pracujú.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pracujú,
+          lexemes: [{lexeme: pracovať, surface: pracuj, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ú}]}]
+      reverse: Lucka a Dominik pracujú
+  translations:
+    en: (Lucka and Dominik work|Lucka and Dominik are working).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.47
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka sa ponáhľa.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: ponáhľa, lexemes: [{lexeme: ponáhľať-sa,
+              surface: ponáhľ, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+      reverse: Lucka sa ponáhľa
+  translations:
+    en: (Lucka hurries|Lucka is hurrying).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.48
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka sa umýva.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: umýva, lexemes: [{lexeme: umývať-sa,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Lucka sa umýva
+  translations:
+    en: (Lucka washes|Lucka is washing).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.49
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka vešia lampu.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vešia, lexemes: [{lexeme: vešať, surface: veš, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ia}]},
+        {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka vešia lampu
+  translations:
+    en: (Lucka hangs|Lucka is hanging) the lamp.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.50
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka pracuje.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: pracuje, lexemes: [{lexeme: pracovať, surface: pracuj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}]
+      reverse: Lucka pracuje
+  translations:
+    en: (Lucka works|Lucka is working).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.51
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka sa bojí.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [{lexeme: báť-sa, surface: boj,
+              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}]
+      reverse: Lucka sa bojí
+  translations:
+    en: Lucka is afraid.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.52
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: V hodiny pracujem.
+      tokens: [{surface: V, lexeme: v}, {surface: hodiny, lexemes: [{lexeme: hodina, surface: hodin, base: true}, {lexeme: acc.pl, surface: y}]}, {surface: pracujem, lexemes: [{lexeme: pracovať, base: true},
+            {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: V hodiny pracujem
+  translations:
+    en: I work on the hours.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.53
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: V týždne pracujem.
+      tokens: [{surface: V, lexeme: v}, {surface: týždne, lexemes: [{lexeme: týždeň, surface: týždn, base: true}, {lexeme: acc.pl, surface: e}]}, {surface: pracujem, lexemes: [{lexeme: pracovať, base: true},
+            {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: V týždne pracujem
+  translations:
+    en: I work on the weeks.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.54
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím dedkov.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dedkov, lexemes: [{lexeme: dedko, surface: dedk, base: true}, {lexeme: acc.pl, surface: ov}]}]
+      reverse: Vidím dedkov
+  translations:
+    en: I (see|can see) the grandpas.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.55
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: V budúce týždne pracujem.
+      tokens: [{surface: V, lexeme: v}, {surface: budúce, lexemes: [{lexeme: budúci, surface: budúc, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.pl, surface: e}]}, {surface: týždne, lexemes: [
+            {lexeme: týždeň, surface: týždn, base: true}, {lexeme: acc.pl, surface: e}]}, {surface: pracujem, lexemes: [{lexeme: pracovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: V budúce týždne pracujem
+  translations:
+    en: I work on the next weeks.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.56
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: V deň pracujem.
+      tokens: [{surface: V, lexeme: v}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: pracujem, lexemes: [{lexeme: pracovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: V deň pracujem
+  translations:
+    en: I work on the day.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.57
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím najlepšiu knihu.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najlepšiu, lexemes: [{lexeme: dobrý, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: acc.sg}]},
+        {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím najlepšiu knihu
+  translations:
+    en: I (see|can see) the best book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.58
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím najmilšiu sestru.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najmilšiu, lexemes: [{lexeme: milý, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: acc.sg}]},
+        {surface: sestru, lexemes: [{lexeme: sestra, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím najmilšiu sestru
+  translations:
+    en: I (see|can see) the kindest sister.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.59
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k lekárke.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: lekárke, lexemes: [{lexeme: lekárka, surface: lekárk, base: true},
+            {lexeme: dat.sg, surface: e}]}]
+      reverse: Idem k lekárke
+  translations:
+    en: (I'm|I am) going (to|towards) the doctor.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.60
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k dedkovi.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dedkovi, lexemes: [{lexeme: dedko, base: true}, {lexeme: dat.sg}]}]
+      reverse: Idem k dedkovi
+  translations:
+    en: (I'm|I am) going (to|towards) Grandpa.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.61
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: To je päť budúcich piatkov.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
+        {surface: budúcich, lexemes: [{lexeme: budúci, surface: budúc, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.pl, surface: ich}]}, {surface: piatkov, lexemes: [{lexeme: piatok, surface: piatk,
+              base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: To je päť budúcich piatkov
+  translations:
+    en: (That's|That is) five next Fridays.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.62
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Som tu do budúceho piatka.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: do, lexeme: do}, {surface: budúceho, lexemes: [{lexeme: budúci, surface: budúc,
+              base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.sg, surface: eho}]}, {surface: piatka, lexemes: [{lexeme: piatok, surface: piatk, base: true}, {lexeme: gen.sg, surface: a}]}]
+      reverse: Som tu do budúceho piatka
+  translations:
+    en: (I'm|I am) here until the next Friday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.63
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ponáhľajme sa!
+      tokens: [{surface: Ponáhľajme, lexemes: [{lexeme: ponáhľať-sa, surface: Ponáhľ, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Ponáhľajme sa
+  translations:
+    en: Let's hurry!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.64
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Umývajme sa!
+      tokens: [{surface: Umývajme, lexemes: [{lexeme: umývať-sa, surface: Umýv, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Umývajme sa
+  translations:
+    en: Let's wash!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.65
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Ponáhľajte sa!
+      tokens: [{surface: Ponáhľajte, lexemes: [{lexeme: ponáhľať-sa, surface: Ponáhľ, base: true}, {lexeme: imp.2pl, surface: ajte}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Ponáhľajte sa
+  translations:
+    en: Hurry!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.66
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Umývajte sa!
+      tokens: [{surface: Umývajte, lexemes: [{lexeme: umývať-sa, surface: Umýv, base: true}, {lexeme: imp.2pl, surface: ajte}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Umývajte sa
+  translations:
+    en: Wash!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.67
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Ponáhľaj sa!
+      tokens: [{surface: Ponáhľaj, lexemes: [{lexeme: ponáhľať-sa, surface: Ponáhľ, base: true}, {lexeme: imp.2sg, surface: aj}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Ponáhľaj sa
+  translations:
+    en: Hurry!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.68
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Umývaj sa!
+      tokens: [{surface: Umývaj, lexemes: [{lexeme: umývať-sa, surface: Umýv, base: true}, {lexeme: imp.2sg, surface: aj}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Umývaj sa
+  translations:
+    en: Wash!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.69
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o budúcich piatkoch.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: budúcich, lexemes: [{lexeme: budúci,
+              surface: budúc, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: loc.pl, surface: ich}]}, {surface: piatkoch, lexemes: [{lexeme: piatok, surface: piatk, base: true}, {lexeme: loc.pl,
+              surface: och}]}]
+      reverse: Hovoríme o budúcich piatkoch
+  translations:
+    en: (We're|We are) talking about the next Fridays.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.70
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Píšem o budúcich piatkoch.
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: budúcich, lexemes: [{lexeme: budúci, surface: budúc, base: true},
+            {lexeme: masc}, {lexeme: inan}, {lexeme: loc.pl, surface: ich}]}, {surface: piatkoch, lexemes: [{lexeme: piatok, surface: piatk, base: true}, {lexeme: loc.pl, surface: och}]}]
+      reverse: Píšem o budúcich piatkoch
+  translations:
+    en: (I'm|I am) writing about the next Fridays.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.71
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o hodine.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: hodine, lexemes: [{lexeme: hodina,
+              surface: hodin, base: true}, {lexeme: loc.sg, surface: e}]}]
+      reverse: Hovoríme o hodine
+  translations:
+    en: (We're|We are) talking about the hour.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.72
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o dedkovi.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: dedkovi, lexemes: [{lexeme: dedko,
+              surface: dedk, base: true}, {lexeme: loc.sg, surface: ovi}]}]
+      reverse: Hovoríme o dedkovi
+  translations:
+    en: (We're|We are) talking about Grandpa.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.73
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Naši bratia sú tu.
+      tokens: [{surface: Naši, lexemes: [{lexeme: náš, surface: Naš, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat,
+              base: true}, {lexeme: nom.pl, surface: ia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
+      reverse: Naši bratia sú tu
+  translations:
+    en: Our brothers are here.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.74
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Tvoji bratia sú tu.
+      tokens: [{surface: Tvoji, lexemes: [{lexeme: tvoj, surface: Tvoj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: bratia, lexemes: [{lexeme: brat, surface: brat,
+              base: true}, {lexeme: nom.pl, surface: ia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
+      reverse: Tvoji bratia sú tu
+  translations:
+    en: Your brothers are here.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.75
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hodina je tu.
+      tokens: [{surface: Hodina, lexemes: [{lexeme: hodina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Hodina je tu
+  translations:
+    en: The hour is here.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.76
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím najnovšiu knihu.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najnovšiu, lexemes: [{lexeme: nový, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: acc.sg}]},
+        {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím najnovšiu knihu
+  translations:
+    en: I (see|can see) the newest book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.77
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím najkrajšiu knihu.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: najkrajšiu, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: acc.sg}]},
+        {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím najkrajšiu knihu
+  translations:
+    en: I (see|can see) the nicest book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.78
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o dňoch.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: dňoch, lexemes: [{lexeme: deň,
+              surface: dň, base: true}, {lexeme: loc.pl, surface: och}]}]
+      reverse: Hovoríme o dňoch
+  translations:
+    en: (We're|We are) talking about the days.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.79
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: To je päť piatkov.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
+        {surface: piatkov, lexemes: [{lexeme: piatok, surface: piatk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: To je päť piatkov
+  translations:
+    en: (That's|That is) five Fridays.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.80
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mám veľa polievok.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veľa, lexeme: veľa}, {surface: polievok, lexemes: [{lexeme: polievka, base: true}, {lexeme: gen.pl}]}]
+      reverse: Mám veľa polievok
+  translations:
+    en: I have (a lot of|lots of|many) soups.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.81
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mám veľa čašníčok.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veľa, lexeme: veľa}, {surface: čašníčok, lexemes: [{lexeme: čašníčka, base: true}, {lexeme: gen.pl}]}]
+      reverse: Mám veľa čašníčok
+  translations:
+    en: I have (a lot of|lots of|many) waitresses.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.82
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: To je päť polievok.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
+        {surface: polievok, lexemes: [{lexeme: polievka, base: true}, {lexeme: gen.pl}]}]
+      reverse: To je päť polievok
+  translations:
+    en: (That's|That is) five soups.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.83
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik sa ponáhľali.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: sa,
+          lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: ponáhľali, lexemes: [{lexeme: ponáhľať-sa, surface: ponáhľ, base: true}, {lexeme: pst.pl, surface: ali}]}]
+      reverse: Lucka a Dominik sa ponáhľali
+  translations:
+    en: Lucka and Dominik (hurried|were hurrying).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.84
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik pracovali.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pracovali,
+          lexemes: [{lexeme: pracovať, surface: pracov, base: true}, {lexeme: pst.pl, surface: ali}]}]
+      reverse: Lucka a Dominik pracovali
+  translations:
+    en: Lucka and Dominik (worked|were working).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.85
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Neponáhľajme sa!
+      tokens: [{surface: Neponáhľajme, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: ponáhľať-sa, surface: ponáhľ, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: sa, lexemes: [{lexeme: sa,
+              base: true}, {lexeme: acc}]}]
+      reverse: Neponáhľajme sa
+  translations:
+    en: Let's not hurry!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.86
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Som tu s otcami.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: s, lexeme: s}, {surface: otcami, lexemes: [{lexeme: otec, surface: otc,
+              base: true}, {lexeme: ins.pl, surface: ami}]}]
+      reverse: Som tu s otcami
+  translations:
+    en: (I'm|I am) here with the fathers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.87
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o piatku.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: piatku, lexemes: [{lexeme: piatok,
+              surface: piatk, base: true}, {lexeme: loc.sg, surface: u}]}]
+      reverse: Hovoríme o piatku
+  translations:
+    en: (We're|We are) talking about Friday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.88
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o pondelku.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: pondelku, lexemes: [{lexeme: pondelok,
+              surface: pondelk, base: true}, {lexeme: loc.sg, surface: u}]}]
+      reverse: Hovoríme o pondelku
+  translations:
+    en: (We're|We are) talking about Monday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.89
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nevešiam lampu.
+      tokens: [{surface: Nevešiam, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: vešať, surface: veš, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: iam}]}, {surface: lampu, lexemes: [{lexeme: lampa,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: Nevešiam lampu
+  translations:
+    en: (I (don't|do not) hang|I am not hanging) the lamp.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.90
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Vešiaš lampu.
+      tokens: [{surface: Vešiaš, lexemes: [{lexeme: vešať, surface: Veš, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: iaš}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vešiaš lampu
+  translations:
+    en: (You hang|You are hanging) the lamp.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.91
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Nevešiaš lampu.
+      tokens: [{surface: Nevešiaš, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: vešať, surface: veš, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: iaš}]}, {surface: lampu, lexemes: [{lexeme: lampa,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: Nevešiaš lampu
+  translations:
+    en: (You (don't|do not) hang|You are not hanging) the lamp.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.92
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Koho vidí dedko?
+      tokens: [{surface: Koho, lexemes: [{lexeme: kto, surface: K, base: true}, {lexeme: acc, surface: oho}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: í}]}, {surface: dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Koho vidí dedko
+  translations:
+    en: Who (does Grandpa see|can Grandpa see)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.93
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona nič nevidí.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nevidí, lexemes: [{lexeme: neg,
+              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}]
+      reverse: Simona nič nevidí
+  translations:
+    en: Simona (doesn't|does not|can't|cannot) see anything.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.94
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona kúpi darček sa.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: dat}]}]
+      reverse: Simona kúpi darček sa
+  translations:
+    en: Simona will buy a present for herself.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.95
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona kúpi sa knihu.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+        {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: dat}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona kúpi sa knihu
+  translations:
+    en: Simona will buy herself a book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.96
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Komu ďakuje Simona?
+      tokens: [{surface: Komu, lexemes: [{lexeme: kto, surface: K, base: true}, {lexeme: dat, surface: omu}]}, {surface: ďakuje, lexemes: [{lexeme: ďakovať, surface: ďakuj, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: e}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+      reverse: Komu ďakuje Simona
+  translations:
+    en: Who is Simona thanking?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.97
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona nič nevidí okolo sa.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: nič, lexemes: [{lexeme: nič, base: true}, {lexeme: acc}]}, {surface: nevidí, lexemes: [{lexeme: neg,
+              surface: ne}, {lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: okolo, lexeme: okolo}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {
+              lexeme: gen}]}]
+      reverse: Simona nič nevidí okolo sa
+  translations:
+    en: Simona (doesn't|does not|can't|cannot) see anything around her.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.98
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má veľa kníh okolo sa.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa},
+        {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}, {surface: okolo, lexeme: okolo}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: gen}]}]
+      reverse: Simona má veľa kníh okolo sa
+  translations:
+    en: Simona has (a lot of|lots of|many) books around her.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.99
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čoho sa bojí Simona?
+      tokens: [{surface: Čoho, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: gen, surface: oho}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [
+            {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čoho sa bojí Simona
+  translations:
+    en: What is Simona afraid of?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.100
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čoho sa bojí Dominik?
+      tokens: [{surface: Čoho, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: gen, surface: oho}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [
+            {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čoho sa bojí Dominik
+  translations:
+    en: What is Dominik afraid of?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.101
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čoho sa bojí Liam?
+      tokens: [{surface: Čoho, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: gen, surface: oho}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [
+            {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čoho sa bojí Liam
+  translations:
+    en: What is Liam afraid of?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.102
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: O kom hovorí Simona?
+      tokens: [{surface: O, lexeme: o}, {surface: kom, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: loc, surface: om}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+      reverse: O kom hovorí Simona
+  translations:
+    en: Who is Simona talking about?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.103
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: O čom hovorí Simona?
+      tokens: [{surface: O, lexeme: o}, {surface: čom, lexemes: [{lexeme: čo, base: true}, {lexeme: loc}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {
+          surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+      reverse: O čom hovorí Simona
+  translations:
+    en: What is Simona talking about?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.104
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čoho sa bojí mama?
+      tokens: [{surface: Čoho, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: gen, surface: oho}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [
+            {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čoho sa bojí mama
+  translations:
+    en: What is (Mum|Mom) afraid of?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.105
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čoho sa bojí otec?
+      tokens: [{surface: Čoho, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: gen, surface: oho}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [
+            {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čoho sa bojí otec
+  translations:
+    en: What is Dad afraid of?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.106
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čoho sa bojí babka?
+      tokens: [{surface: Čoho, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: gen, surface: oho}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [
+            {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čoho sa bojí babka
+  translations:
+    en: What is Grandma afraid of?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.107
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Chcem, aby Simona kúpila chlieb.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: aby, lexeme: aby}, {surface: Simona, lexemes: [{lexeme: simona,
+              base: true}, {lexeme: nom.sg}]}, {surface: kúpila, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pst.f, surface: ila}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true},
+            {lexeme: acc.sg}]}]
+      reverse: Chcem, aby Simona kúpila chlieb
+  translations:
+    en: I want Simona to buy bread.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.108
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka je ako Simona.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ako, lexeme: ako},
+        {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+      reverse: Lucka je ako Simona
+  translations:
+    en: Lucka is like Simona.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.109
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Aké auto má Simona?
+      tokens: [{surface: Aké, lexemes: [{lexeme: aký, surface: Ak, base: true}, {lexeme: neut}, {lexeme: acc.sg, surface: é}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]},
+        {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+      reverse: Aké auto má Simona
+  translations:
+    en: What [kind of ]car does Simona have?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.110
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko má lampu, ale Simona má syr.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lampu, lexemes: [
+            {lexeme: lampa, base: true}, {lexeme: acc.sg}]}, {surface: ale, lexeme: ale}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: syr, lexemes: [{lexeme: syr, base: true}, {lexeme: acc.sg}]}]
+      reverse: Samko má lampu, ale Simona má syr
+  translations:
+    en: Samko has a lamp, but Simona has cheese.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.111
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je doma bez troch kníh.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: bez, lexeme: bez}, {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: fem}, {lexeme: gen.pl, surface: och}]}, {surface: kníh, lexemes: [{lexeme: kniha, base: true},
+            {lexeme: gen.pl}]}]
+      reverse: Simona je doma bez troch kníh
+  translations:
+    en: Simona is (at home|home) without three books.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.112
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona ide cez park.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cez, lexeme: cez},
+        {surface: park, lexemes: [{lexeme: park, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona ide cez park
+  translations:
+    en: Simona is going through the park.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.113
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona chce piť čaj.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: piť, lexemes: [
+            {lexeme: piť, base: true}, {lexeme: inf}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona chce piť čaj
+  translations:
+    en: Simona wants to drink tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.114
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona chce piť mlieko.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: piť, lexemes: [
+            {lexeme: piť, base: true}, {lexeme: inf}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Simona chce piť mlieko
+  translations:
+    en: Simona wants to drink milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.115
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona chce piť kofolu.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: piť, lexemes: [
+            {lexeme: piť, base: true}, {lexeme: inf}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona chce piť kofolu
+  translations:
+    en: Simona wants to drink Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.116
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má desať lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: desať, lexeme: desať},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má desať lístkov
+  translations:
+    en: Simona has ten tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.117
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má desať lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: desať, lexeme: desať},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má desať lámp
+  translations:
+    en: Simona has ten lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.118
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má deväť lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: deväť, lexeme: deväť},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má deväť lístkov
+  translations:
+    en: Simona has nine tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.119
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má deväť lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: deväť, lexeme: deväť},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má deväť lámp
+  translations:
+    en: Simona has nine lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.120
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má dvadsať lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dvadsať, lexeme: dvadsať},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má dvadsať lístkov
+  translations:
+    en: Simona has twenty tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.121
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má dvadsať lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dvadsať, lexeme: dvadsať},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má dvadsať lámp
+  translations:
+    en: Simona has twenty lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.122
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka i Simona sú doma.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: i, lexeme: i}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: sú,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: doma, lexeme: doma}]
+      reverse: Lucka i Simona sú doma
+  translations:
+    en: Both Lucka and Simona are (at home|home).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.123
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má iný dom.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iný, lexemes: [
+            {lexeme: iný, surface: in, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg, surface: ý}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona má iný dom
+  translations:
+    en: Simona has (another|a different) house.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.124
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona ide k nám.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k},
+        {surface: nám, lexemes: [{lexeme: my, base: true}, {lexeme: dat}]}]
+      reverse: Simona ide k nám
+  translations:
+    en: Simona is coming to us.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.125
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: A Simona že kde?
+      tokens: [{surface: A, lexeme: a}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}]
+      reverse: A Simona že kde
+  translations:
+    en: And where is Simona?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.126
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ktoré auto vidí Simona?
+      tokens: [{surface: Ktoré, lexemes: [{lexeme: ktorý, surface: Ktor, base: true}, {lexeme: neut}, {lexeme: acc.sg, surface: é}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]},
+        {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+      reverse: Ktoré auto vidí Simona
+  translations:
+    en: Which car (does Simona see|can Simona see)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.127
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona musí piť čaj.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+        {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona musí piť čaj
+  translations:
+    en: Simona (must|has to) drink tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.128
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona musí piť mlieko.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+        {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Simona musí piť mlieko
+  translations:
+    en: Simona (must|has to) drink milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.129
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona musí piť kofolu.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: musí, lexemes: [{lexeme: musieť, surface: mus, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+        {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona musí piť kofolu
+  translations:
+    en: Simona (must|has to) drink Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.130
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona hovorí málo.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: málo, lexeme: málo}]
+      reverse: Simona hovorí málo
+  translations:
+    en: Simona (talks|speaks) little.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.131
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona môže piť čaj.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: môže, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: piť, lexemes: [
+            {lexeme: piť, base: true}, {lexeme: inf}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona môže piť čaj
+  translations:
+    en: Simona (can|may) drink tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.132
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona môže piť mlieko.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: môže, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: piť, lexemes: [
+            {lexeme: piť, base: true}, {lexeme: inf}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Simona môže piť mlieko
+  translations:
+    en: Simona (can|may) drink milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.133
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona môže piť kofolu.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: môže, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: piť, lexemes: [
+            {lexeme: piť, base: true}, {lexeme: inf}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona môže piť kofolu
+  translations:
+    en: Simona (can|may) drink Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.134
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má lampu nad stolom.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lampu, lexemes: [
+            {lexeme: lampa, base: true}, {lexeme: acc.sg}]}, {surface: nad, lexeme: nad}, {surface: stolom, lexemes: [{lexeme: stôl, base: true}, {lexeme: ins.sg}]}]
+      reverse: Simona má lampu nad stolom
+  translations:
+    en: Simona has a lamp above the table.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.135
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona nikde neje.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: nikde, lexeme: nikde}, {surface: neje, lexemes: [{lexeme: neg, surface: ne}, {lexeme: byť, surface: je,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Simona nikde neje
+  translations:
+    en: Simona is nowhere.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.136
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nikto nehovorí so Simonou.
+      tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: nehovorí, lexemes: [{lexeme: neg, surface: ne}, {lexeme: hovoriť, surface: hovor, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: í}]}, {surface: so, lexeme: s}, {surface: Simonou, lexemes: [{lexeme: simona, surface: Simon, base: true}, {lexeme: ins.sg, surface: ou}]}]
+      reverse: Nikto nehovorí so Simonou
+  translations:
+    en: (Nobody|No one) is talking (to|with) Simona.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.137
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má darček od mamy.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: darček, lexemes: [
+            {lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: od, lexeme: od}, {surface: mamy, lexemes: [{lexeme: mama, surface: mam, base: true}, {lexeme: gen.sg, surface: y}]}]
+      reverse: Simona má darček od mamy
+  translations:
+    en: Simona has a present from (Mum|Mom).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.138
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Odkiaľ je dedko?
+      tokens: [{surface: Odkiaľ, lexeme: odkiaľ}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Odkiaľ je dedko
+  translations:
+    en: Where is Grandpa from?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.139
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona hovorí o nich.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: nich, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: loc}]}]
+      reverse: Simona hovorí o nich
+  translations:
+    en: Simona is talking about them.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.140
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ono je v parku.
+      tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v,
+          lexeme: v}, {surface: parku, lexemes: [{lexeme: park, surface: park, base: true}, {lexeme: loc.sg, surface: u}]}]
+      reverse: |-
+        Ono je v parku
+        je v parku
+  translations:
+    en: It is in the park.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.141
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má osem lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: osem, lexeme: osem},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má osem lístkov
+  translations:
+    en: Simona has eight tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.142
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má osem lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: osem, lexeme: osem},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má osem lámp
+  translations:
+    en: Simona has eight lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.143
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je doma po práci.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: po, lexeme: po}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}]
+      reverse: Simona je doma po práci
+  translations:
+    en: Simona is (at home|home) after work.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.144
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Potom Simona kúpi chlieb.
+      tokens: [{surface: Potom, lexeme: potom}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: i}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
+      reverse: Potom Simona kúpi chlieb
+  translations:
+    en: Then Simona will buy bread.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.145
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona kúpi darček pre nás.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
+        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: nás, lexemes: [{lexeme: my, base: true}, {lexeme: acc}]}]
+      reverse: Simona kúpi darček pre nás
+  translations:
+    en: Simona will buy a present for us.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.146
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má päťdesiat lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päťdesiat, lexeme: päťdesiat},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má päťdesiat lístkov
+  translations:
+    en: Simona has fifty tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.147
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má päťdesiat lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päťdesiat, lexeme: päťdesiat},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má päťdesiat lámp
+  translations:
+    en: Simona has fifty lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.148
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je doma s nami.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: nami, lexemes: [{lexeme: my, base: true}, {lexeme: ins}]}]
+      reverse: Simona je doma s nami
+  translations:
+    en: Simona is (at home|home) with us.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.149
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čoho sa bojí dedko?
+      tokens: [{surface: Čoho, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: gen, surface: oho}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [
+            {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čoho sa bojí dedko
+  translations:
+    en: What is Grandpa afraid of?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.150
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má sedem lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sedem, lexeme: sedem},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má sedem lístkov
+  translations:
+    en: Simona has seven tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.151
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má sedem lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sedem, lexeme: sedem},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má sedem lámp
+  translations:
+    en: Simona has seven lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.152
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má sedemdesiat lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sedemdesiat, lexeme: sedemdesiat},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má sedemdesiat lístkov
+  translations:
+    en: Simona has seventy tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.153
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má sedemdesiat lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sedemdesiat, lexeme: sedemdesiat},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má sedemdesiat lámp
+  translations:
+    en: Simona has seventy lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.154
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má sto lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sto, lexeme: sto},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má sto lístkov
+  translations:
+    en: Simona has a hundred tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.155
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má sto lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sto, lexeme: sto},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má sto lámp
+  translations:
+    en: Simona has a hundred lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.156
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona ide tam.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
+      reverse: Simona ide tam
+  translations:
+    en: Simona is going there.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.157
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má tridsať lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tridsať, lexeme: tridsať},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má tridsať lístkov
+  translations:
+    en: Simona has thirty tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.158
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má tridsať lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tridsať, lexeme: tridsať},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má tridsať lámp
+  translations:
+    en: Simona has thirty lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.159
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je u babky.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: u, lexeme: u},
+        {surface: babky, lexemes: [{lexeme: babka, base: true}, {lexeme: gen.sg}]}]
+      reverse: Simona je u babky
+  translations:
+    en: Simona is at Grandma's.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.160
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je u dedka.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: u, lexeme: u},
+        {surface: dedka, lexemes: [{lexeme: dedko, surface: dedk, base: true}, {lexeme: gen.sg, surface: a}]}]
+      reverse: Simona je u dedka
+  translations:
+    en: Simona is at Grandpa's.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.161
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik je u dedka.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: u, lexeme: u},
+        {surface: dedka, lexemes: [{lexeme: dedko, surface: dedk, base: true}, {lexeme: gen.sg, surface: a}]}]
+      reverse: Dominik je u dedka
+  translations:
+    en: Dominik is at Grandpa's.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.162
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je v izbe.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v},
+        {surface: izbe, lexemes: [{lexeme: izba, base: true}, {lexeme: loc.sg}]}]
+      reverse: Simona je v izbe
+  translations:
+    en: Simona is in the room.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.163
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Viem, že Simona je doma.
+      tokens: [{surface: Viem, lexemes: [{lexeme: vedieť, surface: Vie, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: m}]}, {surface: že, lexeme: že}, {surface: Simona, lexemes: [{lexeme: simona,
+              base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      reverse: Viem, že Simona je doma
+  translations:
+    en: I know [that ]Simona is (at home|home).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.164
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona hovorí viac.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viac, lexeme: viac}]
+      reverse: Simona hovorí viac
+  translations:
+    en: Simona (talks|speaks) more.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.165
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona pila čaj včera.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: pila, lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pst.f, surface: la}]}, {surface: čaj,
+          lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}, {surface: včera, lexeme: včera}]
+      reverse: Simona pila čaj včera
+  translations:
+    en: Simona (drank|was drinking) tea yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.166
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona pila mlieko včera.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: pila, lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pst.f, surface: la}]}, {surface: mlieko,
+          lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}, {surface: včera, lexeme: včera}]
+      reverse: Simona pila mlieko včera
+  translations:
+    en: Simona (drank|was drinking) milk yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.167
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona pila kofolu včera.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: pila, lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pst.f, surface: la}]}, {surface: kofolu,
+          lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}, {surface: včera, lexeme: včera}]
+      reverse: Simona pila kofolu včera
+  translations:
+    en: Simona (drank|was drinking) Kofola yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.168
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona je všade.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: všade, lexeme: všade}]
+      reverse: Simona je všade
+  translations:
+    en: Simona is everywhere.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.169
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona zajtra kúpi chlieb.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: zajtra, lexeme: zajtra}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: i}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
+      reverse: Simona zajtra kúpi chlieb
+  translations:
+    en: Simona will buy bread tomorrow.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.170
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čo vidí Simona?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: Simona,
+          lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čo vidí Simona
+  translations:
+    en: What (does Simona see|can Simona see)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.171
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čiu knihu má Lucka?
+      tokens: [{surface: Čiu, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: acc.sg, surface: iu}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]},
+        {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čiu knihu má Lucka
+  translations:
+    en: Whose book does Lucka have?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.172
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čiu knihu vidí Samko?
+      tokens: [{surface: Čiu, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: acc.sg, surface: iu}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]},
+        {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čiu knihu vidí Samko
+  translations:
+    en: Whose book (does Samko see|can Samko see)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.173
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čiu loptu má Lucka?
+      tokens: [{surface: Čiu, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: acc.sg, surface: iu}]}, {surface: loptu, lexemes: [{lexeme: lopta, base: true}, {lexeme: acc.sg}]},
+        {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čiu loptu má Lucka
+  translations:
+    en: Whose ball does Lucka have?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.174
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čiu loptu vidí Samko?
+      tokens: [{surface: Čiu, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: fem}, {lexeme: acc.sg, surface: iu}]}, {surface: loptu, lexemes: [{lexeme: lopta, base: true}, {lexeme: acc.sg}]},
+        {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čiu loptu vidí Samko
+  translations:
+    en: Whose ball (does Samko see|can Samko see)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.175
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má šesť lístkov.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: šesť, lexeme: šesť},
+        {surface: lístkov, lexemes: [{lexeme: lístok, surface: lístk, base: true}, {lexeme: gen.pl, surface: ov}]}]
+      reverse: Simona má šesť lístkov
+  translations:
+    en: Simona has six tickets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.176
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona má šesť lámp.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: šesť, lexeme: šesť},
+        {surface: lámp, lexemes: [{lexeme: lampa, base: true}, {lexeme: gen.pl}]}]
+      reverse: Simona má šesť lámp
+  translations:
+    en: Simona has six lamps.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.177
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: A Simona že kam?
+      tokens: [{surface: A, lexeme: a}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: že, lexeme: že.part}, {surface: kam, lexeme: kam}]
+      reverse: A Simona že kam
+  translations:
+    en: And where is Simona going?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.178
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko sa bojí lekára.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: bojí, lexemes: [{lexeme: báť-sa, surface: boj,
+              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]}, {surface: lekára, lexemes: [{lexeme: lekár, surface: lekár, base: true}, {lexeme: gen.sg, surface: a}]}]
+      reverse: Samko sa bojí lekára
+  translations:
+    en: Samko is afraid of the doctor.
+  provenance:
+    author: llm:claude@sk-gates-v1
     status: draft
 stories:
 - id: sk.story.cv05

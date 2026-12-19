@@ -449,6 +449,294 @@ sentences:
     en: |-
       (The|Your) linden tea is (fine|okay|OK|good), but you (have to|need to|must) take your pills.
       Linden tea is fine, but you have to take your pills
+- id: s.u18.35
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo es muy alto.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: alto, lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Mi primo es muy alto
+  translations:
+    en: My cousin is very tall.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.36
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella se sintió mal ayer.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: sintió, lexemes: [{lexeme: sentirse, surface: sint, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: mal,
+          lexeme: mal}, {surface: ayer, lexeme: ayer}]
+      reverse: |-
+        Ella se sintió mal ayer
+        se sintió mal ayer
+  translations:
+    en: She felt ill yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.37
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay dos farmacias en el barrio.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dos, lexeme: dos}, {surface: farmacias, lexemes: [{lexeme: farmacia, surface: farmacia, base: true},
+            {lexeme: pl, surface: s}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true},
+            {lexeme: sg}]}]
+      reverse: Hay dos farmacias en el barrio
+  translations:
+    en: There are two pharmacies in the neighbourhood.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.38
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo descansa ahora.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: descansa, lexemes: [
+            {lexeme: descansar, surface: descans, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: ahora, lexeme: ahora}]
+      reverse: Mi abuelo descansa ahora
+  translations:
+    en: My grandfather is resting now.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.39
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La farmacia está cerca.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{
+              lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
+      reverse: La farmacia está cerca
+  translations:
+    en: The pharmacy is (near|nearby|close).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.40
+  node: es.u18.remedios
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú debes descansar.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: debes, lexemes: [{lexeme: deber, surface: deb, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: es}]}, {surface: descansar, lexemes: [{lexeme: descansar,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Tú debes descansar
+        debes descansar
+  translations:
+    en: You (should|must|ought to) rest.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.41
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros debemos llamar a abuela.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: debemos, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: llamar, lexemes: [{lexeme: llamar, base: true},
+            {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros debemos llamar a abuela
+        debemos llamar a abuela
+  translations:
+    en: We (should|must|ought to) call (Grandma|grandmother).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.42
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo descanso después.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: descanso, lexemes: [{lexeme: descansar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: después, lexeme: después}]
+      reverse: |-
+        Yo descanso después
+        descanso después
+  translations:
+    en: I('ll rest| rest| will rest) (afterwards|later).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.43
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Dónde está la farmacia?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}]
+      reverse: Dónde está la farmacia
+  translations:
+    en: Where is the pharmacy?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.44
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo voy a la farmacia.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+              lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo voy a la farmacia
+        voy a la farmacia
+  translations:
+    en: (I'm going|I go) to the pharmacy.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.45
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo está mal.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mal, lexeme: mal}]
+      reverse: Mi abuelo está mal
+  translations:
+    en: My grandfather is (not well|unwell|sick|bad).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.46
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él canta muy mal.
+      tokens: [{surface: Él, lexeme: él}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: mal, lexeme: mal}]
+      reverse: |-
+        Él canta muy mal
+        canta muy mal
+  translations:
+    en: He sings very (badly|poorly).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.47
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo es muy alto.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: alto, lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Mi abuelo es muy alto
+  translations:
+    en: My grandfather is very tall.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.48
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella descansa porque está mal.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: porque, lexeme: porque},
+        {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mal, lexeme: mal}]
+      reverse: Ella descansa porque está mal
+  translations:
+    en: She('s resting| is resting| rests) because she('s not| is not| isn't) well.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.49
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella va a la farmacia.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella va a la farmacia
+        va a la farmacia
+  translations:
+    en: She('s going| is going| goes) to the pharmacy.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.50
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes yo era muy alto.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: alto,
+          lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Antes yo era muy alto
+  translations:
+    en: (Before, I was|I used to be) very tall.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.51
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo es más alto que yo.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: alto, lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que,
+          lexeme: que.than}, {surface: yo, lexeme: yo}]
+      reverse: Mi primo es más alto que yo
+  translations:
+    en: My cousin is taller than (I am|me|I).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.52
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tengo que trabajar hoy.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}, {surface: trabajar, lexemes: [{lexeme: trabajar,
+              base: true}, {lexeme: inf}]}, {surface: hoy, lexeme: hoy}]
+      reverse: |-
+        Yo tengo que trabajar hoy
+        tengo que trabajar hoy
+  translations:
+    en: I (have to|need to|must) work today.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u18.53
+  node: es.u18.remedios
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella tiene que llamar a su abuela.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tiene, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: tener-que}, {surface: llamar, lexemes: [{lexeme: llamar,
+              base: true}, {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true},
+            {lexeme: sg}]}]
+      reverse: |-
+        Ella tiene que llamar a su abuela
+        tiene que llamar a su abuela
+  translations:
+    en: She (has to|needs to|must) call her grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u18
   node: es.u18.story

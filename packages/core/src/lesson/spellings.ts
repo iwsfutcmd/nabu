@@ -4,6 +4,7 @@
  * which writes a lexeme's spelling leftover where its first spelling has one.
  */
 import type { SchemeId, Token } from "@nabu/schema";
+import type { WordForm } from "../match/compare.ts";
 import type { CompiledProfile } from "../profile/compile.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { profileOf, type CourseView } from "./course.ts";
@@ -60,10 +61,16 @@ export const courseHomophones = (course: CourseView): Homophones | undefined => 
  * hola as ola), its marks and capital kept, never a free variant; or, where the profile knows
  * homophone characters (`homophones`, the course's: `courseHomophones`), a character for another the
  * course reads alike in its first reading layer (Cantonese 衫 saam1 as 三). Never the word itself or
- * one of its variants; none where nothing in it could be written otherwise. One such spelling is
- * enough for a spelling card, and for a spelling leftover.
+ * one of its variants; none where nothing in it could be written otherwise, nor by a correspondence
+ * free in the word (`forms`, the forms it stands in: a correspondence's `freeIn`, names). One such
+ * spelling is enough for a spelling card, and for a spelling leftover.
  */
-export const otherSpellings = (profile: CompiledProfile, token: Pick<Token, "surface" | "variants" | "ruby">, homophones: Homophones | undefined): readonly string[] => {
+export const otherSpellings = (
+  profile: CompiledProfile,
+  token: Pick<Token, "surface" | "variants" | "ruby">,
+  homophones: Homophones | undefined,
+  forms?: readonly WordForm[],
+): readonly string[] => {
   const surface = token.surface.normalize("NFC");
   const out: string[] = [];
   const own = new Set([surface, ...(token.variants ?? []).map((v) => v.normalize("NFC"))]);
@@ -72,7 +79,7 @@ export const otherSpellings = (profile: CompiledProfile, token: Pick<Token, "sur
     if (!own.has(s) && !out.includes(s)) out.push(s);
   };
   const projection = profile.projection;
-  if (projection?.from === "spelling") for (const s of projection.spellings(surface)) add(s);
+  if (projection?.from === "spelling") for (const s of projection.spellings(surface, forms)) add(s);
   const scheme = homophoneScheme(profile);
   const segments = scheme === undefined ? undefined : token.ruby?.[scheme];
   if (homophones !== undefined && segments !== undefined) {

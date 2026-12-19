@@ -47,8 +47,18 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   qatal with or without its pronoun (ברח, הוא ברח, והוא ברח; never וברח), a weqatal's yiqtol, a pronoun before a plain
   qatal/yiqtol; only Codex-attested forms; vav forms only where every English line has its "and".
 - The gate builder writes hbo's words pointed and its reverse sets plain, sof pasuq at the end, maqaf after אֶת, אֶל, עַל,
-  כָּל, מִן (the profile's `writing`); it pins no reading: fill them from nabu.audio.pointing and read each one's stress.
-  Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
+  כָּל, מִן, and after מַה before a begadkefat with dagesh (the profile's `writing`); it pins no reading: fill them from
+  nabu.audio.pointing and read each one's stress. Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
+  Second words of #357 (`llm:claude@hbo-second-words-v2`): new nouns taught bare (no article, prefix or plural) so
+  the gates have hosts for those atoms; keep them so in lessons.
+- Gate pools (#66): `llm:claude@hbo-gates-v1`, specs and generator in the library at nabu/notes/hbo/gates-v1/ (its README
+  says how to rerun it). Closed-first's gates must differ from main's, because gate.seen looks across tracks. The
+  reverse is the text's letters. A one-verb wayyiqtol line also takes (vav-)pronoun + qatal, and a weqatal line takes
+  vav + (pronoun) yiqtol. A second pass (`llm:claude@hbo-gates-v2`, nabu/notes/hbo/gates-v2/) asks #357's new
+  hosts. A third (`llm:claude@hbo-gates-v3`, nabu/notes/hbo/gates-v3/) brings both tracks to their minimum, with lesson
+  lines giving one-word atoms a second host (`llm:claude@hbo-second-words-v3`, the owner's ruling of 2026-12-19); its
+  pausal gate words are put in pause by hand after building (`context: pause`, the reading's pausal stress); write a
+  spec's prefixes `+be+ha`, never `+ha+be` (#370). What no pool can fill yet is in test_courses `EXPECTED_WARNINGS`.
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the

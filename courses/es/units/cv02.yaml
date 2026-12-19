@@ -323,6 +323,335 @@ sentences:
   provenance:
     author: llm:claude@es-atoms-v1
     status: draft
+- id: s.cv02.19
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo puse el libro en la mesa.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: puse, lexemes: [{lexeme: poner, surface: pus, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: el, lexemes: [
+            {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo puse el libro en la mesa
+        Ayer puse el libro en la mesa
+  translations:
+    en: Yesterday I put the book on the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.20
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La calle es vieja.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La calle es vieja
+  translations:
+    en: The street is old.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.21
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros pondremos la mesa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pondremos, lexemes: [{lexeme: poner, surface: pondr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros pondremos la mesa
+        pondremos la mesa
+  translations:
+    en: We'll set the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.22
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo pongo la ropa aquí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pongo, lexemes: [{lexeme: poner, surface: pon, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: go}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: |-
+        Yo pongo la ropa aquí
+        pongo la ropa aquí
+  translations:
+    en: I put the clothes here.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.23
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Siempre pongo el agua en la mesa.
+      tokens: [{surface: Siempre, lexeme: siempre}, {surface: pongo, lexemes: [{lexeme: poner, surface: pon, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: go}]}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: Siempre pongo el agua en la mesa
+  translations:
+    en: I always put the water on the table.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.24
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los balcones son grandes.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: balcones, lexemes: [{lexeme: balcón, surface: balcon, base: true}, {lexeme: pl, surface: es}]},
+        {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: grandes, lexemes: [{lexeme: grande, surface: grande, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]}]
+      reverse: Los balcones son grandes
+  translations:
+    en: The balconies are big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.25
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: ¿Quienes son ellos?
+      tokens: [{surface: Quienes, lexemes: [{lexeme: quién, surface: Quien, base: true}, {lexeme: pl, surface: es}]}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: ellos, lexeme: ellos}]
+      reverse: |-
+        Quienes son ellos
+        ¿Quienes son
+  translations:
+    en: Who are they?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.26
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo jugué con mi primo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: jugué, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: con, lexeme: con}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Yo jugué con mi primo
+        jugué con mi primo
+  translations:
+    en: I played with my cousin.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.27
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los edificios son altos.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: edificios, lexemes: [{lexeme: edificio, surface: edificio, base: true}, {lexeme: pl, surface: s}]},
+        {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: altos, lexemes: [{lexeme: alto, surface: alto, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]}]
+      reverse: Los edificios son altos
+  translations:
+    en: The buildings are tall.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.28
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Alguien está en la cocina.
+      tokens: [{surface: Alguien, lexeme: alguien}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true}, {lexeme: sg}]}]
+      reverse: Alguien está en la cocina
+  translations:
+    en: Someone is in the kitchen.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.29
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La calle en la cual él trabaja es vieja.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: él, lexeme: él}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La calle en la cual él trabaja es vieja
+  translations:
+    en: The street (where|on which|that) he works (on|) is old.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.30
+  node: es.cv02.outside
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cuál es tu cuarto?
+      tokens: [{surface: Cuál, lexeme: cuál}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: cuarto, lexemes: [{lexeme: cuarto, base: true}, {lexeme: sg}]}]
+      reverse: Cuál es tu cuarto
+  translations:
+    en: Which (one|) is your room?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.31
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ese libro es muy viejo.
+      tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Ese libro es muy viejo
+  translations:
+    en: That book is very old.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.32
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay dos libros en la sala.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dos, lexeme: dos}, {surface: libros, lexemes: [{lexeme: libro, base: true}, {lexeme: pl}]},
+        {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala, base: true}, {lexeme: sg}]}]
+      reverse: Hay dos libros en la sala
+  translations:
+    en: There are two books in the living room.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.33
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi cuarto es grande.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuarto, lexemes: [{lexeme: cuarto, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Mi cuarto es grande
+  translations:
+    en: My room is big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.34
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El ventilador cuesta mil pesos.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [
+            {lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mil, lexeme: mil}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
+      reverse: El ventilador cuesta mil pesos
+  translations:
+    en: The fan costs (a|one) thousand pesos.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.35
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La casa es muy grande.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La casa es muy grande
+  translations:
+    en: The house is very big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.36
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El libro es viejo, pero bueno.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bueno, lexemes: [
+            {lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: El libro es viejo, pero bueno
+  translations:
+    en: The book is old, but good.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.37
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La casa es grande.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La casa es grande
+  translations:
+    en: The house is big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.38
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Su cuarto es chiquito.
+      tokens: [{surface: Su, lexemes: [{lexeme: su, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuarto, lexemes: [{lexeme: cuarto, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: chiquito, lexemes: [{lexeme: chiquito, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Su cuarto es chiquito
+  translations:
+    en: (His|Her|Their|Your) room is (small|little).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.39
+  node: es.cv02.outside
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tu cuarto es grande.
+      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuarto, lexemes: [{lexeme: cuarto, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Tu cuarto es grande
+  translations:
+    en: Your room is big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv02.40
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi papi está en la sala.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala,
+              base: true}, {lexeme: sg}]}]
+      reverse: Mi papi está en la sala
+  translations:
+    en: My (dad|father) is in the living room.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.cv02
   node: es.cv02.story

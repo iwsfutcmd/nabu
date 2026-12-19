@@ -198,6 +198,13 @@ lexemes:
   classes: [suffix-plene]
   allomorphs:  # its stems before a suffix
   - {form: "אַיֶּ\u05AB", before: {with: ['lexeme:sfx-2ms']}}  # JM § 102j: אַיֶּכָּה
+- id: lexeme:ayil
+  pos: NOUN
+  classes: [diphthong, plural-im]
+  gloss: {en: ram}
+  form: "אַ\u05ABיִל"
+  forms:
+  - {feats: {Number: Plur}, form: אֵילִים, status: listed, statement: {author: 'llm:claude@hbo-second-words-v2', status: draft}}  # אֵילִים (Num 7:17; 1 Sam 15:22), the diphthong contracted (JM § 96; REVIEW)
 - id: lexeme:ayin.eye
   pos: NOUN
   feats: {Gender: Fem}
@@ -276,12 +283,17 @@ lexemes:
   feats: {Gender: Fem}
   gloss: {en: well (of water)}
   form: בְאֵר
+- id: lexeme:behemah
+  pos: NOUN
+  classes: [plural-ot]
+  gloss: {en: 'beast, animal; cattle'}
+  form: בְהֵמָה
 - id: lexeme:ben
   pos: NOUN
   gloss: {en: son; (בֶּן־ + years) aged}
   notes: {en: 'With suffixes בְּנִי bənî ''my son'', בִּנְךָ binḵā ''your son''; plural בָּנִים bānîm ''sons, children''.'}
   form: בֵן
-  classes: [construct-same, qamets-kept, short-tsere]
+  classes: [construct-same, short-tsere]
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [בָנֶי, בָּנֶי]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 4 (p. 292): the plural בָּנִים, irregular (REVIEW)
   - {feats: {Number: Plur}, form: בָנִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # REVIEW (closed-first track)
@@ -331,6 +343,15 @@ lexemes:
   classes: [doubling]  # *ḥayy: its yod doubled before an ending (חַיָּה, חַיִּים). REVIEW
   gloss: {en: 'living, alive; (חַי יְהוָה) as the LORD lives'}
   form: חַי
+- id: lexeme:chakham
+  pos: ADJ
+  gloss: {en: 'wise; (as a noun) a wise man'}
+  form: חָכָם
+- id: lexeme:chamor
+  pos: NOUN
+  classes: [plural-im]
+  gloss: {en: donkey}
+  form: חֲמוֹר
 - id: lexeme:coh
   realises: {Aspect: Imp, Mood: Opt, VerbForm: Fin}
   'on': {at: after, needs: [Person], has: {Person: '1'}}
@@ -372,6 +393,10 @@ lexemes:
   pos: NOUN
   gloss: {en: 'fresh grass, green growth'}
   form: "דֶ\u05ABשֶׁא"
+- id: lexeme:devash
+  pos: NOUN
+  gloss: {en: honey}
+  form: דְבַשׁ
 - id: lexeme:dibber
   gloss: {en: to speak (piel)}
   lexemes: [lexeme:√דבר, lexeme:פיעל, lexeme:פיעל.perf-e]
@@ -629,7 +654,6 @@ lexemes:
   classes: [i-yod]  # inflected as a I-waw verb outside the perfect (JM § 75g).
   lexemes: [lexeme:√הלכ, lexeme:קל, lexeme:קל.perf-a.impf-ee]
   forms:
-  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: "וַתֵּלַ\u05ABכְנָה", status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {VerbForm: Inf}, form: לֶכְתְּ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
 - id: lexeme:halom
   pos: ADV
@@ -927,6 +951,12 @@ lexemes:
   gloss: {en: 'jar, pitcher'}
   form: כַד
   classes: [doubling]
+- id: lexeme:kaf
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [doubling]
+  gloss: {en: palm (of the hand)}
+  form: כַף
 - id: lexeme:ke
   pos: ADP
   'on': {at: before}
@@ -944,6 +974,16 @@ lexemes:
   gloss: {en: 'so, thus; rightly'}
   notes: {en: 'Holladay; עַל־כֵּן: therefore. REVIEW (closed-first track).'}
   form: כֵן
+- id: lexeme:kerem
+  pos: NOUN
+  classes: [segolate, plural-im]
+  gloss: {en: vineyard}
+  form: "כֶ\u05ABרֶם"
+- id: lexeme:kesef
+  pos: NOUN
+  classes: [segolate]
+  gloss: {en: 'silver; money'}
+  form: "כֶ\u05ABסֶף"
 - id: lexeme:ki
   pos: SCONJ
   gloss: {en: 'that; because, for'}
@@ -999,6 +1039,11 @@ lexemes:
   form: לְ
   allomorphs:
   - {form: "ל", before: {startsIn: "ـ"}}  # bare before a suffix that brings its own vowel: לוֹ (JM § 103b)
+- id: lexeme:lechem
+  pos: NOUN
+  classes: [segolate]
+  gloss: {en: 'bread; food'}
+  form: "לֶ\u05ABחֶם"
 - id: lexeme:lemaan
   pos: SCONJ
   gloss: {en: 'so that, in order that; for the sake of'}
@@ -1140,6 +1185,10 @@ lexemes:
   - {form: "מ\u05B5", before: {startsIn: "{GR}*"}, spelled: {hbo-Hebr/tiberian: [מֵ]}}  # JM § 103c-d: before a guttural or ר
   - {form: "מ\u05B4", before: {startsIn: "{NG}*"}, spelled: {hbo-Hebr/tiberian: [מִ]}}  # joined, the next letter doubled (rule:hbo-min)
   - {spelled: {hbo-Hebr/tiberian: [מִמֶּ]}}
+- id: lexeme:minchah
+  pos: NOUN
+  gloss: {en: 'gift; offering, tribute'}
+  form: מִנְחָה
 - id: lexeme:mishenet
   pos: NOUN
   gloss: {en: staff (to lean on)}
@@ -1150,10 +1199,22 @@ lexemes:
   feats: {Gender: Fem}
   gloss: {en: Egypt}
   form: "מִצְרַ\u05ABיִם"
+- id: lexeme:mitsri
+  pos: NOUN
+  chooses: [Gender]
+  classes: [gentilic]
+  gloss: {en: 'Egyptian; an Egyptian'}
+  form: מִצְרִי
 - id: lexeme:mizmor
   pos: NOUN
   gloss: {en: 'psalm, song'}
   form: מִזְמוֹר
+- id: lexeme:moavi
+  pos: NOUN
+  chooses: [Gender]
+  classes: [gentilic]
+  gloss: {en: Moabite; a Moabite}
+  form: מוֹאָבִי
 - id: lexeme:moledet
   pos: NOUN
   gloss: {en: 'kindred, relatives; birthplace'}
@@ -1260,6 +1321,11 @@ lexemes:
   gloss: {en: to give; to put}
   lexemes: [lexeme:√נתנ, lexeme:קל, lexeme:קל.perf-a.impf-ee]
   classes: [nun-assimilating]
+- id: lexeme:navi
+  pos: NOUN
+  classes: [plural-im]
+  gloss: {en: prophet}
+  form: נָבִיא
 - id: lexeme:nefesh
   pos: NOUN
   feats: {Gender: Fem}
@@ -1335,6 +1401,11 @@ lexemes:
   allomorphs:
   - {form: ן, after: {with: ['lexeme:mp.verb']}}
   - {form: ן, after: {with: ['lexeme:fs.verb']}}
+- id: lexeme:par.bull
+  pos: NOUN
+  classes: [qamets-after-article, doubling, plural-im]
+  gloss: {en: 'bull, young bull'}
+  form: פַר
 - id: lexeme:parats
   gloss: {en: 'to break down, break through'}
   lexemes: [lexeme:√פרצ, lexeme:קל, lexeme:קל.perf-a.impf-o]
@@ -1862,6 +1933,11 @@ lexemes:
   citation: {VerbForm: Inf}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [סָר]}}
+- id: lexeme:sus
+  pos: NOUN
+  classes: [plural-im]
+  gloss: {en: horse}
+  form: סוּס
 - id: lexeme:taah
   gloss: {en: 'to wander, go astray'}
   lexemes: [lexeme:√תעה, lexeme:קל]
@@ -2037,7 +2113,6 @@ lexemes:
   pos: NOUN
   gloss: {en: day; daytime}
   form: יוֹם
-  classes: [qamets-kept]
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [יָמֶי]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 15 (p. 294): the plural יָמִים, irregular (REVIEW)
   - {feats: {Number: Plur}, form: יָמִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 15 (p. 294): the plural יָמִים, irregular (REVIEW)
@@ -2050,6 +2125,10 @@ lexemes:
   pos: PROPN
   gloss: {en: Joseph}
   form: יוֹסֵף
+- id: lexeme:zaqen
+  pos: ADJ
+  gloss: {en: 'old; (as a noun) an elder'}
+  form: זָקֵן
 - id: lexeme:zeh
   pos: DET
   feats: {PronType: Dem}

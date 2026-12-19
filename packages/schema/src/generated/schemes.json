@@ -9,6 +9,157 @@
     "language": "grc",
     "lang": "grc-Grek",
     "latin": "grc-Latn/romanized",
+    "spell": {
+      "from": "lexical",
+      "decompose": true,
+      "sets": {
+        "V": "[αεηιουωΑΕΗΙΟΥΩ]",
+        "C": "[βγδζθκλμνξπρσςτφχψΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ]",
+        "M": "[̀-ͯ]",
+        "NV": "[βγδζθκλμνξπρσςτφχψΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ̀-ͯ]",
+        "EO": "[εο]",
+        "AI": "[αι]",
+        "ACU": "[́]",
+        "L": "[̄̆]",
+        "NL": "[βγδζθκλμνξπρσςτφχψΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ̀-̃̅̇-ͯ]"
+      },
+      "rules": [
+        {
+          "find": "-",
+          "to": ""
+        },
+        {
+          "find": "^οὒ$",
+          "to": "οὒ",
+          "alternatives": [
+            {
+              "id": "ouk",
+              "to": "οὐκ",
+              "beside": true
+            },
+            {
+              "id": "oukh",
+              "to": "οὐχ",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "^ἐκ$",
+          "to": "ἐκ",
+          "alternatives": [
+            {
+              "id": "ek",
+              "to": "ἐξ",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "^ἐστῐ̀\\(ν\\)$",
+          "to": "ἐστῐ̀(ν)",
+          "alternatives": [
+            {
+              "id": "esti",
+              "to": "ἔστῐ(ν)",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "̀",
+          "to": "",
+          "alternatives": [
+            {
+              "id": "accented",
+              "to": "́",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "{EO}{ACU}?$",
+          "to": "{EO}{ACU}",
+          "alternatives": [
+            {
+              "id": "elision",
+              "to": "’",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "{AI}̆{ACU}?$",
+          "to": "{AI}̆{ACU}",
+          "alternatives": [
+            {
+              "id": "elision",
+              "to": "’",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "\\(ν\\)",
+          "to": "ν",
+          "alternatives": [
+            {
+              "id": "nu",
+              "to": "",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "[̄̆]",
+          "before": "[̈̓̔́̀]*[͂ͅ]",
+          "to": ""
+        },
+        {
+          "find": "{V}{L}",
+          "after": "(́{M}*{C}*{V}{M}*({V}{M}*)?{C}{C}*({V}{M}*)?|͂{M}*{C}*({V}{M}*)?)",
+          "before": "{NV}*$",
+          "to": "{V}{L}",
+          "alternatives": [
+            {
+              "id": "enclitic",
+              "to": "{V}{L}́",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "{V}",
+          "after": "(́{M}*{C}*{V}{M}*({V}{M}*)?{C}{C}*({V}{M}*)?|͂{M}*{C}*({V}{M}*)?)",
+          "before": "{NL}*$",
+          "to": "{V}",
+          "alternatives": [
+            {
+              "id": "enclitic",
+              "to": "{V}́",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "́",
+          "before": "{NV}*$",
+          "to": "́",
+          "alternatives": [
+            {
+              "id": "grave",
+              "to": "̀",
+              "beside": true
+            }
+          ]
+        },
+        {
+          "find": "σ",
+          "at": "end",
+          "to": "ς"
+        }
+      ]
+    },
     "correspondences": [
       {
         "says": "ᾱ",

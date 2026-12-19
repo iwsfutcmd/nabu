@@ -468,3 +468,58 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf02.31
+  node: es.cf02.there-is
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Este libro es nuevo.
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nuevo, lexemes: [{lexeme: nuevo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Este libro es nuevo
+  translations:
+    en: This book is new.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf02.32
+  node: es.cf02.there-is
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La casa es nueva.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nueva, lexemes: [{lexeme: nuevo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La casa es nueva
+  translations:
+    en: The house is new.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf02.34
+  node: es.cf02.there-is
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Qué es eso?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}]
+      reverse: Qué es eso
+  translations:
+    en: What is that?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf02.35
+  node: es.cf02.there-is
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Eso no es mi libro.
+      tokens: [{surface: Eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Eso no es mi libro
+  translations:
+    en: That('s not| is not| isn't) my book.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft

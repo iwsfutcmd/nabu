@@ -35,7 +35,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any, cast
 
-from nabu.atoms import MAIN, report, scheme_relations
+from nabu.atoms import MAIN, SHORT, report, scheme_relations
 from nabu.compiler.build import Compiled
 from nabu.compiler.diagnostics import Diagnostics
 from nabu.corecli import CoreCli
@@ -55,8 +55,6 @@ PHRASE_OPS = frozenset(
 MECHANISMS = ("agrees", "as", "brings", "drop", "listed", "marks", "marksOnly", "unmarked")
 #: The mechanisms a phrase role states beside `on`.
 ROLE_MECHANISMS = ("binding", "clause", "realises")
-#: An atom's statuses that leave it on fewer than two lesson words of a track (nabu.atoms).
-SHORT = frozenset({"sentences", "one-word", "no-word", "story-only"})
 
 
 def phrase_vectors(lang: str, root: Path = REPO / "conformance") -> int:

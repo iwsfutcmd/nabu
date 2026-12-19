@@ -689,6 +689,66 @@ sentences:
       Are you thirsty?
       Are you all thirsty?
       Are they thirsty?
+- id: s.food.47
+  node: apc.food.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت جوعان؟
+      tokens: [{surface: إنت, lexeme: enta}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: إنت جوعان
+    apc-Latn/arabizi:
+      text: enta jou3an?
+      tokens: [{surface: enta, lexeme: enta}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: enta jou3an
+  translations:
+    en: Are you hungry?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.food.49
+  node: apc.food.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: كلي كمان!
+      tokens: [{surface: كلي, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: كمان, lexeme: kamen}]
+      reverse: كلي كمان
+    apc-Latn/arabizi:
+      text: keli kamen!
+      tokens: [{surface: keli, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: kamen, lexeme: kamen}]
+      reverse: keli kamen
+  translations:
+    en: Eat (more|some more)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.food.50
+  node: apc.food.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: كلوا كمان!
+      tokens: [{surface: كلوا, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: كمان, lexeme: kamen}]
+      reverse: كلوا كمان
+    apc-Latn/arabizi:
+      text: kilo kamen!
+      tokens: [{surface: kilo, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: kamen, lexeme: kamen}]
+      reverse: kilo kamen
+  translations:
+    en: Eat (more|some more)!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.teta-lunch
   node: apc.food.story

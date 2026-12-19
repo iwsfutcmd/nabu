@@ -308,3 +308,346 @@ sentences:
   provenance:
     author: llm:claude@es-atoms-v1
     status: draft
+- id: s.cf10.18
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo vine tarde.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: vine, lexemes: [{lexeme: venir, surface: vin, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: tarde,
+          lexeme: tarde}]
+      reverse: |-
+        Ayer yo vine tarde
+        Ayer vine tarde
+  translations:
+    en: Yesterday I came late.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.19
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella vino temprano.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: temprano, lexeme: temprano}]
+      reverse: |-
+        Ella vino temprano
+        vino temprano
+  translations:
+    en: She came early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.20
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo doy una fiesta.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: doy, lexemes: [{lexeme: dar, surface: d, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: oy}]}, {surface: una, lexemes: [{lexeme: un, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo doy una fiesta
+        doy una fiesta
+  translations:
+    en: I'm throwing a party.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.21
+  node: es.cf10.would
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Hoy yo te doy el libro.
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: doy, lexemes: [{lexeme: dar, surface: d, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: oy}]},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Hoy yo te doy el libro
+        Hoy te doy el libro
+  translations:
+    en: Today I'm giving you the book.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.22
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ahora nosotros comemos.
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: |-
+        Ahora nosotros comemos
+        Ahora comemos
+  translations:
+    en: We('re| are) eating now.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.23
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella estudia ahora.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ahora, lexeme: ahora}]
+      reverse: |-
+        Ella estudia ahora
+        estudia ahora
+  translations:
+    en: She('s| is) studying now.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.24
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes nosotros vivíamos en Cuba.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: vivíamos, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: íamos}]},
+        {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: |-
+        Antes nosotros vivíamos en Cuba
+        Antes vivíamos en Cuba
+  translations:
+    en: (Before, we lived|We used to live) in Cuba.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.25
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él come como un niño.
+      tokens: [{surface: Él, lexeme: él}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: como, lexeme: como.like}, {surface: un, lexemes: [{lexeme: un,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Él come como un niño
+        come como un niño
+  translations:
+    en: He eats like a (child|kid|boy).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.26
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él come después.
+      tokens: [{surface: Él, lexeme: él}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: después, lexeme: después}]
+      reverse: |-
+        Él come después
+        come después
+  translations:
+    en: He eats (afterwards|later).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.27
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Durante la fiesta nosotros comimos mucho.
+      tokens: [{surface: Durante, lexeme: durante}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true}, {lexeme: sg}]},
+        {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Durante la fiesta nosotros comimos mucho
+        Durante la fiesta comimos mucho
+  translations:
+    en: During the party we ate a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.28
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hace calor, entonces nosotros vamos a la playa.
+      tokens: [{surface: Hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}, {surface: entonces, lexeme: entonces},
+        {surface: nosotros, lexeme: nosotros}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Hace calor, entonces nosotros vamos a la playa
+        Hace calor, entonces vamos a la playa
+  translations:
+    en: It('s| is) hot, so we('re going| are going| go) to the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.29
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella estudia hasta tarde.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hasta, lexeme: hasta}, {surface: tarde, lexeme: tarde}]
+      reverse: |-
+        Ella estudia hasta tarde
+        estudia hasta tarde
+  translations:
+    en: She studies (until|till) late.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.30
+  node: es.cf10.would
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú vas a la fiesta?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+              lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú vas a la fiesta
+        vas a la fiesta
+  translations:
+    en: Are you going to the party?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.31
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros creemos que él llega hoy.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: creemos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: emos}]}, {surface: que, lexeme: que},
+        {surface: él, lexeme: él}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hoy, lexeme: hoy}]
+      reverse: |-
+        Nosotros creemos que él llega hoy
+        Nosotros creemos que llega hoy
+        creemos que él llega hoy
+        creemos que llega hoy
+  translations:
+    en: We (think|believe) (that|) he('s arriving| is arriving| arrives| gets here) today.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.32
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Si ella llega temprano, nosotros comemos.
+      tokens: [{surface: Si, lexeme: si}, {surface: ella, lexeme: ella}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: temprano, lexeme: temprano},
+        {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: |-
+        Si ella llega temprano, nosotros comemos
+        Si ella llega temprano, comemos
+        Si llega temprano, nosotros comemos
+        Si llega temprano, comemos
+  translations:
+    en: If she (arrives|gets here|comes) early, we('ll eat| eat| will eat).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.33
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros siempre comemos en la casa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: siempre, lexeme: siempre}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en},
+        {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros siempre comemos en la casa
+        siempre comemos en la casa
+  translations:
+    en: We always eat at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.34
+  node: es.cf10.would
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Yo te ayudo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: ayudo, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}]
+      reverse: |-
+        Yo te ayudo
+        te ayudo
+  translations:
+    en: I('ll help| will help| help|'m helping| am helping) you.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.35
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella llega temprano.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: temprano, lexeme: temprano}]
+      reverse: |-
+        Ella llega temprano
+        llega temprano
+  translations:
+    en: She (arrives|gets here|comes) early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.36
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella ya trabajó hoy.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: ya, lexeme: ya}, {surface: trabajó, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: hoy,
+          lexeme: hoy}]
+      reverse: |-
+        Ella ya trabajó hoy
+        ya trabajó hoy
+  translations:
+    en: She already worked today.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.37
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana nosotros podremos comer aquí.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: podremos, lexemes: [{lexeme: poder, surface: podr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
+        {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}, {surface: aquí, lexeme: aquí}]
+      reverse: |-
+        Mañana nosotros podremos comer aquí
+        Mañana podremos comer aquí
+  translations:
+    en: Tomorrow we('ll| will) be able to eat here.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf10.38
+  node: es.cf10.would
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él querrá un café.
+      tokens: [{surface: Él, lexeme: él}, {surface: querrá, lexemes: [{lexeme: querer, surface: querr, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: á}]}, {surface: un, lexemes: [{lexeme: un, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él querrá un café
+        querrá un café
+  translations:
+    en: He('ll| will) want a coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft

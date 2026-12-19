@@ -96,7 +96,7 @@ commands that were missing, traps, what took longest. Later agents read it.
   "one new host" / "no new host" too, but those are the G stage's pool, not R's: writing a lesson word on the only
   askable host uses that host up for the gate pool. Leave them for G (where they need another lexeme introduced).
 - An atom whose hosts are all closed-class lexemes (uz's acc and gen after men, sen) is not short: it is those
-  lexemes' own, gated anywhere.
+  lexemes' own, gated anywhere. `nabu atoms` marks it `closed` and the R line leaves it out (#231).
 - A rewrite that only fires still needs a branch (uz vowel drop: `drop`); adding one changes the `steps` of every
   realise vector naming the rule: give them the branch (the JSON round-trips with `json.dumps(indent=2,
   ensure_ascii=False)`).
@@ -325,7 +325,6 @@ tian), b+t → p (gebm the only e-i verb in b; werfn is f, hebm weak) and st →
 glụschtn with scht throughout, so it does not take the rule). Sentences have no clips yet: `nabu audio generate`
 (OmniVoice, on Kaggle) is left for the next audio run.
 
-
 **R, mr (#79, 2026-12-18).** Atoms on fewer than two lesson words 14 / 14 → 4 / 5 (class-chosen 12 / 11 → 7 / 7).
 - The rewrites already had branches: naming the 5 rewrites and 7 realisation rules in `rules[]` took minutes.
 - Some short atoms were no atoms: an invariable word (`requires: []`: आजारी, नको) was asked in its category's cells
@@ -345,8 +344,9 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
   second -ia noun, lotéria, closed it; dedko opened chlap's -ami). Re-list after each batch.
 - The builder copies a spelled variant as the course first writes it (`zo` of z, from *zo Žiliny*), whatever the next
   word, and spells a phrase lexeme whole (`sadla si` for sadnúť-si): fix both by hand and build.
-- A pronoun's case allomorph `else` counts on, ona, ono as askable: their paradigm cells without a number (they
-  `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
+- A pronoun's case allomorph `else` counted on, ona, ono as askable: their paradigm cells without a number (they
+  `choose` it) gave the bare lemma. A cell leaving open a value the lexeme chooses is now skipped (#231); its real
+  hosts are sa and si, closed words' own (`closed`, out of the R line: sk 16 / 14 → 10 / 8).
 - sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
 
 **P, sk (#85, 2026-12-18).** phrase no → yes (agrees, as, drop, marks, realises); unsettled 0; 133 vectors.
@@ -546,6 +546,93 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   stated on the tokens of pronoun + byť + noun lines, so the merge refuses a number swap (polite vy ste brat too).
   findHeads never finds it (agreement is no evidence), so it is stated. Every course has this gap (es somos
   estudiante): no course states predicates yet.
+
+**G, grc (#61, 2026-12-19).** gate sentences 228 → 934 (main) and 228 → 931 (closed-first), each against at least
+646; `llm:claude@grc-gates-v1`, REVIEW. It took about three hours, after #225's second words (u10's the-king,
+golden, i-received, more-forms) had given the class-chosen cells their hosts.
+- The spec generator is in the library (`nabu/notes/grc/gates`: gen.py, tables.py, closed.py, the specs and a note),
+  on uz's model. It frames lines per target kind:
+  - a verb by tense, imperative, μή + subjunctive, or the infinitive after κελεύω;
+  - a noun's case by a frame: πάρεστιν, ὁρῶ, the house of, ἐκ/ἔξω, λέγω/ἐν, χαῖρε ὦ;
+  - an adjective attributive, predicative or comparative.
+
+  The first pass wrote 1,541 lines across the tracks. Then came six lines for each closed lexeme, alternated between
+  the tracks (288), and about 60 by hand for what `gate.missing` still listed.
+- `gate.seen` reaches across tracks and between gates. A main batch written after a closed-first one can make an
+  earlier closed-first gate fail the next compile. Delete the newer line by hand.
+- Every bound lexeme's label already had its `gloss.abbr.*` message: none was added.
+- `gate.missing` is 167, every one with no gate of its own because no lesson writes it:
+  - #225's (b) cells: a neuter's nom/acc/voc is `dir.*`; participle, subjunctive and aorist-2pl endings; adjective
+    cells no adjective is written in;
+  - τάς on main;
+  - πατήρ's Acc,Nom Plur accent cell.
+
+  `measure` counts an allomorph as a target whenever its lexeme is introduced, even though the builder refuses every
+  line that takes an atom no lesson writes (#359). The gate simulation passes on both tracks: the first gate is tried
+  on day 10 (main) and day 22 (closed-first).
+
+**G, mr (#82, 2026-12-19).** gate sentences 0 → 475 (main, at least 320) and 0 → 497 (closed-first, at least 354),
+`llm:claude@mr-gates-v1`, REVIEW; `gate.missing` 0. It came after #228's second words (#350).
+- New hosts first: seven lexemes taught in one form and asked in another: अंडे, लोणी, पीठ, माळी, पाया, पळणे,
+  मांजर. 28 lesson lines carry them. Their clips and #350's were made on Kaggle.
+- The library's generator (`nabu/notes/mr/gates`: gen.py, the specs, select.py) frames subject, verb, object and
+  place. It wrote about 5,300 candidates. Some 180 lines by hand covered what `gate.missing` still listed: closed
+  lexemes, numbers, possessives, व्हा (ā + ā on होणे), पाया's y.
+- A pool that large is not kept. select.py runs the compiler's own matching over each target's slots (rarest
+  targets first, then earliest unit, then shortest sentence) and keeps one spare per target. `nabu gates unwrite`'s
+  function took out the other 4,630. Matching leaves some targets short where candidates are shared (jar … tar, a
+  closed lexeme beside a spelling atom). Each such target got three or four more lines.
+- Every vowel sign is a spelling atom, so every sentence holds six to twelve gated atoms. A gate waits until every
+  part of its sentence is known, and the abc script unit takes the first two weeks of the walk. By day 18 a main
+  learner knows only राहुल, सीमा, प्रिया, विद्यार्थी, मी, हा, तो, आहे and नाही. So 38 starters went on u01–u02 (22 on cf01–cf04) with
+  `--at node`, made of those words alone (हा राहुल नाही, मी प्रिया नाही). Main's first gate moved from day 55 to day 14.
+  Closed-first's is on day 59: its walk knows no open word by day 48, so no starter can open (#375).
+- Every bound lexeme's label already had its `gloss.abbr.*` message. `gate.circular` is 337 infos: nearly every
+  target's gates hold another's spelling atom, so those stand at ready.
+
+**G, sk (#87, 2026-12-19).** Gate sentences went from 0 to 1094 on main (minimum 748) and from 0 to 1002 on closed-first
+(minimum 770). They are drafted by `llm:claude@sk-gates-v1` and marked REVIEW. The generator, frames and specs are in
+the library (`nabu/notes/sk/gates/`). `gate.missing` went from 516 to 118: those are on #366 and in `EXPECTED_WARNINGS`.
+- The pool needs a sentence of its own for each target and direction (`_unmatched`: one sentence serves one gate). So
+  a line that also tests another target does not count for both. Closed lexemes take the largest share: 109 on main,
+  124 on closed-first.
+- The compiler's `cells` list only the cells the course writes. So the measure found no host for endings that no
+  lesson writes yet, such as the adjective dative. The spec's dump asks core for every case, number and gender cell
+  of each adjective, determiner, numeral and pronoun, and the gates found hosts there.
+- A track's own words matter: closed-first never writes `pije`, `je` or `vie` (third singular). Lines with those
+  words, or with a lexeme the track does not teach, were dropped for it (`BLOCK`, `refused.json`).
+- The rules do not yet make pronouns after prepositions (`k nemu`, `pre ňu`, `ku mne`, `so mnou`), so the builder wrote
+  `k mu` and `s mnou`. Those lines are left out until that lands (#363).
+- Left on #366: endings the track's lessons write on no word (47); every host already written (17); no host taught
+  (32); a closed word's own form no lesson writes (4); and 18 that a hand-written line could still reach.
+
+**G, apc (#39, 2026-12-19).** Gate sentences went from 0 to 382 on main (minimum 386) and from 0 to 438 on
+closed-first (minimum 440). They are drafted by `llm:claude@apc-gates-v1` and marked REVIEW. Six new words have 21
+lesson sentences (`llm:claude@apc-39-hosts-v1`) and clips from Kaggle. The generator, `select.py` and the specs are in
+the library (`nabu/notes/apc/gates/`). `gate.missing` is 3, all in `EXPECTED_WARNINGS`:
+- the Arabizi hamza on both tracks, pending the owner's spelling ruling (#345);
+- Arabizi q on main. Its only site no lesson writes is 2a3ed's passive participle, which an intransitive verb lacks (#373).
+
+What I learned:
+- One general fix, in gates.py `measure`. A bound lexeme's allomorph that only one lexeme takes is that lexeme's own,
+  as a rule branch of one word already was (#247: the owner, 2026-12-19). apc's -ki of `biki` is the case that
+  prompted it. The same fix took targets off other courses' pools: grc 2 (`gate.missing` 167 → 165), mnc 2 (jeke's
+  -ke, 9 → 7), sk 17 (names' endings, 118 → 101), hbo 4 (fem-et and gentilic -t, 154 → 150). Their stale `EXPECTED_WARNINGS` are gone.
+- A target with no fresh host needs a new lexeme. Six were added, each introduced on both tracks with lessons of its own
+  (REVIEW): souri, 2asir, m3attal, khalla, ejtime3 and bayda. The pools then test the forms the lessons leave out
+  (sureyye, 2sire, m3attle, khallayt, bayedti).
+- `gate.seen` reaches across tracks. Main and closed-first need different lines for the same target, so drop the
+  second with `nabu gates unwrite` (or `drop.py`).
+- `select.py` keeps a maximum matching of sentences to slots, since one sentence serves one slot. It unwrites the rest
+  of a round's lines, so each batch can be generous: 820 lines were kept across the rounds.
+- The builder has three faults, worked around in the specs (#374):
+  - An Arabizi plural verb with an object or la- comes out mixed-script, and the whole compile fails.
+  - wesel's command is written with its joining carrier (ـوصلوا).
+  - A token written alone (tna3sh) is copied where the noun-bound form is needed.
+- `nabu heads` found 15 words unsettled in the gates: a pronoun beside a verb and an adjective, or in a cleft.
+  Their heads are now stated on the tokens, as the lessons state them; `n` counts lexemes, not tokens.
+- The gate simulation passes on both tracks. Every bound lexeme's
+  label already had its `gloss.abbr.*` message.
 
 ## 6. Landing
 

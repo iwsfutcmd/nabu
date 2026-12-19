@@ -456,6 +456,338 @@ sentences:
       Thank you (very much|so much), (you're very kind|that's very kind of you|very kind of you).
       Thanks a lot, you're very kind.
       Thank you very much, you are very kind.
+- id: s.u19.37
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros arreglaríamos el ventilador.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: arreglaríamos, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros arreglaríamos el ventilador
+        arreglaríamos el ventilador
+  translations:
+    en: We would fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.38
+  node: es.u19.por-telefono
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayuda a mi abuela.
+      tokens: [{surface: Ayuda, lexemes: [{lexeme: ayudar, surface: Ayud, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: a}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Ayuda a mi abuela
+  translations:
+    en: Help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.39
+  node: es.u19.por-telefono
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú ayudas a mi abuela.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: ayudas, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: as}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [
+            {lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú ayudas a mi abuela
+        ayudas a mi abuela
+  translations:
+    en: You help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.40
+  node: es.u19.por-telefono
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú abrirías la maleta.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: abrirías, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú abrirías la maleta
+        abrirías la maleta
+  translations:
+    en: You would open the suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.41
+  node: es.u19.por-telefono
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú arreglarías el ventilador.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: arreglarías, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú arreglarías el ventilador
+        arreglarías el ventilador
+  translations:
+    en: You would fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.42
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ellos ayudaron a mi abuela.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: ayudaron, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]},
+        {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer ellos ayudaron a mi abuela
+        Ayer ayudaron a mi abuela
+  translations:
+    en: They helped my grandmother yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.43
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos abrirían la maleta.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: abrirían, lexemes: [{lexeme: abrir, surface: abrir, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ellos abrirían la maleta
+        abrirían la maleta
+  translations:
+    en: They would open the suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.44
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ella ayudó a mi abuela.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: ayudó, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer ella ayudó a mi abuela
+        Ayer ayudó a mi abuela
+  translations:
+    en: She helped my grandmother yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.45
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella arreglaría el ventilador.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: arreglaría, lexemes: [{lexeme: arreglar, surface: arreglar, base: true}, {lexeme: cond}, {lexeme: sg.verb, surface: ía}]}, {surface: el, lexemes: [
+            {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: Ella arreglaría el ventilador
+  translations:
+    en: She would fix the fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.46
+  node: es.u19.por-telefono
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayúdame con la maleta.
+      tokens: [{surface: Ayúdame, lexemes: [{lexeme: ayudar, surface: Ayúd, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: a}, {lexeme: me, surface: me}]}, {surface: con, lexeme: con}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: Ayúdame con la maleta
+  translations:
+    en: Help me with the suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.47
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella es mi vecina.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: vecina, lexemes: [{lexeme: vecino, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Ella es mi vecina
+        es mi vecina
+  translations:
+    en: She('s| is) my neighbor.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.48
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ese señor es mi vecino.
+      tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {
+              lexeme: masc}, {lexeme: sg}]}]
+      reverse: Ese señor es mi vecino
+  translations:
+    en: That (man|gentleman) is my neighbor.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.49
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él me ayuda.
+      tokens: [{surface: Él, lexeme: él}, {surface: me, lexeme: me}, {surface: ayuda, lexemes: [{lexeme: ayudar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: |-
+        Él me ayuda
+        me ayuda
+  translations:
+    en: He('s helping| is helping| helps) me.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.50
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo trabajo para ayudar a mi familia.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: para, lexeme: para}, {surface: ayudar, lexemes: [{lexeme: ayudar,
+              base: true}, {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true},
+            {lexeme: sg}]}]
+      reverse: |-
+        Yo trabajo para ayudar a mi familia
+        trabajo para ayudar a mi familia
+  translations:
+    en: I work (to|in order to) help my family.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.51
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Quién es ese señor?
+      tokens: [{surface: Quién, lexeme: quién}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ese, lexemes: [{lexeme: ese, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: señor, lexemes: [{lexeme: señor, base: true}, {lexeme: sg}]}]
+      reverse: Quién es ese señor
+  translations:
+    en: Who is that (man|gentleman)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.52
+  node: es.u19.por-telefono
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tu abuela es tan amable.
+      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: amable, lexemes: [{lexeme: amable, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Tu abuela es tan amable
+  translations:
+    en: Your grandmother is so (kind|nice).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.53
+  node: es.u19.por-telefono
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Usted es muy amable.
+      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Usted es muy amable
+        es muy amable
+  translations:
+    en: You('re| are) very (kind|nice).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.54
+  node: es.u19.por-telefono
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: Ustedes son muy amables.
+      tokens: [{surface: Ustedes, lexeme: ustedes}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: amables, lexemes: [{lexeme: amable,
+              surface: amable, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]}]
+      reverse: |-
+        Ustedes son muy amables
+        son muy amables
+  translations:
+    en: You('re| are) very (kind|nice).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.55
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él es mi vecino.
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Él es mi vecino
+        es mi vecino
+  translations:
+    en: He('s| is) my neighbor.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u19.56
+  node: es.u19.por-telefono
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi hermana es mayor.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mayor, lexemes: [{lexeme: mayor, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Mi hermana es mayor
+  translations:
+    en: My sister is older.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u19
   node: es.u19.story

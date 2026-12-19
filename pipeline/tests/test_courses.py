@@ -37,6 +37,12 @@ EXPECTED_WARNINGS = {
         ("form.spelling-script", "\u0640وصل"),
         ("form.spelling-script", "\u0640وصلي"),
         ("form.spelling-script", "\u0640وصلوا"),
+        # The hamza (#345: how Arabizi writes it is the owner's spelling ruling) and q, whose one
+        # site no lesson writes is 2a3ed's passive participle, a form the intransitive verb lacks
+        # (#373): gates the pools leave out.
+        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0621 (main)"),
+        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0621 (closed-first)"),
+        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0642 (main)"),
     },
     "yue": {
         ("enrich.reading-mismatch", "呀"),
@@ -123,17 +129,653 @@ EXPECTED_WARNINGS = {
     },
     "mnc": {
         # Gate targets no gate can test yet (ADR 0173): no noun takes -se, and -si only on the
-        # two nouns the lessons write; -ke is one verb's (jeke) and -ko none; the closed-first
-        # lessons write the -ro of ombi nowhere. They wait for lexicon entries or lessons.
+        # two nouns the lessons write; -ko on no verb (-ke, jeke's alone, is its own: gates.py
+        # `measure`, #247); the closed-first lessons write the -ro of ombi nowhere. They wait
+        # for lexicon entries or lessons.
         ("gate.missing", "lexeme:pl|after.class=pl-se (main)"),
         ("gate.missing", "lexeme:pl|after.class=pl-si (main)"),
-        ("gate.missing", "lexeme:prf|after.class=ke (main)"),
         ("gate.missing", "lexeme:prf|after.class=ko (main)"),
         ("gate.missing", "lexeme:ipt|after.class=o (closed-first)"),
         ("gate.missing", "lexeme:pl|after.class=pl-se (closed-first)"),
         ("gate.missing", "lexeme:pl|after.class=pl-si (closed-first)"),
-        ("gate.missing", "lexeme:prf|after.class=ke (closed-first)"),
         ("gate.missing", "lexeme:prf|after.class=ko (closed-first)"),
+    },
+    "hbo": {
+        # Gate targets the pools cannot fill yet (#66, ADR 0173, after the v3 pass): atoms with no
+        # new host (every word the paradigms take them on is written with them already), pausal
+        # and suffix allomorphs the rules do not give or no host the course has takes, and one or
+        # two short of their own sentences. Listed on #66.
+        ("gate.missing", "lexeme:du|else (closed-first)"),
+        ("gate.missing", "lexeme:du|else (main)"),
+        ("gate.missing", "lexeme:du|form=ـַ֫יִם (closed-first)"),
+        ("gate.missing", "lexeme:du|form=ـַ֫יִם (main)"),
+        ("gate.missing", "lexeme:hinneh|before.with=lexeme:sfx-1cs;context=pause (closed-first)"),
+        ("gate.missing", "lexeme:hinneh|before.with=lexeme:sfx-1cs;context=pause (main)"),
+        ("gate.missing", "lexeme:mah|else (closed-first)"),
+        ("gate.missing", "lexeme:mah|form=מֶה (closed-first)"),
+        ("gate.missing", "lexeme:pl|after.class=plural-only (closed-first)"),
+        ("gate.missing", "lexeme:pl|after.class=plural-only (main)"),
+        ("gate.missing", "lexeme:pl|after.class=plural-ot (closed-first)"),
+        ("gate.missing", "lexeme:sfx-1cp|else (closed-first)"),
+        ("gate.missing", "lexeme:sfx-1cs|else (closed-first)"),
+        ("gate.missing", "lexeme:sfx-1cs|form=נִ֤י (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:sfx-2fs|after.class=construct-i;after.feats.Number=Sing (closed-first)",
+        ),
+        ("gate.missing", "lexeme:sfx-2fs|else (closed-first)"),
+        ("gate.missing", "lexeme:sfx-2fs|else (main)"),
+        (
+            "gate.missing",
+            "lexeme:sfx-2ms|after.class=construct-i;after.feats.Number=Sing (closed-first)",
+        ),
+        ("gate.missing", "lexeme:sfx-2ms|after.endsIn=.{QAM} (closed-first)"),
+        ("gate.missing", "lexeme:sfx-2ms|after.endsIn=.{QAM} (main)"),
+        ("gate.missing", "lexeme:sfx-2ms|else (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3fs|after.endsIn={L}{SEG}י (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3fs|after.endsIn={L}{SEG}י (main)"),
+        ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{TSE}י (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{TSE}י (main)"),
+        ("gate.missing", "lexeme:sfx-3mp|else (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:sfx-3ms|after.class=construct-i;after.feats.Number=Sing (closed-first)",
+        ),
+        ("gate.missing", "lexeme:sfx-3ms|after.endsIn=.{SEG} (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3ms|after.endsIn=.{SEG} (main)"),
+        ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (main)"),
+        ("gate.missing", "lexeme:sfx-3ms|form=ה֤וּ (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3ms|form=ـֵה֤וּ (closed-first)"),
+        ("gate.missing", "rule:hbo-construct|hataf (closed-first)"),
+        ("gate.missing", "rule:hbo-interrogative|guttural (closed-first)"),
+        ("gate.missing", "rule:hbo-interrogative|guttural (main)"),
+        ("gate.missing", "rule:hbo-maqaf|holem (closed-first)"),
+        ("gate.missing", "rule:hbo-maqaf|holem (main)"),
+        ("gate.missing", "rule:hbo-maqaf|proclitic (closed-first)"),
+        ("gate.missing", "rule:hbo-maqaf|proclitic (main)"),
+        ("gate.missing", "rule:hbo-maqaf|tsere (closed-first)"),
+        ("gate.missing", "rule:hbo-maqaf|tsere (main)"),
+        ("gate.missing", "rule:hbo-pause|akh (main)"),
+        ("gate.missing", "rule:hbo-pause|retract (closed-first)"),
+        ("gate.missing", "rule:hbo-pause|retract (main)"),
+        ("gate.missing", "rule:hbo-plural-suffix|dual (closed-first)"),
+        ("gate.missing", "rule:hbo-plural-suffix|dual (main)"),
+        ("gate.missing", "rule:hbo-preposition|shewa (closed-first)"),
+        ("gate.missing", "rule:hbo-pretonic|lengthening (closed-first)"),
+        ("gate.missing", "rule:hbo-pretonic|lengthening (main)"),
+        ("gate.missing", "rule:hbo-quiescent-alef|prefix (closed-first)"),
+        ("gate.missing", "rule:hbo-quiescent-alef|prefix (main)"),
+        ("gate.missing", "rule:hbo-reduction|hataf (main)"),
+        ("gate.missing", "rule:hbo-relative|double (closed-first)"),
+        ("gate.missing", "rule:hbo-relative|double (main)"),
+        ("gate.missing", "rule:hbo-short-tsere|closed (main)"),
+        ("gate.missing", "rule:hbo-short-tsere|suffix (closed-first)"),
+        ("gate.missing", "rule:hbo-short-tsere|suffix (main)"),
+        ("gate.missing", "spell:hbo-Hebr/tiberian|find=ֹ;after=[א-הז-ת][ּׁׂ]* (main)"),
+        ("gate.missing", "spell:hbo-Hebr/tiberian|find=ֻ;after=[א-ת][ּׁׂ]* (closed-first)"),
+    },
+    "sk": {
+        # Gate targets no gate sentence can test yet (#366): endings the track's lessons write on no
+        # word, every host already written, no host taught, or a host with no natural line yet.
+        ("gate.missing", "lexeme:1pl|after.class=athematic;after.feats.Tense=Pres (closed-first)"),
+        ("gate.missing", "lexeme:1sg|after.class=athematic;after.feats.Tense=Pres (closed-first)"),
+        ("gate.missing", "lexeme:1sg|after.class=zut;after.feats.Tense=Pres (closed-first)"),
+        ("gate.missing", "lexeme:1sg|after.class=zut;after.feats.Tense=Pres (main)"),
+        ("gate.missing", "lexeme:2pl|after.class=athematic;after.feats.Tense=Pres (main)"),
+        ("gate.missing", "lexeme:2pl|form=ete (main)"),
+        ("gate.missing", "lexeme:2pl|form=iete (closed-first)"),
+        ("gate.missing", "lexeme:2pl|form=íte (main)"),
+        ("gate.missing", "lexeme:2sg|after.class=zut;after.feats.Tense=Pres (closed-first)"),
+        ("gate.missing", "lexeme:2sg|after.class=zut;after.feats.Tense=Pres (main)"),
+        ("gate.missing", "lexeme:3pl|after.class=zut;after.feats.Tense=Pres (closed-first)"),
+        ("gate.missing", "lexeme:3sg|after.class=athematic;after.feats.Tense=Pres (closed-first)"),
+        ("gate.missing", "lexeme:3sg|after.class=zut;after.feats.Tense=Pres (closed-first)"),
+        ("gate.missing", "lexeme:3sg|form=ie (closed-first)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=dva;after.feats.Gender=Masc (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=kost;after.own.Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=tri (closed-first)"),
+        ("gate.missing", "lexeme:acc.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:acc.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:acc.pl|form=e;Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:acc.pl|form=ia;Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:acc.pl|form=é (closed-first)"),
+        ("gate.missing", "lexeme:acc.pl|form=ích;Gender=Masc (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=pronominal-soft;after.feats.Animacy=Anim;"
+            "after.feats.Gender=Masc (main)",
+        ),
+        ("gate.missing", "lexeme:acc.sg|form=í;Gender=Masc (closed-first)"),
+        ("gate.missing", "lexeme:cmp|after.pos=ADV (closed-first)"),
+        ("gate.missing", "lexeme:dat.pl|after.class=pronominal-soft (main)"),
+        ("gate.missing", "lexeme:dat.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:dat.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:dat.pl|after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:dat.pl|form=iam;Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:dat.pl|form=iam;Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:dat.pl|form=om (main)"),
+        ("gate.missing", "lexeme:dat.pl|form=om;Gender=Masc (main)"),
+        ("gate.missing", "lexeme:dat.pl|form=ím (closed-first)"),
+        ("gate.missing", "lexeme:dat.pl|form=ím (main)"),
+        ("gate.missing", "lexeme:dat.sg|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:dat.sg|form=i;Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:dat.sg|form=iemu;Gender=Masc,Neut (closed-first)"),
+        ("gate.missing", "lexeme:dat.sg|form=u;Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:gen.pl|after.class=pronominal-soft (closed-first)"),
+        ("gate.missing", "lexeme:gen.pl|after.class=pronominal-soft (main)"),
+        ("gate.missing", "lexeme:gen.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:gen.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:gen.pl|form=í;Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:gen.sg|after.class=kost;after.own.Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:gen.sg|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:imp.1pl|after.ends=+ie+ť (closed-first)"),
+        ("gate.missing", "lexeme:imp.1pl|after.ends=+ie+ť (main)"),
+        ("gate.missing", "lexeme:imp.2pl|after.ends=+ie+ť (closed-first)"),
+        ("gate.missing", "lexeme:imp.2pl|after.ends=+ie+ť (main)"),
+        ("gate.missing", "lexeme:imp.2sg|after.ends=+ie+ť (closed-first)"),
+        ("gate.missing", "lexeme:imp.2sg|after.ends=+ie+ť (main)"),
+        ("gate.missing", "lexeme:ins.pl|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:ins.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:ins.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:ins.pl|form=ími (closed-first)"),
+        ("gate.missing", "lexeme:ins.sg|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:ins.sg|form=om;Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:loc.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:loc.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:loc.sg|after.ends=+e;after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:loc.sg|after.ends=+ie;after.own.Gender=Neut (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:loc.sg|after.endsIn={SOFT};after.own.Animacy=Inan;"
+            "after.own.Gender=Masc (closed-first)",
+        ),
+        ("gate.missing", "lexeme:loc.sg|form=ej;Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:loc.sg|form=om;Gender=Masc,Neut (closed-first)"),
+        ("gate.missing", "lexeme:nom.pl|after.class=kost;after.own.Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:nom.pl|after.class=kost;after.own.Gender=Fem (main)"),
+        ("gate.missing", "lexeme:nom.pl|after.endsIn=+[aä];after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:nom.pl|after.endsIn=+[aä];after.own.Gender=Neut (main)"),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.endsIn={SOFT};after.own.Animacy=Inan;"
+            "after.own.Gender=Masc (closed-first)",
+        ),
+        ("gate.missing", "lexeme:nom.pl|form=aja;Gender=Masc (closed-first)"),
+        ("gate.missing", "lexeme:nom.pl|form=e;Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:nom.pl|form=ia;Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:nom.pl|form=y (closed-first)"),
+        ("gate.missing", "lexeme:nom.sg|form= (closed-first)"),
+        ("gate.missing", "lexeme:nom.sg|form= (main)"),
+        ("gate.missing", "lexeme:nom.sg|form=;Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:pass (closed-first)"),
+        ("gate.missing", "lexeme:pass (main)"),
+        ("gate.missing", "lexeme:sup|after.pos=ADV (closed-first)"),
+        ("gate.missing", "lexeme:sup|after.pos=ADV (main)"),
+        ("gate.missing", "rule:sk-comparative|k (closed-first)"),
+        ("gate.missing", "rule:sk-comparative|k (main)"),
+        ("gate.missing", "rule:sk-genitive-plural|i (closed-first)"),
+        ("gate.missing", "rule:sk-genitive-plural|i (main)"),
+        ("gate.missing", "rule:sk-noun-chlap|ins-pl-ami (closed-first)"),
+        ("gate.missing", "rule:sk-noun-chlap|nom-pl-c (closed-first)"),
+        ("gate.missing", "rule:sk-noun-chlap|nom-pl-c (main)"),
+        ("gate.missing", "rule:sk-noun-chlap|nom-pl-ia (closed-first)"),
+        ("gate.missing", "rule:sk-noun-chlap|nom-pl-ovia (closed-first)"),
+        ("gate.missing", "rule:sk-noun-dub|stroj (main)"),
+        ("gate.missing", "rule:sk-past|iel (closed-first)"),
+        ("gate.missing", "rule:sk-past|ol (closed-first)"),
+        ("gate.missing", "rule:sk-present-niest|root (main)"),
+        ("gate.missing", "rule:sk-present-pracovat|uj (closed-first)"),
+        ("gate.missing", "rule:sk-present-pracovat|uj (main)"),
+        ("gate.missing", "rule:sk-rhythmic|diphthong (closed-first)"),
+        ("gate.missing", "rule:sk-shortening|short (closed-first)"),
+        ("gate.missing", "rule:sk-soft|ia (closed-first)"),
+        ("gate.missing", "rule:sk-soft|j (closed-first)"),
+    },
+    "es": {
+        # Gate targets no gate can test yet (ADR 0173): hay's five person zeros are askable but
+        # no word writes them (#368); main's raising o-u has no untaught host left (#365).
+        ("gate.missing", "lexeme:1pl|after.pos=VERB (main)"),
+        ("gate.missing", "lexeme:1sg|after.pos=VERB (main)"),
+        ("gate.missing", "lexeme:2sg|after.pos=VERB (main)"),
+        ("gate.missing", "lexeme:3pl|after.pos=VERB (main)"),
+        ("gate.missing", "lexeme:sg.verb|after.pos=VERB (main)"),
+        ("gate.missing", "lexeme:1pl|after.pos=VERB (closed-first)"),
+        ("gate.missing", "lexeme:1sg|after.pos=VERB (closed-first)"),
+        ("gate.missing", "lexeme:2sg|after.pos=VERB (closed-first)"),
+        ("gate.missing", "lexeme:3pl|after.pos=VERB (closed-first)"),
+        ("gate.missing", "lexeme:sg.verb|after.pos=VERB (closed-first)"),
+        ("gate.missing", "rule:es-raising|o-u (main)"),
+    },
+    "grc": {
+        # Gate targets no gate can test yet (ADR 0173, #359): atoms no lesson on the track
+        # writes, so the builder takes no gate line for them: #225's cells the lessons never
+        # write (a neuter's nom/acc/voc, participle, subjunctive and aorist-2pl endings,
+        # adjective cells no adjective is written in), τάς on main, and πατήρ's Acc,Nom Plur
+        # accent cell.
+        ("gate.missing", "lexeme:1pl|form=ωμεθᾰ (main)"),
+        ("gate.missing", "lexeme:1pl|form=ωμεν (main)"),
+        ("gate.missing", "lexeme:1sg|form=ωμαι (main)"),
+        (
+            "gate.missing",
+            "lexeme:2pl|after.class=root-aorist;after.feats.Mood=Ind;after.feats.Tense=Past (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:2pl|after.feats.Mood=Ind;after.feats.Tense=Past;after.pos=VERB"
+            ";base.ends=ομαι (main)",
+        ),
+        ("gate.missing", "lexeme:2pl|form=ᾰτε (main)"),
+        ("gate.missing", "lexeme:3pl|form=ωνται (main)"),
+        ("gate.missing", "lexeme:3pl|form=ωσῐ(ν) (main)"),
+        ("gate.missing", "lexeme:3sg|form=ηται (main)"),
+        ("gate.missing", "lexeme:3sg|form=ῃ (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Fem (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Masc (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=sigma-stem;after.feats.Gender=Fem,Masc (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=sigma-stem;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=two-ending;after.feats.Gender=Fem,Masc (main)"),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:acc.pl|form=ᾱς;Gender=Fem (main)"),
+        ("gate.missing", "lexeme:acc.sg|after.class=contracted;after.feats.Gender=Fem (main)"),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=contracted;after.feats.Gender=Masc,Neut (main)",
+        ),
+        ("gate.missing", "lexeme:acc.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc (main)"),
+        ("gate.missing", "lexeme:acc.sg|after.class=sigma-stem;after.feats.Gender=Neut (main)"),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:acc.sg|base.ends=ᾰ (main)"),
+        ("gate.missing", "lexeme:dat.pl|after.class=contracted;after.feats.Gender=Fem (main)"),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=contracted;after.feats.Gender=Masc,Neut (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.sg|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dir.pl|after.feats.Gender=Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:dir.sg|after.class=third-neuter (main)"),
+        ("gate.missing", "lexeme:dir.sg|after.own.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:dir.sg|base.endsIn={OS}*ν (main)"),
+        (
+            "gate.missing",
+            "lexeme:gen.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.pl|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:gen.pl|form=ῶν;Gender=Fem,Masc,Neut (main)"),
+        ("gate.missing", "lexeme:gen.sg|after.class=contracted;after.feats.Gender=Fem (main)"),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=contracted;after.feats.Gender=Masc,Neut (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:nom.pl|after.class=contracted;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:nom.pl|after.class=sigma-stem;after.feats.Gender=Neut (main)"),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:nom.sg|after.class=contracted;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:nom.sg|after.class=sigma-stem;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:nom.sg|after.class=two-ending;after.feats.Gender=Fem,Masc (main)"),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:nom.sg|base.ends=ᾰ (main)"),
+        ("gate.missing", "lexeme:nom.sg|form=ης (main)"),
+        ("gate.missing", "lexeme:nom.sg|form=ον;Gender=Neut (main)"),
+        ("gate.missing", "lexeme:ptcp|after.pos=VERB;base.ends=ω (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Fem (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Masc (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=pronominal;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=sigma-name (main)"),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (main)",
+        ),
+        ("gate.missing", "lexeme:voc.sg|after.class=two-ending;after.feats.Gender=Fem,Masc (main)"),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:voc.sg|form=ε;Gender=Masc (main)"),
+        ("gate.missing", "lexeme:voc.sg|form=η;Gender=Fem (main)"),
+        ("gate.missing", "lexeme:voc.sg|form=ον;Gender=Neut (main)"),
+        ("gate.missing", "rule:grc-accent|e-grade (main)"),
+        ("gate.missing", "rule:grc-accent|oxytone (main)"),
+        ("gate.missing", "rule:grc-accent|vocative (main)"),
+        ("gate.missing", "rule:grc-attic-future|iz (main)"),
+        ("gate.missing", "rule:grc-augment|elision (main)"),
+        ("gate.missing", "rule:grc-contract-length|long (main)"),
+        ("gate.missing", "rule:grc-contraction|a-o (main)"),
+        ("gate.missing", "rule:grc-contraction|e-i (main)"),
+        ("gate.missing", "rule:grc-third-stem|delta (main)"),
+        ("gate.missing", "rule:grc-third-stem|e-grade (main)"),
+        ("gate.missing", "rule:grc-third-stem|es (main)"),
+        ("gate.missing", "rule:grc-third-stem|mat (main)"),
+        ("gate.missing", "rule:grc-third-stem|short (main)"),
+        ("gate.missing", "lexeme:1pl|form=ωμεθᾰ (closed-first)"),
+        ("gate.missing", "lexeme:1pl|form=ωμεν (closed-first)"),
+        ("gate.missing", "lexeme:1sg|form=ωμαι (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:2pl|after.class=root-aorist;after.feats.Mood=Ind"
+            ";after.feats.Tense=Past (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:2pl|after.feats.Mood=Ind;after.feats.Tense=Past;after.pos=VERB"
+            ";base.ends=ομαι (closed-first)",
+        ),
+        ("gate.missing", "lexeme:2pl|form=ᾰτε (closed-first)"),
+        ("gate.missing", "lexeme:3pl|form=ωνται (closed-first)"),
+        ("gate.missing", "lexeme:3pl|form=ωσῐ(ν) (closed-first)"),
+        ("gate.missing", "lexeme:3sg|form=ηται (closed-first)"),
+        ("gate.missing", "lexeme:3sg|form=ῃ (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=sigma-stem;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=sigma-stem;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=two-ending;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=contracted;after.feats.Gender=Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=sigma-stem;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:acc.sg|base.ends=ᾰ (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=contracted;after.feats.Gender=Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.sg|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dir.pl|after.feats.Gender=Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:dir.sg|after.class=third-neuter (closed-first)"),
+        ("gate.missing", "lexeme:dir.sg|after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:dir.sg|base.endsIn={OS}*ν (closed-first)"),
+        ("gate.missing", "lexeme:fut|form=ε (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:gen.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.pl|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:gen.pl|form=ῶν;Gender=Fem,Masc,Neut (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=contracted;after.feats.Gender=Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.class=contracted;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.class=sigma-stem;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.class=contracted;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.class=sigma-stem;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.class=two-ending;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:nom.sg|base.ends=ᾰ (closed-first)"),
+        ("gate.missing", "lexeme:nom.sg|form=ης (closed-first)"),
+        ("gate.missing", "lexeme:nom.sg|form=ον;Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:ptcp|after.pos=VERB;base.ends=ω (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=pronominal;after.feats.Gender=Neut (closed-first)",
+        ),
+        ("gate.missing", "lexeme:voc.sg|after.class=sigma-name (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=two-ending;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:voc.sg|form=ε;Gender=Masc (closed-first)"),
+        ("gate.missing", "lexeme:voc.sg|form=η;Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:voc.sg|form=ον;Gender=Neut (closed-first)"),
+        ("gate.missing", "rule:grc-accent|e-grade (closed-first)"),
+        ("gate.missing", "rule:grc-accent|oxytone (closed-first)"),
+        ("gate.missing", "rule:grc-accent|vocative (closed-first)"),
+        ("gate.missing", "rule:grc-attic-future|iz (closed-first)"),
+        ("gate.missing", "rule:grc-augment|elision (closed-first)"),
+        ("gate.missing", "rule:grc-contract-length|long (closed-first)"),
+        ("gate.missing", "rule:grc-contraction|a-o (closed-first)"),
+        ("gate.missing", "rule:grc-contraction|e-i (closed-first)"),
+        ("gate.missing", "rule:grc-liquid-aorist|lengthening (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|delta (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|e-grade (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|es (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|mat (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|short (closed-first)"),
     },
 }
 TOOLS = {

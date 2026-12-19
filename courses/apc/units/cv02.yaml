@@ -25,6 +25,7 @@ nodes:
   - lexeme:tayyeb
   - lexeme:sa77tein
   - lexeme:3a-albak
+  - lexeme:bayda
 - id: apc.cv02.drink
   kind: lesson
   introduces:
@@ -577,6 +578,617 @@ sentences:
     en: (Pour|Put) me some water.
   provenance:
     author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv02.30
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي جوعانة؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: جوعانة, lexemes: [{lexeme: jou3an, base: true}, {lexeme: fs}]}]
+      reverse: إنتي جوعانة
+    apc-Latn/arabizi:
+      text: enti jou3ane?
+      tokens: [{surface: enti, lexeme: enti}, {surface: jou3ane, lexemes: [{lexeme: jou3an, base: true}, {lexeme: fs}]}]
+      reverse: enti jou3ane
+  translations:
+    en: Are you hungry?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.32
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هي جوعانة.
+      tokens: [{surface: هي, lexeme: hiyye}, {surface: جوعانة, lexemes: [{lexeme: jou3an, base: true}, {lexeme: fs}]}]
+      reverse: هي جوعانة
+    apc-Latn/arabizi:
+      text: hiyye jou3ane.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: jou3ane, lexemes: [{lexeme: jou3an, base: true}, {lexeme: fs}]}]
+      reverse: hiyye jou3ane
+  translations:
+    en: She's hungry.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.38
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: نحنا جوعانين.
+      tokens: [{surface: نحنا, lexeme: nehna}, {surface: جوعانين, lexemes: [{lexeme: jou3an, base: true}, {lexeme: pl}]}]
+      reverse: نحنا جوعانين
+    apc-Latn/arabizi:
+      text: ne7na jou3anin.
+      tokens: [{surface: ne7na, lexeme: nehna}, {surface: jou3anin, lexemes: [{lexeme: jou3an, base: true}, {lexeme: pl}]}]
+      reverse: ne7na jou3anin
+  translations:
+    en: We're hungry.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.47
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: نور مش عطشانة.
+      tokens: [{surface: نور, lexeme: nour}, {surface: مش, lexeme: mish}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: نور مش عطشانة
+    apc-Latn/arabizi:
+      text: Nour mish 3atshane.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: mish, lexeme: mish}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: Nour mish 3atshane
+  translations:
+    en: Nour isn't thirsty.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.51
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي فرحانة أو عطشانة؟
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true, n: 2}, {lexeme: fs}]}, {surface: أو, lexeme: aw}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true, n: 4, head: 2, rel: conj},
+            {lexeme: fs}]}]
+      reverse: إنتي فرحانة أو عطشانة
+    apc-Latn/arabizi:
+      text: enti fer7ane aw 3atshane?
+      tokens: [{surface: enti, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true, n: 2}, {lexeme: fs}]}, {surface: aw, lexeme: aw}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true, n: 4, head: 2, rel: conj},
+            {lexeme: fs}]}]
+      reverse: enti fer7ane aw 3atshane
+  translations:
+    en: Are you glad or thirsty?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.55
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: ليش إنتي عطشانة؟
+      tokens: [{surface: ليش, lexeme: lesh}, {surface: إنتي, lexeme: enti}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: ليش إنتي عطشانة
+    apc-Latn/arabizi:
+      text: lesh enti 3atshane?
+      tokens: [{surface: lesh, lexeme: lesh}, {surface: enti, lexeme: enti}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: lesh enti 3atshane
+  translations:
+    en: Why are you thirsty?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.57
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: كنت عطشانة.
+      tokens: [{surface: كنت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: كنت عطشانة
+    apc-Latn/arabizi:
+      text: kent 3atshane.
+      tokens: [{surface: kent, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: kent 3atshane
+  translations:
+    en: I was thirsty.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.58
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: ما كتبت لأنّه كنت جوعان.
+      tokens: [{surface: ما, lexeme: ma}, {surface: كتبت, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-1sg}]}, {surface: لأنّه, lexeme: la2anno}, {surface: كنت, lexemes: [{lexeme: kan, base: true},
+            {lexeme: perf-1sg}]}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: ما كتبت لأنّه كنت جوعان
+    apc-Latn/arabizi:
+      text: ma katabt la2anno kent jou3an.
+      tokens: [{surface: ma, lexeme: ma}, {surface: katabt, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-1sg}]}, {surface: la2anno, lexeme: la2anno}, {surface: kent, lexemes: [{lexeme: kan, base: true},
+            {lexeme: perf-1sg}]}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: ma katabt la2anno kent jou3an
+  translations:
+    en: I didn't write because I was hungry.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.59
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: ما كتبت لأنّه كنت عطشان.
+      tokens: [{surface: ما, lexeme: ma}, {surface: كتبت, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-1sg}]}, {surface: لأنّه, lexeme: la2anno}, {surface: كنت, lexemes: [{lexeme: kan, base: true},
+            {lexeme: perf-1sg}]}, {surface: عطشان, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      reverse: ما كتبت لأنّه كنت عطشان
+    apc-Latn/arabizi:
+      text: ma katabt la2anno kent 3atshan.
+      tokens: [{surface: ma, lexeme: ma}, {surface: katabt, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-1sg}]}, {surface: la2anno, lexeme: la2anno}, {surface: kent, lexemes: [{lexeme: kan, base: true},
+            {lexeme: perf-1sg}]}, {surface: 3atshan, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      reverse: ma katabt la2anno kent 3atshan
+  translations:
+    en: I didn't write because I was thirsty.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.60
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رامي كتب إنّه هو جوعان.
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: كتب, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هو, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {
+          surface: جوعان, lexemes: [{lexeme: jou3an, base: true, n: 5}, {lexeme: ms}]}]
+      reverse: رامي كتب إنّه هو جوعان
+    apc-Latn/arabizi:
+      text: Rami katab enno huwwe jou3an.
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: katab, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {surface: jou3an,
+          lexemes: [{lexeme: jou3an, base: true, n: 5}, {lexeme: ms}]}]
+      reverse: Rami katab enno huwwe jou3an
+  translations:
+    en: Rami wrote that he's hungry.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.61
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رامي كتب إنّه هو عطشان.
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: كتب, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هو, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {
+          surface: عطشان, lexemes: [{lexeme: 3atshan, base: true, n: 5}, {lexeme: ms}]}]
+      reverse: رامي كتب إنّه هو عطشان
+    apc-Latn/arabizi:
+      text: Rami katab enno huwwe 3atshan.
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: katab, lexemes: [{lexeme: katab, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe, n: 4, head: 5, rel: nsubj}, {surface: 3atshan,
+          lexemes: [{lexeme: 3atshan, base: true, n: 5}, {lexeme: ms}]}]
+      reverse: Rami katab enno huwwe 3atshan
+  translations:
+    en: Rami wrote that he's thirsty.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.66
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رامي صار جوعان.
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: صار, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: رامي صار جوعان
+    apc-Latn/arabizi:
+      text: Rami sar jou3an.
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: sar, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: Rami sar jou3an
+  translations:
+    en: Rami got hungry.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.67
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رامي صار عطشان.
+      tokens: [{surface: رامي, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: صار, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: عطشان, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      reverse: رامي صار عطشان
+    apc-Latn/arabizi:
+      text: Rami sar 3atshan.
+      tokens: [{surface: Rami, lexeme: rami, n: 1, head: 2, rel: nsubj}, {surface: sar, lexemes: [{lexeme: sar, base: true, n: 2}, {lexeme: perf-3ms}]}, {surface: 3atshan, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      reverse: Rami sar 3atshan
+  translations:
+    en: Rami got thirsty.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.70
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: بعدني جوعان.
+      tokens: [{surface: بعدني, lexemes: [{lexeme: ba3d.still, surface: بعد, base: true}, {lexeme: obj-1sg, surface: ني}]}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: بعدني جوعان
+    apc-Latn/arabizi:
+      text: ba3dni jou3an.
+      tokens: [{surface: ba3dni, lexemes: [{lexeme: ba3d.still, surface: ba3d, base: true}, {lexeme: obj-1sg, surface: ni}]}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: ba3dni jou3an
+  translations:
+    en: I'm still hungry.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.71
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: بعدني عطشان.
+      tokens: [{surface: بعدني, lexemes: [{lexeme: ba3d.still, surface: بعد, base: true}, {lexeme: obj-1sg, surface: ني}]}, {surface: عطشان, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      reverse: بعدني عطشان
+    apc-Latn/arabizi:
+      text: ba3dni 3atshan.
+      tokens: [{surface: ba3dni, lexemes: [{lexeme: ba3d.still, surface: ba3d, base: true}, {lexeme: obj-1sg, surface: ni}]}, {surface: 3atshan, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: ms}]}]
+      reverse: ba3dni 3atshan
+  translations:
+    en: I'm still thirsty.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.85
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بتاكلي خبز.
+      tokens: [{surface: بتاكلي, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-2, surface: ت}, {lexeme: akal, surface: اكل, base: true}, {lexeme: fs.verb, surface: ي}], vocalized: بْتاكْلي}, {surface: خبز,
+          lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: بتاكلي خبز
+    apc-Latn/arabizi:
+      text: btekli khebz.
+      tokens: [{surface: btekli, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-2, surface: te}, {lexeme: akal, surface: kl, base: true}, {lexeme: fs.verb, surface: i}]}, {surface: khebz, lexemes: [
+            {lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: btekli khebz
+  translations:
+    en: You eat bread.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.87
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بتاكل خبز.
+      tokens: [{surface: بتاكل, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3fs, surface: ت}, {lexeme: akal, surface: اكل, base: true}], vocalized: بْتاكُل}, {surface: خبز, lexemes: [{lexeme: khebz,
+              base: true}, {lexeme: sg}]}]
+      reverse: بتاكل خبز
+    apc-Latn/arabizi:
+      text: btekol khebz.
+      tokens: [{surface: btekol, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3fs, surface: te}, {lexeme: akal, surface: kol, base: true}]}, {surface: khebz, lexemes: [{lexeme: khebz, base: true},
+            {lexeme: sg}]}]
+      reverse: btekol khebz
+  translations:
+    en: She eats bread.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.89
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: بتاكلوا خبز.
+      tokens: [{surface: بتاكلوا, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-2, surface: ت}, {lexeme: akal, surface: اكل, base: true}, {lexeme: pl.verb, surface: وا}], vocalized: بْتاكْلوا}, {surface: خبز,
+          lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: بتاكلوا خبز
+    apc-Latn/arabizi:
+      text: bteklo khebz.
+      tokens: [{surface: bteklo, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-2, surface: te}, {lexeme: akal, surface: klo, base: true}, {lexeme: pl.verb}]}, {surface: khebz, lexemes: [{lexeme: khebz,
+              base: true}, {lexeme: sg}]}]
+      reverse: bteklo khebz
+  translations:
+    en: You eat bread.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.99
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: كلوا منقوشة!
+      tokens: [{surface: كلوا, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: منقوشة, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}]
+      reverse: كلوا منقوشة
+    apc-Latn/arabizi:
+      text: kilo man2oushe!
+      tokens: [{surface: kilo, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}]
+      reverse: kilo man2oushe
+  translations:
+    en: Eat a man'oushe!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.101
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: لأ، بشرب لبن.
+      tokens: [{surface: لأ, lexeme: la2}, {surface: بشرب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]}, {surface: لبن, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}]
+      reverse: لأ، بشرب لبن
+    apc-Latn/arabizi:
+      text: la2, bishrab laban.
+      tokens: [{surface: la2, lexeme: la2}, {surface: bishrab, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]}, {surface: laban, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}]
+      reverse: la2, bishrab laban
+  translations:
+    en: No, I drink (yogurt|yoghurt).
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.102
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بدك خبز؟
+      tokens: [{surface: بدك, lexemes: [{lexeme: badd, surface: بد, base: true}, {lexeme: poss-2fs, surface: ك}], vocalized: بَدِّك}, {surface: خبز, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: بدك خبز
+    apc-Latn/arabizi:
+      text: baddik khebz?
+      tokens: [{surface: baddik, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-2fs, surface: ik}]}, {surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: baddik khebz
+  translations:
+    en: Do you want bread?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.103
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بدك حمّص؟
+      tokens: [{surface: بدك, lexemes: [{lexeme: badd, surface: بد, base: true}, {lexeme: poss-2fs, surface: ك}], vocalized: بَدِّك}, {surface: حمّص, lexemes: [{lexeme: 7ummus, base: true}, {lexeme: sg}]}]
+      reverse: بدك حمّص
+    apc-Latn/arabizi:
+      text: baddik 7ummus?
+      tokens: [{surface: baddik, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-2fs, surface: ik}]}, {surface: 7ummus, lexemes: [{lexeme: 7ummus, base: true}, {lexeme: sg}]}]
+      reverse: baddik 7ummus
+  translations:
+    en: Do you want hummus?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.105
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ما في خبز؟ معليش.
+      tokens: [{surface: ما, lexeme: ma}, {surface: في, lexeme: fi}, {surface: خبز, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}, {surface: معليش, lexeme: ma3lesh}]
+      reverse: ما في خبز؟ معليش
+    apc-Latn/arabizi:
+      text: ma fi khebz? ma3lesh.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fi, lexeme: fi}, {surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}, {surface: ma3lesh, lexeme: ma3lesh}]
+      reverse: ma fi khebz? ma3lesh
+  translations:
+    en: There's no bread? Never mind.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.106
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ما في حمّص؟ معليش.
+      tokens: [{surface: ما, lexeme: ma}, {surface: في, lexeme: fi}, {surface: حمّص, lexemes: [{lexeme: 7ummus, base: true}, {lexeme: sg}]}, {surface: معليش, lexeme: ma3lesh}]
+      reverse: ما في حمّص؟ معليش
+    apc-Latn/arabizi:
+      text: ma fi 7ummus? ma3lesh.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fi, lexeme: fi}, {surface: 7ummus, lexemes: [{lexeme: 7ummus, base: true}, {lexeme: sg}]}, {surface: ma3lesh, lexeme: ma3lesh}]
+      reverse: ma fi 7ummus? ma3lesh
+  translations:
+    en: There's no hummus? Never mind.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.108
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أكلت لبن وخبز.
+      tokens: [{surface: أكلت, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: لبن, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}, {surface: وخبز, lexemes: [{lexeme: w, surface: و},
+            {lexeme: khebz, surface: خبز, base: true}, {lexeme: sg}]}]
+      reverse: أكلت لبن وخبز
+    apc-Latn/arabizi:
+      text: akalt laban w khebz.
+      tokens: [{surface: akalt, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: laban, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: khebz,
+          lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: akalt laban w khebz
+  translations:
+    en: I ate yoghurt and bread.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.114
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أكلوا لبن وخبز.
+      tokens: [{surface: أكلوا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-3pl}]}, {surface: لبن, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}, {surface: وخبز, lexemes: [{lexeme: w, surface: و},
+            {lexeme: khebz, surface: خبز, base: true}, {lexeme: sg}]}]
+      reverse: أكلوا لبن وخبز
+    apc-Latn/arabizi:
+      text: akalo laban w khebz.
+      tokens: [{surface: akalo, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-3pl}]}, {surface: laban, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: khebz,
+          lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: akalo laban w khebz
+  translations:
+    en: They ate yoghurt and bread.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.138
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: إيه، بسّ أنا جوعان هلّق.
+      tokens: [{surface: إيه, lexeme: eh}, {surface: بسّ, lexeme: bas}, {surface: أنا, lexeme: ana}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}, {surface: هلّق, lexeme: hala2}]
+      reverse: إيه، بسّ أنا جوعان هلّق
+    apc-Latn/arabizi:
+      text: eh, bas ana jou3an hala2.
+      tokens: [{surface: eh, lexeme: eh}, {surface: bas, lexeme: bas}, {surface: ana, lexeme: ana}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}, {surface: hala2, lexeme: hala2}]
+      reverse: eh, bas ana jou3an hala2
+  translations:
+    en: Yes, but I'm hungry now.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.173
+  node: apc.cv02.meals
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شدلي العلبة.
+      tokens: [{surface: شدلي, lexemes: [{lexeme: shadd, surface: شد, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}], vocalized: شِدِّلّي}, {surface: العلبة, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: شدلي العلبة
+    apc-Latn/arabizi:
+      text: sheddelli el 3elbe.
+      tokens: [{surface: sheddelli, lexemes: [{lexeme: shadd, surface: shedde, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: lli}]}, {surface: el, lexeme: el}, {surface: 3elbe,
+          lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: sheddelli el 3elbe
+  translations:
+    en: Pull the box for me.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.174
+  node: apc.cv02.eat
+  forms:
+    apc-Arab/standard:
+      text: عندي بيضة.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: بيضة, lexemes: [{lexeme: bayda, base: true}, {lexeme: sg}], vocalized: بَيْضَة}]
+      reverse: عندي بيضة
+    apc-Latn/arabizi:
+      text: 3endi bayda.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: bayda, lexemes: [{lexeme: bayda, base: true}, {lexeme: sg}]}]
+      reverse: 3endi bayda
+  translations:
+    en: I have an egg.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.cv02.175
+  node: apc.cv02.eat
+  forms:
+    apc-Arab/standard:
+      text: بدي بيضة وخبز.
+      tokens: [{surface: بدي, lexemes: [{lexeme: badd, surface: بد, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: بيضة, lexemes: [{lexeme: bayda, base: true}, {lexeme: sg}], vocalized: بَيْضَة},
+        {surface: وخبز, lexemes: [{lexeme: w, surface: و}, {lexeme: khebz, surface: خبز, base: true}, {lexeme: sg}]}]
+      reverse: بدي بيضة وخبز
+    apc-Latn/arabizi:
+      text: baddi bayda w khebz.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: bayda, lexemes: [{lexeme: bayda, base: true}, {lexeme: sg}]}, {surface: w,
+          lexeme: w}, {surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: baddi bayda w khebz
+  translations:
+    en: I want an egg and bread.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.cv02.176
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: وين بيضتي؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: بيضتي, lexemes: [{lexeme: bayda, surface: بيضت, base: true}, {lexeme: sg}, {lexeme: poss-1sg, surface: ي}], vocalized: بَيِضْتي}]
+      reverse: وين بيضتي
+    apc-Latn/arabizi:
+      text: wen bayedti?
+      tokens: [{surface: wen, lexeme: wen}, {surface: bayedti, lexemes: [{lexeme: bayda, surface: bayedt, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      reverse: wen bayedti
+  translations:
+    en: Where's my egg?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv02.177
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بيضتها هون.
+      tokens: [{surface: بيضتها, lexemes: [{lexeme: bayda, surface: بيضت, base: true}, {lexeme: sg}, {lexeme: poss-3fs, surface: ها}], vocalized: بَيِضْتها}, {surface: هون, lexeme: hon}]
+      reverse: بيضتها هون
+    apc-Latn/arabizi:
+      text: bayedta hon.
+      tokens: [{surface: bayedta, lexemes: [{lexeme: bayda, surface: bayedta, base: true}, {lexeme: poss-3fs}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: bayedta hon
+  translations:
+    en: Her egg is here.
+  provenance:
+    author: llm:claude@apc-gates-v1
     status: draft
 stories:
 - id: apc.story.cv02

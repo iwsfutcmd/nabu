@@ -15,6 +15,9 @@ writing:
     - { marks: ".?!", write: "\u05C3" }
   joins:
     - { before: "^(\u05D0\u05B6\u05EA|\u05D0\u05B6\u05DC|\u05E2\u05B7\u05DC|\u05DB\u05B8\u05BC\u05DC|\u05DE\u05B4\u05DF)$", after: ".", insert: "\u05BE", bound: true }
+    # מַה־ (JM § 37c; REVIEW): the builder writes no conjunctive doubling, so only before a letter that already
+    # carries its dagesh (a begadkefat with dagesh lene: מַה־תַּעֲשֶׂה).
+    - { before: "^\u05DE\u05B7\u05D4$", after: "^[\u05D1\u05D2\u05D3\u05DB\u05E4\u05EA][\u05B0-\u05BB]*\u05BC", insert: "\u05BE", bound: true }
 segmentation: { content: hand-pinned, runtime: grapheme }
 normalize:
   - nfc

@@ -473,6 +473,247 @@ sentences:
       reverse: ba3d el shabeb nezlo 3al ba7r
   translations:
     en: Some of the (guys|young people|friends) went (down|) to the (beach|sea).
+- id: s.weather.54
+  node: apc.weather.all
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: خود الشنطة، عم تشتي!
+      tokens: [{surface: خود, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: الشنطة, lexemes: [{lexeme: el, surface: ال}, {lexeme: shanta, surface: شنطة, base: true},
+            {lexeme: sg}]}, {surface: عم, lexeme: 3am}, {surface: تشتي, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}]
+      reverse: خود الشنطة، عم تشتي
+    apc-Latn/arabizi:
+      text: khod el shanta, 3am tshatti!
+      tokens: [{surface: khod, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: shanta, lexemes: [{lexeme: shanta, base: true}, {lexeme: sg}]},
+        {surface: 3am, lexeme: 3am}, {surface: tshatti, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}]
+      reverse: khod el shanta, 3am tshatti
+  translations:
+    en: Take [the|an|your] bag, (it's|it is) raining!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.55
+  node: apc.weather.all
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: خود السيارة، عم تشتي!
+      tokens: [{surface: خود, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: السيارة, lexemes: [{lexeme: el, surface: ال}, {lexeme: siyyara, surface: سيارة, base: true},
+            {lexeme: sg}]}, {surface: عم, lexeme: 3am}, {surface: تشتي, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}]
+      reverse: خود السيارة، عم تشتي
+    apc-Latn/arabizi:
+      text: khod el siyyara, 3am tshatti!
+      tokens: [{surface: khod, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true}, {lexeme: sg}]},
+        {surface: 3am, lexeme: 3am}, {surface: tshatti, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}]
+      reverse: khod el siyyara, 3am tshatti
+  translations:
+    en: Take [the|an|your] car, (it's|it is) raining!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.76
+  node: apc.weather.all
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: البحر سخن.
+      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}, {surface: سخن, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}], vocalized: سُخُن}]
+      reverse: البحر سخن
+    apc-Latn/arabizi:
+      text: el ba7r sokhn.
+      tokens: [{surface: el, lexeme: el}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}, {surface: sokhn, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}]}]
+      reverse: el ba7r sokhn
+  translations:
+    en: The (sea|water)('s| is) hot.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.81
+  node: apc.weather.all
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بالشتي الطقس سخن.
+      tokens: [{surface: بالشتي, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: shiti, surface: شتي, base: true}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: ta2s, surface: طقس, base: true}, {lexeme: sg}]}, {surface: سخن, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}], vocalized: سُخُن}]
+      reverse: بالشتي الطقس سخن
+    apc-Latn/arabizi:
+      text: bel sheti el ta2s sokhn.
+      tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: sheti, lexemes: [{lexeme: shiti, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el},
+        {surface: ta2s, lexemes: [{lexeme: ta2s, base: true}, {lexeme: sg}]}, {surface: sokhn, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}]}]
+      reverse: bel sheti el ta2s sokhn
+  translations:
+    en: In [the] winter the weather('s| is) hot.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.102
+  node: apc.weather.all
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بعض الشباب نزلوا عالمطعم.
+      tokens: [{surface: بعض, lexeme: ba3d.some}, {surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: pl.noun}]}, {surface: نزلوا, lexemes: [{lexeme: nezel,
+              base: true}, {lexeme: perf-3pl}]}, {surface: عالمطعم, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: mat3am, surface: مطعم, base: true}, {lexeme: sg}]}]
+      reverse: بعض الشباب نزلوا عالمطعم
+    apc-Latn/arabizi:
+      text: ba3d el shabeb nezlo 3al mat3am.
+      tokens: [{surface: ba3d, lexeme: ba3d.some}, {surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: pl.noun}]}, {surface: nezlo, lexemes: [{lexeme: nezel, base: true},
+            {lexeme: perf-3pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: mat3am, lexemes: [{lexeme: mat3am, base: true}, {lexeme: sg}]}]
+      reverse: ba3d el shabeb nezlo 3al mat3am
+  translations:
+    en: Some of the (guys|young people|friends) went (down|) to the restaurant.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.103
+  node: apc.weather.all
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بعض الشباب نزلوا عالسوق.
+      tokens: [{surface: بعض, lexeme: ba3d.some}, {surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: pl.noun}]}, {surface: نزلوا, lexemes: [{lexeme: nezel,
+              base: true}, {lexeme: perf-3pl}]}, {surface: عالسوق, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: sou2, surface: سوق, base: true}, {lexeme: sg}]}]
+      reverse: بعض الشباب نزلوا عالسوق
+    apc-Latn/arabizi:
+      text: ba3d el shabeb nezlo 3al sou2.
+      tokens: [{surface: ba3d, lexeme: ba3d.some}, {surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: pl.noun}]}, {surface: nezlo, lexemes: [{lexeme: nezel, base: true},
+            {lexeme: perf-3pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: sou2, lexemes: [{lexeme: sou2, base: true}, {lexeme: sg}]}]
+      reverse: ba3d el shabeb nezlo 3al sou2
+  translations:
+    en: Some of the (guys|young people|friends) went (down|) to the market.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.109
+  node: apc.weather.all
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: إذا بتشتي بكرا، ما مننزل عالمطعم.
+      tokens: [{surface: إذا, lexeme: iza}, {surface: بتشتي, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}, {surface: بكرا, lexeme: bukra}, {surface: ما, lexeme: ma}, {surface: مننزل,
+          lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: nezel, base: true}]}, {surface: عالمطعم, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: mat3am, surface: مطعم, base: true},
+            {lexeme: sg}]}]
+      reverse: إذا بتشتي بكرا، ما مننزل عالمطعم
+    apc-Latn/arabizi:
+      text: iza btshatti bukra, ma mnenzal 3al mat3am.
+      tokens: [{surface: iza, lexeme: iza}, {surface: btshatti, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}, {surface: bukra, lexeme: bukra}, {surface: ma, lexeme: ma}, {
+          surface: mnenzal, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: nezel, base: true}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: mat3am,
+          lexemes: [{lexeme: mat3am, base: true}, {lexeme: sg}]}]
+      reverse: iza btshatti bukra, ma mnenzal 3al mat3am
+  translations:
+    en: If it rains tomorrow, we (won't|will not) go (down|) to the restaurant.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.110
+  node: apc.weather.all
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: إذا بتشتي بكرا، ما مننزل عالسوق.
+      tokens: [{surface: إذا, lexeme: iza}, {surface: بتشتي, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}, {surface: بكرا, lexeme: bukra}, {surface: ما, lexeme: ma}, {surface: مننزل,
+          lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: nezel, base: true}]}, {surface: عالسوق, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: sou2, surface: سوق, base: true},
+            {lexeme: sg}]}]
+      reverse: إذا بتشتي بكرا، ما مننزل عالسوق
+    apc-Latn/arabizi:
+      text: iza btshatti bukra, ma mnenzal 3al sou2.
+      tokens: [{surface: iza, lexeme: iza}, {surface: btshatti, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}, {surface: bukra, lexeme: bukra}, {surface: ma, lexeme: ma}, {
+          surface: mnenzal, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: nezel, base: true}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: sou2,
+          lexemes: [{lexeme: sou2, base: true}, {lexeme: sg}]}]
+      reverse: iza btshatti bukra, ma mnenzal 3al sou2
+  translations:
+    en: If it rains tomorrow, we (won't|will not) go (down|) to the market.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.116
+  node: apc.weather.all
+  gate: true
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: ولا مرّة زرت لبنان.
+      tokens: [{surface: ولا, lexeme: wala}, {surface: مرّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: زرت, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-1sg}]}, {surface: لبنان,
+          lexeme: lebnen}]
+      reverse: ولا مرّة زرت لبنان
+    apc-Latn/arabizi:
+      text: wala marra zert Lebnen.
+      tokens: [{surface: wala, lexeme: wala}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: zert, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-1sg}]}, {surface: Lebnen,
+          lexeme: lebnen}]
+      reverse: wala marra zert Lebnen
+  translations:
+    en: I('ve| have) never (been to|visited) Lebanon.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.117
+  node: apc.weather.all
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: ولا مرّة أكلت جبنة.
+      tokens: [{surface: ولا, lexeme: wala}, {surface: مرّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: أكلت, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: جبنة,
+          lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}]
+      reverse: ولا مرّة أكلت جبنة
+    apc-Latn/arabizi:
+      text: wala marra akalt jebne.
+      tokens: [{surface: wala, lexeme: wala}, {surface: marra, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}, {surface: akalt, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1sg}]}, {surface: jebne,
+          lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}]
+      reverse: wala marra akalt jebne
+  translations:
+    en: I('ve| have) never (eaten|had) cheese.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.125
+  node: apc.weather.all
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بقول هيك.
+      tokens: [{surface: بقول, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 2al, base: true}]}, {surface: هيك, lexeme: hek}]
+      reverse: بقول هيك
+    apc-Latn/arabizi:
+      text: b2ul hek.
+      tokens: [{surface: b2ul, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 2al, base: true}]}, {surface: hek, lexeme: hek}]
+      reverse: b2ul hek
+  translations:
+    en: I say that.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.weather.173
+  node: apc.weather.all
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: قول هيك!
+      tokens: [{surface: قول, lexemes: [{lexeme: 2al, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: هيك, lexeme: hek}]
+      reverse: قول هيك
+    apc-Latn/arabizi:
+      text: 2ul hek!
+      tokens: [{surface: 2ul, lexemes: [{lexeme: 2al, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: hek, lexeme: hek}]
+      reverse: 2ul hek
+  translations:
+    en: Say that!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.rainy-day
   node: apc.weather.story

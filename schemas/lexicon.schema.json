@@ -117,6 +117,10 @@
           "description": "It never stands first in its clause: it leans on the word before it (grc δέ, μέν, γάρ, οὖν, γε: CGCG chapter 60). A phrase variant never leaves out the word it leans on (core `phraseVariants`: ἐγὼ μὲν … never μὲν …).",
           "const": true
         },
+        "enclitic": {
+          "description": "It has no accent of its own: it leans on the word before it, whose accent it may change, and takes one only where the sentence calls for it (grc τις, γε: CGCG 24.33-24.39). A form of it may be enclitic alone (`LexemeForm.enclitic`). Read only by the pipeline: a profile's `writing.beside` writes a word, and the words beside it, by it (`nabu gates build`). REVIEW.",
+          "const": true
+        },
         "classifiers": {
           "description": "The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.",
           "type": "array",
@@ -253,6 +257,10 @@
         "lacks": {
           "description": "Features the cell must have no value for, as a stem's `lacks`: a form of a cell that names no tense never stands in one that does (grc προσέρχομαι's present imperative πρόσιτε, never its aorist's).",
           "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 }
+        },
+        "enclitic": {
+          "description": "This form is enclitic, where its lexeme is not (grc εἰμί's present but εἶ; ἐγώ's με, μοι, μου): as the lexeme's `enclitic`. REVIEW.",
+          "const": true
         },
         "form": {
           "description": "The whole form, in the language's lexical-form notation (fue).",

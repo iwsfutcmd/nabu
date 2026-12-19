@@ -26,6 +26,14 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - The units and lexicon were first written by a generator (library: `nabu/notes/sk/generator`); they are sources
   now, edited directly. Draft sentences: every case form a reviewer should check is on the Data page.
 
+- One-word atoms have a second word (the owner, 2026-12-19, #232): the lessons write the atom on one, the gate asks
+  the other (`paired`). ochorieť (rozumieť's 3pl, commands), vešať (vraciam), báť sa (stoja), tunel (v hoteli), strýko
+  (dedkami), srdce (vajec's -ce, main); vajec's inserted e stays vajce's own (no other neuter in -jce). REVIEW.
+- Gate pools (#87): `llm:claude@sk-gates-v1`, written by `nabu gates build` from the library's specs
+  (`nabu/notes/sk/gates/`: README, gen.py, closed.py, words.py, dump.py, sk.txt, extra*.txt). Rebuild with `nabu gates
+  unwrite ... --author llm:claude@sk-gates-v1` and then build again. The specs are the source, not the gate YAML.
+  The 118 targets no gate reaches yet are on #366. Pronouns after prepositions wait for #363.
+
 ## Closed-first track
 - sk's closed-first track: units/cf01-cf12 and cv01-cv08; docs/rules/sk-closed.md lists every closed lexeme with
   Mistrík's pages.

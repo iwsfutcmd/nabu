@@ -33,6 +33,7 @@ nodes:
   - lexeme:b3at
   - lexeme:resele
   - lexeme:fehem
+  - lexeme:m3attal
 - id: apc.cv08.work
   kind: lesson
   introduces:
@@ -44,6 +45,7 @@ nodes:
   - lexeme:daras
   - lexeme:jem3a.uni
   - lexeme:emte7an
+  - lexeme:ejtime3
 - id: apc.cv08.know
   kind: lesson
   introduces:
@@ -609,6 +611,513 @@ sentences:
     en: Send me a (message|text)!
   provenance:
     author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv08.28
+  node: apc.cv08.doctor
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: هيدا دواك.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: دواك, lexemes: [{lexeme: dawa, surface: دوا, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}]
+      reverse: هيدا دواك
+    apc-Latn/arabizi:
+      text: hayda dawak.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: dawak, lexemes: [{lexeme: dawa, surface: dawa, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: k}]}]
+      reverse: hayda dawak
+  translations:
+    en: This is your medicine.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.cv08.29
+  node: apc.cv08.doctor
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: هيدا دواكي.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: دواكي, lexemes: [{lexeme: dawa, surface: دوا, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: كي}]}]
+      reverse: هيدا دواكي
+    apc-Latn/arabizi:
+      text: hayda dawaki.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: dawaki, lexemes: [{lexeme: dawa, surface: dawa, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ki}]}]
+      reverse: hayda dawaki
+  translations:
+    en: This is your medicine.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.cv08.86
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الشركة قريبة؟
+      tokens: [{surface: الشركة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sherke, surface: شركة, base: true}, {lexeme: sg}]}, {surface: قريبة, lexemes: [{lexeme: 2arib, base: true}, {lexeme: fs}]}]
+      reverse: الشركة قريبة
+    apc-Latn/arabizi:
+      text: el sherke 2aribe?
+      tokens: [{surface: el, lexeme: el}, {surface: sherke, lexemes: [{lexeme: sherke, base: true}, {lexeme: sg}]}, {surface: 2aribe, lexemes: [{lexeme: 2arib, base: true}, {lexeme: fs}]}]
+      reverse: el sherke 2aribe
+  translations:
+    en: Is the company near?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.156
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بعتنالها رسالة.
+      tokens: [{surface: بعتنالها, lexemes: [{lexeme: b3at, surface: بعت, base: true}, {lexeme: perf-1pl, surface: نا}, {lexeme: la-3fs, surface: لها}], vocalized: بْعَتْنالها}, {surface: رسالة, lexemes: [
+            {lexeme: resele, base: true}, {lexeme: sg}]}]
+      reverse: بعتنالها رسالة
+    apc-Latn/arabizi:
+      text: b3atnala resele.
+      tokens: [{surface: b3atnala, lexemes: [{lexeme: b3at, surface: b3at, base: true}, {lexeme: perf-1pl, surface: na}, {lexeme: la-3fs, surface: la}]}, {surface: resele, lexemes: [{lexeme: resele, base: true},
+            {lexeme: sg}]}]
+      reverse: b3atnala resele
+  translations:
+    en: We sent her a message.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.160
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بعتتلنا رسالة.
+      tokens: [{surface: بعتتلنا, lexemes: [{lexeme: b3at, surface: بعت, base: true}, {lexeme: perf-1sg, surface: ت}, {lexeme: la-1pl, surface: لنا}], vocalized: بْعَتِتْلْنا}, {surface: رسالة, lexemes: [
+            {lexeme: resele, base: true}, {lexeme: sg}]}]
+      reverse: بعتتلنا رسالة
+    apc-Latn/arabizi:
+      text: b3atetlna resele.
+      tokens: [{surface: b3atetlna, lexemes: [{lexeme: b3at, surface: b3ate, base: true}, {lexeme: perf-1sg, surface: t}, {lexeme: la-1pl, surface: lna}]}, {surface: resele, lexemes: [{lexeme: resele, base: true},
+            {lexeme: sg}]}]
+      reverse: b3atetlna resele
+  translations:
+    en: I sent us a message.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.165
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: ما فهم شي.
+      tokens: [{surface: ما, lexeme: ma}, {surface: فهم, lexemes: [{lexeme: fehem, base: true}, {lexeme: perf-3ms}]}, {surface: شي, lexeme: shi}]
+      reverse: ما فهم شي
+    apc-Latn/arabizi:
+      text: ma fehem shi.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fehem, lexemes: [{lexeme: fehem, base: true}, {lexeme: perf-3ms}]}, {surface: shi, lexeme: shi}]
+      reverse: ma fehem shi
+  translations:
+    en: He didn't understand anything.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.170
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رامي جار بشركة كبيرة.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: جار, lexemes: [{lexeme: jar, base: true}, {lexeme: ms}]}, {surface: بشركة, lexemes: [{lexeme: b, surface: ب}, {lexeme: sherke, surface: شركة, base: true},
+            {lexeme: sg}]}, {surface: كبيرة, lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: رامي جار بشركة كبيرة
+    apc-Latn/arabizi:
+      text: Rami jar b sherke kbire.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: jar, lexemes: [{lexeme: jar, base: true}, {lexeme: ms}]}, {surface: b, lexeme: b}, {surface: sherke, lexemes: [{lexeme: sherke, base: true}, {lexeme: sg}]},
+        {surface: kbire, lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: Rami jar b sherke kbire
+  translations:
+    en: Rami is a (neighbour|neighbor) at a big company.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.172
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: رامي مهندس بضيعة كبيرة.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: مهندس, lexemes: [{lexeme: mhandes, base: true}, {lexeme: ms}]}, {surface: بضيعة, lexemes: [{lexeme: b, surface: ب}, {lexeme: day3a, surface: ضيعة,
+              base: true}, {lexeme: sg}], vocalized: بْضَيْعَة}, {surface: كبيرة, lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: رامي مهندس بضيعة كبيرة
+    apc-Latn/arabizi:
+      text: Rami mhandes b day3a kbire.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: mhandes, lexemes: [{lexeme: mhandes, base: true}, {lexeme: ms}]}, {surface: b, lexeme: b}, {surface: day3a, lexemes: [{lexeme: day3a, base: true},
+            {lexeme: sg}]}, {surface: kbire, lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: Rami mhandes b day3a kbire
+  translations:
+    en: Rami is an engineer at a big village.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.178
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: البي عم يحكي عالتلفون.
+      tokens: [{surface: البي, lexemes: [{lexeme: el, surface: ال}, {lexeme: bayy, surface: بي, base: true}, {lexeme: sg}], vocalized: البَيّ}, {surface: عم, lexeme: 3am}, {surface: يحكي, lexemes: [{lexeme: sub},
+            {lexeme: impf-3}, {lexeme: 7aka, base: true}, {lexeme: ms.verb}]}, {surface: عالتلفون, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: telefon, surface: تلفون, base: true},
+            {lexeme: sg}]}]
+      reverse: البي عم يحكي عالتلفون
+    apc-Latn/arabizi:
+      text: el bayy 3am ye7ki 3al telefon.
+      tokens: [{surface: el, lexeme: el}, {surface: bayy, lexemes: [{lexeme: bayy, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: ye7ki, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {
+              lexeme: 7aka, base: true}, {lexeme: ms.verb}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: telefon, lexemes: [{lexeme: telefon, base: true},
+            {lexeme: sg}]}]
+      reverse: el bayy 3am ye7ki 3al telefon
+  translations:
+    en: The (father|dad) is talking on the phone.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.179
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الخي عم يحكي عالتلفون.
+      tokens: [{surface: الخي, lexemes: [{lexeme: el, surface: ال}, {lexeme: khayy, surface: خي, base: true}, {lexeme: sg}], vocalized: الخَيّ}, {surface: عم, lexeme: 3am}, {surface: يحكي, lexemes: [{lexeme: sub},
+            {lexeme: impf-3}, {lexeme: 7aka, base: true}, {lexeme: ms.verb}]}, {surface: عالتلفون, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: telefon, surface: تلفون, base: true},
+            {lexeme: sg}]}]
+      reverse: الخي عم يحكي عالتلفون
+    apc-Latn/arabizi:
+      text: el khayy 3am ye7ki 3al telefon.
+      tokens: [{surface: el, lexeme: el}, {surface: khayy, lexemes: [{lexeme: khayy, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: ye7ki, lexemes: [{lexeme: sub}, {lexeme: impf-3},
+            {lexeme: 7aka, base: true}, {lexeme: ms.verb}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: telefon, lexemes: [{lexeme: telefon, base: true},
+            {lexeme: sg}]}]
+      reverse: el khayy 3am ye7ki 3al telefon
+  translations:
+    en: The brother is talking on the phone.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.233
+  node: apc.cv08.know
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: معليش، بدقلك بعدين.
+      tokens: [{surface: معليش, lexeme: ma3lesh}, {surface: بدقلك, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, base: true}, {lexeme: la-2fs}], vocalized: بْدِقّْلِك}, {surface: بعدين, lexeme: ba3dein}]
+      reverse: معليش، بدقلك بعدين
+    apc-Latn/arabizi:
+      text: ma3lesh, bde22lek ba3dein.
+      tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: bde22lek, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, base: true}, {lexeme: la-2fs}]}, {surface: ba3dein, lexeme: ba3dein}]
+      reverse: ma3lesh, bde22lek ba3dein
+  translations:
+    en: Never mind, I'll call you later.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.234
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: معليش، بدقله بعدين.
+      tokens: [{surface: معليش, lexeme: ma3lesh}, {surface: بدقله, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, base: true}, {lexeme: la-3ms}], vocalized: بْدِقّْلُه}, {surface: بعدين, lexeme: ba3dein}]
+      reverse: معليش، بدقله بعدين
+    apc-Latn/arabizi:
+      text: ma3lesh, bde22lo ba3dein.
+      tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: bde22lo, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, base: true}, {lexeme: la-3ms}]}, {surface: ba3dein, lexeme: ba3dein}]
+      reverse: ma3lesh, bde22lo ba3dein
+  translations:
+    en: Never mind, I'll call him later.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.594
+  node: apc.cv08.know
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: دقّلي!
+      tokens: [{surface: دقّلي, lexemes: [{lexeme: de22, surface: دقّ, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}]}]
+      reverse: دقّلي
+    apc-Latn/arabizi:
+      text: de22elli!
+      tokens: [{surface: de22elli, lexemes: [{lexeme: de22, surface: de22, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: elli}]}]
+      reverse: de22elli
+  translations:
+    en: Call me!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.596
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بيعرفني.
+      tokens: [{surface: بيعرفني, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3, surface: ي}, {lexeme: 3eref, surface: عرف, base: true}, {lexeme: ms.verb}, {lexeme: obj-1sg, surface: ني}], vocalized: بْيَعْرِفْني}]
+      reverse: بيعرفني
+    apc-Latn/arabizi:
+      text: bya3refni.
+      tokens: [{surface: bya3refni, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3, surface: ya}, {lexeme: 3eref, surface: 3ref, base: true}, {lexeme: ms.verb}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: bya3refni
+  translations:
+    en: He knows me.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.597
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بتعرفني.
+      tokens: [{surface: بتعرفني, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3fs, surface: ت}, {lexeme: 3eref, surface: عرف, base: true}, {lexeme: obj-1sg, surface: ني}], vocalized: بْتَعْرِفْني}]
+      reverse: بتعرفني
+    apc-Latn/arabizi:
+      text: bta3refni.
+      tokens: [{surface: bta3refni, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3fs, surface: ta}, {lexeme: 3eref, surface: 3ref, base: true}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: bta3refni
+  translations:
+    en: She knows me.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.600
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: شو قالت؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: قالت, lexemes: [{lexeme: 2al, surface: قال, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: قالِت}]
+      reverse: شو قالت
+    apc-Latn/arabizi:
+      text: shu 2alet?
+      tokens: [{surface: shu, lexeme: shu}, {surface: 2alet, lexemes: [{lexeme: 2al, surface: 2ale, base: true}, {lexeme: perf-3fs, surface: t}]}]
+      reverse: shu 2alet
+  translations:
+    en: What did she say?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.602
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: دقينا لرامي.
+      tokens: [{surface: دقينا, lexemes: [{lexeme: de22, surface: دقي, base: true}, {lexeme: perf-1pl, surface: نا}], vocalized: دَقَّيْنا}, {surface: لرامي, lexemes: [{lexeme: la, surface: ل}, {lexeme: rami,
+              surface: رامي, base: true}], vocalized: لَرامي}]
+      reverse: دقينا لرامي
+    apc-Latn/arabizi:
+      text: da22ayna la Rami.
+      tokens: [{surface: da22ayna, lexemes: [{lexeme: de22, surface: da22ay, base: true}, {lexeme: perf-1pl, surface: na}]}, {surface: la, lexeme: la}, {surface: Rami, lexeme: rami}]
+      reverse: da22ayna la Rami
+  translations:
+    en: We called Rami.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.604
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: شو بيقول؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: بيقول, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3, surface: ي}, {lexeme: 2al, surface: قول, base: true}, {lexeme: ms.verb}], vocalized: بْيْقول}]
+      reverse: شو بيقول
+    apc-Latn/arabizi:
+      text: shu by2ul?
+      tokens: [{surface: shu, lexeme: shu}, {surface: by2ul, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3, surface: y}, {lexeme: 2al, surface: 2ul, base: true}, {lexeme: ms.verb}]}]
+      reverse: shu by2ul
+  translations:
+    en: What (does he say|is he saying)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.605
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: شو بتقول؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: بتقول, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3fs, surface: ت}, {lexeme: 2al, surface: قول, base: true}], vocalized: بْتْقول}]
+      reverse: شو بتقول
+    apc-Latn/arabizi:
+      text: shu bt2ul?
+      tokens: [{surface: shu, lexeme: shu}, {surface: bt2ul, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3fs, surface: t}, {lexeme: 2al, surface: 2ul, base: true}]}]
+      reverse: shu bt2ul
+  translations:
+    en: What (does she say|is she saying)?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.607
+  node: apc.cv08.phone
+  forms:
+    apc-Arab/standard:
+      text: التلفون معطل.
+      tokens: [{surface: التلفون, lexemes: [{lexeme: el, surface: ال}, {lexeme: telefon, surface: تلفون, base: true}, {lexeme: sg}]}, {surface: معطل, lexemes: [{lexeme: m3attal, base: true}, {lexeme: ms}],
+          vocalized: مْعَطَّل}]
+      reverse: التلفون معطل
+    apc-Latn/arabizi:
+      text: el telefon m3attal.
+      tokens: [{surface: el, lexeme: el}, {surface: telefon, lexemes: [{lexeme: telefon, base: true}, {lexeme: sg}]}, {surface: m3attal, lexemes: [{lexeme: m3attal, base: true}, {lexeme: ms}]}]
+      reverse: el telefon m3attal
+  translations:
+    en: The phone is (broken|out of order).
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.cv08.608
+  node: apc.cv08.phone
+  forms:
+    apc-Arab/standard:
+      text: تلفونه معطل.
+      tokens: [{surface: تلفونه, lexemes: [{lexeme: telefon, surface: تلفون, base: true}, {lexeme: sg}, {lexeme: poss-3ms, surface: ه}], vocalized: تِلِفونُه}, {surface: معطل, lexemes: [{lexeme: m3attal,
+              base: true}, {lexeme: ms}], vocalized: مْعَطَّل}]
+      reverse: تلفونه معطل
+    apc-Latn/arabizi:
+      text: telefono m3attal.
+      tokens: [{surface: telefono, lexemes: [{lexeme: telefon, surface: telefono, base: true}, {lexeme: poss-3ms}, {lexeme: sg}]}, {surface: m3attal, lexemes: [{lexeme: m3attal, base: true}, {lexeme: ms}]}]
+      reverse: telefono m3attal
+  translations:
+    en: His phone is (broken|out of order).
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.cv08.609
+  node: apc.cv08.work
+  forms:
+    apc-Arab/standard:
+      text: عندها اجتماع بكرا.
+      tokens: [{surface: عندها, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-3fs, surface: ها}]}, {surface: اجتماع, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}], vocalized: اِجْتِماع},
+        {surface: بكرا, lexeme: bukra}]
+      reverse: عندها اجتماع بكرا
+    apc-Latn/arabizi:
+      text: 3enda ejtema3 bukra.
+      tokens: [{surface: 3enda, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-3fs, surface: a}]}, {surface: ejtema3, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}]}, {surface: bukra,
+          lexeme: bukra}]
+      reverse: 3enda ejtema3 bukra
+  translations:
+    en: She has a meeting tomorrow.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.cv08.610
+  node: apc.cv08.work
+  forms:
+    apc-Arab/standard:
+      text: في اجتماع هلّق.
+      tokens: [{surface: في, lexeme: fi}, {surface: اجتماع, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}], vocalized: اِجْتِماع}, {surface: هلّق, lexeme: hala2}]
+      reverse: في اجتماع هلّق
+    apc-Latn/arabizi:
+      text: fi ejtema3 hala2.
+      tokens: [{surface: fi, lexeme: fi}, {surface: ejtema3, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}]}, {surface: hala2, lexeme: hala2}]
+      reverse: fi ejtema3 hala2
+  translations:
+    en: There('s| is) a meeting now.
+  provenance:
+    author: llm:claude@apc-39-hosts-v1
+    status: draft
+- id: s.cv08.611
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: العلبة معطلة.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: معطلة, lexemes: [{lexeme: m3attal, surface: معطل, base: true},
+            {lexeme: fs, surface: ة}], vocalized: مْعَطّْلِة}]
+      reverse: العلبة معطلة
+    apc-Latn/arabizi:
+      text: el 3elbe m3attle.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: m3attle, lexemes: [{lexeme: m3attal, surface: m3attle, base: true}, {lexeme: fs}]}]
+      reverse: el 3elbe m3attle
+  translations:
+    en: The box is broken.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.613
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الاجتماع هلّق.
+      tokens: [{surface: الاجتماع, lexemes: [{lexeme: el, surface: ال}, {lexeme: ejtime3, surface: اجتماع, base: true}, {lexeme: sg}], vocalized: الاجْتِماع}, {surface: هلّق, lexeme: hala2}]
+      reverse: الاجتماع هلّق
+    apc-Latn/arabizi:
+      text: el ejtema3 hala2.
+      tokens: [{surface: el, lexeme: el}, {surface: ejtema3, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}]}, {surface: hala2, lexeme: hala2}]
+      reverse: el ejtema3 hala2
+  translations:
+    en: The meeting is now.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.614
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: إمتى الاجتماع بكرا؟
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: الاجتماع, lexemes: [{lexeme: el, surface: ال}, {lexeme: ejtime3, surface: اجتماع, base: true}, {lexeme: sg}], vocalized: الاجْتِماع}, {surface: بكرا,
+          lexeme: bukra}]
+      reverse: إمتى الاجتماع بكرا
+    apc-Latn/arabizi:
+      text: emta el ejtema3 bukra?
+      tokens: [{surface: emta, lexeme: emta}, {surface: el, lexeme: el}, {surface: ejtema3, lexemes: [{lexeme: ejtime3, base: true}, {lexeme: sg}]}, {surface: bukra, lexeme: bukra}]
+      reverse: emta el ejtema3 bukra
+  translations:
+    en: When is the meeting tomorrow?
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.617
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: علبتي معطلة.
+      tokens: [{surface: علبتي, lexemes: [{lexeme: 3elbe, surface: علبت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: معطلة, lexemes: [{lexeme: m3attal, surface: معطل, base: true},
+            {lexeme: fs, surface: ة}], vocalized: مْعَطّْلِة}]
+      reverse: علبتي معطلة
+    apc-Latn/arabizi:
+      text: 3elbti m3attle.
+      tokens: [{surface: 3elbti, lexemes: [{lexeme: 3elbe, surface: 3elbt, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: m3attle, lexemes: [{lexeme: m3attal, surface: m3attle, base: true},
+            {lexeme: fs}]}]
+      reverse: 3elbti m3attle
+  translations:
+    en: My box is broken.
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv08.618
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الأكل سخن.
+      tokens: [{surface: الأكل, lexemes: [{lexeme: el, surface: ال}, {lexeme: akl, surface: أكل, base: true}, {lexeme: sg}]}, {surface: سخن, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}], vocalized: سُخُن}]
+      reverse: الأكل سخن
+    apc-Latn/arabizi:
+      text: el akl sokhn.
+      tokens: [{surface: el, lexeme: el}, {surface: akl, lexemes: [{lexeme: akl, base: true}, {lexeme: sg}]}, {surface: sokhn, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}]}]
+      reverse: el akl sokhn
+  translations:
+    en: The food is hot.
+  provenance:
+    author: llm:claude@apc-gates-v1
     status: draft
 stories:
 - id: apc.story.cv08
