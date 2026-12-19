@@ -400,6 +400,800 @@ sentences:
   provenance:
     author: llm:claude@es-atoms-v1
     status: draft
+- id: s.cv01.25
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros ayudamos a mi abuela.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: ayudamos, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: a, lexeme: a},
+        {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros ayudamos a mi abuela
+        ayudamos a mi abuela
+  translations:
+    en: We help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.26
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana nosotros ayudaremos a mi abuela.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: ayudaremos, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
+        {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana nosotros ayudaremos a mi abuela
+        Mañana ayudaremos a mi abuela
+  translations:
+    en: We will help my grandmother tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.27
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros ayudaríamos a mi abuela.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: ayudaríamos, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: a, lexeme: a},
+        {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros ayudaríamos a mi abuela
+        ayudaríamos a mi abuela
+  translations:
+    en: We would help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.28
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo no dije nada.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: dije, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: nada, lexeme: nada}]
+      reverse: |-
+        Yo no dije nada
+        no dije nada
+  translations:
+    en: I (didn't say|did not say|said) (anything|nothing).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.29
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo creí a mi abuela.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: creí, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: í}]}, {surface: a, lexeme: a},
+        {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo creí a mi abuela
+        Ayer creí a mi abuela
+  translations:
+    en: I believed my grandmother yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.30
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo ayudo a mi abuela.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: ayudo, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [
+            {lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo ayudo a mi abuela
+        ayudo a mi abuela
+  translations:
+    en: I help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.31
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo ayudé a mi abuela.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: ayudé, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo ayudé a mi abuela
+        Ayer ayudé a mi abuela
+  translations:
+    en: I helped my grandmother yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.33
+  node: es.cv01.friend
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cree a mi abuela.
+      tokens: [{surface: Cree, lexemes: [{lexeme: creer, surface: Cre, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: e}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Cree a mi abuela
+  translations:
+    en: Believe my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.34
+  node: es.cv01.friend
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Mañana tú ayudarás a mi abuela.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: tú, lexeme: tú}, {surface: ayudarás, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: fut}, {lexeme: 2sg, surface: ás}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana tú ayudarás a mi abuela
+        Mañana ayudarás a mi abuela
+  translations:
+    en: You will help my grandmother tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.35
+  node: es.cv01.friend
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Antes tú ayudabas a mi abuela.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: tú, lexeme: tú}, {surface: ayudabas, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: impf}, {lexeme: 2sg, surface: abas}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes tú ayudabas a mi abuela
+        Antes ayudabas a mi abuela
+  translations:
+    en: You used to help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.37
+  node: es.cv01.friend
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ojalá tú ayudes a mi abuela.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: tú, lexeme: tú}, {surface: ayudes, lexemes: [{lexeme: ayudar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ojalá tú ayudes a mi abuela
+        Ojalá ayudes a mi abuela
+  translations:
+    en: I hope you help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.38
+  node: es.cv01.friend
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú ayudarías a mi abuela.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: ayudarías, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]}, {surface: a, lexeme: a}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú ayudarías a mi abuela
+        ayudarías a mi abuela
+  translations:
+    en: You would help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.39
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Antes ellos ayudaban a mi abuela.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: ayudaban, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
+        {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Antes ellos ayudaban a mi abuela
+        Antes ayudaban a mi abuela
+  translations:
+    en: They used to help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.41
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos ayudan a mi abuela.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: ayudan, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: a, lexeme: a}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ellos ayudan a mi abuela
+        ayudan a mi abuela
+  translations:
+    en: They help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.42
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá ellos ayuden a mi abuela.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: ayuden, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj}, {lexeme: 3pl, surface: en}]}, {
+          surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ojalá ellos ayuden a mi abuela
+        Ojalá ayuden a mi abuela
+  translations:
+    en: I hope they help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.43
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana él ayudará a mi abuela.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: él, lexeme: él}, {surface: ayudará, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: á}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana él ayudará a mi abuela
+        Mañana ayudará a mi abuela
+  translations:
+    en: He will help my grandmother tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.44
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer él ayudó a mi abuela.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: ayudó, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer él ayudó a mi abuela
+        Ayer ayudó a mi abuela
+  translations:
+    en: He helped my grandmother yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.45
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él ayuda a mi abuela.
+      tokens: [{surface: Él, lexeme: él}, {surface: ayuda, lexemes: [{lexeme: ayudar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él ayuda a mi abuela
+        ayuda a mi abuela
+  translations:
+    en: He helps my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.46
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá él ayude a mi abuela.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: ayude, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá él ayude a mi abuela
+  translations:
+    en: I hope he helps my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.47
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él está ayudando a mi abuela.
+      tokens: [{surface: Él, lexeme: él}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ayudando, lexemes: [{lexeme: ayudar, surface: ayud, base: true},
+            {lexeme: ger, surface: ando}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true},
+            {lexeme: sg}]}]
+      reverse: |-
+        Él está ayudando a mi abuela
+        está ayudando a mi abuela
+  translations:
+    en: He is helping my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.48
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo he ayudado a mi abuela.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ayudado, lexemes: [{lexeme: ayudar, surface: ayud, base: true},
+            {lexeme: part, surface: ado}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true},
+            {lexeme: sg}]}]
+      reverse: |-
+        Yo he ayudado a mi abuela
+        he ayudado a mi abuela
+  translations:
+    en: I have helped my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.49
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá él crea a mi abuela.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: crea, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: a}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá él crea a mi abuela
+  translations:
+    en: I hope he believes my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.50
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él ayudaría a mi abuela.
+      tokens: [{surface: Él, lexeme: él}, {surface: ayudaría, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: cond}, {lexeme: sg.verb, surface: ía}]}, {surface: a, lexeme: a}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Él ayudaría a mi abuela
+  translations:
+    en: He would help my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.51
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros hemos ayudado a mi abuela.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ayudado, lexemes: [{lexeme: ayudar, surface: ayud,
+              base: true}, {lexeme: part, surface: ado}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros hemos ayudado a mi abuela
+        hemos ayudado a mi abuela
+  translations:
+    en: We have helped my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.53
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Anoche él llamó a su mami.
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: él, lexeme: él}, {surface: llamó, lexemes: [{lexeme: llamar, surface: llam, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}, {surface: a,
+          lexeme: a}, {surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Anoche él llamó a su mami
+        Anoche llamó a su mami
+  translations:
+    en: Last night he called his (mom|mother).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.54
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi tío tiene cincuenta años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tiene, lexemes: [
+            {lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cincuenta, lexeme: cincuenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi tío tiene cincuenta años
+  translations:
+    en: My uncle is fifty (years old|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.55
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros comemos con mi tío.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: con, lexeme: con}, {surface: mi, lexemes: [{lexeme: mi,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros comemos con mi tío
+        comemos con mi tío
+  translations:
+    en: We('re eating| are eating| eat) with my uncle.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.56
+  node: es.cv01.friend
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cuándo viaja tu mami?
+      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: tu, lexemes: [{lexeme: tu,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
+      reverse: Cuándo viaja tu mami
+  translations:
+    en: When (does your mom travel|is your mom traveling|does your mother travel|is your mother traveling)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.57
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella es de Cienfuegos.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de}, {surface: Cienfuegos, lexeme: cienfuegos}]
+      reverse: |-
+        Ella es de Cienfuegos
+        es de Cienfuegos
+  translations:
+    en: She('s| is) from Cienfuegos.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.58
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Después ella llama a su abuela.
+      tokens: [{surface: Después, lexeme: después}, {surface: ella, lexeme: ella}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: su,
+          lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Después ella llama a su abuela
+        Después llama a su abuela
+  translations:
+    en: (Afterwards|Later|After that), she calls her grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.59
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi nieto tiene doce años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: nieto, lexemes: [{lexeme: nieto, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doce, lexeme: doce}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi nieto tiene doce años
+  translations:
+    en: My grandson is twelve (years old|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.60
+  node: es.cv01.friend
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Dónde trabaja tu tío?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Dónde trabaja tu tío
+  translations:
+    en: Where does your uncle work?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.61
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi tío vive en la Habana.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vive, lexemes: [
+            {lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana}]
+      reverse: Mi tío vive en la Habana
+  translations:
+    en: My uncle lives in Havana.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.62
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Entonces ella llama a su mami.
+      tokens: [{surface: Entonces, lexeme: entonces}, {surface: ella, lexeme: ella}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {
+          surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Entonces ella llama a su mami
+        Entonces llama a su mami
+  translations:
+    en: So she calls her (mom|mother).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.63
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él no dice nada.
+      tokens: [{surface: Él, lexeme: él}, {surface: 'no', lexeme: 'no'}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nada, lexeme: nada}]
+      reverse: |-
+        Él no dice nada
+        no dice nada
+  translations:
+    en: He (doesn't say|does not say|isn't saying|is not saying) anything.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.64
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi tío nos ayuda.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: nos, lexeme: nos},
+        {surface: ayuda, lexemes: [{lexeme: ayudar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Mi tío nos ayuda
+  translations:
+    en: My uncle (helps|is helping) us.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.65
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nuestra abuela vive en Cuba.
+      tokens: [{surface: Nuestra, lexemes: [{lexeme: nuestro, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [
+            {lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: Nuestra abuela vive en Cuba
+  translations:
+    en: Our grandmother lives in Cuba.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.66
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él nunca llama a su mami.
+      tokens: [{surface: Él, lexeme: él}, {surface: nunca, lexeme: nunca}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: su,
+          lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él nunca llama a su mami
+        nunca llama a su mami
+  translations:
+    en: He never calls his (mom|mother).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.67
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela tiene ochenta años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ochenta, lexeme: ochenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi abuela tiene ochenta años
+  translations:
+    en: My grandmother is eighty (years old|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.68
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Quién es esa señora?
+      tokens: [{surface: Quién, lexeme: quién}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: esa, lexemes: [{lexeme: ese, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
+      reverse: Quién es esa señora
+  translations:
+    en: Who is that (woman|lady)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.69
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella se llama Lili.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lili, lexeme: lili}]
+      reverse: |-
+        Ella se llama Lili
+        se llama Lili
+  translations:
+    en: Her name is Lili.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.70
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: En la Habana se come bien.
+      tokens: [{surface: En, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana}, {surface: se, lexeme: se.impersonal}, {surface: come,
+          lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bien, lexeme: bien}]
+      reverse: En la Habana se come bien
+  translations:
+    en: In Havana (people eat|they eat|you eat|one eats) well.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.71
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi nieto tiene seis años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: nieto, lexemes: [{lexeme: nieto, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: seis, lexeme: seis}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi nieto tiene seis años
+  translations:
+    en: My grandson is six (years old|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.72
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos son de Cienfuegos.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: de, lexeme: de}, {surface: Cienfuegos, lexeme: cienfuegos}]
+      reverse: |-
+        Ellos son de Cienfuegos
+        son de Cienfuegos
+  translations:
+    en: They('re| are) from Cienfuegos.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.73
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi papi tiene sesenta años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sesenta, lexeme: sesenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi papi tiene sesenta años
+  translations:
+    en: My (dad|father) is sixty (years old|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.74
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela tiene setenta años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: setenta, lexeme: setenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi abuela tiene setenta años
+  translations:
+    en: My grandmother is seventy (years old|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.75
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: No es mi tío, sino mi abuelo.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: sino, lexeme: sino}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
+      reverse: No es mi tío, sino mi abuelo
+  translations:
+    en: (He's|He is|It's|It is) not my uncle, but my grandfather.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.76
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi tía tiene treinta años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tiene, lexemes: [
+            {lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: treinta, lexeme: treinta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi tía tiene treinta años
+  translations:
+    en: My aunt is thirty (years old|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.77
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi tío y mi tía viven lejos.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y},
+        {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: viven, lexemes: [{lexeme: vivir,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: lejos, lexeme: lejos}]
+      reverse: Mi tío y mi tía viven lejos
+  translations:
+    en: My uncle and my aunt live far (away|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.78
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La playa de Cienfuegos es mejor.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: Cienfuegos,
+          lexeme: cienfuegos}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La playa de Cienfuegos es mejor
+  translations:
+    en: The beach in Cienfuegos is better.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv01.79
+  node: es.cv01.friend
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi hermano es más alto que mi papi.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es,
+          lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: alto, lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que,
+          lexeme: que.than}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}]
+      reverse: Mi hermano es más alto que mi papi
+  translations:
+    en: My brother is taller than my (dad|father).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.cv01
   node: es.cv01.story

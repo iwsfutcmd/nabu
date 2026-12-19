@@ -309,6 +309,500 @@ sentences:
   provenance:
     author: llm:claude@es-atoms-v1
     status: draft
+- id: s.cv06.20
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo compro la leche.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo compro la leche
+        compro la leche
+  translations:
+    en: I buy the milk.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.21
+  node: es.cv06.present
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Compra la leche.
+      tokens: [{surface: Compra, lexemes: [{lexeme: comprar, surface: Compr, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: a}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
+      reverse: Compra la leche
+  translations:
+    en: Buy the milk.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.22
+  node: es.cv06.present
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayer tú ayudaste a mi abuela.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: ayudaste, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: aste}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer tú ayudaste a mi abuela
+        Ayer ayudaste a mi abuela
+  translations:
+    en: You helped my grandmother yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.23
+  node: es.cv06.present
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayer tú caminaste a la escuela.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: caminaste, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: aste}]}, {surface: a,
+          lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer tú caminaste a la escuela
+        Ayer caminaste a la escuela
+  translations:
+    en: You walked to school yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.24
+  node: es.cv06.present
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayer tú cocinaste el arroz.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: cocinaste, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: aste}]}, {surface: el,
+          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer tú cocinaste el arroz
+        Ayer cocinaste el arroz
+  translations:
+    en: You cooked the rice yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.25
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay cien flores.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cien, lexeme: cien}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}]
+      reverse: Hay cien flores
+  translations:
+    en: There are a hundred flowers.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.26
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá él compre la leche.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: compre, lexemes: [{lexeme: comprar, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá él compre la leche
+  translations:
+    en: I hope he buys the milk.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.27
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella tendrá un regalo.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tendrá, lexemes: [{lexeme: tener, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella tendrá un regalo
+        tendrá un regalo
+  translations:
+    en: She'll have a present.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.28
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo compré maníes.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: maníes, lexemes: [{lexeme: maní,
+              surface: maní, base: true}, {lexeme: pl, surface: es}]}]
+      reverse: |-
+        Ayer yo compré maníes
+        Ayer compré maníes
+  translations:
+    en: Yesterday I bought peanuts.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.29
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los cumpleaños de mi familia son grandes.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true}, {lexeme: pl}]}, {surface: de, lexeme: de},
+        {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: son, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: grandes, lexemes: [{lexeme: grande, surface: grande, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]}]
+      reverse: Los cumpleaños de mi familia son grandes
+  translations:
+    en: My family's birthdays are big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.30
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Me gustan los cumpleaños.
+      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
+              lexeme: pl}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true}, {lexeme: pl}]}]
+      reverse: Me gustan los cumpleaños
+  translations:
+    en: I like birthdays.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.31
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo sequé la ropa.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: sequé, lexemes: [{lexeme: secar, surface: sequ, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo sequé la ropa
+        Ayer sequé la ropa
+  translations:
+    en: Yesterday I dried the clothes.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.32
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá ella seque la ropa.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: seque, lexemes: [{lexeme: secar, surface: sequ, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá ella seque la ropa
+  translations:
+    en: I hope she dries the clothes.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.33
+  node: es.cv06.present
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú necesitas algo?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: necesitas, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: algo, lexeme: algo}]
+      reverse: |-
+        Tú necesitas algo
+        necesitas algo
+  translations:
+    en: Do you need something?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.34
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ella compró un regalo.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer ella compró un regalo
+        Ayer compró un regalo
+  translations:
+    en: Yesterday she bought a (present|gift).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.35
+  node: es.cv06.present
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cuándo es tu cumpleaños?
+      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true}, {lexeme: sg}]}]
+      reverse: Cuándo es tu cumpleaños
+  translations:
+    en: When is your birthday?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.36
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Cuánto cuesta el pulóver?
+      tokens: [{surface: Cuánto, lexeme: cuánto.adv}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true}, {lexeme: sg}]}]
+      reverse: Cuánto cuesta el pulóver
+  translations:
+    en: How much (does the sweater cost|is the sweater)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.37
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El zapato cuesta doce dólares.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: zapato, lexemes: [{lexeme: zapato, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doce, lexeme: doce}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: El zapato cuesta doce dólares
+  translations:
+    en: The shoe costs twelve dollars.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.38
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Las flores son lindas.
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}, {surface: son, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: lindas, lexemes: [{lexeme: lindo, surface: lind, base: true}, {lexeme: fem, surface: a}, {lexeme: pl, surface: s}]}]
+      reverse: Las flores son lindas
+  translations:
+    en: The flowers are (pretty|beautiful|lovely).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.39
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros le compramos un regalo.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: le, lexeme: le}, {surface: compramos, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: un, lexemes: [{
+              lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros le compramos un regalo
+        le compramos un regalo
+  translations:
+    en: We('re buying| are buying| buy) (him|her) a (present|gift).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.40
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros pagamos menos.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pagamos, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: menos, lexeme: menos}]
+      reverse: |-
+        Nosotros pagamos menos
+        pagamos menos
+  translations:
+    en: We pay less.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.41
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El zapato cuesta noventa pesos.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: zapato, lexemes: [{lexeme: zapato, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: noventa, lexeme: noventa}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
+      reverse: El zapato cuesta noventa pesos
+  translations:
+    en: The shoe costs ninety pesos.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.42
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nuestro barrio es lindo.
+      tokens: [{surface: Nuestro, lexemes: [{lexeme: nuestro, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lindo, lexemes: [{lexeme: lindo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Nuestro barrio es lindo
+  translations:
+    en: Our neighborhood is (pretty|nice|lovely).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.43
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El pulóver cuesta ochenta pesos.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [
+            {lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ochenta, lexeme: ochenta}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
+      reverse: El pulóver cuesta ochenta pesos
+  translations:
+    en: The sweater costs eighty pesos.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.44
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Gracias por el regalo.
+      tokens: [{surface: Gracias, lexeme: gracias}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo,
+              base: true}, {lexeme: sg}]}]
+      reverse: Gracias por el regalo
+  translations:
+    en: Thank(s| you) for the (present|gift).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.46
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros necesitamos uno.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: necesitamos, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: uno, lexemes: [{lexeme: uno, base: true},
+            {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros necesitamos uno
+        necesitamos uno
+  translations:
+    en: We need one.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.47
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El zapato cuesta veinte dólares.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: zapato, lexemes: [{lexeme: zapato, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veinte, lexeme: veinte}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: El zapato cuesta veinte dólares
+  translations:
+    en: The shoe costs twenty dollars.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.48
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ya yo compré la leche.
+      tokens: [{surface: Ya, lexeme: ya}, {surface: yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ya yo compré la leche
+        Ya compré la leche
+  translations:
+    en: I already bought the milk.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.49
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los cumpleaños de mi familia son muy lindos.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true}, {lexeme: pl}]}, {surface: de, lexeme: de},
+        {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: son, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: lindos, lexemes: [{lexeme: lindo, surface: lindo, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]}]
+      reverse: Los cumpleaños de mi familia son muy lindos
+  translations:
+    en: The birthdays in my family are very (nice|lovely).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.50
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay dos cumpleaños hoy en mi familia.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dos, lexeme: dos}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true}, {lexeme: pl}]},
+        {surface: hoy, lexeme: hoy}, {surface: en, lexeme: en}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true},
+            {lexeme: sg}]}]
+      reverse: Hay dos cumpleaños hoy en mi familia
+  translations:
+    en: There are two birthdays in my family today.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.51
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La playa es más linda que el parque.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: linda, lexemes: [{lexeme: lindo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: que, lexeme: que.than},
+        {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
+      reverse: La playa es más linda que el parque
+  translations:
+    en: The beach is (prettier|more beautiful|nicer) than the park.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv06.52
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El regalo ya está comprado.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: está,
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comprado, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: part, surface: ad}, {lexeme: masc,
+              surface: o}, {lexeme: sg}]}]
+      reverse: El regalo ya está comprado
+  translations:
+    en: The (present|gift) is already bought.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.cv06
   node: es.cv06.story

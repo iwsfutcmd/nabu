@@ -469,6 +469,162 @@ sentences:
   provenance:
     author: llm:claude@es-atoms-v1
     status: draft
+- id: s.u15.37
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer nosotros bebimos agua.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: bebimos, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]},
+        {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer nosotros bebimos agua
+        Ayer bebimos agua
+  translations:
+    en: We drank water yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.38
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo bebí agua.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: bebí, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: í}]}, {surface: agua,
+          lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo bebí agua
+        Ayer bebí agua
+  translations:
+    en: I drank water yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.39
+  node: es.u15.suena-igual
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Bebe agua.
+      tokens: [{surface: Bebe, lexemes: [{lexeme: beber, surface: Beb, base: true}, {lexeme: imp}, {lexeme: 2sg, surface: e}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: Bebe agua
+  translations:
+    en: Drink water.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.40
+  node: es.u15.suena-igual
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayer tú bebiste agua.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: bebiste, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: iste}]}, {surface: agua,
+          lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer tú bebiste agua
+        Ayer bebiste agua
+  translations:
+    en: You drank water yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.41
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ellos bebieron agua.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: bebieron, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]}, {
+          surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer ellos bebieron agua
+        Ayer bebieron agua
+  translations:
+    en: They drank water yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.42
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer él bebió agua.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: él, lexeme: él}, {surface: bebió, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: agua,
+          lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer él bebió agua
+        Ayer bebió agua
+  translations:
+    en: He drank water yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.43
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El café está ahí.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ahí, lexeme: ahí}]
+      reverse: El café está ahí
+  translations:
+    en: The coffee is there.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.44
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela vive ahí.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [{lexeme: vivir,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ahí, lexeme: ahí}]
+      reverse: Mi abuela vive ahí
+  translations:
+    en: My grandmother lives there.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.45
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ya nosotros comimos.
+      tokens: [{surface: Ya, lexeme: ya}, {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]}]
+      reverse: |-
+        Ya nosotros comimos
+        Ya comimos
+  translations:
+    en: We('ve| have) already eaten.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u15.46
+  node: es.u15.suena-igual
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo ya llegó.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ya, lexeme: ya},
+        {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+      reverse: Mi primo ya llegó
+  translations:
+    en: My cousin (already arrived|has already arrived|is already here).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u15
   node: es.u15.story

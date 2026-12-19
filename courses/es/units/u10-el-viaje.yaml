@@ -478,6 +478,283 @@ sentences:
       (Grandma|Grandmother|Granny) is going to (take|bring) clothes and (medicine|medicines).
       (Grandma's|Grandmother's|Granny's) going to (take|bring) clothes and (medicine|medicines).
       My grandma is going to take clothes and medicine.
+- id: s.u10.37
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo vine temprano.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vine, lexemes: [{lexeme: venir, surface: vin, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: temprano, lexeme: temprano}]
+      reverse: |-
+        Yo vine temprano
+        vine temprano
+  translations:
+    en: I came early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.38
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo no pude ir.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: pude, lexemes: [{lexeme: poder, surface: pud, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: ir, lexemes: [
+            {lexeme: ir, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Yo no pude ir
+        no pude ir
+  translations:
+    en: I (couldn't|could not|wasn't able to) go.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.39
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La ropa es muy cara.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: cara, lexemes: [{lexeme: caro, surface: car, base: true}, {lexeme: fem, surface: a}, {lexeme: sg}]}]
+      reverse: La ropa es muy cara
+  translations:
+    en: The clothes are very expensive.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.40
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay dos aviones en el aeropuerto.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dos, lexeme: dos}, {surface: aviones, lexemes: [{lexeme: avión, surface: avion, base: true},
+            {lexeme: pl, surface: es}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto,
+              base: true}, {lexeme: sg}]}]
+      reverse: Hay dos aviones en el aeropuerto
+  translations:
+    en: There are two planes at the airport.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.41
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tengo tres maletas.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tres, lexeme: tres}, {surface: maletas, lexemes: [{lexeme: maleta,
+              surface: maleta, base: true}, {lexeme: pl, surface: s}]}]
+      reverse: |-
+        Yo tengo tres maletas
+        tengo tres maletas
+  translations:
+    en: I have three suitcases.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.42
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos van al aeropuerto.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: al, lexeme: al}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ellos van al aeropuerto
+        van al aeropuerto
+  translations:
+    en: They('re going| are going| go) to the airport.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.43
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El pasaporte cuesta cien dólares.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pasaporte, lexemes: [{lexeme: pasaporte, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [
+            {lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cien, lexeme: cien}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: El pasaporte cuesta cien dólares
+  translations:
+    en: The passport costs (a|one) hundred dollars.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.44
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Cuánto cuesta el pasaporte?
+      tokens: [{surface: Cuánto, lexeme: cuánto.adv}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: pasaporte, lexemes: [{lexeme: pasaporte, base: true}, {lexeme: sg}]}]
+      reverse: Cuánto cuesta el pasaporte
+  translations:
+    en: How much (does the passport cost|is the passport)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.45
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros estamos en la playa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: estamos, lexemes: [{lexeme: estar, surface: est, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: en, lexeme: en}, {
+          surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros estamos en la playa
+        estamos en la playa
+  translations:
+    en: We('re| are) at the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.46
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella va a la playa mañana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}]
+      reverse: |-
+        Ella va a la playa mañana
+        va a la playa mañana
+  translations:
+    en: She('s going| is going| goes) to the beach tomorrow.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.47
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El aeropuerto está lejos.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [
+            {lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lejos, lexeme: lejos}]
+      reverse: El aeropuerto está lejos
+  translations:
+    en: The airport is far (away|).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.48
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mañana yo voy a la playa.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Mañana yo voy a la playa
+        Mañana voy a la playa
+  translations:
+    en: Tomorrow I('m going| am going| go) to the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.49
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo quiero ir, pero no puedo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {
+          surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Yo quiero ir, pero no puedo
+  translations:
+    en: I want to go, but I (can't|cannot).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.50
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo no puedo ir hoy.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true},
+            {lexeme: inf}]}, {surface: hoy, lexeme: hoy}]
+      reverse: |-
+        Yo no puedo ir hoy
+        no puedo ir hoy
+  translations:
+    en: I (can't|cannot) go today.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.51
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos quieren ir a la playa.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: quieren, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]},
+        {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ellos quieren ir a la playa
+        quieren ir a la playa
+  translations:
+    en: They want to go to the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.52
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos se bañan en la playa.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: se, lexeme: se}, {surface: bañan, lexemes: [{lexeme: bañarse, surface: bañ, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: en,
+          lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ellos se bañan en la playa
+        se bañan en la playa
+  translations:
+    en: They (swim|bathe) at the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.53
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La maleta cuesta veinticuatro dólares.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: La maleta cuesta veinticuatro dólares
+  translations:
+    en: The suitcase costs twenty-four dollars.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u10.54
+  node: es.u10.para-marisol
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú vas a la playa?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+              lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú vas a la playa
+        vas a la playa
+  translations:
+    en: Are you going to the beach?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u10
   node: es.u10.story
