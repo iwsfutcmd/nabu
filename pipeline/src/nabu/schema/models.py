@@ -3331,6 +3331,33 @@ type ExemplarsExtraItem = Annotated[str, Field(min_length=1)]
 type Letter1 = Annotated[str, Field(min_length=1)]
 
 
+class BesideWord(BaseModel):
+    """
+    What stands before the word (`previous`) or after it (`next`) in its sentence, a word with no mark between or not. Every key given must hold; a key other than `word` holds only of a word.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    word: Annotated[
+        bool | None,
+        Field(
+            description="true: a word stands there with no mark between; false: a mark, or the sentence's start or end."
+        ),
+    ] = None
+    enclitic: Annotated[
+        bool | None, Field(description="Whether that word is enclitic (the lexicon's `enclitic`).")
+    ] = None
+    matches: Annotated[
+        str | None,
+        Field(
+            description="A regular expression that word's spelling (its own, before the sentence chooses its variations) matches: searched, both decomposed (NFD).",
+            min_length=1,
+        ),
+    ] = None
+
+
 class PunctuationWriting(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -6717,6 +6744,12 @@ class LexemeForm(BaseModel):
             min_length=1,
         ),
     ] = None
+    enclitic: Annotated[
+        Literal[True] | None,
+        Field(
+            description="This form is enclitic, where its lexeme is not (grc εἰμί's present but εἶ; ἐγώ's με, μοι, μου): as the lexeme's `enclitic`. REVIEW."
+        ),
+    ] = None
     form: Annotated[
         str | None,
         Field(
@@ -6781,39 +6814,43 @@ class MessageCatalog(BaseModel):
     messages: dict[MessageKey, CatalogMessage]
 
 
-class Writing(BaseModel):
+class BesideWriting(BaseModel):
     """
-    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the profile's `wordMark`, else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
+    Where a word takes a `beside` variation of its spelling. Every key given must hold.
     """
 
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
     )
-    capitalise: Annotated[
+    take: Annotated[
+        str,
+        Field(
+            description="The variation: a `beside` alternative's id.",
+            pattern="^[a-z0-9][a-z0-9-]*$",
+        ),
+    ]
+    enclitic: Annotated[
         bool | None,
         Field(
-            description="Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true."
+            description="Whether the word itself is enclitic (the lexicon's `enclitic`, on its lexeme or the form it takes), and has taken no `orthotone` variation."
         ),
     ] = None
-    space: Annotated[
-        Literal["", " "] | None,
+    orthotone: Annotated[
+        bool | None,
         Field(
-            description="What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space."
+            description="Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`."
         ),
     ] = None
-    punctuation: Annotated[
-        list[PunctuationWriting] | None,
+    matches: Annotated[
+        str | None,
         Field(
-            description="What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself."
+            description="A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).",
+            min_length=1,
         ),
     ] = None
-    joins: Annotated[
-        list[WordJoin] | None,
-        Field(
-            description="What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches."
-        ),
-    ] = None
+    previous: BesideWord | None = None
+    next: BesideWord | None = None
 
 
 class FoldWidth(BaseModel):
@@ -7185,98 +7222,6 @@ class Tones(BaseModel):
             min_length=2,
         ),
     ]
-
-
-class ReadingScheme(BaseModel):
-    """
-    A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    id: SchemeId
-    names: Annotated[
-        dict[LangTag, SchemeNames],
-        Field(
-            description="What the UI calls it and its tones, by the language they are written in (a BCP 47 tag; ADR 0109), as a course's names are: data, never app messages.",
-            min_length=1,
-        ),
-    ]
-    language: Annotated[
-        LangTag,
-        Field(
-            description="The language whose sounds it writes: yue for Jyutping, cmn for Pinyin, ltc for Baxter's Middle Chinese. The audio round trip compares a language's characters by their readings where a scheme of that language can read written text (nabu.schemes)."
-        ),
-    ]
-    lang: Annotated[
-        ScriptedLangTag | None,
-        Field(
-            description="The language tag of its text where it stands on its own, as an option or an answer: yue-Latn-HK-jyutping. A profile's reading layer may tag its ruby otherwise (`lang`, ADR 0071)."
-        ),
-    ] = None
-    answer: Annotated[
-        OrthographyId | None,
-        Field(
-            description="The orthography its readings are in where a card offers them as options or asks for one (char-read, reading-disambiguation, transcribe; ADR 0098). A scheme without one is shown, never asked. Where an orthography has several such schemes, each is a reading tradition the learner may read in (ADR 0138: Pinyin, Jyutping and Baxter in Classical Chinese)."
-        ),
-    ] = None
-    latin: Annotated[
-        OrthographyId | None,
-        Field(
-            description="The orthography its readings are written in for a learner who cannot read the script yet (ADR 0133): an alphabet track's letters and words (a profile's `scriptTrack`) are tagged with it, and its profile grades them and ships in the bundle beside the course's own. A scheme whose own text is not Latin has a plug-in that writes a reading in it (nabu.schemes `latin`: Attic's χώρᾱ is chōrā); otherwise a reading is its own Latin (Schluessel)."
-        ),
-    ] = None
-    bound: Annotated[
-        Bound | None,
-        Field(
-            description="How a reading marks a word bound to the next, where the text binds it with a mark of its own (the Tiberian reading's final hyphen where a maqaf follows, ADR 0135): a reading ends with `mark` exactly where the next token holds `before` (`reading.bound`). A bound word is compared and filled in apart from a free one: it can read otherwise (unstressed: saʿar- before a maqaf, sáʿar free)."
-        ),
-    ] = None
-    ruby: Annotated[
-        Literal["character", "word"],
-        Field(
-            description="What one ruby segment stands over where a profile shows the scheme as ruby (ADR 0129): each character (the default: a Han character's syllable, a logograph's word, a syllable of the script's own scheme) or the whole word, where the script's letters do not line up with the reading's (Schluessel's transliteration over a Chaghatay word in Arabic script, which leaves most vowels unwritten)."
-        ),
-    ] = "character"
-    typed: Annotated[
-        Typed | None,
-        Field(
-            description="A learner may type a reading in it (transcribe, ADR 0054). A typed answer is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left must be syllables of this shape, end to end."
-        ),
-    ] = None
-    typedByProfile: Annotated[
-        Literal[True] | None,
-        Field(
-            description="A learner may type a reading in it as text of its `answer` orthography, graded by that orthography's profile (its marks, equivalences, typos and contrasts; ADR 0131): Schluessel's transliteration, whose words are not syllables of one shape. Asked only once the word's reading was read right by choice. A scheme with `typed` is graded by its syllables instead."
-        ),
-    ] = None
-    tones: Annotated[
-        Tones | None,
-        Field(
-            description="Its syllables carry tones (Jyutping's numbers): what marks one, and each tone's pitch, which the tone exercises, the device's tone scoring and the IPA voices take use."
-        ),
-    ] = None
-    of: Annotated[
-        OrthographyId | None,
-        Field(
-            description="The orthography whose spellings this scheme's correspondences relate its readings to (ADR 0148): Schluessel's transliteration of chg-Arab/standard. A scheme without one lists a reading per sign (characters, logographs): its correspondences, if any, only state sets a reading card may trade within (`loses`)."
-        ),
-    ] = None
-    ignores: Annotated[
-        str | None,
-        Field(
-            description="Marks of `of`'s spellings the relation passes over, as a UnicodeSet: removed from a spelling (after NFC, code point by code point) before `correspondences` relate it to a reading, so the relation is of what remains. Biblical Hebrew's points: the tiberian relation is of the consonantal text, pointed or not (ADR 0148).",
-            min_length=1,
-        ),
-    ] = None
-    correspondences: Annotated[
-        list[CorrespondenceModel] | None,
-        Field(
-            description="What the orthography `of` writes of this scheme's readings, and what it loses (ADR 0148): `says` a piece of the reading, `written` how the orthography writes it (\"\": not written), `loses` the pieces a reading card may trade it for. Nothing is implied: a piece no correspondence names is not accounted for. Read by @nabu/core (`project`): reading cards' options, minimal ruby and the compiler's leftovers (docs/migration-design.md, stages 5 and 6). It replaced `variants` (ADR 0131)."
-        ),
-    ] = None
 
 
 type ReportSubmission = Annotated[
@@ -7794,6 +7739,12 @@ class Lexeme(BaseModel):
             description="It never stands first in its clause: it leans on the word before it (grc δέ, μέν, γάρ, οὖν, γε: CGCG chapter 60). A phrase variant never leaves out the word it leans on (core `phraseVariants`: ἐγὼ μὲν … never μὲν …)."
         ),
     ] = None
+    enclitic: Annotated[
+        Literal[True] | None,
+        Field(
+            description="It has no accent of its own: it leans on the word before it, whose accent it may change, and takes one only where the sentence calls for it (grc τις, γε: CGCG 24.33-24.39). A form of it may be enclitic alone (`LexemeForm.enclitic`). Read only by the pipeline: a profile's `writing.beside` writes a word, and the words beside it, by it (`nabu gates build`). REVIEW."
+        ),
+    ] = None
     classifiers: Annotated[
         list[LexemeId] | None,
         Field(
@@ -7835,6 +7786,48 @@ class Lexeme(BaseModel):
         ),
     ] = None
     provenance: Provenance | None = None
+
+
+class Writing(BaseModel):
+    """
+    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the profile's `wordMark`, else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    capitalise: Annotated[
+        bool | None,
+        Field(
+            description="Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true."
+        ),
+    ] = None
+    space: Annotated[
+        Literal["", " "] | None,
+        Field(
+            description="What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space."
+        ),
+    ] = None
+    punctuation: Annotated[
+        list[PunctuationWriting] | None,
+        Field(
+            description="What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself."
+        ),
+    ] = None
+    joins: Annotated[
+        list[WordJoin] | None,
+        Field(
+            description="What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches."
+        ),
+    ] = None
+    beside: Annotated[
+        list[BesideWriting] | None,
+        Field(
+            description="Which of the `spell` statement's `beside` alternatives (sandhi) a word takes in a sentence, by itself and the words beside it: every entry whose conditions hold takes its variation (`take`) where the word's spelling has it, and the word is written as the spelling that takes those variations, an earlier entry's before every later one's where no spelling takes them all, and no other (grc: a final acute grave before another word, an enclitic's accent, οὐκ before a smooth breathing). The same variations choose the word's readings in a scheme that states `spell`. A variation no entry takes is never written. REVIEW.",
+            min_length=1,
+        ),
+    ] = None
 
 
 type NormalizeStep = Annotated[
@@ -7973,6 +7966,104 @@ class Spell(BaseModel):
             description="None where the orthography writes the form as it is (its boundaries dropped)."
         ),
     ]
+
+
+class ReadingScheme(BaseModel):
+    """
+    A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: SchemeId
+    names: Annotated[
+        dict[LangTag, SchemeNames],
+        Field(
+            description="What the UI calls it and its tones, by the language they are written in (a BCP 47 tag; ADR 0109), as a course's names are: data, never app messages.",
+            min_length=1,
+        ),
+    ]
+    language: Annotated[
+        LangTag,
+        Field(
+            description="The language whose sounds it writes: yue for Jyutping, cmn for Pinyin, ltc for Baxter's Middle Chinese. The audio round trip compares a language's characters by their readings where a scheme of that language can read written text (nabu.schemes)."
+        ),
+    ]
+    lang: Annotated[
+        ScriptedLangTag | None,
+        Field(
+            description="The language tag of its text where it stands on its own, as an option or an answer: yue-Latn-HK-jyutping. A profile's reading layer may tag its ruby otherwise (`lang`, ADR 0071)."
+        ),
+    ] = None
+    answer: Annotated[
+        OrthographyId | None,
+        Field(
+            description="The orthography its readings are in where a card offers them as options or asks for one (char-read, reading-disambiguation, transcribe; ADR 0098). A scheme without one is shown, never asked. Where an orthography has several such schemes, each is a reading tradition the learner may read in (ADR 0138: Pinyin, Jyutping and Baxter in Classical Chinese)."
+        ),
+    ] = None
+    spell: Annotated[
+        Spell | None,
+        Field(
+            description="How a reading is written from a lexical form, where the scheme writes the form with what the orthography leaves out (attic: the spelling with its vowel lengths): its `rules` run over the form as a profile's `spell` does (core-cli `spell` with `scheme`). Its `beside` alternatives are chosen as the orthography's are (`writing.beside`). Read by the pipeline, which pins a token's reading in it (`nabu gates build`)."
+        ),
+    ] = None
+    latin: Annotated[
+        OrthographyId | None,
+        Field(
+            description="The orthography its readings are written in for a learner who cannot read the script yet (ADR 0133): an alphabet track's letters and words (a profile's `scriptTrack`) are tagged with it, and its profile grades them and ships in the bundle beside the course's own. A scheme whose own text is not Latin has a plug-in that writes a reading in it (nabu.schemes `latin`: Attic's χώρᾱ is chōrā); otherwise a reading is its own Latin (Schluessel)."
+        ),
+    ] = None
+    bound: Annotated[
+        Bound | None,
+        Field(
+            description="How a reading marks a word bound to the next, where the text binds it with a mark of its own (the Tiberian reading's final hyphen where a maqaf follows, ADR 0135): a reading ends with `mark` exactly where the next token holds `before` (`reading.bound`). A bound word is compared and filled in apart from a free one: it can read otherwise (unstressed: saʿar- before a maqaf, sáʿar free)."
+        ),
+    ] = None
+    ruby: Annotated[
+        Literal["character", "word"],
+        Field(
+            description="What one ruby segment stands over where a profile shows the scheme as ruby (ADR 0129): each character (the default: a Han character's syllable, a logograph's word, a syllable of the script's own scheme) or the whole word, where the script's letters do not line up with the reading's (Schluessel's transliteration over a Chaghatay word in Arabic script, which leaves most vowels unwritten)."
+        ),
+    ] = "character"
+    typed: Annotated[
+        Typed | None,
+        Field(
+            description="A learner may type a reading in it (transcribe, ADR 0054). A typed answer is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left must be syllables of this shape, end to end."
+        ),
+    ] = None
+    typedByProfile: Annotated[
+        Literal[True] | None,
+        Field(
+            description="A learner may type a reading in it as text of its `answer` orthography, graded by that orthography's profile (its marks, equivalences, typos and contrasts; ADR 0131): Schluessel's transliteration, whose words are not syllables of one shape. Asked only once the word's reading was read right by choice. A scheme with `typed` is graded by its syllables instead."
+        ),
+    ] = None
+    tones: Annotated[
+        Tones | None,
+        Field(
+            description="Its syllables carry tones (Jyutping's numbers): what marks one, and each tone's pitch, which the tone exercises, the device's tone scoring and the IPA voices take use."
+        ),
+    ] = None
+    of: Annotated[
+        OrthographyId | None,
+        Field(
+            description="The orthography whose spellings this scheme's correspondences relate its readings to (ADR 0148): Schluessel's transliteration of chg-Arab/standard. A scheme without one lists a reading per sign (characters, logographs): its correspondences, if any, only state sets a reading card may trade within (`loses`)."
+        ),
+    ] = None
+    ignores: Annotated[
+        str | None,
+        Field(
+            description="Marks of `of`'s spellings the relation passes over, as a UnicodeSet: removed from a spelling (after NFC, code point by code point) before `correspondences` relate it to a reading, so the relation is of what remains. Biblical Hebrew's points: the tiberian relation is of the consonantal text, pointed or not (ADR 0148).",
+            min_length=1,
+        ),
+    ] = None
+    correspondences: Annotated[
+        list[CorrespondenceModel] | None,
+        Field(
+            description="What the orthography `of` writes of this scheme's readings, and what it loses (ADR 0148): `says` a piece of the reading, `written` how the orthography writes it (\"\": not written), `loses` the pieces a reading card may trade it for. Nothing is implied: a piece no correspondence names is not accounted for. Read by @nabu/core (`project`): reading cards' options, minimal ruby and the compiler's leftovers (docs/migration-design.md, stages 5 and 6). It replaced `variants` (ADR 0131)."
+        ),
+    ] = None
 
 
 class TaggedText(BaseModel):

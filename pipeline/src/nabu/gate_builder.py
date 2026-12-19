@@ -33,6 +33,12 @@ word joined to the next by the profile's `writing.joins`, the first word (and ea
 false (ICU's upper case in that locale; a word the course writes in the right case is copied as
 written). The reverse set is the text and
 each other wording, final punctuation left off, as the composer writes one.
+
+Where the profile states `writing.beside` (grc's sandhi), each word is then written as its
+neighbours call for (`Words.sandhi`): of core's spellings of it, the one taking the `beside`
+variations whose entries hold there; a word the course writes so is copied, else made afresh.
+A new word's readings in a scheme the course's tokens pin that states its own `spell` (grc's
+attic) are spelled by it (core-cli `spell` with `scheme`), taking the same variations.
 """
 
 from __future__ import annotations
@@ -49,7 +55,7 @@ from typing import TYPE_CHECKING, Any, cast
 import yaml
 
 from nabu import yamlio
-from nabu.compose import lexeme_key
+from nabu.compose import beside_ids, lexeme_key
 from nabu.forms import language_args
 from nabu.lexicon import LEXEME, Language
 from nabu.paradigms import is_zero
@@ -60,7 +66,7 @@ if TYPE_CHECKING:
     from nabu.atoms import Report
     from nabu.compiler.build import Compiled
     from nabu.corecli import CoreCli
-    from nabu.schema.models import OrthographyProfile
+    from nabu.schema.models import BesideWriting, OrthographyProfile
 
 MAIN = "main"
 #: Opening and closing marks a spec may write (beside quotes and brackets, by category).
@@ -395,6 +401,14 @@ class Token:
     spelled: dict[str, str] = field(default_factory=lambda: {})
     #: The (orthography, lexeme key) the copy was looked up by.
     key: tuple[str, ...] = ()
+    #: Whether the word is enclitic (the lexicon's `enclitic`, on its base or the form it takes).
+    enclitic: bool = False
+    #: Orthography → core's spelling of the word with its free and `beside` alternatives (`spell`);
+    #: orthography → scheme → the same of its reading in a scheme that states `spell`.
+    spellings: dict[str, dict[str, Any]] = field(default_factory=lambda: {})
+    reading_spellings: dict[str, dict[str, dict[str, Any]]] = field(default_factory=lambda: {})
+    #: What core realised (its lexemes as listed, its form, its result): to write it again.
+    made: tuple[list[dict[str, Any]], str, dict[str, Any]] | None = None
 
 
 @dataclass
@@ -538,18 +552,64 @@ class Words:
                 if spelt and self.profiles[str(latin)].spell:
                     out.append((str(sid), str(latin)))
             self.layers[orth] = out
-        self._spelled: dict[tuple[str, str], str] = {}
+        #: Orthography → the schemes its tokens pin readings in (beside its layers') whose
+        #: readings a scheme's own `spell` writes from the form (grc's attic: its vowel lengths).
+        self.schemes: dict[str, list[str]] = {}
+        for orth in course.orthographies:
+            pinned = {
+                str(k)
+                for (o, _), ts in course.known.items()
+                if o == orth
+                for t in ts
+                for k in cast(dict[str, Any], t.get("readings") or {})
+            }
+            layered = {sid for sid, _ in self.layers[orth]}
+            self.schemes[orth] = sorted(
+                sid
+                for sid in pinned - layered
+                if (sc := every.get(sid)) is not None and getattr(sc, "spell", None) is not None
+            )
+        self._spellings: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def spelling(
+        self, profile: str, form: str, layer: str | None = None, scheme: bool = False
+    ) -> dict[str, Any]:
+        """Core's spelling of `form` (`spell`) with its alternatives: in an orthography (or its
+        layer), or, with `scheme`, as the reading scheme `profile` names writes it."""
+        key = (
+            f"scheme:{profile}" if scheme else profile if layer is None else f"{profile}#{layer}",
+            form,
+        )
+        if key not in self._spellings:
+            extra: dict[str, Any] = ({"scheme": profile} if scheme else {"profile": profile}) | (
+                {} if layer is None else {"layer": layer}
+            )
+            self._spellings[key] = cast(
+                dict[str, Any],
+                self.cli.result("spell", notation=self.notation, form=form, **extra),
+            )
+        return self._spellings[key]
 
     def spell(self, profile: str, form: str, layer: str | None = None) -> str:
-        key = (profile if layer is None else f"{profile}#{layer}", form)
-        if key not in self._spelled:
-            extra = {} if layer is None else {"layer": layer}
-            self._spelled[key] = str(
-                self.cli.result(
-                    "spell", profile=profile, notation=self.notation, form=form, **extra
-                )["spelling"]
-            )
-        return self._spelled[key]
+        return str(self.spelling(profile, form, layer)["spelling"])
+
+    def enclitic(self, lx: Sequence[Mapping[str, Any]], r: Mapping[str, Any]) -> tuple[bool, str]:
+        """Whether the word is enclitic (its base lexeme's `enclitic`, or that of the stored form
+        it takes), and the form it is written from: of a form and its free variants (grc εἰμί's
+        present, cited ἐστί(ν) beside ἐστι(ν)), the one stored enclitic, whose accent its
+        sentence gives it."""
+        form = str(r["form"])
+        base = next((x for x in lx if x.get("base")), lx[0] if len(lx) == 1 else None)
+        entry = None if base is None else self.lang.get(str(base["lexeme"]))
+        if entry is None:
+            return False, form
+        if entry.enclitic:
+            return True, form
+        stored = {_nfc(str(f.form)) for f in entry.forms or [] if f.enclitic and f.form}
+        for candidate in [form, *(str(x) for x in cast(list[Any], r.get("free") or []))]:
+            if _nfc(candidate) in stored:
+                return True, candidate
+        return False, form
 
     def marks_written(self, orth: str) -> str | None:
         """The vocalization layer a course writes in its text, where it does: a layer that
@@ -705,12 +765,15 @@ class Words:
         ]
         if "form" not in r:
             return None, problems or [f"{_name(w)}: no form"]
-        form = self._phrase_word(lx, str(r["form"]))
+        enclitic, chosen = self.enclitic(lx, r)
+        form = self._phrase_word(lx, chosen)
         key = lexeme_key(lx)
         by_orth: dict[str, dict[str, Any]] = {}
         copied: dict[str, bool] = {}
         plain: dict[str, str] = {}
         core: dict[str, str] = {}
+        spellings: dict[str, dict[str, Any]] = {}
+        reading_spellings: dict[str, dict[str, dict[str, Any]]] = {}
         for orth in self.course.orthographies:
             known = self.course.known.get((orth, key))
             if self.profiles[orth].spell is None:
@@ -725,6 +788,10 @@ class Words:
                 _strip(t, trailing_joins(self.profiles[orth]))
                 by_orth[orth], copied[orth] = t, True
                 continue
+            spellings[orth] = self.spelling(orth, form)
+            reading_spellings[orth] = {
+                sid: self.spelling(sid, form, scheme=True) for sid in self.schemes[orth]
+            }
             spelled = self.spell(orth, form)
             layer = self.marks_written(orth)
             if layer is not None:
@@ -746,36 +813,63 @@ class Words:
                     _strip(t, trailing_joins(self.profiles[orth]))
                     by_orth[orth], copied[orth] = t, True
                     continue
-            ordered, surfaces = self._pieces(orth, lx, form, spelled, r)
             readings = {lid: self.spell(answer, form) for lid, answer in self.layers[orth]}
-            t: dict[str, Any] = {"surface": spelled}
-            if len(ordered) == 1:
-                t["lexeme"] = str(ordered[0]["lexeme"]).removeprefix(LEXEME)
-                if ordered[0].get("feats"):
-                    t["feats"] = ordered[0]["feats"]
-            else:
-                parts: list[dict[str, Any]] = []
-                for x, p in zip(ordered, surfaces, strict=True):
-                    ident = str(x["lexeme"]).removeprefix(LEXEME)
-                    part: dict[str, Any] = {"lexeme": ident}
-                    if p:
-                        part["surface"] = p
-                    elif ident in self.words and not x.get("base"):
-                        part["surface"] = ""
-                    if x.get("base"):
-                        part["base"] = True
-                    if x.get("feats"):
-                        part["feats"] = x["feats"]
-                    parts.append(part)
-                t["lexemes"] = parts
-            if readings:
-                t["readings"] = readings
-            marked = self.vocalized(orth, form, spelled)
-            if marked is not None:
-                t["vocalized"] = marked
-            by_orth[orth], copied[orth] = t, False
+            readings |= {sid: str(x["spelling"]) for sid, x in reading_spellings[orth].items()}
+            by_orth[orth] = self._fresh(orth, lx, form, r, spelled, readings)
+            copied[orth] = False
         lexemes = [str(x["lexeme"]) for x in lx]
-        return Token(by_orth, atoms, lexemes, copied, plain, core, key), problems
+        made = (lx, form, r)
+        return Token(
+            by_orth,
+            atoms,
+            lexemes,
+            copied,
+            plain,
+            core,
+            key,
+            enclitic,
+            spellings,
+            reading_spellings,
+            made,
+        ), problems
+
+    def _fresh(
+        self,
+        orth: str,
+        lx: list[dict[str, Any]],
+        form: str,
+        r: Mapping[str, Any],
+        spelled: str,
+        readings: Mapping[str, str],
+    ) -> dict[str, Any]:
+        """The word's token in `orth` as core writes it (`spelled`), its pieces and readings."""
+        ordered, surfaces = self._pieces(orth, lx, form, spelled, r)
+        t: dict[str, Any] = {"surface": spelled}
+        if len(ordered) == 1:
+            t["lexeme"] = str(ordered[0]["lexeme"]).removeprefix(LEXEME)
+            if ordered[0].get("feats"):
+                t["feats"] = ordered[0]["feats"]
+        else:
+            parts: list[dict[str, Any]] = []
+            for x, p in zip(ordered, surfaces, strict=True):
+                ident = str(x["lexeme"]).removeprefix(LEXEME)
+                part: dict[str, Any] = {"lexeme": ident}
+                if p:
+                    part["surface"] = p
+                elif ident in self.words and not x.get("base"):
+                    part["surface"] = ""
+                if x.get("base"):
+                    part["base"] = True
+                if x.get("feats"):
+                    part["feats"] = x["feats"]
+                parts.append(part)
+            t["lexemes"] = parts
+        if readings:
+            t["readings"] = dict(readings)
+        marked = self.vocalized(orth, form, spelled)
+        if marked is not None:
+            t["vocalized"] = marked
+        return t
 
     def _phrase_word(self, lx: list[dict[str, Any]], form: str) -> str:
         """A phrase lexeme's token is one word of it (ADR 0170; issue #233): of the phrase core
@@ -809,7 +903,7 @@ class Words:
         for i, t in enumerate(tokens):
             nxt = tokens[i + 1] if i + 1 < len(tokens) else None
             for orth, was in t.by_orth.items():
-                if not t.copied.get(orth):
+                if not t.copied.get(orth) or self.beside(orth):
                     continue
                 known = self.course.known.get((orth, t.key)) or []
                 after = self.course.following.get((orth, t.key)) or []
@@ -835,6 +929,148 @@ class Words:
                 c = copy.deepcopy(pick)
                 _strip(c, trailing_joins(self.profiles[orth]))
                 t.by_orth[orth] = c
+
+    def beside(self, orth: str) -> list[BesideWriting]:
+        """The orthography's `writing.beside` entries, where it spells (else none)."""
+        profile = self.profiles[orth]
+        if profile.spell is None or profile.writing is None:
+            return []
+        return list(profile.writing.beside or [])
+
+    def sandhi(self, words: Sequence[Word], tokens: list[Token]) -> None:
+        """Each word written as its neighbours call for (`writing.beside`): the variations of its
+        spelling whose entries hold there, chosen of core's spellings of it, its readings in a
+        scheme that states `spell` alike; a word the course writes so is copied as it writes it
+        (its readings and pieces with it). In place. Neighbours are read as core spells them
+        alone, and as the lexicon says they are enclitic, unless they take an `orthotone`
+        variation."""
+        if len(words) != len(tokens):
+            return
+        for orth in self.course.orthographies:
+            entries = self.beside(orth)
+            if entries:
+                self._sandhi(orth, entries, words, tokens)
+
+    def _sandhi(
+        self,
+        orth: str,
+        entries: Sequence[BesideWriting],
+        words: Sequence[Word],
+        tokens: list[Token],
+    ) -> None:
+        """`sandhi` in one orthography."""
+        ids = beside_ids(self.profiles[orth])
+        alone = [unicodedata.normalize("NFD", t.spelled.get(orth, "")) for t in tokens]
+        n = len(tokens)
+
+        def joined_to_next(i: int) -> bool:
+            return i >= 0 and i + 1 < n and not words[i].closing and not words[i + 1].opening
+
+        def holds(e: BesideWriting, i: int, enclitic: Sequence[bool]) -> bool:
+            if e.enclitic is not None and e.enclitic != enclitic[i]:
+                return False
+            if e.matches is not None and not _matches(e.matches, alone[i]):
+                return False
+            for side, j in ((e.previous, i - 1), (e.next, i + 1)):
+                if side is None:
+                    continue
+                word = joined_to_next(j) if j < i else joined_to_next(i)
+                if side.word is not None and side.word != word:
+                    return False
+                if side.enclitic is not None and (not word or side.enclitic != enclitic[j]):
+                    return False
+                if side.matches is not None and (not word or not _matches(side.matches, alone[j])):
+                    return False
+            return True
+
+        def wanted(enclitic: Sequence[bool]) -> list[list[str]]:
+            out: list[list[str]] = []
+            for i in range(n):
+                takes: list[str] = []
+                for e in entries:
+                    if e.take not in takes and holds(e, i, enclitic):
+                        takes.append(e.take)
+                out.append(takes)
+            return out
+
+        own = [t.enclitic for t in tokens]
+        orthotone = {e.take for e in entries if e.orthotone}
+        # A word that takes an orthotone variation (grc ἔστι) is no enclitic, to itself or to its
+        # neighbours: the variations are read again with that settled.
+        chose = [
+            _choose(t.spellings.get(orth), takes, ids)
+            for t, takes in zip(tokens, wanted(own), strict=True)
+        ]
+        settled = [
+            e and not (c is not None and orthotone & set(c[1]))
+            for e, c in zip(own, chose, strict=True)
+        ]
+        for t, takes in zip(tokens, wanted(settled), strict=True):
+            picked = _choose(t.spellings.get(orth), takes, ids)
+            if picked is not None:
+                self._write(orth, t, picked[0], picked[1], ids)
+
+    def _write(self, orth: str, t: Token, surface: str, by: Sequence[str], ids: set[str]) -> None:
+        """The token written `surface` (core's spelling with the variations `by`) in `orth`: as
+        the course writes it so, else made afresh, its readings taking the same variations."""
+        was = t.by_orth[orth]
+        known = self.course.known.get((orth, t.key)) or []
+        same = next((k for k in known if _nfc(str(k["surface"])) == _nfc(surface)), None)
+        if same is not None:
+            if same is not was:
+                c = copy.deepcopy(same)
+                _strip(c, trailing_joins(self.profiles[orth]))
+                t.by_orth[orth], t.copied[orth] = c, True
+            return
+        if not t.copied.get(orth) and _nfc(str(was["surface"])) == _nfc(surface):
+            return
+        if t.made is None:
+            return
+        lx, form, r = t.made
+        readings = {lid: self.spell(answer, form) for lid, answer in self.layers[orth]}
+        for sid, spelled in t.reading_spellings.get(orth, {}).items():
+            exact = [
+                (str(x["spelling"]), list(x["by"]))
+                for x in cast(list[dict[str, Any]], spelled.get("alternatives") or [])
+                if set(cast(list[str], x["by"])) == set(by)
+            ]
+            if not by:
+                readings[sid] = str(spelled["spelling"])
+            elif exact:
+                readings[sid] = exact[0][0]
+            else:
+                picked = _choose(spelled, list(by), ids)
+                readings[sid] = picked[0] if picked else str(spelled["spelling"])
+        t.by_orth[orth] = self._fresh(orth, lx, form, r, surface, readings)
+        t.copied[orth] = False
+
+
+def _nfc(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
+
+
+def _matches(pattern: str, text: str) -> bool:
+    """Whether a `writing.beside` pattern is found in a word (both decomposed)."""
+    return re.search(unicodedata.normalize("NFD", pattern), text) is not None
+
+
+def _choose(
+    spelled: Mapping[str, Any] | None, takes: Sequence[str], ids: set[str]
+) -> tuple[str, list[str]] | None:
+    """Of core's spelling of a word and its alternatives, the one that takes the variations
+    `takes` asks for, the earlier asked first, and no other (none free, none not asked): its
+    text and variations. None without a spelling."""
+    if spelled is None:
+        return None
+    ways = [(str(spelled["spelling"]), list[str]())] + [
+        (str(x["spelling"]), [str(b) for b in cast(list[Any], x["by"])])
+        for x in cast(list[dict[str, Any]], spelled.get("alternatives") or [])
+    ]
+    fits = [(w, by) for w, by in ways if set(by) <= ids and set(by) <= set(takes)]
+    if not fits:
+        return ways[0]
+    # The asked variations in order: one taken outweighs every later one (grc ἔστι over ἐστὶ).
+    return max(fits, key=lambda wb: tuple(b in wb[1] for b in takes))
 
 
 def _name(w: Word) -> str:
@@ -983,6 +1219,7 @@ def build(
             if t is not None:
                 tokens.append(t)
         words.in_context(tokens)
+        words.sandhi(spec.words, tokens)
         others: list[list[Token]] = []
         for wording in spec.others:
             ts: list[Token] = []
@@ -992,6 +1229,7 @@ def build(
                 if t is not None:
                     ts.append(t)
             words.in_context(ts)
+            words.sandhi(wording, ts)
             others.append(ts)
         if problems:
             refused.append((spec, problems))
