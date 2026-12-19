@@ -193,10 +193,11 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   navigation goes ahead. Leave with `leave()`, never `location.hash =`. Sessions are keyed by route and visit
   (`routeVisit`). A reload resumes: the plan is kept until it ends (open-session.ts) and core `resume` folds logged
   answers through the player. Never re-plan a session under way.
-- Placement (ADR 0039, 0077, 0108, 0111) says what it does before and what it placed after; stopped part-way it still
+- Placement (ADR 0039, 0077, 0108, 0111, 0180) says what it does before and what it placed after; stopped part-way it still
   places what the answers placed (D9). Offered until every node is done; it only adds nodes. A finished placement seeds
-  what the placed nodes introduce (`seeded`, `placedParts`). It is adaptive (a block per unit, gallop then bisect, then
-  node steps); `placement: {production: typed}` types production. The test is data and `runTest` pure.
+  what the placed nodes introduce (`seeded`, `placedParts`). It is adaptive (a block per unit, its probes covering what
+  the unit introduces, gallop then bisect, then node steps); `placement: {production: typed}` types production. The test
+  is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners (golden: UPDATE_GOLDEN=1).
 - e2e sessions: fix the clock (page.clock.setFixedTime), seed history through window.nabu, plan with the solver's
   `planned()`. Seeded history that gets uploaded needs `freshIds()`.
 - The API (apps/api) runs on PGlite unless DATABASE_URL is set; migrations are SQL in src/db/migrations.ts (append,
