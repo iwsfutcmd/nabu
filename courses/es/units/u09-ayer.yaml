@@ -399,6 +399,85 @@ sentences:
       reverse: '[(Ellos|Ellas)] jugaron [al] dominó y vieron (la pelota|el béisbol|el juego)'
   translations:
     en: They played (dominoes|domino) and (watched|saw) (the baseball game|the game|baseball).
+- id: s.u09.35
+  node: es.u09.que-hiciste
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo cogí la guagua.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: cogí, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: í}]}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo cogí la guagua
+        Ayer cogí la guagua
+  translations:
+    en: I caught the bus yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u09.36
+  node: es.u09.que-hiciste
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer mi abuela estuvo en la casa.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {
+          surface: estuvo, lexemes: [{lexeme: estar, surface: estuv, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Ayer mi abuela estuvo en la casa
+  translations:
+    en: Yesterday my grandmother was at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u09.37
+  node: es.u09.que-hiciste
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él no quiso comer.
+      tokens: [{surface: Él, lexeme: él}, {surface: 'no', lexeme: 'no'}, {surface: quiso, lexemes: [{lexeme: querer, surface: quis, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}, {surface: comer,
+          lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Él no quiso comer
+        no quiso comer
+  translations:
+    en: He (didn't|did not) want to eat.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u09.38
+  node: es.u09.que-hiciste
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer ella cogió la guagua.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: cogió, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer ella cogió la guagua
+        Ayer cogió la guagua
+  translations:
+    en: She caught the bus yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u09.39
+  node: es.u09.que-hiciste
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo trabajé mucho.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: trabajé, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: mucho,
+          lexeme: mucho.adv}]
+      reverse: |-
+        Ayer yo trabajé mucho
+        Ayer trabajé mucho
+  translations:
+    en: Yesterday I worked a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u09
   node: es.u09.story

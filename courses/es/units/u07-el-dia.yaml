@@ -435,6 +435,172 @@ sentences:
     en: |-
       (Mom|Mommy|Mum|Ma) is making (coffee|the coffee).
       Mom's making coffee.
+- id: s.u07.36
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella está comiendo arroz.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comiendo, lexemes: [{lexeme: comer, base: true}, {lexeme: ger}]},
+        {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella está comiendo arroz
+        está comiendo arroz
+  translations:
+    en: She is eating rice.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.37
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los martes yo trabajo mucho.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: martes, lexemes: [{lexeme: martes, base: true}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: trabajo,
+          lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Los martes yo trabajo mucho
+        Los martes trabajo mucho
+  translations:
+    en: On Tuesdays I work a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.38
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ahora yo vivo en Hialeah.
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: Hialeah,
+          lexeme: hialeah}]
+      reverse: |-
+        Ahora yo vivo en Hialeah
+        Ahora vivo en Hialeah
+  translations:
+    en: (Now|These days) I live in Hialeah.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.39
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Después nosotros comemos.
+      tokens: [{surface: Después, lexeme: después}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: |-
+        Después nosotros comemos
+        Después comemos
+  translations:
+    en: (Afterwards|Later|After that), we('ll eat| eat| will eat).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.40
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela hace el café.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: hace, lexemes: [{lexeme: hacer,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: Mi abuela hace el café
+  translations:
+    en: My grandmother makes the coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.41
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hoy hace mucho calor.
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
+      reverse: Hoy hace mucho calor
+  translations:
+    en: It('s| is) very hot today.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.42
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hoy yo trabajo en la casa.
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Hoy yo trabajo en la casa
+        Hoy trabajo en la casa
+  translations:
+    en: Today I('m working| am working| work) at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.44
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela se levanta temprano.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: levanta,
+          lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: temprano, lexeme: temprano}]
+      reverse: Mi abuela se levanta temprano
+  translations:
+    en: My grandmother gets up early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.45
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros comemos tarde.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: tarde, lexeme: tarde}]
+      reverse: |-
+        Nosotros comemos tarde
+        comemos tarde
+  translations:
+    en: We eat late.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.46
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela se levanta muy temprano.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: levanta,
+          lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: muy, lexeme: muy}, {surface: temprano, lexeme: temprano}]
+      reverse: Mi abuela se levanta muy temprano
+  translations:
+    en: My grandmother gets up very early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u07.47
+  node: es.u07.estoy-trabajando
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella camina por la calle.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: por, lexeme: por}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella camina por la calle
+        camina por la calle
+  translations:
+    en: She('s walking| is walking| walks) (down|along|on|through) the street.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u07
   node: es.u07.story
