@@ -572,6 +572,22 @@ golden, i-received, more-forms) had given the class-chosen cells their hosts.
   line that takes an atom no lesson writes (#359). The gate simulation passes on both tracks: the first gate is tried
   on day 10 (main) and day 22 (closed-first).
 
+**G, sk (#87, 2026-12-19).** Gate sentences went from 0 to 1094 on main (minimum 748) and from 0 to 1002 on closed-first
+(minimum 770). They are drafted by `llm:claude@sk-gates-v1` and marked REVIEW. The generator, frames and specs are in
+the library (`nabu/notes/sk/gates/`). `gate.missing` went from 516 to 118: those are on #366 and in `EXPECTED_WARNINGS`.
+- The pool needs a sentence of its own for each target and direction (`_unmatched`: one sentence serves one gate). So
+  a line that also tests another target does not count for both. Closed lexemes take the largest share: 109 on main,
+  124 on closed-first.
+- The compiler's `cells` list only the cells the course writes. So the measure found no host for endings that no
+  lesson writes yet, such as the adjective dative. The spec's dump asks core for every case, number and gender cell
+  of each adjective, determiner, numeral and pronoun, and the gates found hosts there.
+- A track's own words matter: closed-first never writes `pije`, `je` or `vie` (third singular). Lines with those
+  words, or with a lexeme the track does not teach, were dropped for it (`BLOCK`, `refused.json`).
+- The rules do not yet make pronouns after prepositions (`k nemu`, `pre ňu`, `ku mne`, `so mnou`), so the builder wrote
+  `k mu` and `s mnou`. Those lines are left out until that lands (#363).
+- Left on #366: endings the track's lessons write on no word (47); every host already written (17); no host taught
+  (32); a closed word's own form no lesson writes (4); and 18 that a hand-written line could still reach.
+
 ## 6. Landing
 
 1. Run here only the quick checks on what changed (the owner, 2026-12-16): compile the course, `nabu parity`,
