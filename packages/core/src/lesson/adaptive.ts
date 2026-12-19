@@ -9,8 +9,10 @@
  *
  * The search assumes blocks get harder in path order. It gallops (blocks 0, 1, 3, 7, 15, … and
  * the last) until a block is not passed, then bisects between the last block passed and the first
- * not passed. Every block before the last one passed counts as passed. A block is decided as soon
- * as its outcome is certain, so a learner answers only as many of its questions as it takes.
+ * not passed. Every block before the last one passed counts as passed. A block passes with `need`
+ * right the first time (by default the test's `pass` share) and, where it names production probes
+ * (`produce`), one of them right. A block is decided as soon as its outcome is certain, so a learner
+ * answers only as many of its questions as it takes.
  */
 import type { Exercise } from "./exercise.ts";
 
@@ -31,6 +33,10 @@ export interface TestBlock {
    * until one is missed. A step whose exercise is one of the block's reuses its answer.
    */
   readonly steps: readonly TestStep[];
+  /** The first-try right answers the block needs (ADR 0180 #281); absent: the test's `pass` share of its exercises. */
+  readonly need?: number | undefined;
+  /** Exercise ids of which one at least must be right for the block to pass (its production probes); absent: none. */
+  readonly produce?: readonly string[] | undefined;
 }
 
 export interface AdaptiveTest {
@@ -56,17 +62,27 @@ type Outcome = { readonly tag: "pass" } | { readonly tag: "fail" } | { readonly 
 const outcomeOf = (block: TestBlock, pass: number, answers: ReadonlyMap<string, boolean>): Outcome => {
   const n = block.exercises.length;
   if (n === 0) return { tag: "pass" };
-  const need = Math.min(n, Math.max(1, Math.ceil(pass * n - 1e-9)));
+  const need = Math.min(n, Math.max(1, block.need ?? Math.ceil(pass * n - 1e-9)));
+  const produce = new Set(block.produce ?? []);
   let right = 0;
   let wrong = 0;
+  // A production probe right so far; one right or still to ask.
+  let produced = produce.size === 0;
+  let producible = produce.size === 0;
   for (const ex of block.exercises) {
     const a = answers.get(ex.id);
     if (a === true) right++;
     else if (a === false) wrong++;
+    if (produce.has(ex.id) && a !== false) {
+      producible = true;
+      if (a === true) produced = true;
+    }
   }
-  if (right >= need) return { tag: "pass" };
-  if (wrong > n - need) return { tag: "fail" };
-  return { tag: "open", rest: block.exercises.filter((ex) => !answers.has(ex.id)) };
+  if (right >= need && produced) return { tag: "pass" };
+  if (wrong > n - need || !producible) return { tag: "fail" };
+  const rest = block.exercises.filter((ex) => !answers.has(ex.id));
+  // Enough right but no production yet: only a production probe can decide it.
+  return { tag: "open", rest: right >= need ? rest.filter((ex) => produce.has(ex.id)) : rest };
 };
 
 /** The galloping probe after the last block passed: 0, 1, 3, 7, 15, …, then the last block. */

@@ -54,7 +54,17 @@ Placement places what it has evidence for. Each part below is a mechanism read o
    course with `placement: {production: typed}` (es) still types sentences. A block asks a sentence at most once.
    Making a test costs about what it did before #279 (fa about 300 ms a seed): probes made for a slot are reused by the
    next, and a sentence that cannot beat the best probe so far is not tried.
-3. **The pass rule discounts chance (#281).** _To be written with #281._
+3. **The pass rule discounts chance (#281).** A block passes with `need` first-try right answers (`TestBlock.need`)
+   and one of its production probes right (`TestBlock.produce`).
+   - `need` is three quarters of the block, raised while a learner who knows nothing, guessing each probe at its chance
+     (`chanceOf`: one in a choice's options, one in the orders its tiles could be built in, none typed), would reach it
+     `GUESS_PASS` (5%) of the time or more (`needOf`, a Poisson-binomial sum).
+   - One production probe right: a block of fill-ins and choices answered by ruling options out is not passed. Once a
+     block has enough right but no production probe yet, only its production probes are asked.
+   - Blocks that name neither keep the old rule (`pass`), so old tests replay as they did.
+
+   Measured before #281, a guesser passed a block of fa or yue 7.6% of the time, of jv 2.9%. After #281 the most is
+   2.9% (jv), and under 1% elsewhere. The simulation pins it under 5% for every track.
 4. **The search places only what it saw (#278).** _To be written with #278._
 5. **Seeding follows evidence (#282).** _To be written with #282._
 
